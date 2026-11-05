@@ -27,7 +27,7 @@ from tools.build import outputs, products, record
 from tools.checks import cache, trace
 from tools.mods import generate, overrides as mod_overrides, pack, store as mod_store
 from tools.repo import ROOT
-from tools.tree import align
+from tools.tree import align, align_cache
 from tools.voice import lines, rebuild
 
 Record = dict[str, Any]
@@ -638,8 +638,11 @@ class Chain(ModLayer):
     parent's recipes with their real Python steps (the alignment's dump of
     the English master and the plugin build) and logs each to `steps`.
     With `REAL_ALIGN` set, the alignment also runs tools/tree/align.py, as
-    the recipe does; `AFTER_ALIGN` is a shell command run once it ends, as
-    another process would."""
+    the recipe does; `BEFORE_ALIGN` and `AFTER_ALIGN` are shell commands
+    run before the recipe and once it ends, as another process would. With
+    `ALIGN_CHECK_TRACE` set, tools/tree/align.py also runs under a check's
+    recorder into that folder, as the check runner runs it, and its start
+    is written beside it."""
 
     def setUp(self) -> None:
         super().setUp()
@@ -653,10 +656,14 @@ class Chain(ModLayer):
         write(bin_dir / 'just', '#!/bin/sh\n'
               'echo "$1 $2" >> "$STEPS"\n'
               'case "$1 $2" in\n'
-              '"align core") python3 -m tools.build.outputs convert "$MW_DATA/M.esm" \\\n'
+              '"align core") [ -z "$BEFORE_ALIGN" ] || sh -c "$BEFORE_ALIGN"\n'
+              '    python3 -m tools.build.outputs convert "$MW_DATA/M.esm" \\\n'
               '    "$(python3 -m tools.layout english core)"\n'
-              '    [ -z "$REAL_ALIGN" ] || python3 -m tools.tree.align \\\n'
-              '        "$(python3 -m tools.layout aligned core)" --layer core\n'
+              '    out=$(python3 -m tools.layout aligned core)\n'
+              '    [ -z "$ALIGN_CHECK_TRACE" ] || python3 -c "import time; print(time.time_ns())" \\\n'
+              '        > "$ALIGN_CHECK_TRACE.started"\n'
+              '    [ -z "$REAL_ALIGN" ] || TES3ES_TRACE="$ALIGN_CHECK_TRACE" \\\n'
+              '        python3 -m tools.tree.align "$out" --layer core\n'
               '    [ -z "$AFTER_ALIGN" ] || sh -c "$AFTER_ALIGN" ;;\n'
               '"build core") python3 -m tools.build.outputs plugins --layer core ;;\n'
               'esac\n'
@@ -917,6 +924,309 @@ class EntryTests(Chain):
         self.assertEqual(self.by_rebuild(), ['ed'])
         self.assert_current()
         self.assertNotEqual(theirs, dump.read_text())
+
+    # --- the alignment's cache (plan/261105-1316, TOOL-0594) ----------------------
+
+    def entries(self) -> list[Path]:
+        return sorted(align_cache.folder(self.root).glob('*.entry'))
+
+    def assert_no_cache_path(self, rec: Record) -> None:
+        held = [p for part in ('files', 'dirs', 'probes', 'imports') for p in rec.get(part, {})]
+        self.assertTrue(held)
+        self.assertFalse([p for p in held if align_cache.FOLDER in p])
+
+    def untraced_align(self, out: Path | None = None) -> str:
+        """An align run by hand, outside any chain; returns what it said."""
+        done = subprocess.run(
+            [sys.executable, '-m', 'tools.tree.align', str(out or self.root / 'hand.tsv'),
+             '--layer', 'core'], cwd=self.root, env=self.env, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stderr
+
+    def stale_records(self) -> None:
+        """Make the records' chain run again, with no input changed."""
+        record.record_path(self.tree, 'ed').unlink()
+
+    def test_an_untraced_fill_after_a_chain_miss_leaves_the_mod_current(self) -> None:
+        # PO13 (I9): the parse-cache regression, for this cache.
+        self.env['REAL_ALIGN'] = '1'
+        self.assertNotIn('reused', self.by_hand(steps=None))
+        self.assert_current()
+        self.assertEqual(len(self.entries()), 1)
+        for entry in self.entries():
+            entry.unlink()
+        self.assertNotIn('reused', self.untraced_align())
+        self.assertEqual(len(self.entries()), 1)
+        self.assert_current()
+        self.assert_no_cache_path(self.sealed())
+
+    def check_manifest(self, checked: Path) -> cache.Manifest:
+        """The check manifest of the align that ran under a check's recorder
+        into `checked`, as the runner makes it (tools/checks/cache.py#manifest)."""
+        records = [json.loads(p.read_text()) for p in checked.glob('*.json')]
+        self.assertTrue(records)
+        writes = {p for rec in records for p in rec['writes']}
+        found = cache.manifest(
+            'align', checked, self.root,
+            int((checked.parent / f'{checked.name}.started').read_text()), set(), set(),
+            {p: cache.digest(p) for p in writes}, cache.digest)
+        self.assertIsInstance(found, cache.Manifest, found)
+        assert isinstance(found, cache.Manifest)
+        return found
+
+    def measured(self, found: cache.Manifest) -> dict[str, dict[str, Any]]:
+        """What a stored check entry holds of `found` and checks on reuse
+        (tools/checks/cache.py#store, #holds), measured now."""
+        hashes = cache.Hashes(self.root)
+
+        def rel(paths: set[str]) -> list[str]:
+            return sorted(cache.relative(self.root, p) for p in paths)
+        return {'files': {p: hashes.file(p) for p in rel(found.files)},
+                'dirs': {p: hashes.listing(p) for p in rel(found.dirs)},
+                'probes': {p: hashes.kind(p) for p in rel(found.probes)},
+                'outputs': {p: hashes.file(p) for p in rel(found.outputs)}}
+
+    def test_both_recorders_hold_no_cache_path_through_fill_hit_and_prune(self) -> None:
+        # PO13 under Q4: align run as the check runner runs it, under the
+        # chain's recorder and a check's. Each run's trace folder sits in a
+        # folder of its own, as the runner's do: the manifest drops every
+        # path beside it as the run's own trace files.
+        self.env['REAL_ALIGN'] = '1'
+        runs = self.root / 'check-runs'
+        runs.mkdir()
+        # Another process's fills write here, a folder the check saw.
+        fills = self.root / 'fills'
+        fills.mkdir()
+        earlier: dict[str, dict[str, Any]] | None = None
+        cold: cache.Manifest | None = None
+        for phase, reused in (('cold fill', False), ('warm hit', True), ('prune', False)):
+            with self.subTest(phase):
+                if phase != 'cold fill':
+                    self.stale_records()
+                if phase == 'prune':
+                    with mock.patch.object(align_cache, 'KEEP', 0):
+                        align_cache.prune(self.root)
+                    self.assertEqual(self.entries(), [])
+                checked = runs / phase.replace(' ', '-')
+                checked.mkdir()
+                said = self.by_hand(steps=None, ALIGN_CHECK_TRACE=str(checked))
+                self.assertEqual('reused the computation' in said, reused, said)
+                self.assert_current()
+                self.assert_no_cache_path(self.sealed())
+                found = self.check_manifest(checked)
+                every = found.files | found.dirs | found.probes | found.outputs
+                self.assertTrue(every)
+                self.assertFalse([p for p in every if align_cache.FOLDER in p])
+                if cold is None:
+                    # The cold fill's check stays reusable through another
+                    # process's fill and a prune, and every later phase.
+                    cold, earlier = found, self.measured(found)
+                    for entry in self.entries():
+                        entry.unlink()
+                    self.assertNotIn('reused', self.untraced_align(fills / 'a.tsv'))
+                    self.assertEqual(len(self.entries()), 1)
+                    self.assert_holds(cold, earlier, 'after a fill')
+                    with mock.patch.object(align_cache, 'KEEP', 0):
+                        align_cache.prune(self.root)
+                    self.assert_holds(cold, earlier, 'after a prune')
+                    self.untraced_align(fills / 'b.tsv')
+
+    def assert_holds(self, found: cache.Manifest, earlier: dict[str, dict[str, Any]],
+                     when: str) -> None:
+        now = self.measured(found)
+        self.assertEqual([(part, path) for part, held in earlier.items()
+                          for path, value in held.items() if now[part][path] != value],
+                         [], when)
+
+    def test_an_entry_published_during_the_chain_is_used(self) -> None:
+        # PO14 (D11): a hand run fills the key after the chain's start and
+        # before its align; the chain reuses it and stays current.
+        self.env['REAL_ALIGN'] = '1'
+        self.by_hand(steps=None)
+        self.core_file().write_text(self.core_file().read_text().replace('Uno.', 'Una.'))
+        self.env['BEFORE_ALIGN'] = (f'env -u {trace.BUILD_ENV} -u {outputs.STARTED} '
+                                    f'{sys.executable} -m tools.tree.align '
+                                    f'"{self.root / "hand.tsv"}" --layer core')
+        said = self.by_hand(steps=None)
+        self.assertIn('reused the computation', said)
+        self.assert_current()
+
+    def test_a_change_before_or_during_the_chain_holds_on_hit_and_miss(self) -> None:
+        # PO15 (I13): the record's own rules, whether align reused or not.
+        self.env['REAL_ALIGN'] = '1'
+        self.by_hand(steps=None)
+        folder = self.core_file().parent
+        for path, reused in (('hit', True), ('miss', False)):
+            with self.subTest(path):
+                self.stale_records()
+                if not reused:
+                    self.core_file().write_text(
+                        self.core_file().read_text().replace('Dos.', f'Dos {path}.'))
+                said = self.by_hand(steps=None, PUBLISH=str(self.core_file()))
+                self.assertEqual('reused the computation' in said, reused, said)
+                self.assert_stale('is unverified')
+                added = folder / f'0009_added_{path}.json'
+                if not reused:
+                    # A key no run has seen: this align misses too.
+                    self.core_file().write_text(
+                        self.core_file().read_text().replace(f'Dos {path}.', f'Dos {path} 2.'))
+                said = self.by_hand(steps=None, AFTER_ALIGN=f'cp "{self.core_file()}" "{added}"')
+                self.assertEqual('reused the computation' in said, reused, said)
+                self.assert_stale('is unverified')
+                added.unlink()
+        self.by_hand(steps=None)
+        self.assert_current()
+
+    def test_a_record_after_a_hit_holds_what_one_after_a_miss_holds(self) -> None:
+        # PO18 on the fixture: the cache changes no path a record holds,
+        # nor any file's digest. Both are rebuilds of a built tree, so the
+        # first build's own work is in neither. The convert step trusts its
+        # note only once the dump is older than its racy window, and each
+        # note is named by the dump's stat (tools/build/outputs.py#convert),
+        # so both runs convert, and its notes and the run's times are left out.
+        self.env['REAL_ALIGN'] = '1'
+        self.by_hand(steps=None)
+        sealed: dict[bool, Record] = {}
+        for reused in (True, False):
+            self.stale_records()
+            shutil.rmtree(self.root / 'tmp' / 'en' / outputs.CONVERTED, ignore_errors=True)
+            if not reused:
+                for entry in self.entries():
+                    entry.unlink()
+            said = self.by_hand(steps=None)
+            self.assertEqual('reused the computation' in said, reused, said)
+            self.assert_current()
+            sealed[reused] = self.sealed()
+        hit, missed = sealed[True], sealed[False]
+        self.assertEqual(sorted(missed), sorted(hit))
+
+        def paths(held: Any) -> set[str]:
+            found = ({json.dumps(item) for item in held} if isinstance(held, (dict, list))
+                     else {json.dumps(held)})
+            return {item for item in found if f'/{outputs.CONVERTED}/' not in item}
+        self.assertEqual({part: sorted(paths(held) ^ paths(hit[part]))
+                          for part, held in missed.items()
+                          if part not in ('built', 'started_ns')
+                          and paths(held) != paths(hit[part])}, {})
+        self.assertEqual({p: v[0] for p, v in missed['files'].items()},
+                         {p: v[0] for p, v in hit['files'].items()})
+
+    def test_an_mp3_only_publish_reuses_the_alignment(self) -> None:
+        # PO16 (finding 3): a new clip stales the mod through its clip
+        # listings; its rebuild reuses the alignment.
+        self.env['REAL_ALIGN'] = '1'
+        self.by_hand(steps=None)
+        self.assert_current()
+        write(self.tree.place('core', 'audio') / 'a' / 'm' / 'X7.mp3', 'new clip')
+        self.assert_stale('gained, lost or renamed an entry')
+        self.assertIn('reused the computation', self.by_hand(steps=None))
+        self.assert_current()
+
+    OLD_PROCESS = ('import sys\n'
+                   'from tools.tree import align\n'
+                   'print("ready", flush=True)\n'
+                   'sys.stdin.readline()\n'
+                   'align.main(["align", sys.argv[1], "--layer", "core"], cache=True)\n')
+    # The code edit: a change to what the candidates sidecar says.
+    EDIT = ('aligned_sha256\\n"]', 'aligned_sha256 B\\n"]')
+
+    def old_process(self, out: Path, **extra: str) -> subprocess.Popen[str]:
+        """A process that has imported the alignment's code and waits."""
+        process = subprocess.Popen([sys.executable, '-c', self.OLD_PROCESS, str(out)],
+                                   cwd=self.root, env={**self.env, **extra},
+                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True)
+        assert process.stdout is not None
+        self.assertEqual(process.stdout.readline().strip(), 'ready')
+        return process
+
+    def edit_code(self) -> None:
+        source = self.root / 'tools' / 'tree' / 'align.py'
+        text = source.read_text()
+        self.assertEqual(text.count(self.EDIT[0]), 1)
+        source.write_text(text.replace(*self.EDIT))
+
+    def finish(self, process: subprocess.Popen[str]) -> str:
+        _out, said = process.communicate('go\n')
+        self.assertEqual(process.returncode, 0, said)
+        return said
+
+    def test_code_edited_after_its_import_publishes_nothing(self) -> None:
+        # PO20 (I14): a process runs code A after its file became B; a later
+        # fresh process, running B, must not take A's products.
+        traced = self.root / 'old-trace'
+        traced.mkdir()
+        source = self.root / 'tools' / 'tree' / 'align.py'
+        code_a = source.read_text()
+        for how, extra in (('untraced', {}),
+                           ('in a chain', {trace.BUILD_ENV: str(traced),
+                                           outputs.STARTED: str(outputs.clock_ns(self.root))})):
+            with self.subTest(how):
+                source.write_text(code_a)
+                shutil.rmtree(align_cache.folder(self.root), ignore_errors=True)
+                old = self.old_process(self.root / f'old-{len(extra)}.tsv', **extra)
+                self.edit_code()
+                said = self.finish(old)
+                self.assertIn('computing without the cache: tools/tree/align.py changed after '
+                              'this process imported it', said)
+                self.assertEqual(self.entries(), [])
+                fresh = self.root / f'fresh-{len(extra)}.tsv'
+                self.assertNotIn('reused', self.untraced_align(fresh))
+                self.assertIn('aligned_sha256 B\n', Path(align.product_path(
+                    str(fresh), 'candidates')).read_text())
+
+    # A process that loads the alignment's code under a second name, as
+    # `python -m tools.tree.align` does, then by its own name after an edit;
+    # `{first}` runs before that first load.
+    TWO_NAMES = ('import importlib.util, sys\n'
+                 '{first}\n'
+                 'spec = importlib.util.spec_from_file_location("first", "tools/tree/align.py")\n'
+                 'first = sys.modules["first"] = importlib.util.module_from_spec(spec)\n'
+                 'spec.loader.exec_module(first)\n'
+                 'print("ready", flush=True)\n'
+                 'sys.stdin.readline()\n'
+                 'from tools.tree import align\n'
+                 'align.main(["align", sys.argv[1], "--layer", "core"], cache=True)\n')
+
+    def test_code_loaded_twice_around_an_edit_turns_the_cache_off(self) -> None:
+        # PO20 (I14), finding 1: the first load runs A, the second B; no
+        # one digest names both.
+        self.assertNotIn('reused', self.untraced_align(self.root / 'a.tsv'))
+        self.assertEqual(len(self.entries()), 1)
+        source = self.root / 'tools' / 'tree' / 'align.py'
+        code_a = source.read_text()
+        for first, why in (('import tools', 'was loaded twice, changed in between'),
+                           ('', 'was loaded before its stat could be noted')):
+            with self.subTest(first=first):
+                source.write_text(code_a)
+                process = subprocess.Popen(
+                    [sys.executable, '-c', self.TWO_NAMES.replace('{first}', first),
+                     str(self.root / 'twice.tsv')],
+                    cwd=self.root, env=self.env, stdin=subprocess.PIPE,
+                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                assert process.stdout is not None
+                self.assertEqual(process.stdout.readline().strip(), 'ready')
+                self.edit_code()
+                said = self.finish(process)
+                self.assertIn(f'computing without the cache: tools/tree/align.py {why}', said)
+                self.assertEqual(len(self.entries()), 1)
+
+    def test_an_old_process_bypasses_an_entry_fresh_code_published(self) -> None:
+        # PO20 (I14), the other half: the old process holds A, a fresh one
+        # publishes B's entry, then the old one aligns.
+        old = self.old_process(self.root / 'old.tsv')
+        self.edit_code()
+        fresh = self.root / 'fresh.tsv'
+        self.assertNotIn('reused', self.untraced_align(fresh))
+        self.assertEqual(len(self.entries()), 1)
+        said = self.finish(old)
+        self.assertIn('computing without the cache', said)
+        self.assertNotIn('reused', said)
+        self.assertEqual(len(self.entries()), 1)
+        self.assertIn('aligned_sha256\n', Path(align.product_path(
+            str(self.root / 'old.tsv'), 'candidates')).read_text())
+        self.assertIn('aligned_sha256 B\n', Path(align.product_path(
+            str(fresh), 'candidates')).read_text())
 
     def test_only_a_name_that_could_shadow_a_module_changes_the_root(self) -> None:
         # The import system lists the root; a Finder file or a new folder

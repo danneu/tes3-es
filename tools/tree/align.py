@@ -105,16 +105,20 @@ import argparse
 import hashlib
 import io
 import json
+import marshal
 import os
 import re
 import sys
 from collections.abc import Callable, Container, Iterable
+from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, Any
 
 from tools.build import products
+from tools.tree import align_cache, english
 from tools.tree.aligned import AlignedRow
 from tools.tree import shared
-from tools.tree.atomic import atomic_text
+from tools.tree.atomic import atomic_binary
 from tools.tree.literals import script_literals, sub_script_literals
 from tools.tree.english import load as load_english
 
@@ -1452,25 +1456,47 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
     return [rows[k] for k in sorted(rows)], effective, candidates
 
 
-def align_tree(layout: Tree, name: str | None, source_rows: list[SourceRow] | None = None
-               ) -> tuple[list[AlignedRow], list[CandidateRow], Coverage, list[IdPair]]:
-    """Align a layer with its ancestry, parents first (plan/261020-0900/D4).
+# The products of one alignment, by name (`publish`), and where each goes.
+PRODUCTS: tuple[str, ...] = ("table", "candidates", "coverage", "ids", "sources")
 
-    Each layer reads its parent's English masters plus its own and its own
-    Spanish plugin directories; a field it leaves unchanged keeps its
-    parent's scope. Every master comes from a layer.toml. `source_rows`,
-    when given, collects each layer's `SourceRow`s.
-    """
+
+@dataclass
+class LayerInputs:
+    """One layer's inputs to the alignment, as read: each English dump as
+    (path, real path, bytes, sha256), each Spanish plugin file as (resolved
+    path, bytes, sha256), and its topic registry as (path, bytes), with no
+    bytes when it has none."""
+    id: str
+    parent: str | None
+    masters: list[str]
+    dirs: list[str]
+    english: list[tuple[str, str, bytes, str]]
+    spanish: list[tuple[str, bytes, str]]
+    topics: tuple[str, bytes | None]
+
+
+@dataclass
+class Inputs:
+    """Everything the alignment of a layer with its ancestry reads, each
+    file read once (`read_inputs`), and the master of each file."""
+    layers: list[LayerInputs]
+    said: list[tuple[Path, bytes]]
+    masters: dict[str, str]
+    # The masters every layer of the tree declares, in load order: the
+    # topic registries sort their rows by it (tools/links/topics.py#master_key).
+    order: list[str]
+
+
+def read_inputs(layout: Tree, name: str | None) -> Inputs:
+    """Find and read every input of the alignment of `name`, parents first
+    (plan/261020-0900/D4): each layer's English masters as tes3conv dumps,
+    its Spanish plugin directories and its topic registry, and the `said`
+    tables along the ancestry. Every master comes from a layer.toml."""
     from tools.tree import provenance, said
 
-    views: dict[str, FieldView] = {}
-    english_files: dict[str, list[SourceFile]] = {}
-    rows: list[AlignedRow] = []
-    candidates: list[CandidateRow] = []
-    coverage = Coverage()
-    pairs: list[IdPair] = []
+    layers: list[LayerInputs] = []
+    masters: dict[str, str] = {}
     for layer in layout.ancestry(name):
-        parent = layer.parent
         en_paths = [layout.english(master) for master in layer.masters]
         for path in en_paths:
             if not path.is_file():
@@ -1479,23 +1505,199 @@ def align_tree(layout: Tree, name: str | None, source_rows: list[SourceRow] | No
         for directory in dirs:
             if not directory.is_dir():
                 raise ValueError(f"layer {layer.id}: missing es input {directory}")
-        en_files = list(english_files[parent] if parent else []) + [
-            (os.path.realpath(p), load_english(p)) for p in en_paths]
-        es_files = list(provenance.source_files(str(d) for d in dirs))
-        aligned, effective, spare = align_layer(
-            layer.id, en_files, es_files, views[parent] if parent else {}, coverage,
-            master=layout.file_master,
-            registry=read_topics(layout.place(layer.id, "topics")), pairs=pairs,
-            source_rows=source_rows)
-        views[layer.id], english_files[layer.id] = effective, en_files
-        rows.extend(aligned)
-        candidates.extend(spare)
-    # A malformed row is the `said` check's to report; align uses the rest.
-    said.apply(rows, said.read(layout, name)[0])
-    return rows, candidates, coverage, pairs
+        dumps: list[tuple[str, str, bytes, str]] = []
+        for path in en_paths:
+            data = path.read_bytes()
+            digest = hashlib.sha256(data).hexdigest()
+            products.bound(path, digest)
+            real = os.path.realpath(path)
+            dumps.append((str(path), real, data, digest))
+            masters[real] = layout.file_master(real)
+        spanish: list[tuple[str, bytes, str]] = []
+        for found in provenance.source_paths(str(d) for d in dirs):
+            with open(found, "rb") as handle:
+                data = handle.read()
+            spanish.append((found, data, hashlib.sha256(data).hexdigest()))
+            masters[found] = layout.file_master(found)
+        registry = layout.place(layer.id, "topics")
+        layers.append(LayerInputs(
+            layer.id, layer.parent, list(layer.masters), [str(d) for d in dirs], dumps,
+            spanish, (str(registry), registry.read_bytes() if registry.exists() else None)))
+    return Inputs(layers, [(path, path.read_bytes()) for path in said.tables(layout, name)],
+                  masters, layout.masters_everywhere())
 
 
-def main(argv: list[str], layout: Tree | None = None) -> None:
+def input_key(inputs: Inputs) -> list[Any]:
+    """The inputs' part of the cache key (tools/tree/align_cache.py): every
+    input's identity and digest in the order the computation takes them,
+    each file's master and each layer's declaration."""
+    def digest(data: bytes | None) -> str | None:
+        return None if data is None else hashlib.sha256(data).hexdigest()
+    return [
+        [[layer.id, layer.parent, layer.masters, layer.dirs,
+          [[given, real, inputs.masters[real], sha] for given, real, _d, sha in layer.english],
+          [[path, inputs.masters[path], sha] for path, _d, sha in layer.spanish],
+          [layer.topics[0], digest(layer.topics[1])]] for layer in inputs.layers],
+        [[str(path), digest(data)] for path, data in inputs.said],
+        inputs.order]
+
+
+def text_of(data: bytes) -> str:
+    """Bytes decoded as a text-mode read decodes them: UTF-8, universal newlines."""
+    return io.StringIO(data.decode("utf-8"), newline=None).read()
+
+
+def compute(layout: Tree, inputs: Inputs) -> tuple[align_cache.Entry, list[str]]:
+    """The products of the alignment of `inputs` (`render`), and what the
+    computation reached outside them (tools/tree/align_cache.py#guard).
+
+    Each layer reads its parent's English masters plus its own and its own
+    Spanish plugin directories; a field it leaves unchanged keeps its
+    parent's scope. Everything from the bytes read to the products' bytes
+    runs inside the guard, parsing included. Only the parse caches' own
+    reads and writes stay outside it: an entry there is named by the sha256
+    of the bytes it parses (tools/tree/english.py, tools/tree/shared.py),
+    so the key's digests already fix what it holds. A fresh parse is
+    marshalled for its cache at once, before the alignment can change it."""
+    from tools.links.topics import Registry, registry_text
+    from tools.tree import said
+
+    held_en = [[english.kept(Path(given), sha) for given, _real, _data, sha in layer.english]
+               for layer in inputs.layers]
+    keeps = [[shared.keeps(path) for path, _data, _sha in layer.spanish]
+             for layer in inputs.layers]
+    held_es = [[shared.kept(data) if keep else None
+                for (_path, data, _sha), keep in zip(layer.spanish, kept)]
+               for layer, kept in zip(inputs.layers, keeps)]
+    fresh: list[Callable[[], None]] = []
+
+    def parse(data: bytes, held: tuple[Any] | None,
+              keep: Callable[[bytes], None] | None) -> Any:
+        if held is not None:
+            return held[0]
+        value = json.loads(data.decode("utf-8"))
+        if keep is not None:
+            blob = marshal.dumps(value)
+            fresh.append(lambda: keep(blob))
+        return value
+
+    master = inputs.masters.__getitem__
+    with align_cache.guard() as notes:
+        parsed: list[tuple[LayerInputs, list[SourceFile], list[SourceFile], Registry]] = []
+        for layer, en_held, es_held, es_keeps in zip(inputs.layers, held_en, held_es, keeps):
+            own_en = [(real, parse(data, held, lambda blob, g=given, s=sha: english.keep(
+                          Path(g), s, blob)))
+                      for (given, real, data, sha), held in zip(layer.english, en_held)]
+            es_files = [(path, parse(data, held, (lambda blob, d=data: shared.keep(d, blob))
+                                     if keep else None))
+                        for (path, data, _sha), held, keep
+                        in zip(layer.spanish, es_held, es_keeps)]
+            path, data = layer.topics
+            registry = (Registry([], path, inputs.order) if data is None
+                        else registry_text(text_of(data), path, inputs.order))
+            parsed.append((layer, own_en, es_files, registry))
+        table, _problems = said.from_texts(layout, [(p, text_of(d)) for p, d in inputs.said])
+        views: dict[str, FieldView] = {}
+        english_files: dict[str, list[SourceFile]] = {}
+        rows: list[AlignedRow] = []
+        candidates: list[CandidateRow] = []
+        coverage = Coverage()
+        pairs: list[IdPair] = []
+        source_rows: list[SourceRow] = []
+        for layer, own_en, es_files, registry in parsed:
+            parent = layer.parent
+            en_files = list(english_files[parent] if parent else []) + own_en
+            aligned, effective, spare = align_layer(
+                layer.id, en_files, es_files, views[parent] if parent else {}, coverage,
+                master=master, registry=registry, pairs=pairs, source_rows=source_rows)
+            views[layer.id], english_files[layer.id] = effective, en_files
+            rows.extend(aligned)
+            candidates.extend(spare)
+        # A malformed row is the `said` check's to report; align uses the rest.
+        said.apply(rows, table)
+        entry = render(rows, candidates, coverage, pairs, source_rows)
+    for write in fresh:
+        write()
+    return entry, notes
+
+
+def render(rows: list[AlignedRow], candidates: list[CandidateRow], coverage: Coverage,
+           pairs: list[IdPair], source_rows: list[SourceRow]) -> align_cache.Entry:
+    """The bytes of each product (`PRODUCTS`) and the counts `main` reports."""
+    columns = ["type", "id", "field", "en", "es", "match", "topic",
+               "layer", "scope", "en_sources", "es_sources", "said"]
+    table = ["\t".join(columns) + "\n"]
+    for row in rows:
+        values = [row["type"], row["id"], row["field"], row["en"], row["es"],
+                  row["match"], row["topic"], row["layer"], row["scope"]]
+        table.append("\t".join([esc(v) for v in values] + [
+            json.dumps(sorted(row["en_sources"]), ensure_ascii=False),
+            json.dumps(sorted(row["es_sources"]), ensure_ascii=False),
+            esc(row.get("said") or "")]) + "\n")
+    table_bytes = "".join(table).encode("utf-8")
+    # Each candidate row carries the table's SHA-256, so a reader can reject
+    # a sidecar from an interrupted publication (module doc).
+    table_hash = hashlib.sha256(table_bytes).hexdigest()
+    sidecar = ["topic\tid\tspeaker\ten\tlayer\ten_sources\taligned_sha256\n"]
+    for candidate in candidates:
+        values = [candidate["topic"], candidate["id"], candidate["speaker"],
+                  candidate["en"], candidate["layer"]]
+        sidecar.append("\t".join([esc(v) for v in values] + [
+            json.dumps(candidate["en_sources"], ensure_ascii=False), table_hash]) + "\n")
+    # The coverage sidecar is a diagnostic, not part of the table's contract.
+    gaps = ["\t".join(COVERAGE_COLUMNS) + "\n"]
+    for gap in coverage.rows():
+        gaps.append("\t".join(esc(value) for value in (
+            gap["side"], gap["type"], gap["id"], gap["topic"], gap["field"],
+            gap["layer"], gap["source"], gap["text"])) + "\n")
+    # The fallback's id pairs, for tools/checks/errata.py, which finds
+    # the English record of a line whose id core regenerated through them.
+    ids = ["\t".join(IDS_COLUMNS) + "\n"]
+    for pair in sorted(pairs, key=lambda p: (p["layer"], p["topic"].lower(), p["id"])):
+        ids.append("\t".join(esc(pair[c]) for c in IDS_COLUMNS) + "\n")
+    # Each Spanish line's English record, for tools/checks/script_compile.py,
+    # which judges a translated result against the English it came from.
+    found = ["\t".join(SOURCES_COLUMNS) + "\n"]
+    for source in source_rows:
+        found.append("\t".join(esc(source[c]) for c in SOURCES_COLUMNS) + "\n")
+    fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
+    return align_cache.Entry(
+        [("table", table_bytes)] + [(name, "".join(text).encode("utf-8")) for name, text in (
+            ("candidates", sidecar), ("coverage", gaps), ("ids", ids), ("sources", found))],
+        (len(rows), fell, len(candidates)))
+
+
+def product_path(out: str, name: str) -> str:
+    return out if name == "table" else sidecar_path(out, name)
+
+
+def publish(out: str, entry: align_cache.Entry) -> None:
+    """Write each product whole, and note its bytes for a later step of a
+    build chain (tools/build/products.py). The table and its candidates
+    are staged together and the table replaces its path last, so a reader
+    sees a sidecar newer than its table only after an interruption, which
+    the table's hash in each candidate row shows (module doc)."""
+    data = dict(entry.products)
+    if sorted(data) != sorted(PRODUCTS):
+        raise ValueError(f"an alignment's products are {', '.join(PRODUCTS)}, "
+                         f"not {', '.join(sorted(data))}")
+    with atomic_binary(out) as table, atomic_binary(product_path(out, "candidates")) as sidecar:
+        table.write(data["table"])
+        # Flush both staged files before either context manager replaces a path.
+        table.flush()
+        os.fsync(table.fileno())
+        sidecar.write(data["candidates"])
+    for name in ("coverage", "ids", "sources"):
+        with atomic_binary(product_path(out, name)) as stream:
+            stream.write(data[name])
+    for name in PRODUCTS:
+        products.made(product_path(out, name), hashlib.sha256(data[name]).hexdigest())
+
+
+def main(argv: list[str], layout: Tree | None = None, cache: bool = False) -> None:
+    """Write the aligned table and its sidecars. With `cache` (the command
+    line's own run), the computation is kept by the bytes of its inputs and
+    code and reused while they are unchanged (tools/tree/align_cache.py)."""
     from tools.layout import LayoutError, tree
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -1503,80 +1705,37 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
     parser.add_argument("--layer", help="the layer to align with its ancestry "
                         "(default: the root layer)")
     args = parser.parse_args(argv[1:])
+    tree_ = layout or tree()
     try:
-        source_rows: list[SourceRow] = []
-        rows, candidates, coverage, pairs = align_tree(layout or tree(), args.layer, source_rows)
+        inputs = read_inputs(tree_, args.layer)
+        # Every module the computation runs is loaded before the code key
+        # names the loaded code; one loaded later is in no key.
+        from tools.links import topics  # noqa: F401
+        key: bytes | None = None
+        loaded = set(sys.modules)
+        if cache:
+            try:
+                key = align_cache.key_text(align_cache.code_key(), input_key(inputs))
+            except align_cache.Off as off:
+                print(f"align: computing without the cache: {off}", file=sys.stderr)
+        entry = None if key is None else align_cache.lookup(tree_.root, key, PRODUCTS, 3)
+        if entry is not None:
+            print("align: reused the computation of these inputs", file=sys.stderr)
+        else:
+            entry, notes = compute(tree_, inputs)
+            notes += [note for note in align_cache.unkeyed_imports(loaded) if note not in notes]
+            if key is not None and notes:
+                print(f"align: not kept for reuse: the computation reached {notes[0]}",
+                      file=sys.stderr)
+            elif key is not None:
+                align_cache.store(tree_.root, key, entry)
     except (ValueError, OSError, KeyError, LayoutError) as exc:
         parser.error(str(exc))
-
-    # Stage both files before publishing either. The main table commits last;
-    # its hash lets readers reject a sidecar from an interrupted publication.
-    columns = ["type", "id", "field", "en", "es", "match", "topic",
-               "layer", "scope", "en_sources", "es_sources", "said"]
-    table_hash = hashlib.sha256()
-    # The bytes each file gets, hashed as written, so a later step of a
-    # build chain can tell them from another writer's (tools/build/products.py).
-    wrote: dict[str, str] = {}
-    with atomic_text(args.out) as f, atomic_text(candidates_path(args.out)) as raw:
-        sidecar = products.Hashed(raw)
-        header = "\t".join(columns) + "\n"
-        f.write(header)
-        table_hash.update(header.encode('utf-8'))
-        for row in rows:
-            values = [row["type"], row["id"], row["field"], row["en"], row["es"],
-                      row["match"], row["topic"], row["layer"], row["scope"]]
-            line = "\t".join([esc(v) for v in values] + [
-                json.dumps(sorted(row["en_sources"]), ensure_ascii=False),
-                json.dumps(sorted(row["es_sources"]), ensure_ascii=False),
-                esc(row.get("said") or "")]) + "\n"
-            f.write(line)
-            table_hash.update(line.encode('utf-8'))
-        # Flush both staged files before either context manager replaces a path.
-        f.flush()
-        os.fsync(f.fileno())
-        sidecar.write("topic\tid\tspeaker\ten\tlayer\ten_sources\taligned_sha256\n")
-        for candidate in candidates:
-            values = [candidate["topic"], candidate["id"], candidate["speaker"],
-                      candidate["en"], candidate["layer"]]
-            sidecar.write("\t".join([esc(v) for v in values] + [
-                json.dumps(candidate["en_sources"], ensure_ascii=False),
-                table_hash.hexdigest()]) + "\n")
-    wrote[args.out] = table_hash.hexdigest()
-    wrote[candidates_path(args.out)] = sidecar.hexdigest()
-    # The coverage sidecar is a diagnostic, not part of the table's contract,
-    # so it is published on its own after the pair of bound files above.
-    unpaired = coverage.rows()
-    with atomic_text(coverage_path(args.out)) as raw:
-        gaps = products.Hashed(raw)
-        gaps.write("\t".join(COVERAGE_COLUMNS) + "\n")
-        for gap in unpaired:
-            gaps.write("\t".join(esc(value) for value in (
-                gap["side"], gap["type"], gap["id"], gap["topic"], gap["field"],
-                gap["layer"], gap["source"], gap["text"])) + "\n")
-    # The fallback's id pairs, for tools/checks/errata.py, which finds
-    # the English record of a line whose id core regenerated through them.
-    with atomic_text(id_pairs_path(args.out)) as raw:
-        ids = products.Hashed(raw)
-        ids.write("\t".join(IDS_COLUMNS) + "\n")
-        for pair in sorted(pairs, key=lambda p: (p["layer"], p["topic"].lower(), p["id"])):
-            ids.write("\t".join(esc(pair[c]) for c in IDS_COLUMNS) + "\n")
-    # Each Spanish line's English record, for tools/checks/script_compile.py,
-    # which judges a translated result against the English it came from.
-    with atomic_text(sources_path(args.out)) as raw:
-        found = products.Hashed(raw)
-        found.write("\t".join(SOURCES_COLUMNS) + "\n")
-        for source in source_rows:
-            found.write("\t".join(esc(source[c]) for c in SOURCES_COLUMNS) + "\n")
-    wrote[coverage_path(args.out)] = gaps.hexdigest()
-    wrote[id_pairs_path(args.out)] = ids.hexdigest()
-    wrote[sources_path(args.out)] = found.hexdigest()
-    for path, digest in wrote.items():
-        products.made(path, digest)
-
-    fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
-    print(f"align: {len(rows)} fields written to {args.out} "
+    publish(args.out, entry)
+    count, fell, unclaimed = entry.summary
+    print(f"align: {count} fields written to {args.out} "
           f"({fell} matched by {MATCH_FALLBACK}, "
-          f"{len(candidates)} unclaimed English lines listed for review)", file=sys.stderr)
+          f"{unclaimed} unclaimed English lines listed for review)", file=sys.stderr)
 
 
 def candidates_path(out_path: str) -> str:
@@ -1637,4 +1796,4 @@ def sidecar_path(out_path: str, name: str) -> str:
 
 
 if __name__ == "__main__":
-    main(sys.argv)
+    main(sys.argv, cache=True)

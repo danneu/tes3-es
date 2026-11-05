@@ -1,5 +1,6 @@
 """The repository tools, one package per concern (plan/261020-0900, C3)."""
 import gc
+import importlib.machinery as _machinery
 import os
 
 # A check that `just check` runs is a short-lived process that builds one
@@ -9,6 +10,42 @@ import os
 # since the voice UI and the unit tests are long-lived processes.
 if os.environ.get('TES3ES_NO_GC') == '1':
     gc.disable()
+
+# Each source file this process imported from, with its stat taken just
+# before Python first read it: (inode, size, mtime, ctime). A file whose
+# stat differs now changed after it was imported, so the code that runs is
+# not the bytes on disk (tools/tree/align_cache.py#code_key). A file loaded
+# again, under another name, with another stat holds None: two versions of
+# it may run, and no one digest names both. Taken with the stat no
+# recorder wraps, before either recorder goes in. `LOADS` counts the loads
+# noted per file: a module object beyond them was loaded before this
+# package could note it, from bytes no stat names.
+LOADED: dict[str, tuple[int, int, int, int] | None] = {}
+LOADS: dict[str, int] = {}
+_stat = os.stat
+
+
+def _note(path: str) -> None:
+    try:
+        st = _stat(path)
+    except OSError:
+        return
+    where = os.path.abspath(path)
+    LOADS[where] = LOADS.get(where, 0) + 1
+    stamp = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+    LOADED[where] = LOADED.get(where, stamp) if LOADED.get(where, stamp) == stamp else None
+
+
+_note(__file__)
+_path_stats = _machinery.SourceFileLoader.path_stats
+
+
+def _noted_path_stats(self: _machinery.SourceFileLoader, path: str) -> dict[str, float]:
+    _note(path)
+    return _path_stats(self, path)
+
+
+_machinery.SourceFileLoader.path_stats = _noted_path_stats  # type: ignore[method-assign]
 
 # The runner records what each check process reads, so it can reuse a
 # check's result while all of it is unchanged (tools/checks/trace.py).

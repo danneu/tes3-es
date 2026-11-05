@@ -1347,3 +1347,11 @@ Rule: the `v` bank has no voice of its own. Each of its lines speaks with the ra
 Why: every vampire was recorded by a race actor, and those voices are already cloned; a `v` clone would spend a slot on mixed voices.
 
 Rejected: cloning `v` (one voice for twenty actors); copying race voices into `v` in `voices.json` (goes stale).
+
+## TOOL-0594. Align reuses its computation while the bytes of its inputs and code hold (2026-11-05, plan/261105-1316)
+
+Rule: the command line's `tools/tree/align.py` reads and records every input as before. It reuses the products in `tmp/align-cache/` whose key holds each input's identity and digest, each file's master, the masters' load order, and the tools modules' bytes (`tools/tree/align_cache.py`). The cache is off when a module changed after its import (`tools/__init__.py#LOADED`). An entry is kept only from a computation, parsing included, that opened, listed or statted no path, read no environment and imported no repository module (`guard`). Both recorders ignore the folder (`tools/checks/trace.py#CACHE_PART`).
+
+Why: of align's 9.9 s, parsing took 4.3 s and computing 3.6 s. One warm run took 1.25 s against 8.03 s cold.
+
+Rejected: skipping the step under an inherited record (draft 1); a hand-kept code version; keying by stat.

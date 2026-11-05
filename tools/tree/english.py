@@ -62,23 +62,47 @@ def parse(path: str | os.PathLike[str]) -> Any:
     data = source.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     products.bound(source, digest)
-    kept = entry_of(source, digest)
-    try:
-        return marshal.loads(kept.read_bytes())
-    except (OSError, EOFError, ValueError, TypeError):
-        pass
+    return parse_bytes(source, data, digest)
+
+
+def parse_bytes(source: Path, data: bytes, digest: str) -> Any:
+    """The parse of `data`, the bytes of the dump at `source` whose sha256
+    is `digest`, from its kept entry when there is one (module doc). The
+    caller has checked the bytes (`products.bound`)."""
+    held = kept(source, digest)
+    if held is not None:
+        return held[0]
     value = json.loads(data.decode('utf-8'))
-    save(kept, value)
+    keep(source, digest, marshal.dumps(value))
     return value
 
 
+def kept(source: Path, digest: str) -> tuple[Any] | None:
+    """The kept parse of the bytes of `source` whose sha256 is `digest`,
+    in a 1-tuple, or None when there is none: the cache's reads alone, for
+    a caller that parses apart from them (tools/tree/align.py#compute)."""
+    try:
+        return (marshal.loads(entry_of(source, digest).read_bytes()),)
+    except (OSError, EOFError, ValueError, TypeError):
+        return None
+
+
+def keep(source: Path, digest: str, blob: bytes) -> None:
+    """Keep `blob`, the marshal of the parse of those bytes (`kept`)."""
+    write(entry_of(source, digest), blob)
+
+
 def save(kept: Path, value: Any) -> None:
+    write(kept, marshal.dumps(value))
+
+
+def write(kept: Path, blob: bytes) -> None:
     """Write one entry atomically and drop the oldest past `KEEP`; a
     failure leaves the cache as it was, since it only saves time."""
     temporary = kept.with_name(f'.{kept.name}.{os.getpid()}.tmp')
     try:
         kept.parent.mkdir(exist_ok=True)
-        temporary.write_bytes(marshal.dumps(value))
+        temporary.write_bytes(blob)
         os.replace(temporary, kept)
         entries = sorted(kept.parent.glob('*.marshal'),
                          key=lambda p: p.stat().st_mtime, reverse=True)

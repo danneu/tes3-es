@@ -84,10 +84,15 @@ def bound(path: str | os.PathLike[str], digest: str) -> None:
     products = folder()
     if products is None:
         return
-    try:
-        held = json.loads(note_path(products, path).read_text(encoding='utf-8'))
-    except FileNotFoundError:
+    note = note_path(products, path)
+    # A probe, not an open: a check's recorder takes a failed open for a
+    # read of a file that went missing (tools/checks/cache.py#manifest).
+    if not note.exists():
         return  # no step of the chain wrote it: a source, which the record holds
+    try:
+        held = json.loads(note.read_text(encoding='utf-8'))
+    except FileNotFoundError:
+        return
     if held.get('path') != where(path) or held.get('sha256') != digest:
         raise Replaced(f'{path} is not the file this build chain wrote: another process '
                        'replaced it during the chain; run the build again')

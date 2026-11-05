@@ -150,8 +150,10 @@ class AtomicAlignmentTests(unittest.TestCase):
                 raise OSError('injected writing failure')
             return esc(value)
 
+        # The products are rendered before any is staged
+        # (tools/tree/align.py#render), so align stops with its error.
         with patch.object(align, 'esc', side_effect=escape):
-            with self.assertRaises(OSError):
+            with self.assertRaises(SystemExit), patch('sys.stderr', new=io.StringIO()):
                 self.run_align()
         self.assert_old()
 

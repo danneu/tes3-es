@@ -32,14 +32,23 @@ FieldView = dict[FieldIdentity, list[FieldValue]]
 
 def source_files(dirs: Iterable[str]) -> Iterator[SourceFile]:
     """Read source files without losing their location before indexing."""
+    for path in source_paths(dirs):
+        yield path, align.read_json(path)
+
+
+def source_paths(dirs: Iterable[str]) -> list[str]:
+    """The resolved path of each source file under `dirs`, in the order
+    `source_files` reads them."""
     seen: set[str] = set()
+    out: list[str] = []
     for directory in dirs:
         for entry in sorted(Path(directory).rglob("*.json")):
             path = str(entry.resolve())
             if path in seen:
                 raise ValueError(f"ambiguous source ownership: {path}")
             seen.add(path)
-            yield path, align.read_json(path)
+            out.append(path)
+    return out
 
 
 def records(files: Iterable[SourceFile]) -> Iterator[RecordCopy]:

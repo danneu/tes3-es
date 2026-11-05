@@ -69,6 +69,10 @@ WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
 # runner's fingerprint).
 IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
 IGNORED_PREFIXES = ('/dev/', '/nix/store/')
+# The alignment's cache (tools/tree/align_cache.py): an entry is a function
+# of its key, whose inputs the process reads and records itself, so no
+# record or check key holds the folder, an entry, or a probe of one.
+CACHE_PART = '/tmp/align-cache'
 STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
 # 'made' holds the directories made, 'imported' the folders only the import
@@ -117,7 +121,8 @@ def probe_now(path: str, how: str) -> str:
 
 def ignored(path: str) -> bool:
     return (path.startswith(IGNORED_PREFIXES) or any(p in path for p in IGNORED_PARTS)
-            or path.endswith('.pyc'))
+            or path.endswith('.pyc') or path.endswith(CACHE_PART)
+            or CACHE_PART + '/' in path)
 
 
 def import_stem(name: str) -> str:

@@ -161,6 +161,9 @@ earlier owner call go to the owner.
 - **Voice pronunciations** (plan `docs/plans/impl/261029-0945-voice-pronunciations.md`):
   new takes respell invented names (TOOL-0558); C2, the queue of published
   clips to hear against the table, is next.
+- **Align cache timing** (plan `docs/plans/impl/261105-1316-align-skip.md`,
+  TOOL-0594): PO19 and the real-tree PO18 wait for an idle machine; the
+  cache stays only if a hit saves at least 6 s (Q3).
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
   `just nexus-reel`). Recorded: the boat opening with Jiub and the walk

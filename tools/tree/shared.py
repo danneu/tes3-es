@@ -78,18 +78,43 @@ def read_json(path: str | os.PathLike[str]) -> Any:
     object."""
     with open(path, 'rb') as handle:
         data = handle.read()
-    if traced() or not key(path).startswith(LAYERS):
+    return parse_json(path, data)
+
+
+def parse_json(path: str | os.PathLike[str], data: bytes) -> Any:
+    """`read_json` of `data`, the bytes the caller read at `path`."""
+    if not keeps(path):
         return json.loads(data.decode('utf-8'))
-    kept = entry(data)
-    if kept.is_file():
-        try:
-            return marshal.loads(kept.read_bytes())
-        except (OSError, EOFError, ValueError, TypeError):
-            pass
+    held = kept(data)
+    if held is not None:
+        return held[0]
     value = json.loads(data.decode('utf-8'))
-    prune()
-    save(kept, value)
+    keep(data, marshal.dumps(value))
     return value
+
+
+def keeps(path: str | os.PathLike[str]) -> bool:
+    """Whether this process keeps the parse of the file at `path` (module doc)."""
+    return not traced() and key(path).startswith(LAYERS)
+
+
+def kept(data: bytes) -> tuple[Any] | None:
+    """The kept parse of `data`, in a 1-tuple, or None when there is none:
+    the cache's reads alone, for a caller that parses apart from them
+    (tools/tree/align.py#compute). Only for a file `keeps` names."""
+    found = entry(data)
+    if not found.is_file():
+        return None
+    try:
+        return (marshal.loads(found.read_bytes()),)
+    except (OSError, EOFError, ValueError, TypeError):
+        return None
+
+
+def keep(data: bytes, blob: bytes) -> None:
+    """Keep `blob`, the marshal of the parse of `data` (`kept`)."""
+    prune()
+    write(entry(data), blob)
 
 
 def building() -> bool:
@@ -113,12 +138,16 @@ def entry(data: bytes) -> Path:
 
 
 def save(kept: Path, value: Any) -> None:
+    write(kept, marshal.dumps(value))
+
+
+def write(kept: Path, blob: bytes) -> None:
     """Write one entry whole; a failure leaves the cache as it was, since
     it only saves time."""
     temporary = kept.with_name(f'.{kept.name}.{os.getpid()}.tmp')
     try:
         kept.parent.mkdir(parents=True, exist_ok=True)
-        temporary.write_bytes(marshal.dumps(value))
+        temporary.write_bytes(blob)
         os.replace(temporary, kept)
     except OSError:
         temporary.unlink(missing_ok=True)

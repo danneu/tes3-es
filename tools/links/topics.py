@@ -64,6 +64,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import io
 import os
 import sys
 from dataclasses import dataclass
@@ -134,23 +135,29 @@ class Record:
     live: bool
 
 
-def master_key(master: str) -> tuple[int, str]:
-    """Sort by the declared load order of the masters; others sort last."""
-    masters = tree().masters_everywhere()
+def master_key(master: str, masters: list[str] | None = None) -> tuple[int, str]:
+    """Sort by the declared load order of the masters (`masters`, by
+    default the checkout's); others sort last."""
+    if masters is None:
+        masters = tree().masters_everywhere()
     return (masters.index(master) if master in masters else len(masters),
             master.lower())
 
 
-def sort_key(row: Row) -> tuple[tuple[int, str], str, str, str]:
-    return (master_key(row.master), row.kind,
+def sort_key(row: Row, masters: list[str] | None = None) -> tuple[tuple[int, str], str, str, str]:
+    return (master_key(row.master, masters), row.kind,
             row.topic_en.lower(), row.topic_es.lower())
 
 
 class Registry:
-    """The rows of `topics.tsv`, indexed the way the pairing needs them."""
+    """The rows of `topics.tsv`, indexed the way the pairing needs them,
+    in the load order `masters` gives (`master_key`)."""
 
-    def __init__(self, rows: Iterable[Row], path: str = "") -> None:
-        self.rows: list[Row] = sorted(rows, key=sort_key)
+    def __init__(self, rows: Iterable[Row], path: str = "",
+                 masters: list[str] | None = None) -> None:
+        if masters is None:
+            masters = tree().masters_everywhere()
+        self.rows: list[Row] = sorted(rows, key=lambda row: sort_key(row, masters))
         self.path = path
         self.by_es: dict[tuple[str, str, str], list[Row]] = {}
         self.by_en: dict[tuple[str, str, str], list[Row]] = {}
@@ -179,32 +186,39 @@ def read_registry(path: str | os.PathLike[str] | None = None) -> Registry:
     an empty registry, not an error: a layer that renames no topic has none."""
     if path is None:
         path = tree().place(None, "topics")
-    rows: list[Row] = []
     if not path or not os.path.exists(path):
-        return Registry(rows, str(path))
+        return Registry([], str(path))
     with open(path, encoding="utf-8") as stream:
-        for number, raw in enumerate(stream, 1):
-            body = raw.rstrip("\n")
-            if not body.strip() or body.lstrip().startswith("#"):
-                continue
-            parts = body.split("\t")
-            if len(parts) != len(COLUMNS):
-                raise ValueError(f"{path}:{number}: need "
-                                 + "<TAB>".join(COLUMNS))
-            # The two id columns are kept verbatim: Bethesda shipped topics
-            # whose id ends in a space ("Telvanni Mouths "), and the engine
-            # matches the id as written.
-            master, kind, note = parts[0].strip(), parts[1].strip(), parts[4].strip()
-            topic_en, topic_es = parts[2], parts[3]
-            if not master or not kind:
-                raise ValueError(f"{path}:{number}: master and kind are required")
-            if not topic_en.strip() and not topic_es.strip():
-                raise ValueError(f"{path}:{number}: a row needs a topic")
-            if (not topic_en or not topic_es) and not note:
-                raise ValueError(
-                    f"{path}:{number}: a row with an empty side needs a note")
-            rows.append(Row(master, kind, topic_en, topic_es, note))
-    return Registry(rows, str(path))
+        return registry_text(stream.read(), path)
+
+
+def registry_text(text: str, path: str | os.PathLike[str],
+                  masters: list[str] | None = None) -> Registry:
+    """`read_registry` of `text`, the contents the caller read at `path`;
+    `masters` as `Registry` takes it."""
+    rows: list[Row] = []
+    for number, raw in enumerate(io.StringIO(text, newline=None), 1):
+        body = raw.rstrip("\n")
+        if not body.strip() or body.lstrip().startswith("#"):
+            continue
+        parts = body.split("\t")
+        if len(parts) != len(COLUMNS):
+            raise ValueError(f"{path}:{number}: need "
+                             + "<TAB>".join(COLUMNS))
+        # The two id columns are kept verbatim: Bethesda shipped topics
+        # whose id ends in a space ("Telvanni Mouths "), and the engine
+        # matches the id as written.
+        master, kind, note = parts[0].strip(), parts[1].strip(), parts[4].strip()
+        topic_en, topic_es = parts[2], parts[3]
+        if not master or not kind:
+            raise ValueError(f"{path}:{number}: master and kind are required")
+        if not topic_en.strip() and not topic_es.strip():
+            raise ValueError(f"{path}:{number}: a row needs a topic")
+        if (not topic_en or not topic_es) and not note:
+            raise ValueError(
+                f"{path}:{number}: a row with an empty side needs a note")
+        rows.append(Row(master, kind, topic_en, topic_es, note))
+    return Registry(rows, str(path), masters)
 
 
 def write_registry(path: str | os.PathLike[str], rows: Iterable[Row]) -> int:
@@ -243,7 +257,7 @@ def side(files: list[SourceFile], master: Callable[[str], str]
 
 
 def sides(layout: Tree, layer: str | None) -> tuple[list[SourceFile], list[SourceFile]]:
-    """(English files, Spanish files) of one layer, as `align.align_tree`
+    """(English files, Spanish files) of one layer, as `align.read_inputs`
     reads them: the ancestry's English masters and the layer's own plugins."""
     from tools.tree import provenance
     from tools.tree.english import load as load_english

@@ -109,13 +109,22 @@ def parse(text: str, name: str) -> tuple[dict[Key, Said], list[str]]:
 
 def read(layout: Tree, layer: str | None) -> tuple[dict[Key, Said], list[str]]:
     """Every row along the layer's ancestry, parents first."""
+    return from_texts(layout, [(path, path.read_text(encoding='utf-8'))
+                               for path in tables(layout, layer)])
+
+
+def tables(layout: Tree, layer: str | None) -> list[Path]:
+    """The `said` tables along the layer's ancestry, parents first."""
+    return [layout.place(item.id, 'said') for item in layout.ancestry(layer)
+            if layout.has(item.id, 'said')]
+
+
+def from_texts(layout: Tree, texts: list[tuple[Path, str]]) -> tuple[dict[Key, Said], list[str]]:
+    """`read` of the tables' contents the caller read (`tables`), in order."""
     rows: dict[Key, Said] = {}
     problems: list[str] = []
-    for item in layout.ancestry(layer):
-        if not layout.has(item.id, 'said'):
-            continue
-        path = layout.place(item.id, 'said')
-        found, bad = parse(path.read_text(encoding='utf-8'), str(path.relative_to(layout.root)))
+    for path, text in texts:
+        found, bad = parse(text, str(path.relative_to(layout.root)))
         rows.update(found)
         problems += bad
     return rows, problems
