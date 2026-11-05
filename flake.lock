@@ -1,6 +1,45 @@
 {
   "nodes": {
+    "danmw": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "rust-overlay": "rust-overlay"
+      },
+      "locked": {
+        "dir": "rs",
+        "lastModified": 1793855400,
+        "narHash": "sha256-pU4j0zD2OueX5GKpiGx/QrTQ8rFVRyCE/tAYc9g6vYQ=",
+        "ref": "refs/heads/master",
+        "rev": "d0901fddad68ac28875f65b32350acd565f0800a",
+        "revCount": 3874,
+        "submodules": true,
+        "type": "git",
+        "url": "ssh://git@github.com/danneu/danmw"
+      },
+      "original": {
+        "dir": "rs",
+        "rev": "d0901fddad68ac28875f65b32350acd565f0800a",
+        "type": "git",
+        "url": "ssh://git@github.com/danneu/danmw"
+      }
+    },
     "nixpkgs": {
+      "locked": {
+        "lastModified": 1790652569,
+        "narHash": "sha256-641r7xrlSOHYoktL9/aArPIYNgZJ9eM5URzSEOtPJDY=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "b6c8664de9b6cc07fe5666a29f91884ba81197c4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
       "locked": {
         "lastModified": 1788372231,
         "narHash": "sha256-7aqErvrAEz/5OcPA5p3M+tVOqeYc4oJXkNIPXfCqxAw=",
@@ -18,7 +57,29 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "danmw": "danmw",
+        "nixpkgs": "nixpkgs_2"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "danmw",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790928989,
+        "narHash": "sha256-5r3MN/Rx7N9tLapCBmUq6/zCc3C9J7gNif1HybD1fJQ=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "368fee9beaab04ca6fe7af28db63caa9badb22fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
       }
     }
   },

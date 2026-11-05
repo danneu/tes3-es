@@ -1259,3 +1259,11 @@ Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#
 Why: after an edit to code a mod build imports, `voice-text` failed until both mods were rebuilt by hand, and the runner's own generation sealed no record (plan/261104-2045/D6, I3).
 
 Rejected: running `rebuild.py` before the checks, which builds again unsealed after it (plan/261104-2045/RI7); rebuilding every run.
+
+## TOOL-0583. danmw-inspect comes from danmw pinned by commit (2026-11-04)
+
+Rule: the dev shell takes `danmw-inspect` from the private danmw repo over SSH, at the commit named in `flake.nix`'s URL, so `nix flake update` never moves it. The check cache keys it as a program (`tools/checks/cache.py#PROGRAMS`), so a bump reruns the checks it feeds; the build record leaves it out (`tools/build/record.py#NOT_CHAIN`), since no build step runs it. The shell drops x86_64-darwin, which danmw does not build.
+
+Why: the script gate, the locals and the merge check ask OpenMW's rules through danmw (plan/261104-2045/D2).
+
+Rejected: building from a local danmw checkout (unpinned); listing it in the build record, which made every pin bump rebuild every mod for nothing.

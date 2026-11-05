@@ -2,13 +2,18 @@
   description = "Morrowind English->Spanish translation: tools for editing and checking";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+  # danmw-inspect: what OpenMW's rules make of a build's plugins. Pinned by
+  # commit in the URL, so `nix flake update` never moves it; a danmw change
+  # reaches the checks only by editing this rev. danmw keeps its own
+  # nixpkgs, the one its tests ran on.
+  inputs.danmw.url = "git+ssh://git@github.com/danneu/danmw?dir=rs&rev=d0901fddad68ac28875f65b32350acd565f0800a";
 
   outputs =
-    { self, nixpkgs }:
+    { self, nixpkgs, danmw }:
     let
+      # danmw builds no x86_64-darwin package, so neither does this shell
       systems = [
         "aarch64-darwin"
-        "x86_64-darwin"
         "x86_64-linux"
         "aarch64-linux"
       ];
@@ -71,6 +76,7 @@
               rustc
               tes3conv
               dream-archivetool
+              danmw.packages.${pkgs.stdenv.hostPlatform.system}.danmw-inspect
               # potrace and librsvg: tools/build/bookart.py traces and renders the maps
               potrace
               librsvg

@@ -37,7 +37,10 @@ editor-only; `"_note"` says why a record reads as it does (DEC-0006).
 ## Setup
 
 - `nix develop` gives every tool (it needs flakes enabled). With direnv,
-  copy `.envrc.example` to `.envrc`; the real one stays untracked.
+  copy `.envrc.example` to `.envrc`; the real one stays untracked. The
+  shell builds on Apple silicon macOS and Linux only. It fetches the private
+  danmw repo over SSH for `danmw-inspect`, so it needs a GitHub key with
+  access to that repo (TOOL-0583).
 - Run `nix develop --profile tmp/dev-profile` once, and again after a
   flake change: the profile is a GC root, so garbage collection keeps the
   shell's tools. Without it, a collection deletes `tes3conv` and the

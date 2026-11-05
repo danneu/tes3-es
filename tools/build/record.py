@@ -78,13 +78,15 @@ TRACE = 'build-trace'
 # A file changed this close to the seal, or later, is hashed at every check:
 # its stat may not show a second change in the same clock tick.
 RACY_NS = cache.RACY_NS
-# The programs only the archive's step starts (justfile#bsa) and the spell
-# check's; the chain's record holds the rest of the cache's list.
+# The programs only the archive's step starts (justfile#bsa), the spell
+# check's and the checks' alone (danmw-inspect, so a pin bump reruns the
+# checks it feeds and leaves the mods current); the chain's record holds
+# the rest of the cache's list.
 # The layout parts a build step rewrites in place, reading them first:
 # `ini_text.py pack` packs the ini text into the built ini (justfile#build).
 IN_PLACE: tuple[str, ...] = ('ini-built',)
 NOT_CHAIN: frozenset[str] = frozenset({'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
-                                       'hunspell'})
+                                       'hunspell', 'danmw-inspect'})
 
 
 class StaleBuild(Exception):

@@ -193,9 +193,26 @@ conversation.
 ## Commit progress
 
 - [x] C1. feat(checks): `just check` keeps every mod layer current through the recorded rebuild
-- [ ] C2. build: pin danmw-inspect in the flake
+- [x] C2. build: pin danmw-inspect in the flake
   - Its danmw side (D1, PO1) is committed first on a branch in danmw;
     the owner pushes it, and this commit pins that revision (D2, PO2).
 - [ ] C3. feat(checks): a translated script or result must compile where its English does
 - [ ] C4. fix(checks): the speaker-sex check reads script locals as OpenMW does
 - [ ] C5. feat(checks): our merged dialogue order matches OpenMW's
+
+## Implementation notes
+
+- C2: the owner chose to keep `danmw-inspect` out of the build record
+  (`tools/build/record.py#NOT_CHAIN`): no build step runs it, so a pin
+  bump reruns the checks it feeds and leaves the mods current. This
+  narrows D2's and PO2's "the mods stale"; a build step that starts
+  running the tool must take it off that list.
+- C2: the rev sits in `flake.nix`'s URL, not only in `flake.lock`, so
+  `nix flake update` never moves it. danmw keeps its own nixpkgs.
+- C2: the danmw side landed as `d0901fdda` on danmw master, rebased past
+  master's newer commits; the owner chose to land it without rerunning
+  the full danmw checks on the final tip.
+- C2: PO2's per-check cache inputs (plugin bytes, order, a missing file)
+  belong to C3 to C5, which add the checks that run the tool; C2 keys
+  only the tool itself. PO2 was shown on aarch64-darwin alone
+  (`nix develop -c danmw-inspect` prints its usage); Linux is unbuilt here.
