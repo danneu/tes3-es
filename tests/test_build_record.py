@@ -585,10 +585,10 @@ class TraceRuleTests(ModLayer):
                                      'probed': {}, 'made': {str(old): 1, str(self.root / 'new'): 2},
                                      'spawned': [], 'env': [], 'modules': [], 'problems': []})
         (self.root / 'new').mkdir()
-        before = os.stat(old)
-        traces = record.Traces([traces_dir], max(before.st_ctime_ns,
-                                                 int(getattr(before, 'st_birthtime', 0) * 1e9))
-                               + 10_000_000)
+        # A chain that began after both folders were made, on the file
+        # system's clock, past `record.born`'s float allowance of 1 ms:
+        # however slow the steps above, neither is a folder it made.
+        traces = record.Traces([traces_dir], outputs.clock_ns(self.root) + 2_000_000)
         self.assertEqual(traces.made, set())
         traces = record.Traces([traces_dir], 0)
         self.assertEqual(traces.made, {str(old), str(self.root / 'new')})
