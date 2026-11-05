@@ -1177,6 +1177,78 @@ class SplitCheckTests(Fixture):
         self.assertEqual([(f.id, f.topic, f.words) for f in found],
                          [('k2', 'kept', ('Soy el capitán',))])
 
+    def reached(self, bob: Record, lines: list[Record], records: list[Record]
+                ) -> list[tuple[str, str, str]]:
+        """The speaker-sex findings of a fresh tree whose core holds the NPC
+        `bob` and the topic `kept` with `lines`, and whose mod is `records`
+        (fx.source's records but its line of `kept`)."""
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        core = fx.core()
+        core['02_Npc.json'] = [bob]
+        core['04_Dialogue/0002_kept.json'] = [fx.topic('kept'), *lines]
+        self.make(records=records, core_files=core)
+        self.write_built(self.generate())
+        return [(f.id, f.topic, f.why) for f in speaker_sex.mod_findings('ed')]
+
+    def test_speaker_sex_judges_a_parent_line_the_mods_records_let_a_woman_reach(self) -> None:
+        """plan/261104-1800/PO5: each change is the mod's only change to
+        `kept` or its speakers, and the line it lets a woman say is core's."""
+        woman = fx.npc('bob', 'Bob', npc_flags='FEMALE')
+        captain = 'Soy el capitán.'
+        # "capitana" elsewhere: the check knows the feminine it would want.
+        first = fx.info('k1', '', 'Uno, capitana.', 'k2')
+        local = {'index': 0, 'filter_type': 'Local', 'function': 'Local',
+                 'comparison': 'Equal', 'id': 'z', 'value': {'type': 'Integer', 'data': 0}}
+        female = fx.info('k1', '', 'Soy la capitana.', 'k2')
+        female['data'] = dict(female['data'], speaker_sex='Female')
+        cases: dict[str, tuple[Record, list[Record], Record, list[Record]]] = {
+            # (core's bob, core's lines, the mod's bob, the mod's other records)
+            'sex': (fx.npc('bob', 'Bob'),
+                    [first, fx.info('k2', 'k1', captain, speaker_id='bob')], woman, []),
+            'race': (woman, [first, fx.info('k2', 'k1', captain, speaker_race='Imperial')],
+                     dict(woman, race='Imperial'), []),
+            'faction': (woman, [first, fx.info('k2', 'k1', captain, speaker_faction='Guild')],
+                        dict(woman, faction='Guild'), []),
+            'local': (dict(woman, script='scr'),
+                      [first, fx.info('k2', 'k1', captain, filters=[local])],
+                      dict(woman, script='scr'),
+                      [fx.script('scr', 'short z', 'MessageBox "Hello there."',
+                                 'PlaceAtPC "thing" 1 1 1')]),
+            'shadow': (woman, [female, fx.info('k2', 'k1', captain)], woman,
+                       [fx.topic('kept'), fx.info('k1', '', 'Kept one.', 'k2', flags='DELETED')]),
+        }
+        for name, (bob, lines, mods_bob, more) in cases.items():
+            with self.subTest(name=name):
+                records = fx.source()[:7]
+                records[3] = copy.deepcopy(mods_bob)
+                for rec in more:
+                    if rec['type'] == 'Script':
+                        records[1] = rec
+                    else:
+                        records.append(rec)
+                found = self.reached(copy.deepcopy(bob), copy.deepcopy(lines), records)
+                self.assertEqual([(rid, topic) for rid, topic, _why in found], [('k2', 'kept')])
+                self.assertIn('no woman reaches it in core; with Mod.ESP: bob', found[0][2])
+                # The same lines with the parent's records: no finding.
+                records = fx.source()[:7]
+                records[3] = copy.deepcopy(bob)
+                self.assertEqual(self.reached(copy.deepcopy(bob), copy.deepcopy(lines), records),
+                                 [])
+
+    def test_speaker_sex_leaves_a_line_a_woman_says_in_the_parent_to_the_parent(self) -> None:
+        """plan/261104-1800/RI3: core's check judges it; the mod's does not
+        judge it again, though the mod changes its speaker."""
+        woman = fx.npc('bob', 'Bob', npc_flags='FEMALE')
+        lines = [fx.info('k1', '', 'Uno, capitana.', 'k2'),
+                 fx.info('k2', 'k1', 'Soy el capitán.')]
+        records = fx.source()[:7]
+        records[3] = dict(woman, race='Imperial')
+        self.assertEqual(self.reached(woman, lines, records), [])
+        self.assertEqual([f.id for f in speaker_sex.findings(self.tree.plugin_dirs('core'))],
+                         ['k2'])
+
     def test_phrase_forms_maps_a_twins_marker_through_the_parents_rows(self) -> None:
         core = SexSplitTests.core()
         core['04_Dialogue/0002_kept.json'][-1]['text'] = 'Dos, @forastera#.'

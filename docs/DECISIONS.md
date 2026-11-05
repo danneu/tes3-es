@@ -1662,3 +1662,11 @@ Rule: Where a Khajiit speaks of the player it faces as "it", the Spanish names t
 Why: the English denies the player personhood; with the subject dropped the Spanish read as polite "usted" or as talk of someone else, and "Este" or "enfermo" alone assumed a male player (owner, 2026-11-03, after a second opinion).
 
 Rejected: "esto" (points at something by the speaker); "esa cosa" or "el bicho" (add a noun the English lacks); "Eso se va" or "se irá" (heard as "that will pass"); subjectless lines (the insult is lost).
+
+## DEC-0580. A layer owns the effects of its own records (2026-11-04)
+
+Rule: Core translates vanilla, and its speaker-sex splits (DEC-0076) follow vanilla's speakers only. A mod layer answers for an inherited line whose speaker its records change: a mod that makes a vanilla man a woman, or lets a woman reach a line by race, faction, script or a removed line, fixes that line in its own layer, never in core.
+
+Why: core split a line only where vanilla lets a woman say it; changing core for one mod's speaker would change it for every player without that mod (owner, 2026-11-04).
+
+Rejected: a core split or a neutral core rewording for a line only a mod makes female.

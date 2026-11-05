@@ -1243,3 +1243,11 @@ Rule: a `clash-keep` row (layer, record, pin, note) excuses its clash only at it
 Why: a row named only the record, so a second fix by PfP would be lost under Expansion Delay while the row passed (plan/261104-1800/D2, I3).
 
 Rejected: pinning the built records, which carry core's Spanish, so a core rewording would stale the row; a column per judged field.
+
+## TOOL-0581. A mod's speaker-sex check judges the parent lines it lets a woman reach (2026-11-04)
+
+Rule: on a mod layer, `speaker-sex` judges the lines its plugin writes and every other live line, in any topic, that a woman can say and reach once the plugin loads but not in the parent (`tools/checks/speaker_sex.py#mod_findings`): each build's merged dialogue, in a world of its own Npc and Script records and its own shadowing, by `female_speaker`. A woman could reach it through a sex, race, class, faction or cell change, a declared local or a deleted Female line. Such a finding names the women who now reach the line.
+
+Why: a mod that made a vanilla man a woman left core's "Soy el capitán" in her mouth, judged by neither check (plan/261104-1800/D4, I4).
+
+Rejected: judging every live line again, which repeats core's verdicts and keep rows in each mod (plan/261104-1800/RI3).

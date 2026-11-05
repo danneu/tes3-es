@@ -44,8 +44,9 @@ edit to the line leaves the row excusing nothing: it is stale and fails
 (TOOL-0181), and the line is judged afresh.
 
 On a mod layer it reads the lines the layer's plugin writes, as the
-engine holds them (`mod_findings`); the parent's keep rows excuse them
-too, and only the layer's own rows can be stale.
+engine holds them, and every other live line a woman can say and reach
+only once the plugin loads, in any topic (`mod_findings`); the parent's
+keep rows excuse them too, and only the layer's own rows can be stale.
 
 The exit code is 1 on a stale row only: the count is held by the layer's
 ratchet (tools/checks/runner.py#metrics) until the lines left are split.
@@ -64,11 +65,14 @@ import sys
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from tools.layout import tree
 from tools.tree import align, keeps
 from tools.tree.english import load as load_english
+
+if TYPE_CHECKING:
+    from tools.mods.merge import Topic
 
 Record = dict[str, Any]
 
@@ -311,6 +315,19 @@ def female_speaker(rec: Record, people: World) -> bool:
                for nid, npc in people.npcs.items() if npc.female)
 
 
+def female_speakers(rec: Record, people: World) -> list[str]:
+    """The lower ids of the female NPCs who pass a line's speaker filters,
+    as `female_speaker` reads them, shadowing aside."""
+    speaker = str(rec.get("speaker_id") or "").lower()
+    if speaker:
+        npc = people.npcs.get(speaker)
+        return [speaker] if npc is not None and npc.female else []
+    if str((rec.get("data") or {}).get("speaker_sex") or "Any") == "Male":
+        return []
+    return [nid for nid, npc in people.npcs.items()
+            if npc.female and passes(rec, nid, npc, people.locals)]
+
+
 @dataclass(frozen=True)
 class Finding:
     plugin: str
@@ -318,11 +335,14 @@ class Finding:
     topic: str
     words: tuple[str, ...]
     text: str
+    # Why a mod layer judges a line it does not write: who reaches it.
+    why: str = ""
 
     def line(self) -> str:
         snippet = re.sub(r"\s+", " ", self.text)[:120]
+        why = f" [{self.why}]" if self.why else ""
         return (f'speaker-sex: {self.plugin}|{self.id}|{self.topic} '
-                f'"{"; ".join(self.words)}": {snippet}')
+                f'"{"; ".join(self.words)}": {snippet}{why}')
 
 
 def findings(dirs: list[Path], masters: Iterable[Path] = ()) -> list[Finding]:
@@ -341,18 +361,40 @@ def findings(dirs: list[Path], masters: Iterable[Path] = ()) -> list[Finding]:
     return out
 
 
+DIALOGUE: frozenset[str] = frozenset({"Dialogue", "DialogueInfo"})
+SHOWN_SPEAKERS = 5  # the female speakers a finding names before "and N more"
+
+
+def merged_dialogue(topics: Iterable[tuple[str, Topic]], skip: frozenset[str] = frozenset()) -> list[Record]:
+    """Each topic of a merged store (tools/mods/merge.py#State.topics, by
+    folded id) as its Dialogue record, then its live lines in order; the
+    folded topics in `skip` left out."""
+    out: list[Record] = []
+    for key, topic in topics:
+        if key not in skip:
+            out.append(topic.record)
+            out += [line.record for line in topic.order.final()]
+    return out
+
+
 def mod_findings(layer: str) -> list[Finding]:
-    """A mod layer's findings (plan G6 of
-    docs/plans/20261023-pfp-replacement-layer.md): the spoken lines its
-    plugin writes, as the engine holds them after the plugin loads
-    (tools/checks/load_order.py#live_dialogue), so a line the parent splits
-    by speaker sex is judged with the mod's filters, and a line of the
-    parent's text whose speakers the mod widens is judged anew. The world is
-    the parent's plugins, then the plugin's other records (its Npc and
-    Script records win) and the merged dialogue; the parent's English
-    masters place the rest."""
+    """A mod layer's findings: the spoken lines its plugin writes, as the
+    engine holds them after the plugin loads (plan G6 of
+    docs/plans/20261023-pfp-replacement-layer.md,
+    tools/checks/load_order.py#live_dialogue), so a line the parent splits
+    by speaker sex is judged with the mod's filters; and every other live
+    line, in any topic, that a woman can say and reach once the mod loads
+    but not in the parent (plan/261104-1800/D4): an Npc the mod makes
+    female or moves into a line's race, class, faction or cell, a local its
+    Script declares, a Female line it deletes. A line a woman already
+    reaches in the parent was the parent's to judge (plan/261104-1800/RI3).
+
+    Each build is judged in its own world: the parent's plugins' other
+    records, the mod's after them in the mod's (its Npc and Script records
+    win), and that build's merged dialogue with its own shadowing; the
+    parent's English masters place the rest."""
     from tools.checks import load_order  # noqa: E402
-    from tools.mods import generate, renames  # noqa: E402
+    from tools.mods import generate, merge, renames  # noqa: E402
     layout = tree()
     parent = layout.layer(layer).parent
     maps = renames.Maps(layout, layer)
@@ -360,22 +402,39 @@ def mod_findings(layer: str) -> list[Finding]:
     built = generate.read_built(layout, layer)
     # The parent's files as `live` read them, not read again.
     dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
-    files = [(d.name, records) for d, plugin in zip(dirs, maps.parent_plugins, strict=True)
-             for _path, records in renames.plugin_files(plugin)]
-    files.append((live.plugin, [r for r in built
-                                if r.get("type") not in ("Dialogue", "DialogueInfo")]))
-    files.append((live.plugin, live.records))
-    people, lines = world(files)
-    place_from_masters(people, (load_english(layout.english(m))
-                                for m in layout.masters(parent)))
+    others = [(d.name, [r for r in records if r.get("type") not in DIALOGUE])
+              for d, plugin in zip(dirs, maps.parent_plugins, strict=True)
+              for _path, records in renames.plugin_files(plugin)]
+    before, _lines = world(others + [(str(parent), merged_dialogue(
+        maps.parent_state.topics.items()))])
+    # The topics the plugin writes come from `live`, whose lines are `ours`.
+    touched = frozenset(merge.fold(r.get("id")) for r in live.records
+                        if r.get("type") == "Dialogue")
+    people, lines = world(others + [
+        (live.plugin, [r for r in built if r.get("type") not in DIALOGUE]),
+        (live.plugin, live.records + merged_dialogue(live.state.topics.items(), touched))])
+    english = [item.records for item in maps.english_files]
+    for each in (before, people):
+        place_from_masters(each, english)
+    vocabulary = people.vocabulary | before.vocabulary
     out: list[Finding] = []
     for plugin, rec, topic in lines:
-        if id(rec) not in live.ours:
-            continue
         text = str(rec.get("text") or "")
-        words = masculine_self(text, people.vocabulary)
-        if words and female_speaker(rec, people):
-            out.append(Finding(plugin, str(rec.get("id") or ""), topic, tuple(words), text))
+        words = masculine_self(text, vocabulary)
+        if not words or not female_speaker(rec, people):
+            continue
+        rid = str(rec.get("id") or "")
+        why = ""
+        if id(rec) not in live.ours:
+            held = maps.parent_state.topics.get(merge.fold(topic))
+            line = held.order.lines.get(merge.fold(rid)) if held is not None else None
+            if line is not None and not line.deleted and female_speaker(line.record, before):
+                continue
+            now = female_speakers(rec, people)
+            more = len(now) - SHOWN_SPEAKERS
+            why = (f"no woman reaches it in {parent}; with {plugin}: "
+                   + ", ".join(now[:SHOWN_SPEAKERS]) + (f" and {more} more" if more > 0 else ""))
+        out.append(Finding(plugin, rid, topic, tuple(words), text, why))
     return out
 
 

@@ -110,8 +110,8 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # engine holds them after the plugin loads (plan G6, I4): each pair
         # the parent's table names keeps its shape with the mod's filters
         # (tools/checks/player_sex.py#mod_pairs); no spoken line a woman
-        # can say describes its speaker as a man, the mod's new speakers
-        # included (tools/checks/speaker_sex.py#mod_findings); every
+        # can say describes its speaker as a man, a parent line the mod
+        # lets a woman reach included (tools/checks/speaker_sex.py#mod_findings); every
         # explicit link a twin keeps has a phrase-forms row
         # (tools/links/phrase_forms.py#mod_check).
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],

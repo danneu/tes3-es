@@ -1,6 +1,6 @@
 # Mod layers fail loudly where they now pass silently
 
-Status: in progress, 2026-11-04. The owner asked for it after a Codex review of
+Status: implemented, 2026-11-04. The owner asked for it after a Codex review of
 the layer system (core against mod layers) found checks that can pass on
 PfP and Expansion Delay while the build or the Spanish is wrong. It
 hardens what exists before Tamriel Rebuilt, whose design is a later plan.
@@ -191,15 +191,23 @@ the build reads instead (RI4).
 
 - [x] C1. fix(build): a mod layer is current while everything its build read is unchanged
 - [x] C2. fix(checks): pin each clash-keep row to the changes it judged
-- [ ] C3. feat(checks): the mod speaker-sex check judges lines a mod lets a woman say
-- [ ] C4. feat(mods): a mod layer carries and splits a parent line a woman now says
+- [x] C3. feat(checks): the mod speaker-sex check judges lines a mod lets a woman say
+- [x] C4. (dropped) feat(mods): a mod layer carries and splits a parent line a woman now says
   - Only if C3 finds a line in today's mods (D5); otherwise dropped, with a note.
+  - Dropped in C3's commit: the check finds no line on PfP or Expansion Delay.
 
 ## Implementation notes
 
 - C2: the pin leaves out the Spanish cell name in a Cell or NotCell
   filter of the parent's split lines (`tools/checks/layer_clash.py#split_logic`),
   so a core cell rename, which is inherited wording, does not stale a row.
+- C3: on today's mods the new check finds nothing. PfP lets women reach
+  32 inherited lines it does not write, none with masculine self-words:
+  most through vanilla scripts it re-saves, whose locals (`dancingGirl`,
+  `nointruder`) the parent's world lacks, others through NPC changes
+  (a class change for Flaenia Amiulusus; `brerama selas`, whom it makes
+  female, reaches 4). Expansion Delay lets her reach none. So D5's generator support waits for the Tamriel
+  Rebuilt plan (OOS3), and C4 is dropped.
 
 ## Follow Up
 
@@ -207,3 +215,10 @@ the build reads instead (RI4).
   cover: the Louis Beauchamp row relies on Expansion Delay's script
   `h11_Beauchamp` declaring `NoLore`, and an edit to that script leaves
   the row standing (`layers/expansion-delay/keep/clash-keep.tsv`).
+- [ ] FU2. Time voice-ui's catalog load and voice-fill's start on PfP
+  before and after C1, with the owner's go-ahead (PO3).
+- [ ] FU3. The speaker-sex model never reads the English masters' Script
+  records, so a `Local` filter on a vanilla script core does not carry
+  never passes: core's own check skips such lines, and the mod check
+  counts them as new when a mod re-saves the script. Load the masters'
+  scripts into each world (`tools/checks/speaker_sex.py`).

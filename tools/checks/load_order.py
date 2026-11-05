@@ -253,11 +253,13 @@ class Live:
     lines the plugin wrote (`ours`) and of those a draft places too, which
     wait for their Spanish (`placed`, a superset). The text checks of a mod
     layer read it, so they judge what the player sees, whatever the
-    plugin's chain; the verdict tables name the placed lines."""
+    plugin's chain; the verdict tables name the placed lines. `state` is
+    the whole merged store, every topic included."""
     plugin: str
     records: list[Record]
     ours: set[int]
     placed: set[int] = field(default_factory=set)
+    state: merge.State = field(default_factory=merge.State)
 
 
 def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
@@ -272,7 +274,7 @@ def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
              for rec, dial in generate.with_dialogue(generate.read_built(layout, layer))}
     placed = generate.read_placed(layout, layer)
     state = merge.load(maps.english_files + maps.parent_files + [plugin_file(name, placed)])
-    out = Live(name, [], set())
+    out = Live(name, [], set(), state=state)
     seen: set[str] = set()
     for rec in placed:
         if rec.get('type') != 'Dialogue' or merge.fold(rec.get('id')) in seen:

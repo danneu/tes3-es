@@ -331,14 +331,18 @@ and **Rule** (the log entry that holds the why).
 ### `speaker-sex`
 
 - Guards: no spoken line a woman can say describes its speaker in the
-  masculine. The count is ratcheted.
+  masculine. The count is ratcheted. On a mod layer it gates at 0 and
+  judges the lines the plugin writes, and every parent line, in any
+  topic, that a woman reaches only once the plugin loads: a finding of
+  that kind ends with the women who now reach it.
 - Report: none.
 - Fix: reword neutrally, or split the line into a Male line and a Female
-  copy by hand.
+  copy by hand. A parent line a mod lets a woman reach is fixed in the
+  mod layer, never in core.
 - Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
   line whose words are about someone else; spanish is the exact text
   judged, and an edit leaves the row stale.
-- Rule: DEC-0274, TOOL-0462, TOOL-0550.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581.
 
 ### `voice-text`
 
