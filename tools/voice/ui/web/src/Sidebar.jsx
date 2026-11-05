@@ -8,6 +8,34 @@ import { LayerBadge } from "./controls.jsx";
 import { startRebuild } from "./rebuild.js";
 import "./sidebar.css";
 
+const num = (n) => (n || 0).toLocaleString("en-US");
+
+/* The voicing progress of every group: lines with a clip of their current
+   text out of the lines with no no-speech mark (the server's `approved` and
+   `to_voice`), mod lines in their bank. */
+function Voiced() {
+  const total = createMemo(() => {
+    let approved = 0;
+    let toVoice = 0;
+    for (const g of app.groups) {
+      approved += g.approved || 0;
+      toVoice += g.to_voice || 0;
+    }
+    return { approved, toVoice };
+  });
+  const share = () => (total().toVoice ? (100 * total().approved) / total().toVoice : 0);
+  return (
+    <Show when={total().toVoice}>
+      <div title="Lines with a clip of their current text, out of every line not marked no speech">
+        Voiced: {num(total().approved)} / {num(total().toVoice)} lines ({share().toFixed(1)}%)
+      </div>
+      <div class="side-bar">
+        <i class="side-seg-heard" style={{ width: share() + "%" }} />
+      </div>
+    </Show>
+  );
+}
+
 function Status() {
   const s = () => app.status;
   return (
@@ -21,13 +49,18 @@ function Status() {
               {s().has_key ? "present" : "missing"}
             </span>
           </div>
+          <Voiced />
+          {/* the ElevenLabs account's usage this billing period, not voicing
+              progress: a grey bar, so it does not read as Voiced's */}
           <Show when={s().subscription}>
             {(sub) => (
               <>
-                <div>Characters: {sub().character_count} / {sub().character_limit}</div>
+                <div>
+                  ElevenLabs credits this month: {num(sub().character_count)} / {num(sub().character_limit)}
+                </div>
                 <Show when={sub().character_limit}>
                   <div class="side-bar">
-                    <i class="side-seg-heard"
+                    <i class="side-seg-silent"
                        style={{ width: Math.min(100, (sub().character_count / sub().character_limit) * 100) + "%" }} />
                   </div>
                 </Show>
@@ -103,7 +136,8 @@ function GroupRow(props) {
   const n = (field) => g()[field] || 0;
   /* green: heard clips; grey: heard no-speech marks (nothing to voice);
      yellow: clips and marks waiting in the review queue. A line with no
-     clip and a take to hear is in the queue too, but not yet in the bar. */
+     clip and a take to hear is in the queue too, but not yet in the bar.
+     The count is the group's voicing progress, as Voiced sums it. */
   const clipsWait = () => Math.min(n("clips_to_review"), n("with_spanish"));
   const marksWait = () => Math.min(n("marks_to_review"), n("skipped"));
   const share = (count) => (n("files") ? Math.min(100, (count / n("files")) * 100) : 0) + "%";
@@ -114,14 +148,15 @@ function GroupRow(props) {
       title={g().key + " -- " + n("files") + " files, " + n("with_text") + " with text, " +
         n("with_spanish") + " with Spanish audio, " + n("skipped") + " skipped, " +
         (clipsWait() + marksWait() + n("takes_to_review")) + " to review, " + n("with_candidates") +
-        " with candidates, " + n("stale") + " stale"}
+        " with candidates, " + n("stale") + " stale; voiced " + n("approved") + " of " +
+        n("to_voice") + " to voice"}
       /* a bank's filters carry over to the next bank, as they read the same */
       onClick={() => navigate(groupHref(g().key) + (view() === "bank" ? location.search : ""))}
     >
       <div class="side-label">
         <span>{g().label || g().key}</span>
         <span class="side-n">
-          {n("with_spanish") + n("skipped") + "/" + n("files") +
+          {n("approved") + "/" + n("to_voice") +
             (n("stale") ? " / " + n("stale") + " stale" : "")}
         </span>
       </div>

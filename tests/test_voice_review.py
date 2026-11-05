@@ -186,6 +186,18 @@ class ReviewTests(ReviewCase):
         self.assertEqual(self.bundle.store.skip_reason("d/m/Atk_DM001.mp3"), "grunt")
         self.assertNotIn("d/m/Atk_DM001.mp3", self.queue())
 
+    def test_the_sidebar_counts_a_current_clip_of_each_line_to_voice(self) -> None:
+        self.state._catalog.groups[:] = [{"key": key, "label": key, "kind": "bank"}
+                                         for key in ("d/m", "a/f")]
+        self.state.clip_to_no_speech("d/m/Atk_DM001.mp3", "grunt")
+        self.files[3]["spanish"] = "Hasta luego."
+        handler = object.__new__(server.Handler)
+        handler.state = self.state
+        progress = {group["key"]: (group["approved"], group["to_voice"])
+                    for group in handler.groups_json(rebuild=False)}
+        # A no-speech line is nothing to voice; a stale clip voices old text.
+        self.assertEqual(progress, {"d/m": (1, 1), "a/f": (1, 3)})
+
 
 class HistoryTests(ReviewCase):
     """The owner's latest decisions list newest first, and a mark reopens."""

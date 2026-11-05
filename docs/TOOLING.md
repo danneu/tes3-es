@@ -1222,9 +1222,9 @@ Rejected: `just build <mod>` per layer (rebuilds core once per mod, may install;
 
 ## TOOL-0577. voice-ui rebuilds stale mod layers by itself (2026-11-05)
 
-Rule: after each write request, voice-ui's one worker (`tools/voice/ui/server.py#State.request_check`) checks the mod layers and, if any is stale, runs `tools/voice/rebuild.py#rebuild` in the background, then reloads the catalog. Writes during a pass queue one more. "Rebuild mods" queues the same job. A mod line's write waits for the worker, rebuilding once more if still stale, then reads its line again; it fails with the build's error. `/api/rebuild` reports each layer's steps; the review card shows the wait. Core's lines stay writable.
+Rule: after each write request, voice-ui's one worker (`tools/voice/ui/server.py#State.request_check`) runs `tools/voice/rebuild.py#rebuild` over stale mod layers, then reloads the catalog off its lock. Writes during a pass queue one more; a layer staled during it then supersedes the job, not failing it. With no write behind it, one retry, then the error. "Rebuild mods" queues the same job. A mod line's write proceeds at the first pass end that finds its layer current, or fails after a bound or with the build's error. `/api/rebuild` reports each layer's steps; the review card shows the wait.
 
-Why: each twin promote staled both mods, and their lines refused writes until the owner clicked (plan/261104-1610/D2, E3).
+Why: each publish staled both mods, and their lines refused writes until the owner clicked (plan/261104-1610/D2, E3).
 
 Rejected: rebuilding on the request thread; refusing a stale line's write; a timed progress bar.
 

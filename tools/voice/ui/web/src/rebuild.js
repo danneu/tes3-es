@@ -64,7 +64,9 @@ async function poll() {
   if (busy(r)) return;
   stop();
   const job = r.job;
-  if (job && job.id !== reported) {
+  /* a superseded job went stale under a publish and a later pass
+     followed it (State._run_rebuild): nothing to tell */
+  if (job && job.id !== reported && !job.superseded) {
     reported = job.id;
     if (job.error) toast("Rebuilding " + (job.layers || []).join(", ") + " failed: " + job.error.split("\n")[0]);
     else if (!job.auto) {

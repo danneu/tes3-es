@@ -42,6 +42,9 @@ FIND_LIMIT: int = 50
 TAG_COMBOS: int = 5
 # How many of a group's most used single tags the bank header lists.
 TAG_COUNTS: int = 5
+# How many rebuild passes a mod line's write waits through for its layer to
+# be current before it gives up (State.await_fresh).
+AWAIT_PASSES: int = 3
 
 REPO_ROOT: Path = ROOT
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
@@ -184,12 +187,14 @@ class RebuildJob:
     after a write found a layer stale (State.request_check). `layers` are
     the ones stale when it started; `progress` holds each one's steps
     (tools/voice/rebuild.py#Progress); `error` is the failed build's
-    message."""
+    message. A `superseded` job went stale during its build and another
+    pass follows it: no failure (State._run_rebuild)."""
 
     def __init__(self, job_id: str, layers: list[str], auto: bool = False) -> None:
         self.id = job_id
         self.layers = layers
         self.auto = auto
+        self.superseded = False
         self.rebuilt: list[str] = []
         self.notes: list[str] = []
         self.progress: dict[str, dict[str, Any]] = {}
@@ -219,6 +224,7 @@ class RebuildJob:
                 "notes": list(self.notes),
                 "progress": {layer: dict(at) for layer, at in self.progress.items()},
                 "error": self.error,
+                "superseded": self.superseded,
                 "running": self.running,
             }
 
@@ -483,7 +489,10 @@ class State:
         self._catalog: catalog.Catalog | None = None
         self._by_path: dict[str, dict[str, Any]] = {}
         self._by_folded: dict[str, str] = {}
+        # `_catalog_lock` guards the swap only; `_reload_lock` lets one load
+        # run at a time while readers keep the catalog they have (`catalog`).
         self._catalog_lock = threading.Lock()
+        self._reload_lock = threading.Lock()
         self.rebuild_job: RebuildJob | None = None
         # The rebuild worker's state (`request_check`), all under this.
         self._rebuild_cv = threading.Condition()
@@ -492,6 +501,8 @@ class State:
         self._queued_job: RebuildJob | None = None
         self._writes = 0
         self._worker: threading.Thread | None = None
+        self._passes = 0  # worker passes ended, for `await_fresh`
+        self._unexplained = 0  # StillStale passes in a row with no write behind them
         self.progress_worker: Coalesced | None = None
 
     # --- bundles (plan/261103-1304/D10) -------------------------------------
@@ -611,14 +622,22 @@ class State:
         """Return the catalog every layer's lines make (`catalog.merge`),
         loading it on first use or when asked: `reload` reads each layer's
         again, as after a mod layer's rebuild (tools/voice/rebuild.py), and
-        `rebuild` also rebuilds the root's."""
-        with self._catalog_lock:
-            if self._catalog is None or rebuild or reload:
-                built = self.load_layers(rebuild)
-                self._catalog = built
-                self._by_path = built.by_path()
-                self._by_folded = {path.casefold(): path for path in self._by_path}
-            return self._catalog
+        `rebuild` also rebuilds the root's. A load runs off `_catalog_lock`,
+        which only guards the swap: a reload after a rebuild takes seconds,
+        and every request reads the catalog, so they keep the old one
+        meanwhile."""
+        found = self._catalog
+        if found is not None and not (rebuild or reload):
+            return found
+        with self._reload_lock:
+            if self._catalog is not None and not (rebuild or reload):
+                return self._catalog  # loaded while this one waited
+            built = self.load_layers(rebuild)
+            by_path = built.by_path()
+            by_folded = {path.casefold(): path for path in by_path}
+            with self._catalog_lock:
+                self._catalog, self._by_path, self._by_folded = built, by_path, by_folded
+            return built
 
     def load_layers(self, rebuild: bool) -> catalog.Catalog:
         """Load each layer's catalog from its cache and merge them. `rebuild`
@@ -661,10 +680,12 @@ class State:
     def entry(self, path: str) -> dict[str, Any]:
         """Return the catalog entry for a path, rejecting anything unknown."""
         self.catalog()
-        resolved = self._by_folded.get(path.replace("\\", "/").casefold())
-        if resolved is None:
+        with self._catalog_lock:  # the two maps of one swap
+            resolved = self._by_folded.get(path.replace("\\", "/").casefold())
+            found = self._by_path.get(resolved) if resolved is not None else None
+        if found is None:
             raise ApiError(f"unknown voice path: {path}", status=404)
-        return self._by_path[resolved]
+        return found
 
     def catalog_built(self) -> str | None:
         """Return when a catalog cache was last written, or None."""
@@ -1063,12 +1084,6 @@ class State:
             self._worker.start()
         self._rebuild_cv.notify_all()
 
-    def _idle(self) -> bool:
-        """Whether the worker has nothing asked, queued or running;
-        `_rebuild_cv` held."""
-        return not (self._check_wanted or self._checking or self._queued_job is not None
-                    or self.rebuilding())
-
     def _rebuild_loop(self) -> None:
         """The rebuild worker: one pass at a time, each a queued click's job
         or a check that starts an `auto` job when a mod layer is stale.
@@ -1087,12 +1102,13 @@ class State:
                 with self._rebuild_cv:
                     self._checking = False
                     self._rebuild_cv.notify_all()
-            if job is not None:
-                try:
+            try:
+                if job is not None:
                     self._run_rebuild(job)
-                finally:
-                    with self._rebuild_cv:
-                        self._rebuild_cv.notify_all()
+            finally:
+                with self._rebuild_cv:
+                    self._passes += 1
+                    self._rebuild_cv.notify_all()
 
     def _check(self) -> RebuildJob | None:
         """A check pass: an `auto` job for the stale mod layers, or a click's
@@ -1118,21 +1134,33 @@ class State:
         return job
 
     def await_fresh(self, layer: str) -> None:
-        """Wait until the worker is idle and `layer`'s records are current;
-        a layer still stale then gets one more rebuild pass. Raise ApiError
-        with the rebuild's error, or why it is stale, if it stays stale."""
-        for asked in (False, True):
+        """Return once `layer`'s records are current with no rebuild running:
+        at once if they are, else at the first pass end that finds them so,
+        even with another pass queued. Raise ApiError with a failed
+        rebuild's error, or after `AWAIT_PASSES` passes that left it stale
+        (the owner publishing faster than a pass)."""
+        last = self.rebuild_job
+        for waited in range(AWAIT_PASSES + 1):
             with self._rebuild_cv:
-                self._rebuild_cv.wait_for(self._idle)
+                self._rebuild_cv.wait_for(lambda: not self.rebuilding())
+                seen = self._passes
             why = mod_rebuild.why_stale(self.layout, [layer]).get(layer)
             if why is None:
                 return
-            if not asked:
-                self.request_check()
-        job = self.rebuild_job
-        error = job.snapshot()["error"] if job is not None else None
-        raise ApiError(f"{layer}'s lines are read-only, its rebuild left it stale: "
-                       f"{error or why}", status=409)
+            job = self.rebuild_job
+            if waited and job is not None and job is not last:
+                shown = job.snapshot()
+                if shown["error"] and layer in shown["layers"]:
+                    raise ApiError(f"{layer}'s lines are read-only, its rebuild failed: "
+                                   f"{shown['error']}", status=409)
+            if waited == AWAIT_PASSES:
+                break
+            self.request_check()
+            with self._rebuild_cv:
+                self._rebuild_cv.wait_for(lambda: self._passes > seen and not self.rebuilding())
+        raise ApiError(f"{layer} keeps going stale while lines are published, so its lines "
+                       f"wait: it is rebuilding again; try once you pause ({why})",
+                       status=409)
 
     def waiting_on(self, entry: dict[str, Any]) -> dict[str, str] | None:
         """What a write to a mod line would wait on now, for the review
@@ -1166,21 +1194,44 @@ class State:
     def _run_rebuild(self, job: RebuildJob) -> None:
         """Rebuild every stale mod layer (tools/voice/rebuild.py#rebuild,
         which holds the voice tools' lock), then reload the catalog so the
-        rebuilt layers' lines are writable. The build holds no catalog
-        lock: core's lines stay usable. A failure keeps the build's error,
-        and the reload still runs, so a layer rebuilt before it is
-        writable and the failed one stays read-only."""
+        rebuilt layers' lines are writable; no reload when the rebuild
+        returned having rebuilt nothing and the read-only layers are the
+        same. One that raised may have rebuilt a layer before the step
+        that failed, so it always reloads. The build holds no
+        catalog lock: core's lines stay usable. A failure keeps the build's
+        error, and the reload still runs, so a layer rebuilt before it is
+        writable and the failed one stays read-only.
+
+        A layer that went stale during the build (`StillStale`) is no
+        failure while a write asked for another pass: the job is
+        `superseded`. One with no write behind it is retried once, then
+        reported (`_still_stale`)."""
         error: str | None = None
         rebuilt: list[str] = []
+        returned = False
         try:
             rebuilt = mod_rebuild.rebuild(self.layout, self.mod_layers(), note=job.note,
                                           progress=job.step)
+            returned = True
+            self._unexplained = 0
+        except mod_rebuild.StillStale as failed:
+            if self._still_stale():
+                job.note(f"{', '.join(failed.layers)} went stale during the build; "
+                         f"another pass follows")
+                with job.lock:
+                    job.superseded = True
+            else:
+                error = str(failed)
         except mod_rebuild.RebuildError as failed:
+            self._unexplained = 0
             error = str(failed)
         except Exception as failed:  # report, never kill the server
+            self._unexplained = 0
             error = f"{type(failed).__name__}: {failed}"
         try:
-            self.catalog(reload=True)
+            if not returned or rebuilt or set(self.read_only_layers()) != set(
+                    mod_rebuild.stale(self.layout, self.mod_layers())):
+                self.catalog(reload=True)
         except Exception as failed:
             error = "\n".join(filter(None, [error, f"reloading the catalog: {failed}"]))
         if error:
@@ -1189,6 +1240,26 @@ class State:
             job.rebuilt = rebuilt
             job.error = error
             job.running = False
+
+    def _still_stale(self) -> bool:
+        """After a pass whose layer went stale during its build, whether
+        another pass follows: one a write asked for or has in flight, or
+        else, once in a row, a retry asked here. A second such pass with no
+        write behind it is reported, so a reader that keeps changing under
+        the build (not voice-ui's own writes) cannot loop."""
+        with self._rebuild_cv:
+            explained = bool(self._check_wanted or self._queued_job is not None
+                             or self._writes)
+            if explained:
+                self._unexplained = 0
+            elif self._unexplained:
+                self._unexplained = 0
+                return False
+            else:
+                self._unexplained = 1
+            self._check_wanted = True
+            self._rebuild_cv.notify_all()
+            return True
 
     def promote(self, path: str, candidate_id: str) -> dict[str, Any]:
         """Publish a candidate as the Spanish voice file and record its
@@ -2001,6 +2072,11 @@ class Handler(BaseHTTPRequestHandler):
                 "clips_to_review": 0,
                 "marks_to_review": 0,
                 "takes_to_review": 0,
+                # The voicing progress: lines with no no-speech mark, and of
+                # those the ones whose clip voices the current text. Every
+                # clip is the owner's pick (store.REVIEW_APPROVED).
+                "to_voice": 0,
+                "approved": 0,
             }
             for group in built.groups
         }
@@ -2021,6 +2097,10 @@ class Handler(BaseHTTPRequestHandler):
             stale = voice_stale(folded in spanish, entry["spanish"] or "", source_text)
             if stale:
                 row["stale"] += 1
+            if folded not in skipped:
+                row["to_voice"] += 1
+                if folded in spanish and not stale:
+                    row["approved"] += 1
             # What the review queue holds (State.review_queue): a clip that
             # is stale or has a take since, a tool's mark, or a line with
             # no clip and a take.
