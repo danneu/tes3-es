@@ -1,8 +1,10 @@
 # One row per spoken line a player-sex sweep judged (RUN-A380),
 # read by tools/checks/player_sex_scan.py; the columns are explained in
 # tools/checks/player_sex_review.py. verdict twin: the line genders the
-# player and wants a female twin; none: it does not. A row whose hash no
-# longer matches the line is unreviewed again.
+# player and wants a female twin; none: it does not; full-slots: it stays
+# one line, every filter slot taken and its published clip speaking for
+# it (DEC-0390(4)). A row whose hash no longer matches the line is
+# unreviewed again.
 # plugin	id	topic	type	hash	verdict	source	words	shape	note
 Bloodmoon (es)	7685828493065609	Greeting 0	Greeting	4a01e0bbf9ea	twin	audit	un criminal conocido, un hombre lobo	predicate adj	Says what the player is; she needs 'una criminal conocida y, además, una mujer lobo'.
 Bloodmoon (es)	169222124924501314	Greeting 0	Greeting	bfd9575c193b	none	audit			
@@ -548,7 +550,7 @@ Bloodmoon (es)	265518060277236572	alcohol	Topic	56c03df2c671	none	audit
 Bloodmoon (es)	293282055298110175	alcohol	Topic	9ffb64e64f3e	none	audit			
 Bloodmoon (es)	293951927762627219	alcohol	Topic	8ff67e4846e5	none	audit			
 Bloodmoon (es)	569819105212626503	alcohol	Topic	efe001a2b40e	none	audit			
-Bloodmoon (es)	938786221730224744	alcohol	Topic	c49d03717e42	none	sweep-1			
+Bloodmoon (es)	938786221730224744	alcohol	Topic	0cfe366a5576	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Bloodmoon (es)	942528533353331874	alcohol	Topic	57aa1129b1e5	none	audit			
 Bloodmoon (es)	1469421527185222346	alcohol	Topic	6ed72d39a3c7	none	audit			
 Bloodmoon (es)	1604724769840013453	alcohol	Topic	9481c0dd3ae5	none	audit			
@@ -937,7 +939,7 @@ Bloodmoon (es)	1872731865128584103	asignación	Topic	04480529e3bf	none	audit
 Bloodmoon (es)	1887664571931330385	asignación	Topic	e00ac4a1ba10	none	audit			
 Bloodmoon (es)	1932982531178616665	asignación	Topic	2a4a7db48124	none	audit			
 Bloodmoon (es)	1939321444308326569	asignación	Topic	45944db97b7d	none	audit			
-Bloodmoon (es)	2055989651238416998	asignación	Topic	509bcdcc3b0b	none	audit			
+Bloodmoon (es)	2055989651238416998	asignación	Topic	fbcdc44c8ff0	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Bloodmoon (es)	2058222356184588886	asignación	Topic	5e88c5b2fbe1	none	audit			
 Bloodmoon (es)	2157272983168917749	asignación	Topic	2d1891b89bd9	none	audit			
 Bloodmoon (es)	2217526671452414041	asignación	Topic	b9b56a533615	none	audit			
@@ -1546,7 +1548,7 @@ Bloodmoon (es)	123075166183821833	informe	Topic	155ffd983005	none	audit
 Bloodmoon (es)	221174835252534233	informe	Topic	30fb4cc2ec71	none	sweep-1			
 Bloodmoon (es)	314538031285730073	informe	Topic	f0390f023350	none	audit			
 Bloodmoon (es)	702916807240821219	informe	Topic	160a0d0cdcc8	none	audit			
-Bloodmoon (es)	812629641164524946	informe	Topic	238b62a22911	none	sweep-1			
+Bloodmoon (es)	812629641164524946	informe	Topic	876f87c79abd	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Bloodmoon (es)	906435552289930557	informe	Topic	ba8428416bcf	none	editor			Only Choice buttons changed (one wording per English button, TOOL-0453); no button, and neither the Saenus Lusius question, genders the player.
 Bloodmoon (es)	1474149763274910314	informe	Topic	b61d70e636a5	none	audit			
 Bloodmoon (es)	1839519325453729967	informe	Topic	727bc5d4fb96	none	audit			
@@ -2009,7 +2011,7 @@ Bloodmoon (es)	297526645327278010	Roca del Cuervo	Topic	0d6d9cab6226	none	sweep-
 Bloodmoon (es)	310051154379899223	Roca del Cuervo	Topic	4ff6481152dd	none	audit			
 Bloodmoon (es)	642216337489416486	Roca del Cuervo	Topic	55575cdd57fb	none	audit			
 Bloodmoon (es)	681163752008220381	Roca del Cuervo	Topic	1e6f9a1feefa	none	sweep-1			
-Bloodmoon (es)	831417609208666087	Roca del Cuervo	Topic	5865152b86de	none	sweep-1			
+Bloodmoon (es)	831417609208666087	Roca del Cuervo	Topic	90a3a12998a2	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Bloodmoon (es)	1043126142046126632	Roca del Cuervo	Topic	c0eedc930f04	none	sweep-1			
 Bloodmoon (es)	1565127262994221948	Roca del Cuervo	Topic	9ab319ddf95c	none	audit			
 Bloodmoon (es)	1570315213476826351	Roca del Cuervo	Topic	b737282a8640	none	audit			
@@ -6456,7 +6458,7 @@ Morrowind (es)	14073104443261420180	adalid Telvanni	Topic	901808754fcc	none	audi
 Morrowind (es)	14663104692488416958	adalid Telvanni	Topic	1774c73b9c73	twin	audit	el adalid	title	"ya eres el adalid" is said of the player: "la adalid".
 Morrowind (es)	15053129331103027548	adalid Telvanni	Topic	5382c77900e0	none	audit			
 Morrowind (es)	15347288203167413734	adalid Telvanni	Topic	83fcea62610f	none	audit			
-Morrowind (es)	15617228362348817837	adalid Telvanni	Topic	d475d0f9c73c	none	audit			
+Morrowind (es)	15617228362348817837	adalid Telvanni	Topic	65e6833ce680	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	15647131411600330980	adalid Telvanni	Topic	372fcfa16860	none	audit			
 Morrowind (es)	16328312262614318427	adalid Telvanni	Topic	4f1aa9c4e73e	none	audit			
 Morrowind (es)	19695221401892523088	adalid Telvanni	Topic	f4a5d5f642cb	twin	scan	Debes de ser el Nerevarine	scan rule prophecy	Flagged by the scan's rules (prophecy) and read by the run that added them (RUN-A373, RUN-A374, RUN-A375, RUN-A376, RUN-A377, RUN-A378, RUN-A379).
@@ -7550,7 +7552,7 @@ Morrowind (es)	51593041945121482	ayudarnos a luchar	Topic	909ce6f45b48	none	audi
 Morrowind (es)	254595220250974745	ayudarnos a luchar	Topic	78572e0a6a17	none	audit			
 Morrowind (es)	272732589188839753	ayudarnos a luchar	Topic	648b5272b748	none	audit			
 Morrowind (es)	291602494131264362	ayudarnos a luchar	Topic	74641a0055a3	none	audit			
-Morrowind (es)	2110299153195817823	ayudarnos a luchar	Topic	1fae279cdc04	none	audit			
+Morrowind (es)	2110299153195817823	ayudarnos a luchar	Topic	d0c68283582f	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	2493322934252667793	ayudarnos a luchar	Topic	ba5b53e41a7b	none	audit			
 Morrowind (es)	3241023336851719883	ayudarnos a luchar	Topic	b737e6a0f09c	none	audit			
 Morrowind (es)	16291121432157323898	ayudarnos a luchar	Topic	73876c305f67	none	audit			
@@ -8454,7 +8456,7 @@ Morrowind (es)	109157293168932349	cavernas mortuorias Urshilaku	Topic	a7a5d5fa1b
 Morrowind (es)	197151752525826986	cavernas mortuorias Urshilaku	Topic	a8b0b81bf1fa	none	audit			
 Morrowind (es)	572927692165519564	cazaesclavos	Topic	92b916c98f30	none	sweep-1			
 Morrowind (es)	1034980581580832459	cazaesclavos	Topic	ad7e1950d477	none	audit			
-Morrowind (es)	228095534128791179	cazavampiros	Topic	47a0373c3ed8	none	audit			
+Morrowind (es)	228095534128791179	cazavampiros	Topic	e4f744c9eda5	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	1535020512243728253	cazavampiros	Topic	843670cb01ab	none	audit			
 Morrowind (es)	1815207811721223488	cazavampiros	Topic	40c2ac704a1f	twin	audit	joven vampiro	address	Vocative to the vampire player; for her it is 'joven vampira'.
 Morrowind (es)	1895954131164512304	cazavampiros	Topic	22c88b151fdd	none	audit			
@@ -10405,7 +10407,7 @@ Morrowind (es)	16386309963060430424	Esclavos estúpidos	Topic	071d2de2ae96	none	
 Morrowind (es)	17019239961378926490	Esclavos estúpidos	Topic	17219b928f9e	none	audit			
 Morrowind (es)	17556321133049020413	Esclavos estúpidos	Topic	071d2de2ae96	none	editor			drunk slur (owner, 2026-10-23); no word about the player
 Morrowind (es)	19913142052362123455	Esclavos estúpidos	Topic	071d2de2ae96	none	editor			drunk slur (owner, 2026-10-23); no word about the player
-Morrowind (es)	954930174679211073	escolta	Topic	7165479c17e3	none	audit			
+Morrowind (es)	954930174679211073	escolta	Topic	550149001d46	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	2787118627358723517	escolta	Topic	601a7eb9354e	none	audit			
 Morrowind (es)	29178295052931320816	escolta	Topic	4d31bfa01bc9	none	audit			
 Morrowind (es)	32399121261368227557	escolta	Topic	c0e9f9465327	none	sweep-1			
@@ -10973,7 +10975,7 @@ Morrowind (es)	29926271002741618632	fondos malversados	Topic	f5c6cd742892	none	a
 Morrowind (es)	31537170432200430371	fondos malversados	Topic	c0ef567a9f2c	none	audit			
 Morrowind (es)	31615227692622120602	fondos malversados	Topic	f5c6cd742892	none	audit			a run's verifier judged the line as the run left it
 Morrowind (es)	31925192002227225729	fondos malversados	Topic	194219a62740	none	audit			
-Morrowind (es)	178153472462823046	forajidos homicidas	Topic	5eacca41c4c5	none	audit			
+Morrowind (es)	178153472462823046	forajidos homicidas	Topic	6bc560e0e0ed	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	195281316563177139	forajidos homicidas	Topic	8f938a28e8e9	none	audit			
 Morrowind (es)	1915129571230053201	forajidos homicidas	Topic	57688142c0ca	none	audit			
 Morrowind (es)	30269227881530530954	forajidos homicidas	Topic	102a963c5d31	none	audit			
@@ -17103,7 +17105,7 @@ Morrowind (es)	6322286981906011552	trabajo	Topic	086b1d0b3dd2	none	audit
 Morrowind (es)	7236257792293914681	trabajo	Topic	7e2c733aa5ce	none	audit			
 Morrowind (es)	8709201432335932469	trabajo	Topic	71b53e67c812	none	audit			
 Morrowind (es)	8891108291020417774	trabajo	Topic	76cbf6b098c4	none	audit			
-Morrowind (es)	9713105022672519536	trabajo	Topic	594b93f909f4	none	audit			
+Morrowind (es)	9713105022672519536	trabajo	Topic	b0e29496e568	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	10034124262058012285	trabajo	Topic	775a0321e500	none	audit			
 Morrowind (es)	10188100071119119441	trabajo	Topic	f56ad1a622f3	none	audit			
 Morrowind (es)	10456327091641827268	trabajo	Topic	0984b67815c5	none	audit			
@@ -19105,7 +19107,7 @@ Morrowind (es)	1968950436724985	Hello	Voice	74ee2b362860	none	sweep-1
 Morrowind (es)	2145244015838203	Hello	Voice	37215b42419e	none	sweep-1			
 Morrowind (es)	2169071376711768	Hello	Voice	bc7edebb7434	none	audit			a run's verifier judged the line as the run left it
 Morrowind (es)	2253827959961611	Hello	Voice	bc3cab012522	none	sweep-1			
-Morrowind (es)	2404613965443591	Hello	Voice	d6fc99922348	none	sound-directions			a sound or bracketed stage direction; it names no one
+Morrowind (es)	2404613965443591	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	2410147382092537	Hello	Voice	61c2e05705f8	none	voice-all			a run's verifier judged the line as the run left it
 Morrowind (es)	2865548555599966	Hello	Voice	d0e37dc77964	none	voice-all			a run's verifier judged the line as the run left it
 Morrowind (es)	2947982528815345	Hello	Voice	0c93aeb2a096	none	voice-drift			a run's verifier judged the line as the run left it
@@ -19712,7 +19714,7 @@ Morrowind (es)	280419321600410268	Hello	Voice	083b7707b066	none	voice-clipped			
 Morrowind (es)	280731534177607183	Hello	Voice	f62a842274b1	none	voice-clipped			a run's verifier judged the line as the run left it
 Morrowind (es)	280761334430526152	Hello	Voice	61c21aaed2fe	twin	audit	mi buen amigo, el nórdico	address	Addresses the player: 'mi buena amiga, la nórdica'.
 Morrowind (es)	280882102318173241	Hello	Voice	57a75ec5bd6c	none	voice-clipped			a run's verifier judged the line as the run left it
-Morrowind (es)	281325597841530304	Hello	Voice	d6fc99922348	none	sound-directions			a sound or bracketed stage direction; it names no one
+Morrowind (es)	281325597841530304	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	281932031242338946	Hello	Voice	9b3f00bb16f3	none	editor			the race noun is epicene (bosmer, dunmer, altmer, imperial, khajiita); nothing else names the player
 Morrowind (es)	282032592084327126	Hello	Voice	6bc7a8e68647	none	audit			
 Morrowind (es)	282613318239978837	Hello	Voice	bede8e956d99	twin	audit	Apestoso, desaliñado	predicate adj	Adjectives describe the poorly dressed player (worth-of-clothes filter); 'Apestosa, desaliñada'.
@@ -20191,7 +20193,7 @@ Morrowind (es)	1603130117275167726	Hello	Voice	875a5fd310a5	none	owner			Wording
 Morrowind (es)	1610298861606530104	Hello	Voice	44a0360fce33	none	voice-drift			a run's verifier judged the line as the run left it
 Morrowind (es)	1612329522943812428	Hello	Voice	2bbe006c6fae	none	voice-all			Unsplit in run voice-all: the new wording reads the same to either player.
 Morrowind (es)	1612718372961029011	Hello	Voice	3bb6ce39b1f6	none	voice-all			a run's verifier judged the line as the run left it
-Morrowind (es)	1619283321361917290	Hello	Voice	d6fc99922348	none	sound-directions			a sound or bracketed stage direction; it names no one
+Morrowind (es)	1619283321361917290	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	1619532525284326607	Hello	Voice	e29d22a89146	none	voice-all			a run's verifier judged the line as the run left it
 Morrowind (es)	1620795961276218997	Hello	Voice	92910dd4d184	none	audit			
 Morrowind (es)	1621212097798313233	Hello	Voice	6134f893af47	none	sweep-1			
@@ -20275,7 +20277,7 @@ Morrowind (es)	1927820692181989749	Hello	Voice	413b43edbb26	none	audit
 Morrowind (es)	1940822002277633384	Hello	Voice	97a98a33456c	twin	audit	unidos	plural incl. player	Female speaker plus the player; the masculine plural comes only from the player, so a female player needs 'muy unidas'.
 Morrowind (es)	1940913822979811863	Hello	Voice	49053570ea73	none	sweep-1			
 Morrowind (es)	1944127328613410493	Hello	Voice	057f015dfcbf	none	voice-all			a run's verifier judged the line as the run left it
-Morrowind (es)	1946329147148328494	Hello	Voice	d6fc99922348	none	sound-directions			a sound or bracketed stage direction; it names no one
+Morrowind (es)	1946329147148328494	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	1948923302870224776	Hello	Voice	ce0595cfb53c	none	voice-drift			a run's verifier judged the line as the run left it
 Morrowind (es)	1951097692628917427	Hello	Voice	3bc82ceab5e4	none	voice-all			a run's verifier judged the line as the run left it
 Morrowind (es)	1953262561220913919	Hello	Voice	5bba0eb4d7a5	none	audit			
@@ -20286,7 +20288,7 @@ Morrowind (es)	1962917093108967922	Hello	Voice	67f5dcf5d83e	none	sweep-1
 Morrowind (es)	1964821242255001643	Hello	Voice	ad588402cf0e	none	sweep-1			
 Morrowind (es)	1967024612652620226	Hello	Voice	8d983ea243a9	none	audit			
 Morrowind (es)	1967116951513131270	Hello	Voice	716b543ff26d	none	audit			a run's verifier judged the line as the run left it
-Morrowind (es)	1967920901919225952	Hello	Voice	d6fc99922348	none	sound-directions			a sound or bracketed stage direction; it names no one
+Morrowind (es)	1967920901919225952	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	1976018817322535404	Hello	Voice	68ff93b28332	none	audit			
 Morrowind (es)	1977216294786910603	Hello	Voice	689f22046721	none	audit			
 Morrowind (es)	1978614598308081579	Hello	Voice	1603c0644086	none	audit			
@@ -20946,10 +20948,10 @@ Morrowind (es)	12749294002187514334	Hello	Voice	199c45b40783	none	sweep-1
 Morrowind (es)	12781225482772519869	Hello	Voice	6efc743ac429	none	sweep-1			
 Morrowind (es)	12927203401706918513	Hello	Voice	eafd8614068d	none	audit			
 Morrowind (es)	12935114581274510019	Hello	Voice	a8fbdc73eabb	twin	critic	el orco	third person	"Can the <race> speak?" names the player by her race; she is "la <race>".
-Morrowind (es)	12936188901237726115	Hello	Voice	d6fc99922348	none	sound-directions			a sound or bracketed stage direction; it names no one
+Morrowind (es)	12936188901237726115	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	12936239422645630983	Hello	Voice	71684d833b2a	none	editor			the race noun is epicene (bosmer, dunmer, altmer, imperial, khajiita); nothing else names the player
 Morrowind (es)	12937120761809129347	Hello	Voice	9ae304d486c1	none	voice-bf			a run's verifier judged the line as the run left it
-Morrowind (es)	12950305701547621549	Hello	Voice	d6fc99922348	none	sweep-1			
+Morrowind (es)	12950305701547621549	Hello	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	12954240622064425225	Hello	Voice	bd3c7b6bc24f	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
 Morrowind (es)	12960262872995410926	Hello	Voice	1a522bceca5b	twin	critic	Este	third person	"This warmblood" names the player; she is "Esta sangre caliente".
 Morrowind (es)	12982290581745313400	Hello	Voice	1cfdeab94979	none	voice-bf			a run's verifier judged the line as the run left it
@@ -21463,7 +21465,7 @@ Morrowind (es)	122102080441114224	Hit	Voice	01fca1829a57	none	dec-0572			a cry r
 Morrowind (es)	122353114879042862	Hit	Voice	deb80658b252	none	audit			
 Morrowind (es)	123863762267212302	Hit	Voice	cfccd5bba491	none	said			a run's verifier judged the line as the run left it
 Morrowind (es)	127316353159920267	Hit	Voice	7e7e3d3aeda7	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
-Morrowind (es)	131331677419394377	Hit	Voice	2e331f9ba92b	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
+Morrowind (es)	131331677419394377	Hit	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	135353266165374082	Hit	Voice	5535efefab98	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
 Morrowind (es)	136527448312414132	Hit	Voice	c375eba74903	none	sweep-1			
 Morrowind (es)	138274582846718377	Hit	Voice	5535efefab98	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
@@ -21539,7 +21541,7 @@ Morrowind (es)	320295021871218416	Hit	Voice	a67975f4caa6	none	dec-0572			a cry r
 Morrowind (es)	333924874155453103	Hit	Voice	439ceaba1648	none	said			a run's verifier judged the line as the run left it
 Morrowind (es)	394910091186532313	Hit	Voice	3a91248db1d5	none	audit			
 Morrowind (es)	411059061963932003	Hit	Voice	c375eba74903	none	RUN-A420			a cry spelled as its sound (DEC-0538(3)): no word for the player
-Morrowind (es)	426513568246651358	Hit	Voice	2e331f9ba92b	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
+Morrowind (es)	426513568246651358	Hit	Voice	10f31eabe6b3	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Morrowind (es)	445076791475716863	Hit	Voice	7e7e3d3aeda7	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
 Morrowind (es)	462020851259633687	Hit	Voice	a9f7b5cf30d9	none	dec-0572			a cry respelled or bracketed under DEC-0572; names no one
 Morrowind (es)	463380871326512752	Hit	Voice	c375eba74903	none	sweep-1			
@@ -22260,7 +22262,7 @@ Tribunal (es)	1390398751530823726	Greeting 1	Greeting	c4b3de659f89	none	audit
 Tribunal (es)	1429622655126785090	Greeting 1	Greeting	0aae9888ae29	none	audit			
 Tribunal (es)	1430791661045525159	Greeting 1	Greeting	9df6a0fd150e	none	audit			
 Tribunal (es)	1447589373010017113	Greeting 1	Greeting	246e843cfcb6	none	audit			
-Tribunal (es)	1461824651463326415	Greeting 1	Greeting	6b0fddeb1ca0	none	audit			
+Tribunal (es)	1461824651463326415	Greeting 1	Greeting	ad0d051a8908	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Tribunal (es)	1498210015142729025	Greeting 1	Greeting	30a71b0b3918	none	audit			
 Tribunal (es)	1513169501359923535	Greeting 1	Greeting	f611c6e0d79c	none	audit			
 Tribunal (es)	1536320159124722775	Greeting 1	Greeting	9f775be1dfba	none	sweep-1			
@@ -23562,7 +23564,7 @@ Tribunal (es)	6775227321695119275	Guardia Real	Topic	518485eff250	none	sweep-1
 Tribunal (es)	17840286631969629920	Guardia Real	Topic	b81e1d2ffe0b	none	audit			
 Tribunal (es)	20608127451746328861	Guardia Real	Topic	38e52b298c15	none	audit			
 Tribunal (es)	25678255861566424979	Guardia Real	Topic	178c2887833d	none	audit			
-Tribunal (es)	30504325572407024993	Guardia Real	Topic	7f70fae0c708	none	sweep-1			
+Tribunal (es)	30504325572407024993	Guardia Real	Topic	0315b7d303f2	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Tribunal (es)	1155224385443820137	hablar con ella directamente	Topic	66d3b446f73b	none	audit			
 Tribunal (es)	2852108441242587	hablar con un dwemer	Topic	5fb6ed4072ff	none	audit			
 Tribunal (es)	62042115558519330	hablar con un dwemer	Topic	861b6a67aaf0	none	audit			
@@ -23959,7 +23961,7 @@ Tribunal (es)	228613792772310932	mujeres	Topic	8b84b04e454a	none	audit
 Tribunal (es)	641875801309022132	mujeres	Topic	34a9d88880c4	none	audit			
 Tribunal (es)	1151991582208817273	mujeres	Topic	ec875b2e2585	none	audit			
 Tribunal (es)	1297418521234289117	mujeres	Topic	fad099a533f5	none	audit			
-Tribunal (es)	1304024596181696281	mujeres	Topic	77f0a2674e9f	none	sweep-1			
+Tribunal (es)	1304024596181696281	mujeres	Topic	de32af446553	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Tribunal (es)	2274020734118868637	mujeres	Topic	682d18f9b7a1	none	audit			
 Tribunal (es)	2840935621623325581	mujeres	Topic	da27218838f1	none	audit			
 Tribunal (es)	2931480392104828949	mujeres	Topic	9feba020b919	none	audit			
@@ -23976,7 +23978,7 @@ Tribunal (es)	19621136221514632135	mujeres	Topic	67db7956cd65	none	audit
 Tribunal (es)	22113202202371226133	mujeres	Topic	1f7d40ffade4	twin	audit	un buen amigo	predicate noun	Fons Beren says the player is a good friend; a female player is 'una buena amiga'.
 Tribunal (es)	26199107632891528785	mujeres	Topic	f08af42bf462	none	audit			
 Tribunal (es)	27815193322859824972	mujeres	Topic	c97c5713a338	none	audit			
-Tribunal (es)	28262118851937617242	mujeres	Topic	eea51fb4243d	none	audit			a run's verifier judged the line as the run left it
+Tribunal (es)	28262118851937617242	mujeres	Topic	ef68654a9dee	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Tribunal (es)	28315260191493321827	mujeres	Topic	d0ca3bb1f38d	none	audit			
 Tribunal (es)	28438313312663818055	mujeres	Topic	0e2e24f447f2	none	audit			
 Tribunal (es)	1723296612060123211	Museo de los Artefactos	Topic	b5006be03968	none	audit			a run's verifier judged the line as the run left it
@@ -24114,7 +24116,7 @@ Tribunal (es)	2894974811191817648	poción de curar enfermedad	Topic	742a619904f2
 Tribunal (es)	4411143583193427803	poción de curar enfermedad	Topic	6a2cab2031da	none	audit			
 Tribunal (es)	24482223042720114580	poción de curar enfermedad	Topic	a8c07d2b0609	none	audit			
 Tribunal (es)	27375267592078831537	poción de curar enfermedad	Topic	ae185e4f5c13	none	audit			
-Tribunal (es)	27785258943066318294	poción de curar enfermedad	Topic	d051312a95e2	none	audit			a run's verifier judged the line as the run left it
+Tribunal (es)	27785258943066318294	poción de curar enfermedad	Topic	fce0d2516723	none	dec-0572-hmpf			only the grunt spelling changed (DEC-0572); the earlier none verdict stands; names no one
 Tribunal (es)	27939291683171218575	poción de curar enfermedad	Topic	f5c65eba7edc	none	audit			
 Tribunal (es)	28679164531935031508	poción de curar enfermedad	Topic	f5c65eba7edc	none	audit			
 Tribunal (es)	29419310211030213826	poción de curar enfermedad	Topic	383586da541a	none	audit			

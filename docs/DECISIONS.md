@@ -1649,7 +1649,7 @@ Rejected: "Este khajiita" (adds a demonstrative the English lacks); first person
 
 ## DEC-0572. A cry is a short Spanish interjection or a bracket (2026-11-03, amends DEC-0538)
 
-Rule: A cry is spelled only as a short Spanish interjection, letters stretched as heard ("¡Agh!", "¡Arrgh!", "¡Ugh!", "¡Uf!", "¡Ja!"; "Grunt." stays "¡Ungh!", owner, 2026-10-27). English-only onomatopoeia takes its Spanish match: Oof and Oomph are "¡Uf!", Hrmph "¡Mmf!". A longer or mixed sound, or one no transcription confirms, takes a bracketed description ("[Gime]", "[Grita]", "[Gruñe]", "[Sisea]", "[Tose]"). A Spanish word for a sound stays ("Miau.", "Hmmm."). One English description takes one form.
+Rule: A cry is spelled only as a short Spanish interjection, letters stretched as heard ("¡Agh!", "¡Arrgh!", "¡Ugh!", "¡Uf!", "¡Ja!"; "Grunt." stays "¡Ungh!", owner, 2026-10-27). English-only onomatopoeia takes its Spanish match: Oof and Oomph are "¡Uf!"; Hmph, Hmmph and Hrmph, one closed-mouth grunt, are "¡Hmpf!" alone and "Hmpf" opening a sentence (owner, 2026-11-05). A longer or mixed sound, or one no transcription confirms, takes a bracketed description ("[Gime]", "[Grita]", "[Gruñe]", "[Sisea]", "[Tose]"). A Spanish word for a sound stays ("Miau.", "Hmmm."). One English description takes one form.
 
 Why: core had copied PfP's English transcriptions ("Sssgrrargh.") letter for letter, which a Spanish player reads as nonsense (owner, 2026-11-03).
 
