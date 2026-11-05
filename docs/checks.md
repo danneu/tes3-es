@@ -131,6 +131,21 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: TOOL-0560.
 
+### `script-compile`
+
+- Guards: every Script and dialogue result a build's own plugins win
+  compiles under OpenMW's grammar (`danmw-inspect compile`) where the
+  English record it came from compiles: core's build, the errata over
+  every mod layer, and each mod layer's build. A record with no English
+  source, or two, fails.
+- Report: the log names each failure's record, line and reason; a
+  record whose English is refused too is listed as `reported`, not gated.
+- Fix: repair the Spanish line (a lost quote, a mistyped argument). A
+  record with no source: see `tools/checks/script_compile.py`.
+- Keep: none. An English refusal danmw should accept is the owner's
+  call, in danmw.
+- Rule: TOOL-0584.
+
 ### `spell`
 
 - Guards: hunspell es_ES knows every word of the layer's Spanish.
@@ -553,7 +568,8 @@ and **Rule** (the log entry that holds the why).
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-parity`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
-`glyphs`, `variety`, `notes` and `said` (TOOL-0484, TOOL-0492, TOOL-0539). Their entries above
+`glyphs`, `variety`, `notes`, `said` and `script-compile` (TOOL-0484,
+TOOL-0492, TOOL-0539, TOOL-0584). Their entries above
 apply. Its `build` generates the plugin (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are

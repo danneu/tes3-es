@@ -146,6 +146,9 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],
         'variety': ['just', 'variety', layer],
         'notes': ['python3', '-m', 'tools.checks.notes', '--layer', layer],
+        # Every Script and result the plugin wins compiles where its source
+        # record does in the English mod (tools/checks/script_compile.py).
+        SCRIPT_COMPILE: ['python3', '-m', 'tools.checks.script_compile', '--layer', layer],
     }
     return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
 
@@ -173,6 +176,10 @@ EXIT_ONLY: frozenset[str] = frozenset({'align', 'build'})
 ERRATA_BUILD = 'errata-build'
 # The check of what that build wrote against the set, after it.
 ERRATA_BASE = 'errata-base'
+# The script gate reads core's built plugins and the errata, which masters
+# every mod layer's plugin (tools/checks/script_compile.py), so it waits for
+# the build and the errata build (`after_of`).
+SCRIPT_COMPILE = 'script-compile'
 # Who hears each line in each shipped build, which reads every build's
 # plugins, so it waits for the errata build too (tools/checks/audience.py).
 AUDIENCE = 'audience'
@@ -183,7 +190,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     `align` unless it is in BESIDE_ALIGN; the errata build waits for
     the layer's build and every mod layer's build, and the `errata`
     check also for the errata build, and the errata base and audience
-    checks for it alone. A mod layer's `mod-source` waits
+    checks for it alone; the script gate for `align`, the build and the
+    errata build. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build (which seals the layer's
@@ -201,6 +209,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = ('align', ERRATA_BUILD)
     elif name in (ERRATA_BASE, AUDIENCE):
         wanted = (ERRATA_BUILD,)
+    elif name == SCRIPT_COMPILE:
+        wanted = ('align', 'build', ERRATA_BUILD)
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
     elif base == 'mod-source':
@@ -243,6 +253,12 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # No script line is longer than the Construction Set compiles
         # (tools/checks/script_lines.py).
         'script-lines': ['python3', '-m', 'tools.checks.script_lines', '--layer', layer],
+        # Every Script and result core's build and the errata win compiles
+        # where its English does, under OpenMW's grammar through
+        # danmw-inspect (tools/checks/script_compile.py, plan/261104-2045/D3).
+        # It reads the built plugins and align's sources, so it waits for
+        # them (`after_of`).
+        SCRIPT_COMPILE: ['python3', '-m', 'tools.checks.script_compile', '--layer', layer],
         # Fails unless the current shell's hunspell and DICPATH are the
         # flake dev shell's (tools/checks/spell_env.py).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -864,6 +880,15 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == 'headers':
         count = one_count(r'^headers: (\d+) problems, \d+ plugins$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0
+    if name == SCRIPT_COMPILE:
+        found = re.findall(r'^script-compile: (\d+) problems, (\d+) reported, \d+ judged$',
+                           stdout + '\n' + stderr, re.MULTILINE)
+        if len(found) != 1:
+            raise ValueError('missing or ambiguous script-compile summary')
+        problems, reported = (int(n) for n in found[0])
+        # A record whose English is refused is reported, never a gate
+        # (plan/261104-2045/AR1).
+        return {'problems': problems, 'reported': reported}, problems == 0
     if name == 'script-lines':
         count = one_count(r'^script-lines: (\d+) problems, \d+ scripts$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

@@ -1,0 +1,75 @@
+"""Tiny TES3 plugins written byte by byte, for tests that hand real plugin
+files to danmw-inspect (tests/test_script_compile.py). Only the records
+and subrecords the script compiler reads: a header, scripts, dialogues
+and their lines. The layout follows danmw's own encoder
+(rs/crates/formats/src/encode.rs in danmw)."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+import struct
+
+KINDS = {'Topic': 0, 'Voice': 1, 'Greeting': 2, 'Persuasion': 3, 'Journal': 4}
+
+
+def sub(tag: bytes, data: bytes) -> bytes:
+    return tag + struct.pack('<I', len(data)) + data
+
+
+def record(tag: bytes, body: bytes) -> bytes:
+    return tag + struct.pack('<III', len(body), 0, 0) + body
+
+
+def z(text: str) -> bytes:
+    return text.encode('cp1252') + b'\0'
+
+
+@dataclass(frozen=True)
+class Script:
+    id: str
+    lines: tuple[str, ...]
+
+    def encode(self) -> bytes:
+        name = self.id.encode('cp1252').ljust(32, b'\0')
+        text = '\r\n'.join((f'Begin {self.id}', *self.lines, 'End')).encode('cp1252')
+        return record(b'SCPT', sub(b'SCHD', name + bytes(20)) + sub(b'SCTX', text))
+
+
+@dataclass(frozen=True)
+class Dialogue:
+    id: str
+    kind: str = 'Topic'
+
+    def encode(self) -> bytes:
+        return record(b'DIAL', sub(b'NAME', z(self.id)) + sub(b'DATA', bytes([KINDS[self.kind]])))
+
+
+@dataclass(frozen=True)
+class Line:
+    """A line of the dialogue before it, with no speaker."""
+    id: str
+    previous: str = ''
+    next: str = ''
+    result: str = ''
+    text: str = 'Hm.'
+
+    def encode(self) -> bytes:
+        data = struct.pack('<ii', 0, 0) + bytes([0xff, 0xff, 0xff, 0])
+        body = (sub(b'INAM', z(self.id)) + sub(b'PNAM', z(self.previous))
+                + sub(b'NNAM', z(self.next)) + sub(b'DATA', data)
+                + sub(b'NAME', self.text.encode('cp1252')))
+        if self.result:
+            body += sub(b'BNAM', self.result.encode('cp1252'))
+        return record(b'INFO', body)
+
+
+def plugin(path: Path, masters: list[str], records: list[Script | Dialogue | Line]) -> Path:
+    """Write a plugin of `records` over `masters` (file names) to `path`."""
+    hedr = struct.pack('<fI', 1.3, 0) + bytes(32 + 256) + struct.pack('<I', 0)
+    body = sub(b'HEDR', hedr)
+    for master in masters:
+        body += sub(b'MAST', z(master)) + sub(b'DATA', struct.pack('<Q', 0))
+    out = record(b'TES3', body) + b''.join(r.encode() for r in records)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(out)
+    return path

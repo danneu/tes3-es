@@ -90,6 +90,12 @@ though it is never a row of the table (`script_coverage`).
 entry the fallback paired under another id, the English entry it pairs
 with (`IdPair`). The table keeps only the English text, so this is how
 tools/checks/errata.py finds the master's record of a regenerated id.
+
+<out>.sources.tsv (topic, id, en_topic, en_id, match, layer) names, for
+every Spanish DialogueInfo the table pairs, the English record it pairs
+with, whatever the match: the same id, a regenerated one, or the line a
+sex copy or a female twin copies (`SourceRow`). A loose match with two
+English candidates has two rows. tools/checks/script_compile.py reads it.
 """
 
 from __future__ import annotations
@@ -145,6 +151,21 @@ class IdPair(TypedDict):
 
 
 IDS_COLUMNS = ("topic", "id", "en_topic", "en_id", "layer")
+
+
+class SourceRow(TypedDict):
+    """The English record one Spanish DialogueInfo translates, as the
+    alignment found it, whatever the match (written to <out>.sources.tsv,
+    `sources_path`). A record with two rows has two English candidates."""
+    topic: str      # the Spanish topic
+    id: str         # the Spanish id
+    en_topic: str   # the English topic, folded
+    en_id: str      # the English id, folded
+    match: str
+    layer: str
+
+
+SOURCES_COLUMNS = ("topic", "id", "en_topic", "en_id", "match", "layer")
 
 
 class CoverageRow(TypedDict):
@@ -1266,7 +1287,8 @@ def copy_source(rec: dict[str, Any], ti: int,
 def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFile],
                 parent_fields: FieldView, coverage: Coverage | None = None, *,
                 master: Callable[[str], str], registry: Registry,
-                pairs: list[IdPair] | None = None
+                pairs: list[IdPair] | None = None,
+                source_rows: list[SourceRow] | None = None
                 ) -> tuple[list[AlignedRow], FieldView, list[CandidateRow]]:
     """Align one content layer without collapsing Spanish plugin copies.
 
@@ -1274,7 +1296,8 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
     topic registry. `coverage`, when given, also collects the fields that
     end up on neither side of a pair; see `Coverage`. `pairs`, when given,
     collects each DialogueInfo the fallback paired under another id
-    (`IdPair`). Neither changes a single aligned row.
+    (`IdPair`), and `source_rows` the English record each Spanish DialogueInfo
+    translates (`SourceRow`). None of them changes a single aligned row.
     """
     from tools.tree import provenance
 
@@ -1312,6 +1335,10 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
         script_coverage(coverage, en_files, es_files, layer)
 
     rows: dict[tuple[str, ...], AlignedRow] = {}
+    # One SourceRow per (Spanish topic, id, English topic, id): a record
+    # copied into two plugins is one record.
+    found_sources: dict[tuple[str, str, str, str], SourceRow] | None = (
+        None if source_rows is None else {})
     for identity, source, ti, rec in copies:
         k = identity[:2]
         how = MATCH_ID
@@ -1370,6 +1397,12 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
             if en_fields is not None:
                 sources = [en_sources[k]]
                 en_keys = list(en_identities[k])
+        if found_sources is not None and en_fields is not None and k[0] == "DialogueInfo":
+            for en_key in en_keys:
+                found_sources.setdefault(
+                    (es_topics[ti][0], k[1], en_key[2], en_key[1]),
+                    SourceRow(topic=es_topics[ti][0], id=k[1], en_topic=en_key[2],
+                              en_id=en_key[1], match=how, layer=layer))
         if en_fields is None:
             if coverage is not None:
                 for field, es_text in texts(rec):
@@ -1412,16 +1445,19 @@ def align_layer(layer: str, en_files: list[SourceFile], es_files: list[SourceFil
                 seen_candidates.add(key)
                 candidates.append(CandidateRow(topic=topic, id=iid, speaker=speaker,
                                                en=text, layer=layer, en_sources=[source]))
+    if source_rows is not None and found_sources is not None:
+        source_rows.extend(found_sources[k] for k in sorted(found_sources))
     return [rows[k] for k in sorted(rows)], effective, candidates
 
 
-def align_tree(layout: Tree, name: str | None
+def align_tree(layout: Tree, name: str | None, source_rows: list[SourceRow] | None = None
                ) -> tuple[list[AlignedRow], list[CandidateRow], Coverage, list[IdPair]]:
     """Align a layer with its ancestry, parents first (plan/261020-0900/D4).
 
     Each layer reads its parent's English masters plus its own and its own
     Spanish plugin directories; a field it leaves unchanged keeps its
-    parent's scope. Every master comes from a layer.toml.
+    parent's scope. Every master comes from a layer.toml. `source_rows`,
+    when given, collects each layer's `SourceRow`s.
     """
     from tools.tree import provenance, said
 
@@ -1447,7 +1483,8 @@ def align_tree(layout: Tree, name: str | None
         aligned, effective, spare = align_layer(
             layer.id, en_files, es_files, views[parent] if parent else {}, coverage,
             master=layout.file_master,
-            registry=read_topics(layout.place(layer.id, "topics")), pairs=pairs)
+            registry=read_topics(layout.place(layer.id, "topics")), pairs=pairs,
+            source_rows=source_rows)
         views[layer.id], english_files[layer.id] = effective, en_files
         rows.extend(aligned)
         candidates.extend(spare)
@@ -1465,7 +1502,8 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
                         "(default: the root layer)")
     args = parser.parse_args(argv[1:])
     try:
-        rows, candidates, coverage, pairs = align_tree(layout or tree(), args.layer)
+        source_rows: list[SourceRow] = []
+        rows, candidates, coverage, pairs = align_tree(layout or tree(), args.layer, source_rows)
     except (ValueError, OSError, KeyError, LayoutError) as exc:
         parser.error(str(exc))
 
@@ -1512,6 +1550,12 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
         ids.write("\t".join(IDS_COLUMNS) + "\n")
         for pair in sorted(pairs, key=lambda p: (p["layer"], p["topic"].lower(), p["id"])):
             ids.write("\t".join(esc(pair[c]) for c in IDS_COLUMNS) + "\n")
+    # Each Spanish line's English record, for tools/checks/script_compile.py,
+    # which judges a translated result against the English it came from.
+    with atomic_text(sources_path(args.out)) as found:
+        found.write("\t".join(SOURCES_COLUMNS) + "\n")
+        for source in source_rows:
+            found.write("\t".join(esc(source[c]) for c in SOURCES_COLUMNS) + "\n")
 
     fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
     print(f"align: {len(rows)} fields written to {args.out} "
@@ -1532,6 +1576,24 @@ def coverage_path(out_path: str) -> str:
 def id_pairs_path(out_path: str) -> str:
     """The sidecar next to <out.tsv> holding the fallback's id pairs."""
     return sidecar_path(out_path, "ids")
+
+
+def sources_path(out_path: str) -> str:
+    """The sidecar next to <out.tsv> holding each Spanish line's English record."""
+    return sidecar_path(out_path, "sources")
+
+
+def read_sources(path: str | os.PathLike[str]) -> list[SourceRow]:
+    """The rows of <out>.sources.tsv; OSError when align has not written it."""
+    out: list[SourceRow] = []
+    with open(path, encoding="utf-8") as f:
+        next(f, None)
+        for line in f:
+            cells = line.rstrip("\n").split("\t")
+            if len(cells) == len(SOURCES_COLUMNS):
+                out.append(SourceRow(topic=cells[0], id=cells[1], en_topic=cells[2],
+                                     en_id=cells[3], match=cells[4], layer=cells[5]))
+    return out
 
 
 def read_id_pairs(path: str | os.PathLike[str]) -> list[IdPair]:

@@ -100,6 +100,7 @@ SPAWNS: dict[str, frozenset[str]] = {
     'mod-source': frozenset({'tes3conv'}),
     'build': frozenset({'tes3conv'}),
     'errata-build': frozenset({'tes3conv'}),
+    'script-compile': frozenset({'danmw-inspect'}),
 }
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.
@@ -343,6 +344,20 @@ def declared(name: str, root: Path, env: dict[str, str],
                              env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                              check=True).stdout
         return {'git ls-files': hashlib.sha256(out).hexdigest()}
+    if name == 'script-compile':
+        # danmw-inspect reads each plugin file it is handed, in order
+        # (tools/checks/script_compile.py#load_orders): every load order,
+        # each file by path and content, a missing one as None.
+        from tools.layout import Tree  # the layout imports much this module never needs
+        from tools.checks.script_compile import InspectError, load_orders
+        layer = command[-1] if command else None
+        hashes = Hashes(root)
+        try:
+            orders = load_orders(Tree(root), layer or '', env.get('MW_DATA', ''))
+        except (InspectError, OSError, ValueError) as error:
+            return {'danmw-inspect': f'unreadable: {error}'}
+        return {'danmw-inspect': [[[path, hashes.file(path)] for path in order]
+                                  for order in orders]}
     if name == 'spell':
         # hunspell finds es_ES in the working directory, DICPATH, then its
         # defaults, and reads a personal dictionary from HOME. A store path

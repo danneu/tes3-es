@@ -6,7 +6,7 @@
   # commit in the URL, so `nix flake update` never moves it; a danmw change
   # reaches the checks only by editing this rev. danmw keeps its own
   # nixpkgs, the one its tests ran on.
-  inputs.danmw.url = "git+ssh://git@github.com/danneu/danmw?dir=rs&rev=d0901fddad68ac28875f65b32350acd565f0800a";
+  inputs.danmw.url = "git+ssh://git@github.com/danneu/danmw?dir=rs&rev=dd7e5f48ffa20454545425e9a7ac0cf799581734";
 
   outputs =
     { self, nixpkgs, danmw }:

@@ -216,3 +216,24 @@ conversation.
   belong to C3 to C5, which add the checks that run the tool; C2 keys
   only the tool itself. PO2 was shown on aarch64-darwin alone
   (`nix develop -c danmw-inspect` prints its usage); Linux is unbuilt here.
+- C3: the pin moved to danmw `dd7e5f48f`. At `d0901fdda` danmw refused
+  core's build: it could not read a deleted interior cell (core deletes
+  each renamed one) and read a script's text past its first NUL, where
+  OpenMW stops (`components/esm3/esmreader.cpp#ESMReader::getStringView`).
+- C3: D3 is a new check, `script-compile`, in core's set and each mod
+  layer's. Core's provenance is align's: a new `aligned.sources.tsv`
+  (`tools/tree/align.py#SourceRow`) publishes the English record
+  `align_layer` already pairs each Spanish line with. A mod's comes from
+  `tools/mods/generate.py#mapped_states`, reversed.
+- C3: the errata is judged as its own build (owner's go-ahead through the
+  orchestrator): its header masters both mod plugins, so its Spanish load
+  order is the masters, core, every mod in tree order and the errata, and
+  only the records the errata wins are judged. The errata copies a
+  record's last definition in the set, so one a mod's build defines is
+  judged against that mod's source and English, any other against core's.
+  So core's check waits for the errata build too.
+- C3: danmw-inspect folds case by ASCII alone, the Python maps by `lower`;
+  two records only the latter joins fail rather than shadow each other. A
+  source with no outcome passes only while it is live with no result text.
+- C3: only compile success is compared: a Spanish copy may be refused for
+  another kind of error than its English (the forged land deed's Choice).

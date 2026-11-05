@@ -1267,3 +1267,11 @@ Rule: the dev shell takes `danmw-inspect` from the private danmw repo over SSH, 
 Why: the script gate, the locals and the merge check ask OpenMW's rules through danmw (plan/261104-2045/D2).
 
 Rejected: building from a local danmw checkout (unpinned); listing it in the build record, which made every pin bump rebuild every mod for nothing.
+
+## TOOL-0584. A translated script or result compiles where its English does (2026-11-05)
+
+Rule: `script-compile` (`tools/checks/script_compile.py`) runs `danmw-inspect compile` over each build's English and Spanish load orders: core; the errata over every mod; each mod. Every Script and result the build's plugins win must compile if its English source does; success alone is compared. The source comes from align's `sources` sidecar or a mod build's keys (`generate.py#mapped_states`), a mod's for an errata record it defines; none, two or a dead one fails. An English refusal is reported, not gated. The cache keys each load order's files.
+
+Why: a lost quote or mistyped argument showed only in game (plan/261104-2045/D3). The pin moved to danmw dd7e5f48f, which reads deleted cells and NUL-ended script text as OpenMW does; before, it could not read our builds.
+
+Rejected: matching by id (plan/261104-2045/RI8); gating English refusals (RI4); comparing error kinds.

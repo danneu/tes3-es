@@ -119,6 +119,12 @@ class AlignmentTests(unittest.TestCase):
             row["es_sources"] = json.loads(row["es_sources"])
         return rows
 
+    def source_rows(self) -> set[tuple[str, str, str, str, str]]:
+        """(topic, id, English topic, English id, match) of each Spanish
+        line in the last run's sources sidecar."""
+        return {(r["topic"], r["id"], r["en_topic"], r["en_id"], r["match"])
+                for r in align.read_sources(align.sources_path(str(self.output)))}
+
     def assert_rejected(self, diagnostic: str, layer: str | None = None) -> None:
         self.output.write_text("existing aligned data\n", encoding="utf-8")
         self.candidates.write_text("existing candidates\n", encoding="utf-8")
@@ -201,6 +207,10 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(rows[("child", "Second")]["en"], "Second English")
         self.assertEqual(rows[("child", "First")]["scope"], "core")
         self.assertEqual(rows[("child", "Second")]["scope"], "child")
+        # Each layer's copy of a reused id names its own topic's English.
+        self.assertEqual(self.source_rows(), {
+            ("First", "reused", "first", "reused", "id"),
+            ("Second", "reused", "second", "reused", "id")})
 
     def test_regenerated_ids_fallback_stays_within_each_topic(self) -> None:
         english = self.dialogue("First", "First English", entry="original", speaker="one")
@@ -213,6 +223,9 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual(rows["First"]["en"], "First English")
         self.assertEqual(rows["Second"]["en"], "Second English")
         self.assertEqual({r["match"] for r in rows.values()}, {"topic+filters"})
+        self.assertEqual(self.source_rows(), {
+            ("First", "reused", "first", "original", "topic+filters"),
+            ("Second", "reused", "second", "original", "topic+filters")})
 
     def test_the_fallbacks_id_pairs_are_written_beside_the_table(self) -> None:
         english = self.dialogue("First", "First English", entry="original", speaker="one")
@@ -359,6 +372,10 @@ class AlignmentTests(unittest.TestCase):
                           "copyf": "player-sex-copy"})
         self.assertEqual({r["en"] for r in rows.values()}, {"I am a priest."})
         self.assertEqual(self.coverage_ids(), set())
+        # Under the renamed topic, every half traces to the one English line.
+        self.assertEqual({row[:4] for row in self.source_rows()},
+                         {("mi oficio", i, "my trade", "orig")
+                          for i in ("orig", "origf", "copy", "copyf")})
 
     def test_a_twin_takes_its_male_lines_english_not_a_look_alike_neighbours(self) -> None:
         # Regression (STATUS A377): Zainab's 10508252262594319629 follows
