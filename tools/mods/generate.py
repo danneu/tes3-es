@@ -2003,14 +2003,18 @@ def emitted_source(layout: Tree, layer: str,
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused]
 
 
-def publish(records: list[Record], built: Path, target: Path) -> None:
-    """Write the plugin `target` and its records `built`, each replaced
-    whole, the records last (plan/261104-1610/D5): the records are new
-    JSON beside the old until the plugin converted from them is in place.
-    A failed conversion leaves both old files, and an interruption before
-    the records move leaves the old records, which the record of their
-    build vouches for only while their inputs hold
-    (tools/build/record.py), so a stale layer stays stale."""
+def publish(records: list[Record], built: Path, target: Path,
+            sides: dict[Path, str | None] | None = None) -> None:
+    """Write the plugin `target`, the side files `sides` (each path's new
+    text, or None for one this build does not write) and the records
+    `built`, each replaced whole, the records last (plan/261104-1610/D5,
+    plan/261104-2045/D6): everything is new beside the old until the
+    plugin converted from the records is in place. A failed conversion
+    leaves every old file, and an interruption before the records move
+    leaves the old records, which the record of their build vouches for
+    only while their inputs hold (tools/build/record.py), so a stale layer
+    stays stale. So records a current record vouches for always have the
+    side files of their own build beside them."""
     built.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=built.parent) as scratch:
         # tes3conv reads the file type from the name, so the new records
@@ -2018,7 +2022,19 @@ def publish(records: list[Record], built: Path, target: Path) -> None:
         new = Path(scratch) / built.name
         new.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
                        encoding='utf-8')
+        staged: dict[Path, Path | None] = {}
+        for path, text in (sides or {}).items():
+            if text is None:
+                staged[path] = None
+                continue
+            staged[path] = Path(scratch) / path.name
+            staged[path].write_text(text, encoding='utf-8')
         mod_source.tes3conv(new, target)
+        for path, side in staged.items():
+            if side is None:
+                path.unlink(missing_ok=True)
+            else:
+                os.replace(side, path)
         os.replace(new, built)
 
 
@@ -2031,11 +2047,7 @@ def build(layout: Tree, layer: str) -> int:
         print(f'generate: layer {name} is no mod layer', file=sys.stderr)
         return 1
     report = refusal_report(layout, name)
-    report.unlink(missing_ok=True)
-    placed = placed_json(layout, name)
-    placed.unlink(missing_ok=True)
-    listed = strings_report(layout, name)
-    listed.unlink(missing_ok=True)
+    draft = layout.layer(name).draft
     try:
         made = generate(layout, name)
     except GenerateError as error:
@@ -2043,22 +2055,25 @@ def build(layout: Tree, layer: str) -> int:
             print(f'generate: {line}', file=sys.stderr)
         print(f'generate: nothing built', file=sys.stderr)
         return 1
+    # The files the checks read beside the records: replaced with them, so
+    # a failed or cut build leaves the last build's whole (`publish`).
+    sides: dict[Path, str | None] = {strings_report(layout, name): strings_text(made.strings),
+                                     placed_json(layout, name): None, report: None}
+    if draft:
+        total = sum(1 for rec in mod_source.load(layout, name).records
+                    if rec.get('type') not in ('Header', 'TES3'))
+        sides[placed_json(layout, name)] = json.dumps(made.placed, indent=2,
+                                                      ensure_ascii=False) + '\n'
+        sides[report] = report_text(plugin, total, made.refused, made.problems)
     try:
-        publish(made.records, built_json(layout, name), layout.out(name) / plugin)
+        publish(made.records, built_json(layout, name), layout.out(name) / plugin, sides)
     except mod_source.SourceError as error:
         print(f'generate: {error}', file=sys.stderr)
         print('generate: nothing built; the previous plugin is kept', file=sys.stderr)
         return 1
-    listed.write_text(strings_text(made.strings), encoding='utf-8')
     print(f'build: {plugin} ({len(made.records) - 1} records, masters '
           + ', '.join(str(m[0]) for m in made.records[0]['masters']) + ')')
-    if layout.layer(name).draft:
-        placed.write_text(json.dumps(made.placed, indent=2, ensure_ascii=False) + '\n',
-                          encoding='utf-8')
-        total = sum(1 for rec in mod_source.load(layout, name).records
-                    if rec.get('type') not in ('Header', 'TES3'))
-        report.write_text(report_text(plugin, total, made.refused, made.problems),
-                          encoding='utf-8')
+    if draft:
         print(f'build: draft, {len(made.refused)} refusals, {len(made.problems)} store '
               f'problems; see {report.relative_to(layout.root)}')
     return 0

@@ -1,0 +1,258 @@
+"""plan/261104-2045/D6, I3, PO6: `just check` keeps every mod layer current.
+The runner's build jobs are the recorded rebuild of its mod layers
+(tools/checks/runner.py#Rebuild): a run after an edit to code a mod build
+imports rebuilds the stale layers once and seals their records, a run with
+nothing changed rebuilds nothing, and no check reads a failed build."""
+from __future__ import annotations
+
+import contextlib
+import fcntl
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+from typing import Any
+import unittest
+from unittest import mock
+
+import mod_fixture as fx
+from fixture_layers import Declared, write
+from test_build_record import Chain
+from tools import layout
+from tools.build import record
+from tools.checks import runner
+from tools.layout import TMP
+from tools.mods import generate
+from tools.voice import rebuild
+
+JsonObject = dict[str, Any]
+# The fixture's two mod layers, both on core.
+LAYERS = ('ed', 'ed2')
+# The checks of each mod layer a run makes: the chain's two steps, a check
+# that reads the built records and fails on a stale build, and one that
+# reads a side file the build writes beside them (the draft's placed plugin).
+MOD_CHECKS = ('mod-source', 'build', 'voice-text', 'load-order')
+
+
+@unittest.skipUnless(shutil.which('just'), 'just is required for the runner tests')
+class RecordedRebuildTests(Chain):
+    """Whole runs of the runner over the fixture (`Chain`) with a second
+    mod layer, `ed2`, beside `ed`."""
+
+    def make(self, records: list[JsonObject], core: dict[str, list[JsonObject]],
+             store: list[JsonObject] | None = None,
+             clips: tuple[str, ...] = ('a/m/X1.mp3',)) -> layout.Tree:
+        tree = fx.make(self.root, records=records, core_files=core, store=store, draft=True,
+                       extra=[Declared('ed2', parent='core', mod='Other.ESP', draft=True)])
+        fx.write_source(tree, 'ed2', records)
+        fx.write_store(tree, 'ed2', store if store is not None else [fx.header_own(records)])
+        write(tree.place('ed2', 'leeme'), 'Otro mod @VERSION@\n')
+        override = layout.override(tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        for clip in clips:
+            path = tree.place('core', 'audio') / clip
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'mp3')
+        self.tree = tree
+        return tree
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.runs = 0
+        self.printed = ''
+
+    def commands(self) -> dict[str, list[str]]:
+        """Core's alignment and build, and each mod layer's `MOD_CHECKS`,
+        as the real check set names them."""
+        core = runner.layer_commands('core')
+        out = {'align': core['align'], 'build': core['build']}
+        for layer in LAYERS:
+            mods = runner.mod_commands(layer)
+            out.update((f'{layer}:{name}', mods[f'{layer}:{name}']) for name in MOD_CHECKS)
+        return out
+
+    def run_checks(self, reuse: bool = False) -> JsonObject:
+        """One run of the runner, its loader included, as `just check`
+        makes it (`just check-quick` with `reuse`)."""
+        self.runs += 1
+        self.steps.write_text('')
+        out = self.root / 'receipts' / f'run-{self.runs}'
+        with mock.patch.dict(os.environ, self.env, clear=True), \
+                mock.patch.object(runner, 'worktree_tree', lambda _root: 'fixture'), \
+                mock.patch.object(runner, 'fingerprint', lambda _layout: {}), \
+                contextlib.redirect_stdout(io.StringIO()) as printed:
+            receipt = runner.execute(self.tree, 'core', out, self.commands(), reuse=reuse,
+                                     fork=True)
+        self.printed = printed.getvalue()
+        return receipt
+
+    def parent_steps(self) -> list[str]:
+        """The parent's recipes the last run ran; the loader also asks the
+        stand-in `just` for the justfile's recipes."""
+        return [line for line in self.steps.read_text().splitlines()
+                if not line.startswith('--')]
+
+    def stale(self) -> dict[str, str]:
+        with mock.patch.dict(os.environ, self.env, clear=True):
+            return rebuild.why_stale(self.tree, LAYERS)
+
+    def rows(self, receipt: JsonObject) -> dict[str, JsonObject]:
+        return {row['name']: row for row in receipt['checks']}
+
+    def built_times(self) -> dict[str, int]:
+        """Each layer's built records' change time: a rebuild moves it."""
+        return {layer: generate.built_json(self.tree, layer).stat().st_mtime_ns
+                for layer in LAYERS}
+
+    def edit_imported_module(self) -> None:
+        """An edit to a module the mod build imports and core's does not."""
+        path = self.root / 'tools/mods/renames.py'
+        path.write_text(path.read_text() + '\n# edited\n')
+
+    def assert_passed(self, receipt: JsonObject) -> None:
+        out = self.root / 'receipts' / f'run-{self.runs}'
+        failed = {name: row.get('error') for name, row in self.rows(receipt).items()
+                  if not row['passed']}
+        logs = ''.join(path.read_text() for name in failed for path in runner.logs(out, name)
+                       if path.exists())
+        self.assertEqual(failed, {}, self.printed + logs)
+        self.assertTrue(receipt['passed'], self.printed)
+
+    def assert_rebuilt_once(self, receipt: JsonObject) -> None:
+        """Both layers rebuilt by one chain: the parent aligned and built
+        once, each generation run and its record sealed; current after."""
+        self.assert_passed(receipt)
+        self.assertEqual(list(receipt['rebuild']['stale']), list(LAYERS))
+        self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
+        rows = self.rows(receipt)
+        for name in ('align', 'build', *(f'{layer}:build' for layer in LAYERS)):
+            with self.subTest(name):
+                # Every step ran, even where `--reuse` holds an entry for it.
+                self.assertIsNone(rows[name]['reused_from'])
+                self.assertNotIn('current', rows[name])
+                self.assertIn('recorded rebuild', str(rows[name].get('stored')))
+        for layer in LAYERS:
+            log = (Path(receipt['root']) / 'receipts' / f'run-{self.runs}'
+                   / f'{layer}:build.stdout.log').read_text()
+            self.assertIn(f'record: {layer} is current', log)
+        self.assertIn(f"rebuilt {', '.join(LAYERS)} in ", self.printed)
+        self.assertEqual(self.stale(), {})
+        # Only the chain's steps record into its traces, the run's loader
+        # (tools/checks/zygote.py) never, and each step left its record.
+        folder = self.tree.tmp(LAYERS[0]) / record.TRACE
+        records = [json.loads(path.read_text()) for path in folder.rglob('*.json')]
+        self.assertEqual({path.stem for path in folder.rglob('*.start')},
+                         {str(found['pid']) for found in records})
+        self.assertFalse([found['argv'] for found in records
+                          if any('zygote' in part for part in found['argv'])])
+
+    def assert_rebuilt_nothing(self, receipt: JsonObject, before: dict[str, int]) -> None:
+        self.assert_passed(receipt)
+        self.assertEqual(receipt['rebuild']['stale'], {})
+        rows = self.rows(receipt)
+        for layer in LAYERS:
+            self.assertIn('not built again', rows[f'{layer}:build']['current'])
+        self.assertEqual(self.built_times(), before)
+        self.assertNotIn('rebuilding', self.printed)
+        self.assertEqual(self.stale(), {})
+
+    def assert_unlocked(self) -> None:
+        """The run let go of the rebuild lock."""
+        with (self.root / TMP / rebuild.LOCK).open('a') as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(handle, fcntl.LOCK_UN)
+
+    def test_a_run_rebuilds_stale_layers_once_and_then_nothing(self) -> None:
+        # `ed2` was never built; `ed`'s record is the fixture's own.
+        self.assertIn('ed2', self.stale())
+        first = self.run_checks()
+        self.assert_passed(first)
+        self.assertIn('ed2', first['rebuild']['stale'])
+        self.assertEqual(self.stale(), {})
+        self.edit_imported_module()
+        self.assertEqual(sorted(self.stale()), sorted(LAYERS))
+        self.assertIn('tools/mods/renames.py changed', self.stale()['ed'])
+        self.assert_rebuilt_once(self.run_checks())
+        self.assert_unlocked()
+        before = self.built_times()
+        self.assert_rebuilt_nothing(self.run_checks(), before)
+        self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
+
+    def test_the_same_holds_with_reuse(self) -> None:
+        self.assert_passed(self.run_checks())
+        before = self.built_times()
+        # The second run saves the entries a fresh copy's byte code kept
+        # the first from saving; the third reuses them.
+        for _ in range(2):
+            quick = self.run_checks(reuse=True)
+            self.assert_rebuilt_nothing(quick, before)
+        self.assertTrue(any(row['reused_from'] for row in quick['checks']),
+                        'the quick run reused nothing')
+        self.edit_imported_module()
+        rebuilt = self.run_checks(reuse=True)
+        self.assert_rebuilt_once(rebuilt)
+        rows = self.rows(rebuilt)
+        for layer in LAYERS:
+            self.assertIsNone(rows[f'{layer}:voice-text']['reused_from'])
+        before = self.built_times()
+        self.assert_rebuilt_nothing(self.run_checks(reuse=True), before)
+
+    def break_generation(self) -> str:
+        """Make every generation fail; return the module's text."""
+        path = self.root / 'tools/mods/generate.py'
+        text = path.read_text()
+        broken = text.replace('        made = generate(layout, name)\n',
+                              "        raise GenerateError('broken on purpose')\n", 1)
+        self.assertNotEqual(broken, text)
+        path.write_text(broken)
+        return text
+
+    def side_files(self) -> dict[Path, bytes]:
+        """The files each build writes beside its records."""
+        return {path: path.read_bytes() for layer in LAYERS
+                for path in (generate.strings_report(self.tree, layer),
+                             generate.placed_json(self.tree, layer),
+                             generate.refusal_report(self.tree, layer))}
+
+    def test_a_failed_build_fails_the_run_and_no_check_reads_it(self) -> None:
+        self.assert_passed(self.run_checks())
+        before = self.built_times()
+        self.break_generation()
+        receipt = self.run_checks()
+        self.assertFalse(receipt['passed'])
+        self.assertEqual(receipt['status'], 'failed')
+        rows = self.rows(receipt)
+        out = self.root / 'receipts' / f'run-{self.runs}'
+        for layer in LAYERS:
+            with self.subTest(layer):
+                self.assertEqual(rows[f'{layer}:build']['status'], 'failed')
+                reader = rows[f'{layer}:voice-text']
+                self.assertEqual((reader['status'], reader['exit_code'], reader['error']),
+                                 ('failed', None, f'not run: {layer}:build failed'))
+                self.assertFalse((out / f'{layer}:voice-text.stdout.log').exists())
+        # The build's own error, under its failed row.
+        self.assertIn('generate: broken on purpose', self.printed)
+        self.assertIsNone(receipt['rebuild']['seconds'])
+        self.assertEqual(self.built_times(), before)
+        self.assertEqual(sorted(self.stale()), sorted(LAYERS))
+        self.assert_unlocked()
+
+    def test_a_run_after_a_failed_build_is_undone_passes(self) -> None:
+        # The failed generation leaves the last build whole, its side files
+        # included (tools/mods/generate.py#publish): once the edit is undone
+        # its record holds again, and the checks that read them pass.
+        self.assert_passed(self.run_checks())
+        sides = self.side_files()
+        text = self.break_generation()
+        self.assertFalse(self.run_checks()['passed'])
+        self.assertEqual(self.side_files(), sides)
+        (self.root / 'tools/mods/generate.py').write_text(text)
+        self.assertEqual(self.stale(), {})
+        self.assert_passed(self.run_checks())
+        self.assertEqual(self.side_files(), sides)
+
+
+if __name__ == '__main__':
+    unittest.main()

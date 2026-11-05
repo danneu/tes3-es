@@ -1251,3 +1251,11 @@ Rule: on a mod layer, `speaker-sex` judges the lines its plugin writes and every
 Why: a mod that made a vanilla man a woman left core's "Soy el capitán" in her mouth, judged by neither check (plan/261104-1800/D4, I4).
 
 Rejected: judging every live line again, which repeats core's verdicts and keep rows in each mod (plan/261104-1800/RI3).
+
+## TOOL-0582. `just check` keeps every mod layer current through the recorded rebuild (2026-11-04)
+
+Rule: the runner's build jobs are the recorded rebuild (`tools/checks/runner.py#Rebuild`): the jobs that run a step of `tools/voice/rebuild.py#steps` hold its lock, then ask which mod layers are stale. A current layer's `build` passes unrun. A stale layer's chain jobs run as their own processes, never reused or stored, recording from one chain start; its `build` then seals the record and checks it. A job that waits for a failed one is `not run`.
+
+Why: after an edit to code a mod build imports, `voice-text` failed until both mods were rebuilt by hand, and the runner's own generation sealed no record (plan/261104-2045/D6, I3).
+
+Rejected: running `rebuild.py` before the checks, which builds again unsealed after it (plan/261104-2045/RI7); rebuilding every run.

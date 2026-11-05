@@ -31,6 +31,7 @@ import json
 import os
 from pathlib import Path
 import re
+import threading
 from typing import Any
 
 from tools.tree import align
@@ -638,9 +639,11 @@ def cached_english_sources(cache: Path, dumps: Dumps, rebuild: bool = False) -> 
 
 
 def write_json(path: Path, data: Any) -> None:
-    """Write a cache file whole, so a reader never sees half of one."""
+    """Write a cache file whole, so a reader never sees half of one. The
+    temporary file is the writer's own: two mod layers' voice-text checks
+    write the English cache side by side."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    temporary = path.with_name(path.name + ".tmp")
+    temporary = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
     with temporary.open("w", encoding="utf-8") as stream:
         json.dump(data, stream, ensure_ascii=False)
     os.replace(temporary, path)

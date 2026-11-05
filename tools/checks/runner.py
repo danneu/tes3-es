@@ -14,6 +14,12 @@ with a reused row, and only a full `just check` shows the tree passes.
 Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 
+The run's build jobs are the recorded rebuild of its mod layers
+(`Rebuild`, plan/261104-2045/D6): a stale mod layer is built again and its
+record sealed, a current one is not, and no check reads a build that
+failed. So every check of a mod layer sees records built from the current
+inputs.
+
 Some of the counts a run records cannot be zero yet: the `variety` rows
 that no longer excuse a hit, the `topics` heuristic warnings, the live
 Spanish topics the pairing leaves unplaced and the `twins` same-speaker
@@ -27,7 +33,7 @@ into the file, keeping the notes.
 import argparse
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 import contextlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import fcntl
 import hashlib
@@ -180,7 +186,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     checks for it alone. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
-    other check of it for `align` and its build, and its `load-order` and
+    other check of it for `align` and its build (which seals the layer's
+    record when the run rebuilds it, `Rebuild`), and its `load-order` and
     `layer-clash` also for the builds of the mod layers before it in tree
     order (tools/layout.py#Tree.mods), whose plugins they read. Only the
     jobs of this run count."""
@@ -1109,11 +1116,19 @@ UNIT_TESTS: list[str] = [sys.executable, '-m', 'tools.checks.unit_tests']
 
 @dataclass(frozen=True)
 class Job:
-    """One command the runner starts: a check, or the unit tests (`UNIT`)."""
+    """One command the runner starts: a check, or the unit tests (`UNIT`).
+    `chain` marks a step of a recorded rebuild (`Rebuild`): it runs as its
+    own process, is never reused and saves no entry. `then` are the
+    commands, each with its environment, that run after `command`
+    succeeds, their output in the job's logs. A job with `skip` is not
+    run and passes: its log says why."""
     name: str
     command: list[str]
     env: dict[str, str] | None
     after: tuple[str, ...]
+    chain: bool = False
+    then: tuple[tuple[list[str], dict[str, str]], ...] = ()
+    skip: str | None = None
 
     @property
     def traced(self) -> bool:
@@ -1142,8 +1157,8 @@ class Forks:
     def plan(self, job: Job) -> tuple[zygote.Plan, dict[str, str]] | None:
         """How to fork the job and the variables `just` would export for
         it, or None to run it as a subprocess."""
-        if job.name == UNIT:
-            return None
+        if job.name == UNIT or job.chain:
+            return None  # a chain step records its reads from its own process
         with self.lock:
             if self.known is None:
                 self.known = zygote.recipes(self.root)
@@ -1245,7 +1260,13 @@ class Pool:
         with self.lock:
             if self.stopping:
                 raise KeyboardInterrupt
-        if self.reuse is not None:
+        if job.skip is not None:
+            stdout_path, stderr_path = logs(self.out, job.name)
+            stdout_path.write_text(f'{job.skip}\n')
+            stderr_path.write_text('')
+            print(f'Kept {job.name}: {job.skip}', flush=True)
+            return 0
+        if self.reuse is not None and not job.chain:
             with self.looking:
                 hit = self.reuse(job)
             if hit:
@@ -1287,22 +1308,31 @@ class Pool:
                 return code  # passed, ended by a signal or a draft's: never run again
         stdout_path, stderr_path = logs(self.out, job.name)
         env = self.trace(job, job.env)
+        # The `then` steps record into the job's trace folder too.
+        traced = {cache.TRACE: env[cache.TRACE]} if env and cache.TRACE in env else {}
+        steps = [(job.command, env),
+                 *((command, dict(step, **traced)) for command, step in job.then)]
         with stdout_path.open('wb') as stdout, stderr_path.open('wb') as stderr:
-            with self.lock:
-                if self.stopping:
-                    raise KeyboardInterrupt
-                print('Checking the unit tests...' if job.name == UNIT
-                      else f'Checking {job.name}...', flush=True)
-                self.started[job.name] = time.time_ns()
-                process = subprocess.Popen(job.command, cwd=self.root, env=env,
-                                           stdout=stdout, stderr=stderr,
-                                           start_new_session=True)
-                self.live.add(process)
-            try:
-                return process.wait()
-            finally:
+            for command, step_env in steps:
                 with self.lock:
-                    self.live.discard(process)
+                    if self.stopping:
+                        raise KeyboardInterrupt
+                    if job.name not in self.started:
+                        print('Checking the unit tests...' if job.name == UNIT
+                              else f'Checking {job.name}...', flush=True)
+                        self.started[job.name] = time.time_ns()
+                    process = subprocess.Popen(command, cwd=self.root, env=step_env,
+                                               stdout=stdout, stderr=stderr,
+                                               start_new_session=True)
+                    self.live.add(process)
+                try:
+                    code = process.wait()
+                finally:
+                    with self.lock:
+                        self.live.discard(process)
+                if code != 0:
+                    return code
+        return 0
 
     def stop(self) -> None:
         """Start no more jobs and end every live one with its children,
@@ -1325,23 +1355,40 @@ class Pool:
             self.forks.loader.stop()
 
     def all(self, jobs: list[Job], limit: int,
-            done: Callable[[Job, int | None, str | None], None]) -> None:
+            done: Callable[[Job, int | None, str | None], bool]) -> None:
         """Run every job, at most `limit` at once, each once the jobs it
         names in `after` have ended, in list order otherwise; `done(job,
-        exit code, error)` runs in this thread as each one ends."""
+        exit code, error)` runs in this thread as each one ends and says
+        whether it passed. A job whose `after` names one that failed is
+        not run: every job it waits for is a build it would read, so it
+        ends at once with the error `not run` (plan/261104-2045/D6)."""
         pending = list(jobs)
         ended: set[str] = set()
+        failed: set[str] = set()
         running: dict[Future[int], Job] = {}
         with ThreadPoolExecutor(max_workers=limit) as executor:
             try:
                 while pending or running:
-                    for job in list(pending):
-                        if len(running) >= limit:
-                            break
-                        if all(name in ended for name in job.after):
+                    moved = True
+                    while moved:
+                        moved = False
+                        for job in list(pending):
+                            if len(running) >= limit:
+                                break
+                            if not all(name in ended for name in job.after):
+                                continue
                             pending.remove(job)
-                            running[executor.submit(self.run, job)] = job
+                            broken = [name for name in job.after if name in failed]
+                            if broken:
+                                ended.add(job.name)
+                                failed.add(job.name)
+                                done(job, None, f'not run: {broken[0]} failed')
+                                moved = True
+                            else:
+                                running[executor.submit(self.run, job)] = job
                     if not running:
+                        if not pending:
+                            break
                         raise ValueError('unsatisfiable job order: '
                                          + ', '.join(job.name for job in pending))
                     finished, _ = wait(running, return_when=FIRST_COMPLETED)
@@ -1353,7 +1400,8 @@ class Pool:
                             error: str | None = None
                         except OSError as failure:
                             code, error = None, str(failure)
-                        done(job, code, error)
+                        if not done(job, code, error):
+                            failed.add(job.name)
             except BaseException:
                 self.stop()
                 raise
@@ -1416,6 +1464,138 @@ def past_times(layout: Tree, layer: str) -> dict[str, float]:
         except (OSError, ValueError, KeyError, TypeError):
             continue
     return found
+
+
+def record_check(layer: str) -> list[str]:
+    """The step after a mod layer's seal in a check run: it fails unless the
+    record just sealed vouches for the build (tools/build/record.py#check)."""
+    return ['python3', '-m', 'tools.build.record', 'check', '--layer', layer]
+
+
+# The shown tail of a failed rebuild step's log.
+SHOWN_LINES = 30
+
+
+class Rebuild:
+    """The run's build jobs as the recorded rebuild of its mod layers
+    (plan/261104-2045/D6, I3; plan/261104-1800/D1). The run's jobs that run
+    a step of tools/voice/rebuild.py#steps (the parent's `align` and
+    `build`, each mod layer's `mod-source` and `build`) are the chain, one
+    for both entries. While they run, the run holds the rebuild lock
+    (tools/voice/rebuild.py#one_at_a_time), so a voice tool never builds
+    beside them, and only then reads which layers are stale.
+
+    A mod layer whose record holds is not built again: its `build` job
+    passes unrun (`Job.skip`). For the stale ones, the chain's jobs are
+    the rebuild's steps (`Job.chain`): they record what they read from one
+    chain start, and each layer's `build` then seals its record and checks
+    it (`record_check`). Every check that reads the built plugins waits for
+    that job (`after_of`), and none runs after a failed one (`Pool.all`).
+    Only a mod layer whose `build` job runs the chain's generation takes
+    part, so a test's stand-in command builds nothing here."""
+
+    def __init__(self, layout: Tree, active: dict[str, list[str]]) -> None:
+        from tools.voice import rebuild
+        self.layout = layout
+        self.lock = contextlib.ExitStack()
+        # The run's mod layers built by the chain, the stale ones with why,
+        # and the chain's jobs not yet ended.
+        self.layers: list[str] = []
+        self.stale: dict[str, str] = {}
+        self.pending: set[str] = set()
+        self.failed = False
+        self.began: int | None = None
+        self.seconds: float | None = None
+        for name, command in active.items():
+            layer, sep, base = name.rpartition(SEP)
+            if (sep and base == 'build' and layer in layout.layers
+                    and layout.layer(layer).mod is not None
+                    and command in [step[0] for step in rebuild.steps(layout, [layer], Path())]):
+                self.layers.append(layer)
+        if not self.layers:
+            return
+        commands = [step[0] for step in rebuild.steps(layout, self.layers, Path())]
+        self.pending = {name for name, command in active.items() if command in commands}
+        self.lock.enter_context(rebuild.one_at_a_time(layout, lambda text: print(text,
+                                                                               flush=True)))
+        try:
+            self.stale = rebuild.why_stale(layout, self.layers)
+        except BaseException:
+            self.lock.close()  # `execute` holds no Rebuild yet to let go of it
+            raise
+
+    def jobs(self, jobs: list[Job]) -> list[Job]:
+        """The run's jobs, those of the chain made its steps (class doc)."""
+        if not self.layers:
+            return jobs
+        from tools.build import outputs, record
+        from tools.voice import rebuild
+        current = {f'{layer}{SEP}build' for layer in self.layers if layer not in self.stale}
+        envs: dict[str, dict[str, str]] = {}
+        then: dict[str, list[tuple[list[str], dict[str, str]]]] = {}
+        if self.stale:
+            todo = list(self.stale)
+            for layer, why in self.stale.items():
+                print(f'rebuilding {layer}: {why}', flush=True)
+            started = outputs.clock_ns(self.layout.tmp(todo[0]))
+            traces = record.begin(self.layout, todo[0])
+            by_name = {job.name: job for job in jobs}
+            by_command = {json.dumps(job.command): job.name for job in jobs
+                          if job.name in self.pending}
+            last: str | None = None
+            for command, _waiting, traced in rebuild.steps(self.layout, todo, traces):
+                if traced is not None:
+                    traced.mkdir(parents=True, exist_ok=True)
+                name = by_command.get(json.dumps(command))
+                if name is not None:
+                    envs[name] = rebuild.step_env(by_name[name].env or os.environ, started,
+                                                  traced)
+                    last = name
+                    continue
+                # A step no job of the run makes, the seal: the job of the
+                # step before it, the layer's generation, runs it last.
+                if last is None:
+                    raise ValueError(f'the rebuild step `{" ".join(command)}` follows no '
+                                     'job of the run')
+                env = rebuild.step_env(by_name[last].env or os.environ, started, traced)
+                then.setdefault(last, []).extend(
+                    [(command, env), (record_check(last.rpartition(SEP)[0]), env)])
+        self.began = time.time_ns()
+        out: list[Job] = []
+        for job in jobs:
+            if job.name in current:
+                job = replace(job, skip='its build record holds, so it is not built again')
+            elif job.name in envs:
+                job = replace(job, env=envs[job.name], chain=True,
+                              then=tuple(then.get(job.name, ())))
+            out.append(job)
+        return out
+
+    def ended(self, name: str, passed: bool) -> None:
+        """Note a job's end; once the chain's last job ends, say how long
+        the rebuild took and let go of the lock."""
+        if name not in self.pending:
+            return
+        self.pending.discard(name)
+        self.failed = self.failed or not passed
+        if self.pending:
+            return
+        if self.stale and not self.failed and self.began is not None:
+            self.seconds = round((time.time_ns() - self.began) / 1e9, 1)
+            print(f"rebuilt {', '.join(self.stale)} in {self.seconds}s", flush=True)
+        self.lock.close()
+
+    def receipt(self) -> JsonObject:
+        """What the receipt keeps of the rebuild."""
+        return {'layers': self.layers, 'stale': self.stale, 'seconds': self.seconds}
+
+
+def tail(path: Path, count: int) -> list[str]:
+    """A log's last `count` lines."""
+    try:
+        return path.read_text().rstrip().splitlines()[-count:]
+    except (OSError, ValueError):
+        return []
 
 
 def cache_dir(layout: Tree, layer: str) -> Path:
@@ -1495,6 +1675,7 @@ def execute(layout: Tree, layer: str, out: Path,
                'selection': {'mode': 'full', 'checks': list(active), 'skipped': []},
                'tree': None, 'fingerprint': None, 'checks': [], 'passed': False}
     save(out / 'receipt.json', receipt)
+    rebuilding: Rebuild | None = None
     try:
         tree_before = worktree_tree(root)
         receipt['fingerprint'] = fingerprint(layout)
@@ -1506,7 +1687,12 @@ def execute(layout: Tree, layer: str, out: Path,
         if tests is not None:
             receipt['unit_tests'] = {'command': tests, 'exit_code': None, 'passed': False}
         save(out / 'receipt.json', receipt)
-        jobs = jobs_for(active, tests, past_times(layout, layer))
+        rebuilding = Rebuild(layout, active)
+        planned = jobs_for(active, tests, past_times(layout, layer))
+        # The loader's environment is the checks', never a chain step's,
+        # whose trace folder would hold the loader as a process of the chain.
+        checks_env = next((job.env for job in planned if job.name != UNIT and job.env), None)
+        jobs = rebuilding.jobs(planned)
         envs = {job.name: dict(os.environ if job.env is None else job.env) for job in jobs}
         store = cache_dir(layout, layer)
         hashes = cache.Hashes(root, start.digests, kinds=start.kinds())
@@ -1527,7 +1713,7 @@ def execute(layout: Tree, layer: str, out: Path,
             looked[job.name] = (None if entry is None else entry['receipt'], why)
             return entry is not None
 
-        def done(job: Job, code: int | None, error: str | None) -> None:
+        def done(job: Job, code: int | None, error: str | None) -> bool:
             stdout_path, stderr_path = logs(out, job.name)
             if job.name == UNIT:
                 row = receipt['unit_tests']
@@ -1539,11 +1725,13 @@ def execute(layout: Tree, layer: str, out: Path,
                 row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
                 save(out / 'receipt.json', receipt)
                 print(f"unit tests: {'passed' if row['passed'] else 'failed'}", flush=True)
-                return
+                return bool(row['passed'])
             row = rows[job.name]
             row['exit_code'] = code
             if job.name in looked:
                 row['reused_from'], row['cache'] = looked[job.name]
+            if job.skip is not None:
+                row['current'] = job.skip
             draft = is_draft(layout, job.name)
             try:
                 if error is not None:
@@ -1568,15 +1756,20 @@ def execute(layout: Tree, layer: str, out: Path,
             save(out / 'receipt.json', receipt)
             print(f"{job.name}: {row['status']} {row.get('metrics', row.get('error', ''))}",
                   flush=True)
-            if not row['passed']:
+            if not row['passed'] and stdout_path.exists():
                 try:
                     stdout = stdout_path.read_text()
                 except (OSError, ValueError):
                     stdout = ''
                 for line in failure_lines(job.name, row, stdout_path, stderr_path, stdout):
                     print(line, flush=True)
+                if job.chain:  # the build's own error, which every check after it waits on
+                    for line in tail(stderr_path, SHOWN_LINES) or tail(stdout_path, SHOWN_LINES):
+                        print(f'  {line}', flush=True)
+            assert rebuilding is not None
+            rebuilding.ended(job.name, bool(row['passed']))
+            return bool(row['passed'])
 
-        checks_env = next((job.env for job in jobs if job.name != UNIT and job.env), None)
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
         pool.drafts = frozenset(name for name in active if is_draft(layout, name))
@@ -1588,6 +1781,8 @@ def execute(layout: Tree, layer: str, out: Path,
         finally:
             if forks is not None:
                 forks.loader.stop()
+        if rebuilding.layers:
+            receipt['rebuild'] = rebuilding.receipt()
         try:
             receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt)
         except (OSError, ValueError) as error:
@@ -1612,6 +1807,8 @@ def execute(layout: Tree, layer: str, out: Path,
         save(out / 'receipt.json', receipt)
         raise
     finally:
+        if rebuilding is not None:
+            rebuilding.lock.close()
         shutil.rmtree(out / 'trace', ignore_errors=True)
     receipt['finished'] = datetime.now(timezone.utc).isoformat()
     save(out / 'receipt.json', receipt)
@@ -1628,6 +1825,7 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
     root = layout.root
     store = cache_dir(layout, layer)
     hashes = cache.Hashes(root, basis_now.digests, still=True, kinds=basis_now.kinds())
+    chained = {job.name for job in jobs if job.chain}
     found: dict[str, cache.Manifest | str] = {}
     written: dict[str, set[str]] = {}
     for name, row in rows.items():
@@ -1656,6 +1854,10 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
             continue
         if cache.never(name) is not None:
             row['stored'] = False
+            continue
+        if name in chained:
+            row['stored'] = ('a step of the recorded rebuild: its key would hold the chain\'s '
+                             'start and trace folder')
             continue
         manifest = found[name]
         if isinstance(manifest, cache.Manifest):

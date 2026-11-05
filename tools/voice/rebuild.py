@@ -16,12 +16,14 @@ mod branch of `just build`, so the chain stays the recipe's.
 
 Rebuilds hold a lock file under the repository's tmp folder, so two voice
 tools never write a layer's build files at once. A second request waits,
-then rebuilds only the layers still stale. A `just build` run by hand
-takes no lock (plan/261104-1610/AR1).
+then rebuilds only the layers still stale. The check runner runs the same
+`steps` as its own build jobs and holds the same lock while they run
+(tools/checks/runner.py#Rebuild, plan/261104-2045/D6). A `just build` run
+by hand takes no lock (plan/261104-1610/AR1).
 """
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from contextlib import contextmanager
 import fcntl
 import os
@@ -92,15 +94,21 @@ def why_stale(layout: Tree, layers: Iterable[str]) -> dict[str, str]:
     return found
 
 
-def child_env(started: int, traced: Path | None = None) -> dict[str, str]:
-    """The environment of every step: this one's, with no install folder,
-    the chain's start and the folder the step records into, if any."""
-    env = {name: value for name, value in os.environ.items()
-           if name not in ('OPENMW_DATA', trace.BUILD_ENV)}
+def step_env(base: Mapping[str, str], started: int, traced: Path | None) -> dict[str, str]:
+    """The environment of a step of the chain: `base`, with the chain's
+    start and the folder the step records into, if any."""
+    env = {name: value for name, value in base.items() if name != trace.BUILD_ENV}
     env[outputs.STARTED] = str(started)
     if traced is not None:
         env[trace.BUILD_ENV] = str(traced)
     return env
+
+
+def child_env(started: int, traced: Path | None = None) -> dict[str, str]:
+    """The environment of every step of a voice tool's rebuild: this one's
+    with no install folder (`step_env`)."""
+    return step_env({name: value for name, value in os.environ.items()
+                     if name != 'OPENMW_DATA'}, started, traced)
 
 
 def steps(layout: Tree, layers: list[str], traces: Path) -> list[Step]:
@@ -132,14 +140,15 @@ def steps(layout: Tree, layers: list[str], traces: Path) -> list[Step]:
 
 @contextmanager
 def one_at_a_time(layout: Tree, note: Callable[[str], None]) -> Iterator[None]:
-    """Hold the voice tools' rebuild lock, waiting for another holder."""
+    """Hold the rebuild lock, waiting for another holder: a voice tool's
+    rebuild or a check run's build jobs."""
     path = layout.root / TMP / LOCK
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('a') as handle:
         try:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            note('waiting for another voice-tool rebuild to finish')
+            note('waiting for another rebuild to finish')
             fcntl.flock(handle, fcntl.LOCK_EX)
         try:
             yield

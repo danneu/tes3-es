@@ -556,8 +556,12 @@ A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `glyphs`, `variety`, `notes` and `said` (TOOL-0484, TOOL-0492, TOOL-0539). Their entries above
 apply. Its `build` generates the plugin (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
-refusals in `tmp/<layer>/<plugin>.refused.tsv`. A logic change is a row of
-`layers/<layer>/overrides.tsv`, written by
+refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are
+the layer's recorded rebuild: `build` runs only when the layer is stale
+(TOOL-0578), then seals its record, and passes unrun when it is current.
+A job that waits for any failed job, `align` included, is `not run`
+(TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
+written by
 `python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
 '<DEV id>: why' [--write] ID...` (TOOL-0485). The checks only a mod layer
 has:
@@ -631,7 +635,8 @@ tools write the data files; edit them by hand only where noted.
   or program its last build read has changed since, or that build left no
   sound record of its reads (TOOL-0578); the read-only reason names which.
   A stale layer lists its lines read-only until the sidebar's "Rebuild
-  mods" (TOOL-0577) or `just build <layer>`; with no cached catalog,
+  mods" (TOOL-0577), `just check` (TOOL-0582) or `just build <layer>`;
+  with no cached catalog,
   voice-ui and voice-fill stop until then.
 - `just voice-clone <bank> [--tone TONE] [--dry-run]`: clone a
   bank's voice from its longest neutral lines and make one test line per

@@ -438,13 +438,11 @@ class TraceRuleTests(ModLayer):
         self.assertEqual(traces.made, {str(old), str(self.root / 'new')})
 
 
-@unittest.skipUnless(shutil.which('just'), 'just is required for the entry tests')
-class EntryTests(ModLayer):
-    """Both entries run real Python steps in a copy of the tools under the
-    fixture: `just build ed` from the justfile, and the voice tools'
-    rebuild with its own runner. A stand-in `just` on PATH plays the
-    parent's recipes with their real Python steps: the alignment's dump of
-    the English master and the plugin build."""
+class Chain(ModLayer):
+    """The fixture for a chain run by a real entry: a copy of the tools
+    under the fixture, and a stand-in `just` on PATH that plays the
+    parent's recipes with their real Python steps (the alignment's dump of
+    the English master and the plugin build) and logs each to `steps`."""
 
     def setUp(self) -> None:
         super().setUp()
@@ -472,6 +470,13 @@ class EntryTests(ModLayer):
                     'STEPS': str(self.steps), 'PUBLISH': ''}
         for name in (outputs.STARTED, trace.BUILD_ENV, 'OPENMW_DATA'):
             self.env.pop(name, None)
+
+
+@unittest.skipUnless(shutil.which('just'), 'just is required for the entry tests')
+class EntryTests(Chain):
+    """Both entries run real Python steps in the fixture (`Chain`): `just
+    build ed` from the justfile, and the voice tools' rebuild with its own
+    runner."""
 
     def by_hand(self, **extra: str) -> str:
         """Run `just build ed` as the owner would, its own `bsa` aside."""

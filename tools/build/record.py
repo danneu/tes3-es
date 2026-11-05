@@ -49,6 +49,7 @@ shared reads cost once per catalog load (plan/261104-1800/PO3).
 Usage:
     python3 -m tools.build.record begin --layer ID
     python3 -m tools.build.record seal --layer ID --trace FOLDER...
+    python3 -m tools.build.record check --layer ID
 """
 from __future__ import annotations
 
@@ -716,10 +717,21 @@ def main(argv: list[str] | None = None) -> int:
     sealed = commands.add_parser('seal', help='the record of a finished chain')
     sealed.add_argument('--layer', required=True)
     sealed.add_argument('--trace', type=Path, action='append', required=True)
+    checked = commands.add_parser('check', help="fail unless the layer's record vouches for "
+                                  'its build and still holds')
+    checked.add_argument('--layer', required=True)
     args = parser.parse_args(argv)
     layout = tree()
     if args.command == 'begin':
         print(begin(layout, args.layer))
+        return 0
+    if args.command == 'check':
+        try:
+            check(layout, args.layer)
+        except StaleBuild as error:
+            print(f'record: {error}', file=sys.stderr)
+            return 1
+        print(f'record: {layout.layer(args.layer).id} is current')
         return 0
     try:
         started = outputs.started_ns(layout, args.layer)
