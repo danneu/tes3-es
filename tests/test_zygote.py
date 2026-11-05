@@ -17,7 +17,6 @@ from typing import Any, TypeAlias
 from unittest.mock import patch
 
 from fixture_layers import Declared, build, write
-from tools.build import outputs
 from tools.checks import runner, zygote
 from tools.layout import LAYERS_DIR
 from tools.tree import shared
@@ -290,59 +289,42 @@ class ParseCacheTests(unittest.TestCase):
         self.assertIn(shared.entry(self.path.read_bytes()).name, kept)
         self.assertLessEqual(len(kept), 4)
 
-    def test_a_chain_step_takes_only_an_entry_older_than_the_chain(self) -> None:
-        # Regression: the check runner's loader wrote entries beside the
-        # build jobs, and a step that read one could not vouch for it
-        # (the seal saw a source made during the chain).
-        self.assertEqual(shared.STARTED, outputs.STARTED)
-        data = self.path.read_bytes()
-        expected = json.loads(data)
-        shared.read_json(self.path)
-        made = shared.entry(data).stat()
-        chain = {shared.trace.BUILD_ENV: str(self.root / 'trace')}
-        loads = patch.object(shared.json, 'loads', side_effect=shared.json.loads)
-        with patch.dict(os.environ, {**chain, shared.STARTED: str(made.st_ctime_ns + 1)}), \
-                loads as parsed:
-            self.assertEqual(shared.read_json(self.path), expected)
-            self.assertEqual(parsed.call_count, 0)
-        with patch.dict(os.environ, {**chain, shared.STARTED: str(made.st_ctime_ns)}), \
-                loads as parsed:
-            self.assertEqual(shared.read_json(self.path), expected)
-            self.assertEqual(parsed.call_count, 1)
-        after = shared.entry(data).stat()
-        self.assertEqual((after.st_ino, after.st_ctime_ns), (made.st_ino, made.st_ctime_ns))
-
-    def test_a_build_step_never_writes_lists_or_prunes_the_cache(self) -> None:
-        # Regression (Codex review of TOOL-0590): the build recorder is no
-        # `trace.RECORDER`, so a chain step that missed pruned: its record
-        # held the cache's listing and, past `KEEP`, every build record.
+    def test_a_build_step_never_touches_the_cache(self) -> None:
+        # Regressions (TOOL-0590): a step that missed pruned, so its record
+        # held the cache's listing; and a step that missed probed the
+        # entry, so the untraced write that followed staled both mods.
+        # The step's entry for its own file holds another value, so its
+        # output shows whether it read one.
         for n in range(3):
             shared.save(shared.entry(f'[{n}]'.encode()), [n])
+        shared.save(shared.entry(self.path.read_bytes()), ['not the parse'])
         before = self.entries()
         write(self.root / 'tmp/ed/Ed.record.json', json.dumps({'files': {}}))
         folder = self.root / 'trace'
         folder.mkdir()
-        script = ('import sys\nfrom pathlib import Path\nfrom tools.tree import shared\n'
+        script = ('import json, sys\nfrom pathlib import Path\nfrom tools.tree import shared\n'
                   'shared.LAYERS, shared.CACHE, shared.KEEP = sys.argv[1], Path(sys.argv[2]), 0\n'
-                  'print(shared.read_json(sys.argv[3]))\n')
-        env = {**os.environ, shared.trace.BUILD_ENV: str(folder),
-               shared.STARTED: str(time.time_ns())}
+                  'print(json.dumps(shared.read_json(sys.argv[3])))\n')
+        env = {**os.environ, shared.trace.BUILD_ENV: str(folder)}
         env.pop('TES3ES_TRACE', None)
         done = subprocess.run([sys.executable, '-c', script, shared.LAYERS, str(self.cache),
                                str(self.path)], cwd=ROOT, env=env, capture_output=True,
                               text=True, timeout=60)
         self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(json.loads(done.stdout), json.loads(self.path.read_bytes()))
         self.assertEqual(self.entries(), before)
         (made,) = [json.loads(p.read_text()) for p in folder.glob('*.json')]
         cache = str(self.cache)
-        touched = [path for kind in ('listed', 'writes', 'made', 'removed', 'saw')
+        touched = [path for kind in ('reads', 'probed', 'listed', 'writes', 'made', 'removed',
+                                     'saw')
                    for path in made.get(kind, {}) if path.startswith(cache)]
         self.assertEqual(touched, [])
         self.assertFalse([path for path in made['reads'] if path.endswith('record.json')])
 
-    def test_a_check_process_never_writes_or_prunes(self) -> None:
+    def test_a_check_process_bypasses_the_cache(self) -> None:
         for n in range(6):
             shared.save(shared.entry(f'[{n}]'.encode()), [n])
+        shared.save(shared.entry(self.path.read_bytes()), ['not the parse'])
         before = self.entries()
 
         class Recorder:

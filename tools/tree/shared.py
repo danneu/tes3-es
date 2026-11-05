@@ -15,19 +15,15 @@ change what it gets, as with `json.load`. Each stored value a child takes
 counts as a read of its file in the child's trace (tools/checks/trace.py),
 exactly as the open it replaces would have.
 
-Every read of a plugin file under the root's layers folder keeps its parse
+A process no trace records (`traced`), such as the voice UI or a hand
+run, keeps the parse of each plugin file under the root's layers folder
 (`read_json`, TOOL-0590): a marshal file in `CACHE`, named by the sha256 of
 the bytes read and the Python and marshal versions, as the English dumps'
-(tools/tree/english.py). A reader still reads and hashes each file, so a
-trace records it, and an entry can only hold what those bytes parse to: an
-edit is a new name, never a stale hit. An entry is written once and never
-rewritten, so a build chain's record holds it as a source by digest. Only
-a process no trace records writes or prunes entries (`traced`): a write
-or the listing pruning takes would enter its record. A step of a chain
-takes only an entry made before the chain began: one another process
-wrote since (the voice UI) would read to the seal as a source that
-changed during the chain. Pruning keeps every entry a record under the
-tmp folder names.
+(tools/tree/english.py). An entry can only hold what those bytes parse to:
+an edit is a new name, never a stale hit. A traced process, a build
+chain's step or a check, never touches the cache, so no record or check
+key holds an entry, a probe of one or the folder's listing. Pruning keeps
+every entry a record under the tmp folder names.
 """
 from __future__ import annotations
 
@@ -61,9 +57,6 @@ VERSION = f'py{sys.version_info.major}.{sys.version_info.minor}-m{marshal.versio
 KEEP = 40_000
 # Whether this process has pruned once already.
 _PRUNED = False
-# The variable that carries a build chain's start: tools/build/outputs.py#STARTED,
-# which this module cannot import (outputs imports the readers).
-STARTED = 'BUILD_STARTED_NS'
 
 
 def signature(path: str) -> Signature | None:
@@ -79,30 +72,23 @@ def key(path: str | os.PathLike[str]) -> str:
 
 
 def read_json(path: str | os.PathLike[str]) -> Any:
-    """`json.load` of a file, as every plugin reader did before; for a file
-    under the layers folder, from its kept parse when there is one (module
-    doc). Every call returns a fresh object."""
+    """`json.load` of a file, as every plugin reader did before; in a
+    process no trace records, for a file under the layers folder, from its
+    kept parse when there is one (module doc). Every call returns a fresh
+    object."""
     with open(path, 'rb') as handle:
         data = handle.read()
-    if not key(path).startswith(LAYERS):
+    if traced() or not key(path).startswith(LAYERS):
         return json.loads(data.decode('utf-8'))
     kept = entry(data)
-    # A stat first: a chain that read a missing entry, or one another
-    # process wrote after the chain began, could not vouch for it.
-    try:
-        made: int | None = os.stat(kept).st_ctime_ns
-    except OSError:
-        made = None
-    started = chain_start()
-    if made is not None and (started is None or made < started):
+    if kept.is_file():
         try:
             return marshal.loads(kept.read_bytes())
         except (OSError, EOFError, ValueError, TypeError):
             pass
     value = json.loads(data.decode('utf-8'))
-    if not traced():
-        prune()
-        save(kept, value)
+    prune()
+    save(kept, value)
     return value
 
 
@@ -115,20 +101,10 @@ def building() -> bool:
 
 def traced() -> bool:
     """Whether any trace records this process: a build chain's or a
-    check's. A traced process never writes or prunes the cache, so its
-    record never holds the cache's listing or a write to it."""
+    check's. A traced process never stats, reads, writes or prunes the
+    cache, so its record never holds an entry, a probe of one or the
+    folder's listing."""
     return building() or trace.RECORDER is not None
-
-
-def chain_start() -> int | None:
-    """The start of the build chain this process is a step of
-    (tools/build/outputs.py#STARTED), or None outside one."""
-    if not building():
-        return None
-    try:
-        return int(os.environ.get(STARTED, ''))
-    except ValueError:
-        return 0  # an unplaceable start: no entry is old enough
 
 
 def entry(data: bytes) -> Path:

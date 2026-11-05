@@ -1316,13 +1316,13 @@ Why: every voice-tool rebuild re-ran tes3conv (0.9 s), which made every mod cata
 
 Rejected: hashing the master (a read adds its install path to every record); keeping the mtime rule (a dump stamped older passed).
 
-## TOOL-0590. Plugin parses are kept by the bytes read (2026-11-05, extends TOOL-0405)
+## TOOL-0590. Untraced readers keep plugin parses by the bytes read (2026-11-05, extends TOOL-0405)
 
-Rule: `tools/tree/shared.py#read_json` keeps each parse of a file under `layers/` in `tmp/parsed/`, named by the sha256 of the bytes read, Python and marshal versions. A reader still reads and hashes every file, so its trace records it. An entry is written once, so a chain's record holds it as a source; a chain step takes only an entry made before the chain began, as a later one reads to the seal as changed. Only a process no trace records writes or prunes; pruning, past `KEEP`, spares every entry a record under `tmp/` names.
+Rule: in a process no trace records (`tools/tree/shared.py#traced`), as the voice UI or a hand run, `tools/tree/shared.py#read_json` keeps each parse of a file under `layers/` in `tmp/parsed/`, named by the sha256 of the bytes read, Python and marshal versions. A build chain's step or a check reads and parses the file itself and never stats, reads, writes or prunes the cache. Pruning, past `KEEP`, spares every entry a record under `tmp/` names.
 
-Why: a voice-tool rebuild of both mods parsed core's 8,626 files five times; JSON decoding was 63% of a mod catalog's build (6.6 s profiled).
+Why: core's 8,626 files were parsed in every catalog load (63% of a mod catalog's build). An idle timing found the cache saved only 0.3 to 0.7 s per chain step, and a chain's miss probe staled both mods once the voice UI wrote that entry.
 
-Rejected: a path, size and mtime key (TOOL-0405); untraced entries, like byte code (a bad one passes unseen).
+Rejected: a path, size and mtime key (TOOL-0405); entries in chains or check keys (spurious rebuilds and reruns).
 
 ## TOOL-0591. A seal reuses a sibling's digests when its own record cannot vouch (2026-11-05, extends TOOL-0578)
 

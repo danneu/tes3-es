@@ -699,9 +699,9 @@ class EntryTests(Chain):
         self.assert_plugin_current()
         self.by_hand(steps=())
         self.assert_current()
-        # TOOL-0590: no chain writes the parse cache. An untraced reader,
-        # as the voice UI is, fills it; the next chain takes parses from it,
-        # so they are its sources.
+        # TOOL-0590: a chain never touches the parse cache. Regression: a
+        # chain's miss was a probe, so an untraced reader (the voice UI)
+        # that then filled the cache staled both mods.
         cache = self.root / 'tmp/parsed'
         self.assertFalse(cache.exists())
         subprocess.run([sys.executable, '-c',
@@ -710,10 +710,13 @@ class EntryTests(Chain):
                         "for p in sorted(d.rglob('*.json'))]"],
                        cwd=self.root, env=self.env, check=True)
         self.assertTrue(any(cache.iterdir()))
+        self.assert_current()
         record.record_path(self.tree, 'ed').unlink()
         self.assertEqual(self.by_rebuild(), ['ed'])
         self.assert_current()
-        self.assertTrue(any(path.startswith('tmp/parsed/') for path in self.sealed()['files']))
+        sealed = self.sealed()
+        self.assertFalse([path for part in ('files', 'probes', 'dirs') for path in sealed[part]
+                          if path.startswith('tmp/parsed')])
         # The same records again: the plugin packed from them still holds.
         self.assert_plugin_current()
         self.by_hand(steps=())
