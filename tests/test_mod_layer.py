@@ -31,6 +31,7 @@ from tools.build import release
 from tools.mods import (generate, merge, overrides, source as mod_source_lib,
                         store as mod_store)
 from tools.mods.renames import Maps
+from tools.tree import keeps
 
 Record = dict[str, Any]
 
@@ -1996,15 +1997,25 @@ class ClashTests(Fixture):
         return code, out.getvalue()
 
     def pin(self) -> str:
-        (other, key, pin), = layer_clash.clashes(self.tree, 'ed2')
+        """Today's pin of the clash, with the `also` of the row that judges
+        it, if any."""
+        kept = keeps.read(str(self.tree.place('ed2', 'clash-keep')),
+                          layer_clash.KEEP_COLUMNS, pinned=('pin',))
+        (other, key, pin), = layer_clash.clashes(self.tree, 'ed2', kept)
         self.assertEqual((other, key), ('ed', self.KEY))
         return pin
 
-    def judge(self) -> str:
-        """Write the row that excuses today's clash, and return its pin."""
-        pin = self.pin()
+    def write_row(self, also: str, pin: str) -> None:
         write(self.tree.place('ed2', 'clash-keep'),
-              f'# layer\trecord\tpin\tnote\ned\tDialogueInfo:kept:k2\t{pin}\tthe same line\n')
+              '# layer\trecord\talso\tpin\tnote\n'
+              f'ed\tDialogueInfo:kept:k2\t{also}\t{pin}\tthe same line\n')
+
+    def judge(self, also: str = '-') -> str:
+        """Write the row that excuses today's clash, resting also on the
+        records `also` names, and return its pin."""
+        self.write_row(also, '0' * layer_clash.PIN_LENGTH)
+        pin = self.pin()
+        self.write_row(also, pin)
         self.assertEqual(self.run_check()[0], 0)
         return pin
 
@@ -2024,6 +2035,13 @@ class ClashTests(Fixture):
         line = next(r for r in records if r.get('id') == 'k2')
         change(line)
         fx.write_source(self.tree, layer, records)
+
+    def edit_earlier_script(self) -> None:
+        """The earlier layer's own script `new` declares another local."""
+        records = fx.source()
+        new = next(r for r in records if r.get('id') == 'new')
+        new['text'] = str(new['text']).replace('short y', 'short z')
+        fx.write_source(self.tree, 'ed', records)
 
     def test_a_clash_fails_unless_the_later_layer_names_it(self) -> None:
         tree = self.make_two()
@@ -2111,6 +2129,144 @@ class ClashTests(Fixture):
         self.edit_source('ed', lambda r: r.update(prev_id='', next_id='k3'))
         self.assertEqual(self.pin(), old)
         self.assertEqual(self.run_check()[0], 0)
+
+    def test_an_edit_to_a_record_the_row_also_rests_on_outgrows_it(self) -> None:
+        """plan/261104-1800/FU1: the earlier layer's script (Expansion
+        Delay's h11_Beauchamp), a line of the parent's and a master's script
+        neither layer changes: an edit by either layer to any of them
+        stales the row; one to a record it does not name leaves it."""
+        lore = fx.script('lore', 'short NoLore')
+        cases: list[tuple[str, str, Any]] = [
+            ('the earlier layer edits its script', 'Script:new', self.edit_earlier_script),
+            ('the later layer edits a parent line', 'DialogueInfo:kept:k1',
+             lambda: fx.write_source(self.tree, 'ed2', self.later() + [
+                 fx.info('k1', '', 'Kept one.', 'k2', speaker_class='Scout')])),
+            ('the later layer edits a master script', 'Script:LORE',
+             lambda: fx.write_source(self.tree, 'ed2', self.later() + [
+                 fx.script('lore', 'short NoLore', 'short more')])),
+        ]
+        for name, also, edit in cases:
+            with self.subTest(name):
+                self.make_two()
+                write(self.tree.english(fx.MASTER), json.dumps(fx.english() + [lore]))
+                plain = self.pin()
+                old = self.judge(also)
+                self.assertNotEqual(old, plain)
+                edit()
+                self.assert_outgrown(old)
+        with self.subTest('the later layer edits its script'):
+            self.make_two()
+            fx.write_source(self.tree, 'ed2', self.later() + [fx.script('own', 'short NoLore')])
+            old = self.judge('Script:own')
+            fx.write_source(self.tree, 'ed2', self.later() + [fx.script('own', 'short Other')])
+            self.assert_outgrown(old)
+        with self.subTest('a record the row does not name'):
+            self.make_two()
+            old = self.judge('Npc:bob')
+            self.edit_earlier_script()
+            self.assertEqual(self.pin(), old)
+            self.assertEqual(self.run_check()[0], 0)
+
+    def test_a_row_rests_on_records_by_key_in_any_order_and_case(self) -> None:
+        self.make_two()
+        old = self.judge('Script:new + Npc:bob')
+        self.write_row('npc:BOB+script:New', old)
+        self.assertEqual(self.run_check()[0], 0)
+
+    def test_a_bad_also_fails(self) -> None:
+        for also, problem in (
+                ('Script:nothing', "also names 'Script:nothing', which neither layer emits"),
+                ('DialogueInfo:kept:k2', "also names 'DialogueInfo:kept:k2', which the pin binds"),
+                ('Npc:bob + npc:BOB', "also names 'npc:BOB' twice")):
+            with self.subTest(also):
+                self.make_two()
+                self.write_row(also, '0' * layer_clash.PIN_LENGTH)
+                code, out = self.run_check()
+                self.assertEqual(code, 1)
+                self.assertIn(problem, out)
+                self.assertIn('layer-clash: 1 clashes, 0 stale (0 kept)', out)
+
+    @staticmethod
+    def k1_split(index: int = 5, text: str = 'Uno.') -> dict[str, list[Record]]:
+        """Core's files with `kept`'s k1, a line no layer's clash is on,
+        split by player sex into k1 and its twin k1F."""
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', text, 'k1F', filters=[fx.pc_sex(0, index)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', filters=[fx.pc_sex(1, index)]),
+            fx.info('k2', 'k1F', 'Dos.')]
+        return core
+
+    def write_core(self, core: dict[str, list[Record]]) -> None:
+        for inside, recs in core.items():
+            write(self.tree.plugin_dirs('core')[0] / inside, json.dumps(recs))
+
+    def test_an_edit_to_an_inherited_record_the_row_rests_on_outgrows_it(self) -> None:
+        """A record neither layer emits pins as the parent's live record
+        decides it: an edit to its logic, in the parent's plugin or a
+        master, stales the row; a rewording leaves it."""
+        lore = fx.script('lore', 'short NoLore', 'MessageBox "Lore."')
+        core_lore = fx.script('lore', 'short NoLore', 'MessageBox "Saber."')
+        cases: list[tuple[str, str, Any, bool]] = [
+            ('a master edits its script', 'Script:lore',
+             lambda: write(self.tree.english(fx.MASTER), json.dumps(
+                 fx.english() + [fx.script('lore', 'short Other', 'MessageBox "Lore."')])),
+             True),
+            ('the parent edits a master script', 'Script:lore',
+             lambda: write(self.tree.plugin_dirs('core')[0] / '01_Script.json', json.dumps(
+                 fx.core()['01_Script.json'] + [fx.script('lore', 'short Other')])),
+             True),
+            ('the parent rewords a master script', 'Script:lore',
+             lambda: write(self.tree.plugin_dirs('core')[0] / '01_Script.json', json.dumps(
+                 fx.core()['01_Script.json'] + [core_lore])),
+             False),
+            ('the parent edits a line', 'DialogueInfo:kept:k1',
+             lambda: self.write_core({**fx.core(), '04_Dialogue/0002_kept.json': [
+                 fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2', speaker_class='Scout'),
+                 fx.info('k2', 'k1', 'Dos.')]}),
+             True),
+            ('the parent rewords a line', 'DialogueInfo:kept:k1',
+             lambda: self.write_core({**fx.core(), '04_Dialogue/0002_kept.json': [
+                 fx.topic('kept'), fx.info('k1', '', 'Uno otra vez.', 'k2'),
+                 fx.info('k2', 'k1', 'Dos.')]}),
+             False),
+        ]
+        for name, also, edit, stales in cases:
+            with self.subTest(name):
+                self.make_two()
+                write(self.tree.english(fx.MASTER), json.dumps(fx.english() + [lore]))
+                old = self.judge(also)
+                edit()
+                if stales:
+                    self.assert_outgrown(old)
+                else:
+                    self.assertEqual(self.pin(), old)
+                    self.assertEqual(self.run_check()[0], 0)
+
+    def test_a_split_filter_of_a_record_the_row_rests_on_outgrows_it(self) -> None:
+        """The parent's sex split of an `also` line is pinned as the clash's
+        own line's is, whether a layer emits the line or not; its half,
+        named directly, is the line's key."""
+        for name, later in (('no layer emits it', self.later()),
+                            ('the later layer emits it', self.later() + [
+                                fx.info('k1', '', 'Kept one.', 'k2', speaker_class='Scout')])):
+            with self.subTest(name):
+                self.make_two(core_files=self.k1_split())
+                fx.write_source(self.tree, 'ed2', later)
+                old = self.judge('DialogueInfo:kept:k1')
+                self.write_row('DialogueInfo:kept:K1F', old)
+                self.assertEqual(self.pin(), old)
+                self.write_core(self.k1_split(index=4))
+                self.assert_outgrown(old)
+
+    def test_two_rows_for_one_clash_fail(self) -> None:
+        self.make_two()
+        pin = self.judge()
+        with open(self.tree.place('ed2', 'clash-keep'), 'a', encoding='utf-8') as stream:
+            stream.write(f'ed\tDialogueInfo:kept:k2\tNpc:bob\t{pin}\tagain\n')
+        code, out = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn('clash-keep.tsv:2 already judges ed DialogueInfo:kept:k2', out)
 
 
 if __name__ == '__main__':

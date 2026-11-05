@@ -211,10 +211,11 @@ the build reads instead (RI4).
 
 ## Follow Up
 
-- [ ] FU1. A `clash-keep` row's note can rest on a record its pin does not
+- [x] FU1. A `clash-keep` row's note can rest on a record its pin does not
   cover: the Louis Beauchamp row relies on Expansion Delay's script
   `h11_Beauchamp` declaring `NoLore`, and an edit to that script leaves
   the row standing (`layers/expansion-delay/keep/clash-keep.tsv`).
+  Fixed by the row's `also` column (TOOL-0587).
 - [ ] FU2. Time voice-ui's catalog load and voice-fill's start on PfP
   before and after C1, with the owner's go-ahead (PO3).
 - [ ] FU3. The speaker-sex model never reads the English masters' Script

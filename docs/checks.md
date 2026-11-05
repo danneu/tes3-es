@@ -646,12 +646,18 @@ has:
 - Report: each clash prints its pin; one a row no longer excuses names
   the row and its old pin.
 - Fix: leave the record to one layer.
-- Keep: `layers/<layer>/keep/clash-keep.tsv` (earlier layer, record, pin,
-  note). Copy the pin from the check's line. It binds both layers' changes
-  to the record and the halves the build emits for it, not inherited
-  wording, so a change to either leaves the row stale: re-read both
-  layers' records, and write the new pin only if the note still holds.
-- Rule: TOOL-0491, TOOL-0579.
+- Keep: `layers/<layer>/keep/clash-keep.tsv` (earlier layer, record, also,
+  pin, note). `also` names the other records the note rests on, as keys
+  the check shows (`Script:h11_Beauchamp`) joined by `+`, or `-` for none:
+  a script the record runs, a master's record neither layer touches. Copy
+  the pin from the check's line, after writing `also`. It binds both
+  layers' changes to the record and to each `also` record, and the halves
+  the build emits for each; an `also` record neither layer emits, by its
+  logic where the load order leaves it. Inherited wording is not in it,
+  so any other change leaves the row stale: re-read the records, and
+  write the new pin only if the note still holds. An `also` name no layer
+  and no parent holds fails; a split half stands for its line.
+- Rule: TOOL-0491, TOOL-0579, TOOL-0587.
 
 ## Voice toolchain
 

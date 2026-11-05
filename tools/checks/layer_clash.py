@@ -4,19 +4,25 @@ Plan D7. Two mod layers that both replace one record of their parent (by
 mapped key, tools/mods/generate.py#mapped_key) cannot both win: the one
 that loads later silently drops the other's change. For a layer, every
 record it emits that an earlier mod layer (tree order) also emits is a
-clash, unless a row of the layer's `clash-keep` file (layer, record, pin,
-note) names that earlier layer, the record's key and the clash's pin.
+clash, unless a row of the layer's `clash-keep` file (layer, record, also,
+pin, note) names that earlier layer, the record's key and the clash's pin.
 
 The pin (`pin`) is a short fingerprint of what the row judged
 (plan/261104-1800/D2): each layer's own change to the record (its mod's
 source record, neighbour links aside, and its `overrides.tsv` changes to
 it), the mod record each layer maps onto the key, the keys each layer's
 build emits for it, and the sex split the parent's line and its halves
-make. Inherited wording is not in it. When any of that changes, the row
-excuses nothing, so the clash fails and is judged again; the check prints
-the new pin to write once the note still holds. A dialogue header is the
-parent's own record in every mod layer, so it never clashes. Prints one
-line per clash, then `layer-clash: N clashes, K stale (J kept)`.
+make. Inherited wording is not in it. A row's `also` names the other
+records its note rests on (`-` for none, else keys joined by `+`), and the
+pin binds each of them as it binds the record (`record_payload`); one
+neither layer emits pins also by its logic in the parent's load order,
+not its wording (`logic`), and a sex split's half by its line
+(`rests_on`). When any of that
+changes, the row excuses nothing, so the clash fails and is judged again;
+the check prints the new pin to write once the note still holds. A
+dialogue header is the parent's own record in every mod layer, so it
+never clashes. Prints one line per clash, then
+`layer-clash: N clashes, K stale (J kept)`.
 
 Usage: python3 -m tools.checks.layer_clash --layer ID
 """
@@ -29,11 +35,16 @@ import sys
 from typing import Any
 
 from tools.layout import Tree, tree
-from tools.mods import generate, source as mod_source
-from tools.mods.renames import MapError, Maps
-from tools.tree import keeps
+from tools.mods import generate, merge, source as mod_source
+from tools.mods.renames import MapError, Maps, fold, plugin_files
+from tools.tree import align, keeps
+from tools.tree.literals import sub_script_literals
 
-KEEP_COLUMNS: tuple[str, ...] = ('layer', 'record', 'pin', 'note')
+KEEP_COLUMNS: tuple[str, ...] = ('layer', 'record', 'also', 'pin', 'note')
+# The `also` of a row whose note rests on its record alone, and what joins
+# the records of one that rests on more (a topic id may hold a comma).
+NO_OTHERS = '-'
+JOIN = '+'
 # The fields of a source record that are its place among its neighbours,
 # not its change: another line's insertion moves them.
 LINKS = ('prev_id', 'next_id')
@@ -93,31 +104,164 @@ def change(maps: Maps, found: list[Source]) -> list[Record]:
     return sorted(out, key=lambda item: str(item['record']))
 
 
-def pin(key: generate.Key, earlier: tuple[Maps, list[Source]],
-        later: tuple[Maps, list[Source]]) -> str:
-    """The fingerprint a `clash-keep` row holds for the clash on `key`
-    between the layers whose maps and source records are `earlier` and
-    `later` (the module docstring says what it binds)."""
-    halves: list[Record] = []
+def rests_on(row: keeps.Row, key: generate.Key, maps: Maps,
+             emitted: dict[str, generate.Key]) -> list[generate.Key]:
+    """The keys of the records the row's `also` names beyond its own: one
+    either layer emits (`emitted`, by its shown key folded), else one of
+    the parent's lines or its English masters' and plugins' records. A name
+    that is none of these, the row's own record or a repeat fails, so a
+    typo never pins nothing."""
+    text = row.values[KEEP_COLUMNS.index('also')]
+    if text == NO_OTHERS:
+        return []
+    out: list[generate.Key] = []
+    for name in (part.strip() for part in text.split(JOIN)):
+        found = emitted.get(name.lower()) or parent_key(maps, name)
+        if found is None:
+            raise ValueError(f'{row.where()}: also names {name!r}, which neither layer '
+                             'emits and the parent does not hold')
+        if found == key:
+            raise ValueError(f'{row.where()}: also names {name!r}, which the pin '
+                             'binds already')
+        if found in out:
+            raise ValueError(f'{row.where()}: also names {name!r} twice')
+        out.append(found)
+    return sorted(out)
+
+
+def parent_key(maps: Maps, name: str) -> generate.Key | None:
+    """The key of the parent's record `name` (a shown key), or None: a live
+    line of the parent's dialogue, or a record its masters or plugins
+    replace whole (merge.flat_key). A half of the parent's sex split is its
+    line's key, as the layers' sources key it (`sources`). Only a row that
+    names a record neither layer emits reads the masters."""
+    kind, _, rest = name.partition(':')
+    if kind.lower() == 'dialogueinfo':
+        topic, _, rid = rest.rpartition(':')
+        found = ('DialogueInfo', fold(topic), fold(rid))
+        if found[2] not in maps.parent_lines.get(found[1], ()):
+            return None
+        for (head_topic, head), chain in maps.parent_dialogue[1].items():
+            if head_topic == found[1] and any(fold(rec.get('id')) == found[2]
+                                              for rec, _ in chain) and \
+                    any(fold(rec.get('id')) == found[2]
+                        for rec, _ in maps.copies(head_topic, head)):
+                return ('DialogueInfo', head_topic, head)
+        return found
+    found_rec = inherited(maps, (kind, fold(rest)), any_case=True)
+    return merge.flat_key(found_rec) if found_rec is not None else None
+
+
+def inherited(maps: Maps, key: generate.Key, any_case: bool = False) -> Record | None:
+    """The parent's live record on `key`: the last its plugins write, else
+    the last its English masters do; None if neither holds it. `any_case`
+    matches the record type's spelling case-folded, as a row writes it."""
     if key[0] == 'DialogueInfo':
-        maps = later[0]
+        found: Record | None = None
+        for plugin in maps.parent_plugins:
+            for path, records in plugin_files(plugin):
+                topic = ''
+                for rec in records:
+                    if rec.get('type') == 'Dialogue':
+                        topic = fold(rec.get('id'))
+                    elif rec.get('type') == 'DialogueInfo' and topic == key[1] and \
+                            fold(rec.get('id')) == key[2]:
+                        found = rec
+        return found
+    def same(rec: Record) -> bool:
+        flat = merge.flat_key(rec)
+        return flat is not None and flat[1] == key[1] and (
+            flat[0].lower() == key[0].lower() if any_case else flat[0] == key[0])
+    for records in ([plugin.records for plugin in reversed(maps.parent_plugins)],
+                    [item.records for item in reversed(maps.english_files)]):
+        for part in records:
+            hits = [rec for rec in part if same(rec)]
+            if hits:
+                return hits[-1]
+    return None
+
+
+def logic(rec: Record) -> Record:
+    """What an inherited record decides, not what it says: its fields but
+    the text our translation owns (align.FIELDS), the player-visible
+    literals of its scripts, its compiled bytecode and its neighbour links;
+    a line's filters as `split_logic` reads them."""
+    owned = set(align.FIELDS.get(str(rec.get('type')), ('', []))[1])
+    out = {k: v for k, v in rec.items() if k not in owned and k not in LINKS
+           and k != 'bytecode'}
+    for field in ('text', 'script_text'):
+        if field in out and isinstance(out[field], str):
+            out[field] = sub_script_literals(out[field], lambda _text: '')
+    if rec.get('type') == 'DialogueInfo':
+        out['filters'] = split_logic(rec, '')['filters']
+    return out
+
+
+def record_payload(key: generate.Key, earlier: tuple[Maps, dict[generate.Key, list[Source]]],
+                   later: tuple[Maps, dict[generate.Key, list[Source]]]) -> Record:
+    """What a pin binds of one record, the clash's own or one a row's
+    `also` names: each layer's change to it, the parent's sex split of a
+    line and, when neither layer emits it, the logic of the parent's live
+    record (`logic`), which then is the one the load order ends on."""
+    halves: list[Record] = []
+    maps = later[0]
+    if key[0] == 'DialogueInfo':
         head = maps.split_line(key[1], key[2])
         if head is not None:
             halves = [split_logic(head, '')] + [split_logic(rec, copied) for rec, copied
                                                 in maps.copies(key[1], key[2])]
-    payload = {'key': generate.show_key(key), 'halves': halves,
-               'earlier': change(*earlier), 'later': change(*later)}
+    out: Record = {'key': generate.show_key(key), 'halves': halves,
+                   'earlier': change(earlier[0], earlier[1].get(key, [])),
+                   'later': change(later[0], later[1].get(key, []))}
+    if key not in earlier[1] and key not in later[1]:
+        # Never so for the clash's own record, which both layers emit, so
+        # this field leaves the pin of a row with no `also` as it was.
+        rec = inherited(maps, key)
+        if rec is None:
+            raise ValueError(f'{generate.show_key(key)}: neither layer emits it and '
+                             'the parent does not hold it')
+        out['parent'] = logic(rec)
+    return out
+
+
+def pin(key: generate.Key, earlier: tuple[Maps, dict[generate.Key, list[Source]]],
+        later: tuple[Maps, dict[generate.Key, list[Source]]],
+        also: list[generate.Key] | None = None) -> str:
+    """The fingerprint a `clash-keep` row holds for the clash on `key`
+    between the layers whose maps and source records are `earlier` and
+    `later`, and for each record of `also` the row rests on: each one's
+    `record_payload`."""
+    payload = record_payload(key, earlier, later)
+    if also:
+        # Only a row that rests on more records has this field, so the pin
+        # of every other row is the one it had before `also`.
+        payload['also'] = [record_payload(other, earlier, later) for other in also]
     text = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:PIN_LENGTH]
 
 
-def clashes(layout: Tree, layer: str) -> list[tuple[str, generate.Key, str]]:
+def judging(kept: keeps.Keeps) -> dict[keeps.Key, keeps.Row]:
+    """Each row by its layer and record, folded: the one row that judges a
+    clash. Two rows for one clash fail."""
+    out: dict[keeps.Key, keeps.Row] = {}
+    for row in kept.rows.values():
+        if row.key[:2] in out:
+            raise ValueError(f'{row.where()}: {out[row.key[:2]].where()} already '
+                             f'judges {row.values[0]} {row.values[1]}')
+        out[row.key[:2]] = row
+    return out
+
+
+def clashes(layout: Tree, layer: str,
+            kept: keeps.Keeps | None = None) -> list[tuple[str, generate.Key, str]]:
     """(earlier layer, key, pin) for each record `layer` and an earlier mod
-    layer both emit."""
+    layer both emit. A clash a row of `kept` judges is pinned with the
+    records the row's `also` names."""
     order = [item.id for item in layout.mods()]
     name = layout.layer(layer).id
     maps = Maps(layout, name)
     mine = sources(layout, name, maps)
+    rows = judging(kept) if kept is not None else {}
     out: list[tuple[str, generate.Key, str]] = []
     earlier = order[:order.index(name)]
     if earlier:
@@ -128,8 +272,11 @@ def clashes(layout: Tree, layer: str) -> list[tuple[str, generate.Key, str]]:
         # The other layer's maps share this one's parent caches, loaded once.
         theirs_maps = maps.sibling(other)
         theirs = sources(layout, other, theirs_maps)
-        out += [(other, key, pin(key, (theirs_maps, theirs[key]), (maps, mine[key])))
-                for key in sorted(set(mine) & set(theirs))]
+        emitted = {generate.show_key(key).lower(): key for key in set(mine) | set(theirs)}
+        for key in sorted(set(mine) & set(theirs)):
+            row = rows.get((other.lower(), generate.show_key(key).lower()))
+            also = rests_on(row, key, maps, emitted) if row is not None else []
+            out.append((other, key, pin(key, (theirs_maps, theirs), (maps, mine), also)))
     return out
 
 
@@ -142,31 +289,30 @@ def main(argv: list[str] | None = None) -> int:
         name = layout.layer(args.layer).id
         kept = keeps.read(str(layout.place(name, 'clash-keep')), KEEP_COLUMNS,
                           pinned=('pin',))
-        found = clashes(layout, name)
+        found = clashes(layout, name, kept)
+        rows = judging(kept)
     except (mod_source.SourceError, generate.GenerateError, MapError, OSError,
             ValueError) as error:
         print(f'layer-clash: {error}')
         print('layer-clash: 1 clashes, 0 stale (0 kept)')
         return 1
-    # Each row by its layer and record, to name the row a changed clash outgrew.
-    rows = {key[:2]: row for key, row in kept.rows.items()}
+    held = KEEP_COLUMNS.index('pin')
     used: set[keeps.Key] = set()
     outgrown: set[keeps.Key] = set()
     left = 0
     for other, key, now in found:
         shown = generate.show_key(key)
-        hit = kept.match(kept.key(other, shown, now))
-        if hit is not None:
-            used.add(hit)
+        row = rows.get((other.lower(), shown.lower()))
+        if row is not None and row.values[held] == now:
+            used.add(row.key)
             continue
         left += 1
-        row = rows.get(kept.key(other, shown, now)[:2])
         if row is None:
             print(f'layer-clash: {name} and {other} both emit {shown} (pin {now})')
         else:
             outgrown.add(row.key)
             print(f'layer-clash: {name} and {other} both emit {shown}, changed since '
-                  f'{row.where()} judged it at pin {row.values[2]}: re-judge the clash, '
+                  f'{row.where()} judged it at pin {row.values[held]}: re-judge the clash, '
                   f'and write pin {now} if the note still holds')
     stale = kept.stale(used)
     for row in stale:

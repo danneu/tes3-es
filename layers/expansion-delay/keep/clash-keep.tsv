@@ -3,11 +3,13 @@
 # Purists (`after` in layer.toml, plan D7 and E7 of
 # docs/plans/20261023-pfp-replacement-layer.md), so its record is the live
 # one; each row says why that loses none of the earlier layer's change.
-# pin is the fingerprint of both layers' changes the row judged, as the
-# check prints it; a change to either leaves the row stale.
-# layer	record	pin	note
-pfp	DialogueInfo:solstheim:1169922125955110917	c2a2b848c221280b	PfP's only change is the NoLore filter, which Expansion Delay's line holds
-pfp	DialogueInfo:solstheim:2278720479126556737	ee81413c9a5b97e1	PfP's only change is the NoLore filter, which Expansion Delay's line holds
-pfp	DialogueInfo:solstheim:2798917491184915920	266049e3d2d8b0d0	PfP's only change is the NoLore filter, which Expansion Delay's line holds
-pfp	DialogueInfo:solstheim:3095424884419930413	9c7c5a3b1e84361f	PfP's only change is the NoLore filter, which Expansion Delay's line holds
-pfp	Npc:louis beauchamp	b01544a65dd4de8e	PfP gives him the script nolore; Expansion Delay's h11_Beauchamp declares NoLore too
+# also names the other records a note rests on (`-` for none, else
+# keys joined by `+`). pin is the fingerprint of both layers' changes
+# to the record and to each of those, as the check prints it; a change
+# to any of them leaves the row stale.
+# layer	record	also	pin	note
+pfp	DialogueInfo:solstheim:1169922125955110917	-	c2a2b848c221280b	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	DialogueInfo:solstheim:2278720479126556737	-	ee81413c9a5b97e1	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	DialogueInfo:solstheim:2798917491184915920	-	266049e3d2d8b0d0	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	DialogueInfo:solstheim:3095424884419930413	-	9c7c5a3b1e84361f	PfP's only change is the NoLore filter, which Expansion Delay's line holds
+pfp	Npc:louis beauchamp	Script:h11_Beauchamp + Script:nolore	ff356ffb66415619	PfP gives him the script nolore; Expansion Delay's h11_Beauchamp declares NoLore too

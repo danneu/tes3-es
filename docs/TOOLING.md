@@ -1238,7 +1238,7 @@ Rejected: mtimes; hand-kept input lists (miss what code reads).
 
 ## TOOL-0579. A clash-keep row is pinned to the changes it judged (2026-11-04)
 
-Rule: a `clash-keep` row (layer, record, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. A row whose clash changed fails, naming the new pin to write once the clash is judged again.
+Rule: a `clash-keep` row (layer, record, also, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. A row whose clash changed fails, naming the new pin to write once the clash is judged again.
 
 Why: a row named only the record, so a second fix by PfP would be lost under Expansion Delay while the row passed (plan/261104-1800/D2, I3).
 
@@ -1291,3 +1291,11 @@ Rule: `merge-order` (`tools/checks/merge_order.py`) merges each build with `tool
 Why: every mod check and the generator rest on our merge, and nothing held it to an independent port (plan/261104-2045/D5, E3).
 
 Rejected: folding it into `load-order` (mod layers only, and it judges the layer's intent, not the model); reading the placed records (they hold refused lines); converting the plugins back with tes3conv (seconds, and the same records).
+
+## TOOL-0587. A clash-keep row pins every record its note rests on (2026-11-05)
+
+Rule: a `clash-keep` row's `also` column names, as shown keys joined by `+`, the other records its note rests on (`-` for none). The pin binds each as it binds the record, split halves included (`tools/checks/layer_clash.py#record_payload`); one neither layer emits, a parent line or a master's or parent's record, adds its live logic, wording aside (`#logic`). A half names its line. A name resolving to nothing, repeated or the row's own fails, as do two rows for one clash. A row with `also` `-` keeps its pin.
+
+Why: the Louis Beauchamp row rests on Expansion Delay's `h11_Beauchamp` declaring NoLore, and an edit to it left the row standing (plan/261104-1800/FU1).
+
+Rejected: one row per extra record (one clash, two pins); keys in the record column (the row key changes); pinning inherited wording (a core rewording stales it).
