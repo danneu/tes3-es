@@ -27,6 +27,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from tools.build import products
 from tools.tree import shared
 
 FOLDER = '.parsed'
@@ -39,7 +40,11 @@ VERSION = shared.VERSION
 
 def entry(path: Path, data: bytes) -> Path:
     """Where the parse of `data`, the bytes of `path`, is kept."""
-    digest = hashlib.sha256(data).hexdigest()
+    return entry_of(path, hashlib.sha256(data).hexdigest())
+
+
+def entry_of(path: Path, digest: str) -> Path:
+    """Where the parse of the bytes of `path` whose sha256 is `digest` is kept."""
     return path.parent / FOLDER / f'{digest}-{VERSION}.marshal'
 
 
@@ -50,10 +55,14 @@ def load(path: str | os.PathLike[str]) -> Any:
 
 
 def parse(path: str | os.PathLike[str]) -> Any:
-    """`load` without the loader's store."""
+    """`load` without the loader's store. In a build chain whose alignment
+    wrote the dump, the bytes must be the ones it wrote
+    (tools/build/products.py#bound)."""
     source = Path(path)
     data = source.read_bytes()
-    kept = entry(source, data)
+    digest = hashlib.sha256(data).hexdigest()
+    products.bound(source, digest)
+    kept = entry_of(source, digest)
     try:
         return marshal.loads(kept.read_bytes())
     except (OSError, EOFError, ValueError, TypeError):

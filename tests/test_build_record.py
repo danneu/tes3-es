@@ -20,13 +20,14 @@ from unittest import mock
 
 import mod_fixture as fx
 from fixture_layers import Declared, write
-from record_fixture import recording
+from record_fixture import outside, recording
 from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
-from tools.build import outputs, record
+from tools.build import outputs, products, record
 from tools.checks import cache, trace
 from tools.mods import generate, overrides as mod_overrides, pack, store as mod_store
 from tools.repo import ROOT
+from tools.tree import align
 from tools.voice import lines, rebuild
 
 Record = dict[str, Any]
@@ -592,12 +593,53 @@ class TraceRuleTests(ModLayer):
         traces = record.Traces([traces_dir], 0)
         self.assertEqual(traces.made, {str(old), str(self.root / 'new')})
 
+    def product_chain(self, read: Callable[[Path], None]) -> record.Traces:
+        """A chain of two recorded steps in one trace folder: one writes a
+        product and notes its bytes (tools/build/products.py), the next
+        reads it through `read`."""
+        traced = self.root / 'chain' / 'records'
+        product = self.root / 'tmp' / 'core' / 'made.tsv'
+        product.parent.mkdir(parents=True, exist_ok=True)
+        with mock.patch.dict(os.environ, {trace.BUILD_ENV: str(traced)}):
+            with recording(traced):
+                product.write_bytes(b'mine\n')
+                products.made(product, products.digest_of(b'mine\n'))
+            with recording(traced):
+                read(product)
+        return record.Traces([traced], 0)
+
+    def test_a_step_reads_a_noted_product_only_through_its_check(self) -> None:
+        # TOOL-0592: a product another step wrote is held by no digest, so a
+        # step that reads it unchecked could take another writer's bytes.
+        checked = self.product_chain(lambda path: products.bound(
+            path, products.digest_of(path.read_bytes())))
+        self.assertIsNone(checked.problem)
+        unchecked = self.product_chain(lambda path: path.read_bytes() and None)
+        self.assertIn('without checking it holds the bytes written', str(unchecked.problem))
+        # The chain's notes are its own, like its traces: no record holds one.
+        shelf = str(self.root / 'chain' / products.PRODUCTS)
+        seen = [*checked.reads, *checked.writes, *checked.made, *checked.listed,
+                *(p for p, _how in checked.probed)]
+        self.assertTrue(seen)
+        self.assertFalse([p for p in seen if p.startswith(shelf)])
+
+    def test_a_product_another_writer_replaced_fails_its_reader(self) -> None:
+        def read(path: Path) -> None:
+            with outside():
+                path.write_bytes(b'theirs\n')
+            products.bound(path, products.digest_of(path.read_bytes()))
+        with self.assertRaisesRegex(products.Replaced, 'another process replaced it'):
+            self.product_chain(read)
+
 
 class Chain(ModLayer):
     """The fixture for a chain run by a real entry: a copy of the tools
     under the fixture, and a stand-in `just` on PATH that plays the
     parent's recipes with their real Python steps (the alignment's dump of
-    the English master and the plugin build) and logs each to `steps`."""
+    the English master and the plugin build) and logs each to `steps`.
+    With `REAL_ALIGN` set, the alignment also runs tools/tree/align.py, as
+    the recipe does; `AFTER_ALIGN` is a shell command run once it ends, as
+    another process would."""
 
     def setUp(self) -> None:
         super().setUp()
@@ -612,7 +654,10 @@ class Chain(ModLayer):
               'echo "$1 $2" >> "$STEPS"\n'
               'case "$1 $2" in\n'
               '"align core") python3 -m tools.build.outputs convert "$MW_DATA/M.esm" \\\n'
-              '    "$(python3 -m tools.layout english core)" ;;\n'
+              '    "$(python3 -m tools.layout english core)"\n'
+              '    [ -z "$REAL_ALIGN" ] || python3 -m tools.tree.align \\\n'
+              '        "$(python3 -m tools.layout aligned core)" --layer core\n'
+              '    [ -z "$AFTER_ALIGN" ] || sh -c "$AFTER_ALIGN" ;;\n'
               '"build core") python3 -m tools.build.outputs plugins --layer core ;;\n'
               'esac\n'
               '[ -z "$PUBLISH" ] || touch "$PUBLISH"\n').chmod(0o755)
@@ -799,6 +844,46 @@ class EntryTests(Chain):
         self.by_hand()
         self.assert_current()
         self.assert_plugin_current()
+
+    def overlap(self) -> Path:
+        """TOOL-0592: after a build with the real alignment, a core edit
+        that changes its id pairs, and an older hand-run `just align` that
+        puts the pairs of the old core back over the chain's own once its
+        alignment has written them, before the generation reads them.
+        Returns the pairs file."""
+        self.env['REAL_ALIGN'] = '1'
+        self.by_hand(steps=None)
+        self.assert_current()
+        ids = Path(align.id_pairs_path(str(self.tree.aligned('core'))))
+        older = self.root / 'older.ids.tsv'
+        shutil.copy(ids, older)
+        rumores = self.tree.plugin_dirs('core')[0] / '04_Dialogue' / '0001_rumores.json'
+        rumores.write_text(rumores.read_text().replace('"A2"', '"A7"'))
+        self.env['AFTER_ALIGN'] = f'cp "{older}" "{ids}.part" && mv "{ids}.part" "{ids}"'
+        return ids
+
+    def converged(self, ids: Path) -> None:
+        """With no other writer, the next build aligns the new core."""
+        self.env['AFTER_ALIGN'] = ''
+        self.by_hand(steps=None)
+        self.assert_current()
+        self.assertIn('rumores\ta7\t', ids.read_text())
+
+    def test_an_older_alignment_replacing_the_chains_fails_a_hand_build(self) -> None:
+        ids = self.overlap()
+        done = subprocess.run([str(shutil.which('just')), '--no-deps', 'build', 'ed'],
+                              cwd=self.root, capture_output=True, text=True, env=self.env)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertIn('another process replaced it during the chain', done.stderr)
+        self.assert_stale('0001_rumores.json changed')
+        self.converged(ids)
+
+    def test_an_older_alignment_replacing_the_chains_fails_a_rebuild(self) -> None:
+        ids = self.overlap()
+        with self.assertRaisesRegex(rebuild.RebuildError, 'another process replaced it'):
+            self.by_rebuild()
+        self.assert_stale('0001_rumores.json changed')
+        self.converged(ids)
 
     def test_only_a_name_that_could_shadow_a_module_changes_the_root(self) -> None:
         # The import system lists the root; a Finder file or a new folder

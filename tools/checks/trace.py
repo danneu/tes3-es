@@ -40,7 +40,9 @@ tries files it may later write. A folder only the import system listed is
 'imported', not 'listed', and the record keeps the module names the
 process looked up (`import_names`): only an entry by one of those names
 can shadow a module, so a new top-level folder or a Finder `.DS_Store` is
-no input.
+no input. A process that checked the bytes it read of a product of its
+chain against the chain's note of them raises `BOUND` with the path
+(tools/build/products.py#bound); that recorder keeps it as 'bound'.
 """
 from __future__ import annotations
 
@@ -73,6 +75,10 @@ STORE_PART = '/nix/store/'
 # system listed (a build chain's record only); the cache reads neither.
 KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed', 'made',
                           'imported')
+# The audit event a build step raises for a product it bound (module doc),
+# and the table a build chain's record keeps those paths in.
+BOUND = 'tes3es.bound'
+BOUND_KIND = 'bound'
 # The import system's function that lists a folder to search it
 # (importlib's FileFinder).
 IMPORT_LISTER = '_fill_cache'
@@ -211,7 +217,8 @@ class Recorder:
     def tables(self) -> dict[str, dict[str, Any]]:
         """Each kind's absolute paths, with the time each was first seen
         (for a probe, what it first saw)."""
-        found: dict[str, dict[str, Any]] = {k: {} for k in KINDS}
+        found: dict[str, dict[str, Any]] = {
+            k: {} for k in KINDS + ((BOUND_KIND,) if self.snap else ())}
         cwd = self.cwd
         for kind, path, stamp in self.events:
             try:
@@ -263,6 +270,9 @@ class Recorder:
         elif event == 'import':
             if self.snap:
                 self.looked.add(args[0])
+        elif event == BOUND:
+            if self.snap:
+                self.mark(BOUND_KIND, args[0])
         elif event == 'os.mkdir':
             self.mark('made', args[0])
         elif event == 'os.chdir':

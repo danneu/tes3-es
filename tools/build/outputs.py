@@ -57,6 +57,7 @@ import subprocess
 import sys
 import tempfile
 
+from tools.build import products
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.tree import split
@@ -189,12 +190,18 @@ def convert(source: Path, target: Path) -> bool:
     # them only if they are trusted now and unchanged once it has run.
     began = clock_ns(target.parent)
     read = (steady(source, began), converter(began))
-    mod_source.tes3conv(source, target)
-    # The note names the stats seen before and after the digest, so it holds
-    # the digest of the bytes those stats describe.
+    # The digest is of the bytes this run made, taken before they replace
+    # the dump: another writer may replace it after (tools/build/products.py).
+    with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
+        part = Path(scratch) / target.name
+        mod_source.tes3conv(source, part)
+        made = file_sha(part)
+        os.replace(part, target)
+    products.made(target, made)
+    # The note names the stats seen before and after, and a keep hashes the
+    # dump again, so a dump another writer put there is never kept as this.
     now = clock_ns(target.parent)
     note = note_path(source, target, now)
-    made = file_sha(target)
     if (None in read or (steady(source, now), converter(now)) != read
             or note is None or note_path(source, target, clock_ns(target.parent)) != note):
         return True

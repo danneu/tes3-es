@@ -36,9 +36,11 @@ is held to the entries that could import as a module name the chain
 looked up (tools/checks/trace.py#importable), not to its whole listing.
 
 The chain's own work is no input. A file the chain wrote and then read is
-its product, and so is a declared in-place output (`IN_PLACE`) that the
-process that read it first rewrote (the ini step packs its ini in
-place); a folder made before the chain began is no folder the chain made.
+its product. Where its writer noted the bytes it wrote, a reading step
+must have checked them (tools/build/products.py, TOOL-0592), since
+another process may replace a shared path in between. So is a declared
+in-place output (`IN_PLACE`) that the process that read it first rewrote
+(the ini step packs its ini in place); a folder made before the chain began is no folder the chain made.
 A folder it changed itself may differ from what it listed by exactly the
 entries the chain wrote, made or removed there;
 anything else that changed during the chain makes the record unable to
@@ -79,7 +81,7 @@ import stat
 import sys
 from typing import Any
 
-from tools.build import outputs
+from tools.build import outputs, products
 from tools.checks import cache, trace
 from tools.layout import Tree, tree
 
@@ -241,7 +243,23 @@ class Traces:
         self.probed: list[tuple[str, str]] = []
         self.saw: list[tuple[str, list[list[str]] | None]] = []
         self.modules: set[str] = set()
-        prefixes = tuple(str(f) + os.sep for f in folders)
+        # The chain's products folder is its own, as its trace folders are:
+        # its notes are no input (tools/build/products.py).
+        shelves = sorted({products.folder_of(f) for f in folders})
+        prefixes = tuple(str(f) + os.sep for f in [*folders, *shelves])
+        shelf_paths = {str(f) for f in shelves}
+
+        def own(path: str) -> bool:
+            return path.startswith(prefixes) or path in shelf_paths
+
+        # The products a step of the chain noted, which a later step may
+        # read only through a check of their bytes (`products.bound`).
+        noted: set[str] = set()
+        for shelf in shelves:
+            try:
+                noted |= products.noted(shelf)
+            except ValueError as error:
+                self.problem = self.problem or str(error)
         children: dict[int, int] = {}
         for rec in self.records:
             children[rec['ppid']] = children.get(rec['ppid'], 0) + 1
@@ -260,22 +278,27 @@ class Traces:
                 self.problem = 'a Python child of the chain was not recorded'
             for table, merged in ((rec['reads'], self.reads), (rec['writes'], self.writes)):
                 for path, stamp in table.items():
-                    if not path.startswith(prefixes):
+                    if not own(path):
                         merged[path] = min(stamp, merged.get(path, stamp))
+            checked = rec.get(trace.BOUND_KIND, {})
+            for path in sorted(noted & set(rec['reads'])):
+                if path not in rec['writes'] and path not in checked and self.problem is None:
+                    self.problem = (f'a step of the chain read {path}, which another step '
+                                    'wrote, without checking it holds the bytes written')
             for path, stamp in rec['reads'].items():
                 if stamp < first.get(path, (stamp + 1, 0))[0]:
                     first[path] = (stamp, rec['pid'])
                 if path in rec['writes']:
                     rewriters.setdefault(path, set()).add(rec['pid'])
-            self.imported.update(p for p in rec.get('imported', {}) if not p.startswith(prefixes))
+            self.imported.update(p for p in rec.get('imported', {}) if not own(p))
             self.import_names.update(rec.get('import_names', []))
-            self.removed.update(p for p in rec['removed'] if not p.startswith(prefixes))
-            self.made.update(p for p in rec.get('made', {}) if not p.startswith(prefixes))
-            self.listed.update(p for p in rec['listed'] if not p.startswith(prefixes))
+            self.removed.update(p for p in rec['removed'] if not own(p))
+            self.made.update(p for p in rec.get('made', {}) if not own(p))
+            self.listed.update(p for p in rec['listed'] if not own(p))
             self.probed += [(p, how) for p, how in rec['probed'].items()
-                            if not p.startswith(prefixes)]
+                            if not own(p)]
             self.saw += [(p, seen) for p, seen in rec.get('saw', {}).items()
-                         if not p.startswith(prefixes)]
+                         if not own(p)]
             for path, names in rec.get('import_saw', {}).items():
                 self.import_saw.setdefault(path, []).append(names)
             self.modules.update(rec['modules'])

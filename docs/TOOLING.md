@@ -1331,3 +1331,11 @@ Rule: a seal reuses a source's digest when its stat is the one a record holds (`
 Why: pfp's seal took 3.4 s against ED's 0.4 s in one voice-tool rebuild. One read-only profile: with a good last record pfp sealed in 1.19 s and ED in 1.07 s, and with none pfp took 2.38 s, 1.11 s of it hashing 17,334 sources. A clip published during pfp's chain leaves its record unverified.
 
 Rejected: always merging every sibling's digests (loads more records on every seal for no gain).
+
+## TOOL-0592. A chain's step checks the bytes of a product another step wrote (2026-11-05, extends TOOL-0578)
+
+Rule: in a build chain, align's tables and each English dump it converts note the sha256 of the bytes their writer made, before replacing the shared path, in the chain's `products` folder beside its traces (`tools/build/products.py`). A step that reads one hashes the bytes it parses and fails on any other (`products.bound`). The seal refuses a read of a noted product no check covers, and keeps that folder out of records.
+
+Why: a product is the chain's own write, so its record holds no digest. A hand-run `just align` begun earlier could replace `aligned.ids.tsv` before the generation read it, and the mod vouched for another alignment.
+
+Rejected: private copies (the dumps are 217 MB, and align names their paths in its rows); hashing the shared paths at the seal (replaced and restored unseen).

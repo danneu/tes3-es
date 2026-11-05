@@ -103,6 +103,7 @@ from __future__ import annotations
 import collections
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -110,6 +111,7 @@ import sys
 from collections.abc import Callable, Container, Iterable
 from typing import TYPE_CHECKING, TypedDict, Any
 
+from tools.build import products
 from tools.tree.aligned import AlignedRow
 from tools.tree import shared
 from tools.tree.atomic import atomic_text
@@ -1512,7 +1514,11 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
     columns = ["type", "id", "field", "en", "es", "match", "topic",
                "layer", "scope", "en_sources", "es_sources", "said"]
     table_hash = hashlib.sha256()
-    with atomic_text(args.out) as f, atomic_text(candidates_path(args.out)) as sidecar:
+    # The bytes each file gets, hashed as written, so a later step of a
+    # build chain can tell them from another writer's (tools/build/products.py).
+    wrote: dict[str, str] = {}
+    with atomic_text(args.out) as f, atomic_text(candidates_path(args.out)) as raw:
+        sidecar = products.Hashed(raw)
         header = "\t".join(columns) + "\n"
         f.write(header)
         table_hash.update(header.encode('utf-8'))
@@ -1535,10 +1541,13 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
             sidecar.write("\t".join([esc(v) for v in values] + [
                 json.dumps(candidate["en_sources"], ensure_ascii=False),
                 table_hash.hexdigest()]) + "\n")
+    wrote[args.out] = table_hash.hexdigest()
+    wrote[candidates_path(args.out)] = sidecar.hexdigest()
     # The coverage sidecar is a diagnostic, not part of the table's contract,
     # so it is published on its own after the pair of bound files above.
     unpaired = coverage.rows()
-    with atomic_text(coverage_path(args.out)) as gaps:
+    with atomic_text(coverage_path(args.out)) as raw:
+        gaps = products.Hashed(raw)
         gaps.write("\t".join(COVERAGE_COLUMNS) + "\n")
         for gap in unpaired:
             gaps.write("\t".join(esc(value) for value in (
@@ -1546,16 +1555,23 @@ def main(argv: list[str], layout: Tree | None = None) -> None:
                 gap["layer"], gap["source"], gap["text"])) + "\n")
     # The fallback's id pairs, for tools/checks/errata.py, which finds
     # the English record of a line whose id core regenerated through them.
-    with atomic_text(id_pairs_path(args.out)) as ids:
+    with atomic_text(id_pairs_path(args.out)) as raw:
+        ids = products.Hashed(raw)
         ids.write("\t".join(IDS_COLUMNS) + "\n")
         for pair in sorted(pairs, key=lambda p: (p["layer"], p["topic"].lower(), p["id"])):
             ids.write("\t".join(esc(pair[c]) for c in IDS_COLUMNS) + "\n")
     # Each Spanish line's English record, for tools/checks/script_compile.py,
     # which judges a translated result against the English it came from.
-    with atomic_text(sources_path(args.out)) as found:
+    with atomic_text(sources_path(args.out)) as raw:
+        found = products.Hashed(raw)
         found.write("\t".join(SOURCES_COLUMNS) + "\n")
         for source in source_rows:
             found.write("\t".join(esc(source[c]) for c in SOURCES_COLUMNS) + "\n")
+    wrote[coverage_path(args.out)] = gaps.hexdigest()
+    wrote[id_pairs_path(args.out)] = ids.hexdigest()
+    wrote[sources_path(args.out)] = found.hexdigest()
+    for path, digest in wrote.items():
+        products.made(path, digest)
 
     fell = sum(r["match"] == MATCH_FALLBACK for r in rows)
     print(f"align: {len(rows)} fields written to {args.out} "
@@ -1597,9 +1613,14 @@ def read_sources(path: str | os.PathLike[str]) -> list[SourceRow]:
 
 
 def read_id_pairs(path: str | os.PathLike[str]) -> list[IdPair]:
-    """The rows of <out>.ids.tsv; OSError when align has not written it."""
+    """The rows of <out>.ids.tsv; OSError when align has not written it.
+    In a build chain whose alignment wrote it, the bytes must be the ones
+    it wrote (tools/build/products.py#bound)."""
     out: list[IdPair] = []
-    with open(path, encoding="utf-8") as f:
+    with open(path, "rb") as handle:
+        data = handle.read()
+    products.bound(path, products.digest_of(data))
+    with io.StringIO(data.decode("utf-8"), newline=None) as f:
         next(f, None)
         for line in f:
             cells = line.rstrip("\n").split("\t")
