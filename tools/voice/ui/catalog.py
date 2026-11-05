@@ -194,6 +194,11 @@ def group_kind(key: str) -> str:
 # Banks with no voice of their own: each line speaks with the race bank its
 # file name codes, as a vampire's race actor recorded it (TOOL-0593).
 BORROWING_BANKS: frozenset[str] = frozenset({"v"})
+# Each take of a borrowing line is mixed from layers of itself, each shifted
+# its semitones and kept at the clip's length, at its weight, then this gain,
+# as the English vampire clips mix the race actor with a lower copy; the owner
+# chose the layers by ear (tools/voice/ui/audio.py#vampirize).
+BORROWED_EFFECT: dict[str, Any] = {"layers": ((0, 1.0), (-3, 0.75)), "gain": 0.9}
 # `CrAtk_vDF005` codes the Dark Elf female bank; a few names drop the `v`.
 _BORROWED_CODE = re.compile(
     rf"^[a-z]+_v?([{''.join(RACE_NAMES)}])([{''.join(SEX_NAMES)}])[0-9]", re.IGNORECASE)

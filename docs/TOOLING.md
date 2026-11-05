@@ -1342,7 +1342,7 @@ Rejected: private copies (217 MB of dumps, whose paths align's rows name); hashi
 
 ## TOOL-0593. A vampire line borrows the voice of the race bank its file codes (2026-11-05, extends TOOL-0527)
 
-Rule: the `v` bank has no voice of its own. Each of its lines speaks with the race bank its file name codes (`CrAtk_vDF005` is `d/f`; a name may drop the `v`), its tones and tags included (`tools/voice/ui/catalog.py#voice_group`). Generation, `voice-fill` and the views read a line's voice only through that rule. A name that codes no bank, or a borrowed bank with no voice, is refused before anything is sent; `voice-clone v` is refused. The vampire delivery is a run's `--direction`.
+Rule: the `v` bank has no voice of its own. Each of its lines speaks with the race bank its file name codes (`CrAtk_vDF005` is `d/f`; a name may drop the `v`), its tones and tags included (`tools/voice/ui/catalog.py#voice_group`). Generation, `voice-fill` and the views read a line's voice only through that rule. A name that codes no bank, or a borrowed bank with no voice, is refused before anything is sent; `voice-clone v` is refused. The delivery is a run's `--direction`; an effect mixes each take with a lower-pitched copy (`tools/voice/ui/catalog.py#BORROWED_EFFECT`).
 
 Why: every vampire was recorded by a race actor, and those voices are already cloned; a `v` clone would spend a slot on mixed voices.
 

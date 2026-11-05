@@ -140,6 +140,41 @@ def _run(command: list[str], what: str) -> None:
         raise RuntimeError(f"ffmpeg failed while {what}: {result.stderr.strip()[:400]}")
 
 
+def vampirize(source: Path, destination: Path, layers: tuple[tuple[int, float], ...],
+              gain: float) -> None:
+    """Write `source` mixed from `layers`, each a copy of it shifted that many
+    semitones and kept at the clip's length, at its weight, and then `gain`
+    (catalog.BORROWED_EFFECT). The destination's extension picks the
+    format; a wav is 32-bit float, so the mix does not clip before
+    `normalize` levels it."""
+    probe = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+         "stream=sample_rate", "-of", "default=noprint_wrappers=1:nokey=1", str(source)],
+        capture_output=True, text=True, check=False)
+    try:
+        rate = int(probe.stdout.split()[0])
+    except (IndexError, ValueError):
+        raise RuntimeError(f"ffprobe read no sample rate from {source.name}") from None
+    outputs = [f"s{index}" for index in range(len(layers))]
+    chains: list[str] = []
+    for index, (shift, _) in enumerate(layers):
+        ratio = 2 ** (shift / 12)
+        chain = (f"asetrate={rate * ratio},aresample={rate},atempo={1 / ratio}"
+                 if shift else "anull")
+        chains.append(f"[{outputs[index]}]{chain}[o{index}]")
+    weights = " ".join(str(weight) for _, weight in layers)
+    graph = ";".join([
+        f"[0]asplit={len(layers)}{''.join(f'[{label}]' for label in outputs)}",
+        *chains,
+        f"{''.join(f'[o{index}]' for index in range(len(layers)))}"
+        f"amix=inputs={len(layers)}:normalize=0:weights={weights},volume={gain}",
+    ])
+    codec = ["-c:a", "pcm_f32le"] if destination.suffix == ".wav" else []
+    _run(["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",
+          "-i", str(source), "-filter_complex", graph, *codec, str(destination)],
+         "applying the vampire effect")
+
+
 def make_silence(destination: Path, seconds: float) -> None:
     """Write a mono 44.1 kHz 64 kbps mp3 holding that many seconds of silence."""
     destination.parent.mkdir(parents=True, exist_ok=True)

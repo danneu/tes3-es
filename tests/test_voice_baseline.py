@@ -1,5 +1,7 @@
 """`just voice-clone`: auto-sample, clone and audition a bank (plan/261023-0940/D7, I5).
 The API, the audio tools and the sample build are stubbed."""
+import shutil
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -369,12 +371,17 @@ class VampireFillTests(unittest.TestCase):
                                   nxt="2"),
             test_voice_twins.info("2", "¡Que no escape!", "1", None,
                                   sound="Vo\\v\\CrAtk_NM002.mp3", nxt="3"),
-            test_voice_twins.info("3", "Gruñido.", "2", None, sound="Vo\\v\\Hit_vDF001.mp3")]
+            test_voice_twins.info("3", "Gruñido.", "2", None, sound="Vo\\v\\Hit_vDF001.mp3",
+                                  nxt="4"),
+            test_voice_twins.info("4", "¡A las armas!", "3", None,
+                                  sound="Vo\\d\\f\\Atk_DF001.mp3")]
         self.fixture = test_voice_twins.Fixture(self.root, records)
         vo = self.root / "vo"
         (vo / "v").mkdir(parents=True)
         for name in ("CrAtk_vDF001.mp3", "CrAtk_NM002.mp3", "Hit_vDF001.mp3"):
             (vo / "v" / name).write_bytes(b"")
+        (vo / "d" / "f").mkdir(parents=True)
+        (vo / "d" / "f" / "Atk_DF001.mp3").write_bytes(b"")
         self.built = catalog.build(vo, [], [("Morrowind", self.fixture.plugin)])
         state = object.__new__(server.State)
         self.bundle = test_voice_twins.bundle(
@@ -395,9 +402,12 @@ class VampireFillTests(unittest.TestCase):
         state.run_voice_progress = mock.MagicMock()
         self.state = state
         self.use(self.built)
-        self.enterContext(mock.patch.object(audio, "normalize",
-                                            side_effect=lambda raw, out, target:
-                                            out.write_bytes(raw.read_bytes())))
+        self.normalize = self.enterContext(mock.patch.object(
+            audio, "normalize",
+            side_effect=lambda raw, out, target: out.write_bytes(raw.read_bytes())))
+        self.vampirize = self.enterContext(mock.patch.object(
+            audio, "vampirize", side_effect=lambda raw, out, **effect:
+            out.write_bytes(b"vampire " + raw.read_bytes())))
         self.enterContext(mock.patch.object(audio, "probe_duration", return_value=2.4))
         self.enterContext(mock.patch.object(audio, "silence_profile",
                                             return_value=(0.0, -20.0)))
@@ -440,10 +450,46 @@ class VampireFillTests(unittest.TestCase):
         self.assertIsNone(self.state.file_json(odd)["tone_voice_id"])
         self.state.client.text_to_speech.assert_not_called()
 
+    def test_a_vampire_take_goes_through_the_effect(self) -> None:
+        meta = self.state.generate("v/CrAtk_vDF001.mp3")
+        raw, normalized, _meta = self.bundle.store.candidate_files("v/CrAtk_vDF001.mp3",
+                                                                   meta["candidate"])
+        self.vampirize.assert_called_once()
+        self.assertEqual(self.vampirize.call_args.args[0], raw)
+        self.assertEqual(self.vampirize.call_args.kwargs, catalog.BORROWED_EFFECT)
+        self.assertEqual((raw.read_bytes(), normalized.read_bytes()), (b"mp3", b"vampire mp3"))
+        self.assertIn("TOOL-0593", self.bundle.store.candidates("v/CrAtk_vDF001.mp3")[0]["note"])
+
+    def test_a_race_bank_take_skips_the_effect(self) -> None:
+        meta = self.state.generate("d/f/Atk_DF001.mp3")
+        _raw, normalized, _meta = self.bundle.store.candidate_files("d/f/Atk_DF001.mp3",
+                                                                    meta["candidate"])
+        self.vampirize.assert_not_called()
+        self.assertEqual(normalized.read_bytes(), b"mp3")
+        self.assertNotIn("note", self.bundle.store.candidates("d/f/Atk_DF001.mp3")[0])
+
     def test_the_vampire_bank_is_not_cloned(self) -> None:
         with self.assertRaisesRegex(baseline.BaselineError, "clone that bank instead"):
             baseline.clone(self.state, "v")
         self.assertIsNone(self.bundle.store.voice_for("v"))
+
+
+@unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
+class VampirizeTests(unittest.TestCase):
+    def test_the_effect_keeps_the_clip_length(self) -> None:
+        work = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        tone, effected = work / "tone.wav", work / "effect.wav"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
+                        "sine=frequency=220:sample_rate=22050:duration=1.5", str(tone)],
+                       check=True)
+        audio.vampirize(tone, effected, **catalog.BORROWED_EFFECT)
+        before, after = audio.probe_duration(tone), audio.probe_duration(effected)
+        assert before is not None and after is not None
+        self.assertAlmostEqual(after, before, delta=0.005)
+        rate = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=sample_rate",
+                               "-of", "csv=p=0", str(effected)],
+                              capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(rate, "22050")
 
 
 class SuspectTests(unittest.TestCase):

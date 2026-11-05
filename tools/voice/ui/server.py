@@ -17,6 +17,7 @@ from pathlib import Path
 import random
 import subprocess
 import sys
+import tempfile
 import threading
 from typing import Any
 import urllib.parse
@@ -863,6 +864,9 @@ class State:
         The words sent are respelled by the layer's pronunciation table
         (tools/voice/pronounce.py); `text` keeps the words and `sent` the
         respelled ones (plan/261029-0945/I1).
+
+        A line of a bank in `catalog.BORROWING_BANKS` is normalized through
+        the vampire effect (`audio.vampirize`), noted in its `note` (TOOL-0593).
         """
         entry, bundle = self.writing(path)
         real_path = entry["path"]
@@ -916,11 +920,22 @@ class State:
             meta["direction"] = direction
         if language:
             meta["language_code"] = language
+        borrowed = entry["group"] in catalog.BORROWING_BANKS
+        if borrowed:
+            meta["note"] = f"Vampire effect (TOOL-0593): {catalog.BORROWED_EFFECT}."
         bundle.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
         target = bundle.audio_cache.loudness(
             entry["key"], self.vo_root / catalog.english_path(entry))
-        audio.normalize(raw_path, normalized, target)
+        # The raw file keeps ElevenLabs' take; a borrowing line's normalized
+        # take is made from it with the vampire effect.
+        if borrowed:
+            with tempfile.TemporaryDirectory(prefix="voice-effect-") as work:
+                effected = Path(work) / "effect.wav"
+                audio.vampirize(raw_path, effected, **catalog.BORROWED_EFFECT)
+                audio.normalize(effected, normalized, target)
+        else:
+            audio.normalize(raw_path, normalized, target)
         bundle.audio_cache.save()
         meta["loudness_target"] = target
         meta["duration"] = audio.probe_duration(normalized)
