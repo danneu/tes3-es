@@ -209,17 +209,17 @@ export function TagButtons(props) {
 
 /* The mod layer that owns a line's path (plan/261103-1304/D9); a line of
    the root layer has none. While the layer's build is stale its lines are
-   read-only, and the badge says how to rebuild it, or that Rebuild mods
-   is rebuilding it (plan/261104-1610/D2). */
+   read-only, and the badge says how to rebuild it, or that it is
+   rebuilding (plan/261104-1610/D2, TOOL-0577). */
 export function LayerBadge(props) {
   return (
     <Show when={otherLayer(props.layer)}>
       {(layer) => (
         <span class="layer-badge" classList={{ "layer-badge-ro": !!props.readOnly }}
               title={props.readOnly
-                ? (rebuilding() ? "rebuilding; writable once Rebuild mods is done"
+                ? (rebuilding() ? "rebuilding; writable once the rebuild is done"
                   : "read-only until its build is current: " + props.readOnly +
-                    "; or use Rebuild mods in the sidebar")
+                    "; a write rebuilds it, or use Rebuild mods in the sidebar")
                 : "This path's clip is the " + layer() + " layer's"}>
           {layer() + (props.readOnly ? (rebuilding() ? " (rebuilding)" : " (read-only)") : "")}
         </span>

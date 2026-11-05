@@ -1220,13 +1220,13 @@ Why: each publish made PfP and Expansion Delay stale, and fills skipped their li
 
 Rejected: `just build <mod>` per layer (rebuilds core once per mod, may install; RI4); rebuilding in a dry run (minutes of build for a count).
 
-## TOOL-0577. voice-ui rebuilds stale mod layers on a click (2026-11-04)
+## TOOL-0577. voice-ui rebuilds stale mod layers by itself (2026-11-05)
 
-Rule: While the catalog lists a mod layer read-only for staleness, voice-ui's sidebar offers "Rebuild mods" (`tools/voice/ui/server.py#State.start_rebuild`): a background job runs `tools/voice/rebuild.py#rebuild` over every mod layer, then reloads the catalog, so rebuilt lines are writable with no restart. The page polls it under `/api/jobs` as it polls generate-missing; a second click joins the running job. While it runs, read-only lines say "rebuilding" and refuse writes, and core's lines stay writable: the build holds no catalog lock. A failed job keeps the build's error, which the sidebar shows, and the reload leaves the failed layers read-only.
+Rule: after each write request, voice-ui's one worker (`tools/voice/ui/server.py#State.request_check`) checks the mod layers and, if any is stale, runs `tools/voice/rebuild.py#rebuild` in the background, then reloads the catalog. Writes during a pass queue one more. "Rebuild mods" queues the same job. A mod line's write waits for the worker, rebuilding once more if still stale, then reads its line again; it fails with the build's error. `/api/rebuild` reports each layer's steps; the review card shows the wait. Core's lines stay writable.
 
-Why: the owner hit a read-only PfP line mid-review and had to leave the tool to rebuild (plan/261104-1610/D2, E3).
+Why: each twin promote staled both mods, and their lines refused writes until the owner clicked (plan/261104-1610/D2, E3).
 
-Rejected: rebuilding on the request thread (every request would wait behind minutes of build); a rebuild after each write or quiet period (plan/261104-1610/RI1, RI3).
+Rejected: rebuilding on the request thread; refusing a stale line's write; a timed progress bar.
 
 ## TOOL-0578. A mod layer is current while everything its build read is unchanged (2026-11-04)
 

@@ -43,9 +43,10 @@ function Status() {
   );
 }
 
-/* "Rebuild mods" (rebuild.js), shown while a mod layer is read-only for
-   its stale build, while the rebuild runs, and after one fails, with the
-   build's error. */
+/* Mod rebuilds (rebuild.js), shown while a mod layer is read-only for its
+   stale build, while a rebuild runs, with a bar of each layer's steps, and
+   after one fails, with the build's error. "Rebuild mods" is the manual
+   fallback; a write starts the same rebuild by itself. */
 function RebuildMods() {
   const r = () => app.rebuild;
   const stale = () => Object.keys(r().read_only || {});
@@ -66,6 +67,22 @@ function RebuildMods() {
           <Show when={(job().notes || []).length}>
             <div class="side-n">{job().notes[job().notes.length - 1]}</div>
           </Show>
+          <For each={job().layers || []}>
+            {(layer) => {
+              const at = () => (job().progress || {})[layer];
+              return (
+                <div>
+                  <div class="side-n">
+                    {layer + " " + (at() ? at().done + "/" + at().total + ": " + at().step : "waiting")}
+                  </div>
+                  <div class="side-bar">
+                    <i class="side-seg-heard"
+                       style={{ width: (at() && at().total ? (100 * at().done) / at().total : 0) + "%" }} />
+                  </div>
+                </div>
+              );
+            }}
+          </For>
         </Show>
         <Show when={failed()}>
           <pre class="side-rebuild-error">{failed()}</pre>

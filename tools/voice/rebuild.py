@@ -50,6 +50,9 @@ Step = tuple[list[str], list[str], Path | None]
 LOCK = 'voice-rebuild.lock'
 # How many of a failed step's last lines its error shows; `output` has all.
 SHOWN_LINES = 30
+# Hears a layer's place in its rebuild: the layer, its steps done, its steps
+# in all, and what the step now running does ("done" once all are).
+Progress = Callable[[str, int, int, str], None]
 
 
 class RebuildError(RuntimeError):
@@ -154,6 +157,21 @@ def steps(layout: Tree, layers: list[str], traces: Path,
     return found
 
 
+def step_label(command: list[str]) -> str:
+    """What a step of `steps` does, in a word or two, for a progress line."""
+    if command[:2] == ['just', 'align']:
+        return f'aligning {command[2]}'
+    if command[:2] == ['just', 'build']:
+        return f'building {command[2]}'
+    for module, label in (('tools.checks.mod_source', 'checking its source'),
+                          ('tools.mods.generate', 'generating'),
+                          ('tools.mods.pack', 'packing'),
+                          ('tools.build.record', 'sealing')):
+        if module in command:
+            return label
+    return ' '.join(command)
+
+
 @contextmanager
 def one_at_a_time(layout: Tree, note: Callable[[str], None]) -> Iterator[None]:
     """Hold the rebuild lock, waiting for another holder: a voice tool's
@@ -173,13 +191,16 @@ def one_at_a_time(layout: Tree, note: Callable[[str], None]) -> Iterator[None]:
 
 
 def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
-            note: Callable[[str], None] | None = None) -> list[str]:
+            note: Callable[[str], None] | None = None,
+            progress: Progress | None = None) -> list[str]:
     """Rebuild each stale mod layer of `layers` (module doc) and return
     those rebuilt, in the order given; none when all are current. Raise
     `RebuildError` with the failed step's output, or `StillStale` naming
     a layer whose record does not vouch for its rebuild, and why. `note`
-    hears progress."""
+    hears progress lines, and `progress` each layer's steps before each
+    step and once they are all done."""
     say = note or (lambda _text: None)
+    tell = progress or (lambda _layer, _done, _total, _step: None)
     step = run or run_step
     wanted = list(layers)
     with one_at_a_time(layout, say):
@@ -195,7 +216,12 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
             f"records are stale")
         started = outputs.clock_ns(layout.tmp(todo[0]))
         traces = record.begin(layout, todo[0])
-        for command, waiting, traced in steps(layout, todo, traces):
+        planned = steps(layout, todo, traces)
+        total = {layer: sum(layer in waiting for _c, waiting, _t in planned) for layer in todo}
+        done = dict.fromkeys(todo, 0)
+        for command, waiting, traced in planned:
+            for layer in waiting:
+                tell(layer, done[layer], total[layer], step_label(command))
             if traced is not None:
                 traced.mkdir(parents=True, exist_ok=True)
             code, output = step(command, child_env(started, traced), layout.root)
@@ -203,6 +229,10 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
                 shown = '\n'.join(output.rstrip().splitlines()[-SHOWN_LINES:])
                 raise RebuildError(f"rebuilding {', '.join(waiting)}: `{' '.join(command)}` "
                                    f"failed (exit {code}):\n{shown}", waiting, output)
+            for layer in waiting:
+                done[layer] += 1
+        for layer in todo:
+            tell(layer, done[layer], total[layer], 'done')
         left = why_stale(layout, todo)
         if left:
             raise StillStale(f"{', '.join(left)} went stale again: "

@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from http import HTTPStatus
@@ -178,15 +179,20 @@ class Job:
 
 
 class RebuildJob:
-    """A background "Rebuild mods" run (plan/261104-1610/D2): it rebuilds
-    the stale mod layers, then reloads the catalog. `layers` are the ones
-    read-only when it started; `error` is the failed build's message."""
+    """A background rebuild of the stale mod layers, then a catalog reload
+    (plan/261104-1610/D2): one a "Rebuild mods" click starts, or one `auto`
+    after a write found a layer stale (State.request_check). `layers` are
+    the ones stale when it started; `progress` holds each one's steps
+    (tools/voice/rebuild.py#Progress); `error` is the failed build's
+    message."""
 
-    def __init__(self, job_id: str, layers: list[str]) -> None:
+    def __init__(self, job_id: str, layers: list[str], auto: bool = False) -> None:
         self.id = job_id
         self.layers = layers
+        self.auto = auto
         self.rebuilt: list[str] = []
         self.notes: list[str] = []
+        self.progress: dict[str, dict[str, Any]] = {}
         self.error: str | None = None
         self.running = True
         self.lock = threading.Lock()
@@ -196,6 +202,11 @@ class RebuildJob:
         with self.lock:
             self.notes.append(text)
 
+    def step(self, layer: str, done: int, total: int, label: str) -> None:
+        """Keep a layer's place in the rebuild (tools/voice/rebuild.py#Progress)."""
+        with self.lock:
+            self.progress[layer] = {"done": done, "total": total, "step": label}
+
     def snapshot(self) -> dict[str, Any]:
         """Return the JSON status of the job."""
         with self.lock:
@@ -203,8 +214,10 @@ class RebuildJob:
                 "id": self.id,
                 "kind": "rebuild",
                 "layers": list(self.layers),
+                "auto": self.auto,
                 "rebuilt": list(self.rebuilt),
                 "notes": list(self.notes),
+                "progress": {layer: dict(at) for layer, at in self.progress.items()},
                 "error": self.error,
                 "running": self.running,
             }
@@ -451,6 +464,9 @@ class State:
     _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
     # Names the command in what it prints; set again by `__init__`.
     tool: str = "voice-ui"
+    # Whether writes rebuild stale mod layers by themselves (TOOL-0577):
+    # voice-ui's `main` sets it; voice-fill rebuilds before it fills.
+    auto_rebuild: bool = False
 
     def __init__(self, repo_root: Path, mw_data: Path, tool: str = "voice-ui") -> None:
         layout = tree()
@@ -469,7 +485,13 @@ class State:
         self._by_folded: dict[str, str] = {}
         self._catalog_lock = threading.Lock()
         self.rebuild_job: RebuildJob | None = None
-        self._rebuild_lock = threading.Lock()
+        # The rebuild worker's state (`request_check`), all under this.
+        self._rebuild_cv = threading.Condition()
+        self._check_wanted = False
+        self._checking = False
+        self._queued_job: RebuildJob | None = None
+        self._writes = 0
+        self._worker: threading.Thread | None = None
         self.progress_worker: Coalesced | None = None
 
     # --- bundles (plan/261103-1304/D10) -------------------------------------
@@ -501,6 +523,20 @@ class State:
                            f"is current: {entry['read_only']}, or use Rebuild mods",
                            status=409)
         return bundle
+
+    def writing(self, path: str) -> tuple[dict[str, Any], Bundle]:
+        """The entry and `writer` bundle of the line a write changes. With
+        `auto_rebuild`, a mod line first waits for its layer's records to be
+        current (`await_fresh`) and is read again, so the write meets the
+        fresh records; a catalog that still lists it read-only is reloaded."""
+        entry = self.entry(path)
+        if self.auto_rebuild and self.bundle_for(entry).mod:
+            self.await_fresh(self.bundle_for(entry).layer)
+            entry = self.entry(path)
+            if entry.get("read_only"):
+                self.catalog(reload=True)
+                entry = self.entry(path)
+        return entry, self.writer(entry)
 
     def partition(self, entries: list[dict[str, Any]]
                   ) -> list[tuple[Bundle, list[dict[str, Any]]]]:
@@ -738,9 +774,9 @@ class State:
 
     def set_tone(self, path: str, tone: str) -> dict[str, Any]:
         """Override a line's tone; an empty tone goes back to the prefix rule."""
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         try:
-            tones.set_override(self.writer(entry).tones_path, entry["path"], tone=tone)
+            tones.set_override(bundle.tones_path, entry["path"], tone=tone)
         except ValueError as error:
             raise ApiError(str(error)) from error
         return self.file_json(entry)
@@ -764,9 +800,8 @@ class State:
         (tools/voice/pronounce.py); `text` keeps the words and `sent` the
         respelled ones (plan/261029-0945/I1).
         """
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         real_path = entry["path"]
-        bundle = self.writer(entry)
         if self.core().store.voice_for(entry["group"]) is None:
             raise ApiError(f"no voice configured for group {entry['group']}", status=400)
         tone = self.line_tone(entry)
@@ -973,21 +1008,160 @@ class State:
         return found
 
     def rebuilding(self) -> bool:
-        """Whether a "Rebuild mods" run is going."""
+        """Whether a rebuild job is going."""
         job = self.rebuild_job
         return job is not None and job.snapshot()["running"]
 
+    def mod_layers(self) -> list[str]:
+        """The mod layers voice-ui lists, in bundle order."""
+        return [name for name, bundle in self.bundles.items() if bundle.mod]
+
     def start_rebuild(self) -> RebuildJob:
-        """Start a background rebuild of the stale mod layers, or return the
-        one running: a second click never starts a second build."""
-        with self._rebuild_lock:
-            if self.rebuild_job is not None and self.rebuilding():
-                return self.rebuild_job
-            job = RebuildJob(uuid.uuid4().hex[:12], list(self.read_only_layers()))
-            self.rebuild_job = job
+        """Queue a rebuild of the stale mod layers on the rebuild worker
+        ("Rebuild mods"), or return the one running or queued: a second
+        click never starts a second build."""
+        layers = list(self.read_only_layers())
+        with self._rebuild_cv:
+            job = self._queued_job or self.rebuild_job
+            if job is not None and job.snapshot()["running"]:
+                return job
+            job = RebuildJob(uuid.uuid4().hex[:12], layers)
+            self.rebuild_job = self._queued_job = job
             self.jobs[job.id] = job
-        threading.Thread(target=self._run_rebuild, args=(job,), daemon=True).start()
+            self._wake()
         return job
+
+    def request_check(self) -> None:
+        """Ask the rebuild worker to look for stale mod layers and rebuild
+        them (TOOL-0577). Asks while it checks or rebuilds add one more
+        pass, not one each."""
+        if not self.auto_rebuild:
+            return
+        with self._rebuild_cv:
+            self._check_wanted = True
+            self._wake()
+
+    @contextmanager
+    def write(self) -> Iterator[None]:
+        """Around a request that may write a layer's input: while it runs
+        the rebuild status says checking (`rebuild_json`), so a page that
+        reads it after the answer never sees a gap before the check; once
+        it ends, `request_check`."""
+        with self._rebuild_cv:
+            self._writes += 1
+        try:
+            yield
+        finally:
+            self.request_check()  # before the count drops, so no gap shows idle
+            with self._rebuild_cv:
+                self._writes -= 1
+
+    def _wake(self) -> None:
+        """Start the rebuild worker once and wake it; `_rebuild_cv` held."""
+        if self._worker is None:
+            self._worker = threading.Thread(target=self._rebuild_loop, daemon=True)
+            self._worker.start()
+        self._rebuild_cv.notify_all()
+
+    def _idle(self) -> bool:
+        """Whether the worker has nothing asked, queued or running;
+        `_rebuild_cv` held."""
+        return not (self._check_wanted or self._checking or self._queued_job is not None
+                    or self.rebuilding())
+
+    def _rebuild_loop(self) -> None:
+        """The rebuild worker: one pass at a time, each a queued click's job
+        or a check that starts an `auto` job when a mod layer is stale.
+        Both run `_run_rebuild`, so both are the same sealed rebuild."""
+        while True:
+            with self._rebuild_cv:
+                self._rebuild_cv.wait_for(
+                    lambda: self._check_wanted or self._queued_job is not None)
+                job, self._queued_job = self._queued_job, None
+                self._checking = job is None
+                self._check_wanted = False
+            try:
+                if job is None:
+                    job = self._check()
+            finally:
+                with self._rebuild_cv:
+                    self._checking = False
+                    self._rebuild_cv.notify_all()
+            if job is not None:
+                try:
+                    self._run_rebuild(job)
+                finally:
+                    with self._rebuild_cv:
+                        self._rebuild_cv.notify_all()
+
+    def _check(self) -> RebuildJob | None:
+        """A check pass: an `auto` job for the stale mod layers, or a click's
+        job queued meanwhile; none when all are current. A layer the catalog
+        still lists read-only though current again (built by hand) is made
+        writable by a reload."""
+        try:
+            stale = mod_rebuild.stale(self.layout, self.mod_layers())
+            if not stale and self.read_only_layers():
+                self.catalog(reload=True)
+        except Exception as failed:  # report, never kill the worker
+            print(f"{self.tool}: checking the mod layers failed: {failed}",
+                  file=sys.stderr, flush=True)
+            return None
+        with self._rebuild_cv:
+            job = self._queued_job
+            self._queued_job = None
+            if job is None and stale:
+                job = RebuildJob(uuid.uuid4().hex[:12], stale, auto=True)
+            if job is not None:
+                self.rebuild_job = job
+                self.jobs[job.id] = job
+        return job
+
+    def await_fresh(self, layer: str) -> None:
+        """Wait until the worker is idle and `layer`'s records are current;
+        a layer still stale then gets one more rebuild pass. Raise ApiError
+        with the rebuild's error, or why it is stale, if it stays stale."""
+        for asked in (False, True):
+            with self._rebuild_cv:
+                self._rebuild_cv.wait_for(self._idle)
+            why = mod_rebuild.why_stale(self.layout, [layer]).get(layer)
+            if why is None:
+                return
+            if not asked:
+                self.request_check()
+        job = self.rebuild_job
+        error = job.snapshot()["error"] if job is not None else None
+        raise ApiError(f"{layer}'s lines are read-only, its rebuild left it stale: "
+                       f"{error or why}", status=409)
+
+    def waiting_on(self, entry: dict[str, Any]) -> dict[str, str] | None:
+        """What a write to a mod line would wait on now, for the review
+        card: its layer `rebuilding`, or `stale` with no rebuild running (a
+        write rebuilds it first); none for a current layer's line or core's."""
+        bundle = self.bundle_for(entry)
+        if not bundle.mod:
+            return None
+        job = self.rebuild_job
+        if job is not None:
+            shown = job.snapshot()
+            if shown["running"] and bundle.layer in shown["layers"]:
+                return {"layer": bundle.layer, "state": "rebuilding"}
+        if mod_rebuild.why_stale(self.layout, [bundle.layer]):
+            return {"layer": bundle.layer, "state": "stale"}
+        return None
+
+    def rebuild_json(self) -> dict[str, Any]:
+        """GET /api/rebuild: the read-only mod layers, the last rebuild job,
+        and whether a check is asked, running or due after a write in
+        flight; the page polls it while that or a job runs
+        (web/src/rebuild.js)."""
+        with self._rebuild_cv:
+            checking = bool(self._writes or self._check_wanted or self._checking
+                            or self._queued_job is not None)
+        job = self.rebuild_job
+        return {"read_only": self.read_only_layers(),
+                "job": job.snapshot() if job is not None else None,
+                "checking": checking}
 
     def _run_rebuild(self, job: RebuildJob) -> None:
         """Rebuild every stale mod layer (tools/voice/rebuild.py#rebuild,
@@ -999,9 +1173,8 @@ class State:
         error: str | None = None
         rebuilt: list[str] = []
         try:
-            rebuilt = mod_rebuild.rebuild(
-                self.layout, [name for name, bundle in self.bundles.items() if bundle.mod],
-                note=job.note)
+            rebuilt = mod_rebuild.rebuild(self.layout, self.mod_layers(), note=job.note,
+                                          progress=job.step)
         except mod_rebuild.RebuildError as failed:
             error = str(failed)
         except Exception as failed:  # report, never kill the server
@@ -1022,9 +1195,8 @@ class State:
         provenance. Only the owner promotes, by ear, so the clip is
         `approved` and stamped reviewed (TOOL-0528); the candidate's checks
         and suspects come along with the rest of its metadata."""
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         real_path = entry["path"]
-        bundle = self.writer(entry)
         _raw, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
         if not normalized.is_file():
             raise ApiError(f"candidate {candidate_id} of {real_path} has no audio", status=404)
@@ -1051,9 +1223,8 @@ class State:
 
     def accept_current_text(self, path: str) -> dict[str, Any]:
         """Acknowledge that existing audio still represents the current line."""
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         real_path = entry["path"]
-        bundle = self.writer(entry)
         if not (bundle.spanish_root / real_path).is_file():
             raise ApiError(f"no Spanish audio to keep for {real_path}", status=409)
         made = bundle.store.provenance_for(real_path)
@@ -1127,9 +1298,8 @@ class State:
         the takes made since (they no longer queue it), and a stale clip
         takes the line's current text as its source, as keeping the text
         does. Nothing new is published."""
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         real_path = entry["path"]
-        bundle = self.writer(entry)
         mark = bundle.store.provenance_for(real_path)
         if mark is not None and mark.get("tool") == store.SKIP_TOOL:
             if mark.get("review") != store.REVIEW_AUTO:
@@ -1195,9 +1365,8 @@ class State:
         review returns to `auto` and its review stamp goes. A clip is never
         unheard (TOOL-0528): the review page reopens one on its card alone,
         where a retake, an older take, keep or no speech decides it again."""
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         real_path = entry["path"]
-        bundle = self.writer(entry)
         made = bundle.store.provenance_for(real_path)
         if made is None or not made.get(store.REVIEWED):
             raise ApiError(f"{real_path} has no review decision to reopen", status=409)
@@ -1213,9 +1382,8 @@ class State:
         """Turn down a tool's no-speech mark: drop it and make one candidate
         of the line. The line stays in the queue for the owner to use a
         take, and with a candidate (later a clip) no fill marks it again."""
-        entry = self.entry(path)
+        entry, bundle = self.writing(path)
         real_path = entry["path"]
-        bundle = self.writer(entry)
         mark = bundle.store.provenance_for(real_path)
         if (mark is None or mark.get("tool") != store.SKIP_TOOL
                 or mark.get("review") != store.REVIEW_AUTO):
@@ -1231,8 +1399,7 @@ class State:
 
     def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
-        entry = self.entry(path)
-        bundle = self.writer(entry)
+        entry, bundle = self.writing(path)
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
@@ -1244,8 +1411,7 @@ class State:
 
     def remove_spanish(self, path: str) -> dict[str, Any]:
         """Delete a Spanish voice file and forget how it was made."""
-        entry = self.entry(path)
-        bundle = self.writer(entry)
+        entry, bundle = self.writing(path)
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
@@ -1254,8 +1420,7 @@ class State:
 
     def mark_skip(self, path: str, reason: str | None) -> dict[str, Any]:
         """Mark a file as having no spoken words, so it needs no Spanish override."""
-        entry = self.entry(path)
-        bundle = self.writer(entry)
+        entry, bundle = self.writing(path)
         try:
             bundle.store.mark_skip(
                 entry["path"], reason or store.DEFAULT_SKIP_REASON, bundle.spanish_root
@@ -1267,8 +1432,8 @@ class State:
 
     def unmark_skip(self, path: str) -> dict[str, Any]:
         """Drop a file's no-speech mark."""
-        entry = self.entry(path)
-        if not self.writer(entry).store.unmark_skip(entry["path"]):
+        entry, bundle = self.writing(path)
+        if not bundle.store.unmark_skip(entry["path"]):
             raise ApiError(f"{entry['path']} is not marked as no speech", status=404)
         self.run_voice_progress()
         return self.file_json(entry)
@@ -1463,15 +1628,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_PUT(self) -> None:
         """Serve the voice config write."""
-        self.dispatch(self.route_put)
+        with self.state.write():
+            self.dispatch(self.route_put)
 
     def do_POST(self) -> None:
         """Serve generation, jobs and promotion."""
-        self.dispatch(self.route_post)
+        with self.state.write():
+            self.dispatch(self.route_post)
 
     def do_DELETE(self) -> None:
         """Serve candidate and Spanish audio removal."""
-        self.dispatch(self.route_delete)
+        with self.state.write():
+            self.dispatch(self.route_delete)
 
     def dispatch(self, route: Any) -> None:
         """Run a route and turn any failure into the JSON error shape."""
@@ -1554,11 +1722,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(self.job(raw[1]).snapshot())
             return
         if raw == ["rebuild"]:
-            # The read-only mod layers and the last "Rebuild mods" run, which
-            # the page polls under /api/jobs (plan/261104-1610/D2).
-            job = state.rebuild_job
-            self.send_json({"read_only": state.read_only_layers(),
-                            "job": job.snapshot() if job is not None else None})
+            self.send_json(state.rebuild_json())
             return
         if raw == ["review"]:
             self.send_json({"queue": state.review_queue(), "history": state.review_history()})
@@ -1568,6 +1732,7 @@ class Handler(BaseHTTPRequestHandler):
             found = state.file_json(entry)
             found["tag_combos"] = tag_combos(state.catalog().files, state.provenance(),
                                              entry["group"], TAG_COMBOS)
+            found["waiting_on"] = state.waiting_on(entry)
             self.send_json(found)
             return
         if raw == ["find"]:
@@ -1713,14 +1878,14 @@ class Handler(BaseHTTPRequestHandler):
         raw, _query = self.segments()
         if raw == ["api", "candidates"]:
             body = self.body()
-            entry = state.entry(str(body.get("path") or ""))
-            state.writer(entry).store.delete_candidate(entry["path"], self.candidate_id(body))
+            entry, bundle = state.writing(str(body.get("path") or ""))
+            bundle.store.delete_candidate(entry["path"], self.candidate_id(body))
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "candidates", "others"]:
             body = self.body()
-            entry = state.entry(str(body.get("path") or ""))
-            state.writer(entry).store.delete_other_candidates(entry["path"])
+            entry, bundle = state.writing(str(body.get("path") or ""))
+            bundle.store.delete_other_candidates(entry["path"])
             self.send_json(state.file_json(entry))
             return
         if raw == ["api", "samples"]:
@@ -1940,6 +2105,8 @@ def main() -> None:
             for item in migrated:
                 print(f"  {item['path']} {item['number']} -> {item['id']}", flush=True)
     Handler.state = state
+    state.auto_rebuild = True
+    state.request_check()  # a layer already stale at start rebuilds now
     state.progress_worker = Coalesced(state.redraw_progress)
     threading.Thread(target=state.warm_all_durations, daemon=True).start()
     server = ThreadingHTTPServer((HOST, PORT), Handler)

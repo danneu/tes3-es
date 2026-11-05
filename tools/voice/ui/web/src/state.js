@@ -9,9 +9,9 @@ export const [app, setApp] = createStore({
   status: null, // GET /api/status
   groups: [], // GET /api/groups
   reviewCount: undefined, // the review queue's length
-  /* GET /api/rebuild: the read-only mod layers, each with why, and the last
-     "Rebuild mods" run (rebuild.js) */
-  rebuild: { read_only: {}, job: null },
+  /* GET /api/rebuild: the read-only mod layers, each with why, the last
+     rebuild and whether a check runs (rebuild.js) */
+  rebuild: { read_only: {}, job: null, checking: false },
 });
 
 /* "bank" with a selected group, "review", or null while loading. */
@@ -42,9 +42,11 @@ export async function loadGroups() {
   } catch (e) {
     toast("could not load groups: " + errText(e));
   }
-  /* A catalog load may have left a mod layer read-only (rebuild.js). */
+  /* A catalog load may have left a mod layer read-only, and a write may
+     have started a rebuild, which rebuild.js then follows. */
   try {
-    setApp("rebuild", reconcile((await api("GET", "/api/rebuild")) || { read_only: {}, job: null }));
+    setApp("rebuild", reconcile((await api("GET", "/api/rebuild")) ||
+      { read_only: {}, job: null, checking: false }));
   } catch { /* keep the last answer */ }
   /* Review counts its own queue (review.js#done); /api/review is slow. */
   if (view() === "review") return;
@@ -94,7 +96,7 @@ export function refreshGroups() {
   }, 150);
 }
 
-/* Whether "Rebuild mods" is running (rebuild.js), so read-only lines say so. */
+/* Whether a mod rebuild is running (rebuild.js), so read-only lines say so. */
 export const rebuilding = () => !!(app.rebuild.job && app.rebuild.job.running);
 
 /* A line's layer when it is not the root layer's, for its badge; null else. */

@@ -7,7 +7,7 @@ import { batch } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 import { api, enc, errText } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
-import { coalesced, refreshGroups, setApp } from "./state.js";
+import { app, coalesced, refreshGroups, setApp } from "./state.js";
 import { setModal, stopJobPolling } from "./bank.js";
 import { candId, enSound, esSound, forgetTake, forgetTakes, isPromoted, lastPlayedTake, playTake } from "./takes.jsx";
 
@@ -51,6 +51,27 @@ export const REVIEW_KEYS = "keys: 1-9 play a take, p use the take played last, r
   "k keep the clip, n no speech, a keep no speech, v voice a marked line, l later, e EN, s ES";
 
 export const item = () => rv.queue[0] || null;
+
+/* What the card's writes wait on (server.py#State.waiting_on): its mod
+   layer `rebuilding`, with the rebuild's steps for it when the page has
+   them, or `stale` with nothing running, which a write rebuilds first;
+   `error` is the last rebuild's when it failed over that layer. */
+export function waitOn() {
+  const f = rv.file;
+  if (!f) return null;
+  const job = app.rebuild.job;
+  const over = !!job && (job.layers || []).includes(f.layer);
+  if (over && job.running) return { layer: f.layer, state: "rebuilding", at: (job.progress || {})[f.layer] };
+  if (!f.waiting_on) return null;
+  const error = over && !job.running ? job.error : null;
+  /* a rebuild the card saw start and the page has not followed yet */
+  const state = f.waiting_on.state === "rebuilding" && !job ? "rebuilding" : "stale";
+  return { layer: f.waiting_on.layer, state, at: null, error };
+}
+
+/* The card's writes are off while an action runs or its layer rebuilds;
+   playing and Later stay on. */
+export const locked = () => !!rv.busy || (waitOn() || {}).state === "rebuilding";
 export const isMark = () => !!item() && item().kind === "mark";
 export const enUrl = (f) => "/audio/en/" + enc(f.path);
 export const esUrl = (f) => "/audio/es/" + enc(f.path) + "?v=" + Date.now();
@@ -145,11 +166,38 @@ async function showItem() {
   }
   setRv("file", f);
   if (rv.acted) playCard(shown, f);
+  /* a card that waits on a rebuild the page may not know of yet: its
+     status starts the following (rebuild.js#followRebuilds) */
+  if (f.waiting_on) {
+    try {
+      setApp("rebuild", reconcile(await api("GET", "/api/rebuild")));
+    } catch { /* the card still says it waits */ }
+  }
+}
+
+/* Read the shown card again, keeping the queue: after a rebuild the line
+   is writable and its records may have changed. */
+export async function refreshCard() {
+  const shown = item();
+  if (!shown || !rv.file) return;
+  let f;
+  try {
+    f = await api("GET", "/api/file?path=" + enc(shown.path));
+  } catch (e) {
+    toast(errText(e));
+    return;
+  }
+  if (item() === shown && rv.file && rv.file.path === f.path) setRv("file", reconcile(f));
 }
 
 /* Run one action on the shown item at a time. */
 async function act(name, fn) {
   if (!rv.file || rv.busy) return;
+  const wait = waitOn();
+  if (wait && wait.state === "rebuilding") {
+    toast("waiting on " + wait.layer + " rebuild", "info");
+    return;
+  }
   setRv("busy", name);
   try {
     await fn(rv.file);

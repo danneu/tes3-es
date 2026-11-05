@@ -4,10 +4,37 @@ import { For, Show } from "solid-js";
 import { LayerBadge, ModEnglish, PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
-  autoplay, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, noSpeech,
+  autoplay, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, locked, noSpeech,
   reopen, REVIEW_KEYS, retake, rv, saveTags, setAutoplay, setDirection, setSpoken, spokenText, useTake, voiceMark,
+  waitOn,
 } from "./review.js";
 import "./review.css";
+
+/* The card's wait on its mod layer's rebuild (review.js#waitOn): a bar of
+   the rebuild's steps while it runs, with Use and Keep off; or that the
+   layer is stale, or its rebuild failed, and a write tries it again. */
+function RebuildWait() {
+  const pct = (at) => (at && at.total ? Math.round((100 * at.done) / at.total) : 0);
+  return (
+    <Show when={waitOn()}>
+      {(w) => (
+        <Show when={w().state === "rebuilding"} fallback={
+          <div class="rev-wait rev-wait-bad">
+            {w().error
+              ? w().layer + " rebuild failed: " + w().error.split("\n")[0] + "; Use or Keep tries again"
+              : w().layer + " is stale: Use or Keep rebuilds it first"}
+          </div>
+        }>
+          <div class="rev-wait">
+            <span class="rev-wait-badge">waiting on {w().layer} rebuild</span>
+            <span>{w().at ? w().at.done + "/" + w().at.total + ": " + w().at.step : "starting..."}</span>
+            <div class="rev-wait-bar"><i style={{ width: pct(w().at) + "%" }} /></div>
+          </div>
+        </Show>
+      )}
+    </Show>
+  );
+}
 
 /* a line fill marked no speech: keep the English audio, or voice the line */
 function MarkCard(props) {
@@ -18,6 +45,7 @@ function MarkCard(props) {
         {[f().path, f().group, "marked no speech by fill: " + (item().reason || f().skip_reason || "")].join("  --  ")}
         <LayerBadge layer={f().layer} readOnly={f().read_only} />
       </div>
+      <RebuildWait />
       <div class="rev-lines">
         <PlayButton label="EN" id={enSound(f())} url={enUrl(f())} />
         <div>{f().english || "(no text)"}</div>
@@ -26,9 +54,9 @@ function MarkCard(props) {
       </div>
       <div class="rev-actions">
         <button class="btn-primary" title="Confirm the mark: the line keeps its English audio"
-                disabled={!!rv.busy} onClick={() => keep()}>Keep no speech (a)</button>
+                disabled={locked()} onClick={() => keep()}>Keep no speech (a)</button>
         <button title="Drop the mark and make a take; it stays here to use or retake"
-                disabled={!!rv.busy} onClick={() => voiceMark()}>
+                disabled={locked()} onClick={() => voiceMark()}>
           {rv.busy === "voice" ? "..." : "Voice it (v)"}
         </button>
         <button onClick={() => later()}>Later (l)</button>
@@ -52,6 +80,7 @@ function ClipCard(props) {
   return (
     <div class="rev">
       <div class="rev-meta">{meta()}<LayerBadge layer={f().layer} readOnly={f().read_only} /></div>
+      <RebuildWait />
       <Show when={(it().suspect || []).length}>
         <div class="rev-suspect">suspect: {it().suspect.join("; ")}</div>
       </Show>
@@ -66,7 +95,7 @@ function ClipCard(props) {
           <span>{f().spanish || ""}</span>
           <Show when={f().has_spanish}>
             <button title="Keep the clip in use over the takes made since; nothing new is published"
-                    disabled={!!rv.busy} onClick={() => keep()}>Keep clip (k)</button>
+                    disabled={locked()} onClick={() => keep()}>Keep clip (k)</button>
           </Show>
         </div>
         {/* what a retake speaks: respell it to steer the pronunciation; the
@@ -82,10 +111,10 @@ function ClipCard(props) {
                placeholder="direction for a retake"
                value={direction()}
                onInput={(ev) => setDirection(f().path, ev.currentTarget.value)} />
-        <button disabled={!!rv.busy} onClick={() => retake()}>
+        <button disabled={locked()} onClick={() => retake()}>
           {rv.busy === "retake" ? "..." : "Retake (r)"}
         </button>
-        <button title="Delete the clip and keep the English audio" disabled={!!rv.busy}
+        <button title="Delete the clip and keep the English audio" disabled={locked()}
                 onClick={() => noSpeech()}>No speech (n)</button>
         <button onClick={() => later()}>Later (l)</button>
       </div>
@@ -113,7 +142,7 @@ function ClipCard(props) {
         <div class="takes">
           <For each={freeTakes(f())}>
             {(c, i) => (
-              <Take file={f()} take={c} index={i()} pick="Use" disabled={!!rv.busy}
+              <Take file={f()} take={c} index={i()} pick="Use" disabled={locked()}
                     onPick={(id) => useTake(id)} onDelete={(id) => deleteTake(id)} />
             )}
           </For>
