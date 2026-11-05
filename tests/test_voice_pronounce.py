@@ -28,7 +28,14 @@ class RespellTests(unittest.TestCase):
     def test_the_replaced_word_keeps_its_capital(self) -> None:
         self.assertEqual(pronounce.respell("Khajiita, eres una khajiita.", ROWS),
                          "Cajita, eres una cajita.")
-        self.assertEqual(pronounce.respell("los redoran", ROWS), "los redorán")
+        # a capitalized spoken form is sent capitalized even for a lowercase word
+        self.assertEqual(pronounce.respell("los redoran", ROWS), "los Redorán")
+
+    def test_a_capitalized_spoken_form_is_always_sent_capitalized(self) -> None:
+        rows = [pronounce.Row("orca", "Orca", "vocative"),
+                pronounce.Row("altmer", "Áltmer", "stress")]
+        self.assertEqual(pronounce.respell("Hola, orca. Los altmer, sí.", rows),
+                         "Hola, Orca. Los Áltmer, sí.")
 
     def test_each_inflected_form_hits_its_own_row(self) -> None:
         self.assertEqual(pronounce.respell("khajiitas y khajiita", ROWS), "cajitas y cajita")
@@ -88,6 +95,9 @@ class CheckTests(unittest.TestCase):
 
     def test_a_row_that_changes_nothing_fails(self) -> None:
         self.assertEqual(len(self.found([pronounce.Row("Redoran", "redoran", "ear")])), 1)
+
+    def test_a_row_that_only_capitalizes_passes(self) -> None:
+        self.assertEqual(self.found([pronounce.Row("khajiita", "Khajiita", "vocative")]), [])
 
     def test_a_second_row_for_one_word_fails(self) -> None:
         rows = [ROWS[0], pronounce.Row("redoran", "Rédoran", "ear")]

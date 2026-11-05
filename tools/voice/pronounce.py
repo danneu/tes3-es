@@ -49,8 +49,19 @@ def word_pattern(written: str) -> re.Pattern[str]:
 
 
 def keep_capital(found: str, spoken: str) -> str:
-    """`spoken` with the case of the first letter of the word it replaces."""
+    """`spoken` with the case of the first letter of the word it replaces,
+    unless `spoken` itself starts with a capital: then it is sent
+    capitalized wherever it stands.
+
+    The race names are such rows ("Áltmer", "Orca"). A lowercase race word
+    at the end of a greeting ("Hola, orca") reads to the voice as a stray
+    common noun chained onto the line, and it is said flat. Capitalized
+    ("Hola, Orca") it reads as the person being addressed, and the voice
+    says it as a vocative. Only the words sent change; the subtitle keeps
+    its lowercase."""
     if not found or not spoken:
+        return spoken
+    if spoken[0].isupper():
         return spoken
     first = spoken[0].upper() if found[0].isupper() else spoken[0].lower()
     return first + spoken[1:]

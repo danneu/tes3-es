@@ -48,7 +48,10 @@ def problems(rows: list[pronounce.Row], texts: list[str]) -> list[str]:
         if not row.written or not row.spoken or not row.source:
             out.append(f"{name}\n  every field is required: written, spoken, source")
             continue
-        if row.spoken.casefold() == row.written.casefold():
+        # A capitalized spoken form changes the word's lowercase uses
+        # (tools/voice/pronounce.py#keep_capital), so only a lowercase one
+        # that matches the written form changes nothing.
+        if row.spoken.casefold() == row.written.casefold() and not row.spoken[0].isupper():
             out.append(f"{name}\n  its spoken form {row.spoken!r} changes nothing; delete the row")
         folded = row.written.casefold()
         if folded in seen:
