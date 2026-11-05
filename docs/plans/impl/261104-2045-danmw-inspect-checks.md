@@ -196,8 +196,8 @@ conversation.
 - [x] C2. build: pin danmw-inspect in the flake
   - Its danmw side (D1, PO1) is committed first on a branch in danmw;
     the owner pushes it, and this commit pins that revision (D2, PO2).
-- [ ] C3. feat(checks): a translated script or result must compile where its English does
-- [ ] C4. fix(checks): the speaker-sex check reads script locals as OpenMW does
+- [x] C3. feat(checks): a translated script or result must compile where its English does
+- [x] C4. fix(checks): the speaker-sex check reads script locals as OpenMW does
 - [ ] C5. feat(checks): our merged dialogue order matches OpenMW's
 
 ## Implementation notes
@@ -237,3 +237,18 @@ conversation.
   source with no outcome passes only while it is live with no result text.
 - C3: only compile success is compared: a Spanish copy may be refused for
   another kind of error than its English (the forged land deed's Choice).
+- C4: core's `speaker-sex` now reads the built plugins, so it waits for
+  core's build as well as `align` (`tools/checks/runner.py#after_of`).
+  Rejected: handing the tool plugins converted from the JSON on the fly
+  (a second build), or only the masters (core's own scripts would go
+  unread).
+- C4: one module starts the tool for both checks
+  (`tools/checks/inspector.py`), and `script-compile` moved onto it.
+  The cache's declared inputs come from each check's `load_orders`
+  (`tools/checks/cache.py#INSPECTS`).
+- C4: a script id and a local's name are folded by ASCII, as the engine
+  compares them; the locals are the tool's whatever their `declarations`
+  state, since it already gives the list the engine binds against.
+- C4: on the real tree the master-declared locals let a woman reach 69
+  more of core's lines with a Local filter, none with a masculine word
+  about the speaker: core, PfP and Expansion Delay find nothing new.

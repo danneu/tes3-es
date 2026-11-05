@@ -2,13 +2,19 @@
 
 import json
 import os
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
-from tools.checks import speaker_sex
+from fixture_esp import Script, plugin
+from fixture_layers import Declared, build, write
+from tools.checks import cache, inspector, speaker_sex
 from tools.tree import keeps
+
+HAVE_TOOL = shutil.which(inspector.PROGRAM) is not None
 
 VOCABULARY = {"apotecaria", "orgullosa", "ocupada", "lenta", "hacienda", "lista",
               "sanadora", "gondolera", "campeona", "maestra", "mejora"}
@@ -69,11 +75,12 @@ class SpeakerTest(unittest.TestCase):
     def people(self) -> speaker_sex.World:
         world, _lines = speaker_sex.world([("P", [
             npc("Ann", True), npc("Bob", False), npc("Cid", False, klass="Smith"),
-            npc("Dee", True, klass="Guard", faction="Legion", rank=2, script="deescript"),
-            {"type": "Script", "id": "deescript", "text": "begin x\nshort talked\nend"},
+            npc("Dee", True, klass="Guard", faction="Legion", rank=2, script="DeeScript"),
             {"type": "Cell", "name": "Balmora, Casa", "references": [{"id": "Ann"}]},
             {"type": "Cell", "name": "", "region": "Ascadian Isles Region",
              "references": [{"id": "Bob"}]}])])
+        # The locals as danmw-inspect gives them, folded by ASCII.
+        world.locals = {"deescript": {"talked", "État"}}
         return world
 
     def test_who_can_say_a_line(self) -> None:
@@ -101,7 +108,11 @@ class SpeakerTest(unittest.TestCase):
                       filters=[not_filter("NotId", "Dee", 0)]), False),
                 (info("17", "x", filters=[not_filter("NotClass", "Miner", 0)]), True),
                 (info("14", "x", filters=[not_filter("Local", "talked", 1)]), True),
-                (info("15", "x", filters=[not_filter("Local", "other", 1)]), False)):
+                (info("15", "x", filters=[not_filter("Local", "other", 1)]), False),
+                # A non-ASCII local keeps its case, as the engine folds by
+                # ASCII alone: `ÉTAT` is `État`, `état` is another name.
+                (info("18", "x", filters=[not_filter("Local", "ÉTAT", 1)]), True),
+                (info("19", "x", filters=[not_filter("Local", "état", 1)]), False)):
             with self.subTest(id=rec["id"]):
                 self.assertEqual(speaker_sex.female_speaker(rec, people), female)
 
@@ -147,7 +158,7 @@ class FindingsTest(unittest.TestCase):
             (plugin / "31_Dialogue" / "0002_j.json").write_text(json.dumps([
                 {"type": "Dialogue", "id": "diario", "dialogue_type": "Journal"},
                 info("5", "Estoy seguro de que lo hice.")]), encoding="utf-8")
-            found = speaker_sex.findings([plugin])
+            found = speaker_sex.findings([plugin], [], {})
             self.assertEqual([(f.plugin, f.id, f.topic, f.words) for f in found],
                              [("Morrowind (es)", "1", "oficio", ("Soy apotecario",))])
             keep_path = os.path.join(tmp, "keep.tsv")
@@ -164,6 +175,71 @@ class FindingsTest(unittest.TestCase):
                              "1\toficio\tSoy boticario.\ta fixture\n")
             lines, problems, stale = speaker_sex.report(found, speaker_sex.read_keep(keep_path))
             self.assertEqual((problems, stale), (1, 1))
+
+
+@unittest.skipUnless(HAVE_TOOL, "danmw-inspect is not on PATH (nix develop)")
+class MasterLocalsTest(unittest.TestCase):
+    """plan/261104-2045/PO4: a Local filter on a local only an English
+    master's script declares, a script the layer does not carry."""
+
+    def test_a_local_only_a_masters_script_declares_lets_a_woman_reach_the_line(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            tree = build(root, Declared("core", masters=["M"], plugins=[("M (es)", "M")]))
+            data = root / "data"
+            plugin(data / "M.esm", [], [Script("annScript", ("short talked",))])
+            plugin(tree.out("core") / "M (es).esp", ["M.esm"], [])
+            write(tree.english("M"), json.dumps([{"type": "Header", "masters": []}]))
+            folder = tree.plugin_dirs("core")[0]
+            write(folder / "19_Npc.json", json.dumps([npc("Ann", True, script="annScript")]))
+            local = dict(not_filter("Local", "Talked", 1), filter_type="Local")
+            write(folder / "31_Dialogue" / "0001_oficio.json", json.dumps([
+                {"type": "Dialogue", "id": "oficio", "dialogue_type": "Topic"},
+                info("1", "Soy apotecario.", filters=[local]),
+                # The feminine the check wants, written elsewhere.
+                info("2", "Soy apotecaria.", sex="Female", speaker_class="Smith")]))
+            with patch.dict(os.environ, {"MW_DATA": str(data)}):
+                found = speaker_sex.layer_findings(tree, "core")
+                self.assertEqual([f.id for f in found], ["1"])
+                self.assertEqual(speaker_sex.load_orders(tree, "core"),
+                                 [[str(data / "M.esm"), str(tree.out("core") / "M (es).esp")]])
+                # Without the master's declaration no woman passes the filter.
+                plugin(data / "M.esm", [], [Script("annScript", ("short other",))])
+                self.assertEqual(speaker_sex.layer_findings(tree, "core"), [])
+                # A non-ASCII local, as the tool folds it: by ASCII alone.
+                plugin(data / "M.esm", [], [Script("annScript", ("short État",))])
+                local["id"] = "ÉTAT"
+                write(folder / "31_Dialogue" / "0001_oficio.json", json.dumps([
+                    {"type": "Dialogue", "id": "oficio", "dialogue_type": "Topic"},
+                    info("1", "Soy apotecario.", filters=[local]),
+                    info("2", "Soy apotecaria.", sex="Female", speaker_class="Smith")]))
+                self.assertEqual([f.id for f in speaker_sex.layer_findings(tree, "core")], ["1"])
+
+
+class DeclaredInputTest(unittest.TestCase):
+    """The cache keys each load order the check hands danmw-inspect (PO2)."""
+
+    def test_a_mod_layers_two_builds_are_keyed_and_each_change_misses(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            build(root, Declared("core", masters=["M"], plugins=[("M (es)", "M")]),
+                  Declared("ed", parent="core", mod="Mod.ESP"))
+            data = root / "data"
+            write(data / "M.esm", "m")
+            core = write(root / "out/core/M (es).esp", "es")
+            mod = write(root / "out/ed/Mod.ESP", "mod")
+            env = {"PATH": os.environ.get("PATH", ""), "MW_DATA": str(data)}
+            command = ["python3", "-m", "tools.checks.speaker_sex", "--layer", "ed"]
+            self.assertIn(inspector.PROGRAM, cache.SPAWNS["speaker-sex"])
+            before = cache.declared("ed:speaker-sex", root, env, command)
+            self.assertEqual([[p for p, _digest in order] for order in before["danmw-inspect"]],
+                             [[str(data / "M.esm"), str(core)],
+                              [str(data / "M.esm"), str(core), str(mod)]])
+            write(mod, "changed")
+            changed = cache.declared("ed:speaker-sex", root, env, command)
+            self.assertNotEqual(changed, before)
+            core.unlink()
+            self.assertNotEqual(cache.declared("ed:speaker-sex", root, env, command), changed)
 
 
 if __name__ == "__main__":

@@ -248,7 +248,7 @@ its line in its commit; one superseding another deletes it and its cite
 - Link tools match topic ids as OpenMW's KeywordSearch does; a reference text counts only whole-word links. (TOOL-0142)
 - `just voice-unit <bank|all> <name> [--skip <bank>]` makes a voice run's chunks: the bank's lines and those that must read alike, each set whole in one chunk; no cries. (TOOL-0545)
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
-- `just play` runs fresh builds in their own profile. (TOOL-0515, TOOL-0516, TOOL-0517)
+- `just play` runs fresh builds in own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label leaving the original's canvas; drawing refuses one. (TOOL-0540)
 - `nix develop` (GC root `tmp/dev-profile`) has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. (TOOL-0565, TOOL-0583)
 - A variety lexicon row needs no code change; "achís" is on the vosotros stop list. (DEC-0194)
@@ -271,12 +271,12 @@ its line in its commit; one superseding another deletes it and its cite
 - Spelling: `just run finish` runs `just spell-batch` on a run's verified text before apply; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives while used, its reason fitting its hits. `just spell` splits at a literal `\n`. (DEC-0331)
 - `coverage` reads a missing record as untranslated and gates every live field in either language; an English Script showing the player text needs a Spanish override or a `coverage-keep.tsv` row saying why it is dead. (DEC-0178, DEC-0202)
 - `esm-reverts` checks each non-text value against the masters, script ids too (mapped renames pass; keep rows in `esm-drift-keep.tsv`), and each info link names an info; `cell-stubs` needs 0 missing and 0 orphan deleted RefNums. (TOOL-0478, TOOL-0562)
-- `script-compile` fails a Script or result a build's plugins win (core, errata, mods) that danmw refuses where its English source (align's `sources`, a mod build's keys) compiles; English refusals are reported. (TOOL-0584)
+- `script-compile` fails a Script or result a build's plugins win (core, errata, mods) danmw refuses where its traced English source compiles; English refusals are listed. (TOOL-0584)
 - `cell_refs.py` checks that every cell argument, live English records included, names a live cell (a bare multi-word one by its first word where the engine compiles it); `rename_cell.py --repair` fixes dead ones. `cell_parity.py` compares each Spanish cell value with its English per role and live copy, via `topics.tsv`.
 - `twin_drift.py` holds at 0 one English line said two ways (per speaker, else topic, Voice apart; literals by English), excusing agreement, Voice sounds, the cross-faction %Faction article, `twins-keep.tsv` rows and split halves' `twins-sex-words.tsv` words; on shown text, female twins apart. (DEC-0258, TOOL-0453, TOOL-0456, TOOL-0550)
 - A script literal also matches a Journal, GameSetting or Book that repeats its English as a line or quote; lines differing only by a race name agree outside it, only in format in words. (TOOL-0460, TOOL-0501, TOOL-0503)
 - `lint` fails an Npc name's word lowered where the English capitalizes it; a `proper-nouns.tsv` row fixes it. (TOOL-0459)
-- `speaker-sex` gates at 0 a spoken line a woman can say and reach describing its speaker in the masculine, save `speaker-sex-keep.tsv` rows; a Not- filter bars only a match; on a mod layer, also a parent line it newly lets her reach. (TOOL-0462, TOOL-0492, TOOL-0581)
+- `speaker-sex` gates at 0 a spoken line a woman can say and reach calling its speaker masculine, save `speaker-sex-keep.tsv` rows; a Not- filter bars only a match; a Local filter reads `danmw-inspect locals`; on a mod layer, also a parent line it newly lets her reach. (TOOL-0462, TOOL-0492, TOOL-0581, TOOL-0585)
 - `audience` gates at 0 a spoken line (one a mod or the errata defines, or whose speaker an Npc of one turns to another sex) two shipped builds (core, core with each mod layer, the bundle) give one text but another player-sex audience, save `audience-keep.tsv` rows. (TOOL-0547)
 - `just ctx` and batch items show a record's errata, lead and keep rows and cites, and a spoken line's `audience` per shipped build (`tools/checks/audience.py#Hearing`; a mod line's from its builds, plus core's where it keeps core's Spanish); where they differ the Spanish names neither sex; briefs judge by it, not filters alone. (TOOL-0548, TOOL-0554)
 

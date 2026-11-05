@@ -349,7 +349,10 @@ and **Rule** (the log entry that holds the why).
   masculine. The count is ratcheted. On a mod layer it gates at 0 and
   judges the lines the plugin writes, and every parent line, in any
   topic, that a woman reaches only once the plugin loads: a finding of
-  that kind ends with the women who now reach it.
+  that kind ends with the women who now reach it. A Local filter passes
+  when the speaker's script declares the local, as `danmw-inspect locals`
+  reads the build's whole load order, English masters included; so it
+  reads the built plugins and `MW_DATA`.
 - Report: none.
 - Fix: reword neutrally, or split the line into a Male line and a Female
   copy by hand. A parent line a mod lets a woman reach is fixed in the
@@ -357,7 +360,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
   line whose words are about someone else; spanish is the exact text
   judged, and an edit leaves the row stale.
-- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585.
 
 ### `voice-text`
 

@@ -319,6 +319,10 @@ class ChecksTests(unittest.TestCase):
                 # It reads the built plugins and the errata, which masters every mod.
                 self.assertEqual(job.after, ('align', 'build', checks.ERRATA_BUILD))
                 continue
+            if job.name == 'speaker-sex':
+                # It reads the locals of the built plugins.
+                self.assertEqual(job.after, ('align', 'build'))
+                continue
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
                              else ('align',), job.name)
         self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))

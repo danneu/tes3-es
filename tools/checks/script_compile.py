@@ -48,10 +48,12 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 from typing import Any
 
+# PROGRAM and InspectError are this check's names too (tests, the cache).
+from tools.checks.inspector import (PROGRAM, InspectError, ascii_fold, content,  # noqa: F401
+                                    english_mod, masters, mod_plugin, run, spanish_order)
 from tools.layout import ERRATA_PLUGIN, Tree, tree
 
 # A script's key is ('script', id), a result's ('result', topic, info).
@@ -60,15 +62,6 @@ from tools.layout import ERRATA_PLUGIN, Tree, tree
 # provenance maps they give are read by that `Look`.
 Key = tuple[str, ...]
 Look = tuple[str, ...]
-PROGRAM = 'danmw-inspect'
-ASCII_LOWER = str.maketrans('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz')
-
-
-class InspectError(RuntimeError):
-    """danmw-inspect could not read a load order (exit 2: a usage, file,
-    master-list or record error), or printed one record twice."""
-
-
 @dataclass(frozen=True)
 class Outcome:
     """One script's or result's compile outcome, as danmw-inspect prints it."""
@@ -95,10 +88,6 @@ class Build:
     origins: tuple[str, ...]
 
 
-def ascii_fold(value: object) -> str:
-    return str(value or '').translate(ASCII_LOWER)
-
-
 def fold(value: object) -> str:
     return str(value or '').lower()
 
@@ -106,32 +95,6 @@ def fold(value: object) -> str:
 def shown(look: Look) -> str:
     """A look as a record name, folded (`Outcome.name` keeps the case)."""
     return f'Script {look[1]}' if look[0] == 'script' else f'DialogueInfo {look[1]}/{look[2]}'
-
-
-def masters(layout: Tree, layer: str, data: str) -> list[Path]:
-    """The English masters the layer sees, as files under `data` (MW_DATA)."""
-    if not data:
-        raise InspectError('MW_DATA is not set; point it at the English "Data Files"')
-    return [Path(data) / f'{name}.esm' for name in layout.masters(layer)]
-
-
-def content(layout: Tree, layer: str) -> list[Path]:
-    """A translation layer's built plugins along its ancestry, in load order."""
-    return [layout.out(item.id) / name for item in layout.ancestry(layer)
-            for name in layout.content(item.id)]
-
-
-def mod_plugin(layout: Tree, layer: str) -> Path:
-    """A mod layer's built plugin."""
-    mod = layout.layer(layer).mod
-    assert mod is not None
-    return layout.out(layer) / mod
-
-
-def english_mod(layout: Tree, layer: str) -> Path:
-    """A mod layer's pinned English mod file, in place."""
-    from tools.mods import source as mod_source
-    return layout.source(layer) / mod_source.pin_of(layout, layer).file
 
 
 def english_order(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
@@ -154,8 +117,7 @@ def builds(layout: Tree, layer: str, data: str | None = None) -> list[Build]:
     if item.mod is not None:
         assert item.parent is not None
         plugin = mod_plugin(layout, item.id)
-        return [Build(item.id, (*masters(layout, item.parent, data),
-                                *content(layout, item.parent), plugin),
+        return [Build(item.id, spanish_order(layout, item.id, data),
                       frozenset({str(plugin)}), (item.id,))]
     english = masters(layout, item.id, data)
     own = content(layout, item.id)
@@ -183,12 +145,11 @@ def load_orders(layout: Tree, layer: str, data: str | None = None) -> list[list[
     return out
 
 
-def parse(lines: list[str]) -> dict[Key, Outcome]:
-    """danmw-inspect's compile lines by Key; a Key printed twice is an
+def parse(items: list[dict[str, Any]]) -> dict[Key, Outcome]:
+    """danmw-inspect's compile objects by Key; a Key printed twice is an
     error, never a silent overwrite."""
     out: dict[Key, Outcome] = {}
-    for raw in lines:
-        item = json.loads(raw)
+    for item in items:
         script = item['type'] == 'script'
         names = (item['id'],) if script else (item['topic'], item['info'])
         kind = 'script' if script else 'result'
@@ -205,11 +166,7 @@ def parse(lines: list[str]) -> dict[Key, Outcome]:
 
 def inspect(order: tuple[Path, ...]) -> dict[Key, Outcome]:
     """Each script's and result's outcome over the load order."""
-    done = subprocess.run([PROGRAM, 'compile', *map(str, order)], stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, text=True, encoding='utf-8')
-    if done.returncode != 0:
-        raise InspectError(f'{PROGRAM} exited {done.returncode}: {done.stderr.strip()}')
-    return parse(done.stdout.splitlines())
+    return parse(run('compile', order))
 
 
 def by_look(outcomes: dict[Key, Outcome]) -> dict[Look, Outcome | None]:

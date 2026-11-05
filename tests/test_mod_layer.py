@@ -18,9 +18,11 @@ from typing import Any
 from unittest.mock import patch
 import zipfile
 
+import fixture_esp as esp
 import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
+from tools.checks import inspector
 from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source,
                           player_sex, player_sex_review as review, player_sex_scan as scan,
                           runner, speaker_sex)
@@ -1144,6 +1146,31 @@ class SplitCheckTests(Fixture):
     """Plan G6: `player-sex`, `speaker-sex` and `phrase-forms` on a mod
     layer judge the lines its plugin writes, as the engine holds them."""
 
+    def inspectable(self) -> None:
+        """The plugin files danmw-inspect reads, with the scripts of the
+        English dump, core's plugin directory and the mod's built JSON:
+        `speaker-sex` takes each build's locals from them. Core's keeps
+        the size its header entries list."""
+        if shutil.which(inspector.PROGRAM) is None:
+            self.skipTest('danmw-inspect is not on PATH (nix develop)')
+        data = self.root / 'data'
+        env = patch.dict(os.environ, {'MW_DATA': str(data)})
+        env.start()
+        self.addCleanup(env.stop)
+        english = json.loads(self.tree.english(fx.MASTER).read_text(encoding='utf-8'))
+        esp.plugin(data / f'{fx.MASTER}.esm', [], esp.scripts(english))
+        core = [rec for path in sorted(self.tree.plugin_dirs('core')[0].rglob('*.json'))
+                for rec in json.loads(path.read_text(encoding='utf-8'))]
+        esp.plugin(self.tree.out('core') / f'{fx.PLUGIN_DIR}.esp', [f'{fx.MASTER}.esm'],
+                   esp.scripts(core), size=fx.CORE_SIZE)
+        built = json.loads(generate.built_json(self.tree, 'ed').read_text(encoding='utf-8'))
+        esp.plugin(self.tree.out('ed') / fx.MOD, [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp'],
+                   esp.scripts(built))
+
+    def speaker_findings(self) -> list[speaker_sex.Finding]:
+        self.inspectable()
+        return speaker_sex.mod_findings('ed')
+
     def test_player_sex_holds_the_parents_pairs_in_the_plugin(self) -> None:
         records = fx.source()
         records[8]['filters'] = [fx.not_cell('Hallway', 0)]
@@ -1173,15 +1200,16 @@ class SplitCheckTests(Fixture):
         records[8].update(speaker_id='ann', speaker_class='')
         self.make(records=records, core_files=core)
         self.write_built(self.generate())
-        found = speaker_sex.mod_findings('ed')
+        found = self.speaker_findings()
         self.assertEqual([(f.id, f.topic, f.words) for f in found],
                          [('k2', 'kept', ('Soy el capitán',))])
 
-    def reached(self, bob: Record, lines: list[Record], records: list[Record]
-                ) -> list[tuple[str, str, str]]:
+    def reached(self, bob: Record, lines: list[Record], records: list[Record],
+                english: list[Record] | None = None) -> list[tuple[str, str, str]]:
         """The speaker-sex findings of a fresh tree whose core holds the NPC
         `bob` and the topic `kept` with `lines`, and whose mod is `records`
-        (fx.source's records but its line of `kept`)."""
+        (fx.source's records but its line of `kept`); `english`, more
+        records of the English master."""
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
@@ -1189,8 +1217,10 @@ class SplitCheckTests(Fixture):
         core['02_Npc.json'] = [bob]
         core['04_Dialogue/0002_kept.json'] = [fx.topic('kept'), *lines]
         self.make(records=records, core_files=core)
+        if english:
+            write(self.tree.english(fx.MASTER), json.dumps(fx.english() + english))
         self.write_built(self.generate())
-        return [(f.id, f.topic, f.why) for f in speaker_sex.mod_findings('ed')]
+        return [(f.id, f.topic, f.why) for f in self.speaker_findings()]
 
     def test_speaker_sex_judges_a_parent_line_the_mods_records_let_a_woman_reach(self) -> None:
         """plan/261104-1800/PO5: each change is the mod's only change to
@@ -1246,8 +1276,24 @@ class SplitCheckTests(Fixture):
         records = fx.source()[:7]
         records[3] = dict(woman, race='Imperial')
         self.assertEqual(self.reached(woman, lines, records), [])
-        self.assertEqual([f.id for f in speaker_sex.findings(self.tree.plugin_dirs('core'))],
-                         ['k2'])
+        self.assertEqual([f.id for f in speaker_sex.layer_findings(self.tree, 'core')], ['k2'])
+
+    def test_speaker_sex_reads_a_local_only_an_english_masters_script_declares(self) -> None:
+        """plan/261104-2045/PO4: core carries no `talker`, the master's
+        script that declares `z`. Core's check judges the line its Local
+        filter lets a woman reach; the mod's does not count it as new when
+        the mod saves `talker` again."""
+        talker = fx.script('talker', 'short z')
+        woman = fx.npc('bob', 'Bob', npc_flags='FEMALE', script='talker')
+        local = {'index': 0, 'filter_type': 'Local', 'function': 'Local',
+                 'comparison': 'Equal', 'id': 'z', 'value': {'type': 'Integer', 'data': 0}}
+        lines = [fx.info('k1', '', 'Uno, capitana.', 'k2'),
+                 fx.info('k2', 'k1', 'Soy el capitán.', filters=[local])]
+        records = fx.source()[:7]
+        records[3] = copy.deepcopy(woman)
+        records.insert(2, copy.deepcopy(talker))
+        self.assertEqual(self.reached(woman, lines, records, english=[talker]), [])
+        self.assertEqual([f.id for f in speaker_sex.layer_findings(self.tree, 'core')], ['k2'])
 
     def test_phrase_forms_maps_a_twins_marker_through_the_parents_rows(self) -> None:
         core = SexSplitTests.core()

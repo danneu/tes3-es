@@ -36,6 +36,24 @@ class Script:
 
 
 @dataclass(frozen=True)
+class Text:
+    """A script whose source is `text` whole, as a tes3conv dump holds it."""
+    id: str
+    text: str
+
+    def encode(self) -> bytes:
+        name = self.id.encode('cp1252').ljust(32, b'\0')
+        return record(b'SCPT', sub(b'SCHD', name + bytes(20))
+                      + sub(b'SCTX', self.text.encode('cp1252')))
+
+
+def scripts(records: list[dict[str, object]]) -> list[Text]:
+    """The Script records of a tes3conv dump, as plugin records."""
+    return [Text(str(r['id']), str(r.get('text') or '')) for r in records
+            if r.get('type') == 'Script' and 'DELETED' not in str(r.get('flags', ''))]
+
+
+@dataclass(frozen=True)
 class Dialogue:
     id: str
     kind: str = 'Topic'
@@ -63,13 +81,27 @@ class Line:
         return record(b'INFO', body)
 
 
-def plugin(path: Path, masters: list[str], records: list[Script | Dialogue | Line]) -> Path:
-    """Write a plugin of `records` over `masters` (file names) to `path`."""
+Plugged = Script | Text | Dialogue | Line
+# A script no test names, whose comment pads a plugin to a size.
+PAD = 'fixturepad'
+
+
+def plugin(path: Path, masters: list[str], records: list[Plugged],
+           size: int | None = None) -> Path:
+    """Write a plugin of `records` over `masters` (file names) to `path`;
+    with `size`, padded to that many bytes by one more script, for a
+    fixture whose header lists the plugin's size."""
     hedr = struct.pack('<fI', 1.3, 0) + bytes(32 + 256) + struct.pack('<I', 0)
     body = sub(b'HEDR', hedr)
     for master in masters:
         body += sub(b'MAST', z(master)) + sub(b'DATA', struct.pack('<Q', 0))
     out = record(b'TES3', body) + b''.join(r.encode() for r in records)
+    if size is not None:
+        empty = len(Text(PAD, f'Begin {PAD}\r\n;\r\nEnd').encode())
+        if len(out) + empty > size:
+            raise ValueError(f'{path.name}: {len(out) + empty} bytes is past {size}')
+        out += Text(PAD, f'Begin {PAD}\r\n;' + 'x' * (size - len(out) - empty)
+                    + '\r\nEnd').encode()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(out)
     return path

@@ -49,11 +49,13 @@ class ParseTests(unittest.TestCase):
     def test_a_record_printed_twice_is_an_error_not_an_overwrite(self) -> None:
         line = ('{"type":"result","topic":"%s","info":"1","plugin":"p","status":"%s",'
                 '"leniencies":[],"error":null}')
-        outcomes = script_compile.parse([line % ('Ébano', 'refused'), line % ('ébano', 'compiled')])
+        outcomes = script_compile.parse([json.loads(line % t) for t in (
+            ('Ébano', 'refused'), ('ébano', 'compiled'))])
         # The inspector folds ASCII alone: these are two records.
         self.assertEqual(len(outcomes), 2)
         with self.assertRaisesRegex(script_compile.InspectError, 'twice'):
-            script_compile.parse([line % ('Topic', 'refused'), line % ('topic', 'compiled')])
+            script_compile.parse([json.loads(line % t) for t in (
+                ('Topic', 'refused'), ('topic', 'compiled'))])
 
 
 @unittest.skipUnless(HAVE_TOOL, 'danmw-inspect is not on PATH (nix develop)')

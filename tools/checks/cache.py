@@ -101,7 +101,12 @@ SPAWNS: dict[str, frozenset[str]] = {
     'build': frozenset({'tes3conv'}),
     'errata-build': frozenset({'tes3conv'}),
     'script-compile': frozenset({'danmw-inspect'}),
+    'speaker-sex': frozenset({'danmw-inspect'}),
 }
+# The checks that hand danmw-inspect plugin files, by the module whose
+# `load_orders` names them (tools/checks/inspector.py).
+INSPECTS: dict[str, str] = {'script-compile': 'tools.checks.script_compile',
+                            'speaker-sex': 'tools.checks.speaker_sex'}
 # The environment every key holds, besides the names a trace saw read:
 # what the recipes, hunspell and Python itself read before any hook.
 ENV_NAMES: tuple[str, ...] = ('MW_DATA', 'OPENMW_DATA', 'DICPATH', 'DICTIONARY', 'WORDLIST',
@@ -344,12 +349,14 @@ def declared(name: str, root: Path, env: dict[str, str],
                              env=env, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                              check=True).stdout
         return {'git ls-files': hashlib.sha256(out).hexdigest()}
-    if name == 'script-compile':
-        # danmw-inspect reads each plugin file it is handed, in order
-        # (tools/checks/script_compile.py#load_orders): every load order,
-        # each file by path and content, a missing one as None.
+    if name in INSPECTS:
+        # danmw-inspect reads each plugin file it is handed, in order (the
+        # module's `load_orders`): every load order, each file by path and
+        # content, a missing one as None.
+        import importlib
         from tools.layout import Tree  # the layout imports much this module never needs
-        from tools.checks.script_compile import InspectError, load_orders
+        from tools.checks.inspector import InspectError
+        load_orders = importlib.import_module(INSPECTS[name]).load_orders
         layer = command[-1] if command else None
         hashes = Hashes(root)
         try:

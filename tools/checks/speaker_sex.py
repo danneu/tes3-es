@@ -34,7 +34,11 @@ does not change them (`place_from_masters`). A speaker_cell or Cell
 filter matches a cell whose name starts with it, case aside, as the engine
 reads it (tools/checks/cell_parity.py cites the OpenMW source); an
 unnamed exterior goes by its region. A Local filter needs the variable in
-the NPC's script; other functions do not narrow the speakers.
+the NPC's script, its locals as the engine binds them over the build's
+whole load order, the English masters included (`danmw-inspect locals`,
+tools/checks/inspector.py#locals_of); other functions do not narrow the
+speakers. So it reads the built plugins, and the English masters under
+MW_DATA.
 
 A line the words match that does not describe its speaker ("¿no eras un
 servidor...?" said of the player) is a row of the layer's
@@ -60,6 +64,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from collections.abc import Iterable
@@ -67,7 +72,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from tools.layout import tree
+from tools.checks.inspector import InspectError, ascii_fold, locals_of, spanish_order
+from tools.layout import Tree, tree
 from tools.tree import align, keeps
 from tools.tree.english import load as load_english
 
@@ -160,8 +166,10 @@ class Npc:
 
 @dataclass
 class World:
-    """What the speaker test reads: the NPCs by lower id, the local
-    variables of each script, and every word the Spanish text writes."""
+    """What the speaker test reads: the NPCs by lower id, the locals of
+    each script as the engine binds them (`tools/checks/inspector.py#locals_of`,
+    which a caller sets: no record walk can read them as OpenMW does), and
+    every word the Spanish text writes."""
     npcs: dict[str, Npc] = field(default_factory=dict)
     locals: dict[str, set[str]] = field(default_factory=dict)
     vocabulary: set[str] = field(default_factory=set)
@@ -192,16 +200,13 @@ def shadowed(records: Iterable[Record]) -> list[Record]:
     return out
 
 
-DECLARATION = re.compile(r"^\s*(?:short|long|float)\s+(\w+)", re.IGNORECASE | re.MULTILINE)
-
-
 Line = tuple[str, Record, str]  # (plugin, record, topic)
 
 
 def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]:
     """The World of the named plugin files, in load order (a later plugin's
-    Npc or Script wins), and their spoken lines as (plugin, record, topic),
-    every plugin's copy: each is live when no later plugin loads."""
+    Npc wins), but its locals, and their spoken lines as (plugin, record,
+    topic), every plugin's copy: each is live when no later plugin loads."""
     out = World()
     cells: list[Record] = []
     lines: list[Line] = []
@@ -225,10 +230,7 @@ def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]
                 out.npcs[str(rec.get("id") or "").lower()] = Npc(
                     "FEMALE" in str(rec.get("npc_flags") or ""), str(rec.get("race") or "").lower(),
                     str(rec.get("class") or "").lower(), str(rec.get("faction") or "").lower(),
-                    int(data.get("rank") or 0), str(rec.get("script") or "").lower())
-            elif what == "Script":
-                out.locals[str(rec.get("id") or "").lower()] = {
-                    v.lower() for v in DECLARATION.findall(str(rec.get("text") or ""))}
+                    int(data.get("rank") or 0), ascii_fold(rec.get("script")))
             elif what == "Cell":
                 cells.append(rec)
             if isinstance(rec.get("name"), str):
@@ -295,7 +297,11 @@ def passes(rec: Record, nid: str, npc: Npc, scripts: dict[str, set[str]]) -> boo
         if kind in differs:
             if not differs[kind]:
                 return False
-        elif kind == "Local" and name not in scripts.get(npc.script, set()):
+        elif kind == "Local" and (ascii_fold(rule.get("id"))
+                                  not in scripts.get(npc.script, set())):
+            # The local's name as the engine compares it, by ASCII alone:
+            # `name` is folded with Python's lower, which would turn `État`
+            # into `état`, a name no script declares.
             return False
     return True
 
@@ -345,12 +351,15 @@ class Finding:
                 f'"{"; ".join(self.words)}": {snippet}{why}')
 
 
-def findings(dirs: list[Path], masters: Iterable[Path] = ()) -> list[Finding]:
+def findings(dirs: list[Path], masters: Iterable[Path],
+             scripts: dict[str, set[str]]) -> list[Finding]:
     """Every spoken line a woman can say that describes its speaker as a
     man, plugin by plugin (a later plugin's copy of a line wins). The
-    English `masters` place the NPCs no Spanish cell holds."""
+    English `masters` place the NPCs no Spanish cell holds; `scripts` are
+    the locals of the build's load order (`locals_of`)."""
     people, lines = world((d.name, records) for d in dirs
                           for records in align.src_files([str(d)]))
+    people.locals = scripts
     place_from_masters(people, (load_english(path) for path in masters))
     out: list[Finding] = []
     for plugin, rec, topic in lines:
@@ -390,9 +399,10 @@ def mod_findings(layer: str) -> list[Finding]:
     reaches in the parent was the parent's to judge (plan/261104-1800/RI3).
 
     Each build is judged in its own world: the parent's plugins' other
-    records, the mod's after them in the mod's (its Npc and Script records
-    win), and that build's merged dialogue with its own shadowing; the
-    parent's English masters place the rest."""
+    records, the mod's after them in the mod's (its Npc records win), that
+    build's merged dialogue with its own shadowing, and the locals of its
+    load order, the English masters included; the parent's English masters
+    place the rest."""
     from tools.checks import load_order  # noqa: E402
     from tools.mods import generate, merge, renames  # noqa: E402
     layout = tree()
@@ -416,6 +426,13 @@ def mod_findings(layer: str) -> list[Finding]:
     english = [item.records for item in maps.english_files]
     for each in (before, people):
         place_from_masters(each, english)
+    # Each build's locals over its whole load order, the English masters
+    # included: a Local filter on a master's script a build does not carry
+    # passes in both (plan/261104-2045/D4).
+    assert parent is not None
+    data = os.environ.get("MW_DATA", "")
+    before.locals = locals_of(spanish_order(layout, parent, data))
+    people.locals = locals_of(spanish_order(layout, layer, data))
     vocabulary = people.vocabulary | before.vocabulary
     out: list[Finding] = []
     for plugin, rec, topic in lines:
@@ -464,6 +481,25 @@ def report(found: list[Finding], keep: keeps.Keeps) -> tuple[list[str], int, int
     return lines, problems, len(stale)
 
 
+def layer_findings(layout: Tree, layer: str) -> list[Finding]:
+    """A translation layer's findings, its locals read over its build's
+    whole load order (`load_orders`)."""
+    masters = [layout.english(m) for m in layout.masters(layer)]
+    order = spanish_order(layout, layer, os.environ.get("MW_DATA", ""))
+    return findings(layout.plugin_dirs(layer), masters, locals_of(order))
+
+
+def load_orders(layout: Tree, layer: str, data: str | None = None) -> list[list[str]]:
+    """Every load order the check hands danmw-inspect: a translation
+    layer's build; a mod layer's parent's build, then its own. The check
+    cache keys them (tools/checks/cache.py#declared)."""
+    if data is None:
+        data = os.environ.get("MW_DATA", "")
+    item = layout.layer(layer)
+    names = [item.parent, item.id] if item.mod is not None and item.parent else [item.id]
+    return [[str(p) for p in spanish_order(layout, name, data)] for name in names]
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -473,6 +509,19 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv[1:])
     layout = tree()
     layer = layout.layer(args.layer).id
+    try:
+        found, keep = judged(layout, layer, args.keep)
+    except InspectError as error:
+        print(f"speaker-sex: {error}", file=sys.stderr)
+        return 2
+    lines, _problems, stale = report(found, keep)
+    print("\n".join(lines))
+    return 1 if stale else 0
+
+
+def judged(layout: Tree, layer: str, keep_path: str | None) -> tuple[list[Finding], keeps.Keeps]:
+    """The layer's findings, the parent's keep rows applied on a mod
+    layer, and the keep rows that may go stale."""
     parent = layout.layer(layer).parent
     if layout.layer(layer).mod is not None and parent is not None:
         # The parent's rows excuse its lines in the plugin too; only the
@@ -481,14 +530,11 @@ def main(argv: list[str]) -> int:
         excused = read_keep(str(layout.path(parent, "speaker-sex-keep")))
         found = [item for item in found
                  if excused.match(key_of(item, excused)) is None]
-        keep = read_keep(args.keep or str(layout.place(layer, "speaker-sex-keep")))
+        keep = read_keep(keep_path or str(layout.place(layer, "speaker-sex-keep")))
     else:
-        keep = read_keep(args.keep or str(layout.path(layer, "speaker-sex-keep")))
-        masters = [layout.english(m) for m in layout.masters(layer)]
-        found = findings(layout.plugin_dirs(layer), masters)
-    lines, _problems, stale = report(found, keep)
-    print("\n".join(lines))
-    return 1 if stale else 0
+        keep = read_keep(keep_path or str(layout.path(layer, "speaker-sex-keep")))
+        found = layer_findings(layout, layer)
+    return found, keep
 
 
 if __name__ == "__main__":

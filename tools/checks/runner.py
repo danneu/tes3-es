@@ -191,7 +191,7 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     the layer's build and every mod layer's build, and the `errata`
     check also for the errata build, and the errata base and audience
     checks for it alone; the script gate for `align`, the build and the
-    errata build. A mod layer's `mod-source` waits
+    errata build, and `speaker-sex` for `align` and the build. A mod layer's `mod-source` waits
     for nothing; its build for `align`, the parent's build (whose plugins'
     sizes its header lists) and `mod-source` (which writes the dump); every
     other check of it for `align` and its build (which seals the layer's
@@ -211,6 +211,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = (ERRATA_BUILD,)
     elif name == SCRIPT_COMPILE:
         wanted = ('align', 'build', ERRATA_BUILD)
+    elif name == 'speaker-sex':
+        # It reads the locals of the built plugins (tools/checks/speaker_sex.py).
+        wanted = ('align', 'build')
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
     elif base == 'mod-source':

@@ -1275,3 +1275,11 @@ Rule: `script-compile` (`tools/checks/script_compile.py`) runs `danmw-inspect co
 Why: a lost quote or mistyped argument showed only in game (plan/261104-2045/D3). The pin moved to danmw dd7e5f48f, which reads deleted cells and NUL-ended script text as OpenMW does; before, it could not read our builds.
 
 Rejected: matching by id (plan/261104-2045/RI8); gating English refusals (RI4); comparing error kinds.
+
+## TOOL-0585. The speaker-sex check reads script locals as OpenMW does (2026-11-05)
+
+Rule: `speaker-sex` takes each script's locals from `danmw-inspect locals` over the build's whole load order, English masters first (`tools/checks/inspector.py#locals_of`): core's build, and on a mod layer both the parent's and the mod's build. No record walk reads them; a Local filter passes when the speaker's script declares the local, ids and names folded by ASCII as the engine compares them. The cache keys each load order's files.
+
+Why: a regex read only the plugins' own scripts, so a Local filter on a master's script core does not carry never passed, and a mod that saved it again made the line look new (plan/261104-2045/D4, E2).
+
+Rejected: keeping the regex as a fallback (two readings of one fact); adding the masters' scripts to the regex (QuickFileParser's rules, not ours).
