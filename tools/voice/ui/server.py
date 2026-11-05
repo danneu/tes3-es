@@ -21,6 +21,7 @@ from typing import Any
 import urllib.parse
 import uuid
 
+from tools.build import record
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.voice import clips, lines, pronounce, rebuild as mod_rebuild, tones
@@ -598,24 +599,28 @@ class State:
         core = self.core()
         root = core.load_catalog(self.vo_root, self.mods, rebuild=rebuild)
         mods: list[tuple[str, catalog.Catalog]] = []
-        for bundle in self.bundles.values():
-            if bundle is core:
-                continue
-            try:
-                mods.append((bundle.layer, bundle.load_catalog(self.vo_root, self.mods)))
-                continue
-            except (lines.StaleBuild, mod_source.SourceError) as error:
-                # an unfetched source leaves the build unverifiable, as stale
-                stale = str(error)
-            found = catalog.cached(bundle.cache_path)
-            if found is None:
-                raise LayerUnreadable(bundle.layer, stale)
-            print(f"{self.tool}: {bundle.layer}'s lines are read-only: {stale}",
-                  file=sys.stderr, flush=True)
-            for entry in found.files:
-                entry["read_only"] = stale
-            mods.append((bundle.layer, found))
+        with record.one_load():  # the mods' records share core's reads
+            for bundle in self.bundles.values():
+                if bundle is not core:
+                    mods.append((bundle.layer, self.mod_catalog(bundle)))
         return catalog.merge(core.layer, root, mods)
+
+    def mod_catalog(self, bundle: Bundle) -> catalog.Catalog:
+        """A mod layer's catalog, its cached one read-only when stale
+        (`catalog`)."""
+        try:
+            return bundle.load_catalog(self.vo_root, self.mods)
+        except (lines.StaleBuild, mod_source.SourceError) as error:
+            # an unfetched source leaves the build unverifiable, as stale
+            stale = str(error)
+        found = catalog.cached(bundle.cache_path)
+        if found is None:
+            raise LayerUnreadable(bundle.layer, stale)
+        print(f"{self.tool}: {bundle.layer}'s lines are read-only: {stale}",
+              file=sys.stderr, flush=True)
+        for entry in found.files:
+            entry["read_only"] = stale
+        return found
 
     def entry(self, path: str) -> dict[str, Any]:
         """Return the catalog entry for a path, rejecting anything unknown."""

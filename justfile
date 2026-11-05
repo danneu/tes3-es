@@ -42,6 +42,10 @@ fetch-references:
 bsa layer="":
     #!/usr/bin/env bash
     set -euo pipefail
+    # A mod layer's records never read the archive, which packs every
+    # clip's bytes: a mod build's record leaves this step out, as `build`
+    # runs it first (tools/build/record.py, plan/261104-1800/D1).
+    unset TES3ES_BUILD_TRACE
     command -v "{{archive_tool}}" >/dev/null || { echo 'missing {{archive_tool}}; enter `nix develop`' >&2; exit 1; }
     L=$({{layout}} layer "{{layer}}")
     [ -z "$({{layout}} mod "$L")" ] || exit 0   # a mod layer ships no assets
@@ -67,14 +71,17 @@ build layer="": (bsa layer)
     # A mod layer's plugin is generated onto its parent's build (tools/mods/generate.py).
     if [ -n "$({{layout}} mod "$L")" ]; then
         parent=$({{layout}} ancestry "$L" | tail -n 2 | head -n 1)
-        # The mod's records carry the moment this chain began reading
-        # inputs, so a change landing meanwhile leaves the layer stale; a
-        # caller's own start wins (tools/build/outputs.py#started_ns).
+        # Every Python step of this chain records what it reads, from the
+        # chain's start (a caller's own start wins), and the record of the
+        # mod's records is sealed from them last (tools/build/record.py).
         export BUILD_STARTED_NS=$(python3 -m tools.build.outputs started --layer "$L")
+        trace=$(python3 -m tools.build.record begin --layer "$L")
+        export TES3ES_BUILD_TRACE="$trace"
         just align "$parent"
         just build "$parent"
         python3 -m tools.checks.mod_source --layer "$L"
         python3 -m tools.mods.generate build --layer "$L"
+        TES3ES_BUILD_TRACE= python3 -m tools.build.record seal --layer "$L" --trace "$trace"
         exit 0
     fi
     out=$({{layout}} out "$L")

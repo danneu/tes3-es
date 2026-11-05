@@ -20,9 +20,10 @@ from unittest import mock
 
 import mod_fixture as fx
 from fixture_layers import write
+from record_fixture import outside, recording
 from test_mod_voice import CLIP, Fixture
-from tools.build import outputs
-from tools.checks import voice_text
+from tools.build import outputs, record
+from tools.checks import trace, voice_text
 from tools.layout import Tree
 from tools.mods import generate, renames
 from tools.repo import ROOT
@@ -38,6 +39,11 @@ class ModLayer(Fixture):
     """The fixture: a mod layer whose lines play paths core's do not."""
     def setUp(self) -> None:
         super().setUp()
+        # cp plays tes3conv, in the build and in every check that resolves
+        # the chain's programs again (tools/build/record.py#programs_now).
+        converter = mock.patch.dict(os.environ, {'TES3CONV': 'cp'})
+        converter.start()
+        self.addCleanup(converter.stop)
         self.build()
 
     def build(self, *extra: Record, split: bool = False,
@@ -60,10 +66,37 @@ class ModLayer(Fixture):
             fx.own('DialogueInfo', str(rec['id']), {'text': str(rec['text'])},
                    text=f"Es: {rec['text']}", _topic='kept') for rec in added]
         self.make(records, core, store=store, clips=clips)
-        made = self.run_build()
-        write(generate.built_json(self.tree, 'ed'), json.dumps(made.records, ensure_ascii=False))
-        write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed, ensure_ascii=False))
-        self.built = made.records
+        self.built = self.record_build()
+
+    def record_build(self, during: Callable[[], None] | None = None,
+                     started: int | None = None,
+                     inside: Callable[[], None] | None = None) -> list[Record]:
+        """Build the layer as a chain of one recorded step, the generation,
+        and seal its record (tools/build/record.py); return the records.
+        `during` runs unrecorded once the generation has read its inputs,
+        before it writes, as another process would; `started` is the
+        chain's start, by default now; `inside` runs recorded before the
+        generation, as more of the step's work."""
+        begun = outputs.clock_ns(self.tree.tmp('ed')) if started is None else started
+        folder = record.begin(self.tree, 'ed')
+        real = generate.generate
+
+        def then(layout: Any, layer: str) -> generate.Generated:
+            made = real(layout, layer)
+            if during is not None:
+                with outside():
+                    during()
+            return made
+        with mock.patch.object(generate, 'generate', side_effect=then), \
+                contextlib.redirect_stdout(io.StringIO()):
+            with recording(folder):
+                if inside is not None:
+                    inside()
+                self.assertEqual(generate.build(self.tree, 'ed'), 0)
+            self.last_seal = record.seal(self.tree, 'ed', [folder], begun)
+        if during is None and started is None:
+            self.assertIsNone(self.last_seal['problem'])
+        return generate.read_built(self.tree, 'ed')
 
     def text_of(self, iid: str) -> str:
         return next(str(r.get('text')) for r in self.built if r.get('id') == iid)
@@ -86,28 +119,27 @@ class ModLayer(Fixture):
         return code, out.getvalue()
 
     def age(self) -> None:
-        """Make the layer stale by a core edit after its last build, both
-        in the past, so a rebuild now makes it current."""
-        built = generate.built_json(self.tree, 'ed')
-        old = built.stat().st_mtime - 100
-        os.utime(built, (old, old))
-        os.utime(self.core_file(), (old + 50, old + 50))
+        """Make the layer stale by a core edit after its last build, so a
+        rebuild now makes it current."""
+        self.publish_core()
 
     def core_file(self) -> Path:
         return self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json'
 
     def publish_core(self) -> None:
-        """A core edit now, as a twin's move to its own path."""
-        stamp = outputs.clock_ns(self.tree.tmp('ed'))
-        os.utime(self.core_file(), ns=(stamp, stamp))
+        """A core edit now, as a twin's move to its own path: the file's
+        bytes change, its records do not."""
+        path = self.core_file()
+        path.write_text(path.read_text(encoding='utf-8') + '\n', encoding='utf-8')
 
 
 class Builds:
     """A stand-in for the rebuild's steps (tools/voice/rebuild.py#Runner):
     it records each command and its environment and runs the mod's
-    generation in-process; the parent's steps do nothing. A step whose
-    command contains `fail` fails, and `during` runs in the parent's
-    alignment, as a publish landing mid-rebuild."""
+    generation in-process, recorded into the step's trace folder, and the
+    seal; the parent's steps do nothing. A step whose command contains
+    `fail` fails, and `during` runs in the parent's alignment, as a
+    publish landing mid-rebuild."""
 
     def __init__(self, tree: Tree, fail: str = '',
                  during: Callable[[], None] | None = None) -> None:
@@ -122,12 +154,15 @@ class Builds:
             return 1, 'build: boom\nbuild: the previous output is kept\n'
         if self.during is not None and command[:2] == ['just', 'align']:
             self.during()
-        if 'tools.mods.generate' not in command:
-            return 0, ''
         out = io.StringIO()
         with mock.patch.dict(os.environ, {**env, 'TES3CONV': 'cp'}, clear=True), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
-            code = generate.build(self.tree, command[-1])
+            if 'tools.build.record' in command:
+                return record.main(command[3:]), out.getvalue()
+            if 'tools.mods.generate' not in command:
+                return 0, ''
+            with recording(Path(env[trace.BUILD_ENV])):
+                code = generate.build(self.tree, command[-1])
         return code, out.getvalue()
 
     def commands(self) -> list[str]:
@@ -140,9 +175,8 @@ class ModClipTests(ModLayer):
         self.assertIsNone(lines.owned(self.tree, 'core'))
 
     def test_a_stale_build_is_refused(self) -> None:
-        later = generate.built_json(self.tree, 'ed').stat().st_mtime + 10
-        os.utime(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json', (later, later))
-        with self.assertRaises(lines.StaleBuild):
+        self.publish_core()
+        with self.assertRaisesRegex(lines.StaleBuild, '0002_kept.json changed'):
             lines.record_files(self.tree, 'ed')
         self.assertEqual(self.check()[0], 1)
 
@@ -198,51 +232,33 @@ class ModClipTests(ModLayer):
         self.assertEqual(self.check()[0], 0)
 
     def test_a_new_clip_of_cores_makes_the_build_stale(self) -> None:
-        later = generate.built_json(self.tree, 'ed').stat().st_mtime + 10
-        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
-        os.utime(clip, (later, later))
-        with self.assertRaises(lines.StaleBuild):
+        write(self.tree.place('core', 'audio') / 'a/m/X5.mp3', 'mp3')
+        with self.assertRaisesRegex(lines.StaleBuild, 'a/m gained, lost or renamed an entry'):
             lines.record_files(self.tree, 'ed')
 
 
 class ModBuildTests(ModLayer):
     """plan/261104-1610/PO2: a failed or interrupted mod build keeps the
-    last complete records and plugin, and the layer stays stale."""
+    last complete records and plugin, and the layer stays stale; the
+    generation alone, as the check runner runs it, keeps the layer current
+    only while it writes the records the last chain's record vouches for
+    (plan/261104-1800/D1)."""
 
     def setUp(self) -> None:
         super().setUp()
         self.json = generate.built_json(self.tree, 'ed')
         self.plugin = self.tree.out('ed') / fx.MOD
         write(self.plugin, 'old plugin')
-        # A core clip published after the last build: the layer is stale.
-        old = self.json.stat().st_mtime - 100
-        os.utime(self.json, (old, old))
-        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
-        os.utime(clip, (old + 50, old + 50))
+        self.age()  # a core edit after the last build: the layer is stale
         self.old_json = self.json.read_bytes()
 
-    def run_generate(self, converter: str, started: int | None = None) -> tuple[int, str]:
-        """Run the mod's generation alone, or as the last step of a chain
-        that began at `started` (plan/261104-1610/D4)."""
+    def run_generate(self, converter: str) -> tuple[int, str]:
+        """Run the mod's generation alone, as the check runner does."""
         err = io.StringIO()
-        env = {'TES3CONV': converter}
-        if started is not None:
-            env[outputs.STARTED] = str(started)
-        with mock.patch.dict(os.environ, env), \
+        with mock.patch.dict(os.environ, {'TES3CONV': converter}), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
-            if started is None:
-                os.environ.pop(outputs.STARTED, None)
             code = generate.build(self.tree, 'ed')
         return code, err.getvalue()
-
-    def now(self) -> int:
-        return outputs.clock_ns(self.tree.tmp('ed'))
-
-    def touch_core(self, ns: int | None = None) -> None:
-        """A core clip published at `ns`, or now."""
-        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
-        stamp = self.now() if ns is None else ns
-        os.utime(clip, ns=(stamp, stamp))
 
     def test_a_failed_conversion_keeps_the_old_records_and_plugin(self) -> None:
         code, err = self.run_generate('false')
@@ -272,98 +288,23 @@ class ModBuildTests(ModLayer):
         with self.assertRaises(lines.StaleBuild):
             lines.fresh(self.tree, 'ed')
 
-    def test_a_finished_build_replaces_both_and_is_fresh(self) -> None:
+    def test_a_generation_alone_keeps_a_current_layer_current_and_a_stale_one_stale(self) -> None:
         self.assertEqual(self.run_generate('cp')[0], 0)
         self.assertEqual(self.plugin.read_text(), self.json.read_text())
+        with self.assertRaises(lines.StaleBuild):
+            lines.fresh(self.tree, 'ed')  # no chain recorded what it read
+        self.record_build()
+        self.assertEqual(self.run_generate('cp')[0], 0)  # the same records again
         self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
 
-    def test_a_chain_with_no_change_after_its_start_is_fresh_and_stamped_with_it(self) -> None:
-        # plan/261104-1610/D4: the records carry the chain's start, not
-        # their write time.
-        started = self.now()
-        self.assertEqual(self.run_generate('cp', started)[0], 0)
-        self.assertEqual(self.json.stat().st_mtime_ns, started)
-        self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
-
-    def test_a_core_change_after_the_chain_began_leaves_the_layer_stale(self) -> None:
-        # plan/261104-1610/PO1: a publish while the parent aligned or built,
-        # before the mod's generation started.
-        started = self.now()
-        self.touch_core()
-        self.assertEqual(self.run_generate('cp', started)[0], 0)
-        with self.assertRaises(lines.StaleBuild):
-            lines.fresh(self.tree, 'ed')
-
-    def test_a_core_change_while_generation_runs_leaves_the_layer_stale(self) -> None:
-        # plan/261104-1610/PO1: a publish after the generator read its
-        # inputs, before it wrote the records; no chain start is passed.
-        real = generate.generate
-
-        def then_publish(layout: Any, layer: str) -> generate.Generated:
-            made = real(layout, layer)
-            self.touch_core()
-            return made
-        with mock.patch.object(generate, 'generate', side_effect=then_publish):
-            self.assertEqual(self.run_generate('cp')[0], 0)
-        with self.assertRaises(lines.StaleBuild):
-            lines.fresh(self.tree, 'ed')
-
-    def test_a_core_change_stamped_at_the_start_counts_as_after_it(self) -> None:
-        # The clock cannot order the two, so the layer is stale (lines.fresh).
-        started = self.now()
-        self.touch_core(started)
-        self.assertEqual(self.run_generate('cp', started)[0], 0)
-        with self.assertRaises(lines.StaleBuild):
-            lines.fresh(self.tree, 'ed')
-
-    def test_a_start_that_is_no_time_builds_nothing(self) -> None:
+    def test_a_seal_with_a_start_that_is_no_time_writes_nothing(self) -> None:
+        before = record.record_path(self.tree, 'ed').read_bytes()
         with mock.patch.dict(os.environ, {outputs.STARTED: 'soon'}), \
                 contextlib.redirect_stderr(io.StringIO()) as err:
-            self.assertEqual(generate.build(self.tree, 'ed'), 1)
+            self.assertEqual(record.main(['seal', '--layer', 'ed', '--trace',
+                                          str(self.root / 'none')]), 1)
         self.assertIn("BUILD_STARTED_NS='soon'", err.getvalue())
-        self.assertEqual(self.json.read_bytes(), self.old_json)
-
-    @unittest.skipUnless(shutil.which('just'), 'just is required for the recipe test')
-    def test_the_recipe_stamps_the_records_with_the_start_before_the_parent_steps(self) -> None:
-        # plan/261104-1610/PO1 for the hand-run recipe: `just build ed`
-        # takes the start once, its nested `just align` and `just build` of
-        # the parent inherit it, and a core publish during them leaves the
-        # layer stale. A stand-in `just` on PATH plays the parent's steps.
-        shutil.copy(ROOT / 'justfile', self.root / 'justfile')
-        (self.root / '.git').mkdir()
-        shutil.copytree(ROOT / 'tools', self.root / 'tools', ignore=lambda folder, names: [
-            name for name in names if name in ('__pycache__', 'node_modules')
-            or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
-        bin_dir = self.root / 'bin'
-        steps = self.root / 'steps.log'
-        write(bin_dir / 'just', '#!/bin/sh\n'
-              'echo "$1 $2 $BUILD_STARTED_NS" >> "$STEPS"\n'
-              '[ -z "$PUBLISH" ] || touch "$PUBLISH"\n').chmod(0o755)
-        clip = self.tree.place('core', 'audio') / 'a/m/X1.mp3'
-        env = {**os.environ, 'PATH': f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
-               'TES3CONV': 'cp', 'MW_DATA': str(self.root), 'STEPS': str(steps)}
-        env.pop(outputs.STARTED, None)
-        command = [str(shutil.which('just')), '--no-deps', 'build', 'ed']
-
-        def run(**extra: str) -> list[str]:
-            steps.write_text('')
-            result = subprocess.run(command, cwd=self.root, capture_output=True, text=True,
-                                    env={**env, **extra})
-            self.assertEqual(result.returncode, 0, result.stderr)
-            found = steps.read_text().split()
-            self.assertEqual(found[0::3], ['align', 'build'])
-            self.assertEqual(found[1::3], ['core', 'core'])
-            self.assertEqual(found[2], found[5])
-            self.assertEqual(self.json.stat().st_mtime_ns, int(found[2]))
-            return found
-        run(PUBLISH=str(clip))
-        with self.assertRaises(lines.StaleBuild):
-            lines.fresh(self.tree, 'ed')
-        run(PUBLISH='')
-        self.assertEqual(lines.fresh(self.tree, 'ed'), self.json)
-        # A caller that began the chain itself keeps its own start.
-        self.assertEqual(run(PUBLISH='', BUILD_STARTED_NS='123')[2], '123')
-
+        self.assertEqual(record.record_path(self.tree, 'ed').read_bytes(), before)
 
 
 class ModRebuildTests(ModLayer):
@@ -399,7 +340,7 @@ class ModRebuildTests(ModLayer):
         first.join(10)
         second.join(10)
         self.assertEqual(done, {'first': ['ed'], 'second': []})
-        self.assertEqual(len(builds.calls), 4)
+        self.assertEqual(len(builds.calls), 5)
         self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
 
     def test_a_current_layer_is_not_rebuilt(self) -> None:
@@ -420,32 +361,41 @@ class ModRebuildTests(ModLayer):
 
     def test_two_mods_share_one_parent_build_and_one_start_and_never_install(self) -> None:
         # plan/261104-1610/D3, PO6: every step runs with no install folder
-        # and the chain's start, taken once before the parent's steps.
+        # and the chain's start, taken once before the parent's steps. The
+        # parent's steps record into one folder both layers' seals read
+        # (plan/261104-1800/PO3), each layer's own steps into its own.
         root = self.root / 'stub'
         stub = cast(Tree, SimpleNamespace(
             root=root, tmp=lambda name: root / 'tmp' / name,
             layer=lambda name: SimpleNamespace(id=name, parent='core')))
         calls: list[tuple[list[str], dict[str, str]]] = []
 
-        def record(command: list[str], env: dict[str, str], _cwd: Path) -> tuple[int, str]:
+        def played(command: list[str], env: dict[str, str], _cwd: Path) -> tuple[int, str]:
             calls.append((command, env))
             return 0, ''
         outside = self.root / 'Data Files'
         with mock.patch.dict(os.environ, {'OPENMW_DATA': str(outside)}), \
-                mock.patch.object(rebuild, 'stale', side_effect=[['pfp', 'ed'], []]), \
+                mock.patch.object(rebuild, 'why_stale',
+                                  side_effect=[{'pfp': 'stale', 'ed': 'stale'}, {}]), \
                 mock.patch.object(rebuild.renames, 'Maps'):
             before = outputs.clock_ns(self.tree.tmp('ed'))
-            self.assertEqual(rebuild.rebuild(stub, ['pfp', 'ed'], run=record), ['pfp', 'ed'])
+            self.assertEqual(rebuild.rebuild(stub, ['pfp', 'ed'], run=played), ['pfp', 'ed'])
+        traces = root / 'tmp' / 'pfp' / record.TRACE
+        shared, pfp, ed = (str(traces / name) for name in ('parent-core', 'pfp', 'ed'))
         self.assertEqual([' '.join(command) for command, _env in calls], [
             'just align core', 'just build core',
             'python3 -m tools.checks.mod_source --layer pfp',
             'python3 -m tools.mods.generate build --layer pfp',
+            f'python3 -m tools.build.record seal --layer pfp --trace {shared} --trace {pfp}',
             'python3 -m tools.checks.mod_source --layer ed',
-            'python3 -m tools.mods.generate build --layer ed'])
+            'python3 -m tools.mods.generate build --layer ed',
+            f'python3 -m tools.build.record seal --layer ed --trace {shared} --trace {ed}'])
         envs = [env for _command, env in calls]
         self.assertTrue(all('OPENMW_DATA' not in env for env in envs))
         self.assertEqual(len({env[outputs.STARTED] for env in envs}), 1)
         self.assertGreaterEqual(int(envs[0][outputs.STARTED]), before)
+        self.assertEqual([env.get(trace.BUILD_ENV) for env in envs],
+                         [shared, shared, pfp, pfp, None, ed, ed, None])
         self.assertFalse(outside.exists())
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for the recipe test')
@@ -609,8 +559,7 @@ class ModVoiceUiTests(ModLayer):
                                                 ('other', listing('a/m/X9.mp3'))])
 
     def stale(self) -> None:
-        later = generate.built_json(self.tree, 'ed').stat().st_mtime + 10
-        os.utime(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json', (later, later))
+        self.publish_core()
 
     def test_a_stale_build_lists_its_cached_lines_read_only(self) -> None:
         self.state().catalog()  # the layer's catalog cache, from a current build
@@ -618,7 +567,9 @@ class ModVoiceUiTests(ModLayer):
         state = self.state()
         entry = state.entry('a/m/X9.mp3')
         self.assertEqual((entry['layer'], entry['spanish']), ('ed', self.text_of('n1')))
-        self.assertIn('run `just build ed`', state.file_json(entry, with_duration=False)['read_only'])
+        shown = state.file_json(entry, with_duration=False)['read_only']
+        self.assertIn('0002_kept.json changed', shown)  # the record says why
+        self.assertIn('run `just build ed`', shown)
         before = self.parts('ed')
         with self.assertRaisesRegex(server.ApiError, 'run `just build ed`'):
             state.mark_skip('a/m/X9.mp3', None)
@@ -767,7 +718,9 @@ class ModVoiceUiTests(ModLayer):
         # The same state: the run reloads the catalog the dry run read.
         report, out = self.fill(state)
         self.assertEqual(report.rebuilt, ['ed'])
-        self.assertEqual(builds.commands()[-1], 'python3 -m tools.mods.generate build --layer ed')
+        self.assertEqual(builds.commands()[-2], 'python3 -m tools.mods.generate build --layer ed')
+        self.assertTrue(builds.commands()[-1].startswith(
+            'python3 -m tools.build.record seal --layer ed'))
         self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
         self.assertEqual(report.layers, {'a/m': {'core': 1, 'ed': 2}})
         self.assertIn('voice-ui: rebuilt ed', out)
@@ -791,7 +744,9 @@ class ModVoiceUiTests(ModLayer):
     def test_a_publish_during_the_rebuild_stops_the_fill_before_spending(self) -> None:
         state = self.stale_filler(Builds(self.tree, during=self.publish_core))
         before = self.parts('ed')
-        with self.assertRaisesRegex(rebuild.StillStale, 'ed went stale again'):
+        with self.assertRaisesRegex(rebuild.StillStale,
+                                    'ed went stale again: .*0002_kept.json changed during '
+                                    'the chain'):
             self.fill(state)
         self.assert_nothing_spent(state, before)
 
@@ -874,7 +829,7 @@ class ModVoiceUiTests(ModLayer):
         job = self.finished(call, started['job_id'])
         self.assertEqual((job['running'], job['error'], job['layers'], job['rebuilt']),
                          (False, None, ['ed'], ['ed']))
-        self.assertEqual(builds.commands()[-1], 'python3 -m tools.mods.generate build --layer ed')
+        self.assertEqual(builds.commands()[-2], 'python3 -m tools.mods.generate build --layer ed')
         self.assertEqual(call('GET', '/api/rebuild')[1]['read_only'], {})
         status, marked = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
         self.assertEqual((status, marked['skipped'], marked['read_only']), (200, True, None))
@@ -919,7 +874,7 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual((shown['job']['running'], list(shown['read_only'])), (True, ['ed']))
         go.set()
         self.assertIsNone(self.finished(call, job_id)['error'])
-        self.assertEqual(len(builds.calls), 4)
+        self.assertEqual(len(builds.calls), 5)
         self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})[0], 200)
 
     def test_clone_with_a_layer_is_refused(self) -> None:
@@ -956,9 +911,7 @@ class ModVoiceUiTests(ModLayer):
 
         # Deleting that clip leaves the twin to the next build, which puts
         # it back on its male line's path.
-        made = self.run_build()
-        write(generate.built_json(self.tree, 'ed'), json.dumps(made.records, ensure_ascii=False))
-        write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed, ensure_ascii=False))
+        self.record_build()
         self.provenance({'b/m/X9F.mp3': self.clip('Una.')})
         clips_store = store.Store(self.tree.tmp('ed'), self.tree.place('ed', 'voices'),
                                   self.tree.place('ed', 'voice-provenance'))

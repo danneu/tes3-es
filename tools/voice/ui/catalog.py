@@ -568,10 +568,8 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
 def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
              extra: Sequence[Path] = ()) -> bool:
     """Report whether the cached catalog is missing or older than any input.
-    An input's time is its last change of any kind (ctime included): a mod
-    layer's built records carry their build's start as mtime, earlier than
-    their write (tools/mods/generate.py#publish), and a cache written in
-    between must not outlive them."""
+    An input's time is its last change of any kind (ctime included), so a
+    file put back with an older mtime still counts as changed."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime_ns

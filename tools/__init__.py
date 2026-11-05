@@ -15,3 +15,8 @@ if os.environ.get('TES3ES_NO_GC') == '1':
 if os.environ.get('TES3ES_TRACE'):
     from tools.checks import trace as _trace
     _trace.install(os.environ['TES3ES_TRACE'])
+# A mod layer's build chain records what it reads the same way, so the
+# voice tools know whether its records are current (tools/build/record.py).
+if os.environ.get('TES3ES_BUILD_TRACE'):
+    from tools.checks import trace as _build_trace
+    _build_trace.install_build(os.environ['TES3ES_BUILD_TRACE'])

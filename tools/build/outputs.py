@@ -24,8 +24,9 @@ replaces the old archive.
 
 `started` prints the moment a mod layer's build chain begins reading its
 inputs (plan/261104-1610/D4): `just build` exports it as `BUILD_STARTED_NS` before
-the parent's alignment and build, and the mod's records carry it as their
-mtime (tools/mods/generate.py#publish).
+the parent's alignment and build, and the record of what the chain read
+holds every input to it: one changed at or after it cannot be vouched for
+(tools/build/record.py, plan/261104-1800/D1).
 
 Usage:
     python3 -m tools.build.outputs plugins --layer ID

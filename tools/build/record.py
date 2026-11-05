@@ -1,0 +1,737 @@
+"""The record of what a mod layer's build read, which says whether its
+records are current (plan/261104-1800/D1, I1, I2).
+
+A mod layer's records are current while everything the chain that made
+them read is unchanged since the chain began: the parent's alignment and
+plugin build, the source check and the generation, each process of them.
+Both entries run that chain: `just build <mod>` and the voice tools'
+rebuild (tools/voice/rebuild.py#steps). The parent's archive is not part
+of it: the mod's records never read it, and it packs every clip's bytes,
+so the `bsa` recipe drops the trace before it runs (justfile#bsa).
+
+`begin` makes the trace folder. Every Python process of the chain records
+into it (tools/checks/trace.py#install_build): the files it opened, the
+folders it listed with the entries it saw, the paths it probed, the
+folders it made, the programs it started and the code it imported. `seal`
+turns the traces into the record, beside the built records
+(`record_path`), once the generation has written them. It also holds what
+no trace sees: the English masters tes3conv dumps, by name under
+`MW_DATA` and digest; the programs the chain runs
+(tools/checks/cache.py#programs, less the archive's), by what each name
+resolves to; the justfile; and the size of each parent plugin the mod's
+header lists (tools/mods/renames.py#parent_size), which a probe records
+only as a kind. A check resolves the masters and programs again from its
+own environment. A folder only the import system listed is held to the
+entries that could import as a module name the chain looked up
+(tools/checks/trace.py#importable), not to its whole listing.
+
+The chain's own work is no input. A file the chain wrote and then read is
+its product, and so is a declared in-place output (`IN_PLACE`) that the
+process that read it first rewrote (the ini step packs its ini in
+place); a folder made before the chain began is no folder the chain made.
+A folder it changed itself may differ from what it listed by exactly the
+entries the chain wrote, made or removed there;
+anything else that changed during the chain makes the record unable to
+vouch: a source file stamped at or after the start, a listing whose
+entries differ from what a process saw, a probe that sees another kind,
+a file another process read before the chain rewrote it, a process that
+left no record,
+a program no record declares. Such a record keeps only the reason.
+
+`check` holds the record against the tree now and raises StaleBuild with
+the first difference. A file whose stat is the one sealed is taken as
+unchanged unless it changed within `RACY_NS` of the seal; otherwise its
+digest decides, so a retake over an existing clip, whose bytes the chain
+never read, leaves the layer current (I2). Inside `one_load`, a path
+checked for one layer is not checked again for the next, so the parent's
+shared reads cost once per catalog load (plan/261104-1800/PO3).
+
+Usage:
+    python3 -m tools.build.record begin --layer ID
+    python3 -m tools.build.record seal --layer ID --trace FOLDER...
+"""
+from __future__ import annotations
+
+import argparse
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import sys
+from typing import Any
+
+from tools.build import outputs
+from tools.checks import cache, trace
+from tools.layout import Tree, tree
+
+Record = dict[str, Any]
+
+VERSION = 1
+# The trace folder under the layer's tmp folder.
+TRACE = 'build-trace'
+# A file changed this close to the seal, or later, is hashed at every check:
+# its stat may not show a second change in the same clock tick.
+RACY_NS = cache.RACY_NS
+# The programs only the archive's step starts (justfile#bsa) and the spell
+# check's; the chain's record holds the rest of the cache's list.
+# The layout parts a build step rewrites in place, reading them first:
+# `ini_text.py pack` packs the ini text into the built ini (justfile#build).
+IN_PLACE: tuple[str, ...] = ('ini-built',)
+NOT_CHAIN: frozenset[str] = frozenset({'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
+                                       'hunspell'})
+
+
+class StaleBuild(Exception):
+    """A mod layer's built records are missing, or their record is missing,
+    cannot vouch for them, or no longer holds."""
+
+
+def record_path(layout: Tree, layer: str) -> Path:
+    """The record, beside the built records it vouches for."""
+    from tools.mods import generate  # it imports much `begin` never needs
+    return generate.built_json(layout, layer).with_suffix('.record.json')
+
+
+def begin(layout: Tree, layer: str) -> Path:
+    """An empty trace folder for a chain that builds `layer`."""
+    folder = layout.tmp(layer) / TRACE
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    return folder
+
+
+# --- what a file, a folder or a program is now ---------------------------------------
+
+
+def signature(st: os.stat_result) -> list[int]:
+    return [st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns]
+
+
+def digest(path: str) -> str | None:
+    """A file's sha256, 'dir' for a directory, None when there is neither."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    if stat.S_ISDIR(st.st_mode):
+        return 'dir'
+    try:
+        with open(path, 'rb') as handle:
+            return hashlib.file_digest(handle, 'sha256').hexdigest()
+    except OSError:
+        return None
+
+
+def listing(path: str) -> str | None:
+    """A digest of a directory's entries (tools/checks/trace.py#entries)."""
+    return listed(trace.entries(path))
+
+
+def listed(found: list[list[str]] | None) -> str | None:
+    """The digest `listing` takes of entries already listed."""
+    if found is None:
+        return None
+    return hashlib.sha256(json.dumps(found).encode('utf-8', 'surrogateescape')).hexdigest()
+
+
+def shown(root: str, path: str) -> str:
+    """A path as the record and its messages show it: relative to the
+    root, '.' for the root itself."""
+    return '.' if path.rstrip(os.sep) == root.rstrip(os.sep) else cache.relative(Path(root), path)
+
+
+def steady(st: os.stat_result, now: int) -> list[int] | None:
+    """The stat a check may trust for `st`, or None for one too recent."""
+    if max(st.st_mtime_ns, st.st_ctime_ns) >= now - RACY_NS:
+        return None
+    return signature(st)
+
+
+def program_path(found: str) -> str | None:
+    """The file a `cache.program` value names, when it is not in the store."""
+    path, sep, _sha = found.rpartition(' sha256:')
+    return path if sep else None
+
+
+def programs_now(root: Path) -> dict[str, str | None]:
+    """What each program of the chain resolves to in this environment, as
+    the check cache keys them (tools/checks/cache.py#programs)."""
+    found = {name: value for name, value in cache.programs(dict(os.environ), root).items()
+             if name not in NOT_CHAIN}
+    found['tes3conv'] = cache.program(shutil.which(os.environ.get('TES3CONV') or 'tes3conv'))
+    return found
+
+
+def master_path(name: str) -> str | None:
+    """Where tes3conv finds the English master `name` in this
+    environment, or None with no `MW_DATA`."""
+    data = os.environ.get('MW_DATA', '')
+    return os.path.join(data, f'{name}.esm') if data else None
+
+
+# --- sealing -----------------------------------------------------------------------
+
+
+class Traces:
+    """Every process record of a chain's trace folders, merged, for the
+    chain that began at `started`."""
+
+    def __init__(self, folders: list[Path], started: int) -> None:
+        self.folders = folders
+        self.records: list[Record] = []
+        self.problem: str | None = None
+        for folder in folders:
+            starts = {p.stem for p in folder.glob('*.start')}
+            found = [json.loads(p.read_text()) for p in folder.glob('*.json')]
+            if starts != {str(r['pid']) for r in found}:
+                self.problem = 'a process of the chain left no record'
+            self.records += found
+        if not self.records and self.problem is None:
+            self.problem = 'no process of the chain was recorded'
+        self.reads: dict[str, int] = {}
+        self.writes: dict[str, int] = {}
+        # The files a process read and then rewrote itself, no other
+        # process having read them first.
+        self.rewrote: set[str] = set()
+        first: dict[str, tuple[int, int]] = {}
+        rewriters: dict[str, set[int]] = {}
+        self.imported: set[str] = set()
+        self.import_names: set[str] = set()
+        # The names each folder held when a process's import system listed
+        # it before its recorder went in (tools/checks/trace.py#import_caches).
+        self.import_saw: dict[str, list[list[str]]] = {}
+        self.removed: set[str] = set()
+        self.made: set[str] = set()
+        self.listed: set[str] = set()
+        self.probed: list[tuple[str, str]] = []
+        self.saw: list[tuple[str, list[list[str]] | None]] = []
+        self.modules: set[str] = set()
+        prefixes = tuple(str(f) + os.sep for f in folders)
+        children: dict[int, int] = {}
+        for rec in self.records:
+            children[rec['ppid']] = children.get(rec['ppid'], 0) + 1
+        allowed = {'tes3conv', os.path.basename(os.environ.get('TES3CONV', 'tes3conv'))}
+        for rec in self.records:
+            if rec['problems'] and self.problem is None:
+                self.problem = f"trace problem: {rec['problems'][0]}"
+            pythons = 0
+            for argv in rec['spawned']:
+                name = os.path.basename(argv[0]) if argv else ''
+                if name.startswith('python'):
+                    pythons += 1
+                elif name not in allowed and self.problem is None:
+                    self.problem = f'the chain started {name}, which no record declares'
+            if children.get(rec['pid'], 0) < pythons and self.problem is None:
+                self.problem = 'a Python child of the chain was not recorded'
+            for table, merged in ((rec['reads'], self.reads), (rec['writes'], self.writes)):
+                for path, stamp in table.items():
+                    if not path.startswith(prefixes):
+                        merged[path] = min(stamp, merged.get(path, stamp))
+            for path, stamp in rec['reads'].items():
+                if stamp < first.get(path, (stamp + 1, 0))[0]:
+                    first[path] = (stamp, rec['pid'])
+                if path in rec['writes']:
+                    rewriters.setdefault(path, set()).add(rec['pid'])
+            self.imported.update(p for p in rec.get('imported', {}) if not p.startswith(prefixes))
+            self.import_names.update(rec.get('import_names', []))
+            self.removed.update(p for p in rec['removed'] if not p.startswith(prefixes))
+            self.made.update(p for p in rec.get('made', {}) if not p.startswith(prefixes))
+            self.listed.update(p for p in rec['listed'] if not p.startswith(prefixes))
+            self.probed += [(p, how) for p, how in rec['probed'].items()
+                            if not p.startswith(prefixes)]
+            self.saw += [(p, seen) for p, seen in rec.get('saw', {}).items()
+                         if not p.startswith(prefixes)]
+            for path, names in rec.get('import_saw', {}).items():
+                self.import_saw.setdefault(path, []).append(names)
+            self.modules.update(rec['modules'])
+        self.rewrote = {p for p, pids in rewriters.items() if first[p][1] in pids}
+        # A folder that was there before the chain began is none it made,
+        # though a process asked for it (`mkdir(exist_ok=True)`).
+        self.made = {p for p in self.made if born(p, started)}
+        # What the chain changed itself: the paths it wrote, removed or
+        # made, the folders they sit in, and every folder above them.
+        self.changed = set(self.writes) | self.removed | self.made
+        self.changed_dirs = {os.path.dirname(p) for p in self.changed}
+        self.touched = set(self.changed)
+        for path in self.changed:
+            parent = os.path.dirname(path)
+            while parent not in self.touched and parent != os.path.dirname(parent):
+                self.touched.add(parent)
+                parent = os.path.dirname(parent)
+
+
+def born(path: str, started: int) -> bool:
+    """Whether the folder at `path` may have been made at or after
+    `started`: by its birth time where the disk keeps one (to its
+    float's precision), else its ctime; a folder gone since counts."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return True
+    birth = getattr(st, 'st_birthtime', None)
+    if birth is not None:
+        return int(birth * 1e9) >= started - 1_000_000
+    return st.st_ctime_ns >= started
+
+
+class Sealer:
+    """One record being sealed from `traces` (module doc); `problem` is the
+    first change the chain did not make itself."""
+
+    def __init__(self, layout: Tree, layer: str, traces: Traces, started: int,
+                 previous: Record | None) -> None:
+        self.layout = layout
+        self.root = str(layout.root)
+        self.layer = layer
+        self.traces = traces
+        self.started = started
+        self.now = outputs.clock_ns(layout.tmp(layer))
+        # Digests of the last record, reused for a file whose stat is the same.
+        self.known: dict[str, tuple[str | None, list[int] | None]] = {}
+        if previous is not None and not previous.get('problem'):
+            self.known = {p: (d, s) for p, (d, s) in previous.get('files', {}).items()
+                          if s is not None}
+            self.known.update((p, (d, s)) for p, d, s in previous.get('masters', {}).values()
+                              if s is not None)
+        self.problem: str | None = traces.problem
+
+    def shown(self, path: str) -> str:
+        return shown(self.root, path)
+
+    @property
+    def in_place(self) -> set[str]:
+        """The files the parent's build declares it rewrites in place
+        (`IN_PLACE`): a process may read one before it rewrites it."""
+        return {str(self.layout.place(item.id, part))
+                for item in self.layout.ancestry(self.layer) for part in IN_PLACE}
+
+    def named(self, path: str) -> str:
+        return named(self.shown(path))
+
+    def fail(self, why: str) -> None:
+        if self.problem is None:
+            self.problem = why
+
+    def file(self, path: str) -> tuple[str | None, list[int] | None]:
+        """A source file's digest and trusted stat, failing when it changed
+        during the chain (the module doc's rule)."""
+        try:
+            st = os.stat(path)
+        except OSError:
+            if self.vanished(path):
+                self.fail(f'{self.shown(path)} went missing during the chain')
+            return None, None
+        if st.st_ctime_ns >= self.started:
+            self.fail(f'{self.shown(path)} changed during the chain')
+        sig = steady(st, self.now)
+        key = self.shown(path)
+        if sig is not None and key in self.known and self.known[key][1] == sig:
+            return self.known[key][0], sig
+        found = digest(path)
+        # The bytes hashed must be the bytes the stat describes.
+        try:
+            after = os.stat(path)
+        except OSError:
+            after = None
+        if after is None or signature(after) != signature(st):
+            self.fail(f'{self.shown(path)} changed during the chain')
+        return found, sig
+
+    def vanished(self, path: str) -> bool:
+        """Whether a file read and missing now may have been there when it
+        was read: a process saw it listed, or the nearest folder above it
+        that the chain did not change itself changed since the start."""
+        name = os.path.basename(path)
+        parent = os.path.dirname(path)
+        for folder, seen in self.traces.saw:
+            if folder == parent and seen is not None and any(e[0] == name for e in seen):
+                return True
+        while parent and parent != os.path.dirname(parent):
+            if parent in self.traces.changed_dirs:
+                return False
+            try:
+                return os.stat(parent).st_mtime_ns >= self.started
+            except OSError:
+                parent = os.path.dirname(parent)
+        return True
+
+    def files(self) -> dict[str, list[Any]]:
+        traces = self.traces
+        sources: set[str] = set()
+        for path, stamp in traces.reads.items():
+            if path in traces.writes:
+                if stamp < traces.writes[path] and not (path in traces.rewrote
+                                                        and path in self.in_place):
+                    self.fail(f'the chain read {self.shown(path)} before it rewrote it')
+                continue  # its own product
+            if path not in traces.removed:
+                sources.add(path)
+        sources |= {p for p in traces.modules if not trace.ignored(p)}
+        sources.add(os.path.join(self.root, 'justfile'))
+        sources = {p for p in sources if not p.endswith('.pyc') and not trace.ignored(p)}
+        return {self.shown(p): list(self.file(p)) for p in sorted(sources)}
+
+    def masters(self) -> dict[str, list[Any]]:
+        """The English masters `just align` dumps for the parent with
+        tes3conv, which no trace sees read: each by name, with where
+        `MW_DATA` put it, its digest and its trusted stat."""
+        parent = self.layout.layer(self.layer).parent
+        found: dict[str, list[Any]] = {}
+        for name in self.layout.masters(parent) if parent is not None else []:
+            path = master_path(name)
+            if path is not None:
+                found[name] = [self.shown(path), *self.file(path)]
+        return found
+
+    def dirs(self) -> dict[str, list[Any]]:
+        """Each folder the chain listed and did not change itself, with its
+        entries' digest; a folder it changed is held to the changes it made."""
+        traces = self.traces
+        seen: dict[str, list[list[list[str]] | None]] = {}
+        for folder, entries in traces.saw:
+            seen.setdefault(folder, []).append(entries)
+        found: dict[str, list[Any]] = {}
+        for folder in sorted(traces.listed):
+            if trace.ignored(folder + os.sep):
+                continue
+            try:
+                st: os.stat_result | None = os.stat(folder)
+            except OSError:
+                st = None
+            # Stat first, then list once: the stat kept is then no newer
+            # than the entries digested.
+            now = trace.entries(folder)
+            if folder in traces.changed_dirs:
+                self.own_changes(folder, now, seen.get(folder, []))
+                continue
+            for entries in seen.get(folder, []):
+                if entries != now:
+                    self.fail(f'{self.named(folder)} changed during the chain')
+            if st is None or now is None:
+                found[self.shown(folder)] = [None, None]
+                continue
+            if folder not in seen and st.st_mtime_ns >= self.started:
+                # Listed before its process recorded entries: only the
+                # time can tell.
+                self.fail(f'{self.named(folder)} changed during the chain')
+            found[self.shown(folder)] = [listed(now), self.dir_sig(st)]
+        return found
+
+    def imports(self) -> dict[str, list[list[str]] | None]:
+        """Each folder only the import system listed, with its entries
+        that could import as a name the chain looked up (module doc)."""
+        traces = self.traces
+        names = traces.import_names
+        found: dict[str, list[list[str]] | None] = {}
+        # The names each process saw there: from its own listing, or from
+        # the import system's, made before its recorder went in.
+        saw: dict[str, list[set[str] | None]] = {}
+        for folder, entries in traces.saw:
+            matching = trace.importable(entries, names)
+            saw.setdefault(folder, []).append(
+                None if matching is None else {e[0] for e in matching})
+        for folder, lists in traces.import_saw.items():
+            saw.setdefault(folder, []).extend(
+                {n for n in listed_names if trace.import_stem(n) in names}
+                for listed_names in lists)
+        for folder in sorted(traces.imported - traces.listed):
+            if trace.ignored(folder + os.sep):
+                continue
+            now = trace.importable(trace.entries(folder), names)
+            now_names = None if now is None else {e[0] for e in now}
+            if any(seen != now_names for seen in saw.get(folder, [])):
+                self.fail(f'{self.named(folder)} changed during the chain')
+            found[self.shown(folder)] = now
+        return found
+
+    def dir_sig(self, st: os.stat_result) -> list[int] | None:
+        sig = steady(st, self.now)
+        return None if sig is None else [sig[0], sig[2], sig[3]]
+
+    def own_changes(self, folder: str, now: list[list[str]] | None,
+                    seen: list[list[list[str]] | None]) -> None:
+        """Fail unless a folder the chain changed differs from what each of
+        its processes listed only by entries the chain wrote, made or
+        removed there."""
+        names_now = {e[0] for e in now or []}
+        traces = self.traces
+        added = {os.path.basename(p) for p in set(traces.writes) | traces.made
+                 if os.path.dirname(p) == folder}
+        removed = {os.path.basename(p) for p in traces.removed if os.path.dirname(p) == folder}
+        for entries in seen:
+            names = {e[0] for e in entries or []}
+            extra = sorted(names_now - names - added)
+            lost = sorted(names - names_now - removed)
+            if extra:
+                self.fail(f'{self.shown(os.path.join(folder, extra[0]))} appeared during the '
+                          f'chain, made by something else')
+            if lost:
+                self.fail(f'{self.shown(os.path.join(folder, lost[0]))} was removed during the '
+                          f'chain by something else')
+
+    def probes(self) -> dict[str, str]:
+        found: dict[str, str] = {}
+        for path, how in self.traces.probed:
+            if path in self.traces.touched or path.endswith('.pyc') or trace.ignored(path):
+                continue
+            if trace.probe_now(path, how) != how:
+                self.fail(f'{self.shown(path)} changed during the chain')
+            found.setdefault(self.shown(path), how)
+        return found
+
+    def programs(self) -> dict[str, str | None]:
+        found = programs_now(self.layout.root)
+        for value in found.values():
+            path = program_path(value) if value else None
+            try:
+                if path is not None and os.stat(path).st_ctime_ns >= self.started:
+                    self.fail(f'{path} changed during the chain')
+            except OSError:
+                pass
+        return found
+
+    def plugins(self, built: list[Record]) -> dict[str, int]:
+        """Each parent plugin the header lists, with the size it lists."""
+        header = built[0] if built and built[0].get('type') == 'Header' else {}
+        found: dict[str, int] = {}
+        for name, size in header.get('masters', []):
+            for ancestor in self.layout.ancestry(self.layer)[:-1]:
+                path = self.layout.out(ancestor.id) / str(name)
+                if path.is_file():
+                    found[self.shown(str(path))] = int(size)
+                    if path.stat().st_size != int(size):
+                        self.fail(f'{self.shown(str(path))} changed during the chain')
+        return found
+
+
+def seal(layout: Tree, layer: str, folders: list[Path], started: int) -> Record:
+    """Write the record of the chain whose traces are in `folders` and that
+    began at `started`, and return it; its 'problem' says why it cannot
+    vouch, if it cannot."""
+    from tools.mods import generate
+    name = layout.layer(layer).id
+    built = generate.built_json(layout, name)
+    target = record_path(layout, name)
+    previous = load(target)
+    sealer = Sealer(layout, name, Traces(folders, started), started, previous)
+    out: Record = {'version': VERSION, 'layer': name, 'started_ns': started, 'problem': None}
+    try:
+        st = os.stat(built)
+        records = json.loads(built.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        sealer.fail(f'{sealer.shown(str(built))} is missing or unreadable')
+        records = []
+    else:
+        out['built'] = [digest(str(built)), signature(st)]
+    if sealer.problem is None:
+        out['files'] = sealer.files()
+        out['masters'] = sealer.masters()
+        out['dirs'] = sealer.dirs()
+        out['imports'] = sealer.imports()
+        out['import_names'] = sorted(sealer.traces.import_names)
+        out['probes'] = sealer.probes()
+        out['programs'] = sealer.programs()
+        out['plugins'] = sealer.plugins(records)
+    if sealer.problem is not None:
+        out = {'version': VERSION, 'layer': name, 'started_ns': started,
+               'problem': sealer.problem, 'built': out.get('built')}
+    temporary = target.with_name(target.name + '.tmp')
+    temporary.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    os.replace(temporary, target)
+    return out
+
+
+def load(path: Path) -> Record | None:
+    try:
+        found = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    return found if isinstance(found, dict) and found.get('version') == VERSION else None
+
+
+# --- checking ----------------------------------------------------------------------
+
+# The paths already checked in this load (`one_load`): (part, path, sealed
+# value) -> the reason it no longer holds, or None.
+_LOAD: ContextVar[dict[tuple[str, str, str], str | None] | None] = ContextVar('_LOAD',
+                                                                            default=None)
+# What the chain's programs resolve to now, once per check or per load.
+_PROGRAMS: ContextVar[dict[str, dict[str, str | None]] | None] = ContextVar('_PROGRAMS',
+                                                                          default=None)
+
+
+@contextmanager
+def one_load() -> Iterator[None]:
+    """Check each path once inside the block, whichever layer's record
+    names it: the layers share their parent's reads."""
+    token = _LOAD.set({})
+    programs = _PROGRAMS.set({})
+    try:
+        yield
+    finally:
+        _PROGRAMS.reset(programs)
+        _LOAD.reset(token)
+
+
+def program_now(root: str, name: str) -> str | None:
+    """What the chain's program `name` resolves to now (`programs_now`),
+    resolved once per check or load."""
+    memo = _PROGRAMS.get()
+    if memo is None:
+        return programs_now(Path(root)).get(name)
+    if root not in memo:
+        memo[root] = programs_now(Path(root))
+    return memo[root].get(name)
+
+
+def file_differs(full: str, sealed: list[Any]) -> bool:
+    found, sig = sealed
+    try:
+        st = os.stat(full)
+    except OSError:
+        return found is not None
+    if found is None:
+        return True
+    if sig is not None and signature(st) == sig:
+        return False
+    return digest(full) != found
+
+
+def dir_differs(full: str, sealed: list[Any]) -> bool:
+    found, sig = sealed
+    try:
+        st = os.stat(full)
+    except OSError:
+        return found is not None
+    if sig is not None and [st.st_ino, st.st_mtime_ns, st.st_ctime_ns] == sig:
+        return False
+    return listing(full) != found
+
+
+def differences(rec: Record) -> Iterator[tuple[str, str, str, Any]]:
+    """Each (part, path, why, sealed value) the record names, cheapest first."""
+    for name, found in rec.get('programs', {}).items():
+        yield 'program', name, f'the program {name} changed', found
+    for path, size in rec.get('plugins', {}).items():
+        yield 'plugin', path, f'{path} changed', size
+    for path, found in rec.get('files', {}).items():
+        yield 'file', path, f'{path} changed, appeared or went missing', found
+    for name, found in rec.get('masters', {}).items():
+        yield 'master', name, f'the English master {name} changed or moved', found
+    for path, found in rec.get('dirs', {}).items():
+        yield 'dir', path, f'{named(path)} gained, lost or renamed an entry', found
+    names = rec.get('import_names', [])
+    for path, found in rec.get('imports', {}).items():
+        yield ('import', path,
+               f'{named(path)} gained or lost an entry that could shadow a module',
+               {'names': names, 'entries': found})
+    for path, how in rec.get('probes', {}).items():
+        yield 'probe', path, f'{path} changed, appeared or went missing', how
+
+
+def named(path: str) -> str:
+    """A recorded folder as a message names it."""
+    return 'the repository root' if path == '.' else path
+
+
+def differs(root: str, part: str, path: str, sealed: Any) -> bool:
+    full = os.path.join(root, path)
+    if part == 'program':
+        return program_now(root, path) != sealed
+    if part == 'master':
+        where = master_path(path)
+        if where is None:
+            return True
+        shown_then, found, sig = sealed
+        if shown(root, where) == shown_then:
+            return file_differs(where, [found, sig])
+        return digest(where) != found  # another install: the same bytes are the same master
+    if part == 'import':
+        found = trace.entries(full)
+        return trace.importable(found, set(sealed['names'])) != sealed['entries']
+    if part == 'plugin':
+        try:
+            return os.stat(full).st_size != sealed
+        except OSError:
+            return True
+    if part == 'file':
+        return file_differs(full, sealed)
+    if part == 'dir':
+        return dir_differs(full, sealed)
+    return trace.probe_now(full, sealed) != sealed
+
+
+def check(layout: Tree, layer: str) -> Path:
+    """The layer's built records, raising StaleBuild unless its record
+    vouches for them and still holds (module doc)."""
+    from tools.mods import generate
+    name = layout.layer(layer).id
+    built = generate.built_json(layout, name)
+    shown = built.relative_to(layout.root)
+    rebuild = f'run `just build {name}`'
+    if not built.is_file():
+        raise StaleBuild(f'{shown} is missing; {rebuild}')
+    rec = load(record_path(layout, name))
+    if rec is None:
+        raise StaleBuild(f'{shown} has no record of what its build read; {rebuild}')
+    if rec.get('problem'):
+        raise StaleBuild(f'{shown} is unverified: {rec["problem"]}; {rebuild}')
+    if rec.get('built') is None or file_differs(str(built), rec['built']):
+        raise StaleBuild(f'{shown} is not the build its record vouches for; {rebuild}')
+    if rec.get('masters') and not os.environ.get('MW_DATA'):
+        raise StaleBuild(f'{shown} cannot be checked: MW_DATA is not set, and its build '
+                         'read the English masters there')
+    memo = _LOAD.get()
+    root = str(layout.root)
+    programs = _PROGRAMS.set({}) if _PROGRAMS.get() is None else None
+    names_key = json.dumps(rec.get('import_names', []))
+    try:
+        for part, path, why, sealed in differences(rec):
+            value = [names_key, sealed['entries']] if part == 'import' else sealed
+            key = (part, path, json.dumps(value))
+            if memo is not None and key in memo:
+                found = memo[key]
+            else:
+                found = why if differs(root, part, path, sealed) else None
+                if memo is not None:
+                    memo[key] = found
+            if found is not None:
+                raise StaleBuild(f'{shown} is stale: {found} since its build; {rebuild}')
+    finally:
+        if programs is not None:
+            _PROGRAMS.reset(programs)
+    return built
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    commands = parser.add_subparsers(dest='command', required=True)
+    began = commands.add_parser('begin', help='an empty trace folder; prints its path')
+    began.add_argument('--layer', required=True)
+    sealed = commands.add_parser('seal', help='the record of a finished chain')
+    sealed.add_argument('--layer', required=True)
+    sealed.add_argument('--trace', type=Path, action='append', required=True)
+    args = parser.parse_args(argv)
+    layout = tree()
+    if args.command == 'begin':
+        print(begin(layout, args.layer))
+        return 0
+    try:
+        started = outputs.started_ns(layout, args.layer)
+    except outputs.StepFailed as error:
+        print(f'record: {error}', file=sys.stderr)
+        return 1
+    done = seal(layout, args.layer, list(args.trace), started)
+    if done['problem']:
+        print(f"record: {args.layer}'s build cannot be vouched for, so it reads as stale: "
+              f"{done['problem']}", file=sys.stderr)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

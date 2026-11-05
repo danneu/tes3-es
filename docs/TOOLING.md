@@ -1204,13 +1204,13 @@ Why: PfP re-adds vanilla lines under new ids; own Spanish drifted, and a publish
 
 Rejected: matching by English alone; pairing by the donor's id; picking among disagreeing donors (plan/261104-1048/RI1, RI2, RI6).
 
-## TOOL-0575. A build step replaces its output only once complete; a mod's records date from the chain's start (2026-11-04)
+## TOOL-0575. A build step replaces its output only once complete (2026-11-04)
 
-Rule: Each `just build` step writes beside its target and renames into place once complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`); a layer's plugins all convert in a stage folder first, a mod's plugin lands before its records, and `just align` replaces each English dump whole. A mod build takes its chain's start, on the disk's clock, before the parent steps (`outputs.py#started_ns`, `BUILD_STARTED_NS`) as its records' mtime; `tools/voice/lines.py#fresh` counts an input stamped at or after it as newer, and `tools/voice/ui/catalog.py#is_stale` adds ctime.
+Rule: Each `just build` step writes beside its target and renames into place once complete (`tools/build/outputs.py`, `tools/mods/generate.py#publish`); a layer's plugins all convert in a stage folder first, a mod's plugin lands before its records, and `just align` replaces each English dump whole. A mod chain takes its start on the disk's clock before the parent steps (`outputs.py#started_ns`, `BUILD_STARTED_NS`); TOOL-0578 says what it gates.
 
 Why: a failed step left no plugins, no archive, or fresh-looking records beside no plugin, or a half-read dump; a change made mid-build was missed (plan/261104-1610/D4, D5, D7).
 
-Rejected: deleting old outputs first (loses the last build); a stamp file (can disagree with its records); `time.time_ns()` (can run ahead of file stamps).
+Rejected: deleting old outputs first (loses the last build); `time.time_ns()` (can run ahead of file stamps).
 
 ## TOOL-0576. voice-fill rebuilds the stale mod layers it fills (2026-11-04)
 
@@ -1227,3 +1227,11 @@ Rule: While the catalog lists a mod layer read-only for staleness, voice-ui's si
 Why: the owner hit a read-only PfP line mid-review and had to leave the tool to rebuild (plan/261104-1610/D2, E3).
 
 Rejected: rebuilding on the request thread (every request would wait behind minutes of build); a rebuild after each write or quiet period (plan/261104-1610/RI1, RI3).
+
+## TOOL-0578. A mod layer is current while everything its build read is unchanged (2026-11-04)
+
+Rule: Each step of a mod build chain records its reads (`tools/checks/trace.py#install_build`); the seal writes `<built>.record.json` (`tools/build/record.py#seal`): source digests, listings (of an import-only folder, entries that could shadow a module), probe kinds, parent plugin sizes, and the programs and English masters, which a check resolves again. Its own writes are no inputs, nor is an in-place part (`tools/build/record.py#IN_PLACE`) the process that read it rewrote. Any other read before a rewrite, an untraced program, or a source changed from the chain's start leaves the record unverified. `tools/voice/lines.py#fresh` checks a path once per load; a missing or unverified record is stale, with the reason. The bsa step records nothing.
+
+Why: mtimes missed a file put back or changed mid-chain; every core publish staled both mods (plan/261104-1800/D1, I1, I2).
+
+Rejected: mtimes; hand-kept input lists (miss what code reads).

@@ -7,10 +7,11 @@ engine holds them: each topic the plugin touches merged with the parent's
 in its final order (tools/checks/load_order.py#live_dialogue), so a twin
 follows its male line and a parent's line on the same clip is beside it.
 The build places a twin by its male line's neighbour, not in file order.
-Those records are read only while they are newer than every input of the
-build (plan/261103-1304/I4): a stale build would hold the layer's clips
-to text its plugin no longer has. The voice-text gate,
-`tools/voice/clips.py` and voice-stale read the lines through here.
+Those records are read only while the record of what their build read
+still holds (plan/261103-1304/I4, plan/261104-1800/D1): a stale build
+would hold the layer's clips to text its plugin no longer has. The
+voice-text gate, `tools/voice/clips.py` and voice-stale read the lines
+through here.
 
 A mod layer owns a sound path when one of its lines plays it and no line
 of its parent's game does: neither the English masters' nor an ancestor's
@@ -30,9 +31,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from tools.build import record
 from tools.layout import Tree
 from tools.mods import generate
-from tools.mods import source as mod_source
 from tools.tree import align
 from tools.voice.ui import catalog
 
@@ -42,9 +43,6 @@ Record = dict[str, Any]
 VOICED = re.compile(r'"sound_path"\s*:\s*"[^"]')
 # A record type's `Source.kind` (tools/voice/ui/catalog.py#Source).
 KINDS: dict[str, str] = {"DialogueInfo": "info", "Script": "script"}
-# The checked parts (tools/layout.py#UNCHECKED) no build reads: promoting a
-# clip writes them, which must not make the build stale.
-VOICE_PARTS: tuple[str, ...] = ('voice-provenance', 'voice-pronunciations', 'voice-text-keep')
 
 
 @dataclass(frozen=True)
@@ -63,8 +61,8 @@ class RecordFile:
         return self.ours is None or id(rec) in self.ours
 
 
-class StaleBuild(Exception):
-    """A mod layer's built records are missing or older than an input."""
+# A mod layer's built records that their record does not vouch for.
+StaleBuild = record.StaleBuild
 
 
 def plugin_files(dirs: Iterable[Path]) -> Iterator[RecordFile]:
@@ -80,41 +78,13 @@ def plugin_files(dirs: Iterable[Path]) -> Iterator[RecordFile]:
 
 
 def fresh(layout: Tree, layer: str) -> Path:
-    """A mod layer's built records file, refused when missing or older
-    than any file its build reads: the layer's inputs along its ancestry,
-    the mod's English source, its ancestors' audio, whose clips decide
-    which lines take the parent's text (tools/mods/renames.py#Maps.spanish_clips),
-    and its own twin clips, which move a twin (Maps.own_clips). An
-    ancestor's folder time counts too, so a deleted clip makes the build
-    stale; the layer's own folders do not, so promoting one of its other
-    clips leaves the build current (a twin left on a deleted clip fails
-    voice-text instead).
-
-    The records' mtime is the moment their build chain began reading
-    inputs (tools/mods/generate.py#publish), so an input changed while it
-    ran counts as newer (plan/261104-1610/D4). An input stamped that same
-    moment counts too: the clock cannot tell whether it changed before the
-    chain read it or after, and a needless rebuild is the safe guess."""
-    path = generate.built_json(layout, layer)
-    shown = path.relative_to(layout.root)
-    rebuild = f"run `just build {layer}`"
-    if not path.is_file():
-        raise StaleBuild(f"{shown} is missing; {rebuild}")
-    made = path.stat().st_mtime_ns
-    _pin, source = mod_source.located(layout, layer)
-    voice = {layout.place(each.id, part) for each in layout.ancestry(layer) for part in VOICE_PARTS}
-    audio = [found for each in layout.ancestry(layer)[:-1]
-             for root in [layout.place(each.id, "audio")] if root.is_dir()
-             for found in (root, *root.rglob("*"))]
-    own = layout.place(layer, "audio")
-    twins = [found for found in (own.rglob("*") if own.is_dir() else ())
-             if found.is_file() and found.stem.endswith(align.TWIN_SUFFIX)]
-    for input_path in (*(p for p in layout.inputs(layer) if p not in voice), source,
-                       *audio, *twins):
-        if input_path.stat().st_mtime_ns >= made:
-            raise StaleBuild(f"{shown} is older than "
-                             f"{input_path.relative_to(layout.root)}; {rebuild}")
-    return path
+    """A mod layer's built records file, refused unless the record of what
+    its build chain read vouches for it and still holds
+    (tools/build/record.py#check, plan/261104-1800/D1): a file, folder,
+    path or program the chain read that changed, appeared or disappeared
+    since makes it stale, and so does a missing record or one that could
+    not vouch for a read; the error says which."""
+    return record.check(layout, layer)
 
 
 def built(layout: Tree, layer: str) -> list[RecordFile]:

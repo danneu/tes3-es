@@ -29,6 +29,18 @@ Anything it cannot place is a problem, and a trace with a problem gives no
 cache entry: a listing by file descriptor, `os.system`, a fork, a network
 connection. Each process writes `<pid>.start` when the hook goes in and
 `<pid>.json` at exit; a start with no record is an incomplete trace too.
+
+A mod layer's build chain is recorded the same way, into the folder
+`BUILD_ENV` names (tools/build/record.py). That recorder also keeps the
+directories each process made and, for each directory it listed, the
+entries it saw then (`entries`): the chain changes some folders it lists,
+and only the names can tell its own changes from anyone else's. An open
+for reading of a missing file is a probe there, not a read: the chain
+tries files it may later write. A folder only the import system listed is
+'imported', not 'listed', and the record keeps the module names the
+process looked up (`import_names`): only an entry by one of those names
+can shadow a module, so a new top-level folder or a Finder `.DS_Store` is
+no input.
 """
 from __future__ import annotations
 
@@ -43,6 +55,8 @@ from typing import Any
 
 # The folder the runner gives a check job; unset, nothing is recorded.
 ENV = 'TES3ES_TRACE'
+# The folder a mod layer's build chain records into (tools/build/record.py).
+BUILD_ENV = 'TES3ES_BUILD_TRACE'
 
 # Open flags that make an `os.open` a write.
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND
@@ -55,7 +69,13 @@ IGNORED_PARTS = ('/__pycache__/', '/nix/store/')
 IGNORED_PREFIXES = ('/dev/', '/nix/store/')
 STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
-KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed')
+# 'made' holds the directories made, 'imported' the folders only the import
+# system listed (a build chain's record only); the cache reads neither.
+KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed', 'made',
+                          'imported')
+# The import system's function that lists a folder to search it
+# (importlib's FileFinder).
+IMPORT_LISTER = '_fill_cache'
 # Open modes that only read, tested before the slower character scan.
 READ_MODES = frozenset({'r', 'rb', 'rt', 'br', 'tr'})
 # Events that stop a trace from vouching for a run.
@@ -94,11 +114,85 @@ def ignored(path: str) -> bool:
             or path.endswith('.pyc'))
 
 
-class Recorder:
-    """One process's record, written to `<folder>/<pid>.json` at exit."""
+def import_stem(name: str) -> str:
+    """The module name a folder entry would import as, folded as a
+    case-insensitive disk matches it: `foo` for foo.py, foo.cpython-313.so
+    or a folder foo; '' for a dotfile."""
+    return name.split('.', 1)[0].casefold()
 
-    def __init__(self, folder: str) -> None:
+
+def importable(found: list[list[str]] | None, names: set[str]) -> list[list[str]] | None:
+    """The entries of a folder listing (`entries`) that could import as
+    one of `names` (folded module names)."""
+    if found is None:
+        return None
+    return [e for e in found if import_stem(e[0]) in names]
+
+
+def importing() -> bool:
+    """Whether the listing being handled is the import system's search of a
+    folder: its caller, past the hook (and a test's dispatcher), is the
+    finder's `IMPORT_LISTER`."""
+    frame = sys._getframe(2)
+    for _ in range(2):
+        if frame is None:
+            return False
+        if frame.f_code.co_name == IMPORT_LISTER:
+            return True
+        frame = frame.f_back
+    return False
+
+
+def import_caches() -> dict[str, list[str]]:
+    """The names each import search path held when the import system last
+    listed it (a FileFinder's `_path_cache`), for the folders it listed
+    before a recorder went in."""
+    found: dict[str, list[str]] = {}
+    for path, finder in list(sys.path_importer_cache.items()):
+        names = getattr(finder, '_path_cache', None)
+        if (isinstance(path, str) and isinstance(names, set)
+                and getattr(finder, '_path_mtime', -1) != -1):
+            found[os.path.abspath(path)] = sorted(names)
+    return found
+
+
+def module_target() -> list[str]:
+    """The module a `python3 -m` process runs, as its argv named it."""
+    argv = getattr(sys, 'orig_argv', [])
+    for flag, value in zip(argv, argv[1:]):
+        if flag == '-m':
+            return [value]
+    return []
+
+
+def entries(path: str) -> list[list[str]] | None:
+    """A directory's entries, sorted: each name, its kind ('dir', 'file' or
+    'link') and a link's target; None when it cannot be listed."""
+    def entry(found: os.DirEntry[str]) -> list[str]:
+        if found.is_symlink():
+            return [found.name, 'link', os.readlink(found.path)]
+        return [found.name, 'dir' if found.is_dir(follow_symlinks=False) else 'file', '']
+    try:
+        with os.scandir(path) as listing:
+            return sorted(entry(e) for e in listing)
+    except OSError:
+        return None
+
+
+class Recorder:
+    """One process's record, written to `<folder>/<pid>.json` at exit.
+    With `snap`, each directory's entries are kept as first listed
+    (`entries`), in the record's 'saw' table."""
+
+    def __init__(self, folder: str, snap: bool = False) -> None:
         self.folder = folder
+        self.snap = snap
+        self.saw: dict[str, list[list[str]] | None] = {}
+        # The modules looked up while recording, found or not (`snap` only).
+        self.looked: set[str] = set(module_target())
+        # The names in each folder the import system listed before this
+        # recorder went in (`import_caches`, `snap` only).
+        self.import_saw: dict[str, list[str]] = {}
         self.pid = os.getpid()
         self.cwd = os.getcwd()
         # (kind, path as given, monotonic time), placed only at exit so the
@@ -152,13 +246,25 @@ class Recorder:
                 writing = mode not in READ_MODES and any(c in mode for c in 'wax+')
             else:
                 writing = bool(flags & WRITE_FLAGS)
+            if self.snap and not writing and not self.there(path):
+                # An open that will fail read nothing: it saw no file.
+                self.events.append(('probed', path, seen(None, True)))
+                return
             self.events.append(('writes' if writing else 'reads', path, time.monotonic_ns()))
         elif event in ('os.scandir', 'os.listdir'):
             path = args[0] if args else '.'
             if isinstance(path, int):
                 self.problems.append(f'{event} of a descriptor')
             else:
-                self.mark('listed', '.' if path is None else path)
+                imported = self.snap and importing()
+                self.mark('imported' if imported else 'listed', '.' if path is None else path)
+                if self.snap:
+                    self.see('.' if path is None else path)
+        elif event == 'import':
+            if self.snap:
+                self.looked.add(args[0])
+        elif event == 'os.mkdir':
+            self.mark('made', args[0])
         elif event == 'os.chdir':
             if isinstance(args[0], int):
                 self.problems.append('os.chdir to a descriptor')
@@ -176,6 +282,28 @@ class Recorder:
             self.spawned.append([os.fsdecode(a) for a in args[1]])
         elif event in UNPLACEABLE and not (self.forking and event == 'os.fork'):
             self.problems.append(f'event {event}')
+
+    def there(self, path: Any) -> bool:
+        """Whether a path exists, unrecorded."""
+        self.busy = True
+        try:
+            return os.path.exists(path)
+        finally:
+            self.busy = False
+
+    def see(self, path: Any) -> None:
+        """Keep a directory's entries as this process first lists it."""
+        try:
+            full = os.path.abspath(os.fsdecode(os.fspath(path)))
+        except TypeError:
+            return  # `tables` reports the unplaceable path
+        if full in self.saw or ignored(full + os.sep):
+            return
+        self.busy = True
+        try:
+            self.saw[full] = entries(full)
+        finally:
+            self.busy = False
 
     def wrap_stat(self) -> None:
         """Record each path a process probes with what it saw (`seen`), so
@@ -232,14 +360,21 @@ class Recorder:
             if finder is None:
                 self.events.append(('probed', path, seen(None, True)))
             elif os.path.isdir(path):
-                self.mark('listed', path)
+                self.mark('imported' if self.snap else 'listed', path)
 
     def record(self) -> dict[str, Any]:
         self.searched()
-        return {'pid': self.pid, 'ppid': os.getppid(), 'argv': sys.argv,
-                'cwd': self.cwd, **self.tables(),
-                'spawned': self.spawned, 'env': sorted(self.env),
-                'modules': self.modules(), 'problems': self.problems}
+        found = {'pid': self.pid, 'ppid': os.getppid(), 'argv': sys.argv,
+                 'cwd': self.cwd, **self.tables(),
+                 'spawned': self.spawned, 'env': sorted(self.env),
+                 'modules': self.modules(), 'problems': self.problems}
+        if self.snap:
+            found['saw'] = self.saw
+            found['import_saw'] = self.import_saw
+            names = self.looked | set(sys.modules)
+            found['import_names'] = sorted({part.casefold() for name in names
+                                            for part in name.split('.')})
+        return found
 
     def write(self) -> None:
         self.busy = True
@@ -298,6 +433,19 @@ def install(folder: str) -> Recorder:
     start(folder, recorder.pid)
     recorder.wrap_stat()
     recorder.wrap_environ()
+    sys.addaudithook(recorder.hook)
+    atexit.register(recorder.write)
+    return recorder
+
+
+def install_build(folder: str) -> Recorder:
+    """Start recording this process of a mod layer's build chain into
+    `folder` (module doc). It is no `RECORDER`: a check job's recorder may
+    run beside it, and the check loader's forks are not the chain's."""
+    recorder = Recorder(folder, snap=True)
+    recorder.import_saw = import_caches()
+    start(folder, recorder.pid)
+    recorder.wrap_stat()
     sys.addaudithook(recorder.hook)
     atexit.register(recorder.write)
     return recorder
