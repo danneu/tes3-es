@@ -744,8 +744,7 @@ class State:
         folded = path.casefold()
         has_spanish = folded in (spanish if spanish is not None else bundle.spanish_paths())
         skip_reason = bundle.store.skip_reason(path)
-        config = (voices if voices is not None
-                  else self.core().store.voices()).get(entry["group"]) or {}
+        config = self.line_voice(entry, voices)
         tone = tones.resolve(path, config,
                              overrides if overrides is not None else bundle.tone_overrides())
         made = bundle.store.provenance_for(path) or {}
@@ -819,11 +818,23 @@ class State:
 
     # --- tones --------------------------------------------------------------
 
+    def line_voice(self, entry: dict[str, Any],
+                   voices: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
+        """Return the voice config a line speaks with: its group's, or the one
+        it borrows (catalog.voice_group); {} when it has none, so a view still
+        lists a line whose name codes no bank. `generate` refuses that line."""
+        try:
+            key = catalog.voice_group(entry)
+        except ValueError:
+            return {}
+        config = (voices if voices is not None else self.core().store.voices()).get(key)
+        return config if isinstance(config, dict) else {}
+
     def line_tone(self, entry: dict[str, Any]) -> tones.Tone:
         """Return the tone a catalog entry is generated with (plan/261023-0940/I4):
-        the bank's voice and the line's own override."""
-        config = self.core().store.voice_for(entry["group"]) or {}
-        return tones.resolve(entry["path"], config, self.bundle_for(entry).tone_overrides())
+        the line's voice (`line_voice`) and its own override."""
+        return tones.resolve(entry["path"], self.line_voice(entry),
+                             self.bundle_for(entry).tone_overrides())
 
     def set_tone(self, path: str, tone: str) -> dict[str, Any]:
         """Override a line's tone; an empty tone goes back to the prefix rule."""
@@ -855,8 +866,13 @@ class State:
         """
         entry, bundle = self.writing(path)
         real_path = entry["path"]
-        if self.core().store.voice_for(entry["group"]) is None:
-            raise ApiError(f"no voice configured for group {entry['group']}", status=400)
+        try:
+            key = catalog.voice_group(entry)
+        except ValueError as error:
+            raise ApiError(str(error), status=400) from error
+        if self.core().store.voice_for(key) is None:
+            borrowed = "" if key == entry["group"] else f" (borrowed by {entry['group']})"
+            raise ApiError(f"no voice configured for group {key}{borrowed}", status=400)
         tone = self.line_tone(entry)
         config = tone.voice
         if not config.get("voice_id"):
@@ -1397,7 +1413,7 @@ class State:
             made = made if isinstance(made, dict) else {}
             if made.get("tool") == store.SKIP_TOOL:
                 if made.get("review") == store.REVIEW_AUTO:
-                    tone = tones.resolve(path, voices.get(entry["group"]) or {}, overrides)
+                    tone = tones.resolve(path, self.line_voice(entry, voices), overrides)
                     queue.append({
                         "path": path,
                         "group": entry["group"],
@@ -1418,7 +1434,7 @@ class State:
                        if folded in with_candidates else [])
             if not stale and not waiting:
                 continue
-            tone = tones.resolve(path, voices.get(entry["group"]) or {}, overrides)
+            tone = tones.resolve(path, self.line_voice(entry, voices), overrides)
             queue.append({
                 "path": path,
                 "group": entry["group"],
@@ -1484,7 +1500,7 @@ class State:
                 continue
             made = provenance[path]
             mark = made.get("tool") == store.SKIP_TOOL
-            tone = tones.resolve(path, voices.get(entry["group"]) or {}, overrides)
+            tone = tones.resolve(path, self.line_voice(entry, voices), overrides)
             history.append({
                 "path": path,
                 "group": entry["group"],

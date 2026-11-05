@@ -211,6 +211,9 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
     except ValueError as error:
         raise BaselineError(str(error)) from error
     entries = bank_entries(state, bank)
+    if bank in catalog.BORROWING_BANKS:
+        raise BaselineError(f"{bank} borrows each line's voice from the race bank its file "
+                            f"name codes (TOOL-0593); clone that bank instead")
     base = core.store.voice_for(bank) or {}
     own = tone != tones.DEFAULT_TONE
     if not own and base.get("voice_id"):
@@ -484,6 +487,21 @@ def spread(items: list[Any], limit: int | None) -> list[Any]:
     return [items[index * len(items) // limit] for index in range(limit)]
 
 
+def require_voices(state: server.State, bank: str) -> None:
+    """Refuse a bank whose lines have no voice to speak with: its own, or
+    for a bank that borrows, each one its lines borrow (catalog.voice_group)."""
+    try:
+        groups = ({catalog.voice_group(entry) for entry in bank_entries(state, bank)}
+                  if bank in catalog.BORROWING_BANKS else {bank})
+    except ValueError as error:
+        raise BaselineError(str(error)) from error
+    for group in sorted(groups):
+        if not (state.core().store.voice_for(group) or {}).get("voice_id"):
+            borrowed = "" if group == bank else f", whose voice {bank} lines borrow,"
+            raise BaselineError(f"{group}{borrowed} has no voice; "
+                                f"run `just voice-clone {group}` first")
+
+
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
               dry_run: bool, limit: int | None = None, tone: str | None = None,
               directions: list[str] | None = None, layer: str | None = None) -> bool:
@@ -493,10 +511,10 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     chosen: list[str | None] = list(directions) if directions else [None]
     entries = bank_entries(state, bank, layer)
     if tone is not None:
-        voice = state.core().store.voice_for(bank) or {}
         overrides = state.tone_overrides()
         entries = [entry for entry in entries
-                   if tones.resolve(entry["path"], voice, overrides).name == tone]
+                   if tones.resolve(entry["path"], state.line_voice(entry), overrides).name
+                   == tone]
     marked = auto_mark(state, entries, dry_run)
     waiting = [entry for entry in unfilled(state, entries, report)
                if entry["path"] not in marked]
@@ -598,8 +616,8 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
         raise BaselineError(f"{layer} has no voice lines of its own; the voiced layers are "
                             f"{', '.join(state.bundles)}")
     for bank in banks:
-        if not dry_run and not (state.core().store.voice_for(bank) or {}).get("voice_id"):
-            raise BaselineError(f"{bank} has no voice; run `just voice-clone {bank}` first")
+        if not dry_run:
+            require_voices(state, bank)
     report = Report()
     mods = [name for name, bundle in state.bundles.items()
             if bundle.mod and layer in (None, name)]

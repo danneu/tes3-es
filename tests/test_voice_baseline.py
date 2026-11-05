@@ -357,6 +357,95 @@ class FillTests(unittest.TestCase):
         self.state.client.text_to_speech.assert_not_called()
 
 
+class VampireFillTests(unittest.TestCase):
+    """`just voice-fill v`: the vampire bank has no voice of its own, so each
+    line speaks with the race bank its file name codes (TOOL-0593)."""
+
+    def setUp(self) -> None:
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        records = [
+            {"type": "Dialogue", "id": "Attack", "dialogue_type": "Voice"},
+            test_voice_twins.info("1", "¡Muere!", "", None, sound="Vo\\v\\CrAtk_vDF001.mp3",
+                                  nxt="2"),
+            test_voice_twins.info("2", "¡Que no escape!", "1", None,
+                                  sound="Vo\\v\\CrAtk_NM002.mp3", nxt="3"),
+            test_voice_twins.info("3", "Gruñido.", "2", None, sound="Vo\\v\\Hit_vDF001.mp3")]
+        self.fixture = test_voice_twins.Fixture(self.root, records)
+        vo = self.root / "vo"
+        (vo / "v").mkdir(parents=True)
+        for name in ("CrAtk_vDF001.mp3", "CrAtk_NM002.mp3", "Hit_vDF001.mp3"):
+            (vo / "v" / name).write_bytes(b"")
+        self.built = catalog.build(vo, [], [("Morrowind", self.fixture.plugin)])
+        state = object.__new__(server.State)
+        self.bundle = test_voice_twins.bundle(
+            self.root, store=self.fixture.store, spanish_root=self.fixture.audio,
+            audio_cache=self.fixture.cache, plugins=[("Morrowind", self.fixture.plugin)])
+        self.bundle.store.set_voice("d/f", {"voice_id": "DF", "voice_name": "Dunmer"})
+        self.bundle.store.set_voice("n/m", {"voice_id": "NM", "voice_name": "Nord"})
+        state.bundles = {"core": self.bundle}
+        state.vo_root = vo
+        for entry in self.built.files:
+            self.fixture.cache.put(entry["key"], duration=2.0, loudness=-20.0)
+        state.client = mock.MagicMock()
+        state.client.has_key = True
+        state.client.subscription.return_value = {"character_count": 0,
+                                                  "character_limit": 1000}
+        state.client.text_to_speech.return_value = b"mp3"
+        state._catalog_lock = mock.MagicMock()
+        state.run_voice_progress = mock.MagicMock()
+        self.state = state
+        self.use(self.built)
+        self.enterContext(mock.patch.object(audio, "normalize",
+                                            side_effect=lambda raw, out, target:
+                                            out.write_bytes(raw.read_bytes())))
+        self.enterContext(mock.patch.object(audio, "probe_duration", return_value=2.4))
+        self.enterContext(mock.patch.object(audio, "silence_profile",
+                                            return_value=(0.0, -20.0)))
+        self.enterContext(mock.patch("builtins.print"))
+
+    def use(self, built: catalog.Catalog) -> None:
+        self.state._catalog = built
+        self.state._by_path = built.by_path()
+        self.state._by_folded = {path.casefold(): path for path in self.state._by_path}
+
+    def test_a_fill_marks_the_grunts_and_takes_the_words_with_borrowed_voices(self) -> None:
+        report = baseline.fill(self.state, ["v"], directions=["hissing, menacing"])
+        self.assertEqual((report.marked, report.filled), ({"v": 1}, {"v": 2}))
+        sent = {call.args[1]: call.args[0]
+                for call in self.state.client.text_to_speech.call_args_list}
+        self.assertEqual(sent, {"[hissing, menacing] ¡Muere!": "DF",
+                                "[hissing, menacing] ¡Que no escape!": "NM"})
+        self.assertEqual(self.bundle.store.skip_reason("v/Hit_vDF001.mp3"),
+                         store.GRUNT_SKIP_REASON)
+        take = self.bundle.store.candidates("v/CrAtk_NM002.mp3")[0]
+        self.assertEqual((take["voice_id"], take["tone"], take["direction"]),
+                         ("NM", "aggressive", "hissing,menacing"))
+        shown = self.state.file_json(self.state._by_path["v/CrAtk_vDF001.mp3"])
+        self.assertEqual(shown["tone_voice_id"], "DF")
+
+    def test_a_line_whose_borrowed_bank_has_no_voice_stops_before_spending(self) -> None:
+        self.bundle.store.set_voice("n/m", {"voice_id": ""})
+        with self.assertRaisesRegex(baseline.BaselineError, "n/m, whose voice v lines borrow"):
+            baseline.fill(self.state, ["v"])
+        self.state.client.text_to_speech.assert_not_called()
+
+    def test_a_line_whose_name_codes_no_bank_is_refused(self) -> None:
+        entry = self.state._by_path["v/CrAtk_NM002.mp3"]
+        odd = {**entry, "path": "v/CrAtk_X.mp3"}
+        self.use(catalog.Catalog(groups=self.built.groups, files=[*self.built.files, odd]))
+        with self.assertRaisesRegex(baseline.BaselineError, "codes none"):
+            baseline.fill(self.state, ["v"])
+        with self.assertRaisesRegex(server.ApiError, "codes none"):
+            self.state.generate("v/CrAtk_X.mp3")
+        self.assertIsNone(self.state.file_json(odd)["tone_voice_id"])
+        self.state.client.text_to_speech.assert_not_called()
+
+    def test_the_vampire_bank_is_not_cloned(self) -> None:
+        with self.assertRaisesRegex(baseline.BaselineError, "clone that bank instead"):
+            baseline.clone(self.state, "v")
+        self.assertIsNone(self.bundle.store.voice_for("v"))
+
+
 class SuspectTests(unittest.TestCase):
     def test_a_ratio_far_from_the_norm_is_suspect_on_longer_lines_only(self) -> None:
         self.assertEqual(baseline.suspicions({"ratio": 3.1, "english": 2.0}, 1.2),

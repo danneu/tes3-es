@@ -1339,3 +1339,11 @@ Rule: in a build chain, align's tables, converted English dumps and a mod's sour
 Why: a product is the chain's own write, so its record holds no digest. A hand-run `just align` begun earlier could replace `aligned.ids.tsv` before the generation read it, and the mod vouched for another alignment; a source dump's pin catches other records, not other bytes.
 
 Rejected: private copies (217 MB of dumps, whose paths align's rows name); hashing shared paths at the seal (replaced and restored unseen).
+
+## TOOL-0593. A vampire line borrows the voice of the race bank its file codes (2026-11-05, extends TOOL-0527)
+
+Rule: the `v` bank has no voice of its own. Each of its lines speaks with the race bank its file name codes (`CrAtk_vDF005` is `d/f`; a name may drop the `v`), its tones and tags included (`tools/voice/ui/catalog.py#voice_group`). Generation, `voice-fill` and the views read a line's voice only through that rule. A name that codes no bank, or a borrowed bank with no voice, is refused before anything is sent; `voice-clone v` is refused. The vampire delivery is a run's `--direction`.
+
+Why: every vampire was recorded by a race actor, and those voices are already cloned; a `v` clone would spend a slot on mixed voices.
+
+Rejected: cloning `v` (one voice for twenty actors); copying race voices into `v` in `voices.json` (goes stale).

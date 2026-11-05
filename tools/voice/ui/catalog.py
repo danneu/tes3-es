@@ -191,6 +191,31 @@ def group_kind(key: str) -> str:
     return "misc" if key.split("/")[0] == "Misc" else "bank"
 
 
+# Banks with no voice of their own: each line speaks with the race bank its
+# file name codes, as a vampire's race actor recorded it (TOOL-0593).
+BORROWING_BANKS: frozenset[str] = frozenset({"v"})
+# `CrAtk_vDF005` codes the Dark Elf female bank; a few names drop the `v`.
+_BORROWED_CODE = re.compile(
+    rf"^[a-z]+_v?([{''.join(RACE_NAMES)}])([{''.join(SEX_NAMES)}])[0-9]", re.IGNORECASE)
+
+
+def voice_group(entry: dict[str, Any]) -> str:
+    """Return the group whose voice speaks a line: its own, or for a bank in
+    `BORROWING_BANKS` the race bank its file name codes. Generation, fill and
+    the views all read a line's voice through it. Raise ValueError for a
+    borrowing line whose name codes no race bank."""
+    group = str(entry["group"])
+    if group not in BORROWING_BANKS:
+        return group
+    name = str(entry["path"]).replace("\\", "/").rsplit("/", 1)[-1]
+    match = _BORROWED_CODE.match(name)
+    if match is None:
+        raise ValueError(f"{entry['path']}: a {SPECIAL_BANKS.get(group, group)} line borrows "
+                         f"the voice its file name codes (CrAtk_vDF005 is d/f), and this "
+                         f"name codes none")
+    return f"{match.group(1).casefold()}/{match.group(2).casefold()}"
+
+
 # --- script Say lines -----------------------------------------------------
 
 

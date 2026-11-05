@@ -75,6 +75,20 @@ class GroupTests(unittest.TestCase):
         self.assertEqual(catalog.group_kind("ord"), "bank")
         self.assertEqual(catalog.group_kind("Misc/chargen cap"), "misc")
 
+    def test_a_vampire_line_borrows_the_race_bank_its_name_codes(self) -> None:
+        def voice(path: str, group: str = "v") -> str:
+            return catalog.voice_group({"path": path, "group": group})
+        self.assertEqual(voice("v/CrAtk_vDF005.mp3"), "d/f")
+        self.assertEqual(voice("v\\Hit_vHM001.mp3"), "h/m")
+        self.assertEqual(voice("v/CrAtk_NF002.mp3"), "n/f")
+        self.assertEqual(voice("d/m/Hit_DM001.mp3", "d/m"), "d/m")
+        self.assertEqual(voice("Misc/slpr/Slpr_01.mp3", "Misc/slpr/slpr"), "Misc/slpr/slpr")
+
+    def test_a_vampire_line_whose_name_codes_no_bank_is_refused(self) -> None:
+        for name in ("v/hit1.mp3", "v/CrAtk_vXF001.mp3", "v/CrAtk_vF001.mp3"):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, "codes none"):
+                catalog.voice_group({"path": name, "group": "v"})
+
 
 class SayLineTests(unittest.TestCase):
     def test_the_comma_after_say_is_optional(self) -> None:
