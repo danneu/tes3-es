@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Collection, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -466,6 +466,9 @@ class State:
     in `bundles`, root first (plan/261103-1304/D10), and the catalog lists
     every layer's lines as one (D9), so a bank's history spans them (D8)."""
 
+    # Each layer's own catalog of the last load, unmerged (`load_layers`);
+    # none before the first.
+    _layer_catalogs: dict[str, catalog.Catalog] | None = None
     # Set by `listed`; a State the tests build by hand starts without it.
     _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
     # Names the command in what it prints; set again by `__init__`.
@@ -618,11 +621,13 @@ class State:
 
     # --- catalog ----------------------------------------------------------
 
-    def catalog(self, rebuild: bool = False, reload: bool = False) -> catalog.Catalog:
+    def catalog(self, rebuild: bool = False, reload: bool = False,
+                layers: Collection[str] | None = None) -> catalog.Catalog:
         """Return the catalog every layer's lines make (`catalog.merge`),
         loading it on first use or when asked: `reload` reads each layer's
-        again, as after a mod layer's rebuild (tools/voice/rebuild.py), and
-        `rebuild` also rebuilds the root's. A load runs off `_catalog_lock`,
+        again, or only those of `layers` (`load_layers`), as after a mod
+        layer's rebuild (tools/voice/rebuild.py), and `rebuild` also
+        rebuilds the root's. A load runs off `_catalog_lock`,
         which only guards the swap: a reload after a rebuild takes seconds,
         and every request reads the catalog, so they keep the old one
         meanwhile."""
@@ -632,16 +637,20 @@ class State:
         with self._reload_lock:
             if self._catalog is not None and not (rebuild or reload):
                 return self._catalog  # loaded while this one waited
-            built = self.load_layers(rebuild)
+            built = self.load_layers(rebuild, None if rebuild else layers)
             by_path = built.by_path()
             by_folded = {path.casefold(): path for path in by_path}
             with self._catalog_lock:
                 self._catalog, self._by_path, self._by_folded = built, by_path, by_folded
             return built
 
-    def load_layers(self, rebuild: bool) -> catalog.Catalog:
+    def load_layers(self, rebuild: bool,
+                    layers: Collection[str] | None = None) -> catalog.Catalog:
         """Load each layer's catalog from its cache and merge them. `rebuild`
-        rebuilds the root's. A mod layer's cache follows its built records,
+        rebuilds the root's. With `layers`, only those are loaded again and
+        the others keep their catalog of the last load, merged by the same
+        rule, so a pass that rebuilt one mod skips the root's seconds of
+        load. A mod layer's cache follows its built records,
         so it is rebuilt once `just build` rewrites them and is not forced
         here: that reads the built records again, for seconds
         (tools/voice/lines.py#built).
@@ -652,13 +661,23 @@ class State:
         raises `LayerUnreadable`: the root's entries would show on its paths,
         and a write there would land in the root (owner's choice, 2026-11-03)."""
         core = self.core()
-        root = core.load_catalog(self.vo_root, self.mods, rebuild=rebuild)
-        mods: list[tuple[str, catalog.Catalog]] = []
+        kept = self._layer_catalogs or {}
+        wanted = set(self.bundles) if layers is None or not kept else set(layers)
+        found: dict[str, catalog.Catalog] = {}
         with record.one_load():  # the mods' records share core's reads
             for bundle in self.bundles.values():
-                if bundle is not core:
-                    mods.append((bundle.layer, self.mod_catalog(bundle)))
-        return catalog.merge(core.layer, root, mods)
+                if bundle.layer not in wanted and bundle.layer in kept:
+                    found[bundle.layer] = kept[bundle.layer]
+                elif bundle is core:
+                    found[bundle.layer] = core.load_catalog(self.vo_root, self.mods,
+                                                            rebuild=rebuild)
+                else:
+                    found[bundle.layer] = self.mod_catalog(bundle)
+        merged = catalog.merge(core.layer, found[core.layer],
+                               [(name, built) for name, built in found.items()
+                                if name != core.layer])
+        self._layer_catalogs = found
+        return merged
 
     def mod_catalog(self, bundle: Bundle) -> catalog.Catalog:
         """A mod layer's catalog, its cached one read-only when stale
@@ -1118,7 +1137,7 @@ class State:
         try:
             stale = mod_rebuild.stale(self.layout, self.mod_layers())
             if not stale and self.read_only_layers():
-                self.catalog(reload=True)
+                self.catalog(reload=True, layers=self.read_only_layers())
         except Exception as failed:  # report, never kill the worker
             print(f"{self.tool}: checking the mod layers failed: {failed}",
                   file=sys.stderr, flush=True)
@@ -1194,10 +1213,11 @@ class State:
     def _run_rebuild(self, job: RebuildJob) -> None:
         """Rebuild every stale mod layer (tools/voice/rebuild.py#rebuild,
         which holds the voice tools' lock), then reload the catalog so the
-        rebuilt layers' lines are writable; no reload when the rebuild
-        returned having rebuilt nothing and the read-only layers are the
-        same. One that raised may have rebuilt a layer before the step
-        that failed, so it always reloads. The build holds no
+        rebuilt layers' lines are writable. Only the layers it rebuilt, or
+        whose read-only state flipped, are loaded again; none when the
+        rebuild returned having rebuilt nothing and none flipped. One that
+        raised may have rebuilt a layer before the step that failed, so it
+        reloads every mod layer. The build holds no
         catalog lock: core's lines stay usable. A failure keeps the build's
         error, and the reload still runs, so a layer rebuilt before it is
         writable and the failed one stays read-only.
@@ -1229,9 +1249,11 @@ class State:
             self._unexplained = 0
             error = f"{type(failed).__name__}: {failed}"
         try:
-            if not returned or rebuilt or set(self.read_only_layers()) != set(
-                    mod_rebuild.stale(self.layout, self.mod_layers())):
-                self.catalog(reload=True)
+            flipped = set(self.read_only_layers()) ^ set(
+                mod_rebuild.stale(self.layout, self.mod_layers()))
+            changed = (set(rebuilt) if returned else set(self.mod_layers())) | flipped
+            if changed:
+                self.catalog(reload=True, layers=changed)
         except Exception as failed:
             error = "\n".join(filter(None, [error, f"reloading the catalog: {failed}"]))
         if error:

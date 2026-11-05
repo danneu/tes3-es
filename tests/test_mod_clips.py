@@ -590,6 +590,21 @@ class ModVoiceUiTests(ModLayer):
         self.assertTrue(state.bundles['ed'].store.is_skipped('a/m/X7.mp3'))
         self.assertTrue(state.file_json(entry, with_duration=False)['skipped'])
 
+    def test_reloading_only_a_rebuilt_layer_equals_a_full_load(self) -> None:
+        # The pass after ed's rebuild loads ed's catalog alone and merges it
+        # with core's of the last load (State.load_layers).
+        state = self.state()
+        before = state.catalog().as_json()
+        # ed gains a line on X7, core's textless path, and is built again.
+        self.build(fx.info('n3', 'n1', 'Hmph.', sound_path='Vo\\a\\m\\X7.mp3'))
+        with mock.patch.object(server.Bundle, 'load_catalog', autospec=True,
+                               side_effect=server.Bundle.load_catalog) as loads:
+            partial = state.catalog(reload=True, layers={'ed'}).as_json()
+        self.assertEqual([call.args[0].layer for call in loads.call_args_list], ['ed'])
+        self.assertEqual(partial, self.state().catalog().as_json())
+        self.assertNotEqual(partial, before)
+        self.assertEqual(state.entry('a/m/X7.mp3')['layer'], 'ed')
+
     def test_two_mod_layers_owning_one_path_are_refused(self) -> None:
         def listing(*paths: str) -> server.catalog.Catalog:
             return server.catalog.Catalog(files=[
@@ -856,7 +871,7 @@ class ModVoiceUiTests(ModLayer):
         state.catalog(reload=True)
         state.auto_rebuild = True
         self.enterContext(mock.patch.object(rebuild, 'run_step', run))
-        return state, self.serve(state)
+        return state, self.serving_until_settled(state)
 
     def serving(self, run: Callable[[list[str], dict[str, str], Path], tuple[int, str]]
                 ) -> tuple[server.State, Callable[..., tuple[int, Any]]]:
@@ -874,7 +889,21 @@ class ModVoiceUiTests(ModLayer):
             return real(path, tone)
         self.enterContext(mock.patch.object(state, 'set_tone', side_effect=set_tone))
         self.enterContext(mock.patch.object(rebuild, 'run_step', run))
-        return state, self.serve(state)
+        return state, self.serving_until_settled(state)
+
+    def serving_until_settled(self, state: server.State) -> Callable[..., tuple[int, Any]]:
+        """`serve`, and at the end let the rebuild worker settle while the
+        test's build stand-in is still in place, so no pass of it runs a
+        real build step in a later test."""
+        call = self.serve(state)
+
+        def settle() -> None:
+            try:
+                self.quiet(call)
+            except TimeoutError:
+                pass  # a held step; the test's own cleanup releases it
+        self.addCleanup(settle)
+        return call
 
     @staticmethod
     def publish(call: Callable[..., tuple[int, Any]]) -> None:
@@ -1046,16 +1075,16 @@ class ModVoiceUiTests(ModLayer):
                 go.wait(10)
             return builds(command, env, cwd)
         state, call = self.serving(hold)
-        real_stale = rebuild.stale
+        real_check = state._check
         passes: list[int] = []
 
-        def stale(layout: Tree, layers: Any) -> list[str]:
+        def check() -> server.RebuildJob | None:
             passes.append(1)
             if len(passes) == 2:  # the check the core write below queues
                 checking.set()
                 checked.wait(10)
-            return real_stale(layout, layers)
-        self.enterContext(mock.patch.object(rebuild, 'stale', stale))
+            return real_check()
+        self.enterContext(mock.patch.object(state, '_check', check))
         self.publish(call)
         self.assertTrue(rebuilding.wait(10))
         answered: list[tuple[int, Any]] = []
@@ -1080,11 +1109,11 @@ class ModVoiceUiTests(ModLayer):
         state, call = self.serving(Builds(self.tree))
         real = server.State.load_layers
 
-        def slow(this: server.State, rebuild_root: bool) -> server.catalog.Catalog:
+        def slow(this: server.State, *args: Any) -> server.catalog.Catalog:
             if threading.current_thread() is this._worker:
                 entered.set()
                 go.wait(20)
-            return real(this, rebuild_root)
+            return real(this, *args)
         self.enterContext(mock.patch.object(server.State, 'load_layers', slow))
         self.publish(call)
         self.assertTrue(entered.wait(10))
