@@ -19,7 +19,7 @@ import unittest
 from unittest import mock
 
 import mod_fixture as fx
-from fixture_layers import write
+from fixture_layers import Declared, write
 from record_fixture import recording
 from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
@@ -303,6 +303,36 @@ class RecordTests(ModLayer):
             self.assert_current()
             dump.write_text(dump.read_text() + '\n')
             self.assert_stale(f'{re.escape(shown)} changed')
+
+    def test_a_seal_reuses_a_siblings_digests_when_its_own_record_cannot_vouch(self) -> None:
+        # TOOL-0591: pfp's seal hashed every source again (3.4 s against
+        # ED's 0.4 s) when its last record could not vouch, as after a clip
+        # landed during its chain; a sibling's record holds the same
+        # parent reads, at the same stats.
+        self.make(fx.source(), fx.core(),
+                  extra=[Declared('ed2', parent='core', mod='Other.ESP', draft=True)])
+        real_clock, real_digest = outputs.clock_ns, record.digest
+        hashed: list[str] = []
+
+        def counted(path: str) -> str | None:
+            hashed.append(path)
+            return real_digest(path)
+        core = str(self.tree.plugin_dirs('core')[0])
+        # The fixture was written just now; the clock reads late enough to
+        # trust its stats.
+        with mock.patch.object(outputs, 'clock_ns',
+                               lambda folder: real_clock(folder) + 10 * record.RACY_NS):
+            self.record_build()
+            own = record.record_path(self.tree, 'ed')
+            write(record.record_path(self.tree, 'ed2'), own.read_text())
+            own.write_text(json.dumps({'version': record.VERSION, 'kind': record.RECORDS,
+                                       'layer': 'ed', 'problem': 'x changed during the chain',
+                                       'built': None}))
+            with mock.patch.object(record, 'digest', counted):
+                self.record_build()
+        self.assertTrue(hashed)
+        self.assertEqual([path for path in hashed if path.startswith(core)], [])
+        self.assertIsNone(self.sealed()['problem'])
 
     def test_masters_and_programs_resolve_again_at_each_check(self) -> None:
         # A check takes MW_DATA and TES3CONV from its own environment: the

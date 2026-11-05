@@ -586,8 +586,8 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     name = layout.layer(layer).id
     built = product(layout, name, kind)
     target = record_path(layout, name, kind)
-    previous = load(target)
-    sealer = Sealer(layout, name, Traces(folders, started), started, previous, kind)
+    sealer = Sealer(layout, name, Traces(folders, started), started,
+                    reusable(layout, name, kind), kind)
     out: Record = {'version': VERSION, 'kind': kind, 'layer': name, 'started_ns': started,
                    'problem': None}
     try:
@@ -615,6 +615,25 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     temporary.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     os.replace(temporary, target)
     return out
+
+
+def reusable(layout: Tree, name: str, kind: str) -> Record | None:
+    """The record whose digests a seal of `name`'s `kind` record reuses for
+    a file whose stat is the one it holds (`Sealer.known`): the layer's own
+    last one, or, when that cannot vouch, the first sibling's of the same
+    kind that can, since siblings share their parent's reads. Without one,
+    a seal hashes every source again (TOOL-0591)."""
+    own = load(record_path(layout, name, kind))
+    if own is not None and not own.get('problem'):
+        return own
+    parent = layout.layer(name).parent
+    for other in layout.layers:
+        if other == name or parent is None or layout.layer(other).parent != parent:
+            continue
+        found = load(record_path(layout, other, kind))
+        if found is not None and not found.get('problem'):
+            return found
+    return None
 
 
 def load(path: Path) -> Record | None:

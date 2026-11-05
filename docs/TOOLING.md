@@ -1323,3 +1323,11 @@ Rule: `tools/tree/shared.py#read_json` keeps each parse of a file under `layers/
 Why: a voice-tool rebuild of both mods parsed core's 8,626 files five times; JSON decoding was 63% of a mod catalog's build (6.6 s profiled).
 
 Rejected: a path, size and mtime key (TOOL-0405); untraced entries, like byte code (a bad one passes unseen).
+
+## TOOL-0591. A seal reuses a sibling's digests when its own record cannot vouch (2026-11-05, extends TOOL-0578)
+
+Rule: a seal reuses a source's digest when its stat is the one a record holds (`tools/build/record.py#Sealer`). That record is the layer's own last one, or, when that one is missing or cannot vouch, the first sibling's of the same kind that can (`tools/build/record.py#reusable`). Siblings share their parent's reads.
+
+Why: pfp's seal took 3.4 s against ED's 0.4 s in one voice-tool rebuild. One read-only profile: with a good last record pfp sealed in 1.19 s and ED in 1.07 s, and with none pfp took 2.38 s, 1.11 s of it hashing 17,334 sources. A clip published during pfp's chain leaves its record unverified.
+
+Rejected: always merging every sibling's digests (loads more records on every seal for no gain).

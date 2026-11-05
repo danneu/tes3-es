@@ -31,9 +31,10 @@ class Fixture(unittest.TestCase):
         self.root = Path(temp.name)
 
     def make(self, records: list[Record], core: dict[str, list[Record]],
-             store: list[Record] | None = None, clips: tuple[str, ...] = ('a/m/X1.mp3',)
-             ) -> layout.Tree:
-        tree = fx.make(self.root, records=records, core_files=core, store=store, draft=True)
+             store: list[Record] | None = None, clips: tuple[str, ...] = ('a/m/X1.mp3',),
+             extra: list[Declared] | None = None) -> layout.Tree:
+        tree = fx.make(self.root, records=records, core_files=core, store=store, draft=True,
+                       extra=extra)
         override = layout.override(tree)
         override.__enter__()
         self.addCleanup(override.__exit__, None, None, None)
