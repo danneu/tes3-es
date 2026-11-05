@@ -45,6 +45,9 @@ TAG_COUNTS: int = 5
 # How many rebuild passes a mod line's write waits through for its layer to
 # be current before it gives up (State.await_fresh).
 AWAIT_PASSES: int = 3
+# Seconds an idle rebuild event stream waits before a keep-alive comment,
+# which is also how soon it notices a page that went away.
+STREAM_KEEPALIVE: float = 15.0
 
 REPO_ROOT: Path = ROOT
 # The Solid UI as Vite builds it (plan/261024-1212/D2), served under /static.
@@ -190,8 +193,11 @@ class RebuildJob:
     message. A `superseded` job went stale during its build and another
     pass follows it: no failure (State._run_rebuild)."""
 
-    def __init__(self, job_id: str, layers: list[str], auto: bool = False) -> None:
+    def __init__(self, job_id: str, layers: list[str], auto: bool = False,
+                 on_change: Callable[[], None] = lambda: None) -> None:
         self.id = job_id
+        # Tells the event streams (State.changed); called with no lock held.
+        self.on_change = on_change
         self.layers = layers
         self.auto = auto
         self.superseded = False
@@ -206,11 +212,13 @@ class RebuildJob:
         """Keep a progress line of the rebuild (tools/voice/rebuild.py#rebuild)."""
         with self.lock:
             self.notes.append(text)
+        self.on_change()
 
     def step(self, layer: str, done: int, total: int, label: str) -> None:
         """Keep a layer's place in the rebuild (tools/voice/rebuild.py#Progress)."""
         with self.lock:
             self.progress[layer] = {"done": done, "total": total, "step": label}
+        self.on_change()
 
     def snapshot(self) -> dict[str, Any]:
         """Return the JSON status of the job."""
@@ -505,6 +513,11 @@ class State:
         self._writes = 0
         self._worker: threading.Thread | None = None
         self._passes = 0  # worker passes ended, for `await_fresh`
+        # Bumped on each change of the rebuild status (`changed`); the
+        # event streams wait on it, and `streams` counts the open ones.
+        self._events = threading.Condition()
+        self._version = 0
+        self.streams = 0
         self._unexplained = 0  # StillStale passes in a row with no write behind them
         self.progress_worker: Coalesced | None = None
 
@@ -1065,7 +1078,7 @@ class State:
             job = self._queued_job or self.rebuild_job
             if job is not None and job.snapshot()["running"]:
                 return job
-            job = RebuildJob(uuid.uuid4().hex[:12], layers)
+            job = RebuildJob(uuid.uuid4().hex[:12], layers, on_change=self.changed)
             self.rebuild_job = self._queued_job = job
             self.jobs[job.id] = job
             self._wake()
@@ -1089,12 +1102,14 @@ class State:
         it ends, `request_check`."""
         with self._rebuild_cv:
             self._writes += 1
+        self.changed()
         try:
             yield
         finally:
             self.request_check()  # before the count drops, so no gap shows idle
             with self._rebuild_cv:
                 self._writes -= 1
+            self.changed()
 
     def _wake(self) -> None:
         """Start the rebuild worker once and wake it; `_rebuild_cv` held."""
@@ -1102,6 +1117,7 @@ class State:
             self._worker = threading.Thread(target=self._rebuild_loop, daemon=True)
             self._worker.start()
         self._rebuild_cv.notify_all()
+        self.changed()
 
     def _rebuild_loop(self) -> None:
         """The rebuild worker: one pass at a time, each a queued click's job
@@ -1114,6 +1130,7 @@ class State:
                 job, self._queued_job = self._queued_job, None
                 self._checking = job is None
                 self._check_wanted = False
+            self.changed()
             try:
                 if job is None:
                     job = self._check()
@@ -1121,6 +1138,7 @@ class State:
                 with self._rebuild_cv:
                     self._checking = False
                     self._rebuild_cv.notify_all()
+                self.changed()
             try:
                 if job is not None:
                     self._run_rebuild(job)
@@ -1128,6 +1146,7 @@ class State:
                 with self._rebuild_cv:
                     self._passes += 1
                     self._rebuild_cv.notify_all()
+                self.changed()
 
     def _check(self) -> RebuildJob | None:
         """A check pass: an `auto` job for the stale mod layers, or a click's
@@ -1146,7 +1165,8 @@ class State:
             job = self._queued_job
             self._queued_job = None
             if job is None and stale:
-                job = RebuildJob(uuid.uuid4().hex[:12], stale, auto=True)
+                job = RebuildJob(uuid.uuid4().hex[:12], stale, auto=True,
+                                 on_change=self.changed)
             if job is not None:
                 self.rebuild_job = job
                 self.jobs[job.id] = job
@@ -1210,6 +1230,31 @@ class State:
                 "job": job.snapshot() if job is not None else None,
                 "checking": checking}
 
+    def changed(self) -> None:
+        """Tell the event streams the rebuild status may have moved
+        (Handler.stream_rebuild); safe with `_rebuild_cv` held."""
+        with self._events:
+            self._version += 1
+            self._events.notify_all()
+
+    def wait_changed(self, seen: int | None, timeout: float) -> int:
+        """The rebuild status's version once it differs from `seen`, or
+        after `timeout` seconds, whichever is first."""
+        with self._events:
+            self._events.wait_for(lambda: self._version != seen, timeout)
+            return self._version
+
+    @contextmanager
+    def streaming(self) -> Iterator[None]:
+        """Count an open event stream for as long as the block runs."""
+        with self._events:
+            self.streams += 1
+        try:
+            yield
+        finally:
+            with self._events:
+                self.streams -= 1
+
     def _run_rebuild(self, job: RebuildJob) -> None:
         """Rebuild every stale mod layer (tools/voice/rebuild.py#rebuild,
         which holds the voice tools' lock), then reload the catalog so the
@@ -1262,6 +1307,7 @@ class State:
             job.rebuilt = rebuilt
             job.error = error
             job.running = False
+        self.changed()
 
     def _still_stale(self) -> bool:
         """After a pass whose layer went stale during its build, whether
@@ -1691,6 +1737,37 @@ class Handler(BaseHTTPRequestHandler):
         """Send the `{"error": ...}` shape the UI expects."""
         self.send_json({"error": message}, status=status)
 
+    def stream_rebuild(self) -> None:
+        """GET /api/rebuild/events: the rebuild status (State.rebuild_json)
+        as server-sent events, one when the stream opens and one each time
+        it changes, with a keep-alive comment after `STREAM_KEEPALIVE` idle
+        seconds. The page holds one stream instead of polling
+        (web/src/rebuild.js); it ends when the page goes away, which the
+        next write finds out."""
+        state = self.state
+        self.send_response(200)
+        self.send_header("content-type", "text/event-stream; charset=utf-8")
+        self.send_header("cache-control", "no-store")
+        self.end_headers()
+        self.close_connection = True  # no length: the stream ends the connection
+        seen: int | None = None
+        last = ""
+        with state.streaming():
+            try:
+                while True:
+                    version = state.wait_changed(seen, STREAM_KEEPALIVE)
+                    if version == seen:
+                        self.wfile.write(b": keep-alive\n\n")
+                    else:
+                        seen = version
+                        shown = json.dumps(state.rebuild_json(), ensure_ascii=False)
+                        if shown != last:
+                            last = shown
+                            self.wfile.write(f"data: {shown}\n\n".encode("utf-8"))
+                    self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError, TimeoutError):
+                return
+
     def send_file(self, path: Path, content_type: str) -> None:
         """Send a file, honouring a single Range header."""
         if not path.is_file():
@@ -1820,6 +1897,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if raw == ["rebuild"]:
             self.send_json(state.rebuild_json())
+            return
+        if raw == ["rebuild", "events"]:
+            self.stream_rebuild()
             return
         if raw == ["review"]:
             self.send_json({"queue": state.review_queue(), "history": state.review_history()})

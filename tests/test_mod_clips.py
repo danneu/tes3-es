@@ -837,6 +837,7 @@ class ModVoiceUiTests(ModLayer):
         self.addCleanup(httpd.server_close)
         self.addCleanup(httpd.shutdown)
         port = httpd.server_address[1]
+        self.port = port
 
         def call(method: str, path: str, body: Record | None = None) -> tuple[int, Any]:
             connection = HTTPConnection('127.0.0.1', port, timeout=10)
@@ -1124,6 +1125,65 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})[0], 200)
         go.set()
         self.assertEqual(self.quiet(call)['read_only'], {})
+
+    def test_the_rebuild_event_stream_pushes_each_change_and_ends_with_the_page(self) -> None:
+        rebuilding, go = threading.Event(), threading.Event()
+        self.addCleanup(go.set)
+        builds = Builds(self.tree)
+
+        def hold(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, str]:
+            if 'tools.mods.generate' in command:
+                rebuilding.set()
+                go.wait(10)
+            return builds(command, env, cwd)
+        state, call = self.serving(hold)
+        # Meant to fire: an idle stream's keep-alive, and how soon it sees
+        # the page close.
+        self.enterContext(mock.patch.object(server, 'STREAM_KEEPALIVE', 0.05))
+        stream = HTTPConnection('127.0.0.1', self.port, timeout=10)
+        self.addCleanup(stream.close)
+        stream.request('GET', '/api/rebuild/events')
+        response = stream.getresponse()
+        self.assertEqual((response.status, response.getheader('content-type')),
+                         (200, 'text/event-stream; charset=utf-8'))
+
+        def event() -> Record:
+            """The next event's data, past any keep-alive comment."""
+            data = ''
+            while True:
+                line = response.readline().decode('utf-8')
+                if not line:
+                    raise EOFError('the stream ended')
+                if line.startswith('data: '):
+                    data = line[len('data: '):]
+                elif line == '\n' and data:
+                    return cast(Record, json.loads(data))
+
+        self.assertEqual(event(), {'read_only': {}, 'job': None, 'checking': False})
+        self.publish(call)
+        self.assertTrue(rebuilding.wait(10))
+        while True:
+            shown = event()
+            if (shown['job'] or {}).get('progress', {}).get('ed', {}).get('step') == 'generating':
+                break
+        self.assertEqual(shown['job']['progress']['ed'], {'done': 2, 'total': 4,
+                                                          'step': 'generating'})
+        go.set()
+        while shown['checking'] or shown['job']['running']:
+            shown = event()
+        self.assertEqual((shown['job']['rebuilt'], shown['job']['error']), (['ed'], None))
+        line = ''
+        while not line.startswith(':'):  # idle now: a keep-alive comes
+            line = response.readline().decode('utf-8')
+        self.assertEqual(line, ': keep-alive\n')
+        self.assertEqual(state.streams, 1)
+        response.close()  # the page goes away
+        stream.close()
+        deadline = time.monotonic() + 10
+        while state.streams:
+            if time.monotonic() > deadline:
+                raise TimeoutError('the stream outlived its page')
+            time.sleep(0.02)
 
     def test_a_pass_that_rebuilds_a_layer_then_fails_reloads_the_catalog(self) -> None:
         # ed rebuilds, then a later layer's step fails, so `rebuild` raises

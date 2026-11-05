@@ -87,6 +87,6 @@ document.addEventListener("keydown", (ev) => {
   else if (view() === "bank") bankKey(ev);
 });
 
-followRebuilds(); // a page opened while a rebuild runs follows it
 await loadStatus();
 await loadGroups();
+followRebuilds(); // a page opened while a rebuild runs follows it
