@@ -261,7 +261,7 @@ its line in its commit; one superseding another deletes it and its cite
 - `lint` also fails a lone "d" in a name and a name over its list's pixel budget (`layers/core/tables/font-widths.txt`). (TOOL-0087, TOOL-0301, TOOL-0374)
 - `typography` gates marks, spaces, invisible characters, quotes, "--", lowered capitals, numbers, gold, months, "Lord", placeholders (glued letters fail) and book tags; its name rules count apart, core ratcheted. `topic-graph`, `topic-collisions` and `links` are diagnostics. (TOOL-0301, TOOL-0464, TOOL-0500)
 - `tools/tree/keeps.py` reads every TSV exception file; a stale row fails, save in `variety-keep.txt` and `spell-nofix.txt`; `reasons` fails a keep, errata or lead row with no reason; a row marks a finding that is no fault, never unfinished work. (TOOL-0181, TOOL-0555)
-- A keep row's pinned column holds the exact text it judged (`Keeps.key`): `audience-keep` and `speaker-sex-keep` spanish, `twins-keep` variants (sorted wordings); an edit leaves the row stale and the finding judged afresh. (TOOL-0550)
+- A keep row's pinned column matches what it judged exactly (`Keeps.key`): `audience-keep`, `speaker-sex-keep` spanish; `twins-keep` sorted variants; `clash-keep` a pin of both mods' changes, not inherited words; a change stales it, judged afresh. (TOOL-0550, TOOL-0579)
 - No git hook: the committer runs a full `just check` before a commit; unit tests run git with no `GIT_*` variable. (TOOL-0526)
 - `just changed [ref]` lists each player-visible text the working tree changes against HEAD (or ref) in every layer's plugins, stores and ini: plugin, record, old, new; `just precommit` runs `just check`, then it, before a commit. (TOOL-0549)
 - `docs/checks.md` gives each check of the set its guard, report, fix tool, keep file and entry; a unit test holds it to `commands_for`; a new check, tool or keep file updates it in its commit. (TOOL-0529)
@@ -278,7 +278,7 @@ its line in its commit; one superseding another deletes it and its cite
 - `lint` fails a multi-word Npc name's word lowered in a name the English capitalizes; a `proper-nouns.tsv` row fixes it. (TOOL-0459)
 - `speaker-sex` gates at 0 a spoken line a woman can say and reach that describes its speaker in the masculine, save `speaker-sex-keep.tsv` rows; a Not- filter bars only a match. (TOOL-0462, TOOL-0492)
 - `audience` gates at 0 a spoken line (one a mod or the errata defines, or whose speaker an Npc of one turns to another sex) two shipped builds (core, core with each mod layer, the bundle) give one text but another player-sex audience; an `audience-keep.tsv` row excuses only the exact Spanish it judged. (TOOL-0547)
-- `just ctx` and batch items show a record's errata, lead and keep rows and their cites, and a spoken line's `audience` in each shipped build (`tools/checks/audience.py#Hearing`; a mod layer's line is seen from its own builds, core's too where it keeps core's Spanish); where builds differ, the Spanish names neither sex, and briefs judge by it, not filters alone. (TOOL-0548, TOOL-0554)
+- `just ctx` and batch items show a record's errata, lead and keep rows and cites, and a spoken line's `audience` per shipped build (`tools/checks/audience.py#Hearing`; a mod line's from its builds, plus core's where it keeps core's Spanish); where they differ the Spanish names neither sex; briefs judge by it, not filters alone. (TOOL-0548, TOOL-0554)
 
 ## Release
 

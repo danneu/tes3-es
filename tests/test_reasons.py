@@ -88,7 +88,8 @@ class ReasonsTest(unittest.TestCase):
               '# type\tid\tfield\tnote\nNpc\t100\t*\tAn Npc of the same id.\n')
         write(self.tree.place('core', 'variety-keep'), 'DialogueInfo:100 # archaic\n')
         write(self.tree.place('mod', 'clash-keep'),
-              '# layer\trecord\tnote\ncore\tDialogueInfo:hello:100\tThe mod holds it.\n')
+              '# layer\trecord\tpin\tnote\n'
+              'core\tDialogueInfo:hello:100\t0123456789abcdef\tThe mod holds it.\n')
         self.found = reasons.Reasons(self.tree)
 
     def test_a_line_gathers_its_rows_from_every_file_and_layer(self) -> None:
@@ -195,7 +196,7 @@ class CheckTest(unittest.TestCase):
               LEADS.replace('The owner ruled it.', ''))
         write(self.tree.place('core', 'variety-keep'), 'DialogueInfo:100\n')
         write(self.tree.place('mod', 'clash-keep'),
-              '# layer\trecord\tnote\ncore\tDialogueInfo:hello:100\t \n')
+              '# layer\trecord\tpin\tnote\ncore\tDialogueInfo:hello:100\t0123456789abcdef\t \n')
         write(self.tree.place('core', 'link-keep'), '100\tHello\twhy\n')
         write(self.tree.place('core', 'spell-allow'), 'palabra\n')
         write(self.tree.place('mod', 'spell-allow'), 'vocablo #\n')

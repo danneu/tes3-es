@@ -190,7 +190,20 @@ the build reads instead (RI4).
 ## Commit progress
 
 - [x] C1. fix(build): a mod layer is current while everything its build read is unchanged
-- [ ] C2. fix(checks): pin each clash-keep row to the changes it judged
+- [x] C2. fix(checks): pin each clash-keep row to the changes it judged
 - [ ] C3. feat(checks): the mod speaker-sex check judges lines a mod lets a woman say
 - [ ] C4. feat(mods): a mod layer carries and splits a parent line a woman now says
   - Only if C3 finds a line in today's mods (D5); otherwise dropped, with a note.
+
+## Implementation notes
+
+- C2: the pin leaves out the Spanish cell name in a Cell or NotCell
+  filter of the parent's split lines (`tools/checks/layer_clash.py#split_logic`),
+  so a core cell rename, which is inherited wording, does not stale a row.
+
+## Follow Up
+
+- [ ] FU1. A `clash-keep` row's note can rest on a record its pin does not
+  cover: the Louis Beauchamp row relies on Expansion Delay's script
+  `h11_Beauchamp` declaring `NoLore`, and an edit to that script leaves
+  the row standing (`layers/expansion-delay/keep/clash-keep.tsv`).

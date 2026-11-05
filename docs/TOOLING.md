@@ -1235,3 +1235,11 @@ Rule: Each step of a mod build chain records its reads (`tools/checks/trace.py#i
 Why: mtimes missed a file put back or changed mid-chain; every core publish staled both mods (plan/261104-1800/D1, I1, I2).
 
 Rejected: mtimes; hand-kept input lists (miss what code reads).
+
+## TOOL-0579. A clash-keep row is pinned to the changes it judged (2026-11-04)
+
+Rule: a `clash-keep` row (layer, record, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. A row whose clash changed fails, naming the new pin to write once the clash is judged again.
+
+Why: a row named only the record, so a second fix by PfP would be lost under Expansion Delay while the row passed (plan/261104-1800/D2, I3).
+
+Rejected: pinning the built records, which carry core's Spanish, so a core rewording would stale the row; a column per judged field.

@@ -1849,26 +1849,150 @@ class RunnerTests(Fixture):
         self.assertEqual(runner.fingerprint(self.tree)['sources'], {'ed': None})
 
 
-class ClashTests(unittest.TestCase):
-    """PO9: two sibling mod layers that emit one record."""
+class ClashTests(Fixture):
+    """PO9 of the Expansion Delay plan, and plan/261104-1800/PO4: two
+    sibling mod layers that emit one record, `ed` first, and the pin that
+    binds a `clash-keep` row to the changes it judged."""
+
+    KEY = ('DialogueInfo', 'kept', 'k2')
+
+    def later(self) -> list[Record]:
+        """The later layer's source: its own change to `kept`'s k2."""
+        return [fx.header([]), fx.topic('kept'),
+                fx.info('k2', 'k1', 'Kept two.', speaker_class='Guard')]
+
+    def make_two(self, core_files: dict[str, list[Record]] | None = None) -> layout.Tree:
+        """A fresh tree of core, `ed` and `ed2`, in its own folder, so a
+        test's subtests each start over."""
+        self.root = Path(tempfile.mkdtemp(dir=self.root))
+        tree = self.make(core_files=core_files,
+                         extra=[Declared('ed2', parent='core', mod='Two.esp',
+                                         deviations='EDB')])
+        fx.write_source(tree, 'ed2', self.later())
+        return tree
+
+    def run_check(self) -> tuple[int, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = layer_clash.main(['--layer', 'ed2'])
+        return code, out.getvalue()
+
+    def pin(self) -> str:
+        (other, key, pin), = layer_clash.clashes(self.tree, 'ed2')
+        self.assertEqual((other, key), ('ed', self.KEY))
+        return pin
+
+    def judge(self) -> str:
+        """Write the row that excuses today's clash, and return its pin."""
+        pin = self.pin()
+        write(self.tree.place('ed2', 'clash-keep'),
+              f'# layer\trecord\tpin\tnote\ned\tDialogueInfo:kept:k2\t{pin}\tthe same line\n')
+        self.assertEqual(self.run_check()[0], 0)
+        return pin
+
+    def assert_outgrown(self, old: str) -> None:
+        """The row no longer excuses the clash: both fail, and the check
+        prints the new pin."""
+        new = self.pin()
+        self.assertNotEqual(new, old)
+        code, out = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn('layer-clash: 1 clashes, 1 stale (1 kept)', out)
+        self.assertIn(f'judged it at pin {old}: re-judge the clash, and write pin {new}', out)
+
+    def edit_source(self, layer: str, change: Any) -> None:
+        """Rewrite a layer's source with `change` applied to its k2."""
+        records = fx.source() if layer == 'ed' else self.later()
+        line = next(r for r in records if r.get('id') == 'k2')
+        change(line)
+        fx.write_source(self.tree, layer, records)
 
     def test_a_clash_fails_unless_the_later_layer_names_it(self) -> None:
-        with tempfile.TemporaryDirectory() as temp:
-            tree = fx.make(Path(temp), extra=[Declared('ed2', parent='core', mod='Two.esp')])
-            with layout.override(tree):
-                fx.write_source(tree, 'ed2', [fx.header([]), fx.topic('kept'),
-                                              fx.info('k2', 'k1', 'Kept two.')])
-                self.assertEqual(layer_clash.clashes(tree, 'ed'), [])
-                self.assertEqual(layer_clash.clashes(tree, 'ed2'),
-                                 [('ed', ('DialogueInfo', 'kept', 'k2'))])
-                out = io.StringIO()
-                with contextlib.redirect_stdout(out):
-                    self.assertEqual(layer_clash.main(['--layer', 'ed2']), 1)
-                self.assertIn('layer-clash: 1 clashes, 0 stale (0 kept)', out.getvalue())
-                write(tree.place('ed2', 'clash-keep'),
-                      '# layer\trecord\tnote\ned\tDialogueInfo:kept:k2\tthe same line\n')
-                with contextlib.redirect_stdout(io.StringIO()):
-                    self.assertEqual(layer_clash.main(['--layer', 'ed2']), 0)
+        tree = self.make_two()
+        self.assertEqual(layer_clash.clashes(tree, 'ed'), [])
+        code, out = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn(f'ed2 and ed both emit DialogueInfo:kept:k2 (pin {self.pin()})', out)
+        self.assertIn('layer-clash: 1 clashes, 0 stale (0 kept)', out)
+        self.judge()
+
+    def test_a_row_without_its_clash_is_stale(self) -> None:
+        self.make_two()
+        self.judge()
+        fx.write_source(self.tree, 'ed2', [fx.header([]), fx.topic('kept')])
+        code, out = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn('layer-clash: stale clash-keep.tsv:2', out)
+        self.assertIn('layer-clash: 0 clashes, 1 stale (1 kept)', out)
+
+    def test_a_logic_only_change_by_the_earlier_layer_outgrows_the_row(self) -> None:
+        for name, change in (
+                ('filter', lambda r: r.update(filters=[fx.not_cell('Hallway')])),
+                ('script', lambda r: r.update(script_text='Journal BM_Rumors 50'))):
+            with self.subTest(name):
+                self.make_two()
+                old = self.judge()
+                self.edit_source('ed', change)
+                self.assert_outgrown(old)
+
+    def test_a_change_by_the_later_layer_outgrows_the_row(self) -> None:
+        self.make_two()
+        old = self.judge()
+        self.edit_source('ed2', lambda r: r.update(speaker_class='Scout'))
+        self.assert_outgrown(old)
+
+    def test_an_overrides_row_of_either_layer_outgrows_the_row(self) -> None:
+        for layer, tag in (('ed', 'ED'), ('ed2', 'EDB')):
+            with self.subTest(layer):
+                self.make_two()
+                old = self.judge()
+                write(self.tree.place(layer, 'deviations'),
+                      f'# Deviations\n\n## DEV-{tag}-1. A declared change (2026-10-24)\n'
+                      'Source: a.\nOurs: b.\nRecords: k2.\nWhy: c.\n')
+                write(self.tree.place(layer, 'overrides'),
+                      '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+                      f'DialogueInfo:kept:k2\tunsplit\t-\tDEV-{tag}-1: a test row\n')
+                self.assert_outgrown(old)
+
+    def test_a_changed_half_outgrows_the_row(self) -> None:
+        """Another half (a speaker-sex copy for the twin), or the same
+        halves splitting in another slot."""
+        moved = SexSplitTests.core()
+        for rec in moved['04_Dialogue/0002_kept.json']:
+            if rec.get('filters'):
+                rec['filters'] = [dict(rec['filters'][0], index=4)]
+        for name, core in (('another half', SexSplitTests.core(speaker=True)),
+                           ('another slot', moved)):
+            with self.subTest(name):
+                self.make_two(core_files=SexSplitTests.core())
+                old = self.judge()
+                for inside, recs in core.items():
+                    write(self.tree.plugin_dirs('core')[0] / inside, json.dumps(recs))
+                self.assert_outgrown(old)
+
+    def test_a_remapped_key_outgrows_the_row(self) -> None:
+        self.make_two()
+        self.judge()
+        write(self.tree.place('core', 'topics'),
+              '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              f'{fx.MASTER}\tTopic\tkept\tguardado\t\n{fx.MASTER}\tTopic\trumors\trumores\t\n')
+        code, out = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn('ed2 and ed both emit DialogueInfo:guardado:k2 (pin ', out)
+        self.assertIn('layer-clash: 1 clashes, 1 stale (1 kept)', out)
+
+    def test_inherited_wording_and_a_neighbours_link_leave_the_row_standing(self) -> None:
+        self.make_two(core_files=SexSplitTests.core())
+        old = self.judge()
+        core = SexSplitTests.core()
+        for rec in core['04_Dialogue/0002_kept.json']:
+            if rec.get('id') in ('k2', 'k2F'):
+                rec['text'] = str(rec['text']) + ' Otra vez.'
+        for inside, recs in core.items():
+            write(self.tree.plugin_dirs('core')[0] / inside, json.dumps(recs))
+        self.edit_source('ed', lambda r: r.update(prev_id='', next_id='k3'))
+        self.assertEqual(self.pin(), old)
+        self.assertEqual(self.run_check()[0], 0)
 
 
 if __name__ == '__main__':

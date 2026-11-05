@@ -600,11 +600,17 @@ has:
 
 ### `layer-clash`
 
-- Guards: no two mod layers emit the same record unseen.
-- Report: none.
+- Guards: no two mod layers emit the same record unseen, and no keep row
+  excuses a clash after either layer's change to the record changed.
+- Report: each clash prints its pin; one a row no longer excuses names
+  the row and its old pin.
 - Fix: leave the record to one layer.
-- Keep: `layers/<layer>/keep/clash-keep.tsv` (earlier layer, record, note).
-- Rule: TOOL-0491.
+- Keep: `layers/<layer>/keep/clash-keep.tsv` (earlier layer, record, pin,
+  note). Copy the pin from the check's line. It binds both layers' changes
+  to the record and the halves the build emits for it, not inherited
+  wording, so a change to either leaves the row stale: re-read both
+  layers' records, and write the new pin only if the note still holds.
+- Rule: TOOL-0491, TOOL-0579.
 
 ## Voice toolchain
 
