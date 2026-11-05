@@ -783,6 +783,71 @@
     "reviewed": "2026-11-04T21:18:24Z",
     "tool": "none"
   },
+  "v/CrAtk_vBM001.mp3": {
+    "marked": "2026-11-05T20:21:38Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vBM002.mp3": {
+    "marked": "2026-11-05T20:21:40Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vBM003.mp3": {
+    "marked": "2026-11-05T20:21:41Z",
+    "reason": "grunt; keeps the English",
+    "tool": "none"
+  },
+  "v/CrAtk_vBM004.mp3": {
+    "marked": "2026-11-05T20:21:43Z",
+    "reason": "grunt; keeps the English",
+    "tool": "none"
+  },
+  "v/CrAtk_vIF001.mp3": {
+    "marked": "2026-11-05T20:22:12Z",
+    "reason": "grunt; keeps the English",
+    "tool": "none"
+  },
+  "v/CrAtk_vIF002.mp3": {
+    "marked": "2026-11-05T20:22:13Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vIF003.mp3": {
+    "marked": "2026-11-05T20:22:14Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vIF004.mp3": {
+    "marked": "2026-11-05T20:22:15Z",
+    "reason": "grunt; keeps the English",
+    "tool": "none"
+  },
+  "v/CrAtk_vKM003.mp3": {
+    "marked": "2026-11-05T20:22:29Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vKM004.mp3": {
+    "marked": "2026-11-05T20:22:30Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vNF002.mp3": {
+    "marked": "2026-11-05T20:22:34Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vNF003.mp3": {
+    "marked": "2026-11-05T20:22:35Z",
+    "reason": "no speech",
+    "tool": "none"
+  },
+  "v/CrAtk_vNF004.mp3": {
+    "marked": "2026-11-05T20:22:36Z",
+    "reason": "grunt; keeps the English",
+    "tool": "none"
+  },
   "w/f/CrAtk_WF001.mp3": {
     "marked": "2026-11-05T17:58:26Z",
     "reason": "no speech",
@@ -830,10 +895,22 @@
     "voice_id": "JhgUsmF7v5KtVgmK1BT1",
     "voice_name": "Wood Elf, female (auto, neutral)"
   },
+  "w/m/CrAtk_WM001.mp3": {
+    "marked": "2026-11-05T20:02:01Z",
+    "reason": "no speech",
+    "reviewed": "2026-11-05T20:02:01Z",
+    "tool": "none"
+  },
   "w/m/CrAtk_WM002.mp3": {
     "marked": "2026-11-05T19:45:32Z",
     "reason": "no speech",
     "reviewed": "2026-11-05T19:45:32Z",
+    "tool": "none"
+  },
+  "w/m/CrAtk_WM003.mp3": {
+    "marked": "2026-11-05T20:18:25Z",
+    "reason": "no speech",
+    "reviewed": "2026-11-05T20:18:25Z",
     "tool": "none"
   },
   "w/m/CrAtk_WM004.mp3": {
@@ -873,6 +950,35 @@
     },
     "source_text": "Esas heridas son graves, forastero. Deberías buscar una cura cuanto antes.",
     "text": "Esas heridas son graves, forastero. Deberías buscar una cura cuanto antes.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "WbeOo3SmF0Fl6dGJYQUm",
+    "voice_name": "Wood Elf, male (auto, neutral)"
+  },
+  "w/m/Hlo_WM130F.mp3": {
+    "candidate": "01a1ad4b-ff33-7640-b5fa-37361ce92ad9",
+    "checks": {
+      "english": 4.154,
+      "mean_volume": -19.1,
+      "pause": 0.315,
+      "ratio": 1.29
+    },
+    "direction": "sassy",
+    "duration": 5.36,
+    "language_code": "es",
+    "loudness_target": -18.34,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-05T20:18:16Z",
+    "review": "approved",
+    "reviewed": "2026-11-05T20:18:16Z",
+    "seed": 854131569,
+    "sent": "Esas heridas son graves, forastera. Deberías buscar una cura cuanto antes.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "Esas heridas son graves, forastera. Deberías buscar una cura cuanto antes.",
+    "text": "Esas heridas son graves, forastera. Deberías buscar una cura cuanto antes.",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "WbeOo3SmF0Fl6dGJYQUm",
