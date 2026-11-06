@@ -2,6 +2,7 @@
 import json
 import os
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -17,6 +18,16 @@ from tools.voice.voice_stale import recorded_texts
 
 MALE = "Vo\\n\\m\\Hlo_1.mp3"
 OWN = "Vo\\n\\m\\Hlo_1F.mp3"
+
+
+def bare_state() -> server.State:
+    """A State with no `__init__`, for tests that set only the parts they
+    use; a promote or a removal counts toward the mods' debt, so it has that
+    counter and its lock (tools/voice/ui/server.py#State._count_publish)."""
+    state = object.__new__(server.State)
+    state._rebuild_cv = threading.Condition()
+    state._published = 0
+    return state
 
 
 def bundle(root: Path, **given: Any) -> server.Bundle:
@@ -300,7 +311,7 @@ class ServerTest(unittest.TestCase):
     tools: the candidate is a file written by the fixture."""
 
     def state(self, fixture: Fixture, built: catalog.Catalog) -> server.State:
-        state = object.__new__(server.State)
+        state = bare_state()
         state.bundles = {"core": bundle(
             fixture.plugin.parent, store=fixture.store, spanish_root=fixture.audio,
             audio_cache=fixture.cache, plugins=[("Morrowind", fixture.plugin)])}

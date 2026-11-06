@@ -77,24 +77,30 @@ function Status() {
 }
 
 /* Mod rebuilds (rebuild.js), shown while a mod layer is read-only for its
-   stale build, while a rebuild runs, with a bar of each layer's steps, and
-   after one fails, with the build's error. "Rebuild mods" is the manual
-   fallback; a write starts the same rebuild by itself. */
+   stale build, with each one's debt (plan/261106-1010/D5): why, and the
+   clips published since it was last current, or that it was stale at start; while
+   a rebuild runs, with a bar of each layer's steps; and after one fails,
+   with the build's error. Only "Rebuild mods" starts a rebuild. */
 function RebuildMods() {
   const r = () => app.rebuild;
-  const stale = () => Object.keys(r().read_only || {});
+  const stale = () => Object.entries(r().stale || {});
   const job = () => r().job;
   const running = () => !!(job() && job().running);
   const failed = () => (job() && !job().running && job().error) || null;
+  const debt = (d) => d.at_start ? "stale since start"
+    : d.pending + (d.pending === 1 ? " clip" : " clips") + " published since it was current";
   return (
     <Show when={stale().length || running() || failed()}>
       <div class="side-rebuild">
         <Show when={running()} fallback={
-          <Show when={stale().length}>
-            <div class="side-bad" title={stale().map((l) => l + ": " + r().read_only[l]).join("\n")}>
-              {stale().join(", ")}: read-only, the build is stale
-            </div>
-          </Show>
+          <For each={stale()}>
+            {([layer, d]) => (
+              <div>
+                <div class="side-bad">{layer}: read-only, {debt(d)}</div>
+                <div class="side-reason">{d.reason}</div>
+              </div>
+            )}
+          </For>
         }>
           <div>Rebuilding {(job().layers || []).join(", ") || "mods"}...</div>
           <Show when={(job().notes || []).length}>

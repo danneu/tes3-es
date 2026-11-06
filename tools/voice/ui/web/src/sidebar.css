@@ -14,6 +14,7 @@
   font-size: 11px; line-height: 1.5; display: flex; flex-direction: column; gap: 4px;
 }
 .side-rebuild button { align-self: flex-start; }
+.side-reason { color: var(--fg2); overflow-wrap: anywhere; }
 .side-rebuild-error {
   margin: 0; max-height: 120px; overflow: auto; white-space: pre-wrap;
   color: var(--bad); font-size: 10px;

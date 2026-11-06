@@ -2,7 +2,7 @@
 // buttons, the two-click confirm, a voice's tag buttons and a line's layer.
 import { createSignal, createSelector, For, onCleanup, Show } from "solid-js";
 import { errText } from "./api.js";
-import { otherLayer, rebuilding } from "./state.js";
+import { otherLayer } from "./state.js";
 
 /* ---------- toasts ---------- */
 
@@ -208,20 +208,21 @@ export function TagButtons(props) {
 /* ---------- a line's layer ---------- */
 
 /* The mod layer that owns a line's path (plan/261103-1304/D9); a line of
-   the root layer has none. While the layer's build is stale its lines are
-   read-only, and the badge says how to rebuild it, or that it is
-   rebuilding (plan/261104-1610/D2, TOOL-0595). */
+   the root layer has none. `props.can`, the line's actions (actions.js),
+   says while its layer is read-only and why, or that it is rebuilding
+   (plan/261106-1010/D4). */
 export function LayerBadge(props) {
+  const why = () => props.can && props.can.readOnly;
+  const rebuilding = () => !!(props.can && props.can.rebuilding);
   return (
     <Show when={otherLayer(props.layer)}>
       {(layer) => (
-        <span class="layer-badge" classList={{ "layer-badge-ro": !!props.readOnly }}
-              title={props.readOnly
+        <span class="layer-badge" classList={{ "layer-badge-ro": !!why() }}
+              title={why()
                 ? (rebuilding() ? "rebuilding; writable once the rebuild is done"
-                  : "read-only until its build is current: " + props.readOnly +
-                    "; a write rebuilds it, or use Rebuild mods in the sidebar")
+                  : "read-only until its build is current: " + why() + "; use Rebuild mods")
                 : "This path's clip is the " + layer() + " layer's"}>
-          {layer() + (props.readOnly ? (rebuilding() ? " (rebuilding)" : " (read-only)") : "")}
+          {layer() + (why() ? (rebuilding() ? " (rebuilding)" : " (read-only)") : "")}
         </span>
       )}
     </Show>

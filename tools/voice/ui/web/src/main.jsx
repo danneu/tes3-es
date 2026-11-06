@@ -13,7 +13,7 @@ import {
 } from "./state.js";
 import { bankKey, loadBank, modal } from "./bank.js";
 import { openReview, reviewKey } from "./review.js";
-import { followRebuilds } from "./rebuild.js";
+import { checkRebuilds, followRebuilds } from "./rebuild.js";
 import "./base.css";
 
 /* The routes render once the groups are in, since every route needs them. */
@@ -88,5 +88,7 @@ document.addEventListener("keydown", (ev) => {
 });
 
 await loadStatus();
+/* which mod layers are read-only, before any route shows a line */
+await checkRebuilds();
 await loadGroups();
 followRebuilds(); // a page opened while a rebuild runs follows it

@@ -36,7 +36,7 @@ class CloneTests(unittest.TestCase):
         for entry in files:
             entry["english"] = f"English of {entry['path']}."
         self.files = files
-        state = object.__new__(server.State)
+        state = test_voice_twins.bare_state()
         state.vo_root = root / "vo"
         for entry in files:
             english = state.vo_root / catalog.english_path(entry)
@@ -180,7 +180,7 @@ class FillTests(unittest.TestCase):
         for name in ("Hlo_1.mp3", "Hlo_2.mp3"):
             (vo / "n" / "m" / name).write_bytes(b"")
         built = catalog.build(vo, [], [("Morrowind", self.fixture.plugin)])
-        state = object.__new__(server.State)
+        state = test_voice_twins.bare_state()
         self.bundle = test_voice_twins.bundle(
             self.root, store=self.fixture.store, spanish_root=self.fixture.audio,
             audio_cache=self.fixture.cache, plugins=[("Morrowind", self.fixture.plugin)])
@@ -383,7 +383,7 @@ class VampireFillTests(unittest.TestCase):
         (vo / "d" / "f").mkdir(parents=True)
         (vo / "d" / "f" / "Atk_DF001.mp3").write_bytes(b"")
         self.built = catalog.build(vo, [], [("Morrowind", self.fixture.plugin)])
-        state = object.__new__(server.State)
+        state = test_voice_twins.bare_state()
         self.bundle = test_voice_twins.bundle(
             self.root, store=self.fixture.store, spanish_root=self.fixture.audio,
             audio_cache=self.fixture.cache, plugins=[("Morrowind", self.fixture.plugin)])

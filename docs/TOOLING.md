@@ -1350,7 +1350,7 @@ Rejected: skipping the step under an inherited record (draft 1); a hand-kept cod
 
 ## TOOL-0595. voice-ui rebuilds the mod layers only on Rebuild mods (2026-11-06, plan/261106-1010)
 
-Rule: no voice-ui write or start rebuilds a mod layer; only "Rebuild mods" queues a pass of `tools/voice/rebuild.py#rebuild`; a second click returns the running job. Each write request, before it answers, checks which mod layers are stale (`tools/voice/ui/server.py#State.verify`). A stale layer's lines are read-only, and `/api/rebuild` lists it with why and the writes since it was last current, or that it was stale at start. A mod line's write checks its layer itself and is refused at once while stale. A pass a write staled is no failure.
+Rule: no voice-ui write or start rebuilds a mod layer; only "Rebuild mods" queues a pass of `tools/voice/rebuild.py#rebuild`; a second click returns the running job. Each write request, before it answers, checks which mod layers are stale (`tools/voice/ui/server.py#State.verify`). A stale layer's lines are read-only, and `/api/rebuild` lists it with why and the clips published or removed since it was last current, or that it was stale at start. A mod line's write checks its layer itself and is refused at once while stale. A pass a write staled is no failure.
 
 Why: the automatic rebuild ran almost nonstop during core review, and mod writes waited for it (plan/261106-1010/E3, E4). The owner pays the debt when they choose. A check takes 0.2 s; a rebuild 30 to 70 s.
 

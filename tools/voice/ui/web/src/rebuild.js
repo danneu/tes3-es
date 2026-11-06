@@ -14,7 +14,7 @@ import { loadFiles } from "./bank.js";
 import { refreshCard } from "./review.js";
 import { finishedJobs } from "./finished.js";
 
-const EMPTY = { read_only: {}, job: null, checking: false };
+const EMPTY = { read_only: {}, stale: {}, job: null, checking: false };
 let timer = null;
 let polling = false;
 /* The page's one event stream, one connection of the browser's few per
@@ -32,9 +32,19 @@ export async function startRebuild() {
   try {
     const r = await api("POST", "/api/rebuild");
     setApp("rebuild", "job", { id: r.job_id, running: true, layers: [], notes: [], progress: {},
-      error: null, auto: false });
+      error: null });
   } catch (e) {
     toast(errText(e));
+  }
+}
+
+/* Ask which mod layers are stale now (POST /api/rebuild/check,
+   plan/261106-1010/D2), as the page opens; it starts no rebuild. */
+export async function checkRebuilds() {
+  try {
+    take(await api("POST", "/api/rebuild/check"));
+  } catch (e) {
+    toast("could not check the mod layers: " + errText(e));
   }
 }
 
@@ -110,13 +120,16 @@ function take(r) {
 }
 
 /* A job the page sees finished for the first time: tell the owner, and
-   read the lines again. */
+   read the lines again. A superseded job rebuilt its layers, but a write
+   during the build staled one again (State._run_rebuild): it stays
+   read-only until the next Rebuild mods. */
 async function finish(job) {
-  /* a superseded job went stale under a publish and a later pass
-     follows it (State._run_rebuild): nothing to tell, nothing to read */
-  if (job.superseded) return;
   if (job.error) toast("Rebuilding " + (job.layers || []).join(", ") + " failed: " + job.error.split("\n")[0]);
-  else if (!job.auto) {
+  else if (job.superseded) {
+    const again = (job.layers || []).filter((layer) => (app.rebuild.read_only || {})[layer]);
+    toast((again.join(", ") || "a mod layer") + " went stale again: a write landed during the " +
+      "rebuild, so its lines stay read-only; use Rebuild mods again");
+  } else {
     toast((job.rebuilt || []).length ? "rebuilt " + job.rebuilt.join(", ") : "every mod layer was current", "info");
   }
   /* The catalog may have reloaded: show the lines as it now has them. The

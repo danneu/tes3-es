@@ -70,9 +70,11 @@ restart.
   "rebuilding" while a rebuild over its layer runs.
 - D5. The sidebar's "Rebuild mods" block shows whenever a mod layer is
   stale. It names each stale layer, the record's reason, and the number
-  of voice-ui writes that finished since that layer was last verified
-  current. A layer already stale when voice-ui started says so instead
-  of a count.
+  of clips voice-ui published or removed since that layer was last
+  verified current: only those change core's clips and twin paths, which
+  is what stales a mod. A retake, a direction or a mark does not count
+  (the owner chose this, 2026-11-06, after a Retake raised the count). A
+  layer already stale when voice-ui started says so instead of a count.
 - D6. "Rebuild mods" starts exactly today's job: one pass of the sealed
   `tools/voice/rebuild.py#rebuild` over the stale mod layers, under the
   voice tools' lock, then a reload of what changed. A second click while
@@ -115,8 +117,8 @@ restart.
 - I6. A "Rebuild mods" click runs the same sealed rebuild as
   voice-fill's, one at a time across the voice tools, and installs
   nothing.
-- I7. A layer's pending count counts the writes finished since its
-  record was last verified current, and goes back to zero only then; a
+- I7. A layer's pending count counts the clips published or removed
+  since its record was last verified current, and goes back to zero only then; a
   pass that leaves the layer stale, or a failed one, keeps it. The count
   never decides read-only: freshness does, so a layer staled outside
   voice-ui is read-only with a count of zero.
@@ -151,7 +153,7 @@ steps played by a stand-in.
 - PO7. (D4, D11) The page's rule for which actions a line allows, given its
   entry and the rebuild status, is a plain module tested with node, as
   `tests/test_voice_web.py#FinishedJobsTests` tests `finished.js`: a
-  read-only line allows play, Later and Rebuild mods only; a core line
+  read-only line allows play, Later and Rebuild mods only (rebuilding, with no button, while a rebuild over its layer runs); a core line
   allows all but Rebuild mods, a rebuild running or not.
 - PO8. (D4, D11) The bank rows, the takes and the review card take every
   write control's enabled state from that one rule, never from a state of
@@ -216,7 +218,7 @@ retried once) are replaced by PO1, PO2 and PO5.
 ## Commit progress
 
 - [x] C1. feat(voice-ui): rebuild the mod layers only on Rebuild mods; refuse a stale mod line's write at once
-- [ ] C2. feat(voice-ui): disable a read-only line's write controls and show the rebuild debt
+- [x] C2. feat(voice-ui): disable a read-only line's write controls and show the rebuild debt
 
 ## Implementation notes
 
@@ -235,3 +237,16 @@ retried once) are replaced by PO1, PO2 and PO5.
   `false` until C2.
 - C1. `POST /api/rebuild/check` runs the check with no write, for the
   page to ask on open (D2).
+- C2. The rule is `tools/voice/ui/web/src/actions.js#lineActions`. It reads
+  the line's layer against the status's `read_only`, not the entry's
+  mark, so a staling write or a clearing check reaches every line on
+  screen with no reload; the entry's mark serves only before the page has
+  a status. The page asks `POST /api/rebuild/check` before it loads the
+  groups, so no route shows a line before that.
+- C2. With the card reading the status, `/api/file`'s `waiting_on`
+  (`State.waiting_on`) had no reader left and went, with its asserts.
+- C2. Not gated by the rule: the review history's Reopen (its rows carry
+  no layer) and the bank's group-wide actions (the server skips read-only
+  lines). A layer turned current by a check alone (rebuilt outside
+  voice-ui) turns its lines writable at once, but the bank and card show
+  its lines as last read until a reload.

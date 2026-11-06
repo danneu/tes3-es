@@ -101,5 +101,68 @@ class FinishedJobsTests(unittest.TestCase):
                                      {"id": "a", "running": False}]), [])
 
 
+ACTIONS = FINISHED.parent / "actions.js"
+ACTION_NAMES = ("play", "later", "write", "rebuild")
+
+
+@unittest.skipIf(shutil.which("node") is None, "node is not installed")
+class LineActionsTests(unittest.TestCase):
+    """Which actions a line allows, given its entry and the rebuild status
+    (web/src/actions.js, plan/261106-1010/PO7)."""
+
+    def allowed(self, line: dict[str, object], status: dict[str, object] | None
+                ) -> dict[str, object]:
+        """The rule's answer for `line` under `status`: the allowed action
+        names, and the line's read-only reason and rebuilding flag."""
+        script = (f"const {{ lineActions }} = await import({json.dumps(ACTIONS.as_uri())});\n"
+                  f"const can = lineActions({json.dumps(line)}, {json.dumps(status)});\n"
+                  f"const names = {json.dumps(ACTION_NAMES)}.filter(n => can[n]);\n"
+                  "console.log(JSON.stringify({ names, readOnly: can.readOnly,"
+                  " rebuilding: can.rebuilding }));\n")
+        done = subprocess.run(["node", "--input-type=module", "-e", script], text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return dict(json.loads(done.stdout))
+
+    @staticmethod
+    def status(running: bool | None, read_only: dict[str, str]) -> dict[str, object]:
+        job = None if running is None else {"id": "a", "running": running, "layers": ["ed"],
+                                            "error": None}
+        return {"read_only": read_only, "job": job, "checking": False}
+
+    def test_a_read_only_line_allows_play_later_and_rebuild_mods_only(self) -> None:
+        mod = {"layer": "ed", "read_only": None}
+        for running in (None, False):
+            with self.subTest(running=running):
+                self.assertEqual(self.allowed(mod, self.status(running, {"ed": "x changed"})),
+                                 {"names": ["play", "later", "rebuild"],
+                                  "readOnly": "x changed", "rebuilding": False})
+
+    def test_a_read_only_line_shows_rebuilding_while_a_rebuild_over_its_layer_runs(self) -> None:
+        mod = {"layer": "ed", "read_only": "x changed"}
+        self.assertEqual(self.allowed(mod, self.status(True, {"ed": "x changed"})),
+                         {"names": ["play", "later"], "readOnly": "x changed", "rebuilding": True})
+
+    def test_a_core_line_allows_all_but_rebuild_mods_a_rebuild_running_or_not(self) -> None:
+        core = {"layer": "core", "read_only": None}
+        for running in (None, True, False):
+            with self.subTest(running=running):
+                self.assertEqual(self.allowed(core, self.status(running, {"ed": "x changed"})),
+                                 {"names": ["play", "later", "write"], "readOnly": None,
+                                  "rebuilding": False})
+
+    def test_the_status_wins_over_the_entrys_mark_once_the_page_has_one(self) -> None:
+        # A write stales the layer, or a check clears it, after the entry
+        # was read: the lines on screen follow the status, with no reload.
+        self.assertEqual(self.allowed({"layer": "ed", "read_only": None},
+                                      self.status(None, {"ed": "x changed"}))["names"],
+                         ["play", "later", "rebuild"])
+        self.assertEqual(self.allowed({"layer": "ed", "read_only": "x changed"},
+                                      self.status(None, {}))["names"],
+                         ["play", "later", "write"])
+        self.assertEqual(self.allowed({"layer": "ed", "read_only": "x changed"}, None)["names"],
+                         ["play", "later", "rebuild"])
+
+
 if __name__ == "__main__":
     unittest.main()

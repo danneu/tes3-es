@@ -4,6 +4,7 @@
 import { Show } from "solid-js";
 import { enc, fmtDur } from "./api.js";
 import { ConfirmButton, play, PlayButton } from "./controls.jsx";
+import { allowed } from "./state.js";
 import "./takes.css";
 
 export const candId = (c) =>
@@ -73,10 +74,12 @@ export function candInputs(c) {
 
 /* One take of props.file: play, delete, what it was made with, and the
    button that keeps it (props.pick) at the far end, hidden on the take in
-   use. */
+   use. Delete and pick are off while props.disabled (an action runs) or
+   the line allows no writes (actions.js). */
 export function Take(props) {
   const f = () => props.file;
   const c = () => props.take;
+  const off = () => !!props.disabled || !allowed(f()).write;
   const promoted = () => isPromoted(f(), c());
   /* a take is checked against the voice the line's tone speaks with */
   const mismatch = () => (c().voice_id || "") !== (f().tone_voice_id || "");
@@ -94,11 +97,11 @@ export function Take(props) {
       <Show when={c().duration !== undefined && c().duration !== null}>
         <span class="take-dur">{fmtDur(c().duration)}</span>
       </Show>
-      <ConfirmButton class="btn-link" label="Delete" disabled={props.disabled}
+      <ConfirmButton class="btn-link" label="Delete" disabled={off()}
                      onConfirm={() => props.onDelete(candId(c()))} />
       <span class="take-inputs">{candInputs(c())}</span>
       <Show when={!promoted()}>
-        <button class="take-pick" disabled={props.disabled}
+        <button class="take-pick" disabled={off()}
                 onClick={() => props.onPick(candId(c()))}>{props.pick}</button>
       </Show>
     </div>

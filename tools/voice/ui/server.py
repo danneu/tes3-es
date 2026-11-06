@@ -225,9 +225,6 @@ class RebuildJob:
                 "id": self.id,
                 "kind": "rebuild",
                 "layers": list(self.layers),
-                # No job starts by itself any more (TOOL-0595); the page
-                # reads this until plan/261106-1010/C2.
-                "auto": False,
                 "rebuilt": list(self.rebuilt),
                 "notes": list(self.notes),
                 "progress": {layer: dict(at) for layer, at in self.progress.items()},
@@ -235,14 +232,6 @@ class RebuildJob:
                 "superseded": self.superseded,
                 "running": self.running,
             }
-
-
-@dataclass
-class WriteRequest:
-    """One request `State.write` wraps; `landed` once it answered with no
-    error, so it counts toward a stale layer's pending writes."""
-
-    landed: bool = False
 
 
 class Coalesced:
@@ -518,7 +507,7 @@ class State:
         self._worker: threading.Thread | None = None
         self._writes = 0  # write requests in flight
         self._begun = 0  # write requests begun, for `_run_rebuild`
-        self._finished = 0  # write requests that landed (`WriteRequest`)
+        self._published = 0  # clips published or removed (`_count_publish`)
         self._checks = 0  # freshness checks and worker reloads running
         # Each mod layer's last verdict: why it is stale, or None when
         # current. Every check takes a ticket first, and a verdict replaces
@@ -531,7 +520,7 @@ class State:
         # newer than its last stale verdict lists old lines (`_needs_reload`).
         self._stale_ticket: dict[str, int] = {}
         self._load_ticket: dict[str, int] = {}
-        # `_finished` when each layer was last verified current; a layer
+        # `_published` when each layer was last verified current; a layer
         # never verified current since start has none (plan/261106-1010/D5).
         self._current_at: dict[str, int] = {}
         # Bumped on each change of the rebuild status (`changed`); the
@@ -1127,8 +1116,8 @@ class State:
 
     def stale_layers(self) -> dict[str, dict[str, Any]]:
         """Each stale mod layer's debt, for the sidebar
-        (plan/261106-1010/D5): why, and how many writes landed since it was
-        last verified current; `at_start` and no count for one not verified
+        (plan/261106-1010/D5): why, and how many clips were published or
+        removed since it was last verified current; `at_start` and no count for one not verified
         current since voice-ui started (AR2)."""
         self.catalog()
         found: dict[str, dict[str, Any]] = {}
@@ -1139,7 +1128,7 @@ class State:
                     continue
                 since = self._current_at.get(layer)
                 found[layer] = {"reason": why,
-                                "pending": None if since is None else self._finished - since,
+                                "pending": None if since is None else self._published - since,
                                 "at_start": since is None}
         return found
 
@@ -1170,15 +1159,23 @@ class State:
 
     def _ticket(self) -> tuple[int, int]:
         """A ticket for a check about to read the records, and the count of
-        landed writes it covers: each landed before it reads."""
+        publishes it covers: each landed before it reads."""
         with self._rebuild_cv:
             self._tickets += 1
-            return self._tickets, self._finished
+            return self._tickets, self._published
+
+    def _count_publish(self) -> None:
+        """Count a clip published or removed toward each stale layer's
+        pending count: only that changes core's clips or twin paths, which
+        is what stales a mod (plan/261106-1010/D5). A retake, a direction or
+        a mark does not count."""
+        with self._rebuild_cv:
+            self._published += 1
 
     def _record(self, verdicts: dict[str, str | None], ticket: int, finished: int,
                 loaded: bool = False) -> None:
         """Keep the verdicts of the check that took `ticket` with `finished`
-        writes landed, or of the load that listed those layers (`loaded`).
+        publishes counted, or of the load that listed those layers (`loaded`).
         A verdict older than the one kept is dropped; a current one resets
         its layer's pending count (plan/261106-1010/I7)."""
         with self._rebuild_cv:
@@ -1229,23 +1226,20 @@ class State:
         return found
 
     @contextmanager
-    def write(self) -> Iterator[WriteRequest]:
+    def write(self) -> Iterator[None]:
         """Around a request that may write a layer's input: once it ends,
-        count it if it landed and check the mod layers (`verify`), before
+        check the mod layers (`verify`), before
         the handler sends its answer (`Handler.write_request`), so a page
         that has the answer reads which layers it staled
         (plan/261106-1010/I4). It starts no rebuild (I1)."""
-        request = WriteRequest()
         with self._rebuild_cv:
             self._writes += 1
             self._begun += 1
         try:
-            yield request
+            yield
         finally:
             with self._rebuild_cv:
                 self._writes -= 1
-                if request.landed:
-                    self._finished += 1
             try:
                 self.verify()
             except Exception as failed:  # report, never fail the write
@@ -1285,22 +1279,6 @@ class State:
                 with self._rebuild_cv:
                     self._checks -= 1
                 self.changed()
-
-    def waiting_on(self, entry: dict[str, Any]) -> dict[str, str] | None:
-        """What keeps a mod line's writes off now, for the review card: its
-        layer `rebuilding`, or `stale` until Rebuild mods (`read_only`);
-        none for a current layer's line or core's."""
-        bundle = self.bundle_for(entry)
-        if not bundle.mod:
-            return None
-        job = self.rebuild_job
-        if job is not None:
-            shown = job.snapshot()
-            if shown["running"] and bundle.layer in shown["layers"]:
-                return {"layer": bundle.layer, "state": "rebuilding"}
-        if self.read_only(entry):
-            return {"layer": bundle.layer, "state": "stale"}
-        return None
 
     def rebuild_json(self) -> dict[str, Any]:
         """GET /api/rebuild: the read-only mod layers with why, each one's
@@ -1416,6 +1394,7 @@ class State:
             # (DEC-0399(3)). A mod layer's build moves its own
             # (tools/mods/generate.py#Generator.split).
             clips.move_twins(bundle.voiced_lines(), twin_of, own=True)
+        self._count_publish()
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -1617,6 +1596,7 @@ class State:
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
+        self._count_publish()
         self.run_voice_progress()
         return self.file_json(entry)
 
@@ -1885,8 +1865,8 @@ class Handler(BaseHTTPRequestHandler):
         sent, self.wfile = self.wfile, io.BytesIO()
         held = self.wfile
         try:
-            with self.state.write() as request:
-                request.landed = self.dispatch(route)
+            with self.state.write():
+                self.dispatch(route)
         finally:
             self.wfile = sent
             try:
@@ -1894,12 +1874,10 @@ class Handler(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 pass
 
-    def dispatch(self, route: Any) -> bool:
-        """Run a route and turn any failure into the JSON error shape;
-        return whether it answered with no error."""
+    def dispatch(self, route: Any) -> None:
+        """Run a route and turn any failure into the JSON error shape."""
         try:
             route()
-            return True
         except ApiError as error:
             self.send_error_json(str(error), error.status)
         except eleven.ElevenError as error:
@@ -1910,10 +1888,9 @@ class Handler(BaseHTTPRequestHandler):
             # rebuild.
             self.send_error_json(str(error), HTTPStatus.CONFLICT)
         except BrokenPipeError:
-            pass
+            return
         except Exception as error:  # last resort, keep the server alive
             self.send_error_json(f"{type(error).__name__}: {error}", 500)
-        return False
 
     # --- routes -----------------------------------------------------------
 
@@ -1991,7 +1968,6 @@ class Handler(BaseHTTPRequestHandler):
             found = state.file_json(entry)
             found["tag_combos"] = tag_combos(state.catalog().files, state.provenance(),
                                              entry["group"], TAG_COMBOS)
-            found["waiting_on"] = state.waiting_on(entry)
             self.send_json(found)
             return
         if raw == ["find"]:

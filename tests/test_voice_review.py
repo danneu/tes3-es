@@ -25,7 +25,7 @@ class ReviewCase(unittest.TestCase):
         self.files = [line("d/m/Hlo_DM001.mp3", "Hola."), line("d/m/Atk_DM001.mp3", "¡Muere!"),
                       line("a/f/Hlo_AF001.mp3", "Buenas."), line("a/f/Hlo_AF002.mp3", "Adiós."),
                       line("a/f/Hlo_AF003.mp3", "Sin clip.")]
-        state = object.__new__(server.State)
+        state = test_voice_twins.bare_state()
         self.bundle = test_voice_twins.bundle(root)
         state.bundles = {"core": self.bundle}
         state.vo_root = root / "vo"

@@ -868,6 +868,8 @@ class ModVoiceUiTests(ModLayer):
         rebuild's steps are played by `run`."""
         self.stub_audio()
         state = self.state()
+        state.client = mock.MagicMock()
+        state.client.text_to_speech.return_value = b'mp3'
         state.catalog()
         self.age()
         state.catalog(reload=True)
@@ -877,17 +879,25 @@ class ModVoiceUiTests(ModLayer):
     def serving(self, run: Callable[[list[str], dict[str, str], Path], tuple[int, str]]
                 ) -> tuple[server.State, Callable[..., tuple[int, Any]]]:
         """A running voice-ui over a current ed layer, the rebuild's steps
-        played by `run`. Setting a core line's tone (`publish`) also edits
-        core's plugin JSON, as promoting a twin does, so it stales ed."""
+        played by `run`. Promoting a core take (`publish`), and setting a
+        core line's tone (`stale_unpublished`), also edit core's plugin
+        JSON, as promoting a twin does, so each stales ed."""
         self.stub_audio()
         state = self.state()
+        state.client = mock.MagicMock()
+        state.client.text_to_speech.return_value = b'mp3'
         state.catalog()
-        real = state.set_tone
+        real_tone, real_promote = state.set_tone, state.promote
 
         def set_tone(path: str, tone: str) -> dict[str, Any]:
             self.publish_core()
-            return real(path, tone)
+            return real_tone(path, tone)
+
+        def promote(path: str, candidate_id: str) -> dict[str, Any]:
+            self.publish_core()
+            return real_promote(path, candidate_id)
         self.enterContext(mock.patch.object(state, 'set_tone', side_effect=set_tone))
+        self.enterContext(mock.patch.object(state, 'promote', side_effect=promote))
         self.enterContext(mock.patch.object(rebuild, 'run_step', run))
         return state, self.serving_until_settled(state)
 
@@ -907,7 +917,17 @@ class ModVoiceUiTests(ModLayer):
 
     @staticmethod
     def publish(call: Callable[..., tuple[int, Any]]) -> None:
-        """A core write that stales ed (`serving`)."""
+        """A core take and its promote, which stales ed (`serving`); only
+        the promote counts toward ed's pending publishes."""
+        status, take = call('POST', '/api/generate', {'path': 'a/m/X1.mp3'})
+        assert status == 200, take
+        status, _shown = call('POST', '/api/promote',
+                              {'path': 'a/m/X1.mp3', 'candidate': take['candidate']})
+        assert status == 200, _shown
+
+    @staticmethod
+    def stale_unpublished(call: Callable[..., tuple[int, Any]]) -> None:
+        """A core write that stales ed but publishes no clip (`serving`)."""
         status, _shown = call('PUT', '/api/tone', {'path': 'a/m/X1.mp3', 'tone': ''})
         assert status == 200, _shown
 
@@ -964,7 +984,7 @@ class ModVoiceUiTests(ModLayer):
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             server.main()
         call = self.serving_until_settled(state)
-        self.publish(call)
+        self.stale_unpublished(call)
         shown = self.quiet(call)
         self.assertEqual((self.rebuild_jobs(state), builds.calls, shown['job']), ([], [], None))
         self.assertIn('0002_kept.json changed', shown['read_only']['ed'])
@@ -992,8 +1012,9 @@ class ModVoiceUiTests(ModLayer):
         self.assertIn('0002_kept.json changed', refused['error'])
         self.assertTrue(state.bundles['ed'].store.is_skipped('a/m/X9.mp3'))
 
-    def test_the_status_lists_a_staled_layer_with_why_and_its_pending_writes(self) -> None:
-        # plan/261106-1010/PO4: read as soon as each write answers.
+    def test_the_status_lists_a_staled_layer_with_why_and_its_pending_publishes(self) -> None:
+        # plan/261106-1010/PO4: read as soon as each write answers; only a
+        # published clip counts, not a retake, a tone or a mark.
         _state, call = self.serving(Builds(self.tree))
         self.assertEqual(call('GET', '/api/rebuild')[1]['stale'], {})
         self.publish(call)
@@ -1003,9 +1024,11 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(shown['stale'], {'ed': {'reason': why, 'pending': 1, 'at_start': False}})
         self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['read_only'], why)
         self.publish(call)
+        self.assertEqual(call('POST', '/api/generate', {'path': 'a/m/X1.mp3'})[0], 200)
+        self.stale_unpublished(call)
         self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})[0], 200)
         self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})[0], 409)  # lands nothing
-        self.assertEqual(self.pending(call), 3)
+        self.assertEqual(self.pending(call), 2)
         self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
         self.assertEqual(self.quiet(call)['stale'], {})
         self.publish(call)
@@ -1038,8 +1061,8 @@ class ModVoiceUiTests(ModLayer):
         status, started = call('POST', '/api/rebuild')
         self.assertEqual(status, 200)
         job = self.finished(call, started['job_id'])
-        self.assertEqual((job['running'], job['error'], job['layers'], job['rebuilt'],
-                          job['auto']), (False, None, ['ed'], ['ed'], False))
+        self.assertEqual((job['running'], job['error'], job['layers'], job['rebuilt']),
+                         (False, None, ['ed'], ['ed']))
         self.assertEqual(job['progress'], {'ed': {'done': 4, 'total': 4, 'step': 'done'}})
         self.assertEqual(builds.commands()[-2], 'python3 -m tools.mods.generate build --layer ed')
         self.assertEqual(self.quiet(call)['read_only'], {})
@@ -1052,7 +1075,7 @@ class ModVoiceUiTests(ModLayer):
         # the build's error; the lines and the pending count stay.
         _state, call = self.published(Builds(self.tree, fail='just align core'))
         before = self.parts('ed')
-        self.assertEqual(call('PUT', '/api/tone', {'path': 'a/m/X1.mp3', 'tone': ''})[0], 200)
+        self.publish(call)
         self.assertEqual(self.pending(call), 1)
         job = self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
         self.assertFalse(job['running'])
@@ -1092,18 +1115,13 @@ class ModVoiceUiTests(ModLayer):
         status, refused = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
         self.assertEqual(status, 409)
         self.assertIn('rebuilding', refused['error'])
-        self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['waiting_on'],
-                         {'layer': 'ed', 'state': 'rebuilding'})
-        self.assertIsNone(call('GET', '/api/file?path=a/m/X1.mp3')[1]['waiting_on'])
         go.set()
         job = self.finished(call, job_id)
         shown = self.quiet(call)
         self.assertEqual((job['error'], job['superseded']), (None, True))
         self.assertEqual(len(self.rebuild_jobs(state)), 1)
         self.assertIn('0002_kept.json changed', shown['read_only']['ed'])
-        self.assertEqual(shown['stale']['ed']['pending'], 3)
-        self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['waiting_on'],
-                         {'layer': 'ed', 'state': 'stale'})
+        self.assertEqual(shown['stale']['ed']['pending'], 2)  # the skip mark publishes no clip
 
     def test_a_pass_staled_with_no_write_behind_it_is_reported_and_not_retried(self) -> None:
         # Something outside voice-ui changes core under the build

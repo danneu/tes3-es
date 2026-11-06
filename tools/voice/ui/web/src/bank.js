@@ -6,7 +6,7 @@ import { batch, createEffect, createMemo, createRoot, createSelector, createSign
 import { createStore, reconcile, unwrap } from "solid-js/store";
 import { api, enc, errText, fmtClock } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
-import { app, filters, refreshGroups, selected } from "./state.js";
+import { allowed, app, filters, refreshGroups, selected } from "./state.js";
 import { candId, enSound, esSound, forgetTake, forgetTakes, lastPlayedTake, playTake } from "./takes.jsx";
 
 export const MODELS = ["eleven_v4", "eleven_v4_turbo", "eleven_multilingual_v2", "eleven_v3",
@@ -413,8 +413,15 @@ export async function createVoice(sample, name, description, removeNoise) {
    its buttons show it whether a click or a key started it. */
 export const [busy, setBusy] = createStore({});
 
+/* Every write to a line goes through here; a key on a read-only line says
+   why instead (actions.js). */
 async function onLine(f, action, fn) {
   if (busy[f.path]) return;
+  const can = allowed(f);
+  if (!can.write) {
+    toast(f.path + " is read-only: " + (can.rebuilding ? "its layer is rebuilding" : can.readOnly), "info");
+    return;
+  }
   setBusy(f.path, action);
   try {
     await fn();

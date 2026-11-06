@@ -4,34 +4,43 @@ import { For, Show } from "solid-js";
 import { LayerBadge, ModEnglish, PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
-  autoplay, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, locked, noSpeech,
-  reopen, REVIEW_KEYS, retake, rv, saveTags, setAutoplay, setDirection, setSpoken, spokenText, useTake, voiceMark,
-  waitOn,
+  autoplay, cardActions, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, locked,
+  noSpeech, reopen, REVIEW_KEYS, retake, rv, saveTags, setAutoplay, setDirection, setSpoken, spokenText, useTake,
+  voiceMark,
 } from "./review.js";
+import { app } from "./state.js";
+import { startRebuild } from "./rebuild.js";
 import "./review.css";
 
-/* The card's wait on its mod layer's rebuild (review.js#waitOn): a bar of
-   the rebuild's steps while it runs, with Use and Keep off; or that the
-   layer is stale, or its rebuild failed, and a write tries it again. */
-function RebuildWait() {
+/* A read-only line's notice on its card (actions.js): why, and its own
+   "Rebuild mods", the sidebar's request (plan/261106-1010/D11); or a bar
+   of the rebuild's steps for its layer while one runs. Opening the card
+   starts nothing. */
+function ReadOnly() {
   const pct = (at) => (at && at.total ? Math.round((100 * at.done) / at.total) : 0);
+  const layer = () => rv.file.layer;
+  const at = () => ((app.rebuild.job || {}).progress || {})[layer()];
+  const can = () => cardActions() || {};
   return (
-    <Show when={waitOn()}>
-      {(w) => (
-        <Show when={w().state === "rebuilding"} fallback={
-          <div class="rev-wait rev-wait-bad">
-            {w().error
-              ? w().layer + " rebuild failed: " + w().error.split("\n")[0] + "; Use or Keep tries again"
-              : w().layer + " is stale: Use or Keep rebuilds it first"}
-          </div>
-        }>
-          <div class="rev-wait">
-            <span class="rev-wait-badge">waiting on {w().layer} rebuild</span>
-            <span>{w().at ? w().at.done + "/" + w().at.total + ": " + w().at.step : "starting..."}</span>
-            <div class="rev-wait-bar"><i style={{ width: pct(w().at) + "%" }} /></div>
-          </div>
-        </Show>
-      )}
+    <Show when={can().readOnly}>
+      <Show when={can().rebuilding} fallback={
+        <div class="rev-wait rev-wait-bad">
+          <span>
+            {layer() + " is read-only: " + can().readOnly +
+              (can().error ? "; its rebuild failed: " + can().error.split("\n")[0] : "")}
+          </span>
+          <button disabled={!can().rebuild} onClick={startRebuild}
+                  title="Rebuild every stale mod layer, as the sidebar's button does, then reload its lines">
+            Rebuild mods
+          </button>
+        </div>
+      }>
+        <div class="rev-wait">
+          <span class="rev-wait-badge">rebuilding {layer()}</span>
+          <span>{at() ? at().done + "/" + at().total + ": " + at().step : "starting..."}</span>
+          <div class="rev-wait-bar"><i style={{ width: pct(at()) + "%" }} /></div>
+        </div>
+      </Show>
     </Show>
   );
 }
@@ -43,9 +52,9 @@ function MarkCard(props) {
     <div class="rev">
       <div class="rev-meta">
         {[f().path, f().group, "marked no speech by fill: " + (item().reason || f().skip_reason || "")].join("  --  ")}
-        <LayerBadge layer={f().layer} readOnly={f().read_only} />
+        <LayerBadge layer={f().layer} can={cardActions()} />
       </div>
-      <RebuildWait />
+      <ReadOnly />
       <div class="rev-lines">
         <PlayButton label="EN" id={enSound(f())} url={enUrl(f())} />
         <div>{f().english || "(no text)"}</div>
@@ -79,8 +88,8 @@ function ClipCard(props) {
   };
   return (
     <div class="rev">
-      <div class="rev-meta">{meta()}<LayerBadge layer={f().layer} readOnly={f().read_only} /></div>
-      <RebuildWait />
+      <div class="rev-meta">{meta()}<LayerBadge layer={f().layer} can={cardActions()} /></div>
+      <ReadOnly />
       <Show when={(it().suspect || []).length}>
         <div class="rev-suspect">suspect: {it().suspect.join("; ")}</div>
       </Show>

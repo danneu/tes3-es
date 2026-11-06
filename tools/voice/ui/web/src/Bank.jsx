@@ -14,7 +14,7 @@ import {
   selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
   rawFiles, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
 } from "./bank.js";
-import { app } from "./state.js";
+import { allowed, app } from "./state.js";
 import "./bank.css";
 
 function Counts() {
@@ -199,7 +199,7 @@ function ToneSelect(props) {
   const current = () => (f.tone_source === "override" ? f.tone : "");
   return (
     <select class="row-tone" title="The line's tone: it picks the voice the line speaks with"
-            disabled={!!busy[f.path]}
+            disabled={!!busy[f.path] || !allowed(f).write}
             onChange={async (ev) => {
               const box = ev.currentTarget;
               if (!(await setTone(f, box.value))) box.value = current();
@@ -219,6 +219,9 @@ function sourceText(s) {
 function Row(props) {
   const f = props.file;
   const working = () => busy[f.path];
+  /* every write control is off while one runs or the line is read-only */
+  const can = () => allowed(f);
+  const off = () => !!working() || !can().write;
   const hasText = () => !!f.spanish || edits[f.path] !== undefined;
   const esDuration = () => {
     if (f.duration_es !== undefined && f.duration_es !== null) return f.duration_es;
@@ -243,7 +246,10 @@ function Row(props) {
         </div>
         <div class="row-path">
           <span>{f.path}</span>
-          <LayerBadge layer={f.layer} readOnly={f.read_only} />
+          <LayerBadge layer={f.layer} can={can()} />
+          <Show when={can().readOnly}>
+            <span class="row-src">{can().rebuilding ? "rebuilding" : "read-only: " + can().readOnly}</span>
+          </Show>
           <Show when={(f.sources || []).length}>
             <span class="row-src">{sourceText(f.sources[0])}</span>
           </Show>
@@ -284,7 +290,7 @@ function Row(props) {
               <Show when={f.review === "auto"}>
                 <span class="row-unheardlbl"> -- marked by fill, not reviewed </span>
                 <button class="btn-link" title="Keep this mark: the line keeps its English audio"
-                        disabled={!!working()} onClick={() => keepMark(f)}>Keep</button>
+                        disabled={off()} onClick={() => keepMark(f)}>Keep</button>
               </Show>
             </div>
           </Show>
@@ -292,7 +298,7 @@ function Row(props) {
             <div class="row-stalelbl">
               <span>{"stale audio -- generated from: " + (f.generated_text || "unknown text") + " "}</span>
               <button class="btn-link" title="Keep this audio and acknowledge the current source text"
-                      disabled={!!working()} onClick={() => acceptCurrentText(f)}>Audio still matches</button>
+                      disabled={off()} onClick={() => acceptCurrentText(f)}>Audio still matches</button>
             </div>
           </Show>
         </div>
@@ -307,7 +313,7 @@ function Row(props) {
             <Show when={f.has_spanish} fallback={<><button disabled>{"> ES"}</button><span class="bank-dur">none</span></>}>
               <PlayButton label="ES" id={esSound(f)} url={"/audio/es/" + enc(f.path)} />
               <Show when={esDuration() !== null}><span class="bank-dur">{fmtDur(esDuration())}</span></Show>
-              <ConfirmButton class="btn-link" label="Remove" disabled={!!working()} onConfirm={() => removeSpanish(f)} />
+              <ConfirmButton class="btn-link" label="Remove" disabled={off()} onConfirm={() => removeSpanish(f)} />
             </Show>
           </div>
           <Show when={f.has_spanish}>
@@ -319,17 +325,17 @@ function Row(props) {
           <Show when={(f.spanish || edits[f.path]) || !f.has_spanish}>
             <div class="row-line">
               <Show when={f.spanish || edits[f.path]}>
-                <button disabled={!!working()} onClick={() => generateOne(f)}>
+                <button disabled={off()} onClick={() => generateOne(f)}>
                   {working() === "generate" ? "..." : "Generate"}
                 </button>
               </Show>
               <Show when={!f.has_spanish}>
                 <Show when={f.skipped} fallback={
-                  <button class={f.spanish ? undefined : "btn-primary"} disabled={!!working()}
+                  <button class={f.spanish ? undefined : "btn-primary"} disabled={off()}
                           title={f.grunt_candidate ? "Its Spanish reads as its English; if the English is a grunt, keep it" : undefined}
                           onClick={() => markSkip(f)}>No speech</button>
                 }>
-                  <ConfirmButton class="btn-link" label="Unmark" disabled={!!working()} onConfirm={() => unmarkSkip(f)} />
+                  <ConfirmButton class="btn-link" label="Unmark" disabled={off()} onConfirm={() => unmarkSkip(f)} />
                 </Show>
               </Show>
             </div>
@@ -345,7 +351,7 @@ function Row(props) {
             )}
           </For>
           <Show when={others() > 1 || (others() === 1 && f.candidates.length > 1)}>
-            <ConfirmButton class="btn-link" label="Delete all but promoted" disabled={!!working()}
+            <ConfirmButton class="btn-link" label="Delete all but promoted" disabled={off()}
                            onConfirm={() => deleteOtherCandidates(f)} />
           </Show>
         </div>
