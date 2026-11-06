@@ -1,13 +1,13 @@
-// The bank header's voice panel: the voice picker, model and settings, each
-// tone's voice, the note, the generate-missing job and the two
-// bulk no-speech marks.
+// The bank header's voice panel: the group it takes its voice from, the
+// voice picker, model and settings, each tone's voice, the note, the
+// generate-missing job and the two bulk no-speech marks.
 import { createEffect, createMemo, createSignal, For, Index, on, Show } from "solid-js";
 import { enc } from "./api.js";
 import { ConfirmButton, PlayButton, toast } from "./controls.jsx";
 import { app } from "./state.js";
 import {
   bank, cancelJob, edits, form, gruntFiles, MODELS, previewVoice, rawFiles, saveVoice, setForm,
-  skipGroup, startJob, textlessFiles, voices,
+  setVoiceFrom, skipGroup, startJob, textlessFiles, voiceChoices, voices,
 } from "./bank.js";
 import { modelReads } from "./takes.jsx";
 
@@ -160,6 +160,38 @@ function Tones() {
   );
 }
 
+/* The group whose voice this one speaks with by default (plan/261106-1602/D3,
+   D6). A borrowing bank has none: its default is its file names' (D9). */
+function VoiceFrom() {
+  const [saving, setSaving] = createSignal(false);
+  const current = () => (bank.detail && bank.detail.voice && bank.detail.voice.voice_from) || "";
+  const choices = () => voiceChoices(true).filter((g) => g.key !== bank.key);
+  return (
+    <Show when={bank.detail && !bank.detail.borrowing}>
+      <div class="vp-row">
+        <div class="vp-fld" title="Speak with another group's voice, its tones included; a re-clone of that voice carries over">
+          <label>voice from</label>
+          <select disabled={saving()}
+                  onChange={async (ev) => {
+                    const box = ev.currentTarget;
+                    setSaving(true);
+                    if (!(await setVoiceFrom(box.value))) box.value = current();
+                    setSaving(false);
+                  }}>
+            <option value="" selected={current() === ""}>its own voice</option>
+            <For each={choices()}>
+              {(g) => <option value={g.key} selected={current() === g.key}>{g.label}</option>}
+            </For>
+          </select>
+        </div>
+        <Show when={current()}>
+          <span class="vp-dur">its own voice below is unused; saving one makes it the group's own again</span>
+        </Show>
+      </div>
+    </Show>
+  );
+}
+
 function Job() {
   const j = () => bank.job;
   return (
@@ -208,6 +240,7 @@ export function VoicePanel() {
   const models = () => (MODELS.includes(form.model_id) ? MODELS : [...MODELS, form.model_id]);
   return (
     <div class="vp">
+      <VoiceFrom />
       <div class="vp-row">
         <Picker />
         <VoiceButtons voiceId={form.voice_id} previewLabel="Preview voice" trainingLabel="Training audio" />

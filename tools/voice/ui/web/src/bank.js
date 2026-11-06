@@ -456,6 +456,40 @@ export async function setTone(f, tone) {
   return done;
 }
 
+/* Make a line speak with another group's voice; "" goes back to its
+   group's (plan/261106-1602/D1). */
+export async function setLineVoice(f, voice) {
+  let done = false;
+  await onLine(f, "voice", async () => {
+    putFile(await api("PUT", "/api/line-voice", { path: f.path, voice }));
+    done = true;
+  });
+  return done;
+}
+
+/* The groups a line or a group may speak with: each that has a voice
+   (plan/261106-1602/D6). A group's default must have its own, since
+   voice_from is one hop (I2). */
+export function voiceChoices(own) {
+  return app.groups.filter((g) => g.has_voice &&
+    (!own || (g.voice && g.voice.voice_id && !g.voice.voice_from)));
+}
+
+/* Make the bank speak with another group's voice by default, or its own
+   with ""; its automatic lines are refetched to show the new default. */
+export async function setVoiceFrom(from) {
+  try {
+    const saved = await api("PUT", "/api/groups/" + enc(bank.key) + "/voice-from", { from });
+    setBank("detail", "voice", saved || null);
+    await loadFiles();
+    toast(from ? "speaks with " + from + "'s voice" : "speaks with its own voice", "info");
+    return true;
+  } catch (e) {
+    toast(errText(e));
+    return false;
+  }
+}
+
 export const acceptCurrentText = (f) => onLine(f, "accept", async () => {
   putFile(await api("POST", "/api/accept-current-text", { path: f.path }));
   refilter();

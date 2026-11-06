@@ -12,7 +12,8 @@ import {
   deleteCandidate, deleteOtherCandidates, deleteSample, directions, edits, generateOne,
   isCursor, keepMark, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
   selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
-  rawFiles, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
+  rawFiles, setLineVoice, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
+  voiceChoices,
 } from "./bank.js";
 import { allowed, app } from "./state.js";
 import "./bank.css";
@@ -212,6 +213,36 @@ function ToneSelect(props) {
   );
 }
 
+/* The group whose voice speaks the line: auto is its group's default, or a
+   group the owner picks (plan/261106-1602/D6). */
+function VoiceSelect(props) {
+  const f = props.file;
+  const current = () => f.voice_choice || "";
+  const label = (key) => {
+    const g = app.groups.find((x) => x.key === key);
+    return g ? g.label : key;
+  };
+  return (
+    <select class="row-voice" title="The voice the line speaks with: its group's, or another group's"
+            disabled={!!busy[f.path] || !allowed(f).write}
+            onChange={async (ev) => {
+              const box = ev.currentTarget;
+              if (!(await setLineVoice(f, box.value))) box.value = current();
+            }}>
+      <option value="" selected={current() === ""}>
+        {"auto" + (!current() && f.voice_group ? ": " + label(f.voice_group) : "")}
+      </option>
+      <For each={voiceChoices(false)}>
+        {(g) => <option value={g.key} selected={current() === g.key}>{g.label}</option>}
+      </For>
+      {/* a pick of a group that has lost its voice still shows, so the owner sees it */}
+      <Show when={current() && !voiceChoices(false).some((g) => g.key === current())}>
+        <option value={current()} selected>{label(current()) + " (no voice)"}</option>
+      </Show>
+    </select>
+  );
+}
+
 function sourceText(s) {
   return [s.speaker_id, s.topic, s.plugin, s.kind].filter(Boolean).join(" / ");
 }
@@ -275,6 +306,7 @@ function Row(props) {
                       onInput={(ev) => setEdits(f.path, ev.currentTarget.value)} />
             <div class="row-tonerow">
               <ToneSelect file={f} />
+              <VoiceSelect file={f} />
               <input type="text" class="row-direction" list="bank-tags"
                      placeholder="direction, e.g. sneering or slow, furious"
                      title={"This line's audio tags, sent ahead of it (v3/v4 models); saved on " +
@@ -282,6 +314,9 @@ function Row(props) {
                      value={directions[f.path] !== undefined ? directions[f.path] : f.direction || ""}
                      onInput={(ev) => setDirections(f.path, ev.currentTarget.value)} />
             </div>
+          </Show>
+          <Show when={f.voice_error && !f.skipped}>
+            <div class="row-stalelbl">{"no voice: " + f.voice_error}</div>
           </Show>
           <Show when={f.skipped}>
             <div class="row-skiplbl">

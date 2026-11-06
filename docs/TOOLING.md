@@ -1358,7 +1358,7 @@ Rejected: rebuilding after a quiet period (RI2); hiding the automatic rebuild's 
 
 ## TOOL-0596. A line may speak with another group's voice, and a group may borrow one (2026-11-06, plan/261106-1602, extends TOOL-0527)
 
-Rule: a `voice-tones` row's `voice` column names the group whose voice speaks the line, in its own tone and direction; a group's `voice_from` in `voices.json` names the group it speaks with, one hop. Otherwise a line speaks with its group's voice, or for `v` the race bank its file codes (`tools/voice/tones.py#resolve`). Generation, `voice-fill`, `voice-clone`'s auditions and the views follow that choice; a row naming a group with no voice fails its own line alone. A vampire line keeps its effect; a take or clip keeps the voice that made it.
+Rule: a `voice-tones` row's `voice` column names the group whose voice speaks the line, in its own tone and direction; a group's `voice_from` in `voices.json` names the group it speaks with, one hop. Otherwise a line speaks with its group's voice, or for `v` the race bank its file codes (`tools/voice/tones.py#resolve`). Generation, fill, clone auditions and the views follow it; a row naming a group with no voice fails its own line alone. voice-ui sets both by dropdown. A vampire line keeps its effect; a take or clip keeps the voice that made it.
 
 Why: a Jiub retake failed because the voice copied into its group was gone from ElevenLabs, and some groups hold lines different characters speak (plan/261106-1602/E3, E4).
 

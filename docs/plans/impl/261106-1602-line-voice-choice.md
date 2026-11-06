@@ -165,7 +165,7 @@ header. Existing clips are untouched.
 ## Commit progress
 
 - [x] C1. feat(voice): resolve a line's voice from its own pick or its group's voice_from, with the API to set both
-- [ ] C2. feat(voice-ui): pick a line's voice and a group's default voice in voice-ui
+- [x] C2. feat(voice-ui): pick a line's voice and a group's default voice in voice-ui
 
 ## Implementation notes
 
@@ -181,3 +181,10 @@ header. Existing clips are untouched.
 - A group that exists but has no voice ID for the line's tone resolves with
   an error, like a missing group, so generate, fill and the views share
   one rule (`tools/voice/tones.py#resolve`).
+- PO6 was checked on a second server with this code: on Misc/chargenname
+  the rows read "auto: Dark Elf, male"; picking d/m on one row and
+  switching the header to Imperial male turned the other rows to
+  "auto: Imperial, male" with no restart, and the picked row kept its
+  choice; the vampire bank has no "voice from" dropdown. Both were set back
+  after. Generate was left to the owner so no credits were spent and no
+  take entered review; PO4's tests cover the take's voice.
