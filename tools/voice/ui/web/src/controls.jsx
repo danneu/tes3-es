@@ -210,7 +210,7 @@ export function TagButtons(props) {
 /* The mod layer that owns a line's path (plan/261103-1304/D9); a line of
    the root layer has none. While the layer's build is stale its lines are
    read-only, and the badge says how to rebuild it, or that it is
-   rebuilding (plan/261104-1610/D2, TOOL-0577). */
+   rebuilding (plan/261104-1610/D2, TOOL-0595). */
 export function LayerBadge(props) {
   return (
     <Show when={otherLayer(props.layer)}>

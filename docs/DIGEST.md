@@ -230,7 +230,7 @@ line in its commit; one superseding another deletes it and its cite
 - Core's `layer.toml` lists its Spanish plugins; a child layer declares one parent; a changed field takes the child's term scope. (TOOL-0369)
 - Filenames keep Spanish letters; ini text is `Ini` records in `layers/core/ini/Morrowind.json`; build outputs land whole; a mod's records and plugin stay current until their reads change. (TOOL-0575, TOOL-0578, TOOL-0588, TOOL-0591, TOOL-0592)
 - `align.py` writes atomically; ctx drops a stale candidates sidecar; rerun a cut align. Spell asks `hunspell -l`, never `-a`.
-- One `voice-ui` for all layers voices by tone and direction and reviews clips; it and `voice-fill` rebuild stale mods; `voice-clone` clones a bank or tone; `v` lines borrow a race bank; `voice-stale` lists edits. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570, TOOL-0576, TOOL-0577, TOOL-0593)
+- One `voice-ui` for all layers voices by tone and direction and reviews clips; `voice-fill` and voice-ui's "Rebuild mods" rebuild stale mods; `voice-clone` clones a bank or tone; `v` lines borrow a race bank; `voice-stale` lists edits. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570, TOOL-0576, TOOL-0593, TOOL-0595)
 - The voice UI caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
 - Invented names keep the English stress; `voice-pronunciations` respells sent words only. (DEC-0557, TOOL-0558)

@@ -691,7 +691,7 @@ tools write the data files; edit them by hand only where noted.
   reason names which. The voice tools rebuild the records alone, never the
   plugin file (TOOL-0588).
   A stale layer lists its lines read-only until the sidebar's "Rebuild
-  mods" (TOOL-0577), `just check` (TOOL-0582) or `just build <layer>`;
+  mods" (TOOL-0595), `just check` (TOOL-0582) or `just build <layer>`;
   with no cached catalog,
   voice-ui and voice-fill stop until then.
 - `just voice-clone <bank> [--tone TONE] [--dry-run]`: clone a

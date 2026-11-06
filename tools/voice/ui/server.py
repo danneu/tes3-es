@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import io
 import json
 import mimetypes
 import os
@@ -43,9 +44,6 @@ FIND_LIMIT: int = 50
 TAG_COMBOS: int = 5
 # How many of a group's most used single tags the bank header lists.
 TAG_COUNTS: int = 5
-# How many rebuild passes a mod line's write waits through for its layer to
-# be current before it gives up (State.await_fresh).
-AWAIT_PASSES: int = 3
 # Seconds an idle rebuild event stream waits before a keep-alive comment,
 # which is also how soon it notices a page that went away.
 STREAM_KEEPALIVE: float = 15.0
@@ -186,21 +184,20 @@ class Job:
 
 
 class RebuildJob:
-    """A background rebuild of the stale mod layers, then a catalog reload
-    (plan/261104-1610/D2): one a "Rebuild mods" click starts, or one `auto`
-    after a write found a layer stale (State.request_check). `layers` are
-    the ones stale when it started; `progress` holds each one's steps
+    """A background rebuild of the stale mod layers, then a catalog reload,
+    which only a "Rebuild mods" click starts (TOOL-0595). `layers` are the
+    ones stale when it started; `progress` holds each one's steps
     (tools/voice/rebuild.py#Progress); `error` is the failed build's
-    message. A `superseded` job went stale during its build and another
-    pass follows it: no failure (State._run_rebuild)."""
+    message. A `superseded` job left a layer stale because a write landed
+    during its build: no failure, and no pass follows (State._run_rebuild,
+    plan/261106-1010/D7)."""
 
-    def __init__(self, job_id: str, layers: list[str], auto: bool = False,
+    def __init__(self, job_id: str, layers: list[str],
                  on_change: Callable[[], None] = lambda: None) -> None:
         self.id = job_id
         # Tells the event streams (State.changed); called with no lock held.
         self.on_change = on_change
         self.layers = layers
-        self.auto = auto
         self.superseded = False
         self.rebuilt: list[str] = []
         self.notes: list[str] = []
@@ -228,7 +225,9 @@ class RebuildJob:
                 "id": self.id,
                 "kind": "rebuild",
                 "layers": list(self.layers),
-                "auto": self.auto,
+                # No job starts by itself any more (TOOL-0595); the page
+                # reads this until plan/261106-1010/C2.
+                "auto": False,
                 "rebuilt": list(self.rebuilt),
                 "notes": list(self.notes),
                 "progress": {layer: dict(at) for layer, at in self.progress.items()},
@@ -236,6 +235,14 @@ class RebuildJob:
                 "superseded": self.superseded,
                 "running": self.running,
             }
+
+
+@dataclass
+class WriteRequest:
+    """One request `State.write` wraps; `landed` once it answered with no
+    error, so it counts toward a stale layer's pending writes."""
+
+    landed: bool = False
 
 
 class Coalesced:
@@ -482,9 +489,6 @@ class State:
     _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
     # Names the command in what it prints; set again by `__init__`.
     tool: str = "voice-ui"
-    # Whether writes rebuild stale mod layers by themselves (TOOL-0577):
-    # voice-ui's `main` sets it; voice-fill rebuilds before it fills.
-    auto_rebuild: bool = False
 
     def __init__(self, repo_root: Path, mw_data: Path, tool: str = "voice-ui") -> None:
         layout = tree()
@@ -506,20 +510,35 @@ class State:
         self._catalog_lock = threading.Lock()
         self._reload_lock = threading.Lock()
         self.rebuild_job: RebuildJob | None = None
-        # The rebuild worker's state (`request_check`), all under this.
+        # The rebuild worker's state and the mod layers' freshness, all
+        # under this (`verify`, TOOL-0595).
         self._rebuild_cv = threading.Condition()
-        self._check_wanted = False
-        self._checking = False
         self._queued_job: RebuildJob | None = None
-        self._writes = 0
+        self._reload_wanted: set[str] = set()
         self._worker: threading.Thread | None = None
-        self._passes = 0  # worker passes ended, for `await_fresh`
+        self._writes = 0  # write requests in flight
+        self._begun = 0  # write requests begun, for `_run_rebuild`
+        self._finished = 0  # write requests that landed (`WriteRequest`)
+        self._checks = 0  # freshness checks and worker reloads running
+        # Each mod layer's last verdict: why it is stale, or None when
+        # current. Every check takes a ticket first, and a verdict replaces
+        # only an older one, so a slow check never undoes a newer one.
+        self._tickets = 0
+        self._verdicts: dict[str, str | None] = {}
+        self._verdict_ticket: dict[str, int] = {}
+        # The ticket of the last check that found a layer stale, and of the
+        # load its catalog came from: a current layer whose load is not
+        # newer than its last stale verdict lists old lines (`_needs_reload`).
+        self._stale_ticket: dict[str, int] = {}
+        self._load_ticket: dict[str, int] = {}
+        # `_finished` when each layer was last verified current; a layer
+        # never verified current since start has none (plan/261106-1010/D5).
+        self._current_at: dict[str, int] = {}
         # Bumped on each change of the rebuild status (`changed`); the
         # event streams wait on it, and `streams` counts the open ones.
         self._events = threading.Condition()
         self._version = 0
         self.streams = 0
-        self._unexplained = 0  # StillStale passes in a row with no write behind them
         self.progress_worker: Coalesced | None = None
 
     # --- bundles (plan/261103-1304/D10) -------------------------------------
@@ -537,32 +556,45 @@ class State:
         layer = entry.get("layer")
         return self.bundles[layer] if layer else self.core()
 
+    def read_only(self, entry: dict[str, Any]) -> str | None:
+        """Why a line is read-only: its mod layer's last verdict (`verify`),
+        or before any, the mark of the load that listed it stale
+        (`mod_catalog`); none for a core line (plan/261106-1010/I3)."""
+        bundle = self.bundle_for(entry)
+        if not bundle.mod:
+            return None
+        with self._rebuild_cv:
+            if bundle.layer in self._verdicts:
+                return self._verdicts[bundle.layer]
+        return entry.get("read_only")
+
     def writer(self, entry: dict[str, Any]) -> Bundle:
         """`bundle_for` for an action that writes the line's state; a line of
-        a mod layer whose build is stale is refused with the rebuild
-        command (plan/261103-1304/D10), or as rebuilding while "Rebuild
+        a mod layer whose build is stale is refused at once, with why and
+        Rebuild mods (plan/261106-1010/D3), or as rebuilding while "Rebuild
         mods" runs (plan/261104-1610/D2)."""
         bundle = self.bundle_for(entry)
-        if entry.get("read_only"):
+        why = self.read_only(entry)
+        if why:
             if self.rebuilding():
                 raise ApiError(f"{entry['path']} is {bundle.layer}'s, read-only while it is "
-                               f"rebuilding; try again once Rebuild mods is done", status=409)
+                               f"rebuilding ({why}); try again once Rebuild mods is done",
+                               status=409)
             raise ApiError(f"{entry['path']} is {bundle.layer}'s, read-only until its build "
-                           f"is current: {entry['read_only']}, or use Rebuild mods",
-                           status=409)
+                           f"is current: {why}; use Rebuild mods", status=409)
         return bundle
 
     def writing(self, path: str) -> tuple[dict[str, Any], Bundle]:
-        """The entry and `writer` bundle of the line a write changes. With
-        `auto_rebuild`, a mod line first waits for its layer's records to be
-        current (`await_fresh`) and is read again, so the write meets the
-        fresh records; a catalog that still lists it read-only is reloaded."""
+        """The entry and `writer` bundle of the line a write changes. A mod
+        line's layer is checked now (`verify`), not taken from the last
+        verdict (plan/261106-1010/D3); a current layer whose catalog lists
+        old lines is read again first, so the write meets its records."""
         entry = self.entry(path)
-        if self.auto_rebuild and self.bundle_for(entry).mod:
-            self.await_fresh(self.bundle_for(entry).layer)
-            entry = self.entry(path)
-            if entry.get("read_only"):
-                self.catalog(reload=True)
+        bundle = self.bundle_for(entry)
+        if bundle.mod:
+            if bundle.layer not in self.verify([bundle.layer], reload=False) \
+                    and self._needs_reload(bundle.layer):
+                self.catalog(reload=True, layers={bundle.layer})
                 entry = self.entry(path)
         return entry, self.writer(entry)
 
@@ -678,6 +710,8 @@ class State:
         kept = self._layer_catalogs or {}
         wanted = set(self.bundles) if layers is None or not kept else set(layers)
         found: dict[str, catalog.Catalog] = {}
+        verdicts: dict[str, str | None] = {}
+        ticket, finished = self._ticket()
         with record.one_load():  # the mods' records share core's reads
             for bundle in self.bundles.values():
                 if bundle.layer not in wanted and bundle.layer in kept:
@@ -686,18 +720,19 @@ class State:
                     found[bundle.layer] = core.load_catalog(self.vo_root, self.mods,
                                                             rebuild=rebuild)
                 else:
-                    found[bundle.layer] = self.mod_catalog(bundle)
+                    found[bundle.layer], verdicts[bundle.layer] = self.mod_catalog(bundle)
         merged = catalog.merge(core.layer, found[core.layer],
                                [(name, built) for name, built in found.items()
                                 if name != core.layer])
         self._layer_catalogs = found
+        self._record(verdicts, ticket, finished, loaded=True)
         return merged
 
-    def mod_catalog(self, bundle: Bundle) -> catalog.Catalog:
+    def mod_catalog(self, bundle: Bundle) -> tuple[catalog.Catalog, str | None]:
         """A mod layer's catalog, its cached one read-only when stale
-        (`catalog`)."""
+        (`catalog`), and why it is stale, if it is."""
         try:
-            return bundle.load_catalog(self.vo_root, self.mods)
+            return bundle.load_catalog(self.vo_root, self.mods), None
         except (lines.StaleBuild, mod_source.SourceError) as error:
             # an unfetched source leaves the build unverifiable, as stale
             stale = str(error)
@@ -708,7 +743,7 @@ class State:
               file=sys.stderr, flush=True)
         for entry in found.files:
             entry["read_only"] = stale
-        return found
+        return found, stale
 
     def entry(self, path: str) -> dict[str, Any]:
         """Return the catalog entry for a path, rejecting anything unknown."""
@@ -774,7 +809,7 @@ class State:
             # The layer that owns the path (plan/261103-1304/D9), and the
             # rebuild command while its stale build keeps it read-only (D10).
             "layer": bundle.layer,
-            "read_only": entry.get("read_only"),
+            "read_only": self.read_only(entry),
             "english": entry["english"],
             # Other words a mod gives this recording, which may be what the
             # actor says (tools/voice/ui/catalog.py#mod_english).
@@ -1044,7 +1079,7 @@ class State:
         skipped = {path.casefold() for path in self.skipped_paths()}
         paths: list[str] = []
         for entry in self.catalog().files:
-            if entry["group"] != group_key or entry.get("read_only"):
+            if entry["group"] != group_key or self.read_only(entry):
                 continue
             if not (entry["spanish"] or "").strip():
                 continue
@@ -1080,15 +1115,32 @@ class State:
             with job.lock:
                 job.running = False
 
-    # --- rebuild mods (plan/261104-1610/D2) ---------------------------------
+    # --- rebuild mods (plan/261104-1610/D2, TOOL-0595) ----------------------
 
     def read_only_layers(self) -> dict[str, str]:
-        """The mod layers the catalog lists read-only, each with why
-        (`load_layers`), in catalog order."""
-        found: dict[str, str] = {}
-        for entry in self.catalog().files:
-            if entry.get("read_only"):
-                found.setdefault(self.bundle_for(entry).layer, entry["read_only"])
+        """The mod layers whose last verdict is stale (`verify`), each with
+        why, in bundle order."""
+        self.catalog()  # the first load gives each mod layer a verdict
+        with self._rebuild_cv:
+            return {layer: why for layer in self.mod_layers()
+                    if (why := self._verdicts.get(layer))}
+
+    def stale_layers(self) -> dict[str, dict[str, Any]]:
+        """Each stale mod layer's debt, for the sidebar
+        (plan/261106-1010/D5): why, and how many writes landed since it was
+        last verified current; `at_start` and no count for one not verified
+        current since voice-ui started (AR2)."""
+        self.catalog()
+        found: dict[str, dict[str, Any]] = {}
+        with self._rebuild_cv:
+            for layer in self.mod_layers():
+                why = self._verdicts.get(layer)
+                if not why:
+                    continue
+                since = self._current_at.get(layer)
+                found[layer] = {"reason": why,
+                                "pending": None if since is None else self._finished - since,
+                                "at_start": since is None}
         return found
 
     def rebuilding(self) -> bool:
@@ -1102,9 +1154,10 @@ class State:
 
     def start_rebuild(self) -> RebuildJob:
         """Queue a rebuild of the stale mod layers on the rebuild worker
-        ("Rebuild mods"), or return the one running or queued: a second
+        ("Rebuild mods", the only start of one in voice-ui,
+        plan/261106-1010/D1), or return the one running or queued: a second
         click never starts a second build."""
-        layers = list(self.read_only_layers())
+        layers = list(self.verify(reload=False))
         with self._rebuild_cv:
             job = self._queued_job or self.rebuild_job
             if job is not None and job.snapshot()["running"]:
@@ -1115,31 +1168,89 @@ class State:
             self._wake()
         return job
 
-    def request_check(self) -> None:
-        """Ask the rebuild worker to look for stale mod layers and rebuild
-        them (TOOL-0577). Asks while it checks or rebuilds add one more
-        pass, not one each."""
-        if not self.auto_rebuild:
-            return
+    def _ticket(self) -> tuple[int, int]:
+        """A ticket for a check about to read the records, and the count of
+        landed writes it covers: each landed before it reads."""
         with self._rebuild_cv:
-            self._check_wanted = True
-            self._wake()
+            self._tickets += 1
+            return self._tickets, self._finished
+
+    def _record(self, verdicts: dict[str, str | None], ticket: int, finished: int,
+                loaded: bool = False) -> None:
+        """Keep the verdicts of the check that took `ticket` with `finished`
+        writes landed, or of the load that listed those layers (`loaded`).
+        A verdict older than the one kept is dropped; a current one resets
+        its layer's pending count (plan/261106-1010/I7)."""
+        with self._rebuild_cv:
+            for layer, why in verdicts.items():
+                if why is not None:
+                    self._stale_ticket[layer] = max(self._stale_ticket.get(layer, 0), ticket)
+                if loaded:
+                    self._load_ticket[layer] = ticket
+                if ticket < self._verdict_ticket.get(layer, 0):
+                    continue
+                self._verdict_ticket[layer] = ticket
+                self._verdicts[layer] = why
+                if why is None:
+                    self._current_at[layer] = finished
+        self.changed()
+
+    def _needs_reload(self, layer: str) -> bool:
+        """Whether a current layer's catalog came from a load no newer than
+        a verdict that found it stale, so it may list old lines."""
+        with self._rebuild_cv:
+            return (layer in self._verdicts and self._verdicts[layer] is None
+                    and self._load_ticket.get(layer, 0) <= self._stale_ticket.get(layer, 0))
+
+    def verify(self, layers: Collection[str] | None = None,
+               reload: bool = True) -> dict[str, str]:
+        """Check which mod layers of `layers`, every one by default, are
+        stale now (tools/voice/rebuild.py#why_stale: it reads the records,
+        builds nothing) and keep the verdict; return the stale ones with
+        why. With `reload`, a current layer whose catalog may list old
+        lines is read again on the rebuild worker, so no request waits."""
+        chosen = self.mod_layers() if layers is None else list(layers)
+        if not chosen:
+            return {}
+        ticket, finished = self._ticket()
+        with self._rebuild_cv:
+            self._checks += 1
+        try:
+            found = mod_rebuild.why_stale(self.layout, chosen)
+        finally:
+            with self._rebuild_cv:
+                self._checks -= 1
+        self._record({layer: found.get(layer) for layer in chosen}, ticket, finished)
+        wanted = {layer for layer in chosen if reload and self._needs_reload(layer)}
+        if wanted:
+            with self._rebuild_cv:
+                self._reload_wanted |= wanted
+                self._wake()
+        return found
 
     @contextmanager
-    def write(self) -> Iterator[None]:
-        """Around a request that may write a layer's input: while it runs
-        the rebuild status says checking (`rebuild_json`), so a page that
-        reads it after the answer never sees a gap before the check; once
-        it ends, `request_check`."""
+    def write(self) -> Iterator[WriteRequest]:
+        """Around a request that may write a layer's input: once it ends,
+        count it if it landed and check the mod layers (`verify`), before
+        the handler sends its answer (`Handler.write_request`), so a page
+        that has the answer reads which layers it staled
+        (plan/261106-1010/I4). It starts no rebuild (I1)."""
+        request = WriteRequest()
         with self._rebuild_cv:
             self._writes += 1
-        self.changed()
+            self._begun += 1
         try:
-            yield
+            yield request
         finally:
-            self.request_check()  # before the count drops, so no gap shows idle
             with self._rebuild_cv:
                 self._writes -= 1
+                if request.landed:
+                    self._finished += 1
+            try:
+                self.verify()
+            except Exception as failed:  # report, never fail the write
+                print(f"{self.tool}: checking the mod layers failed: {failed}",
+                      file=sys.stderr, flush=True)
             self.changed()
 
     def _wake(self) -> None:
@@ -1151,91 +1262,34 @@ class State:
         self.changed()
 
     def _rebuild_loop(self) -> None:
-        """The rebuild worker: one pass at a time, each a queued click's job
-        or a check that starts an `auto` job when a mod layer is stale.
-        Both run `_run_rebuild`, so both are the same sealed rebuild."""
+        """The rebuild worker, one task at a time: a click's job
+        (`_run_rebuild`), or reading again the current layers whose catalog
+        may list old lines (`verify`)."""
         while True:
             with self._rebuild_cv:
                 self._rebuild_cv.wait_for(
-                    lambda: self._check_wanted or self._queued_job is not None)
+                    lambda: self._queued_job is not None or bool(self._reload_wanted))
                 job, self._queued_job = self._queued_job, None
-                self._checking = job is None
-                self._check_wanted = False
+                wanted, self._reload_wanted = self._reload_wanted, set()
+                self._checks += 1
             self.changed()
             try:
-                if job is None:
-                    job = self._check()
-            finally:
-                with self._rebuild_cv:
-                    self._checking = False
-                    self._rebuild_cv.notify_all()
-                self.changed()
-            try:
                 if job is not None:
-                    self._run_rebuild(job)
+                    self._run_rebuild(job)  # reloads every layer that needs it
+                elif wanted := {layer for layer in wanted if self._needs_reload(layer)}:
+                    self.catalog(reload=True, layers=wanted)
+            except Exception as failed:  # report, never kill the worker
+                print(f"{self.tool}: reloading the mod layers failed: {failed}",
+                      file=sys.stderr, flush=True)
             finally:
                 with self._rebuild_cv:
-                    self._passes += 1
-                    self._rebuild_cv.notify_all()
+                    self._checks -= 1
                 self.changed()
-
-    def _check(self) -> RebuildJob | None:
-        """A check pass: an `auto` job for the stale mod layers, or a click's
-        job queued meanwhile; none when all are current. A layer the catalog
-        still lists read-only though current again (built by hand) is made
-        writable by a reload."""
-        try:
-            stale = mod_rebuild.stale(self.layout, self.mod_layers())
-            if not stale and self.read_only_layers():
-                self.catalog(reload=True, layers=self.read_only_layers())
-        except Exception as failed:  # report, never kill the worker
-            print(f"{self.tool}: checking the mod layers failed: {failed}",
-                  file=sys.stderr, flush=True)
-            return None
-        with self._rebuild_cv:
-            job = self._queued_job
-            self._queued_job = None
-            if job is None and stale:
-                job = RebuildJob(uuid.uuid4().hex[:12], stale, auto=True,
-                                 on_change=self.changed)
-            if job is not None:
-                self.rebuild_job = job
-                self.jobs[job.id] = job
-        return job
-
-    def await_fresh(self, layer: str) -> None:
-        """Return once `layer`'s records are current with no rebuild running:
-        at once if they are, else at the first pass end that finds them so,
-        even with another pass queued. Raise ApiError with a failed
-        rebuild's error, or after `AWAIT_PASSES` passes that left it stale
-        (the owner publishing faster than a pass)."""
-        last = self.rebuild_job
-        for waited in range(AWAIT_PASSES + 1):
-            with self._rebuild_cv:
-                self._rebuild_cv.wait_for(lambda: not self.rebuilding())
-                seen = self._passes
-            why = mod_rebuild.why_stale(self.layout, [layer]).get(layer)
-            if why is None:
-                return
-            job = self.rebuild_job
-            if waited and job is not None and job is not last:
-                shown = job.snapshot()
-                if shown["error"] and layer in shown["layers"]:
-                    raise ApiError(f"{layer}'s lines are read-only, its rebuild failed: "
-                                   f"{shown['error']}", status=409)
-            if waited == AWAIT_PASSES:
-                break
-            self.request_check()
-            with self._rebuild_cv:
-                self._rebuild_cv.wait_for(lambda: self._passes > seen and not self.rebuilding())
-        raise ApiError(f"{layer} keeps going stale while lines are published, so its lines "
-                       f"wait: it is rebuilding again; try once you pause ({why})",
-                       status=409)
 
     def waiting_on(self, entry: dict[str, Any]) -> dict[str, str] | None:
-        """What a write to a mod line would wait on now, for the review
-        card: its layer `rebuilding`, or `stale` with no rebuild running (a
-        write rebuilds it first); none for a current layer's line or core's."""
+        """What keeps a mod line's writes off now, for the review card: its
+        layer `rebuilding`, or `stale` until Rebuild mods (`read_only`);
+        none for a current layer's line or core's."""
         bundle = self.bundle_for(entry)
         if not bundle.mod:
             return None
@@ -1244,20 +1298,19 @@ class State:
             shown = job.snapshot()
             if shown["running"] and bundle.layer in shown["layers"]:
                 return {"layer": bundle.layer, "state": "rebuilding"}
-        if mod_rebuild.why_stale(self.layout, [bundle.layer]):
+        if self.read_only(entry):
             return {"layer": bundle.layer, "state": "stale"}
         return None
 
     def rebuild_json(self) -> dict[str, Any]:
-        """GET /api/rebuild: the read-only mod layers, the last rebuild job,
-        and whether a check is asked, running or due after a write in
-        flight; the page polls it while that or a job runs
-        (web/src/rebuild.js)."""
+        """GET /api/rebuild: the read-only mod layers with why, each one's
+        debt (`stale_layers`), the last rebuild job, and whether a check or
+        a reload runs; the page follows it (web/src/rebuild.js)."""
         with self._rebuild_cv:
-            checking = bool(self._writes or self._check_wanted or self._checking
-                            or self._queued_job is not None)
+            checking = bool(self._checks or self._reload_wanted or self._queued_job)
         job = self.rebuild_job
         return {"read_only": self.read_only_layers(),
+                "stale": self.stale_layers(),
                 "job": job.snapshot() if job is not None else None,
                 "checking": checking}
 
@@ -1288,48 +1341,43 @@ class State:
 
     def _run_rebuild(self, job: RebuildJob) -> None:
         """Rebuild every stale mod layer (tools/voice/rebuild.py#rebuild,
-        which holds the voice tools' lock), then reload the catalog so the
-        rebuilt layers' lines are writable. Only the layers it rebuilt, or
-        whose read-only state flipped, are loaded again; none when the
-        rebuild returned having rebuilt nothing and none flipped. One that
-        raised may have rebuilt a layer before the step that failed, so it
-        reloads every mod layer. The build holds no
-        catalog lock: core's lines stay usable. A failure keeps the build's
-        error, and the reload still runs, so a layer rebuilt before it is
-        writable and the failed one stays read-only.
+        which holds the voice tools' lock), check them all again and reload
+        each one now current whose catalog may list old lines, so its lines
+        are writable once its record vouches for them (plan/261106-1010/I5).
+        A layer rebuilt before a step that failed is current, so it is
+        reloaded too. The build holds no catalog lock: core's lines stay
+        usable. A failure keeps the build's error.
 
-        A layer that went stale during the build (`StillStale`) is no
-        failure while a write asked for another pass: the job is
-        `superseded`. One with no write behind it is retried once, then
-        reported (`_still_stale`)."""
+        A layer that went stale during the build (`StillStale`) while a
+        write ran is no failure: the job is `superseded`, the layer stays
+        read-only and no pass follows (D7). One with no write behind it
+        (an input changed outside voice-ui) is reported."""
+        with self._rebuild_cv:
+            begun, writing = self._begun, self._writes
         error: str | None = None
         rebuilt: list[str] = []
-        returned = False
         try:
             rebuilt = mod_rebuild.rebuild(self.layout, self.mod_layers(), note=job.note,
                                           progress=job.step)
-            returned = True
-            self._unexplained = 0
         except mod_rebuild.StillStale as failed:
-            if self._still_stale():
-                job.note(f"{', '.join(failed.layers)} went stale during the build; "
-                         f"another pass follows")
+            with self._rebuild_cv:
+                written = bool(writing) or self._begun != begun
+            if written:
+                job.note(f"{', '.join(failed.layers)} went stale again: a write landed "
+                         f"during the build; use Rebuild mods again")
                 with job.lock:
                     job.superseded = True
             else:
                 error = str(failed)
         except mod_rebuild.RebuildError as failed:
-            self._unexplained = 0
             error = str(failed)
         except Exception as failed:  # report, never kill the server
-            self._unexplained = 0
             error = f"{type(failed).__name__}: {failed}"
         try:
-            flipped = set(self.read_only_layers()) ^ set(
-                mod_rebuild.stale(self.layout, self.mod_layers()))
-            changed = (set(rebuilt) if returned else set(self.mod_layers())) | flipped
-            if changed:
-                self.catalog(reload=True, layers=changed)
+            self.verify(reload=False)
+            wanted = {layer for layer in self.mod_layers() if self._needs_reload(layer)}
+            if wanted:
+                self.catalog(reload=True, layers=wanted)
         except Exception as failed:
             error = "\n".join(filter(None, [error, f"reloading the catalog: {failed}"]))
         if error:
@@ -1339,26 +1387,6 @@ class State:
             job.error = error
             job.running = False
         self.changed()
-
-    def _still_stale(self) -> bool:
-        """After a pass whose layer went stale during its build, whether
-        another pass follows: one a write asked for or has in flight, or
-        else, once in a row, a retry asked here. A second such pass with no
-        write behind it is reported, so a reader that keeps changing under
-        the build (not voice-ui's own writes) cannot loop."""
-        with self._rebuild_cv:
-            explained = bool(self._check_wanted or self._queued_job is not None
-                             or self._writes)
-            if explained:
-                self._unexplained = 0
-            elif self._unexplained:
-                self._unexplained = 0
-                return False
-            else:
-                self._unexplained = 1
-            self._check_wanted = True
-            self._rebuild_cv.notify_all()
-            return True
 
     def promote(self, path: str, candidate_id: str) -> dict[str, Any]:
         """Publish a candidate as the Spanish voice file and record its
@@ -1412,9 +1440,9 @@ class State:
         clip, and each tool's no-speech mark whose review says `auto`.
         Suspects first, then by bank; within a bank core's lines before a
         mod layer's, then by tone and path. A core publish stales the mods
-        and starts their rebuild (TOOL-0577), so the bank's core lines give
-        it time before a mod card waits on it. A voice mismatch is a flag
-        in the group view, not a reason to queue."""
+        until Rebuild mods (TOOL-0595), so a bank's mod cards come at the
+        end of its core run, a natural point to click. A voice mismatch is
+        a flag in the group view, not a reason to queue."""
         spanish = self.spanish_paths()
         with_candidates = self.candidate_paths()
         provenance = self.provenance()
@@ -1615,7 +1643,11 @@ class State:
     def skip_group(self, group_key: str, reason: str | None, grunts: bool = False) -> int:
         """Mark every textless file of a group that has no Spanish audio, or
         with `grunts` every grunt candidate (the owner's one click for a
-        bank, plan/261023-0940/D4); return the count."""
+        bank, plan/261023-0940/D4); return the count. The bank's mod
+        layers are checked first, as one line's write checks its own
+        (`writing`)."""
+        self.verify({self.bundle_for(entry).layer for entry in self.catalog().files
+                     if entry["group"] == group_key and self.bundle_for(entry).mod})
         spanish = self.spanish_paths()
         marked = 0
         for entry in self.catalog().files:
@@ -1629,7 +1661,7 @@ class State:
             path = entry["path"]
             # Each mark is the line's own, in its layer (plan/261103-1304/D10);
             # a stale layer's lines are left as they are.
-            if entry.get("read_only"):
+            if self.read_only(entry):
                 continue
             bundle = self.writer(entry)
             if path.casefold() in spanish or bundle.store.is_skipped(path):
@@ -1833,23 +1865,41 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_PUT(self) -> None:
         """Serve the voice config write."""
-        with self.state.write():
-            self.dispatch(self.route_put)
+        self.write_request(self.route_put)
 
     def do_POST(self) -> None:
         """Serve generation, jobs and promotion."""
-        with self.state.write():
-            self.dispatch(self.route_post)
+        if self.segments()[0][:2] in (["api", "rebuild"], ["api", "jobs"]):
+            self.dispatch(self.route_post)  # a rebuild's or a job's control writes no line
+        else:
+            self.write_request(self.route_post)
 
     def do_DELETE(self) -> None:
         """Serve candidate and Spanish audio removal."""
-        with self.state.write():
-            self.dispatch(self.route_delete)
+        self.write_request(self.route_delete)
 
-    def dispatch(self, route: Any) -> None:
-        """Run a route and turn any failure into the JSON error shape."""
+    def write_request(self, route: Any) -> None:
+        """Run a route that may write inside `State.write`, its answer held
+        until the check that follows it is done, so a page that has the
+        answer reads the rebuild status it left (plan/261106-1010/I4)."""
+        sent, self.wfile = self.wfile, io.BytesIO()
+        held = self.wfile
+        try:
+            with self.state.write() as request:
+                request.landed = self.dispatch(route)
+        finally:
+            self.wfile = sent
+            try:
+                sent.write(held.getvalue())
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+    def dispatch(self, route: Any) -> bool:
+        """Run a route and turn any failure into the JSON error shape;
+        return whether it answered with no error."""
         try:
             route()
+            return True
         except ApiError as error:
             self.send_error_json(str(error), error.status)
         except eleven.ElevenError as error:
@@ -1860,9 +1910,10 @@ class Handler(BaseHTTPRequestHandler):
             # rebuild.
             self.send_error_json(str(error), HTTPStatus.CONFLICT)
         except BrokenPipeError:
-            return
+            pass
         except Exception as error:  # last resort, keep the server alive
             self.send_error_json(f"{type(error).__name__}: {error}", 500)
+        return False
 
     # --- routes -----------------------------------------------------------
 
@@ -2025,6 +2076,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         if raw == ["api", "rebuild"]:
             self.send_json({"job_id": state.start_rebuild().id})
+            return
+        if raw == ["api", "rebuild", "check"]:
+            # The page asks when it opens (plan/261106-1010/D2); the check
+            # starts no rebuild.
+            state.verify()
+            self.send_json(state.rebuild_json())
             return
         if len(raw) == 4 and raw[:2] == ["api", "jobs"] and raw[3] == "cancel":
             job = self.job(raw[2])
@@ -2321,9 +2378,8 @@ def main() -> None:
             print(f"migrated {len(migrated)} numbered candidates to uuid7 ids", flush=True)
             for item in migrated:
                 print(f"  {item['path']} {item['number']} -> {item['id']}", flush=True)
+    # A layer stale at start stays so until Rebuild mods (TOOL-0595).
     Handler.state = state
-    state.auto_rebuild = True
-    state.request_check()  # a layer already stale at start rebuilds now
     state.progress_worker = Coalesced(state.redraw_progress)
     threading.Thread(target=state.warm_all_durations, daemon=True).start()
     server = ThreadingHTTPServer((HOST, PORT), Handler)

@@ -460,7 +460,8 @@ class ModRebuildTests(ModLayer):
 
 class ModVoiceUiTests(ModLayer):
     """plan/261103-1304/D4, D5, D6, D8 to D10: the voice tools on core and a
-    mod layer at once, the PO8 cases of the voice UI."""
+    mod layer at once, the PO8 cases of the voice UI; plan/261106-1010/PO1
+    to PO6: a mod layer rebuilds only on Rebuild mods."""
 
     def state(self) -> server.State:
         mw_data = self.root / 'mw'
@@ -870,7 +871,6 @@ class ModVoiceUiTests(ModLayer):
         state.catalog()
         self.age()
         state.catalog(reload=True)
-        state.auto_rebuild = True
         self.enterContext(mock.patch.object(rebuild, 'run_step', run))
         return state, self.serving_until_settled(state)
 
@@ -882,7 +882,6 @@ class ModVoiceUiTests(ModLayer):
         self.stub_audio()
         state = self.state()
         state.catalog()
-        state.auto_rebuild = True
         real = state.set_tone
 
         def set_tone(path: str, tone: str) -> dict[str, Any]:
@@ -914,8 +913,8 @@ class ModVoiceUiTests(ModLayer):
 
     @staticmethod
     def quiet(call: Callable[..., tuple[int, Any]]) -> Record:
-        """Poll the rebuild status as the page does until no check or
-        rebuild is asked or running; return it."""
+        """Poll the rebuild status as the page does until no check, reload
+        or rebuild is asked or running; return it."""
         deadline = time.monotonic() + 10
         while True:
             _status, shown = call('GET', '/api/rebuild')
@@ -929,8 +928,110 @@ class ModVoiceUiTests(ModLayer):
     def rebuild_jobs(state: server.State) -> list[server.RebuildJob]:
         return [job for job in state.jobs.values() if isinstance(job, server.RebuildJob)]
 
+    @staticmethod
+    def pending(call: Callable[..., tuple[int, Any]]) -> int | None:
+        """ed's pending writes, as the sidebar reads them."""
+        return cast(int | None, call('GET', '/api/rebuild')[1]['stale']['ed']['pending'])
+
+    def test_writes_that_stale_a_mod_rebuild_nothing(self) -> None:
+        # plan/261106-1010/PO1: core review runs with no rebuild behind it.
+        builds = Builds(self.tree)
+        state, call = self.serving(builds)
+        for _ in range(3):
+            self.publish(call)
+        self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})[0], 200)
+        shown = self.quiet(call)
+        self.assertEqual((self.rebuild_jobs(state), builds.calls, shown['job']), ([], [], None))
+        self.assertEqual(shown['read_only'].keys(), {'ed'})
+
+    def test_a_layer_stale_at_start_is_shown_stale_and_left_alone(self) -> None:
+        # plan/261106-1010/PO1, PO4: voice-ui's own start, then a core write.
+        self.stub_audio()
+        self.state().catalog()  # the layer's catalog cache, from a current build
+        self.stale()
+        builds = Builds(self.tree)
+        self.enterContext(mock.patch.object(rebuild, 'run_step', builds))
+        state = self.state()
+        self.enterContext(mock.patch.object(state, 'redraw_progress'))
+        self.enterContext(mock.patch.object(state, 'warm_all_durations'))
+        served = mock.MagicMock()
+        served.return_value.serve_forever.side_effect = KeyboardInterrupt
+        with mock.patch.object(server, 'State', return_value=state), \
+                mock.patch.object(server, 'ThreadingHTTPServer', served), \
+                mock.patch.object(server, 'mw_data_dir', return_value=self.root / 'mw'), \
+                mock.patch.object(server.Handler, 'state', None, create=True), \
+                mock.patch.object(server.sys, 'argv', ['server']), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            server.main()
+        call = self.serving_until_settled(state)
+        self.publish(call)
+        shown = self.quiet(call)
+        self.assertEqual((self.rebuild_jobs(state), builds.calls, shown['job']), ([], [], None))
+        self.assertIn('0002_kept.json changed', shown['read_only']['ed'])
+        self.assertEqual(shown['stale'], {'ed': {'reason': shown['read_only']['ed'],
+                                                 'pending': None, 'at_start': True}})
+
+    def test_a_mod_write_is_refused_at_once_until_its_record_checks_current(self) -> None:
+        # plan/261106-1010/PO2: refused with the layer and why, by the
+        # write's own check of the record, never after a wait or a reload.
+        state, call = self.serving(Builds(self.tree))
+        self.publish(call)
+        with mock.patch.object(server.State, 'load_layers', side_effect=AssertionError('loaded')):
+            status, refused = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
+        self.assertEqual(status, 409)
+        self.assertRegex(refused['error'], r"a/m/X9.mp3 is ed's, read-only until its build is "
+                                           r"current: .*0002_kept.json changed.*; use Rebuild mods")
+        job = self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
+        self.assertEqual((job['error'], job['rebuilt']), (None, ['ed']))
+        status, marked = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
+        self.assertEqual((status, marked['skipped'], marked['read_only']), (200, True, None))
+        # A core edit outside voice-ui: no check has seen it, the write's own does.
+        self.publish_core()
+        status, refused = call('DELETE', '/api/skip', {'path': 'a/m/X9.mp3'})
+        self.assertEqual(status, 409)
+        self.assertIn('0002_kept.json changed', refused['error'])
+        self.assertTrue(state.bundles['ed'].store.is_skipped('a/m/X9.mp3'))
+
+    def test_the_status_lists_a_staled_layer_with_why_and_its_pending_writes(self) -> None:
+        # plan/261106-1010/PO4: read as soon as each write answers.
+        _state, call = self.serving(Builds(self.tree))
+        self.assertEqual(call('GET', '/api/rebuild')[1]['stale'], {})
+        self.publish(call)
+        shown = call('GET', '/api/rebuild')[1]
+        why = shown['read_only']['ed']
+        self.assertIn('0002_kept.json changed', why)
+        self.assertEqual(shown['stale'], {'ed': {'reason': why, 'pending': 1, 'at_start': False}})
+        self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['read_only'], why)
+        self.publish(call)
+        self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})[0], 200)
+        self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})[0], 409)  # lands nothing
+        self.assertEqual(self.pending(call), 3)
+        self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
+        self.assertEqual(self.quiet(call)['stale'], {})
+        self.publish(call)
+        self.assertEqual(self.pending(call), 1)
+
+    def test_a_layer_built_or_staled_outside_voice_ui_follows_at_the_next_check(self) -> None:
+        # plan/261106-1010/PO4, PO5: `just build ed` by hand makes it
+        # writable, its count gone; a core edit by hand makes it read-only
+        # with no count.
+        state, call = self.serving(Builds(self.tree))
+        self.publish(call)
+        self.publish(call)
+        self.assertEqual(self.pending(call), 2)
+        self.record_build()
+        status, shown = call('POST', '/api/rebuild/check')
+        self.assertEqual((status, shown['read_only'], shown['stale']), (200, {}, {}))
+        self.assertIsNone(call('GET', '/api/file?path=a/m/X9.mp3')[1]['read_only'])
+        self.publish_core()
+        shown = call('POST', '/api/rebuild/check')[1]
+        self.assertEqual(shown['stale']['ed']['pending'], 0)
+        self.assertIn('0002_kept.json changed', shown['read_only']['ed'])
+        self.assertEqual(self.rebuild_jobs(state), [])
+
     def test_rebuild_mods_makes_a_stale_layers_lines_writable_with_no_restart(self) -> None:
-        # plan/261104-1610/PO4: the manual fallback, in one running server.
+        # plan/261104-1610/PO4, plan/261106-1010/PO6: the one way to
+        # rebuild, in one running server.
         builds = Builds(self.tree)
         _state, call = self.published(builds)
         self.assertEqual(call('GET', '/api/rebuild')[1]['read_only'].keys(), {'ed'})
@@ -939,6 +1040,7 @@ class ModVoiceUiTests(ModLayer):
         job = self.finished(call, started['job_id'])
         self.assertEqual((job['running'], job['error'], job['layers'], job['rebuilt'],
                           job['auto']), (False, None, ['ed'], ['ed'], False))
+        self.assertEqual(job['progress'], {'ed': {'done': 4, 'total': 4, 'step': 'done'}})
         self.assertEqual(builds.commands()[-2], 'python3 -m tools.mods.generate build --layer ed')
         self.assertEqual(self.quiet(call)['read_only'], {})
         status, marked = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
@@ -946,80 +1048,30 @@ class ModVoiceUiTests(ModLayer):
         self.assertTrue(self.tree.place('ed', 'voice-provenance').is_file())
 
     def test_a_failed_rebuild_shows_its_error_and_keeps_the_lines_read_only(self) -> None:
-        # plan/261104-1610/PO4: the job carries the build's error, and a mod
-        # line's write, which rebuilds again first, is refused with it.
+        # plan/261104-1610/PO4, plan/261106-1010/PO5, PO6: the job carries
+        # the build's error; the lines and the pending count stay.
         _state, call = self.published(Builds(self.tree, fail='just align core'))
         before = self.parts('ed')
+        self.assertEqual(call('PUT', '/api/tone', {'path': 'a/m/X1.mp3', 'tone': ''})[0], 200)
+        self.assertEqual(self.pending(call), 1)
         job = self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
         self.assertFalse(job['running'])
         failed = r'rebuilding ed: `just align core` failed \(exit 1\):\nbuild: boom'
         self.assertRegex(job['error'], failed)
-        self.assertRegex(self.quiet(call)['job']['error'], failed)
+        shown = self.quiet(call)
+        self.assertRegex(shown['job']['error'], failed)
+        self.assertEqual(shown['stale']['ed']['pending'], 1)
         status, refused = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
         self.assertEqual(status, 409)
-        self.assertRegex(refused['error'], "ed's lines are read-only.*" + failed)
+        self.assertRegex(refused['error'], "a/m/X9.mp3 is ed's, read-only until its build is "
+                                           "current: .*; use Rebuild mods")
         self.assertEqual(call('POST', f"/api/jobs/{job['id']}/cancel")[0], 409)
         self.assertEqual(self.parts('ed'), before)
 
-    def test_a_publish_that_stales_a_mod_rebuilds_it_once_by_itself(self) -> None:
-        builds = Builds(self.tree)
-        state, call = self.serving(builds)
-        self.publish(call)
-        shown = self.quiet(call)
-        self.assertEqual(len(self.rebuild_jobs(state)), 1)
-        job = shown['job']
-        self.assertEqual((job['auto'], job['layers'], job['rebuilt'], job['error']),
-                         (True, ['ed'], ['ed'], None))
-        self.assertEqual(job['progress'], {'ed': {'done': 4, 'total': 4, 'step': 'done'}})
-        self.assertEqual(shown['read_only'], {})
-        self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
-        # A write that stales nothing rebuilds nothing.
-        self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})[0], 200)
-        self.quiet(call)
-        self.assertEqual(len(self.rebuild_jobs(state)), 1)
-
-    def test_a_mod_write_waits_for_the_rebuild_then_succeeds(self) -> None:
-        # The owner uses a PfP take right after promoting a twin: the write
-        # waits for the rebuild the promote started, then lands. Meanwhile
-        # the page reads each step's progress and the line's wait.
-        entered, go = threading.Event(), threading.Event()
-        self.addCleanup(go.set)
-        builds = Builds(self.tree)
-
-        def hold(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, str]:
-            if 'tools.mods.generate' in command:
-                entered.set()
-                go.wait(10)
-            return builds(command, env, cwd)
-        state, call = self.serving(hold)
-        self.publish(call)
-        self.assertTrue(entered.wait(10))
-        shown = call('GET', '/api/rebuild')[1]
-        self.assertEqual(shown['job']['progress'],
-                         {'ed': {'done': 2, 'total': 4, 'step': 'generating'}})
-        self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['waiting_on'],
-                         {'layer': 'ed', 'state': 'rebuilding'})
-        self.assertIsNone(call('GET', '/api/file?path=a/m/X1.mp3')[1]['waiting_on'])
-        # Core's lines stay writable, and a click joins the running job.
-        status, marked = call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})
-        self.assertEqual((status, marked['layer'], marked['skipped']), (200, 'core', True))
-        self.assertEqual(call('POST', '/api/rebuild')[1]['job_id'], shown['job']['id'])
-        answered: list[tuple[int, Any]] = []
-        writer = threading.Thread(target=lambda: answered.append(
-            call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})))
-        writer.start()
-        writer.join(0.2)  # meant to expire: the write waits on the held generation
-        self.assertEqual(answered, [])
-        go.set()
-        writer.join(10)
-        status, marked = answered[0]
-        self.assertEqual((status, marked['skipped'], marked['read_only']), (200, True, None))
-        self.assertTrue(state.bundles['ed'].store.is_skipped('a/m/X9.mp3'))
-        self.quiet(call)
-        self.assertEqual(len(self.rebuild_jobs(state)), 1)
-        self.assertIsNone(call('GET', '/api/file?path=a/m/X9.mp3')[1]['waiting_on'])
-
-    def test_publishes_during_a_rebuild_queue_one_more_pass(self) -> None:
+    def test_writes_during_a_rebuild_land_and_leave_the_layer_stale_with_no_second_pass(
+            self) -> None:
+        # plan/261106-1010/PO3, PO5, PO6: the owner keeps promoting core
+        # lines while the rebuild runs.
         entered, go = threading.Event(), threading.Event()
         self.addCleanup(go.set)
         builds = Builds(self.tree)
@@ -1031,75 +1083,37 @@ class ModVoiceUiTests(ModLayer):
             return builds(command, env, cwd)
         state, call = self.serving(hold)
         self.publish(call)
+        job_id = call('POST', '/api/rebuild')[1]['job_id']
         self.assertTrue(entered.wait(10))
+        self.assertEqual(call('POST', '/api/rebuild')[1]['job_id'], job_id)  # joins it
+        status, marked = call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})
+        self.assertEqual((status, marked['layer'], marked['skipped']), (200, 'core', True))
         self.publish(call)
-        self.publish(call)
+        status, refused = call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})
+        self.assertEqual(status, 409)
+        self.assertIn('rebuilding', refused['error'])
+        self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['waiting_on'],
+                         {'layer': 'ed', 'state': 'rebuilding'})
+        self.assertIsNone(call('GET', '/api/file?path=a/m/X1.mp3')[1]['waiting_on'])
         go.set()
+        job = self.finished(call, job_id)
         shown = self.quiet(call)
-        first, second = self.rebuild_jobs(state)
-        # The first read core before the publishes landed, so its record
-        # cannot vouch for it: no failure, since the one pass they queued
-        # follows and makes ed current.
-        self.assertEqual((first.snapshot()['error'], first.snapshot()['superseded']),
-                         (None, True))
-        self.assertEqual((shown['job']['id'], shown['job']['error'], shown['read_only']),
-                         (second.id, None, {}))
-        self.assertEqual(lines.fresh(self.tree, 'ed'), generate.built_json(self.tree, 'ed'))
+        self.assertEqual((job['error'], job['superseded']), (None, True))
+        self.assertEqual(len(self.rebuild_jobs(state)), 1)
+        self.assertIn('0002_kept.json changed', shown['read_only']['ed'])
+        self.assertEqual(shown['stale']['ed']['pending'], 3)
+        self.assertEqual(call('GET', '/api/file?path=a/m/X9.mp3')[1]['waiting_on'],
+                         {'layer': 'ed', 'state': 'stale'})
 
-    def test_a_stale_pass_with_no_write_behind_it_is_retried_once_then_reported(self) -> None:
-        # Something outside voice-ui changes core under every build: one
-        # retry, then the error, never a loop.
-        _state, call = self.serving(Builds(self.tree, during=self.publish_core))
-        self.publish_core()
-        state = _state
-        state.request_check()
-        shown = self.quiet(call)
-        first, second = self.rebuild_jobs(state)
-        self.assertEqual((first.snapshot()['error'], first.snapshot()['superseded']),
-                         (None, True))
-        self.assertEqual(shown['job']['id'], second.id)
-        self.assertIn('ed went stale again', shown['job']['error'])
-        self.assertFalse(shown['job']['superseded'])
-
-    def test_a_mod_write_goes_through_at_the_first_fresh_pass_end(self) -> None:
-        # A core write during the rebuild queues another check; the mod
-        # write proceeds once ed is current, not after that check.
-        rebuilding, go = threading.Event(), threading.Event()
-        checking, checked = threading.Event(), threading.Event()
-        self.addCleanup(go.set)
-        self.addCleanup(checked.set)
-        builds = Builds(self.tree)
-
-        def hold(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, str]:
-            if 'tools.mods.generate' in command:
-                rebuilding.set()
-                go.wait(10)
-            return builds(command, env, cwd)
-        state, call = self.serving(hold)
-        real_check = state._check
-        passes: list[int] = []
-
-        def check() -> server.RebuildJob | None:
-            passes.append(1)
-            if len(passes) == 2:  # the check the core write below queues
-                checking.set()
-                checked.wait(10)
-            return real_check()
-        self.enterContext(mock.patch.object(state, '_check', check))
-        self.publish(call)
-        self.assertTrue(rebuilding.wait(10))
-        answered: list[tuple[int, Any]] = []
-        writer = threading.Thread(target=lambda: answered.append(
-            call('POST', '/api/skip', {'path': 'a/m/X9.mp3'})))
-        writer.start()
-        self.assertEqual(call('POST', '/api/skip', {'path': 'a/m/X7.mp3'})[0], 200)
-        go.set()
-        self.assertTrue(checking.wait(10))
-        writer.join(10)  # while the queued check is held
-        status, marked = answered[0]
-        self.assertEqual((status, marked['skipped']), (200, True))
-        checked.set()
-        self.quiet(call)
+    def test_a_pass_staled_with_no_write_behind_it_is_reported_and_not_retried(self) -> None:
+        # Something outside voice-ui changes core under the build
+        # (plan/261106-1010/D7 covers only voice-ui's writes).
+        state, call = self.published(Builds(self.tree, during=self.publish_core))
+        job = self.finished(call, call('POST', '/api/rebuild')[1]['job_id'])
+        self.assertIn('ed went stale again', job['error'])
+        self.assertFalse(job['superseded'])
+        self.assertEqual(len(self.rebuild_jobs(state)), 1)
+        self.assertEqual(self.quiet(call)['read_only'].keys(), {'ed'})
 
     def test_requests_answer_while_the_catalog_reloads(self) -> None:
         # The owner's freeze (2026-11-05): a reload after each rebuild held
@@ -1117,6 +1131,7 @@ class ModVoiceUiTests(ModLayer):
             return real(this, *args)
         self.enterContext(mock.patch.object(server.State, 'load_layers', slow))
         self.publish(call)
+        call('POST', '/api/rebuild')
         self.assertTrue(entered.wait(10))
         # `call` gives up after 10 s, the guard: each answers at once.
         self.assertEqual(call('GET', '/audio/en/a/m/X1.mp3')[0], 200)
@@ -1127,6 +1142,8 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(self.quiet(call)['read_only'], {})
 
     def test_the_rebuild_event_stream_pushes_each_change_and_ends_with_the_page(self) -> None:
+        # plan/261106-1010/PO4 by the stream: the staled layer and its
+        # count, then the click's steps.
         rebuilding, go = threading.Event(), threading.Event()
         self.addCleanup(go.set)
         builds = Builds(self.tree)
@@ -1159,19 +1176,23 @@ class ModVoiceUiTests(ModLayer):
                 elif line == '\n' and data:
                     return cast(Record, json.loads(data))
 
-        self.assertEqual(event(), {'read_only': {}, 'job': None, 'checking': False})
+        self.assertEqual(event(), {'read_only': {}, 'stale': {}, 'job': None, 'checking': False})
         self.publish(call)
-        self.assertTrue(rebuilding.wait(10))
-        while True:
+        shown = event()
+        while not shown['stale']:
             shown = event()
-            if (shown['job'] or {}).get('progress', {}).get('ed', {}).get('step') == 'generating':
-                break
+        self.assertEqual(shown['stale']['ed']['pending'], 1)
+        call('POST', '/api/rebuild')
+        self.assertTrue(rebuilding.wait(10))
+        while (shown['job'] or {}).get('progress', {}).get('ed', {}).get('step') != 'generating':
+            shown = event()
         self.assertEqual(shown['job']['progress']['ed'], {'done': 2, 'total': 4,
                                                           'step': 'generating'})
         go.set()
         while shown['checking'] or shown['job']['running']:
             shown = event()
-        self.assertEqual((shown['job']['rebuilt'], shown['job']['error']), (['ed'], None))
+        self.assertEqual((shown['job']['rebuilt'], shown['job']['error'], shown['stale']),
+                         (['ed'], None, {}))
         line = ''
         while not line.startswith(':'):  # idle now: a keep-alive comes
             line = response.readline().decode('utf-8')
@@ -1187,10 +1208,9 @@ class ModVoiceUiTests(ModLayer):
 
     def test_a_pass_that_rebuilds_a_layer_then_fails_reloads_the_catalog(self) -> None:
         # ed rebuilds, then a later layer's step fails, so `rebuild` raises
-        # with no list of what it rebuilt; the read-only layers look the
-        # same before and after. ed's lines must still be read again.
+        # with no list of what it rebuilt. ed's lines must still be read
+        # again.
         state, call = self.serving(Builds(self.tree))
-        before = state.catalog()
         real = rebuild.rebuild
 
         def then_fail(*args: Any, **kwargs: Any) -> list[str]:
@@ -1198,6 +1218,8 @@ class ModVoiceUiTests(ModLayer):
             raise rebuild.RebuildError('rebuilding other: `just align other` failed', ['other'])
         self.enterContext(mock.patch.object(rebuild, 'rebuild', then_fail))
         self.publish(call)
+        before = state.catalog()
+        call('POST', '/api/rebuild')
         shown = self.quiet(call)
         self.assertIn('`just align other` failed', shown['job']['error'])
         self.assertEqual(shown['read_only'], {})

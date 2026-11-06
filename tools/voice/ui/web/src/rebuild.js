@@ -1,5 +1,5 @@
-// Mod rebuilds (TOOL-0577): after a write voice-ui rebuilds each stale mod
-// layer by itself, and "Rebuild mods" starts the same rebuild by hand. The
+// Mod rebuilds (TOOL-0595): voice-ui rebuilds the stale mod layers only
+// when "Rebuild mods" asks; a write only checks which are stale. The
 // page holds one stream of the rebuild status (GET /api/rebuild/events), or
 // polls GET /api/rebuild while a check or a rebuild runs when the stream is
 // down, so the sidebar and the review card show each layer's steps, then

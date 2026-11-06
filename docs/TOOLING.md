@@ -1194,7 +1194,7 @@ Rule: `just voice-ui` lists every layer's catalog as one (`tools/voice/ui/catalo
 
 Why: the owner reviews a mod's clips with core's tag and direction history in view (plan/261103-1304/D8).
 
-Rejected: one UI per layer (RI7); checking staleness on every write (each core promote would lock the mod's lines until a rebuild; owner's choice).
+Rejected: one UI per layer (RI7).
 
 ## TOOL-0574. A mod line takes the Spanish of the parent's lines on its clip with its English (2026-11-04)
 
@@ -1219,14 +1219,6 @@ Rule: Before reading the catalog, `voice-fill` rebuilds each stale mod layer in 
 Why: each publish made PfP and Expansion Delay stale, and fills skipped their lines until the owner rebuilt by hand (plan/261104-1610/D1, D3, D6).
 
 Rejected: `just build <mod>` per layer (rebuilds core once per mod, may install; RI4); rebuilding in a dry run (minutes of build for a count).
-
-## TOOL-0577. voice-ui rebuilds stale mod layers by itself (2026-11-05)
-
-Rule: after each write request, voice-ui's one worker (`tools/voice/ui/server.py#State.request_check`) runs `tools/voice/rebuild.py#rebuild` over stale mod layers, then reloads, off the catalog's lock, the layers it rebuilt or whose read-only state flipped. Writes during a pass queue one more; a layer they stale then supersedes the job, not failing it. With no write behind it: one retry, then the error. "Rebuild mods" queues the same job. A mod line's write proceeds at the first pass end that finds its layer current, or fails after a bound or with the build's error. One `/api/rebuild/events` stream per page pushes each layer's steps, polled if it drops; the review card shows the wait.
-
-Why: each publish staled both mods, and their lines refused writes until the owner clicked (plan/261104-1610/D2, E3).
-
-Rejected: rebuilding on the request thread; refusing a stale line's write; a timed bar.
 
 ## TOOL-0578. A mod layer is current while everything its build read is unchanged (2026-11-04)
 
@@ -1355,3 +1347,11 @@ Rule: the command line's `tools/tree/align.py` reads and records every input as 
 Why: of align's 9.9 s, parsing took 4.3 s and computing 3.6 s. One warm run took 1.25 s against 8.03 s cold.
 
 Rejected: skipping the step under an inherited record (draft 1); a hand-kept code version; keying by stat.
+
+## TOOL-0595. voice-ui rebuilds the mod layers only on Rebuild mods (2026-11-06, plan/261106-1010)
+
+Rule: no voice-ui write or start rebuilds a mod layer; only "Rebuild mods" queues a pass of `tools/voice/rebuild.py#rebuild`; a second click returns the running job. Each write request, before it answers, checks which mod layers are stale (`tools/voice/ui/server.py#State.verify`). A stale layer's lines are read-only, and `/api/rebuild` lists it with why and the writes since it was last current, or that it was stale at start. A mod line's write checks its layer itself and is refused at once while stale. A pass a write staled is no failure.
+
+Why: the automatic rebuild ran almost nonstop during core review, and mod writes waited for it (plan/261106-1010/E3, E4). The owner pays the debt when they choose. A check takes 0.2 s; a rebuild 30 to 70 s.
+
+Rejected: rebuilding after a quiet period (RI2); hiding the automatic rebuild's progress (RI3); rebuilding when a stale line's card opens (RI4).
