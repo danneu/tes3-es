@@ -224,7 +224,8 @@ class Store:
 
         A config without `tones` or `tags` keeps the group's saved ones, so
         saving or re-cloning the base voice never drops them
-        (tools/voice/tones.py)."""
+        (tools/voice/tones.py). A saved voice is the group's own, so it
+        drops the group's `voice_from` (`set_voice_from`)."""
         self.own_voices()
         prepared: dict[str, Any] = {
             "voice_id": str(config.get("voice_id") or ""),
@@ -259,6 +260,46 @@ class Store:
             groups[group_key] = prepared
             write_json(self.voices_path, {"groups": groups})
         return prepared
+
+    def set_voice_from(self, group_key: str, target: str) -> dict[str, Any]:
+        """Make a group speak with another group's voice (plan/261106-1602/D3),
+        or with its own again when `target` is empty, and return its entry as
+        written. Its own fields stay, unread while `voice_from` is set, so
+        going back to its own voice loses nothing. A target with no voice of
+        its own, or one that would chain, is refused (I2)."""
+        self.own_voices()
+        target = target.strip()
+        with self._lock:
+            data = read_json(self.voices_path, {"groups": {}})
+            groups = data.get("groups")
+            if not isinstance(groups, dict):
+                groups = {}
+            merged = self.voices()
+            if target:
+                if target == group_key:
+                    raise ValueError(f"{group_key} cannot take its voice from itself")
+                found = merged.get(target)
+                if (not isinstance(found, dict) or found.get("voice_from")
+                        or not found.get("voice_id")):
+                    raise ValueError(f"{target} has no voice of its own to lend")
+                borrowers = sorted(key for key, config in merged.items()
+                                   if isinstance(config, dict)
+                                   and config.get("voice_from") == group_key)
+                if borrowers:
+                    raise ValueError(f"{', '.join(borrowers)} take their voice from "
+                                     f"{group_key}; voice_from is one hop")
+            previous = groups.get(group_key) or merged.get(group_key)
+            entry = dict(previous) if isinstance(previous, dict) else {}
+            if target:
+                entry["voice_from"] = target
+            else:
+                entry.pop("voice_from", None)
+            if entry:
+                groups[group_key] = entry
+            else:
+                groups.pop(group_key, None)
+            write_json(self.voices_path, {"groups": groups})
+        return entry
 
     def set_tags(self, group_key: str, given: list[str]) -> list[str]:
         """Replace only a bank's `tags` and return them as stored, so the

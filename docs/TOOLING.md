@@ -1355,3 +1355,11 @@ Rule: no voice-ui write or start rebuilds a mod layer; only "Rebuild mods" queue
 Why: the automatic rebuild ran almost nonstop during core review, and mod writes waited for it (plan/261106-1010/E3, E4). The owner pays the debt when they choose. A check takes 0.2 s; a rebuild 30 to 70 s.
 
 Rejected: rebuilding after a quiet period (RI2); hiding the automatic rebuild's progress (RI3); rebuilding when a stale line's card opens (RI4).
+
+## TOOL-0596. A line may speak with another group's voice, and a group may borrow one (2026-11-06, plan/261106-1602, extends TOOL-0527)
+
+Rule: a `voice-tones` row's `voice` column names the group whose voice speaks the line, in its own tone and direction; a group's `voice_from` in `voices.json` names the group it speaks with, one hop. Otherwise a line speaks with its group's voice, or for `v` the race bank its file codes (`tools/voice/tones.py#resolve`). Generation, `voice-fill`, `voice-clone`'s auditions and the views follow that choice; a row naming a group with no voice fails its own line alone. A vampire line keeps its effect; a take or clip keeps the voice that made it.
+
+Why: a Jiub retake failed because the voice copied into its group was gone from ElevenLabs, and some groups hold lines different characters speak (plan/261106-1602/E3, E4).
+
+Rejected: an ElevenLabs voice ID per line, which a re-clone or a deletion strands (RI1); copying a bank's voice fields into a Misc group, which goes stale (RI2).

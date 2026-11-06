@@ -40,7 +40,7 @@ class PrefixRuleTests(unittest.TestCase):
 
 class ResolveTests(unittest.TestCase):
     def test_a_tone_lays_its_voice_and_settings_over_the_base(self) -> None:
-        fear = tones.resolve("d/m/Fle_DM001.mp3", BANK, {})
+        fear = tones.resolve("d/m/Fle_DM001.mp3", "d/m", {"d/m": BANK}, {})
         self.assertEqual((fear.name, fear.source), ("fear", "rule"))
         self.assertEqual(fear.voice["voice_id"], "afraid")
         self.assertEqual(fear.voice["model_id"], "eleven_v4")
@@ -51,24 +51,24 @@ class ResolveTests(unittest.TestCase):
     def test_a_tone_sends_no_direction_of_its_own(self) -> None:
         # TOOL-0527: an old `direction` key on a tone is not a fallback.
         bank = {"voice_id": "base", "tones": {"aggressive": {"direction": "angry"}}}
-        self.assertEqual(tones.resolve("d/m/Atk_DM001.mp3", bank, {}).direction, "")
+        self.assertEqual(tones.resolve("d/m/Atk_DM001.mp3", "d/m", {"d/m": bank}, {}).direction, "")
 
     def test_a_tone_the_bank_leaves_out_speaks_plainly_with_the_base_voice(self) -> None:
-        pain = tones.resolve("d/m/Hit_DM001.mp3", BANK, {})
+        pain = tones.resolve("d/m/Hit_DM001.mp3", "d/m", {"d/m": BANK}, {})
         self.assertEqual(pain.voice["voice_id"], "base")
         self.assertEqual(pain.direction, "")
-        bare = tones.resolve("d/m/Atk_DM001.mp3", {"voice_id": "base"}, {})
+        bare = tones.resolve("d/m/Atk_DM001.mp3", "d/m", {"d/m": {"voice_id": "base"}}, {})
         self.assertEqual((bare.name, bare.direction), ("aggressive", ""))
 
     def test_an_override_beats_the_prefix_rule(self) -> None:
         overrides = {"d/m/hlo_dm001.mp3": tones.Override("aggressive", "")}
-        line = tones.resolve("d/m/Hlo_DM001.mp3", BANK, overrides)
+        line = tones.resolve("d/m/Hlo_DM001.mp3", "d/m", {"d/m": BANK}, overrides)
         self.assertEqual((line.name, line.source, line.direction),
                          ("aggressive", "override", ""))
 
     def test_a_line_keeps_its_own_direction(self) -> None:
         overrides = {"d/m/atk_dm001.mp3": tones.Override("", "sneering")}
-        line = tones.resolve("d/m/Atk_DM001.mp3", BANK, overrides)
+        line = tones.resolve("d/m/Atk_DM001.mp3", "d/m", {"d/m": BANK}, overrides)
         self.assertEqual((line.name, line.source, line.direction),
                          ("aggressive", "rule", "sneering"))
 

@@ -716,10 +716,11 @@ tools write the data files; edit them by hand only where noted.
   lines.
 - `just voice-progress [layer]`: redraw the README progress bar.
 - `layers/<layer>/voice/voices.json`: each bank's voice and any tone's own
-  voice.
-- `layers/<layer>/voice/tones.tsv` (path, tone, direction): a line's tone
-  override and its own direction; `tools/voice/tones.py#resolve` is the one
-  place a tone is decided (TOOL-0527). Hand edits are fine; write a
+  voice, or the group a group takes its voice from (`voice_from`).
+- `layers/<layer>/voice/tones.tsv` (path, tone, direction, and voice once a
+  row names one): a line's tone override, its own direction and the group
+  whose voice speaks it; `tools/voice/tones.py#resolve` is the one place a
+  tone and voice are decided (TOOL-0527, TOOL-0596). Hand edits are fine; write a
   direction's tags joined by bare commas ("gruff,slow"), which a unit test
   checks.
 - `layers/<layer>/voice/pronunciations.tsv` (written, spoken, source): an

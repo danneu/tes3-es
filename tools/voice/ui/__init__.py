@@ -18,7 +18,8 @@ URLs carry `?v=<created>` against a stale browser cache. A group's voice
 can be cloned from a sample of its own English lines, within ElevenLabs'
 instant-cloning limits. Every file records the voice that made it, and a
 file made with another voice than its group's is shown as a mismatch.
-A line speaks with its tone's voice and direction (tools/voice/tones.py).
+A line speaks with its tone's voice and direction, from its group or the
+group it or its group picks (tools/voice/tones.py).
 The API key comes from ELEVENLABS_API_KEY or, failing that, `.envrc`,
 which git ignores.
 

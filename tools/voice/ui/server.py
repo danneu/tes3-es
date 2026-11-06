@@ -769,9 +769,10 @@ class State:
         folded = path.casefold()
         has_spanish = folded in (spanish if spanish is not None else bundle.spanish_paths())
         skip_reason = bundle.store.skip_reason(path)
-        config = self.line_voice(entry, voices)
-        tone = tones.resolve(path, config,
-                             overrides if overrides is not None else bundle.tone_overrides())
+        voices = voices if voices is not None else self.core().store.voices()
+        tone = self.line_tone(entry, voices,
+                              overrides if overrides is not None else bundle.tone_overrides())
+        speaker = voices.get(tone.group)
         made = bundle.store.provenance_for(path) or {}
         candidates = bundle.store.candidates(path)
         waiting = {str(candidate["candidate"])
@@ -837,29 +838,35 @@ class State:
             "tone_source": tone.source,
             "rule_tone": tones.prefix_tone(path),
             "direction": tone.direction,
+            # The group whose voice speaks the line, the line's own pick if
+            # any, and why it has none (plan/261106-1602/D1, I3).
+            "voice_group": tone.group or None,
+            "voice_choice": tone.chosen or None,
+            "voice_error": tone.error or None,
             # The audio tags the owner keeps for this bank's voice, to nudge a retake.
-            "voice_tags": list(config.get("tags") or []),
+            "voice_tags": list((speaker if isinstance(speaker, dict) else {}).get("tags")
+                               or []),
         }
 
     # --- tones --------------------------------------------------------------
 
-    def line_voice(self, entry: dict[str, Any],
-                   voices: dict[str, dict[str, Any]] | None = None) -> dict[str, Any]:
-        """Return the voice config a line speaks with: its group's, or the one
-        it borrows (catalog.voice_group); {} when it has none, so a view still
-        lists a line whose name codes no bank. `generate` refuses that line."""
+    def line_tone(self, entry: dict[str, Any],
+                  voices: dict[str, dict[str, Any]] | None = None,
+                  overrides: dict[str, tones.Override] | None = None) -> tones.Tone:
+        """Return the tone and voice a catalog entry is generated with
+        (plan/261023-0940/I4): its own override, else its group's voice or
+        the one it borrows (catalog.voice_group). A line with no voice
+        resolves with the reason in `error`, so a view still lists it and
+        `generate` refuses it alone (plan/261106-1602/I3)."""
         try:
-            key = catalog.voice_group(entry)
-        except ValueError:
-            return {}
-        config = (voices if voices is not None else self.core().store.voices()).get(key)
-        return config if isinstance(config, dict) else {}
-
-    def line_tone(self, entry: dict[str, Any]) -> tones.Tone:
-        """Return the tone a catalog entry is generated with (plan/261023-0940/I4):
-        the line's voice (`line_voice`) and its own override."""
-        return tones.resolve(entry["path"], self.line_voice(entry),
-                             self.bundle_for(entry).tone_overrides())
+            group, missing = catalog.voice_group(entry), ""
+        except ValueError as error:
+            group, missing = "", str(error)
+        return tones.resolve(
+            entry["path"], group,
+            voices if voices is not None else self.core().store.voices(),
+            overrides if overrides is not None else self.bundle_for(entry).tone_overrides(),
+            missing)
 
     def set_tone(self, path: str, tone: str) -> dict[str, Any]:
         """Override a line's tone; an empty tone goes back to the prefix rule."""
@@ -869,6 +876,30 @@ class State:
         except ValueError as error:
             raise ApiError(str(error)) from error
         return self.file_json(entry)
+
+    def set_line_voice(self, path: str, voice: str) -> dict[str, Any]:
+        """Make a line speak with another group's voice (plan/261106-1602/D1);
+        an empty voice goes back to its group's. A group with no voice is
+        refused and the saved choice kept (I3)."""
+        entry, bundle = self.writing(path)
+        try:
+            tones.set_override(bundle.tones_path, entry["path"], voice=voice,
+                               voices=self.core().store.voices())
+        except ValueError as error:
+            raise ApiError(str(error)) from error
+        return self.file_json(entry)
+
+    def set_voice_from(self, key: str, target: str) -> dict[str, Any]:
+        """Make a group speak with another group's voice by default
+        (plan/261106-1602/D3), or with its own when `target` is empty. A
+        borrowing bank's default is its file names' (D9), so it is refused."""
+        if key in catalog.BORROWING_BANKS:
+            raise ApiError(f"{key} borrows each line's voice from the race bank its file "
+                           f"name codes (TOOL-0593); pick a voice per line instead")
+        try:
+            return self.core().store.set_voice_from(key, target)
+        except ValueError as error:
+            raise ApiError(str(error)) from error
 
     # --- generation -------------------------------------------------------
 
@@ -890,22 +921,15 @@ class State:
         respelled ones (plan/261029-0945/I1).
 
         A line of a bank in `catalog.BORROWING_BANKS` is normalized through
-        the vampire effect (`audio.vampirize`), noted in its `note` (TOOL-0593).
+        the vampire effect (`audio.vampirize`), noted in its `note` (TOOL-0593),
+        whichever voice speaks it (plan/261106-1602/D5).
         """
         entry, bundle = self.writing(path)
         real_path = entry["path"]
-        try:
-            key = catalog.voice_group(entry)
-        except ValueError as error:
-            raise ApiError(str(error), status=400) from error
-        if self.core().store.voice_for(key) is None:
-            borrowed = "" if key == entry["group"] else f" (borrowed by {entry['group']})"
-            raise ApiError(f"no voice configured for group {key}{borrowed}", status=400)
         tone = self.line_tone(entry)
+        if tone.error:
+            raise ApiError(tone.error, status=400)
         config = tone.voice
-        if not config.get("voice_id"):
-            raise ApiError(f"no voice for tone {tone.name} of group {entry['group']}",
-                           status=400)
         spoken = (text if text is not None else entry["spanish"]) or ""
         spoken = spoken.strip()
         if not spoken:
@@ -1435,7 +1459,7 @@ class State:
             made = made if isinstance(made, dict) else {}
             if made.get("tool") == store.SKIP_TOOL:
                 if made.get("review") == store.REVIEW_AUTO:
-                    tone = tones.resolve(path, self.line_voice(entry, voices), overrides)
+                    tone = self.line_tone(entry, voices, overrides)
                     queue.append({
                         "path": path,
                         "group": entry["group"],
@@ -1456,7 +1480,7 @@ class State:
                        if folded in with_candidates else [])
             if not stale and not waiting:
                 continue
-            tone = tones.resolve(path, self.line_voice(entry, voices), overrides)
+            tone = self.line_tone(entry, voices, overrides)
             queue.append({
                 "path": path,
                 "group": entry["group"],
@@ -1522,7 +1546,7 @@ class State:
                 continue
             made = provenance[path]
             mark = made.get("tool") == store.SKIP_TOOL
-            tone = tones.resolve(path, self.line_voice(entry, voices), overrides)
+            tone = self.line_tone(entry, voices, overrides)
             history.append({
                 "path": path,
                 "group": entry["group"],
@@ -2004,6 +2028,16 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(self.state.set_tone(str(body.get("path") or ""),
                                                str(body.get("tone") or "")))
             return
+        if raw == ["api", "line-voice"]:
+            body = self.body()
+            self.send_json(self.state.set_line_voice(str(body.get("path") or ""),
+                                                     str(body.get("voice") or "")))
+            return
+        if len(raw) == 4 and raw[:2] == ["api", "groups"] and raw[3] == "voice-from":
+            key = urllib.parse.unquote(raw[2])
+            self.known_group(key)
+            self.send_json(self.state.set_voice_from(key, str(self.body().get("from") or "")))
+            return
         raise ApiError(f"unknown path: {self.path}", status=404)
 
     def route_post(self) -> None:
@@ -2290,6 +2324,8 @@ class Handler(BaseHTTPRequestHandler):
                 "kind": group["kind"],
                 **counts[group["key"]],
                 "voice": voices.get(group["key"]),
+                # a line or a group may pick it as its voice (plan/261106-1602/D6)
+                "has_voice": tones.has_voice(group["key"], voices),
             }
             for group in built.groups
         ]
@@ -2315,6 +2351,7 @@ class Handler(BaseHTTPRequestHandler):
             "label": group["label"],
             "kind": group["kind"],
             "voice": voices.get(key),
+            "borrowing": key in catalog.BORROWING_BANKS,
             "skipped": sum(1 for entry in files if entry["skipped"]),
             "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
             "stale": sum(1 for entry in files if entry["voice_stale"]),

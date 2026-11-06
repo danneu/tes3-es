@@ -266,10 +266,16 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
         print(f"{bank}: voice {made['voice_id']} saved")
         names = tones.TONES
     takes: list[Audition] = []
+    # A line whose own pick is another group's voice would test that voice
+    # (plan/261106-1602/D10).
+    voices = core.store.voices()
+    overrides = state.tone_overrides()
+    speaking = [entry for entry in entries
+                if state.line_tone(entry, voices, overrides).group == bank]
     for name in names:
-        entry = audition_line(entries, name)
+        entry = audition_line(speaking, name)
         if entry is None:
-            print(f"  {name}: no line with Spanish text to test")
+            print(f"  {name}: no line with Spanish text that speaks with {bank}'s voice to test")
             continue
         meta = state.generate(entry["path"])
         takes.append(Audition(name, entry["path"], entry["spanish"], str(meta["candidate"])))
@@ -401,6 +407,8 @@ def sent_text(state: server.State, entry: dict[str, Any], direction: str | None 
     one, else the line's own, and the words respelled as
     `server.State.generate` sends them."""
     tone = state.line_tone(entry)
+    if tone.error:
+        raise ValueError(tone.error)
     model = str(tone.voice.get("model_id") or eleven.DEFAULT_MODEL)
     chosen = tone.direction if direction is None else tones.plain_direction(direction)
     words = state.bundle_for(entry).pronunciations.respell((entry["spanish"] or "").strip())
@@ -488,18 +496,27 @@ def spread(items: list[Any], limit: int | None) -> list[Any]:
 
 
 def require_voices(state: server.State, bank: str) -> None:
-    """Refuse a bank whose lines have no voice to speak with: its own, or
-    for a bank that borrows, each one its lines borrow (catalog.voice_group)."""
-    try:
-        groups = ({catalog.voice_group(entry) for entry in bank_entries(state, bank)}
-                  if bank in catalog.BORROWING_BANKS else {bank})
-    except ValueError as error:
-        raise BaselineError(str(error)) from error
-    for group in sorted(groups):
-        if not (state.core().store.voice_for(group) or {}).get("voice_id"):
-            borrowed = "" if group == bank else f", whose voice {bank} lines borrow,"
-            raise BaselineError(f"{group}{borrowed} has no voice; "
-                                f"run `just voice-clone {group}` first")
+    """Refuse a bank whose lines have no voice to speak with by default: its
+    own, or for a bank that borrows, each one its lines borrow
+    (catalog.voice_group). A line's own pick of a voice wins
+    (plan/261106-1602/D8); one naming a group with no voice fails that line
+    alone (`sent_text`, I3)."""
+    voices = state.core().store.voices()
+    overrides = state.tone_overrides()
+    groups: set[str] = set()
+    for entry in bank_entries(state, bank):
+        tone = state.line_tone(entry, voices, overrides)
+        if tone.chosen:
+            continue
+        if tone.error and not tone.group:
+            raise BaselineError(tone.error)
+        if not tone.voice.get("voice_id"):
+            groups.add(tone.group)
+    if groups:
+        group = min(groups)
+        borrowed = "" if group == bank else f", whose voice {bank} lines borrow,"
+        raise BaselineError(f"{group}{borrowed} has no voice; "
+                            f"run `just voice-clone {group}` first")
 
 
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
@@ -513,8 +530,7 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
     if tone is not None:
         overrides = state.tone_overrides()
         entries = [entry for entry in entries
-                   if tones.resolve(entry["path"], state.line_voice(entry), overrides).name
-                   == tone]
+                   if state.line_tone(entry, overrides=overrides).name == tone]
     marked = auto_mark(state, entries, dry_run)
     waiting = [entry for entry in unfilled(state, entries, report)
                if entry["path"] not in marked]
