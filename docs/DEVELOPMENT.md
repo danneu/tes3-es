@@ -141,7 +141,8 @@ Only when the owner asks. Every layer shares core's version.
 ## The release folder
 
 Each zip holds one folder, an OpenMW data directory: the plugins, the
-assets, `LEEME.txt` and `pegar-en-openmw.cfg`. The player pastes that block
+assets, core's built videos under `Video/` (TOOL-0601), `LEEME.txt` and
+`pegar-en-openmw.cfg`. The player pastes that block
 at the end of their openmw.cfg and sets its `data=` path. It loads the
 plugins after the English masters, and its last `fallback=` line makes our
 font the default (TOOL-0374). What the folder leaves out, and why:

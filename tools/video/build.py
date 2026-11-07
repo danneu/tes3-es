@@ -51,7 +51,10 @@ from tools.video import table
 HERE = Path(__file__).resolve()
 # The pinned Demucs environment (D10).
 REQUIREMENTS = HERE.with_name("requirements-demucs.txt")
-# Where the records live under the layer's out folder, beside `Video`.
+# The built videos' folder under the layer's out folder, where the game
+# and the release (tools/build/release.py#copy_translation) look.
+FOLDER = "Video"
+# Where the records live under the layer's out folder, beside FOLDER.
 RECORDS = ".videos"
 # The peak ceiling of the mixed sound track, linear (`alimiter` limit).
 CEILING = 0.85
@@ -166,7 +169,7 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
     make_stem = make_stem or demucs_stem(cache)
     encode = encode or encode_video
     videos = qualifying(part, video_root)
-    folder, records = out / "Video", out / RECORDS
+    folder, records = out / FOLDER, out / RECORDS
     wanted = {video.name.casefold() for video in videos}
     removed: list[str] = []
     for place in (folder, records):

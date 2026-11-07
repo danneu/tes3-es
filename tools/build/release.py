@@ -51,6 +51,7 @@ from tools.build import fallback
 from tools.layout import Tree, tree
 from tools.mods import release as mod_release
 from tools.tree import keeps
+from tools.video import build as video_build
 
 # The columns of the `releases` table, the note last (tools/tree/keeps.py).
 COLUMNS: tuple[str, ...] = ('layer', 'version', 'sha256', 'note')
@@ -275,7 +276,7 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
 
 def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Make `folder` and copy a translation layer's built plugins, their
-    .top files and its tracked assets into it."""
+    .top files, its built videos and its tracked assets into it."""
     item = layout.layer(layer)
     out = layout.out(item.id)
     folder.mkdir(parents=True)
@@ -284,6 +285,11 @@ def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
         top = out / f'{Path(plugin).stem}.top'
         if top.is_file():
             shutil.copyfile(top, folder / top.name)
+    # The build keeps its out folder to exactly the voiced videos
+    # (tools/video/build.py#build), so each one ships, loose as the game reads it.
+    for video in sorted((out / video_build.FOLDER).glob('*.bik')):
+        (folder / video_build.FOLDER).mkdir(exist_ok=True)
+        shutil.copyfile(video, folder / video_build.FOLDER / video.name)
     assets = layout.path(item.id, 'assets')
     listed = subprocess.run(['git', 'ls-files', '-z', '--', *ASSET_FOLDERS], cwd=assets,
                             capture_output=True, check=True).stdout.decode('utf-8')

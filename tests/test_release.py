@@ -281,6 +281,23 @@ class BundleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'shipped by layer pfp and another'):
             release.stage_bundle(self.tree, 'core-completo')
 
+    def test_the_built_videos_ship_loose_without_their_records_or_line_clips(self) -> None:
+        # plan/261107-1250/PO6: the release and the bundle hold each built
+        # video under Video/, and neither its record nor its line clips.
+        out = self.tree.out('core')
+        write(out / 'Video' / 'mw_intro.bik', 'video')
+        write(out / '.videos' / 'mw_intro.bik.json', '{}')
+        write(self.tree.place('core', 'video') / 'mw_intro' / '1.mp3', 'clip')
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True, capture_output=True)
+        for item in (release.stage(self.tree, 'core'),
+                     release.stage_bundle(self.tree, 'core-completo')):
+            with self.subTest(folder=item.name):
+                files = {p.relative_to(item.folder).as_posix()
+                         for p in item.folder.rglob('*') if p.is_file()}
+                self.assertIn('Video/mw_intro.bik', files)
+                self.assertEqual((item.folder / 'Video' / 'mw_intro.bik').read_text(), 'video')
+                self.assertEqual([f for f in files if f.endswith(('.json', '.mp3', '.wav'))], [])
+
     def test_a_missing_errata_build_is_an_error(self) -> None:
         (self.tree.out('core') / f'{layout.ERRATA_PLUGIN}.esp').unlink()
         with self.assertRaisesRegex(ValueError, 'Fe de erratas'):
