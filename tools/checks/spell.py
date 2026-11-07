@@ -21,7 +21,8 @@ each located as `L10n:<context>:<key>`; DEC-0145's menu forms are words
 the dictionary knows, and the English terms the engine keeps ("HUD",
 "shader") are rows of the word list. It also checks the Spanish of the
 layer's `voice-unscripted` table (`unscripted_texts`), each located as
-`Unscripted:<clip path>`.
+`Unscripted:<clip path>`, and of its video lines (`video_texts`), each
+located as `Video:<video stem>/<line>`.
 
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
@@ -112,6 +113,13 @@ def unscripted_texts(table: Path) -> list[tuple[str, str]]:
     holds them."""
     from tools.voice import unscripted
     return [(f"Unscripted:{row.path}", row.spanish) for row in unscripted.read(table)]
+
+
+def video_texts(part: Path) -> list[tuple[str, str]]:
+    """(location, Spanish) for every line of core's video table
+    (tools/video/table.py): words a video's Spanish voice speaks."""
+    from tools.video import table
+    return [(f"Video:{line.stem}/{line.line}", line.spanish) for line in table.read_lines(part)]
 
 
 def l10n_texts(directory: str) -> list[tuple[str, str]]:
@@ -320,14 +328,16 @@ def main(argv: list[str]) -> None:
                 if len(examples[tok]) < 3 and loc not in examples[tok]:
                     examples[tok].append(loc)
 
-    # The engine UI strings (DEC-0145) and the unscripted clips' Spanish:
-    # their readable words, located as `L10n:<context>:<key>` and
-    # `Unscripted:<clip path>`, so a skip list can name one.
+    # The engine UI strings (DEC-0145), the unscripted clips' and the video
+    # lines' Spanish: their readable words, located as `L10n:<context>:<key>`,
+    # `Unscripted:<clip path>` and `Video:<video stem>/<line>`, so a skip
+    # list can name one.
     extra: list[tuple[str, str]] = []
     if not args.src_dirs and layout.has(layer, "l10n"):
         extra += l10n_texts(str(layout.path(layer, "l10n")))
     if not args.src_dirs:
         extra += unscripted_texts(layout.place(layer, "voice-unscripted"))
+        extra += video_texts(layout.place(layer, "video"))
     for loc, text in extra:
         if align.listed_key(loc.lower(), skip_ids) is not None:
             continue

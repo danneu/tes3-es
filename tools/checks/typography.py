@@ -3,8 +3,9 @@
 Reads what `tools/checks/spell.py#record_texts` reads (every translatable
 field, cell names, topic ids, the player-visible script literals) from the
 layer's own plugin and ini JSON, plus every value of the layer's l10n files
-and the Spanish of its `voice-unscripted` table (tools/voice/unscripted.py),
-located as `Unscripted:<clip path>`.
+and the Spanish of its `voice-unscripted` table (tools/voice/unscripted.py)
+and of its video lines (tools/video/table.py), located as
+`Unscripted:<clip path>` and `Video:<video stem>/<line>`.
 Translator notes (keys starting with "_") are never read. One line per
 problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
 `typography: N problems, K stale (J kept)`. The rules:
@@ -112,6 +113,7 @@ from tools.links import topics
 from tools.layout import tree
 from tools.tree import keeps, shared
 from tools.tree.english import load as load_english
+from tools.video import table as video_table
 from tools.voice import unscripted
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
@@ -531,6 +533,9 @@ def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
     for row in unscripted.read(layout.place(layer, 'voice-unscripted')):
         yield Text(f'Unscripted:{row.path}', 'spanish', row.spanish,
                    row.english if with_english else None)
+    for line in video_table.read_lines(layout.place(layer, 'video')):
+        yield Text(f'Video:{line.stem}/{line.line}', 'spanish', line.spanish,
+                   line.english if with_english else None)
 
 
 def name_problems(layer: str, own: list[Text]) -> list[Problem]:

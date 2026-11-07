@@ -19,6 +19,7 @@ when a check fails. AGENTS.md adds how agents work.
       keep/             exception files and word lists
       tables/           hand-kept tables the tools read (docs/tables.md)
       voice/            voice assignments, provenance, progress bar, unscripted clips' text
+      video/            core's spoken videos: their lines, mix and promoted clips (TOOL-0599)
       dist/             LEEME.txt
       nexus/            the Nexus Mods page: page.toml (title, summary), description.bbcode,
                         the header (make_header.py), screenshots (scenes.toml, shoot.py)

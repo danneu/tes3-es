@@ -62,6 +62,9 @@
               git
               rsync
               zip
+              # ffmpeg: the videos check reads a video's length
+              # (tools/checks/videos.py)
+              ffmpeg
               # fonttools: tools/build/font.py derives the shipped font;
               # pillow: tools/build/vanilla_font.py draws its bitmap
               (python3.withPackages (ps: [

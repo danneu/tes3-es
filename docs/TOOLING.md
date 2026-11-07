@@ -1379,3 +1379,11 @@ Rule: the `voice-unscripted` part (`layers/core/voice/unscripted.tsv`) alone hol
 Why: no record names `Misc/A2-6_Azura_01.mp3` (the game plays the speech from `Video/mw_cavern.bik`), so voice-ui had no text to check or voice.
 
 Rejected: the text only in take metadata (unreviewable, lost with the takes); a text file beside the mp3 (the asset tree ships); `said.tsv` rows (they name records).
+
+## TOOL-0599. Core voices the speech of its videos from the video part (2026-11-07, plan/261107-1250)
+
+Rule: core's `video` part (`layers/core/video/`) holds each spoken video's lines in `videos.tsv` and its voice loudness in `mix.tsv` (`tools/video/table.py`); it names videos, never `Sound/Vo` clips, and holds nothing derived from the game's files. The `videos` check fails a row whose video is not under `$MW_DATA/Video`, a repeated line, a start past the end or out of order, an empty field, a voice group with no voice, and a video with no loudness; `spell` and `typography` read its Spanish.
+
+Why: Azura's speeches and Jiub's wake-up call play only as the sound tracks of `mw_cavern.bik` and `mw_intro.bik`, so no record or VO clip carries them.
+
+Rejected: keying video lines on `Sound/Vo` clips through `voice-unscripted` (the intro has none); committing finished videos or music stems (game-derived, several MB per redo).

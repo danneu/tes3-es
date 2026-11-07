@@ -79,6 +79,10 @@ PARTS: dict[str, Part] = {
     # The English and Spanish of clips no record or Say line plays
     # (tools/voice/unscripted.py, TOOL-0598).
     'voice-unscripted': Part('voice/unscripted.tsv'),
+    # The spoken videos' lines, mix settings and promoted clips, from
+    # which the build makes the Spanish videos
+    # (tools/video/table.py, plan/261107-1250/D1).
+    'video': Part('video'),
     'leeme': Part('dist/LEEME.txt'),
     # The bundle's player notes (tools/build/release.py#assemble_bundle).
     'leeme-bundle': Part('dist/LEEME-completo.txt'),
