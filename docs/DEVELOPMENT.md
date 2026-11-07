@@ -70,7 +70,8 @@ as `--layer <id>`; the default is `core`.
     just ctx <type> <id>            # all its context and every reason recorded on it
     just term <form>                # settled terminology
     just changed [ref]              # every visible text changed since HEAD (or ref)
-    just build [layer]              # plugins and assets -> out/<layer>/
+    just build [layer]              # plugins and assets -> out/<layer>/, and core's
+                                    # fully voiced videos -> out/core/Video/ (TOOL-0601)
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
     just nexus-shots [scene ...]    # the Nexus screenshots, staged in OpenMW (macOS)
     just nexus-reel [shot ...]      # the Nexus video, recorded in OpenMW (macOS)

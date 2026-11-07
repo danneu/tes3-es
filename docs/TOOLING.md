@@ -1396,3 +1396,11 @@ Why: the owner voices, hears and promotes a video line as any other, and the bui
 
 Rejected: a second provenance file for video lines (every view would merge two); clips under `assets/Sound/Vo` (they would ship as loose mp3s no record plays).
 
+## TOOL-0601. `just build` makes each fully voiced video, doing no work while its inputs hold (2026-11-07, plan/261107-1250)
+
+Rule: `tools/video/build.py` makes `out/core/Video/<name>.bik` for each video of `videos.tsv` whose every line has a promoted clip: the original picture as VP8, and Vorbis sound mixing the music stem with each clip at its start, the clips brought to `voice_lufs` and the mix kept under a peak ceiling, in WebM. While a record of its inputs' digests (original, clips, starts, loudness, build code, Demucs pins) matches, it does no work. The stem is Demucs's (`htdemucs`), cached in `tmp/core/video-stems` by the original's digest. A clip past the next line's start or the video's end fails the build; a video that stops qualifying is removed.
+
+Why: the owner wants no game-derived file in git and no rework unless the Spanish audio changed.
+
+Rejected: committing the stems or videos (game-derived); a partly voiced video (it would drop a speaker); nixpkgs `demucs-rs` (the owner heard a much worse stem).
+

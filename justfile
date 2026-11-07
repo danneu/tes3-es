@@ -111,6 +111,11 @@ build layer="": (bsa layer)
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
+    # The Spanish videos, each only once every line has a clip and only
+    # when an input changed (tools/video/build.py, TOOL-0601). A mod
+    # layer's records never read them, so a mod chain's trace leaves this
+    # step out, as it does the archive. A layer with no video table has none.
+    TES3ES_BUILD_TRACE= python3 -m tools.video.build --layer "$L"
     # This recipe does not build the errata: the errata reads the mod
     # layers' plugins, so it is built after them (tools/build/errata.py,
     # DEC-0534).

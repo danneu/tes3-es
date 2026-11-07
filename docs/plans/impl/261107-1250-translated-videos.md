@@ -166,6 +166,10 @@ promoted take keeps the original.
   as the videos do, and each lossless stem is several MB that every redo
   adds to the history again.
 
+- RI7. Making the stem with `demucs-rs` from nixpkgs, which needs no
+  Python environment: the owner judged its cavern stem really bad by ear,
+  against the Python Demucs stem's passable one.
+
 - RI5. Packing the videos into core's BSA: OpenMW can read a video from
   one, but releases ship loose files (`tools/build/release.py
   #copy_translation`), and loose is what the release already copies.
@@ -179,5 +183,5 @@ promoted take keeps the original.
 
 - [x] C1. feat(video): core's video part holds each spoken video's lines, checked by `videos`
 - [x] C2. feat(voice-ui): voice a video's lines in a Video bank, the cavern's takes moved onto its line
-- [ ] C3. feat(build): `just build` makes each fully voiced video, deriving its music stem, and does no work while its inputs hold
+- [x] C3. feat(build): `just build` makes each fully voiced video, deriving its music stem, and does no work while its inputs hold
 - [ ] C4. feat(release): the release and the bundle ship the built videos

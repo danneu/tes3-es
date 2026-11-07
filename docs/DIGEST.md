@@ -236,6 +236,7 @@ line in its commit; one superseding another deletes it and its cite
 - A clip no record or Say line plays takes its English and Spanish from `voice-unscripted`, never a played clip; `unscripted` checks the rows, `just transcribe` writes a row's English. (TOOL-0598)
 - A video's spoken lines live in core's `video` part (`videos.tsv`, `mix.tsv`), never as `Sound/Vo` clips, and nothing game-derived is committed; `videos` checks the rows. (TOOL-0599)
 - voice-ui lists each video line in a `Video/<video stem>` bank, its English cut from the video, and promotes its clip into the video part. (TOOL-0600)
+- `just build` makes a video once every line has a clip, deriving its music stem with Demucs, and skips all work while its record of inputs holds; an overrunning clip fails it. (TOOL-0601)
 - The voice UI caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
 - Invented names keep the English stress; `voice-pronunciations` respells sent words only. (DEC-0557, TOOL-0558)

@@ -62,8 +62,9 @@
               git
               rsync
               zip
-              # ffmpeg: the videos check reads a video's length
-              # (tools/checks/videos.py)
+              # ffmpeg (with libvpx and libvorbis): the videos check reads a
+              # video's length, and the build mixes and encodes the Spanish
+              # videos (tools/video/build.py)
               ffmpeg
               # fonttools: tools/build/font.py derives the shipped font;
               # pillow: tools/build/vanilla_font.py draws its bitmap
