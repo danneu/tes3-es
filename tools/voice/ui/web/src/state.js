@@ -22,7 +22,7 @@ export const [view, setView] = createSignal(null);
 export const [selected, setSelected] = createSignal(null);
 
 export const NO_FILTERS = {
-  q: "", missing: false, spanish: false, cands: false,
+  q: "", needs: false, missing: false, spanish: false, cands: false,
   skipped: false, mismatch: false, stale: false, grunts: false,
   sort: "", // "" in file order; SORTS names the others
   layer: "", // "" for every layer's lines, else one layer's (plan/261103-1304/D8)
@@ -116,11 +116,11 @@ export function groupByKey(key) {
    The URL carries the open view and the bank's filters (main.jsx holds
    the routes):
      #/review
-     #/g/<encoded group key>[?q=...&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1&sort=recent&layer=<id>]
+     #/g/<encoded group key>[?q=...&needs=1&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1&sort=recent&layer=<id>]
    so a reload or a shared link restores the view. The routes set `view`
    and `selected`, and copy the search params into `filters`. */
 
-const FLAGS = ["missing", "spanish", "cands", "skipped", "mismatch", "stale", "grunts"];
+const FLAGS = ["needs", "missing", "spanish", "cands", "skipped", "mismatch", "stale", "grunts"];
 
 /* The route of a group's bank; the key's slashes stay inside one segment. */
 export const groupHref = (key) => "/g/" + enc(key);

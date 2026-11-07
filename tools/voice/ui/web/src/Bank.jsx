@@ -51,6 +51,8 @@ function TagCounts() {
 }
 
 const FILTER_BOXES = [
+  ["needs", "needs voice",
+    "Lines not skipped whose Spanish clip is missing or stale: what the sidebar counts as left to voice"],
   ["missing", "missing Spanish only"],
   ["spanish", "has Spanish only"],
   ["cands", "has candidates only"],

@@ -61,7 +61,7 @@ const roots = createRoot(() => {
   const indexByPath = createMemo(() => new Map(rawFiles().map((f, i) => [f.path, i])));
   const shownFiles = createMemo(() => viewPaths().slice(0, shown()).map(fileByPath).filter(Boolean));
   const isCursor = createSelector(cursor);
-  createEffect(on(() => [filters.q, filters.missing, filters.spanish, filters.cands,
+  createEffect(on(() => [filters.q, filters.needs, filters.missing, filters.spanish, filters.cands,
     filters.skipped, filters.mismatch, filters.stale, filters.grunts, filters.sort, filters.layer], refilter,
   { defer: true }));
   return { indexByPath, shownFiles, isCursor };
@@ -79,6 +79,9 @@ export function refilter() {
   const out = [];
   for (const f of unwrap(bank).files) {
     if (filters.layer && f.layer !== filters.layer) continue;
+    /* the lines the sidebar counts as to voice and not yet approved
+       (tools/voice/ui/server.py#State.groups_json) */
+    if (filters.needs && (f.skipped || (f.has_spanish && !f.voice_stale))) continue;
     if (filters.missing && f.has_spanish) continue;
     if (filters.spanish && !f.has_spanish) continue;
     if (filters.skipped && !f.skipped) continue;
