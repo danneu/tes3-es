@@ -31,10 +31,10 @@ class AtomicWriteTests(unittest.TestCase):
 
         with mock.patch.object(store.shutil, "copyfileobj", side_effect=half):
             with self.assertRaises(OSError):
-                voices.promote(path, candidate, self.root / "es")
+                voices.promote(path, candidate, self.root / "es" / path)
         self.assertEqual(old.read_bytes(), b"old take")
         self.assertEqual(sorted(item.name for item in old.parent.iterdir()), ["Hlo_DM001.mp3"])
-        voices.promote(path, candidate, self.root / "es")
+        voices.promote(path, candidate, self.root / "es" / path)
         self.assertEqual(old.read_bytes(), b"new take")
 
     def test_a_failed_plugin_rewrite_keeps_the_old_file(self) -> None:

@@ -27,6 +27,7 @@ import uuid
 from tools.build import record
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
+from tools.video import table as video_table
 from tools.voice import clips, lines, pronounce, rebuild as mod_rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
@@ -103,6 +104,14 @@ def refuse_split_twins(entry: dict[str, Any]) -> None:
             "agree before promoting one clip for them: " + " | ".join(texts),
             status=409,
         )
+
+
+def refuse_video_mark(entry: dict[str, Any]) -> None:
+    """A video line has words by its row, so it takes no no-speech mark: a
+    line with none is a row to delete (plan/261107-1250/D2)."""
+    if entry.get("video"):
+        raise ApiError(f"{entry['path']} is a video line; delete its row in videos.tsv "
+                       "instead of marking it no speech", status=409)
 
 
 def voice_mismatch(has_spanish: bool, file_voice_id: str | None, group_voice_id: str | None) -> bool:
@@ -323,15 +332,17 @@ def tag_counts(files: list[dict[str, Any]], provenance: dict[str, Any], group: s
     return tags[:limit]
 
 
-def duration_sources(entries: list[dict[str, Any]], spanish: set[str], vo_root: Path,
-                     spanish_root: Path) -> list[tuple[str, Path]]:
+def duration_sources(entries: list[dict[str, Any]], spanish: set[str],
+                     english: Callable[[dict[str, Any]], tuple[str, Path]],
+                     bundle: Bundle) -> list[tuple[str, Path]]:
     """Every clip whose length a bank of these entries shows, keyed as
-    State.file_json reads it, so one parallel pass measures them all."""
+    State.file_json reads it, so one parallel pass measures them all;
+    `english` is `State.english_audio`."""
     sources: list[tuple[str, Path]] = []
     for entry in entries:
-        sources.append((entry["key"], vo_root / catalog.english_path(entry)))
+        sources.append(english(entry))
         if entry["path"].casefold() in spanish:
-            sources.append((f"es:{entry['key']}", spanish_root / entry["path"]))
+            sources.append((f"es:{entry['key']}", bundle.clip_path(entry["path"])))
     return sources
 
 
@@ -377,6 +388,17 @@ class Bundle:
     # The layer's `voice-unscripted` table, which gives a clip no record
     # plays its text (tools/voice/unscripted.py); None reads no table.
     unscripted_path: Path | None = None
+    # The root layer's `video` part, whose lines it lists and whose clips
+    # it promotes (tools/video/table.py, plan/261107-1250/D4, D5); None
+    # for a mod layer.
+    video_part: Path | None = None
+
+    def clip_path(self, path: str) -> Path:
+        """Where a line's Spanish clip lives: under the layer's audio, or a
+        video line's in the video part (plan/261107-1250/D5)."""
+        if self.video_part is not None and video_table.is_video_path(path):
+            return video_table.clip_path(self.video_part, path)
+        return self.spanish_root / path
 
     @property
     def plugin_dirs(self) -> list[Path]:
@@ -399,17 +421,25 @@ class Bundle:
             if self.mod else None,
             extra=[lines.fresh(self.layout, self.layer)] if self.mod else (),
             unscripted=self.unscripted_path,
+            videos=self.video_part,
         )
 
     def spanish_paths(self) -> set[str]:
-        """Return the casefolded relative paths that already have Spanish audio."""
-        root = str(self.spanish_root)
+        """Return the casefolded relative paths that already have Spanish
+        audio, a video line's clip under its voice-ui path."""
         found: set[str] = set()
-        for directory, listing in self.store.dirs.walk(root):
-            relative = Path(os.path.relpath(directory, root)).as_posix()
-            prefix = "" if relative == "." else relative + "/"
-            found.update((prefix + name).casefold() for name in listing.files
-                         if name.casefold().endswith(".mp3"))
+        roots = [(self.spanish_root, "")]
+        if self.video_part is not None:
+            roots.append((self.video_part, video_table.PREFIX))
+        for base, top in roots:
+            root = str(base)
+            for directory, listing in self.store.dirs.walk(root):
+                relative = Path(os.path.relpath(directory, root)).as_posix()
+                if top and relative == ".":
+                    continue  # the part's tables, not clips
+                prefix = top + ("" if relative == "." else relative + "/")
+                found.update((prefix + name).casefold() for name in listing.files
+                             if name.casefold().endswith(".mp3"))
         return found
 
     def candidate_paths(self) -> set[str]:
@@ -459,6 +489,7 @@ def layer_bundle(layout: Tree, layer: str, mods: list[tuple[str, Path]]) -> Bund
         plugins=[(plugin.master, directory) for plugin, directory in
                  zip(layout.layer(layer).plugins, layout.plugin_dirs(layer))],
         unscripted_path=layout.place(layer, "voice-unscripted"),
+        video_part=None if mod else layout.place(layer, "video"),
     )
 
 
@@ -710,7 +741,7 @@ class State:
         core = self.core()
         if self.core_cache() != self._core_cache or catalog.is_stale(
                 core.cache_path, core.dumps, core.plugins, self.mods,
-                unscripted=core.unscripted_path):
+                unscripted=core.unscripted_path, videos=core.video_part):
             self.catalog(reload=True, layers={core.layer})
 
     def load_layers(self, rebuild: bool,
@@ -769,6 +800,17 @@ class State:
             entry["read_only"] = stale
         return found, stale
 
+    def english_audio(self, entry: dict[str, Any]) -> tuple[str, Path]:
+        """The audio-cache key and file of a line's English, a video line's
+        cut made on first use (tools/voice/ui/catalog.py#english_audio)."""
+        if not entry.get("video"):
+            return entry["key"], self.vo_root / catalog.english_path(entry)
+        try:
+            return catalog.english_audio(entry, self.vo_root,
+                                         self.layout.tmp(self.core().layer) / "video-english")
+        except RuntimeError as error:
+            raise ApiError(str(error), status=500) from error
+
     def entry(self, path: str) -> dict[str, Any]:
         """Return the catalog entry for a path, rejecting anything unknown."""
         self.catalog()
@@ -821,11 +863,10 @@ class State:
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
-            duration_en = bundle.audio_cache.duration(
-                entry["key"], self.vo_root / catalog.english_path(entry))
+            duration_en = bundle.audio_cache.duration(*self.english_audio(entry))
             if has_spanish:
                 duration_es = bundle.audio_cache.duration(
-                    f"es:{entry['key']}", bundle.spanish_root / path
+                    f"es:{entry['key']}", bundle.clip_path(path)
                 )
         return {
             "path": path,
@@ -844,6 +885,9 @@ class State:
             # The table that gives a line no record plays its text, or None
             # (tools/voice/ui/catalog.py#build).
             "unscripted": entry.get("unscripted"),
+            # The video a video line plays in, its number and bounds, or None
+            # (tools/voice/ui/catalog.py#video_entries).
+            "video": entry.get("video"),
             "twin_of": entry.get("twin_of"),
             "twin_texts": entry.get("twin_texts"),
             "duration_en": duration_en,
@@ -1011,8 +1055,11 @@ class State:
             meta["note"] = f"Vampire effect (TOOL-0593): {catalog.BORROWED_EFFECT}."
         bundle.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
-        target = bundle.audio_cache.loudness(
-            entry["key"], self.vo_root / catalog.english_path(entry))
+        # A video line's take is brought to its video's voice loudness, as
+        # the build mixes it (plan/261107-1250/D7); the English cut holds music.
+        video = entry.get("video") or {}
+        target = (float(video["loudness"]) if video.get("loudness") is not None
+                  else bundle.audio_cache.loudness(*self.english_audio(entry)))
         # The raw file keeps ElevenLabs' take; a borrowing line's normalized
         # take is made from it with the vampire effect.
         if borrowed:
@@ -1040,12 +1087,11 @@ class State:
         entries = [self.entry(path) for path in paths]
         total = 0.0
         for entry in entries:
-            measured = core.audio_cache.duration(
-                entry["key"], self.vo_root / catalog.english_path(entry))
+            measured = core.audio_cache.duration(*self.english_audio(entry))
             total += measured or 0.0
         core.audio_cache.save()
         check_sample_limits(len(entries), total)
-        sources = [self.vo_root / catalog.english_path(entry) for entry in entries]
+        sources = [self.english_audio(entry)[1] for entry in entries]
         for source in sources:
             if not source.is_file():
                 raise ApiError(f"missing English audio: {source.name}", status=404)
@@ -1443,7 +1489,7 @@ class State:
         twin_of = entry.get("twin_of")
         if twin_of:
             refuse_split_twins(entry)
-        bundle.store.promote(real_path, candidate_id, bundle.spanish_root)
+        bundle.store.promote(real_path, candidate_id, bundle.clip_path(real_path))
         record = {key: value for key, value in meta.items() if key != "created"}
         record.setdefault("source_text", entry["spanish"] or "")
         record["candidate"] = candidate_id
@@ -1465,7 +1511,7 @@ class State:
         """Acknowledge that existing audio still represents the current line."""
         entry, bundle = self.writing(path)
         real_path = entry["path"]
-        if not (bundle.spanish_root / real_path).is_file():
+        if not bundle.clip_path(real_path).is_file():
             raise ApiError(f"no Spanish audio to keep for {real_path}", status=409)
         made = bundle.store.provenance_for(real_path)
         if made is None or not isinstance(made.get("text"), str):
@@ -1554,7 +1600,7 @@ class State:
             bundle.store.set_provenance(real_path, mark)
             self.run_voice_progress()
             return self.file_json(entry)
-        if not (bundle.spanish_root / real_path).is_file():
+        if not bundle.clip_path(real_path).is_file():
             raise ApiError(f"no Spanish audio to keep for {real_path}; use a take", status=409)
         made = bundle.store.provenance_for(real_path)
         if made is None or made.get("tool") not in store.CLIP_TOOLS:
@@ -1644,6 +1690,7 @@ class State:
     def clip_to_no_speech(self, path: str, reason: str | None) -> dict[str, Any]:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
         entry, bundle = self.writing(path)
+        refuse_video_mark(entry)
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
@@ -1654,10 +1701,23 @@ class State:
         return self.file_json(entry)
 
     def remove_spanish(self, path: str) -> dict[str, Any]:
-        """Delete a Spanish voice file and forget how it was made."""
+        """Delete a Spanish voice file and forget how it was made: the file,
+        its provenance, the take it was promoted from and its cached length
+        (tools/voice/clips.py#drop). A video line has no record or twin, so
+        its clip in the video part goes alone, and its video keeps the
+        original until it is voiced again (plan/261107-1250/D7)."""
         entry, bundle = self.writing(path)
-        clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
-                   bundle.store, bundle.audio_cache)
+        if entry.get("video"):
+            real_path = entry["path"]
+            bundle.clip_path(real_path).unlink(missing_ok=True)
+            made = bundle.store.provenance_for(real_path) or {}
+            if store.is_candidate_id(str(made.get("candidate") or "")):
+                bundle.store.delete_candidate(real_path, str(made["candidate"]))
+            bundle.store.drop_provenance(real_path)
+            bundle.audio_cache.drop(f"es:{entry['key']}")
+        else:
+            clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
+                       bundle.store, bundle.audio_cache)
         bundle.audio_cache.save()
         self._count_publish()
         self.run_voice_progress()
@@ -1666,9 +1726,11 @@ class State:
     def mark_skip(self, path: str, reason: str | None) -> dict[str, Any]:
         """Mark a file as having no spoken words, so it needs no Spanish override."""
         entry, bundle = self.writing(path)
+        refuse_video_mark(entry)
         try:
             bundle.store.mark_skip(
-                entry["path"], reason or store.DEFAULT_SKIP_REASON, bundle.spanish_root
+                entry["path"], reason or store.DEFAULT_SKIP_REASON,
+                bundle.clip_path(entry["path"])
             )
         except store.SkipConflict as error:
             raise ApiError(str(error), status=409) from error
@@ -1694,7 +1756,7 @@ class State:
         spanish = self.spanish_paths()
         marked = 0
         for entry in self.catalog().files:
-            if entry["group"] != group_key:
+            if entry["group"] != group_key or entry.get("video"):
                 continue
             if grunts:
                 if not catalog.grunt_candidate(entry):
@@ -1710,7 +1772,7 @@ class State:
             if path.casefold() in spanish or bundle.store.is_skipped(path):
                 continue
             default = store.GRUNT_SKIP_REASON if grunts else store.DEFAULT_SKIP_REASON
-            bundle.store.mark_skip(path, reason or default, bundle.spanish_root)
+            bundle.store.mark_skip(path, reason or default, bundle.clip_path(path))
             marked += 1
         if marked:
             self.run_voice_progress()
@@ -1728,7 +1790,7 @@ class State:
         for entries in by_group.values():
             for bundle, owned in self.partition(entries):
                 bundle.audio_cache.warm_durations(
-                    duration_sources(owned, spanish, self.vo_root, bundle.spanish_root))
+                    duration_sources(owned, spanish, self.english_audio, bundle))
 
     def run_voice_progress(self) -> None:
         """Refresh the README progress bar: on the server's own thread when
@@ -2228,9 +2290,9 @@ class Handler(BaseHTTPRequestHandler):
         if kind in ("en", "es"):
             entry = state.entry(urllib.parse.unquote("/".join(raw[1:])))
             if kind == "en":
-                self.send_file(state.vo_root / catalog.english_path(entry), "audio/mpeg")
+                self.send_file(state.english_audio(entry)[1], "audio/mpeg")
             else:
-                self.send_file(state.bundle_for(entry).spanish_root / entry["path"],
+                self.send_file(state.bundle_for(entry).clip_path(entry["path"]),
                                "audio/mpeg")
             return
         if kind == "sample" and len(raw) >= 3:
@@ -2381,7 +2443,7 @@ class Handler(BaseHTTPRequestHandler):
         owned = state.partition(entries)
         for bundle, mine in owned:
             bundle.audio_cache.warm_durations(
-                duration_sources(mine, spanish, state.vo_root, bundle.spanish_root))
+                duration_sources(mine, spanish, state.english_audio, bundle))
         voices = state.core().store.voices()
         overrides = state.tone_overrides()
         files = [state.file_json(entry, spanish=spanish, voices=voices, overrides=overrides)

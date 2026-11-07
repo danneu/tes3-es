@@ -1,7 +1,9 @@
 """The voice a line speaks with: a line's own pick of a group's voice, and a
 group's `voice_from` (plan/261106-1602). The API and the audio tools are
 stubbed, as in test_voice_baseline."""
+import dataclasses
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,7 +13,7 @@ from unittest import mock
 import test_voice_baseline
 from tools.layout import tree
 from tools.voice import baseline, tones
-from tools.voice.ui import catalog, server, store
+from tools.voice.ui import audio, catalog, server, store
 
 VOICES: dict[str, dict[str, Any]] = {
     "d/m": {"voice_id": "DM", "voice_name": "Dunmer", "model_id": "eleven_v4",
@@ -259,6 +261,101 @@ class LineChoiceTests(unittest.TestCase):
         # D9: its default is its file names'.
         with self.assertRaisesRegex(server.ApiError, "TOOL-0593"):
             self.state.set_voice_from("v", "n/m")
+
+
+class VideoLineTests(unittest.TestCase):
+    """A video's spoken lines in voice-ui (plan/261107-1250/D4, D5, PO4), on
+    test_voice_baseline's fixture with a video part beside it: line 1 of
+    mw_cavern.bik speaks with n/m, line 2 with d/f."""
+
+    use = test_voice_baseline.VampireFillTests.use
+
+    def setUp(self) -> None:
+        test_voice_baseline.VampireFillTests.setUp(self)  # type: ignore[arg-type]
+        self.part = self.root / "part"
+        self.part.mkdir()
+        self.write_lines("Nerevar renacido.")
+        (self.part / "mix.tsv").write_text("video\tvoice_lufs\tnote\nmw_cavern.bik\t-14.8\t\n",
+                                           encoding="utf-8")
+        self.bundle = dataclasses.replace(self.bundle, video_part=self.part)
+        self.state.bundles = {"core": self.bundle}
+        self.state.layout = mock.MagicMock()
+        self.state.layout.tmp.return_value = self.root / "tmp"
+        self.cut = self.enterContext(mock.patch.object(
+            audio, "cut", side_effect=lambda source, start, end, out: (
+                out.parent.mkdir(parents=True, exist_ok=True), out.write_bytes(b"en"))))
+        self.reload()
+
+    def write_lines(self, first: str) -> None:
+        (self.part / "videos.tsv").write_text(
+            "video\tline\tstart\tenglish\tspanish\tenglish_source\tvoice\tnote\n"
+            f"mw_cavern.bik\t1\t0\tNerevar reborn.\t{first}\towner\tn/m\t\n"
+            "mw_cavern.bik\t2\t20.5\tGo.\tVe.\towner\td/f\t\n", encoding="utf-8")
+
+    def reload(self) -> None:
+        self.use(catalog.build(self.root / "vo", [], [("Morrowind", self.fixture.plugin)],
+                               videos=self.part))
+
+    def voice_sent(self) -> str:
+        return str(self.state.client.text_to_speech.call_args.args[0])
+
+    def test_the_catalog_lists_each_line_with_its_voice_and_bounds(self) -> None:
+        first = self.state.entry("Video/mw_cavern/1.mp3")
+        self.assertEqual((first["group"], first["voice"], first["spanish"]),
+                         ("Video/mw_cavern", "n/m", "Nerevar renacido."))
+        self.assertEqual(first["video"], {"file": "mw_cavern.bik", "line": "1", "start": 0.0,
+                                          "end": 20.5, "loudness": -14.8})
+        self.assertIsNone(self.state.entry("Video/mw_cavern/2.mp3")["video"]["end"])
+        self.assertIn({"key": "Video/mw_cavern", "label": "Video/mw_cavern", "kind": "misc"},
+                      self.state._catalog.groups)
+
+    def test_its_english_is_the_sound_track_cut_to_the_line(self) -> None:
+        entry = self.state.entry("Video/mw_cavern/1.mp3")
+        key, path = self.state.english_audio(entry)
+        self.assertEqual((key, path.name), (f"{entry['key']}@0-20.5", "1@0-20.5.mp3"))
+        self.assertEqual(self.cut.call_args.args[1:3], (0.0, 20.5))
+        self.assertEqual(self.cut.call_args.args[0].name, "mw_cavern.bik")
+
+    def test_generate_speaks_the_rows_spanish_with_its_voice_at_the_videos_loudness(self) -> None:
+        meta = self.state.generate("Video/mw_cavern/1.mp3")
+        self.assertEqual((self.voice_sent(), meta["text"]), ("NM", "Nerevar renacido."))
+        self.assertEqual(self.normalize.call_args.args[2], -14.8)
+
+    def test_a_tones_override_wins_over_the_rows_voice(self) -> None:
+        self.state.set_line_voice("Video/mw_cavern/1.mp3", "d/f")
+        self.state.generate("Video/mw_cavern/1.mp3")
+        self.assertEqual(self.voice_sent(), "DF")
+
+    def test_a_table_edit_reaches_the_next_generate(self) -> None:
+        cache = self.root / "catalog.json"
+        catalog.load(cache, self.root / "vo", [], [("Morrowind", self.fixture.plugin)],
+                     videos=self.part)
+        self.write_lines("Nerevar, renacido.")
+        os.utime(self.part / "videos.tsv", ns=(2**62, 2**62))
+        self.assertTrue(catalog.is_stale(cache, [], [("Morrowind", self.fixture.plugin)],
+                                         videos=self.part))
+        self.use(catalog.load(cache, self.root / "vo", [], [("Morrowind", self.fixture.plugin)],
+                              videos=self.part))
+        self.assertEqual(self.state.generate("Video/mw_cavern/1.mp3")["text"],
+                         "Nerevar, renacido.")
+
+    def test_promote_writes_into_the_video_part_and_remove_takes_it_back(self) -> None:
+        path = "Video/mw_cavern/1.mp3"
+        take = self.state.generate(path)
+        self.state.promote(path, take["candidate"])
+        clip = self.part / "mw_cavern" / "1.mp3"
+        self.assertTrue(clip.is_file())
+        self.assertFalse((self.fixture.audio / path).exists())
+        self.assertEqual(self.bundle.store.provenance_for(path)["candidate"], take["candidate"])
+        self.assertEqual(self.bundle.spanish_paths(), {path.casefold()})
+        self.state.remove_spanish(path)
+        self.assertFalse(clip.exists())
+        self.assertIsNone(self.bundle.store.provenance_for(path))
+
+    def test_a_video_line_takes_no_no_speech_mark(self) -> None:
+        with self.assertRaisesRegex(server.ApiError, "videos.tsv"):
+            self.state.mark_skip("Video/mw_cavern/1.mp3", None)
+        self.assertIsNone(baseline.nonspeech_reason(self.state.entry("Video/mw_cavern/1.mp3")))
 
 
 class CloneAuditionTests(unittest.TestCase):

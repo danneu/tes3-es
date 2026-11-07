@@ -353,7 +353,7 @@ class StoreTests(unittest.TestCase):
         _raw, normalized, _meta = self.store.candidate_files(path, one)
         normalized.write_bytes(b"normalized")
 
-        destination = self.store.promote(path, one, spanish_root)
+        destination = self.store.promote(path, one, spanish_root / path)
         self.assertEqual(destination, spanish_root / path)
         self.assertEqual(destination.read_bytes(), b"normalized")
 
@@ -450,7 +450,7 @@ class SkipTests(unittest.TestCase):
 
     def test_marking_a_file_records_the_reason_and_can_be_undone(self) -> None:
         path = "ww/WolfHowl.mp3"
-        entry = self.store.mark_skip(path, "", self.spanish_root)
+        entry = self.store.mark_skip(path, "", self.spanish_root / path)
         self.assertEqual(entry["tool"], "none")
         self.assertEqual(entry["reason"], store.DEFAULT_SKIP_REASON)
         self.assertTrue(entry["marked"])
@@ -458,7 +458,7 @@ class SkipTests(unittest.TestCase):
         self.assertEqual(self.store.skip_reason(path), store.DEFAULT_SKIP_REASON)
         self.assertEqual(self.store.skipped_paths(), {path})
 
-        self.store.mark_skip(path, "werewolf howl", self.spanish_root)
+        self.store.mark_skip(path, "werewolf howl", self.spanish_root / path)
         self.assertEqual(self.store.skip_reason(path), "werewolf howl")
 
         self.assertTrue(self.store.unmark_skip(path))
@@ -473,12 +473,12 @@ class SkipTests(unittest.TestCase):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(b"audio")
         with self.assertRaises(store.SkipConflict):
-            self.store.mark_skip(path, "grunt", self.spanish_root)
+            self.store.mark_skip(path, "grunt", target)
         self.assertFalse(self.store.is_skipped(path))
 
     def test_promotion_replaces_a_mark(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
-        self.store.mark_skip(path, "grunt", self.spanish_root)
+        self.store.mark_skip(path, "grunt", self.spanish_root / path)
         one = store.uuid7()
         self.store.write_candidate(path, one, b"raw", {"tool": "elevenlabs", "candidate": one})
         _raw, normalized, _meta = self.store.candidate_files(path, one)

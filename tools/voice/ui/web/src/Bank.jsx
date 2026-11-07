@@ -290,6 +290,11 @@ function Row(props) {
           <Show when={f.unscripted}>
             <span class="row-src">{"unscripted: text from " + f.unscripted + ", not a record"}</span>
           </Show>
+          {/* A line of a video's sound track, from core's video table (TOOL-0600). */}
+          <Show when={f.video}>
+            <span class="row-src">{"video: " + f.video.file + " line " + f.video.line
+              + " from " + f.video.start + " s; text from core's videos.tsv"}</span>
+          </Show>
           {/* A female twin (DEC-0399(3)): it plays the male clip until a clip
               is promoted here, which moves it onto this path. */}
           <Show when={f.twin_of}>

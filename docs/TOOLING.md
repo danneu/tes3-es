@@ -1387,3 +1387,12 @@ Rule: core's `video` part (`layers/core/video/`) holds each spoken video's lines
 Why: Azura's speeches and Jiub's wake-up call play only as the sound tracks of `mw_cavern.bik` and `mw_intro.bik`, so no record or VO clip carries them.
 
 Rejected: keying video lines on `Sound/Vo` clips through `voice-unscripted` (the intro has none); committing finished videos or music stems (game-derived, several MB per redo).
+
+## TOOL-0600. voice-ui voices a video's lines in a Video bank (2026-11-07, plan/261107-1250)
+
+Rule: core's catalog lists each `videos.tsv` row as `Video/<video stem>/<line>.mp3` in the group `Video/<video stem>` (`tools/voice/ui/catalog.py#video_entries`). Its English audio is the original sound track cut to the line, its voice the row's group unless a `voice-tones` row picks another, and its takes are brought to the video's `voice_lufs`. Promoting writes the clip to `layers/core/video/<video stem>/<line>.mp3` with provenance in core's `provenance.json`; a video line takes no no-speech mark. `python3 -m tools.video.move` moved the cavern's takes off `Misc/A2-6_Azura_01.mp3`, which is marked no speech, and its `voice-unscripted` row is gone.
+
+Why: the owner voices, hears and promotes a video line as any other, and the build reads the promoted clips (plan/261107-1250/D7).
+
+Rejected: a second provenance file for video lines (every view would merge two); clips under `assets/Sound/Vo` (they would ship as loose mp3s no record plays).
+

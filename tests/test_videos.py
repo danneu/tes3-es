@@ -4,7 +4,8 @@ import tempfile
 import unittest
 
 from tools.checks import videos as check
-from tools.video import table
+from tools.video import move, table
+from tools.voice.ui import store
 
 VOICES: dict[str, dict[str, object]] = {"Misc/azura": {"voice_id": "abc"},
                                         "Misc/none": {}}
@@ -105,6 +106,52 @@ class CheckTest(Fixture):
         found = check.problems([line()], [mix()], None, VOICES, lambda _p: 42.0)
         self.assertTrue(any("MW_DATA is not set" in p for p in found), found)
         self.assertEqual(check.problems([], [], None, VOICES), [])
+
+
+
+class MoveTest(unittest.TestCase):
+    """PO7: the cavern's takes and promoted clip move onto its video line."""
+
+    OLD, NEW = "Misc/A2-6_Azura_01.mp3", "Video/mw_cavern/1.mp3"
+
+    def setUp(self) -> None:
+        held = tempfile.TemporaryDirectory()
+        self.addCleanup(held.cleanup)
+        root = Path(held.name)
+        self.clips = store.Store(root / "work", root / "voices.json", root / "provenance.json")
+        self.old_clip = root / "es" / self.OLD
+        self.new_clip = table.clip_path(root / "part", self.NEW)
+        self.ids = [store.uuid7(), store.uuid7()]
+        for candidate in self.ids:
+            self.clips.write_candidate(self.OLD, candidate, b"raw", {"text": "Hazlo."})
+            self.clips.candidate_files(self.OLD, candidate)[1].write_bytes(b"take " + candidate.encode())
+
+    def test_takes_move_and_nothing_is_promoted(self) -> None:
+        moved = move.move(self.clips, self.OLD, self.NEW, self.old_clip, self.new_clip)
+        self.assertEqual(moved, move.Moved(takes=6, promoted=False))
+        self.assertEqual(self.clips.candidate_ids(self.NEW), self.ids)
+        self.assertFalse(self.clips.candidate_dir(self.OLD).exists())
+        self.assertFalse(self.new_clip.exists())
+
+    def test_a_promoted_clip_moves_with_its_bytes_and_provenance(self) -> None:
+        self.clips.promote(self.OLD, self.ids[1], self.old_clip)
+        made = {"tool": "elevenlabs", "candidate": self.ids[1], "text": "Hazlo.",
+                "review": store.REVIEW_APPROVED}
+        self.clips.set_provenance(self.OLD, made)
+        moved = move.move(self.clips, self.OLD, self.NEW, self.old_clip, self.new_clip)
+        self.assertTrue(moved.promoted)
+        self.assertEqual(self.new_clip.read_bytes(), b"take " + self.ids[1].encode())
+        self.assertFalse(self.old_clip.exists())
+        self.assertEqual(self.clips.provenance_for(self.NEW), made)
+        self.assertIsNone(self.clips.provenance_for(self.OLD))
+        self.assertTrue(self.clips.candidates(self.NEW)[1]["promoted"])
+
+    def test_a_line_that_has_a_clip_is_refused(self) -> None:
+        self.new_clip.parent.mkdir(parents=True)
+        self.new_clip.write_bytes(b"mine")
+        with self.assertRaises(ValueError):
+            move.move(self.clips, self.OLD, self.NEW, self.old_clip, self.new_clip)
+        self.assertEqual(self.clips.candidate_ids(self.OLD), self.ids)
 
 
 if __name__ == "__main__":

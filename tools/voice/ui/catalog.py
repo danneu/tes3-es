@@ -26,6 +26,15 @@ A recording no record or Say line plays takes its English and Spanish from
 the layer's `voice-unscripted` table (tools/voice/unscripted.py, TOOL-0598),
 and its `unscripted` field names that table; the field is None on every
 other entry. A row never changes an entry that has a record.
+
+Core's catalog also lists each spoken line of a video
+(tools/video/table.py, plan/261107-1250/D4) after the recordings: path
+`Video/<video stem>/<line>.mp3` in the group `Video/<video stem>`, with
+the row's texts, its `voice` group (`voice_group`) and its `video`: the
+video's file name, the line's number, start and end in seconds (the next
+line's start, or None for the video's end) and the loudness its takes are
+brought to. Its English audio is the original sound track cut to the line
+(`english_audio`).
 """
 
 from __future__ import annotations
@@ -35,7 +44,7 @@ from dataclasses import asdict, dataclass, field
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import threading
 from typing import Any
@@ -43,6 +52,8 @@ from typing import Any
 from tools.checks import cache as check_cache
 from tools.repo import ROOT
 from tools.tree import align
+from tools.voice.ui import audio
+from tools.video import table as video_table
 from tools.voice import tones, unscripted as unscripted_table
 
 # The inputs come from tools/layout.py: (master, English dump) pairs and
@@ -76,7 +87,7 @@ SPECIAL_BANKS: dict[str, str] = {
 AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 # Bumped when an entry's shape changes, so an older cache is rebuilt even
 # when no input is newer than it.
-CATALOG_VERSION: int = 4
+CATALOG_VERSION: int = 5
 # Bumped when `Source` or the English cache changes shape, so an older
 # English cache is parsed again.
 ENGLISH_VERSION: int = 2
@@ -193,8 +204,8 @@ def group_for(relative_path: str) -> tuple[str, str]:
 
 
 def group_kind(key: str) -> str:
-    """Return "misc" for Misc group keys and "bank" for voice bank keys."""
-    return "misc" if key.split("/")[0] == "Misc" else "bank"
+    """Return "misc" for Misc and Video group keys and "bank" for voice bank keys."""
+    return "misc" if key.split("/")[0] in ("Misc", VIDEO_GROUP) else "bank"
 
 
 # Banks with no voice of their own: each line speaks with the race bank its
@@ -211,10 +222,13 @@ _BORROWED_CODE = re.compile(
 
 
 def voice_group(entry: dict[str, Any]) -> str:
-    """Return the group whose voice speaks a line: its own, or for a bank in
-    `BORROWING_BANKS` the race bank its file name codes. Generation, fill and
-    the views all read a line's voice through it. Raise ValueError for a
-    borrowing line whose name codes no race bank."""
+    """Return the group whose voice speaks a line: a video line's row's
+    `voice`, its own group, or for a bank in `BORROWING_BANKS` the race bank
+    its file name codes. Generation, fill and the views all read a line's
+    voice through it. Raise ValueError for a borrowing line whose name codes
+    no race bank."""
+    if entry.get("voice"):
+        return str(entry["voice"])
     group = str(entry["group"])
     if group not in BORROWING_BANKS:
         return group
@@ -526,13 +540,14 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
           english_sources: list[Source] | None = None,
           spanish_sources: list[Source] | None = None,
           owned: set[str] | None = None,
-          unscripted: Path | None = None) -> Catalog:
+          unscripted: Path | None = None,
+          videos: Path | None = None) -> Catalog:
     """Build the catalog from the English tree, the two sets of records and
     the mod layers' English. `english_sources` is the dumps' parse when the
     caller already holds it (`cached_english_sources`); `spanish_sources`
     replaces the plugins' for a mod layer, whose `owned` join keys are the
     only entries kept; `unscripted` is the layer's `voice-unscripted` table
-    (module doc)."""
+    and `videos` its `video` part (module doc)."""
     if english_sources is None:
         english_sources = load_english_sources(dumps)
     english = index_sources(english_sources)
@@ -576,8 +591,74 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
         if key in twins and (owned is None
                              or join_key(align.twin_sound_path(relative)) in owned):
             files.append(twin_entry(entry, twins[key]))
+    if videos is not None:
+        for entry in video_entries(videos):
+            labels.setdefault(entry["group"], entry["group"])
+            files.append(entry)
     groups = [{"key": key, "label": labels[key], "kind": group_kind(key)} for key in labels]
     return Catalog(files=files, groups=sorted(groups, key=group_order))
+
+
+# The group prefix of the video lines (module doc).
+VIDEO_GROUP = "Video"
+
+
+def video_entries(part: Path) -> list[dict[str, Any]]:
+    """One entry per line of the `video` part's table (module doc), each
+    video's lines in start order. A start or loudness that is no number
+    is None; the `videos` check names it."""
+    lines = video_table.read_lines(part)
+    loudness: dict[str, float | None] = {}
+    for mix in video_table.read_mixes(part):
+        loudness[mix.video] = _number(mix.voice_lufs)
+    by_video: dict[str, list[video_table.Line]] = {}
+    for line in lines:
+        by_video.setdefault(line.video, []).append(line)
+    files: list[dict[str, Any]] = []
+    for video, own in by_video.items():
+        own.sort(key=lambda line: _number(line.start) or 0.0)
+        for index, line in enumerate(own):
+            after = own[index + 1] if index + 1 < len(own) else None
+            files.append({
+                "path": line.path,
+                "key": join_key(line.path),
+                "group": f"{VIDEO_GROUP}/{line.stem}",
+                "english": line.english or None,
+                "spanish": line.spanish or None,
+                "sources": [],
+                "mod_english": [],
+                "unscripted": None,
+                "voice": line.voice,
+                "video": {"file": video, "line": line.line, "start": _number(line.start),
+                          "end": _number(after.start) if after is not None else None,
+                          "loudness": loudness.get(video)},
+            })
+    return files
+
+
+def _number(text: str) -> float | None:
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
+def english_audio(entry: dict[str, Any], vo_root: Path, cuts: Path) -> tuple[str, Path]:
+    """The audio-cache key and file of the English an entry plays, measures
+    and clones from: a recording under `vo_root`, or for a video line the
+    original sound track cut to the line in `cuts`, named by its bounds so
+    a moved start names another cut (tools/voice/ui/audio.py#cut). The
+    cut is made when missing."""
+    video = entry.get("video")
+    if not video:
+        return entry["key"], vo_root / english_path(entry)
+    start, end = video["start"] or 0.0, video["end"]
+    bounds = f"{start:g}-{'end' if end is None else f'{end:g}'}"
+    stem = PurePosixPath(video["file"]).stem
+    target = cuts / stem / f"{video['line']}@{bounds}.mp3"
+    if not target.is_file():
+        audio.cut(vo_root.parent.parent / "Video" / video["file"], start, end, target)
+    return f"{entry['key']}@{bounds}", target
 
 
 def shown_path(path: Path) -> str:
@@ -661,11 +742,12 @@ def english_path(entry: dict[str, Any]) -> str:
 
 
 def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
-                extra: Sequence[Path] = (), unscripted: Path | None = None) -> Iterator[Path]:
+                extra: Sequence[Path] = (), unscripted: Path | None = None,
+                videos: Path | None = None) -> Iterator[Path]:
     """Yield every input whose mtime can invalidate the cached catalog. The
-    `voice-unscripted` table counts while it exists: a table deleted after
-    the cache was written leaves its rows in the cache until another input
-    changes."""
+    `voice-unscripted` table and the video tables count while they exist: a
+    table deleted after the cache was written leaves its rows in the cache
+    until another input changes."""
     for _plugin, path in english_json_paths(dumps):
         yield path
     for _plugin, files in spanish_json_paths(plugins):
@@ -675,17 +757,21 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
     yield from extra
     if unscripted is not None and unscripted.is_file():
         yield unscripted
+    if videos is not None:
+        yield from (path for path in (videos / "videos.tsv", videos / "mix.tsv")
+                    if path.is_file())
 
 
 def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
-             extra: Sequence[Path] = (), unscripted: Path | None = None) -> bool:
+             extra: Sequence[Path] = (), unscripted: Path | None = None,
+             videos: Path | None = None) -> bool:
     """Report whether the cached catalog is missing or older than any input.
     An input's time is its last change of any kind (ctime included), so a
     file put back with an older mtime still counts as changed."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime_ns
-    for path in input_paths(dumps, plugins, mods, extra, unscripted):
+    for path in input_paths(dumps, plugins, mods, extra, unscripted, videos):
         found = path.stat()
         if max(found.st_mtime_ns, found.st_ctime_ns) > built:
             return True
@@ -699,18 +785,21 @@ ModLines = Callable[[], tuple[list[Source], set[str]]]
 
 def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
          rebuild: bool = False, mods: Mods = (), mod_lines: ModLines | None = None,
-         extra: Sequence[Path] = (), unscripted: Path | None = None) -> Catalog:
+         extra: Sequence[Path] = (), unscripted: Path | None = None,
+         videos: Path | None = None) -> Catalog:
     """Return the catalog, rebuilding and caching it when asked or when
     stale. A mod layer passes `mod_lines` and its built records as
-    `extra`; `unscripted` is the layer's `voice-unscripted` table."""
-    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra, unscripted):
+    `extra`; `unscripted` is the layer's `voice-unscripted` table and
+    `videos` its `video` part."""
+    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra, unscripted, videos):
         found = cached(cache)
         if found is not None:
             return found
     english = cached_english_sources(english_cache(cache), dumps, rebuild)
     spanish, owned = mod_lines() if mod_lines is not None else (None, None)
     catalog = build(vo_root, dumps, plugins, mods, english_sources=english,
-                    spanish_sources=spanish, owned=owned, unscripted=unscripted)
+                    spanish_sources=spanish, owned=owned, unscripted=unscripted,
+                    videos=videos)
     write_json(cache, catalog.as_json())
     return catalog
 

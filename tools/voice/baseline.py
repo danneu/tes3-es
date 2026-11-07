@@ -137,7 +137,7 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]],
              if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == tone
              and (entry["english"] or "").strip() and not catalog.grunt_candidate(entry)]
     cache = state.core().audio_cache  # a clone sample is the bank's (plan/261103-1304/D10)
-    sources = [(entry["key"], state.vo_root / catalog.english_path(entry)) for entry in toned]
+    sources = [state.english_audio(entry) for entry in toned]
     cache.warm_durations([item for item in sources if item[1].is_file()])
     timed: list[tuple[float, dict[str, Any]]] = []
     for entry, (key, path) in zip(toned, sources):
@@ -223,8 +223,7 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
     if own and ((base.get("tones") or {}).get(tone) or {}).get("voice_id"):
         raise BaselineError(f"{bank}'s {tone} tone already has its own voice")
     picked = pick_sample(state, entries, tone)
-    seconds = sum(core.audio_cache.duration(entry["key"],
-                                            state.vo_root / catalog.english_path(entry)) or 0.0
+    seconds = sum(core.audio_cache.duration(*state.english_audio(entry)) or 0.0
                   for entry in picked)
     print(f"{bank}: sample of {len(picked)} {tone} lines, {seconds:.1f} s")
     for entry in picked:
@@ -341,7 +340,9 @@ def shown(state: server.State, counts: dict[str, int]) -> str:
 def nonspeech_reason(entry: dict[str, Any]) -> str | None:
     """Why a line likely has no words to voice, or None: a grunt candidate
     (`tools/voice/ui/catalog.py#grunt_candidate`), or a file no text
-    describes at all."""
+    describes at all. A video line has words by its row, so never."""
+    if entry.get("video"):
+        return None
     if catalog.grunt_candidate(entry):
         return store.GRUNT_SKIP_REASON
     if not (entry["english"] or "").strip() and not (entry["spanish"] or "").strip():
@@ -368,7 +369,8 @@ def auto_mark(state: server.State, entries: list[dict[str, Any]],
             continue
         if not dry_run:
             bundle = state.writer(entry)
-            bundle.store.mark_skip(path, reason, bundle.spanish_root, review=store.REVIEW_AUTO)
+            bundle.store.mark_skip(path, reason, bundle.clip_path(path),
+                                   review=store.REVIEW_AUTO)
         marked.append(path)
     return marked
 
@@ -422,8 +424,7 @@ def take(state: server.State, entry: dict[str, Any],
     meta = state.generate(entry["path"], direction=direction)
     _raw, normalized, _meta = bundle.store.candidate_files(entry["path"], meta["candidate"])
     spanish = float(meta.get("duration") or 0.0)
-    english = bundle.audio_cache.duration(entry["key"],
-                                          state.vo_root / catalog.english_path(entry)) or 0.0
+    english = bundle.audio_cache.duration(*state.english_audio(entry)) or 0.0
     pause, volume = audio.silence_profile(normalized, spanish)
     checks: dict[str, Any] = {"pause": pause, "mean_volume": volume}
     if english:

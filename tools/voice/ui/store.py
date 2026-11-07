@@ -383,12 +383,12 @@ class Store:
             if isinstance(entry, dict) and entry.get("tool") == SKIP_TOOL
         }
 
-    def mark_skip(self, path: str, reason: str, spanish_root: Path,
+    def mark_skip(self, path: str, reason: str, clip: Path,
                   review: str | None = None) -> dict[str, Any]:
-        """Record that a file has no spoken words; refuse it when Spanish audio
-        exists. A mark a tool made carries `review` (`auto` until the owner
+        """Record that a file has no spoken words; refuse it when its Spanish
+        clip, at `clip`, exists. A mark a tool made carries `review` (`auto` until the owner
         confirms it); the owner's own marks carry none."""
-        if (spanish_root / path).is_file():
+        if clip.is_file():
             raise SkipConflict(f"{path} has Spanish audio; remove it before marking it no speech")
         entry: dict[str, Any] = {
             "tool": SKIP_TOOL,
@@ -535,14 +535,14 @@ class Store:
             if changed:
                 write_json(self.provenance_path, data)
 
-    def promote(self, path: str, candidate_id: str, spanish_root: Path) -> Path:
-        """Copy a normalized candidate over the Spanish voice file and return it.
+    def promote(self, path: str, candidate_id: str, destination: Path) -> Path:
+        """Copy a normalized candidate over the Spanish voice file at
+        `destination` and return it.
         The copy is published whole: a kill mid-write leaves the old clip, or
         none, never part of one (plan/261023-0940/D14)."""
         _raw, normalized, _meta = self.candidate_files(path, candidate_id)
         if not normalized.is_file():
             raise FileNotFoundError(normalized)
-        destination = spanish_root / path
         destination.parent.mkdir(parents=True, exist_ok=True)
         with normalized.open("rb") as source, atomic_binary(destination) as target:
             shutil.copyfileobj(source, target)

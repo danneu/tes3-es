@@ -178,6 +178,6 @@ promoted take keeps the original.
 ## Commit progress
 
 - [x] C1. feat(video): core's video part holds each spoken video's lines, checked by `videos`
-- [ ] C2. feat(voice-ui): voice a video's lines in a Video bank, the cavern's takes moved onto its line
+- [x] C2. feat(voice-ui): voice a video's lines in a Video bank, the cavern's takes moved onto its line
 - [ ] C3. feat(build): `just build` makes each fully voiced video, deriving its music stem, and does no work while its inputs hold
 - [ ] C4. feat(release): the release and the bundle ship the built videos

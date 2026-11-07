@@ -133,6 +133,19 @@ def normalize(source: Path, destination: Path, target_loudness: float) -> None:
         raise RuntimeError(f"ffmpeg failed for {source.name}: {result.stderr.strip()[:400]}")
 
 
+def cut(source: Path, start: float, end: float | None, destination: Path) -> None:
+    """Write `source`'s sound track from `start` to `end` seconds (its end
+    when None) as an mp3, published whole: a video line's English
+    (tools/voice/ui/catalog.py#english_audio)."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    partial = destination.with_name(f"{destination.stem}.{os.getpid()}.part.mp3")
+    command = ["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",
+               "-ss", f"{start:.3f}", *(["-to", f"{end:.3f}"] if end is not None else []),
+               "-i", str(source), "-vn", "-c:a", "libmp3lame", "-b:a", "128k", str(partial)]
+    _run(command, f"cutting {source.name}")
+    os.replace(partial, destination)
+
+
 def _run(command: list[str], what: str) -> None:
     """Run one ffmpeg command, raising with its stderr when it fails."""
     result = subprocess.run(command, capture_output=True, text=True, check=False)

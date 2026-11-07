@@ -762,7 +762,9 @@ tools write the data files; edit them by hand only where noted.
 - `layers/core/video/` (TOOL-0599): `videos.tsv` (video, line, start,
   english, spanish, english_source, voice, note), one row per spoken line
   of a video; and `mix.tsv` (video, voice_lufs, note), the loudness each
-  video's Spanish voice is brought to. Hand edits are fine.
+  video's Spanish voice is brought to. Hand edits are fine; a running
+  voice-ui rereads them. Each promoted line's clip sits beside them as
+  `<video stem>/<line>.mp3`, which only voice-ui writes (TOOL-0600).
 - `layers/<layer>/voice/provenance.json`: how each file was made, a clip
   with its review state or a no-speech mark (TOOL-0507). Only the tools
   write it.

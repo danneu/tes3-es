@@ -254,7 +254,8 @@ class FillTests(unittest.TestCase):
 
     def test_a_fill_never_overwrites_a_clip_a_mark_or_a_voice(self) -> None:
         self.fixture.clip("n/m/Hlo_1.mp3", "¡Fuera, forastero!")
-        self.bundle.store.mark_skip("n/m/Hlo_2.mp3", "grunt", self.fixture.audio)
+        self.bundle.store.mark_skip("n/m/Hlo_2.mp3", "grunt",
+                                   self.fixture.audio / "n/m/Hlo_2.mp3")
         before = self.bundle.store.provenance()
         voice = self.bundle.store.voice_for("n/m")
         baseline.fill(self.state, ["n/m"])

@@ -150,8 +150,8 @@ class ReviewTests(ReviewCase):
         self.files.append(line("d/m/Hit_DM001.mp3", "¡Ay!"))
         self.state._by_path["d/m/Hit_DM001.mp3"] = self.files[-1]
         self.state._by_folded["d/m/hit_dm001.mp3"] = "d/m/Hit_DM001.mp3"
-        self.bundle.store.mark_skip("d/m/Hit_DM001.mp3", "grunt", self.bundle.spanish_root,
-                                   review="auto")
+        self.bundle.store.mark_skip("d/m/Hit_DM001.mp3", "grunt",
+                                   self.bundle.spanish_root / "d/m/Hit_DM001.mp3", review="auto")
         item = next(item for item in self.state.review_queue()
                     if item["path"] == "d/m/Hit_DM001.mp3")
         self.assertEqual((item["kind"], item["reason"]), ("mark", "grunt"))
@@ -170,8 +170,8 @@ class ReviewTests(ReviewCase):
 
     def mark_af3(self) -> None:
         self.bundle.store.delete_candidate("a/f/Hlo_AF003.mp3", self.af3)
-        self.bundle.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.bundle.spanish_root,
-                                   review="auto")
+        self.bundle.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt",
+                                   self.bundle.spanish_root / "a/f/Hlo_AF003.mp3", review="auto")
 
     def test_turning_a_mark_down_makes_a_take_and_publishes_nothing(self) -> None:
         self.mark_af3()
@@ -196,7 +196,8 @@ class ReviewTests(ReviewCase):
 
     def test_only_a_tools_mark_can_be_turned_down(self) -> None:
         self.bundle.store.delete_candidate("a/f/Hlo_AF003.mp3", self.af3)
-        self.bundle.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt", self.bundle.spanish_root)
+        self.bundle.store.mark_skip("a/f/Hlo_AF003.mp3", "grunt",
+                                   self.bundle.spanish_root / "a/f/Hlo_AF003.mp3")
         with self.assertRaises(server.ApiError):
             self.state.voice_mark("a/f/Hlo_AF003.mp3")
 
