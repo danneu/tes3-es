@@ -203,6 +203,12 @@ voice-clone bank *args: _need-mw-data
 voice-fill +args: _need-mw-data
     python3 -m tools.voice.baseline fill "$@"
 
+# Remake the takes a voice made through the `effect` voices.json gives it now,
+# from their raw files (no credits), and publish its promoted ones again.
+# `just voice-effect <group>`, e.g. `just voice-effect Misc/a2-6_azura`.
+voice-effect group: _need-mw-data
+    python3 -m tools.voice.effect "{{group}}"
+
 # Build the layer's aligned table: English vs Spanish text, one row per field.
 # Dumps each English master the layer sees with tes3conv first.
 align layer="": _need-mw-data

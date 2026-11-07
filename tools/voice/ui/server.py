@@ -284,6 +284,40 @@ def find_lines(files: list[dict[str, Any]], query: str, limit: int) -> dict[str,
     return {"matches": matches, "total": total}
 
 
+def voice_effect(tone: tones.Tone, voices: dict[str, dict[str, Any]]) -> dict[str, Any] | None:
+    """The `effect` in voices.json of the voice a line speaks with, if any:
+    `audio.apply_effect`'s keyword arguments."""
+    own = (voices.get(tone.group) or {}).get("effect") if tone.group else None
+    return own if isinstance(own, dict) and own else None
+
+
+def line_effects(entry: dict[str, Any], own: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """The effects a line's takes go through, in order: the vampire effect
+    for a borrowing bank's line (TOOL-0593), then its voice's `own`."""
+    effects: list[dict[str, Any]] = []
+    if entry["group"] in catalog.BORROWING_BANKS:
+        effects.append(catalog.BORROWED_EFFECT)
+    if own:
+        effects.append(own)
+    return effects
+
+
+def make_take(raw: Path, normalized: Path, target: float,
+              effects: list[dict[str, Any]]) -> None:
+    """Write the normalized take from ElevenLabs' raw one: through each
+    effect in turn, then brought to `target` LUFS."""
+    if not effects:
+        audio.normalize(raw, normalized, target)
+        return
+    with tempfile.TemporaryDirectory(prefix="voice-effect-") as work:
+        source = raw
+        for index, effect in enumerate(effects):
+            effected = Path(work) / f"effect{index}.wav"
+            audio.apply_effect(source, effected, **effect)
+            source = effected
+        audio.normalize(source, normalized, target)
+
+
 def promoted_directions(files: list[dict[str, Any]], provenance: dict[str, Any],
                         group: str) -> Iterator[str]:
     """The direction each of the group's clips in use was made with, in its
@@ -1003,8 +1037,9 @@ class State:
         respelled ones (plan/261029-0945/I1).
 
         A line of a bank in `catalog.BORROWING_BANKS` is normalized through
-        the vampire effect (`audio.vampirize`), noted in its `note` (TOOL-0593),
-        whichever voice speaks it (plan/261106-1602/D5).
+        the vampire effect, noted in its `note` (TOOL-0593), whichever voice
+        speaks it (plan/261106-1602/D5); a line whose voice has an `effect`
+        goes through that too, kept in its `effect` (`line_effects`).
         """
         entry, bundle = self.writing(path)
         real_path = entry["path"]
@@ -1053,6 +1088,9 @@ class State:
         borrowed = entry["group"] in catalog.BORROWING_BANKS
         if borrowed:
             meta["note"] = f"Vampire effect (TOOL-0593): {catalog.BORROWED_EFFECT}."
+        own = voice_effect(tone, self.core().store.voices())
+        if own:
+            meta["effect"] = own
         bundle.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
         # A video line's take is brought to its video's voice loudness, as
@@ -1060,15 +1098,9 @@ class State:
         video = entry.get("video") or {}
         target = (float(video["loudness"]) if video.get("loudness") is not None
                   else bundle.audio_cache.loudness(*self.english_audio(entry)))
-        # The raw file keeps ElevenLabs' take; a borrowing line's normalized
-        # take is made from it with the vampire effect.
-        if borrowed:
-            with tempfile.TemporaryDirectory(prefix="voice-effect-") as work:
-                effected = Path(work) / "effect.wav"
-                audio.vampirize(raw_path, effected, **catalog.BORROWED_EFFECT)
-                audio.normalize(effected, normalized, target)
-        else:
-            audio.normalize(raw_path, normalized, target)
+        # The raw file keeps ElevenLabs' take; the normalized one is made
+        # from it through the line's effects.
+        make_take(raw_path, normalized, target, line_effects(entry, own))
         bundle.audio_cache.save()
         meta["loudness_target"] = target
         meta["duration"] = audio.probe_duration(normalized)

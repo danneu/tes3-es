@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -153,11 +154,17 @@ def _run(command: list[str], what: str) -> None:
         raise RuntimeError(f"ffmpeg failed while {what}: {result.stderr.strip()[:400]}")
 
 
-def vampirize(source: Path, destination: Path, layers: tuple[tuple[int, float], ...],
-              gain: float) -> None:
+def apply_effect(source: Path, destination: Path,
+                 layers: Sequence[Sequence[float]] = ((0, 1.0),), gain: float = 1.0,
+                 echoes: Sequence[Sequence[float]] = (), bands: Sequence[Sequence[float]] = (),
+                 high_shelf: Sequence[float] | None = None) -> None:
     """Write `source` mixed from `layers`, each a copy of it shifted that many
-    semitones and kept at the clip's length, at its weight, and then `gain`
-    (catalog.BORROWED_EFFECT). The destination's extension picks the
+    semitones and kept at the clip's length, at its weight, then `gain`;
+    then each of `echoes` (delay ms, gain) added; then each of `bands` (Hz,
+    Q, dB) and `high_shelf` (Hz, dB) as EQ. The vampire
+    effect (catalog.BORROWED_EFFECT) and a voice's `effect` in voices.json
+    are its keyword arguments. The layers keep the clip's length; the
+    echoes ring on past its end by their longest delay. The destination's extension picks the
     format; a wav is 32-bit float, so the mix does not clip before
     `normalize` levels it."""
     probe = subprocess.run(
@@ -176,16 +183,24 @@ def vampirize(source: Path, destination: Path, layers: tuple[tuple[int, float], 
                  if shift else "anull")
         chains.append(f"[{outputs[index]}]{chain}[o{index}]")
     weights = " ".join(str(weight) for _, weight in layers)
+    after = [f"volume={gain}"]
+    if echoes:
+        after.append("aecho=in_gain=1:out_gain=1:"
+                     f"delays={'|'.join(str(delay) for delay, _ in echoes)}:"
+                     f"decays={'|'.join(str(decay) for _, decay in echoes)}")
+    after += [f"equalizer=f={hz}:t=q:w={q}:g={db}" for hz, q, db in bands]
+    if high_shelf:
+        after.append(f"highshelf=f={high_shelf[0]}:g={high_shelf[1]}")
     graph = ";".join([
         f"[0]asplit={len(layers)}{''.join(f'[{label}]' for label in outputs)}",
         *chains,
         f"{''.join(f'[o{index}]' for index in range(len(layers)))}"
-        f"amix=inputs={len(layers)}:normalize=0:weights={weights},volume={gain}",
+        f"amix=inputs={len(layers)}:normalize=0:weights={weights},{','.join(after)}",
     ])
     codec = ["-c:a", "pcm_f32le"] if destination.suffix == ".wav" else []
     _run(["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",
           "-i", str(source), "-filter_complex", graph, *codec, str(destination)],
-         "applying the vampire effect")
+         "applying a voice effect")
 
 
 def make_silence(destination: Path, seconds: float) -> None:

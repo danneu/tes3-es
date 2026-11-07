@@ -407,7 +407,7 @@ class VampireFillTests(unittest.TestCase):
             audio, "normalize",
             side_effect=lambda raw, out, target: out.write_bytes(raw.read_bytes())))
         self.vampirize = self.enterContext(mock.patch.object(
-            audio, "vampirize", side_effect=lambda raw, out, **effect:
+            audio, "apply_effect", side_effect=lambda raw, out, **effect:
             out.write_bytes(b"vampire " + raw.read_bytes())))
         self.enterContext(mock.patch.object(audio, "probe_duration", return_value=2.4))
         self.enterContext(mock.patch.object(audio, "silence_profile",
@@ -483,7 +483,7 @@ class VampirizeTests(unittest.TestCase):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
                         "sine=frequency=220:sample_rate=22050:duration=1.5", str(tone)],
                        check=True)
-        audio.vampirize(tone, effected, **catalog.BORROWED_EFFECT)
+        audio.apply_effect(tone, effected, **catalog.BORROWED_EFFECT)
         before, after = audio.probe_duration(tone), audio.probe_duration(effected)
         assert before is not None and after is not None
         self.assertAlmostEqual(after, before, delta=0.005)

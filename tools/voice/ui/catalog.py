@@ -214,7 +214,7 @@ BORROWING_BANKS: frozenset[str] = frozenset({"v"})
 # Each take of a borrowing line is mixed from layers of itself, each shifted
 # its semitones and kept at the clip's length, at its weight, then this gain,
 # as the English vampire clips mix the race actor with a lower copy; the owner
-# chose the layers by ear (tools/voice/ui/audio.py#vampirize).
+# chose the layers by ear (tools/voice/ui/audio.py#apply_effect).
 BORROWED_EFFECT: dict[str, Any] = {"layers": ((0, 1.0), (-3, 0.75)), "gain": 0.9}
 # `CrAtk_vDF005` codes the Dark Elf female bank; a few names drop the `v`.
 _BORROWED_CODE = re.compile(

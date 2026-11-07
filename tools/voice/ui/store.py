@@ -222,8 +222,8 @@ class Store:
     def set_voice(self, group_key: str, config: dict[str, Any]) -> dict[str, Any]:
         """Store a group's voice config and return the normalized form written.
 
-        A config without `tones` or `tags` keeps the group's saved ones, so
-        saving or re-cloning the base voice never drops them
+        A config without `tones`, `tags` or `effect` keeps the group's saved
+        ones, so saving or re-cloning the base voice never drops them
         (tools/voice/tones.py). A saved voice is the group's own, so it
         drops the group's `voice_from` (`set_voice_from`)."""
         self.own_voices()
@@ -257,6 +257,11 @@ class Store:
             prepared_tags = prepare_tags(given_tags)
             if prepared_tags:
                 prepared["tags"] = prepared_tags
+            effect = config.get("effect")
+            if effect is None and isinstance(previous, dict):
+                effect = previous.get("effect")
+            if isinstance(effect, dict) and effect:
+                prepared["effect"] = effect
             groups[group_key] = prepared
             write_json(self.voices_path, {"groups": groups})
         return prepared

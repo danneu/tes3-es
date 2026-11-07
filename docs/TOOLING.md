@@ -1404,3 +1404,11 @@ Why: the owner wants no game-derived file in git and no rework unless the Spanis
 
 Rejected: committing the stems or videos (game-derived); a partly voiced video (it would drop a speaker); nixpkgs `demucs-rs` (the owner heard a much worse stem).
 
+
+## TOOL-0602. A voice's `effect` in voices.json shapes every take it makes; `just voice-effect` remakes older ones (2026-11-07, extends TOOL-0593)
+
+Rule: a voice in `voices.json` may carry an `effect`, the keyword arguments of `tools/voice/ui/audio.py#apply_effect`: pitch-shifted layers, echoes, EQ bands and a high shelf. Each take of a line that speaks with that voice goes through it, after a `v` line's vampire effect (`tools/voice/ui/server.py#line_effects`), and records it under `effect`. A save or re-clone of the voice keeps it. `just voice-effect <group>` remakes that voice's older takes from their raw files, with no credits, and republishes its promoted ones (`tools/voice/effect.py`). Azura's effect matches the echoes and tone the English dream clips (`DA_Azura*`) share; the owner chose its pitch layer, five semitones down, by ear.
+
+Why: the English Azura is processed. One setting on her voice covers every line she speaks, dream clips and videos alike.
+
+Rejected: an effect per line in `voice-tones` (each new Azura line needs a row); applying it at build time (voice-ui would not play what the game does).
