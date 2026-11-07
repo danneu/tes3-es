@@ -1,6 +1,7 @@
 """The static route serves the built UI's files and nothing else (plan/261024-1212/PO1)."""
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
+import io
 import json
 from pathlib import Path
 import shutil
@@ -162,6 +163,21 @@ class LineActionsTests(unittest.TestCase):
                          ["play", "later", "write"])
         self.assertEqual(self.allowed({"layer": "ed", "read_only": "x changed"}, None)["names"],
                          ["play", "later", "rebuild"])
+
+
+class StampedTests(unittest.TestCase):
+    """server.Stamped: each line of the server's output starts with its time."""
+
+    def test_each_line_starts_with_the_time_once(self) -> None:
+        out = io.StringIO()
+        stream = server.Stamped(out)
+        stream.write("one\ntw")
+        stream.write("o\n")
+        lines = out.getvalue().splitlines()
+        stamp = r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3} "
+        self.assertEqual(len(lines), 2)
+        self.assertRegex(lines[0], "^" + stamp + "one$")
+        self.assertRegex(lines[1], "^" + stamp + "two$")
 
 
 if __name__ == "__main__":

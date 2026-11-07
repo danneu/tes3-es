@@ -2404,8 +2404,34 @@ def mw_data_dir() -> Path:
     return Path(value)
 
 
+class Stamped(io.TextIOBase):
+    """A text stream that starts each line it passes on with the local time,
+    so a log of the server's output says when each line was written."""
+
+    def __init__(self, stream: io.TextIOBase | Any) -> None:
+        self.stream = stream
+        self.lock = threading.Lock()
+        self.at_start = True
+
+    def write(self, text: str) -> int:
+        with self.lock:
+            out: list[str] = []
+            for part in text.splitlines(keepends=True):
+                if self.at_start:
+                    out.append(datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")[:-3] + " ")
+                out.append(part)
+                self.at_start = part.endswith("\n")
+            self.stream.write("".join(out))
+        return len(text)
+
+    def flush(self) -> None:
+        self.stream.flush()
+
+
 def main() -> None:
     """Start the server and print its URL."""
+    sys.stdout = Stamped(sys.stdout)
+    sys.stderr = Stamped(sys.stderr)
     mimetypes.init()
     if len(sys.argv) > 1:
         sys.exit("voice-ui serves every layer's lines (plan/261103-1304/D8); "
