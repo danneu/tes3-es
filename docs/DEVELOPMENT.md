@@ -18,7 +18,7 @@ when a check fails. AGENTS.md adds how agents work.
       links.tsv         the declared topic links (docs/links.md)
       keep/             exception files and word lists
       tables/           hand-kept tables the tools read (docs/tables.md)
-      voice/            voice assignments, provenance, progress bar
+      voice/            voice assignments, provenance, progress bar, unscripted clips' text
       dist/             LEEME.txt
       nexus/            the Nexus Mods page: page.toml (title, summary), description.bbcode,
                         the header (make_header.py), screenshots (scenes.toml, shoot.py)

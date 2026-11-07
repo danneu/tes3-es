@@ -360,6 +360,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # some voiced line says (tools/checks/voice_pronunciations.py).
         'voice-pronunciations': ['python3', '-m', 'tools.checks.voice_pronunciations',
                                  '--layer', layer],
+        # Every row of the voice-unscripted table names a clip of the English
+        # VO tree that no record or Say line plays, once, with its texts and
+        # their sources (tools/checks/unscripted.py, TOOL-0598).
+        'unscripted': ['python3', '-m', 'tools.checks.unscripted', '--layer', layer],
         # Every `@form#` explicit link sits in a female twin's spoken line and
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DEC-0388(2)).
@@ -429,7 +433,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
     'build', 'spell', 'variety', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
-    'voice-pronunciations',
+    'voice-pronunciations', 'unscripted',
     'phrase-forms', 'pfp-leads', 'reasons', 'digest', 'doc-paths', 'cites', 'deviations',
     'sizes', 'orphans', 'headers', 'script-lines'})
 # The environment variable that turns off Python's cyclic garbage collector
@@ -1030,6 +1034,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'notes': ('problems', r'^notes: (\d+) problems, \d+ notes$'),
         'bookart': ('problems', r'^bookart: (\d+) problems, \d+ maps$'),
         'voice-pronunciations': ('problems', r'^voice-pronunciations: (\d+) problems, \d+ rows$'),
+        'unscripted': ('problems', r'^unscripted: (\d+) problems, \d+ rows$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

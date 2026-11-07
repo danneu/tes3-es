@@ -2,7 +2,9 @@
 
 Reads what `tools/checks/spell.py#record_texts` reads (every translatable
 field, cell names, topic ids, the player-visible script literals) from the
-layer's own plugin and ini JSON, plus every value of the layer's l10n files.
+layer's own plugin and ini JSON, plus every value of the layer's l10n files
+and the Spanish of its `voice-unscripted` table (tools/voice/unscripted.py),
+located as `Unscripted:<clip path>`.
 Translator notes (keys starting with "_") are never read. One line per
 problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
 `typography: N problems, K stale (J kept)`. The rules:
@@ -110,6 +112,7 @@ from tools.links import topics
 from tools.layout import tree
 from tools.tree import keeps, shared
 from tools.tree.english import load as load_english
+from tools.voice import unscripted
 
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 # The name rules (`tools/checks/name_forms.py`) are counted apart: core's
@@ -525,6 +528,9 @@ def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
                     # No English at hand, but no UI string spaces its
                     # sentences twice: pair it with English that has none.
                     yield Text(f'l10n:{context}/{found_key.group(1)}', 'value', value, '')
+    for row in unscripted.read(layout.place(layer, 'voice-unscripted')):
+        yield Text(f'Unscripted:{row.path}', 'spanish', row.spanish,
+                   row.english if with_english else None)
 
 
 def name_problems(layer: str, own: list[Text]) -> list[Problem]:

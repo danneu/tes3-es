@@ -1371,3 +1371,11 @@ Rule: before a bank or the group list loads, a generate job starts, or a line is
 Why: an Ordinator line reworded in its plugin file kept its old Spanish in voice-ui, and Generate sent the old text, until the owner asked for a rebuild. The check stats about 5,700 files, about 60 ms, which every request would pay.
 
 Rejected: checking on every request (the cost above); a file watcher (a new dependency and thread for what a stat sweep does).
+
+## TOOL-0598. A clip no record plays takes its text from the voice-unscripted table (2026-11-07)
+
+Rule: the `voice-unscripted` part (`layers/core/voice/unscripted.tsv`) alone holds the English and Spanish of a VO clip no record or Say line plays (`tools/voice/unscripted.py`). Voice-ui shows and voices that text, names the table, and rereads it like core's plugins (TOOL-0597); a row never touches a played clip, whose text is its record's and `said.tsv`'s (DEC-0538). The `unscripted` check fails a row with no English file, a played clip, a repeated path or an empty required field; `spell` and `typography` read its Spanish. `just transcribe` writes a row's English by ElevenLabs speech-to-text.
+
+Why: no record names `Misc/A2-6_Azura_01.mp3` (the game plays the speech from `Video/mw_cavern.bik`), so voice-ui had no text to check or voice.
+
+Rejected: the text only in take metadata (unreviewable, lost with the takes); a text file beside the mp3 (the asset tree ships); `said.tsv` rows (they name records).

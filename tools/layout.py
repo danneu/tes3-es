@@ -76,6 +76,9 @@ PARTS: dict[str, Part] = {
     'voice-tones': Part('voice/tones.tsv'),
     # Invented names respelled for synthesis (tools/voice/pronounce.py).
     'voice-pronunciations': Part('voice/pronunciations.tsv', INHERITED),
+    # The English and Spanish of clips no record or Say line plays
+    # (tools/voice/unscripted.py, TOOL-0598).
+    'voice-unscripted': Part('voice/unscripted.tsv'),
     'leeme': Part('dist/LEEME.txt'),
     # The bundle's player notes (tools/build/release.py#assemble_bundle).
     'leeme-bundle': Part('dist/LEEME-completo.txt'),

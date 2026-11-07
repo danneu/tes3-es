@@ -1,5 +1,24 @@
 {
   "groups": {
+    "Misc/a2-6_azura": {
+      "cloned_from": {
+        "created": "2026-11-07T16:38:25Z",
+        "paths": [
+          "Misc/A2-6_Azura_01.mp3"
+        ],
+        "sample": "01a1b6df-ffde-70af-a5fc-d8ed08c743e8"
+      },
+      "model_id": "eleven_v4",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "GUIxvKJDReIE2UZzg0zk",
+      "voice_name": "Azura"
+    },
     "Misc/chargen birth": {
       "model_id": "eleven_multilingual_v2",
       "note": "Made by hand before this tool with the ElevenLabs v2 model, voice \"Socucius Ergalla (custom voice cloned from game files)\".",

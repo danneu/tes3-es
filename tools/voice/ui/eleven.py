@@ -42,6 +42,9 @@ V4_SETTINGS: tuple[str, ...] = ("stability", "similarity_boost")
 # name-heavy line as another language. Multilingual v2 does not take the code
 # (https://elevenlabs.io/docs/api-reference/text-to-speech/convert).
 LANGUAGE_CODE: str = "es"
+# The speech-to-text model `just transcribe` writes down English with; its
+# name is what a `voice-unscripted` row's english_source records.
+STT_MODEL: str = "scribe_v1"
 NO_LANGUAGE_MODELS: frozenset[str] = frozenset({"eleven_multilingual_v2"})
 
 _ENVRC_LINE = re.compile(
@@ -235,6 +238,29 @@ class ElevenClient:
                 f"{content_type}: {payload.decode('utf-8', 'replace')[:600]}"
             )
         return payload
+
+    def speech_to_text(self, name: str, audio: bytes, model_id: str = STT_MODEL,
+                       language: str = "en") -> str:
+        """Transcribe one recording and return its text, audio events
+        ("(laughs)") left out (tools/voice/transcribe.py)."""
+        boundary = new_boundary()
+        fields = [("model_id", model_id), ("language_code", language),
+                  ("tag_audio_events", "false")]
+        body = multipart_body(fields, [("file", name, "audio/mpeg", audio)], boundary)
+        payload, content_type = self._send(
+            "POST", "/v1/speech-to-text", body, f"multipart/form-data; boundary={boundary}")
+        if "json" not in content_type:
+            raise ElevenError(
+                "ElevenLabs POST /v1/speech-to-text returned "
+                f"{content_type}: {payload.decode('utf-8', 'replace')[:600]}")
+        try:
+            decoded: dict[str, Any] = json.loads(payload.decode("utf-8"))
+        except ValueError as error:
+            raise ElevenError("ElevenLabs POST /v1/speech-to-text returned invalid JSON") from error
+        text = decoded.get("text")
+        if not isinstance(text, str):
+            raise ElevenError(f"ElevenLabs returned no text: {str(decoded)[:400]}")
+        return text.strip()
 
     def training_audio(self, voice_id: str) -> bytes:
         """Return the audio a cloned voice was trained on, its samples joined

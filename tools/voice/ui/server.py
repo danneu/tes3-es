@@ -374,6 +374,9 @@ class Bundle:
     cache_path: Path
     dumps: list[tuple[str, Path]]
     plugins: list[tuple[str, Path]]
+    # The layer's `voice-unscripted` table, which gives a clip no record
+    # plays its text (tools/voice/unscripted.py); None reads no table.
+    unscripted_path: Path | None = None
 
     @property
     def plugin_dirs(self) -> list[Path]:
@@ -395,6 +398,7 @@ class Bundle:
             mod_lines=(lambda: lines.mod_sources(self.layout, self.layer))
             if self.mod else None,
             extra=[lines.fresh(self.layout, self.layer)] if self.mod else (),
+            unscripted=self.unscripted_path,
         )
 
     def spanish_paths(self) -> set[str]:
@@ -454,6 +458,7 @@ def layer_bundle(layout: Tree, layer: str, mods: list[tuple[str, Path]]) -> Bund
         dumps=dumps,
         plugins=[(plugin.master, directory) for plugin, directory in
                  zip(layout.layer(layer).plugins, layout.plugin_dirs(layer))],
+        unscripted_path=layout.place(layer, "voice-unscripted"),
     )
 
 
@@ -691,8 +696,9 @@ class State:
             return None
 
     def refresh_core(self) -> None:
-        """Read the root's lines again when a plugin file or English dump
-        changed since its catalog cache was written (`catalog.is_stale`), or
+        """Read the root's lines again when a plugin file, English dump or
+        its `voice-unscripted` table changed since its catalog cache was
+        written (`catalog.is_stale`), or
         another process wrote the cache since this one read it: an edit
         outside voice-ui, by hand or by a tool, would else leave every bank
         and Generate on the old text. It stats every input, so it runs where
@@ -703,7 +709,8 @@ class State:
             return
         core = self.core()
         if self.core_cache() != self._core_cache or catalog.is_stale(
-                core.cache_path, core.dumps, core.plugins, self.mods):
+                core.cache_path, core.dumps, core.plugins, self.mods,
+                unscripted=core.unscripted_path):
             self.catalog(reload=True, layers={core.layer})
 
     def load_layers(self, rebuild: bool,
@@ -834,6 +841,9 @@ class State:
             "mod_english": entry.get("mod_english") or [],
             "spanish": entry["spanish"],
             "sources": entry["sources"],
+            # The table that gives a line no record plays its text, or None
+            # (tools/voice/ui/catalog.py#build).
+            "unscripted": entry.get("unscripted"),
             "twin_of": entry.get("twin_of"),
             "twin_texts": entry.get("twin_texts"),
             "duration_en": duration_en,

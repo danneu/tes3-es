@@ -400,6 +400,19 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: TOOL-0558.
 
+### `unscripted`
+
+- Guards: every row of `layers/core/voice/unscripted.tsv` names a file of
+  the English `$MW_DATA/Sound/Vo` tree that no record or Say line plays,
+  once, with its english, spanish, english_source and plays filled. Needs
+  `MW_DATA` once the table has a row. `spell` and `typography` read its
+  Spanish, located as `Unscripted:<path>`.
+- Report: none.
+- Fix: edit or delete the row. A clip a record plays takes its text from
+  the record, or from a `said.tsv` row (DEC-0538): move the words there.
+- Keep: none.
+- Rule: TOOL-0598.
+
 ### `said`
 
 - Guards: each row of `layers/<layer>/tables/said.tsv` names a live line
@@ -726,6 +739,12 @@ tools write the data files; edit them by hand only where noted.
 - `layers/<layer>/voice/pronunciations.tsv` (written, spoken, source): an
   invented name respelled in the words sent to ElevenLabs, never in the
   record (TOOL-0558). Hand edits are fine; a running voice-ui rereads it.
+- `layers/<layer>/voice/unscripted.tsv` (path, english, spanish,
+  english_source, plays, note): the text of a clip no record or Say line
+  plays, which voice-ui shows and voices like any line but never edits
+  (TOOL-0598). Hand edits are fine; a running voice-ui rereads it.
+  `just transcribe <vo path>` writes a row's English from ElevenLabs
+  speech-to-text and refuses a clip a record plays.
 - `layers/<layer>/voice/provenance.json`: how each file was made, a clip
   with its review state or a no-speech mark (TOOL-0507). Only the tools
   write it.

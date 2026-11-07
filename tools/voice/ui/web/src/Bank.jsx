@@ -286,6 +286,10 @@ function Row(props) {
           <Show when={(f.sources || []).length}>
             <span class="row-src">{sourceText(f.sources[0])}</span>
           </Show>
+          {/* No record plays this clip: its text comes from a table (TOOL-0598). */}
+          <Show when={f.unscripted}>
+            <span class="row-src">{"unscripted: text from " + f.unscripted + ", not a record"}</span>
+          </Show>
           {/* A female twin (DEC-0399(3)): it plays the male clip until a clip
               is promoted here, which moves it onto this path. */}
           <Show when={f.twin_of}>

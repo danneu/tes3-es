@@ -27,7 +27,7 @@ from tools.checks import trace, voice_text
 from tools.layout import Tree
 from tools.mods import generate, pack, renames
 from tools.repo import ROOT
-from tools.voice import baseline, clips, lines, rebuild
+from tools.voice import baseline, clips, lines, rebuild, unscripted
 from tools.voice.ui import server, store
 
 Record = dict[str, Any]
@@ -624,6 +624,22 @@ class ModVoiceUiTests(ModLayer):
         state.catalog()
         with mock.patch.object(server.State, 'load_layers', side_effect=AssertionError('loaded')):
             state.refresh_core()
+
+    def test_a_bank_reads_an_unscripted_row_written_outside_voice_ui(self) -> None:
+        # TOOL-0598: core's voice-unscripted table is an input of its
+        # catalog, so a row written while voice-ui runs shows on the next
+        # bank load, on X7, which no line plays.
+        self.stub_audio()
+        state = self.state()
+        self.assertIsNone(state.entry('a/m/X7.mp3')['spanish'])
+        table = self.tree.place('core', 'voice-unscripted')
+        unscripted.write(table, [unscripted.Row('a/m/X7.mp3', 'Seven.', 'Siete.', 'owner',
+                                                'unused')])
+        later = time.time() + 1
+        os.utime(table, (later, later))
+        shown = next(entry for entry in self.bank(state) if entry['path'] == 'a/m/X7.mp3')
+        self.assertEqual((shown['english'], shown['spanish']), ('Seven.', 'Siete.'))
+        self.assertTrue(shown['unscripted'])
 
     def test_reloading_only_a_rebuilt_layer_equals_a_full_load(self) -> None:
         # The pass after ed's rebuild loads ed's catalog alone and merges it

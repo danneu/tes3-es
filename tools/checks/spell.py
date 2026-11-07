@@ -19,7 +19,9 @@ and the player-visible string literals of scripts and dialogue result scripts
 sources it also checks the values of the layer's l10n files (`l10n_texts`),
 each located as `L10n:<context>:<key>`; DEC-0145's menu forms are words
 the dictionary knows, and the English terms the engine keeps ("HUD",
-"shader") are rows of the word list.
+"shader") are rows of the word list. It also checks the Spanish of the
+layer's `voice-unscripted` table (`unscripted_texts`), each located as
+`Unscripted:<clip path>`.
 
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
@@ -102,6 +104,14 @@ def record_texts(rec):
         if isinstance(v, str) and (t == "Script" or field == "script_text"):
             for m in script_literals(v):
                 yield f"{field}:script", m
+
+
+def unscripted_texts(table: Path) -> list[tuple[str, str]]:
+    """(location, Spanish) for every row of a `voice-unscripted` table
+    (tools/voice/unscripted.py): words a take speaks, though no record
+    holds them."""
+    from tools.voice import unscripted
+    return [(f"Unscripted:{row.path}", row.spanish) for row in unscripted.read(table)]
 
 
 def l10n_texts(directory: str) -> list[tuple[str, str]]:
@@ -310,18 +320,23 @@ def main(argv: list[str]) -> None:
                 if len(examples[tok]) < 3 and loc not in examples[tok]:
                     examples[tok].append(loc)
 
-    # The engine UI strings (DEC-0145): their readable words, located as
-    # `L10n:<context>:<key>`, so a skip list can name one.
+    # The engine UI strings (DEC-0145) and the unscripted clips' Spanish:
+    # their readable words, located as `L10n:<context>:<key>` and
+    # `Unscripted:<clip path>`, so a skip list can name one.
+    extra: list[tuple[str, str]] = []
     if not args.src_dirs and layout.has(layer, "l10n"):
-        for loc, text in l10n_texts(str(layout.path(layer, "l10n"))):
-            if align.listed_key(loc.lower(), skip_ids) is not None:
+        extra += l10n_texts(str(layout.path(layer, "l10n")))
+    if not args.src_dirs:
+        extra += unscripted_texts(layout.place(layer, "voice-unscripted"))
+    for loc, text in extra:
+        if align.listed_key(loc.lower(), skip_ids) is not None:
+            continue
+        for tok in tokens(text):
+            if fold(tok) in allow:
                 continue
-            for tok in tokens(text):
-                if fold(tok) in allow:
-                    continue
-                counts[tok] += 1
-                if len(examples[tok]) < 3 and loc not in examples[tok]:
-                    examples[tok].append(loc)
+            counts[tok] += 1
+            if len(examples[tok]) < 3 and loc not in examples[tok]:
+                examples[tok].append(loc)
 
     words = sorted(counts)
     try:

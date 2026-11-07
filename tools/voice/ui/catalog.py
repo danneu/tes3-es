@@ -21,6 +21,11 @@ An entry also carries `mod_english`: the other words a mod layer's pinned
 English (tools/mods/source.py) gives a line on the same recording. A mod
 that rewrites a vanilla subtitle often writes what the actor says, so the
 owner sees it before voicing core's translation of the old words.
+
+A recording no record or Say line plays takes its English and Spanish from
+the layer's `voice-unscripted` table (tools/voice/unscripted.py, TOOL-0598),
+and its `unscripted` field names that table; the field is None on every
+other entry. A row never changes an entry that has a record.
 """
 
 from __future__ import annotations
@@ -36,8 +41,9 @@ import threading
 from typing import Any
 
 from tools.checks import cache as check_cache
+from tools.repo import ROOT
 from tools.tree import align
-from tools.voice import tones
+from tools.voice import tones, unscripted as unscripted_table
 
 # The inputs come from tools/layout.py: (master, English dump) pairs and
 # (master, plugin directory) pairs, in load order; and (mod layer id, dump
@@ -70,7 +76,7 @@ SPECIAL_BANKS: dict[str, str] = {
 AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 # Bumped when an entry's shape changes, so an older cache is rebuilt even
 # when no input is newer than it.
-CATALOG_VERSION: int = 3
+CATALOG_VERSION: int = 4
 # Bumped when `Source` or the English cache changes shape, so an older
 # English cache is parsed again.
 ENGLISH_VERSION: int = 2
@@ -473,6 +479,14 @@ def load_spanish_sources(plugins: Plugins) -> list[Source]:
     return resolve_sources(per_plugin)
 
 
+def played_keys(plugins: Plugins) -> set[str]:
+    """The join key of every clip a record or Say line of `plugins` plays,
+    a female twin's own path included. A layer's Spanish plugins carry
+    every voiced line and Say line its English masters do, so they answer
+    for both."""
+    return {source.key for source in load_spanish_sources(plugins)}
+
+
 def english_files(vo_root: Path) -> list[str]:
     """Return the relative posix paths of the English mp3 files, sorted."""
     if not vo_root.is_dir():
@@ -511,12 +525,14 @@ class Catalog:
 def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
           english_sources: list[Source] | None = None,
           spanish_sources: list[Source] | None = None,
-          owned: set[str] | None = None) -> Catalog:
+          owned: set[str] | None = None,
+          unscripted: Path | None = None) -> Catalog:
     """Build the catalog from the English tree, the two sets of records and
     the mod layers' English. `english_sources` is the dumps' parse when the
     caller already holds it (`cached_english_sources`); `spanish_sources`
     replaces the plugins' for a mod layer, whose `owned` join keys are the
-    only entries kept (module doc)."""
+    only entries kept; `unscripted` is the layer's `voice-unscripted` table
+    (module doc)."""
     if english_sources is None:
         english_sources = load_english_sources(dumps)
     english = index_sources(english_sources)
@@ -528,6 +544,9 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
     for source in loaded:
         if source.twin_of:
             twins.setdefault(source.twin_of, []).append(source)
+    texts = ({join_key(row.path): row for row in unscripted_table.read(unscripted)}
+             if unscripted is not None else {})
+    shown = shown_path(unscripted) if unscripted is not None else None
     files: list[dict[str, Any]] = []
     labels: dict[str, str] = {}
     for relative in english_files(vo_root):
@@ -546,7 +565,12 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
             "spanish": first_text(spanish.get(key, [])),
             "sources": [source.as_reference() for source in en_sources],
             "mod_english": mod_english(en_sources, modded.get(key, [])),
+            "unscripted": None,
         }
+        row = texts.get(key)
+        if row is not None and not en_sources and not spanish.get(key):
+            entry.update(english=row.english or None, spanish=row.spanish or None,
+                         unscripted=shown)
         if owned is None or key in owned:
             files.append(entry)
         if key in twins and (owned is None
@@ -554,6 +578,15 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
             files.append(twin_entry(entry, twins[key]))
     groups = [{"key": key, "label": labels[key], "kind": group_kind(key)} for key in labels]
     return Catalog(files=files, groups=sorted(groups, key=group_order))
+
+
+def shown_path(path: Path) -> str:
+    """A table's path as voice-ui shows it: from the repository root when
+    it lies under it."""
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def group_order(group: dict[str, str]) -> tuple[bool, str]:
@@ -616,6 +649,7 @@ def twin_entry(male: dict[str, Any], twins: list[Source]) -> dict[str, Any]:
         "spanish": first_text(twins),
         "sources": [source.as_reference() for source in twins],
         "english_path": male["path"],
+        "unscripted": None,
         "twin_of": male["path"],
         "twin_texts": texts,
     }
@@ -627,8 +661,11 @@ def english_path(entry: dict[str, Any]) -> str:
 
 
 def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
-                extra: Sequence[Path] = ()) -> Iterator[Path]:
-    """Yield every JSON input whose mtime can invalidate the cached catalog."""
+                extra: Sequence[Path] = (), unscripted: Path | None = None) -> Iterator[Path]:
+    """Yield every input whose mtime can invalidate the cached catalog. The
+    `voice-unscripted` table counts while it exists: a table deleted after
+    the cache was written leaves its rows in the cache until another input
+    changes."""
     for _plugin, path in english_json_paths(dumps):
         yield path
     for _plugin, files in spanish_json_paths(plugins):
@@ -636,17 +673,19 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
     for _layer, path in mods:
         yield path
     yield from extra
+    if unscripted is not None and unscripted.is_file():
+        yield unscripted
 
 
 def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
-             extra: Sequence[Path] = ()) -> bool:
+             extra: Sequence[Path] = (), unscripted: Path | None = None) -> bool:
     """Report whether the cached catalog is missing or older than any input.
     An input's time is its last change of any kind (ctime included), so a
     file put back with an older mtime still counts as changed."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime_ns
-    for path in input_paths(dumps, plugins, mods, extra):
+    for path in input_paths(dumps, plugins, mods, extra, unscripted):
         found = path.stat()
         if max(found.st_mtime_ns, found.st_ctime_ns) > built:
             return True
@@ -660,18 +699,18 @@ ModLines = Callable[[], tuple[list[Source], set[str]]]
 
 def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
          rebuild: bool = False, mods: Mods = (), mod_lines: ModLines | None = None,
-         extra: Sequence[Path] = ()) -> Catalog:
+         extra: Sequence[Path] = (), unscripted: Path | None = None) -> Catalog:
     """Return the catalog, rebuilding and caching it when asked or when
     stale. A mod layer passes `mod_lines` and its built records as
-    `extra`."""
-    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra):
+    `extra`; `unscripted` is the layer's `voice-unscripted` table."""
+    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra, unscripted):
         found = cached(cache)
         if found is not None:
             return found
     english = cached_english_sources(english_cache(cache), dumps, rebuild)
     spanish, owned = mod_lines() if mod_lines is not None else (None, None)
     catalog = build(vo_root, dumps, plugins, mods, english_sources=english,
-                    spanish_sources=spanish, owned=owned)
+                    spanish_sources=spanish, owned=owned, unscripted=unscripted)
     write_json(cache, catalog.as_json())
     return catalog
 

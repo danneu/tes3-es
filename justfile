@@ -166,6 +166,12 @@ voice-prune layer="" *flags:
 voice-unit bank name *flags:
     python3 -m tools.runs.voice_unit "{{bank}}" "{{name}}" {{flags}}
 
+# Write down an English clip no record plays with ElevenLabs speech-to-text,
+# into its row of the layer's unscripted-clip table (TOOL-0598).
+# `just transcribe <vo path> [--layer ID]`, the path as voice-ui shows it.
+transcribe path *args: _need-mw-data
+    python3 -m tools.voice.transcribe "{{path}}" {{args}}
+
 # Local UI for generating and promoting Spanish voice files (ElevenLabs),
 # every layer's lines at once (plan/261103-1304/D8). Builds the Solid UI
 # first; `pnpm --dir tools/voice/ui/web watch` rebuilds it on every edit
