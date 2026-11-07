@@ -232,6 +232,7 @@ line in its commit; one superseding another deletes it and its cite
 - `align.py` writes atomically; ctx drops a stale candidates sidecar; rerun a cut align. Spell asks `hunspell -l`, never `-a`.
 - One `voice-ui` for all layers voices by tone and direction and reviews clips; `voice-fill` and voice-ui's "Rebuild mods" rebuild stale mods; `voice-clone` clones a bank or tone; `v` lines borrow a race bank; `voice-stale` lists edits. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570, TOOL-0576, TOOL-0593, TOOL-0595)
 - A `voice-tones` row may name the group whose voice speaks its line, and a group may take its voice from a bank (`voice_from`). (TOOL-0596)
+- voice-ui reads core's lines again when its plugin files change, before a bank loads or a line is written. (TOOL-0597)
 - The voice UI caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
 - Invented names keep the English stress; `voice-pronunciations` respells sent words only. (DEC-0557, TOOL-0558)

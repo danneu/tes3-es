@@ -476,6 +476,8 @@ class State:
     _layer_catalogs: dict[str, catalog.Catalog] | None = None
     # Set by `listed`; a State the tests build by hand starts without it.
     _listed_memo: tuple[catalog.Catalog, dict[str, set[str]]] | None = None
+    # The root's catalog cache file as the last load read it (`refresh_core`).
+    _core_cache: list[int] | None = None
     # Names the command in what it prints; set again by `__init__`.
     tool: str = "voice-ui"
 
@@ -577,7 +579,9 @@ class State:
         """The entry and `writer` bundle of the line a write changes. A mod
         line's layer is checked now (`verify`), not taken from the last
         verdict (plan/261106-1010/D3); a current layer whose catalog lists
-        old lines is read again first, so the write meets its records."""
+        old lines is read again first, so the write meets its records; so is
+        the root's, when its records changed (`refresh_core`)."""
+        self.refresh_core()
         entry = self.entry(path)
         bundle = self.bundle_for(entry)
         if bundle.mod:
@@ -679,6 +683,29 @@ class State:
                 self._catalog, self._by_path, self._by_folded = built, by_path, by_folded
             return built
 
+    def core_cache(self) -> list[int] | None:
+        """The stat of the root's catalog cache file, None when it has none."""
+        try:
+            return catalog.signature(self.core().cache_path)
+        except OSError:
+            return None
+
+    def refresh_core(self) -> None:
+        """Read the root's lines again when a plugin file or English dump
+        changed since its catalog cache was written (`catalog.is_stale`), or
+        another process wrote the cache since this one read it: an edit
+        outside voice-ui, by hand or by a tool, would else leave every bank
+        and Generate on the old text. It stats every input, so it runs where
+        old text misleads (a page's load, a line's write), not on every
+        request. A catalog no load read (`_layer_catalogs`) has no files to
+        follow."""
+        if self._catalog is None or self._layer_catalogs is None:
+            return
+        core = self.core()
+        if self.core_cache() != self._core_cache or catalog.is_stale(
+                core.cache_path, core.dumps, core.plugins, self.mods):
+            self.catalog(reload=True, layers={core.layer})
+
     def load_layers(self, rebuild: bool,
                     layers: Collection[str] | None = None) -> catalog.Catalog:
         """Load each layer's catalog from its cache and merge them. `rebuild`
@@ -708,6 +735,7 @@ class State:
                 elif bundle is core:
                     found[bundle.layer] = core.load_catalog(self.vo_root, self.mods,
                                                             rebuild=rebuild)
+                    self._core_cache = self.core_cache()
                 else:
                     found[bundle.layer], verdicts[bundle.layer] = self.mod_catalog(bundle)
         merged = catalog.merge(core.layer, found[core.layer],
@@ -1088,6 +1116,7 @@ class State:
 
     def start_job(self, group_key: str, only_without_spanish: bool) -> str:
         """Queue a background generate-missing run for a group."""
+        self.refresh_core()
         spanish = self.spanish_paths()
         skipped = {path.casefold() for path in self.skipped_paths()}
         paths: list[str] = []
@@ -2259,6 +2288,8 @@ class Handler(BaseHTTPRequestHandler):
     def groups_json(self, rebuild: bool) -> list[dict[str, Any]]:
         """Return the sidebar list with its counts."""
         state = self.state
+        if not rebuild:
+            state.refresh_core()
         built = state.catalog(rebuild=rebuild)
         spanish = state.spanish_paths()
         candidates = state.candidate_paths()
@@ -2333,6 +2364,7 @@ class Handler(BaseHTTPRequestHandler):
     def group_json(self, key: str) -> dict[str, Any]:
         """Return one group with all of its files."""
         state = self.state
+        state.refresh_core()
         group = self.known_group(key)
         entries = [entry for entry in state.catalog().files if entry["group"] == key]
         spanish = state.spanish_paths()

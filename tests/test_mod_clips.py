@@ -591,6 +591,40 @@ class ModVoiceUiTests(ModLayer):
         self.assertTrue(state.bundles['ed'].store.is_skipped('a/m/X7.mp3'))
         self.assertTrue(state.file_json(entry, with_duration=False)['skipped'])
 
+    def edit_core_line(self, text: str) -> None:
+        """Rewrite k1's Spanish on disk, as an edit outside voice-ui would,
+        a second later than now so no clock tick hides it."""
+        path = self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json'
+        records = json.loads(path.read_text(encoding='utf-8'))
+        next(rec for rec in records if rec.get('id') == 'k1')['text'] = text
+        write(path, json.dumps(records))
+        later = time.time() + 1
+        os.utime(path, (later, later))
+
+    def test_a_bank_reads_a_core_line_edited_outside_voice_ui(self) -> None:
+        # State.refresh_core: the catalog loaded at start lists the old text.
+        self.stub_audio()
+        state = self.state()
+        self.assertEqual(state.entry('a/m/X1.mp3')['spanish'], 'Uno.')
+        self.edit_core_line('Una.')
+        self.assertEqual(self.bank(state)[0]['spanish'], 'Una.')
+
+    def test_generate_sends_a_core_line_edited_outside_voice_ui(self) -> None:
+        self.stub_audio()
+        state = self.state()
+        state.client = mock.MagicMock()
+        state.client.text_to_speech.return_value = b'mp3'
+        state.catalog()
+        self.edit_core_line('Una.')
+        take = state.generate('a/m/X1.mp3')
+        self.assertEqual(take['text'], 'Una.')
+
+    def test_an_unchanged_core_is_not_read_again(self) -> None:
+        state = self.state()
+        state.catalog()
+        with mock.patch.object(server.State, 'load_layers', side_effect=AssertionError('loaded')):
+            state.refresh_core()
+
     def test_reloading_only_a_rebuilt_layer_equals_a_full_load(self) -> None:
         # The pass after ed's rebuild loads ed's catalog alone and merges it
         # with core's of the last load (State.load_layers).

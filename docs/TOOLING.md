@@ -1363,3 +1363,11 @@ Rule: a `voice-tones` row's `voice` column names the group whose voice speaks th
 Why: a Jiub retake failed because the voice copied into its group was gone from ElevenLabs, and some groups hold lines different characters speak (plan/261106-1602/E3, E4).
 
 Rejected: an ElevenLabs voice ID per line, which a re-clone or a deletion strands (RI1); copying a bank's voice fields into a Misc group, which goes stale (RI2).
+
+## TOOL-0597. voice-ui reads core's lines again after an edit outside it (2026-11-07)
+
+Rule: before a bank or the group list loads, a generate job starts, or a line is written, voice-ui reads core's lines again when a plugin file or English dump is newer than its catalog cache, or another process rewrote that cache (`tools/voice/ui/server.py#State.refresh_core`). Other requests keep the catalog they have.
+
+Why: an Ordinator line reworded in its plugin file kept its old Spanish in voice-ui, and Generate sent the old text, until the owner asked for a rebuild. The check stats about 5,700 files, about 60 ms, which every request would pay.
+
+Rejected: checking on every request (the cost above); a file watcher (a new dependency and thread for what a stat sweep does).
