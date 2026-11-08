@@ -171,6 +171,12 @@ earlier owner call go to the owner.
 - **Align cache timing** (plan `docs/plans/impl/261105-1316-align-skip.md`,
   TOOL-0594): PO19 and the real-tree PO18 wait for an idle machine; the
   cache stays only if a hit saves at least 6 s (Q3).
+- **Character voices** (owner, deferred 2026-11-08; after the Bloodmoon
+  videos). A Character owns one ElevenLabs voice and links to every clip
+  it speaks, so voice-ui can review one speaker's lines together (Azura,
+  Hircine) and later give some NPCs of one race and sex their own voice.
+  Named speakers are the easy start; a shared bank clip plays for every
+  NPC of its race and sex, so per-NPC voices need record changes.
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
   `just nexus-reel`). Recorded: the boat opening with Jiub and the walk
