@@ -104,9 +104,11 @@ export function refilter() {
   });
 }
 
+/* the text a generate sends: the owner's edit, else the line's saved hints
+   moved onto its Spanish (server.py: suggested_text), else the Spanish */
 export function textFor(f) {
   const e = edits[f.path];
-  return e !== undefined ? e : f.spanish || "";
+  return e !== undefined ? e : f.suggested_text || f.spanish || "";
 }
 
 /* ---------- loading ---------- */

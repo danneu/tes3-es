@@ -274,12 +274,27 @@ export function later() {
   showItem();
 }
 
-/* the text a retake speaks: the owner's edit, else what the current clip
-   spoke, else the translation (a stale clip spoke an older text) */
+/* the text a retake speaks: the owner's edit, else the line's saved hints
+   moved onto its Spanish (server.py: suggested_text), else what the current
+   clip spoke less the hints it starts with, which the line's direction now
+   holds (TOOL-0605), else the translation (a stale clip spoke an older text) */
 export function spokenText(it, f) {
   if (spoken[f.path] !== undefined) return spoken[f.path];
-  if (it && !it.stale && f.generated_text) return f.generated_text;
+  if (f.suggested_text) return f.suggested_text;
+  if (it && !it.stale && f.generated_text) return withoutLeadingHints(f.generated_text, f.spanish);
   return f.spanish || "";
+}
+
+/* `text` less the bracketed hints it starts with, keeping any the Spanish
+   itself starts with ("[Bosteza] Hola") */
+function withoutLeadingHints(text, spanish) {
+  const own = (spanish || "").trimStart();
+  let rest = text;
+  for (let m = rest.match(/^\s*(\[[^\]]*\])\s*/); m && !own.startsWith(m[1]);
+       m = rest.match(/^\s*(\[[^\]]*\])\s*/)) {
+    rest = rest.slice(m[0].length);
+  }
+  return rest;
 }
 
 export const retake = () => act("retake", async (f) => {

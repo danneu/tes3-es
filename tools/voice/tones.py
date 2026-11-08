@@ -12,7 +12,10 @@ tools/voice/ui/eleven.py#directed_text). A direction belongs to its line
 alone: a line with none is sent with no tags, whatever its tone (TOOL-0527).
 The table's `voice` column may name another group whose voice speaks the
 line (plan/261106-1602/D1), and a group in `voices.json` may name, by
-`voice_from`, the group whose voice it speaks with (D3).
+`voice_from`, the group whose voice it speaks with (D3). Its `hinted` column
+keeps the text of the line's promoted take while it holds the owner's hints
+past its start, so a re-voice of reworded Spanish keeps them
+(tools/voice/hints.py, TOOL-0605).
 `resolve` is the one place a line's tone and voice are decided
 (plan/261023-0940/I4): generation, the voice UI and the provenance all read it.
 """
@@ -39,6 +42,8 @@ PREFIX_TONES: dict[str, str] = {
 HEADER: tuple[str, str, str] = ("path", "tone", "direction")
 # The column a table gains once a row names a voice (plan/261106-1602/D2).
 VOICE_COLUMN: str = "voice"
+# The column a table gains once a row keeps a hinted text (TOOL-0605).
+HINTED_COLUMN: str = "hinted"
 _PREFIX = re.compile(r"^([A-Za-z]+)_")
 # The base voice fields a tone may replace.
 VOICE_FIELDS: tuple[str, ...] = ("voice_id", "voice_name", "model_id", "settings")
@@ -63,11 +68,12 @@ def plain_direction(direction: str) -> str:
 
 @dataclass(frozen=True)
 class Override:
-    """One `voice-tones` row: a line's tone, direction and voice (a group
-    key); any may be empty."""
+    """One `voice-tones` row: a line's tone, direction, voice (a group key)
+    and hinted text; any may be empty."""
     tone: str = ""
     direction: str = ""
     voice: str = ""
+    hinted: str = ""
 
 
 @dataclass(frozen=True)
@@ -80,6 +86,7 @@ class Tone:
     group: str = ""  # the group whose voice speaks the line, after `voice_from`
     chosen: str = ""  # the line's own voice override, "" if none
     error: str = ""  # why the line has no voice, "" if it has one
+    hinted: str = ""  # the line's saved hinted text, "" if none (TOOL-0605)
 
 
 def speaking_group(key: str, voices: dict[str, dict[str, Any]]) -> tuple[str, dict[str, Any]]:
@@ -172,24 +179,27 @@ def resolve(path: str, group: str, voices: dict[str, dict[str, Any]],
         group=speaking,
         chosen=override.voice,
         error=error,
+        hinted=override.hinted,
     )
 
 
 def _read_rows(table: Path) -> dict[str, tuple[str, Override]]:
     """Return the `voice-tones` rows as written, keyed by casefolded path;
-    {} if missing. A table from before the `voice` column reads as having
-    none (plan/261106-1602/PO2)."""
+    {} if missing. A table without the `voice` or `hinted` column reads as
+    having none (plan/261106-1602/PO2)."""
     rows: dict[str, tuple[str, Override]] = {}
     if not table.is_file():
         return rows
     with table.open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream, delimiter="\t"):
+        # Unquoted, so a hinted text's quotation marks read as written.
+        for row in csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE):
             path = (row.get("path") or "").strip()
             if path:
                 rows[path.casefold()] = (path, Override(
                     (row.get("tone") or "").strip(),
                     plain_direction(row.get("direction") or ""),
-                    (row.get(VOICE_COLUMN) or "").strip()))
+                    (row.get(VOICE_COLUMN) or "").strip(),
+                    (row.get(HINTED_COLUMN) or "").strip()))
     return rows
 
 
@@ -207,9 +217,10 @@ def read_overrides(table: Path) -> dict[str, Override]:
 
 def set_override(table: Path, path: str, tone: str | None = None,
                  direction: str | None = None, voice: str | None = None,
-                 voices: dict[str, dict[str, Any]] | None = None) -> Override:
-    """Set a line's tone, direction or voice in `voice-tones` (None leaves a
-    column as it is, "" clears it); a row left with all of them empty is
+                 voices: dict[str, dict[str, Any]] | None = None,
+                 hinted: str | None = None) -> Override:
+    """Set a line's tone, direction, voice or hinted text in `voice-tones`
+    (None leaves a column as it is, "" clears it); a row left with all of them empty is
     dropped. A voice must be a group of `voices` that has one
     (plan/261106-1602/I3). Writes the table sorted by path, atomically,
     and returns the line's row."""
@@ -218,35 +229,39 @@ def set_override(table: Path, path: str, tone: str | None = None,
     if voice and not has_voice(voice.strip(), voices or {}):
         raise ValueError(f"{voice} has no voice to speak with")
     with _WRITE_LOCK:
-        return _set_override(table, path, tone, direction, voice)
+        return _set_override(table, path, tone, direction, voice, hinted)
 
 
 def _set_override(table: Path, path: str, tone: str | None,
-                  direction: str | None, voice: str | None) -> Override:
+                  direction: str | None, voice: str | None,
+                  hinted: str | None = None) -> Override:
     """`set_override`'s read, change and write, under its lock. Every row is
     written in `plain_direction`'s form, so one write tidies a hand edit.
-    The `voice` column is written only while a row names a voice, so a
-    table with none keeps its old form."""
+    The `voice` and `hinted` columns are written only while a row fills
+    them, so a table with none keeps its old form."""
     rows = _read_rows(table)
     old = rows.get(path.casefold(), (path, Override()))[1]
     new = Override(
         old.tone if tone is None else tone.strip(),
         old.direction if direction is None else plain_direction(direction),
         old.voice if voice is None else voice.strip(),
+        old.hinted if hinted is None else " ".join(hinted.split()),
     )
-    if new.tone or new.direction or new.voice:
+    if new.tone or new.direction or new.voice or new.hinted:
         rows[path.casefold()] = (path, new)
     else:
         rows.pop(path.casefold(), None)
     voiced = any(row.voice for _kept, row in rows.values())
+    hinted_any = any(row.hinted for _kept, row in rows.values())
     table.parent.mkdir(parents=True, exist_ok=True)
     temporary = table.with_name(table.name + ".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow((*HEADER, VOICE_COLUMN) if voiced else HEADER)
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n",
+                            quoting=csv.QUOTE_NONE, quotechar=None)
+        writer.writerow((*HEADER, *[VOICE_COLUMN] * voiced, *[HINTED_COLUMN] * hinted_any))
         for key in sorted(rows):
             kept, row = rows[key]
-            columns = (kept, row.tone, row.direction)
-            writer.writerow((*columns, row.voice) if voiced else columns)
+            writer.writerow((kept, row.tone, row.direction, *[row.voice] * voiced,
+                             *[row.hinted] * hinted_any))
     os.replace(temporary, table)
     return new

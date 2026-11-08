@@ -28,7 +28,7 @@ from tools.build import record
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.video import build as video_build, table as video_table
-from tools.voice import clips, lines, pronounce, rebuild as mod_rebuild, tones
+from tools.voice import clips, hints, lines, pronounce, rebuild as mod_rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -894,6 +894,8 @@ class State:
         made_voice_name = made.get("voice_name") or None
         generated_text = made.get("text")
         source_text = made.get("source_text", generated_text)
+        # The owner's saved hints carried onto the current Spanish (TOOL-0605).
+        moved = hints.transplant(tone.hinted, entry["spanish"] or "") if tone.hinted else None
         duration_en: float | None = None
         duration_es: float | None = None
         if with_duration:
@@ -954,6 +956,15 @@ class State:
             "tone_source": tone.source,
             "rule_tone": tones.prefix_tone(path),
             "direction": tone.direction,
+            # The text a re-voice starts from when the line keeps hints past
+            # its start: the saved hinted text, its hints moved onto the
+            # current Spanish; the hints that found no place and the
+            # Spanish's own brackets it left out, for the owner to fix
+            # (tools/voice/hints.py#transplant). None and [] without one.
+            "hinted_text": tone.hinted or None,
+            "suggested_text": moved.text if moved else None,
+            "unplaced_hints": moved.unplaced if moved else [],
+            "dropped_brackets": moved.dropped if moved else [],
             # The group whose voice speaks the line, the line's own pick if
             # any, and why it has none (plan/261106-1602/D1, I3).
             "voice_group": tone.group or None,
@@ -1509,7 +1520,10 @@ class State:
         """Publish a candidate as the Spanish voice file and record its
         provenance. Only the owner promotes, by ear, so the clip is
         `approved` and stamped reviewed (TOOL-0528); the candidate's checks
-        and suspects come along with the rest of its metadata."""
+        and suspects come along with the rest of its metadata. The take's
+        direction and hinted text become the line's, cleared if it had none,
+        so the next take starts from the promoted tags and hints
+        (tools/voice/clips.py#restore_take)."""
         entry, bundle = self.writing(path)
         real_path = entry["path"]
         _raw, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
@@ -1530,6 +1544,7 @@ class State:
         record["review"] = store.REVIEW_APPROVED
         record[store.REVIEWED] = record["promoted"]
         bundle.store.set_provenance(real_path, record)
+        clips.restore_take(bundle.tones_path, real_path, record)
         bundle.audio_cache.put(f"es:{entry['key']}", duration=meta.get("duration") or 0.0)
         if twin_of and not bundle.mod:
             # The twins now have a clip of their own: move them onto it
@@ -1742,7 +1757,7 @@ class State:
         entry, bundle = self.writing(path)
         refuse_video_mark(entry)
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
-                   bundle.store, bundle.audio_cache)
+                   bundle.store, bundle.audio_cache, tones_path=bundle.tones_path)
         bundle.audio_cache.save()
         self.mark_skip(entry["path"], reason)
         mark = bundle.store.provenance_for(entry["path"]) or {}
@@ -1761,13 +1776,14 @@ class State:
             real_path = entry["path"]
             bundle.clip_path(real_path).unlink(missing_ok=True)
             made = bundle.store.provenance_for(real_path) or {}
+            clips.restore_take(bundle.tones_path, real_path, made)
             if store.is_candidate_id(str(made.get("candidate") or "")):
                 bundle.store.delete_candidate(real_path, str(made["candidate"]))
             bundle.store.drop_provenance(real_path)
             bundle.audio_cache.drop(f"es:{entry['key']}")
         else:
             clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
-                       bundle.store, bundle.audio_cache)
+                       bundle.store, bundle.audio_cache, tones_path=bundle.tones_path)
         bundle.audio_cache.save()
         self._count_publish()
         self.run_voice_progress()

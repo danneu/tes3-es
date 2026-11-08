@@ -246,3 +246,27 @@ export function ModEnglish(props) {
     </For>
   );
 }
+
+/* ---------- the owner's saved hints on a reworded line ---------- */
+
+/* What the text box's suggestion could not carry over from the line's saved
+   hinted text (server.py: unplaced_hints, dropped_brackets; TOOL-0605):
+   hints whose words are gone, and brackets of the Spanish the suggestion
+   left out. Shown until the owner edits the box. */
+export function HintWarning(props) {
+  const unplaced = () => props.file.unplaced_hints || [];
+  const dropped = () => props.file.dropped_brackets || [];
+  return (
+    <Show when={!props.edited && (unplaced().length || dropped().length)}>
+      <div class="hint-warning"
+           title={"Saved hinted text: " + (props.file.hinted_text || "")}>
+        <Show when={unplaced().length}>
+          <span>{"place these hints by hand: " + unplaced().join(" ") + " "}</span>
+        </Show>
+        <Show when={dropped().length}>
+          <span>{"left out of the Spanish: " + dropped().join(" ")}</span>
+        </Show>
+      </div>
+    </Show>
+  );
+}

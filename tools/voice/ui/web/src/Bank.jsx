@@ -2,7 +2,7 @@
 // bar and the clone dialog, then one row per line.
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { enc, errText, fmtClock, fmtDur } from "./api.js";
-import { ConfirmButton, LayerBadge, ModEnglish, PlayButton } from "./controls.jsx";
+import { ConfirmButton, HintWarning, LayerBadge, ModEnglish, PlayButton } from "./controls.jsx";
 import { useSearchParams } from "@solidjs/router";
 import { filterParam, filters, selected, setFilters, SORTS } from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
@@ -315,6 +315,7 @@ function Row(props) {
             <textarea value={textFor(f)}
                       title="Temporary ElevenLabs pronunciation text; this does not edit the source line"
                       onInput={(ev) => setEdits(f.path, ev.currentTarget.value)} />
+            <HintWarning file={f} edited={edits[f.path] !== undefined} />
             <div class="row-tonerow">
               <ToneSelect file={f} />
               <VoiceSelect file={f} />

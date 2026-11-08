@@ -1420,3 +1420,19 @@ Rule: `just voice-unit` takes as a line each Script record holding a Say whose s
 Why: `prose_report.load_lines` read only DialogueInfo and Book records, so RUN-A421 and RUN-A422 never reviewed 78 scripts with 180 Say lines. `voice-text` missed DaedraAzura's `.wav` Says.
 
 Rejected: one item per Say (`apply` writes a script whole); a separate tool for scripts (a Say shares clips with dialogue lines, so one set must hold both).
+
+## TOOL-0604. A line's direction is its promoted take's (2026-11-08, amends TOOL-0527)
+
+Rule: promoting a take writes its direction into the line's `voice-tones` row, clearing it when the take had none; deleting a clip (`voice-drop`, Remove, Clip to no speech) first writes the clip's provenance direction back there (`tools/voice/clips.py#restore_take`). A hand-made clip or a mark leaves the row alone. Each layer writes its own table. A generate still saves its tags, so the row holds the promoted tags or a newer take's.
+
+Why: the row held the last take's tags, promoted or not, and a drop deleted the promoted ones with the provenance, so a re-voice started from tags the owner had passed over. 1296 core rows and 2 pfp rows disagreed with their clips; a one-off script set them from provenance.
+
+Rejected: reading the direction from provenance at generate time (a line with no clip has none); keeping only provenance (a retake must still remember its new tags).
+
+## TOOL-0605. A line keeps its promoted take's hints (2026-11-08, extends TOOL-0604)
+
+Rule: a hint is a bracketed span of a take's text its Spanish lacks. Promote and drop add the hints a take starts with to the line's direction, and keep the rest of its text in the `voice-tones` `hinted` column while it holds a hint; a take that replaced the line's own bracket keeps its whole text. voice-ui moves those hints onto the current Spanish by word alignment and fills the text box with the result, warning of hints it could not place and brackets it left out (`tools/voice/hints.py#transplant`). A one-off script set 109 core rows from provenance.
+
+Why: the owner's hints shaped the delivery, and a drop deleted them with the provenance, so a re-voice of reworded Spanish started bare.
+
+Rejected: a separate hints file (one more table per layer to keep in step); moving every hint into the direction (a mid-line hint steers only the words after it).

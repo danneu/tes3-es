@@ -70,6 +70,7 @@ a { color: var(--accent); }
 .tag-drop { font-size: 11px; padding: 1px 4px; color: var(--fg2); }
 .tag-add { font-size: 11px; width: 110px; }
 .mod-english { color: var(--warn); }
+.hint-warning { color: var(--warn); font-size: 12px; }
 /* the mod layer that owns a line's path; amber while its build is stale */
 .layer-badge {
   display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 3px;

@@ -7,6 +7,7 @@ from typing import Any
 from unittest import mock
 
 import test_voice_twins
+from tools.voice import tones
 from tools.voice.ui import catalog, server, store
 
 PROMOTED = "2026-01-10T00:00:00Z"
@@ -272,6 +273,96 @@ class HistoryTests(ReviewCase):
             return self.state.file_json(self.state.entry(path), with_duration=False)["updated"]
         self.assertEqual(updated("d/m/Hlo_DM001.mp3"), "2026-10-25T00:00:00Z")
         self.assertIsNone(updated("a/f/Hlo_AF003.mp3"))
+
+
+class DirectionTests(ReviewCase):
+    """The line's direction in voice-tones follows the promoted take, so a
+    re-voice starts from the tags the owner picked, not the last ones
+    generated."""
+
+    def direction(self, path: str) -> str:
+        return tones.read_overrides(self.bundle.tones_path).get(
+            path.casefold(), tones.Override()).direction
+
+    def tagged_take(self, path: str, direction: str | None) -> str:
+        candidate = self.take(path, AFTER)
+        if direction is not None:
+            meta_path = self.bundle.store.candidate_files(path, candidate)[2]
+            meta = store.read_json(meta_path, {})
+            meta["direction"] = direction
+            store.write_json(meta_path, meta)
+        return candidate
+
+    def test_a_promote_makes_the_takes_tags_the_lines(self) -> None:
+        path = "a/f/Hlo_AF003.mp3"
+        # A later take with other tags saved them; the owner promotes the first.
+        tones.set_override(self.bundle.tones_path, path, direction="shouted")
+        self.state.promote(path, self.tagged_take(path, "gruff, slow"))
+        self.assertEqual(self.direction(path), "gruff,slow")
+
+    def test_promoting_an_untagged_take_clears_the_lines_tags(self) -> None:
+        path = "a/f/Hlo_AF003.mp3"
+        tones.set_override(self.bundle.tones_path, path, direction="shouted")
+        self.state.promote(path, self.af3)
+        self.assertEqual(self.direction(path), "")
+        self.assertNotIn(path.casefold(), tones.read_overrides(self.bundle.tones_path))
+
+    def test_removing_a_clip_puts_its_tags_back_on_the_line(self) -> None:
+        path = "a/f/Hlo_AF002.mp3"
+        made = self.bundle.store.provenance_for(path) or {}
+        self.bundle.store.set_provenance(path, {**made, "direction": "deadpan"})
+        tones.set_override(self.bundle.tones_path, path, direction="shouted")
+        self.state.remove_spanish(path)
+        self.assertIsNone(self.bundle.store.provenance_for(path))
+        self.assertEqual(self.direction(path), "deadpan")
+
+
+class HintedTextTests(ReviewCase):
+    """A promoted take's hints survive on the line: leading ones in its
+    direction, the rest in its hinted text, carried onto reworded Spanish
+    (TOOL-0605)."""
+
+    PATH = "a/f/Hlo_AF003.mp3"  # its Spanish: "Sin clip."
+
+    def row(self) -> tones.Override:
+        return tones.read_overrides(self.bundle.tones_path).get(
+            self.PATH.casefold(), tones.Override())
+
+    def hinted_take(self, text: str) -> str:
+        candidate = self.take(self.PATH, AFTER)
+        meta_path = self.bundle.store.candidate_files(self.PATH, candidate)[2]
+        meta = store.read_json(meta_path, {})
+        store.write_json(meta_path, {**meta, "text": text, "source_text": "Sin clip.",
+                                     "direction": "gruff"})
+        return candidate
+
+    def test_a_promote_keeps_the_takes_hints_and_a_plain_one_clears_them(self) -> None:
+        self.state.promote(self.PATH, self.hinted_take("[deadpan] Sin [slow] clip."))
+        self.assertEqual(self.row(), tones.Override("", "gruff,deadpan", "", "Sin [slow] clip."))
+        self.state.promote(self.PATH, self.hinted_take("[deadpan] Sin clip."))
+        self.assertEqual(self.row(), tones.Override("", "gruff,deadpan"))
+
+    def test_removing_the_clip_writes_its_hinted_text_back(self) -> None:
+        self.state.promote(self.PATH, self.hinted_take("Sin [slow] clip."))
+        tones.set_override(self.bundle.tones_path, self.PATH, hinted="")
+        self.state.remove_spanish(self.PATH)
+        self.assertIsNone(self.bundle.store.provenance_for(self.PATH))
+        self.assertEqual(self.row().hinted, "Sin [slow] clip.")
+
+    def test_the_line_suggests_its_hints_on_the_current_spanish(self) -> None:
+        entry = self.state._by_path[self.PATH]
+        plain = self.state.file_json(entry, with_duration=False)
+        self.assertEqual((plain["hinted_text"], plain["suggested_text"], plain["unplaced_hints"]),
+                         (None, None, []))
+        tones.set_override(self.bundle.tones_path, self.PATH, hinted="Sin [slow] clip.")
+        same = self.state.file_json(entry, with_duration=False)
+        self.assertEqual(same["suggested_text"], "Sin [slow] clip.")
+        entry["spanish"] = "Todavía sin un clip."
+        moved = self.state.file_json(entry, with_duration=False)
+        self.assertEqual(moved["suggested_text"], "Todavía sin un [slow] clip.")
+        entry["spanish"] = "Nada."
+        lost = self.state.file_json(entry, with_duration=False)
+        self.assertEqual((lost["suggested_text"], lost["unplaced_hints"]), ("Nada.", ["[slow]"]))
 
 
 if __name__ == "__main__":

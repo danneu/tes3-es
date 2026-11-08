@@ -732,7 +732,9 @@ tools write the data files; edit them by hand only where noted.
   stale mod layer it fills, and stops before spending if that fails
   (TOOL-0576).
 - `just voice-drop [layer] [--dry-run] <info-id|clip>...`: delete a clip
-  and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399).
+  and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399),
+  writing its promoted direction and hinted text back to `tones.tsv`
+  (TOOL-0604, TOOL-0605).
 - `just voice-prune [layer] [--dry-run]`: delete the takes waiting in
   review that say a line's old words; run it after any edit of voiced
   lines (TOOL-0543).
@@ -742,10 +744,13 @@ tools write the data files; edit them by hand only where noted.
 - `just voice-progress [layer]`: redraw the README progress bar.
 - `layers/<layer>/voice/voices.json`: each bank's voice and any tone's own
   voice, or the group a group takes its voice from (`voice_from`).
-- `layers/<layer>/voice/tones.tsv` (path, tone, direction, and voice once a
-  row names one): a line's tone override, its own direction and the group
-  whose voice speaks it; `tools/voice/tones.py#resolve` is the one place a
-  tone and voice are decided (TOOL-0527, TOOL-0596). Hand edits are fine; write a
+- `layers/<layer>/voice/tones.tsv` (path, tone, direction, then voice and
+  hinted once a row fills them; unquoted): a line's tone override, its own
+  direction, the group whose voice speaks it and the text of its promoted
+  take while that holds hints past its start;
+  `tools/voice/tones.py#resolve` is the one place a tone and voice are
+  decided (TOOL-0527, TOOL-0596). A promote sets the direction and hinted
+  text from its take (TOOL-0604, TOOL-0605). Hand edits are fine; write a
   direction's tags joined by bare commas ("gruff,slow"), which a unit test
   checks.
 - `layers/<layer>/voice/pronunciations.tsv` (written, spoken, source): an

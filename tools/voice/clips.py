@@ -17,7 +17,10 @@ A target is a DialogueInfo id (its sound path names the clip) or a clip key
 as the voice-text gate prints it (a/m/Hlo_AM017.mp3). `drop` deletes the
 Spanish file, its provenance entry, the voice UI's candidate the clip was
 promoted from and its cached duration, moves back any twin that sat on the
-clip, and prints the other lines that played it: they lose it too.
+clip, and prints the other lines that played it: they lose it too. The
+clip's direction and hinted text go back into the line's `voice-tones` row
+first, so a re-voice starts from the tags and hints the owner promoted, not
+from the last take generated (`restore_take`).
 
 `prune` deletes every take waiting in review whose text no longer matches
 any line it could be promoted for, compared as the voice-text gate
@@ -39,6 +42,7 @@ from typing import Any
 from tools.tree import align
 from tools.tree.atomic import atomic_text
 from tools.voice import lines as layer_lines
+from tools.voice import hints, tones
 from tools.voice.lines import RecordFile
 from tools.voice.ui import audio, catalog, store
 from tools.voice.voice_stale import clip_key
@@ -143,6 +147,32 @@ def provenance_key(provenance: dict[str, Any], key: str) -> str | None:
     return next((name for name in provenance if fold(name) == want), None)
 
 
+def take_row(made: dict[str, Any] | None) -> tuple[str, str] | None:
+    """The direction and hinted text a line keeps from its promoted take
+    (tools/voice/hints.py): the take's direction followed by the hints its
+    text starts with, "" for none, and the rest of its text while that
+    holds a hint, else "". None for an entry that is no generated take (a
+    hand-made clip, a no-speech mark), whose line keeps the row it has."""
+    cut = hints.take_split(made)
+    if made is None or cut is None:
+        return None
+    return (hints.direction_with(str(made.get("direction") or ""), cut.leading),
+            hints.hinted_rest(cut))
+
+
+def restore_take(tones_path: Path, path: str,
+                 made: dict[str, Any] | None) -> tuple[str, str] | None:
+    """Write the direction and hinted text of the take `made` records into
+    `path`'s row of the `voice-tones` table at `tones_path` (`take_row`), so
+    the line's next take starts from the promoted tags and hints; return
+    them, or None when `made` is no generated take and the row is left
+    alone."""
+    row = take_row(made)
+    if row is not None:
+        tones.set_override(tones_path, path, direction=row[0], hinted=row[1])
+    return row
+
+
 @dataclass
 class Dropped:
     """What `drop` did for one clip."""
@@ -155,6 +185,11 @@ class Dropped:
     # Twins on the clip a mod layer's build placed: its next build moves
     # them back (tools/mods/generate.py#Generator.split).
     rebuilt: list[Line] = field(default_factory=list)
+    # The promoted direction and hinted text written back to the line's
+    # tones row (with `tones_path`; a dry run reports what it would write),
+    # None if none.
+    direction: str | None = None
+    hinted: str | None = None
 
 
 def resolve(target: str, lines: list[Line]) -> str:
@@ -176,11 +211,13 @@ def resolve(target: str, lines: list[Line]) -> str:
 
 
 def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
-         cache: audio.AudioCache | None = None, dry_run: bool = False) -> Dropped:
+         cache: audio.AudioCache | None = None, dry_run: bool = False,
+         tones_path: Path | None = None) -> Dropped:
     """Delete one clip with everything that would bring it back (module
     doc): the file, its provenance entry, the candidate it was promoted
     from and its cached duration. A twin on the clip goes back to its male
-    line's path."""
+    line's path. With `tones_path`, the clip's direction and hinted text are
+    first written back to its line's row there (`restore_take`)."""
     name = provenance_key(clips.provenance(), key)
     entry = clips.provenance_for(name) if name is not None else None
     file = find_file(audio_root, key)
@@ -194,7 +231,12 @@ def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
     if dry_run:
         kept = (name is not None and store.is_candidate_id(candidate)
                 and clips.candidate_files(name, candidate)[2].is_file())
-        return Dropped(name or key, file, name is not None, kept, own, others, rebuilt)
+        row = take_row(entry) if tones_path is not None else None
+        return Dropped(name or key, file, name is not None, kept, own, others, rebuilt,
+                       *(row or (None, None)))
+    row = None
+    if tones_path is not None and name is not None:
+        row = restore_take(tones_path, name, entry)
     if file is not None:
         file.unlink()
         for parent in file.parents:
@@ -212,7 +254,8 @@ def drop(key: str, lines: list[Line], audio_root: Path, clips: store.Store,
     moved: list[Line] = []
     for male in dict.fromkeys(line.male_sound() for line in own):
         moved += move_twins(lines, male, own=False)
-    return Dropped(name or key, file, name is not None, removed, moved, others, rebuilt)
+    return Dropped(name or key, file, name is not None, removed, moved, others, rebuilt,
+                   *(row or (None, None)))
 
 
 def line_texts(lines: list[Line]) -> dict[str, set[str]]:
@@ -296,13 +339,18 @@ def main(argv: list[str] | None = None) -> int:
         if fold(key) in seen:
             continue
         seen.add(fold(key))
-        done = drop(key, lines, layout.place(layer, "audio"), clips, cache, args.dry_run)
+        done = drop(key, lines, layout.place(layer, "audio"), clips, cache, args.dry_run,
+                    layout.place(layer, "voice-tones"))
         if done.file is None and not done.entry:
             print(f"voice clips: {key} has no Spanish clip")
             continue
         print(f"voice clips: {verb} {done.key}"
               + ("" if done.file else " (no file)") + ("" if done.entry else " (no provenance)")
               + (", its promoted candidate" if done.candidate else ""))
+        if done.direction is not None:
+            print(f"  direction back in voice-tones: {done.direction or '(none)'}")
+        if done.hinted:
+            print(f"  hinted text back in voice-tones: {done.hinted}")
         for line in done.moved:
             print(f"  twin {line.id} back on {line.male_sound()}")
         for line in done.others:

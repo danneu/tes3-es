@@ -1,11 +1,11 @@
 // The review card: a line's takes to use, retake or drop, or a no-speech
 // mark to keep or voice.
 import { For, Show } from "solid-js";
-import { LayerBadge, ModEnglish, PlayButton, TagButtons } from "./controls.jsx";
+import { HintWarning, LayerBadge, ModEnglish, PlayButton, TagButtons } from "./controls.jsx";
 import { enSound, esSound, Take } from "./takes.jsx";
 import {
   autoplay, cardActions, deleteTake, directions, enUrl, esUrl, freeTakes, isMark, item, keep, later, locked,
-  noSpeech, reopen, REVIEW_KEYS, retake, rv, saveTags, setAutoplay, setDirection, setSpoken, spokenText, useTake,
+  noSpeech, reopen, REVIEW_KEYS, retake, rv, saveTags, setAutoplay, setDirection, setSpoken, spoken, spokenText, useTake,
   voiceMark,
 } from "./review.js";
 import { app } from "./state.js";
@@ -114,6 +114,7 @@ function ClipCard(props) {
                   title="The text a retake sends. Respell words to fix how they sound; the translation stays as it is"
                   value={spokenText(it(), f())}
                   onInput={(ev) => setSpoken(f().path, ev.currentTarget.value)} />
+        <HintWarning file={f()} edited={spoken[f().path] !== undefined} />
       </div>
       <div class="rev-actions">
         <input type="text" class="rev-direction"

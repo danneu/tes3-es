@@ -12,7 +12,7 @@ from unittest import mock
 from tools.checks import player_sex, voice_text
 from tools.layout import tree
 from tools.tree import align
-from tools.voice import clips, lines, pronounce, voice_progress
+from tools.voice import clips, lines, pronounce, tones, voice_progress
 from tools.voice.ui import audio, catalog, server, store
 from tools.voice.voice_stale import recorded_texts
 
@@ -155,6 +155,74 @@ class DropTest(unittest.TestCase):
             clips.drop("n/m/Hlo_1.mp3", lines, fixture.audio, fixture.store, dry_run=True)
             self.assertTrue((fixture.audio / "n/m/Hlo_1.mp3").exists())
             self.assertIn("n/m/Hlo_1.mp3", fixture.store.provenance())
+
+    def test_drop_puts_the_promoted_tags_back_in_voice_tones(self) -> None:
+        # Intent: voice-tones holds the last take's tags, promoted or not;
+        # a re-voice must start from the ones the owner promoted.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, pair())
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+            made = fixture.store.provenance_for("n/m/Hlo_1.mp3") or {}
+            fixture.store.set_provenance("n/m/Hlo_1.mp3", {**made, "direction": "gruff,slow"})
+            table = root / "tones.tsv"
+            tones.set_override(table, "n/m/Hlo_1.mp3", tone="aggressive", direction="shouted")
+            done = clips.drop("n/m/Hlo_1.mp3", fixture.lines(), fixture.audio, fixture.store,
+                              tones_path=table)
+            self.assertEqual(done.direction, "gruff,slow")
+            self.assertEqual(tones.read_overrides(table)["n/m/hlo_1.mp3"],
+                             tones.Override("aggressive", "gruff,slow"))
+
+    def test_drop_clears_tags_the_promoted_take_lacked_and_leaves_a_hand_made_clips(
+            self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, pair())
+            table = root / "tones.tsv"
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+            tones.set_override(table, "n/m/Hlo_1.mp3", direction="shouted")
+            clips.drop("n/m/Hlo_1.mp3", fixture.lines(), fixture.audio, fixture.store,
+                       tones_path=table)
+            self.assertEqual(tones.read_overrides(table), {})
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+            fixture.store.set_provenance("n/m/Hlo_1.mp3", {"tool": "manual", "text": "x"})
+            tones.set_override(table, "n/m/Hlo_1.mp3", direction="shouted")
+            done = clips.drop("n/m/Hlo_1.mp3", fixture.lines(), fixture.audio, fixture.store,
+                              tones_path=table)
+            self.assertIsNone(done.direction)
+            self.assertEqual(tones.read_overrides(table)["n/m/hlo_1.mp3"].direction, "shouted")
+
+    def test_drop_puts_the_promoted_hints_back_in_voice_tones(self) -> None:
+        # Intent: a clip dropped because its Spanish changed must not take
+        # the owner's hints with its provenance (TOOL-0605).
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, pair())
+            fixture.clip("n/m/Hlo_1.mp3", "[deadpan] ¡Fuera [yell] de aquí!")
+            made = fixture.store.provenance_for("n/m/Hlo_1.mp3") or {}
+            fixture.store.set_provenance("n/m/Hlo_1.mp3",
+                                         {**made, "source_text": "¡Fuera de aquí!"})
+            table = root / "tones.tsv"
+            done = clips.drop("n/m/Hlo_1.mp3", fixture.lines(), fixture.audio, fixture.store,
+                              tones_path=table)
+            self.assertEqual((done.direction, done.hinted), ("deadpan", "¡Fuera [yell] de aquí!"))
+            self.assertEqual(tones.read_overrides(table)["n/m/hlo_1.mp3"],
+                             tones.Override("", "deadpan", "", "¡Fuera [yell] de aquí!"))
+
+    def test_a_dry_run_writes_no_tags(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            fixture = Fixture(root, pair())
+            fixture.clip("n/m/Hlo_1.mp3", "¡Fuera de aquí!")
+            made = fixture.store.provenance_for("n/m/Hlo_1.mp3") or {}
+            fixture.store.set_provenance("n/m/Hlo_1.mp3", {**made, "direction": "deadpan"})
+            table = root / "tones.tsv"
+            tones.set_override(table, "n/m/Hlo_1.mp3", direction="shouted")
+            before = table.read_bytes()
+            done = clips.drop("n/m/Hlo_1.mp3", fixture.lines(), fixture.audio, fixture.store,
+                              dry_run=True, tones_path=table)
+            self.assertEqual(done.direction, "deadpan")
+            self.assertEqual(table.read_bytes(), before)
 
     def test_a_twin_on_the_male_clip_is_not_a_drop_target(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

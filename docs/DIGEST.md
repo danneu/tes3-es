@@ -240,6 +240,8 @@ line in its commit; one superseding another deletes it and its cite
 - `just build` makes a video once every line has a clip, deriving its stems with Demucs and making the Spanish speech as loud in the mix as the English, and skips all work while its record of inputs holds; an overrunning clip fails it; the release and the bundle ship it loose. (TOOL-0601)
 - The voice UI caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
+- A promote writes its take's direction into `voice-tones`, and deleting a clip writes its promoted direction back, so a re-voice starts from the owner's tags. (TOOL-0604)
+- A promoted take's leading hints join the line's direction and its other hints stay in `voice-tones`' `hinted` column; voice-ui moves them onto reworded Spanish and warns of any it cannot place. (TOOL-0605)
 - Invented names keep the English stress; `voice-pronunciations` respells sent words only. (DEC-0557, TOOL-0558)
 - `voice-text` holds a voiced line to its own clip's text, a twin on its male's path to nothing, on its own to its `F` clip; twins of one recording, and lines on one path, save cries and no speech, read alike; a provenance entry is a mark or a `review`ed clip; mod clips sit on mod-only paths. (DEC-0399, DEC-0415, TOOL-0507, TOOL-0543, TOOL-0567)
 - `align` writes `said.tsv`'s English into the `said` column, `en` staying the master's; translation checks and the mod build read it. `said` fails a bad, orphan or no-op row and a stale keep; a mod's unjudged rewrites are ratcheted `open`. (TOOL-0539)
