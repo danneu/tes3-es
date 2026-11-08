@@ -31,10 +31,16 @@ from tools.voice.ui.catalog import normalize_voice_text
 
 
 def clip_key(sound_path: str) -> str:
+    """The provenance key of the clip a sound path plays. A `.wav` path
+    plays the `.mp3` of the same name, as every clip is (DaedraAzura's
+    `Say "Vo\\Misc\\DA_AzuraIntro1.wav"`), so it keys that `.mp3`."""
     parts = sound_path.replace("\\", "/").split("/")
     if parts and parts[0].lower() == "vo":
         parts = parts[1:]
-    return "/".join(parts)
+    key = "/".join(parts)
+    if key.lower().endswith(".wav"):
+        key = key[:-4] + ".mp3"
+    return key
 
 
 def recorded_texts(provenance: dict[str, dict[str, object]]) -> dict[str, tuple[str, str]]:

@@ -84,6 +84,7 @@ from tools.edit import batch  # noqa: E402
 from tools.checks import variety  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
+from tools.voice.ui import catalog  # noqa: E402
 
 SNIPPET = 80
 
@@ -104,7 +105,7 @@ class Line:
     """One selectable prose field."""
 
     __slots__ = ("type", "id", "field", "es", "topic", "ttype", "plugin",
-                 "quest", "order", "bank")
+                 "quest", "order", "bank", "says")
 
     def __init__(self, **kw):
         for k in self.__slots__:
@@ -136,8 +137,21 @@ def bank_of(rec):
     return "/".join(parts[1:-1]) if len(parts) > 2 and parts[0] == "vo" else ""
 
 
-def load_lines(src_dirs, skip):
+def voiced_says(rec):
+    """(sound path, subtitle) of each Say line of a Script's text that plays
+    a voice clip: a path in a voice bank (`bank_of`), parsed as the voice
+    tools parse it (tools/voice/ui/catalog.py#parse_say_lines)."""
+    return [(sound, said) for sound, said in
+            catalog.parse_say_lines(str(rec.get("text") or ""))
+            if bank_of({"sound_path": sound})]
+
+
+def load_lines(src_dirs, skip, says=False):
     """Every DialogueInfo and Book field with text, in the plugins' reading order.
+
+    With `says`, also the text of each Script record holding a voiced Say
+    (`voiced_says`), with those Says as the line's `says`: a voice run
+    reviews the subtitles the script speaks (TOOL-0603).
 
     A record held by several plugins is kept once, under the first plugin
     that holds it: `batch.py apply` writes every copy anyway (DEC-0011).
@@ -149,9 +163,12 @@ def load_lines(src_dirs, skip):
         if rtype == "Dialogue":
             topic_type = rec.get("dialogue_type")
             continue
-        if rtype not in ("DialogueInfo", "Book"):
+        if rtype not in ("DialogueInfo", "Book") and not (says and rtype == "Script"):
             continue
         if "DELETED" in str(rec.get("flags", "")):
+            continue
+        voiced = voiced_says(rec) if rtype == "Script" else []
+        if rtype == "Script" and not voiced:
             continue
         rid = str(rec.get("id") or "")
         if variety.listed(f"{rtype}:{rid}".lower(), skip) is not None:
@@ -168,7 +185,7 @@ def load_lines(src_dirs, skip):
                           topic=topic_id or "", ttype=ttype or "",
                           plugin=plugin_of(path),
                           quest=first_quest(rec) if rtype == "DialogueInfo" else "",
-                          order=order, bank=bank_of(rec)))
+                          order=order, bank=bank_of(rec), says=voiced))
         order += 1
     return lines
 

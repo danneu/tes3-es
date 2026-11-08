@@ -53,8 +53,10 @@ Usage:
         "other_es"}, DEC-0388): the other half's same field (its result
         script for a script item) must follow an edit, or the `player-sex`
         gate fails. A DialogueInfo script item's "en" is the English result
-        script (of the male line, for a twin), read from the English master
-        dumps (`--english`), since the aligned table holds no scripts. `apply` refuses an explicit link
+        script (of the male line, for a twin), and a Script item's the
+        English Script's text (tools/tree/notes.py#English.script), read
+        from the English master dumps (`--english`), since the aligned table
+        holds no scripts. `apply` refuses an explicit link
         `@form#` new to any text but a female twin's spoken line.
 
         A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
@@ -735,6 +737,8 @@ def extract(args: argparse.Namespace) -> int:
     ctx_rows: tuple[ctx.EnglishLookup, str] | None = None
     # The English result scripts, read only when a script item needs one.
     scripts: dict[str, str] | None = None
+    # The English Script records, searched in the dumps by id when one is asked.
+    script_records: notes.English | None = None
     # Who hears each line in every shipped build (tools/checks/audience.py),
     # read once for every line of the batch when the first context needs it.
     hearing: audience.Hearing | None = None
@@ -794,6 +798,10 @@ def extract(args: argparse.Namespace) -> int:
                     scripts = english_scripts(args.english)
                 male = pair["other_id"] if pair and pair["half"] == "female" else rid
                 en = scripts.get(str(male).lower(), "")
+            elif not en and rtype == "Script" and is_script(rtype, field):
+                if script_records is None:
+                    script_records = notes.English({}, args.english)
+                en = script_records.script(rtype, str(rec.get("id", rid)))
             unprotect = unprotected(pairs)
             line = is_line(rtype, field, rec)
             if (is_script(rtype, field)

@@ -135,6 +135,25 @@ class BatchIdentityTests(unittest.TestCase):
                                         "other_es": male_script})
         self.assertEqual(item["protect"], [])
 
+    def test_a_script_item_carries_the_english_script(self) -> None:
+        # A voice run's Script items (TOOL-0603) got no English: the aligned
+        # table holds no scripts.
+        spanish = 'begin Door\nSay "Vo\\Misc\\open.mp3", "Abierta."\nend'
+        self.write_records("50_Script.json", [{"type": "Script", "id": "Door", "text": spanish}])
+        self.report.write_text("type\tid\tfield\tcategory\tmatch\tsnippet\n"
+                               "Script\tDoor\ttext\tprose\tvoice:G001\t\n", encoding="utf-8")
+        self.write_alignment([])
+        english = self.root / "Morrowind.json"
+        script = 'begin Door\nSay "Vo\\Misc\\open.mp3", "It opens."\nend'
+        # tes3conv's layout, which the dump search reads (notes.dump_records).
+        english.write_text(json.dumps([{"type": "Script", "id": "Door", "text": script}],
+                                      indent=2), encoding="utf-8")
+        result, output = self.extract("--english", english)
+        self.assertEqual(result, 0, output)
+        item, = json.loads(self.output.read_text())
+        self.assertEqual((item["type"], item["field"], item["es"], item["en"]),
+                         ("Script", "text", spanish, script))
+
     def test_a_row_naming_its_topic_selects_that_topics_line_only(self) -> None:
         self.write_records("topics.json", self.dialogue("First", "Primero.")
                            + self.dialogue("Second", "Segundo."))

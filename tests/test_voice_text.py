@@ -40,6 +40,14 @@ class VoiceTextTest(unittest.TestCase):
         self.assertEqual(self.found([line("1", "¡Hola, amigo!")], provenance),
                          [("1", "A/M/Hlo_1.mp3")])
 
+    def test_a_say_naming_a_wav_is_held_to_the_mp3_clip_it_plays(self) -> None:
+        # DaedraAzura says `Vo\Misc\DA_AzuraIntro1.wav`; the clip is the .mp3.
+        script = {"type": "Script", "id": "DaedraAzura",
+                  "text": 'Begin DaedraAzura\r\nSay "Vo\\Misc\\DA_1.wav", "Bien hecho."\r\nEnd'}
+        provenance = {"Misc/DA_1.mp3": {"text": "Bien hecho, mortal."}}
+        found = voice_text.say_mismatches([script], recorded_texts(provenance), {})
+        self.assertEqual([(m.id, m.clip) for m in found], [("DaedraAzura", "Misc/DA_1.mp3")])
+
     def test_a_respelled_clip_is_compared_with_its_source_text(self) -> None:
         provenance = {"a/m/Hlo_1.mp3": {"text": "¿Qué quieres, doon-mer?",
                                          "source_text": "¿Qué quieres, dunmer?"}}

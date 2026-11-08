@@ -1,8 +1,12 @@
 """`voice_unit`: lines join on the twins key, a format twin, a shared sound
 path and a player-sex half, never on a written sound; chunks never split a
-component."""
+component. A Script with a voiced Say is a line too (TOOL-0603)."""
+import json
+from pathlib import Path
+import tempfile
 import unittest
 from typing import Any
+from unittest import mock
 
 from tools.edit import prose_report
 from tools.runs import voice_unit
@@ -21,6 +25,54 @@ def info(iid: str, sound: str) -> dict[str, Any]:
 def line(iid: str, bank: str = "b/f", es: str = "x") -> prose_report.Line:
     return prose_report.Line(type="DialogueInfo", id=iid, field="text", es=es, topic="Hello",
                              ttype="Voice", plugin="Morrowind", quest="", order=0, bank=bank)
+
+
+def script(sid: str, *says: tuple[str, str]) -> prose_report.Line:
+    return prose_report.Line(type="Script", id=sid, field="text", es="begin", topic="",
+                             ttype="", plugin="Morrowind", quest="", order=0, bank="",
+                             says=list(says))
+
+
+class ScriptLinesTest(unittest.TestCase):
+    def test_load_lines_takes_scripts_with_a_voiced_say(self) -> None:
+        records = [
+            {"type": "Script", "id": "CavernIncarnateDoor",
+             "text": 'begin x\nSay "Vo\\Misc\\A2-6_cave_open.mp3", "Abierta."\nend'},
+            {"type": "Script", "id": "NoSay", "text": 'begin x\nMessageBox "Hola."\nend'},
+            {"type": "Script", "id": "FxSay", "text": 'Say "Fx\\magic\\a.wav", "Zas."'},
+            {"type": "Script", "id": "Commented", "text": '; Say "Vo\\Misc\\b.mp3", "No."'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "50_Script.json").write_text(json.dumps(records), encoding="utf-8")
+            with mock.patch.object(prose_report, "plugin_of", return_value="Morrowind"):
+                lines = prose_report.load_lines([tmp], [], says=True)
+                plain = prose_report.load_lines([tmp], [])
+        self.assertEqual([(ln.type, ln.id) for ln in lines], [("Script", "CavernIncarnateDoor")])
+        self.assertEqual(lines[0].says, [("Vo\\Misc\\A2-6_cave_open.mp3", "Abierta.")])
+        self.assertEqual(plain, [])
+
+    def test_a_say_joins_the_lines_playing_its_clip(self) -> None:
+        files = [[info("1", "Vo\\Misc\\A2-6_cave_open.mp3"), info("2", "vo\\b\\f\\x.mp3")],
+                 [{"type": "Script", "id": "Door",
+                   "text": 'Say "Vo\\Misc\\A2-6_cave_open.mp3", "Abierta."'},
+                  {"type": "Script", "id": "Other", "text": 'Say "vo\\misc\\a2-6_cave_open.mp3", "A."'}]]
+        found = voice_unit.components([], files)
+        self.assertEqual(found.find("1"), found.find("script:door"))
+        self.assertEqual(found.find("script:door"), found.find("script:other"))
+        self.assertNotEqual(found.find("1"), found.find("2"))
+
+    def test_pick_takes_scripts_in_all_their_banks_and_alone(self) -> None:
+        found = voice_unit.Components()
+        found.join(["script:door", "1"])  # the door plays line 1's clip
+        lines = [line("1", "misc"), line("2", "b/f"),
+                 script("Door", ("Vo\\Misc\\a.mp3", "Abierta.")),
+                 script("Follow", ("Vo\\a\\m\\Flw_AM001.mp3", "¿Adónde vas?")),
+                 script("Falling", ("Vo\\w\\m\\Fle_WM005.mp3", "¡AAAUUUGH!"))]
+        def ids(bank: str, skip: list[str]) -> list[str]:
+            return [ln.id for ln in voice_unit.pick(lines, found, bank, skip)]
+        self.assertEqual(ids("all", []), ["1", "2", "Door", "Follow"])
+        self.assertEqual(ids("scripts", []), ["1", "Door", "Follow"])
+        self.assertEqual(ids("a/m", []), ["Follow"])
+        self.assertEqual(ids("all", ["scripts"]), ["2"])
 
 
 class ComponentsTest(unittest.TestCase):

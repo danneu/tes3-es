@@ -1412,3 +1412,11 @@ Rule: a voice in `voices.json` may carry an `effect`, the keyword arguments of `
 Why: the English Azura is processed. One setting on her voice covers every line she speaks, dream clips and videos alike.
 
 Rejected: an effect per line in `voice-tones` (each new Azura line needs a row); applying it at build time (voice-ui would not play what the game does).
+
+## TOOL-0603. A voice run takes the Scripts that speak a voiced Say (2026-11-08, extends TOOL-0545)
+
+Rule: `just voice-unit` takes as a line each Script record holding a Say whose sound path sits in a voice bank (`tools/edit/prose_report.py#voiced_says`), save one whose Says are all cries. It sits in the bank of each Say and joins every line or Script playing one of its clips. Its item is the whole script, with the English script from the master dumps (`tools/tree/notes.py#English.script`); the writer reviews the Say subtitles. `scripts` starts a run from them alone, `all` includes them, and `--skip scripts` leaves them out. A `.wav` Say path keys its `.mp3` clip (`tools/voice/voice_stale.py#clip_key`).
+
+Why: `prose_report.load_lines` read only DialogueInfo and Book records, so RUN-A421 and RUN-A422 never reviewed 78 scripts with 180 Say lines. `voice-text` missed DaedraAzura's `.wav` Says.
+
+Rejected: one item per Say (`apply` writes a script whole); a separate tool for scripts (a Say shares clips with dialogue lines, so one set must hold both).
