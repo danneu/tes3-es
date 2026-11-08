@@ -210,6 +210,90 @@
       "voice_id": "q76bi1ngovOfImBmiSZC",
       "voice_name": "boatwoman"
     },
+    "Misc/dagoth": {
+      "model_id": "eleven_v4",
+      "note": "The Sixth House sleepers' lines (Dagoth Ulen, Dagoth Uvil, ash ghouls and slaves), not Dagoth Ur's voice by the owner's ear: the i/m bank voice with an entranced tag.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "hkXEA5VTOrVWPyy3hnhq",
+      "voice_name": "Sleeper (Imperial male)"
+    },
+    "Misc/dagoth ur taunt": {
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.32
+          ],
+          [
+            28,
+            0.28
+          ],
+          [
+            48,
+            0.24
+          ],
+          [
+            75,
+            0.2
+          ],
+          [
+            110,
+            0.17
+          ],
+          [
+            160,
+            0.14
+          ],
+          [
+            220,
+            0.11
+          ],
+          [
+            300,
+            0.08
+          ],
+          [
+            400,
+            0.05
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Dagoth Ur: the o/m bank voice through a big-hall reverb. Every ElevenLabs clone of his clips was held for verification; the owner chose o/m's boom over d/m, which sounded phlegmy, and picked the reverb from four samples.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "y3QfGHQvaGSfqm1bNJkP",
+      "voice_name": "Dagoth Ur (Orc male)"
+    },
+    "Misc/dagoth ur welcome a": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/dagoth ur welcome b": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/dagoth ur welcome c": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/dagoth ur welcome d": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/hit heart": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/hit_du": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
     "Misc/wolfdoor": {
       "effect": {
         "echoes": [
