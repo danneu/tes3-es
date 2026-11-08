@@ -91,11 +91,12 @@ earlier owner call go to the owner.
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the project's end.
-- **Misc clips never voiced** (owner). Every bank line has its clip; 115
+- **Misc clips never voiced** (owner). Every bank line has its clip; 111
   Misc clips still play the English (shrines, Dagoth Ur, Almalexia,
-  ravens, performers, wolf doors). 96 have Spanish text to voice; the
+  ravens, performers). 92 have Spanish text to voice; the
   rest (viv_*, chargen dock, some bill_*) need a transcript and a
-  translation first. `just voice-ui` lists them.
+  translation first. `just voice-ui` lists them. The wolf door clips
+  speak their MessageBox, not their Say subtitle (TOOL-0606).
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's clip until the owner makes it its own.
 - **Preferred locale** (owner; not a call). No release file sets

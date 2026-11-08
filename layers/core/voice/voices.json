@@ -210,6 +210,60 @@
       "voice_id": "q76bi1ngovOfImBmiSZC",
       "voice_name": "boatwoman"
     },
+    "Misc/wolfdoor": {
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.3
+          ],
+          [
+            28,
+            0.25
+          ],
+          [
+            48,
+            0.2
+          ],
+          [
+            70,
+            0.15
+          ],
+          [
+            100,
+            0.12
+          ],
+          [
+            270,
+            0.25
+          ],
+          [
+            540,
+            0.08
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "The booming voice of Hrothmund's Barrow door (WolfDoorScript): the o/m bank voice, which the owner preferred to i/m, through a stone-hall reverb with a ~270 ms slap, measured on the English clip; the owner picked the reverb from four samples.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "y3QfGHQvaGSfqm1bNJkP",
+      "voice_name": "Wolf door (Orc male)"
+    },
+    "Misc/wolfdoorfalse": {
+      "voice_from": "Misc/wolfdoor"
+    },
+    "Misc/wolfdoornone": {
+      "voice_from": "Misc/wolfdoor"
+    },
+    "Misc/wolfdoortrue": {
+      "voice_from": "Misc/wolfdoor"
+    },
     "Misc/yagrum": {
       "cloned_from": {
         "created": "2026-11-07T20:51:10Z",
