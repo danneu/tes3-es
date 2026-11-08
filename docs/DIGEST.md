@@ -234,6 +234,7 @@ line in its commit; one superseding another deletes it and its cite
 - A `voice-tones` row may name the group whose voice speaks its line, and a group may take its voice from a bank (`voice_from`). (TOOL-0596)
 - voice-ui reads core's lines again when its plugin files change, before a bank loads or a line is written. (TOOL-0597)
 - A clip no record or Say line plays takes its English and Spanish from `voice-unscripted`, never a played clip; `unscripted` checks the rows, `just transcribe` writes a row's English. (TOOL-0598)
+- A `voice-box-says` row makes a Say's clip speak the MessageBox above it in its block, not its subtitle: voice-ui, voice-text and voice-stale use the box's message; `box-says` checks the rows. (TOOL-0606)
 - A video's spoken lines live in core's `video` part (`videos.tsv`), never as `Sound/Vo` clips, and nothing game-derived is committed; `videos` checks the rows. (TOOL-0599)
 - voice-ui lists each video line in a `Video/<video stem>` bank, its English cut from the video, and promotes its clip into the video part, refusing a take past its slot. (TOOL-0600)
 - A voice's `effect` in voices.json (Azura's echoes, EQ and lower layer) shapes every take it makes; `voice-effect` remakes older takes from their raw files. (TOOL-0602)

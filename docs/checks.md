@@ -381,14 +381,15 @@ and **Rule** (the log entry that holds the why).
 - Guards: every voiced line says the text of the Spanish clip it owns;
   twins of one recording read the same, and so do lines of any topic on
   one sound path (cries and no-speech clips excused); every provenance
-  entry has a known shape. On a mod layer it reads the built records,
-  and each of the layer's clips sits on a path it owns.
+  entry has a known shape. A Say's clip says its subtitle, or the
+  MessageBox a `box-says` row links it to. On a mod layer it reads the
+  built records, and each of the layer's clips sits on a path it owns.
 - Report: each problem prints the command that fixes it.
 - Fix: the text wins: `just voice-drop [layer] <info-id|clip>...` deletes
   the clip and its provenance entry, and the line plays English again.
 - Keep: `voice-text-keep.tsv` (id, clip, note), only for a mismatch the
   owner chooses to hear.
-- Rule: DEC-0399, DEC-0415, TOOL-0543, TOOL-0567.
+- Rule: DEC-0399, DEC-0415, TOOL-0543, TOOL-0567, TOOL-0606.
 
 ### `voice-pronunciations`
 
@@ -412,6 +413,18 @@ and **Rule** (the log entry that holds the why).
   the record, or from a `said.tsv` row (DEC-0538): move the words there.
 - Keep: none.
 - Rule: TOOL-0598.
+
+### `box-says`
+
+- Guards: every row of `layers/<layer>/voice/box-says.tsv` names a script
+  whose Say of the clip follows a MessageBox in its block, in the English
+  masters and the Spanish plugins, once, with its note filled; one clip
+  speaks one box, and no dialogue line plays it.
+- Report: none.
+- Fix: edit or delete the row. A clip a dialogue line plays takes that
+  line's text; a clip no record plays takes `unscripted.tsv`'s.
+- Keep: none.
+- Rule: TOOL-0606.
 
 ### `videos`
 
@@ -762,6 +775,10 @@ tools write the data files; edit them by hand only where noted.
   (TOOL-0598). Hand edits are fine; a running voice-ui rereads it.
   `just transcribe <vo path>` writes a row's English from ElevenLabs
   speech-to-text and refuses a clip a record plays.
+- `layers/<layer>/voice/box-says.tsv` (script, clip, note): a Say whose
+  clip speaks the MessageBox above it, not its subtitle; voice-ui voices
+  the box's message (TOOL-0606). Hand edits are fine; a running voice-ui
+  rereads it.
 - `layers/core/video/` (TOOL-0599): `videos.tsv` (video, line, start,
   english, spanish, english_source, voice, note), one row per spoken line
   of a video. Hand edits are fine; a running voice-ui rereads it. Each promoted line's clip sits beside them as

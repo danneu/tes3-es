@@ -14,7 +14,11 @@ one, else its synthesis `text` (`recorded_texts`), both after
 `normalize_voice_text` (tools/voice/ui/catalog.py): case, punctuation,
 pauses, doubled letters and `*emphasis*` do not count, only a change of
 words does. A respelling for the synthesis ("doon-mer") is seen through
-only by `source_text`. This is a report, not a gate: the `voice-text`
+only by `source_text`. A clip no DialogueInfo plays, only a script Say,
+is compared with what the Say speaks: its subtitle, or the MessageBox
+before it where a `voice-box-says` row links them
+(tools/voice/ui/catalog.py#say_text), so an edit of that box makes the
+clip stale. This is a report, not a gate: the `voice-text`
 gate (tools/checks/voice_text.py) holds a line to its clip, and this list
 says which clips to regenerate. Run it after any pass that edits voiced
 lines.
@@ -27,7 +31,7 @@ import sys
 from pathlib import Path
 
 from tools.tree import align
-from tools.voice.ui.catalog import normalize_voice_text
+from tools.voice.ui.catalog import BoxLink, normalize_voice_text, parse_says, say_text
 
 
 def clip_key(sound_path: str) -> str:
@@ -56,6 +60,28 @@ def recorded_texts(provenance: dict[str, dict[str, object]]) -> dict[str, tuple[
     }
 
 
+def stale_says(scripts: list[dict[str, object]], by_key: dict[str, tuple[str, str]],
+               links: set[BoxLink], played: set[str],
+               seen: set[str]) -> list[tuple[str, str, str, str]]:
+    """(clip, script id, generated text, current text) for each Say of
+    `scripts` whose clip no DialogueInfo plays (`played`, folded clip keys)
+    and whose spoken text (`say_text`) differs from its clip's (`by_key`,
+    as `recorded_texts` builds it), once per clip (`seen`, which it fills)."""
+    out: list[tuple[str, str, str, str]] = []
+    for record in scripts:
+        script = str(record.get("id") or "")
+        for say in parse_says(str(record.get("text") or "")):
+            key = clip_key(say.sound)
+            current = say_text(script, say, links)
+            if key.lower() in played or key.lower() not in by_key or not current.strip():
+                continue
+            compared, generated = by_key[key.lower()]
+            if normalize_voice_text(current) != normalize_voice_text(compared) and key not in seen:
+                seen.add(key)
+                out.append((key, script, generated, current))
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provenance", type=Path, nargs="?",
@@ -77,15 +103,24 @@ def main() -> int:
         provenance: dict[str, dict[str, object]] = json.load(stream)
     by_key = recorded_texts(provenance)
 
+    from tools.voice import box_says
+    from tools.voice.ui.catalog import box_links
+    links = box_links(box_says.tables(layout, layer))
+
     stale: list[tuple[str, str, str, str]] = []
     seen: set[str] = set()
+    scripts: list[dict[str, object]] = []
+    played: set[str] = set()
     for item in files:
         before: dict[str, object] | None = None
         for record in item.records:
             prev, before = before, (record if record.get("type") == "DialogueInfo"
                                     else None)
+            if record.get("type") == "Script":
+                scripts.append(record)
             if record.get("type") != "DialogueInfo" or not record.get("sound_path"):
                 continue
+            played.add(clip_key(str(record["sound_path"])).lower())
             if (align.player_sex_copy_of(record, prev) is not None
                     and align.twin_sound(record, prev) != "own"):
                 continue  # it plays its male line's clip
@@ -100,6 +135,7 @@ def main() -> int:
             ):
                 seen.add(key)
                 stale.append((key, record["id"], generated, current))
+    stale += stale_says(scripts, by_key, links, played, seen)
 
     lines = ["clip\tid\tgenerated_text\tcurrent_text"]
     lines += ["\t".join(row) for row in stale]

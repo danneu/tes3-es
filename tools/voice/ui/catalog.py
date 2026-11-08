@@ -22,6 +22,10 @@ English (tools/mods/source.py) gives a line on the same recording. A mod
 that rewrites a vanilla subtitle often writes what the actor says, so the
 owner sees it before voicing core's translation of the old words.
 
+A Say listed in the layer's `voice-box-says` table (tools/voice/box_says.py)
+speaks the MessageBox before it, not its subtitle: its English and Spanish
+are that box's message (`speak_boxes`), and its sources stay the Say's.
+
 A recording no record or Say line plays takes its English and Spanish from
 the layer's `voice-unscripted` table (tools/voice/unscripted.py, TOOL-0598),
 and its `unscripted` field names that table; the field is None on every
@@ -39,7 +43,7 @@ line's start, or None for the video's end). Its English audio is the original so
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator, Sequence
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import hashlib
 import json
 import os
@@ -53,7 +57,7 @@ from tools.repo import ROOT
 from tools.tree import align
 from tools.voice.ui import audio
 from tools.video import table as video_table
-from tools.voice import tones, unscripted as unscripted_table
+from tools.voice import box_says as box_says_table, tones, unscripted as unscripted_table
 
 # The inputs come from tools/layout.py: (master, English dump) pairs and
 # (master, plugin directory) pairs, in load order; and (mod layer id, dump
@@ -89,7 +93,7 @@ AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 CATALOG_VERSION: int = 5
 # Bumped when `Source` or the English cache changes shape, so an older
 # English cache is parsed again.
-ENGLISH_VERSION: int = 2
+ENGLISH_VERSION: int = 3
 
 _TRAILING_INDEX = re.compile(r"[ _-]*[0-9]+[a-z]?$", re.IGNORECASE)
 _SAY_LINE = re.compile(
@@ -97,6 +101,10 @@ _SAY_LINE = re.compile(
     re.IGNORECASE,
 )
 _NUMERIC_PREFIX = re.compile(r"^[0-9]+_")
+_MESSAGE_BOX = re.compile(r'\bmessagebox\b\s*,?\s*"([^"]*)"', re.IGNORECASE)
+# A line that opens or closes a block of a script: a Say's MessageBox is
+# looked for above it no further than this.
+_BLOCK_EDGE = re.compile(r"(?:if|elseif|else|endif|begin|end)\b", re.IGNORECASE)
 
 
 # --- path normalization ---------------------------------------------------
@@ -243,18 +251,75 @@ def voice_group(entry: dict[str, Any]) -> str:
 # --- script Say lines -----------------------------------------------------
 
 
-def parse_say_lines(text: str) -> list[tuple[str, str]]:
-    """Return (sound path, spoken text) for every non-comment Say line."""
-    found: list[tuple[str, str]] = []
-    for line in text.splitlines():
+@dataclass(frozen=True)
+class Say:
+    """One Say line of a script: its sound path, its subtitle, and the
+    message of the MessageBox before it in its block ("" when none)."""
+    sound: str
+    said: str
+    box: str
+
+
+def parse_says(text: str) -> list[Say]:
+    """Every non-comment Say line of a script's text. Its `box` is the
+    nearest MessageBox line above it with no line opening or closing a
+    block between (`_BLOCK_EDGE`): the box the same branch shows as the
+    clip plays. Only the message counts; the button labels are not spoken."""
+    found: list[Say] = []
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
         stripped = line.lstrip()
         if stripped.startswith(";"):
             continue
         match = _SAY_LINE.search(stripped)
         if match is None:
             continue
-        found.append((match.group(1), match.group(2) or ""))
+        found.append(Say(match.group(1), match.group(2) or "", box_before(lines, index)))
     return found
+
+
+def box_before(lines: list[str], index: int) -> str:
+    """The message of the MessageBox above line `index` in its block, or "" (`parse_says`)."""
+    for line in reversed(lines[:index]):
+        stripped = line.lstrip()
+        if stripped.startswith(";"):
+            continue
+        if _BLOCK_EDGE.match(stripped):
+            return ""
+        match = _MESSAGE_BOX.search(stripped)
+        if match is not None:
+            return match.group(1)
+    return ""
+
+
+def parse_say_lines(text: str) -> list[tuple[str, str]]:
+    """Return (sound path, spoken text) for every non-comment Say line."""
+    return [(say.sound, say.said) for say in parse_says(text)]
+
+
+# A `voice-box-says` link: the folded script id and the clip's join key.
+BoxLink = tuple[str, str]
+
+
+def box_links(tables: Iterable[Path]) -> set[BoxLink]:
+    """The links of the `voice-box-says` tables (tools/voice/box_says.py)
+    along a layer's ancestry; a missing table gives none."""
+    return {(row.script.casefold(), join_key(row.clip))
+            for table in tables for row in box_says_table.read(table)}
+
+
+def say_text(script: str, say: Say, links: set[BoxLink]) -> str:
+    """What a Say's clip speaks: its MessageBox's message when a
+    `voice-box-says` row links it, else its subtitle."""
+    return say.box if (script.casefold(), join_key(say.sound)) in links else say.said
+
+
+def speak_boxes(sources: Iterable[Source], links: set[BoxLink]) -> list[Source]:
+    """`sources` with each linked Say's text its MessageBox's message
+    (`say_text`); the rest as they are."""
+    return [replace(source, text=source.box)
+            if source.kind == "script" and (source.id.casefold(), source.key) in links
+            else source for source in sources]
 
 
 # --- records --------------------------------------------------------------
@@ -274,6 +339,8 @@ class Source:
     # A female twin: the join key of its male line's sound, which it plays
     # until it has its own clip; its `key` is then the twin path's.
     twin_of: str = ""
+    # A Say: the message of the MessageBox before it (`Say.box`).
+    box: str = ""
 
     def as_reference(self) -> dict[str, str]:
         """Return the JSON shape the API exposes for a source."""
@@ -320,7 +387,7 @@ def sources_from_records(records: Iterable[dict[str, Any]], plugin: str) -> list
             )
         elif kind == "Script":
             script_id = str(record.get("id") or "")
-            for sound, said in parse_say_lines(str(record.get("text") or "")):
+            for say in parse_says(str(record.get("text") or "")):
                 found.append(
                     Source(
                         plugin=plugin,
@@ -328,8 +395,9 @@ def sources_from_records(records: Iterable[dict[str, Any]], plugin: str) -> list
                         id=script_id,
                         topic=script_id,
                         speaker_id="",
-                        key=join_key(sound),
-                        text=said,
+                        key=join_key(say.sound),
+                        text=say.said,
+                        box=say.box,
                     )
                 )
     return found
@@ -540,19 +608,24 @@ def build(vo_root: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
           spanish_sources: list[Source] | None = None,
           owned: set[str] | None = None,
           unscripted: Path | None = None,
-          videos: Path | None = None) -> Catalog:
+          videos: Path | None = None,
+          box_says: Sequence[Path] = ()) -> Catalog:
     """Build the catalog from the English tree, the two sets of records and
     the mod layers' English. `english_sources` is the dumps' parse when the
     caller already holds it (`cached_english_sources`); `spanish_sources`
     replaces the plugins' for a mod layer, whose `owned` join keys are the
-    only entries kept; `unscripted` is the layer's `voice-unscripted` table
-    and `videos` its `video` part (module doc)."""
+    only entries kept; `unscripted` is the layer's `voice-unscripted` table,
+    `videos` its `video` part and `box_says` its `voice-box-says` tables
+    (module doc)."""
     if english_sources is None:
         english_sources = load_english_sources(dumps)
-    english = index_sources(english_sources)
-    modded = index_sources(source for layer, path in mods
-                           for source in sources_from_records(read_records(path), layer))
-    loaded = spanish_sources if spanish_sources is not None else load_spanish_sources(plugins)
+    links = box_links(box_says)
+    english = index_sources(speak_boxes(english_sources, links))
+    modded = index_sources(speak_boxes(
+        (source for layer, path in mods
+         for source in sources_from_records(read_records(path), layer)), links))
+    loaded = speak_boxes(spanish_sources if spanish_sources is not None
+                         else load_spanish_sources(plugins), links)
     spanish = index_sources(source for source in loaded if not source.twin_of)
     twins: dict[str, list[Source]] = {}
     for source in loaded:
@@ -744,11 +817,12 @@ def english_path(entry: dict[str, Any]) -> str:
 
 def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
                 extra: Sequence[Path] = (), unscripted: Path | None = None,
-                videos: Path | None = None) -> Iterator[Path]:
+                videos: Path | None = None,
+                box_says: Sequence[Path] = ()) -> Iterator[Path]:
     """Yield every input whose mtime can invalidate the cached catalog. The
-    `voice-unscripted` table and the video table count while they exist: a
-    table deleted after the cache was written leaves its rows in the cache
-    until another input changes."""
+    `voice-unscripted`, `voice-box-says` and video tables count while they
+    exist: a table deleted after the cache was written leaves its rows in
+    the cache until another input changes."""
     for _plugin, path in english_json_paths(dumps):
         yield path
     for _plugin, files in spanish_json_paths(plugins):
@@ -761,18 +835,19 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
     if videos is not None:
         if (videos / "videos.tsv").is_file():
             yield videos / "videos.tsv"
+    yield from (table for table in box_says if table.is_file())
 
 
 def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),
              extra: Sequence[Path] = (), unscripted: Path | None = None,
-             videos: Path | None = None) -> bool:
+             videos: Path | None = None, box_says: Sequence[Path] = ()) -> bool:
     """Report whether the cached catalog is missing or older than any input.
     An input's time is its last change of any kind (ctime included), so a
     file put back with an older mtime still counts as changed."""
     if not cache.is_file():
         return True
     built = cache.stat().st_mtime_ns
-    for path in input_paths(dumps, plugins, mods, extra, unscripted, videos):
+    for path in input_paths(dumps, plugins, mods, extra, unscripted, videos, box_says):
         found = path.stat()
         if max(found.st_mtime_ns, found.st_ctime_ns) > built:
             return True
@@ -787,12 +862,13 @@ ModLines = Callable[[], tuple[list[Source], set[str]]]
 def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
          rebuild: bool = False, mods: Mods = (), mod_lines: ModLines | None = None,
          extra: Sequence[Path] = (), unscripted: Path | None = None,
-         videos: Path | None = None) -> Catalog:
+         videos: Path | None = None, box_says: Sequence[Path] = ()) -> Catalog:
     """Return the catalog, rebuilding and caching it when asked or when
     stale. A mod layer passes `mod_lines` and its built records as
-    `extra`; `unscripted` is the layer's `voice-unscripted` table and
-    `videos` its `video` part."""
-    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra, unscripted, videos):
+    `extra`; `unscripted` is the layer's `voice-unscripted` table,
+    `videos` its `video` part and `box_says` its `voice-box-says` tables."""
+    if not rebuild and not is_stale(cache, dumps, plugins, mods, extra, unscripted, videos,
+                                    box_says):
         found = cached(cache)
         if found is not None:
             return found
@@ -800,7 +876,7 @@ def load(cache: Path, vo_root: Path, dumps: Dumps, plugins: Plugins,
     spanish, owned = mod_lines() if mod_lines is not None else (None, None)
     catalog = build(vo_root, dumps, plugins, mods, english_sources=english,
                     spanish_sources=spanish, owned=owned, unscripted=unscripted,
-                    videos=videos)
+                    videos=videos, box_says=box_says)
     write_json(cache, catalog.as_json())
     return catalog
 

@@ -51,7 +51,8 @@ one row per clip), and comparing with the synthesis `text` alone (a
 respelled word would read as a mismatch).
 
 A clip no dialogue line plays, only a script `Say`, is held to the `Say`
-subtitle (`say_mismatches`).
+subtitle (`say_mismatches`), or to the MessageBox before it where a
+`voice-box-says` row links the two (tools/voice/box_says.py).
 
 A mod layer is checked on the records its build writes
 (tools/voice/lines.py#record_files), and each of its clips and marks must
@@ -78,10 +79,11 @@ from pathlib import Path
 from typing import Any
 
 from tools.tree import align, keeps
-from tools.voice import lines
+from tools.voice import box_says, lines
 from tools.voice.lines import RecordFile
 from tools.voice.ui import store
-from tools.voice.ui.catalog import differing_texts, join_key, normalize_voice_text, parse_say_lines
+from tools.voice.ui.catalog import (BoxLink, box_links, differing_texts, join_key,
+                                    normalize_voice_text, parse_says, say_text)
 from tools.voice.voice_stale import clip_key, recorded_texts
 
 KEEP_COLUMNS: tuple[str, ...] = ("id", "clip", "note")
@@ -204,30 +206,37 @@ def file_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
 
 
 def say_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],
-                   owners: dict[str, ClipGroup]) -> list[Mismatch]:
-    """The script `Say` lines of `records` whose subtitle differs from a
+                   owners: dict[str, ClipGroup],
+                   links: set[BoxLink] = frozenset()  # type: ignore[assignment]
+                   ) -> list[Mismatch]:
+    """The script `Say` lines of `records` whose spoken text differs from a
     recorded clip that no dialogue line owns (`owners`, as `problems`
-    fills it): such a clip is recorded from the `Say` text, the only line
-    that plays it. Where a dialogue line owns the path its text is the
-    clip's (tools/voice/ui/catalog.py#first_text), and a `Say` subtitle
-    may name the wrong clip."""
+    fills it): such a clip is recorded from the `Say`, the only line that
+    plays it. The spoken text is the subtitle, or the MessageBox before it
+    where `links` names the Say (tools/voice/ui/catalog.py#say_text).
+    Where a dialogue line owns the path its text is the clip's
+    (tools/voice/ui/catalog.py#first_text), and a `Say` subtitle may name
+    the wrong clip."""
     out: list[Mismatch] = []
     for rec in records:
         if rec.get("type") != "Script":
             continue
-        for sound, said in parse_say_lines(str(rec.get("text") or "")):
-            key = clip_key(sound)
+        script = str(rec.get("id") or "")
+        for say in parse_says(str(rec.get("text") or "")):
+            key = clip_key(say.sound)
+            said = say_text(script, say, links)
             found = recorded.get(key.lower())
             if found is None or key.lower() in owners or not said.strip():
                 continue
             if normalize_voice_text(said) != normalize_voice_text(found[0]):
-                out.append(Mismatch(str(rec.get("id") or ""), key, said, found[0]))
+                out.append(Mismatch(script, key, said, found[0]))
     return out
 
 
 def problems(files: Iterable[RecordFile], recorded: dict[str, tuple[str, str]],
              silent: set[str] = frozenset(),  # type: ignore[assignment]
              owned: set[str] | None = None,
+             links: set[BoxLink] = frozenset(),  # type: ignore[assignment]
              ) -> tuple[list[Mismatch], list[TwinGroup | ClipGroup]]:
     """The mismatches of every voiced line of `files`
     (tools/voice/lines.py#record_files), once per id and clip, and the
@@ -237,6 +246,8 @@ def problems(files: Iterable[RecordFile], recorded: dict[str, tuple[str, str]],
     mod's build gives a line the parent's text once a Spanish clip is
     there (tools/mods/generate.py#Generator.voice), so a group there can
     never be voiced apart. The
+    Says are held as `say_mismatches` holds them, `links` naming those
+    that speak their MessageBox. The
     provenance stands for the file: promoting writes both and
     `tools/voice/clips.py#drop` deletes both, and a receipt hashes only the
     provenance. Rejected: checking the clip file on disk, which no receipt
@@ -253,7 +264,7 @@ def problems(files: Iterable[RecordFile], recorded: dict[str, tuple[str, str]],
                 seen.add((found.id.lower(), found.clip.lower()))
                 out.append(found)
     for records in scripts:
-        for found in say_mismatches(records, recorded, owners):
+        for found in say_mismatches(records, recorded, owners, links):
             if (found.id.lower(), found.clip.lower()) not in seen:
                 seen.add((found.id.lower(), found.clip.lower()))
                 out.append(found)
@@ -350,7 +361,13 @@ def main(argv: list[str] | None = None) -> int:
     left: list[Mismatch] = []
     if owned is not None:
         shapes += unowned(data, layout.place(layer, "audio"), owned)
-    found_all, split = problems(files, recorded, silent, owned)
+    try:
+        links = box_links(box_says.tables(layout, layer))
+    except ValueError as error:
+        print(f"voice-text: {error}")
+        print("voice-text: 1 problems, 0 stale (0 kept)")
+        return 1
+    found_all, split = problems(files, recorded, silent, owned, links)
     for found in found_all:
         hit = kept.match((found.id.lower(), found.clip.lower()))
         if hit is None:

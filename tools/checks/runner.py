@@ -364,6 +364,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # VO tree that no record or Say line plays, once, with its texts and
         # their sources (tools/checks/unscripted.py, TOOL-0598).
         'unscripted': ['python3', '-m', 'tools.checks.unscripted', '--layer', layer],
+        # Every row of the voice-box-says table names a Say that follows a
+        # MessageBox in the English and the Spanish script, which its clip
+        # speaks (tools/checks/box_says.py). Reads the English dumps.
+        'box-says': ['python3', '-m', 'tools.checks.box_says', '--layer', layer],
         # Every line of core's video table names a video under MW_DATA, once,
         # in start order, with its texts and a voice; a video with promoted
         # lines has its music stem (tools/checks/videos.py, plan/261107-1250/PO1).
@@ -1039,6 +1043,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'bookart': ('problems', r'^bookart: (\d+) problems, \d+ maps$'),
         'voice-pronunciations': ('problems', r'^voice-pronunciations: (\d+) problems, \d+ rows$'),
         'unscripted': ('problems', r'^unscripted: (\d+) problems, \d+ rows$'),
+        'box-says': ('problems', r'^box-says: (\d+) problems, \d+ rows$'),
         'videos': ('problems', r'^videos: (\d+) problems, \d+ lines$'),
     }
     key, pattern = patterns[name]

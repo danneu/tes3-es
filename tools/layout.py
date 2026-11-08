@@ -79,6 +79,10 @@ PARTS: dict[str, Part] = {
     # The English and Spanish of clips no record or Say line plays
     # (tools/voice/unscripted.py, TOOL-0598).
     'voice-unscripted': Part('voice/unscripted.tsv'),
+    # The Says whose clip speaks the MessageBox before them, read along the
+    # ancestry: a mod's copy of the script plays the same clip
+    # (tools/voice/box_says.py).
+    'voice-box-says': Part('voice/box-says.tsv', INHERITED),
     # The spoken videos' lines, mix settings and promoted clips, from
     # which the build makes the Spanish videos
     # (tools/video/table.py, plan/261107-1250/D1).

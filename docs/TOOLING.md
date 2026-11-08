@@ -1436,3 +1436,11 @@ Rule: a hint is a bracketed span of a take's text its Spanish lacks. Promote and
 Why: the owner's hints shaped the delivery, and a drop deleted them with the provenance, so a re-voice of reworded Spanish started bare.
 
 Rejected: a separate hints file (one more table per layer to keep in step); moving every hint into the direction (a mid-line hint steers only the words after it).
+
+## TOOL-0606. A Say's clip may speak the MessageBox before it (2026-11-08)
+
+Rule: a `voice-box-says` row (`layers/<layer>/voice/box-says.tsv`: script, clip, note; read along the ancestry) makes that script's Say clip speak the message of the nearest MessageBox above the Say in its block (`tools/voice/ui/catalog.py#parse_says`); its subtitle stays. Voice-ui shows and voices that message in English and Spanish, and voice-text and voice-stale compare the clip with it. The `box-says` check fails a row whose Say lacks such a box in either language, or whose clip a dialogue line plays.
+
+Why: WolfDoorScript's clips speak its riddle boxes in full, but the catalog took the Say subtitle ("A booming voice calls out.").
+
+Rejected: `said.tsv` rows (they name DialogueInfo and change the shown text); copying the box text into the row (it would go stale); rewriting the subtitle (the owner keeps it).

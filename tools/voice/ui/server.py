@@ -28,7 +28,7 @@ from tools.build import record
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.video import build as video_build, table as video_table
-from tools.voice import clips, hints, lines, pronounce, rebuild as mod_rebuild, tones
+from tools.voice import box_says, clips, hints, lines, pronounce, rebuild as mod_rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
 
@@ -422,6 +422,9 @@ class Bundle:
     # The layer's `voice-unscripted` table, which gives a clip no record
     # plays its text (tools/voice/unscripted.py); None reads no table.
     unscripted_path: Path | None = None
+    # The `voice-box-says` tables of the layer's ancestry, whose rows make a
+    # Say's clip speak its MessageBox (tools/voice/box_says.py).
+    box_says_paths: tuple[Path, ...] = ()
     # The root layer's `video` part, whose lines it lists and whose clips
     # it promotes (tools/video/table.py, plan/261107-1250/D4, D5); None
     # for a mod layer.
@@ -456,6 +459,7 @@ class Bundle:
             extra=[lines.fresh(self.layout, self.layer)] if self.mod else (),
             unscripted=self.unscripted_path,
             videos=self.video_part,
+            box_says=self.box_says_paths,
         )
 
     def spanish_paths(self) -> set[str]:
@@ -523,6 +527,7 @@ def layer_bundle(layout: Tree, layer: str, mods: list[tuple[str, Path]]) -> Bund
         plugins=[(plugin.master, directory) for plugin, directory in
                  zip(layout.layer(layer).plugins, layout.plugin_dirs(layer))],
         unscripted_path=layout.place(layer, "voice-unscripted"),
+        box_says_paths=tuple(box_says.tables(layout, layer)),
         video_part=None if mod else layout.place(layer, "video"),
     )
 
@@ -762,8 +767,8 @@ class State:
 
     def refresh_core(self) -> None:
         """Read the root's lines again when a plugin file, English dump or
-        its `voice-unscripted` table changed since its catalog cache was
-        written (`catalog.is_stale`), or
+        its `voice-unscripted` or `voice-box-says` table changed since its
+        catalog cache was written (`catalog.is_stale`), or
         another process wrote the cache since this one read it: an edit
         outside voice-ui, by hand or by a tool, would else leave every bank
         and Generate on the old text. It stats every input, so it runs where
@@ -775,7 +780,8 @@ class State:
         core = self.core()
         if self.core_cache() != self._core_cache or catalog.is_stale(
                 core.cache_path, core.dumps, core.plugins, self.mods,
-                unscripted=core.unscripted_path, videos=core.video_part):
+                unscripted=core.unscripted_path, videos=core.video_part,
+                box_says=core.box_says_paths):
             self.catalog(reload=True, layers={core.layer})
 
     def load_layers(self, rebuild: bool,
