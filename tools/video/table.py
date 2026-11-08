@@ -1,13 +1,13 @@
-"""The lines and mix settings of the videos core voices (plan/261107-1250/D1, D2).
+"""The lines of the videos core voices (plan/261107-1250/D1, D2).
 
 Some of the game's speech plays only as a video's sound track: Azura in the
 Cavern of the Incarnate (`mw_cavern.bik`) and on the boat, with Jiub after
 her (`mw_intro.bik`). Core's `video` part holds, per such video, its spoken
-lines in `videos.tsv`, its mix settings in `mix.tsv` and each line's
-promoted clip (`clip_path`); nothing derived from the game's files is
-committed. voice-ui voices a line like any other
-(plan/261107-1250/D4), and `just build` makes the video once every line
-has a clip (plan/261107-1250/D7).
+lines in `videos.tsv` and each line's promoted clip (`clip_path`); nothing
+derived from the game's files is committed. voice-ui voices a line like
+any other (plan/261107-1250/D4), and `just build` makes the video once
+every line has a clip, setting the voice's loudness from the original
+(plan/261107-1250/D7, tools/video/build.py).
 
 A line's English is what the original sound track says, checked against an
 outside text where one exists (plan/261107-1250/D3); its `voice` is the
@@ -22,7 +22,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, fields
 from pathlib import Path, PurePosixPath
-from typing import TypeVar
 
 # The voice-ui path prefix of a video line: `Video/<video stem>/<line>.mp3`.
 PREFIX = "Video/"
@@ -55,39 +54,7 @@ class Line:
         return f"{PREFIX}{self.stem}/{self.line}{CLIP_SUFFIX}"
 
 
-@dataclass(frozen=True)
-class Mix:
-    """How one video's sound track is mixed: `voice_lufs` the integrated
-    loudness its voice track is brought to (the original voice's), and a
-    free `note`."""
-    video: str
-    voice_lufs: str
-    note: str = ""
-
-
 LINE_HEADER: tuple[str, ...] = tuple(field.name for field in fields(Line))
-MIX_HEADER: tuple[str, ...] = tuple(field.name for field in fields(Mix))
-
-Row = TypeVar("Row", Line, Mix)
-
-
-def _read(table: Path, kind: type[Row]) -> list[Row]:
-    header = tuple(field.name for field in fields(kind))
-    if not table.is_file():
-        return []
-    lines = table.read_text(encoding="utf-8").splitlines()
-    if not lines or tuple(lines[0].split("\t")) != header:
-        raise ValueError(f"{table}:1: the header must be {' '.join(header)}")
-    rows: list[Row] = []
-    for number, text in enumerate(lines[1:], 2):
-        if not text.strip():
-            continue
-        cells = text.split("\t")
-        if len(cells) != len(header):
-            raise ValueError(f"{table}:{number}: {len(cells)} fields, the header has "
-                             f"{len(header)}")
-        rows.append(kind(*(cell.strip() for cell in cells)))
-    return rows
 
 
 def read_lines(part: Path) -> list[Line]:
@@ -95,12 +62,22 @@ def read_lines(part: Path) -> list[Line]:
     missing. A field is taken as written, but for its outer spaces. Raise
     ValueError naming the line for a header other than `LINE_HEADER` or a
     row of another width."""
-    return _read(part / "videos.tsv", Line)
-
-
-def read_mixes(part: Path) -> list[Mix]:
-    """The part's `mix.tsv` rows, read as `read_lines` reads its table."""
-    return _read(part / "mix.tsv", Mix)
+    table = part / "videos.tsv"
+    if not table.is_file():
+        return []
+    lines = table.read_text(encoding="utf-8").splitlines()
+    if not lines or tuple(lines[0].split("\t")) != LINE_HEADER:
+        raise ValueError(f"{table}:1: the header must be {' '.join(LINE_HEADER)}")
+    rows: list[Line] = []
+    for number, text in enumerate(lines[1:], 2):
+        if not text.strip():
+            continue
+        cells = text.split("\t")
+        if len(cells) != len(LINE_HEADER):
+            raise ValueError(f"{table}:{number}: {len(cells)} fields, the header has "
+                             f"{len(LINE_HEADER)}")
+        rows.append(Line(*(cell.strip() for cell in cells)))
+    return rows
 
 
 def clip_path(part: Path, path: str) -> Path:
@@ -118,5 +95,5 @@ def is_video_path(path: str) -> bool:
 
 
 def seconds(text: str) -> float:
-    """A start or loudness field as a number; ValueError when it is none."""
+    """A start field as a number; ValueError when it is none."""
     return float(text)

@@ -1,5 +1,6 @@
 """The build of core's Spanish videos (plan/261107-1250/D7, D8, D10, PO2, PO3)."""
 from array import array
+import math
 import json
 from pathlib import Path
 import subprocess
@@ -29,28 +30,39 @@ class Fixture(unittest.TestCase):
         self.originals.mkdir()
         self.out, self.cache = self.root / "out", self.root / "cache"
         self.write_rows(("0.5", "1.8"))
-        self.write_mix("-20")
 
     def write_rows(self, starts: tuple[str, ...]) -> None:
         rows = "".join(f"intro.bik\t{index}\t{start}\tHi.\tHola.\towner\tn/m\t\n"
                        for index, start in enumerate(starts, 1))
         (self.part / "videos.tsv").write_text(HEADER + rows, encoding="utf-8")
 
-    def write_mix(self, lufs: str) -> None:
-        (self.part / "mix.tsv").write_text(f"video\tvoice_lufs\tnote\nintro.bik\t{lufs}\t\n",
-                                           encoding="utf-8")
-
     def clip(self, line: int) -> Path:
         return table.clip_path(self.part, f"Video/intro/{line}.mp3")
 
 
+# The synthetic original's music and English voice, as aevalsrc
+# expressions: the voice speaks from 1 s to 2 s, between silences longer
+# than build.PAUSE, so that is its one speech span.
+MUSIC = "0.1*sin(2*PI*300*t)"
+VOICE = "0.4*sin(2*PI*500*t)*between(t,1,2)"
+ENGLISH_SPEECH = [(1.0, 2.0)]
+
+
+def sound(expression: str, out: Path) -> None:
+    """Three seconds of stereo 44.1 kHz sound from an aevalsrc expression."""
+    escaped = expression.replace(",", "\\,")
+    ffmpeg("-f", "lavfi", "-i", f"aevalsrc={escaped}|{escaped}:s=44100:d=3", str(out))
+
+
 class RealBuildTest(Fixture):
-    """PO2: ffmpeg makes a WebM with the original's picture and the clips."""
+    """PO2: ffmpeg makes a WebM with the original's picture and the clips,
+    the voice as loud during its speech as the original's."""
 
     def setUp(self) -> None:
         super().setUp()
         ffmpeg("-f", "lavfi", "-i", "testsrc=size=160x120:rate=30000/1001:duration=3",
-               "-f", "lavfi", "-i", "sine=frequency=300:duration=3",
+               "-f", "lavfi", "-i", f"aevalsrc={MUSIC}+{VOICE}|{MUSIC}+{VOICE}:s=44100:d=3"
+               .replace(",", "\\,"),
                "-c:v", "mpeg4", "-c:a", "pcm_s16le", "-f", "matroska",
                str(self.originals / "intro.bik"))
         for line, frequency in ((1, 800), (2, 1200)):
@@ -58,8 +70,21 @@ class RealBuildTest(Fixture):
             ffmpeg("-f", "lavfi", "-i", f"sine=frequency={frequency}:duration=0.6",
                    "-ac", "1", "-c:a", "libmp3lame", str(self.clip(line)))
 
-    def quiet_stem(self, original: Path, stem: Path) -> None:
-        ffmpeg("-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "3", str(stem))
+    def quiet_stems(self, original: Path, stems: build.Stems) -> None:
+        """No music, and the original's voice."""
+        sound("0", stems.music)
+        sound(VOICE, stems.vocals)
+
+    def real_stems(self, original: Path, stems: build.Stems) -> None:
+        """The original's music and voice, as a perfect Demucs would split them."""
+        sound(MUSIC, stems.music)
+        sound(VOICE, stems.vocals)
+
+    def speech_loudness(self, path: Path, spans: list[tuple[float, float]]) -> float:
+        """The loudness of a file's sound over the spans, joined."""
+        return build.span_loudness(["-i", str(path)],
+                                   "[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a]",
+                                   spans, path.name)
 
     def probe(self, path: Path, stream: str, entries: str) -> dict[str, str]:
         out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", stream,
@@ -79,7 +104,7 @@ class RealBuildTest(Fixture):
 
     def test_a_fully_voiced_video_keeps_its_picture_and_plays_each_clip_at_its_start(self) -> None:
         built, _kept, _removed = build.build(self.part, self.originals, self.out, self.cache,
-                                             make_stem=self.quiet_stem)
+                                             make_stem=self.quiet_stems)
         self.assertEqual(built, ["intro.bik"])
         made = self.out / "Video" / "intro.bik"
         before = self.probe(self.originals / "intro.bik", "v:0",
@@ -95,6 +120,26 @@ class RealBuildTest(Fixture):
         self.assertGreater(self.level(made, 0.6, 1.0), 100 * silent + 1e-6)
         self.assertGreater(self.level(made, 1.9, 2.3), 100 * silent + 1e-6)
         self.assertLess(self.level(made, 1.2, 1.7), self.level(made, 0.6, 1.0) / 100)
+
+    def test_the_spanish_speech_is_as_loud_as_the_english_speech(self) -> None:
+        build.build(self.part, self.originals, self.out, self.cache, make_stem=self.real_stems)
+        english = self.speech_loudness(self.originals / "intro.bik", ENGLISH_SPEECH)
+        spanish = self.speech_loudness(self.out / "Video" / "intro.bik",
+                                       [(0.5, 0.5 + build.probe_duration(self.clip(1))),
+                                        (1.8, 1.8 + build.probe_duration(self.clip(2)))])
+        self.assertAlmostEqual(spanish, english, delta=0.5)
+
+    def test_the_voice_stems_speech_spans(self) -> None:
+        stems = build.Stems(self.root / "music.wav", self.root / "vocals.wav")
+        self.real_stems(self.originals / "intro.bik", stems)
+        [(begin, stop)] = build.speech_spans(stems.vocals)
+        self.assertAlmostEqual(begin, 1.0, places=2)
+        self.assertAlmostEqual(stop, 2.0, places=2)
+        sound("0", stems.vocals)
+        self.assertEqual(build.speech_spans(stems.vocals), [])
+        with self.assertRaisesRegex(build.BuildError, "intro.bik: no speech found"):
+            build.encode_video(build.qualifying(self.part, self.originals)[0], stems,
+                               self.root / "made.bik")
 
     def test_one_promoted_line_of_two_makes_no_video(self) -> None:
         self.clip(2).unlink()
@@ -115,6 +160,31 @@ class RealBuildTest(Fixture):
                 stem.assert_not_called()
 
 
+class SolveGainTest(unittest.TestCase):
+    """The gain search on a mix whose loudness is the power sum of a fixed
+    music level and the voice, squashed above a ceiling: not linear."""
+
+    @staticmethod
+    def mix(gain: float) -> float:
+        summed = 10 * math.log10(10 ** (-20 / 10) + 10 ** ((gain - 15) / 10))
+        return summed if summed < -8 else -8 + (summed + 8) / 4
+
+    def test_it_reaches_the_target_in_a_few_measures(self) -> None:
+        for target in (-19.0, -12.0, -7.5):
+            with self.subTest(target=target):
+                measured: list[float] = []
+                gain = build.solve_gain(lambda level: measured.append(level) or self.mix(level),
+                                        target, 0.0, "intro.bik")
+                self.assertLessEqual(abs(self.mix(gain) - target), build.TOLERANCE)
+                self.assertLessEqual(len(measured), 6, measured)
+
+    def test_a_target_no_gain_reaches_fails_naming_the_video(self) -> None:
+        for target in (-2.0, -40.0):
+            with self.subTest(target=target), \
+                    self.assertRaisesRegex(build.BuildError, "intro.bik: no voice gain"):
+                build.solve_gain(self.mix, target, 0.0, "intro.bik")
+
+
 class ReuseTest(Fixture):
     """PO3: a record that still matches does no work; any input change
     rebuilds; a video that no longer qualifies is removed. Fixture bytes,
@@ -126,8 +196,9 @@ class ReuseTest(Fixture):
         for line in (1, 2):
             self.clip(line).parent.mkdir(exist_ok=True)
             self.clip(line).write_bytes(f"clip {line}".encode())
-        self.stem = mock.Mock(side_effect=lambda original, stem: stem.write_bytes(b"stem"))
-        self.encode = mock.Mock(side_effect=lambda video, stem, target: target.write_bytes(
+        self.stem = mock.Mock(side_effect=lambda original, stems: (
+            stems.music.write_bytes(b"music"), stems.vocals.write_bytes(b"vocals")))
+        self.encode = mock.Mock(side_effect=lambda video, stems, target: target.write_bytes(
             b"video"))
 
     def run_build(self) -> tuple[list[str], list[str], list[str]]:
@@ -145,18 +216,17 @@ class ReuseTest(Fixture):
         changes = {
             "clip": lambda: self.clip(1).write_bytes(b"clip 1 retake"),
             "start": lambda: self.write_rows(("0.5", "1.9")),
-            "loudness": lambda: self.write_mix("-18"),
         }
         for name, change in changes.items():
             with self.subTest(change=name):
                 change()
                 self.assertEqual(self.run_build()[0], ["intro.bik"])
-        self.assertEqual((self.stem.call_count, self.encode.call_count), (1, 4))
+        self.assertEqual((self.stem.call_count, self.encode.call_count), (1, 3))
         with mock.patch.object(build, "code_digest", return_value="new code"):
             self.assertEqual(self.run_build()[0], ["intro.bik"])
         (self.originals / "intro.bik").write_bytes(b"patched original")
         self.assertEqual(self.run_build()[0], ["intro.bik"])
-        self.assertEqual((self.stem.call_count, self.encode.call_count), (2, 6))
+        self.assertEqual((self.stem.call_count, self.encode.call_count), (2, 5))
 
     def test_unpromoting_a_line_or_deleting_the_rows_removes_the_video(self) -> None:
         for undo in (lambda: self.clip(2).unlink(),
@@ -169,6 +239,15 @@ class ReuseTest(Fixture):
                 self.assertEqual(self.run_build(), ([], [], ["intro.bik"]))
                 self.assertEqual(list((self.out / "Video").iterdir()), [])
                 self.assertEqual(list((self.out / build.RECORDS).iterdir()), [])
+
+    def test_an_old_single_stem_is_not_taken_for_the_pair(self) -> None:
+        stems = build.stem_paths(self.cache, build.digest(self.originals / "intro.bik"))
+        self.cache.mkdir()
+        (self.cache / stems.music.name.replace(".music", "")).write_bytes(b"old music")
+        self.run_build()
+        self.assertEqual(self.stem.call_count, 1)
+        self.assertEqual((stems.music.read_bytes(), stems.vocals.read_bytes()),
+                         (b"music", b"vocals"))
 
     def test_a_qualifying_video_needs_mw_data(self) -> None:
         with self.assertRaisesRegex(build.BuildError, "MW_DATA"):

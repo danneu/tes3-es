@@ -8,9 +8,8 @@ not a whole number from 1 or its start not a number of seconds from 0,
 when its start lies past the video's end, when a later line of its video
 does not start later, when a field but the note is empty, or when its
 voice names a group with no voice in `voices` (after `voice_from`,
-tools/voice/tones.py#has_voice). A video with lines is a problem without a
-`mix.tsv` row whose voice loudness is a number. A table that will not
-parse is one problem.
+tools/voice/tones.py#has_voice). A table that will not parse is one
+problem.
 
 With rows to check and no MW_DATA, the check fails, as `unscripted` does:
 it cannot see the videos. ffprobe gives a video's length. Missing tables
@@ -46,7 +45,7 @@ def duration(video: Path) -> float:
     return float(out.strip())
 
 
-def problems(lines: list[table.Line], mixes: list[table.Mix],
+def problems(lines: list[table.Line],
              video_root: Path | None, voices: dict[str, dict[str, object]],
              length: Callable[[Path], float] = duration) -> list[str]:
     """One line per problem; `video_root` None when MW_DATA is unknown."""
@@ -94,15 +93,6 @@ def problems(lines: list[table.Line], mixes: list[table.Mix],
             if late <= early:
                 out.append(f"videos: {video} line {after}\n  starts at {late:g} s, "
                            f"not after line {before} ({early:g} s)")
-    mixed: dict[str, table.Mix] = {mix.video: mix for mix in mixes}
-    for video in dict.fromkeys(line.video for line in lines if line.video):
-        mix = mixed.get(video)
-        try:
-            if mix is None:
-                raise ValueError
-            table.seconds(mix.voice_lufs)
-        except ValueError:
-            out.append(f"videos: {video}\n  needs a mix.tsv row whose voice_lufs is a number")
     return out
 
 
@@ -124,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     part = layout.place(layer, "video")
     try:
-        lines, mixes = table.read_lines(part), table.read_mixes(part)
+        lines = table.read_lines(part)
     except ValueError as error:
         print(f"videos: {error}")
         print("videos: 1 problems, 0 lines")
@@ -134,7 +124,7 @@ def main(argv: list[str] | None = None) -> int:
         data = os.environ.get("MW_DATA", "")
         voices = read_voices([layout.place(item.id, "voices")
                               for item in layout.ancestry(layer)])
-        found = problems(lines, mixes, Path(data) / "Video" if data else None, voices)
+        found = problems(lines, Path(data) / "Video" if data else None, voices)
     for line in found:
         print(line)
     print(f"videos: {len(found)} problems, {len(lines)} lines")

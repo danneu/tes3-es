@@ -1093,11 +1093,9 @@ class State:
             meta["effect"] = own
         bundle.store.write_candidate(real_path, candidate_id, payload, meta)
         raw_path, normalized, meta_path = bundle.store.candidate_files(real_path, candidate_id)
-        # A video line's take is brought to its video's voice loudness, as
-        # the build mixes it (plan/261107-1250/D7); the English cut holds music.
-        video = entry.get("video") or {}
-        target = (float(video["loudness"]) if video.get("loudness") is not None
-                  else bundle.audio_cache.loudness(*self.english_audio(entry)))
+        # A video line's take, too, is brought to its English's loudness;
+        # the build sets the video's voice level itself (tools/video/build.py).
+        target = bundle.audio_cache.loudness(*self.english_audio(entry))
         # The raw file keeps ElevenLabs' take; the normalized one is made
         # from it through the line's effects.
         make_take(raw_path, normalized, target, line_effects(entry, own))

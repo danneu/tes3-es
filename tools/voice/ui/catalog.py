@@ -32,8 +32,7 @@ Core's catalog also lists each spoken line of a video
 `Video/<video stem>/<line>.mp3` in the group `Video/<video stem>`, with
 the row's texts, its `voice` group (`voice_group`) and its `video`: the
 video's file name, the line's number, start and end in seconds (the next
-line's start, or None for the video's end) and the loudness its takes are
-brought to. Its English audio is the original sound track cut to the line
+line's start, or None for the video's end). Its English audio is the original sound track cut to the line
 (`english_audio`).
 """
 
@@ -605,12 +604,9 @@ VIDEO_GROUP = "Video"
 
 def video_entries(part: Path) -> list[dict[str, Any]]:
     """One entry per line of the `video` part's table (module doc), each
-    video's lines in start order. A start or loudness that is no number
-    is None; the `videos` check names it."""
+    video's lines in start order. A start that is no number is None; the
+    `videos` check names it."""
     lines = video_table.read_lines(part)
-    loudness: dict[str, float | None] = {}
-    for mix in video_table.read_mixes(part):
-        loudness[mix.video] = _number(mix.voice_lufs)
     by_video: dict[str, list[video_table.Line]] = {}
     for line in lines:
         by_video.setdefault(line.video, []).append(line)
@@ -630,8 +626,7 @@ def video_entries(part: Path) -> list[dict[str, Any]]:
                 "unscripted": None,
                 "voice": line.voice,
                 "video": {"file": video, "line": line.line, "start": _number(line.start),
-                          "end": _number(after.start) if after is not None else None,
-                          "loudness": loudness.get(video)},
+                          "end": _number(after.start) if after is not None else None},
             })
     return files
 
@@ -751,7 +746,7 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
                 extra: Sequence[Path] = (), unscripted: Path | None = None,
                 videos: Path | None = None) -> Iterator[Path]:
     """Yield every input whose mtime can invalidate the cached catalog. The
-    `voice-unscripted` table and the video tables count while they exist: a
+    `voice-unscripted` table and the video table count while they exist: a
     table deleted after the cache was written leaves its rows in the cache
     until another input changes."""
     for _plugin, path in english_json_paths(dumps):
@@ -764,8 +759,8 @@ def input_paths(dumps: Dumps, plugins: Plugins, mods: Mods = (),
     if unscripted is not None and unscripted.is_file():
         yield unscripted
     if videos is not None:
-        yield from (path for path in (videos / "videos.tsv", videos / "mix.tsv")
-                    if path.is_file())
+        if (videos / "videos.tsv").is_file():
+            yield videos / "videos.tsv"
 
 
 def is_stale(cache: Path, dumps: Dumps, plugins: Plugins, mods: Mods = (),

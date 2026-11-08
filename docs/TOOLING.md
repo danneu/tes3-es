@@ -1382,7 +1382,7 @@ Rejected: the text only in take metadata (unreviewable, lost with the takes); a 
 
 ## TOOL-0599. Core voices the speech of its videos from the video part (2026-11-07, plan/261107-1250)
 
-Rule: core's `video` part (`layers/core/video/`) holds each spoken video's lines in `videos.tsv` and its voice loudness in `mix.tsv` (`tools/video/table.py`); it names videos, never `Sound/Vo` clips, and holds nothing derived from the game's files. The `videos` check fails a row whose video is not under `$MW_DATA/Video`, a repeated line, a start past the end or out of order, an empty field, a voice group with no voice, and a video with no loudness; `spell` and `typography` read its Spanish.
+Rule: core's `video` part (`layers/core/video/`) holds each spoken video's lines in `videos.tsv` (`tools/video/table.py`); it names videos, never `Sound/Vo` clips, and holds nothing derived from the game's files. The `videos` check fails a row whose video is not under `$MW_DATA/Video`, a repeated line, a start past the end or out of order, an empty field, and a voice group with no voice; `spell` and `typography` read its Spanish.
 
 Why: Azura's speeches and Jiub's wake-up call play only as the sound tracks of `mw_cavern.bik` and `mw_intro.bik`, so no record or VO clip carries them.
 
@@ -1390,7 +1390,7 @@ Rejected: keying video lines on `Sound/Vo` clips through `voice-unscripted` (the
 
 ## TOOL-0600. voice-ui voices a video's lines in a Video bank (2026-11-07, plan/261107-1250)
 
-Rule: core's catalog lists each `videos.tsv` row as `Video/<video stem>/<line>.mp3` in the group `Video/<video stem>` (`tools/voice/ui/catalog.py#video_entries`). Its English audio is the original sound track cut to the line, its voice the row's group unless a `voice-tones` row picks another, and its takes are brought to the video's `voice_lufs`. Promoting writes the clip to `layers/core/video/<video stem>/<line>.mp3` with provenance in core's `provenance.json`; a take past the next line's start or the video's end is refused, by the build's rule (`tools/voice/ui/server.py#State.refuse_video_overrun`); a video line takes no no-speech mark. `tools/video/move.py` moved the cavern's takes off `Misc/A2-6_Azura_01.mp3`, marked no speech.
+Rule: core's catalog lists each `videos.tsv` row as `Video/<video stem>/<line>.mp3` in the group `Video/<video stem>` (`tools/voice/ui/catalog.py#video_entries`). Its English audio is the original sound track cut to the line, its voice the row's group unless a `voice-tones` row picks another; its takes are normalized as any line's. Promoting writes the clip to `layers/core/video/<video stem>/<line>.mp3` with provenance in core's `provenance.json`; a take past its slot is refused, by the build's rule (`tools/voice/ui/server.py#State.refuse_video_overrun`); a video line takes no no-speech mark. `tools/video/move.py` moved the cavern's takes off `Misc/A2-6_Azura_01.mp3`, marked no speech.
 
 Why: the owner voices, hears and promotes a video line as any other, and the build reads the promoted clips (plan/261107-1250/D7).
 
@@ -1398,11 +1398,11 @@ Rejected: a second provenance file for video lines (every view would merge two);
 
 ## TOOL-0601. `just build` makes each fully voiced video, doing no work while its inputs hold (2026-11-07, plan/261107-1250)
 
-Rule: `tools/video/build.py` makes `out/core/Video/<name>.bik` for each video of `videos.tsv` whose every line has a promoted clip: the original picture as VP8, and Vorbis sound mixing the music stem with each clip at its start, the clips at `voice_lufs`, the mix under a peak ceiling, in WebM. While a record of its inputs' digests (original, clips, starts, loudness, build code, Demucs pins) matches, it does no work. The stem is Demucs's (`htdemucs`), cached in `tmp/core/video-stems` by the original's digest. A clip past the next line's start or the video's end fails the build; a video that stops qualifying is removed. Releases ship each loose under `Video/` (`tools/build/release.py#copy_translation`).
+Rule: `tools/video/build.py` makes `out/core/Video/<name>.bik` once every line of a video has a clip: the original picture as VP8, and Vorbis sound mixing the music stem with the clips at their starts, in WebM. The clips' gain makes the mix during the Spanish speech as loud as the original during the English speech, which the vocals stem locates (`#solve_gain`). While a record of its inputs' digests (original, clips, starts, code) matches, it does no work. The Demucs stems cache in `tmp/core/video-stems`. An overrunning clip or unreachable loudness fails the build; a video that stops qualifying is removed. Releases ship it (`tools/build/release.py#copy_translation`).
 
-Why: the owner wants no game-derived file in git and no rework unless the Spanish audio changed.
+Why: nothing game-derived in git; no rework without a change.
 
-Rejected: committing the stems or videos (game-derived); a partly voiced video (it would drop a speaker); nixpkgs `demucs-rs` (the owner heard a much worse stem).
+Rejected: committing stems or videos; partly voiced videos; `demucs-rs` (worse stem); matching the vocals stem's loudness (Bloodmoon 1-3.5 dB quiet).
 
 
 ## TOOL-0602. A voice's `effect` in voices.json shapes every take it makes; `just voice-effect` remakes older ones (2026-11-07, extends TOOL-0593)

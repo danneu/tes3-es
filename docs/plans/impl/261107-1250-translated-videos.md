@@ -185,3 +185,18 @@ promoted take keeps the original.
 - [x] C2. feat(voice-ui): voice a video's lines in a Video bank, the cavern's takes moved onto its line
 - [x] C3. feat(build): `just build` makes each fully voiced video, deriving its music stem, and does no work while its inputs hold
 - [x] C4. feat(release): the release and the bundle ship the built videos
+
+## Implementation notes
+
+- 2026-11-08, pivot on the voice's loudness (D2, D7, D8, PO1, PO3): the
+  build first brought each video's clips to `mix.tsv`'s `voice_lufs`, the
+  integrated loudness of the original's Demucs vocals stem. Measured over
+  the speech spans, the whole mix came out 1-3.5 dB quieter in Spanish
+  than in English for all seven Bloodmoon videos (loud, compressed tracks
+  near -9 LUFS; `bm_endgame` -6.8 LUFS English against -10.3 Spanish),
+  while the Azura videos matched within 0.3 dB; the limiter cost only
+  0.2-0.3 dB. The owner chose to match what the listener hears: the build
+  now sets the clips' gain so the finished mix during the Spanish speech
+  is as loud as the original during the English speech (spans found in
+  the vocals stem), and `mix.tsv` with its check rule is gone
+  (`tools/video/build.py#solve_gain`, TOOL-0601).

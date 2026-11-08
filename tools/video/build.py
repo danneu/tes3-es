@@ -4,27 +4,38 @@ A video of core's video table (tools/video/table.py) is built only when
 every one of its lines has a promoted clip; until then the game plays the
 original. A built video is the original picture re-encoded as VP8 with a
 Vorbis sound track: the music stem, and each promoted clip at its line's
-start, the clips together brought to the video's `voice_lufs` and the mix
-kept under a peak ceiling. Its container is WebM under the original's
-name, which OpenMW opens by its bytes, not its extension.
+start, the mix kept under a peak ceiling. Its container is WebM under the
+original's name, which OpenMW opens by its bytes, not its extension.
+
+The clips share one gain, chosen so the finished mix during the Spanish
+speech is as loud as the original sound track during the English speech
+(`TOLERANCE`). The English speech is where the voice stem is not silent
+(`speech_spans`); the Spanish speech is each clip's own span from its
+line's start. Loudness is not linear in the gain (the music, the limiter),
+so `solve_gain` measures a few mixes of the sound alone before the one
+encode. Matching the voice stem's own loudness instead left the loud
+Bloodmoon mixes 1-3.5 dB quiet.
 
 Each built video keeps a record (`RECORDS` under the out folder) of the
 digests of its inputs: the original video, each clip, its lines' starts,
-its loudness, and this module and the stem's pinned requirements. A video
-whose record still matches is left as it is, with no work at all: no
-stem, no mix, no encode. The `Video` folder holds exactly the videos that
+and this module and the stems' pinned requirements. A video whose record
+still matches is left as it is, with no work at all: no stem, no mix, no
+encode. The `Video` folder holds exactly the videos that
 qualify now; any other is removed with its record, so an unpromoted line
 gives the game back its original.
 
-The music stem is the original sound track with the voice taken out by
-Demucs (`htdemucs`, two stems, no random shift), run from a virtual
-environment under core's tmp folder made from `REQUIREMENTS` on first need.
-It is cached there by the original's digest and the requirements', so a
-rebuild for a changed clip reuses it. Nothing derived from the game's
-files is committed.
+The stems are the original sound track split by Demucs (`htdemucs`, two
+stems, no random shift): the music (`no_vocals`) and the voice
+(`vocals`). Demucs runs from a virtual environment under core's tmp folder
+made from `REQUIREMENTS` on first need. Both stems are cached there by the
+original's digest and the requirements' (`stem_paths`), so a rebuild for
+a changed clip reuses them. Nothing derived from the game's files is
+committed.
 
 A clip that runs past the next line's start, or past the video's end,
-fails the build naming its line, before any stem is made.
+fails the build naming its line, before any stem is made. A voice stem
+with no speech, or a gain that cannot reach the target, fails it naming
+the video.
 
 Usage: python3 -m tools.video.build [--layer ID]
 Prints one line per video, then
@@ -60,6 +71,16 @@ RECORDS = ".videos"
 CEILING = 0.85
 # A clip may end this much past its slot: the gap an mp3 encoder pads.
 SLACK = 0.05
+# The English speech in the voice stem (`speech_spans`): louder than
+# SILENCE_DB, between silences of at least PAUSE seconds, and a span
+# shorter than SHORTEST seconds dropped.
+SILENCE_DB, PAUSE, SHORTEST = -30, 0.8, 0.3
+# How close in LU the Spanish speech's loudness must come to the English
+# speech's, the bounds of the clips' gain in dB, and the most mixes
+# `solve_gain` measures.
+TOLERANCE = 0.2
+GAIN_RANGE = (-30.0, 30.0)
+MAX_STEPS = 10
 
 
 class BuildError(RuntimeError):
@@ -68,18 +89,24 @@ class BuildError(RuntimeError):
 
 @dataclass(frozen=True)
 class Video:
-    """One video to build: its file name, the original, its lines in start
-    order with their clips, and its voice loudness target."""
+    """One video to build: its file name, the original, and its lines in
+    start order with their clips."""
     name: str
     original: Path
     lines: list[tuple[table.Line, Path]]
-    voice_lufs: float
 
 
-# (original video, stem wav to write)
-StemMaker = Callable[[Path, Path], None]
-# (video, stem wav, target video): make the finished video
-Encoder = Callable[[Video, Path, Path], None]
+@dataclass(frozen=True)
+class Stems:
+    """The two Demucs stems of an original's sound track, as wav files."""
+    music: Path
+    vocals: Path
+
+
+# (original video, stems to write)
+StemMaker = Callable[[Path, Stems], None]
+# (video, its stems, target video): make the finished video
+Encoder = Callable[[Video, Stems, Path], None]
 
 
 def digest(path: Path) -> str:
@@ -102,17 +129,15 @@ def record_of(video: Video) -> dict[str, object]:
         "original": digest(video.original),
         "lines": [{"line": line.line, "start": table.seconds(line.start), "clip": digest(clip)}
                   for line, clip in video.lines],
-        "voice_lufs": video.voice_lufs,
         "code": code_digest(),
     }
 
 
 def qualifying(part: Path, video_root: Path | None) -> list[Video]:
     """The videos every line of which has a promoted clip, in table order.
-    Raise BuildError when one needs MW_DATA and it is unset, or its
-    original or mix row is missing."""
-    lines, mixes = table.read_lines(part), table.read_mixes(part)
-    loudness = {mix.video: mix.voice_lufs for mix in mixes}
+    Raise BuildError when one needs MW_DATA and it is unset, its original
+    is missing or a start is no number."""
+    lines = table.read_lines(part)
     grouped: dict[str, list[table.Line]] = {}
     for line in lines:
         grouped.setdefault(line.video, []).append(line)
@@ -128,12 +153,11 @@ def qualifying(part: Path, video_root: Path | None) -> list[Video]:
         if not original.is_file():
             raise BuildError(f"{name}: no original video at {original}")
         try:
-            target = table.seconds(loudness[name])
             clips.sort(key=lambda pair: table.seconds(pair[0].start))
-        except (KeyError, ValueError):
+        except ValueError:
             raise BuildError(f"{name}: run `just check`; the videos check names the bad "
                              "row") from None
-        found.append(Video(name, original, clips, target))
+        found.append(Video(name, original, clips))
     return found
 
 
@@ -166,7 +190,7 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
                                                                        list[str]]:
     """Bring `out/Video` to exactly the qualifying videos (module doc);
     return the names built, kept and removed. `cache` holds the stems."""
-    make_stem = make_stem or demucs_stem(cache)
+    make_stem = make_stem or demucs_stems(cache)
     encode = encode or encode_video
     videos = qualifying(part, video_root)
     folder, records = out / FOLDER, out / RECORDS
@@ -191,17 +215,19 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
         problems = overruns(video, length)
         if problems:
             raise BuildError("\n".join(problems))
-        stem = cache / f"{str(record['original'])[:16]}-{code_stem_key()}.wav"
-        if not stem.is_file():
-            stem.parent.mkdir(parents=True, exist_ok=True)
-            partial = stem.with_name(f"{stem.stem}.{os.getpid()}.part.wav")
-            make_stem(video.original, partial)
-            os.replace(partial, stem)
+        stems = stem_paths(cache, str(record["original"]))
+        if not (stems.music.is_file() and stems.vocals.is_file()):
+            cache.mkdir(parents=True, exist_ok=True)
+            pending = Stems(*(path.with_name(f"{path.stem}.{os.getpid()}.part.wav")
+                              for path in (stems.music, stems.vocals)))
+            make_stem(video.original, pending)
+            os.replace(pending.vocals, stems.vocals)
+            os.replace(pending.music, stems.music)
         folder.mkdir(parents=True, exist_ok=True)
         records.mkdir(parents=True, exist_ok=True)
         note.unlink(missing_ok=True)
         partial = target.with_name(f".{target.name}.{os.getpid()}.part")
-        encode(video, stem, partial)
+        encode(video, stems, partial)
         os.replace(partial, target)
         note.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
         built.append(video.name)
@@ -213,16 +239,24 @@ def code_stem_key() -> str:
     return digest(REQUIREMENTS)[:16]
 
 
+def stem_paths(cache: Path, original_digest: str) -> Stems:
+    """Where an original's stems are cached. The `.music` and `.vocals`
+    suffixes keep an older single music stem (`<key>.wav`) from passing for
+    either."""
+    key = f"{original_digest[:16]}-{code_stem_key()}"
+    return Stems(cache / f"{key}.music.wav", cache / f"{key}.vocals.wav")
+
+
 def run(command: list[str], what: str) -> None:
     result = subprocess.run(command, capture_output=True, text=True, check=False)
     if result.returncode != 0:
         raise BuildError(f"{what} failed: {result.stderr.strip()[-600:]}")
 
 
-def demucs_stem(cache: Path) -> StemMaker:
+def demucs_stems(cache: Path) -> StemMaker:
     """The stem maker that runs Demucs from its environment under `cache`,
     made from `REQUIREMENTS` when missing or made from other pins."""
-    def make(original: Path, stem: Path) -> None:
+    def make(original: Path, stems: Stems) -> None:
         python = demucs_python(cache / "demucs-env")
         with tempfile.TemporaryDirectory(prefix="video-stem-") as work:
             sound = Path(work) / "track.wav"
@@ -230,7 +264,9 @@ def demucs_stem(cache: Path) -> StemMaker:
                  "-vn", "-c:a", "pcm_s16le", str(sound)], f"reading {original.name}'s sound")
             run([str(python), "-I", "-m", "demucs", "--two-stems", "vocals", "-n", "htdemucs",
                  "--shifts", "0", "-o", work, str(sound)], f"Demucs on {original.name}")
-            shutil.move(Path(work) / "htdemucs" / "track" / "no_vocals.wav", stem)
+            made = Path(work) / "htdemucs" / "track"
+            shutil.move(made / "no_vocals.wav", stems.music)
+            shutil.move(made / "vocals.wav", stems.vocals)
     return make
 
 
@@ -252,25 +288,124 @@ def demucs_python(env: Path) -> Path:
 
 def loudness(path: Path) -> float:
     """A file's integrated loudness in LUFS, by ffmpeg's ebur128."""
-    result = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path),
-                             "-af", "ebur128", "-f", "null", "-"],
+    return _measure(["-i", str(path)], "[0:a]ebur128=framelog=quiet[out]", path.name)
+
+
+def _measure(inputs: list[str], graph: str, what: str) -> float:
+    """The integrated loudness of the `[out]` of a filter graph that ends
+    in ebur128."""
+    result = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *inputs,
+                             "-filter_complex", graph, "-map", "[out]", "-f", "null", "-"],
                             capture_output=True, text=True, check=False)
     found = re.findall(r"I:\s+(-?[0-9.]+|-inf) LUFS", result.stderr)
     if result.returncode != 0 or not found or found[-1] == "-inf":
-        raise BuildError(f"measuring {path.name}'s loudness failed")
+        raise BuildError(f"measuring {what}'s loudness failed")
     return float(found[-1])
 
 
-def encode_video(video: Video, stem: Path, target: Path) -> None:
-    """Make the finished video at `target` (module doc): the voice track
-    first, measured and brought to `voice_lufs`, then mixed over the stem
-    and encoded with the original's picture, size, rate and length."""
+def span_loudness(inputs: list[str], graph: str, spans: list[tuple[float, float]],
+                  what: str) -> float:
+    """The integrated loudness of `[a]`, the output of `graph` over
+    `inputs`, cut to `spans` and joined."""
+    count = len(spans)
+    split = "".join(f"[s{index}]" for index in range(count))
+    cuts = "".join(f"[s{index}]atrim={begin:.3f}:{stop:.3f},asetpts=N/SR/TB[p{index}];"
+                   for index, (begin, stop) in enumerate(spans))
+    joined = "".join(f"[p{index}]" for index in range(count))
+    return _measure(inputs, f"{graph};[a]asplit={count}{split};{cuts}"
+                            f"{joined}concat=n={count}:v=0:a=1,ebur128=framelog=quiet[out]",
+                    what)
+
+
+def speech_spans(vocals: Path) -> list[tuple[float, float]]:
+    """Where a voice stem speaks: the spans between silences of at least
+    PAUSE seconds below SILENCE_DB, each at least SHORTEST seconds long."""
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(vocals), "-af",
+                          f"silencedetect=noise={SILENCE_DB}dB:d={PAUSE}", "-f", "null", "-"],
+                         capture_output=True, text=True, check=False).stderr
+    marks = [(kind, float(at))
+             for kind, at in re.findall(r"silence_(start|end): ([0-9.]+)", log)]
+    spans: list[tuple[float, float]] = []
+    begin = 0.0
+    for kind, at in marks:
+        if kind == "start":
+            spans.append((begin, at))
+        else:
+            begin = at
+    if not marks or marks[-1][0] == "end":
+        spans.append((begin, probe_duration(vocals)))
+    return [(left, right) for left, right in spans if right - left >= SHORTEST]
+
+
+# The two sound inputs of a mix, as stereo 44.1 kHz.
+STEREO = "aformat=sample_rates=44100:channel_layouts=stereo"
+
+
+def sound_graph(gain: float) -> str:
+    """The finished sound track `[a]` from the music stem (input 1) and
+    the placed voice (input 2) raised by `gain` dB: what the encode plays
+    and what `solve_gain` measures."""
+    return (f"[1:a]{STEREO}[m];[2:a]volume={gain:.3f}dB[v];"
+            f"[m][v]amix=inputs=2:normalize=0,alimiter=limit={CEILING}:level=false[a]")
+
+
+def solve_gain(measure: Callable[[float], float], target: float, guess: float,
+               name: str) -> float:
+    """The gain in GAIN_RANGE at which `measure` comes within TOLERANCE of
+    `target`. `measure` rises with the gain but not linearly: start at
+    `guess` and take secant steps (a slope of 1 until two points are
+    known); once points lie on both sides of the target, a step that
+    leaves their bracket bisects it instead. Raise BuildError naming the
+    video when a bound of GAIN_RANGE misses the target on its side, or
+    after MAX_STEPS measures."""
+    low_bound, high_bound = GAIN_RANGE
+    points: list[tuple[float, float]] = []
+    gain = min(max(guess, low_bound), high_bound)
+    for _step in range(MAX_STEPS):
+        error = measure(gain) - target
+        if abs(error) <= TOLERANCE:
+            return gain
+        points.append((gain, error))
+        quiet = [level for level, miss in points if miss < 0]
+        loud = [level for level, miss in points if miss > 0]
+        slope = 1.0
+        if len(points) > 1 and points[-1][0] != points[-2][0]:
+            (before, then), (after, now) = points[-2], points[-1]
+            slope = max((now - then) / (after - before), 0.05)
+        step = gain - error / slope
+        if quiet and loud:
+            floor, ceiling = max(quiet), min(loud)
+            if not floor < step < ceiling:
+                step = (floor + ceiling) / 2
+        else:
+            step = min(max(step, low_bound), high_bound)
+            if step == gain:
+                break
+        gain = step
+    reached = ", ".join(f"{target + miss:.1f} at {level:+.1f} dB" for level, miss in points)
+    raise BuildError(f"{name}: no voice gain in {low_bound:+g}..{high_bound:+g} dB brings its "
+                     f"Spanish speech to the English speech's {target:.1f} LUFS (got {reached})")
+
+
+def encode_video(video: Video, stems: Stems, target: Path) -> None:
+    """Make the finished video at `target` (module doc): the clips placed
+    on one voice track, the gain that matches the English speech's
+    loudness found on the sound alone, then the one encode with the
+    original's picture, size, rate and length."""
     end = probe_duration(video.original)
+    english = speech_spans(stems.vocals)
+    if not english:
+        raise BuildError(f"{video.name}: no speech found in its voice stem "
+                         f"({stems.vocals.name}), so nothing to match its loudness to")
+    wanted = span_loudness(["-i", str(video.original)], f"[0:a]{STEREO}[a]", english,
+                           f"{video.name}'s English speech")
+    spanish = [(table.seconds(line.start), table.seconds(line.start) + probe_duration(clip))
+               for line, clip in video.lines]
     with tempfile.TemporaryDirectory(prefix="video-mix-") as work:
         voice = Path(work) / "voice.wav"
         inputs = [arg for _line, clip in video.lines for arg in ("-i", str(clip))]
         delays = "".join(
-            f"[{index}:a]aformat=sample_rates=44100:channel_layouts=stereo,"
+            f"[{index}:a]{STEREO},"
             f"adelay={round(table.seconds(line.start) * 1000)}:all=1[v{index}];"
             for index, (line, _clip) in enumerate(video.lines))
         joined = "".join(f"[v{index}]" for index in range(len(video.lines)))
@@ -279,13 +414,15 @@ def encode_video(video: Video, stem: Path, target: Path) -> None:
              f"{delays}{joined}amix=inputs={len(video.lines)}:normalize=0,"
              f"apad=whole_dur={end:.6f}[out]",
              "-map", "[out]", "-t", f"{end:.6f}", str(voice)], f"placing {video.name}'s lines")
-        gain = video.voice_lufs - loudness(voice)
-        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
-             "-i", str(video.original), "-i", str(stem), "-i", str(voice),
-             "-filter_complex",
-             f"[1:a]aformat=sample_rates=44100:channel_layouts=stereo[m];"
-             f"[2:a]volume={gain:.2f}dB[v];"
-             f"[m][v]amix=inputs=2:normalize=0,alimiter=limit={CEILING}:level=false[a]",
+        sound = ["-i", str(video.original), "-i", str(stems.music), "-i", str(voice)]
+        gain = solve_gain(
+            lambda level: span_loudness(sound, sound_graph(level), spanish,
+                                        f"{video.name}'s Spanish speech"),
+            wanted, wanted - span_loudness(["-i", str(voice)], "[0:a]anull[a]", spanish,
+                                           f"{video.name}'s voice"),
+            video.name)
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *sound,
+             "-filter_complex", sound_graph(gain),
              "-map", "0:v", "-map", "[a]",
              "-c:v", "libvpx", "-b:v", "0", "-crf", "6", "-qmin", "0", "-qmax", "20",
              "-pix_fmt", "yuv420p", "-c:a", "libvorbis", "-q:a", "6",

@@ -418,12 +418,10 @@ and **Rule** (the log entry that holds the why).
 - Guards: every row of `layers/core/video/videos.tsv` names a video under
   `$MW_DATA/Video`, once per line number, a start inside the video and
   after the line before, every field but the note filled, and a voice
-  group that has a voice. Each video with rows has a `mix.tsv` row with a
-  numeric `voice_lufs`. Needs
-  `MW_DATA` once the table has a row. `spell` and `typography` read its
+  group that has a voice. Needs `MW_DATA` once the table has a row. `spell` and `typography` read its
   Spanish, located as `Video:<video stem>/<line>`.
 - Report: none.
-- Fix: edit the row, or add the mix row.
+- Fix: edit the row.
 - Keep: none.
 - Rule: TOOL-0599.
 
@@ -761,9 +759,7 @@ tools write the data files; edit them by hand only where noted.
   speech-to-text and refuses a clip a record plays.
 - `layers/core/video/` (TOOL-0599): `videos.tsv` (video, line, start,
   english, spanish, english_source, voice, note), one row per spoken line
-  of a video; and `mix.tsv` (video, voice_lufs, note), the loudness each
-  video's Spanish voice is brought to. Hand edits are fine; a running
-  voice-ui rereads them. Each promoted line's clip sits beside them as
+  of a video. Hand edits are fine; a running voice-ui rereads it. Each promoted line's clip sits beside them as
   `<video stem>/<line>.mp3`, which only voice-ui writes (TOOL-0600).
 - `layers/<layer>/voice/provenance.json`: how each file was made, a clip
   with its review state or a no-speech mark (TOOL-0507). Only the tools

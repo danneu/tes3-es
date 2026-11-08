@@ -275,8 +275,6 @@ class VideoLineTests(unittest.TestCase):
         self.part = self.root / "part"
         self.part.mkdir()
         self.write_lines("Nerevar renacido.")
-        (self.part / "mix.tsv").write_text("video\tvoice_lufs\tnote\nmw_cavern.bik\t-14.8\t\n",
-                                           encoding="utf-8")
         self.bundle = dataclasses.replace(self.bundle, video_part=self.part)
         self.state.bundles = {"core": self.bundle}
         self.state.layout = mock.MagicMock()
@@ -304,7 +302,7 @@ class VideoLineTests(unittest.TestCase):
         self.assertEqual((first["group"], first["voice"], first["spanish"]),
                          ("Video/mw_cavern", "n/m", "Nerevar renacido."))
         self.assertEqual(first["video"], {"file": "mw_cavern.bik", "line": "1", "start": 0.0,
-                                          "end": 20.5, "loudness": -14.8})
+                                          "end": 20.5})
         self.assertIsNone(self.state.entry("Video/mw_cavern/2.mp3")["video"]["end"])
         self.assertIn({"key": "Video/mw_cavern", "label": "Video/mw_cavern", "kind": "misc"},
                       self.state._catalog.groups)
@@ -316,10 +314,14 @@ class VideoLineTests(unittest.TestCase):
         self.assertEqual(self.cut.call_args.args[1:3], (0.0, 20.5))
         self.assertEqual(self.cut.call_args.args[0].name, "mw_cavern.bik")
 
-    def test_generate_speaks_the_rows_spanish_with_its_voice_at_the_videos_loudness(self) -> None:
+    def test_generate_speaks_the_rows_spanish_with_its_voice_at_its_englishs_loudness(
+            self) -> None:
+        # As any line's: the build, not the take, sets the video's voice level.
+        key, _path = self.state.english_audio(self.state.entry("Video/mw_cavern/1.mp3"))
+        self.fixture.cache.put(key, loudness=-17.5)
         meta = self.state.generate("Video/mw_cavern/1.mp3")
         self.assertEqual((self.voice_sent(), meta["text"]), ("NM", "Nerevar renacido."))
-        self.assertEqual(self.normalize.call_args.args[2], -14.8)
+        self.assertEqual(self.normalize.call_args.args[2], -17.5)
 
     def test_a_tones_override_wins_over_the_rows_voice(self) -> None:
         self.state.set_line_voice("Video/mw_cavern/1.mp3", "d/f")

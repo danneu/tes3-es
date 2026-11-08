@@ -16,10 +16,6 @@ def line(video: str = "mw_cavern.bik", number: str = "1", start: str = "0",
     return table.Line(video, number, start, "Nerevar reborn.", spanish, "owner", voice)
 
 
-def mix(video: str = "mw_cavern.bik", lufs: str = "-14.8") -> table.Mix:
-    return table.Mix(video, lufs)
-
-
 class Fixture(unittest.TestCase):
     def setUp(self) -> None:
         held = tempfile.TemporaryDirectory()
@@ -31,10 +27,8 @@ class Fixture(unittest.TestCase):
         self.part = self.root / "part"
         self.part.mkdir()
 
-    def problems(self, lines: list[table.Line], mixes: list[table.Mix] | None = None,
-                 video_root: Path | None = None) -> list[str]:
-        return check.problems(lines, [mix()] if mixes is None else mixes,
-                              video_root or self.videos, VOICES, lambda _path: 42.0)
+    def problems(self, lines: list[table.Line], video_root: Path | None = None) -> list[str]:
+        return check.problems(lines, video_root or self.videos, VOICES, lambda _path: 42.0)
 
 
 class TableTest(Fixture):
@@ -48,16 +42,15 @@ class TableTest(Fixture):
 
     def test_missing_table_is_empty(self) -> None:
         self.assertEqual(table.read_lines(self.part), [])
-        self.assertEqual(table.read_mixes(self.part), [])
 
     def test_bad_header_and_width_raise(self) -> None:
         (self.part / "videos.tsv").write_text("video\tline\n", encoding="utf-8")
         with self.assertRaises(ValueError):
             table.read_lines(self.part)
-        (self.part / "mix.tsv").write_text("\t".join(table.MIX_HEADER) + "\nx\ty\n",
-                                           encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "mix.tsv:2"):
-            table.read_mixes(self.part)
+        (self.part / "videos.tsv").write_text("\t".join(table.LINE_HEADER) + "\nx\ty\n",
+                                              encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "videos.tsv:2"):
+            table.read_lines(self.part)
 
     def test_clip_path_refuses_a_vo_path(self) -> None:
         with self.assertRaises(ValueError):
@@ -69,7 +62,7 @@ class CheckTest(Fixture):
         self.assertEqual(self.problems([line(), line(number="2", start="20")]), [])
 
     def test_video_not_in_the_data(self) -> None:
-        found = self.problems([line(video="mw_end.bik")], [mix("mw_end.bik")])
+        found = self.problems([line(video="mw_end.bik")])
         self.assertTrue(any("no such video" in problem for problem in found), found)
 
     def test_repeated_line(self) -> None:
@@ -98,14 +91,10 @@ class CheckTest(Fixture):
                                                               voice="Misc/nobody")])
         self.assertEqual(sum("has no voice to speak with" in p for p in found), 2, found)
 
-    def test_mix_row_needed(self) -> None:
-        self.assertTrue(any("mix.tsv" in p for p in self.problems([line()], [])))
-        self.assertTrue(any("mix.tsv" in p for p in self.problems([line()], [mix(lufs="")])))
-
     def test_no_mw_data(self) -> None:
-        found = check.problems([line()], [mix()], None, VOICES, lambda _p: 42.0)
+        found = check.problems([line()], None, VOICES, lambda _p: 42.0)
         self.assertTrue(any("MW_DATA is not set" in p for p in found), found)
-        self.assertEqual(check.problems([], [], None, VOICES), [])
+        self.assertEqual(check.problems([], None, VOICES), [])
 
 
 
