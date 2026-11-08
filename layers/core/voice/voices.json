@@ -87,6 +87,41 @@
       "voice_id": "GUIxvKJDReIE2UZzg0zk",
       "voice_name": "Azura"
     },
+    "Misc/bhlo_raven": {
+      "cloned_from": {
+        "created": "2026-11-08T22:35:13Z",
+        "paths": [
+          "Misc/bHlo_raven001.mp3"
+        ],
+        "sample": "01a1bd4d-0386-76c4-a526-c9ba624a670e"
+      },
+      "effect": {
+        "tails": [
+          [
+            700,
+            0.1
+          ],
+          [
+            1400,
+            0.04
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Cloned from bHlo_raven001 alone (4.5 s): no bank voice has its squawk. The English echoes back as smooth, quiet reverb about 700 ms later; `tails` gives that, where `echoes` sounded robotic.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "W6jHuylvzzIqrxoFQHlw",
+      "voice_name": "Glenmoril raven"
+    },
+    "Misc/bidl_raven": {
+      "voice_from": "Misc/bhlo_raven"
+    },
     "Misc/bm_wildhunt": {
       "cloned_from": {
         "created": "2026-11-08T15:29:47Z",

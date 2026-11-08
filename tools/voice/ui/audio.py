@@ -154,17 +154,34 @@ def _run(command: list[str], what: str) -> None:
         raise RuntimeError(f"ffmpeg failed while {what}: {result.stderr.strip()[:400]}")
 
 
+TAIL_SECONDS = 1.2
+"""How long each of `apply_effect`'s `tails` rings."""
+
+
+def tail_impulse(rate: int) -> str:
+    """A filter graph source labelled [ir]: a reverb burst of seeded white
+    noise, low-passed and fading out exponentially after a short swell, so
+    every take of a voice gets the same tail."""
+    return (f"anoisesrc=r={rate}:seed=7:d={TAIL_SECONDS}:a=1,lowpass=f=2500:p=1,"
+            f"aeval='val(0)*exp(-t/0.25)*min(1\\,t/0.03)'[ir]")
+
+
 def apply_effect(source: Path, destination: Path,
                  layers: Sequence[Sequence[float]] = ((0, 1.0),), gain: float = 1.0,
                  echoes: Sequence[Sequence[float]] = (), bands: Sequence[Sequence[float]] = (),
-                 high_shelf: Sequence[float] | None = None) -> None:
+                 high_shelf: Sequence[float] | None = None,
+                 tails: Sequence[Sequence[float]] = ()) -> None:
     """Write `source` mixed from `layers`, each a copy of it shifted that many
     semitones and kept at the clip's length, at its weight, then `gain`;
     then each of `echoes` (delay ms, gain) added; then each of `bands` (Hz,
-    Q, dB) and `high_shelf` (Hz, dB) as EQ. The vampire
+    Q, dB) and `high_shelf` (Hz, dB) as EQ; then each of `tails` (delay ms,
+    gain) added: the voice convolved with a smooth reverb burst
+    (`tail_impulse`, at unit energy) and delayed, a washed-out echo where
+    `echoes` gives a clean one. The vampire
     effect (catalog.BORROWED_EFFECT) and a voice's `effect` in voices.json
     are its keyword arguments. The layers keep the clip's length; the
-    echoes ring on past its end by their longest delay. The destination's extension picks the
+    echoes ring on past its end by their longest delay, and the tails by
+    theirs plus TAIL_SECONDS. The destination's extension picks the
     format; a wav is 32-bit float, so the mix does not clip before
     `normalize` levels it."""
     probe = subprocess.run(
@@ -191,11 +208,25 @@ def apply_effect(source: Path, destination: Path,
     after += [f"equalizer=f={hz}:t=q:w={q}:g={db}" for hz, q, db in bands]
     if high_shelf:
         after.append(f"highshelf=f={high_shelf[0]}:g={high_shelf[1]}")
+    tail_parts: list[str] = []
+    if tails:
+        longest = max(delay for delay, _ in tails) / 1000 + TAIL_SECONDS
+        after.append(f"apad=pad_dur={longest},asplit=2[dry][wet]")
+        delayed = "".join(f"[t{index}]" for index in range(len(tails)))
+        tail_parts = [
+            tail_impulse(rate),
+            f"[wet][ir]afir=irnorm=2:dry=1:wet=1,asplit={len(tails)}{delayed}",
+            *(f"[t{index}]adelay={delay}:all=1,volume={tail_gain}[d{index}]"
+              for index, (delay, tail_gain) in enumerate(tails)),
+            f"[dry]{''.join(f'[d{index}]' for index in range(len(tails)))}"
+            f"amix=inputs={len(tails) + 1}:normalize=0:duration=first",
+        ]
     graph = ";".join([
         f"[0]asplit={len(layers)}{''.join(f'[{label}]' for label in outputs)}",
         *chains,
         f"{''.join(f'[o{index}]' for index in range(len(layers)))}"
         f"amix=inputs={len(layers)}:normalize=0:weights={weights},{','.join(after)}",
+        *tail_parts,
     ])
     codec = ["-c:a", "pcm_f32le"] if destination.suffix == ".wav" else []
     _run(["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error", "-y",

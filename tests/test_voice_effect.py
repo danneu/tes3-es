@@ -104,6 +104,26 @@ class ApplyEffectTests(unittest.TestCase):
                               capture_output=True, text=True, check=True).stdout.strip()
         self.assertEqual(rate, "22050")
 
+    def test_a_reverb_tail_rings_past_its_delay_and_is_the_same_each_time(self) -> None:
+        work = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        tone = work / "tone.wav"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i",
+                        "sine=frequency=220:sample_rate=22050:duration=1.0", str(tone)],
+                       check=True)
+        first, second = work / "first.wav", work / "second.wav"
+        for out in (first, second):
+            audio.apply_effect(tone, out, tails=[[700, 0.1], [1400, 0.04]])
+        after = audio.probe_duration(first)
+        assert after is not None
+        self.assertAlmostEqual(after, 1.0 + 1.4 + audio.TAIL_SECONDS, delta=0.01)
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        # The voice ends at 1 s; the first tail comes back after 0.7 s.
+        quiet = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(first), "-af",
+                                "atrim=start=1.75:end=2.0,volumedetect", "-f", "null", "-"],
+                               capture_output=True, text=True, check=True).stderr
+        level = float(quiet.split("mean_volume:")[1].split("dB")[0])
+        self.assertGreater(level, -60.0)
+
 
 if __name__ == "__main__":
     unittest.main()

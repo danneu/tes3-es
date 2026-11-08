@@ -1444,3 +1444,11 @@ Rule: a `voice-box-says` row (`layers/<layer>/voice/box-says.tsv`: script, clip,
 Why: WolfDoorScript's clips speak its riddle boxes in full, but the catalog took the Say subtitle ("A booming voice calls out.").
 
 Rejected: `said.tsv` rows (they name DialogueInfo and change the shown text); copying the box text into the row (it would go stale); rewriting the subtitle (the owner keeps it).
+
+## TOOL-0607. A voice's `effect` may add reverb tails, washed-out echoes (2026-11-08, extends TOOL-0602)
+
+Rule: `tails` in a voice's `effect` lists (delay ms, gain) pairs. Each adds the voice convolved with one fixed reverb burst (seeded noise, low-passed, fading out; `tools/voice/ui/audio.py#tail_impulse`) at unit energy, delayed and scaled, so the voice comes back smooth and quiet where `echoes` brings it back clean. The burst is the same on every run, so a remake gives the same take. The Glenmoril raven's voice uses it.
+
+Why: the English raven (`bHlo_raven001`) echoes back as soft reverb about 700 ms later. A dense cluster of `echoes` taps sounded robotic: evenly spaced taps ring at a pitch of their own.
+
+Rejected: dense `echoes` clusters (that ringing); an impulse response file per voice (a binary to keep and review where a burst made in ffmpeg does).
