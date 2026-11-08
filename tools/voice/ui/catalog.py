@@ -657,8 +657,14 @@ def english_audio(entry: dict[str, Any], vo_root: Path, cuts: Path) -> tuple[str
     stem = PurePosixPath(video["file"]).stem
     target = cuts / stem / f"{video['line']}@{bounds}.mp3"
     if not target.is_file():
-        audio.cut(vo_root.parent.parent / "Video" / video["file"], start, end, target)
+        audio.cut(video_original(vo_root, video), start, end, target)
     return f"{entry['key']}@{bounds}", target
+
+
+def video_original(vo_root: Path, video: dict[str, Any]) -> Path:
+    """The original video a video line plays in, in the data folder's
+    `Video` beside its `Sound`."""
+    return vo_root.parent.parent / "Video" / video["file"]
 
 
 def shown_path(path: Path) -> str:

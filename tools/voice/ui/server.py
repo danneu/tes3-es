@@ -27,7 +27,7 @@ import uuid
 from tools.build import record
 from tools.layout import Tree, tree
 from tools.mods import source as mod_source
-from tools.video import table as video_table
+from tools.video import build as video_build, table as video_table
 from tools.voice import clips, lines, pronounce, rebuild as mod_rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
@@ -1521,6 +1521,9 @@ class State:
         twin_of = entry.get("twin_of")
         if twin_of:
             refuse_split_twins(entry)
+        if entry.get("video"):
+            self.refuse_video_overrun(entry, meta.get("duration") or
+                                      audio.probe_duration(normalized))
         bundle.store.promote(real_path, candidate_id, bundle.clip_path(real_path))
         record = {key: value for key, value in meta.items() if key != "created"}
         record.setdefault("source_text", entry["spanish"] or "")
@@ -1538,6 +1541,23 @@ class State:
         self._count_publish()
         self.run_voice_progress()
         return self.file_json(entry)
+
+    def refuse_video_overrun(self, entry: dict[str, Any], take: float | None) -> None:
+        """Refuse a video line's take that runs past the next line's start
+        or the video's end, by the build's own rule
+        (tools/video/build.py#overruns), so a promote never leaves a video
+        the build refuses. A length that cannot be read is left to the
+        build."""
+        video = entry["video"]
+        start, end, where = video["start"] or 0.0, video["end"], "the next line's start"
+        if end is None:
+            end = audio.probe_duration(catalog.video_original(self.vo_root, video))
+            where = "the video's end"
+        if take is None or end is None:
+            return
+        if start + take > end + video_build.SLACK:
+            raise ApiError(f"{entry['path']}: this take ends at {start + take:.2f} s, past "
+                           f"{where} ({end:.2f} s); promote a shorter take", status=409)
 
     def accept_current_text(self, path: str) -> dict[str, Any]:
         """Acknowledge that existing audio still represents the current line."""

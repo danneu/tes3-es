@@ -1390,7 +1390,7 @@ Rejected: keying video lines on `Sound/Vo` clips through `voice-unscripted` (the
 
 ## TOOL-0600. voice-ui voices a video's lines in a Video bank (2026-11-07, plan/261107-1250)
 
-Rule: core's catalog lists each `videos.tsv` row as `Video/<video stem>/<line>.mp3` in the group `Video/<video stem>` (`tools/voice/ui/catalog.py#video_entries`). Its English audio is the original sound track cut to the line, its voice the row's group unless a `voice-tones` row picks another, and its takes are brought to the video's `voice_lufs`. Promoting writes the clip to `layers/core/video/<video stem>/<line>.mp3` with provenance in core's `provenance.json`; a video line takes no no-speech mark. `python3 -m tools.video.move` moved the cavern's takes off `Misc/A2-6_Azura_01.mp3`, which is marked no speech, and its `voice-unscripted` row is gone.
+Rule: core's catalog lists each `videos.tsv` row as `Video/<video stem>/<line>.mp3` in the group `Video/<video stem>` (`tools/voice/ui/catalog.py#video_entries`). Its English audio is the original sound track cut to the line, its voice the row's group unless a `voice-tones` row picks another, and its takes are brought to the video's `voice_lufs`. Promoting writes the clip to `layers/core/video/<video stem>/<line>.mp3` with provenance in core's `provenance.json`; a take past the next line's start or the video's end is refused, by the build's rule (`tools/voice/ui/server.py#State.refuse_video_overrun`); a video line takes no no-speech mark. `tools/video/move.py` moved the cavern's takes off `Misc/A2-6_Azura_01.mp3`, marked no speech.
 
 Why: the owner voices, hears and promotes a video line as any other, and the build reads the promoted clips (plan/261107-1250/D7).
 

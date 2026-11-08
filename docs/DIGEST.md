@@ -235,7 +235,7 @@ line in its commit; one superseding another deletes it and its cite
 - voice-ui reads core's lines again when its plugin files change, before a bank loads or a line is written. (TOOL-0597)
 - A clip no record or Say line plays takes its English and Spanish from `voice-unscripted`, never a played clip; `unscripted` checks the rows, `just transcribe` writes a row's English. (TOOL-0598)
 - A video's spoken lines live in core's `video` part (`videos.tsv`, `mix.tsv`), never as `Sound/Vo` clips, and nothing game-derived is committed; `videos` checks the rows. (TOOL-0599)
-- voice-ui lists each video line in a `Video/<video stem>` bank, its English cut from the video, and promotes its clip into the video part. (TOOL-0600)
+- voice-ui lists each video line in a `Video/<video stem>` bank, its English cut from the video, and promotes its clip into the video part, refusing a take past its slot. (TOOL-0600)
 - A voice's `effect` in voices.json (Azura's echoes, EQ and lower layer) shapes every take it makes; `voice-effect` remakes older takes from their raw files. (TOOL-0602)
 - `just build` makes a video once every line has a clip, deriving its music stem with Demucs, and skips all work while its record of inputs holds; an overrunning clip fails it; the release and the bundle ship it loose. (TOOL-0601)
 - The voice UI caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)

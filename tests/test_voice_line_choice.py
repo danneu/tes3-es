@@ -352,6 +352,20 @@ class VideoLineTests(unittest.TestCase):
         self.assertFalse(clip.exists())
         self.assertIsNone(self.bundle.store.provenance_for(path))
 
+    def test_a_take_past_its_slot_is_refused_at_promote(self) -> None:
+        # Takes are 2.4 s; line 2 starts at 20.5 and runs to the video's end.
+        lengths = {"mw_cavern.bik": 22.0}
+        self.enterContext(mock.patch.object(
+            audio, "probe_duration", side_effect=lambda path: lengths.get(path.name, 2.4)))
+        path = "Video/mw_cavern/2.mp3"
+        take = self.state.generate(path)
+        with self.assertRaisesRegex(server.ApiError, r"ends at 22\.90 s, past the video's end"):
+            self.state.promote(path, take["candidate"])
+        self.assertFalse((self.part / "mw_cavern" / "2.mp3").exists())
+        lengths["mw_cavern.bik"] = 22.9
+        self.state.promote(path, take["candidate"])
+        self.assertTrue((self.part / "mw_cavern" / "2.mp3").is_file())
+
     def test_a_video_line_takes_no_no_speech_mark(self) -> None:
         with self.assertRaisesRegex(server.ApiError, "videos.tsv"):
             self.state.mark_skip("Video/mw_cavern/1.mp3", None)
