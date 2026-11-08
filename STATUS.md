@@ -48,9 +48,10 @@ run. Its unit partition is frozen (written once by `just prose-report
 | books | 0 | (done) | required |
 | voice (mw, tr, bm) | 0 | (done) | required |
 
-Every voiced line is reviewed (DEC-0544, TOOL-0545): b/f in RUN-A421,
-every other bank in RUN-A422 (`just voice-unit all voice-all --skip
-b/f`), not by the plan's topic units. The plan's voice rows stay as they are; the
+Every voiced dialogue line is reviewed (DEC-0544, TOOL-0545): b/f in
+RUN-A421, every other bank in RUN-A422 (`just voice-unit all voice-all
+--skip b/f`), not by the plan's topic units, and the Say subtitles of
+the Scripts those runs missed in RUN-A424 (TOOL-0603). The plan's voice rows stay as they are; the
 table counts are not kept for them.
 
 ### Vanilla engine support
@@ -96,7 +97,10 @@ earlier owner call go to the owner.
   for the owner's new wording, o/m/Atk_OM005, Hlo_OM013, OM050, OM090,
   o/f/Atk_OF005, n/m/Hlo_NM031 to NM039, bHlo_NM005, h/f/Hlo_HF014,
   HF014F, HF028, HF087, HF135, HF135F, HF136; RUN-A423 deleted 356
-  more, named in its commit; the Argonian banks are voiced again. Their lines, and 138079613065014340
+  more, named in its commit; the Argonian banks are voiced again.
+  RUN-A424 deleted, for its new subtitles, Misc/DA_Azura*, tr_azuraend*,
+  and the followers' "¡Oye! ¡Espérame!" (Flw_BF004, DF004, HF004,
+  HM004, OF004, RF004). Their lines, and 138079613065014340
   and 286181469480679397 that shared a deleted clip, play the English;
   `just voice-ui` lists them.
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
@@ -154,6 +158,11 @@ earlier owner call go to the owner.
   spell (disease immunity) are logged on the owner's ruling of
   2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
   effect (DEC-0475(1)).
+- **Errata for a Script's Say clip** (owner, 2026-11-08). devalFollow's
+  "Thank you." plays `d/m/Flw_DM003` ("Careful with that, friend!"),
+  where every other Dark Elf male follower plays `Flw_DM004`; PfP keeps
+  the slip. The errata takes no Script rows (DEC-0431, DEC-0534): extend
+  it to fix a Say's sound path, with a DECISIONS entry, then log this row.
 - **Voice baseline** (owner; draft plan
   `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
   for every spoken line by tone, then use or retake each in voice-ui's

@@ -4,14 +4,99 @@
     "reason": "never played; the speech plays as Video/mw_cavern.bik, voiced as its line Video/mw_cavern/1 (layers/core/video/videos.tsv)",
     "tool": "none"
   },
-  "Misc/Azura End Game.mp3": {
-    "marked": "2026-11-07T22:49:18Z",
-    "reason": "never played; no record, script or video uses it",
-    "tool": "none"
+  "Misc/A2-6_cave_closed.mp3": {
+    "candidate": "01a1b859-2328-7699-8d31-4e5db0dcf3d1",
+    "duration": 5.365,
+    "effect": {
+      "bands": [
+        [
+          140,
+          1,
+          5
+        ],
+        [
+          800,
+          2,
+          -7
+        ],
+        [
+          1500,
+          3,
+          -12
+        ],
+        [
+          3200,
+          1.5,
+          -9
+        ]
+      ],
+      "echoes": [
+        [
+          17.3,
+          0.076
+        ],
+        [
+          23.2,
+          0.15
+        ],
+        [
+          34.8,
+          0.075
+        ],
+        [
+          58.5,
+          0.103
+        ],
+        [
+          99.6,
+          0.07
+        ],
+        [
+          125.0,
+          0.077
+        ],
+        [
+          160.0,
+          0.07
+        ]
+      ],
+      "high_shelf": [
+        7000,
+        6
+      ],
+      "layers": [
+        [
+          0,
+          1.0
+        ],
+        [
+          -5,
+          0.3
+        ]
+      ]
+    },
+    "language_code": "es",
+    "loudness_target": -13.57,
+    "model_id": "eleven_v4",
+    "promoted": "2026-11-08T13:45:40Z",
+    "review": "approved",
+    "reviewed": "2026-11-08T13:45:40Z",
+    "seed": 1309354367,
+    "sent": "La puerta está cerrada, y no se abrirá. La estrella es la llave.",
+    "settings": {
+      "similarity_boost": 0.75,
+      "stability": 0.5
+    },
+    "source_text": "La puerta está cerrada, y no se abrirá. La estrella es la llave.",
+    "text": "La puerta está cerrada, y no se abrirá. La estrella es la llave.",
+    "tone": "neutral",
+    "tool": "elevenlabs",
+    "voice_id": "GUIxvKJDReIE2UZzg0zk",
+    "voice_name": "Azura"
   },
-  "Misc/Azura Leave.mp3": {
-    "marked": "2026-11-07T22:49:19Z",
-    "reason": "never played; no record, script or video uses it",
+  "Misc/Azura End Game.mp3": {
+    "marked": "2026-11-07T23:29:11Z",
+    "reason": "never played; the speech plays as Video/mw_end.bik, voiced as its line Video/mw_end/1 (layers/core/video/videos.tsv)",
     "tool": "none"
   },
   "Misc/CharGen Birth.mp3": {
@@ -139,366 +224,6 @@
     "tool": "manual",
     "voice_id": "W2OHIfnZw1IQrEwqtSuZ",
     "voice_name": "Sococius Ergalla"
-  },
-  "Misc/DA_AzuraComplete.mp3": {
-    "candidate": "01a1b7ce-7976-71c7-b6fa-38c29f86920b",
-    "duration": 15.132,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -17.04,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:16:51Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:16:51Z",
-    "seed": 1264653219,
-    "sent": "Bien hecho, mortal. Has mantenido la integridad de mi apuesta con Sheogorath. Ahora acabará como estaba destinado, y no debido a la intromisión del príncipe daedra. Toma esto, y utilízalo sabiamente.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Bien hecho, mortal. Has mantenido la integridad de mi apuesta con Sheogorath. Ahora acabará como estaba destinado, y no debido a la intromisión del príncipe daedra. Toma esto, y utilízalo sabiamente.",
-    "text": "Bien hecho, mortal. Has mantenido la integridad de mi apuesta con Sheogorath. Ahora acabará como estaba destinado, y no debido a la intromisión del príncipe daedra. Toma esto, y utilízalo sabiamente.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/DA_AzuraFail.mp3": {
-    "candidate": "01a1b820-df37-73e8-a2f7-264955c6dabd",
-    "duration": 12.242,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -16.25,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:30:22Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:30:22Z",
-    "seed": 1210177953,
-    "sent": "Has hecho que pierda mi apuesta, mortal. Ahora, no importa que Sheogorath se entrometiera en el resultado de nuestra apuesta. Has fallado, pero ese parece ser tu destino.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Has hecho que pierda mi apuesta, mortal. Ahora, no importa que Sheogorath se entrometiera en el resultado de nuestra apuesta. Has fallado, pero ese parece ser tu destino.",
-    "text": "Has hecho que pierda mi apuesta, mortal. Ahora, no importa que Sheogorath se entrometiera en el resultado de nuestra apuesta. Has fallado, pero ese parece ser tu destino.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/DA_AzuraIntro1.mp3": {
-    "candidate": "01a1b822-aecf-7049-8f10-7fd723195370",
-    "duration": 31.601,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -18.84,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:32:04Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:32:04Z",
-    "seed": 1843577351,
-    "sent": "Has llegado aquí por una razón, aunque puede que no sepas cuál es. Sheogorath y yo hemos hecho una apuesta. Él sostiene que la soledad provoca la locura, mientras que yo mantengo que permite la paz y la meditación. Para probar esto, mandé a una de mis sacerdotisas a vivir sola en una isla al norte de Dagon Fel. Si sobrevive allí 100 años, siguiendo su vida de oración, mi teoría quedará probada. Si no, Sheogorath gana la apuesta.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Has llegado aquí por una razón, aunque puede que no sepas cuál es. Sheogorath y yo hemos hecho una apuesta. Él sostiene que la soledad provoca la locura, mientras que yo mantengo que permite la paz y la meditación. Para probar esto, mandé a una de mis sacerdotisas a vivir sola en una isla al norte de Dagon Fel. Si sobrevive allí 100 años, siguiendo su vida de oración, mi teoría quedará probada. Si no, Sheogorath gana la apuesta.",
-    "text": "Has llegado aquí por una razón, aunque puede que no sepas cuál es. Sheogorath y yo hemos hecho una apuesta. Él sostiene que la soledad provoca la locura, mientras que yo mantengo que permite la paz y la meditación. Para probar esto, mandé a una de mis sacerdotisas a vivir sola en una isla al norte de Dagon Fel. Si sobrevive allí 100 años, siguiendo su vida de oración, mi teoría quedará probada. Si no, Sheogorath gana la apuesta.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/DA_AzuraIntro2.mp3": {
-    "candidate": "01a1b824-4b85-7198-aa9f-643caa102f2f",
-    "duration": 23.683,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -15.4,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:32:57Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:32:57Z",
-    "seed": 836916871,
-    "sent": "El tiempo casi ha terminado, y ella sigue inalterable. Pero Sheogorath ha intentado inclinar el resultado a su favor. Viaja allí, libera la isla de sus acólitos, y trae de vuelta la prueba de su intromisión. Eso sí, no molestes a la mujer sabia: hacerlo invalidaría nuestra apuesta. Sírveme, y te recompensaré bien.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "El tiempo casi ha terminado, y ella sigue inalterable. Pero Sheogorath ha intentado inclinar el resultado a su favor. Viaja allí, libera la isla de sus acólitos, y trae de vuelta la prueba de su intromisión. Eso sí, no molestes a la mujer sabia: hacerlo invalidaría nuestra apuesta. Sírveme, y te recompensaré bien.",
-    "text": "El tiempo casi ha terminado, y ella sigue inalterable. Pero Sheogorath ha intentado inclinar el resultado a su favor. Viaja allí, libera la isla de sus acólitos, y trae de vuelta la prueba de su intromisión. Eso sí, no molestes a la mujer sabia: hacerlo invalidaría nuestra apuesta. Sírveme, y te recompensaré bien.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
   },
   "Misc/Slpr_003.mp3": {
     "candidate": "01a1b7b9-05d2-7104-9eb3-9437266f84fa",
@@ -844,551 +569,6 @@
     "tool": "elevenlabs",
     "voice_id": "hkXEA5VTOrVWPyy3hnhq",
     "voice_name": "Imperial, male (auto, neutral)"
-  },
-  "Misc/tr_azuraend1.mp3": {
-    "candidate": "01a1b82b-df58-7149-928d-bd57f2bcfdb0",
-    "duration": 20.004,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -11.7,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:41:10Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:41:10Z",
-    "seed": 501080438,
-    "sent": "Lo has hecho bien, mortal. La muerte de Almalexia es una bendición para todo Morrowind, aunque quizá tome tiempo comprenderlo. Sin duda habría traicionado a los Dúnmer, igual que traicionó a todos los que amaba. Esta fue su maldición, y esta fue su ruina.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Lo has hecho bien, mortal. La muerte de Almalexia es una bendición para todo Morrowind, aunque quizá tome tiempo comprenderlo. Sin duda habría traicionado a los dunmer, igual que traicionó a todos los que amaba. Esta fue su maldición, y esta fue su ruina.",
-    "text": "Lo has hecho bien, mortal. La muerte de Almalexia es una bendición para todo Morrowind, aunque quizá tome tiempo comprenderlo. Sin duda habría traicionado a los dunmer, igual que traicionó a todos los que amaba. Esta fue su maldición, y esta fue su ruina.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/tr_azuraend2.mp3": {
-    "candidate": "01a1b82d-077d-7332-89ef-93c906a7fd7a",
-    "direction": "español",
-    "duration": 15.127,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -10.86,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:42:15Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:42:15Z",
-    "seed": 1331020962,
-    "sent": "No llores por Sotha Sil. Se despojó de su mortalidad hace mucho tiempo, y estoy segura de que su muerte fue un gran alivio para él. Estos dioses vivieron con el peso de un poder que ningún mortal estaba destinado a poseer.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "No llores por Sotha Sil. Se despojó de su mortalidad hace mucho tiempo, y estoy segura de que su muerte fue un gran alivio para él. Estos dioses vivieron con el peso de un poder que ningún mortal estaba destinado a poseer.",
-    "text": "No llores por Sotha Sil. Se despojó de su mortalidad hace mucho tiempo, y estoy segura de que su muerte fue un gran alivio para él. Estos dioses vivieron con el peso de un poder que ningún mortal estaba destinado a poseer.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/tr_azuraend3a.mp3": {
-    "candidate": "01a1b82d-83b1-7565-a489-e61bad1c7077",
-    "direction": "español",
-    "duration": 21.777,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -12.49,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:43:02Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:43:02Z",
-    "seed": 1814337818,
-    "sent": "Te queda aún mucho por hacer. Vivec vive, y él aún podría formar parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Te queda aún mucho por hacer. Vivec vive, y él aún podría formar parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "text": "Te queda aún mucho por hacer. Vivec vive, y él aún podría formar parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/tr_azuraend3b.mp3": {
-    "candidate": "01a1b82e-2c49-758c-a5c6-98edd8e3a8b4",
-    "direction": "español",
-    "duration": 22.244,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -12.72,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:43:42Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:43:42Z",
-    "seed": 384150272,
-    "sent": "Te queda aún mucho por hacer. Vivec está muerto, aunque pensé que él formaría parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Te queda aún mucho por hacer. Vivec está muerto, aunque pensé que él formaría parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "text": "Te queda aún mucho por hacer. Vivec está muerto, aunque pensé que él formaría parte de tu futuro. Continúa por la senda que has elegido. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/tr_azuraend3c.mp3": {
-    "candidate": "01a1b82e-cffc-74d4-bea8-fd88e68b4091",
-    "direction": "español",
-    "duration": 23.287,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -11.88,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:44:19Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:44:19Z",
-    "seed": 374642940,
-    "sent": "Tu trabajo en Morrowind no ha acabado, Nerevarine. Vivec aún vive, pero creo que su tiempo se acaba. Protege a mi gente. Defiende estas tierras. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Tu trabajo en Morrowind no ha acabado, Nerevarine. Vivec aún vive, pero creo que su tiempo se acaba. Protege a mi gente. Defiende estas tierras. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "text": "Tu trabajo en Morrowind no ha acabado, Nerevarine. Vivec aún vive, pero creo que su tiempo se acaba. Protege a mi gente. Defiende estas tierras. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
-  },
-  "Misc/tr_azuraend3d.mp3": {
-    "candidate": "01a1b82f-60f2-76ab-afd7-5ab7041bd2e7",
-    "direction": "español",
-    "duration": 22.406,
-    "effect": {
-      "bands": [
-        [
-          140,
-          1,
-          5
-        ],
-        [
-          800,
-          2,
-          -7
-        ],
-        [
-          1500,
-          3,
-          -12
-        ],
-        [
-          3200,
-          1.5,
-          -9
-        ]
-      ],
-      "echoes": [
-        [
-          17.3,
-          0.076
-        ],
-        [
-          23.2,
-          0.15
-        ],
-        [
-          34.8,
-          0.075
-        ],
-        [
-          58.5,
-          0.103
-        ],
-        [
-          99.6,
-          0.07
-        ],
-        [
-          125.0,
-          0.077
-        ],
-        [
-          160.0,
-          0.07
-        ]
-      ],
-      "high_shelf": [
-        7000,
-        6
-      ],
-      "layers": [
-        [
-          0,
-          1.0
-        ],
-        [
-          -5,
-          0.3
-        ]
-      ]
-    },
-    "language_code": "es",
-    "loudness_target": -11.14,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-07T22:45:00Z",
-    "review": "approved",
-    "reviewed": "2026-11-07T22:45:00Z",
-    "seed": 956603669,
-    "sent": "Tu trabajo en Morrowind no ha acabado, Nerevarine. El Tribunal está muerto, y la fe de mi gente está sacudida. Protégelos. Defiende estas tierras. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "Tu trabajo en Morrowind no ha acabado, Nerevarine. El Tribunal está muerto, y la fe de mi gente está sacudida. Protégelos. Defiende estas tierras. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "text": "Tu trabajo en Morrowind no ha acabado, Nerevarine. El Tribunal está muerto, y la fe de mi gente está sacudida. Protégelos. Defiende estas tierras. Los cielos de Mournhold vuelven a estar despejados. Que estas personas no sufran más. Ahora ve, mortal. Abraza tu destino, y ve con mi bendición.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "GUIxvKJDReIE2UZzg0zk",
-    "voice_name": "Azura"
   },
   "Video/mw_cavern/1.mp3": {
     "candidate": "01a1b706-584b-7386-9acb-d67977fafb8b",
@@ -14525,35 +13705,6 @@
     "review": "approved",
     "tool": "none"
   },
-  "b/f/Flw_BF004.mp3": {
-    "candidate": "01a18322-0c3f-702d-8061-3461c9e7c890",
-    "checks": {
-      "english": 1.515,
-      "mean_volume": -16.7,
-      "pause": 0.0,
-      "ratio": 1.162
-    },
-    "duration": 1.76,
-    "loudness_target": -14.65,
-    "model_id": "eleven_v4",
-    "promoted": "2026-10-28T15:32:03Z",
-    "review": "approved",
-    "reviewed": "2026-10-28T15:32:03Z",
-    "seed": 2073297198,
-    "settings": {
-      "similarity_boost": 0.75,
-      "speed": 1.0,
-      "stability": 0.5,
-      "style": 0.0,
-      "use_speaker_boost": true
-    },
-    "source_text": "¡Eh! ¡Espérame!",
-    "text": "¡Eh! ¡Espérame!",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "uZMH4Z18sQuzr3DbzlIY",
-    "voice_name": "Breton, female (auto, neutral, v2)"
-  },
   "b/f/Flw_BF005.mp3": {
     "candidate": "01a1832a-da2c-768b-8ccf-ab0c27c0c73f",
     "checks": {
@@ -26140,27 +25291,6 @@
     },
     "source_text": "Gracias.",
     "text": "Gracias.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "QOxggoXtiDaiVk1RaEI4",
-    "voice_name": "Dark Elf, female (auto, neutral)"
-  },
-  "d/f/Flw_DF004.mp3": {
-    "candidate": "01a18862-b799-70ed-9674-7d6ac2e77219",
-    "direction": "snob",
-    "duration": 1.92,
-    "loudness_target": -11.64,
-    "model_id": "eleven_v4",
-    "promoted": "2026-10-29T15:58:58Z",
-    "review": "approved",
-    "reviewed": "2026-10-29T15:58:58Z",
-    "seed": 1009923981,
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "¡Eh! ¡Espérame!",
-    "text": "¡Eh! ¡Espérame!",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "QOxggoXtiDaiVk1RaEI4",
@@ -64574,29 +63704,6 @@
     "voice_id": "aGw2tSmoGUaNIZjNls99",
     "voice_name": "High Elf, female (auto, neutral)"
   },
-  "h/f/Flw_HF004.mp3": {
-    "candidate": "01a17072-3bc1-753e-b192-a6efedb488b1",
-    "direction": "dainty",
-    "duration": 1.6,
-    "loudness_target": -14.71,
-    "model_id": "eleven_v4",
-    "promoted": "2026-10-25T00:25:13Z",
-    "review": "approved",
-    "seed": 351125681,
-    "settings": {
-      "similarity_boost": 0.75,
-      "speed": 1.0,
-      "stability": 0.5,
-      "style": 0.0,
-      "use_speaker_boost": true
-    },
-    "source_text": "¡Eh! ¡Espérame!",
-    "text": "¡Eh! ¡Espérame!",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "aGw2tSmoGUaNIZjNls99",
-    "voice_name": "High Elf, female (auto, neutral)"
-  },
   "h/f/Flw_HF005.mp3": {
     "candidate": "01a17073-22ad-7105-ba39-2427f333a027",
     "direction": "complain",
@@ -70819,35 +69926,6 @@
     },
     "source_text": "Gracias.",
     "text": "Gracias.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "b4DXTkU1nfuZZyktn035",
-    "voice_name": "High Elf, male (auto, neutral)"
-  },
-  "h/m/Flw_HM004.mp3": {
-    "candidate": "01a19dde-0b0a-79c8-ae54-eda3e3267007",
-    "checks": {
-      "english": 1.829,
-      "mean_volume": -18.2,
-      "pause": 0.0,
-      "ratio": 0.962
-    },
-    "direction": "snob",
-    "duration": 1.76,
-    "language_code": "es",
-    "loudness_target": -16.5,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-02T20:08:20Z",
-    "review": "approved",
-    "reviewed": "2026-11-02T20:08:20Z",
-    "seed": 1677507417,
-    "sent": "¡Eh! ¡Espérame!",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "¡Eh! ¡Espérame!",
-    "text": "¡Eh! ¡Espérame!",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "b4DXTkU1nfuZZyktn035",
@@ -137403,35 +136481,6 @@
     "voice_id": "95wOARZN5Ko2COWqZsb3",
     "voice_name": "Orc, female (auto, neutral)"
   },
-  "o/f/Flw_OF004.mp3": {
-    "candidate": "01a1a844-987c-7251-a080-72c7dace7d02",
-    "checks": {
-      "english": 1.28,
-      "mean_volume": -21.2,
-      "pause": 0.0,
-      "ratio": 1.312
-    },
-    "direction": "gruff",
-    "duration": 1.68,
-    "language_code": "es",
-    "loudness_target": -18.87,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-04T20:35:59Z",
-    "review": "approved",
-    "reviewed": "2026-11-04T20:35:59Z",
-    "seed": 238855332,
-    "sent": "¡Eh! ¡Espérame!",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "¡Eh! ¡Espérame!",
-    "text": "¡Eh! ¡Espérame!",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "95wOARZN5Ko2COWqZsb3",
-    "voice_name": "Orc, female (auto, neutral)"
-  },
   "o/f/Flw_OF005.mp3": {
     "candidate": "01a1a84d-d56d-73af-bec1-7edf3be64005",
     "checks": {
@@ -151032,35 +150081,6 @@
     },
     "source_text": "Gracias.",
     "text": "Gracias.",
-    "tone": "neutral",
-    "tool": "elevenlabs",
-    "voice_id": "03rIgJaql8Ud4JojhWfb",
-    "voice_name": "Redguard, female (auto, neutral)"
-  },
-  "r/f/Flw_RF004.mp3": {
-    "candidate": "01a1a874-06f6-7512-80ab-804c8e0a0a16",
-    "checks": {
-      "english": 1.489,
-      "mean_volume": -16.2,
-      "pause": 0.0,
-      "ratio": 1.236
-    },
-    "direction": "attitude",
-    "duration": 1.84,
-    "language_code": "es",
-    "loudness_target": -13.68,
-    "model_id": "eleven_v4",
-    "promoted": "2026-11-04T21:27:47Z",
-    "review": "approved",
-    "reviewed": "2026-11-04T21:27:47Z",
-    "seed": 1248124990,
-    "sent": "¡Eh! ¡Espérame!",
-    "settings": {
-      "similarity_boost": 0.75,
-      "stability": 0.5
-    },
-    "source_text": "¡Eh! ¡Espérame!",
-    "text": "¡Eh! ¡Espérame!",
     "tone": "neutral",
     "tool": "elevenlabs",
     "voice_id": "03rIgJaql8Ud4JojhWfb",

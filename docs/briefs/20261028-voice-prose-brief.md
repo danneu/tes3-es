@@ -151,7 +151,9 @@ or two wordings the English supports equally.
 1. `just voice-unit <bank|all> <name> [--skip <bank>]` writes the chunks
    (`tmp/batches/voice-<bank>.NNN.json`, TOOL-0545).
 2. Launch translate-batches with the chunks, this brief, writer "opus" (a
-   judgment pass, DEC-0051) and layer "core".
+   judgment pass, DEC-0051) and layer "core". A run with Script items
+   (TOOL-0603) passes `docs/briefs/20261108-voice-say-addendum.md`
+   instead, which points back here.
 3. `just run finish <chunks>`, decide the disputes with the owner and
    patch the verified files, then `just run finish <chunks> --apply
    --decided`. Undo the "unsplit:" pairs as step 9 of
