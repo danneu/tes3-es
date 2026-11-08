@@ -91,9 +91,9 @@ earlier owner call go to the owner.
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the project's end.
-- **Misc clips never voiced** (owner). Every bank line has its clip; 30
-  Misc clips still play the English (bill_*, helsass, duelbegin,
-  tr_highord, tr_royal). 14 have Spanish text to
+- **Misc clips never voiced** (owner). Every bank line has its clip; 22
+  Misc clips still play the English (helsass, duelbegin, tr_highord,
+  tr_royal). 6 have Spanish text to
   voice; the rest (viv_*, chargen dock, some bill_*, bm_wildhunt,
   itsatrap, Dagoth Ur Welcome D, Hit Heart 5) need a transcript and a
   translation first. `just voice-ui` lists them. The wolf door clips

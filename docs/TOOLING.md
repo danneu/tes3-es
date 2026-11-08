@@ -1452,3 +1452,11 @@ Rule: `tails` in a voice's `effect` lists (delay ms, gain) pairs. Each adds the 
 Why: the English raven (`bHlo_raven001`) echoes back as soft reverb about 700 ms later. A dense cluster of `echoes` taps sounded robotic: evenly spaced taps ring at a pitch of their own.
 
 Rejected: dense `echoes` clusters (that ringing); an impulse response file per voice (a binary to keep and review where a burst made in ffmpeg does).
+
+## TOOL-0608. A speaker label on a subtitle is not spoken (2026-11-08)
+
+Rule: a subtitle that is wholly a name, a colon and quoted words (`Larienna: '¡Por fin!…'`) speaks only the quoted words (`tools/voice/ui/catalog.py#spoken_text`). A take sends them alone, and every comparison of a clip with its text (`normalize_voice_text`: voice-text, voice-stale, the clip tools) drops the label. The subtitle keeps it.
+
+Why: a Say shows no speaker, so some Bill scripts name Larienna and Assantus in the subtitle, and their English recordings do not say the name.
+
+Rejected: cutting the label from the Spanish subtitles (the player would lose who speaks, which the English shows); a per-line hinted text (each labelled line would need a row, and voice-text would still compare the label).

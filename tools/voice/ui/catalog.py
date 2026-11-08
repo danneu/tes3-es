@@ -110,9 +110,21 @@ _BLOCK_EDGE = re.compile(r"(?:if|elseif|else|endif|begin|end)\b", re.IGNORECASE)
 # --- path normalization ---------------------------------------------------
 
 
+# A subtitle that is a speaker's name, a colon and the quoted words
+# ("Larienna: '¡Por fin!'"): a Say shows no speaker, so the text names one.
+_SPEAKER_LABEL = re.compile(r"^\s*[A-ZÁÉÍÓÚÑ][\w' -]{0,40}:\s*'(.+)'\s*$", re.DOTALL)
+
+
+def spoken_text(text: str) -> str:
+    """The words a clip says: the quoted words of a speaker-labelled
+    subtitle (`_SPEAKER_LABEL`), else the text (TOOL-0608)."""
+    labelled = _SPEAKER_LABEL.match(text)
+    return labelled.group(1).strip() if labelled else text
+
+
 def normalize_voice_text(text: str) -> str:
     """Normalize synthesis-only spelling and punctuation for stale checks."""
-    letters = re.sub(r"[^a-záéíóúüñ' ]", "", text.lower().replace("-", ""))
+    letters = re.sub(r"[^a-záéíóúüñ' ]", "", spoken_text(text).lower().replace("-", ""))
     collapsed = re.sub(r"(.)\1+", r"\1", letters)
     return " ".join(collapsed.split())
 

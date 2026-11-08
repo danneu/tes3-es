@@ -40,6 +40,16 @@ class VoiceTextTest(unittest.TestCase):
         self.assertEqual(self.found([line("1", "¡Hola, amigo!")], provenance),
                          [("1", "A/M/Hlo_1.mp3")])
 
+    def test_a_speaker_label_on_a_say_subtitle_is_not_spoken(self) -> None:
+        # BILL_FG_Nchurdamz04's subtitle names Larienna; her clip does not.
+        script = {"type": "Script", "id": "Nchurdamz04",
+                  "text": 'Begin Nchurdamz04\r\nSay "Vo\\Misc\\L_1.wav", '
+                          '"Larienna: \'¡Por fin! Una forma de vencer.\'"\r\nEnd'}
+        said = recorded_texts({"Misc/L_1.mp3": {"text": "¡Por fin! Una forma de vencer."}})
+        self.assertEqual(voice_text.say_mismatches([script], said, {}), [])
+        named = recorded_texts({"Misc/L_1.mp3": {"text": "Larienna. ¡Por fin! Una forma de vencer."}})
+        self.assertEqual(len(voice_text.say_mismatches([script], named, {})), 1)
+
     def test_a_say_naming_a_wav_is_held_to_the_mp3_clip_it_plays(self) -> None:
         # DaedraAzura says `Vo\Misc\DA_AzuraIntro1.wav`; the clip is the .mp3.
         script = {"type": "Script", "id": "DaedraAzura",

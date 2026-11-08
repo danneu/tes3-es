@@ -31,6 +31,11 @@ class NormalizationTests(unittest.TestCase):
             catalog.join_key("Misc/chargenboat1.mp3"),
         )
 
+    def test_only_a_whole_labelled_subtitle_loses_its_label(self) -> None:
+        self.assertEqual(catalog.spoken_text("Larienna: 'Adiós, amigo mío.'"), "Adiós, amigo mío.")
+        self.assertEqual(catalog.spoken_text("Nota: dos 'puntos' aquí"), "Nota: dos 'puntos' aquí")
+        self.assertEqual(catalog.spoken_text("Muere como un perro."), "Muere como un perro.")
+
     def test_normalization_keeps_the_extension(self) -> None:
         self.assertEqual(
             catalog.normalize_sound_path("Vo\\Misc\\CharGen Cap1.mp3"),

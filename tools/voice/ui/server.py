@@ -1064,7 +1064,7 @@ class State:
         if tone.error:
             raise ApiError(tone.error, status=400)
         config = tone.voice
-        spoken = (text if text is not None else entry["spanish"]) or ""
+        spoken = catalog.spoken_text((text if text is not None else entry["spanish"]) or "")
         # With no text from the owner, the line's saved hints go back into
         # its Spanish (TOOL-0605), so a group job keeps them as the text box
         # does; when one cannot be placed, the bare Spanish goes and the
