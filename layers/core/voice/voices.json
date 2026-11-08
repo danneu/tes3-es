@@ -546,6 +546,86 @@
     "Misc/ms_vampiremolag": {
       "voice_from": "Misc/da_molagbalintro"
     },
+    "Misc/tr_almaend": {
+      "cloned_from": {
+        "created": "2026-11-08T21:08:49Z",
+        "paths": [
+          "Misc/tr_almaend_2.mp3",
+          "Misc/tr_almaend_4a.mp3",
+          "Misc/tr_almaend_3.mp3",
+          "Misc/tr_almgreet1.mp3",
+          "Misc/tr_almgreet2.mp3",
+          "Misc/tr_almgreet3.mp3"
+        ],
+        "sample": "01a1bcfd-e9fb-775f-8390-4a0b22561a69"
+      },
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.18
+          ],
+          [
+            28,
+            0.15
+          ],
+          [
+            45,
+            0.12
+          ],
+          [
+            68,
+            0.09
+          ],
+          [
+            95,
+            0.07
+          ],
+          [
+            125,
+            0.05
+          ]
+        ],
+        "layers": [
+          [
+            0,
+            1.0
+          ],
+          [
+            -5,
+            0.6
+          ],
+          [
+            -12,
+            0.525
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Cloned from six of her clips (105 s); a one-clip clone was tried first and dropped. The effect (two lower copies, a fourth and an octave down at 75%, and a chamber reverb) was picked by ear like the Daedra princes'. Only some fight lines carry it in the English: the dry ones speak with Misc/tr_almgreet, which holds the same voice with no effect.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "cmDV5Y1q6YHGEVVI8gXc",
+      "voice_name": "Almalexia"
+    },
+    "Misc/tr_almgreet": {
+      "model_id": "eleven_v4",
+      "note": "Almalexia's voice (see Misc/tr_almaend), held here without her final-fight effect: the greetings are dry.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "cmDV5Y1q6YHGEVVI8gXc",
+      "voice_name": "Almalexia"
+    },
     "Misc/wolfdoor": {
       "effect": {
         "echoes": [
