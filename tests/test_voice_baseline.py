@@ -226,6 +226,16 @@ class FillTests(unittest.TestCase):
         self.assertEqual(len(self.state.review_queue()), 3)
         self.state.run_voice_progress.assert_not_called()
 
+    def test_a_fill_sends_a_lines_saved_hints_and_notes_those_it_cannot_place(self) -> None:
+        tones_path = self.bundle.tones_path
+        tones.set_override(tones_path, "n/m/Hlo_2.mp3", hinted="¿Qué [slow] quieres?")
+        tones.set_override(tones_path, "n/m/Hlo_1.mp3", hinted="Lejos [yell] de aquí.")
+        baseline.fill(self.state, ["n/m"])
+        self.assertIn("¿Qué [slow] quieres?", self.sent())
+        self.assertIn("¡Fuera, forastero!", self.sent())
+        self.assertEqual(self.takes("n/m/Hlo_1.mp3")[0]["hints_left_out"], ["[yell]"])
+        self.assertNotIn("hints_left_out", self.takes("n/m/Hlo_2.mp3")[0])
+
     def test_using_a_twins_take_moves_the_twin_onto_it(self) -> None:
         baseline.fill(self.state, ["n/m"])
         take = self.takes("n/m/Hlo_1F.mp3")[0]

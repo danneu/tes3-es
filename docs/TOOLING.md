@@ -1431,7 +1431,7 @@ Rejected: reading the direction from provenance at generate time (a line with no
 
 ## TOOL-0605. A line keeps its promoted take's hints (2026-11-08, extends TOOL-0604)
 
-Rule: a hint is a bracketed span of a take's text its Spanish lacks. Promote and drop add the hints a take starts with to the line's direction, and keep the rest of its text in the `voice-tones` `hinted` column while it holds a hint; a take that replaced the line's own bracket keeps its whole text. voice-ui moves those hints onto the current Spanish by word alignment and fills the text box with the result, warning of hints it could not place and brackets it left out (`tools/voice/hints.py#transplant`). A one-off script set 109 core rows from provenance.
+Rule: a hint is a bracketed span of a take's text its Spanish lacks. Promote and drop add a take's leading hints to the line's direction and keep the rest of its text in the `voice-tones` `hinted` column while it holds a hint; a take that replaced the line's own bracket keeps its whole text. Hints move onto the current Spanish by word alignment (`tools/voice/hints.py#transplant`): voice-ui's text box starts from the result, and a take made without the owner's text (group jobs, `voice-fill`) sends it, or the bare Spanish with `hints_left_out` when a hint does not place.
 
 Why: the owner's hints shaped the delivery, and a drop deleted them with the provenance, so a re-voice of reworded Spanish started bare.
 
