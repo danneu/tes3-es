@@ -91,9 +91,9 @@ earlier owner call go to the owner.
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
   untranslated names. Revisit at the project's end.
-- **Misc clips never voiced** (owner). Every bank line has its clip; 73
-  Misc clips still play the English (shrines, Daedra princes,
-  Almalexia, ravens, performers). 54 have Spanish text to
+- **Misc clips never voiced** (owner). Every bank line has its clip; 52
+  Misc clips still play the English (shrines, Almalexia, ravens,
+  performers). 33 have Spanish text to
   voice; the rest (viv_*, chargen dock, some bill_*, Dagoth Ur Welcome D,
   Hit Heart 5) need a transcript and a translation first. `just voice-ui` lists them. The wolf door clips
   speak their MessageBox, not their Say subtitle (TOOL-0606).

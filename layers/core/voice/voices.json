@@ -210,6 +210,255 @@
       "voice_id": "q76bi1ngovOfImBmiSZC",
       "voice_name": "boatwoman"
     },
+    "Misc/da_boethiahcomplete": {
+      "voice_from": "Misc/da_boethiahintro"
+    },
+    "Misc/da_boethiahintro": {
+      "effect": {
+        "layers": [
+          [
+            0,
+            1.0
+          ],
+          [
+            -5,
+            0.6
+          ],
+          [
+            -12,
+            0.525
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Boethiah's shrine lines: the i/m bank voice with copies a fourth and an octave below at 0.6 and 0.525, the owner's pick by ear (the original's copies are all lower; louder copies crowded the voice).",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "hkXEA5VTOrVWPyy3hnhq",
+      "voice_name": "Boethiah (Imperial male)"
+    },
+    "Misc/da_malacathcomplete": {
+      "voice_from": "Misc/da_malacathintro"
+    },
+    "Misc/da_malacathintro": {
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.18
+          ],
+          [
+            28,
+            0.15
+          ],
+          [
+            45,
+            0.12
+          ],
+          [
+            68,
+            0.09
+          ],
+          [
+            95,
+            0.07
+          ],
+          [
+            125,
+            0.05
+          ]
+        ],
+        "layers": [
+          [
+            0,
+            1.0
+          ],
+          [
+            -12,
+            0.375
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Malacath's shrine lines: the o/m voice Dagoth Ur uses, with one copy an octave below at 0.375 (the owner lowered it from 0.5) and a light stone-chamber reverb, the owner's pick by ear; a fuller stack of copies hid the words.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "y3QfGHQvaGSfqm1bNJkP",
+      "voice_name": "Malacath (Orc male)"
+    },
+    "Misc/da_mehruneschoice": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/da_mehrunescomplete": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/da_mehrunesintro": {
+      "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/da_mephalacomplete": {
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.18
+          ],
+          [
+            28,
+            0.15
+          ],
+          [
+            45,
+            0.12
+          ],
+          [
+            68,
+            0.09
+          ],
+          [
+            95,
+            0.07
+          ],
+          [
+            125,
+            0.05
+          ]
+        ],
+        "layers": [
+          [
+            0,
+            1.0
+          ],
+          [
+            -12,
+            0.375
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Mephala's shrine line: the i/f bank voice with one copy an octave below at 0.375 (the owner lowered it from 0.5) and a light stone-chamber reverb, as Malacath and Molag Bal; the owner's pick by ear.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "YcIPtw1Sy7UBJQuJJnrD",
+      "voice_name": "Mephala (Imperial female)"
+    },
+    "Misc/da_molagbalcomplete": {
+      "voice_from": "Misc/da_molagbalintro"
+    },
+    "Misc/da_molagbalintro": {
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.18
+          ],
+          [
+            28,
+            0.15
+          ],
+          [
+            45,
+            0.12
+          ],
+          [
+            68,
+            0.09
+          ],
+          [
+            95,
+            0.07
+          ],
+          [
+            125,
+            0.05
+          ]
+        ],
+        "layers": [
+          [
+            0,
+            1.0
+          ],
+          [
+            -12,
+            0.375
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Molag Bal's shrine and vampire-cure lines: the o/m voice Dagoth Ur uses, with one copy an octave below at 0.375 (the owner lowered it from 0.5) and a light stone-chamber reverb, as Malacath; the owner's pick by ear.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "y3QfGHQvaGSfqm1bNJkP",
+      "voice_name": "Molag Bal (Orc male)"
+    },
+    "Misc/da_sheogorathcomplete": {
+      "voice_from": "Misc/da_sheogorathintro"
+    },
+    "Misc/da_sheogorathintro": {
+      "cloned_from": {
+        "created": "2026-11-08T19:32:50Z",
+        "paths": [
+          "Misc/DA_SheogorathIntro.mp3",
+          "Misc/DA_SheogorathIntro2.mp3",
+          "Misc/DA_SheogorathComplete.mp3"
+        ],
+        "sample": "01a1bca6-1809-7373-8b6b-32841f01225a"
+      },
+      "effect": {
+        "echoes": [
+          [
+            15,
+            0.3
+          ],
+          [
+            28,
+            0.25
+          ],
+          [
+            48,
+            0.2
+          ],
+          [
+            70,
+            0.15
+          ],
+          [
+            100,
+            0.12
+          ]
+        ]
+      },
+      "model_id": "eleven_v4",
+      "note": "Sheogorath's shrine lines: a voice cloned from his three English clips (ElevenLabs took it without verification), through the wolf door's hall reverb without its slap; the owner's pick by ear.",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "MyCPA7zg8vApmrSGh19l",
+      "voice_name": "Sheogorath"
+    },
     "Misc/dagoth": {
       "model_id": "eleven_v4",
       "note": "The Sixth House sleepers' lines (Dagoth Ulen, Dagoth Uvil, ash ghouls and slaves), not Dagoth Ur's voice by the owner's ear: the i/m bank voice with a strained tag, which the owner preferred to an entranced one.",
@@ -293,6 +542,9 @@
     },
     "Misc/hit_du": {
       "voice_from": "Misc/dagoth ur taunt"
+    },
+    "Misc/ms_vampiremolag": {
+      "voice_from": "Misc/da_molagbalintro"
     },
     "Misc/wolfdoor": {
       "effect": {
