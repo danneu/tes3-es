@@ -11,14 +11,13 @@
 The working board: what is in flight, queued and deferred. A run's
 commit subject ends in its `RUN-A###` token.
 
-## Current position (2026-10-22)
+## Current position (2026-11-09)
 
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
-DEC-0147).
+DEC-0147). Every spoken line, Say clip and video line is voiced in
+Spanish or skipped with a reason (`just voice-ui`).
 Release 0.0.6 (`tes3-es`, `pfp-es` and `expansion-delay-es` zips, one
-shared version since TOOL-0532) is private, for testers. 0.0.5 added the
-sharp buttons in our own font (TOOL-0516), the chained plugin headers
-(TOOL-0559) and the text fixes since (TOOL-0503, TOOL-0505).
+shared version since TOOL-0532) is private, for testers.
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -37,22 +36,8 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 
 ## Queue
 
-### Remaining units
-
-Hand-kept from `layers/core/tables/prose-plan.tsv`, updated with each
-run. Its unit partition is frozen (written once by `just prose-report
---write-plan`); regenerating it shifts units.
-
-| Family | Remaining | Next unit | Priority |
-|---|---:|---|---|
-| books | 0 | (done) | required |
-| voice (mw, tr, bm) | 0 | (done) | required |
-
-Every voiced dialogue line is reviewed (DEC-0544, TOOL-0545): b/f in
-RUN-A421, every other bank in RUN-A422 (`just voice-unit all voice-all
---skip b/f`), not by the plan's topic units, and the Say subtitles of
-the Scripts those runs missed in RUN-A424 (TOOL-0603). The plan's voice rows stay as they are; the
-table counts are not kept for them.
+Every prose unit of `layers/core/tables/prose-plan.tsv` is done, books
+and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 ### Vanilla engine support
 
@@ -100,9 +85,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Release audit** (2026-10-23, RUN-A416). A full read of every spoken
-  line and player-visible script fixed 724 verified findings; a fix to a
-  finding a later read makes takes `docs/briefs/20261023-release-audit-brief.md`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
@@ -120,10 +102,7 @@ earlier owner call go to the owner.
   (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
-  mod-fetch pfp <download>`. Open: the PfP-only lines
-  in the banks core has not cloned (r/f, r/m, w/f, w/m) keep the
-  English until those banks are cloned in core (owner's call); then
-  `just voice-fill <bank>` takes them with core's lines.
+  mod-fetch pfp <download>`.
 - **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
   rewrite of a voiced line (`said.tsv`, brief
   `docs/briefs/20261027-said-brief.md`). Owner, to hear: the lines bracketed "[Gruñe]",
@@ -151,18 +130,14 @@ earlier owner call go to the owner.
   where every other Dark Elf male follower plays `Flw_DM004`; PfP keeps
   the slip. The errata takes no Script rows (DEC-0431, DEC-0534): extend
   it to fix a Say's sound path, with a DECISIONS entry, then log this row.
-- **Voice baseline** (owner; draft plan
-  `docs/plans/impl/261023-0940-voice-baseline.md`): generate a candidate
-  for every spoken line by tone, then use or retake each in voice-ui's
-  review (TOOL-0528).
 - **Voice pronunciations** (plan `docs/plans/impl/261029-0945-voice-pronunciations.md`):
   new takes respell invented names (TOOL-0558); C2, the queue of published
   clips to hear against the table, is next.
 - **Align cache timing** (plan `docs/plans/impl/261105-1316-align-skip.md`,
   TOOL-0594): PO19 and the real-tree PO18 wait for an idle machine; the
   cache stays only if a hit saves at least 6 s (Q3).
-- **Character voices** (owner, deferred 2026-11-08; after the Bloodmoon
-  videos). A Character owns one ElevenLabs voice and links to every clip
+- **Character voices** (owner, deferred 2026-11-08 until the Bloodmoon
+  videos, which are now voiced). A Character owns one ElevenLabs voice and links to every clip
   it speaks, so voice-ui can review one speaker's lines together (Azura,
   Hircine) and later give some NPCs of one race and sex their own voice.
   Named speakers are the easy start; a shared bank clip plays for every
@@ -174,6 +149,8 @@ earlier owner call go to the owner.
 
 ## Conventions worth remembering
 
+- A fix to a finding of a later full read takes the release audit's brief,
+  `docs/briefs/20261023-release-audit-brief.md` (RUN-A416).
 - A sweep keyed on an English word checks the speaker and the English of
   every hit (DEC-0055). Replacing "el X" inside "del
   X" needs a word-boundary aware pattern.
