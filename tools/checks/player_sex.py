@@ -1586,7 +1586,7 @@ def report_twin_clips(undone: list[Undone], index: Index, layer: str, dry_run: b
     from tools.voice.ui import audio, store
     layout = tree()
     work = layout.tmp(layer)
-    voices = store.Store(work, layout.place(layer, "voices"),
+    voices = store.Store(work, layout.place(layer, "characters"),
                          layout.place(layer, "voice-provenance"))
     cache = audio.AudioCache(work / "voice-audio-cache.json")
     verb = "would drop" if dry_run else "dropped"

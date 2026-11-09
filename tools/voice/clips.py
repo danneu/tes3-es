@@ -314,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"voice clips: {error}; nothing changed", file=sys.stderr)
         return 1
     work = layout.tmp(layer)
-    clips = store.Store(work, layout.place(layer, "voices"),
+    clips = store.Store(work, layout.place(layer, "characters"),
                         layout.place(layer, "voice-provenance"))
     if args.command == "prune":
         stale = stale_takes(lines, clips)

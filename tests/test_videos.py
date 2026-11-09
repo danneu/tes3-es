@@ -5,14 +5,15 @@ import unittest
 
 from tools.checks import videos as check
 from tools.video import move, table
+from tools.voice import characters
 from tools.voice.ui import store
 
-VOICES: dict[str, dict[str, object]] = {"Misc/azura": {"voice_id": "abc"},
-                                        "Misc/none": {}}
+# Azura (1) has a voice; 2 has none.
+VOICES = characters.Table({1: {"name": "Azura", "voice_id": "abc"}, 2: {"name": "Mute"}})
 
 
 def line(video: str = "mw_cavern.bik", number: str = "1", start: str = "0",
-         spanish: str = "Nerevar renacido.", voice: str = "Misc/azura") -> table.Line:
+         spanish: str = "Nerevar renacido.", voice: str = "1") -> table.Line:
     return table.Line(video, number, start, "Nerevar reborn.", spanish, "owner", voice)
 
 
@@ -35,7 +36,7 @@ class TableTest(Fixture):
     def test_reads_rows_and_names_paths(self) -> None:
         (self.part / "videos.tsv").write_text(
             "\t".join(table.LINE_HEADER) + "\n"
-            + "mw_cavern.bik\t1\t0\tHi.\tHola.\towner\tMisc/azura\t\n", encoding="utf-8")
+            + "mw_cavern.bik\t1\t0\tHi.\tHola.\towner\t1\t\n", encoding="utf-8")
         [found] = table.read_lines(self.part)
         self.assertEqual(found.path, "Video/mw_cavern/1.mp3")
         self.assertEqual(table.clip_path(self.part, found.path), self.part / "mw_cavern" / "1.mp3")
@@ -87,9 +88,9 @@ class CheckTest(Fixture):
         self.assertTrue(any("empty spanish" in p for p in found), found)
 
     def test_voice_without_a_voice(self) -> None:
-        found = self.problems([line(voice="Misc/none"), line(number="2", start="9",
-                                                              voice="Misc/nobody")])
-        self.assertEqual(sum("has no voice to speak with" in p for p in found), 2, found)
+        found = self.problems([line(voice="2"), line(number="2", start="9", voice="9"),
+                               line(number="3", start="12", voice="Misc/azura")])
+        self.assertEqual(sum("no character with a voice" in p for p in found), 3, found)
 
     def test_no_mw_data(self) -> None:
         found = check.problems([line()], None, VOICES, lambda _p: 42.0)
@@ -107,7 +108,7 @@ class MoveTest(unittest.TestCase):
         held = tempfile.TemporaryDirectory()
         self.addCleanup(held.cleanup)
         root = Path(held.name)
-        self.clips = store.Store(root / "work", root / "voices.json", root / "provenance.json")
+        self.clips = store.Store(root / "work", root / "characters.json", root / "provenance.json")
         self.old_clip = root / "es" / self.OLD
         self.new_clip = table.clip_path(root / "part", self.NEW)
         self.ids = [store.uuid7(), store.uuid7()]

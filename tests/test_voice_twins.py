@@ -35,7 +35,7 @@ def bundle(root: Path, **given: Any) -> server.Bundle:
     audio cache a mock, unless given."""
     parts: dict[str, Any] = {
         "layer": "core", "mod": False, "layout": tree(),
-        "store": store.Store(root / "work", root / "voices.json", root / "provenance.json"),
+        "store": store.Store(root / "work", root / "characters.json", root / "provenance.json"),
         "spanish_root": root / "es", "tones_path": root / "tones.tsv",
         "pronunciations": pronounce.Table(root / "pronunciations.tsv"),
         "audio_cache": mock.MagicMock(), "cache_path": root / "voice-catalog.json",
@@ -72,7 +72,7 @@ class Fixture:
         self.file = self.plugin / "31_Dialogue" / "0001_Hello.json"
         clips.write_records(self.file, records)
         self.audio = root / "es"
-        self.store = store.Store(root / "work", root / "voices.json", root / "provenance.json")
+        self.store = store.Store(root / "work", root / "characters.json", root / "provenance.json")
         self.cache = audio.AudioCache(root / "work" / "cache.json")
 
     def clip(self, key: str, text: str, candidate: str | None = None) -> None:

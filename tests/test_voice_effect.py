@@ -1,4 +1,4 @@
-"""A voice's `effect` in voices.json: each take of a line that speaks with
+"""A character's `effect`: each take of a line that speaks with
 it goes through it, and `just voice-effect` remakes older takes from their
 raw files (tools/voice/effect.py). The API and the audio tools are stubbed,
 as in test_voice_baseline, except the one real ffmpeg run."""
@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import test_voice_baseline
-from tools.voice import effect
+from tools.voice import baseline, effect
 from tools.voice.ui import audio, catalog, store
 
 ECHO: dict[str, Any] = {"layers": [[0, 1.0], [-5, 0.3]], "echoes": [[23.2, 0.15]],
@@ -24,8 +24,11 @@ class VoiceEffectTests(unittest.TestCase):
     setUp = test_voice_baseline.VampireFillTests.setUp
     use = test_voice_baseline.VampireFillTests.use
 
+    def character(self, group: str) -> int:
+        return baseline.character_id(self.state, group)
+
     def give_effect(self, given: dict[str, Any] | None) -> None:
-        self.bundle.store.set_voice("d/f", {"voice_id": "DF", "voice_name": "Dunmer",
+        self.bundle.store.set_group_voice("d/f", {"voice_id": "DF", "voice_name": "Dunmer",
                                             "effect": given or {}})
 
     def test_a_take_goes_through_its_voices_effect_after_the_vampire_one(self) -> None:
@@ -41,7 +44,7 @@ class VoiceEffectTests(unittest.TestCase):
 
     def test_a_save_without_an_effect_keeps_it(self) -> None:
         self.give_effect(ECHO)
-        saved = self.bundle.store.set_voice("d/f", {"voice_id": "DF2"})
+        saved = self.bundle.store.set_group_voice("d/f", {"voice_id": "DF2"})
         self.assertEqual(saved["effect"], ECHO)
 
     def test_the_remake_brings_old_takes_and_the_promoted_clip_to_the_effect(self) -> None:
@@ -53,7 +56,7 @@ class VoiceEffectTests(unittest.TestCase):
                                                 "review": store.REVIEW_APPROVED})
         self.vampirize.assert_not_called()
         self.give_effect(ECHO)
-        done = effect.remake(self.state, "d/f")
+        done = effect.remake(self.state, self.character("d/f"))
         self.assertEqual(sorted(done.takes), sorted(f"{path} {take['candidate']}"
                                                     for take in (first, second)))
         self.assertEqual((done.clips, done.missing), ([path], []))
@@ -65,16 +68,16 @@ class VoiceEffectTests(unittest.TestCase):
         self.assertEqual(self.bundle.clip_path(path).read_bytes(), b"vampire mp3")
         # The takes match the effect now, so a second run does no work.
         self.vampirize.reset_mock()
-        self.assertEqual(effect.remake(self.state, "d/f").takes, [])
+        self.assertEqual(effect.remake(self.state, self.character("d/f")).takes, [])
         self.vampirize.assert_not_called()
 
     def test_the_remake_leaves_a_take_another_voice_made(self) -> None:
         path = "d/f/Atk_DF001.mp3"
-        self.state.set_line_voice(path, "n/m")
+        self.state.set_line_character(path, str(self.character("n/m")))
         self.state.generate(path)
-        self.state.set_line_voice(path, "")
+        self.state.set_line_character(path, "")
         self.give_effect(ECHO)
-        self.assertEqual(effect.remake(self.state, "d/f").takes, [])
+        self.assertEqual(effect.remake(self.state, self.character("d/f")).takes, [])
 
     def test_a_take_with_no_raw_file_is_reported_and_kept(self) -> None:
         path = "d/f/Atk_DF001.mp3"
@@ -82,7 +85,7 @@ class VoiceEffectTests(unittest.TestCase):
         raw, normalized, _meta = self.bundle.store.candidate_files(path, take["candidate"])
         raw.unlink()
         self.give_effect(ECHO)
-        done = effect.remake(self.state, "d/f")
+        done = effect.remake(self.state, self.character("d/f"))
         self.assertEqual((done.takes, done.missing), ([], [f"{path} {take['candidate']}"]))
         self.assertEqual(normalized.read_bytes(), b"mp3")
 

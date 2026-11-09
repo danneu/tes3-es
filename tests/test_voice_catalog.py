@@ -286,14 +286,14 @@ class StoreTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
 
     def test_voice_configs_round_trip_with_defaults_filled_in(self) -> None:
-        written = self.store.set_voice("d/m", {"voice_id": "v1", "voice_name": "Someone"})
+        written = self.store.set_group_voice("d/m", {"voice_id": "v1", "voice_name": "Someone"})
         self.assertEqual(written["model_id"], eleven.DEFAULT_MODEL)
         self.assertEqual(written["settings"], store.DEFAULT_SETTINGS)
         self.assertNotIn("note", written)
-        self.store.set_voice("Misc/chargen cap", {"voice_id": "v2", "note": "by hand"})
-        self.assertEqual(sorted(self.store.voices()), ["Misc/chargen cap", "d/m"])
-        self.assertEqual(self.store.voice_for("d/m"), written)
-        self.assertIsNone(self.store.voice_for("a/f"))
+        self.store.set_group_voice("Misc/chargen cap", {"voice_id": "v2", "note": "by hand"})
+        self.assertEqual(sorted(self.store.characters().groups), ["Misc/chargen cap", "d/m"])
+        self.assertEqual(self.store.group_character("d/m"), {**written, "name": "d/m"})
+        self.assertIsNone(self.store.group_character("a/f"))
 
     def test_provenance_reads_see_other_writers_and_hand_out_copies(self) -> None:
         path = "b/m/Hlo_BM001.mp3"
@@ -605,7 +605,7 @@ class DeleteOtherCandidatesTests(unittest.TestCase):
             root = Path(tmp)
             (root / "voice").mkdir()
             (root / "voice" / "provenance.json").write_text("{}\n", encoding="utf-8")
-            (root / "voice" / "voices.json").write_text('{"groups": {}}\n', encoding="utf-8")
+            (root / "voice" / "characters.json").write_text('{"groups": {}}\n', encoding="utf-8")
             st = store_mod.Store(root)
             path = "b/m/Hlo_BM001.mp3"
             ids = [store_mod.uuid7() for _ in range(3)]

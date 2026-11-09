@@ -1,23 +1,32 @@
 #!/usr/bin/env python3
-"""The voice baseline: clone a bank's voice, then fill its lines (plan/261023-0940).
+"""The voice baseline: clone a character's voice, then fill its lines (plan/261023-0940).
 
-`clone` gives a bank with no voice one (plan/261023-0940/D7). It samples the
-bank's longest neutral English lines within ElevenLabs' instant-cloning limits
-(`tools/voice/ui/server.py#check_sample_limits`), clones the sample, saves
-the voice, and generates one test line per tone as a voice-ui candidate for
-the owner to audition. A test line is sent with its own direction, if any:
-a tone has none (TOOL-0527). A tone the owner dislikes is re-cloned by hand
-in voice-ui before the bank is filled.
+Both commands take a character id or a group key. A character's lines are
+those that speak as it (tools/voice/characters.py), in every group, video
+and layer (tools/voice/tones.py#resolve, plan/261109-1221/D10). `clone`
+reads a group key as its default character, made and named after the group
+when it has none; `fill` reads one as the group's lines, each speaking as
+its own character, as a bank fill always has (`v` speaks as the race banks
+its file names code, TOOL-0593).
 
-It stops when the bank already has a voice or the account has no free voice
-slot: the tools never delete an ElevenLabs voice, and freeing a slot is the
-owner's call (plan/261023-0940/I5).
+`clone` gives a character with no voice one (plan/261023-0940/D7). It
+samples the character's longest neutral English lines within ElevenLabs'
+instant-cloning limits (`tools/voice/ui/server.py#check_sample_limits`),
+leaving out a borrowing bank's lines, whose English went through the vampire
+effect (TOOL-0593); clones the sample, saves the voice, and generates one
+test line per tone as a voice-ui candidate for the owner to audition. A test
+line is sent with its own direction, if any: a tone has none (TOOL-0527). A
+tone the owner dislikes is re-cloned by hand in voice-ui before the
+character is filled.
 
-`fill` gives every line of the named banks, in the order given, one
-candidate for the owner to review (TOOL-0528). A bank holds every layer's
-lines (plan/261103-1304/D8): each take is written to the layer that owns
-its line's path, with core's voice for the bank; `--layer` fills only that
-layer's lines. Before it reads the catalog it rebuilds every stale mod
+It stops when the character already has a voice or borrows one, or the
+account has no free voice slot: the tools never delete an ElevenLabs voice,
+and freeing a slot is the owner's call (plan/261023-0940/I5).
+
+`fill` gives every line of the named characters, in the order given, one
+candidate for the owner to review (TOOL-0528). Each take is written to the
+layer that owns its line's path, with core's character
+(plan/261103-1304/D8); `--layer` fills only that layer's lines. Before it reads the catalog it rebuilds every stale mod
 layer it fills (`tools/voice/rebuild.py`; none with `--layer core`), so
 their lines are writable; a failed rebuild, or a layer still read-only
 after it, stops the run before it spends a credit (plan/261104-1610/D1).
@@ -35,7 +44,7 @@ promoting it is refused. Each take is the line's tone and its own direction
 of each line it takes. Given more than once, each makes its own take of a
 line, in order, `""` one with no direction; the last stays the line's
 saved direction. `--tone` takes only lines of one tone, `--limit` at
-most that many lines over the run, spread over each bank. It never
+most that many lines over the run, spread over each character. It never
 overwrites a clip, a no-speech mark, a candidate or a voice.
 
 A kill loses at most the takes in flight: a take lives in its layer's tmp
@@ -58,12 +67,12 @@ first.
 
 Both commands run the voice UI's own code in-process
 (`tools/voice/ui/server.py#State`), so `just voice-ui` need not be running.
-`clone` takes no layer: voices are core's, and a mod layer speaks with them
-(TOOL-0568).
+`clone` takes no layer: characters are core's, and a mod layer speaks with
+them (TOOL-0568, plan/261109-1221/D11).
 
 Usage:
-    python3 -m tools.voice.baseline clone <bank> [--tone TONE] [--dry-run]
-    python3 -m tools.voice.baseline fill <bank>... [--layer ID] [--floor PCT]
+    python3 -m tools.voice.baseline clone <character> [--tone TONE] [--dry-run]
+    python3 -m tools.voice.baseline fill <character>... [--layer ID] [--floor PCT]
         [--rate CREDITS] [--tone TONE] [--limit N] [--direction TEXT]... [--dry-run]
 """
 from __future__ import annotations
@@ -78,7 +87,7 @@ import string
 import sys
 from typing import Any
 
-from tools.voice import lines as layer_lines, rebuild, tones
+from tools.voice import characters, lines as layer_lines, rebuild, tones
 from tools.voice.ui import audio, catalog, eleven, server, store
 
 # Credits charged per character sent until PO2 measures v4
@@ -113,30 +122,62 @@ class Audition:
     candidate: str
 
 
-def bank_entries(state: server.State, bank: str,
+def character_id(state: server.State, name: str) -> int:
+    """The character a command names: an id, or a group key for its default
+    character (module doc)."""
+    table = state.core().store.characters()
+    if name.strip().isdigit():
+        cid = int(name)
+        if cid not in table.characters:
+            raise BaselineError(f"no character {cid}")
+        return cid
+    if name in table.groups:
+        return table.groups[name]
+    raise BaselineError(f"{name} is no character id and no group with a default character")
+
+
+def character_entries(state: server.State, cid: int,
+                      layer: str | None = None) -> list[dict[str, Any]]:
+    """The catalog entries that speak as a character, every layer's or only
+    one layer's (plan/261109-1221/D10)."""
+    table = state.core().store.characters()
+    overrides = state.tone_overrides()
+    return [entry for entry in state.catalog().files
+            if (layer is None or state.bundle_for(entry).layer == layer)
+            and state.line_tone(entry, table, overrides).character == cid]
+
+
+def group_label(state: server.State, key: str) -> str | None:
+    """A catalog group's label, None for a key that is no group."""
+    return next((group["label"] for group in state.catalog().groups if group["key"] == key),
+                None)
+
+
+def fill_entries(state: server.State, target: str,
                  layer: str | None = None) -> list[dict[str, Any]]:
-    """Return a voice bank's catalog entries, every layer's or only those
-    of one layer; refuse a key that is no bank."""
-    built = state.catalog()
-    kinds = {group["key"]: group["kind"] for group in built.groups}
-    if kinds.get(bank) != "bank":
-        raise BaselineError(f"{bank} is not a voice bank; the banks are race/sex keys "
-                            f"such as d/m (Misc groups get a voice by hand)")
-    return [entry for entry in built.files if entry["group"] == bank
+    """The lines a fill target names (module doc): a character's, or a
+    group's; every layer's or only one layer's."""
+    if target.strip().isdigit():
+        return character_entries(state, character_id(state, target), layer)
+    if group_label(state, target) is None:
+        raise BaselineError(f"{target} is no character id and no group")
+    return [entry for entry in state.catalog().files if entry["group"] == target
             and (layer is None or state.bundle_for(entry).layer == layer)]
 
 
 def pick_sample(state: server.State, entries: list[dict[str, Any]],
                 tone: str = tones.DEFAULT_TONE) -> list[dict[str, Any]]:
-    """Return the bank's longest lines of one tone that fit the cloning
-    limits, longest first. Twins are left out: they replay their male line's
-    audio. A line that repeats more than MAX_SHARED_WORDS words in a row of
-    a line already picked is left out too: the sample must not say the same
-    speech twice. So is a grunt candidate or a line with no English text."""
+    """Return the character's longest lines of one tone that fit the
+    cloning limits, longest first. Twins are left out: they replay their
+    male line's audio. So are a borrowing bank's lines (module doc). A line
+    that repeats more than MAX_SHARED_WORDS words in a row of a line already
+    picked is left out too: the sample must not say the same speech twice.
+    So is a grunt candidate or a line with no English text."""
     toned = [entry for entry in entries
              if not entry.get("twin_of") and tones.prefix_tone(entry["path"]) == tone
+             and entry["group"] not in catalog.BORROWING_BANKS
              and (entry["english"] or "").strip() and not catalog.grunt_candidate(entry)]
-    cache = state.core().audio_cache  # a clone sample is the bank's (plan/261103-1304/D10)
+    cache = state.core().audio_cache  # a clone sample is core's (plan/261103-1304/D10)
     sources = [state.english_audio(entry) for entry in toned]
     cache.warm_durations([item for item in sources if item[1].is_file()])
     timed: list[tuple[float, dict[str, Any]]] = []
@@ -160,7 +201,7 @@ def pick_sample(state: server.State, entries: list[dict[str, Any]],
         picked.append(entry)
         total += seconds
     if not picked:
-        raise BaselineError(f"the bank has no {tone} English line to sample")
+        raise BaselineError(f"the character has no {tone} English line to sample")
     return picked
 
 
@@ -196,36 +237,51 @@ def audition_line(entries: list[dict[str, Any]], tone: str) -> dict[str, Any] | 
     return lines[len(lines) // 2] if lines else None
 
 
-def clone(state: server.State, bank: str, dry_run: bool = False,
+def clone(state: server.State, name: str, dry_run: bool = False,
           tone: str = tones.DEFAULT_TONE) -> list[Audition]:
-    """Clone a bank's voice, save its tones and make one test take per tone.
+    """Clone a character's voice, save its tones and make one test take per
+    tone.
 
     With another tone than the default, clone that tone its own voice from
-    the bank's lines of that tone, for a bank that has its base voice: the
-    tone's lines then speak with it, and one test take of the tone is made."""
+    the character's lines of that tone, for a character that has its base
+    voice: the tone's lines then speak with it, and one test take of the
+    tone is made."""
     if tone not in tones.TONES:
         raise BaselineError(f"unknown tone {tone!r}; use one of {', '.join(tones.TONES)}")
     core = state.core()
     try:
-        core.store.own_voices()
+        core.store.own_characters()
     except ValueError as error:
         raise BaselineError(str(error)) from error
-    entries = bank_entries(state, bank)
-    if bank in catalog.BORROWING_BANKS:
-        raise BaselineError(f"{bank} borrows each line's voice from the race bank its file "
-                            f"name codes (TOOL-0593); clone that bank instead")
-    base = core.store.voice_for(bank) or {}
+    if name in catalog.BORROWING_BANKS:
+        raise BaselineError(f"{name} borrows each line's character from the race bank its "
+                            f"file name codes (TOOL-0593); clone that bank instead")
+    table = core.store.characters()
+    group = None if name.strip().isdigit() or name in table.groups else group_label(state, name)
+    cid = None if group is not None else character_id(state, name)
+    label = group if group is not None else table.name(cid)
+    base = table.characters[cid] if cid is not None else {}
+    if base.get("voice_from"):
+        lent = characters.parse_id(base["voice_from"])
+        raise BaselineError(f"{label} borrows {table.name(lent)}'s voice; clone that "
+                            f"character ({lent}) instead")
     own = tone != tones.DEFAULT_TONE
     if not own and base.get("voice_id"):
-        raise BaselineError(f"{bank} already has a voice; re-clone it by hand in voice-ui")
+        raise BaselineError(f"{label} already has a voice; re-clone it by hand in voice-ui")
     if own and not base.get("voice_id"):
-        raise BaselineError(f"{bank} has no voice yet; clone its {tones.DEFAULT_TONE} voice first")
+        raise BaselineError(f"{label} has no voice yet; clone its {tones.DEFAULT_TONE} "
+                            f"voice first")
     if own and ((base.get("tones") or {}).get(tone) or {}).get("voice_id"):
-        raise BaselineError(f"{bank}'s {tone} tone already has its own voice")
+        raise BaselineError(f"{label}'s {tone} tone already has its own voice")
+    # A group with no character yet: its lines that pick none speak as the
+    # one the clone makes.
+    entries = (character_entries(state, cid) if cid is not None
+               else [entry for entry in fill_entries(state, name)
+                     if not state.line_tone(entry).chosen])
     picked = pick_sample(state, entries, tone)
     seconds = sum(core.audio_cache.duration(*state.english_audio(entry)) or 0.0
                   for entry in picked)
-    print(f"{bank}: sample of {len(picked)} {tone} lines, {seconds:.1f} s")
+    print(f"{label}: sample of {len(picked)} {tone} lines, {seconds:.1f} s")
     for entry in picked:
         print(f"  {catalog.english_path(entry)}  {entry['english']}")
     if dry_run:
@@ -235,53 +291,56 @@ def clone(state: server.State, bank: str, dry_run: bool = False,
     if free_slots(state.client) <= 0:
         raise BaselineError("the ElevenLabs account has no free voice slot; free one by "
                             "hand (the tools never delete a voice) and run this again")
-    label = next(group["label"] for group in state.catalog().groups if group["key"] == bank)
-    name = f"{label} (auto, {tone})"
+    voice_name = f"{label} (auto, {tone})"
     # A run killed between cloning and saving leaves a voice in the account
-    # that no bank names; cloning again would hold a second slot.
+    # that no character names; cloning again would hold a second slot.
     orphans = [voice["voice_id"] for voice in state.client.voices(refresh=True)
-               if voice["name"] == name]
+               if voice["name"] == voice_name]
     if orphans:
-        raise BaselineError(f"the account already has {name!r} ({', '.join(orphans)}), "
+        raise BaselineError(f"the account already has {voice_name!r} ({', '.join(orphans)}), "
                             f"likely from an interrupted clone; delete it by hand or "
-                            f"assign it to {bank} in voice-ui, then run this again")
-    sample = state.build_sample(bank, [entry["path"] for entry in picked])
+                            f"assign it to {label} in voice-ui, then run this again")
+    if cid is None:
+        cid = core.store.default_for(name, label)
+    # A group's samples sit with those voice-ui builds for it.
+    key = sample_key(cid) if name.strip().isdigit() else name
+    sample = state.build_sample(key, [entry["path"] for entry in picked])
     if own:
-        mp3, _meta = core.store.sample_files(bank, sample["sample"])
+        mp3, _meta = core.store.sample_files(key, sample["sample"])
         made = state.client.add_voice(
-            name=name, sample_name=f"{bank.replace('/', '_')}-{sample['sample']}.mp3",
+            name=voice_name, sample_name=f"{key.replace('/', '_')}-{sample['sample']}.mp3",
             sample=mp3.read_bytes(), description="",
-            labels={"project": "tes3-es", "group": bank}, remove_background_noise=False)
+            labels={"project": "tes3-es", "character": str(cid)},
+            remove_background_noise=False)
         voice = dict(base)
         voice["tones"] = dict(voice.get("tones") or {})
         own_tone = dict(voice["tones"].get(tone) or {})
-        own_tone.update(voice_id=made["voice_id"], voice_name=name)
+        own_tone.update(voice_id=made["voice_id"], voice_name=voice_name)
         voice["tones"][tone] = own_tone
-        core.store.set_voice(bank, voice)
-        print(f"{bank}: {tone} voice {made['voice_id']} saved")
+        core.store.set_voice(cid, voice)
+        print(f"{label}: {tone} voice {made['voice_id']} saved")
         names: tuple[str, ...] = (tone,)
     else:
-        made = state.create_voice(bank, sample["sample"], name)
-        print(f"{bank}: voice {made['voice_id']} saved")
+        made = state.create_voice(key, sample["sample"], voice_name, character=cid)
+        print(f"{label}: voice {made['voice_id']} saved")
         names = tones.TONES
     takes: list[Audition] = []
-    # A line whose own pick is another group's voice would test that voice
-    # (plan/261106-1602/D10).
-    voices = core.store.voices()
-    overrides = state.tone_overrides()
-    speaking = [entry for entry in entries
-                if state.line_tone(entry, voices, overrides).group == bank]
     for name in names:
-        entry = audition_line(speaking, name)
+        entry = audition_line(entries, name)
         if entry is None:
-            print(f"  {name}: no line with Spanish text that speaks with {bank}'s voice to test")
+            print(f"  {name}: no line with Spanish text that speaks as {label} to test")
             continue
         meta = state.generate(entry["path"])
         takes.append(Audition(name, entry["path"], entry["spanish"], str(meta["candidate"])))
         print(f"  {name}: {entry['path']}  {entry['spanish']}")
-    print(f"audition them in `just voice-ui`, group {bank}; re-clone a tone there "
-          f"before filling the bank")
+    print(f"audition them in `just voice-ui`, review; re-clone a tone there before "
+          f"filling {label}")
     return takes
+
+
+def sample_key(cid: int) -> str:
+    """Where a character's clone samples are kept (store.Store.sample_dir)."""
+    return f"characters/{cid}"
 
 
 # --- fill -------------------------------------------------------------------
@@ -307,7 +366,7 @@ class Budget:
 
 @dataclass
 class Report:
-    """What one fill did, per bank: `filled` counts the lines given a
+    """What one fill did, per target as named: `filled` counts the lines given a
     candidate (in a dry run, to be given one), and `layers` splits that
     count by the layer each line is written to. `rebuilt` names the mod
     layers rebuilt first (in a dry run, to be rebuilt)."""
@@ -377,7 +436,7 @@ def auto_mark(state: server.State, entries: list[dict[str, Any]],
 
 def unfilled(state: server.State, entries: list[dict[str, Any]],
              report: Report) -> list[dict[str, Any]]:
-    """The bank's lines to take: Spanish text, no clip, no no-speech mark
+    """The lines to take: Spanish text, no clip, no no-speech mark
     and no unheard candidate of the line's current text: a take made before
     the text changed says the old words. Female twins whose texts differ are
     left out and reported."""
@@ -456,7 +515,7 @@ def suspicions(checks: dict[str, Any], norm: float) -> list[str]:
     ratio = checks.get("ratio")
     if (isinstance(ratio, float) and checks.get("english", 0.0) >= RATIO_MIN_ENGLISH
             and not norm / RATIO_SPREAD <= ratio <= norm * RATIO_SPREAD):
-        found.append(f"length ratio {ratio} against the bank's {norm:.2f}")
+        found.append(f"length ratio {ratio} against the usual {norm:.2f}")
     if checks.get("pause", 0.0) > MAX_PAUSE:
         found.append(f"a {checks['pause']} s pause")
     volume = checks.get("mean_volume")
@@ -465,14 +524,14 @@ def suspicions(checks: dict[str, Any], norm: float) -> list[str]:
     return found
 
 
-def bank_ratios(state: server.State, bank: str) -> list[float]:
-    """The length ratios already recorded for a bank's clips, in every layer
-    (plan/261103-1304/D8)."""
-    prefix = bank.casefold() + "/"
-    return [float(entry["checks"]["ratio"]) for path, entry in state.provenance().items()
-            if path.casefold().startswith(prefix) and isinstance(entry, dict)
-            and isinstance(entry.get("checks"), dict)
-            and isinstance(entry["checks"].get("ratio"), (int, float))]
+def recorded_ratios(state: server.State, entries: list[dict[str, Any]]) -> list[float]:
+    """The length ratios already recorded for the entries' clips, in every
+    layer (plan/261103-1304/D8)."""
+    paths = {entry["path"] for entry in entries}
+    return [float(made["checks"]["ratio"]) for path, made in state.provenance().items()
+            if path in paths and isinstance(made, dict)
+            and isinstance(made.get("checks"), dict)
+            and isinstance(made["checks"].get("ratio"), (int, float))]
 
 
 def record_checks(state: server.State, entry: dict[str, Any], meta: dict[str, Any],
@@ -496,38 +555,39 @@ def spread(items: list[Any], limit: int | None) -> list[Any]:
     return [items[index * len(items) // limit] for index in range(limit)]
 
 
-def require_voices(state: server.State, bank: str) -> None:
-    """Refuse a bank whose lines have no voice to speak with by default: its
-    own, or for a bank that borrows, each one its lines borrow
-    (catalog.voice_group). A line's own pick of a voice wins
-    (plan/261106-1602/D8); one naming a group with no voice fails that line
-    alone (`sent_text`, I3)."""
-    voices = state.core().store.voices()
+def require_voices(state: server.State, target: str) -> None:
+    """Refuse a fill target whose lines have no voice to speak with by
+    default: a line with no character, or one whose character has none. A
+    line's own pick wins (plan/261109-1221/D3); one naming a character with
+    no voice fails that line alone (`sent_text`, plan/261109-1221/I2)."""
+    table = state.core().store.characters()
     overrides = state.tone_overrides()
-    groups: set[str] = set()
-    for entry in bank_entries(state, bank):
-        tone = state.line_tone(entry, voices, overrides)
-        if tone.chosen:
+    missing: set[str] = set()
+    for entry in fill_entries(state, target):
+        tone = state.line_tone(entry, table, overrides)
+        if tone.chosen or tone.voice.get("voice_id"):
             continue
-        if tone.error and not tone.group:
-            raise BaselineError(tone.error)
-        if not tone.voice.get("voice_id"):
-            groups.add(tone.group)
-    if groups:
-        group = min(groups)
-        borrowed = "" if group == bank else f", whose voice {bank} lines borrow,"
-        raise BaselineError(f"{group}{borrowed} has no voice; "
-                            f"run `just voice-clone {group}` first")
+        try:
+            group = catalog.voice_group(entry)
+        except ValueError as error:
+            raise BaselineError(str(error)) from error
+        missing.add(str(tone.character) if tone.character is not None else group)
+    if missing:
+        first = min(missing)
+        speaker = (f"{table.name(int(first))} ({first})" if first.isdigit()
+                   else first + ("" if first == target
+                                 else f", whose voice {target} lines borrow,"))
+        raise BaselineError(f"{speaker} has no voice; run `just voice-clone {first}` first")
 
 
 def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
-              dry_run: bool, limit: int | None = None, tone: str | None = None,
-              directions: list[str] | None = None, layer: str | None = None) -> bool:
-    """Give one bank's lines a candidate each, one per direction if given,
-    or only limit of them, or only the lines of one tone or one layer;
-    return False when the run must stop."""
+                   dry_run: bool, limit: int | None = None, tone: str | None = None,
+                   directions: list[str] | None = None, layer: str | None = None) -> bool:
+    """Give the lines `bank` names (`fill_entries`) a candidate each, one per
+    direction if given, or only limit of them, or only the lines of one tone
+    or one layer; return False when the run must stop."""
     chosen: list[str | None] = list(directions) if directions else [None]
-    entries = bank_entries(state, bank, layer)
+    entries = fill_entries(state, bank, layer)
     if tone is not None:
         overrides = state.tone_overrides()
         entries = [entry for entry in entries
@@ -537,7 +597,7 @@ def fill_bank(state: server.State, bank: str, budget: Budget, report: Report,
                if entry["path"] not in marked]
     todo = spread(waiting, limit)
     start = budget.characters
-    ratios = bank_ratios(state, bank)
+    ratios = recorded_ratios(state, entries)
     lines = made = suspects = failures = 0
     taken: dict[str, int] = {}
     going = True
@@ -621,7 +681,7 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
          rate: float = BOUND_RATE, dry_run: bool = False, limit: int | None = None,
          tone: str | None = None, directions: list[str] | None = None,
          layer: str | None = None) -> Report:
-    """Give the named banks' lines a candidate each, in order, under the
+    """Give the named characters' lines a candidate each, in order, under the
     credit floor: every layer's lines, or only one layer's; with a limit, at
     most that many lines over the run, for a trial; with a tone, only that
     tone's lines; with directions, one take per direction, the last saved as
@@ -650,7 +710,7 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
             state.catalog(reload=True)
     for bank in banks:
         # A layer read-only here went stale after its rebuild (plan/261104-1610/I4).
-        locked = next((entry for entry in bank_entries(state, bank, layer)
+        locked = next((entry for entry in fill_entries(state, bank, layer)
                        if entry.get("read_only")), None)
         if locked is not None and not dry_run:
             raise BaselineError(f"{state.bundle_for(locked).layer}'s lines are read-only, so "
@@ -673,7 +733,8 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
         left = None if limit is None else limit - sum(report.filled.values())
         if left is not None and left <= 0:
             break
-        if not fill_bank(state, bank, budget, report, dry_run, left, tone, directions, layer):
+        if not fill_bank(state, bank, budget, report, dry_run, left, tone, directions,
+                              layer):
             break
     if report.split_twins:
         print(f"skipped {len(report.split_twins)} female twins whose texts differ: "
@@ -695,18 +756,22 @@ def fill(state: server.State, banks: list[str], floor: float = FLOOR_PERCENT,
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)
-    cloning = commands.add_parser("clone", help="clone a bank's voice and audition its tones")
-    cloning.add_argument("bank", help="a voice bank key, e.g. d/m")
+    cloning = commands.add_parser("clone", help="clone a character's voice and audition its tones")
+    cloning.add_argument("bank", metavar="character",
+                         help="a character id, or a group key for its default character "
+                              "(d/m)")
     cloning.add_argument("--layer", help=argparse.SUPPRESS)  # refused: voices are core's
     cloning.add_argument("--tone", default=tones.DEFAULT_TONE, choices=tones.TONES,
-                         help="clone this tone its own voice, for a bank that has its "
+                         help="clone this tone its own voice, for a character that has its "
                               "base voice (default: the base voice)")
     cloning.add_argument("--dry-run", action="store_true",
                          help="print the sample it would clone, and stop")
-    filling = commands.add_parser("fill", help="give every line of the banks one candidate")
-    filling.add_argument("banks", nargs="+", help="voice bank keys, filled in this order")
+    filling = commands.add_parser("fill", help="give every line of the characters one candidate")
+    filling.add_argument("banks", nargs="+", metavar="character",
+                         help="character ids, or group keys for a group's lines (module "
+                              "doc), filled in this order")
     filling.add_argument("--layer", help="fill only this layer's lines (default: every "
-                                          "layer's lines of the banks)")
+                                          "layer's lines of the characters)")
     filling.add_argument("--floor", type=float, default=FLOOR_PERCENT,
                          help="the percent of the month's credits to leave unspent")
     filling.add_argument("--rate", type=float, default=BOUND_RATE,
@@ -714,7 +779,8 @@ def main(argv: list[str] | None = None) -> int:
     filling.add_argument("--dry-run", action="store_true",
                          help="count the lines and characters, and spend nothing")
     filling.add_argument("--limit", type=int,
-                         help="take at most this many lines over the run, spread over each bank")
+                         help="take at most this many lines over the run, spread over each "
+                              "character")
     filling.add_argument("--tone", choices=tones.TONES, help="take only the lines of this tone")
     filling.add_argument("--direction", action="append", dest="directions",
                          help="send this direction and save it as each taken line's own; "
@@ -722,8 +788,8 @@ def main(argv: list[str] | None = None) -> int:
                               "saved")
     args = parser.parse_args(argv)
     if args.command == "clone" and args.layer is not None:
-        print(f"voice-clone: voices are core's (TOOL-0568); every layer's lines of a bank "
-              f"speak with core's voice, so clone {args.bank} without --layer",
+        print(f"voice-clone: characters are core's (TOOL-0568); every layer's lines speak "
+              f"with core's characters, so clone {args.bank} without --layer",
               file=sys.stderr)
         return 1
     state = server.State(server.REPO_ROOT, server.mw_data_dir(), tool=f"voice-{args.command}")

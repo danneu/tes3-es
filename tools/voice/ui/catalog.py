@@ -90,7 +90,7 @@ SPECIAL_BANKS: dict[str, str] = {
 AUDIO_SUFFIXES: frozenset[str] = frozenset({".mp3", ".wav"})
 # Bumped when an entry's shape changes, so an older cache is rebuilt even
 # when no input is newer than it.
-CATALOG_VERSION: int = 5
+CATALOG_VERSION: int = 6
 # Bumped when `Source` or the English cache changes shape, so an older
 # English cache is parsed again.
 ENGLISH_VERSION: int = 3
@@ -241,13 +241,11 @@ _BORROWED_CODE = re.compile(
 
 
 def voice_group(entry: dict[str, Any]) -> str:
-    """Return the group whose voice speaks a line: a video line's row's
-    `voice`, its own group, or for a bank in `BORROWING_BANKS` the race bank
-    its file name codes. Generation, fill and the views all read a line's
-    voice through it. Raise ValueError for a borrowing line whose name codes
-    no race bank."""
-    if entry.get("voice"):
-        return str(entry["voice"])
+    """Return the group whose default character speaks a line
+    (plan/261109-1221/D3): its own group, or for a bank in `BORROWING_BANKS`
+    the race bank its file name codes. Generation, fill and the views all
+    read a line's character through it (tools/voice/tones.py#resolve).
+    Raise ValueError for a borrowing line whose name codes no race bank."""
     group = str(entry["group"])
     if group not in BORROWING_BANKS:
         return group
@@ -709,7 +707,7 @@ def video_entries(part: Path) -> list[dict[str, Any]]:
                 "sources": [],
                 "mod_english": [],
                 "unscripted": None,
-                "voice": line.voice,
+                "character": line.character,
                 "video": {"file": video, "line": line.line, "start": _number(line.start),
                           "end": _number(after.start) if after is not None else None},
             })

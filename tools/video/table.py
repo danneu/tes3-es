@@ -10,9 +10,9 @@ every line has a clip, setting the voice's loudness from the original
 (plan/261107-1250/D7, tools/video/build.py).
 
 A line's English is what the original sound track says, checked against an
-outside text where one exists (plan/261107-1250/D3); its `voice` is the
-voice group that speaks it unless a `voice-tones` row picks another
-(tools/voice/tones.py#resolve). The `videos` check holds the tables
+outside text where one exists (plan/261107-1250/D3); its `character` is
+the id of the character that speaks it unless a `voice-tones` row picks
+another (tools/voice/tones.py#resolve, plan/261109-1221/D3). The `videos` check holds the tables
 (tools/checks/videos.py).
 
 This module only reads the tables and names the part's files, so the
@@ -34,14 +34,15 @@ class Line:
     `line` its number in the video, `start` where it begins in seconds,
     `english` what the original says, `spanish` its Spanish,
     `english_source` who wrote the English down and what it was checked
-    against, `voice` the voice group that speaks it, and a free `note`."""
+    against, `character` the id of the character that speaks it, and a
+    free `note`."""
     video: str
     line: str
     start: str
     english: str
     spanish: str
     english_source: str
-    voice: str
+    character: str
     note: str = ""
 
     @property

@@ -1,4 +1,4 @@
-"""Persistence: voices.json, provenance.json and the candidate directories."""
+"""Persistence: the character table, provenance.json and the candidate directories."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from typing import Any, Callable
 import uuid
 
 from tools.tree.atomic import atomic_binary
-from tools.voice import tones
+from tools.voice import characters as characters_mod, tones
 from tools.voice.ui import eleven
 from tools.voice.ui.dircache import DirCache, Listing
 
@@ -170,20 +170,20 @@ class SkipConflict(Exception):
 class Store:
     """Owns the checked-in JSON state and the throwaway candidate files."""
 
-    def __init__(self, work_root: Path, voices_path: Path | None = None,
+    def __init__(self, work_root: Path, characters_path: Path | None = None,
                  provenance_path: Path | None = None,
-                 inherited_voices: Sequence[Path] = ()) -> None:
+                 inherited_characters: Sequence[Path] = ()) -> None:
         """`work_root` holds the throwaway candidates and samples (the layer's
         tmp folder); the two JSON files are the layer's voice parts
         (tools/layout.py), kept under `work_root` when not given.
-        `inherited_voices` are the ancestors' voices files, root first: a
-        bank they define and the layer's own file does not speaks with
-        theirs (plan/261103-1304/D5). Only the root layer, which has none,
-        clones or tunes a voice (`own_voices`): a voice made under a mod
-        layer would serve its lines alone and spend a second slot when core
-        needs the same bank."""
-        self.voices_path = voices_path or work_root / "voices.json"
-        self.inherited_voices = list(inherited_voices)
+        `inherited_characters` are the ancestors' character tables, root
+        first: a layer's lines speak with their characters
+        (plan/261103-1304/D5). Only the root layer, which has none, writes
+        characters (`own_characters`, plan/261109-1221/D11): a voice made
+        under a mod layer would serve its lines alone and spend a second
+        slot when core needs the same speaker."""
+        self.characters_path = characters_path or work_root / "characters.json"
+        self.inherited_characters = list(inherited_characters)
         self.provenance_path = provenance_path or work_root / "provenance.json"
         self.candidate_root = work_root / "voice-candidates"
         self.sample_root = work_root / "voice-samples"
@@ -196,37 +196,80 @@ class Store:
         # the review queue and the counts read every line's candidates.
         self.dirs = DirCache()
 
-    # --- voices.json ------------------------------------------------------
+    # --- the character table (tools/voice/characters.py) -------------------
 
-    def voices(self) -> dict[str, dict[str, Any]]:
-        """Return the group -> voice config mapping, the layer's own over
-        its ancestors'."""
-        merged: dict[str, dict[str, Any]] = {}
-        for path in (*self.inherited_voices, self.voices_path):
-            groups = read_json(path, {"groups": {}}).get("groups")
-            if isinstance(groups, dict):
-                merged.update(groups)
-        return merged
+    def characters(self) -> characters_mod.Table:
+        """Return the character table, the layer's own over its ancestors'."""
+        return characters_mod.read((*self.inherited_characters, self.characters_path))
 
-    def own_voices(self) -> None:
-        """Raise ValueError unless this layer may write voices (`__init__`)."""
-        if self.inherited_voices:
-            raise ValueError("voices are core's: clone or change one in core (no --layer), "
+    def own_characters(self) -> None:
+        """Raise ValueError unless this layer may write characters (`__init__`)."""
+        if self.inherited_characters:
+            raise ValueError("characters are core's: clone or change one in core (no --layer), "
                              "and every layer speaks with it")
 
-    def voice_for(self, group_key: str) -> dict[str, Any] | None:
-        """Return the voice config assigned to a group key, or None."""
-        config = self.voices().get(group_key)
-        return config if isinstance(config, dict) else None
+    def character(self, cid: int) -> dict[str, Any] | None:
+        """Return a character's config, or None."""
+        return self.characters().characters.get(cid)
 
-    def set_voice(self, group_key: str, config: dict[str, Any]) -> dict[str, Any]:
-        """Store a group's voice config and return the normalized form written.
+    def group_character(self, group_key: str) -> dict[str, Any] | None:
+        """Return a group's default character's config, or None."""
+        table = self.characters()
+        cid = table.groups.get(group_key)
+        return table.characters.get(cid) if cid is not None else None
 
-        A config without `tones`, `tags` or `effect` keeps the group's saved
-        ones, so saving or re-cloning the base voice never drops them
-        (tools/voice/tones.py). A saved voice is the group's own, so it
-        drops the group's `voice_from` (`set_voice_from`)."""
-        self.own_voices()
+    def default_for(self, group_key: str, name: str = "") -> int:
+        """Return a group's default character, made and named `name` (the
+        group key when empty) and set as the default when it has none, so
+        a voice saved or cloned for the group has a speaker
+        (plan/261109-1221/D1)."""
+        cid = self.characters().groups.get(group_key)
+        if cid is None:
+            cid = self.create_character(name or group_key)
+            self.set_default(group_key, cid)
+        return cid
+
+    def set_group_voice(self, group_key: str, config: dict[str, Any],
+                        name: str = "") -> dict[str, Any]:
+        """Save a voice as a group's default character's own (`default_for`)."""
+        self.own_characters()
+        return self.set_voice(self.default_for(group_key, name), config)
+
+    def _change(self, edit: Callable[[characters_mod.Table], Any]) -> Any:
+        """Read the table, apply `edit`, refuse a result with a broken
+        reference (plan/261109-1221/PO4), write it and return what `edit`
+        returned. A refused edit leaves the saved table as it was."""
+        self.own_characters()
+        with self._lock:
+            table = characters_mod.read((self.characters_path,))
+            result = edit(table)
+            broken = characters_mod.problems(table)
+            if broken:
+                raise ValueError("; ".join(line.removeprefix("characters: ")
+                                           for line in broken))
+            write_json(self.characters_path, table.as_json())
+        return result
+
+    def create_character(self, name: str) -> int:
+        """Add a character with no voice yet and return its id, never one
+        used before (plan/261109-1221/D2)."""
+        name = " ".join(name.split())
+        if not name:
+            raise ValueError("a character needs a name")
+
+        def edit(table: characters_mod.Table) -> int:
+            cid = table.next_id()
+            table.characters[cid] = {"name": name}
+            return cid
+        return int(self._change(edit))
+
+    def set_voice(self, cid: int, config: dict[str, Any]) -> dict[str, Any]:
+        """Store a character's own voice and return its entry as written.
+
+        A config without `tones`, `tags` or `effect` keeps the character's
+        saved ones, so saving or re-cloning the base voice never drops them.
+        A saved voice is the character's own, so it drops its `voice_from`
+        (`set_voice_from`); its name stays."""
         prepared: dict[str, Any] = {
             "voice_id": str(config.get("voice_id") or ""),
             "voice_name": str(config.get("voice_name") or ""),
@@ -239,91 +282,82 @@ class Store:
         cloned_from = config.get("cloned_from")
         if isinstance(cloned_from, dict):
             prepared["cloned_from"] = cloned_from
-        with self._lock:
-            data = read_json(self.voices_path, {"groups": {}})
-            groups = data.get("groups")
-            if not isinstance(groups, dict):
-                groups = {}
-            previous = groups.get(group_key) or self.voices().get(group_key)
-            given = config.get("tones")
-            if given is None and isinstance(previous, dict):
-                given = previous.get("tones")
-            prepared_tones = prepare_tones(given)
-            if prepared_tones:
-                prepared["tones"] = prepared_tones
-            given_tags = config.get("tags")
-            if given_tags is None and isinstance(previous, dict):
-                given_tags = previous.get("tags")
-            prepared_tags = prepare_tags(given_tags)
-            if prepared_tags:
-                prepared["tags"] = prepared_tags
+
+        def edit(table: characters_mod.Table) -> dict[str, Any]:
+            previous = table.characters.get(cid)
+            if previous is None:
+                raise ValueError(f"no character {cid}")
+            prepared["name"] = previous.get("name") or f"character {cid}"
+            for name, prepare in (("tones", prepare_tones), ("tags", prepare_tags)):
+                given = config.get(name)
+                kept = prepare(previous.get(name) if given is None else given)
+                if kept:
+                    prepared[name] = kept
             effect = config.get("effect")
-            if effect is None and isinstance(previous, dict):
+            if effect is None:
                 effect = previous.get("effect")
             if isinstance(effect, dict) and effect:
                 prepared["effect"] = effect
-            groups[group_key] = prepared
-            write_json(self.voices_path, {"groups": groups})
-        return prepared
+            table.characters[cid] = prepared
+            return prepared
+        return dict(self._change(edit))
 
-    def set_voice_from(self, group_key: str, target: str) -> dict[str, Any]:
-        """Make a group speak with another group's voice (plan/261106-1602/D3),
-        or with its own again when `target` is empty, and return its entry as
-        written. Its own fields stay, unread while `voice_from` is set, so
-        going back to its own voice loses nothing. A target with no voice of
-        its own, or one that would chain, is refused (I2)."""
-        self.own_voices()
-        target = target.strip()
-        with self._lock:
-            data = read_json(self.voices_path, {"groups": {}})
-            groups = data.get("groups")
-            if not isinstance(groups, dict):
-                groups = {}
-            merged = self.voices()
-            if target:
-                if target == group_key:
-                    raise ValueError(f"{group_key} cannot take its voice from itself")
-                found = merged.get(target)
-                if (not isinstance(found, dict) or found.get("voice_from")
-                        or not found.get("voice_id")):
-                    raise ValueError(f"{target} has no voice of its own to lend")
-                borrowers = sorted(key for key, config in merged.items()
-                                   if isinstance(config, dict)
-                                   and config.get("voice_from") == group_key)
-                if borrowers:
-                    raise ValueError(f"{', '.join(borrowers)} take their voice from "
-                                     f"{group_key}; voice_from is one hop")
-            previous = groups.get(group_key) or merged.get(group_key)
-            entry = dict(previous) if isinstance(previous, dict) else {}
-            if target:
-                entry["voice_from"] = target
-            else:
+    def set_voice_from(self, cid: int, lender: int | None) -> dict[str, Any]:
+        """Make a character speak with another's voice IDs
+        (plan/261109-1221/D4), or with its own again when `lender` is None,
+        and return its entry as written. Its own voice fields stay, unread
+        while `voice_from` is set, so going back loses nothing. A lender
+        with no voice of its own, itself, or a borrow that would chain is
+        refused (plan/261109-1221/I3)."""
+        def edit(table: characters_mod.Table) -> dict[str, Any]:
+            entry = table.characters.get(cid)
+            if entry is None:
+                raise ValueError(f"no character {cid}")
+            if lender is None:
                 entry.pop("voice_from", None)
-            if entry:
-                groups[group_key] = entry
-            else:
-                groups.pop(group_key, None)
-            write_json(self.voices_path, {"groups": groups})
-        return entry
+                return entry
+            if lender == cid:
+                raise ValueError(f"{table.name(cid)} cannot borrow its own voice")
+            found = table.characters.get(lender)
+            if found is None or found.get("voice_from") or not found.get("voice_id"):
+                raise ValueError(f"character {lender} has no voice of its own to lend")
+            borrowers = sorted(table.name(other) for other, config in table.characters.items()
+                               if config.get("voice_from") == cid)
+            if borrowers:
+                raise ValueError(f"{', '.join(borrowers)} borrow {table.name(cid)}'s voice; "
+                                 f"borrowing is one hop")
+            entry["voice_from"] = lender
+            return entry
+        return dict(self._change(edit))
 
-    def set_tags(self, group_key: str, given: list[str]) -> list[str]:
-        """Replace only a bank's `tags` and return them as stored, so the
-        review page can add and drop tags while it nudges retakes. A group
-        with no voice yet has nothing to tag and raises ValueError."""
-        self.own_voices()
-        with self._lock:
-            data = read_json(self.voices_path, {"groups": {}})
-            groups = data.get("groups")
-            bank = groups.get(group_key) if isinstance(groups, dict) else None
-            if not isinstance(groups, dict) or not isinstance(bank, dict):
-                raise ValueError(f"{group_key} has no voice to tag")
-            tags = prepare_tags(given)
+    def set_tags(self, cid: int, given: list[str]) -> list[str]:
+        """Replace only a character's `tags` and return them as stored, so
+        the review page can add and drop tags while it nudges retakes."""
+        tags = prepare_tags(given)
+
+        def edit(table: characters_mod.Table) -> None:
+            entry = table.characters.get(cid)
+            if entry is None:
+                raise ValueError(f"no character {cid}")
             if tags:
-                bank["tags"] = tags
+                entry["tags"] = tags
             else:
-                bank.pop("tags", None)
-            write_json(self.voices_path, {"groups": groups})
+                entry.pop("tags", None)
+        self._change(edit)
         return tags
+
+    def set_default(self, group_key: str, cid: int | None) -> int | None:
+        """Make a character a group's default, or clear the group's default
+        with None; return it. The character must exist (plan/261109-1221/PO4)."""
+        def edit(table: characters_mod.Table) -> None:
+            if cid is None:
+                table.groups.pop(group_key, None)
+            elif cid not in table.characters:
+                raise ValueError(f"no character {cid}")
+            else:
+                table.groups[group_key] = cid
+        self._change(edit)
+        return cid
 
     # --- provenance.json --------------------------------------------------
 

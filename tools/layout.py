@@ -66,10 +66,10 @@ PARTS: dict[str, Part] = {
     'migration-report': Part('terms/legacy/migration-report.json'),
     'topics': Part('topics.tsv'),
     'links': Part('links.tsv'),
-    # A bank's voice and the respellings, read along the ancestry, the
-    # nearer layer winning: a mod layer speaks with core's voices
-    # (plan/261103-1304/D5).
-    'voices': Part('voice/voices.json', INHERITED),
+    # The characters that own the voices (tools/voice/characters.py) and
+    # the respellings, read along the ancestry, the nearer layer winning: a
+    # mod layer speaks with core's characters (plan/261103-1304/D5).
+    'characters': Part('voice/characters.json', INHERITED),
     'voice-provenance': Part('voice/provenance.json'),
     'voice-progress': Part('voice/progress.svg'),
     # Per-line tone and direction overrides (tools/voice/tones.py).

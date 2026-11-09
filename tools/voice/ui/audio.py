@@ -178,8 +178,8 @@ def apply_effect(source: Path, destination: Path,
     gain) added: the voice convolved with a smooth reverb burst
     (`tail_impulse`, at unit energy) and delayed, a washed-out echo where
     `echoes` gives a clean one. The vampire
-    effect (catalog.BORROWED_EFFECT) and a voice's `effect` in voices.json
-    are its keyword arguments. The layers keep the clip's length; the
+    effect (catalog.BORROWED_EFFECT) and a character's `effect`
+    (tools/voice/characters.py) are its keyword arguments. The layers keep the clip's length; the
     echoes ring on past its end by their longest delay, and the tails by
     theirs plus TAIL_SECONDS. The destination's extension picks the
     format; a wav is 32-bit float, so the mix does not clip before

@@ -186,26 +186,29 @@ voice-ui:
     pnpm --dir tools/voice/ui/web build --logLevel warn
     python3 -m tools.voice.ui.server
 
-# Clone a voice bank's voice from its longest neutral lines, save its tones and
-# generate one test line per tone to audition in voice-ui.
-# `just voice-clone <bank> [--tone TONE] [--dry-run]`; voices are core's, so no layer.
+# Clone a character's voice from its longest neutral lines, save its tones and
+# generate one test line per tone to audition in voice-ui. A group key names its
+# default character, made after the group when it has none.
+# `just voice-clone <character id|group> [--tone TONE] [--dry-run]`; characters
+# are core's, so no layer.
 voice-clone bank *args: _need-mw-data
     python3 -m tools.voice.baseline clone "{{bank}}" {{args}}
 
-# Give every line of the banks, in order, one candidate to review in
+# Give every line of the targets, in order, one candidate to review in
 # voice-ui (nothing is published until the owner uses one), and stop before
-# the month's credits fall below the floor; rerun to go on. Every layer's lines
-# of a bank are filled unless --layer names one.
-# `just voice-fill <bank>... [--layer ID] [--floor PCT] [--rate N] [--tone TONE]
+# the month's credits fall below the floor; rerun to go on. A character id
+# names the lines that speak as it, a group key the group's lines. Every
+# layer's lines are filled unless --layer names one.
+# `just voice-fill <character id|group>... [--layer ID] [--floor PCT] [--rate N] [--tone TONE]
 #   [--limit N] [--direction TEXT]... [--dry-run]`; quote a direction with spaces.
 # Each --direction makes its own take of a line; `--direction ""` one with none.
 [positional-arguments]
 voice-fill +args: _need-mw-data
     python3 -m tools.voice.baseline fill "$@"
 
-# Remake the takes a voice made through the `effect` voices.json gives it now,
-# from their raw files (no credits), and publish its promoted ones again.
-# `just voice-effect <group>`, e.g. `just voice-effect Misc/a2-6_azura`.
+# Remake a character's takes through the `effect` it has now, from their raw
+# files (no credits), and publish its promoted ones again.
+# `just voice-effect <character id|group>`, e.g. `just voice-effect Misc/a2-6_azura`.
 voice-effect group: _need-mw-data
     python3 -m tools.voice.effect "{{group}}"
 

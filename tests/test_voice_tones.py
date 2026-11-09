@@ -9,7 +9,7 @@ from unittest import mock
 
 import test_voice_twins
 from tools.layout import tree
-from tools.voice import tones
+from tools.voice import characters, tones
 from tools.voice.ui import catalog, eleven, server, store
 
 BANK: dict[str, Any] = {
@@ -38,9 +38,14 @@ class PrefixRuleTests(unittest.TestCase):
         self.assertEqual(tones.prefix_tone("a/f/Atk_AF001F.mp3"), "aggressive")
 
 
+def bank_table(config: dict[str, Any]) -> characters.Table:
+    """A table whose character 1, d/m's default, has `config`."""
+    return characters.Table({1: {"name": "Dark Elf, male", **config}}, {"d/m": 1})
+
+
 class ResolveTests(unittest.TestCase):
     def test_a_tone_lays_its_voice_and_settings_over_the_base(self) -> None:
-        fear = tones.resolve("d/m/Fle_DM001.mp3", "d/m", {"d/m": BANK}, {})
+        fear = tones.resolve("d/m/Fle_DM001.mp3", "d/m", bank_table(BANK), {})
         self.assertEqual((fear.name, fear.source), ("fear", "rule"))
         self.assertEqual(fear.voice["voice_id"], "afraid")
         self.assertEqual(fear.voice["model_id"], "eleven_v4")
@@ -51,24 +56,24 @@ class ResolveTests(unittest.TestCase):
     def test_a_tone_sends_no_direction_of_its_own(self) -> None:
         # TOOL-0527: an old `direction` key on a tone is not a fallback.
         bank = {"voice_id": "base", "tones": {"aggressive": {"direction": "angry"}}}
-        self.assertEqual(tones.resolve("d/m/Atk_DM001.mp3", "d/m", {"d/m": bank}, {}).direction, "")
+        self.assertEqual(tones.resolve("d/m/Atk_DM001.mp3", "d/m", bank_table(bank), {}).direction, "")
 
     def test_a_tone_the_bank_leaves_out_speaks_plainly_with_the_base_voice(self) -> None:
-        pain = tones.resolve("d/m/Hit_DM001.mp3", "d/m", {"d/m": BANK}, {})
+        pain = tones.resolve("d/m/Hit_DM001.mp3", "d/m", bank_table(BANK), {})
         self.assertEqual(pain.voice["voice_id"], "base")
         self.assertEqual(pain.direction, "")
-        bare = tones.resolve("d/m/Atk_DM001.mp3", "d/m", {"d/m": {"voice_id": "base"}}, {})
+        bare = tones.resolve("d/m/Atk_DM001.mp3", "d/m", bank_table({"voice_id": "base"}), {})
         self.assertEqual((bare.name, bare.direction), ("aggressive", ""))
 
     def test_an_override_beats_the_prefix_rule(self) -> None:
         overrides = {"d/m/hlo_dm001.mp3": tones.Override("aggressive", "")}
-        line = tones.resolve("d/m/Hlo_DM001.mp3", "d/m", {"d/m": BANK}, overrides)
+        line = tones.resolve("d/m/Hlo_DM001.mp3", "d/m", bank_table(BANK), overrides)
         self.assertEqual((line.name, line.source, line.direction),
                          ("aggressive", "override", ""))
 
     def test_a_line_keeps_its_own_direction(self) -> None:
         overrides = {"d/m/atk_dm001.mp3": tones.Override("", "sneering")}
-        line = tones.resolve("d/m/Atk_DM001.mp3", "d/m", {"d/m": BANK}, overrides)
+        line = tones.resolve("d/m/Atk_DM001.mp3", "d/m", bank_table(BANK), overrides)
         self.assertEqual((line.name, line.source, line.direction),
                          ("aggressive", "rule", "sneering"))
 
@@ -115,35 +120,36 @@ class OverrideTableTests(unittest.TestCase):
 class StoreToneTests(unittest.TestCase):
     def test_saving_the_base_voice_keeps_the_banks_tones(self) -> None:
         voices = store.Store(Path(self.enterContext(tempfile.TemporaryDirectory())))
-        voices.set_voice("d/m", BANK)
-        saved = voices.set_voice("d/m", {"voice_id": "new", "voice_name": "New"})
+        voices.set_group_voice("d/m", BANK)
+        saved = voices.set_group_voice("d/m", {"voice_id": "new", "voice_name": "New"})
         self.assertEqual(saved["tones"], BANK["tones"])
         # A tone keeps only voice fields; a direction is a line's (TOOL-0527).
-        cleared = voices.set_voice("d/m", {"voice_id": "new",
+        cleared = voices.set_group_voice("d/m", {"voice_id": "new",
                                            "tones": {"aggressive": {"direction": "angry"}}})
         self.assertNotIn("tones", cleared)
         with self.assertRaises(ValueError):
-            voices.set_voice("d/m", {"voice_id": "new", "tones": {"sad": {}}})
+            voices.set_group_voice("d/m", {"voice_id": "new", "tones": {"sad": {}}})
 
     def test_a_banks_tags_survive_a_save_without_them_and_store_plain(self) -> None:
         voices = store.Store(Path(self.enterContext(tempfile.TemporaryDirectory())))
-        saved = voices.set_voice("h/f", {"voice_id": "v", "tags": ["[taunting]", " sharply ",
+        saved = voices.set_group_voice("h/f", {"voice_id": "v", "tags": ["[taunting]", " sharply ",
                                                                    "taunting", ""]})
         self.assertEqual(saved["tags"], ["taunting", "sharply"])
-        self.assertEqual(voices.set_voice("h/f", {"voice_id": "v2"})["tags"],
+        self.assertEqual(voices.set_group_voice("h/f", {"voice_id": "v2"})["tags"],
                          ["taunting", "sharply"])
-        self.assertNotIn("tags", voices.set_voice("h/f", {"voice_id": "v2", "tags": []}))
+        self.assertNotIn("tags", voices.set_group_voice("h/f", {"voice_id": "v2", "tags": []}))
 
     def test_setting_tags_keeps_the_rest_of_the_bank(self) -> None:
         voices = store.Store(Path(self.enterContext(tempfile.TemporaryDirectory())))
-        voices.set_voice("d/m", {**BANK, "tags": ["snob"]})
-        self.assertEqual(voices.set_tags("d/m", ["snob", "[deadpan]", "snob"]), ["snob", "deadpan"])
-        bank = voices.voice_for("d/m") or {}
+        voices.set_group_voice("d/m", {**BANK, "tags": ["snob"]})
+        cid = voices.characters().groups["d/m"]
+        self.assertEqual(voices.set_tags(cid, ["snob", "[deadpan]", "snob"]), ["snob", "deadpan"])
+        bank = voices.group_character("d/m") or {}
         self.assertEqual((bank["tags"], bank["tones"]), (["snob", "deadpan"], BANK["tones"]))
-        self.assertEqual(voices.set_tags("d/m", []), [])
-        self.assertNotIn("tags", voices.voice_for("d/m") or {})
+        self.assertEqual(voices.set_tags(cid, []), [])
+        self.assertNotIn("tags", voices.group_character("d/m") or {})
         with self.assertRaises(ValueError):
-            voices.set_tags("n/f", ["snob"])
+            voices.set_tags(cid + 1, ["snob"])
 
 
 class BracketTests(unittest.TestCase):
@@ -163,7 +169,7 @@ class GenerateTests(unittest.TestCase):
                  "english": "Die!", "spanish": "¡Muere!", "sources": []}
         state = object.__new__(server.State)
         self.bundle = test_voice_twins.bundle(root)
-        self.bundle.store.set_voice("d/m", BANK)
+        self.bundle.store.set_group_voice("d/m", BANK)
         self.bundle.audio_cache.loudness.return_value = -20.0
         state.bundles = {"core": self.bundle}
         state.vo_root = root / "vo"

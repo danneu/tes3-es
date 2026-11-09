@@ -65,7 +65,7 @@ class CloneTests(unittest.TestCase):
 
     def test_the_sample_is_the_longest_neutral_lines_that_fit(self) -> None:
         with mock.patch.object(server, "MAX_SAMPLE_SECONDS", 8.0):
-            picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
+            picked = baseline.pick_sample(self.state, baseline.fill_entries(self.state, "d/m"))
         # Hlo_DM002 (5 s), then DM003 (4 s) would pass 8 s, so DM001 (3 s);
         # the twin and the aggressive, pain and fear lines are left out.
         self.assertEqual([entry["path"] for entry in picked],
@@ -75,7 +75,7 @@ class CloneTests(unittest.TestCase):
         # Hlo_DM003 says the same as the longer Hlo_DM002, give or take case and spaces.
         self.files[1]["english"] = "Your actions bring a price on your head."
         self.files[2]["english"] = " your actions bring a price on your head. "
-        picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
+        picked = baseline.pick_sample(self.state, baseline.fill_entries(self.state, "d/m"))
         self.assertEqual([entry["path"] for entry in picked],
                          ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
 
@@ -85,12 +85,12 @@ class CloneTests(unittest.TestCase):
         self.files[1]["english"] = "You're ill. You should find a healer, before you infect others."
         self.files[2]["english"] = "Where did you get those wounds? You should find a healer."
         self.files[0]["english"] = "You should leave."
-        picked = baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"))
+        picked = baseline.pick_sample(self.state, baseline.fill_entries(self.state, "d/m"))
         self.assertEqual([entry["path"] for entry in picked],
                          ["d/m/Hlo_DM002.mp3", "d/m/Hlo_DM001.mp3"])
 
     def test_a_sample_of_another_tone_takes_that_tones_lines(self) -> None:
-        entries = baseline.bank_entries(self.state, "d/m")
+        entries = baseline.fill_entries(self.state, "d/m")
         picked = baseline.pick_sample(self.state, entries, "aggressive")
         self.assertEqual([entry["path"] for entry in picked], ["d/m/Atk_DM001.mp3"])
 
@@ -98,12 +98,12 @@ class CloneTests(unittest.TestCase):
         # A Spanish line that reads as its English is a grunt candidate.
         self.files[3]["english"] = self.files[3]["spanish"]
         with self.assertRaisesRegex(baseline.BaselineError, "no aggressive"):
-            baseline.pick_sample(self.state, baseline.bank_entries(self.state, "d/m"),
+            baseline.pick_sample(self.state, baseline.fill_entries(self.state, "d/m"),
                                  "aggressive")
 
     def test_a_clone_saves_the_tones_and_auditions_one_line_each(self) -> None:
         takes = baseline.clone(self.state, "d/m")
-        saved = self.bundle.store.voice_for("d/m") or {}
+        saved = self.bundle.store.group_character("d/m") or {}
         self.assertEqual(saved["voice_id"], "V1")
         self.assertEqual(saved["voice_name"], "Dark Elf, male (auto, neutral)")
         # A tone has no direction to seed (TOOL-0527).
@@ -114,10 +114,11 @@ class CloneTests(unittest.TestCase):
             ("fear", "d/m/Fle_DM001.mp3")])
 
     def test_a_tone_clone_gives_that_tone_its_own_voice(self) -> None:
-        self.bundle.store.set_voice("d/m", {"voice_id": "BASE", "voice_name": "base",
-                                           "tones": {"aggressive": {"direction": "[gruff]"}}})
+        self.bundle.store.set_group_voice("d/m", {"voice_id": "BASE", "voice_name": "base",
+                                           "tones": {"aggressive": {"direction": "[gruff]"}}},
+                                          "Dark Elf, male")
         takes = baseline.clone(self.state, "d/m", tone="aggressive")
-        saved = self.bundle.store.voice_for("d/m") or {}
+        saved = self.bundle.store.group_character("d/m") or {}
         self.assertEqual(saved["voice_id"], "BASE")
         self.assertEqual(saved["tones"]["aggressive"], {
             "voice_id": "V1", "voice_name": "Dark Elf, male (auto, aggressive)"})
@@ -127,7 +128,7 @@ class CloneTests(unittest.TestCase):
     def test_a_tone_clone_needs_a_base_voice_and_no_voice_of_its_own(self) -> None:
         with self.assertRaisesRegex(baseline.BaselineError, "no voice yet"):
             baseline.clone(self.state, "d/m", tone="fear")
-        self.bundle.store.set_voice("d/m", {"voice_id": "BASE",
+        self.bundle.store.set_group_voice("d/m", {"voice_id": "BASE",
                                            "tones": {"fear": {"voice_id": "FEAR"}}})
         with self.assertRaisesRegex(baseline.BaselineError, "already has its own voice"):
             baseline.clone(self.state, "d/m", tone="fear")
@@ -136,14 +137,14 @@ class CloneTests(unittest.TestCase):
     def test_a_dry_run_clones_nothing(self) -> None:
         self.assertEqual(baseline.clone(self.state, "d/m", dry_run=True), [])
         self.state.client.add_voice.assert_not_called()
-        self.assertIsNone(self.bundle.store.voice_for("d/m"))
+        self.assertIsNone(self.bundle.store.group_character("d/m"))
 
     def test_a_full_account_stops_before_cloning(self) -> None:
         self.state.client.subscription.return_value = {"voice_limit": 30, "voice_slots_used": 30}
         with self.assertRaises(baseline.BaselineError):
             baseline.clone(self.state, "d/m")
         self.state.client.add_voice.assert_not_called()
-        self.assertIsNone(self.bundle.store.voice_for("d/m"))
+        self.assertIsNone(self.bundle.store.group_character("d/m"))
 
     def test_a_voice_left_by_an_interrupted_clone_stops_a_second_clone(self) -> None:
         self.state.client.voices.return_value = [
@@ -151,15 +152,15 @@ class CloneTests(unittest.TestCase):
         with self.assertRaisesRegex(baseline.BaselineError, "ORPHAN"):
             baseline.clone(self.state, "d/m")
         self.state.client.add_voice.assert_not_called()
-        self.assertIsNone(self.bundle.store.voice_for("d/m"))
+        self.assertIsNone(self.bundle.store.group_character("d/m"))
 
     def test_a_bank_with_a_voice_or_a_misc_group_is_refused(self) -> None:
-        self.bundle.store.set_voice("d/m", {"voice_id": "OLD"})
+        self.bundle.store.set_group_voice("d/m", {"voice_id": "OLD"})
         with self.assertRaises(baseline.BaselineError):
             baseline.clone(self.state, "d/m")
         with self.assertRaises(baseline.BaselineError):
             baseline.clone(self.state, "Misc/x")
-        self.assertEqual((self.bundle.store.voice_for("d/m") or {})["voice_id"], "OLD")
+        self.assertEqual((self.bundle.store.group_character("d/m") or {})["voice_id"], "OLD")
         self.state.client.add_voice.assert_not_called()
 
 
@@ -184,7 +185,7 @@ class FillTests(unittest.TestCase):
         self.bundle = test_voice_twins.bundle(
             self.root, store=self.fixture.store, spanish_root=self.fixture.audio,
             audio_cache=self.fixture.cache, plugins=[("Morrowind", self.fixture.plugin)])
-        self.bundle.store.set_voice("n/m", {"voice_id": "V1", "voice_name": "Nord"})
+        self.bundle.store.set_group_voice("n/m", {"voice_id": "V1", "voice_name": "Nord"})
         state.bundles = {"core": self.bundle}
         state.vo_root = vo
         for entry in built.files:
@@ -267,13 +268,13 @@ class FillTests(unittest.TestCase):
         self.bundle.store.mark_skip("n/m/Hlo_2.mp3", "grunt",
                                    self.fixture.audio / "n/m/Hlo_2.mp3")
         before = self.bundle.store.provenance()
-        voice = self.bundle.store.voice_for("n/m")
+        voice = self.bundle.store.group_character("n/m")
         baseline.fill(self.state, ["n/m"])
         self.assertEqual(self.sent(), ["¡Fuera, forastera!"])
         self.assertEqual(self.bundle.store.provenance(), before)
         self.assertEqual((self.fixture.audio / "n/m/Hlo_1.mp3").read_bytes(), b"mp3")
         self.assertFalse((self.fixture.audio / "n/m/Hlo_2.mp3").exists())
-        self.assertEqual(self.bundle.store.voice_for("n/m"), voice)
+        self.assertEqual(self.bundle.store.group_character("n/m"), voice)
 
     def test_a_trial_takes_at_most_its_limit_spread_over_the_bank(self) -> None:
         report = baseline.fill(self.state, ["n/m"], limit=2)
@@ -364,7 +365,7 @@ class FillTests(unittest.TestCase):
         self.assertEqual(self.state.review_queue()[0]["suspect"], ["a 1.8 s pause"])
 
     def test_a_bank_without_a_voice_stops_before_spending(self) -> None:
-        self.bundle.store.set_voice("n/m", {"voice_id": ""})
+        self.bundle.store.set_group_voice("n/m", {"voice_id": ""})
         with self.assertRaises(baseline.BaselineError):
             baseline.fill(self.state, ["n/m"])
         self.state.client.text_to_speech.assert_not_called()
@@ -398,8 +399,8 @@ class VampireFillTests(unittest.TestCase):
         self.bundle = test_voice_twins.bundle(
             self.root, store=self.fixture.store, spanish_root=self.fixture.audio,
             audio_cache=self.fixture.cache, plugins=[("Morrowind", self.fixture.plugin)])
-        self.bundle.store.set_voice("d/f", {"voice_id": "DF", "voice_name": "Dunmer"})
-        self.bundle.store.set_voice("n/m", {"voice_id": "NM", "voice_name": "Nord"})
+        self.bundle.store.set_group_voice("d/f", {"voice_id": "DF", "voice_name": "Dunmer"})
+        self.bundle.store.set_group_voice("n/m", {"voice_id": "NM", "voice_name": "Nord"})
         state.bundles = {"core": self.bundle}
         state.vo_root = vo
         for entry in self.built.files:
@@ -445,8 +446,8 @@ class VampireFillTests(unittest.TestCase):
         self.assertEqual(shown["tone_voice_id"], "DF")
 
     def test_a_line_whose_borrowed_bank_has_no_voice_stops_before_spending(self) -> None:
-        self.bundle.store.set_voice("n/m", {"voice_id": ""})
-        with self.assertRaisesRegex(baseline.BaselineError, "n/m, whose voice v lines borrow"):
+        self.bundle.store.set_group_voice("n/m", {"voice_id": ""})
+        with self.assertRaisesRegex(baseline.BaselineError, r"n/m \(\d+\) has no voice"):
             baseline.fill(self.state, ["v"])
         self.state.client.text_to_speech.assert_not_called()
 
@@ -482,7 +483,7 @@ class VampireFillTests(unittest.TestCase):
     def test_the_vampire_bank_is_not_cloned(self) -> None:
         with self.assertRaisesRegex(baseline.BaselineError, "clone that bank instead"):
             baseline.clone(self.state, "v")
-        self.assertIsNone(self.bundle.store.voice_for("v"))
+        self.assertIsNone(self.bundle.store.group_character("v"))
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "needs ffmpeg")
@@ -506,7 +507,7 @@ class VampirizeTests(unittest.TestCase):
 class SuspectTests(unittest.TestCase):
     def test_a_ratio_far_from_the_norm_is_suspect_on_longer_lines_only(self) -> None:
         self.assertEqual(baseline.suspicions({"ratio": 3.1, "english": 2.0}, 1.2),
-                         ["length ratio 3.1 against the bank's 1.20"])
+                         ["length ratio 3.1 against the usual 1.20"])
         self.assertEqual(baseline.suspicions({"ratio": 3.1, "english": 0.5}, 1.2), [])
         self.assertEqual(baseline.suspicions({"ratio": 1.5, "english": 2.0}, 1.2), [])
 

@@ -12,8 +12,8 @@ import {
   deleteCandidate, deleteOtherCandidates, deleteSample, directions, edits, generateOne,
   isCursor, keepMark, markSkip, modal, moveCursor, promote, removeSpanish, rowEls, sampleUrl,
   selectedFiles, selection, selectShown, setDirections, setEdits, setModal, setSelected,
-  rawFiles, setLineVoice, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
-  voiceChoices,
+  rawFiles, setLineCharacter, setTone, showMore, shown, shownFiles, textFor, unmarkSkip, viewPaths,
+  characterChoices,
 } from "./bank.js";
 import { allowed, app } from "./state.js";
 import "./bank.css";
@@ -215,30 +215,30 @@ function ToneSelect(props) {
   );
 }
 
-/* The group whose voice speaks the line: auto is its group's default, or a
-   group the owner picks (plan/261106-1602/D6). */
+/* The character that speaks the line: auto is its group's default, or a
+   character the owner picks (plan/261109-1221/D3). */
 function VoiceSelect(props) {
   const f = props.file;
-  const current = () => f.voice_choice || "";
-  const label = (key) => {
-    const g = app.groups.find((x) => x.key === key);
-    return g ? g.label : key;
+  const current = () => f.character_choice || "";
+  const label = (id) => {
+    const c = app.characters.find((x) => String(x.id) === String(id));
+    return c ? c.name : "character " + id;
   };
   return (
-    <select class="row-voice" title="The voice the line speaks with: its group's, or another group's"
+    <select class="row-voice" title="The character the line speaks as: its group's, or another"
             disabled={!!busy[f.path] || !allowed(f).write}
             onChange={async (ev) => {
               const box = ev.currentTarget;
-              if (!(await setLineVoice(f, box.value))) box.value = current();
+              if (!(await setLineCharacter(f, box.value))) box.value = current();
             }}>
       <option value="" selected={current() === ""}>
-        {"auto" + (!current() && f.voice_group ? ": " + label(f.voice_group) : "")}
+        {"auto" + (!current() && f.character_name ? ": " + f.character_name : "")}
       </option>
-      <For each={voiceChoices(false)}>
-        {(g) => <option value={g.key} selected={current() === g.key}>{g.label}</option>}
+      <For each={characterChoices(false)}>
+        {(c) => <option value={String(c.id)} selected={current() === String(c.id)}>{c.name}</option>}
       </For>
-      {/* a pick of a group that has lost its voice still shows, so the owner sees it */}
-      <Show when={current() && !voiceChoices(false).some((g) => g.key === current())}>
+      {/* a pick of a character that has lost its voice still shows, so the owner sees it */}
+      <Show when={current() && !characterChoices(false).some((c) => String(c.id) === current())}>
         <option value={current()} selected>{label(current()) + " (no voice)"}</option>
       </Show>
     </select>
@@ -449,7 +449,7 @@ export function Bank() {
         </Show>
       </div>
       <datalist id="bank-tags">
-        <For each={(bank.detail && bank.detail.voice && bank.detail.voice.tags) || []}>
+        <For each={(bank.detail && bank.detail.character && bank.detail.character.tags) || []}>
           {(tag) => <option value={tag} />}
         </For>
       </datalist>

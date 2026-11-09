@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
-    clips = store.Store(layout.tmp(layer), layout.place(layer, "voices"),
+    clips = store.Store(layout.tmp(layer), layout.place(layer, "characters"),
                         layout.place(layer, "voice-provenance"))
     part = layout.place(layer, "video")
     if args.new not in {line.path for line in table.read_lines(part)}:

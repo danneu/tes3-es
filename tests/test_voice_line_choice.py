@@ -1,6 +1,6 @@
-"""The voice a line speaks with: a line's own pick of a group's voice, and a
-group's `voice_from` (plan/261106-1602). The API and the audio tools are
-stubbed, as in test_voice_baseline."""
+"""The character a line speaks as: its own pick, its video row's, or its
+group's default (plan/261109-1221/D3), and what selects by character (plan/261109-1221/PO8).
+The API and the audio tools are stubbed, as in test_voice_baseline."""
 import dataclasses
 import json
 import os
@@ -11,76 +11,19 @@ from typing import Any
 from unittest import mock
 
 import test_voice_baseline
-from tools.layout import tree
-from tools.voice import baseline, tones
+from tools.voice import baseline, characters, tones
 from tools.voice.ui import audio, catalog, server, store
 
-VOICES: dict[str, dict[str, Any]] = {
-    "d/m": {"voice_id": "DM", "voice_name": "Dunmer", "model_id": "eleven_v4",
-            "tones": {"fear": {"voice_id": "DM-FEAR"}}},
-    "i/m": {"voice_id": "IM", "voice_name": "Imperial", "model_id": "eleven_v4"},
-    "Misc/dock": {"voice_from": "i/m", "note": "the officer"},
-    "Misc/none": {"note": "no voice yet"},
-}
-
-
-class ResolveTests(unittest.TestCase):
-    def test_a_rows_voice_speaks_with_that_groups_voice_for_the_lines_tone(self) -> None:
-        # PO1: the named group's voice for the line's own tone and direction.
-        overrides = {"i/m/fle_im001.mp3": tones.Override("", "trembling", "d/m")}
-        line = tones.resolve("i/m/Fle_IM001.mp3", "i/m", VOICES, overrides)
-        self.assertEqual((line.group, line.chosen, line.error), ("d/m", "d/m", ""))
-        self.assertEqual((line.name, line.voice["voice_id"], line.direction),
-                         ("fear", "DM-FEAR", "trembling"))
-        plain = tones.resolve("i/m/Fle_IM002.mp3", "i/m", VOICES, overrides)
-        self.assertEqual((plain.group, plain.chosen, plain.voice["voice_id"]), ("i/m", "", "IM"))
-
-    def test_a_voice_from_group_speaks_with_its_targets_voice_and_tones(self) -> None:
-        # PO3: the target's voice and its tones map.
-        line = tones.resolve("Misc/dock1.mp3", "Misc/dock", VOICES, {})
-        self.assertEqual((line.group, line.voice["voice_id"]), ("i/m", "IM"))
-        voices = {**VOICES, "Misc/dock": {"voice_from": "d/m"}}
-        afraid = tones.resolve("Misc/Fle_dock1.mp3", "Misc/dock", voices, {})
-        self.assertEqual(afraid.voice["voice_id"], "DM-FEAR")
-        # An override to a voice_from group follows it once (D4).
-        overrides = {"d/m/hlo_dm001.mp3": tones.Override(voice="Misc/dock")}
-        self.assertEqual(tones.resolve("d/m/Hlo_DM001.mp3", "d/m", VOICES, overrides).group,
-                         "i/m")
-
-    def test_a_chain_or_a_loop_is_refused_at_read(self) -> None:
-        # PO3, I2: voice_from is one hop.
-        chained = {**VOICES, "Misc/second": {"voice_from": "Misc/dock"}}
-        looped = {**VOICES, "Misc/a": {"voice_from": "Misc/b"}, "Misc/b": {"voice_from": "Misc/a"}}
-        for voices, key in ((chained, "Misc/second"), (looped, "Misc/a")):
-            with self.subTest(key=key):
-                line = tones.resolve(f"{key}1.mp3", key, voices, {})
-                self.assertIn("one hop", line.error)
-                self.assertEqual(line.voice, {})
-                with self.assertRaisesRegex(ValueError, "one hop"):
-                    tones.check_voices(voices)
-
-    def test_a_line_with_no_voice_resolves_with_its_reason(self) -> None:
-        # I3: an error, not an exception, so a view lists the line.
-        overrides = {"d/m/hlo_dm001.mp3": tones.Override(voice="Misc/none")}
-        line = tones.resolve("d/m/Hlo_DM001.mp3", "d/m", VOICES, overrides)
-        self.assertEqual(line.voice, {})
-        self.assertIn("d/m/Hlo_DM001.mp3", line.error)
-        self.assertIn("Misc/none", line.error)
-        orphan = tones.resolve("v/CrAtk_X.mp3", "", VOICES, {}, missing="codes none")
-        self.assertEqual((orphan.group, orphan.error), ("", "codes none"))
-
-    def test_the_committed_voices_hold_no_chain(self) -> None:
-        voices = store.read_json(tree().path("core", "voices"), {}).get("groups") or {}
-        tones.check_voices(voices)
-
-
 class TableTests(unittest.TestCase):
-    """PO2: the `voice-tones` table round-trips with its `voice` column."""
+    """The `voice-tones` table round-trips with its `character` column."""
+
+    KNOWN = characters.Table({1: {"name": "Imperial, male", "voice_id": "IM"},
+                              2: {"name": "Nobody"}})
 
     def setUp(self) -> None:
         self.table = Path(self.enterContext(tempfile.TemporaryDirectory())) / "tones.tsv"
 
-    def test_an_old_table_reads_and_keeps_its_form_until_a_row_names_a_voice(self) -> None:
+    def test_an_old_table_reads_and_keeps_its_form_until_a_row_names_a_character(self) -> None:
         self.table.write_text("path\ttone\tdirection\nd/m/Hlo_DM001.mp3\tfear\tslow\n",
                               encoding="utf-8")
         self.assertEqual(tones.read_overrides(self.table),
@@ -88,79 +31,44 @@ class TableTests(unittest.TestCase):
         tones.set_override(self.table, "d/m/Hlo_DM002.mp3", direction="gruff")
         self.assertEqual(self.table.read_text(encoding="utf-8").splitlines()[0],
                          "path\ttone\tdirection")
-        tones.set_override(self.table, "d/m/Hlo_DM002.mp3", voice="i/m", voices=VOICES)
+        tones.set_override(self.table, "d/m/Hlo_DM002.mp3", character="1", known=self.KNOWN)
         self.assertEqual(self.table.read_text(encoding="utf-8").splitlines(), [
-            "path\ttone\tdirection\tvoice",
+            "path\ttone\tdirection\tcharacter",
             "d/m/Hlo_DM001.mp3\tfear\tslow\t",
-            "d/m/Hlo_DM002.mp3\t\tgruff\ti/m",
+            "d/m/Hlo_DM002.mp3\t\tgruff\t1",
         ])
-        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", tone="pain")
-        self.assertEqual(tones.read_overrides(self.table), {
-            "d/m/hlo_dm001.mp3": tones.Override("pain", "slow", ""),
-            "d/m/hlo_dm002.mp3": tones.Override("", "gruff", "i/m"),
-        })
 
     def test_clearing_all_three_columns_drops_the_row(self) -> None:
         tones.set_override(self.table, "d/m/Hlo_DM001.mp3", tone="fear", direction="slow",
-                           voice="i/m", voices=VOICES)
+                           character="1", known=self.KNOWN)
         tones.set_override(self.table, "d/m/Hlo_DM001.mp3", tone="", direction="")
         self.assertIn("d/m/hlo_dm001.mp3", tones.read_overrides(self.table))
-        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", voice="")
+        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", character="")
         self.assertEqual(tones.read_overrides(self.table), {})
         self.assertEqual(self.table.read_text(encoding="utf-8"), "path\ttone\tdirection\n")
 
-    def test_a_voice_with_nothing_to_speak_with_is_refused_and_the_row_kept(self) -> None:
-        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", voice="i/m", voices=VOICES)
-        for voice in ("Misc/none", "Misc/unknown"):
-            with self.subTest(voice=voice), self.assertRaises(ValueError):
-                tones.set_override(self.table, "d/m/Hlo_DM001.mp3", voice=voice, voices=VOICES)
-        self.assertEqual(tones.read_overrides(self.table)["d/m/hlo_dm001.mp3"].voice, "i/m")
-
-
-class VoiceFromStoreTests(unittest.TestCase):
-    """PO3 at set time, and going back to a group's own voice."""
-
-    def setUp(self) -> None:
-        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.store = store.Store(root)
-        self.store.set_voice("i/m", {"voice_id": "IM", "voice_name": "Imperial"})
-        self.store.set_voice("Misc/dock", {"voice_id": "OLD", "voice_name": "Old",
-                                           "note": "the officer"})
-
-    def test_a_group_takes_a_voice_and_gives_it_back(self) -> None:
-        saved = self.store.set_voice_from("Misc/dock", "i/m")
-        self.assertEqual((saved["voice_from"], saved["note"]), ("i/m", "the officer"))
-        self.assertEqual(tones.speaking_group("Misc/dock", self.store.voices())[0], "i/m")
-        own = self.store.set_voice_from("Misc/dock", "")
-        self.assertNotIn("voice_from", own)
-        self.assertEqual(own["voice_id"], "OLD")
-
-    def test_a_chain_a_loop_or_a_target_with_no_voice_is_refused(self) -> None:
-        self.store.set_voice_from("Misc/dock", "i/m")
-        before = self.store.voices()
-        for key, target in (("Misc/other", "Misc/dock"),  # dock borrows already
-                            ("i/m", "Misc/dock"),  # i/m lends to dock
-                            ("Misc/dock", "Misc/dock"),
-                            ("Misc/dock", "n/f")):
-            with self.subTest(key=key, target=target), self.assertRaises(ValueError):
-                self.store.set_voice_from(key, target)
-        self.assertEqual(self.store.voices(), before)
-
-    def test_saving_a_voice_makes_it_the_groups_own(self) -> None:
-        self.store.set_voice_from("Misc/dock", "i/m")
-        self.assertNotIn("voice_from", self.store.set_voice("Misc/dock", {"voice_id": "NEW"}))
+    def test_a_character_with_nothing_to_speak_with_is_refused_and_the_row_kept(self) -> None:
+        tones.set_override(self.table, "d/m/Hlo_DM001.mp3", character="1", known=self.KNOWN)
+        for character in ("2", "9", "i/m"):
+            with self.subTest(character=character), self.assertRaises(ValueError):
+                tones.set_override(self.table, "d/m/Hlo_DM001.mp3", character=character,
+                                   known=self.KNOWN)
+        self.assertEqual(tones.read_overrides(self.table)["d/m/hlo_dm001.mp3"].character, "1")
 
 
 class LineChoiceTests(unittest.TestCase):
-    """A line's pick through generation, fill and the views (PO4, PO5, PO7,
-    PO8), on test_voice_baseline's vampire fixture: v/CrAtk_vDF001 borrows
-    d/f, v/CrAtk_NM002 borrows n/m, d/f/Atk_DF001 is d/f's own, and a Misc
-    group with no voice of its own is added."""
+    """A line's pick through generation, fill and the views, on
+    test_voice_baseline's vampire fixture: v/CrAtk_vDF001 speaks as d/f's
+    character, v/CrAtk_NM002 as n/m's, d/f/Atk_DF001 is d/f's own, and a
+    Misc group is added."""
 
     setUp = test_voice_baseline.VampireFillTests.setUp
     use = test_voice_baseline.VampireFillTests.use
 
-    def add_misc(self, voice: dict[str, Any]) -> dict[str, Any]:
+    def char(self, group: str) -> int:
+        return self.bundle.store.characters().groups[group]
+
+    def add_misc(self, default: int | None) -> dict[str, Any]:
         entry = {"path": "Misc/dock1.mp3", "key": "misc/dock1", "group": "Misc/dock",
                  "english": "Name?", "spanish": "¿Nombre?", "sources": []}
         self.fixture.cache.put(entry["key"], duration=2.0, loudness=-20.0)
@@ -170,32 +78,29 @@ class LineChoiceTests(unittest.TestCase):
             groups=[*self.built.groups, {"key": "Misc/dock", "label": "Misc/dock",
                                          "kind": "misc"}],
             files=[*self.built.files, entry]))
-        groups = json.loads(self.bundle.store.voices_path.read_text(encoding="utf-8"))
-        groups["groups"]["Misc/dock"] = voice
-        store.write_json(self.bundle.store.voices_path, groups)
+        if default is not None:
+            self.bundle.store.set_default("Misc/dock", default)
         return entry
 
     def voice_sent(self) -> str:
         return str(self.state.client.text_to_speech.call_args.args[0])
 
-    def test_generate_speaks_with_the_lines_pick_where_its_group_has_none(self) -> None:
-        # PO4: the Misc group has no voice; the line's pick speaks.
-        self.add_misc({"note": "no voice"})
-        with self.assertRaisesRegex(server.ApiError, "Misc/dock"):
+    def test_generate_speaks_as_the_lines_pick_where_its_group_has_none(self) -> None:
+        self.add_misc(None)
+        with self.assertRaisesRegex(server.ApiError, "Misc/dock has no character"):
             self.state.generate("Misc/dock1.mp3")
-        self.state.set_line_voice("Misc/dock1.mp3", "n/m")
+        self.state.set_line_character("Misc/dock1.mp3", str(self.char("n/m")))
         meta = self.state.generate("Misc/dock1.mp3")
         self.assertEqual((self.voice_sent(), meta["voice_name"]), ("NM", "Nord"))
 
-    def test_generate_speaks_with_a_voice_from_groups_target(self) -> None:
-        # PO4: a group with only voice_from.
-        self.add_misc({"voice_from": "n/m"})
+    def test_generate_speaks_as_the_groups_default(self) -> None:
+        self.add_misc(self.char("n/m"))
         self.state.generate("Misc/dock1.mp3")
         self.assertEqual(self.voice_sent(), "NM")
 
     def test_a_vampire_line_with_a_pick_keeps_the_effect(self) -> None:
-        # PO4, D5: the effect is the line's own group's.
-        self.state.set_line_voice("v/CrAtk_vDF001.mp3", "n/m")
+        # plan/261109-1221/D8: the vampire effect is the line's own group's.
+        self.state.set_line_character("v/CrAtk_vDF001.mp3", str(self.char("n/m")))
         self.state.generate("v/CrAtk_vDF001.mp3")
         self.assertEqual(self.voice_sent(), "NM")
         self.vampirize.assert_called_once()
@@ -203,12 +108,12 @@ class LineChoiceTests(unittest.TestCase):
         self.assertEqual(take["voice_name"], "Nord")
         self.assertIn("TOOL-0593", take["note"])
 
-    def test_a_fill_takes_the_pick_and_counts_the_line_by_its_own_bank(self) -> None:
-        # PO5: n/m has no voice, but its only line here picks d/f's.
-        self.bundle.store.set_voice("n/m", {"voice_id": ""})
+    def test_a_fill_of_a_group_takes_each_lines_pick(self) -> None:
+        # n/m has no voice, but its only line here picks d/f's character.
+        self.bundle.store.set_group_voice("n/m", {"voice_id": ""})
         with self.assertRaisesRegex(baseline.BaselineError, "n/m"):
             baseline.fill(self.state, ["v"])
-        self.state.set_line_voice("v/CrAtk_NM002.mp3", "d/f")
+        self.state.set_line_character("v/CrAtk_NM002.mp3", str(self.char("d/f")))
         report = baseline.fill(self.state, ["v"])
         self.assertEqual(report.filled, {"v": 2})
         sent = {call.args[1]: call.args[0]
@@ -216,39 +121,42 @@ class LineChoiceTests(unittest.TestCase):
         self.assertEqual(sent, {"¡Muere!": "DF", "¡Que no escape!": "DF"})
 
     def test_one_bad_row_fails_alone(self) -> None:
-        # PO7: a hand-edited row names a group with no voice.
-        tones.set_override(self.bundle.tones_path, "v/CrAtk_vDF001.mp3", voice="i/m",
-                           voices={"i/m": {"voice_id": "IM"}})
+        # plan/261109-1221/I2: a hand-edited row names a character with no voice.
+        nobody = self.bundle.store.create_character("Nobody")
+        tones.write_rows(self.bundle.tones_path, {"v/cratk_vdf001.mp3": (
+            "v/CrAtk_vDF001.mp3", tones.Override(character=str(nobody)))})
         handler = object.__new__(server.Handler)
         handler.state = self.state
         view = {item["path"]: item for item in handler.group_json("v")["files"]}
-        self.assertIn("i/m", view["v/CrAtk_vDF001.mp3"]["voice_error"])
-        self.assertEqual(view["v/CrAtk_NM002.mp3"]["voice_group"], "n/m")
+        self.assertIn("Nobody", view["v/CrAtk_vDF001.mp3"]["voice_error"])
+        self.assertEqual(view["v/CrAtk_NM002.mp3"]["character"], self.char("n/m"))
         self.state.generate("v/CrAtk_NM002.mp3")
         self.assertEqual(
             {item["path"] for item in self.state.review_queue()}, {"v/CrAtk_NM002.mp3"})
-        with self.assertRaisesRegex(server.ApiError, "v/CrAtk_vDF001.mp3.*i/m"):
+        with self.assertRaisesRegex(server.ApiError, "v/CrAtk_vDF001.mp3.*Nobody"):
             self.state.generate("v/CrAtk_vDF001.mp3")
         report = baseline.fill(self.state, ["v"])
         self.assertEqual([path for path, _why in report.failed], ["v/CrAtk_vDF001.mp3"])
-        # Setting an invalid pick is refused and keeps the saved one.
-        self.state.set_line_voice("v/CrAtk_NM002.mp3", "d/f")
-        with self.assertRaises(server.ApiError):
-            self.state.set_line_voice("v/CrAtk_NM002.mp3", "i/m")
+        # Setting an invalid pick is refused and keeps the saved one (plan/261109-1221/PO4).
+        self.state.set_line_character("v/CrAtk_NM002.mp3", str(self.char("d/f")))
+        for bad in (str(nobody), "99", "d/f"):
+            with self.subTest(bad=bad), self.assertRaises(server.ApiError):
+                self.state.set_line_character("v/CrAtk_NM002.mp3", bad)
         self.assertEqual(self.state.line_tone(self.state._by_path["v/CrAtk_NM002.mp3"]).chosen,
-                         "d/f")
+                         str(self.char("d/f")))
 
     def test_a_pick_is_a_reference_and_old_takes_and_clips_stay(self) -> None:
-        # PO8: replace the picked group's voice, then clear the pick.
+        # plan/261109-1221/PO3, plan/261109-1221/I4: re-clone the picked
+        # character, then clear the pick.
         path = "d/f/Atk_DF001.mp3"
-        self.state.set_line_voice(path, "n/m")
+        self.state.set_line_character(path, str(self.char("n/m")))
         first = self.state.generate(path)
         self.state.promote(path, first["candidate"])
         made = dict(self.bundle.store.provenance_for(path) or {})
-        self.bundle.store.set_voice("n/m", {"voice_id": "NM2", "voice_name": "Nord 2"})
+        self.bundle.store.set_group_voice("n/m", {"voice_id": "NM2", "voice_name": "Nord 2"})
         self.state.generate(path)
         self.assertEqual(self.voice_sent(), "NM2")
-        self.state.set_line_voice(path, "")
+        self.state.set_line_character(path, "")
         self.state.generate(path)
         self.assertEqual(self.voice_sent(), "DF")
         self.assertEqual(self.bundle.store.provenance_for(path), made)
@@ -258,15 +166,26 @@ class LineChoiceTests(unittest.TestCase):
         self.assertEqual([take["voice_id"] for take in kept], ["NM"])
 
     def test_a_borrowing_bank_has_no_group_default(self) -> None:
-        # D9: its default is its file names'.
+        # Its lines speak as the race bank their file names code (TOOL-0593).
         with self.assertRaisesRegex(server.ApiError, "TOOL-0593"):
-            self.state.set_voice_from("v", "n/m")
+            self.state.set_default("v", str(self.char("n/m")))
+
+    def test_the_views_name_each_lines_character(self) -> None:
+        handler = object.__new__(server.Handler)
+        handler.state = self.state
+        view = handler.group_json("d/f")
+        self.assertEqual(view["character"]["id"], self.char("d/f"))
+        [line] = view["files"]
+        self.assertEqual((line["character"], line["character_name"], line["character_choice"]),
+                         (self.char("d/f"), "d/f", None))
+        names = [item["name"] for item in self.state.characters_json()]
+        self.assertEqual(names, ["d/f", "n/m"])
 
 
 class VideoLineTests(unittest.TestCase):
     """A video's spoken lines in voice-ui (plan/261107-1250/D4, D5, PO4), on
     test_voice_baseline's fixture with a video part beside it: line 1 of
-    mw_cavern.bik speaks with n/m, line 2 with d/f."""
+    mw_cavern.bik speaks as n/m's character (2), line 2 as d/f's (1)."""
 
     use = test_voice_baseline.VampireFillTests.use
 
@@ -286,9 +205,9 @@ class VideoLineTests(unittest.TestCase):
 
     def write_lines(self, first: str) -> None:
         (self.part / "videos.tsv").write_text(
-            "video\tline\tstart\tenglish\tspanish\tenglish_source\tvoice\tnote\n"
-            f"mw_cavern.bik\t1\t0\tNerevar reborn.\t{first}\towner\tn/m\t\n"
-            "mw_cavern.bik\t2\t20.5\tGo.\tVe.\towner\td/f\t\n", encoding="utf-8")
+            "video\tline\tstart\tenglish\tspanish\tenglish_source\tcharacter\tnote\n"
+            f"mw_cavern.bik\t1\t0\tNerevar reborn.\t{first}\towner\t2\t\n"
+            "mw_cavern.bik\t2\t20.5\tGo.\tVe.\towner\t1\t\n", encoding="utf-8")
 
     def reload(self) -> None:
         self.use(catalog.build(self.root / "vo", [], [("Morrowind", self.fixture.plugin)],
@@ -297,10 +216,10 @@ class VideoLineTests(unittest.TestCase):
     def voice_sent(self) -> str:
         return str(self.state.client.text_to_speech.call_args.args[0])
 
-    def test_the_catalog_lists_each_line_with_its_voice_and_bounds(self) -> None:
+    def test_the_catalog_lists_each_line_with_its_character_and_bounds(self) -> None:
         first = self.state.entry("Video/mw_cavern/1.mp3")
-        self.assertEqual((first["group"], first["voice"], first["spanish"]),
-                         ("Video/mw_cavern", "n/m", "Nerevar renacido."))
+        self.assertEqual((first["group"], first["character"], first["spanish"]),
+                         ("Video/mw_cavern", "2", "Nerevar renacido."))
         self.assertEqual(first["video"], {"file": "mw_cavern.bik", "line": "1", "start": 0.0,
                                           "end": 20.5})
         self.assertIsNone(self.state.entry("Video/mw_cavern/2.mp3")["video"]["end"])
@@ -323,8 +242,8 @@ class VideoLineTests(unittest.TestCase):
         self.assertEqual((self.voice_sent(), meta["text"]), ("NM", "Nerevar renacido."))
         self.assertEqual(self.normalize.call_args.args[2], -17.5)
 
-    def test_a_tones_override_wins_over_the_rows_voice(self) -> None:
-        self.state.set_line_voice("Video/mw_cavern/1.mp3", "d/f")
+    def test_a_tones_override_wins_over_the_rows_character(self) -> None:
+        self.state.set_line_character("Video/mw_cavern/1.mp3", "1")
         self.state.generate("Video/mw_cavern/1.mp3")
         self.assertEqual(self.voice_sent(), "DF")
 
@@ -375,21 +294,77 @@ class VideoLineTests(unittest.TestCase):
 
 
 class CloneAuditionTests(unittest.TestCase):
-    """PO9: a clone auditions only lines that speak with the cloned voice."""
+    """A clone auditions only lines that speak as the cloned character
+    (plan/261109-1221/D10)."""
 
     setUp = test_voice_baseline.CloneTests.setUp
 
-    def test_a_line_that_picks_another_voice_is_not_auditioned(self) -> None:
-        self.bundle.store.set_voice("Misc/x", {"voice_id": "X", "voice_name": "X"})
-        tones.set_override(self.bundle.tones_path, "d/m/Hlo_DM002.mp3", voice="Misc/x",
-                           voices=self.bundle.store.voices())
+    def test_a_line_that_picks_another_character_is_not_auditioned(self) -> None:
+        self.bundle.store.set_group_voice("Misc/x", {"voice_id": "X", "voice_name": "X"})
+        tones.set_override(self.bundle.tones_path, "d/m/Hlo_DM002.mp3",
+                           character=str(self.bundle.store.characters().groups["Misc/x"]),
+                           known=self.bundle.store.characters())
         takes = baseline.clone(self.state, "d/m")
         neutral = [take.path for take in takes if take.tone == "neutral"]
         self.assertEqual(len(neutral), 1)
         self.assertNotEqual(neutral[0], "d/m/Hlo_DM002.mp3")
+        cid = self.bundle.store.characters().groups["d/m"]
         for take in takes:
             tone = self.state.line_tone(self.state._by_path[take.path])
-            self.assertEqual((tone.group, tone.voice["voice_id"]), ("d/m", "V1"))
+            self.assertEqual((tone.character, tone.voice["voice_id"]), (cid, "V1"))
+
+
+class CharacterSelectionTests(unittest.TestCase):
+    """plan/261109-1221/PO8: clone, fill and audition select by character. Character 3 is
+    Misc/dock's default and speaks video line 2; Misc/dock2 picks n/m's
+    character instead. (The mod layer half is
+    test_mod_clips.ModVoiceUiTests.test_fill_by_character_takes_every_layers_lines.)"""
+
+    use = test_voice_baseline.VampireFillTests.use
+    write_lines = VideoLineTests.write_lines
+    reload = VideoLineTests.reload
+
+    def setUp(self) -> None:
+        VideoLineTests.setUp(self)  # type: ignore[arg-type]
+        self.officer = self.bundle.store.create_character("Officer")
+        self.bundle.store.set_default("Misc/dock", self.officer)
+        (self.part / "videos.tsv").write_text(
+            (self.part / "videos.tsv").read_text(encoding="utf-8").replace(
+                "\towner\t1\t", f"\towner\t{self.officer}\t"), encoding="utf-8")
+        files = [{"path": f"Misc/dock{n}.mp3", "key": f"misc/dock{n}", "group": "Misc/dock",
+                  "english": f"State your name, number {n}.",
+                  "spanish": f"Di tu nombre, número {n}.", "sources": []}
+                 for n in (1, 2)]
+        (self.state.vo_root / "Misc").mkdir(exist_ok=True)
+        for entry in files:
+            self.fixture.cache.put(entry["key"], duration=2.0, loudness=-20.0)
+            (self.state.vo_root / entry["path"]).write_bytes(b"")
+        self.reload()
+        built = self.state._catalog
+        self.use(catalog.Catalog(
+            groups=[*built.groups, {"key": "Misc/dock", "label": "Misc/dock", "kind": "misc"}],
+            files=[entry for entry in built.files if entry["group"] != "Misc/dock"] + files))
+        self.state.set_line_character("Misc/dock2.mp3", "2")
+
+    def test_a_characters_lines_span_its_groups_and_videos(self) -> None:
+        self.assertEqual(
+            {entry["path"] for entry in baseline.character_entries(self.state, self.officer)},
+            {"Misc/dock1.mp3", "Video/mw_cavern/2.mp3"})
+
+    def test_a_clone_samples_only_the_characters_lines(self) -> None:
+        picked = mock.MagicMock(side_effect=lambda _state, entries, _tone: [])
+        with mock.patch.object(baseline, "pick_sample", picked):
+            baseline.clone(self.state, str(self.officer), dry_run=True)
+        self.assertEqual({entry["path"] for entry in picked.call_args.args[1]},
+                         {"Misc/dock1.mp3", "Video/mw_cavern/2.mp3"})
+
+    def test_a_fill_takes_all_of_them(self) -> None:
+        self.bundle.store.set_voice(self.officer, {"voice_id": "OFF", "voice_name": "Officer"})
+        report = baseline.fill(self.state, [str(self.officer)])
+        self.assertEqual(report.filled, {str(self.officer): 2})
+        sent = {call.args[1]: call.args[0]
+                for call in self.state.client.text_to_speech.call_args_list}
+        self.assertEqual(sent, {"Di tu nombre, número 1.": "OFF", "Ve.": "OFF"})
 
 
 if __name__ == "__main__":

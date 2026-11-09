@@ -6,7 +6,7 @@ import { batch, createEffect, createMemo, createRoot, createSelector, createSign
 import { createStore, reconcile, unwrap } from "solid-js/store";
 import { api, enc, errText, fmtClock } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
-import { allowed, app, filters, refreshGroups, selected } from "./state.js";
+import { allowed, app, filters, refreshGroups, selected, setCharacters } from "./state.js";
 import { candId, enSound, esSound, forgetTake, forgetTakes, lastPlayedTake, playTake } from "./takes.jsx";
 
 export const MODELS = ["eleven_v4", "eleven_v4_turbo", "eleven_multilingual_v2", "eleven_v3",
@@ -137,7 +137,7 @@ function blankForm(voice) {
 }
 
 export function resetForm() {
-  setForm(reconcile(blankForm(bank.detail && bank.detail.voice)));
+  setForm(reconcile(blankForm(bank.detail && bank.detail.character)));
 }
 
 export async function loadBank(key) {
@@ -243,13 +243,15 @@ export async function saveVoice() {
     tags: f.tags.split(",").map((t) => t.trim()).filter(Boolean),
     tones: JSON.parse(JSON.stringify(f.tones)),
   };
-  /* keep the clone record of a voice this tool created for the group */
+  /* keep the clone record of a voice this tool created for the character */
   if (f.cloned_from) body.cloned_from = f.cloned_from;
   try {
+    /* saved as the group's default character's own voice, one named after
+       the group made first if it has none (server.py#save_group_voice) */
     const saved = await api("PUT", "/api/groups/" + enc(bank.key) + "/voice", body);
-    setBank("detail", "voice", saved || body);
+    setBank("detail", "character", saved);
     refreshGroups();
-    toast("voice saved", "info");
+    toast("voice saved for " + saved.name, "info");
   } catch (e) {
     toast(errText(e));
   }
@@ -403,13 +405,13 @@ export async function createVoice(sample, name, description, removeNoise) {
   });
   setModal(null);
   if (!made) return;
-  if (made.group) setBank("detail", "voice", made.group);
+  if (made.character) setBank("detail", "character", made.character);
   resetForm();
   await loadVoices(true);
   await loadFiles();
-  const label = (made.group && made.group.voice_name) || made.voice_id;
+  const label = (made.saved && made.saved.voice_name) || made.voice_id;
   toast("created voice " + label + (made.requires_verification ? " (needs verification)" : "") +
-    " and assigned it to " + bank.key, "info");
+    " for " + ((made.character && made.character.name) || bank.key), "info");
 }
 
 /* ---------- one line ---------- */
@@ -461,33 +463,50 @@ export async function setTone(f, tone) {
   return done;
 }
 
-/* Make a line speak with another group's voice; "" goes back to its
-   group's (plan/261106-1602/D1). */
-export async function setLineVoice(f, voice) {
+/* Make a line speak as another character; "" goes back to its group's
+   default (plan/261109-1221/D3). */
+export async function setLineCharacter(f, character) {
   let done = false;
   await onLine(f, "voice", async () => {
-    putFile(await api("PUT", "/api/line-voice", { path: f.path, voice }));
+    putFile(await api("PUT", "/api/line-character", { path: f.path, character }));
     done = true;
   });
   return done;
 }
 
-/* The groups a line or a group may speak with: each that has a voice
-   (plan/261106-1602/D6). A group's default must have its own, since
-   voice_from is one hop (I2). */
-export function voiceChoices(own) {
-  return app.groups.filter((g) => g.has_voice &&
-    (!own || (g.voice && g.voice.voice_id && !g.voice.voice_from)));
+/* The characters a line, a group or a borrower may pick: each that has a
+   voice. A lender must have its own, since borrowing is one hop
+   (plan/261109-1221/I3). */
+export function characterChoices(own) {
+  return app.characters.filter((c) => c.has_voice && (!own || (c.voice_id && !c.voice_from)));
 }
 
-/* Make the bank speak with another group's voice by default, or its own
-   with ""; its automatic lines are refetched to show the new default. */
-export async function setVoiceFrom(from) {
+/* Make a character the bank's default, or clear it with ""; the lines are
+   refetched to show who speaks them now. */
+export async function setDefaultCharacter(character) {
   try {
-    const saved = await api("PUT", "/api/groups/" + enc(bank.key) + "/voice-from", { from });
-    setBank("detail", "voice", saved || null);
+    await api("PUT", "/api/groups/" + enc(bank.key) + "/character", { character });
     await loadFiles();
-    toast(from ? "speaks with " + from + "'s voice" : "speaks with its own voice", "info");
+    resetForm();
+    toast(character ? "speaks as " + bank.detail.character.name : "has no character", "info");
+    return true;
+  } catch (e) {
+    toast(errText(e));
+    return false;
+  }
+}
+
+/* Make the bank's character borrow another's voice, or its own with "";
+   every line that speaks as it is refetched. */
+export async function setVoiceFrom(from) {
+  const c = bank.detail && bank.detail.character;
+  if (!c) { toast("the group has no character"); return false; }
+  try {
+    const r = await api("PUT", "/api/characters/" + c.id + "/voice-from", { from });
+    setCharacters(r.characters);
+    await loadFiles();
+    resetForm();
+    toast(from ? c.name + " borrows a voice" : c.name + " speaks with its own voice", "info");
     return true;
   } catch (e) {
     toast(errText(e));

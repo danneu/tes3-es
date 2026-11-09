@@ -7,9 +7,9 @@ there, when another row has its video and line number, when its line is
 not a whole number from 1 or its start not a number of seconds from 0,
 when its start lies past the video's end, when a later line of its video
 does not start later, when a field but the note is empty, or when its
-voice names a group with no voice in `voices` (after `voice_from`,
-tools/voice/tones.py#has_voice). A table that will not parse is one
-problem.
+character is no character with a voice in the layer's character table
+(tools/voice/characters.py#has_voice, plan/261109-1221/PO6). A table that
+will not parse is one problem.
 
 With rows to check and no MW_DATA, the check fails, as `unscripted` does:
 it cannot see the videos. ffprobe gives a video's length. Missing tables
@@ -23,7 +23,6 @@ Exit 1 on any problem.
 from __future__ import annotations
 
 import argparse
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -31,10 +30,10 @@ import sys
 from collections.abc import Callable
 
 from tools.video import table
-from tools.voice import tones
+from tools.voice import characters
 
 REQUIRED: tuple[str, ...] = ("video", "line", "start", "english", "spanish",
-                             "english_source", "voice")
+                             "english_source", "character")
 
 
 def duration(video: Path) -> float:
@@ -46,7 +45,7 @@ def duration(video: Path) -> float:
 
 
 def problems(lines: list[table.Line],
-             video_root: Path | None, voices: dict[str, dict[str, object]],
+             video_root: Path | None, known: characters.Table,
              length: Callable[[Path], float] = duration) -> list[str]:
     """One line per problem; `video_root` None when MW_DATA is unknown."""
     out: list[str] = []
@@ -85,8 +84,9 @@ def problems(lines: list[table.Line],
         end = lengths.get(line.video)
         if start is not None and end is not None and start >= end:
             out.append(f"{name}\n  starts at {start:g} s, past the video's end ({end:g} s)")
-        if line.voice and not tones.has_voice(line.voice, voices):
-            out.append(f"{name}\n  {line.voice} has no voice to speak with")
+        if line.character and not (line.character.isdigit() and characters.has_voice(
+                known, int(line.character))):
+            out.append(f"{name}\n  {line.character} is no character with a voice to speak with")
     for video, found in starts.items():
         ordered = sorted(found)
         for (before, early), (after, late) in zip(ordered, ordered[1:]):
@@ -94,15 +94,6 @@ def problems(lines: list[table.Line],
                 out.append(f"videos: {video} line {after}\n  starts at {late:g} s, "
                            f"not after line {before} ({early:g} s)")
     return out
-
-
-def read_voices(paths: list[Path]) -> dict[str, dict[str, object]]:
-    """The voice groups of `voices` files, the later file winning."""
-    found: dict[str, dict[str, object]] = {}
-    for path in paths:
-        if path.is_file():
-            found.update(json.loads(path.read_text(encoding="utf-8")).get("groups", {}))
-    return found
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -122,9 +113,9 @@ def main(argv: list[str] | None = None) -> int:
     found: list[str] = []
     if lines:
         data = os.environ.get("MW_DATA", "")
-        voices = read_voices([layout.place(item.id, "voices")
-                              for item in layout.ancestry(layer)])
-        found = problems(lines, Path(data) / "Video" if data else None, voices)
+        known = characters.read([layout.place(item.id, "characters")
+                                 for item in layout.ancestry(layer)])
+        found = problems(lines, Path(data) / "Video" if data else None, known)
     for line in found:
         print(line)
     print(f"videos: {len(found)} problems, {len(lines)} lines")

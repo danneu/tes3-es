@@ -430,13 +430,25 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: every row of `layers/core/video/videos.tsv` names a video under
   `$MW_DATA/Video`, once per line number, a start inside the video and
-  after the line before, every field but the note filled, and a voice
-  group that has a voice. Needs `MW_DATA` once the table has a row. `spell` and `typography` read its
+  after the line before, every field but the note filled, and a
+  character that has a voice (TOOL-0611). Needs `MW_DATA` once the table has a row. `spell` and `typography` read its
   Spanish, located as `Video:<video stem>/<line>`.
 - Report: none.
 - Fix: edit the row.
 - Keep: none.
 - Rule: TOOL-0599.
+
+### `characters`
+
+- Guards: every default and borrow in `layers/core/voice/characters.json`
+  names a character, a borrow is one hop, every id is a whole number from
+  1, every character has a name, and every `character` of a `voice-tones`
+  row, in core and each mod layer, names a character with a voice.
+- Report: none.
+- Fix: the tools never delete a character, so a failure is a hand edit:
+  undo it, or point the reference at another character in voice-ui.
+- Keep: none.
+- Rule: TOOL-0611.
 
 ### `said`
 
@@ -734,15 +746,15 @@ tools write the data files; edit them by hand only where noted.
   mods" (TOOL-0595), `just check` (TOOL-0582) or `just build <layer>`;
   with no cached catalog,
   voice-ui and voice-fill stop until then.
-- `just voice-clone <bank> [--tone TONE] [--dry-run]`: clone a
-  bank's voice from its longest neutral lines and make one test line per
-  tone to audition (TOOL-0509, TOOL-0513). It takes no layer: voices are
-  core's (TOOL-0568).
-- `just voice-fill <bank>... [--layer ID] [--tone TONE] [--limit N]
+- `just voice-clone <character id|group> [--tone TONE] [--dry-run]`:
+  clone a character's voice from its longest neutral lines and make one
+  test line per tone to audition (TOOL-0509, TOOL-0513, TOOL-0611). It
+  takes no layer: characters are core's (TOOL-0568).
+- `just voice-fill <character id|group>... [--layer ID] [--tone TONE] [--limit N]
   [--direction TEXT] [--dry-run]`:
   one candidate per unvoiced line, stopping before the month's credits run
   low; it marks likely nonspeech for review and publishes nothing
-  (TOOL-0514, TOOL-0528). It fills every layer's lines of the bank, each
+  (TOOL-0514, TOOL-0528). It fills every layer's lines of the target, each
   in its own layer, unless `--layer` names one; it first rebuilds a
   stale mod layer it fills, and stops before spending if that fails
   (TOOL-0576).
@@ -757,14 +769,17 @@ tools write the data files; edit them by hand only where noted.
   since recording. A report, not a gate; run it after a pass edits voiced
   lines.
 - `just voice-progress [layer]`: redraw the README progress bar.
-- `layers/<layer>/voice/voices.json`: each bank's voice and any tone's own
-  voice, or the group a group takes its voice from (`voice_from`).
-- `layers/<layer>/voice/tones.tsv` (path, tone, direction, then voice and
-  hinted once a row fills them; unquoted): a line's tone override, its own
-  direction, the group whose voice speaks it and the text of its promoted
-  take while that holds hints past its start;
-  `tools/voice/tones.py#resolve` is the one place a tone and voice are
-  decided (TOOL-0527, TOOL-0596). A promote sets the direction and hinted
+- `layers/core/voice/characters.json` (TOOL-0611): the characters by id,
+  each with its voice (its own and any tone's own, or the character it
+  borrows from by `voice_from`), model, settings, tags and effect; and
+  each group's default character. Only core has one; voice-ui writes it,
+  and hand edits are fine (`characters` checks the references).
+- `layers/<layer>/voice/tones.tsv` (path, tone, direction, then character
+  and hinted once a row fills them; unquoted): a line's tone override, its
+  own direction, the id of the character that speaks it and the text of
+  its promoted take while that holds hints past its start;
+  `tools/voice/tones.py#resolve` is the one place a tone, character and
+  voice are decided (TOOL-0527, TOOL-0611). A promote sets the direction and hinted
   text from its take (TOOL-0604, TOOL-0605). Hand edits are fine; write a
   direction's tags joined by bare commas ("gruff,slow"), which a unit test
   checks.
@@ -782,7 +797,7 @@ tools write the data files; edit them by hand only where noted.
   the box's message (TOOL-0606). Hand edits are fine; a running voice-ui
   rereads it.
 - `layers/core/video/` (TOOL-0599): `videos.tsv` (video, line, start,
-  english, spanish, english_source, voice, note), one row per spoken line
+  english, spanish, english_source, character, note), one row per spoken line
   of a video. Hand edits are fine; a running voice-ui rereads it. Each promoted line's clip sits beside them as
   `<video stem>/<line>.mp3`, which only voice-ui writes (TOOL-0600).
 - `layers/<layer>/voice/provenance.json`: how each file was made, a clip

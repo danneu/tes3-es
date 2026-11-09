@@ -7,7 +7,7 @@ import { batch } from "solid-js";
 import { createStore, reconcile } from "solid-js/store";
 import { api, enc, errText } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
-import { allowed, coalesced, refreshGroups, setApp } from "./state.js";
+import { allowed, coalesced, refreshGroups, setApp, setCharacters } from "./state.js";
 import { setModal, stopJobPolling } from "./bank.js";
 import { candId, enSound, esSound, forgetTake, forgetTakes, isPromoted, lastPlayedTake, playTake } from "./takes.jsx";
 
@@ -35,13 +35,18 @@ export function setDirection(path, value) {
   if (item()) carried.set(carryKey(item()), value);
 }
 
-/* Save the shown bank's kept tags; the server answers with them as stored. */
+/* Save the kept tags of the character the shown line speaks as
+   (plan/261109-1221/D9); the server answers with the character list. */
 export async function saveTags(tags) {
   const f = rv.file;
-  if (!f) return;
+  if (!f || !f.character) return;
   try {
-    const saved = await api("PUT", "/api/groups/" + enc(f.group) + "/tags", { tags });
-    if (rv.file && rv.file.group === f.group) setRv("file", "voice_tags", saved.tags);
+    const r = await api("PUT", "/api/characters/" + f.character + "/tags", { tags });
+    setCharacters(r.characters);
+    const saved = r.characters.find((c) => c.id === f.character);
+    if (rv.file && rv.file.character === f.character) {
+      setRv("file", "voice_tags", (saved && saved.tags) || []);
+    }
   } catch (e) {
     toast(errText(e));
   }

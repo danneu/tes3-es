@@ -93,7 +93,7 @@ class ServerFlagTests(unittest.TestCase):
 
     def test_a_line_names_the_voice_its_tone_speaks_with(self) -> None:
         # Voice-ui checks a take against this voice, not the bank's base voice.
-        self.bundle.store.set_voice("h/f", {"voice_id": "BASE",
+        self.bundle.store.set_group_voice("h/f", {"voice_id": "BASE",
                                            "tones": {"fear": {"voice_id": "FEAR"}}})
         shown = self.state.file_json(self.entry, with_duration=False)
         self.assertEqual(shown["tone_voice_id"], "FEAR")

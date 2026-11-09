@@ -1,13 +1,14 @@
-// The bank header's voice panel: the group it takes its voice from, the
-// voice picker, model and settings, each tone's voice, the note, the
-// generate-missing job and the two bulk no-speech marks.
+// The bank header's voice panel: the group's default character and the
+// character it borrows a voice from, then that character's voice picker,
+// model and settings, each tone's voice, the note, the generate-missing job
+// and the two bulk no-speech marks (plan/261109-1221/D9).
 import { createEffect, createMemo, createSignal, For, Index, on, Show } from "solid-js";
 import { enc } from "./api.js";
 import { ConfirmButton, PlayButton, toast } from "./controls.jsx";
 import { app } from "./state.js";
 import {
-  bank, cancelJob, edits, form, gruntFiles, MODELS, previewVoice, rawFiles, saveVoice, setForm,
-  setVoiceFrom, skipGroup, startJob, textlessFiles, voiceChoices, voices,
+  bank, cancelJob, characterChoices, edits, form, gruntFiles, MODELS, previewVoice, rawFiles,
+  saveVoice, setDefaultCharacter, setForm, setVoiceFrom, skipGroup, startJob, textlessFiles, voices,
 } from "./bank.js";
 import { modelReads } from "./takes.jsx";
 
@@ -160,16 +161,51 @@ function Tones() {
   );
 }
 
-/* The group whose voice this one speaks with by default (plan/261106-1602/D3,
-   D6). A borrowing bank has none: its default is its file names' (D9). */
-function VoiceFrom() {
+/* The group's default character, which speaks its lines unless a line
+   picks another, and whose voice the panel below edits (plan/261109-1221/D1).
+   A borrowing bank has none: its lines speak as the race bank their file
+   names code (TOOL-0593). */
+function DefaultCharacter() {
   const [saving, setSaving] = createSignal(false);
-  const current = () => (bank.detail && bank.detail.voice && bank.detail.voice.voice_from) || "";
-  const choices = () => voiceChoices(true).filter((g) => g.key !== bank.key);
+  const current = () => String((bank.detail && bank.detail.character && bank.detail.character.id) || "");
   return (
     <Show when={bank.detail && !bank.detail.borrowing}>
       <div class="vp-row">
-        <div class="vp-fld" title="Speak with another group's voice, its tones included; a re-clone of that voice carries over">
+        <div class="vp-fld" title="The character that speaks this group's lines; a line may pick another">
+          <label>character</label>
+          <select disabled={saving()}
+                  onChange={async (ev) => {
+                    const box = ev.currentTarget;
+                    setSaving(true);
+                    if (!(await setDefaultCharacter(box.value))) box.value = current();
+                    setSaving(false);
+                  }}>
+            <option value="" selected={current() === ""}>none (a saved voice makes one)</option>
+            <For each={characterChoices(false)}>
+              {(c) => <option value={String(c.id)} selected={current() === String(c.id)}>{c.name}</option>}
+            </For>
+            {/* a default with no voice yet still shows, so the owner sees it */}
+            <Show when={current() && !characterChoices(false).some((c) => String(c.id) === current())}>
+              <option value={current()} selected>{bank.detail.character.name + " (no voice)"}</option>
+            </Show>
+          </select>
+        </div>
+      </div>
+    </Show>
+  );
+}
+
+/* The character whose voice IDs this one speaks with, keeping its own
+   model, settings and effect (plan/261109-1221/D4). */
+function VoiceFrom() {
+  const [saving, setSaving] = createSignal(false);
+  const c = () => bank.detail && bank.detail.character;
+  const current = () => String((c() && c().voice_from) || "");
+  const choices = () => characterChoices(true).filter((x) => !c() || x.id !== c().id);
+  return (
+    <Show when={c()}>
+      <div class="vp-row">
+        <div class="vp-fld" title="Speak with another character's voice, its tones included; a re-clone of that voice carries over">
           <label>voice from</label>
           <select disabled={saving()}
                   onChange={async (ev) => {
@@ -180,12 +216,12 @@ function VoiceFrom() {
                   }}>
             <option value="" selected={current() === ""}>its own voice</option>
             <For each={choices()}>
-              {(g) => <option value={g.key} selected={current() === g.key}>{g.label}</option>}
+              {(x) => <option value={String(x.id)} selected={current() === String(x.id)}>{x.name}</option>}
             </For>
           </select>
         </div>
         <Show when={current()}>
-          <span class="vp-dur">its own voice below is unused; saving one makes it the group's own again</span>
+          <span class="vp-dur">its own voice below is unused; saving one makes it the character's own again</span>
         </Show>
       </div>
     </Show>
@@ -240,6 +276,7 @@ export function VoicePanel() {
   const models = () => (MODELS.includes(form.model_id) ? MODELS : [...MODELS, form.model_id]);
   return (
     <div class="vp">
+      <DefaultCharacter />
       <VoiceFrom />
       <div class="vp-row">
         <Picker />

@@ -27,7 +27,7 @@ from tools.checks import trace, voice_text
 from tools.layout import Tree
 from tools.mods import generate, pack, renames
 from tools.repo import ROOT
-from tools.voice import baseline, clips, lines, rebuild, unscripted
+from tools.voice import baseline, clips, lines, rebuild, tones, unscripted
 from tools.voice.ui import server, store
 
 Record = dict[str, Any]
@@ -467,9 +467,11 @@ class ModVoiceUiTests(ModLayer):
         mw_data = self.root / 'mw'
         for name in ('X1.mp3', 'X7.mp3', 'X8.mp3', 'X9.mp3'):
             write(mw_data / 'Sound/Vo/a/m' / name, '')
-        if not self.tree.place('core', 'voices').exists():
-            write(self.tree.place('core', 'voices'), json.dumps(
-                {'groups': {'a/m': {'voice_id': 'CORE', 'voice_name': 'Argonian'}}}))
+        if not self.tree.place('core', 'characters').exists():
+            write(self.tree.place('core', 'characters'), json.dumps(
+                {'characters': {'1': {'name': 'Argonian, male', 'voice_id': 'CORE',
+                                      'voice_name': 'Argonian'}},
+                 'groups': {'a/m': 1}}))
         write(self.tree.place('core', 'voice-pronunciations'),
               'written\tspoken\tsource\nnuevo\tnuevvo\tcore\n')
         with mock.patch.object(server.eleven, 'api_key', return_value=None):
@@ -569,7 +571,8 @@ class ModVoiceUiTests(ModLayer):
                          [{'direction': 'slow,calm', 'count': 2}])
         self.assertEqual(server.tag_counts(files, provenance, 'a/m', 5),
                          [{'tag': 'calm', 'count': 2}, {'tag': 'slow', 'count': 2}])
-        self.assertEqual(sorted(baseline.bank_ratios(state, 'a/m')), [1.1, 1.3])
+        entries = baseline.character_entries(state, baseline.character_id(state, 'a/m'))
+        self.assertEqual(sorted(baseline.recorded_ratios(state, entries)), [1.1, 1.3])
 
     def test_cores_mark_on_a_mod_path_is_neither_shown_nor_rewritten(self) -> None:
         # n3 says a grunt on X7, a path only the mod plays; core marked X7
@@ -719,11 +722,12 @@ class ModVoiceUiTests(ModLayer):
 
     def test_a_mod_layer_speaks_with_cores_voice_and_respellings(self) -> None:
         ed = self.state().bundles['ed']
-        self.assertEqual((ed.store.voice_for('a/m') or {}).get('voice_id'), 'CORE')
+        self.assertEqual((ed.store.group_character('a/m') or {}).get('voice_id'), 'CORE')
         self.assertEqual(ed.pronunciations.respell('Algo nuevo.'), 'Algo nuevvo.')
-        write(self.tree.place('ed', 'voices'), json.dumps(
-            {'groups': {'a/m': {'voice_id': 'OWN', 'voice_name': 'Argonian'}}}))
-        self.assertEqual((ed.store.voice_for('a/m') or {}).get('voice_id'), 'OWN')
+        write(self.tree.place('ed', 'characters'), json.dumps(
+            {'characters': {'1': {'name': 'Argonian, male', 'voice_id': 'OWN',
+                                  'voice_name': 'Argonian'}}}))
+        self.assertEqual((ed.store.group_character('a/m') or {}).get('voice_id'), 'OWN')
 
     def test_a_banks_sample_and_clone_go_to_core(self) -> None:
         # A bank's voice is core's, whichever layer's lines make its sample
@@ -731,7 +735,7 @@ class ModVoiceUiTests(ModLayer):
         self.stub_audio()
         self.enterContext(mock.patch.object(
             server.audio, 'concat_with_gaps', side_effect=lambda _src, out, _gap: write(out, 'mp3')))
-        write(self.tree.place('core', 'voices'), json.dumps({'groups': {}}))
+        write(self.tree.place('core', 'characters'), json.dumps({'characters': {}, 'groups': {}}))
         state = self.state()
         state.client = mock.MagicMock()
         state.client.add_voice.return_value = {'voice_id': 'NEW', 'requires_verification': False}
@@ -740,10 +744,10 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(state.bundles['ed'].store.samples('a/m'), [])
         state.create_voice('a/m', str(sample['sample']), 'Argonian')
         self.assertEqual(state.core().layer, 'core')
-        self.assertEqual((state.core().store.voice_for('a/m') or {}).get('voice_id'), 'NEW')
-        self.assertFalse(self.tree.place('ed', 'voices').exists())
-        with self.assertRaisesRegex(ValueError, "voices are core's"):
-            state.bundles['ed'].store.set_voice('a/m', {'voice_id': 'OTHER'})
+        self.assertEqual((state.core().store.group_character('a/m') or {}).get('voice_id'), 'NEW')
+        self.assertFalse(self.tree.place('ed', 'characters').exists())
+        with self.assertRaisesRegex(ValueError, "characters are core's"):
+            state.bundles['ed'].store.set_group_voice('a/m', {'voice_id': 'OTHER'})
 
     def without_cores_clip(self) -> None:
         """Delete core's clip on X1 and build again, so core's k1 waits for
@@ -803,6 +807,29 @@ class ModVoiceUiTests(ModLayer):
         self.assertEqual(self.parts('core'), core)
         with self.assertRaisesRegex(baseline.BaselineError, 'no voice lines of its own'):
             self.fill(state, layer='nope')
+
+    def test_fill_by_character_takes_every_layers_lines(self) -> None:
+        # plan/261109-1221/PO8: a character's lines in both layers, the
+        # layer filter included; a line that picks another character is left.
+        self.without_cores_clip()
+        state = self.filler()
+        core = state.core().store
+        other = core.create_character('Other')
+        core.set_voice(other, {'voice_id': 'OTHER'})
+        tones.set_override(state.bundles['ed'].tones_path, 'a/m/X8.mp3',
+                           character=str(other), known=core.characters())
+        cid = str(core.characters().groups['a/m'])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            report = baseline.fill(state, [cid], layer='ed')
+        self.assertEqual(report.layers, {cid: {'ed': 1}})
+        self.assertEqual(self.takes(state, 'ed'), ['a/m/X9.mp3'])
+        with contextlib.redirect_stdout(out):
+            report = baseline.fill(state, [cid])
+        self.assertEqual(report.layers, {cid: {'core': 1}})
+        self.assertEqual(self.takes(state, 'core'), ['a/m/X1.mp3'])
+        self.assertEqual({call.args[0] for call in state.client.text_to_speech.call_args_list},
+                         {'CORE'})
 
     def stale_filler(self, builds: Builds) -> server.State:
         """A voice-fill state over a stale layer with a catalog cache from
@@ -1298,7 +1325,7 @@ class ModVoiceUiTests(ModLayer):
         with mock.patch.object(server, 'State') as made, contextlib.redirect_stderr(err):
             code = baseline.main(['clone', 'a/m', '--layer', 'ed'])
         self.assertEqual(code, 1)
-        self.assertIn("voices are core's", err.getvalue())
+        self.assertIn("characters are core's", err.getvalue())
         made.assert_not_called()
 
     def test_the_build_moves_a_twin_onto_the_layers_own_clip(self) -> None:
@@ -1329,7 +1356,7 @@ class ModVoiceUiTests(ModLayer):
         # it back on its male line's path.
         self.record_build()
         self.provenance({'b/m/X9F.mp3': self.clip('Una.')})
-        clips_store = store.Store(self.tree.tmp('ed'), self.tree.place('ed', 'voices'),
+        clips_store = store.Store(self.tree.tmp('ed'), self.tree.place('ed', 'characters'),
                                   self.tree.place('ed', 'voice-provenance'))
         found = clips.voiced_lines(lines.record_files(self.tree, 'ed'))
         done = clips.drop('b/m/X9F.mp3', found, self.tree.place('ed', 'audio'), clips_store)

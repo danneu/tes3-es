@@ -848,7 +848,7 @@ Rejected: a history kept in the browser (lost on reload, and a fix would need it
 
 ## TOOL-0519. A bank keeps its voice's favourite tags; review carries a direction (2026-10-25)
 
-Rule: a bank's `tags` in `voices.json` are the audio tags the owner keeps for its voice (`tools/voice/ui/store.py#prepare_tags`); a save without them keeps them. The voice panel edits them; the review card shows them as buttons that toggle a tag in the direction. In review, the direction last typed or used starts the next card of the same bank and tone, over its line's saved one (`tools/voice/ui/web/src/review.js#carried`); only a retake sends it.
+Rule: a character's `tags` (TOOL-0611) are the audio tags the owner keeps for its voice (`tools/voice/ui/store.py#prepare_tags`); a save without them keeps them. The voice panel edits them; the review card shows them as buttons that toggle a tag in the direction. In review, the direction last typed or used starts the next card of the same bank and tone, over its line's saved one (`tools/voice/ui/web/src/review.js#carried`); only a retake sends it.
 
 Why: on h/f, retakes tagged "taunting", "condescending" or "sharply" beat the plain voice, and the owner wants them at hand and kept across a run of one voice's lines.
 
@@ -910,7 +910,7 @@ Rejected: keeping the hook and giving each session its own worktree.
 
 ## TOOL-0527. A voiced line takes its tone's voice and its own direction (2026-10-25)
 
-Rule: a spoken line's tone (`neutral`, `aggressive`, `fear`, `pain`) comes from its file prefix unless the layer's `voice-tones` table overrides it; a bank's `tones` map in `voices.json` may give a tone its own voice, model or settings, nothing else. A direction (audio tags sent ahead of the line) is the line's own `voice-tones` row; a direction typed for a line is saved there, and a line with none is sent with no tags (`tools/voice/tones.py#resolve`). Directions carry no brackets until sent (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
+Rule: a spoken line's tone (`neutral`, `aggressive`, `fear`, `pain`) comes from its file prefix unless the layer's `voice-tones` table overrides it; a character's `tones` map (TOOL-0611) may give a tone its own voice, model or settings, nothing else. A direction (audio tags sent ahead of the line) is the line's own `voice-tones` row; a direction typed for a line is saved there, and a line with none is sent with no tags (`tools/voice/tones.py#resolve`). Directions carry no brackets until sent (`tools/voice/ui/eleven.py#directed_text`). plan/261023-0940/D1-D3
 
 Why: an aggro clone made neutral lines sound aggressive, so a tone picks the voice. A tone-wide direction went with every line that had none, so what a line sent was not in its row; the tone directions in force moved onto their lines as rows.
 
@@ -1338,7 +1338,7 @@ Rule: the `v` bank has no voice of its own. Each of its lines speaks with the ra
 
 Why: every vampire was recorded by a race actor, and those voices are already cloned; a `v` clone would spend a slot on mixed voices.
 
-Rejected: cloning `v` (one voice for twenty actors); copying race voices into `v` in `voices.json` (goes stale).
+Rejected: cloning `v` (one voice for twenty actors); copying race voices into a `v` voice (goes stale).
 
 ## TOOL-0594. Align reuses its computation while the bytes of its inputs and code hold (2026-11-05, plan/261105-1316)
 
@@ -1355,14 +1355,6 @@ Rule: no voice-ui write or start rebuilds a mod layer; only "Rebuild mods" queue
 Why: the automatic rebuild ran almost nonstop during core review, and mod writes waited for it (plan/261106-1010/E3, E4). The owner pays the debt when they choose. A check takes 0.2 s; a rebuild 30 to 70 s.
 
 Rejected: rebuilding after a quiet period (RI2); hiding the automatic rebuild's progress (RI3); rebuilding when a stale line's card opens (RI4).
-
-## TOOL-0596. A line may speak with another group's voice, and a group may borrow one (2026-11-06, plan/261106-1602, extends TOOL-0527)
-
-Rule: a `voice-tones` row's `voice` column names the group whose voice speaks the line, in its own tone and direction; a group's `voice_from` in `voices.json` names the group it speaks with, one hop. Otherwise a line speaks with its group's voice, or for `v` the race bank its file codes (`tools/voice/tones.py#resolve`). Generation, fill, clone auditions and the views follow it; a row naming a group with no voice fails its own line alone. voice-ui sets both by dropdown. A vampire line keeps its effect; a take or clip keeps the voice that made it.
-
-Why: a Jiub retake failed because the voice copied into its group was gone from ElevenLabs, and some groups hold lines different characters speak (plan/261106-1602/E3, E4).
-
-Rejected: an ElevenLabs voice ID per line, which a re-clone or a deletion strands (RI1); copying a bank's voice fields into a Misc group, which goes stale (RI2).
 
 ## TOOL-0597. voice-ui reads core's lines again after an edit outside it (2026-11-07)
 
@@ -1405,9 +1397,9 @@ Why: nothing game-derived in git; no rework without a change.
 Rejected: committing stems or videos; partly voiced videos; `demucs-rs` (worse stem); matching the vocals stem's loudness (Bloodmoon 1-3.5 dB quiet).
 
 
-## TOOL-0602. A voice's `effect` in voices.json shapes every take it makes; `just voice-effect` remakes older ones (2026-11-07, extends TOOL-0593)
+## TOOL-0602. A character's `effect` shapes every take it makes; `just voice-effect` remakes older ones (2026-11-07, extends TOOL-0593)
 
-Rule: a voice in `voices.json` may carry an `effect`, the keyword arguments of `tools/voice/ui/audio.py#apply_effect`: pitch-shifted layers, echoes, EQ bands and a high shelf. Each take of a line that speaks with that voice goes through it, after a `v` line's vampire effect (`tools/voice/ui/server.py#line_effects`), and records it under `effect`. A save or re-clone of the voice keeps it. `just voice-effect <group>` remakes that voice's older takes from their raw files, with no credits, and republishes its promoted ones (`tools/voice/effect.py`). Azura's effect matches the echoes and tone the English dream clips (`DA_Azura*`) share; the owner chose its pitch layer, five semitones down, by ear.
+Rule: a character (TOOL-0611) may carry an `effect`, the keyword arguments of `tools/voice/ui/audio.py#apply_effect`: pitch-shifted layers, echoes, EQ bands and a high shelf. Each take of a line that speaks as that character goes through it, after a `v` line's vampire effect (`tools/voice/ui/server.py#line_effects`), and records it under `effect`. A save or re-clone keeps it. `just voice-effect <character>` remakes its older takes from their raw files, with no credits, and republishes its promoted ones (`tools/voice/effect.py`). Azura's effect matches the echoes and tone the English dream clips (`DA_Azura*`) share; the owner chose its pitch layer, five semitones down, by ear.
 
 Why: the English Azura is processed. One setting on her voice covers every line she speaks, dream clips and videos alike.
 
@@ -1468,3 +1460,11 @@ Rule: a Script row of `overrides.tsv`, `say-sound <N> <path>`, makes the script'
 Why: DEC-0609 fixes devalFollow's Say in every zip, and Patch for Purists defines devalFollow itself, so its build kept the slip (DEV-PFP-15).
 
 Rejected: an esm-drift keep row (it excuses the drift, but the build still writes the mod's path); a generic text-replace change (it could change any logic); keying the Say by its old path (the number and fingerprint pin it).
+
+## TOOL-0611. Characters own the voices; a group names a default character, a line may pick another (2026-11-09, plan/261109-1221, extends TOOL-0527)
+
+Rule: `layers/core/voice/characters.json` holds characters by stable numeric id, each with a name and its own voice or another's by `voice_from`, one hop, which lends only its voice IDs; model, settings, tags and effect stay the borrower's. A line speaks as its `voice-tones` row's `character`, else its `videos.tsv` row's, else its group's default, or for `v` its coded race bank's (`tools/voice/tones.py#resolve`). Clone, fill, `voice-effect` and the views follow it; `characters` checks every reference. `voice-fill` takes a character id for its lines, or a group key for the group's. The tools never delete a character, and a mod layer writes none.
+
+Why: a voice lived in whichever group was voiced first, and a speaker built on a bank voice copied its ID, which a re-clone left behind (plan/261109-1221/E1-E4).
+
+Rejected: a name on the voice-owning group; a row per clip naming its speaker; a per-group effect override (plan/261109-1221/RI1-RI3).

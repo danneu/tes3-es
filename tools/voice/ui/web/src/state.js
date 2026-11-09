@@ -9,6 +9,7 @@ import { lineActions } from "./actions.js";
 export const [app, setApp] = createStore({
   status: null, // GET /api/status
   groups: [], // GET /api/groups
+  characters: [], // GET /api/characters, by name (plan/261109-1221/D9)
   reviewCount: undefined, // the review queue's length
   /* GET /api/rebuild: the read-only mod layers, each with why, and their
      debt, the last rebuild and whether a check runs (rebuild.js);
@@ -45,6 +46,7 @@ export async function loadGroups() {
   } catch (e) {
     toast("could not load groups: " + errText(e));
   }
+  await loadCharacters();
   /* A catalog load or a write may have left a mod layer read-only. */
   try {
     setApp("rebuild", reconcile((await api("GET", "/api/rebuild")) ||
@@ -57,6 +59,23 @@ export async function loadGroups() {
   } catch {
     setApp("reviewCount", undefined);
   }
+}
+
+export async function loadCharacters() {
+  try {
+    setCharacters((await api("GET", "/api/characters")) || []);
+  } catch (e) {
+    toast("could not load characters: " + errText(e));
+  }
+}
+
+/* A character change answers with the whole list (server.py#character_change). */
+export function setCharacters(list) {
+  setApp("characters", reconcile(list, { key: "id" }));
+}
+
+export function characterById(id) {
+  return app.characters.find((c) => c.id === id) || null;
 }
 
 /* Run fn now or, while a run is in flight, once more after it: calls during
