@@ -149,7 +149,6 @@ working board is [STATUS.md](STATUS.md).
 - **Game:** Morrowind, Tribunal and Bloodmoon are Bethesda Softworks'.
   This project is not affiliated with or endorsed by Bethesda.
 - **Mods:** see [What's translated](#whats-translated) for each author.
-- **Voices:** generated with AI (ElevenLabs).
 - **Font:** TES3ES Cards, modified from OpenMW's MysticCards.
 
 ## Licence
