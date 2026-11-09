@@ -50,6 +50,9 @@ def box(path: Path, content: list[str], pad_x: int, pad_y: int) -> tuple[int, in
         "-fill", "none",
         "-stroke", BEVEL_LIGHT, "-draw", f"rectangle 0,0 {w - 1},{h - 1}",
         "-stroke", BEVEL_DARK, "-draw", f"rectangle 1,1 {w - 2},{h - 2}",
+        # Settings carry into the parenthesized content; a stroke left set
+        # here would outline its text.
+        "-stroke", "none",
         "(", *content, ")", "-gravity", "center", "-compose", "over", "-composite",
         str(path),
     )
