@@ -604,6 +604,30 @@
     "Misc/dagoth ur welcome d": {
       "voice_from": "Misc/dagoth ur taunt"
     },
+    "Misc/duelbegin": {
+      "voice_from": "d/m"
+    },
+    "Misc/helsass": {
+      "cloned_from": {
+        "created": "2026-11-09T13:39:55Z",
+        "paths": [
+          "Misc/helsass1.mp3",
+          "Misc/helsass2.mp3",
+          "Misc/helsass3.mp3"
+        ],
+        "sample": "01a1c089-46d3-70d8-bf51-97ee96ef4729"
+      },
+      "model_id": "eleven_v4",
+      "settings": {
+        "similarity_boost": 0.75,
+        "speed": 1.0,
+        "stability": 0.5,
+        "style": 0.0,
+        "use_speaker_boost": true
+      },
+      "voice_id": "LcxR3qGbY5UySiScTR7m",
+      "voice_name": "tes3-es Misc/helsass (Helseth assassin)"
+    },
     "Misc/hit heart": {
       "voice_from": "Misc/dagoth ur taunt"
     },
@@ -714,6 +738,12 @@
       },
       "voice_id": "cmDV5Y1q6YHGEVVI8gXc",
       "voice_name": "Almalexia"
+    },
+    "Misc/tr_highord": {
+      "voice_from": "d/m"
+    },
+    "Misc/tr_royal": {
+      "voice_from": "d/m"
     },
     "Misc/wolfdoor": {
       "effect": {

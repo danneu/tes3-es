@@ -507,7 +507,9 @@
     },
     "variables": "KLUv/QBYsQAAEgAAAHN0YXRlAGpvdXJuYWxPbmNlAA==",
     "bytecode": "KLUv/QBYLQcAIo4yMYA56TMwA5IyIuBAZ4Au1PY9tKeoKGgvIYiiTxVafS1Dw5yAWMDzoDXjjzD2Nnw8STu2nZ2dpxt2B58+SQ7AnulGRgaDQBfSM+8et/fegws5GesywokIEeHn5oqYyFBrrX9vruTQzUjrczXfw7WWVmplCxOKK0HhotnORl4ktVgzc1k2FZGIICqo7pqbJGNnNQ9NHgFydYjDTZqcshHXRdIAeAij+sDDbTpFXcJaSiuYbXAOjwROOWRR3WE3OxtMklPUmecfdmPMkQgAZYwmeh6opgVFqcQh3KGzNfrEL5PNJw==",
-    "text": "begin fab_attack_helseth\r\n\r\n;guards during the attack\r\n\r\nshort state\r\nshort journalOnce\r\n\r\nif state == -1\r\n\treturn\r\nendif\r\n\r\nif ( GetHealth < 1 )\r\n\treturn\r\nendif\r\n\r\nif ( FabAttack == 1 )\r\n\tif ( getjournalindex \"tr_mhattack\" < 30 )\r\n\t\tif ( GetDistance, Player < 300 )\r\n\t\t\tif ( saydone == 1 )\r\n\t\t\t\tSay \"vo\\misc\\tr_royal_4.mp3\" , \"¡¡Ataquen a las criaturas!! ¡¡¡¡Debemos defender la ciudad!!!!\"\r\n\t\t\t\tif ( journalOnce == 0 )\r\n\t\t\t\t\tjournal \"tr_mhattack\" 20\r\n\t\t\t\t\tset journalOnce to -1\r\n\t\t\t\tendif\r\n\t\t\t\tset state to -1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nend"
+    "text": "begin fab_attack_helseth\r\n\r\n;guards during the attack\r\n\r\nshort state\r\nshort journalOnce\r\n\r\nif state == -1\r\n\treturn\r\nendif\r\n\r\nif ( GetHealth < 1 )\r\n\treturn\r\nendif\r\n\r\nif ( FabAttack == 1 )\r\n\tif ( getjournalindex \"tr_mhattack\" < 30 )\r\n\t\tif ( GetDistance, Player < 300 )\r\n\t\t\tif ( saydone == 1 )\r\n\t\t\t\tSay \"vo\\misc\\tr_royal_4.mp3\" , \"¡A las armas! ¡¡¡Rechacen a estas criaturas!!!\"\r\n\t\t\t\tif ( journalOnce == 0 )\r\n\t\t\t\t\tjournal \"tr_mhattack\" 20\r\n\t\t\t\t\tset journalOnce to -1\r\n\t\t\t\tendif\r\n\t\t\t\tset state to -1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\n\r\nend",
+    "_note": "The Say follows its recording, not the vanilla subtitle: tr_royal_4 says \"Take arms! Drive back these creatures!\", the subtitle vanilla gave fab_attack_highord; Patch for Purists swaps the two subtitles the same way.",
+    "_note_pin": "650a0215db34"
   },
   {
     "type": "Script",
@@ -522,7 +524,9 @@
     },
     "variables": "KLUv/QBYsQAAEgAAAHN0YXRlAGpvdXJuYWxPbmNlAA==",
     "bytecode": "KLUv/QBYrQYAAs0vMXBL0wHkqqqOoapK+v+fin7cNgmbtwZ1SQmx1K/kyw+vcRkhdmPYYFLnMIqe/qkhaQe2oaGh1xHDhUePJgdwzDpyubiD5gNi9pDxe55nVW5MzWT11b1uqYdi1VWxbduf1Sj1q5ZbGjWLzTlQNGLDA2VJDcPIMErOSrVZrGgcBg6CkzAdPj9IXh1qoXjyDI2nEwT4QZRDKBYpOQWsNyDTCyR+0SXpGZXOGXGhEnDizoCfoRWiySXpznuJ/ZxzIQEGAGWMRnmeyWbNDEEknVewD3MP",
-    "text": "begin fab_attack_highord\r\n\r\n;guards during the attack\r\n\r\nshort state\r\nshort journalOnce\r\n\r\nif state == -1\r\n\treturn\r\nendif\r\n\r\nif ( FabAttack == 1 )\r\n\tif ( getjournalindex \"tr_mhattack\" < 30 )\t\r\n\t\tif ( GetDistance, Player < 300 )\r\n\t\t\tif ( saydone == 1 )\r\n\t\t\t\tSay \"vo\\misc\\tr_highord_4.mp3\" , \"¡A las armas! ¡¡¡Rechacen a estas criaturas!!!\"\r\n\t\t\t\tif ( journalOnce == 0 )\r\n\t\t\t\t\tjournal \"tr_mhattack\" 25\r\n\t\t\t\t\tset journalOnce to -1\r\n\t\t\t\tendif\r\n\t\t\t\tset state to -1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nend\r\n"
+    "text": "begin fab_attack_highord\r\n\r\n;guards during the attack\r\n\r\nshort state\r\nshort journalOnce\r\n\r\nif state == -1\r\n\treturn\r\nendif\r\n\r\nif ( FabAttack == 1 )\r\n\tif ( getjournalindex \"tr_mhattack\" < 30 )\t\r\n\t\tif ( GetDistance, Player < 300 )\r\n\t\t\tif ( saydone == 1 )\r\n\t\t\t\tSay \"vo\\misc\\tr_highord_4.mp3\" , \"¡¡Ataquen a las criaturas!! ¡¡¡¡Debemos defender la ciudad!!!!\"\r\n\t\t\t\tif ( journalOnce == 0 )\r\n\t\t\t\t\tjournal \"tr_mhattack\" 25\r\n\t\t\t\t\tset journalOnce to -1\r\n\t\t\t\tendif\r\n\t\t\t\tset state to -1\r\n\t\t\tendif\r\n\t\tendif\r\n\tendif\r\nendif\r\n\r\nend\r\n",
+    "_note": "The Say follows its recording, not the vanilla subtitle: tr_highord_4 says \"Attack the creatures! We must defend the city!\", the subtitle vanilla gave fab_attack_helseth; Patch for Purists swaps the two subtitles the same way.",
+    "_note_pin": "7ee9bcfecc07"
   },
   {
     "type": "Script",
