@@ -22,7 +22,8 @@ when a check fails. AGENTS.md adds how agents work.
       video/            core's spoken videos: their lines and promoted clips (TOOL-0599)
       dist/             LEEME.txt
       nexus/            the Nexus Mods page: page.toml (title, summary), description.bbcode,
-                        the header (make_header.py), screenshots (scenes.toml, shoot.py)
+                        the header (make_header.py), thumbnail (make_thumbnail.py),
+                        screenshots (scenes.toml, shoot.py)
                         and video (reel.toml, reel.py)
       DEVIATIONS.md     where the plugin departs from its source (DEV- entries)
     out/<id>/, tmp/<id>/  builds and reports (ignored by git)
