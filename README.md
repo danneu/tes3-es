@@ -1,3 +1,5 @@
+![Jiub: "Levántate. Eso es. Estabas soñando. ¿Cómo te llamas?"](layers/core/nexus/header.png)
+
 # tes3-es
 
 A meticulous Spanish translation of Morrowind, Tribunal, Bloodmoon and a growing list of popular plugins.
