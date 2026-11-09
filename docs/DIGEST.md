@@ -198,6 +198,7 @@ line in its commit; one superseding another deletes it and its cite
 - Quest titles: an English gerund or imperative becomes an infinitive; "Hortator" is "Adalid" in titles too; grace quests read "Templo: Gracia de X". Journal events take the preterite, the present perfect only for a current state. (DEC-0133, DEC-0318)
 - Journal flags differing from vanilla are deliberate; never add a second entry at a used index (the engine takes the first). (DEC-0208)
 - Two DialogueInfo scripts keep a fixed journal index by `esm-drift-keep.tsv` rows, the only exception: a master write to a missing index. (DEC-0348, DEC-0350)
+- Deval's "Thank you." plays Flw_DM004, the other Dark Elf male followers' clip, not the master's Hit clip Flw_DM003: an `esm-drift-keep.tsv` row in core, an override in each mod that keeps the slip, so every zip has it. (DEC-0609)
 
 ## UI and l10n
 
@@ -298,6 +299,7 @@ line in its commit; one superseding another deletes it and its cite
 - `just bsa` packs tracked asset overrides, for the custom engine only.
 - A Spanish plugin, its directory and companions take the English plugin's name plus " (es)"; `content=` lines are unquoted. Each is a master file listing every plugin before it at built size. (TOOL-0370, TOOL-0559, TOOL-0561)
 - Mod plugin: mod on core less `overrides.tsv`, with core's order, renames, clones, quest flags and sex splits; own text, else core's (same English, format twin, clip); a voiced line says its clip, or its own if moved in one voice. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536, TOOL-0566, TOOL-0574)
+- A mod's Say plays another sound file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file the mod's Say N plays. (TOOL-0610)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
 - The release ships the l10n files (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` names Bethesda and the AI voices and credits no upstream translation; a public release ships only own art. (DEC-0469)

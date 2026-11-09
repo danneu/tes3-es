@@ -1313,7 +1313,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     half of a line the parent splits by sex (generate.mapped_keys) may also
     add the split's `PcSex` filter and speaker sex, and a twin on its own
     clip its path. The layer's declared changes (tools/mods/overrides.py)
-    are the source's logic for it: its dropped filter slots, and the copies
+    are the source's logic for it: its dropped filter slots, a Say's sound
+    file it changes, and the copies
     it deletes to keep a line whole are not compared, and the halves of a
     line it splits by player sex itself are held as a parent's split. Only
     the layer's records are read, so the parent's findings and keep rows
@@ -1329,8 +1330,18 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     built = generate.read_built(layout, layer)
     plain = ("Header", "TES3")
     masters = [Layer(f.name, f.masters, f.records) for f in maps.english_files]
-    masters.append(Layer(src.pin.file, header_masters(src.records),
-                         [r for r in src.records if r.get("type") not in plain]))
+    source_records: list[Record] = []
+    for rec in src.records:
+        if rec.get("type") in plain:
+            continue
+        if rec.get("type") == "Script" and maps.overrides.of(pin := mod_source.record_key(rec, "")):
+            # A declared change to a Say's sound file is the source's logic
+            # for the layer (tools/mods/overrides.py).
+            rec = dict(rec, text=maps.overrides.script_text(pin, str(rec.get("text") or "")))
+            for row in maps.overrides.of(pin):
+                count(tally, f"override {row.dev}")
+        source_records.append(rec)
+    masters.append(Layer(src.pin.file, header_masters(src.records), source_records))
     # The pinned source counts as a master the plugin names: it replaces it.
     plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])

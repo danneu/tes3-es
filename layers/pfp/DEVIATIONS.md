@@ -214,3 +214,12 @@ its own words (tools/mods/generate.py#own_clip).
 Records: the lines `own_clip` keeps; `esm-reverts` counts them as
 `own-clip`.
 Why: TOOL-0566.
+
+## DEV-PFP-15. Deval's "Thank you." plays the followers' clip (2026-11-09)
+Source: devalFollow's Say "Thank you." plays `Vo\D\M\Flw_DM003.mp3`, the
+Hit clip "Careful with that, friend!".
+Ours: it plays `Vo\D\M\Flw_DM004.mp3`, as every other Dark Elf male
+follower's "Thank you." does and core's devalFollow does (DEV-CORE-17), by
+a `say-sound` row of `layers/pfp/overrides.tsv` (tools/mods/overrides.py).
+Records: Script devalFollow.
+Why: DEC-0609.

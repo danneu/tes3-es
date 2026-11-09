@@ -125,11 +125,6 @@ earlier owner call go to the owner.
   spell (disease immunity) are logged on the owner's ruling of
   2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
   effect (DEC-0475(1)).
-- **Errata for a Script's Say clip** (owner, 2026-11-08). devalFollow's
-  "Thank you." plays `d/m/Flw_DM003` ("Careful with that, friend!"),
-  where every other Dark Elf male follower plays `Flw_DM004`; PfP keeps
-  the slip. The errata takes no Script rows (DEC-0431, DEC-0534): extend
-  it to fix a Say's sound path, with a DECISIONS entry, then log this row.
 - **Voice pronunciations** (plan `docs/plans/impl/261029-0945-voice-pronunciations.md`):
   new takes respell invented names (TOOL-0558); C2, the queue of published
   clips to hear against the table, is next.

@@ -1131,6 +1131,58 @@ class OverrideTests(Fixture):
         self.declare('split', None)
         self.assertIn('the parent splits the line by sex already', self.error())
 
+    # The mod's script `new` with two Says; an empty subtitle needs no Spanish.
+    SAYS = ('short y', 'Say "Vo\\x\\a.mp3" ""', 'Say "Vo\\x\\old.mp3" ""')
+
+    def declare_say(self, change: str, sound: str, record: str = 'Script:new') -> None:
+        """One `say-sound` row written against the mod's Say playing `sound`."""
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + self.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join((record, change, overrides.sound_fingerprint(sound),
+                           'DEV-ED-1: a test row')) + '\n')
+
+    def say_source(self) -> list[Record]:
+        records = fx.source()
+        records[2] = fx.script('new', *self.SAYS)
+        return records
+
+    def test_a_say_sound_row_plays_another_file_and_passes_esm_reverts(self) -> None:
+        self.make(records=self.say_source())
+        self.declare_say('say-sound 2 Vo\\x\\new.mp3', 'Vo\\x\\old.mp3')
+        built = self.passes()
+        self.assertEqual(self.by_id(built)['new']['text'].split('\r\n')[2:4],
+                         ['Say "Vo\\x\\a.mp3" ""', 'Say "Vo\\x\\new.mp3" ""'])
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        self.assertEqual(tally['override DEV-ED-1'], 1)
+
+    def test_a_say_sound_row_needs_its_say_its_old_sound_and_a_script(self) -> None:
+        self.make(records=self.say_source())
+        for change, sound, record, wanted in (
+                ('say-sound 2 Vo\\x\\new.mp3', 'Vo\\x\\a.mp3', 'Script:new',
+                 "the mod's Say 2 now plays 'Vo\\\\x\\\\old.mp3'"),
+                ('say-sound 3 Vo\\x\\new.mp3', 'Vo\\x\\old.mp3', 'Script:new',
+                 "the mod's script has 2 Say lines, no Say 3"),
+                ('say-sound 1 Vo\\x\\new.mp3', 'Vo\\x\\a.mp3', 'Script:gone',
+                 'Script:gone names no record of the source'),
+                ('say-sound 1 Vo\\x\\new.mp3', 'Vo\\x\\a.mp3', 'DialogueInfo:kept:k2',
+                 '`say-sound` changes a Script')):
+            with self.subTest(change=change, record=record):
+                self.declare_say(change, sound, record)
+                self.assertIn(wanted, self.error())
+
+    def test_rows_takes_a_scripts_say_sound_from_the_mod(self) -> None:
+        records = self.say_source()
+        note = 'DEV-ED-1: a test row'
+        self.assertEqual(overrides.new_rows(records, 'say-sound 2 b.mp3', note, ['NEW']), [
+            '\t'.join(('Script:new', 'say-sound 2 b.mp3',
+                       overrides.sound_fingerprint('Vo\\x\\old.mp3'), note))])
+        for spec, change, wanted in (('gone', 'say-sound 1 b.mp3', 'no script of the mod'),
+                                     ('new', 'say-sound 3 b.mp3', 'no Say 3')):
+            with self.subTest(spec=spec), self.assertRaises(overrides.OverrideError) as caught:
+                overrides.new_rows(records, change, note, [spec])
+            self.assertIn(wanted, str(caught.exception))
+
     def test_rows_takes_the_pin_key_and_fingerprint_from_the_mod(self) -> None:
         records = fx.source()
         records[8]['filters'] = [fx.not_cell('Hallway', 0)]

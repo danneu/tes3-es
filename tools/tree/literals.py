@@ -47,6 +47,34 @@ def script_literals(text: str) -> list[str]:
     return out
 
 
+def say_sounds(text: str) -> list[str]:
+    """The sound file each Say line of a script plays, in order."""
+    return [path.group(1) for path, _span in _say_paths(text)]
+
+
+def sub_say_sound(text: str, n: int, sound: str) -> str:
+    """The script with its `n`th Say line (from 1, as `say_sounds` counts
+    them) playing `sound`; IndexError when it has fewer."""
+    if n < 1:
+        raise IndexError(n)
+    path, start = _say_paths(text)[n - 1]
+    return text[:start + path.start(1)] + sound + text[start + path.end(1):]
+
+
+def _say_paths(text: str) -> list[tuple[re.Match[str], int]]:
+    """Each Say line's sound-file match, with the offset in `text` it is
+    relative to."""
+    out: list[tuple[re.Match[str], int]] = []
+    for line in SCRIPT_LINE_RE.finditer(text):
+        head = SAY_HEAD_RE.match(line.group(0))
+        if head is None:
+            continue
+        path = STRING_RE.search(line.group(0), head.end())
+        if path is not None:
+            out.append((path, line.start()))
+    return out
+
+
 def sub_script_literals(text: str, fn: Callable[[str], str]) -> str:
     """Rewrite every player-visible string literal of a script through `fn`."""
     def one_line(match: re.Match[str]) -> str:

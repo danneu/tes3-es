@@ -1670,3 +1670,11 @@ Rule: Core translates vanilla, and its speaker-sex splits (DEC-0076) follow vani
 Why: core split a line only where vanilla lets a woman say it; changing core for one mod's speaker would change it for every player without that mod (owner, 2026-11-04).
 
 Rejected: a core split or a neutral core rewording for a line only a mod makes female.
+
+## DEC-0609. Deval's "Thank you." plays the followers' thank-you clip (2026-11-09, amends DEC-0348(3))
+
+Rule: Core's devalFollow says "Thank you." on `Vo\D\M\Flw_DM004.mp3`, the clip every other Dark Elf male follower's "Thank you." plays, not the master's Flw_DM003; the change is DEV-CORE-17, kept by an `esm-drift-keep.tsv` row.
+
+Why: Flw_DM003 is the Hit clip "Careful with that, friend!", a slip every player of every zip would hear under "Gracias."; the errata ships only in the bundle (DEC-0534), and the owner wants the fix in every zip (owner, 2026-11-09). Patch for Purists keeps the slip.
+
+Rejected: an errata row (bundle players only); subtitling the clip's words (the owner kept "Gracias." in RUN-A424); leaving the slip.

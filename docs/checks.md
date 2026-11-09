@@ -637,7 +637,9 @@ read the records. A job that waits for any failed job, `align` included,
 is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
 written by
 `python3 -m tools.mods.overrides rows --layer ID --change CHANGE --note
-'<DEV id>: why' [--write] ID...` (TOOL-0485). The checks only a mod layer
+'<DEV id>: why' [--write] ID...` (TOOL-0485); its change kinds are listed
+in tools/mods/overrides.py, and a Script's `say-sound` row takes the
+script's id (TOOL-0610). The checks only a mod layer
 has:
 
 ### `mod-source`

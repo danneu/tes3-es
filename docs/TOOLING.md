@@ -1460,3 +1460,11 @@ Rule: a subtitle that is wholly a name, a colon and quoted words (`Larienna: '¡
 Why: a Say shows no speaker, so some Bill scripts name Larienna and Assantus in the subtitle, and their English recordings do not say the name.
 
 Rejected: cutting the label from the Spanish subtitles (the player would lose who speaks, which the English shows); a per-line hinted text (each labelled line would need a row, and voice-text would still compare the label).
+
+## TOOL-0610. A mod layer changes a Say's sound file by an override row (2026-11-09, extends TOOL-0485)
+
+Rule: a Script row of `overrides.tsv`, `say-sound <N> <path>`, makes the script's Nth Say (`tools/tree/literals.py#say_sounds`) play `path`. Its fingerprint is the digest of the file the mod's Say plays, so the build refuses the row when Say N is missing or plays another file; an unused row fails. The build applies it before translating the literals, and `esm-reverts` compares against the source so changed.
+
+Why: DEC-0609 fixes devalFollow's Say in every zip, and Patch for Purists defines devalFollow itself, so its build kept the slip (DEV-PFP-15).
+
+Rejected: an esm-drift keep row (it excuses the drift, but the build still writes the mod's path); a generic text-replace change (it could change any logic); keying the Say by its old path (the number and fingerprint pin it).

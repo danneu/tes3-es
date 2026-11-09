@@ -28,24 +28,30 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               the parent does not split is refused); or
               `own-text`: a line with donors, the parent's lines on its
               clip with its English (tools/mods/generate.py#clip_donors),
-              keeps the layer's own Spanish instead of theirs;
+              keeps the layer's own Spanish instead of theirs; or, on a
+              Script, `say-sound <N> <path>`: the script's Nth Say line
+              (from 1, as tools/tree/literals.py#say_sounds counts them)
+              plays the sound file `path` instead of the mod's;
     filters   the fingerprint of the mod's filters the row was written
-              against (`filters_fingerprint`), so a new pin that changes
-              them refuses the row until someone looks again;
+              against (`filters_fingerprint`), or for `say-sound` of the
+              sound file the mod's Say plays (`sound_fingerprint`), so a
+              new pin that changes them refuses the row until someone
+              looks again;
     note      `<DEV id>: <why>`: the entry, which must be live, then a
               brief reason for this row, so the file reads on its own.
 
 A row whose DEV entry is not live, whose fingerprint is not the mod's,
-whose slot holds no filter (no cell filter, for `cell`), or that the build
-never applies stops the build: an `own-text` row counts only where its line
-has donors, whatever other rows its record has. Only INFO filters, player-sex
-splits and a line's own text are covered: a layer needs nothing else yet.
+whose slot holds no filter (no cell filter, for `cell`; no Say, for
+`say-sound`), or that the build never applies stops the build: an
+`own-text` row counts only where its line has donors, whatever other rows
+its record has. Only INFO filters, player-sex splits, a line's own text and
+a Say's sound file are covered: a layer needs nothing else yet.
 
 Usage: python3 -m tools.mods.overrides rows --layer ID --change CHANGE
            --note '<DEV id>: why' [--write] ID[@English topic]...
-prints (or with --write appends) one row per INFO of the mod: its pin key
-and the fingerprint of its filters, so no one copies them by hand. An id
-two topics share names its English topic.
+prints (or with --write appends) one row per INFO of the mod, or per
+script for `say-sound`: its pin key and the fingerprint, so no one copies
+them by hand. An id two topics share names its English topic.
 """
 from __future__ import annotations
 
@@ -60,6 +66,7 @@ from tools.checks import deviations
 from tools.layout import Tree, tree
 from tools.mods.source import fingerprint
 from tools.tree import keeps
+from tools.tree.literals import say_sounds, sub_say_sound
 
 Record = dict[str, Any]
 
@@ -72,6 +79,7 @@ CELL_ENGLISH = '_override_english'
 UNSPLIT = 'unsplit'
 SPLIT = 'split'
 OWN_TEXT = 'own-text'
+SAY_SOUND = re.compile(r'say-sound ([1-9][0-9]*) ([^"\s][^"]*)')
 
 
 class OverrideError(ValueError):
@@ -97,10 +105,21 @@ class Override:
         m = CELL.fullmatch(self.change)
         return (int(m.group(1)), m.group(2).strip()) if m else None
 
+    @property
+    def say_sound(self) -> tuple[int, str] | None:
+        """(Say number, sound file) of a `say-sound` row."""
+        m = SAY_SOUND.fullmatch(self.change)
+        return (int(m.group(1)), m.group(2).strip()) if m else None
+
 
 def filters_fingerprint(filters: list[Record] | None) -> str:
     """The digest of an INFO's filters, as a row records it."""
     return fingerprint(list(filters or []))
+
+
+def sound_fingerprint(sound: str) -> str:
+    """The digest of the sound file a Say plays, as a `say-sound` row records it."""
+    return fingerprint(sound)
 
 
 class Overrides:
@@ -176,6 +195,29 @@ class Overrides:
             filters = kept
         return filters
 
+    def script_text(self, key: str, text: str) -> str:
+        """The mod's text of the script of pin key `key` with each of its
+        `say-sound` rows applied; a row is refused when the script has no
+        Say of its number or the Say plays another sound than the one it
+        was written against."""
+        for row in self.of(key):
+            change = row.say_sound
+            if change is None:
+                continue
+            n, sound = change
+            sounds = say_sounds(text)
+            if n > len(sounds):
+                raise OverrideError(f'{row.where}: {row.record}: the mod\'s script has '
+                                    f'{len(sounds)} Say lines, no Say {n}; check {row.dev} again')
+            if sound_fingerprint(sounds[n - 1]) != row.filters:
+                raise OverrideError(f'{row.where}: {row.record}: the mod\'s Say {n} now plays '
+                                    f'{sounds[n - 1]!r} ({sound_fingerprint(sounds[n - 1])}), '
+                                    f'the row was written against {row.filters}; '
+                                    f'check {row.dev} again')
+            text = sub_say_sound(text, n, sound)
+            self.used.add(row)
+        return text
+
     def unused(self) -> list[str]:
         """A problem line for each row the build never applied."""
         return [f'{row.where}: {row.record} ' + (
@@ -201,19 +243,22 @@ def read(layout: Tree, layer: str) -> Overrides:
     for row in found.rows.values():
         record, change, digest = row.values
         where = row.where()
+        say = SAY_SOUND.fullmatch(change)
         if change not in (UNSPLIT, SPLIT, OWN_TEXT) and not DROP.fullmatch(change) \
-                and not CELL.fullmatch(change):
+                and not CELL.fullmatch(change) and not say:
             raise OverrideError(f'{where}: change must be `drop-filter <slot>`, '
-                                f'`cell <slot> <value>`, `unsplit`, `split` or `own-text`, '
-                                f'not {change!r}')
+                                f'`cell <slot> <value>`, `unsplit`, `split`, `own-text` or '
+                                f'`say-sound <N> <path>`, not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
             raise OverrideError(f'{where}: {problem}')
         note = deviations.NOTE.fullmatch(row.note)
         assert note is not None
         dev = note.group(1)
-        if not record.startswith('DialogueInfo:'):
-            raise OverrideError(f'{where}: only an INFO can be overridden, not {record!r}')
+        if say and not record.startswith('Script:'):
+            raise OverrideError(f'{where}: `say-sound` changes a Script, not {record!r}')
+        if not say and not record.startswith('DialogueInfo:'):
+            raise OverrideError(f'{where}: only an INFO can take {change!r}, not {record!r}')
         rows.append(Override(record, change, digest, dev, where))
     return Overrides(rows)
 
@@ -225,8 +270,23 @@ def new_rows(records: list[Record], change: str, note: str, specs: list[str],
     mod's INFO, or else the one `parent_id` (English topic, dialogue type,
     INFO) maps to that id in the parent, as the checks name lines. An id
     that names no INFO, or several without a topic to choose, is an
-    error."""
+    error. For a `say-sound` change each spec is a script id instead, and
+    the fingerprint is that of the sound file its Say plays in the mod."""
     from tools.mods.source import record_key  # noqa: E402
+    say = SAY_SOUND.fullmatch(change)
+    if say:
+        scripts = {str(r.get('id')).lower(): r for r in records if r.get('type') == 'Script'}
+        rows: list[str] = []
+        for spec in specs:
+            rec = scripts.get(spec.lower())
+            if rec is None:
+                raise OverrideError(f'{spec}: no script of the mod')
+            n, sounds = int(say.group(1)), say_sounds(str(rec.get('text') or ''))
+            if n > len(sounds):
+                raise OverrideError(f'{spec}: the script has {len(sounds)} Say lines, no Say {n}')
+            rows.append('\t'.join((record_key(rec, ''), change,
+                                   sound_fingerprint(sounds[n - 1]), note)))
+        return rows
     infos: list[tuple[str, str, Record]] = []
     topic = kind = ''
     for rec in records:
@@ -255,7 +315,7 @@ def main(argv: list[str]) -> int:
     from tools.mods import source  # noqa: E402
     ap = argparse.ArgumentParser(description=(__doc__ or '').splitlines()[0])
     sub = ap.add_subparsers(dest='command', required=True)
-    rows = sub.add_parser('rows', help='rows for INFOs of the mod, by id')
+    rows = sub.add_parser('rows', help='rows for INFOs (scripts, for say-sound) of the mod, by id')
     rows.add_argument('--layer', required=True)
     rows.add_argument('--change', required=True)
     rows.add_argument('--note', required=True, help="'<DEV id>: <why>'")

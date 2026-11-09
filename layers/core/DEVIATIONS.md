@@ -203,3 +203,11 @@ filters. No NPC answers both topics of a pair, so no line shadows another.
 Records: the `topics.tsv` rows whose note cites this entry (`just topics`
 fails a Spanish id two English ids share without it).
 Why: DEC-0176.
+
+## DEV-CORE-17. Deval's "Thank you." plays the followers' clip (2026-11-09)
+Source: devalFollow's Say "Thank you." plays `Vo\D\M\Flw_DM003.mp3`, the
+Hit clip "Careful with that, friend!".
+Ours: it plays `Vo\D\M\Flw_DM004.mp3`, as every other Dark Elf male
+follower's "Thank you." does.
+Records: Script devalFollow (`layers/core/keep/esm-drift-keep.tsv`).
+Why: DEC-0609.

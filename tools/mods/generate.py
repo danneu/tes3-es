@@ -30,8 +30,10 @@ the mod. The rules, per record class:
               takes the id the layer's own topics.tsv gives it (G5), and
               without a row it is an error.
   Script      the mod's text, each visible literal ours or the parent's,
-              each hidden topic or cell id through the renames; the engine
-              compiles the text, so header and bytecode stay the mod's.
+              each hidden topic or cell id through the renames, and each
+              Say's sound file the layer's declared changes give it
+              (tools/mods/overrides.py `say-sound`); the engine compiles
+              the text, so header and bytecode stay the mod's.
   Cell        the mod's record under the parent's name: a renamed
               interior's onto the parent's clone, each vanilla reference on
               the clone's RefNum, an exterior's name the parent's for its
@@ -1759,8 +1761,11 @@ class Generator:
             self.sources.add(carried[1])
         out = copy.deepcopy(rec)
         pending = Pending()
+        # The layer's declared changes (tools/mods/overrides.py) are the
+        # mod's text for it: a Say's sound file is no literal we translate.
+        text = self.maps.overrides.script_text(key, str(rec.get('text') or ''))
         out['text'] = script_text(
-            self.texts, self.maps, self.where(rec, key, flat), 'text', str(rec.get('text') or ''),
+            self.texts, self.maps, self.where(rec, key, flat), 'text', text,
             (lambda: self.maps.literals(str(rec['id']))) if carried is not None else None,
             pending)
         pending.done()
