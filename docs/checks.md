@@ -405,12 +405,16 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: every row of `layers/core/voice/unscripted.tsv` names a file of
   the English `$MW_DATA/Sound/Vo` tree that no record or Say line plays,
-  once, with its english, spanish, english_source and plays filled. Needs
-  `MW_DATA` once the table has a row. `spell` and `typography` read its
-  Spanish, located as `Unscripted:<path>`.
+  once, with its english, spanish, english_source and plays filled. On
+  the root layer, every English clip no record plays has a Spanish clip,
+  a row or a no-speech mark, since voice-ui lists none of them and the
+  README bar counts them missing. Needs `MW_DATA`. `spell` and
+  `typography` read its Spanish, located as `Unscripted:<path>`.
 - Report: none.
 - Fix: edit or delete the row. A clip a record plays takes its text from
   the record, or from a `said.tsv` row (DEC-0538): move the words there.
+  A clip no record plays and nobody will voice gets a provenance entry
+  with tool `none` and reason "no record plays it".
 - Keep: none.
 - Rule: TOOL-0598.
 

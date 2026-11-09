@@ -147,6 +147,18 @@ class CheckTests(unittest.TestCase):
         self.assertIn("MW_DATA is not set", found[0])
         self.assertEqual(check.problems([], None, set()), [])
 
+    def test_a_clip_no_record_plays_needs_a_clip_row_or_mark(self) -> None:
+        # The played clip needs nothing; the loose one is named until a
+        # Spanish clip, a row or a no-speech mark accounts for it, by its
+        # join key, so case and extension do not matter.
+        english = catalog.english_files(self.tree.vo)
+        played = catalog.played_keys(self.tree.plugins)
+        found = check.unaccounted(english, played, set())
+        self.assertEqual(len(found), 1)
+        self.assertIn(f"{LOOSE}\n  no record plays it", found[0])
+        self.assertEqual(check.unaccounted(english, played, {catalog.join_key(LOOSE.upper())}),
+                         [])
+
 
 class TranscribeTests(unittest.TestCase):
     def setUp(self) -> None:
