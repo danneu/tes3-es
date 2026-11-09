@@ -95,20 +95,15 @@ earlier owner call go to the owner.
   (on core 0.0.5), then with core from 0.0.6; plan AR2 passed in game on
   2026-10-24 (`docs/plans/20261023-pfp-replacement-layer.md`). A new PfP
   version takes its briefs again: `docs/briefs/20261024-pfp-p1-brief.md`,
-  `docs/briefs/20261024-pfp-p5-brief.md` and
-  `docs/briefs/20261024-pfp-split-addendum.md`. Each layer
+  `docs/briefs/20261024-pfp-p5-brief.md`,
+  `docs/briefs/20261024-pfp-split-addendum.md`, and for its rewrites of
+  voiced lines `docs/briefs/20261027-said-brief.md` (DEC-0538). Each layer
   lists where its plugin leaves its source in its `DEVIATIONS.md`, and a
   change to the mod's logic is a row of its `overrides.tsv`
   (tools/mods/overrides.py). `just build pfp` writes
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
-- **Recordings' words** (DEC-0538, TOOL-0539). Core follows every PfP
-  rewrite of a voiced line (`said.tsv`, brief
-  `docs/briefs/20261027-said-brief.md`). Owner, to hear: the lines bracketed "[Gruñe]",
-  "[Sisea]", "[Suspira]" and "[Olfatea]" carry the master's label only,
-  which PfP's transcriptions often contradict; a heard sound gets a
-  `said.tsv` row and its spelling (DEC-0538(3)).
 - **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
   `Fe de erratas (es)`, is built on the whole set: each record's rows are
   judged together on its last definition, and the record yields whole
@@ -126,8 +121,9 @@ earlier owner call go to the owner.
   2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
   effect (DEC-0475(1)).
 - **Voice pronunciations** (plan `docs/plans/impl/261029-0945-voice-pronunciations.md`):
-  new takes respell invented names (TOOL-0558); C2, the queue of published
-  clips to hear against the table, is next.
+  new takes respell invented names (TOOL-0558). C2, the queue of published
+  clips to hear against the table (about 870 clips, most on the
+  capital-only race rows), is deferred by the owner (2026-11-09).
 - **Align cache timing** (plan `docs/plans/impl/261105-1316-align-skip.md`,
   TOOL-0594): PO19 and the real-tree PO18 wait for an idle machine; the
   cache stays only if a hit saves at least 6 s (Q3).
