@@ -397,12 +397,22 @@ class CharacterSelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(server.ApiError, "does not borrow"):
             self.state.create_voice(key, sample, "Officer 2", keep=[2])
         self.state.client.add_voice.assert_not_called()
-        made = self.state.create_voice(key, sample, "Officer 2", keep=[guard])
+        # A repeated id keeps once: the second pass must not find Guard
+        # detached and fail after the clone.
+        made = self.state.create_voice(key, sample, "Officer 2", keep=[guard, guard])
         self.assertEqual(made["character"]["borrowers"], [clerk])
         table = store_.characters()
         self.assertEqual((characters.voice(table, guard, "neutral")["voice_id"],
                           characters.voice(table, clerk, "neutral")["voice_id"]),
                          ("OFF", made["voice_id"]))
+
+    def test_a_characters_sample_refuses_a_line_that_speaks_as_another(self) -> None:
+        # Misc/dock2 is in Misc/dock but picks n/m's character, as a line
+        # just moved off the officer's page would.
+        key = server.character_bank(self.officer)
+        with self.assertRaisesRegex(server.ApiError, "not lines of .*Misc/dock2.mp3"):
+            self.state.build_sample(key, ["Misc/dock1.mp3", "Misc/dock2.mp3"])
+        self.assertEqual(list(self.bundle.store.samples(key)), [])
 
     def test_a_fill_takes_all_of_them(self) -> None:
         self.bundle.store.set_voice(self.officer, {"voice_id": "OFF", "voice_name": "Officer"})

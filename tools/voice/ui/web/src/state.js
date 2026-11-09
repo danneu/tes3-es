@@ -10,6 +10,9 @@ export const [app, setApp] = createStore({
   status: null, // GET /api/status
   groups: [], // GET /api/groups
   characters: [], // GET /api/characters, by name (plan/261109-1221/D9)
+  /* whether the first answer for `characters` came, so a character route
+     tells an id still loading from an unknown one */
+  charactersLoaded: false,
   reviewCount: undefined, // the review queue's length
   /* GET /api/rebuild: the read-only mod layers, each with why, and their
      debt, the last rebuild and whether a check runs (rebuild.js);
@@ -68,11 +71,13 @@ export async function loadCharacters() {
   } catch (e) {
     toast("could not load characters: " + errText(e));
   }
+  setApp("charactersLoaded", true);
 }
 
 /* A character change answers with the whole list (server.py#character_change). */
 export function setCharacters(list) {
   setApp("characters", reconcile(list, { key: "id" }));
+  setApp("charactersLoaded", true);
 }
 
 export function characterById(id) {

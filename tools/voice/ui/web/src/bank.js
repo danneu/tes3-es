@@ -482,7 +482,18 @@ export async function setTone(f, tone) {
 export async function setLineCharacter(f, character) {
   let done = false;
   await onLine(f, "voice", async () => {
-    putFile(await api("PUT", "/api/line-character", { path: f.path, character }));
+    const entry = await api("PUT", "/api/line-character", { path: f.path, character });
+    putFile(entry);
+    /* A line that left this character's page goes, selection and all, so
+       its clone sample can't take it (plan/261109-1221/D10). */
+    const own = bankCharacterId(bank.key);
+    if (own !== null && entry && entry.character !== own) {
+      batch(() => {
+        setBank("files", (files) => files.filter((x) => x.path !== entry.path));
+        setSelection(entry.path, undefined);
+        bump();
+      });
+    }
     done = true;
   });
   return done;

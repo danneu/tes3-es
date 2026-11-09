@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 import sys
 from typing import Any
 
-from tools.voice import baseline, characters
+from tools.voice import baseline, characters, tones
 from tools.voice.ui import audio, server, store
 
 
@@ -41,6 +41,9 @@ def remake(state: server.State, cid: int) -> Remade:
     table = state.core().store.characters()
     if not characters.has_voice(table, cid):
         raise ValueError(f"character {cid} has no voice")
+    # Any tone's voice: a take made in a tone the line no longer has is
+    # still the character's.
+    voice_ids = {characters.voice(table, cid, tone).get("voice_id") for tone in tones.TONES}
     done = Remade()
     for entry in state.catalog().files:
         tone = state.line_tone(entry, table)
@@ -52,7 +55,7 @@ def remake(state: server.State, cid: int) -> Remade:
         for candidate_id in bundle.store.candidate_ids(path):
             raw, normalized, meta_path = bundle.store.candidate_files(path, candidate_id)
             meta: dict[str, Any] = store.read_json(meta_path, {})
-            if (meta.get("voice_id") != tone.voice["voice_id"] or meta.get("effect") == own
+            if (meta.get("voice_id") not in voice_ids or meta.get("effect") == own
                     or meta.get("loudness_target") is None):
                 continue
             if not raw.is_file():

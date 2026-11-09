@@ -1241,9 +1241,16 @@ class State:
     # --- voice cloning ----------------------------------------------------
 
     def build_sample(self, group_key: str, paths: list[str]) -> dict[str, Any]:
-        """Concatenate the chosen English files into one voice-cloning sample."""
+        """Concatenate the chosen English files into one voice-cloning sample.
+        A character's sample takes only lines that speak as it now: a page
+        may still show a line just moved to another (plan/261109-1221/D10)."""
         core = self.core()
         entries = [self.entry(path) for path in paths]
+        if bank_character(group_key) is not None:
+            own = {entry["path"] for entry in self.bank_entries(group_key)}
+            strays = [entry["path"] for entry in entries if entry["path"] not in own]
+            if strays:
+                raise ApiError(f"not lines of {group_key}: {', '.join(strays)}")
         total = 0.0
         for entry in entries:
             measured = core.audio_cache.duration(*self.english_audio(entry))
@@ -1343,7 +1350,7 @@ class State:
         if previous.get("note"):
             config["note"] = str(previous["note"])
         try:
-            for borrower in sorted(keep):
+            for borrower in sorted(set(keep)):  # a repeat would fail once detached
                 core.store.keep_voice(borrower)
         except ValueError as error:
             raise ApiError(str(error)) from error

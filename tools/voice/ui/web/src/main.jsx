@@ -90,7 +90,11 @@ function CharacterRoute() {
     setSelected(key);
     loadBank(key);
   }));
-  return <Show when={character()} fallback={<Navigate href="/characters" />}><Bank /></Show>;
+  return (
+    <Show when={app.charactersLoaded} fallback={<div class="app-empty">Loading characters...</div>}>
+      <Show when={character()} fallback={<Navigate href="/characters" />}><Bank /></Show>
+    </Show>
+  );
 }
 
 function CharactersRoute() {

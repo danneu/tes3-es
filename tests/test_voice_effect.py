@@ -79,6 +79,19 @@ class VoiceEffectTests(unittest.TestCase):
         self.give_effect(ECHO)
         self.assertEqual(effect.remake(self.state, self.character("d/f")).takes, [])
 
+    def test_the_remake_takes_a_take_made_in_a_tone_the_line_left(self) -> None:
+        # An attack line speaks aggressive, with d/f's aggressive voice; once
+        # the line is neutral, that take is still the character's.
+        path = "d/f/Atk_DF001.mp3"
+        self.bundle.store.set_group_voice("d/f", {"voice_id": "DF", "voice_name": "Dunmer",
+                                                  "tones": {"aggressive": {"voice_id": "DFA"}}})
+        take = self.state.generate(path)
+        self.assertEqual(take["voice_id"], "DFA")
+        self.state.set_tone(path, "neutral")
+        self.give_effect(ECHO)
+        self.assertEqual(effect.remake(self.state, self.character("d/f")).takes,
+                         [f"{path} {take['candidate']}"])
+
     def test_a_take_with_no_raw_file_is_reported_and_kept(self) -> None:
         path = "d/f/Atk_DF001.mp3"
         take = self.state.generate(path)
