@@ -640,19 +640,23 @@ nexus-shots *names:
     if [ "${1:-}" = "--no-build" ]; then shift; else just playtest-build; fi
     python3 "$({{layout}} path core nexus)/shoot.py" "$@"
 
-# Records each shot of reel.toml in the core layer's nexus part in OpenMW,
-# with its sound, and writes tmp/nexus-reel/<shot>.mp4 (macOS; hands off
-# the mouse while it runs), then joins every shot's clip into
-# tmp/nexus-reel/reel.mp4. Names pick shots to record; with none, it
-# records them all. --join records nothing and only joins. --no-build
-# skips the build when nothing changed since the last one.
-# Record the Nexus video's shots
+# Records the named shots of reel.toml in the core layer's nexus part in
+# OpenMW, with their sound, and writes tmp/nexus-reel/<shot>.mp4 for each
+# (macOS; hands off the mouse while it runs). --no-build skips the build
+# when nothing changed since the last one.
+# Record Nexus video clips
 [positional-arguments]
-nexus-reel *names:
+nexus-clip +names:
     #!/usr/bin/env bash
     set -euo pipefail
     if [ "${1:-}" = "--no-build" ]; then shift; else just playtest-build; fi
     python3 "$({{layout}} path core nexus)/reel.py" "$@"
+
+# Joins every shot's clip, in reel.toml's order, into
+# tmp/nexus-reel/reel.mp4; fails if a shot has no clip yet.
+# Join the Nexus video
+nexus-reel:
+    python3 "$({{layout}} path core nexus)/reel.py" --join
 
 # Place a mod layer's English source (and its readme) where its pin expects it
 mod-fetch layer file readme="":

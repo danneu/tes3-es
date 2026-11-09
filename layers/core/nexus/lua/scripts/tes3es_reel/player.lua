@@ -16,6 +16,7 @@ local scene = require('scripts.tes3es_reel.scene')
 local HOLD = 3      -- seconds; the recorder starts well inside it
 local ARRIVE = 40   -- units from a walk point that count as reaching it
 local TURN = 1.5    -- radians a second the player turns at most while walking
+local NECK = 1.75   -- radians a glance turns the head at most
 
 local held, start, last, prepared, done
 local actors = {}   -- record id -> the NPC
@@ -44,9 +45,24 @@ local function yawTo(pos)
     return math.atan2(d.x, d.y)
 end
 
+-- The head turned from the body toward the glance's actor: eased in over
+-- `turn` seconds from `after`, following them for `hold` seconds, and
+-- eased back to the body's heading over `back` seconds; with `amount`,
+-- only that share of the way toward them. The built-in
+-- camera script zeroes the extra yaw in onUpdate, before this runs in
+-- onFrame.
+local function glance(t)
+    local g = scene.glance
+    local w = ease(t, g.after, g.turn) * (1 - ease(t, g.after + g.turn + g.hold, g.back))
+    if w == 0 then return 0 end
+    local turn = wrap(yawTo(actors[g.at].position) - self.rotation:getYaw()) * (g.amount or 1)
+    return w * math.min(math.max(turn, -NECK), NECK)
+end
+
 local function finish(marker)
     self.controls.movement = 0
     self.controls.yawChange = 0
+    camera.setExtraYaw(0)
     print(marker)
     done = true
 end
@@ -66,6 +82,13 @@ function run.face(step, t)
     return t >= step.seconds
 end
 
+-- Whether the step after this one keeps the player walking: another walk,
+-- or a line said along the way (async), so the walk doesn't stop between.
+local function walkGoesOn()
+    local after = scene.steps[index + 1]
+    return after and (after.walk or (after.say and after.async))
+end
+
 function run.walk(step, _, dt)
     state = state or { point = 1 }
     local p = step.walk[state.point]
@@ -73,7 +96,7 @@ function run.walk(step, _, dt)
     if (target - self.position):length() < ARRIVE then
         state.point = state.point + 1
         if state.point > #step.walk then
-            self.controls.movement = 0
+            if not walkGoesOn() then self.controls.movement = 0 end
             self.controls.yawChange = 0
             return true
         end
@@ -105,6 +128,18 @@ function run.say(step)
         state.spoke = true
     end
     return state.spoke and not core.sound.isSayActive(actor)
+end
+
+-- The player eases to a stop and keeps turning to the actor until no one
+-- is talking; a line said just before (async) may not be playing yet on
+-- the first frames, so the step lasts at least STOP seconds.
+local STOP = 0.5    -- seconds the player takes to stop
+
+function run.track(step, t, dt)
+    self.controls.movement = math.max(0, 1 - t / STOP)
+    local turn = wrap(yawTo(actors[step.track].position) - self.rotation:getYaw())
+    self.controls.yawChange = math.min(math.max(turn, -TURN * dt), TURN * dt)
+    return t >= STOP and not anyoneTalking()
 end
 
 local function kind(step)
@@ -176,6 +211,7 @@ return {
             if look then
                 camera.setPitch(look.from + (look.to - look.from) * ease(now - start, look.after, look.seconds))
             end
+            if scene.glance then camera.setExtraYaw(glance(now - start)) end
             if index == 0 or run[kind(scene.steps[index])](scene.steps[index], now - began, dt) then
                 index, began, state = index + 1, now, nil
                 if index > #scene.steps then return finish('TES3ES_REEL_END') end

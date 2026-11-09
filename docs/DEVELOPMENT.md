@@ -75,7 +75,8 @@ as `--layer <id>`; the default is `core`.
                                     # fully voiced videos -> out/core/Video/ (TOOL-0601)
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
     just nexus-shots [scene ...]    # the Nexus screenshots, staged in OpenMW (macOS)
-    just nexus-reel [shot ...]      # the Nexus video, recorded in OpenMW (macOS)
+    just nexus-clip <shot> [...]    # a Nexus video shot, recorded in OpenMW (macOS)
+    just nexus-reel                 # the Nexus video, joined from every shot's clip
     just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
     just check [layer]              # the full check set, with a receipt
     just check-quick [layer]        # reuses unchanged checks; never verifies

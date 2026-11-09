@@ -1,16 +1,19 @@
-"""Record the Nexus video's shots in reel.toml, macOS only.
+"""Record the Nexus video's shots in reel.toml, macOS only, or join them.
 
-For each shot: write the `just play` profile (shoot.py#write_profile) with
-the reel's settings and the reel staging script in lua/; start OpenMW with
-sound; record its window and sound (macos/record.swift) from the moment
-the window shows; cut the shot out between the script's start and end
-markers, and write tmp/nexus-reel/<shot>.mp4. Then join every shot's clip,
-in reel.toml's order, into tmp/nexus-reel/reel.mp4. `just nexus-reel`
-builds first unless told --no-build.
+For each shot named: write the `just play` profile (shoot.py#write_profile)
+with the reel's settings and the reel staging script in lua/; start OpenMW
+with sound; record its window and sound (macos/record.swift) from the
+moment the window shows; cut the shot out between the script's start and
+end markers, and write tmp/nexus-reel/<shot>.mp4. `just nexus-clip` does
+this, building first unless told --no-build.
+
+--join records nothing: it joins every shot's clip, in reel.toml's order,
+into tmp/nexus-reel/reel.mp4, and fails if one is missing. `just
+nexus-reel` does this.
 
 Don't touch the mouse or keyboard while a shot runs: OpenMW takes them.
 
-    python3 layers/core/nexus/reel.py [shot ...]
+    python3 layers/core/nexus/reel.py shot ...
     python3 layers/core/nexus/reel.py --join
 """
 
@@ -130,16 +133,21 @@ def add_plugin(cfg: Path) -> None:
     """Write the reel's plugin into the profile's data and load it. It sets
     iMaxActivateDist to 0, so nothing is ever in focus and no name label
     shows. Hiding the HUD would hide the labels too, but also the
-    subtitles."""
+    subtitles. It sets iGreetDistanceMultiplier and fVoiceIdleOdds to 0, so
+    no NPC greets the player or mutters to itself on its own: a shot's lines
+    are its say steps."""
     plugin = tree().plugin_dirs("core")[0]
     header = records(plugin, "Header")[0]
+    settings = [{"type": "GameSetting", "flags": "", "id": name,
+                 "value": {"type": kind, "data": 0}}
+                for name, kind in (("iMaxActivateDist", "Integer"),
+                                   ("iGreetDistanceMultiplier", "Integer"),
+                                   ("fVoiceIdleOdds", "Float"))]
     header.update(author="tes3es", description="Settings for the Nexus video",
-                  num_objects=1)
-    setting = {"type": "GameSetting", "flags": "", "id": "iMaxActivateDist",
-               "value": {"type": "Integer", "data": 0}}
+                  num_objects=len(settings))
     path = SHOOT_WORK / "data" / PLUGIN
     source = path.with_suffix(".json")
-    source.write_text(json.dumps([header, setting], ensure_ascii=False), encoding="utf-8")
+    source.write_text(json.dumps([header, *settings], ensure_ascii=False), encoding="utf-8")
     subprocess.run(["tes3conv", str(source), str(path)], check=True)
     with cfg.open("a", encoding="utf-8") as f:
         f.write(f"content={PLUGIN}\n")
@@ -212,22 +220,25 @@ def record(name: str, shot: dict[str, Any]) -> tuple[Path, float, float, int] | 
 
 def levels() -> str:
     """frame.py#LEVEL, ImageMagick's -level black point, white point and
-    gamma, as ffmpeg filters, so the clips match the screenshots."""
+    gamma, as ffmpeg filters, so a brightened clip matches the screenshots."""
     black, white, gamma = LEVEL.split(",")
     lo, hi = float(black.rstrip("%")) / 100, float(white.rstrip("%")) / 100
     return (f"colorlevels=rimin={lo}:gimin={lo}:bimin={lo}:rimax={hi}:gimax={hi}:bimax={hi},"
-            f"eq=gamma={gamma}")
+            f"eq=gamma={gamma},")
 
 
-def cut(raw: Path, offset: float, length: float, game_h: int, out: Path) -> None:
+def cut(raw: Path, offset: float, length: float, game_h: int, out: Path,
+        brighten: bool) -> None:
     """The shot's part of the recording as a 1080p clip, without the title
-    bar, brightened like the screenshots, fading in from and out to black."""
+    bar, fading in from and out to black. A dark shot is brightened like
+    the screenshots; in daylight those levels wash out the sky."""
     fades = f"fade=in:st=0:d={FADE},fade=out:st={length - FADE:.3f}:d={FADE}"
     audio = f"afade=in:st=0:d={FADE},afade=out:st={length - FADE:.3f}:d={FADE}"
+    level = levels() if brighten else ""
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{offset:.3f}", "-i", str(raw),
          "-t", f"{length:.3f}",
-         "-vf", f"crop=iw:{game_h}:0:ih-{game_h},scale=1920:1080,{levels()},{fades}",
+         "-vf", f"crop=iw:{game_h}:0:ih-{game_h},scale=1920:1080,{level}{fades}",
          "-af", audio, "-c:v", "libx264", "-crf", "16", "-preset", "slow",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", str(out)],
         check=True)
@@ -236,44 +247,53 @@ def cut(raw: Path, offset: float, length: float, game_h: int, out: Path) -> None
 def join(names: list[str], out: Path) -> bool:
     """Join the shots' clips, in order, into one video. Each clip fades out
     to black and the next fades in from it, so the joins need no
-    transition of their own; every clip has the same encoding (cut), so
-    they join without encoding again."""
+    transition of their own. The join encodes again: clips cut from
+    different recordings keep different time bases, which a stream copy
+    would play at the wrong speed."""
     clips = [WORK / f"{name}.mp4" for name in names]
     missing = [c.name for c in clips if not c.exists()]
     if missing:
-        print(f"reel: not recorded yet: {', '.join(missing)}", file=sys.stderr)
+        print(f"reel: not recorded yet: {', '.join(missing)}; "
+              "record each with `just nexus-clip <shot>`", file=sys.stderr)
         return False
-    listing = WORK / "reel.txt"
-    listing.write_text("".join(f"file '{c}'\n" for c in clips), encoding="utf-8")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", str(listing), "-c", "copy", "-movflags", "+faststart", str(out)],
-                   check=True)
+    inputs = [arg for c in clips for arg in ("-i", str(c))]
+    pairs = "".join(f"[{i}:v][{i}:a]" for i in range(len(clips)))
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", *inputs,
+         "-filter_complex", f"{pairs}concat=n={len(clips)}:v=1:a=1[v][a]",
+         "-map", "[v]", "-map", "[a]", "-r", "60", "-c:v", "libx264", "-crf", "16",
+         "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
+         "-movflags", "+faststart", str(out)],
+        check=True)
     print(out)
     return True
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("shots", nargs="*", help="shots to record (default: all)")
+    parser.add_argument("shots", nargs="*", help="shots to record")
     parser.add_argument("--join", action="store_true",
-                        help="record nothing; only join the clips already cut")
+                        help="record nothing; join every shot's clip into the reel")
     args = parser.parse_args()
     shots = tomllib.loads(SHOTS.read_text(encoding="utf-8"))
-    names = args.shots or list(shots)
-    unknown = [n for n in names if n not in shots]
+    if args.join == bool(args.shots):
+        parser.error("name the shots to record, or --join alone")
+    unknown = [n for n in args.shots if n not in shots]
     if unknown:
         parser.error(f"unknown shots: {', '.join(unknown)}")
     WORK.mkdir(parents=True, exist_ok=True)
+    if args.join:
+        return 0 if join(list(shots), WORK / "reel.mp4") else 1
     ok = True
-    for name in [] if args.join else names:
+    for name in args.shots:
         taken = record(name, shots[name])
         if taken is None:
             ok = False
             continue
         out = WORK / f"{name}.mp4"
-        cut(*taken, out)
+        cut(*taken, out, brighten=shots[name].get("brighten", False))
         print(out)
-    return 0 if ok and join(list(shots), WORK / "reel.mp4") else 1
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

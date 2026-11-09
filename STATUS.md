@@ -135,8 +135,10 @@ earlier owner call go to the owner.
   plan of their own (plan/261109-1221/OOS1).
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
-  `just nexus-reel`). Recorded: the boat opening with Jiub and the walk
-  down to the Seyda Neen dock; the next shots are not chosen yet.
+  `just nexus-clip <shot>`, joined by `just nexus-reel`). Recorded: the
+  boat opening with Jiub, the walk down to the Seyda Neen dock, and the
+  Balmora canal bank; Vivec, Ghostgate / Red Mountain and Mournhold /
+  Solstheim are next.
 
 ## Conventions worth remembering
 

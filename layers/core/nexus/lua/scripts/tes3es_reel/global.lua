@@ -29,6 +29,7 @@ return {
             end
             core.sound.stopSay(e.actor)
             e.actor:addScript('scripts/tes3es_reel/actor.lua')
+            if spec.travel then e.actor:sendEvent('TES3ES_ReelTravel', { to = spec.travel }) end
         end,
         TES3ES_ReelSay = function(e)
             core.sound.say(e.file, e.actor, e.text)

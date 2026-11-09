@@ -13,11 +13,16 @@
 # actors    the NPCs the shot uses, by record id. Each stands still (no AI
 #           packages); `position` and `yaw` move it, and `script` sets its
 #           local script variables, to keep the game's own script from
-#           talking or opening a menu
+#           talking or opening a menu. With `travel = [x, y, z]` it walks
+#           there instead, setting off when the shot starts
 # steps     what happens, in order, each when the one before ends:
 #             wait = seconds
 #             face = actor, seconds = turn time: the player turns to them
-#             walk = [[x, y], ...]: the player walks through each point
+#             walk = [[x, y], ...]: the player walks through each point,
+#               and stops at the last unless the next step is another
+#               walk or an async say, so a line can start mid-walk
+#             track = actor: the player stops and turns to follow the
+#               actor until no one is talking
 #             say = voice file, by = actor: the actor says it; reel.py
 #               takes the subtitle from the record that names the file.
 #               It starts once no one is talking and ends with the line;
@@ -25,6 +30,14 @@
 #           The shot ends when the last step does.
 # look      the camera's pitch eased from `from` to `to` (radians, down is
 #           positive) over `seconds`, starting `after` seconds in
+# glance    the player turns their head, not their body, to the actor `at`,
+#           starting `after` seconds in: it eases toward them over `turn`
+#           seconds, follows them for `hold`, and eases back over `back` to
+#           the way the body faces, which the steps keep steering as before.
+#           With `amount` (0 to 1) the head turns only that share of the
+#           way, so the actor stays off-center
+# brighten  true for a dark shot: its clip takes the screenshots' levels
+#           (frame.py#LEVEL); a daylight shot keeps the game's own
 # limit     seconds before the shot gives up
 # settings  settings.cfg values for this shot, by section, over the reel's
 #           own (reel.py#SETTINGS)
@@ -34,6 +47,7 @@
 # Jiub, who asks their name. The camera stays as the game sets it.
 # CharGenNameNPC has no branch for state 5, so it neither says the line
 # itself nor opens the name menu after it.
+brighten = true
 actors = [{ id = "chargen name", script = { state = 5 } }]  # Jiub
 steps = [
     { wait = 1.5 },
@@ -57,11 +71,14 @@ steps = [
 # walk him, at the foot of the plank, facing the boat.
 #
 # The camera tilts down a little as the walk starts, so the dock guard,
-# below the deck, stands above the subtitles instead of behind them.
+# below the deck, stands above the subtitles instead of behind them. While
+# the guard by the plank starts talking, the player looks at him for a
+# moment without breaking stride, then back down the line to the dock.
 start = "Seyda Neen"
 position = [-8186, -73551, 320]
 yaw = -1.009
 look = { from = 0.0, to = 0.25, after = 1.0, seconds = 2.0 }
+glance = { at = "chargen boat guard 1", after = 1.0, turn = 0.8, hold = 0.5, back = 1.6, amount = 0.6 }
 actors = [
     { id = "chargen boat guard 1", position = [-8359, -73336, 221], yaw = 2.46, script = { state = 10, timer = -9999 } },
     { id = "chargen dock guard", position = [-8914, -73093, 126], yaw = 2.13, script = { state = 5 } },
@@ -72,4 +89,36 @@ steps = [
     { walk = [[-8813, -73156]] },
     { say = 'Vo\Misc\CharGenDock1.wav', by = "chargen dock guard" },
     { wait = 1.0 },
+]
+
+[balmora]
+# A Hlaalu guard in Balmora's streets asks what the player thinks of the
+# city: a Dark Elf man's greeting the game plays only in Balmora, for a
+# male player (Hlo_DM138). The player walks north in one straight line
+# along the edge of the Odai canal's east bank, the water on their left,
+# without stopping. The shot takes the first guard nearby and stands him in
+# the middle of the steps at the middle bridge's east end, facing the
+# player coming up the bank; he speaks while still ahead of them, and they
+# glance at him for a moment without breaking stride. After
+# him Dralosa Athren, who wanders this bank in the game, comes down it the
+# other way, grumbling about a guar to herself (a Dark Elf woman's idle,
+# Idl_DF009), and passes on the player's right. Her line waits for the
+# guard's to end; as it starts the player stops and turns to follow her
+# past, and the shot ends with her line. The canal's east wall
+# runs along x = -18880 and the bridge along y = -14896; positions start
+# high and drop onto the ground or the steps.
+start = "Balmora"
+position = [-18720, -15650, 600]
+yaw = 0.0
+glance = { at = "hlaalu guard_outside", after = 2.0, turn = 0.8, hold = 0.3, back = 1.6, amount = 0.6 }
+actors = [
+    { id = "hlaalu guard_outside", position = [-18880, -14896, 600], yaw = 2.9 },
+    { id = "dralosa athren", position = [-18590, -13450, 600], yaw = 3.14, travel = [-18590, -16200, 220] },
+]
+steps = [
+    { walk = [[-18720, -15270]] },
+    { say = 'vo\d\m\Hlo_DM138.mp3', by = "hlaalu guard_outside", async = true },
+    { say = 'vo\d\f\Idl_DF009.mp3', by = "dralosa athren", async = true },
+    { track = "dralosa athren" },
+    { wait = 0.5 },
 ]
