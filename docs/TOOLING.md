@@ -1463,7 +1463,7 @@ Rejected: an esm-drift keep row (it excuses the drift, but the build still write
 
 ## TOOL-0611. Characters own the voices; a group names a default character, a line may pick another (2026-11-09, plan/261109-1221, extends TOOL-0527)
 
-Rule: `layers/core/voice/characters.json` holds characters by stable numeric id, each with a name and its own voice or another's by `voice_from`, one hop, which lends only its voice IDs; model, settings, tags and effect stay the borrower's. A line speaks as its `voice-tones` row's `character`, else its `videos.tsv` row's, else its group's default, or for `v` its coded race bank's (`tools/voice/tones.py#resolve`). Clone, fill, `voice-effect` and the views follow it; `characters` checks every reference. `voice-fill` takes a character id for its lines, or a group key for the group's. The tools never delete a character, and a mod layer writes none.
+Rule: `layers/core/voice/characters.json` holds characters by stable numeric id, each with a name and its own voice or another's by `voice_from`, one hop, which lends only its voice IDs; model, settings, tags and effect stay the borrower's. A line speaks as its `voice-tones` row's `character`, else its `videos.tsv` row's, else its group's default, or for `v` its coded race bank's (`tools/voice/tones.py#resolve`). Clone, fill and `voice-effect` take a character id or a group key; `characters` checks every reference. voice-ui lists each character's lines at `#/characters`; a re-clone may let borrowers keep the old voice. The tools never delete a character; a mod layer writes none.
 
 Why: a voice lived in whichever group was voiced first, and a speaker built on a bank voice copied its ID, which a re-clone left behind (plan/261109-1221/E1-E4).
 

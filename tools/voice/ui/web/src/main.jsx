@@ -1,15 +1,19 @@
-// The voice UI (plan/261024-1212): a sidebar of groups, and either one bank
-// of lines or the review queue, each behind its own route.
+// The voice UI (plan/261024-1212): a sidebar of groups, and one bank of
+// lines (a group's or a character's), the review queue or the character
+// list, each behind its own route.
 import { render } from "solid-js/web";
 import { createEffect, createMemo, on, onMount, Show } from "solid-js";
-import { HashRouter, Navigate, Route, useParams, useSearchParams } from "@solidjs/router";
+import {
+  HashRouter, Navigate, Route, useLocation, useNavigate, useParams, useSearchParams,
+} from "@solidjs/router";
 import { Sidebar } from "./Sidebar.jsx";
 import { Bank } from "./Bank.jsx";
 import { Review } from "./Review.jsx";
+import { Characters } from "./Characters.jsx";
 import { Toasts } from "./controls.jsx";
 import {
-  app, filtersFrom, groupByKey, groupHref, loadGroups, loadStatus, setFilters, setSelected,
-  setView, view,
+  app, characterBank, characterById, characterHref, filtersFrom, groupByKey, groupHref, loadGroups,
+  loadStatus, setFilters, setSelected, setView, view,
 } from "./state.js";
 import { bankKey, loadBank, modal } from "./bank.js";
 import { openReview, reviewKey } from "./review.js";
@@ -57,6 +61,46 @@ function BankRoute() {
   return <Show when={known()} fallback={<FirstGroup />}><Bank /></Show>;
 }
 
+/* #/characters/<id>-<slug>: the bank of every line that speaks as the
+   character, with the URL's filters. A link with a stale or missing slug
+   goes to the current one (plan/261109-1221/D2); an unknown id goes to the
+   list. The bank loads when the id changes, not on a rename, which only
+   rewrites the URL. */
+function CharacterRoute() {
+  const params = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [search] = useSearchParams();
+  const id = createMemo(() => {
+    const m = /^(\d+)/.exec(params.ref || "");
+    return m ? Number(m[1]) : null;
+  });
+  const character = createMemo(() => (id() === null ? null : characterById(id())));
+  createEffect(() => setFilters(filtersFrom(search)));
+  createEffect(() => {
+    const c = character();
+    if (c && params.ref !== c.id + "-" + c.slug) {
+      navigate(characterHref(c) + location.search, { replace: true });
+    }
+  });
+  createEffect(on(() => (character() ? id() : null), (cid) => {
+    if (cid === null) return;
+    const key = characterBank(cid);
+    setView("bank");
+    setSelected(key);
+    loadBank(key);
+  }));
+  return <Show when={character()} fallback={<Navigate href="/characters" />}><Bank /></Show>;
+}
+
+function CharactersRoute() {
+  onMount(() => {
+    setView("characters");
+    setSelected(null);
+  });
+  return <Characters />;
+}
+
 function ReviewRoute() {
   onMount(() => {
     setView("review");
@@ -69,6 +113,8 @@ function ReviewRoute() {
 render(() => (
   <HashRouter root={Layout}>
     <Route path="/review" component={ReviewRoute} />
+    <Route path="/characters" component={CharactersRoute} />
+    <Route path="/characters/:ref" component={CharacterRoute} />
     <Route path="/g/:key" component={BankRoute} />
     <Route path="*" component={FirstGroup} />
   </HashRouter>

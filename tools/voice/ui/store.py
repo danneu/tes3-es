@@ -330,6 +330,27 @@ class Store:
             return entry
         return dict(self._change(edit))
 
+    def keep_voice(self, cid: int) -> dict[str, Any]:
+        """Make a borrower keep its lender's voice as its own before the
+        lender is re-cloned (characters.keep_voice, plan/261109-1221/D12),
+        and return its entry as written."""
+        return dict(self._change(lambda table: characters_mod.keep_voice(table, cid)))
+
+    def rename(self, cid: int, name: str) -> str:
+        """Rename a character and return the name as stored; its id stays
+        (plan/261109-1221/I6)."""
+        name = " ".join(name.split())
+        if not name:
+            raise ValueError("a character needs a name")
+
+        def edit(table: characters_mod.Table) -> None:
+            entry = table.characters.get(cid)
+            if entry is None:
+                raise ValueError(f"no character {cid}")
+            entry["name"] = name
+        self._change(edit)
+        return name
+
     def set_tags(self, cid: int, given: list[str]) -> list[str]:
         """Replace only a character's `tags` and return them as stored, so
         the review page can add and drop tags while it nudges retakes."""

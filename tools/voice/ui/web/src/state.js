@@ -18,7 +18,8 @@ export const [app, setApp] = createStore({
   rebuild: { read_only: null, stale: {}, job: null, checking: false },
 });
 
-/* "bank" with a selected group, "review", or null while loading. */
+/* "bank" with a selected group or character bank, "review", "characters",
+   or null while loading. */
 export const [view, setView] = createSignal(null);
 export const [selected, setSelected] = createSignal(null);
 
@@ -78,6 +79,15 @@ export function characterById(id) {
   return app.characters.find((c) => c.id === id) || null;
 }
 
+/* A character's bank key: its page's lines, samples and jobs go by it as a
+   group's go by the group key (server.py#CHARACTER_BANK). */
+export const characterBank = (id) => "characters/" + id;
+/* The character a bank key names, or null for a group's. */
+export function bankCharacterId(key) {
+  const m = /^characters\/(\d+)$/.exec(String(key || ""));
+  return m ? Number(m[1]) : null;
+}
+
 /* Run fn now or, while a run is in flight, once more after it: calls during
    a run share that one rerun, so a server slower than the owner's keys
    never has more than one of these fetches queued. */
@@ -135,6 +145,8 @@ export function groupByKey(key) {
    The URL carries the open view and the bank's filters (main.jsx holds
    the routes):
      #/review
+     #/characters
+     #/characters/<id>-<slug>[?the bank's filters]
      #/g/<encoded group key>[?q=...&needs=1&missing=1&spanish=1&cands=1&skipped=1&mismatch=1&stale=1&grunts=1&sort=recent&layer=<id>]
    so a reload or a shared link restores the view. The routes set `view`
    and `selected`, and copy the search params into `filters`. */
@@ -143,6 +155,8 @@ const FLAGS = ["needs", "missing", "spanish", "cands", "skipped", "mismatch", "s
 
 /* The route of a group's bank; the key's slashes stay inside one segment. */
 export const groupHref = (key) => "/g/" + enc(key);
+/* The route of a character's page; the slug is cosmetic (plan/261109-1221/D2). */
+export const characterHref = (c) => "/characters/" + c.id + "-" + c.slug;
 
 /* The bank's filters a route's search params name. */
 export function filtersFrom(search) {

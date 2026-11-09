@@ -358,6 +358,52 @@ class CharacterSelectionTests(unittest.TestCase):
         self.assertEqual({entry["path"] for entry in picked.call_args.args[1]},
                          {"Misc/dock1.mp3", "Video/mw_cavern/2.mp3"})
 
+    def handler(self) -> server.Handler:
+        handler = object.__new__(server.Handler)
+        handler.state = self.state
+        return handler
+
+    def test_the_api_lists_a_characters_lines_and_counts(self) -> None:
+        # plan/261109-1221/PO5: one character's page holds its lines across
+        # groups and videos, and gives the slug a stale link is sent to.
+        key = server.character_bank(self.officer)
+        page = self.handler().group_json(key)
+        self.assertEqual({line["path"] for line in page["files"]},
+                         {"Misc/dock1.mp3", "Video/mw_cavern/2.mp3"})
+        self.assertEqual((page["label"], page["kind"], page["character"]["slug"]),
+                         ("Officer", "character", "officer"))
+        listed = {item["id"]: item for item in self.handler().characters_json(True)}
+        self.assertEqual(listed[self.officer]["counts"]["files"], 2)
+        self.assertEqual(listed[2]["counts"]["files"],
+                         len(self.state.bank_entries(server.character_bank(2))))
+        with self.assertRaisesRegex(server.ApiError, "no character 99"):
+            self.handler().group_json(server.character_bank(99))
+
+    def test_a_reclone_keeps_the_old_voice_for_the_borrowers_named(self) -> None:
+        # plan/261109-1221/D12: Guard keeps the officer's old voice, Clerk
+        # follows the new one; a character that borrows nothing is refused.
+        store_ = self.bundle.store
+        store_.set_voice(self.officer, {"voice_id": "OFF", "voice_name": "Officer"})
+        guard, clerk = store_.create_character("Guard"), store_.create_character("Clerk")
+        store_.set_voice_from(guard, self.officer)
+        store_.set_voice_from(clerk, self.officer)
+        key = server.character_bank(self.officer)
+        mp3 = store_.write_sample(key, store.uuid7(), {"paths": ["Misc/dock1.mp3"]})
+        mp3.write_bytes(b"mp3")
+        sample = mp3.stem
+        self.state.client.add_voice.return_value = {"voice_id": "OFF2",
+                                                    "requires_verification": False}
+        self.state.client.voices.return_value = []
+        with self.assertRaisesRegex(server.ApiError, "does not borrow"):
+            self.state.create_voice(key, sample, "Officer 2", keep=[2])
+        self.state.client.add_voice.assert_not_called()
+        made = self.state.create_voice(key, sample, "Officer 2", keep=[guard])
+        self.assertEqual(made["character"]["borrowers"], [clerk])
+        table = store_.characters()
+        self.assertEqual((characters.voice(table, guard, "neutral")["voice_id"],
+                          characters.voice(table, clerk, "neutral")["voice_id"]),
+                         ("OFF", made["voice_id"]))
+
     def test_a_fill_takes_all_of_them(self) -> None:
         self.bundle.store.set_voice(self.officer, {"voice_id": "OFF", "voice_name": "Officer"})
         report = baseline.fill(self.state, [str(self.officer)])

@@ -1,14 +1,17 @@
-// The bank header's voice panel: the group's default character and the
-// character it borrows a voice from, then that character's voice picker,
+// The bank header's voice panel: the group's default character (on a
+// character's page, its name), the character it borrows a voice from and
+// those that borrow its own, then that character's voice picker,
 // model and settings, each tone's voice, the note, the generate-missing job
 // and the two bulk no-speech marks (plan/261109-1221/D9).
 import { createEffect, createMemo, createSignal, For, Index, on, Show } from "solid-js";
 import { enc } from "./api.js";
 import { ConfirmButton, PlayButton, toast } from "./controls.jsx";
-import { app } from "./state.js";
+import { A } from "@solidjs/router";
+import { app, characterById, characterHref } from "./state.js";
 import {
   bank, cancelJob, characterChoices, edits, form, gruntFiles, MODELS, previewVoice, rawFiles,
-  saveVoice, setDefaultCharacter, setForm, setVoiceFrom, skipGroup, startJob, textlessFiles, voices,
+  renameCharacter, saveVoice, setDefaultCharacter, setForm, setVoiceFrom, skipGroup, startJob,
+  textlessFiles, voices,
 } from "./bank.js";
 import { modelReads } from "./takes.jsx";
 
@@ -169,7 +172,7 @@ function DefaultCharacter() {
   const [saving, setSaving] = createSignal(false);
   const current = () => String((bank.detail && bank.detail.character && bank.detail.character.id) || "");
   return (
-    <Show when={bank.detail && !bank.detail.borrowing}>
+    <Show when={bank.detail && !bank.detail.borrowing && bank.detail.kind !== "character"}>
       <div class="vp-row">
         <div class="vp-fld" title="The character that speaks this group's lines; a line may pick another">
           <label>character</label>
@@ -190,6 +193,63 @@ function DefaultCharacter() {
             </Show>
           </select>
         </div>
+      </div>
+    </Show>
+  );
+}
+
+/* A character's page renames it; its id and page stay (plan/261109-1221/I6). */
+function Rename() {
+  const [name, setName] = createSignal("");
+  const [saving, setSaving] = createSignal(false);
+  const c = () => bank.detail && bank.detail.character;
+  createEffect(on(() => c() && c().name, (now) => setName(now || "")));
+  const changed = () => name().trim() && c() && name().trim() !== c().name;
+  const save = async () => {
+    if (!changed() || saving()) return;
+    setSaving(true);
+    await renameCharacter(name().trim());
+    setSaving(false);
+  };
+  return (
+    <Show when={bank.detail && bank.detail.kind === "character" && c()}>
+      <div class="vp-row">
+        <div class="vp-fld">
+          <label>name</label>
+          <input type="text" style={{ width: "260px" }} value={name()}
+                 onInput={(ev) => setName(ev.currentTarget.value)}
+                 onKeyDown={(ev) => { if (ev.key === "Enter") save(); }} />
+        </div>
+        <button disabled={!changed() || saving()} onClick={save}>Rename</button>
+        <span class="vp-dur">{"character " + c().id}</span>
+      </div>
+    </Show>
+  );
+}
+
+/* The characters that speak with this one's voice IDs, which a re-clone
+   carries over unless the clone dialog keeps the old voice for them
+   (plan/261109-1221/D12). */
+function Borrowers() {
+  const ids = () => (bank.detail && bank.detail.character && bank.detail.character.borrowers) || [];
+  return (
+    <Show when={ids().length}>
+      <div class="vp-row">
+        <span class="vp-dur">
+          {"borrowed by "}
+          <For each={ids()}>
+            {(id, i) => {
+              const c = () => characterById(id);
+              return (
+                <>
+                  {i() ? ", " : ""}
+                  <Show when={c()} fallback={"character " + id}><A href={characterHref(c())}>{c().name}</A></Show>
+                </>
+              );
+            }}
+          </For>
+          {"; a re-clone of this voice reaches them unless the clone dialog keeps the old one"}
+        </span>
       </div>
     </Show>
   );
@@ -276,8 +336,10 @@ export function VoicePanel() {
   const models = () => (MODELS.includes(form.model_id) ? MODELS : [...MODELS, form.model_id]);
   return (
     <div class="vp">
+      <Rename />
       <DefaultCharacter />
       <VoiceFrom />
+      <Borrowers />
       <div class="vp-row">
         <Picker />
         <VoiceButtons voiceId={form.voice_id} previewLabel="Preview voice" trainingLabel="Training audio" />

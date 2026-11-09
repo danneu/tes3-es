@@ -151,6 +151,49 @@ def voice(table: Table, cid: int, tone: str) -> dict[str, Any]:
     return own
 
 
+def borrowers(table: Table, cid: int) -> list[int]:
+    """The ids of the characters whose `voice_from` names `cid`."""
+    return sorted(other for other, config in table.characters.items()
+                  if str(config.get("voice_from") or "") == str(cid))
+
+
+def keep_voice(table: Table, cid: int) -> dict[str, Any]:
+    """Make a borrower speak with its lender's current voice IDs as its own
+    (plan/261109-1221/D12): its base and each tone's voice ID and name come
+    to equal what `voice` gives it now, and its `voice_from` goes. Its
+    model, settings, tags and effect stay. Return its entry; ValueError
+    when it borrows nothing or its lender has no voice."""
+    entry = table.characters.get(cid)
+    if entry is None:
+        raise ValueError(f"no character {cid}")
+    lent, found = lender(table, cid)
+    if lent == cid:
+        raise ValueError(f"{table.name(cid)} ({cid}) borrows no voice")
+    if not found.get("voice_id"):
+        raise ValueError(f"{table.name(lent)} ({lent}) has no voice for "
+                         f"{table.name(cid)} to keep")
+    base = tone_config(found, "")
+    lent_tones = found.get("tones") if isinstance(found.get("tones"), dict) else {}
+    own_tones = entry.get("tones") if isinstance(entry.get("tones"), dict) else {}
+    kept: dict[str, Any] = {}
+    for tone in sorted({*lent_tones, *own_tones}):
+        voice_fields = tone_config(found, tone)
+        own = {name: value for name, value in dict(own_tones.get(tone) or {}).items()
+               if name not in BORROWED_FIELDS}
+        if voice_fields["voice_id"] != base["voice_id"]:
+            own.update({name: voice_fields[name] for name in BORROWED_FIELDS})
+        if own:
+            kept[tone] = own
+    for name in BORROWED_FIELDS:
+        entry[name] = base[name]
+    if kept:
+        entry["tones"] = kept
+    else:
+        entry.pop("tones", None)
+    entry.pop("voice_from", None)
+    return entry
+
+
 def has_voice(table: Table, cid: int) -> bool:
     """True when a character, after `voice_from`, has a base voice."""
     try:

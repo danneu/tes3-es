@@ -6,7 +6,10 @@ import { batch, createEffect, createMemo, createRoot, createSelector, createSign
 import { createStore, reconcile, unwrap } from "solid-js/store";
 import { api, enc, errText, fmtClock } from "./api.js";
 import { play, stopAudio, toast } from "./controls.jsx";
-import { allowed, app, filters, refreshGroups, selected, setCharacters } from "./state.js";
+import {
+  allowed, app, bankCharacterId, characterById, filters, loadCharacters, refreshGroups, selected,
+  setCharacters,
+} from "./state.js";
 import { candId, enSound, esSound, forgetTake, forgetTakes, lastPlayedTake, playTake } from "./takes.jsx";
 
 export const MODELS = ["eleven_v4", "eleven_v4_turbo", "eleven_multilingual_v2", "eleven_v3",
@@ -246,9 +249,17 @@ export async function saveVoice() {
   /* keep the clone record of a voice this tool created for the character */
   if (f.cloned_from) body.cloned_from = f.cloned_from;
   try {
-    /* saved as the group's default character's own voice, one named after
-       the group made first if it has none (server.py#save_group_voice) */
-    const saved = await api("PUT", "/api/groups/" + enc(bank.key) + "/voice", body);
+    const own = bankCharacterId(bank.key);
+    let saved;
+    if (own !== null) {
+      /* a character's page saves to the character itself */
+      setCharacters((await api("PUT", "/api/characters/" + own + "/voice", body)).characters);
+      saved = characterById(own);
+    } else {
+      /* saved as the group's default character's own voice, one named after
+         the group made first if it has none (server.py#save_group_voice) */
+      saved = await api("PUT", "/api/groups/" + enc(bank.key) + "/voice", body);
+    }
     setBank("detail", "character", saved);
     refreshGroups();
     toast("voice saved for " + saved.name, "info");
@@ -397,16 +408,19 @@ export async function deleteSample(id) {
   }
 }
 
-/* Clone a voice from a sample; throws so the dialog can show the error. */
-export async function createVoice(sample, name, description, removeNoise) {
+/* Clone a voice from a sample; each borrower in `keep` keeps the old voice
+   as its own first (plan/261109-1221/D12). Throws so the dialog can show
+   the error. */
+export async function createVoice(sample, name, description, removeNoise, keep) {
   const made = await api("POST", "/api/voices", {
     key: bank.key, sample: sample.sample, name, description,
-    remove_background_noise: !!removeNoise,
+    remove_background_noise: !!removeNoise, keep: keep || [],
   });
   setModal(null);
   if (!made) return;
   if (made.character) setBank("detail", "character", made.character);
   resetForm();
+  await loadCharacters();
   await loadVoices(true);
   await loadFiles();
   const label = (made.saved && made.saved.voice_name) || made.voice_id;
@@ -507,6 +521,23 @@ export async function setVoiceFrom(from) {
     await loadFiles();
     resetForm();
     toast(from ? c.name + " borrows a voice" : c.name + " speaks with its own voice", "info");
+    return true;
+  } catch (e) {
+    toast(errText(e));
+    return false;
+  }
+}
+
+/* Rename the page's character; its id, and so its page, stay
+   (plan/261109-1221/I6). The route follows the new slug. */
+export async function renameCharacter(name) {
+  const c = bank.detail && bank.detail.character;
+  if (!c) return false;
+  try {
+    const r = await api("PUT", "/api/characters/" + c.id + "/name", { name });
+    setCharacters(r.characters);
+    const now = characterById(c.id);
+    setBank("detail", { character: now, label: now.name });
     return true;
   } catch (e) {
     toast(errText(e));

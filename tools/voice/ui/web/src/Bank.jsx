@@ -3,8 +3,10 @@
 import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { enc, errText, fmtClock, fmtDur } from "./api.js";
 import { ConfirmButton, HintWarning, LayerBadge, ModEnglish, PlayButton } from "./controls.jsx";
-import { useSearchParams } from "@solidjs/router";
-import { filterParam, filters, selected, setFilters, SORTS } from "./state.js";
+import { A, useSearchParams } from "@solidjs/router";
+import {
+  characterById, filterParam, filters, groupByKey, groupHref, selected, setFilters, SORTS,
+} from "./state.js";
 import { VoicePanel } from "./VoicePanel.jsx";
 import { enSound, esSound, isPromoted, Take } from "./takes.jsx";
 import {
@@ -142,6 +144,16 @@ function CloneModal(props) {
   const [noise, setNoise] = createSignal(false);
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal("");
+  /* the borrowers that keep the old voice as their own (plan/261109-1221/D12);
+     the rest follow the new one */
+  const borrowers = () => (bank.detail && bank.detail.character && bank.detail.character.voice_id &&
+    bank.detail.character.borrowers) || [];
+  const [keep, setKeep] = createSignal(new Set());
+  const toggle = (id, on) => {
+    const next = new Set(keep());
+    if (on) next.add(id); else next.delete(id);
+    setKeep(next);
+  };
   let nameEl;
   onMount(() => { nameEl.focus(); nameEl.select(); });
   const submit = async () => {
@@ -149,7 +161,7 @@ function CloneModal(props) {
     setBusy(true);
     setError("");
     try {
-      await createVoice(s, name().trim(), desc(), noise());
+      await createVoice(s, name().trim(), desc(), noise(), [...keep()]);
     } catch (e) {
       setBusy(false);
       setError(errText(e));
@@ -185,6 +197,21 @@ function CloneModal(props) {
           <input type="checkbox" checked={noise()} onChange={(ev) => setNoise(ev.currentTarget.checked)} />
           <span>remove background noise</span>
         </label>
+        <Show when={borrowers().length}>
+          <div class="modal-hint">
+            These characters borrow this voice and will speak with the new one. Tick one to keep
+            the old voice as its own instead:
+          </div>
+          <For each={borrowers()}>
+            {(id) => (
+              <label class="bank-fld">
+                <input type="checkbox" checked={keep().has(id)}
+                       onChange={(ev) => toggle(id, ev.currentTarget.checked)} />
+                <span>{"keep the old voice for " + ((characterById(id) || {}).name || "character " + id)}</span>
+              </label>
+            )}
+          </For>
+        </Show>
         <Show when={error()}><div class="modal-err">{error()}</div></Show>
         <div class="modal-buttons">
           <button disabled={busy()} onClick={() => setModal(null)}>Cancel</button>
@@ -289,6 +316,12 @@ function Row(props) {
           {/* No record plays this clip: its text comes from a table (TOOL-0598). */}
           <Show when={f.unscripted}>
             <span class="row-src">{"unscripted: text from " + f.unscripted + ", not a record"}</span>
+          </Show>
+          {/* On a character's page, the group the line belongs to (plan/261109-1221/D9). */}
+          <Show when={bank.detail && bank.detail.kind === "character" && !f.video}>
+            <span class="row-src">
+              {"group "}<A href={groupHref(f.group)}>{(groupByKey(f.group) || {}).label || f.group}</A>
+            </span>
           </Show>
           {/* A line of a video's sound track, from core's video table (TOOL-0600). */}
           <Show when={f.video}>

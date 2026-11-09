@@ -60,6 +60,19 @@ class BorrowTests(unittest.TestCase):
         orphan = tones.resolve("v/CrAtk_X.mp3", "", TABLE, {}, missing="codes none")
         self.assertEqual((orphan.character, orphan.error), (None, "v/CrAtk_X.mp3: codes none"))
 
+    def test_keeping_the_voice_changes_nothing_a_take_is_made_from(self) -> None:
+        # plan/261109-1221/PO9, D12: every tone's voice ID and name, model
+        # and settings are what borrowing gave; tags and effect stay.
+        table = characters.from_json(json.loads(json.dumps(TABLE.as_json())))
+        table.characters[2]["tones"] = {"angry": {"voice_id": "OWN-ANGRY", "model_id": "m2"}}
+        before = {tone: characters.voice(table, 2, tone) for tone in tones.TONES}
+        kept = characters.keep_voice(table, 2)
+        self.assertNotIn("voice_from", kept)
+        self.assertEqual({tone: characters.voice(table, 2, tone) for tone in tones.TONES}, before)
+        self.assertEqual((kept["effect"], kept["tags"]), ({"gain": 2.0}, ["booming"]))
+        table.characters[1]["voice_id"] = "DM2"  # a re-clone of the lender
+        self.assertEqual(characters.voice(table, 2, "neutral")["voice_id"], "DM")
+
     def test_a_chain_or_a_loop_is_refused_at_read(self) -> None:
         # plan/261109-1221/PO4, plan/261109-1221/I3: borrowing is one hop.
         chained = characters.Table({**TABLE.characters, 4: {"name": "Chain", "voice_from": 2}},
@@ -137,7 +150,11 @@ class StoreTests(unittest.TestCase):
                        lambda: self.store.set_default("d/m", 99),
                        lambda: self.store.set_tags(99, ["x"]),
                        lambda: self.store.set_voice(99, {"voice_id": "X"}),
-                       lambda: self.store.create_character("  ")):
+                       lambda: self.store.create_character("  "),
+                       lambda: self.store.rename(99, "X"),
+                       lambda: self.store.rename(self.officer, "  "),
+                       lambda: self.store.keep_voice(self.imperial),  # borrows nothing
+                       lambda: self.store.keep_voice(99)):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 change()
         self.assertEqual(self.store.characters_path.read_bytes(), before)
@@ -147,6 +164,38 @@ class StoreTests(unittest.TestCase):
         saved = self.store.set_voice(self.officer, {"voice_id": "NEW"})
         self.assertNotIn("voice_from", saved)
         self.assertEqual(saved["name"], "Officer")
+
+    def test_a_rename_keeps_the_id(self) -> None:
+        # plan/261109-1221/I6.
+        self.assertEqual(self.store.rename(self.officer, "  Harbor   officer "), "Harbor officer")
+        table = self.store.characters()
+        self.assertEqual((table.name(self.officer), table.groups["Misc/dock"]),
+                         ("Harbor officer", self.officer))
+
+    def test_a_kept_borrower_keeps_the_old_voice_through_a_reclone(self) -> None:
+        # plan/261109-1221/PO9: the kept borrower stays on the old voice,
+        # the other follows the re-clone.
+        guard = self.store.create_character("Guard")
+        self.store.set_voice_from(self.officer, self.imperial)
+        self.store.set_voice_from(guard, self.imperial)
+        self.store.keep_voice(self.officer)
+        self.store.set_voice(self.imperial, {"voice_id": "IM2"})
+        table = self.store.characters()
+        self.assertEqual(characters.borrowers(table, self.imperial), [guard])
+        self.assertEqual(characters.voice(table, self.officer, "neutral")["voice_id"], "IM")
+        self.assertEqual(characters.voice(table, guard, "neutral")["voice_id"], "IM2")
+
+    def test_keeping_a_voice_from_a_lender_with_none_is_refused(self) -> None:
+        # plan/261109-1221/PO9; only a hand edit leaves a lender voiceless.
+        guard = self.store.create_character("Guard")
+        self.store.set_voice_from(guard, self.imperial)
+        data = json.loads(self.store.characters_path.read_text(encoding="utf-8"))
+        del data["characters"][str(self.imperial)]["voice_id"]
+        self.store.characters_path.write_text(json.dumps(data), encoding="utf-8")
+        before = self.store.characters_path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "has no voice"):
+            self.store.keep_voice(guard)
+        self.assertEqual(self.store.characters_path.read_bytes(), before)
 
     def test_a_new_id_follows_the_highest(self) -> None:
         # plan/261109-1221/D2: ids are never reused.

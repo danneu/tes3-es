@@ -140,11 +140,8 @@ def character_entries(state: server.State, cid: int,
                       layer: str | None = None) -> list[dict[str, Any]]:
     """The catalog entries that speak as a character, every layer's or only
     one layer's (plan/261109-1221/D10)."""
-    table = state.core().store.characters()
-    overrides = state.tone_overrides()
-    return [entry for entry in state.catalog().files
-            if (layer is None or state.bundle_for(entry).layer == layer)
-            and state.line_tone(entry, table, overrides).character == cid]
+    return [entry for entry in state.bank_entries(server.character_bank(cid))
+            if layer is None or state.bundle_for(entry).layer == layer]
 
 
 def group_label(state: server.State, key: str) -> str | None:
@@ -339,8 +336,9 @@ def clone(state: server.State, name: str, dry_run: bool = False,
 
 
 def sample_key(cid: int) -> str:
-    """Where a character's clone samples are kept (store.Store.sample_dir)."""
-    return f"characters/{cid}"
+    """Where a character's clone samples are kept (store.Store.sample_dir):
+    under its bank key, so its voice-ui page lists them."""
+    return server.character_bank(cid)
 
 
 # --- fill -------------------------------------------------------------------

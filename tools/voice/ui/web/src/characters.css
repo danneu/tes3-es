@@ -1,0 +1,14 @@
+/* The character list (Characters.jsx). */
+.chars { padding: 14px; }
+.chars h1 { font-size: 18px; margin: 0 0 10px; }
+.chars-add { display: flex; gap: 6px; margin-bottom: 12px; }
+.chars-add input { width: 260px; }
+.chars-table { border-collapse: collapse; width: 100%; }
+.chars-table th, .chars-table td {
+  text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line);
+}
+.chars-table th { color: var(--fg2); font-weight: normal; }
+.chars-n { text-align: right; white-space: nowrap; }
+.chars-table th:nth-child(3), .chars-table th:nth-child(4), .chars-table th:nth-child(5) { text-align: right; }
+.chars-id { color: var(--fg2); font-size: 11px; }
+.chars-none { color: var(--fg2); }

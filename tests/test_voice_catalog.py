@@ -897,7 +897,7 @@ class SampleAudioRouteTests(unittest.TestCase):
         def send_file(self, path: Path, content_type: str) -> None:
             self.sent.append(path)
 
-        def known_group(self, key: str) -> dict[str, str]:
+        def known_bank(self, key: str) -> dict[str, str]:
             return {"key": key}
 
     def run_route(self, tmp: Path, sample_id: str) -> "SampleAudioRouteTests.FakeHandler":

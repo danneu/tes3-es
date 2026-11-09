@@ -1,5 +1,5 @@
-// The sidebar: server status, the group filter, the review row and one row
-// per group with its progress bar.
+// The sidebar: server status, the group filter, the review and character
+// rows, and one row per group with its progress bar.
 import { createEffect, createMemo, createSignal, For, on, onCleanup, Show } from "solid-js";
 import { useLocation, useNavigate } from "@solidjs/router";
 import { api, enc } from "./api.js";
@@ -254,6 +254,18 @@ export function Sidebar() {
           <div class="side-label">
             <span>Review unheard clips</span>
             <span class="side-n">{app.reviewCount === undefined ? "" : String(app.reviewCount)}</span>
+          </div>
+        </div>
+        <div
+          class="side-row side-review"
+          classList={{ "side-row-sel": view() === "characters" ||
+            (view() === "bank" && String(selected() || "").startsWith("characters/")) }}
+          title="Every character, each with its voice and the lines that speak as it"
+          onClick={() => navigate("/characters")}
+        >
+          <div class="side-label">
+            <span>Characters</span>
+            <span class="side-n">{app.characters.length ? String(app.characters.length) : ""}</span>
           </div>
         </div>
         <For each={sections()}>

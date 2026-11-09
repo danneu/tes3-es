@@ -46,6 +46,10 @@ FIND_LIMIT: int = 50
 TAG_COMBOS: int = 5
 # How many of a group's most used single tags the bank header lists.
 TAG_COUNTS: int = 5
+# The prefix of a character's bank key (plan/261109-1221/D9): its page's
+# lines, samples and jobs go by `characters/<id>` as a group's go by the
+# group's key. No group key starts with it.
+CHARACTER_BANK: str = "characters/"
 # Seconds an idle rebuild event stream waits before a keep-alive comment,
 # which is also how soon it notices a page that went away.
 STREAM_KEEPALIVE: float = 15.0
@@ -313,13 +317,46 @@ def make_take(raw: Path, normalized: Path, target: float,
         audio.normalize(source, normalized, target)
 
 
+def new_counts() -> dict[str, int]:
+    """A bank's line counts before any line is counted (`Handler.line_counts`)."""
+    return {
+        "files": 0,
+        "with_text": 0,
+        "with_spanish": 0,
+        "with_candidates": 0,
+        "skipped": 0,
+        "stale": 0,
+        "clips_to_review": 0,
+        "marks_to_review": 0,
+        "takes_to_review": 0,
+        # The voicing progress: lines with no no-speech mark, and of those
+        # the ones whose clip voices the current text. Every clip is the
+        # owner's pick (store.REVIEW_APPROVED).
+        "to_voice": 0,
+        "approved": 0,
+    }
+
+
+def bank_character(key: str) -> int | None:
+    """The character a bank key names (`CHARACTER_BANK`), None for a group's
+    key; ValueError for a character key with no id."""
+    if not key.startswith(CHARACTER_BANK):
+        return None
+    return characters.parse_id(key.removeprefix(CHARACTER_BANK))
+
+
+def character_bank(cid: int) -> str:
+    """A character's bank key (`CHARACTER_BANK`)."""
+    return f"{CHARACTER_BANK}{cid}"
+
+
 def promoted_directions(files: list[dict[str, Any]], provenance: dict[str, Any],
-                        group: str) -> Iterator[str]:
-    """The direction each of the group's clips in use was made with, in its
-    plain form (tools/voice/tones.py#plain_direction); a clip with none is
-    left out."""
+                        group: str | None) -> Iterator[str]:
+    """The direction each of the group's clips in use was made with, every
+    one of `files` with no group, in its plain form
+    (tools/voice/tones.py#plain_direction); a clip with none is left out."""
     for entry in files:
-        if entry["group"] != group:
+        if group is not None and entry["group"] != group:
             continue
         made = provenance.get(entry["path"])
         if not isinstance(made, dict) or "candidate" not in made:
@@ -345,11 +382,12 @@ def tag_combos(files: list[dict[str, Any]], provenance: dict[str, Any], group: s
     return combos[:limit]
 
 
-def tag_counts(files: list[dict[str, Any]], provenance: dict[str, Any], group: str,
+def tag_counts(files: list[dict[str, Any]], provenance: dict[str, Any], group: str | None,
                limit: int) -> list[dict[str, Any]]:
-    """The single tags the group's clips in use were made with, most used
-    first, for the bank header. A clip counts each tag once, whatever its
-    case; a tag shows in its most used spelling."""
+    """The single tags the group's clips in use were made with (every one
+    of `files`'s with no group), most used first, for the bank header. A
+    clip counts each tag once, whatever its case; a tag shows in its most
+    used spelling."""
     counts: dict[str, Counter[str]] = {}
     for direction in promoted_directions(files, provenance, group):
         once = {tag.casefold(): tag for tag in direction.split(",")}
@@ -1034,6 +1072,19 @@ class State:
         return next((group["label"] for group in self.catalog().groups
                      if group["key"] == key), key)
 
+    def bank_entries(self, key: str) -> list[dict[str, Any]]:
+        """The catalog entries of a bank: a group's own, or every line,
+        across groups, videos and layers, that speaks as the character a
+        character bank key names (plan/261109-1221/D9)."""
+        cid = bank_character(key)
+        files = self.catalog().files
+        if cid is None:
+            return [entry for entry in files if entry["group"] == key]
+        table = self.core().store.characters()
+        overrides = self.tone_overrides()
+        return [entry for entry in files
+                if self.line_tone(entry, table, overrides).character == cid]
+
     def save_group_voice(self, key: str, config: dict[str, Any]) -> dict[str, Any] | None:
         """Save a voice as a group's default character's own, one named after
         the group made first when it has none (store.Store.default_for)."""
@@ -1047,21 +1098,30 @@ class State:
     def character_json(self, cid: int | None,
                        table: characters.Table | None = None) -> dict[str, Any] | None:
         """A character as the API shows it: its id, slug and entry as
-        stored, and whether it has a voice to speak with; None for none."""
+        stored, whether it has a voice to speak with, and the ids of the
+        characters that borrow its voice (plan/261109-1221/D12); None for
+        none."""
         table = table if table is not None else self.core().store.characters()
         config = table.characters.get(cid) if cid is not None else None
         if config is None or cid is None:
             return None
         return {**config, "id": cid, "name": table.name(cid),
                 "slug": characters.slug(table.name(cid)),
-                "has_voice": characters.has_voice(table, cid)}
+                "has_voice": characters.has_voice(table, cid),
+                "borrowers": characters.borrowers(table, cid)}
 
-    def characters_json(self) -> list[dict[str, Any]]:
-        """Every character, by name (plan/261109-1221/D9)."""
+    def characters_json(self, counts: dict[int, dict[str, int]] | None = None
+                        ) -> list[dict[str, Any]]:
+        """Every character, by name (plan/261109-1221/D9), each with its
+        line counts (`Handler.line_counts`) when `counts` is given."""
         table = self.core().store.characters()
         found = [self.character_json(cid, table) for cid in table.characters]
-        return sorted((item for item in found if item is not None),
-                      key=lambda item: (str(item["name"]).casefold(), item["id"]))
+        listed = sorted((item for item in found if item is not None),
+                        key=lambda item: (str(item["name"]).casefold(), item["id"]))
+        if counts is not None:
+            for item in listed:
+                item["counts"] = counts.get(item["id"]) or new_counts()
+        return listed
 
     def character_change(self, change: Callable[[], Any]) -> dict[str, Any]:
         """Run a store change to a character, and return the character list
@@ -1221,17 +1281,22 @@ class State:
         description: str = "",
         remove_background_noise: bool = False,
         character: int | None = None,
+        keep: Collection[int] = (),
     ) -> dict[str, Any]:
         """Clone an ElevenLabs voice from a sample of `group_key` and save it
-        as `character`'s own voice: by default the group's default
-        character, made and named after the group when it has none
-        (plan/261109-1221/D10)."""
+        as `character`'s own voice: by default the character a character
+        bank key names, else the group's default character, made and named
+        after the group when it has none (plan/261109-1221/D10). Each
+        borrower in `keep` keeps the old voice as its own first
+        (plan/261109-1221/D12)."""
         name = (name or "").strip()
         if not name:
             raise ApiError("the new voice needs a name")
         core = self.core()
         try:
             core.store.own_characters()  # before the clone spends a voice slot
+            if character is None:
+                character = bank_character(group_key)
         except ValueError as error:
             raise ApiError(str(error)) from error
         table = core.store.characters()
@@ -1239,6 +1304,11 @@ class State:
             character = table.groups.get(group_key)
         elif character not in table.characters:
             raise ApiError(f"no character {character}", status=404)
+        lent = characters.borrowers(table, character) if character is not None else []
+        strays = sorted(set(keep) - set(lent))
+        if strays:
+            raise ApiError(f"character {strays[0]} does not borrow this voice, so it has "
+                           f"none to keep")
         mp3, meta_path = core.store.sample_files(group_key, sample_id)
         if not mp3.is_file():
             raise ApiError(f"sample {sample_id} has no audio", status=404)
@@ -1272,6 +1342,11 @@ class State:
         }
         if previous.get("note"):
             config["note"] = str(previous["note"])
+        try:
+            for borrower in sorted(keep):
+                core.store.keep_voice(borrower)
+        except ValueError as error:
+            raise ApiError(str(error)) from error
         saved = core.store.set_voice(character, config)
         return {
             "character": self.character_json(character),
@@ -1282,13 +1357,13 @@ class State:
         }
 
     def start_job(self, group_key: str, only_without_spanish: bool) -> str:
-        """Queue a background generate-missing run for a group."""
+        """Queue a background generate-missing run for a bank (`bank_entries`)."""
         self.refresh_core()
         spanish = self.spanish_paths()
         skipped = {path.casefold() for path in self.skipped_paths()}
         paths: list[str] = []
-        for entry in self.catalog().files:
-            if entry["group"] != group_key or self.read_only(entry):
+        for entry in self.bank_entries(group_key):
+            if self.read_only(entry):
                 continue
             if not (entry["spanish"] or "").strip():
                 continue
@@ -1882,17 +1957,18 @@ class State:
         return self.file_json(entry)
 
     def skip_group(self, group_key: str, reason: str | None, grunts: bool = False) -> int:
-        """Mark every textless file of a group that has no Spanish audio, or
-        with `grunts` every grunt candidate (the owner's one click for a
-        bank, plan/261023-0940/D4); return the count. The bank's mod
-        layers are checked first, as one line's write checks its own
-        (`writing`)."""
-        self.verify({self.bundle_for(entry).layer for entry in self.catalog().files
-                     if entry["group"] == group_key and self.bundle_for(entry).mod})
+        """Mark every textless file of a bank (`bank_entries`) that has no
+        Spanish audio, or with `grunts` every grunt candidate (the owner's
+        one click for a bank, plan/261023-0940/D4); return the count. The
+        bank's mod layers are checked first, as one line's write checks its
+        own (`writing`)."""
+        self.verify({self.bundle_for(entry).layer for entry in self.bank_entries(group_key)
+                     if self.bundle_for(entry).mod})
         spanish = self.spanish_paths()
         marked = 0
-        for entry in self.catalog().files:
-            if entry["group"] != group_key or entry.get("video"):
+        # read again: a check may have reloaded a layer's lines
+        for entry in self.bank_entries(group_key):
+            if entry.get("video"):
                 continue
             if grunts:
                 if not catalog.grunt_candidate(entry):
@@ -2208,11 +2284,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(state.client.voices(refresh=bool(query.get("refresh"))))
             return
         if raw == ["characters"]:
-            self.send_json(state.characters_json())
+            self.send_json(self.characters_json(bool(query.get("counts"))))
             return
         if len(raw) == 2 and raw[0] == "samples":
             key = urllib.parse.unquote(raw[1])
-            self.known_group(key)
+            self.known_bank(key)
             self.send_json(state.core().store.samples(key))
             return
         if len(raw) == 2 and raw[0] == "jobs":
@@ -2270,9 +2346,9 @@ class Handler(BaseHTTPRequestHandler):
         raise ApiError(f"unknown path: {self.path}", status=404)
 
     def route_character_put(self, raw_id: str, what: str) -> None:
-        """PUT /api/characters/<id>/<voice|tags|voice-from>: change one
-        character's own voice, its tags, or the character it borrows from
-        (plan/261109-1221/D9); answer with the character list."""
+        """PUT /api/characters/<id>/<voice|tags|voice-from|name>: change one
+        character's own voice, its tags, the character it borrows from, or
+        its name (plan/261109-1221/D9); answer with the character list."""
         state, body = self.state, self.body()
         try:
             cid = characters.parse_id(urllib.parse.unquote(raw_id))
@@ -2291,6 +2367,9 @@ class Handler(BaseHTTPRequestHandler):
             given = str(body.get("from") or "")
             self.send_json(state.character_change(lambda: core.set_voice_from(
                 cid, characters.parse_id(given) if given else None)))
+        elif what == "name":
+            self.send_json(state.character_change(
+                lambda: core.rename(cid, str(body.get("name") or ""))))
         else:
             raise ApiError(f"unknown path: {self.path}", status=404)
 
@@ -2334,7 +2413,7 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "generate-missing"]:
             body = self.body()
             key = str(body.get("key") or "")
-            self.known_group(key)
+            self.known_bank(key)
             job_id = state.start_job(key, bool(body.get("only_without_spanish")))
             self.send_json({"job_id": job_id})
             return
@@ -2366,7 +2445,7 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "skip-group"]:
             body = self.body()
             key = str(body.get("key") or "")
-            self.known_group(key)
+            self.known_bank(key)
             reason = body.get("reason")
             marked = state.skip_group(key, str(reason) if reason is not None else None,
                                       grunts=bool(body.get("grunts")))
@@ -2375,7 +2454,7 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "samples"]:
             body = self.body()
             key = str(body.get("key") or "")
-            self.known_group(key)
+            self.known_bank(key)
             paths = body.get("paths")
             if not isinstance(paths, list):
                 raise ApiError("paths must be a list of voice paths")
@@ -2384,7 +2463,14 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "voices"]:
             body = self.body()
             key = str(body.get("key") or "")
-            self.known_group(key)
+            self.known_bank(key)
+            keep = body.get("keep") or []
+            if not isinstance(keep, list):
+                raise ApiError("keep must be a list of character ids")
+            try:
+                kept = [characters.parse_id(item) for item in keep]
+            except ValueError as error:
+                raise ApiError(str(error)) from error
             self.send_json(
                 state.create_voice(
                     key,
@@ -2392,8 +2478,17 @@ class Handler(BaseHTTPRequestHandler):
                     str(body.get("name") or ""),
                     str(body.get("description") or ""),
                     bool(body.get("remove_background_noise")),
+                    keep=kept,
                 )
             )
+            return
+        if raw == ["api", "characters"]:
+            # a new character, with no voice yet (plan/261109-1221/D9)
+            name = str(self.body().get("name") or "")
+            core = state.core().store
+            made: list[int] = []
+            listed = state.character_change(lambda: made.append(core.create_character(name)))
+            self.send_json({**listed, "character": made[0]})
             return
         if raw == ["api", "promote"]:
             body = self.body()
@@ -2420,7 +2515,7 @@ class Handler(BaseHTTPRequestHandler):
         if raw == ["api", "samples"]:
             body = self.body()
             key = str(body.get("key") or "")
-            self.known_group(key)
+            self.known_bank(key)
             state.core().store.delete_sample(key, self.sample_id(body))
             self.send_json(state.core().store.samples(key))
             return
@@ -2451,7 +2546,7 @@ class Handler(BaseHTTPRequestHandler):
         if kind == "sample" and len(raw) >= 3:
             sample_id = urllib.parse.unquote(raw[-1])
             key = urllib.parse.unquote("/".join(raw[1:-1]))
-            self.known_group(key)
+            self.known_bank(key)
             try:
                 mp3, _meta = state.core().store.sample_files(key, sample_id)
             except ValueError as error:
@@ -2510,38 +2605,33 @@ class Handler(BaseHTTPRequestHandler):
                 return group
         raise ApiError(f"unknown group: {key}", status=404)
 
-    def groups_json(self, rebuild: bool) -> list[dict[str, Any]]:
-        """Return the sidebar list with its counts."""
+    def known_bank(self, key: str) -> dict[str, str]:
+        """Return a bank's key, label and kind: a catalog group's, or a
+        character's (`CHARACTER_BANK`); fail for neither."""
+        try:
+            cid = bank_character(key)
+        except ValueError as error:
+            raise ApiError(str(error), status=404) from error
+        if cid is None:
+            return self.known_group(key)
+        table = self.state.core().store.characters()
+        if cid not in table.characters:
+            raise ApiError(f"no character {cid}", status=404)
+        return {"key": key, "label": table.name(cid), "kind": "character"}
+
+    def line_counts(self, keyed: Iterator[tuple[Any, dict[str, Any]]]
+                    ) -> dict[Any, dict[str, int]]:
+        """Count each bank's lines (`new_counts`), given each line with the
+        bank it counts in: the sidebar's per group, the character list's
+        per character."""
         state = self.state
-        if not rebuild:
-            state.refresh_core()
-        built = state.catalog(rebuild=rebuild)
         spanish = state.spanish_paths()
         candidates = state.candidate_paths()
         skipped = {path.casefold() for path in state.skipped_paths()}
         provenance = state.provenance()
-        table = state.core().store.characters()
-        counts: dict[str, dict[str, int]] = {
-            group["key"]: {
-                "files": 0,
-                "with_text": 0,
-                "with_spanish": 0,
-                "with_candidates": 0,
-                "skipped": 0,
-                "stale": 0,
-                "clips_to_review": 0,
-                "marks_to_review": 0,
-                "takes_to_review": 0,
-                # The voicing progress: lines with no no-speech mark, and of
-                # those the ones whose clip voices the current text. Every
-                # clip is the owner's pick (store.REVIEW_APPROVED).
-                "to_voice": 0,
-                "approved": 0,
-            }
-            for group in built.groups
-        }
-        for entry in built.files:
-            row = counts[entry["group"]]
+        counts: dict[Any, dict[str, int]] = {}
+        for key, entry in keyed:
+            row = counts.setdefault(key, new_counts())
             folded = entry["path"].casefold()
             row["files"] += 1
             if (entry["spanish"] or "").strip():
@@ -2573,24 +2663,50 @@ class Handler(BaseHTTPRequestHandler):
                 row["marks_to_review"] += 1
             elif waiting:
                 row["takes_to_review"] += 1
+        return counts
+
+    def groups_json(self, rebuild: bool) -> list[dict[str, Any]]:
+        """Return the sidebar list with its counts."""
+        state = self.state
+        if not rebuild:
+            state.refresh_core()
+        built = state.catalog(rebuild=rebuild)
+        table = state.core().store.characters()
+        counts = self.line_counts((entry["group"], entry) for entry in built.files)
         return [
             {
                 "key": group["key"],
                 "label": group["label"],
                 "kind": group["kind"],
-                **counts[group["key"]],
+                **(counts.get(group["key"]) or new_counts()),
                 # the group's default character (plan/261109-1221/D1)
                 "character": table.groups.get(group["key"]),
             }
             for group in built.groups
         ]
 
+    def characters_json(self, counted: bool) -> list[dict[str, Any]]:
+        """Every character (State.characters_json), with each one's line
+        counts when `counted`, for the character list (plan/261109-1221/D9)."""
+        state = self.state
+        if not counted:
+            return state.characters_json()
+        state.refresh_core()
+        table = state.core().store.characters()
+        overrides = state.tone_overrides()
+        return state.characters_json(self.line_counts(
+            (state.line_tone(entry, table, overrides).character, entry)
+            for entry in state.catalog().files))
+
     def group_json(self, key: str) -> dict[str, Any]:
-        """Return one group with all of its files."""
+        """Return one bank with all of its files: a group's, or a
+        character's lines across groups, videos and layers
+        (plan/261109-1221/D9)."""
         state = self.state
         state.refresh_core()
-        group = self.known_group(key)
-        entries = [entry for entry in state.catalog().files if entry["group"] == key]
+        group = self.known_bank(key)
+        cid = bank_character(key)
+        entries = state.bank_entries(key)
         spanish = state.spanish_paths()
         owned = state.partition(entries)
         for bundle, mine in owned:
@@ -2606,16 +2722,16 @@ class Handler(BaseHTTPRequestHandler):
             "key": key,
             "label": group["label"],
             "kind": group["kind"],
-            # the group's default character, whose voice the panel edits
-            # (plan/261109-1221/D9)
-            "character": state.character_json(table.groups.get(key), table),
+            # the group's default character, or the page's own, whose voice
+            # the panel edits (plan/261109-1221/D9)
+            "character": state.character_json(table.groups.get(key) if cid is None else cid,
+                                               table),
             "borrowing": key in catalog.BORROWING_BANKS,
             "skipped": sum(1 for entry in files if entry["skipped"]),
             "mismatched": sum(1 for entry in files if entry["voice_mismatch"]),
             "stale": sum(1 for entry in files if entry["voice_stale"]),
             "grunt_candidates": sum(1 for entry in files if entry["grunt_candidate"]),
-            "tag_counts": tag_counts(state.catalog().files, state.provenance(), key,
-                                     TAG_COUNTS),
+            "tag_counts": tag_counts(entries, state.provenance(), None, TAG_COUNTS),
             "files": files,
         }
 
