@@ -130,8 +130,7 @@ earlier owner call go to the owner.
 - **Character voices** (plan `docs/plans/impl/261109-1221-characters.md`,
   TOOL-0611): characters own the voices, and voice-ui's `#/characters`
   pages review one speaker's lines together. Left for the owner: the look
-  in voice-ui (plan/261109-1221/PO7), and renaming "Arturo Casares",
-  "Edward" and "boatwoman" there. Per-NPC voices need record changes and a
+  in voice-ui (plan/261109-1221/PO7). Per-NPC voices need record changes and a
   plan of their own (plan/261109-1221/OOS1).
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
