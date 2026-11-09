@@ -934,7 +934,7 @@ Rejected: a longer README section, which no test holds to the check set; a check
 
 ## TOOL-0532. `just release` releases every layer and records each clean release (2026-10-26)
 
-Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or the one named) and hashes each folder's files. Core's `releases` table holds one row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing. Only the root layer.toml declares a version, shared by every layer. The bare form also releases the bundle (DEC-0534(4)), its row keyed by its name.
+Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or one) and hashes each folder. Core's `releases` table holds a row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing; one dirty layer makes all dirty. Only the root layer.toml declares the shared version. The bare form also releases the bundle (DEC-0534(4)), its row keyed by its name.
 
 Why: a version could be zipped twice with different content. A mod layer's plugin carries core's text, so a core edit changes every zip: one version names the set that goes together.
 

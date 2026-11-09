@@ -30,7 +30,8 @@ holds one row per clean release (`decide`):
   the row and the clean zip alone.
 
 Every layer is decided before anything is written: one refusal writes no
-zip and no row. Only the exact zip being written is replaced. The last
+zip and no row, and one dirty layer makes a clean one dirty too, since
+the layers share one version. Only the exact zip being written is replaced. The last
 lines name each layer's outcome.
 """
 from __future__ import annotations
@@ -213,6 +214,14 @@ def publish(layout: Tree, staged: list[Staged], clean_tree: bool, dirty_ok: bool
     decisions = [(item, decide(item, records.get((item.layer, item.version)), clean_tree,
                                dirty_ok, (base / zip_name(item)).is_file()))
                  for item in staged]
+    # Every layer shares one version (TOOL-0532), so a set with a dirty layer
+    # records none: a clean row beside it would pin that version to content
+    # its siblings' rows do not hold.
+    if any(decision.status == DIRTY for _, decision in decisions):
+        decisions = [(item, Decision(DIRTY, zip_name(item, dirty=True),
+                                     f'{decision.reason}, but another layer is dirty'))
+                     if decision.status == CLEAN else (item, decision)
+                     for item, decision in decisions]
     refused = any(decision.status == REFUSED for _, decision in decisions)
     if not refused:
         for item, decision in decisions:

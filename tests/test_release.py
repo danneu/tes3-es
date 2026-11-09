@@ -125,6 +125,22 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('mod 1.0.0 refused', shown)
         self.assertIn('no zip and no record', shown)
 
+    def test_one_dirty_layer_makes_a_clean_one_dirty(self) -> None:
+        # The mod changed since its release; core has no row yet. A clean
+        # core row would pin 1.0.0 to content the mod's 1.0.0 row does not
+        # go with (as the bundle did beside dirty layers).
+        core = self.staged('core', 'x')
+        mod = self.staged('mod', 'y')
+        self.record(mod, '0' * 64)
+        before = self.table.read_text()
+        code, shown = self.publish([core, mod], dirty=True)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.names(), [f'{core.name}-1.0.0-dirty.zip',
+                                        f'{mod.name}-1.0.0-dirty.zip'])
+        self.assertEqual(self.table.read_text(), before)
+        self.assertIn('core 1.0.0 dirty: first release of this version, but another layer '
+                      'is dirty', shown)
+
     def test_every_layer_released_together(self) -> None:
         core = self.staged('core', 'x')
         mod = self.staged('mod', 'y')
