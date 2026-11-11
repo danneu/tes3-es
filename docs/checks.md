@@ -713,13 +713,17 @@ has:
 
 - Guards: the release's content order, merged as OpenMW merges it, leaves
   every record, topic order and cell reference where the layer means it.
-  It loads the English mod right after its masters and the shipped
-  plugin after the parent.
+  It proves that on the declared order (the English mod right after its
+  masters, the shipped plugin after the parent), then requires the same
+  end state with each English mod anywhere before its overlay, and for
+  the last mod layer also with the errata on top.
 - Report: none.
 - Fix: the problem names the record; a layer that must load after another
-  names it in `[mod] after` in its `layer.toml`.
+  names it in `[mod] after` in its `layer.toml`. A problem that names an
+  order (`Patch for Purists.esm after Tribunal (es).esp: ...`) is a record
+  the overlay fails to restate (tools/mods/overlay.py).
 - Keep: none.
-- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613.
+- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614.
 
 ### `layer-clash`
 

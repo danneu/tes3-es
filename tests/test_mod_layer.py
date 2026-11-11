@@ -1991,8 +1991,11 @@ class RunnerTests(Fixture):
         for name in active:
             if name.startswith('ed:') and name not in ('ed:mod-source', 'ed:build', 'ed:pack'):
                 reads = runner.base_name(name) in runner.PLUGIN_READERS
+                # The last mod layer's load-order replays the errata on top.
+                errata = runner.base_name(name) == 'load-order'
                 self.assertEqual(runner.after_of(name, active),
-                                 ('align', 'ed:build', *(['ed:pack'] if reads else [])), name)
+                                 ('align', 'ed:build', *(['ed:pack'] if reads else []),
+                                  *([runner.ERRATA_BUILD] if errata else [])), name)
 
     def test_every_mod_check_that_reads_the_plugin_file_waits_for_the_pack(self) -> None:
         # plan/261105-0615/PO4: a check reads the plugin file through

@@ -1476,3 +1476,11 @@ Rule: The build's records stay one copy of each line under the English mod's nam
 Why: DEC-0612. The tools that read the built records, and the player-sex rows keyed on the English name, stay unchanged.
 
 Rejected: overlay records in place of the built ones (every reader would meet the deletes and doubled lines); a separate overlay step (the build already holds its inputs).
+
+## TOOL-0614. `load-order` replays every place of the English mods (2026-11-11, plan/261111-1152, extends TOOL-0483)
+
+Rule: `load-order` also replays each English mod in every place after its masters and before its overlay (`tools/checks/load_order.py#places`), for the layer alone and for the set, then with the errata on top. Each end state must equal the declared order's within what the place can change (`Scope`). The overlay writes each topic's lines in prev_id chain order (`tools/mods/overlay.py#chained`). The last mod layer's `load-order` waits for the errata build.
+
+Why: plan/261111-1152/I1. The replay found a line written before the line it follows left in a wrong place; no shipped plugin had one.
+
+Rejected: comparing whole stores (other keys meet the same records in every order, and it is slower); replaying only before and after the parent (between core's plugins, or after another overlay, is a place too).

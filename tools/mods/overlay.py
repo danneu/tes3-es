@@ -34,7 +34,9 @@ writes, live or as a delete, save the lines of a topic it deletes.
            (components/esm3/infoorder.hpp#InfoOrder::insertInfo), so a line
            the English mod already placed would stay where the mod put it;
            the first copy moves it, and the second puts it in its place
-           (plan/261111-1152/E7).
+           (plan/261111-1152/E7). Each topic's lines go in the order of
+           their prev_id chain (`chained`), so each second copy follows a
+           line already in its place.
 
 `uncovered` is the rule as a check: what the English mod writes that the
 shipped records do not, and each reference delete whose object is not the
@@ -125,7 +127,7 @@ def records(built: list[Record], english: merge.File, size: int,
         for rec in lost_grids:
             found = parent.grids.get(merge.grid_key(rec, parent.interiors))
             out.append(found[0] if found is not None else dict(rec, flags='DELETED'))
-    for rec in body:
+    for rec in chained(body):
         if rec.get('type') == 'Cell' and rec.get('references'):
             rec = dict(rec, references=[
                 ref if int(ref.get('mast_index') or 0) else dict(ref, mast_index=mine)
@@ -134,6 +136,53 @@ def records(built: list[Record], english: merge.File, size: int,
             out.append(dict(rec, prev_id=NOWHERE))
         out.append(rec)
     return [dict(head, masters=masters, num_objects=len(out))] + out
+
+
+def chained(records: list[Record]) -> list[Record]:
+    """The records with each topic's INFOs in the order of their prev_id
+    chain: a line whose prev_id names a later line of the same topic waits
+    until that line is out; the others keep their order. Each line's second
+    copy then goes after a line already in its place."""
+    out: list[Record] = []
+    group: list[Record] = []
+
+    def flush() -> None:
+        pending = {merge.fold(rec.get('id')) for rec in group}
+        waiters: dict[str, list[Record]] = {}
+        held = 0
+
+        def emit(first: Record) -> None:
+            nonlocal held
+            stack = [first]
+            while stack:
+                rec = stack.pop()
+                out.append(rec)
+                pending.discard(merge.fold(rec.get('id')))
+                later = waiters.pop(merge.fold(rec.get('id')), [])
+                held -= len(later)
+                stack.extend(reversed(later))
+
+        for rec in group:
+            prev = merge.fold(rec.get('prev_id'))
+            if prev in pending:
+                waiters.setdefault(prev, []).append(rec)
+                held += 1
+            else:
+                emit(rec)
+        if held:
+            raise OverlayError('the lines ' + ', '.join(
+                str(r.get('id')) for rest in waiters.values() for r in rest)
+                + ' name each other as prev_id')
+        group.clear()
+
+    for rec in records:
+        if rec.get('type') == 'DialogueInfo':
+            group.append(rec)
+            continue
+        flush()
+        out.append(rec)
+    flush()
+    return out
 
 
 def store_keys(item: merge.File) -> dict[Key, Record]:

@@ -65,9 +65,9 @@ earlier owner call go to the owner.
 - **Mod overlays before 0.0.7** (plan
   `docs/plans/impl/261111-1152-mod-overlays.md`, DEC-0612). The mod
   plugins now build as `(es)` overlays that load on top of the English
-  mods (C1). Next: C2, `load-order` replaying every place of the English
-  mods; C3, the install rule in the player notes, README and Nexus text,
-  which until then still describe the replacement. The owner ruled on
+  mods (C1), and `load-order` replays every place of the English mods
+  (C2). Next: C3, the install rule in the player notes, README and Nexus
+  text, which until then still describe the replacement. The owner ruled on
   2026-11-11 that 0.0.7 waits for this work and its in-game passes
   (plan/261111-1152/PO5, plan/261111-1152/PO6), which stay the owner's.
 - **Plugin header text before 0.0.7** (owner, 2026-11-11). Each shipped

@@ -84,6 +84,24 @@ class RecordsTests(unittest.TestCase):
         self.assertEqual([(r['id'], r['prev_id']) for r in lines],
                          [('i1', overlay.NOWHERE), ('i1', '')])
 
+    def test_lines_go_in_the_order_of_their_chain(self) -> None:
+        # A line after a later one waits for it: its second copy must follow
+        # a line already in its place.
+        built = copy.deepcopy(BUILT)
+        built[3:3] = [{'type': 'DialogueInfo', 'id': 'i3', 'prev_id': 'i2', 'next_id': ''},
+                      {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': 'i1', 'next_id': 'i3'}]
+        lines = [r for r in overlay.records(built, ENGLISH, 300, [MASTER])
+                 if r['type'] == 'DialogueInfo']
+        self.assertEqual([(r['id'], r['prev_id']) for r in lines][1::2],
+                         [('i1', ''), ('i2', 'i1'), ('i3', 'i2')])
+
+    def test_lines_that_name_each_other_are_refused(self) -> None:
+        built = copy.deepcopy(BUILT)
+        built[2] = dict(built[2], prev_id='i2')
+        built.insert(3, {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': 'i1', 'next_id': ''})
+        with self.assertRaisesRegex(overlay.OverlayError, 'name each other'):
+            overlay.records(built, ENGLISH, 300, [MASTER])
+
     def test_a_build_that_already_masters_the_english_mod_is_refused(self) -> None:
         built = copy.deepcopy(BUILT)
         built[0]['masters'].append(['Mod.ESP', 300])

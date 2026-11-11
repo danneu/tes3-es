@@ -95,9 +95,9 @@ same numbers.
   (`contentmodel.cpp#ContentModel::setCheckState`, `#isLoadOrderError`).
   The engine refuses a missing or later master
   (`references/openmw/apps/openmw/mwworld/esmloader.cpp#EsmLoader::load`).
-- E12. Not measured: the errata on top, and anything in game. The
-  doubled line and the reference deletes are read from the engine's
-  source, not run in it.
+- E12. Not measured: the errata on top in the engine, and anything in
+  game but E15's dialogue order. The reference deletes are read from the
+  engine's source, not run in it.
 - E13. In the model, a plugin built by D2 from the English mod's records
   alone gives today's end state at all four positions for each layer,
   and in 24 orders of the two mods together: each English mod before
@@ -111,6 +111,17 @@ same numbers.
   (`references/openmw/apps/openmw/mwworld/cellstore.cpp#CellStore::loadRef`).
   An interior reads no moved references, so a delete there cannot meet
   one.
+- E15. The real OpenMW 0.51 (2026-11-11), with a global Lua script that
+  printed each dialogue record's lines in order
+  (`core.dialogue.<kind>.records[...].infos`; scripts and logs in the
+  scratch `engine/` folder of the session that ran it), against today's
+  same-name build (the masters, core, the Spanish PfP). A hand-built PfP
+  overlay that holds each line twice gave 0 differing records of 2,885
+  with the English PfP before core, and 0 with it after core. A control
+  overlay that holds each line once differed in the seven topics E5
+  names for PfP before core. Not covered: cells and references,
+  Expansion Delay, the English mod between core's plugins, and the
+  errata on top.
 
 ## Decisions
 
@@ -147,9 +158,9 @@ same numbers.
   install the English mod, then ours on top. The removal steps of E2 go.
 - D7. A DECISIONS entry supersedes DEC-0479's naming rule, and each
   layer's `DEVIATIONS.md` says what the plugin deletes and why.
-- D8. The doubled line is proved for tes3conv and `danmw-inspect` (E7).
-  The engine itself is proved in game (PO5); if that fails, the plan
-  goes back to the owner.
+- D8. The doubled line is proved for tes3conv and `danmw-inspect` (E7),
+  and its dialogue order in the engine itself (E15). The rest is proved
+  in game (PO5); if that fails, the plan goes back to the owner.
 - D9. The `tes3-es` Nexus page ships `tes3-es` and, as an optional file,
   the errata. Each mod zip goes on its own page later. The bundle goes
   only on GitHub releases. No release goes public until PO5 passes
@@ -250,7 +261,7 @@ same numbers.
     D2's coverage gate, PO2-PO4, D7 (the DECISIONS entry and each
     DEVIATIONS.md) and a TOOLING entry. The player notes stay as they
     are until C3.
-- [ ] C2. feat(checks): load-order replays every place of the English mods
+- [x] C2. feat(checks): load-order replays every place of the English mods
   - PO1's replay of E13's orders, its failure tests and the run time
     before and after.
 - [ ] C3. docs: one install rule for the mod layers (D6)
@@ -279,3 +290,34 @@ same numbers.
   delete. D2's rule covers it; the plan's list did not name it.
 - C1: `load-order` for PfP went from 8.0 s to 11.6 s and `mod-coverage`
   from 14.8 s to 11.3 s (one wall-clock run each). C2 owns the timing.
+- C2: each order is compared with the declared one, not with today's
+  same-name build: `check` already proves the declared order's targets,
+  and all orders hold the same files, so RefNums match.
+- C2: the comparison covers only what an English mod's place can change
+  (`tools/checks/load_order.py#Scope`): the topics, flat records and cells
+  an English mod writes, every cell that can place one of its RefNums,
+  and every path grid. Any other key meets the same records in the same
+  order in every order. Each order loads only those records
+  (`#trimmed`), and orders share the files they start with (`#walk`).
+- C2: the set replay runs in the last mod layer's `load-order` (ED's), as
+  it alone loads every overlay the errata masters. It compares each order
+  twice, without and with the errata on top, and reports the errata's own
+  refusal so the second pass cannot pass empty.
+- C2: the replay found that the fixture of
+  `tests/test_mod_layer.py#DialogueOrderTests.test_a_new_line_goes_after_the_sex_twin_core_added`
+  gave another order with the English mod after core: a built line came
+  before the line its prev_id names, so its second copy placed it after a
+  line not yet in place. The overlay now writes each topic's lines in
+  their prev_id chain order (`tools/mods/overlay.py#chained`). The shipped
+  records of PfP and Expansion Delay are unchanged by it (compared
+  in process, `placed` and `built`, against C1's `overlay.records`), so
+  E15's run still holds.
+- C2: CPU time of `load_order.problems` (user and system, two runs each,
+  C1 and C2 alternating on a loaded machine): PfP 7.2 and 7.4 s before,
+  7.2 and 8.0 s after (4 orders); Expansion Delay 5.7 and 5.9 s before,
+  9.7 and 10.2 s after (its own 4 orders, then the set's 24, each
+  twice). Wall-clock times swung by 3x under the load, so they are not
+  given.
+- C2: a missing delete of a reference the English mod adds to a renamed
+  interior leaves it live in every order, so the replay cannot see it;
+  `mod-coverage` and the declared order's `check` fail it.

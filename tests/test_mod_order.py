@@ -90,8 +90,13 @@ class CombinedTests(Fixture):
         write(generate.built_json(self.tree, 'ed2'),
               json.dumps([r for r in built if r.get('id') != 'k2']))
         found = load_order.combined(self.tree, 'ed2')
-        self.assertEqual(found, ['core + ed + ed2: DialogueInfo:kept:k2 is live from '
-                                 f'{fx.OVERLAY}, not {layout.overlay_name(TWO)}'])
+        # The replay of every place: Two.esp after Mod (es).esp keeps its k2.
+        changed = 'DialogueInfo:kept:k2 is live from Two.esp with other values'
+        self.assertEqual(found, [
+            'core + ed + ed2: DialogueInfo:kept:k2 is live from '
+            f'{fx.OVERLAY}, not {layout.overlay_name(TWO)}',
+            f'core + ed + ed2: Mod.ESP after M.esm, Two.esp after {fx.OVERLAY}: {changed}',
+            f'core + ed + ed2: Mod.ESP after M (es).esp, Two.esp after {fx.OVERLAY}: {changed}'])
 
 
 if __name__ == '__main__':

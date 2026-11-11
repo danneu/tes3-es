@@ -23,6 +23,9 @@ references/openmw):
   last when no line has that id). DELETED INFOs leave at the end
   (`removeDeleted`). Ids compare case-insensitively.
 
+`Merge` is the same merge one file at a time, which can branch, so the
+orders `load-order` replays load the files they share once.
+
 Cells and path grids are a separate pass (`load_cells`), which only the
 `load-order` check needs, over the same refusals:
 
@@ -79,22 +82,30 @@ def flat_key(rec: Record) -> tuple[str, str] | None:
     return (kind, fold(rid)) if rid is not None else None
 
 
+def refusal(content: File, seen: set[str]) -> str | None:
+    """Why the engine refuses a content file after the files `seen` (folded
+    names): a name listed twice, or a master missing or loading later."""
+    if fold(content.name) in seen:
+        return f'{content.name} is listed twice; OpenMW aborts start-up'
+    missing = [m for m in content.masters if fold(m) not in seen]
+    if missing:
+        return (f'{content.name} is refused: its master '
+                f'{", ".join(missing)} is missing or loads later')
+    return None
+
+
 def loadable(files: list[File]) -> tuple[list[File], list[str]]:
     """The content files the engine loads, in order, and why it refuses the
-    others: a name listed twice, or a master missing or loading later."""
+    others (`refusal`)."""
     out: list[File] = []
     problems: list[str] = []
-    seen: list[str] = []
+    seen: set[str] = set()
     for content in files:
-        if fold(content.name) in seen:
-            problems.append(f'{content.name} is listed twice; OpenMW aborts start-up')
+        why = refusal(content, seen)
+        if why is not None:
+            problems.append(why)
             continue
-        missing = [m for m in content.masters if fold(m) not in seen]
-        if missing:
-            problems.append(f'{content.name} is refused: its master '
-                            f'{", ".join(missing)} is missing or loads later')
-            continue
-        seen.append(fold(content.name))
+        seen.add(fold(content.name))
         out.append(content)
     return out, problems
 
@@ -197,13 +208,61 @@ class State:
 
 def load(files: list[File]) -> State:
     """Merge the content files in order (see the module docstring)."""
-    state = State()
+    merging = Merge()
+    for content in files:
+        merging.add(content)
+    return merging.done()
+
+
+@dataclass
+class Merge:
+    """A content list merged so far: the store, and the cells when `cells`
+    is given, after each file `add` was handed. `copy` branches it, so the
+    orders that share their first files load them once."""
+    state: State = field(default_factory=State)
+    cells: Cells | None = None
+    # The folded names loaded, and why the others were refused.
+    seen: set[str] = field(default_factory=set)
+    refused: list[str] = field(default_factory=list)
+    # The topic an INFO joins; it carries across files.
     current: Topic | None = None
     # The DELETED DIAL the current topic has outlived, if any record since
     # then has left it standing: an INFO now attaches to the wrong topic.
     erased: tuple[str, str] | None = None
-    loaded, state.problems = loadable(files)
-    for content in loaded:
+
+    def add(self, content: File) -> None:
+        """Load one more content file, unless the engine refuses it."""
+        why = refusal(content, self.seen)
+        if why is not None:
+            self.refused.append(why)
+            return
+        self.seen.add(fold(content.name))
+        self.load(content)
+        if self.cells is not None:
+            self.cells.load(content)
+
+    def done(self) -> State:
+        """The store, its problems the refusals and then the drops."""
+        return State(self.state.flat, self.state.topics, self.refused + self.state.problems)
+
+    def copy(self) -> Merge:
+        """A merge to add to that leaves this one as it is; the records are
+        shared."""
+        topics: dict[str, Topic] = {}
+        by_id: dict[int, Topic] = {}
+        for key, topic in self.state.topics.items():
+            topics[key] = by_id[id(topic)] = Topic(topic.record, topic.file, topic.order.copy())
+        current = self.current
+        if current is not None:
+            current = by_id.get(id(current)) or Topic(current.record, current.file,
+                                                      current.order.copy())
+        state = State(dict(self.state.flat), topics, list(self.state.problems))
+        return Merge(state, self.cells.copy() if self.cells is not None else None,
+                     set(self.seen), list(self.refused), current, self.erased)
+
+    def load(self, content: File) -> None:
+        state = self.state
+        current, erased = self.current, self.erased
         for rec in content.records:
             kind = rec.get('type')
             if kind in ('Header', 'TES3'):
@@ -243,7 +302,7 @@ def load(files: list[File]) -> State:
             if flat is not None:
                 state.flat[flat] = (rec, content.name)
             current, erased = None, None
-    return state
+        self.current, self.erased = current, erased
 
 
 # --- cells ---------------------------------------------------------------------
@@ -325,6 +384,13 @@ class Cells:
     watch: frozenset[str] | None = None
     # Every interior's key, watched or not, which places a path grid.
     interiors: set[str] = field(default_factory=set)
+
+    def copy(self) -> Cells:
+        """Cells to load into that leave these as they are; the records are
+        shared."""
+        return Cells({key: Cell(cell.record, cell.file, dict(cell.refs), dict(cell.moved),
+                                dict(cell.leased)) for key, cell in self.cells.items()},
+                     dict(self.grids), list(self.problems), self.watch, set(self.interiors))
 
     def name(self, key: str) -> str | None:
         found = self.cells.get(key)

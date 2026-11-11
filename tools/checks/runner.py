@@ -223,7 +223,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     rebuilds them, `Rebuild`), a check in PLUGIN_READERS also for its
     pack, and its `load-order` and `layer-clash` also for the builds of
     the mod layers before it in tree order (tools/layout.py#Tree.mods),
-    whose records they read. Only the jobs of this run count."""
+    whose records they read, the last one's `load-order` also for the
+    errata build. Only the jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
     if name == ERRATA_BUILD:
         # Core's build first, which clears its out folder's plugins, then
@@ -256,6 +257,10 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             mods = [item.id for item in tree().mods()]
             earlier = mods[:mods.index(layer)] if layer in mods else []
             wanted += tuple(f'{other}{SEP}build' for other in earlier)
+            if base == 'load-order' and mods and layer == mods[-1]:
+                # It replays the whole set with the errata on top
+                # (tools/checks/load_order.py#errata_on_top).
+                wanted += (ERRATA_BUILD,)
     return tuple(job for job in wanted if job in active and job != name)
 
 

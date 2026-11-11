@@ -34,6 +34,16 @@ that emits it (or gone, where that one deletes it), and every touched topic
 holding each layer's target order among its own lines that are live. Its
 cells are left to the replay of each layer alone.
 
+Then every place of the English mods (plan/261111-1152/PO1, I1): the
+layer alone, and the set of `combined`, are replayed with each English mod
+anywhere after its masters and before its overlay (`places`, the orders of
+plan/261111-1152/E13), and each order's merged state must equal the
+declared order's (`differences`), which the checks above prove. The set
+is replayed again with the errata on top when the set is every mod layer
+the errata masters (`errata_on_top`). Only what the English mods' place
+can change is compared (`Scope`), and each order loads only that
+(`trimmed`); orders that share their first files load them once (`walk`).
+
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
 proven before P5 translates them. The plugin's header masters list the
@@ -47,11 +57,13 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass, field
+import itertools
+import json
 import sys
-from typing import Any
+from typing import Any, Callable
 
 from tools.checks.check_esm_reverts import header_masters
-from tools.layout import Tree, tree
+from tools.layout import ERRATA_PLUGIN, Layer, Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, topic_order
 from tools.mods.renames import MapError, Maps
 
@@ -227,6 +239,331 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
     return out
 
 
+@dataclass(frozen=True)
+class Placed:
+    """One content order the replay loads: where it puts each English mod,
+    and its files."""
+    label: str
+    files: list[merge.File]
+
+
+def places(base: list[merge.File], middle: list[merge.File],
+           mods: list[tuple[merge.File, str]]) -> list[Placed]:
+    """Every order of plan/261111-1152/E13: `base` (the English masters),
+    then `middle` (the parent's plugins and the overlays, in load order),
+    with each English mod of `mods` (each with its overlay's name) in any
+    place before its overlay, and in each order where two share a place.
+    The first is the declared one: each English mod right after `base`, in
+    the order of `mods`. A place before one of the English mod's own
+    masters is left out: the engine would refuse the mod there."""
+    names = [merge.fold(item.name) for item in middle]
+    latest = [names.index(merge.fold(plugin)) for _mod, plugin in mods]
+    out: list[Placed] = []
+    for gaps in itertools.product(*(range(n + 1) for n in latest)):
+        groups: dict[int, list[int]] = {}
+        for n, gap in enumerate(gaps):
+            groups.setdefault(gap, []).append(n)
+        keys = sorted(groups)
+        for ways in itertools.product(*(itertools.permutations(groups[k]) for k in keys)):
+            at = dict(zip(keys, ways))
+            files = list(base)
+            said: list[str] = []
+            for gap in range(len(middle) + 1):
+                for n in at.get(gap, ()):
+                    english = mods[n][0]
+                    said.append(f'{english.name} after {files[-1].name if files else "nothing"}')
+                    files.append(english)
+                if gap < len(middle):
+                    files.append(middle[gap])
+            order = [merge.fold(item.name) for item in files]
+            if all(merge.fold(master) in order[:order.index(merge.fold(mod.name))]
+                   for mod, _plugin in mods for master in mod.masters):
+                out.append(Placed(', '.join(said), files))
+    return out
+
+
+@dataclass(frozen=True)
+class Scope:
+    """What can differ between the orders `places` gives: the records of
+    each key an English mod writes (its topics, flat records and cells) and
+    of each cell that can place a reference of its RefNums. Every other key
+    meets the same records in the same order wherever the English mods sit,
+    so its end state is the same in every order. Path grids are compared
+    whole: a grid's cell depends on the interiors loaded before it."""
+    topics: frozenset[str]
+    flat: frozenset[tuple[str, str]]
+    watch: frozenset[str]
+
+
+def scope(english: list[merge.File], files: list[merge.File]) -> Scope:
+    """The scope of the English mods `english` over all the files of the
+    orders, `files`."""
+    topics: set[str] = set()
+    flat: set[tuple[str, str]] = set()
+    cells: set[str] = set()
+    nums: set[merge.RefNum] = set()
+    for item in english:
+        for rec in item.records:
+            kind = rec.get('type')
+            if kind == 'Dialogue':
+                topics.add(merge.fold(rec.get('id')))
+            elif kind == 'Cell':
+                cells.add(merge.cell_key(rec))
+                nums.update(merge.ref_num(ref, item.name, item.masters)
+                            for ref in rec.get('references') or [])
+            else:
+                key = merge.flat_key(rec)
+                if key is not None:
+                    flat.add(key)
+    return Scope(frozenset(topics), frozenset(flat),
+                 frozenset(cells | merge.holding(files, nums)))
+
+
+LINKS = ('prev_id', 'next_id')
+
+
+def same(a: Record | None, b: Record | None, skip: tuple[str, ...] = ()) -> bool:
+    """Whether two live records are equal, the fields `skip` aside."""
+    if a is b:
+        return True
+    if a is None or b is None:
+        return False
+    if not skip:
+        return a == b
+    return ({k: v for k, v in a.items() if k not in skip}
+            == {k: v for k, v in b.items() if k not in skip})
+
+
+@dataclass
+class View:
+    """What an order's merged state holds within a `Scope`, read once: the
+    load's problems, each live topic's record with its live lines and their
+    records, each live flat record, each watched cell's header with its
+    live references, every path grid, and each RefNum live in two cells."""
+    problems: list[str]
+    topics: dict[str, tuple[Record, list[Record], list[merge.Line]]]
+    flat: dict[tuple[str, str], tuple[Record, str]]
+    cells: dict[str, tuple[Record, str, dict[merge.RefNum, merge.Ref]]]
+    grids: dict[str, tuple[Record, str]]
+    shared: dict[merge.RefNum, list[str]]
+
+
+def view(merging: merge.Merge, where: Scope) -> View:
+    """The view of a merge, which stays as it is when the merge goes on."""
+    state = merging.done()
+    topics: dict[str, tuple[Record, list[Record], list[merge.Line]]] = {}
+    for key in where.topics:
+        topic = state.topics.get(key)
+        if topic is not None:
+            lines = topic.order.final()
+            topics[key] = (topic.record, [line.record for line in lines], lines)
+    flat = {key: state.flat[key] for key in where.flat if key in state.flat}
+    world = merging.cells or merge.Cells()
+    cells = {key: (cell.record, cell.file, cell.live()) for key, cell in world.cells.items()
+             if key in where.watch}
+    return View(list(state.problems), topics, flat, cells, dict(world.grids), world.shared())
+
+
+def differences(want: View, got: View) -> list[str]:
+    """Where the view `got` differs from the declared order's, `want`: a
+    problem the declared order lacks, a topic, its record, its live lines'
+    order or one line's values (links aside), a flat record, a watched
+    cell's header or live references, a path grid, or a RefNum live in two
+    cells."""
+    known = set(want.problems)
+    out = [problem for problem in got.problems if problem not in known]
+    for key in sorted(set(want.topics) | set(got.topics)):
+        a, b = want.topics.get(key), got.topics.get(key)
+        if a is None or b is None:
+            out.append(f'the topic {key!r} is ' + ('live' if b is not None else 'not live')
+                       + '; the declared order ' + ('holds it' if a is not None else 'erases it'))
+            continue
+        if not same(a[0], b[0]):
+            out.append(f'the topic {key!r} is live with other values')
+        if a[1] == b[1]:
+            continue
+        ids_a = [merge.fold(rec.get('id')) for rec in a[1]]
+        ids_b = [merge.fold(rec.get('id')) for rec in b[1]]
+        if ids_a != ids_b:
+            at = next((n for n, (x, y) in enumerate(zip(ids_a, ids_b)) if x != y),
+                      min(len(ids_a), len(ids_b)))
+            here = ids_b[at] if at < len(ids_b) else '(end)'
+            there = ids_a[at] if at < len(ids_a) else '(end)'
+            out.append(f'the topic {key!r} holds its lines in another order: line {at + 1} '
+                       f'is {here}, the declared order\'s {there}')
+            continue
+        for rid, x, y in zip(ids_b, a[2], b[2]):
+            if not same(x.record, y.record, LINKS):
+                out.append(f'DialogueInfo:{key}:{rid} is live from {y.file} with other values')
+    for flat in sorted(set(want.flat) | set(got.flat)):
+        c, d = want.flat.get(flat), got.flat.get(flat)
+        if not same(c[0] if c else None, d[0] if d else None):
+            out.append(f'{flat[0]}:{flat[1]} is ' + (f'live from {d[1]}' if d else 'not live')
+                       + (f'; the declared order\'s is from {c[1]}' if c else
+                          '; the declared order erases it'))
+    for key in sorted(set(want.cells) | set(got.cells)):
+        e, f = want.cells.get(key), got.cells.get(key)
+        if e is not None and f is not None and same(e[0], f[0]) and e[2] == f[2]:
+            continue
+        if not same(e[0] if e else None, f[0] if f else None):
+            out.append(f'Cell:{key} has another header' + (f', from {f[1]}' if f else ''))
+        live_e = e[2] if e else {}
+        live_f = f[2] if f else {}
+        for num in sorted(set(live_e) | set(live_f)):
+            g, h = live_e.get(num), live_f.get(num)
+            if not same(g.record if g else None, h.record if h else None):
+                out.append(f'reference {num[0]}#{num[1]} in Cell:{key} is '
+                           + (f'live from {h.file}' if h else 'not live')
+                           + (f'; the declared order\'s is from {g.file}' if g else
+                              '; the declared order has none'))
+    for key in sorted(set(want.grids) | set(got.grids)):
+        i, j = want.grids.get(key), got.grids.get(key)
+        if not same(i[0] if i else None, j[0] if j else None):
+            out.append(f'PathGrid:{key} is ' + (f'live from {j[1]}' if j else 'not live')
+                       + (f'; the declared order\'s is from {i[1]}' if i else
+                          '; the declared order has none'))
+    for num in sorted(set(got.shared) - set(want.shared)):
+        out.append(f'reference {num[0]}#{num[1]} is live in {len(got.shared[num])} cells: '
+                   + ', '.join(sorted(got.shared[num])))
+    return out
+
+
+# A record that only resets the engine's current topic, as any record but a
+# DIAL, an INFO or a delete does; merge.flat_key gives it no key.
+RESET: Record = {'type': 'Reset'}
+
+
+def trimmed(item: merge.File, where: Scope) -> merge.File:
+    """The file without what cannot change a view (`view`) of `where`, so
+    each order loads faster; every order loses the same records, so the
+    differences stay the same:
+      - the INFOs after a live DIAL of a topic outside `where`, in the
+        same file with no other record between, which join that topic in
+        every order (an INFO elsewhere may join a topic the earlier files
+        set, so it stays);
+      - each flat record outside `where`, a run of them that resets the
+        current topic kept as one `RESET`;
+      - each reference of a cell outside `where` that moves to no watched
+        cell, the cell itself kept: an interior places path grids, and any
+        cell resets the current topic.
+    DIALs and path grids stay."""
+    out: list[Record] = []
+    drop = False
+    reset = False
+    for rec in item.records:
+        kind = rec.get('type')
+        if kind in ('Header', 'TES3'):
+            out.append(rec)
+            continue
+        if kind == 'DialogueInfo':
+            if not drop:
+                if reset:
+                    out.append(RESET)
+                    reset = False
+                out.append(rec)
+            continue
+        flat = merge.flat_key(rec)
+        if flat is not None and flat not in where.flat:
+            if not merge.deleted(rec):
+                reset, drop = True, False
+            continue
+        if reset:
+            out.append(RESET)
+            reset = False
+        if kind == 'Dialogue':
+            drop = not merge.deleted(rec) and merge.fold(rec.get('id')) not in where.topics
+        else:
+            drop = False
+        if kind == 'Cell' and merge.cell_key(rec) not in where.watch:
+            rec = dict(rec, references=[
+                ref for ref in rec.get('references') or ()
+                if ref.get('moved_cell') is not None and 'IS_INTERIOR' not in str(
+                    (rec.get('data') or {}).get('flags', ''))
+                and f'ext:{int(ref["moved_cell"][0])},{int(ref["moved_cell"][1])}'
+                in where.watch])
+        out.append(rec)
+    if reset:
+        out.append(RESET)
+    return merge.File(item.name, item.masters, out)
+
+
+# The differences of one order shown before the rest are counted.
+SHOWN = 10
+
+
+def replay(orders: list[Placed], where: Scope, top: list[merge.File] | None = None
+           ) -> list[str]:
+    """Each order's differences from the first's (`differences`), each line
+    prefixed with the order's label: after the order's files and, with
+    `top`, again after those files load on it. Orders that start with the
+    same files load them once (`walk`). Past `SHOWN` lines an order's rest
+    is one line."""
+    lean: dict[int, merge.File] = {}
+    for item in [item for order in orders for item in order.files] + (top or []):
+        if id(item) not in lean:
+            lean[id(item)] = trimmed(item, where)
+    orders = [Placed(order.label, [lean[id(item)] for item in order.files])
+              for order in orders]
+    top = [lean[id(item)] for item in top or []]
+    shared = 0
+    while all(len(order.files) > shared and order.files[shared] is orders[0].files[shared]
+              for order in orders):
+        shared += 1
+    head = merge.Merge(cells=merge.Cells(watch=where.watch))
+    for item in orders[0].files[:shared]:
+        head.add(item)
+    declared = head.copy()
+    for item in orders[0].files[shared:]:
+        declared.add(item)
+    first = [view(declared, where)]
+    if top:
+        for item in top:
+            declared.add(item)
+        first.append(view(declared, where))
+    # A file on top the declared order refuses or drops would hide every
+    # difference it should show.
+    out = [f'{orders[0].label}, {" + ".join(item.name for item in top or [])} on top: '
+           f'{problem}' for problem in (first[1].problems if top else [])
+           if problem not in first[0].problems]
+
+    def visit(order: Placed, merging: merge.Merge) -> None:
+        labels = [order.label]
+        if top:
+            labels.append(f'{order.label}, {" + ".join(item.name for item in top)} on top')
+        for stage, label in enumerate(labels):
+            if stage:
+                for item in top or []:
+                    merging.add(item)
+            lines = differences(first[stage], view(merging, where))
+            out.extend(f'{label}: {line}' for line in lines[:SHOWN])
+            if len(lines) > SHOWN:
+                out.append(f'{label}: and {len(lines) - SHOWN} more differences')
+
+    if len(orders) > 1:
+        walk(head, orders[1:], shared, visit)
+    return out
+
+
+def walk(merging: merge.Merge, orders: list[Placed], depth: int,
+         visit: Callable[[Placed, merge.Merge], None]) -> None:
+    """Hand `visit` each order of `orders`, which share their first `depth`
+    files (loaded into `merging`), merged: a file the orders share loads
+    once, and the merge branches (`Merge.copy`) where they part. `visit`
+    may go on with the merge it is handed."""
+    if all(len(order.files) == depth for order in orders):
+        for n, order in enumerate(orders):
+            visit(order, merging if n == len(orders) - 1 else merging.copy())
+        return
+    groups: dict[int, list[Placed]] = {}
+    for order in orders:
+        groups.setdefault(id(order.files[depth]), []).append(order)
+    parts = list(groups.values())
+    for n, part in enumerate(parts):
+        branch = merging if n == len(parts) - 1 else merging.copy()
+        branch.add(part[0].files[depth])
+        walk(branch, part, depth + 1, visit)
+
+
 def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
                   ) -> tuple[dict[str, list[str]], list[str]]:
     """Each touched Spanish topic's target order (folded topic -> ids) over
@@ -372,7 +709,32 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                          if rid != other][:3]
                 out.append(f'the topic {topic!r} does not hold {item.id}\'s target order among '
                            'its lines: ' + ', '.join(moved))
+    top, missing = errata_on_top(layout, layer, chain)
+    out += missing
+    orders = places(maps.english_files, maps.parent_files + plugins,
+                    [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
+    out += replay(orders, scope(english, maps.english_files + english + maps.parent_files
+                                + plugins + top), top)
     return [f'{shown}: {line}' for line in out]
+
+
+def errata_on_top(layout: Tree, layer: str, chain: list[Layer]) -> tuple[list[merge.File],
+                                                                         list[str]]:
+    """The errata as a content file, when the parent keeps one and `chain`
+    is every mod layer it masters (tools/build/errata.py#set_header), and
+    the problem when its build is missing. The errata's build must be
+    current: the check set runs it first (tools/checks/runner.py#after_of)."""
+    parent = layout.layer(layer).parent
+    if parent is None or layout.errata_plugin(parent) is None:
+        return [], []
+    mods = {item.id for item in layout.descendants(parent) if item.mod is not None}
+    if mods != {item.id for item in chain}:
+        return [], []
+    joined = layout.tmp(parent) / f'{ERRATA_PLUGIN}.json'
+    if not joined.is_file():
+        return [], [f'{joined.relative_to(layout.root)} is missing; build the errata']
+    return [plugin_file(f'{ERRATA_PLUGIN}.esp',
+                        json.loads(joined.read_text(encoding='utf-8')))], []
 
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
@@ -390,10 +752,13 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
               for rec, dial in generate.with_dialogue(built)}
     mod, size = overlay.english_file(layout, layer, source)
     shipped = overlay.records(placed, mod, size, maps.english_files + maps.parent_files)
-    files = (maps.english_files + [mod] + maps.parent_files + [plugin_file(name, shipped)])
+    plugin = plugin_file(name, shipped)
+    files = (maps.english_files + [mod] + maps.parent_files + [plugin])
     renamed = {'int:' + english for english in maps.world.clones}
+    orders = places(maps.english_files, maps.parent_files + [plugin], [(mod, name)])
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
                           targets, renamed, frozenset({merge.fold(mod.name)}))
+            + replay(orders, scope([mod], files))
             + combined(layout, layer, maps), len(files))
 
 
