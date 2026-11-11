@@ -1477,6 +1477,24 @@ class SourceTests(Fixture):
         with self.assertRaises(mod_source_lib.SourceError):
             mod_source_lib.load(self.tree, 'ed')
 
+    def test_a_text_that_names_another_version_than_the_pin_fails(self) -> None:
+        # TOOL-0616: the README and the Nexus description type the version.
+        self.make()
+        root = self.tree.ordered()[0].id
+        page = self.tree.place(root, 'nexus') / 'description.bbcode'
+        page.parent.mkdir(parents=True, exist_ok=True)
+        page.write_text('para [url=https://example.org/mod]Mod[/url] 1.0.\n', encoding='utf-8')
+        readme = self.root / 'README.md'
+        readme.write_text('| [Mod](https://example.org/mod) 1.0 | Mod is a mod |\n',
+                          encoding='utf-8')
+        self.assertEqual(self.run_check()[0], [])
+        page.write_text('uno\npara [url=https://example.org/mod]Mod[/url] 0.9.\n',
+                        encoding='utf-8')
+        readme.write_text('Mod 1.0 and Mod v1.1\n', encoding='utf-8')
+        self.assertEqual(self.run_check()[0], [
+            'README.md:1 names Mod 1.1, the pin 1.0',
+            f'{page.relative_to(self.root)}:2 names Mod 0.9, the pin 1.0'])
+
     def download(self) -> Path:
         """A download whose data folder holds the plugin and a mesh, with
         the readme in a Docs folder beside it."""

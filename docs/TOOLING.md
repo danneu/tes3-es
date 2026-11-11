@@ -1491,4 +1491,12 @@ Rule: Player notes write a mod layer's English version as `@MOD_VERSION:<layer>@
 
 Why: an overlay is built for one exact English version, and OpenMW loads another under it with no warning (plan/261111-1152/AR7), so the notes name the version, and the pin already holds it.
 
-Rejected: typing the version in each note (two places to update on a new pin); a check that compares typed versions with the pin (it only finds the drift the fill prevents).
+Rejected: typing the version in each note (two places to update on a new pin); a check that compares the notes' typed versions with the pin (it only finds the drift the fill prevents; TOOL-0616 covers the texts no release fills).
+
+## TOOL-0616. `mod-source` fails a text that names another version of the English mod than the pin (2026-11-11, extends TOOL-0615)
+
+Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/mod_source.py#stale`). The name may be a Markdown or BBCode link.
+
+Why: GitHub shows the README as it is and the owner pastes the description as it is, so no release fills them (TOOL-0615) and a new pin left them naming the old version. The overlay is built for one exact version, and a player who reads the wrong one installs it with no warning from OpenMW (plan/261111-1152/AR7).
+
+Rejected: placeholders in the description with a command that prints the filled page (a second copy to paste from, and the README still needs a check); a check of its own (the pin's check already runs per mod layer and reads the pin).

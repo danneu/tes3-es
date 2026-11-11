@@ -665,12 +665,15 @@ has:
 
 ### `mod-source`
 
-- Guards: the English mod file matches its pin in `layers/<layer>/mod/source.toml`.
+- Guards: the English mod file matches its pin in `layers/<layer>/mod/source.toml`,
+  and the README and the Nexus description name the pinned version
+  wherever they name the mod with one.
 - Report: none.
 - Fix: place it with `just mod-fetch <layer> <file>`; a new version is
-  pinned with `just mod-pin <layer> <file>`.
+  pinned with `just mod-pin <layer> <file>`. A text that names another
+  version: type the pin's.
 - Keep: none.
-- Rule: TOOL-0480.
+- Rule: TOOL-0480, TOOL-0616.
 
 ### `pack`
 
