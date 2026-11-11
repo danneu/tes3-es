@@ -2,7 +2,8 @@
 
 Cuts a 16:9 slice of the OpenMW game view, scales it to the Nexus
 thumbnail size, brightens it (frame.py) and draws Jiub's opening line
-large, in a subtitle box at the bottom as the game places it. Needs
+large, in a subtitle box at the bottom as the game places it, with the
+translation's flag in the top right corner. Needs
 ImageMagick's `magick`.
 
     python3 layers/core/nexus/make_thumbnail.py [out.png]
@@ -12,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from frame import render, text_box
+from frame import FLAG, render, text_box
 from make_header import SOURCE, SUBTITLE
 
 HERE = Path(__file__).resolve().parent
@@ -27,10 +28,15 @@ VIEW = (160, 142, 3520, 2032)
 
 # The subtitle box (frame.py#text_box), large enough to read when Nexus
 # shows the thumbnail small.
-POINTSIZE = 64
-PAD_X, PAD_Y = 64, 32
+POINTSIZE = 104
+PAD_X, PAD_Y = 64, 40
 # The box's gap from the thumbnail's bottom edge; it is centered across.
-BOX_BOTTOM_MARGIN = 80
+BOX_BOTTOM_MARGIN = 48
+
+# The flag (frame.py#FLAG) in the top right corner: its height, and its
+# gap from the top and right edges.
+FLAG_H = 160
+FLAG_MARGIN = 48
 
 
 def main(out: Path) -> None:
@@ -41,6 +47,10 @@ def main(out: Path) -> None:
         box_y = OUT_H - BOX_BOTTOM_MARGIN - box_h
         render(SOURCE, out, VIEW, OUT_W, extra=[
             str(box), "-gravity", "northwest", "-geometry", f"+{box_x}+{box_y}",
+            "-composite",
+            "(", "-background", "none", "-density", "300", str(FLAG),
+            "-resize", f"x{FLAG_H}", ")",
+            "-gravity", "northeast", "-geometry", f"+{FLAG_MARGIN}+{FLAG_MARGIN}",
             "-composite"])
     print(f"{out} ({OUT_W}x{OUT_H})")
 

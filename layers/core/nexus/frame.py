@@ -15,6 +15,10 @@ Box = tuple[int, int, int, int]
 
 FONT = Path(__file__).resolve().parent.parent / "assets" / "Fonts" / "TES3ES_Cards.ttf"
 
+# The Spanish and Mexican flags in one, which marks every thumbnail as the
+# Spanish translation.
+FLAG = Path(__file__).resolve().parent / "flag.svg"
+
 # Morrowind's subtitle box. Colors are sampled from the game's own box;
 # TEXT is Morrowind's normal text color.
 TEXT = "#CAA560"
