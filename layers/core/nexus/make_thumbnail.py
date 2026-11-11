@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from frame import FLAG, render, text_box
+from frame import flag, render, text_box
 from make_header import SOURCE, SUBTITLE
 
 HERE = Path(__file__).resolve().parent
@@ -33,9 +33,11 @@ PAD_X, PAD_Y = 64, 40
 # The box's gap from the thumbnail's bottom edge; it is centered across.
 BOX_BOTTOM_MARGIN = 48
 
-# The flag (frame.py#FLAG) in the top right corner: its height, and its
-# gap from the top and right edges.
-FLAG_H = 160
+# The flag (frame.py#flag) in the top right corner: its height, its
+# corner radius, and its gap from the top and right edges. The radius
+# stays small so the flag doesn't clash with the square subtitle box.
+FLAG_H = 200
+FLAG_RADIUS = 16
 FLAG_MARGIN = 48
 
 
@@ -45,13 +47,13 @@ def main(out: Path) -> None:
         box_w, box_h = text_box(box, SUBTITLE, POINTSIZE, PAD_X, PAD_Y)
         box_x = (OUT_W - box_w) // 2
         box_y = OUT_H - BOX_BOTTOM_MARGIN - box_h
+        flag_png = Path(tmp) / "flag.png"
+        flag(flag_png, FLAG_H, FLAG_RADIUS)
         render(SOURCE, out, VIEW, OUT_W, extra=[
             str(box), "-gravity", "northwest", "-geometry", f"+{box_x}+{box_y}",
             "-composite",
-            "(", "-background", "none", "-density", "300", str(FLAG),
-            "-resize", f"x{FLAG_H}", ")",
-            "-gravity", "northeast", "-geometry", f"+{FLAG_MARGIN}+{FLAG_MARGIN}",
-            "-composite"])
+            str(flag_png), "-gravity", "northeast",
+            "-geometry", f"+{FLAG_MARGIN}+{FLAG_MARGIN}", "-composite"])
     print(f"{out} ({OUT_W}x{OUT_H})")
 
 

@@ -69,6 +69,22 @@ def text_box(path: Path, text: str, pointsize: int, pad_x: int, pad_y: int) -> t
     return box(path, label(text, pointsize), pad_x, pad_y)
 
 
+def flag(path: Path, height: int, radius: int) -> tuple[int, int]:
+    """Draw FLAG `height` pixels tall with corners rounded by `radius` to
+    path and return its width and height."""
+    src_w, src_h = size(FLAG)
+    w = round(src_w * height / src_h)
+    magick(
+        "-background", "none", "-density", "300", str(FLAG),
+        "-resize", f"{w}x{height}!",
+        "(", "-size", f"{w}x{height}", "xc:black", "-fill", "white",
+        "-draw", f"roundrectangle 0,0 {w - 1},{height - 1} {radius},{radius}", ")",
+        "-alpha", "off", "-compose", "CopyOpacity", "-composite",
+        str(path),
+    )
+    return w, height
+
+
 def window_view(path: Path, game_h: int) -> Box:
     """The game view in a `screencapture -o -l` window capture: everything
     under the title bar, which is whatever the game's own height leaves."""
