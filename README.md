@@ -43,8 +43,7 @@ these plugins.
 ## Install
 
 You need the English game with both expansions, already set up in OpenMW.
-Download the zips you want from
-[Releases](https://github.com/danneu/tes3-es/releases), then for each:
+Download the zips you want from the mod's Nexus Mods page, then for each:
 
 1. Unzip it anywhere.
 2. Paste its `pegar-en-openmw.cfg` at the end of your `openmw.cfg`.
