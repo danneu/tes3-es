@@ -139,6 +139,13 @@ Only when the owner asks. Every layer shares core's version.
    layer with no change of its own says it was rebuilt on core.
 4. `just publish --notes-file <notes>` makes a GitHub draft. The owner
    reads and publishes it; that creates the `v<version>` tag.
+5. The owner uploads the `tes3-es` zip to its Nexus Mods page as the main
+   file, with the Spanish notes as the changelog, and updates the page
+   from `layers/core/nexus/` when that changed. Each mod zip goes up as
+   an optional file. Its title is its plugin's name ("Patch for Purists
+   (es)", "Expansion Delay (es)"), as the page description and core's
+   `LEEME.txt` call it; Nexus Mods takes no "ñ" in a name. The bundle
+   stays on the GitHub release (plan/261111-1152/D9).
 
 ## The release folder
 

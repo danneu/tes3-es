@@ -33,8 +33,9 @@ Each loads on top of its English mod, as `Morrowind (es).esp` loads on
 `Morrowind.esm`. The player installs the English mod as its author says,
 leaves it ticked, and pastes our block. There is nothing to remove.
 Every player of a Spanish mod then downloads and loads the author's own
-file, and each mod layer goes on a Nexus page of its own, listed as a
-translation of its mod (owner, 2026-11-11).
+file. A mod layer can then go on a Nexus page of its own, listed as a
+translation of its mod; at first it is an optional file of the `tes3-es`
+page (D9; owner, 2026-11-11).
 
 Evidence. `tmp/overlay/overlay.py` (scratch, read at 89c7a6e0) replays
 content orders through `tools/mods/merge.py` and compares each end state
@@ -136,8 +137,13 @@ same numbers.
   cells that keep an English id differ in 141 cells, and there the
   overlay run holds exactly what the English mods alone give: the English
   mod now fixes those cells itself, where the same-name build fixed only
-  their Spanish twins. Not covered: the English mod between core's
-  plugins, and anything a player must see or hear (PO5).
+  their Spanish twins. A fourth run installed the three test zips of
+  `just release --dirty` as their `LEEME.txt` files say (the English
+  mods, then each pasted block with its `data=` path set, no errata): it
+  started and printed the same as the playtest profile, so the errata
+  changes none of the printed fields. Not covered: the English mod
+  between core's plugins, what the errata changes, and anything a player
+  must see or hear (PO5).
 
 ## Decisions
 
@@ -168,8 +174,9 @@ same numbers.
   Spanish mod plugin masters another layer's. The declared order is the
   one the player notes give.
 - D5. The bundle ships the same overlays and needs both English mods
-  installed. The release names (`pfp-es`, `expansion-delay-es`,
-  `tes3-es-completo`) stay.
+  installed. Each mod's release name spells out its mod
+  (`patch-for-purists-es`, `expansion-delay-es`), so the folder means
+  something to a player.
 - D6. The player notes, the README and the Nexus pages give one rule:
   install the English mod, then ours on top. The removal steps of E2 go.
 - D7. A DECISIONS entry supersedes DEC-0479's naming rule, and each
@@ -177,10 +184,12 @@ same numbers.
 - D8. The doubled line is proved for tes3conv and `danmw-inspect` (E7),
   and its dialogue order in the engine itself (E15). The rest is proved
   in game (PO5); if that fails, the plan goes back to the owner.
-- D9. The `tes3-es` Nexus page ships `tes3-es` and, as an optional file,
-  the errata. Each mod zip goes on its own page later. The bundle goes
-  only on GitHub releases. No release goes public until PO5 passes
-  (owner, 2026-11-11).
+- D9. The `tes3-es` Nexus page ships `tes3-es` and each mod zip as an
+  optional file, so a Patch for Purists player has a download on the day
+  `tes3-es` goes public: its notes call the English mod alone
+  incompatible. A mod zip may move to a page of its own later. The bundle,
+  and with it the errata, goes only on GitHub releases. No release goes
+  public until PO5 passes (owner, 2026-11-11).
 
 ## Invariants
 
@@ -362,6 +371,11 @@ same numbers.
 - C3: the tes3-es LEEME no longer points to `tes3-es-completo`: by D9
   the bundle ships only with GitHub releases, which a Nexus player of
   `tes3-es` does not reach.
+- After C3 (owner, 2026-11-11): D9 changed. The mod zips are optional
+  files of the `tes3-es` page from its first release, and the errata
+  stays in the bundle. The description gained a section on the two files,
+  with each mod's version typed as the README's table types it, and the
+  tes3-es LEEME says where the files are.
 
 ## Follow Up
 
@@ -369,9 +383,10 @@ same numbers.
   overlay is built for (AR7). OpenMW's Lua cannot read a file's version,
   and once the overlay loads every record of the pinned version shows our
   copy, so a check would have to find a record the pinned version lacks.
-- [ ] FU2. The errata as an optional file on the `tes3-es` page (D9): it
-  masters both overlays, so it needs install text and its own notes once
-  the errata's shape settles (STATUS "The errata's shape").
+- [ ] FU2. The errata as an optional file on the `tes3-es` page, which D9
+  leaves out of the first release: it masters both overlays, so it needs
+  install text and its own notes once the errata's shape settles (STATUS
+  "The errata's shape").
 - [x] FU3. The header comments of `layers/pfp/layer.toml` and
   `layers/expansion-delay/layer.toml` still describe the plugin as a
   same-name replacement ("the English mod's own file name").

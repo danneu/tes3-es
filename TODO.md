@@ -3,14 +3,6 @@
 Tooling to build for later layers such as Tamriel Rebuilt, in order. Each open item
 names the pain point it removes.
 
-- [x] **Structured term store with scopes.** Done: `layers/core/terms/`,
-      `just term` (TOOL-0080).
-- [x] **Explicit matching rules in the glossary checker.** Done: a term's
-      `matching.excluded_english` and `matching.names_only` (TOOL-0080).
-- [x] **One-command run loop.** Done as a thin loop over the existing
-      pieces: `just run` (TOOL-0345). It does not own the workflow launch
-      (the session's Workflow tool) or the sweeps (judgment, different every
-      run).
 - [ ] **Topic graph enforced by the batch checker.** Ids, the speakers who
       answer each topic, prefix relations, deleted topics. Turns the speaker
       test (DEC-0067(1), DEC-0076), the prefix-id rule (DEC-0075) and
@@ -20,16 +12,13 @@ names the pain point it removes.
       refuses a batch whose links disagree with `layers/core/links.tsv`,
       judged by the engine model `linkmap check` uses (TOOL-0325). What TR
       needs beyond that is not assessed.
-- [x] **Bundle `just ctx` output into each batch file.** Done: each
-      DialogueInfo item carries `context`, and the journals sit once in
-      `<batch>.journals.json` (TOOL-0327).
 - [ ] **Ship all the errata ourselves, without Patch for Purists.**
       Removes the bundle's dependency on PfP: we may not redistribute its
       meshes and textures, so a `tes3-es-completo` player must download
       the English PfP, and our fixes reach players only on top of PfP's
       records (DEC-0534). The idea: an `errata.tsv` that covers every
-      PfP fix we want, built into an errata plugin on core alone, with pfp-es
-      dropped from the bundle. PfP's dialogue leads are already judged
+      PfP fix we want, built into an errata plugin on core alone, with
+      patch-for-purists-es dropped from the bundle. PfP's dialogue leads are already judged
       and logged (`layers/core/tables/pfp-leads.tsv`). Open:
       - PfP's fixes the log cannot express yet: scripts, cells, and
         objects beyond `tools/build/errata.py#TYPES`;

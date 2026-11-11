@@ -29,23 +29,24 @@ INSTALACIÓN
    tes3-es traduce (el botón de pasar página de los libros y el mapa de las
    piedras de Solstheim) salen en español y no en inglés.
 
-2. Descomprime el zip en cualquier lugar. Se crea la carpeta pfp-es.
+2. Descomprime el zip en cualquier lugar. Se crea la carpeta
+   patch-for-purists-es.
 
-3. Abre pegar-en-openmw.cfg (está dentro de la carpeta pfp-es), copia todo
-   su contenido y pégalo al final de tu openmw.cfg, después del bloque de
-   tes3-es.
+3. Abre pegar-en-openmw.cfg (está dentro de la carpeta
+   patch-for-purists-es), copia todo su contenido y pégalo al final de tu
+   openmw.cfg, después del bloque de tes3-es.
 
 4. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
-   ruta completa de la carpeta pfp-es, entre comillas, como hiciste con la
-   de tes3-es.
+   ruta completa de la carpeta patch-for-purists-es, entre comillas, como
+   hiciste con la de tes3-es.
 
 5. Si usas también Expansion Delay en español (expansion-delay-es), su
-   bloque va después del de pfp-es.
+   bloque va después del de patch-for-purists-es.
 
 6. Guarda openmw.cfg e inicia OpenMW. Si falta el mod en inglés, o si el
-   bloque de pfp-es queda antes del de tes3-es o antes de la línea
-   content=Patch for Purists.esm, OpenMW se niega a arrancar y dice qué
-   archivo falta o está fuera de orden.
+   bloque de patch-for-purists-es queda antes del de tes3-es o antes de la
+   línea content=Patch for Purists.esm, OpenMW se niega a arrancar y dice
+   qué archivo falta o está fuera de orden.
 
 Una partida guardada con el mod en inglés se puede seguir jugando.
 
@@ -66,8 +67,8 @@ trabajo suyo; esta versión solo cambia sus textos por los de tes3-es.
 ACTUALIZAR Y DESINSTALAR
 
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
-borra la carpeta pfp-es y descomprime la nueva en el mismo lugar. Si
-actualizas también el mod en inglés, usa la versión que nombra el nuevo
-LEEME.txt. Para desinstalar, borra de tu openmw.cfg todo lo que va de
-"pfp-es: inicio" a "pfp-es: fin" y después borra la carpeta. El mod en
-inglés se queda como estaba.
+borra la carpeta patch-for-purists-es y descomprime la nueva en el mismo
+lugar. Si actualizas también el mod en inglés, usa la versión que nombra
+el nuevo LEEME.txt. Para desinstalar, borra de tu openmw.cfg todo lo que
+va de "patch-for-purists-es: inicio" a "patch-for-purists-es: fin" y
+después borra la carpeta. El mod en inglés se queda como estaba.

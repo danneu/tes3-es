@@ -4,10 +4,11 @@
 
 A meticulous Spanish translation of Morrowind, Tribunal, Bloodmoon and a growing list of popular plugins.
 
-**OpenMW is required (for now).** We translate the text inside scripts
-but don't recompile them. OpenMW compiles scripts from their text, so it
-sees the Spanish; the original engine runs the old compiled English
-(DEV-CORE-2).
+**OpenMW 0.51 or later is required (for now).** We translate the text
+inside scripts but don't recompile them. OpenMW compiles scripts from
+their text, so it sees the Spanish; the original engine runs the old
+compiled English
+([DEV-CORE-2](layers/core/DEVIATIONS.md#dev-core-2-scripts-carry-edited-source-over-the-masters-bytecode-2026-10-24)).
 
 ## Goal
 
@@ -20,16 +21,16 @@ translations.
 - Neutral Latin American Spanish (Mexican norms as a tie-breaker)
 - Gendered language: player gender determines their faction titles, honorifics,
   adjectives, and more in NPC dialogue.
-- Voices redubbed into Spanish
+- Voices and videos dubbed in Spanish
 - Regular rounds of AI verification to catch new mistakes and corrections.
 
 ## What's translated
 
-| Translation                                                               | Author                                    | What it is                                                                                           | Zip                  |
-| ------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------- |
-| Morrowind, Tribunal, Bloodmoon                                            | Bethesda Softworks                        | The whole game: dialogue, books, journal, menus, maps, voices                                        | `tes3-es`            |
-| [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts                   | `pfp-es`             |
-| [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3     | Half11                                    | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es` |
+| Translation                                                               | Author                                    | What it is                                                                                           | Zip                    |
+| ------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------- |
+| Morrowind, Tribunal, Bloodmoon                                            | Bethesda Softworks                        | The whole game: dialogue, books, journal, menus, maps, voices                                        | `tes3-es`              |
+| [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts                   | `patch-for-purists-es` |
+| [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3     | Half11                                    | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es`   |
 
 The mod zips are optional. Each needs `tes3-es` and the English mod, which
 stays installed: its Spanish plugin (`Patch for Purists (es).esp`,
@@ -47,9 +48,9 @@ leaves alone. Where Patch for Purists fixed a bug its own way, its fix
 stays. The errata is built for exactly these plugins, so it needs every
 one of them.
 
-`tes3-es` goes on its Nexus Mods page, with the errata as an optional
-file. Each mod zip will get a Nexus Mods page of its own. The complete zip
-ships only with the GitHub releases.
+`tes3-es` goes on its Nexus Mods page, with each mod zip as an optional
+file. A mod zip may later move to a Nexus Mods page of its own. The
+complete zip, and so the errata, ships only with the GitHub releases.
 
 ## Install
 
@@ -95,10 +96,10 @@ content=Bloodmoon (es).esp
 fallback=...   (every fallback= line of tes3-es's pegar-en-openmw.cfg)
 # --- tes3-es: fin ---
 
-# --- pfp-es: inicio ---
-data="C:\Mods\pfp-es"
+# --- patch-for-purists-es: inicio ---
+data="C:\Mods\patch-for-purists-es"
 content=Patch for Purists (es).esp
-# --- pfp-es: fin ---
+# --- patch-for-purists-es: fin ---
 
 # --- expansion-delay-es: inicio ---
 data="C:\Mods\expansion-delay-es"
@@ -111,9 +112,9 @@ content=Expansion Delay (es).esp
 - Each Spanish plugin masters its English mod, so OpenMW refuses to start
   when the English mod is missing or loads after it. The English mod may
   load before or after tes3-es's plugins.
-- The blocks go tes3-es, then pfp-es, then expansion-delay-es. Expansion
-  Delay goes last because its records already carry Patch for Purists'
-  fixes.
+- The blocks go tes3-es, then patch-for-purists-es, then
+  expansion-delay-es. Expansion Delay goes last because its records
+  already carry Patch for Purists' fixes.
 
 ### The complete zip
 
@@ -150,8 +151,9 @@ before the bundle's.
 
 ## Status
 
-Every translation pass is done; releases are builds for testers. The
-working board is [STATUS.md](STATUS.md).
+Every translation pass is done. Releases up to 0.0.6 were builds for
+testers; 0.0.7 is to be the first public one, on Nexus Mods. The working
+board is [STATUS.md](STATUS.md).
 
 ## Spanish voice acting
 

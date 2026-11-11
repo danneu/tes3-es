@@ -1,6 +1,6 @@
 # Expansion Delay (es): the first mod layer
 # (docs/plans/20261023-expansion-delay-layer.md). It ships a Spanish
-# replacement of Half11's Expansion Delay, generated at build time from the
+# overlay that loads on top of Half11's Expansion Delay (DEC-0612), generated at build time from the
 # pinned English mod and core's Spanish (tools/mods/generate.py); git holds
 # only the pin, its own Spanish (its plugins part, tools/mods/store.py) and
 # the player notes. tools/layout.py reads this file and owns every path.

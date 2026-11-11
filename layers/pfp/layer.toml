@@ -1,9 +1,8 @@
-# Patch for Purists (es): a replacement mod layer
+# Patch for Purists (es): a mod layer
 # (docs/plans/20261023-pfp-replacement-layer.md). It ships a Spanish
-# `Patch for Purists.esm` that replaces the English one, generated at build
+# overlay that loads on top of the English mod (DEC-0612), generated at build
 # time from the pinned English mod and core's Spanish (tools/mods/generate.py);
-# git holds only the pin. PfP's meshes and textures are not shipped: the
-# player keeps the English download for them. tools/layout.py reads this
+# git holds only the pin. The player installs and keeps the English mod. tools/layout.py reads this
 # file and owns every path.
 #
 # parent   the layer this one builds on: its plugins load after core's.
@@ -24,7 +23,7 @@
 
 id = "pfp"
 parent = "core"
-release = "pfp-es"
+release = "patch-for-purists-es"
 masters = []
 plugins = []
 deviations = "PFP"

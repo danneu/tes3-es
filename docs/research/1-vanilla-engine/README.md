@@ -21,7 +21,7 @@ start with the open roadmap slices, D4, D5 and D8's follow-up for
 This doc owns one question: what must change for every plugin the release
 ships to load cleanly in the Construction Set and play in the vanilla
 engine. That is the three core plugins, `Morrowind (es)`, `Tribunal (es)`
-and `Bloodmoon (es)`, and the plugins in the `pfp-es` and
+and `Bloodmoon (es)`, and the plugins in the `patch-for-purists-es` and
 `expansion-delay-es` zips, plus the errata plugin. Today only OpenMW is
 supported (README.md, DEV-CORE-2).
 

@@ -71,10 +71,10 @@ class Result:
 
 def dial_fields(rec: Record) -> Record:
     """What of a DIAL reaches the game. tes3conv writes a Dialogue as its
-    type, id, flags and dialogue_type: a round trip of the built pfp-es
-    plugin drops the editor notes and the `text` some DIALs carry, so
-    they are left out; any other field counts, so a field tes3conv starts
-    writing shows as a difference."""
+    type, id, flags and dialogue_type: a round trip of the built
+    patch-for-purists-es plugin drops the editor notes and the `text` some
+    DIALs carry, so they are left out; any other field counts, so a field
+    tes3conv starts writing shows as a difference."""
     return {k: v for k, v in strip_private(rec).items() if k != 'text'}
 
 

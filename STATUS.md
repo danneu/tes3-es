@@ -16,8 +16,10 @@ commit subject ends in its `RUN-A###` token.
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.0.6 (`tes3-es`, `pfp-es` and `expansion-delay-es` zips, one
-shared version since TOOL-0532) is private, for testers.
+Release 0.0.6 (the core zip and the two mod zips, one
+shared version since TOOL-0532) is private, for testers. 0.0.7 is to be
+the first public release, on Nexus Mods; "Waiting on the owner" lists
+what it waits for.
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -71,16 +73,23 @@ earlier owner call go to the owner.
   (plan/261111-1152/AR7). The owner ruled on 2026-11-11 that 0.0.7 waits
   for its in-game passes (plan/261111-1152/PO5, plan/261111-1152/PO6),
   which stay the owner's.
+- **Mod zips on the Nexus page** (owner, 2026-11-11; plan/261111-1152/D9).
+  `patch-for-purists-es` and `expansion-delay-es` ship as optional files
+  of the `tes3-es` page from 0.0.7.
 - **Plugin header text before 0.0.7** (owner, 2026-11-11). Each shipped
   plugin's header author and description need a second look, and should
-  link the Nexus page. Core's three headers and the errata's
-  (`tools/build/errata.py`) link the GitHub repository, which is
-  private. The mod layers' descriptions (`layers/<layer>/plugins/Header.json`)
-  translate the mod's own and name neither us nor a page.
-- **The errata's shape** (owner, 2026-11-11; DEC-0534). It masters every
-  plugin of the set, so it ships only in the bundle. Ideas to weigh once
-  the overlay plan settles: a zip of its own, and sending its rows to
-  Patch for Purists' author.
+  link the Nexus page once it has a URL. Core's three headers and the
+  errata's (`tools/build/errata.py`) no longer link the private GitHub
+  repository; they name no page yet. The mod layers' descriptions
+  (`layers/<layer>/plugins/Header.json`) translate the mod's own and name
+  neither us nor a page.
+- **An errata per layer before 0.0.7** (owner, 2026-11-11; DEC-0534).
+  Today the errata masters every plugin of the set, so it ships only in
+  the bundle. The owner ruled that 0.0.7 gives a player the fixes with any
+  set of mods, in a way that holds for many more mod layers: each layer
+  ships its own errata, loaded right after its plugin. A plan is being
+  drafted; the errata's name is still open. A later idea: send its rows
+  to Patch for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
   magic menu), check the 33 names that clipped in 0.0.4 in their new
