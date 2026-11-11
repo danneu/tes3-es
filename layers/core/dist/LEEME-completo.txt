@@ -7,9 +7,9 @@ Todo tes3-es en una sola carpeta:
 
 - tes3-es, la traducción al español de Morrowind, Tribunal y Bloodmoon,
   con las voces y los videos doblados;
-- Patch for Purists 5.0.7 en español, de la comunidad de TES3 y Half11,
+- Patch for Purists @MOD_VERSION:pfp@ en español, de la comunidad de TES3 y Half11,
   que corrige miles de errores del juego original;
-- Expansion Delay 1.3 en español, de Half11, que retrasa los ataques de la
+- Expansion Delay @MOD_VERSION:expansion-delay@ en español, de Half11, que retrasa los ataques de la
   Hermandad Oscura de Tribunal y deja los temas de conversación de
   Bloodmoon en boca de unos pocos personajes;
 - Fe de erratas (es), que corrige errores del juego original que Patch
@@ -17,10 +17,17 @@ Todo tes3-es en una sola carpeta:
 
 Funciona solo con OpenMW 0.51 o posterior, no con el motor original de
 Morrowind. Necesitas el juego en inglés con las dos expansiones ya
-instalado en OpenMW, y Patch for Purists 5.0.7 en inglés, descargado e
-instalado: esta carpeta trae su archivo Patch for Purists.esm en español,
-pero sus mallas, texturas, iconos e ilustraciones siguen saliendo de la
-descarga en inglés.
+instalado en OpenMW, y los dos mods en inglés, descargados e instalados:
+Patch for Purists @MOD_VERSION:pfp@ y Expansion Delay @MOD_VERSION:expansion-delay@. Esta carpeta trae
+Patch for Purists (es).esp y Expansion Delay (es).esp, que se cargan
+encima de los mods en inglés y ponen sus textos en español. Los mods en
+inglés se quedan instalados: las mallas, texturas, iconos e ilustraciones
+de Patch for Purists salen de su descarga.
+
+Esta carpeta está hecha para esas dos versiones exactas. Con otra versión
+de un mod en inglés, OpenMW arranca igual, pero lo que esa versión cambie
+o añada puede salir en inglés, y algunos objetos pueden salir dos veces o
+fuera de su sitio.
 
 INSTALACIÓN
 
@@ -33,43 +40,38 @@ INSTALACIÓN
    openmw.cfg sus bloques (todo lo que va de "inicio" a "fin" de cada uno)
    y sus carpetas: esta carpeta los sustituye.
 
-3. Deja instalada la carpeta de Patch for Purists en inglés, con su línea
-   data=. Borra su línea content=Patch for Purists.esm: el bloque que vas
-   a pegar la vuelve a poner, después de los archivos de tes3-es, y con la
-   línea repetida OpenMW no arranca. No hace falta borrar el archivo en
-   inglés: el de esta carpeta lo tapa.
+3. Instala los dos mods en inglés como dicen sus autores y déjalos
+   activados: sus líneas data= y sus líneas content=Patch for Purists.esm
+   y content=Expansion Delay.ESP se quedan en tu openmw.cfg.
 
-4. Si tenías Expansion Delay en inglés, borra su archivo
-   Expansion Delay.ESP y borra de tu openmw.cfg su línea
-   content=Expansion Delay.ESP.
-
-5. Descomprime el zip en cualquier lugar. Se crea la carpeta
+4. Descomprime el zip en cualquier lugar. Se crea la carpeta
    tes3-es-completo.
 
-6. Abre pegar-en-openmw.cfg (está dentro de la carpeta tes3-es-completo),
+5. Abre pegar-en-openmw.cfg (está dentro de la carpeta tes3-es-completo),
    copia todo su contenido y pégalo al final de tu openmw.cfg. La línea
    data= de Patch for Purists en inglés tiene que quedar antes de la que
    pegas: así las dos texturas con texto que tes3-es traduce (el botón de
    pasar página de los libros y el mapa de las piedras de Solstheim) salen
    en español y no en inglés.
 
-7. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+6. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
    ruta completa de la carpeta tes3-es-completo, entre comillas. Por
    ejemplo:
      data="C:\Juegos\tes3-es-completo"
      data="/Users/tu_usuario/Juegos/tes3-es-completo"
    No uses ~ ni rutas relativas.
 
-8. No cambies el orden de las líneas content=. Deben quedar después de
-   las de Morrowind.esm, Tribunal.esm y Bloodmoon.esm; al pegarlas al
-   final del archivo ya quedan así. Si falta una o quedan en otro orden,
-   OpenMW no arranca y dice qué archivo falta o está fuera de orden.
+7. No cambies el orden de las líneas content= que pegaste. Deben quedar
+   después de las de Morrowind.esm, Tribunal.esm, Bloodmoon.esm y los dos
+   mods en inglés; al pegarlas al final del archivo ya quedan así. Si
+   falta un archivo o quedan en otro orden, OpenMW no arranca y dice qué
+   archivo falta o está fuera de orden.
 
-9. Guarda openmw.cfg e inicia OpenMW.
+8. Guarda openmw.cfg e inicia OpenMW.
 
-10. Para ver en español también los menús propios de OpenMW, ve a
-    Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
-    (aparece en inglés hasta que lo cambias).
+9. Para ver en español también los menús propios de OpenMW, ve a
+   Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
+   (aparece en inglés hasta que lo cambias).
 
 Una partida guardada con los mods en inglés se puede seguir jugando.
 
@@ -129,8 +131,9 @@ ACTUALIZAR
 
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
 borra la carpeta tes3-es-completo y descomprime la nueva versión en el
-mismo lugar. Tus ajustes, controles y partidas guardadas no se tocan:
-OpenMW los guarda en su propia carpeta, no en tes3-es-completo.
+mismo lugar. Si actualizas también un mod en inglés, usa la versión que
+nombra el nuevo LEEME.txt. Tus ajustes, controles y partidas guardadas no
+se tocan: OpenMW los guarda en su propia carpeta, no en tes3-es-completo.
 
 Luego compara el nuevo pegar-en-openmw.cfg con lo que pegaste antes. Si
 algo cambió, borra de tu openmw.cfg todo lo que va de
@@ -140,5 +143,5 @@ y vuelve a corregir la ruta de data=.
 DESINSTALAR
 
 Borra de tu openmw.cfg todo lo que va de "tes3-es-completo: inicio" a
-"tes3-es-completo: fin", borra la carpeta y vuelve a poner la línea
-content=Patch for Purists.esm donde estaba, justo después de Bloodmoon.esm.
+"tes3-es-completo: fin" y después borra la carpeta. Los mods en inglés se
+quedan como estaban.

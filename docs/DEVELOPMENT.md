@@ -168,6 +168,11 @@ core's (TOOL-0569). The plugin loads on top of the English mod, which the
 player installs and keeps (DEC-0612); no folder holds a file named as the
 English mod's plugin (`tools/build/release.py#no_english_mod`).
 
+A plugin of a mod layer is built for the one English version its pin
+records, so every `LEEME.txt` that names a mod layer writes its version as
+`@MOD_VERSION:<layer>@`, filled from the pin, and a mod layer's paste
+block names it too (`tools/mods/release.py#fill`, TOOL-0615).
+
 The bundle, `tes3-es-completo`, is core's folder plus each mod layer's
 plugin and clips and the errata, with its own `LEEME.txt`
 (`layers/core/dist/LEEME-completo.txt`) and one paste block that loads

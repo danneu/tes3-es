@@ -316,7 +316,8 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
     pegar-en-openmw.cfg for the folder `name`, loading `content` in order."""
     item = layout.layer(layer)
     notes = layout.path(item.id, notes_part).read_text(encoding='utf-8')
-    (folder / 'LEEME.txt').write_text(notes.replace('@VERSION@', item.version), encoding='utf-8')
+    (folder / 'LEEME.txt').write_text(mod_release.fill(layout, notes, item.version),
+                                      encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     lines = [
         f'# --- {name}: inicio ---',

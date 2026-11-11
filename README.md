@@ -31,36 +31,44 @@ translations.
 | [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts                   | `pfp-es`             |
 | [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3     | Half11                                    | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es` |
 
-The mod zips are optional. Each needs `tes3-es` and replaces the English
-mod's plugin.
+The mod zips are optional. Each needs `tes3-es` and the English mod, which
+stays installed: its Spanish plugin (`Patch for Purists (es).esp`,
+`Expansion Delay (es).esp`) loads on top of it.
+
+Each mod zip is built for the exact English version in the table, the one
+the layer pins. OpenMW finds a plugin's master by file name only, so a
+newer English version loads under ours with no warning: what its author
+changed or added can show in English, and an object its author moved can
+show twice. Each `LEEME.txt` names the version it is built for.
 
 `tes3-es-completo` holds all three in one folder, plus `Fe de erratas
 (es)`: our fixes to bugs in the original game that Patch for Purists
 leaves alone. Where Patch for Purists fixed a bug its own way, its fix
-stays. The errata ships only in this zip, since it is built for exactly
-these plugins.
+stays. The errata is built for exactly these plugins, so it needs every
+one of them.
+
+`tes3-es` goes on its Nexus Mods page, with the errata as an optional
+file. Each mod zip will get a Nexus Mods page of its own. The complete zip
+ships only with the GitHub releases.
 
 ## Install
 
 You need the English game with both expansions, already set up in OpenMW.
-Download the zips you want from the mod's Nexus Mods page, then for each:
+For each mod you want in Spanish, install the English mod as its author
+says and leave it enabled. Then for each zip:
 
 1. Unzip it anywhere.
 2. Paste its `pegar-en-openmw.cfg` at the end of your `openmw.cfg`.
 3. In the `data=` line you pasted, put the folder's full path.
 
 Each folder's `LEEME.txt` gives its steps in Spanish. To uninstall, remove
-the pasted block and the folder. For `pfp-es` or `tes3-es-completo`, also
-put back `content=Patch for Purists.esm` right after
-`content=Bloodmoon.esm`.
+the pasted block and the folder. The English mods stay as they were.
 
 ### With the mods
 
-`pfp-es` holds only the Spanish `Patch for Purists.esm`. Patch for Purists'
-meshes, textures and icons still come from the English download, so
-install the English mod as usual and keep its `data=` line. Expansion Delay
-is a plugin and nothing else, so `expansion-delay-es` replaces it whole:
-delete the English `Expansion Delay.ESP`.
+Each mod zip holds only its Spanish plugin. Patch for Purists' meshes,
+textures and icons still come from the English download, and the English
+plugins stay in the load order: ours restate every record they write.
 
 With both mods, the data and content lines of your `openmw.cfg` end up in
 this order:
@@ -68,12 +76,16 @@ this order:
 ```
 # The English game, as OpenMW's installer set it up
 data="C:\Games\Morrowind\Data Files"
-# The English Patch for Purists from nexusmods.com, for its meshes and textures
-# (https://www.nexusmods.com/morrowind/mods/45096)
+# The English mods from nexusmods.com, installed as their authors say
+# (https://www.nexusmods.com/morrowind/mods/45096,
+#  https://www.nexusmods.com/morrowind/mods/47588)
 data="C:\Mods\Patch for Purists"
+data="C:\Mods\Expansion Delay"
 content=Morrowind.esm
 content=Tribunal.esm
 content=Bloodmoon.esm
+content=Patch for Purists.esm
+content=Expansion Delay.ESP
 
 # --- tes3-es: inicio ---
 data="C:\Mods\tes3-es"
@@ -85,20 +97,20 @@ fallback=...   (every fallback= line of tes3-es's pegar-en-openmw.cfg)
 
 # --- pfp-es: inicio ---
 data="C:\Mods\pfp-es"
-content=Patch for Purists.esm
+content=Patch for Purists (es).esp
 # --- pfp-es: fin ---
 
 # --- expansion-delay-es: inicio ---
 data="C:\Mods\expansion-delay-es"
-content=Expansion Delay.ESP
+content=Expansion Delay (es).esp
 # --- expansion-delay-es: fin ---
 ```
 
 - The English Patch for Purists `data=` line comes before tes3-es's, so
   the textures tes3-es translates show in Spanish.
-- There is no English `content=Patch for Purists.esm` or
-  `content=Expansion Delay.ESP` line: each block adds its own, and OpenMW
-  won't start with one twice.
+- Each Spanish plugin masters its English mod, so OpenMW refuses to start
+  when the English mod is missing or loads after it. The English mod may
+  load before or after tes3-es's plugins.
 - The blocks go tes3-es, then pfp-es, then expansion-delay-es. Expansion
   Delay goes last because its records already carry Patch for Purists'
   fixes.
@@ -106,32 +118,35 @@ content=Expansion Delay.ESP
 ### The complete zip
 
 `tes3-es-completo` replaces the three zips above: remove their blocks
-and folders first. It still needs the English Patch for Purists for its meshes and
-textures, which we may not redistribute. Its one block loads everything,
-the errata last:
+and folders first. It still needs both English mods, installed as above:
+Patch for Purists for its meshes and textures, which we may not
+redistribute, and both for the plugins ours load on. Its one block loads
+everything, the errata last:
 
 ```
 data="C:\Games\Morrowind\Data Files"
 data="C:\Mods\Patch for Purists"
+data="C:\Mods\Expansion Delay"
 content=Morrowind.esm
 content=Tribunal.esm
 content=Bloodmoon.esm
+content=Patch for Purists.esm
+content=Expansion Delay.ESP
 
 # --- tes3-es-completo: inicio ---
 data="C:\Mods\tes3-es-completo"
 content=Morrowind (es).esp
 content=Tribunal (es).esp
 content=Bloodmoon (es).esp
-content=Patch for Purists.esm
-content=Expansion Delay.ESP
+content=Patch for Purists (es).esp
+content=Expansion Delay (es).esp
 content=Fe de erratas (es).esp
 fallback=...
 # --- tes3-es-completo: fin ---
 ```
 
-As with the mod zips, the English Patch for Purists keeps its `data=`
-line, before the bundle's, and loses its `content=` line. Delete the
-English `Expansion Delay.ESP` and its `content=` line.
+As with the mod zips, the English Patch for Purists `data=` line comes
+before the bundle's.
 
 ## Status
 

@@ -1,26 +1,28 @@
 Expansion Delay en español, para tes3-es
-Versión @VERSION@ (traduce Expansion Delay 1.3, de Half11)
+Versión @VERSION@ (para Expansion Delay @MOD_VERSION:expansion-delay@, de Half11)
 
 QUÉ ES
 
-La versión en español del mod Expansion Delay 1.3, de Half11, para tes3-es,
+La versión en español del mod Expansion Delay @MOD_VERSION:expansion-delay@, de Half11, para tes3-es,
 la traducción de Morrowind para OpenMW. El mod retrasa los ataques de la
 Hermandad Oscura de Tribunal y deja los temas de conversación de Bloodmoon
 en boca de unos pocos personajes. Todo lo que el mod muestra en pantalla
 sale en español, con los textos de tes3-es.
 
-Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, y tes3-es ya
-instalado. No necesitas el mod en inglés: este archivo lo sustituye y lleva
-su mismo nombre, Expansion Delay.ESP, así que los mods que dependen de él
-siguen funcionando.
+Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya instalado
+y Expansion Delay @MOD_VERSION:expansion-delay@ en inglés, descargado e instalado. Este zip trae el
+archivo Expansion Delay (es).esp, que se carga encima del mod en inglés y
+pone sus textos en español. El mod en inglés se queda instalado.
+
+Este archivo está hecho para Expansion Delay @MOD_VERSION:expansion-delay@. Con otra versión del mod
+en inglés, OpenMW arranca igual, pero lo que esa versión cambie o añada
+puede salir en inglés.
 
 INSTALACIÓN
 
-1. Si tenías Expansion Delay en inglés, borra su archivo
-   Expansion Delay.ESP y borra de tu openmw.cfg su línea
-   content=Expansion Delay.ESP. Con la línea repetida OpenMW no arranca, y
-   si el archivo en inglés queda en otra carpeta data=, puede volver el
-   texto en inglés.
+1. Instala Expansion Delay @MOD_VERSION:expansion-delay@ en inglés como dice su autor y déjalo
+   activado: su línea content=Expansion Delay.ESP se queda en tu
+   openmw.cfg.
 
 2. Descomprime el zip en cualquier lugar. Se crea la carpeta
    expansion-delay-es.
@@ -36,8 +38,10 @@ INSTALACIÓN
    Si usas también Patch for Purists en español (pfp-es), este bloque va
    después del de pfp-es.
 
-5. Guarda openmw.cfg e inicia OpenMW. Si el bloque queda antes del de
-   tes3-es, OpenMW se niega a arrancar: muévelo después.
+5. Guarda openmw.cfg e inicia OpenMW. Si falta el mod en inglés, o si el
+   bloque de expansion-delay-es queda antes del de tes3-es o antes de la
+   línea content=Expansion Delay.ESP, OpenMW se niega a arrancar y dice
+   qué archivo falta o está fuera de orden.
 
 Una partida guardada con el mod en inglés se puede seguir jugando.
 
@@ -52,6 +56,7 @@ ACTUALIZAR Y DESINSTALAR
 
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
 borra la carpeta expansion-delay-es y descomprime la nueva en el mismo
-lugar. Para desinstalar, borra de tu openmw.cfg todo lo que va de
-"expansion-delay-es: inicio" a "expansion-delay-es: fin" y después borra
-la carpeta.
+lugar. Si actualizas también el mod en inglés, usa la versión que nombra
+el nuevo LEEME.txt. Para desinstalar, borra de tu openmw.cfg todo lo que
+va de "expansion-delay-es: inicio" a "expansion-delay-es: fin" y después
+borra la carpeta. El mod en inglés se queda como estaba.

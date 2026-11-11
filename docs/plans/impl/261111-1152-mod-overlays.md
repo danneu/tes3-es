@@ -1,6 +1,7 @@
 # A mod layer ships an overlay on the English mod, under its own name
 
-Status: in progress, 2026-11-11 (see Commit progress). The owner ruled
+Status: committed, 2026-11-11 (see Commit progress); PO5 and PO6, the
+owner's in-game passes, are open. The owner ruled
 on 2026-11-11 that 0.0.7, the first public release, waits for this work
 and its in-game pass. It reverses the same-name rule of DEC-0479, which rejected "`(es)` names" and "overlay
 plugins after the English mod", and D1 of
@@ -232,6 +233,18 @@ same numbers.
   mastering another (D4), and today's build has the same gap.
 - AR6. Each mod plugin holds its lines twice (D2): 7,472 more records
   in PfP's at 5.0.7.
+- AR7. Version drift (owner, 2026-11-11). An overlay is built on one
+  exact version of its English mod, the one its pin names by sha256, and
+  OpenMW finds a master by file name only. A newer English file loads
+  under our overlay with no warning: records its author changes keep our
+  older Spanish copy, lines and records its author adds show in English,
+  and a reference its author re-places or renumbers can appear twice or
+  stay where the old version had it. Accepted because the failure is
+  visible and rare; the same-name replacement only hid it, since the
+  player's meshes and textures already came from whatever version they
+  downloaded; and the build pins the file by hash, and `pfp-leads.tsv`
+  diffs a new version. So every player-facing text for a mod layer names
+  the exact English version it is built for.
 
 ## Rejected ideas
 
@@ -264,7 +277,7 @@ same numbers.
 - [x] C2. feat(checks): load-order replays every place of the English mods
   - PO1's replay of E13's orders, its failure tests and the run time
     before and after.
-- [ ] C3. docs: one install rule for the mod layers (D6)
+- [x] C3. docs: one install rule for the mod layers (D6)
   - The LEEMEs, LEEME-completo, the README and the Nexus install text.
 
 ## Implementation notes
@@ -321,3 +334,29 @@ same numbers.
 - C2: a missing delete of a reference the English mod adds to a renamed
   interior leaves it live in every order, so the replay cannot see it;
   `mod-coverage` and the declared order's `check` fail it.
+- C3: the notes name each English version from the layer's pin, not
+  typed (AR7): `@MOD_VERSION:<layer>@` in any player notes, filled by
+  `tools/mods/release.py#fill`, which also refuses a placeholder it cannot
+  fill (TOOL-0615). A mod layer's paste block names the English mod and
+  its version.
+  The release does not require the placeholder in a mod layer's notes;
+  the README's table stays typed, since no build writes it.
+- C3: `layers/core/nexus/description.bbcode` needed no change: it
+  describes only `tes3-es`, names no mod zip and promises no mod page
+  (D9). No text covers an errata-only optional file yet (FU2).
+- C3: the tes3-es LEEME no longer points to `tes3-es-completo`: by D9
+  the bundle ships only with GitHub releases, which a Nexus player of
+  `tes3-es` does not reach.
+
+## Follow Up
+
+- [ ] FU1. A startup warning when the English mod is not the version an
+  overlay is built for (AR7). OpenMW's Lua cannot read a file's version,
+  and once the overlay loads every record of the pinned version shows our
+  copy, so a check would have to find a record the pinned version lacks.
+- [ ] FU2. The errata as an optional file on the `tes3-es` page (D9): it
+  masters both overlays, so it needs install text and its own notes once
+  the errata's shape settles (STATUS "The errata's shape").
+- [ ] FU3. The header comments of `layers/pfp/layer.toml` and
+  `layers/expansion-delay/layer.toml` still describe the plugin as a
+  same-name replacement ("the English mod's own file name").

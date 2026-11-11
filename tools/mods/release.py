@@ -2,7 +2,7 @@
 
 The folder holds the built plugin, which loads on the English mod under
 its own name (plan/261111-1152/D1), `LEEME.txt` (the layer's player notes,
-`@VERSION@` filled in), `VERSION` and `pegar-en-openmw.cfg`: a block with a
+filled in by `fill`), `VERSION` and `pegar-en-openmw.cfg`: a block with a
 `data=` line and the plugin's `content=` line that the player pastes after
 the tes3-es block, since the plugin's masters make OpenMW refuse it
 before core's plugins or the English mod, and the layer's own voice
@@ -17,17 +17,53 @@ docs/plans/20261023-pfp-replacement-layer.md).
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
 from tools.layout import Tree
+from tools.mods import source as mod_source
+
+# A mod layer's English version in player notes: `@MOD_VERSION:<layer>@`.
+MOD_VERSION = re.compile(r'@MOD_VERSION:([^@\s]*)@')
+# Any placeholder `fill` leaves, which would ship as it is.
+PLACEHOLDER = re.compile(r'@[A-Z_]+(?::[^@\s]*)?@')
 
 
-def block(name: str, version: str, plugin: str, parent: str) -> str:
-    """The lines a player pastes at the end of openmw.cfg."""
+def english(layout: Tree, layer: str) -> str:
+    """The English mod a mod layer is built for, by name and the version
+    its pin records: `Patch for Purists 5.0.7`."""
+    pin = mod_source.pin_of(layout, layer)
+    return f'{Path(pin.file).stem} {pin.version}'
+
+
+def fill(layout: Tree, notes: str, version: str) -> str:
+    """Player notes with `@VERSION@` set to `version` and each
+    `@MOD_VERSION:<layer>@` to the version of the English mod that mod layer
+    pins. The plugin is built for that exact version, so the notes name it
+    (plan/261111-1152/AR7), from the pin rather than typed twice. A
+    placeholder left over is a ValueError."""
+    mods = {item.id for item in layout.mods()}
+
+    def mod_version(match: re.Match[str]) -> str:
+        layer = match.group(1)
+        if layer not in mods:
+            raise ValueError(f'{match.group()} names no mod layer')
+        return mod_source.pin_of(layout, layer).version
+
+    filled = MOD_VERSION.sub(mod_version, notes.replace('@VERSION@', version))
+    left = PLACEHOLDER.search(filled)
+    if left is not None:
+        raise ValueError(f'player notes hold the unknown placeholder {left.group()}')
+    return filled
+
+
+def block(name: str, version: str, plugin: str, parent: str, mod: str) -> str:
+    """The lines a player pastes at the end of openmw.cfg; `mod` is the
+    English mod the plugin is built for, with its version (`english`)."""
     return '\n'.join([
         f'# --- {name}: inicio ---',
-        f'# {name} {version}: un mod en español para {parent}. Instrucciones en LEEME.txt.',
+        f'# {name} {version}: {mod} en español, para {parent}. Instrucciones en LEEME.txt.',
         f'# Pega todo este bloque al final de tu openmw.cfg, después del bloque de {parent},',
         f'# y cambia la ruta de data= por la ruta completa de la carpeta {name}.',
         f'data="/ruta/completa/a/{name}"',
@@ -48,10 +84,11 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     folder.mkdir(parents=True)
     shutil.copyfile(built, folder / item.overlay)
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
-    (folder / 'LEEME.txt').write_text(notes.replace('@VERSION@', item.version), encoding='utf-8')
+    (folder / 'LEEME.txt').write_text(fill(layout, notes, item.version), encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
-        block(item.release, item.version, item.overlay, layout.layer(item.parent).release),
+        block(item.release, item.version, item.overlay, layout.layer(item.parent).release,
+              english(layout, item.id)),
         encoding='utf-8')
     copy_audio(layout, item.id, folder)
 

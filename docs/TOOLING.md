@@ -1484,3 +1484,11 @@ Rule: `load-order` also replays each English mod in every place after its master
 Why: plan/261111-1152/I1. The replay found a line written before the line it follows left in a wrong place; no shipped plugin had one.
 
 Rejected: comparing whole stores (other keys meet the same records in every order, and it is slower); replaying only before and after the parent (between core's plugins, or after another overlay, is a place too).
+
+## TOOL-0615. Player notes take the English mod's version from its pin (2026-11-11, plan/261111-1152)
+
+Rule: Player notes write a mod layer's English version as `@MOD_VERSION:<layer>@`, and the release fills it from that layer's pin (`tools/mods/release.py#fill`). A mod layer's paste block names the English mod and its version. The release refuses notes with a placeholder it cannot fill.
+
+Why: an overlay is built for one exact English version, and OpenMW loads another under it with no warning (plan/261111-1152/AR7), so the notes name the version, and the pin already holds it.
+
+Rejected: typing the version in each note (two places to update on a new pin); a check that compares typed versions with the pin (it only finds the drift the fill prevents).

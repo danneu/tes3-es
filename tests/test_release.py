@@ -14,6 +14,7 @@ import zipfile
 from fixture_layers import Declared, build, isolated_git_env, write
 from tools import layout
 from tools.build import playtest, release
+from tools.mods import source as mod_source
 
 HEADER = '# layer\tversion\tsha256\tnote\n'
 
@@ -237,6 +238,9 @@ class BundleTests(unittest.TestCase):
         for layer in ('core', 'pfp', 'ed'):
             write(self.tree.place(layer, 'leeme'), f'{layer} @VERSION@\n')
         write(self.tree.place('core', 'leeme-bundle'), 'completo @VERSION@\n')
+        for layer, plugin, version in (('pfp', 'P.esm', '5.0'), ('ed', 'E.ESP', '1.3')):
+            mod_source.write_pin(self.tree.place(layer, 'mod-source'), mod_source.Pin(
+                plugin, 'https://example.org/mod', version, '0' * 64, 1, ''))
         # The font ships as an asset; the ini is read by fallback.lines,
         # which the test replaces.
         write(self.tree.place('core', 'ini-built'), '')
@@ -273,6 +277,27 @@ class BundleTests(unittest.TestCase):
                           'content=Fe de erratas (es).esp'])
         self.assertIn('data="/ruta/completa/a/core-completo"', block)
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
+
+    def test_the_notes_name_the_english_version_each_mod_layer_pins(self) -> None:
+        # plan/261111-1152/AR7: an overlay is built for one English version.
+        write(self.tree.place('pfp', 'leeme'), 'pfp @VERSION@ para P @MOD_VERSION:pfp@\n')
+        write(self.tree.place('core', 'leeme-bundle'),
+              'completo @VERSION@: P @MOD_VERSION:pfp@, E @MOD_VERSION:ed@\n')
+        folder = release.stage(self.tree, 'pfp').folder
+        self.assertEqual((folder / 'LEEME.txt').read_text(), 'pfp 1.0.0 para P 5.0\n')
+        self.assertIn('# pfp 1.0.0: P 5.0 en español, para core. Instrucciones en LEEME.txt.',
+                      (folder / 'pegar-en-openmw.cfg').read_text().splitlines())
+        folder = release.stage_bundle(self.tree, 'core-completo').folder
+        self.assertEqual((folder / 'LEEME.txt').read_text(), 'completo 1.0.0: P 5.0, E 1.3\n')
+
+    def test_a_placeholder_the_notes_cannot_fill_is_an_error(self) -> None:
+        for text, error in (('@MOD_VERSION:core@', 'names no mod layer'),
+                            ('@MOD_VERSION@', 'unknown placeholder @MOD_VERSION@'),
+                            ('@VERSIONS@', 'unknown placeholder')):
+            with self.subTest(text=text):
+                write(self.tree.place('pfp', 'leeme'), f'pfp {text}\n')
+                with self.assertRaisesRegex(ValueError, error):
+                    release.stage(self.tree, 'pfp')
 
     def add_clip(self, layer: str, clip: str = 'a/m/X9.mp3') -> None:
         write(self.tree.place(layer, 'audio') / clip, clip)

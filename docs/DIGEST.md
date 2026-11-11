@@ -301,6 +301,7 @@ line in its commit; one superseding another deletes it and its cite
 - Mod plugin: mod on core less `overrides.tsv`, with core's order, renames, clones, quest flags and sex splits; own text, else core's (same English, format twin, clip); a voiced line says its clip, or its own if moved in one voice. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536, TOOL-0566, TOOL-0574)
 - A mod plugin is `<mod> (es).esp`, loaded on its English mod, which it masters last at the pinned size. It writes every record the mod writes, live or deleted, each line twice; the build's own records stay one copy under the English name, and the shipped ones sit beside them. No release folder holds an English mod's file name. (DEC-0612, TOOL-0613)
 - `load-order` replays each English mod in every place after its masters and before its overlay, alone and as a set, the last with the errata on top: each end state equals the declared order's. The overlay writes each topic's lines in prev_id chain order. (TOOL-0614)
+- Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`). (TOOL-0615)
 - A mod's Say plays another sound file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file the mod's Say N plays. (TOOL-0610)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
