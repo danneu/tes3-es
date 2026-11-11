@@ -124,8 +124,7 @@ FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
 STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
 AUTHOR = 'danneu'
 DESCRIPTION = ('Fe de erratas de tes3-es: corrige errores del juego original sobre la '
-               'traducción y sus mods. Se carga en último lugar. '
-               'https://github.com/danneu/tes3-es')
+               'traducción y sus mods. Se carga en último lugar.')
 
 
 class ErrataError(ValueError):
