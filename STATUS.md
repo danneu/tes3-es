@@ -62,6 +62,22 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
+- **Mod overlays before 0.0.7** (draft plan
+  `docs/plans/wip/261111-1152-mod-overlays.md`). The mod plugins will
+  load on top of the English mods under `(es)` names instead of
+  replacing them. The owner ruled on 2026-11-11 that 0.0.7 waits for
+  this work and its in-game pass (plan PO5). The plan is reviewed
+  twice; next is its promotion and the build.
+- **Plugin header text before 0.0.7** (owner, 2026-11-11). Each shipped
+  plugin's header author and description need a second look, and should
+  link the Nexus page. Core's three headers and the errata's
+  (`tools/build/errata.py`) link the GitHub repository, which is
+  private. The mod layers' descriptions (`layers/<layer>/plugins/Header.json`)
+  translate the mod's own and name neither us nor a page.
+- **The errata's shape** (owner, 2026-11-11; DEC-0534). It masters every
+  plugin of the set, so it ships only in the bundle. Ideas to weigh once
+  the overlay plan settles: a zip of its own, and sending its rows to
+  Patch for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
   magic menu), check the 33 names that clipped in 0.0.4 in their new
