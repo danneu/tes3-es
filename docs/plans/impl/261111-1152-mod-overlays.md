@@ -123,6 +123,21 @@ same numbers.
   names for PfP before core. Not covered: cells and references,
   Expansion Delay, the English mod between core's plugins, and the
   errata on top.
+- E16. The real OpenMW 0.51 again (2026-11-11), on the built plugins: the
+  playtest profile (`tools/build/playtest.py`: both English mods, core,
+  both overlays, the errata) against the 0.0.6 zips of 2026-11-09 (core,
+  the same-name Spanish mods after it, the errata), and against the
+  English mods alone. The Lua script also printed each line's text, the
+  id and name of every object, spell, faction and script record, and
+  every placed object of every cell (`world.cells`, `cell:getAll()`;
+  scratch `engine2/` folder of the session). Overlays against the old
+  zips: 0 of 2,885 dialogue records, 36,646 lines and 15,758 records
+  differ, and every cell with a Spanish id holds the same objects. The
+  cells that keep an English id differ in 141 cells, and there the
+  overlay run holds exactly what the English mods alone give: the English
+  mod now fixes those cells itself, where the same-name build fixed only
+  their Spanish twins. Not covered: the English mod between core's
+  plugins, and anything a player must see or hear (PO5).
 
 ## Decisions
 
@@ -357,6 +372,6 @@ same numbers.
 - [ ] FU2. The errata as an optional file on the `tes3-es` page (D9): it
   masters both overlays, so it needs install text and its own notes once
   the errata's shape settles (STATUS "The errata's shape").
-- [ ] FU3. The header comments of `layers/pfp/layer.toml` and
+- [x] FU3. The header comments of `layers/pfp/layer.toml` and
   `layers/expansion-delay/layer.toml` still describe the plugin as a
   same-name replacement ("the English mod's own file name").

@@ -14,7 +14,8 @@
 #          DEVIATIONS.md: where the shipped plugin behaves or reads
 #          differently from its source (the English mod) beyond the
 #          translation (tools/checks/deviations.py).
-# [mod]    plugin: the generated plugin, the English mod's own file name.
+# [mod]    plugin: the English mod's file. The generated plugin takes its
+#          name plus `(es)` and loads on top of it (DEC-0612).
 #          draft: the build emits what it can and reports the rest, the
 #          checks print counts without gating, and `just release` refuses
 #          the layer (plan D6). Remove it when every check is at 0.

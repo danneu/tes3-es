@@ -13,8 +13,8 @@
 #          DEVIATIONS.md: where the shipped plugin behaves or reads
 #          differently from its source (the English mod) beyond the
 #          translation (tools/checks/deviations.py).
-# [mod]    plugin: the generated plugin, the English mod's own file name,
-#          so it replaces the English file and its dependents still load.
+# [mod]    plugin: the English mod's file. The generated plugin takes its
+#          name plus `(es)` and loads on top of it (DEC-0612).
 #          after: the mod layers this one loads after when both are
 #          installed (plan D7 of docs/plans/20261023-pfp-replacement-layer.md):
 #          Expansion Delay's records already hold Patch for Purists' fixes
