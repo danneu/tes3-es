@@ -45,10 +45,10 @@ def content(layout: Tree, layer: str) -> list[Path]:
 
 
 def mod_plugin(layout: Tree, layer: str) -> Path:
-    """A mod layer's built plugin."""
-    mod = layout.layer(layer).mod
-    assert mod is not None
-    return layout.out(layer) / mod
+    """A mod layer's built plugin, the one it ships."""
+    plugin = layout.layer(layer).overlay
+    assert plugin is not None
+    return layout.out(layer) / plugin
 
 
 def english_mod(layout: Tree, layer: str) -> Path:
@@ -59,12 +59,24 @@ def english_mod(layout: Tree, layer: str) -> Path:
 
 def spanish_order(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
     """A layer's shipped build as the engine loads it: the English masters,
-    the translation layers' plugins and, for a mod layer, its plugin."""
+    the translation layers' plugins and, for a mod layer, its plugin on
+    its English mod (`with_mods`)."""
     item = layout.layer(layer)
     if item.mod is None:
         return (*masters(layout, item.id, data), *content(layout, item.id))
     assert item.parent is not None
-    return (*spanish_order(layout, item.parent, data), mod_plugin(layout, item.id))
+    return with_mods(layout, item.parent, [item.id], data)
+
+
+def with_mods(layout: Tree, layer: str, mods: list[str], data: str) -> tuple[Path, ...]:
+    """A translation layer's build with the mod layers `mods` on it, as the
+    engine loads it: the English masters, each English mod, the layer's
+    plugins, then each mod layer's plugin. A mod layer's plugin loads on its
+    English mod wherever that sits after its masters
+    (plan/261111-1152/D2); right after them is where a player who installed
+    it first has it."""
+    return (*masters(layout, layer, data), *(english_mod(layout, m) for m in mods),
+            *content(layout, layer), *(mod_plugin(layout, m) for m in mods))
 
 
 def run(command: str, order: tuple[Path, ...]) -> list[dict[str, Any]]:

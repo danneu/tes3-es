@@ -262,9 +262,12 @@ class Layer:
     masters: tuple[str, ...]
     plugins: tuple[Plugin, ...]
     home: Path = field(compare=False)
-    # A mod layer's generated plugin, the English mod's own file name; None
-    # for a translation layer. A mod layer declares no master and no plugin
-    # directory: the build generates its one plugin (tools/mods/generate.py).
+    # A mod layer's English mod, by its file name; None for a translation
+    # layer. A mod layer declares no master and no plugin directory: the
+    # build generates its one plugin (tools/mods/generate.py), which ships
+    # under `overlay` and loads on the English mod. A check that replays the
+    # build's records alone, with no English mod, names them by this name:
+    # they stand in its place (tools/mods/overlay.py).
     mod: str | None = None
     # A mod layer still being built (plan D6 of
     # docs/plans/20261023-pfp-replacement-layer.md): its build emits what it
@@ -282,6 +285,20 @@ class Layer:
     # author plus our credit when that does not fit
     # (tools/mods/generate.py#Generator.header); None keeps the default.
     author: str | None = None
+
+    @property
+    def overlay(self) -> str | None:
+        """A mod layer's shipped plugin (`overlay_name`); None for a
+        translation layer."""
+        return overlay_name(self.mod) if self.mod is not None else None
+
+
+def overlay_name(english: str) -> str:
+    """The plugin a mod layer ships on top of the English mod `english`:
+    its stem, ` (es)`, `.esp`, as core's plugins are named (TOOL-0370,
+    plan/261111-1152/D1). It never takes the English file's place
+    (plan/261111-1152/I5)."""
+    return f'{Path(english).stem} (es).esp'
 
 
 def _strings(value: object, where: str) -> list[str]:
@@ -506,11 +523,11 @@ class Tree:
 
     def content(self, name: str | None = None) -> list[str]:
         """The layer's content files in load order: its Spanish plugins; a
-        mod layer's is its one generated plugin. No layer's lists the
-        errata (DEC-0534(4))."""
+        mod layer's is its one shipped plugin, which loads on the English
+        mod. No layer's lists the errata (DEC-0534(4))."""
         layer = self.layer(name)
-        if layer.mod is not None:
-            return [layer.mod]
+        if layer.overlay is not None:
+            return [layer.overlay]
         return [f'{plugin.directory}.esp' for plugin in layer.plugins]
 
     def mods(self) -> list[Layer]:
@@ -789,7 +806,7 @@ def main(argv: list[str] | None = None) -> int:
                 'chain': lambda: [_relative(p, root) for p in layout.chain(layer.id, args.part)],
                 'tmp': lambda: [_relative(layout.tmp(layer.id), root)],
                 'out': lambda: [_relative(layout.out(layer.id), root)],
-                # A mod layer's generated plugin; nothing for any other layer.
+                # A mod layer's English mod; nothing for any other layer.
                 'mod': lambda: [layer.mod] if layer.mod else [],
             }[args.query]()
     except LayoutError as error:

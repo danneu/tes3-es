@@ -107,6 +107,10 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
                         '--json'],
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         'load-order': ['python3', '-m', 'tools.checks.load_order', '--layer', layer],
+        # The plugin as it ships masters the parent's plugins and then the
+        # English mod, so the engine refuses it without them or before them
+        # (tools/checks/headers.py#mod_problems).
+        'headers': ['python3', '-m', 'tools.checks.headers', '--layer', layer],
         'layer-clash': ['python3', '-m', 'tools.checks.layer_clash', '--layer', layer],
         # Every topic the English game with the mod makes learnable is still
         # learnable in the Spanish game with the plugin (a new topic whose

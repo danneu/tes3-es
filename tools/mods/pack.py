@@ -3,15 +3,18 @@
 
 The records (tools/mods/generate.py#built_json) list each parent plugin in
 their header's masters with size 0, so no reader of them can depend on the
-parent's build (plan/261105-0615/I3). The pack is the one reader of a
-parent's size: it writes each such master's size from the parent's built
-plugin, which the Construction Set and the vanilla engine compare
+parent's build (plan/261105-0615/I3). The pack packs them as the plugin
+ships them, an overlay on the English mod under its own name, which the
+build writes beside them (tools/mods/generate.py#shipped_json,
+plan/261111-1152/D1). It is the one reader of a parent's size: it writes
+each such master's size from the parent's built plugin, which the
+Construction Set and the vanilla engine compare
 (tools/build/master_sizes.py), and converts the result with tes3conv into
 the layer's out folder, replaced whole. It runs no generation.
 
 Last it writes what it packed beside the records (`packed_path`): the
-digest of the records it read, each size it wrote and the digest of the
-plugin it put in place. The plugin's record holds them
+digests of the records and the shipped records it read, each size it wrote
+and the digest of the plugin it put in place. The plugin's record holds them
 (tools/build/record.py#seal), so it can tell a pack of other records, or a
 parent plugin or plugin file changed since, from this one.
 
@@ -79,18 +82,24 @@ def pack(layout: Tree, layer: str) -> Path:
     """Write the layer's plugin file from its built records and return it
     (module doc). A failure keeps the previous plugin file."""
     name = layout.layer(layer).id
-    plugin = layout.layer(name).mod
+    plugin = layout.layer(name).overlay
     if plugin is None:
         raise PackError(f'layer {name} is no mod layer')
     built = generate.built_json(layout, name)
+    shipped = generate.shipped_json(layout, name)
+    # The records first: the build writes the shipped records before them
+    # (tools/mods/generate.py#publish), so these are theirs or newer, and
+    # newer ones leave the plugin stale, its record naming the older
+    # records (tools/build/record.py#check).
     try:
         data = built.read_bytes()
-    except OSError:
-        raise PackError(f'{built.relative_to(layout.root)} is missing; '
+        form = shipped.read_bytes()
+    except OSError as error:
+        raise PackError(f'{Path(str(error.filename)).name} is missing; '
                         f'run `just build {name}`') from None
-    records: list[Record] = json.loads(data)
+    records: list[Record] = json.loads(form)
     if not records or records[0].get('type') != 'Header':
-        raise PackError(f'{built.relative_to(layout.root)} starts with no header')
+        raise PackError(f'{shipped.relative_to(layout.root)} starts with no header')
     sizes = fill(layout, name, records[0])
     target = layout.out(name) / plugin
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -107,7 +116,12 @@ def pack(layout: Tree, layer: str) -> Path:
         # whatever replaces the target after the rename.
         plugin_digest = sha256(converted)
         os.replace(converted, target)
-    done = {'records': hashlib.sha256(data).hexdigest(), 'sizes': sizes,
+    # A build before plan/261111-1152 wrote the plugin under the English
+    # mod's name; left in the out folder, it would shadow the English mod
+    # there (tools/build/playtest.py).
+    (layout.out(name) / str(layout.layer(name).mod)).unlink(missing_ok=True)
+    done = {'records': hashlib.sha256(data).hexdigest(),
+            'shipped': hashlib.sha256(form).hexdigest(), 'sizes': sizes,
             'plugin': plugin_digest}
     packed = packed_path(layout, name)
     temporary = packed.with_name(packed.name + '.tmp')

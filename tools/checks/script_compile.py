@@ -7,13 +7,15 @@ the Spanish one, and judges every Script and result the Spanish build's
 own plugins win:
 
   core     the English masters; the masters and core's plugins.
-  errata   the masters, core's plugins, every mod layer's plugin in tree
-           order and the errata, which masters them all (DEC-0534). Only
+  errata   the masters, every English mod, core's plugins, every mod
+           layer's plugin in tree order and the errata, which masters them
+           all (DEC-0534). Only
            the records the errata wins. The errata copies a record's last
            definition in the set, so one a mod's build defines is judged
            as that mod's record, against its English; any other as core's.
-  a mod    the masters and the English mod; the masters, the parent's
-           plugins and the mod layer's built plugin.
+  a mod    the masters and the English mod; the masters, the English
+           mod, the parent's plugins and the mod layer's built plugin, which
+           loads on the English mod (tools/checks/inspector.py#with_mods).
 
 Each judged record is traced to the English record it came from, never
 by id alone (plan RI8). A core or errata line takes the record align
@@ -53,7 +55,8 @@ from typing import Any
 
 # PROGRAM and InspectError are this check's names too (tests, the cache).
 from tools.checks.inspector import (PROGRAM, InspectError, ascii_fold, content,  # noqa: F401
-                                    english_mod, masters, mod_plugin, run, spanish_order)
+                                    english_mod, masters, mod_plugin, run, spanish_order,
+                                    with_mods)
 from tools.layout import ERRATA_PLUGIN, Tree, tree
 
 # A script's key is ('script', id), a result's ('result', topic, info).
@@ -125,8 +128,7 @@ def builds(layout: Tree, layer: str, data: str | None = None) -> list[Build]:
     if layout.errata_plugin(item.id) and item.parent is None:
         errata = layout.out(item.id) / f'{ERRATA_PLUGIN}.esp'
         mods = [m.id for m in layout.mods()]
-        out.append(Build('errata', (*english, *own, *(mod_plugin(layout, m) for m in mods),
-                                    errata),
+        out.append(Build('errata', (*with_mods(layout, item.id, mods, data), errata),
                          frozenset({str(errata)}), (item.id, *mods)))
     return out
 

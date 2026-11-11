@@ -1468,3 +1468,11 @@ Rule: `layers/core/voice/characters.json` holds characters by stable numeric id,
 Why: a voice lived in whichever group was voiced first, and a speaker built on a bank voice copied its ID, which a re-clone left behind (plan/261109-1221/E1-E4).
 
 Rejected: a name on the voice-owning group; a row per clip naming its speaker; a per-group effect override (plan/261109-1221/RI1-RI3).
+
+## TOOL-0613. A mod layer's build writes its shipped overlay beside its records (2026-11-11, plan/261111-1152, extends TOOL-0480)
+
+Rule: The build's records stay one copy of each line under the English mod's name (`tools/layout.py#Layer.mod`). Beside them it writes `<stem>.shipped.json` (`tools/mods/overlay.py#records`), which the pack packs into `out/<layer>/<stem> (es).esp`. `mod-coverage` fails what the overlay leaves uncovered, a reference delete of another object, and shipped records that are not the built ones' overlay. `headers` checks a mod layer's masters (`tools/checks/headers.py#mod_problems`). The orders the checks and playtest load put each English mod after its masters (`tools/checks/inspector.py#with_mods`). Release refuses a folder holding an English mod's name (`tools/build/release.py#no_english_mod`).
+
+Why: DEC-0612. The tools that read the built records, and the player-sex rows keyed on the English name, stay unchanged.
+
+Rejected: overlay records in place of the built ones (every reader would meet the deletes and doubled lines); a separate overlay step (the build already holds its inputs).

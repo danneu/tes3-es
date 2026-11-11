@@ -92,9 +92,12 @@ one text.
 Source: the header's masters are Morrowind.esm, Tribunal.esm and
 Bloodmoon.esm.
 Ours: after them it names each of core's Spanish plugins a record comes
-from, in load order (tools/mods/generate.py#Generator.header).
+from, in load order (tools/mods/generate.py#Generator.header), then the
+English Patch for Purists.esm at its pinned size
+(tools/mods/overlay.py#records), so the engine refuses the plugin without
+them or before them.
 Records: the header.
-Why: DEC-0479.
+Why: DEC-0479, DEC-0612.
 
 ## DEV-PFP-6. Core's renames carry over to PfP's records (2026-10-24)
 Source: PfP's records name topics and cells in English: its lines sit under
@@ -223,3 +226,18 @@ follower's "Thank you." does and core's devalFollow does (DEV-CORE-17), by
 a `say-sound` row of `layers/pfp/overrides.tsv` (tools/mods/overrides.py).
 Records: Script devalFollow.
 Why: DEC-0609.
+
+## DEV-PFP-16. The plugin deletes what the English PfP writes and the build renames (2026-11-11)
+Source: Patch for Purists.esm loads alone, under its English topic ids and
+cells.
+Ours: the plugin loads on top of it and writes every record it writes:
+a delete of each English topic whose id core or the layer renames
+(`Cursed People`, `layers/pfp/topics.tsv`), a delete of each reference it
+puts in an interior core renames, under the English object id, the
+parent's header of each English interior core renames or deletes, and
+each line twice, first with a `prev_id` no plugin holds
+(tools/mods/overlay.py#records).
+Records: at PfP 5.0.7, 749 Dialogue deletes, and 169 Cells core
+deletes, each with its header again and 695 reference deletes in all;
+`mod-coverage` lists any the plugin misses.
+Why: DEC-0612.

@@ -162,16 +162,18 @@ font the default (TOOL-0374). What the folder leaves out, and why:
   (`components/vfs/registerarchives.cpp#VFS::registerArchives`). `just bsa`
   builds one for the custom engine only.
 
-A mod layer's folder holds its plugin and its own voice clips, on paths
-only its lines play, so none overrides one of core's (TOOL-0569).
+A mod layer's folder holds its plugin, `<mod> (es).esp`, and its own
+voice clips, on paths only its lines play, so none overrides one of
+core's (TOOL-0569). The plugin loads on top of the English mod, which the
+player installs and keeps (DEC-0612); no folder holds a file named as the
+English mod's plugin (`tools/build/release.py#no_english_mod`).
 
 The bundle, `tes3-es-completo`, is core's folder plus each mod layer's
 plugin and clips and the errata, with its own `LEEME.txt`
 (`layers/core/dist/LEEME-completo.txt`) and one paste block that loads
-them all, the errata last (DEC-0534). It ships no Patch for Purists
-assets: we may not redistribute them, so the player keeps the English
-download and its `data=` line, before the bundle's, and drops its
-`content=` line.
+them all, the errata last (DEC-0534). It ships no English mod's files:
+the player keeps each English download, its `data=` line before the
+bundle's and its `content=` line (DEC-0612).
 
 ## tes3conv round trips
 

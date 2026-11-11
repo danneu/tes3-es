@@ -11,7 +11,9 @@ from unittest.mock import patch
 
 from fixture_esp import Script, plugin
 from fixture_layers import Declared, build, write
+import mod_fixture as fx
 from tools.checks import cache, inspector, speaker_sex
+from tools.layout import Tree
 from tools.tree import keeps
 
 HAVE_TOOL = shutil.which(inspector.PROGRAM) is not None
@@ -227,14 +229,16 @@ class DeclaredInputTest(unittest.TestCase):
             data = root / "data"
             write(data / "M.esm", "m")
             core = write(root / "out/core/M (es).esp", "es")
-            mod = write(root / "out/ed/Mod.ESP", "mod")
+            tree = Tree(root)
+            english = fx.write_source(tree, "ed", [{"type": "Header", "masters": [["M.esm", 1]]}])
+            mod = write(root / "out/ed/Mod (es).esp", "mod")
             env = {"PATH": os.environ.get("PATH", ""), "MW_DATA": str(data)}
             command = ["python3", "-m", "tools.checks.speaker_sex", "--layer", "ed"]
             self.assertIn(inspector.PROGRAM, cache.SPAWNS["speaker-sex"])
             before = cache.declared("ed:speaker-sex", root, env, command)
             self.assertEqual([[p for p, _digest in order] for order in before["danmw-inspect"]],
                              [[str(data / "M.esm"), str(core)],
-                              [str(data / "M.esm"), str(core), str(mod)]])
+                              [str(data / "M.esm"), str(english), str(core), str(mod)]])
             write(mod, "changed")
             changed = cache.declared("ed:speaker-sex", root, env, command)
             self.assertNotEqual(changed, before)

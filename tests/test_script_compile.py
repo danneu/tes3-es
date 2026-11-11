@@ -200,7 +200,7 @@ class ModTests(unittest.TestCase):
         mod_source.write_pin(self.tree.place('ed', 'mod-source'), mod_source.Pin(
             mod_fixture.MOD, 'https://example.org/mod', '1.0', sha,
             english.stat().st_size, '', mod_source.fingerprints(copy.deepcopy(records))))
-        plugin(self.tree.out('ed') / mod_fixture.MOD, ['M.esm', 'M (es).esp'], [
+        plugin(self.tree.out('ed') / mod_fixture.OVERLAY, ['M.esm', 'M (es).esp', mod_fixture.MOD], [
             Script('scr', ('short x', 'MessageBox "Hola.')),
             Script('new', ('short y',)),
             Dialogue('rumores'),
@@ -235,7 +235,7 @@ class ModTests(unittest.TestCase):
         write(Path(align.sources_path(str(self.tree.aligned('core')))),
               sources(('rumores', 'c', 'rumors', 'c', 'id')))
         plugin(self.tree.out('core') / f'{ERRATA_PLUGIN}.esp',
-               ['M.esm', 'M (es).esp', mod_fixture.MOD],
+               ['M.esm', 'M (es).esp', mod_fixture.OVERLAY],
                [Dialogue('rumores'), Line('c', previous='b', result='ModDisposition 1.0x')])
         problems, reported, _judged = script_compile.check(self.tree, 'core')
         self.assertEqual(problems, ['errata: DialogueInfo rumores/c: line 1: '

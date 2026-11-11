@@ -11,9 +11,10 @@ A mod build makes two products, each with its own record (`KINDS`):
   in a built plugin folder of the layer's ancestry (plan/261105-0615/I3).
 - the plugin file in the layer's out folder. Its chain is the parent's
   plugin build and the pack (tools/mods/pack.py), which writes the
-  header's parent sizes and converts the records. Its record also holds
-  the digest of the records it packed and each size it wrote, and it is
-  current only while the records are current too.
+  header's parent sizes and converts the records as the plugin ships them,
+  which the generation writes beside them (tools/mods/generate.py#shipped_json).
+  Its record also holds the digest of the records it packed and each size
+  it wrote, and it is current only while the records are current too.
 
 The voice tools rebuild the records alone (tools/voice/rebuild.py#steps);
 `just build <mod>` and the check runner run each chain whose record does
@@ -126,7 +127,7 @@ def product(layout: Tree, layer: str, kind: str) -> Path:
     from tools.mods import generate
     if kind == RECORDS:
         return generate.built_json(layout, layer)
-    return layout.out(layer) / str(layout.layer(layer).mod)
+    return layout.out(layer) / str(layout.layer(layer).overlay)
 
 
 def begin(layout: Tree, layer: str) -> Path:
@@ -429,8 +430,11 @@ class Sealer:
         sources.add(os.path.join(self.root, 'justfile'))
         sources = {p for p in sources if not p.endswith('.pyc') and not trace.ignored(p)}
         if self.kind == PLUGIN:
-            # Held by the digest the pack read (`packed`), not as a source.
+            # Held by the digest the pack read (`packed`), not as a source,
+            # with the shipped records the records' chain writes beside them.
+            from tools.mods import generate
             sources.discard(str(product(self.layout, self.layer, RECORDS)))
+            sources.discard(os.path.abspath(generate.shipped_json(self.layout, self.layer)))
         return {self.shown(p): list(self.file(p)) for p in sorted(sources)}
 
     def no_plugin_read(self) -> None:
@@ -586,6 +590,10 @@ class Sealer:
         built = str(product(self.layout, self.layer, RECORDS))
         if digest(built) != records:
             self.fail(f'{self.shown(built)} changed during the chain')
+        from tools.mods import generate
+        shipped = str(generate.shipped_json(self.layout, self.layer))
+        if digest(shipped) != done.get('shipped'):
+            self.fail(f'{self.shown(shipped)} changed during the chain')
         target = str(product(self.layout, self.layer, PLUGIN))
         if digest(target) != plugin:
             self.fail(f'{self.shown(target)} changed during the chain')

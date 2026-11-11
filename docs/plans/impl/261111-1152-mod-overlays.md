@@ -1,9 +1,8 @@
 # A mod layer ships an overlay on the English mod, under its own name
 
-Status: draft, 2026-11-11. Reviewed once and revised; nothing in it is
-applied. The owner ruled on 2026-11-11 that 0.0.7, the first public
-release, waits for this work and its in-game pass. It reverses the
-same-name rule of DEC-0479, which rejected "`(es)` names" and "overlay
+Status: in progress, 2026-11-11 (see Commit progress). The owner ruled
+on 2026-11-11 that 0.0.7, the first public release, waits for this work
+and its in-game pass. It reverses the same-name rule of DEC-0479, which rejected "`(es)` names" and "overlay
 plugins after the English mod", and D1 of
 `docs/plans/20261023-pfp-replacement-layer.md`.
 
@@ -242,3 +241,41 @@ same numbers.
 
 - How `layer.toml` names the English plugin and the generated one.
 - How `load-order` shares work between the positions it replays.
+
+## Commit progress
+
+- [x] C1. feat(mods): a mod layer ships an `(es)` overlay that loads on its English mod
+  - D1-D3 and D5 at one order (the English mod right after its masters,
+    as a player who installed it first has it), with
+    D2's coverage gate, PO2-PO4, D7 (the DECISIONS entry and each
+    DEVIATIONS.md) and a TOOLING entry. The player notes stay as they
+    are until C3.
+- [ ] C2. feat(checks): load-order replays every place of the English mods
+  - PO1's replay of E13's orders, its failure tests and the run time
+    before and after.
+- [ ] C3. docs: one install rule for the mod layers (D6)
+  - The LEEMEs, LEEME-completo, the README and the Nexus install text.
+
+## Implementation notes
+
+- C1: the build's records (`tmp/<layer>/<stem>.json`) stay one copy of
+  each line with no English master, since many tools read them. The
+  build writes the shipped records beside them (`<stem>.shipped.json`,
+  `tools/mods/overlay.py#records`), and the pack packs those.
+- C1: checks that replay the build's records alone (speaker-sex's
+  standalone order, `live_dialogue`) keep the English mod's name, in its
+  place. So the player-sex-reviewed rows keyed on that name need no
+  migration.
+- C1: the errata masters the overlays, not the English mods; the order
+  that builds it loads each English mod right after its masters
+  (`tools/checks/inspector.py#with_mods`).
+- C1: the pack deletes a plugin left in `out/<layer>/` under the English
+  name by a build before this plan.
+- C1: in a draft, the overlay order puts a line whose `prev_id` names a
+  refused line elsewhere than the standalone replay did;
+  `tests/test_merge_order.py` expects the overlay's order.
+- C1: the overlay also restores each path grid the English mod writes
+  under a key the build does not write: the parent's grid there, else a
+  delete. D2's rule covers it; the plan's list did not name it.
+- C1: `load-order` for PfP went from 8.0 s to 11.6 s and `mod-coverage`
+  from 14.8 s to 11.3 s (one wall-clock run each). C2 owns the timing.

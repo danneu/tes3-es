@@ -29,13 +29,27 @@ Template:
 Source: the header's masters are Morrowind.esm, Tribunal.esm and
 Bloodmoon.esm.
 Ours: after them it names each of core's Spanish plugins a record comes
-from, in load order (tools/mods/generate.py#Generator.header), so the
-engine refuses the plugin without them or before them.
+from, in load order (tools/mods/generate.py#Generator.header), then the
+English Expansion Delay.ESP at its pinned size
+(tools/mods/overlay.py#records), so the engine refuses the plugin without
+them or before them.
 Records: the header.
-Why: DEC-0479.
+Why: DEC-0479, DEC-0612.
 
 ## DEV-ED-2. The header author credits the translator (2026-10-24)
 Source: the author is "Half11".
 Ours: "Half11 (traducción: danneu)".
 Records: the header.
 Why: DEC-0479.
+
+## DEV-ED-3. The plugin deletes what the English mod writes and the build renames (2026-11-11)
+Source: Expansion Delay.ESP loads alone, under its own topic ids and cells.
+Ours: the plugin loads on top of it and writes every record it writes:
+a delete of each English topic whose id core or the layer renames, a
+delete of each reference it puts in an interior core renames, under the
+English object id, with the parent's header of that interior, and each
+line twice, first with a `prev_id` no plugin holds
+(tools/mods/overlay.py#records).
+Records: at Expansion Delay 1.3, a delete of Dialogue `latest rumors`;
+`mod-coverage` lists any the plugin misses.
+Why: DEC-0612.

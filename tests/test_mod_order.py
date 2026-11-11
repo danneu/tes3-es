@@ -91,7 +91,7 @@ class CombinedTests(Fixture):
               json.dumps([r for r in built if r.get('id') != 'k2']))
         found = load_order.combined(self.tree, 'ed2')
         self.assertEqual(found, ['core + ed + ed2: DialogueInfo:kept:k2 is live from '
-                                 f'{fx.MOD}, not {TWO}'])
+                                 f'{fx.OVERLAY}, not {layout.overlay_name(TWO)}'])
 
 
 if __name__ == '__main__':

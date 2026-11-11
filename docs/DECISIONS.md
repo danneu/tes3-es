@@ -1550,11 +1550,11 @@ Rejected: shipping both and asking players to pick one; keeping our plugin as th
 
 ## DEC-0479. A mod layer ships a same-named replacement generated onto core (2026-10-23, amends TOOL-0370)
 
-Rule: A mod layer pins an English mod by sha256 in `references/mods/<layer>/` (Git-ignored). The build generates a plugin under the mod's exact file name: the mod's logic, core's text or the layer's own records (its `plugins` part), ids, topics and cells mapped through core's renames. Its masters name core's plugins, so the engine refuses a wrong order. The author reads "<author> (traducción: danneu)" and the description is Spanish. It ships as its own zip and version, pasted after tes3-es. Expansion Delay 1.3 is the first.
+Rule: A mod layer pins an English mod by sha256 in `references/mods/<layer>/` (Git-ignored). The build generates a plugin, named and loaded as DEC-0612 says: the mod's logic, core's text or the layer's own records (its `plugins` part), ids, topics and cells mapped through core's renames. Its masters name core's plugins, so the engine refuses a wrong order. The author reads "<author> (traducción: danneu)" and the description is Spanish. It ships as its own zip and version, pasted after tes3-es. Expansion Delay 1.3 is the first.
 
-Why: the English plugin loaded after core brings back renamed English topics and text, and before core it is undone; the same name keeps dependents loading and stops both copies loading at once. Generation makes non-text drift impossible.
+Why: the English plugin loaded after core brings back renamed English topics and text, and before core it is undone. Generation makes non-text drift impossible.
 
-Rejected: `(es)` names; overlay plugins after the English mod; one bundle with core; stored records.
+Rejected: one bundle with core; stored records.
 
 ## DEC-0487. "Empire" is "Imperio tamriélico" (2026-10-24)
 
@@ -1678,3 +1678,11 @@ Rule: Core's devalFollow says "Thank you." on `Vo\D\M\Flw_DM004.mp3`, the clip e
 Why: Flw_DM003 is the Hit clip "Careful with that, friend!", a slip every player of every zip would hear under "Gracias."; the errata ships only in the bundle (DEC-0534), and the owner wants the fix in every zip (owner, 2026-11-09). Patch for Purists keeps the slip.
 
 Rejected: an errata row (bundle players only); subtitling the clip's words (the owner kept "Gracias." in RUN-A424); leaving the slip.
+
+## DEC-0612. A mod layer ships an `(es)` overlay on its English mod (2026-11-11, plan/261111-1152, amends DEC-0479)
+
+Rule: A mod layer's plugin is the English mod's name plus " (es)" (TOOL-0370). It loads on top of the English mod, which stays installed, and masters it last at its pinned size. It writes every record the English mod writes, live or deleted, save the lines of a topic it deletes; each line comes twice, first with a `prev_id` no plugin holds. No release folder holds a file named as an English mod's plugin.
+
+Why: the same-named replacement failed in silence when the English mod stayed or loaded after core, and its install removed files (plan/261111-1152/E1, plan/261111-1152/E2). The overlay's own records fix every place the English mod can take (plan/261111-1152/D2); OpenMW keeps a line in place while its `prev_id` is unchanged (plan/261111-1152/E7).
+
+Rejected: the same-named replacement; an `(es)` replacement; only the English mod before core; fixes from replayed orders; only records whose text differs (plan/261111-1152/RI1-RI5).

@@ -116,11 +116,16 @@ and **Rule** (the log entry that holds the why).
   its own and every Spanish plugin loaded before it, so the engine refuses a
   wrong load order and the Construction Set reads its references right;
   and that each is a master file, so vanilla resolves references into it.
+  A mod layer's shipped header names the English mod's masters, some of
+  the parent's plugins in load order, then the English mod at its pinned
+  size.
 - Report: none.
 - Fix: edit `masters` or `file_type` in
-  `layers/<layer>/plugins/<plugin>/00_Header.json`.
+  `layers/<layer>/plugins/<plugin>/00_Header.json`; for a mod layer,
+  rebuild it (`just build <layer>`), whose header
+  `tools/mods/overlay.py#records` writes.
 - Keep: none.
-- Rule: TOOL-0559, TOOL-0561.
+- Rule: TOOL-0559, TOOL-0561, TOOL-0613.
 
 ### `script-lines`
 
@@ -682,7 +687,11 @@ has:
 ### `mod-coverage`
 
 - Guards: the layer's own strings and its plugin are complete and current:
-  every visible string resolves, one record per source record.
+  every visible string resolves, one record per source record. The
+  shipped records write every record the English mod writes, live or
+  deleted, save the lines of a topic they delete; each reference delete
+  names the English object; and they are the overlay of the built
+  records.
 - Report: the refusal and strings reports beside the built JSON in
   `tmp/<layer>/`.
 - Fix: write the layer's own Spanish through `just batch-extract` and
@@ -698,17 +707,19 @@ has:
   fingerprint, note). Own Spanish for a line with donors is an `own-text`
   row of `layers/<layer>/overrides.tsv`, which changes what the build
   emits.
-- Rule: TOOL-0482, TOOL-0495.
+- Rule: TOOL-0482, TOOL-0495, TOOL-0613.
 
 ### `load-order`
 
 - Guards: the release's content order, merged as OpenMW merges it, leaves
   every record, topic order and cell reference where the layer means it.
+  It loads the English mod right after its masters and the shipped
+  plugin after the parent.
 - Report: none.
 - Fix: the problem names the record; a layer that must load after another
   names it in `[mod] after` in its `layer.toml`.
 - Keep: none.
-- Rule: TOOL-0483, TOOL-0489, TOOL-0491.
+- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613.
 
 ### `layer-clash`
 

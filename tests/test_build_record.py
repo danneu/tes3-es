@@ -53,7 +53,7 @@ class RecordTests(ModLayer):
 
     def assert_plugin_current(self) -> None:
         self.assertEqual(record.check(self.tree, 'ed', record.PLUGIN),
-                         self.tree.out('ed') / fx.MOD)
+                         self.tree.out('ed') / fx.OVERLAY)
 
     def assert_plugin_stale(self, why: str) -> None:
         with self.assertRaisesRegex(record.StaleBuild, why):
@@ -224,7 +224,7 @@ class RecordTests(ModLayer):
         # target after publishing it, so bytes another writer put there in
         # between were certified as the pack's. It now hashes its own
         # converted file before the rename.
-        target = self.tree.out('ed') / fx.MOD
+        target = self.tree.out('ed') / fx.OVERLAY
         real = os.replace
 
         def then_foreign(src: Any, dst: Any) -> None:
@@ -235,7 +235,7 @@ class RecordTests(ModLayer):
             sealed = self.record_pack(during=lambda: None)
         packed = json.loads(pack.packed_path(self.tree, 'ed').read_text())
         self.assertNotEqual(packed['plugin'], record.digest(str(target)))
-        self.assertIn(f'out/ed/{fx.MOD} changed during the chain', str(sealed['problem']))
+        self.assertIn(f'out/ed/{fx.OVERLAY} changed during the chain', str(sealed['problem']))
         self.assert_plugin_stale('is unverified')
 
     def test_the_pack_writes_the_sizes_and_refuses_a_master_no_parent_builds(self) -> None:
@@ -727,7 +727,7 @@ class EntryTests(Chain):
     def assert_plugin_current(self) -> None:
         with mock.patch.dict(os.environ, self.env, clear=True):
             self.assertEqual(record.check(self.tree, 'ed', record.PLUGIN),
-                             self.tree.out('ed') / fx.MOD)
+                             self.tree.out('ed') / fx.OVERLAY)
 
     def assert_plugin_stale(self, why: str) -> None:
         with mock.patch.dict(os.environ, self.env, clear=True), \

@@ -6,8 +6,10 @@ Plan/261104-2045/D5, I4. Every mod check and the mod generator rest on
 `danmw-inspect order` (tools/checks/inspector.py), over the same build.
 
 For a translation layer's build (the English masters and its plugins), a
-mod layer's (the parent's build and its plugin) and the errata's (the
-masters, core, every mod layer and the errata, as the bundle ships it),
+mod layer's (the parent's build with the English mod and the plugin on it,
+which holds each line twice, plan/261111-1152/PO2) and the errata's (the
+masters, every English mod, core, every mod layer and the errata, as the
+bundle ships it),
 the set of topics and
 each topic's live INFO ids, in order, deleted lines dropped, must be the
 same on both sides. Links (prev_id, next_id) are not compared: the order
@@ -16,8 +18,9 @@ two part.
 
 Our side merges what the build converted, so it holds what the plugins
 hold: the English dumps `align` writes, each translation layer's joined
-plugin JSON (tools/build/outputs.py#plugins), a mod layer's built JSON
-(tools/mods/generate.py#read_built) and the errata's
+plugin JSON (tools/build/outputs.py#plugins), a mod layer's English mod and
+the records the pack packs (tools/mods/generate.py#read_shipped) and the
+errata's
 (tools/build/errata.py#plugin_json), never a draft's placed records
 (`read_placed`), which hold lines the plugin refused. danmw's side reads
 the plugin files themselves. Ids are compared as danmw-inspect compares
@@ -37,7 +40,7 @@ import sys
 
 from pathlib import Path
 
-from tools.checks.inspector import InspectError, ascii_fold, mod_plugin, run, spanish_order
+from tools.checks.inspector import InspectError, ascii_fold, run, spanish_order, with_mods
 from tools.layout import ERRATA_PLUGIN, Tree, tree
 from tools.mods import merge
 
@@ -53,7 +56,8 @@ def builds(layout: Tree, layer: str, data: str) -> list[tuple[str, tuple[Path, .
     out = [(layer, spanish_order(layout, layer, data))]
     item = layout.layer(layer)
     if item.mod is None and item.parent is None and layout.errata_plugin(item.id):
-        out.append(('errata', (*out[0][1], *(mod_plugin(layout, m.id) for m in layout.mods()),
+        mods = [m.id for m in layout.mods()]
+        out.append(('errata', (*with_mods(layout, item.id, mods, data),
                                layout.out(item.id) / f'{ERRATA_PLUGIN}.esp')))
     return out
 
@@ -84,9 +88,22 @@ def errata_files(layout: Tree, layer: str) -> list[merge.File]:
     joined = layout.tmp(layer) / f'{ERRATA_PLUGIN}.json'
     if not joined.is_file():
         raise InspectError(f'{joined.relative_to(layout.root)} is missing; build the errata')
-    mods = [content(str(m.mod), generate.read_built(layout, m.id)) for m in layout.mods()]
-    return files(layout, layer) + mods + [
+    return with_mod_files(layout, layer, [m.id for m in layout.mods()]) + [
         content(f'{ERRATA_PLUGIN}.esp', json.loads(joined.read_text(encoding='utf-8')))]
+
+
+def with_mod_files(layout: Tree, layer: str, mods: list[str]) -> list[merge.File]:
+    """A translation layer's build with the mod layers `mods` on it, in
+    the order tools/checks/inspector.py#with_mods gives: each English mod
+    after the masters, and each mod layer's records as its plugin ships
+    them, on its English mod (tools/mods/generate.py#read_shipped)."""
+    from tools.mods import generate, overlay
+    base = files(layout, layer)
+    count = len(layout.masters(layer))
+    english = [overlay.english_file(layout, m)[0] for m in mods]
+    shipped = [content(str(layout.layer(m).overlay), generate.read_shipped(layout, m))
+               for m in mods]
+    return base[:count] + english + base[count:] + shipped
 
 
 def files(layout: Tree, layer: str) -> list[merge.File]:
@@ -95,10 +112,8 @@ def files(layout: Tree, layer: str) -> list[merge.File]:
     from tools.tree.english import load as load_english
     item = layout.layer(layer)
     if item.mod is not None:
-        from tools.mods import generate
         assert item.parent is not None
-        return files(layout, item.parent) + [
-            content(item.mod, generate.read_built(layout, item.id))]
+        return with_mod_files(layout, item.parent, [item.id])
     out = [content(f'{master}.esm', load_english(layout.english(master)))
            for master in layout.masters(layer)]
     for each in layout.ancestry(layer):

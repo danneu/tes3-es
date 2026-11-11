@@ -26,6 +26,8 @@ Record = dict[str, Any]
 MASTER = 'M'
 PLUGIN_DIR = 'M (es)'
 MOD = 'Mod.ESP'
+# The plugin the layer ships on the English mod (tools/layout.py#overlay_name).
+OVERLAY = 'Mod (es).esp'
 CORE_SIZE = 1234
 
 
@@ -185,17 +187,18 @@ def write_store(tree: layout.Tree, layer: str, records: list[Record],
 def write_source(tree: layout.Tree, layer: str, records: list[Record],
                  pin: bool = True) -> Path:
     """Put a source in place: its bytes, its dump under their sha256 and,
-    with `pin`, a pin that matches it."""
+    with `pin`, a pin that matches it, under the layer's English mod name."""
     data = json.dumps(records, sort_keys=True).encode('utf-8')
     sha = hashlib.sha256(data).hexdigest()
-    path = tree.source(layer) / MOD
+    name = str(tree.layer(layer).mod)
+    path = tree.source(layer) / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     dump = mod_source.dump_path(tree, layer, sha)
     write(dump, json.dumps(records))
     if pin:
         mod_source.write_pin(tree.place(layer, 'mod-source'), mod_source.Pin(
-            MOD, 'https://example.org/mod', '1.0', sha, len(data), '',
+            name, 'https://example.org/mod', '1.0', sha, len(data), '',
             mod_source.fingerprints(records)))
     return path
 
@@ -225,3 +228,33 @@ def make(root: Path, records: list[Record] | None = None,
     write_store(tree, 'ed', store if store is not None else [header_own(records)])
     write(tree.place('ed', 'leeme'), 'Mod en español @VERSION@\n')
     return tree
+
+
+def write_shipped(tree: layout.Tree, layer: str, records: list[Record]) -> list[Record]:
+    """Write beside the built records what a build of `records` ships
+    (tools/mods/generate.py#shipped_json), and return it."""
+    from tools.mods import generate, overlay
+    from tools.mods.renames import Maps
+    maps = Maps(tree, layer)
+    english, size = overlay.english_file(tree, layer)
+    try:
+        shipped = overlay.records(records, english, size, maps.english_files + maps.parent_files)
+    except overlay.OverlayError:
+        shipped = records  # a fixture's broken records ship as they are
+    write(generate.shipped_json(tree, layer), json.dumps(shipped, ensure_ascii=False))
+    return shipped
+
+
+def plugin_source(tree: layout.Tree, layer: str, plugged: list[Any]) -> Path:
+    """Put a plugin file of `plugged` (tests/fixture_esp.py) in place of the
+    layer's English source, so danmw-inspect can read it, and pin it with
+    the source's records as they are."""
+    import fixture_esp as esp
+    records = mod_source.load(tree, layer).records
+    path = esp.plugin(tree.source(layer) / str(tree.layer(layer).mod), [f'{MASTER}.esm'], plugged)
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    write(mod_source.dump_path(tree, layer, sha), json.dumps(records))
+    mod_source.write_pin(tree.place(layer, 'mod-source'), mod_source.Pin(
+        path.name, 'https://example.org/mod', '1.0', sha, path.stat().st_size, '',
+        mod_source.fingerprints(copy.deepcopy(records))))
+    return path

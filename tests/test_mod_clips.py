@@ -264,7 +264,7 @@ class ModBuildTests(ModLayer):
     def setUp(self) -> None:
         super().setUp()
         self.json = generate.built_json(self.tree, 'ed')
-        self.plugin = self.tree.out('ed') / fx.MOD
+        self.plugin = self.tree.out('ed') / fx.OVERLAY
         write(self.plugin, 'old plugin')
         self.age()  # a core edit after the last build: the layer is stale
         self.old_json = self.json.read_bytes()

@@ -22,7 +22,12 @@ plugin is a master file (`file_type` Esm) under its `.esp` name: the
 Construction Set resolves a reference into a master only when that master
 carries the flag (TOOL-0561). The errata builds
 its own header (tools/build/errata.py#header); a mod layer's comes
-from its source (tools/mods/generate.py#Generator.header).
+from its source (tools/mods/generate.py#Generator.header) and keeps its
+file type. Its plugin as it ships (tools/mods/generate.py#read_shipped) must
+master the English mod's masters, then the parent plugins it names in
+load order, then the English mod last at the pin's size, so the engine
+refuses it without the English mod or before it (`mod_problems`,
+plan/261111-1152/D1, plan/261111-1152/I4).
 
 Prints one line per problem, then `headers: N problems, F plugins`.
 
@@ -83,6 +88,41 @@ def header_problems(head: dict[str, Any], english: list[str], spanish: list[str]
     return out
 
 
+def mod_problems(masters: list[list[Any]], english: list[str], parent: list[str], mod: str,
+                 size: int) -> list[str]:
+    """Why a mod layer's shipped header masters `masters` (name, size) are
+    not `english` (the English mod's masters), then some of `parent` (the
+    parent plugins in load order), in order, then `mod` at `size`."""
+    names = [str(m[0]) for m in masters]
+    out: list[str] = []
+    if not names or names[-1].lower() != mod.lower():
+        out.append(f'does not name the English mod {mod} last')
+    elif masters[-1][1] != size:
+        out.append(f'master {mod} has size {masters[-1][1]}, not the pin\'s {size}')
+    rest = [n.lower() for n in names[:-1]] if names and names[-1].lower() == mod.lower() \
+        else [n.lower() for n in names]
+    head = [n.lower() for n in english]
+    if rest[:len(head)] != head:
+        out.append(f'does not start with the English mod\'s masters {english}')
+    tail = rest[len(head):]
+    order = [n.lower() for n in parent]
+    if any(n not in order for n in tail) or tail != sorted(tail, key=order.index):
+        out.append(f'lists {names[len(head):len(head) + len(tail)]} after the English masters, '
+                   f'not parent plugins in load order {parent}')
+    return out
+
+
+def mod_header(layout: Tree, layer: str) -> list[str]:
+    """The problems of a mod layer's shipped header (`mod_problems`)."""
+    from tools.checks.check_esm_reverts import header_masters
+    from tools.mods import generate, source as mod_source
+    source = mod_source.load(layout, layer)
+    head = generate.read_shipped(layout, layer)[0]
+    parent = [name for other in layout.ancestry(layer)[:-1] for name in layout.content(other.id)]
+    return mod_problems(head.get('masters') or [], header_masters(source.records), parent,
+                        source.pin.file, source.pin.size)
+
+
 def expected(layout: Tree, layer: str) -> list[tuple[Path, list[str], list[str]]]:
     """Each plugin directory of the layer with the English masters it loads
     on (the layer's, up to the one it translates) and the Spanish content
@@ -108,6 +148,13 @@ def main(argv: list[str]) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     found: list[str] = []
+    overlay = layout.layer(layer).overlay
+    if overlay is not None:
+        found = [f'{overlay}: {why}' for why in mod_header(layout, layer)]
+        for line in found:
+            print(line)
+        print(f'headers: {len(found)} problems, 1 plugins')
+        return 1 if found else 0
     plugins = expected(layout, layer)
     for directory, english, spanish in plugins:
         head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]

@@ -68,8 +68,14 @@ class MergeOrderTests(unittest.TestCase):
         split.join(str(self.tree.plugin_dirs('core')[0]), str(joined))
         esp.plugin(self.tree.out('core') / f'{fx.PLUGIN_DIR}.esp', [f'{fx.MASTER}.esm'],
                    esp.dialogue(json.loads(joined.read_text(encoding='utf-8'))))
-        esp.plugin(self.tree.out('ed') / fx.MOD, [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp'],
-                   esp.dialogue(self.built))
+        # The English mod as a plugin file, and the plugin on it as the
+        # build ships it, each line twice (plan/261111-1152/PO2).
+        fx.plugin_source(self.tree, 'ed', esp.dialogue(records))
+        shipped = fx.write_shipped(self.tree, 'ed', self.built)
+        self.assertEqual(sum(1 for r in shipped if r.get('type') == 'DialogueInfo'),
+                         2 * sum(1 for r in self.built if r.get('type') == 'DialogueInfo'))
+        esp.plugin(self.tree.out('ed') / fx.OVERLAY,
+                   [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp', fx.MOD], esp.dialogue(shipped))
 
     def test_our_merge_and_openmws_agree_on_every_topic_of_both_builds(self) -> None:
         for name in ('core', 'ed'):
@@ -77,26 +83,28 @@ class MergeOrderTests(unittest.TestCase):
                 found, topics = merge_order.check(self.tree, name)
                 self.assertEqual(found, [])
                 self.assertGreaterEqual(topics, 3)
-        # The mod's build moved `c` first (and `b` after it, as the mod's
-        # English orders them), deleted `k1` and holds no `n`;
-        # `otro`, which it does not touch, keeps core's order.
+        # The mod's build moved `c` first, deleted `k1` and holds no `n`;
+        # `a2`'s prev_id names the refused `n`, which no plugin holds, so
+        # it goes last and `b` after it. `otro`, which it does not touch,
+        # keeps core's order.
         state = merge.load(merge_order.files(self.tree, 'ed'))
         orders = merge_order.ours(state)
-        self.assertEqual(orders['rumores'][1], ['c', 'b', 'a2'])
+        self.assertEqual(orders['rumores'][1], ['c', 'a2', 'b'])
         self.assertEqual(orders['kept'][1], ['k2'])
         self.assertEqual(orders['otro'][1], ['o1', 'o2'])
 
     def test_a_break_in_our_order_fails_naming_the_topic_and_line(self) -> None:
-        def append(order: merge.InfoOrder, rec: merge.Record, file: str) -> None:
-            # A broken merge: every line goes last, whatever its prev_id.
+        def in_place(order: merge.InfoOrder, rec: merge.Record, file: str) -> None:
+            # A broken merge: a known line stays where it is, whatever its
+            # prev_id, so the first copy of a line moves nothing.
             key = merge.fold(rec.get('id'))
-            if key in order.lines:
-                order._unlink(key)
+            known = key in order.lines
             order.lines[key] = merge.Line(rec, file, merge.deleted(rec))
-            order._link_before(key, None)
-        with patch.object(merge.InfoOrder, 'insert', append):
+            if not known:
+                order._link_before(key, None)
+        with patch.object(merge.InfoOrder, 'insert', in_place):
             found, _topics = merge_order.check(self.tree, 'ed')
-        self.assertEqual(found, ['ed: topic rumores: line 2: ours a2, OpenMW b'])
+        self.assertIn('ed: topic rumores: line 1: ours a2, OpenMW c', found)
 
     def test_a_line_inserted_into_a_topic_sits_where_openmw_puts_it(self) -> None:
         found, _topics = merge_order.check(self.tree, 'core')
@@ -120,11 +128,11 @@ class MergeOrderTests(unittest.TestCase):
         # The errata moves core's `o2` before `o1`, over core and the mod.
         write(self.tree.place('core', 'errata'), '')
         errata = [fx.header([[f'{fx.MASTER}.esm', 0], [f'{fx.PLUGIN_DIR}.esp', 0],
-                             [fx.MOD, 0]]),
+                             [fx.OVERLAY, 0]]),
                   fx.topic('otro'), fx.info('o2', '', 'Dos.', 'o1')]
         write(self.tree.tmp('core') / f'{ERRATA_PLUGIN}.json', json.dumps(errata))
         esp.plugin(self.tree.out('core') / f'{ERRATA_PLUGIN}.esp',
-                   [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp', fx.MOD], esp.dialogue(errata))
+                   [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp', fx.OVERLAY], esp.dialogue(errata))
         self.assertEqual([name for name, _order in merge_order.builds(
             self.tree, 'core', os.environ['MW_DATA'])], ['core', 'errata'])
         found, _topics = merge_order.check(self.tree, 'core')

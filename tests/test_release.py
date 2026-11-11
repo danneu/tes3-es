@@ -242,7 +242,7 @@ class BundleTests(unittest.TestCase):
         write(self.tree.place('core', 'ini-built'), '')
         write(self.tree.place('core', 'font'), '')
         for layer, plugin in (('core', 'M (es).esp'), ('core', f'{layout.ERRATA_PLUGIN}.esp'),
-                              ('pfp', 'P.esm'), ('ed', 'E.ESP')):
+                              ('pfp', 'P (es).esp'), ('ed', 'E (es).esp')):
             write(self.tree.out(layer) / plugin, plugin)
         env = isolated_git_env()
         for args in (['init', '-q'], ['add', '.']):
@@ -263,13 +263,13 @@ class BundleTests(unittest.TestCase):
                          ('core-completo', 'core-completo', '1.0.0'))
         files = sorted(p.relative_to(item.folder).as_posix()
                        for p in item.folder.rglob('*') if p.is_file())
-        self.assertEqual(files, ['E.ESP', 'Fe de erratas (es).esp', 'Fonts/TES3ES_Cards.omwfont',
-                                 'LEEME.txt',
-                                 'M (es).esp', 'P.esm', 'VERSION', 'pegar-en-openmw.cfg'])
+        self.assertEqual(files, ['E (es).esp', 'Fe de erratas (es).esp',
+                                 'Fonts/TES3ES_Cards.omwfont', 'LEEME.txt',
+                                 'M (es).esp', 'P (es).esp', 'VERSION', 'pegar-en-openmw.cfg'])
         self.assertEqual((item.folder / 'LEEME.txt').read_text(), 'completo 1.0.0\n')
         block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
         self.assertEqual([line for line in block if line.startswith('content=')],
-                         ['content=M (es).esp', 'content=P.esm', 'content=E.ESP',
+                         ['content=M (es).esp', 'content=P (es).esp', 'content=E (es).esp',
                           'content=Fe de erratas (es).esp'])
         self.assertIn('data="/ruta/completa/a/core-completo"', block)
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
@@ -290,6 +290,14 @@ class BundleTests(unittest.TestCase):
         self.assertLess(data.index(f'data="{self.tree.place("core", "assets")}"'),
                         data.index(f'data="{self.tree.place("pfp", "assets")}"'))
         self.assertNotIn(f'data="{self.tree.place("ed", "assets")}"', data)
+
+    def test_a_folder_that_holds_an_english_mods_plugin_name_is_refused(self) -> None:
+        # plan/261111-1152/I5: it would take the English file's place.
+        self.assertTrue((release.stage(self.tree, 'pfp').folder / 'P (es).esp').is_file())
+        with patch.object(release.mod_release, 'assemble',
+                          lambda layout, layer, folder: write(folder / 'P.esm', 'x')):
+            with self.assertRaisesRegex(ValueError, 'P.esm, the name of an English mod'):
+                release.stage(self.tree, 'pfp')
 
     def test_a_clip_two_layers_ship_stops_the_bundle(self) -> None:
         self.add_clip('core')

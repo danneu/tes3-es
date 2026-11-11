@@ -1611,7 +1611,8 @@ def write_pfp(path: Path, values: dict[int, str]) -> int:
 def set_header(layer: str | None, count: int) -> Record:
     """The errata's header (DEC-0534(3)): every plugin of the set as a
     master, in load order, whether or not a record comes from it: the
-    English masters, core's plugins, then each mod layer's, each with the
+    English masters, core's plugins, then each mod layer's (its overlay,
+    which masters its English mod, plan/261111-1152/D1), each with the
     size of its built file (0 before it is built; the engine compares
     names only, components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices).
     The set is fixed, so the errata loads after it and nowhere else."""
@@ -1628,7 +1629,7 @@ def set_header(layer: str | None, count: int) -> Record:
     masters: list[list[Any]] = [[name, english[name]]
                                 for name in sorted(english, key=lambda n: rank[n.lower()])]
     built = [layout.out(layer) / f'{d.name}.esp' for d in layout.plugin_dirs(layer)]
-    built += [layout.out(item.id) / str(item.mod) for item in layout.descendants(layer)
+    built += [layout.out(item.id) / str(item.overlay) for item in layout.descendants(layer)
               if item.mod is not None]
     masters += [[path.name, path.stat().st_size if path.is_file() else 0] for path in built]
     return {'type': 'Header', 'flags': '', 'version': base.get('version', 1.3),

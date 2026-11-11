@@ -1,8 +1,10 @@
 """The `load-order` check: a mod layer's plugin, merged as OpenMW merges it.
 
-Plan D7, I1, I3, I7, G3-G5. Replays the release's content order through the
-engine's merge (tools/mods/merge.py): the English masters, the parent's
-content, then the layer's plugin. The final state must hold:
+Plan D7, I1, I3, I7, G3-G5. Replays a release's content order through the
+engine's merge (tools/mods/merge.py): the English masters, the English mod
+(right after them, as a player who installed it first has it), the
+parent's content, then the layer's plugin as it ships, on the English mod
+(tools/mods/overlay.py, plan/261111-1152/D1). The final state must hold:
 
   - no refused file, no INFO with no dialogue, no INFO after a DELETED DIAL;
   - no live topic whose English id the parent erases (a renamed topic);
@@ -17,14 +19,16 @@ content, then the layer's plugin. The final state must hold:
     source writes is live under the parent's name, every path grid live
     from the plugin, and every reference the plugin writes live from it
     where it writes it (or gone, where it deletes one); no English interior
-    the parent renames holds a reference the parent leaves out of it; and
+    the parent renames holds a reference the parent, read without the
+    English mod, leaves out of it; and
     no RefNum the plugin writes is live in two cells, as the engine's
     reference registry holds one object per RefNum (plan AR2). Only the
     cells the plugin can change are modeled.
 
 A mod layer that loads after others (tools/layout.py#Tree.loads_after,
-plan D7 and I6) is replayed a second time after them, each with its built
-plugin (a draft's placed one, as below), in tree order (`combined`): no refused file, no topic the parent
+plan D7 and I6) is replayed a second time after them, each English mod
+after the masters and each plugin as it ships (a draft's from its placed
+records, as below), in tree order (`combined`): no refused file, no topic the parent
 erases live again, every record of each layer live from the last layer
 that emits it (or gone, where that one deletes it), and every touched topic
 holding each layer's target order among its own lines that are live. Its
@@ -33,8 +37,8 @@ cells are left to the replay of each layer alone.
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
 proven before P5 translates them. The plugin's header masters list the
-parent plugins it needs, so a plugin loaded without them or before them is
-refused (plan E3). Prints one line per problem, then
+parent plugins it needs and the English mod, so a plugin loaded without
+them or before them is refused (plan E3). Prints one line per problem, then
 `load-order: N problems, F files`.
 
 Usage: python3 -m tools.checks.load_order --layer ID
@@ -48,7 +52,7 @@ from typing import Any
 
 from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree, tree
-from tools.mods import generate, merge, source as mod_source, topic_order
+from tools.mods import generate, merge, overlay, source as mod_source, topic_order
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
@@ -77,10 +81,11 @@ WORLD = ('Cell', 'PathGrid')
 
 
 def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
-                   renamed: set[str]) -> list[str]:
+                   renamed: set[str], english: frozenset[str] = frozenset()) -> list[str]:
     """The cell problems of the module docstring. `renamed` are the cell
-    keys of the English interiors the parent renames. A refused plugin
-    writes nothing, which `load` reports."""
+    keys of the English interiors the parent renames, and `english` the
+    English mods (folded): what the parent gives a cell is read without
+    them. A refused plugin writes nothing, which `load` reports."""
     loaded, _problems = merge.loadable(files)
     at = next((n for n, item in enumerate(loaded) if merge.fold(item.name) == merge.fold(plugin)),
               None)
@@ -105,8 +110,14 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
     cells = merge.Cells(watch=frozenset(watch))
     for item in loaded[:at]:
         cells.load(item)
-    names = {key[1]: cells.name(key[1]) for key, _gone in keys if key[0] == 'Cell'}
-    before = {key: set(cells.cells[key].live()) if key in cells.cells else set()
+    parent = cells
+    if any(merge.fold(item.name) in english for item in loaded[:at]):
+        parent = merge.Cells(watch=frozenset(watch))
+        for item in loaded[:at]:
+            if merge.fold(item.name) not in english:
+                parent.load(item)
+    names = {key[1]: parent.name(key[1]) for key, _gone in keys if key[0] == 'Cell'}
+    before = {key: set(parent.cells[key].live()) if key in parent.cells else set()
               for key in renamed}
     for item in loaded[at:]:
         cells.load(item)
@@ -163,14 +174,17 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
 def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
           erased: set[str], parent: merge.State, built: dict[Key, Record],
           targets: dict[str, list[str]] | None = None,
-          renamed: set[str] | None = None) -> list[str]:
+          renamed: set[str] | None = None,
+          english: frozenset[str] = frozenset()) -> list[str]:
     """Every problem of the merged state of `files` for the plugin named
     `plugin` (see the module docstring). `keys` are the source's records'
     mapped keys, each with whether the source deletes it, `erased` the
     English topic ids the parent erases, `parent` the state without the
-    plugin, `built` the plugin's records by key, whose text the live ones
-    must carry, and `targets` each touched topic's target order (folded
-    topic -> ids); a touched topic without one keeps the parent's order."""
+    plugin or the English mod, `built` the plugin's records by key, whose
+    text the live ones must carry, `targets` each touched topic's target
+    order (folded topic -> ids), a touched topic without one keeping the
+    parent's order, and `english` the English mods among `files`
+    (folded)."""
     state = merge.load(files)
     out = list(state.problems)
     for topic in sorted(erased & set(state.topics)):
@@ -209,7 +223,7 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
                           "(the mod's English order mapped to the parent)") + ': '
                        + ', '.join(moved[:5]))
     if renamed is not None or any(key[0] in WORLD for key, _gone in keys):
-        out += world_problems(files, plugin, keys, renamed or set())
+        out += world_problems(files, plugin, keys, renamed or set(), english)
     return out
 
 
@@ -246,7 +260,9 @@ def target_orders(maps: Maps, records: list[Record], refused: dict[str, str]
 @dataclass
 class Live:
     """The dialogue the engine holds once the release order loads a mod
-    layer's built plugin (`live_dialogue`): `records`, each topic the
+    layer's plugin (`live_dialogue`), read from its build's records alone
+    in the English mod's place, which `problems` proves gives the shipped
+    plugin's end state: `records`, each topic the
     plugin writes as its Dialogue record and then its live lines in the
     merged order, each line's prev_id and next_id set to its neighbours
     there (the engine keeps only the order), and the Python ids of the
@@ -307,25 +323,29 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         return []
     maps = maps or Maps(layout, layer)
     shown = ' + '.join([str(maps.parent)] + [item.id for item in chain])
-    files = maps.english_files + maps.parent_files
+    english: list[merge.File] = []
+    plugins: list[merge.File] = []
     keys: dict[Key, tuple[str, bool]] = {}
     targets: list[dict[str, list[str]]] = []
     out: list[str] = []
     for item in chain:
-        assert item.mod is not None
-        built = generate.read_placed(layout, item.id)
-        files = files + [plugin_file(item.mod, built)]
+        assert item.overlay is not None
         mine = maps if item.id == layout.layer(layer).id else maps.sibling(item.id)
         source = mod_source.load(layout, item.id)
+        mod, size = overlay.english_file(layout, item.id, source)
+        english.append(mod)
+        plugins.append(plugin_file(item.overlay, overlay.records(
+            generate.read_placed(layout, item.id), mod, size,
+            mine.english_files + mine.parent_files)))
         for rec, dial in generate.emitted_source(layout, item.id, source.records):
             for key, gone in generate.mapped_states(mine, rec, dial):
                 if key[0] != 'Header' and key[0] not in WORLD:
-                    keys[key] = (item.mod, gone)  # a later layer's record wins
+                    keys[key] = (item.overlay, gone)  # a later layer's record wins
         found, missed = target_orders(mine, source.records,
                                       generate.read_refused(layout, item.id))
         out += missed
         targets.append(found)
-    state = merge.load(files)
+    state = merge.load(maps.english_files + english + maps.parent_files + plugins)
     out += list(state.problems)
     for topic in sorted(maps.erased_topics & set(state.topics)):
         out.append(f'the topic {state.topics[topic].record.get("id")!r}, which the parent '
@@ -357,7 +377,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     maps = Maps(layout, layer)
-    name = layout.layer(layer).mod
+    name = layout.layer(layer).overlay
     assert name is not None
     source = mod_source.load(layout, layer)
     built = generate.read_built(layout, layer)
@@ -368,10 +388,13 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
                                    generate.read_refused(layout, layer))
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
-    files = maps.english_files + maps.parent_files + [plugin_file(name, placed)]
+    mod, size = overlay.english_file(layout, layer, source)
+    shipped = overlay.records(placed, mod, size, maps.english_files + maps.parent_files)
+    files = (maps.english_files + [mod] + maps.parent_files + [plugin_file(name, shipped)])
     renamed = {'int:' + english for english in maps.world.clones}
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
-                          targets, renamed) + combined(layout, layer, maps), len(files))
+                          targets, renamed, frozenset({merge.fold(mod.name)}))
+            + combined(layout, layer, maps), len(files))
 
 
 def main(argv: list[str] | None = None) -> int:

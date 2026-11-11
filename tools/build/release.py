@@ -340,7 +340,19 @@ def stage(layout: Tree, layer: str) -> Staged:
         mod_release.assemble(layout, item.id, folder)
     else:
         assemble_translation(layout, item.id, folder)
+    no_english_mod(layout, folder)
     return Staged(item.id, item.release, item.version, folder, content_hash(folder))
+
+
+def no_english_mod(layout: Tree, folder: Path) -> None:
+    """Refuse a release folder that holds a file named as an English mod's
+    plugin (plan/261111-1152/I5): it would take the English file's place,
+    and the plugin that loads on it would load on ours."""
+    english = {str(item.mod).lower() for item in layout.mods()}
+    found = sorted(path.name for path in folder.iterdir() if path.name.lower() in english)
+    if found:
+        raise ValueError(f'{folder.name} holds {", ".join(found)}, the name of an English mod\'s '
+                         'plugin; a mod layer ships its plugin under its own name')
 
 
 def stage_bundle(layout: Tree, name: str) -> Staged:
@@ -350,6 +362,7 @@ def stage_bundle(layout: Tree, name: str) -> Staged:
     folder = layout.tmp(root.id) / 'release' / name
     shutil.rmtree(folder, ignore_errors=True)
     assemble_bundle(layout, folder)
+    no_english_mod(layout, folder)
     return Staged(name, name, root.version, folder, content_hash(folder))
 
 

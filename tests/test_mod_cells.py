@@ -13,7 +13,7 @@ import mod_fixture as fx
 from fixture_layers import write
 from test_mod_layer import Fixture
 from tools.checks import cell_parity, check_esm_reverts, load_order, mod_coverage
-from tools.mods import cells, generate, merge
+from tools.mods import cells, generate, merge, overlay
 from tools.mods.renames import Maps
 from tools.tree import keeps
 
@@ -165,6 +165,18 @@ class CheckTests(CellFixture):
         self.assertEqual([f.line() for f in check_esm_reverts.mod_findings('ed')], [])
         self.assertEqual(self.parity(), [])
 
+    def test_shipped_records_without_a_lines_first_copy_fail(self) -> None:
+        # plan/261111-1152/E7: both copies of a line share one store key, so
+        # only the comparison with the overlay of the built records sees it.
+        self.built()
+        path = generate.shipped_json(self.tree, 'ed')
+        shipped = json.loads(path.read_text())
+        first = next(n for n, r in enumerate(shipped) if r.get('prev_id') == overlay.NOWHERE)
+        del shipped[first]
+        path.write_text(json.dumps(shipped))
+        self.assertIn('the shipped records differ from the overlay of the records; run the build',
+                      mod_coverage.problems(self.tree, 'ed')[0])
+
     def test_esm_reverts_counts_the_clone_refnums_and_the_renames(self) -> None:
         self.built()
         tally: collections.Counter[str] = collections.Counter()
@@ -235,6 +247,35 @@ class LoadOrderTests(CellFixture):
                       'references the parent leaves out of it', found)
         self.assertIn("Cell:ext:1,2 is named 'Rock'; the parent names it 'Roca'", found)
         self.assertIn('PathGrid:int:sala is not live', found)
+
+    def at_release(self, shipped: list[Record]) -> list[str]:
+        """The world problems of the shipped plugin on its English mod,
+        which loads right after its masters (plan/261111-1152/D2)."""
+        maps = Maps(self.tree, 'ed')
+        english, _size = overlay.english_file(self.tree, 'ed')
+        records = fx.source() + mod_cells()
+        keys = [state for r, d in generate.with_dialogue(records)
+                for state in generate.mapped_states(maps, r, d)]
+        files = [*maps.english_files, english, *maps.parent_files,
+                 load_order.plugin_file(fx.OVERLAY, shipped)]
+        renamed = {'int:' + english for english in maps.world.clones}
+        return load_order.world_problems(files, fx.OVERLAY, keys, renamed,
+                                         frozenset({merge.fold(fx.MOD)}))
+
+    def test_the_overlay_deletes_what_the_english_mod_places_at_release(self) -> None:
+        # plan/261111-1152/D3: the English Hall's references come back unless
+        # the overlay deletes each under its RefNum.
+        self.make_cells()
+        shipped = generate.generate(self.tree, 'ed').shipped(self.tree, 'ed')
+        self.assertEqual(self.at_release(shipped), [])
+        hall = next(r for r in shipped
+                    if r['type'] == 'Cell' and merge.cell_key(r) == 'int:hall')
+        # Core deletes a and b after the English mod; z is the mod's own.
+        hall['references'] = [r for r in hall['references'] if r['id'] != 'z']
+        self.assertEqual(self.at_release(shipped), [
+            "the English interior 'hall', which the parent renames, holds 1 references the "
+            'parent leaves out of it',
+            'reference mod.esp#7 is live in 2 cells: int:hall, int:sala'])
 
     def test_one_refnum_in_two_cells_is_a_problem(self) -> None:
         self.make_cells()

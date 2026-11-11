@@ -1,6 +1,6 @@
 import unittest
 
-from tools.checks.headers import header_problems, problems
+from tools.checks.headers import header_problems, mod_problems, problems
 
 ENGLISH = ['Morrowind.esm', 'Tribunal.esm', 'Bloodmoon.esm']
 
@@ -59,6 +59,38 @@ class HeaderProblemsTests(unittest.TestCase):
     def test_a_spanish_master_size_is_reported(self) -> None:
         found = header_problems(self.header('Esm', 38657986), ENGLISH[:1], ['Morrowind (es).esp'])
         self.assertEqual(found, ['master Morrowind (es).esp has size 38657986, not 0'])
+
+
+
+class ModProblemsTests(unittest.TestCase):
+    """plan/261111-1152/PO4: a mod layer's plugin masters its English mod
+    last, at the pin's size, so the engine refuses it without the mod or
+    before it."""
+    PARENT = ['Morrowind (es).esp', 'Tribunal (es).esp']
+
+    def found(self, masters: list[list[object]]) -> list[str]:
+        return mod_problems(masters, ENGLISH[:2], self.PARENT, 'Mod.ESP', 300)
+
+    def test_the_english_mod_last_at_its_size_passes(self) -> None:
+        self.assertEqual(self.found([['Morrowind.esm', 1], ['Tribunal.esm', 2],
+                                     ['Tribunal (es).esp', 0], ['Mod.ESP', 300]]), [])
+
+    def test_a_missing_or_misplaced_english_mod_is_reported(self) -> None:
+        for masters in ([['Morrowind.esm', 1], ['Tribunal.esm', 2], ['Tribunal (es).esp', 0]],
+                        [['Morrowind.esm', 1], ['Tribunal.esm', 2], ['Mod.ESP', 300],
+                         ['Tribunal (es).esp', 0]]):
+            with self.subTest(masters=masters):
+                self.assertIn('does not name the English mod Mod.ESP last', self.found(masters))
+
+    def test_another_size_is_reported(self) -> None:
+        self.assertEqual(self.found([['Morrowind.esm', 1], ['Tribunal.esm', 2], ['Mod.ESP', 30]]),
+                         ["master Mod.ESP has size 30, not the pin's 300"])
+
+    def test_a_parent_plugin_out_of_order_is_reported(self) -> None:
+        found = self.found([['Morrowind.esm', 1], ['Tribunal.esm', 2], ['Tribunal (es).esp', 0],
+                            ['Morrowind (es).esp', 0], ['Mod.ESP', 300]])
+        self.assertEqual(len(found), 1)
+        self.assertIn('not parent plugins in load order', found[0])
 
 
 if __name__ == '__main__':

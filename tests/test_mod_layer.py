@@ -59,6 +59,7 @@ class Fixture(unittest.TestCase):
         """The plugin's JSON as given, and the strings report a build of the
         current store writes beside it."""
         write(generate.built_json(self.tree, 'ed'), json.dumps(records, ensure_ascii=False))
+        fx.write_shipped(self.tree, 'ed', records)
         try:
             made = generate.Generator(self.tree, 'ed').run().strings
         except generate.GenerateError:
@@ -96,7 +97,7 @@ class LayoutTests(Fixture):
     def test_a_mod_layer_declares_one_generated_plugin_and_no_plugin_directory(self) -> None:
         tree = self.make()
         self.assertEqual(tree.layer('ed').mod, fx.MOD)
-        self.assertEqual(tree.content('ed'), [fx.MOD])
+        self.assertEqual(tree.content('ed'), [fx.OVERLAY])
         self.assertEqual(tree.plugin_dirs('ed'), [])
         self.assertEqual([item.id for item in tree.mods()], ['ed'])
         self.assertEqual([item.id for item in tree.descendants('core')], ['ed'])
@@ -653,7 +654,7 @@ class DialogueOrderTests(Fixture):
         # A plugin that leaves the line live fails both checks.
         line['flags'] = ''
         self.write_built(built)
-        self.assertIn('DialogueInfo:rumores:b is live from Mod.ESP; Mod.ESP deletes it',
+        self.assertIn(f'DialogueInfo:rumores:b is live from {fx.OVERLAY}; {fx.OVERLAY} deletes it',
                       load_order.problems(self.tree, 'ed')[0])
         self.assertIn('the plugin holds DialogueInfo:rumores:b live, which its source record '
                       'deletes', mod_coverage.record_problems(
@@ -1222,9 +1223,10 @@ class SplitCheckTests(Fixture):
                 for rec in json.loads(path.read_text(encoding='utf-8'))]
         esp.plugin(self.tree.out('core') / f'{fx.PLUGIN_DIR}.esp', [f'{fx.MASTER}.esm'],
                    esp.scripts(core), size=fx.CORE_SIZE)
+        fx.plugin_source(self.tree, 'ed', esp.scripts(mod_source_lib.load(self.tree, 'ed').records))
         built = json.loads(generate.built_json(self.tree, 'ed').read_text(encoding='utf-8'))
-        esp.plugin(self.tree.out('ed') / fx.MOD, [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp'],
-                   esp.scripts(built))
+        esp.plugin(self.tree.out('ed') / fx.OVERLAY,
+                   [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp', fx.MOD], esp.scripts(built))
 
     def speaker_findings(self) -> list[speaker_sex.Finding]:
         self.inspectable()

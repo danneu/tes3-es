@@ -1,9 +1,10 @@
 """Generate a mod layer's plugin: the English mod rebased onto its parent.
 
-Plan D1, D2 and D6: the build writes one plugin under the English mod's own
-file name. Every record is the pinned source's record (tools/mods/source.py)
-with its visible strings from the layer's own records (tools/mods/store.py)
-or the parent's, and its ids mapped through the parent's renames
+Plan D1, D2 and D6 (its name and place are plan/261111-1152/D1's): the
+build writes one plugin. Every record is the pinned source's record
+(tools/mods/source.py) with its visible strings from the layer's own
+records (tools/mods/store.py) or the parent's, and its ids mapped through
+the parent's renames
 (tools/mods/renames.py); no record is stored whole, so a later parent edit
 reaches the plugin on the next build, and no non-text field can drift from
 the mod. The rules, per record class:
@@ -73,8 +74,11 @@ in a report beside the built JSON (`refusal_report`), and lists the
 store's problems there too: nothing is dropped silently (plan I1). Every
 visible string the build resolves or refuses is written beside it as well
 (`strings_report`), which the text gates, `just ctx` and batch-extract read.
-The build writes the records alone; tools/mods/pack.py packs them into the
-plugin file (plan/261105-0615/D1).
+The build writes the records, and beside them the records as the plugin
+ships them, an overlay on the English mod under its own name
+(tools/mods/overlay.py, plan/261111-1152/D1); tools/mods/pack.py packs
+those into the plugin file (plan/261105-0615/D1). The checks that replay
+the records alone name them as the English mod (tools/layout.py#Layer.mod).
 
 Usage: python3 -m tools.mods.generate build --layer ID
        python3 -m tools.mods.generate prune --layer ID   (deletes the store's
@@ -99,8 +103,8 @@ from typing import Any
 from tools.checks import cell_refs
 from tools.checks.check_esm_reverts import ADDTOPIC, header_masters, line_ids
 from tools.layout import Tree, tree
-from tools.mods import (cells, merge, overrides, source as mod_source, store as mod_store,
-                        topic_order)
+from tools.mods import (cells, merge, overlay, overrides, source as mod_source,
+                        store as mod_store, topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
 from tools.tree import align, keeps, said as said_table
@@ -955,6 +959,14 @@ class Generated:
     problems: list[str] = field(default_factory=list)
     strings: list[Resolved] = field(default_factory=list)
     placed: list[Record] = field(default_factory=list)
+    # The English mod and the files under it that `shipped` reads.
+    source: mod_source.Source | None = None
+    base: list[merge.File] = field(default_factory=list)
+
+    def shipped(self, layout: Tree, layer: str) -> list[Record]:
+        """The shipped plugin's records (tools/mods/overlay.py#records)."""
+        english, size = overlay.english_file(layout, layer, self.source)
+        return overlay.records(self.records, english, size, self.base)
 
 
 @dataclass
@@ -1197,7 +1209,8 @@ class Generator:
             raise GenerateError('\n'.join(errors))
         return Generated([header] + records, self.sources, refused, problems,
                          unique(self.texts.strings),
-                         [dict(header, num_objects=len(placed))] + placed)
+                         [dict(header, num_objects=len(placed))] + placed,
+                         self.source, self.maps.english_files + self.maps.parent_files)
 
     def place(self, segments: list[Segment]) -> list[str]:
         """Set each placed INFO's prev_id and next_id from its Spanish
@@ -1914,6 +1927,23 @@ def read_built(layout: Tree, layer: str) -> list[Record]:
     return data
 
 
+def shipped_json(layout: Tree, layer: str) -> Path:
+    """The records as the plugin ships them, an overlay on the English mod
+    (tools/mods/overlay.py#records), beside the built JSON: the pack packs
+    them, and `merge-order` and `headers` read them."""
+    return built_json(layout, layer).with_suffix('.shipped.json')
+
+
+def read_shipped(layout: Tree, layer: str) -> list[Record]:
+    path = shipped_json(layout, layer)
+    if not path.is_file():
+        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(data, list):
+        raise GenerateError(f'{path}: not a record list')
+    return data
+
+
 def placed_json(layout: Tree, layer: str) -> Path:
     """A draft's placed plugin (`Generated.placed`) beside the built JSON;
     a layer that is not a draft writes none, its plugin being the same."""
@@ -2056,7 +2086,8 @@ def build(layout: Tree, layer: str) -> int:
     draft = layout.layer(name).draft
     try:
         made = generate(layout, name)
-    except GenerateError as error:
+        shipped = made.shipped(layout, name)
+    except (GenerateError, overlay.OverlayError) as error:
         for line in str(error).splitlines():
             print(f'generate: {line}', file=sys.stderr)
         print(f'generate: nothing built', file=sys.stderr)
@@ -2064,6 +2095,8 @@ def build(layout: Tree, layer: str) -> int:
     # The files the checks read beside the records: replaced with them, so
     # a failed or cut build leaves the last build's whole (`publish`).
     sides: dict[Path, str | None] = {strings_report(layout, name): strings_text(made.strings),
+                                     shipped_json(layout, name): json.dumps(
+                                         shipped, indent=2, ensure_ascii=False) + '\n',
                                      placed_json(layout, name): None, report: None}
     if draft:
         total = sum(1 for rec in mod_source.load(layout, name).records

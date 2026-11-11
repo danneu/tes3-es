@@ -408,8 +408,8 @@ class ErrataTest(ErrataFixture):
         records, _result = gen.ship('core')
         self.assertEqual(records[0]['masters'],
                          [['Morrowind.esm', 7], ['Tribunal.esm', 7], ['Morrowind (es).esp', 0],
-                          ['Tribunal (es).esp', 0], ['Patch for Purists.esm', 0],
-                          ['Expansion Delay.ESP', 0]])
+                          ['Tribunal (es).esp', 0], ['Patch for Purists (es).esp', 0],
+                          ['Expansion Delay (es).esp', 0]])
 
     def test_each_dial_is_its_last_definition(self) -> None:
         # A later mod's DIAL wins over the plugin the line comes from.

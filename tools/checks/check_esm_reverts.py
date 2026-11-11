@@ -1342,7 +1342,8 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
                 count(tally, f"override {row.dev}")
         source_records.append(rec)
     masters.append(Layer(src.pin.file, header_masters(src.records), source_records))
-    # The pinned source counts as a master the plugin names: it replaces it.
+    # The pinned source counts as a master the plugin names. The build's
+    # records stand in its place, under its name (tools/layout.py#Layer.mod).
     plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])
     src_masters = header_masters(src.records)

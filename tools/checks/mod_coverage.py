@@ -14,9 +14,16 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
            (one per master for a dialogue the parent renames per master),
            and nothing else: a DELETED record only where its source record
            is DELETED, and no English id of a topic the parent erases;
-  current  the plugin, a draft's placed plugin, the refusal report and the
-           strings report are exactly what the generator makes now, so each
-           visible string it holds is the Spanish it resolves to.
+  current  the plugin, a draft's placed plugin, the shipped records, the
+           refusal report and the strings report are exactly what the
+           generator makes now, so each visible string it holds is the
+           Spanish it resolves to;
+  overlay  the plugin as it ships, on the English mod, writes every record
+           the English mod writes, live or as a delete, save the lines of a
+           topic it deletes, and deletes each reference under the English
+           record's object (tools/mods/overlay.py#uncovered,
+           plan/261111-1152/D2, plan/261111-1152/PO1,
+           plan/261111-1152/PO3).
 
 A draft layer's build refuses records instead of failing: each refusal is
 one problem here, and the record is not expected in the plugin (plan I1 of
@@ -34,7 +41,7 @@ import sys
 from typing import Any
 
 from tools.layout import Tree, tree
-from tools.mods import generate, merge, source as mod_source, store as mod_store
+from tools.mods import generate, merge, overlay, source as mod_source, store as mod_store
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
@@ -112,6 +119,23 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     except generate.GenerateError as error:
         return out + [str(error)], owned
     out += record_problems(maps, source.records, built, refused)
+    try:
+        english, size = overlay.english_file(layout, layer, source)
+        shipped = overlay.records(built, english, size, maps.english_files + maps.parent_files)
+    except overlay.OverlayError as error:
+        out.append(str(error))
+    else:
+        # A draft's refused record is one problem already, its refusal.
+        kept = merge.File(english.name, english.masters, [
+            rec for rec, dial in generate.with_dialogue(english.records)
+            if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused])
+        out += overlay.uncovered(shipped, str(layout.layer(layer).overlay), kept)
+        try:
+            if generate.read_shipped(layout, layer) != shipped:
+                out.append('the shipped records differ from the overlay of the records; '
+                           'run the build')
+        except generate.GenerateError as error:
+            out.append(str(error))
     if made is not None:
         out += current_problems(made.records, built)
         if layout.layer(layer).draft:

@@ -7,11 +7,13 @@ player's own setup -- every line outside the `# --- <release>: inicio/fin ---`
 blocks our releases paste -- and then sets each layer up as a player would
 install it: each mod layer's English source folder
 (`tools/layout.py#Tree.source`, its download unpacked there) before the
-tes3-es data, so core's art wins over the mod's; core's assets and out
-folder with its content and fallback lines; then each mod layer's out
-folder and plugin, in `tools/layout.py#Tree.mods` order, so the Spanish
-plugin shadows the English file of the same name; last the errata, which
-masters the whole set (DEC-0534). Saves go to the
+tes3-es data, so core's art wins over the mod's, and its English plugin
+right after the player's own content lines, as for a player who installed
+the mod first; core's assets and out folder with its content and fallback
+lines; then each mod layer's out folder and plugin, in
+`tools/layout.py#Tree.mods` order, which loads on the English plugin
+(plan/261111-1152/D1); last the errata, which masters the whole set
+(DEC-0534). Saves go to the
 profile's own `userdata/`; `settings.cfg` and `input_v3.xml` are copied
 from the player's config once, so later changes made in the test stay.
 
@@ -72,12 +74,14 @@ def profile(layout: Tree, user_cfg: str, out: Path) -> str:
     mods = layout.mods()
     loaded = {name.lower() for layer in layout.ordered() for name in layout.content(layer.id)}
     loaded |= {name.lower() for name in errata(layout)}
+    loaded |= {str(layer.mod).lower() for layer in mods}
     lines = own_lines(user_cfg, loaded)
     lines += ['', '# --- playtest (tools/build/playtest.py) ---',
               f'user-data={quoted(out / "userdata")}']
     lines += [f'data={quoted(layout.source(layer.id))}' for layer in mods]
     lines += [f'data={quoted(layout.path(core.id, "assets"))}',
               f'data={quoted(layout.out(core.id))}']
+    lines += [f'content={layer.mod}' for layer in mods]
     lines += [f'content={name}' for name in layout.content(core.id)]
     lines += fallback.lines(layout.path(core.id, 'ini-built'), layout.path(core.id, 'font'))
     for layer in mods:
