@@ -32,6 +32,21 @@ class OwnLinesTests(unittest.TestCase):
             'content=after.esp',
         ])
 
+    def test_keeps_content_lines_the_launcher_moved_into_a_block(self) -> None:
+        cfg = ('data="/games/Data Files"\n'
+               '# --- tes3-es: inicio ---\n'
+               'data="/old/tes3-es"\n'
+               'content=Morrowind.esm\n'
+               'content=Morrowind (es).esp\n'
+               'content=mine.esp\n'
+               '# --- tes3-es: fin ---\n')
+        lines = playtest.own_lines(cfg, {'morrowind (es).esp'})
+        self.assertEqual(lines, [
+            'data="/games/Data Files"',
+            'content=Morrowind.esm',
+            'content=mine.esp',
+        ])
+
 
 class ProfileTests(unittest.TestCase):
     def test_install_order_of_a_player(self) -> None:

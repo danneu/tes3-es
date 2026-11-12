@@ -40,7 +40,9 @@ BLOCK = re.compile(r'^# --- (.+): (inicio|fin) ---$')
 
 def own_lines(text: str, plugins: set[str]) -> list[str]:
     """The player's lines outside our release blocks, less the keys the
-    profile sets and the content lines of the plugins it loads itself."""
+    profile sets and the content lines of the plugins it loads itself.
+    A content line of another plugin is kept even inside a block: the
+    launcher rewrites the file and gathers every content line at its end."""
     out: list[str] = []
     inside = False
     for line in text.splitlines():
@@ -48,12 +50,13 @@ def own_lines(text: str, plugins: set[str]) -> list[str]:
         if found:
             inside = found.group(2) == 'inicio'
             continue
-        if inside:
-            continue
         key, _, value = line.partition('=')
+        content = key.strip() == 'content'
+        if inside and not content:
+            continue
         if key.strip() in OWN_KEYS:
             continue
-        if key.strip() == 'content' and value.strip().lower() in plugins:
+        if content and value.strip().lower() in plugins:
             continue
         out.append(line)
     return out

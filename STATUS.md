@@ -72,7 +72,8 @@ earlier owner call go to the owner.
   ours on top. Each note names the English version its plugin is built for
   (plan/261111-1152/AR7). The owner ruled on 2026-11-11 that 0.0.7 waits
   for its in-game passes (plan/261111-1152/PO5, plan/261111-1152/PO6),
-  which stay the owner's.
+  which stay the owner's. Seen by the owner on 2026-11-11, with the
+  English mod before core: `Pueblo Maldito` once, in Spanish.
 - **Mod zips on the Nexus page** (owner, 2026-11-11; plan/261111-1152/D9).
   `patch-for-purists-es` and `expansion-delay-es` ship as optional files
   of the `tes3-es` page from 0.0.7.
@@ -91,9 +92,10 @@ earlier owner call go to the owner.
   zip ships its layer's errata, named for players "<English name> -
   correcciones extra (es)", the checks prove each one on its chain, and
   OpenMW gives the full set the same records as the old whole-set errata
-  (plan/261111-1730/E11). Left for the owner: play the zips, core alone
-  and with Patch for Purists, and see a fixed record read fixed
-  (plan/261111-1730/PO8). A later idea: send its rows to Patch for
+  (plan/261111-1730/E11). The owner saw on 2026-11-11, with Patch for
+  Purists loaded, Brerama Selas as a woman, and the launcher untick the
+  mod's errata with core's. Left for the owner: the same record with core
+  alone (plan/261111-1730/PO8). A later idea: send its rows to Patch for
   Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
