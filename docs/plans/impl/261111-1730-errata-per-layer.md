@@ -1,6 +1,7 @@
 # Each layer ships its own errata
 
-Status: in progress, 2026-11-11 (see Commit progress). The owner ruled on 2026-11-11 that 0.0.7, the
+Status: committed, 2026-11-11 (see Commit progress); PO8, the owner's
+in-game pass, is open. The owner ruled on 2026-11-11 that 0.0.7, the
 first public release, waits for this work: a player gets the errata's
 fixes with any set of mods, in a way that holds for many more mod layers.
 It amends DEC-0534 (the errata is built on the whole set and ships only
@@ -73,6 +74,33 @@ b72dd974).
   of D2 and D3 already place each errata after its layer's plugins; the
   file name only has to read well. A master name is matched ignoring
   ASCII case only, so the name carries no accent.
+- E11. The real OpenMW 0.52 (2026-11-11), on the zips of
+  `just release --dirty` at 0940a96a, each install set up as the zips'
+  notes say: the English mods' data and content lines first, then each
+  zip's block at the end. A global Lua script printed every dialogue
+  line with each field a log row can name (its `conditions`, speaker,
+  cell, rank, disposition and sex filters, quest flags, result script),
+  each topic's line order, and the logged fields of every NPC, creature
+  and spell (scripts, profiles and logs in the scratch `engine3/` folder
+  of the session). Every one of 13 runs loaded its plugins and finished
+  the dump, with no error in the log. PO2: the full set gives 0
+  differences of 44,035 printed records and topics against the English
+  mods plus the whole-set 0.0.6-dirty bundle of b72dd974; with the
+  English PfP after core's block, or between `Morrowind (es).esp` and
+  `Tribunal (es).esp`, it gives 0 too. With every errata line deleted, it
+  differs from both in 117 lines, all of them records the erratas carry.
+  PO3: `tes3-es` alone differs from its run without the errata in exactly
+  the log's 862 records and nothing else, and the sampled ones read as
+  the log's `now`: Brerama Selas female with a female head and hair, the
+  Wandering Pilgrim's decline entry finished, `shockball` area 5 and
+  magnitude 20, `corprus` with its appended disease resistance,
+  `centurion_spider_tga1` soul 0 and blood 2. PO4: the core-alone,
+  core-with-PfP, core-with-Expansion-Delay and full-set installs start,
+  with and without the errata. The PfP install against its run without
+  errata differs in the same 117 lines as the full set, and the
+  Expansion Delay install in the same 862 as core alone. The headers
+  name the masters of D2 and D3 (tes3conv). Not covered: the launcher's
+  untick (E9), and anything a player must see or hear (PO8).
 
 ## Decision
 
@@ -229,7 +257,7 @@ original" (the original game or the original mod?).
 
 - [x] C1. feat(errata): judge an errata on one layer's chain, a mod layer's re-carrying its overlay's records
 - [x] C2. feat(errata): each layer ships its errata, named "correcciones extra"
-- [ ] C3. docs(errata): record the OpenMW runs of the per-layer erratas
+- [x] C3. docs(errata): record the OpenMW runs of the per-layer erratas
 
 ## Implementation notes
 
@@ -277,6 +305,12 @@ original" (the original game or the original mod?).
 - C2. Core's header description says only "corrige errores del juego
   original": "en la traducción" read as fixes to the translation, the
   misreading Open questions cites against "correcciones" alone.
+- C3. The engine runs are E11. They use OpenMW 0.52, whose Lua API
+  reads a line's `conditions`, so the dump covers every field the log
+  names; a creature's `sound` row is its `baseCreature`. The dump stays
+  a scratch script, as in plan/261111-1152/E16: no check reruns it. The
+  full set also ran with the English PfP after core's block and between
+  core's plugins, the two other places PO1 replays.
 
 ## Follow Up
 

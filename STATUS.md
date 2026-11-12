@@ -87,11 +87,13 @@ earlier owner call go to the owner.
   The owner ruled that 0.0.7 gives a player the fixes with any
   set of mods, in a way that holds for many more mod layers: each layer
   ships its own errata, loaded right after its plugin. The plan is
-  `docs/plans/impl/261111-1730-errata-per-layer.md`. Its first two
-  commits are in: each zip ships its layer's errata, named for players
-  "<English name> - correcciones extra (es)", and the checks prove each
-  one on its chain. Open: the plan's OpenMW runs (its last commit)
-  and the owner's play of the zips (plan/261111-1730/PO8). A later idea: send its rows to Patch for
+  `docs/plans/impl/261111-1730-errata-per-layer.md`, now committed: each
+  zip ships its layer's errata, named for players "<English name> -
+  correcciones extra (es)", the checks prove each one on its chain, and
+  OpenMW gives the full set the same records as the old whole-set errata
+  (plan/261111-1730/E11). Left for the owner: play the zips, core alone
+  and with Patch for Purists, and see a fixed record read fixed
+  (plan/261111-1730/PO8). A later idea: send its rows to Patch for
   Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
