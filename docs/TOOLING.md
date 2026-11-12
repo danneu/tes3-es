@@ -1542,10 +1542,10 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 
 **Rejected.** Replaying the whole set in the declared order only: it would stop proving the places TOOL-0614 promises. Sampling orders: a pass would prove nothing.
 
-## TOOL-0622. The unit-test runner splits a slow module across processes (2026-11-12, amends TOOL-0523)
+## TOOL-0622. The unit-test runner splits the slow modules across processes (2026-11-12, amends TOOL-0523)
 
-**Rule.** A test module whose last run took longer than `tools/checks/unit_tests.py#SPLIT` is dealt out to several worker processes, each running its share of the tests in order. A test must pass without the tests around it; a class's fixtures run in each part.
+**Rule.** A test module named in `tools/checks/unit_tests.py#SPLIT` is dealt out to several worker processes, each running its share of the tests in order. Which tests share a process depends only on the module's source, never on a timing or the machine. A test there must pass without the tests around it. The run names any other module that took long.
 
-**Why.** Modules ran whole, so the slowest set the length of every run: `tests/test_build_record.py` took 83 seconds alone, 125 inside a pre-commit run of 145. Its 50 tests each take one to twelve seconds; none is the culprit. Split, all 2,309 tests run in 38 seconds.
+**Why.** Modules ran whole, so the slowest set the length of every run: `tests/test_build_record.py` took 83 seconds alone, 125 inside a pre-commit run of 145. Split, all tests run in about 40 seconds. A split that followed the last run's times would change between runs, and a test leaning on another would fail only sometimes.
 
-**Rejected.** Keeping modules whole for their order (TOOL-0523's choice): no module needed it, and a test that leans on its neighbours is a fault to find. Rewriting the slow tests first: the split helps every module at once.
+**Rejected.** Keeping every module whole (TOOL-0523's choice). Rewriting the slow tests first: the split helps at once.

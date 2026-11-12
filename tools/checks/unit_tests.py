@@ -1,16 +1,20 @@
 """Run the unit tests in several processes, a test module or a part of one each.
 
 Usage: python3 -m tools.checks.unit_tests [--jobs N] [--start DIR] [--times FILE]
+           [--split MODULE]...
 
 `python3 -m unittest discover -s tests` ran every module in one process,
 and the longest single job of the check set was this one. Here worker
 processes take the test modules longest first (by the time each took in
 the last run, `TIMES`, else by file size) and each loads its module as
-`discover` would (`run_module`). A module whose last run took longer
-than `SPLIT` is dealt out to several processes (`parts`), each running
-its share of the tests in their usual order, so no one module sets the
-length of the whole run; a test must therefore pass without the tests
-around it. The output is unittest's: each module's report as it ends,
+`discover` would (`run_module`). A module named in `SPLIT` is dealt out
+to several processes (`parts`), each running its share of the tests in
+their usual order, so no one module sets the length of the whole run; a
+test of such a module must pass without the tests around it. Which tests
+share a process depends only on the module's source, never on a timing
+or on the machine, so a test that leans on another fails every time. A
+module not in `SPLIT` that ran longer than `SLOW` is named at the end of
+the run. The output is unittest's: each module's report as it ends,
 then one summary. The exit code is 0 only when every module the start
 directory holds was loaded and passed.
 
@@ -31,6 +35,7 @@ import json
 import multiprocessing
 import os
 from pathlib import Path
+import re
 import sys
 import time
 import unittest
@@ -41,9 +46,17 @@ from tools.repo import ROOT
 # the result.
 TIMES = ROOT / 'tmp' / 'unit-test-times.json'
 PATTERN = 'test*.py'
-# A module whose last run took longer is split, one part per this many
-# seconds of it.
-SPLIT = 8.0
+# The modules dealt out to several processes: each ran long as a whole.
+SPLIT = frozenset({
+    'test_align_cache.py', 'test_batch_links.py', 'test_build_record.py',
+    'test_check_rebuild.py', 'test_checks.py', 'test_mod_clips.py', 'test_mod_layer.py',
+    'test_publish.py', 'test_video_build.py',
+})
+# A split module's tests per part, and the most parts it takes.
+PER_PART = 4
+MOST_PARTS = 8
+# A whole module that took longer is named as one to add to `SPLIT`.
+SLOW = 10.0
 
 
 @dataclass(frozen=True)
@@ -69,11 +82,17 @@ def tests_of(suite: unittest.TestSuite) -> list[unittest.TestCase]:
     return out
 
 
-def parts(seconds: float | None, jobs: int) -> int:
-    """How many processes share a module that last took `seconds`."""
-    if seconds is None or seconds <= SPLIT:
+def parts(start: Path, name: str, split: frozenset[str] = SPLIT) -> int:
+    """How many processes share a module: one, or for a module of `split`
+    a count from its source alone (its `def test_` lines)."""
+    if name not in split:
         return 1
-    return max(1, min(jobs, int(seconds // SPLIT) + 1))
+    try:
+        tests = len(re.findall(r'^\s+def test_', (start / name).read_text(encoding='utf-8'),
+                               re.M))
+    except OSError:
+        return 1
+    return max(1, min(MOST_PARTS, -(-tests // PER_PART)))
 
 
 def run_module(start: str, name: str, part: int = 0, count: int = 1) -> Outcome:
@@ -133,7 +152,8 @@ def jobs_default() -> int:
     return max(1, (os.cpu_count() or 2) - 1)
 
 
-def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
+def run(start: Path, jobs: int, times_path: Path = TIMES,
+        split: frozenset[str] = SPLIT) -> int:
     began = time.perf_counter()
     names = modules(start)
     if not names:
@@ -144,7 +164,7 @@ def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
     outcomes: dict[str, Outcome] = {}
     broken: list[str] = []
     context = multiprocessing.get_context('spawn')
-    shares = {name: parts(times.get(name), jobs) for name in names}
+    shares = {name: parts(start, name, split) for name in names}
     workers = min(jobs, sum(shares.values()))
     left = dict(shares)
     with ProcessPoolExecutor(max_workers=workers, mp_context=context) as pool:
@@ -184,6 +204,10 @@ def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
     skipped = sum(o.skipped for o in outcomes.values())
     for line in broken:
         print(line, file=sys.stderr)
+    for name, outcome in sorted(outcomes.items()):
+        if shares[name] == 1 and outcome.seconds > SLOW:
+            print(f'{name} took {outcome.seconds:.0f}s as one process; add it to SPLIT in '
+                  'tools/checks/unit_tests.py if its tests can run apart', file=sys.stderr)
     print('-' * 70, file=sys.stderr)
     print(f'Ran {total} tests in {len(outcomes)} modules in '
           f'{time.perf_counter() - began:.3f}s ({workers} processes)',
@@ -204,8 +228,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--jobs', type=int, default=jobs_default())
     parser.add_argument('--start', type=Path, default=Path('tests'))
     parser.add_argument('--times', type=Path, default=TIMES)
+    parser.add_argument('--split', action='append', metavar='MODULE',
+                        help='a module to split, in place of the built-in list')
     args = parser.parse_args(argv)
-    return run(args.start, max(1, args.jobs), args.times)
+    split = SPLIT if args.split is None else frozenset(args.split)
+    return run(args.start, max(1, args.jobs), args.times, split)
 
 
 if __name__ == '__main__':

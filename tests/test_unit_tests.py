@@ -44,11 +44,13 @@ class UnitTestRunnerTests(unittest.TestCase):
     def write(self, name: str, source: str) -> None:
         (self.start / name).write_text(source)
 
-    def run_tests(self, jobs: int = 2) -> subprocess.CompletedProcess[str]:
+    def run_tests(self, jobs: int = 2, split: tuple[str, ...] = ()
+                  ) -> subprocess.CompletedProcess[str]:
         env = {k: v for k, v in os.environ.items() if not k.startswith('TES3ES_')}
         return subprocess.run([sys.executable, '-m', 'tools.checks.unit_tests', '--jobs',
                                str(jobs), '--start', str(self.start), '--times',
-                               str(self.times)],
+                               str(self.times), *(arg for name in split
+                                                  for arg in ('--split', name))],
                               cwd=ROOT, env=env, capture_output=True, text=True)
 
     def test_every_module_runs_and_its_time_is_kept(self) -> None:
@@ -78,44 +80,47 @@ class UnitTestRunnerTests(unittest.TestCase):
                 self.assertIn('FAILED', done.stderr)
                 self.assertIn(word, done.stderr)
 
-    def test_a_module_that_ran_long_is_split_and_each_test_runs_once(self) -> None:
-        # Each test leaves a file named after itself and its process.
+    def test_a_split_module_runs_each_test_once_whatever_its_times(self) -> None:
+        # Each test leaves a file named after itself and the tests its
+        # process holds.
+        name = 'test_long_here.py'
+        only = frozenset({name})
         marks = self.root / 'marks'
         marks.mkdir()
-        self.write('test_long.py', 'import os, unittest\nfrom pathlib import Path\n'
+        self.write(name, 'import unittest\nfrom pathlib import Path\n'
                    'class T(unittest.TestCase):\n' + ''.join(
                        f'    def test_{n}(self):\n'
-                       f'        Path({str(marks)!r}, f"{n}-{{os.getpid()}}").touch()\n'
-                       for n in range(6)) + '    def test_fails(self):\n        self.fail()\n')
+                       f'        Path({str(marks)!r}, "{n}").touch()\n'
+                       for n in range(9)) + '    def test_fails(self):\n        self.fail()\n')
         self.write('test_short.py', PASSING)
-        self.times.write_text(json.dumps({'test_long.py': unit_tests.SPLIT * 2.5,
-                                          'test_short.py': 0.1}))
-        done = self.run_tests(jobs=4)
-        self.assertEqual(done.returncode, 1, done.stderr)
-        self.assertIn('Ran 9 tests in 2 modules', done.stderr)
-        self.assertIn('failures=1', done.stderr)
+        self.assertEqual(unit_tests.parts(self.start, name, only), 3)
+        self.assertEqual(unit_tests.parts(self.start, name), 1)
+        self.assertEqual(unit_tests.parts(self.start, 'test_short.py', only), 1)
+        for times in ({}, {name: 0.01}, {name: 500.0}):
+            for path in marks.iterdir():
+                path.unlink()
+            self.times.write_text(json.dumps(times))
+            done = self.run_tests(jobs=4, split=(name,))
+            self.assertEqual(done.returncode, 1, done.stderr)
+            self.assertIn('Ran 12 tests in 2 modules', done.stderr)
+            self.assertIn('failures=1', done.stderr)
+            self.assertEqual(sorted(path.name for path in marks.iterdir()),
+                             [str(n) for n in range(9)])
         self.assertIn('(4 processes)', done.stderr)
-        found = sorted(path.name.split('-') for path in marks.iterdir())
-        self.assertEqual([name for name, _pid in found], [str(n) for n in range(6)])
-        # One part runs every third test of the module's order (test_0 ..
-        # test_5, then test_fails, by name).
-        one = unit_tests.run_module(str(self.start), 'test_long.py', 1, 3)
-        self.assertEqual((one.run, one.failures), (2, 0))
-        last = unit_tests.run_module(str(self.start), 'test_long.py', 0, 3)
-        self.assertEqual((last.run, last.failures), (3, 1))
 
     def test_a_part_that_crashes_fails_its_module(self) -> None:
-        self.write('test_bad.py', EXITING + '    def test_other(self):\n        pass\n')
-        self.times.write_text(json.dumps({'test_bad.py': unit_tests.SPLIT * 1.5}))
-        done = self.run_tests()
+        self.write('test_bad.py', EXITING + ''.join(
+            f'    def test_other_{n}(self):\n        pass\n' for n in range(6)))
+        done = self.run_tests(split=('test_bad.py',))
         self.assertEqual(done.returncode, 1, done.stderr)
         self.assertIn('modules not run=1', done.stderr)
 
-    def test_parts_grow_with_the_last_time_up_to_the_jobs(self) -> None:
-        self.assertEqual(unit_tests.parts(None, 8), 1)
-        self.assertEqual(unit_tests.parts(unit_tests.SPLIT, 8), 1)
-        self.assertEqual(unit_tests.parts(unit_tests.SPLIT * 2.5, 8), 3)
-        self.assertEqual(unit_tests.parts(unit_tests.SPLIT * 100, 8), 8)
+    def test_every_split_module_exists_and_parts_stop_at_the_most(self) -> None:
+        for name in unit_tests.SPLIT:
+            self.assertTrue((ROOT / 'tests' / name).is_file(), name)
+        self.write('test_many.py', 'class T:\n' + '    def test_x(self): pass\n' * 200)
+        self.assertEqual(unit_tests.parts(self.start, 'test_many.py', frozenset({'test_many.py'})),
+                         unit_tests.MOST_PARTS)
 
     def test_no_modules_fails(self) -> None:
         self.assertEqual(self.run_tests().returncode, 1)
