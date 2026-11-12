@@ -740,6 +740,7 @@ has:
 
 - Guards: no two mod layers emit the same record unseen, and no keep row
   excuses a clash after either layer's change to the record changed.
+  Two layers that make the same change to a record do not clash.
 - Report: each clash prints its pin; one a row no longer excuses names
   the row and its old pin.
 - Fix: leave the record to one layer.

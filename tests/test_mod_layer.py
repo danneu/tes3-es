@@ -2144,6 +2144,13 @@ class ClashTests(Fixture):
         new['text'] = str(new['text']).replace('short y', 'short z')
         fx.write_source(self.tree, 'ed', records)
 
+    def test_two_layers_that_make_the_same_change_do_not_clash(self) -> None:
+        tree = self.make_two()
+        self.assertEqual(len(layer_clash.clashes(tree, 'ed2')), 1)  # control
+        same = next(r for r in fx.source() if r.get('id') == 'k2')
+        fx.write_source(tree, 'ed2', [fx.header([]), fx.topic('kept'), same])
+        self.assertEqual(layer_clash.clashes(tree, 'ed2'), [])
+
     def test_a_clash_fails_unless_the_later_layer_names_it(self) -> None:
         tree = self.make_two()
         self.assertEqual(layer_clash.clashes(tree, 'ed'), [])
@@ -2175,7 +2182,7 @@ class ClashTests(Fixture):
     def test_a_change_by_the_later_layer_outgrows_the_row(self) -> None:
         self.make_two()
         old = self.judge()
-        self.edit_source('ed2', lambda r: r.update(speaker_class='Scout'))
+        self.edit_source('ed2', lambda r: r.update(speaker_class='Noble'))
         self.assert_outgrown(old)
 
     def test_an_overrides_row_of_either_layer_outgrows_the_row(self) -> None:

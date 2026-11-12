@@ -4,7 +4,8 @@ Plan D7. Two mod layers that both replace one record of their parent (by
 mapped key, tools/mods/generate.py#mapped_key) cannot both win: the one
 that loads later silently drops the other's change. For a layer, every
 record it emits that an earlier mod layer (tree order) also emits is a
-clash, unless a row of the layer's `clash-keep` file (layer, record, also,
+clash, unless both make the same change to it (`change`: two official
+plugins that carry the same stray game settings, say) or a row of the layer's `clash-keep` file (layer, record, also,
 pin, note) names that earlier layer, the record's key and the clash's pin.
 
 The pin (`pin`) is a short fingerprint of what the row judged
@@ -274,6 +275,9 @@ def clashes(layout: Tree, layer: str,
         theirs = sources(layout, other, theirs_maps)
         emitted = {generate.show_key(key).lower(): key for key in set(mine) | set(theirs)}
         for key in sorted(set(mine) & set(theirs)):
+            if change(theirs_maps, theirs[key]) == change(maps, mine[key]):
+                # Both make one change, so neither drops the other's.
+                continue
             row = rows.get((other.lower(), generate.show_key(key).lower()))
             also = rests_on(row, key, maps, emitted) if row is not None else []
             out.append((other, key, pin(key, (theirs_maps, theirs), (maps, mine), also)))
