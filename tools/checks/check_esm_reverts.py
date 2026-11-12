@@ -130,6 +130,11 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
     "ED": {
         "header": ("DEV-ED-1", "DEV-ED-2"),
     },
+    "ADA": {
+        "header": ("DEV-ADA-1", "DEV-ADA-2"),
+        "cell-rename": ("DEV-ADA-3",),      # core's renames carried to the plugin
+        "clone-ref": ("DEV-ADA-3",),        # a renamed interior's reference on the clone's RefNum
+    },
 }
 # What the plugins ship beside their records, which this check never reads,
 # by the entry that states it; each entry must be live.

@@ -1,0 +1,14 @@
+# Records adamantiumarmor emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). adamantiumarmor loads after Patch for
+# Purists (`after` in layer.toml), as the English plugin loads after the
+# English Patch for Purists.esm, so its record is the live one in both
+# games; each row says what that does to the earlier layer's change.
+# also names the other records a note rests on (`-` for none, else
+# keys joined by `+`). pin is the fingerprint of both layers' changes
+# to the record and to each of those, as the check prints it; a change
+# to any of them leaves the row stale.
+# layer	record	also	pin	note
+pfp	Armor:adamantium_pauldron_right	-	d38fb8862d24f4ca	PfP lowers the enchant capacity from 100 to 30; the plugin's copy holds 100 and wins in the English game too, so ours keeps the plugin's (plan/261112-1236/OOS3)
+pfp	Cell:ext:-2,6	-	21d6748d0c78aab6	each layer only adds references of its own to the cell; neither changes its header
+pfp	Cell:int:caldera, hodlismod: armero	-	7bb71f2b866f9bfd	PfP moves vanilla references and the plugin adds two of its own; no reference is in both
+pfp	Container:de_p_chest_02_meldor	-	c1f2279112cda615	PfP renames the chest Wooden Chest; the plugin's copy, which adds the armor, is named Chest and wins in the English game too, so ours keeps Cofre

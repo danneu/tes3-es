@@ -182,8 +182,10 @@ layers share a brief addendum.
 
 ## Commit progress
 
-- [ ] C1. The pilot: `layers/adamantiumarmor/` as built, with its own
-  `DEVIATIONS.md` and `DEVS` row for now.
+- [x] C1. The pilot: `layers/adamantiumarmor/` as built, with its own
+  `DEVIATIONS.md` and `DEVS` row for now. It loads after Patch for
+  Purists, and its `clash-keep.tsv` judges the four records both write
+  (PO6 for this layer).
 - [ ] C2. D4: the standard statement, `esm-reverts` reading it for every
   mod layer, PO3; the pilot's `DEVIATIONS.md` and `DEVS` row deleted.
 - [ ] C3. D2, D3, D6: a layer ships in its parent's folder; the paste

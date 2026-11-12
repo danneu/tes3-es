@@ -93,6 +93,17 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
+- **Official GOTY plugins** (owner, 2026-11-12; for 0.0.8; plan
+  `docs/plans/wip/261112-1236-official-plugins.md`). Each of the
+  eight official plugins gets a mod layer whose Spanish plugin loads on
+  the English one; they ship inside core's zip, switched off in the paste
+  block, and 0.0.8 does not wait for entertainers. Done: the pilot,
+  `layers/adamantiumarmor/` (no new text), which the owner saw in game
+  on 2026-11-12. Left, in order: the layers' shared deviations and the
+  ship-in-parent release step, then bcsounds, LeFemmArmor,
+  AreaEffectArrows, Siege at Firemoth, EBQ_Artifact, master_index and
+  entertainers. A fresh clone needs `python3 -m tools.mods.source fetch
+  --layer adamantiumarmor "$MW_DATA/adamantiumarmor.esp"`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on

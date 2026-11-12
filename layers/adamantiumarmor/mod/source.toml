@@ -1,0 +1,35 @@
+# The pinned English source of this mod layer (tools/mods/source.py).
+# Put the file in place with `python3 -m tools.mods.source fetch`;
+# `records` holds one fingerprint per record, by record key.
+
+file = "adamantiumarmor.esp"
+page = "Morrowind GOTY (GOG 1.6.0.1820), Data Files"
+version = "GOTY"
+sha256 = "1df60fa3b4b0b33474ba34ac1ed8b4ef5c088a4450cec9330a31d1cd926922dd"
+size = 6464
+readme = ""
+
+[records]
+"Header" = "bdf6b88bf050a648"
+"Container:de_p_chest_02_meldor" = "cb16a4ceaba6e956"
+"Bodypart:A_Adamantium_CL_Pauldron" = "5cd8c9d85ffbf65c"
+"Bodypart:A_Adamantium_Greaves_G" = "08fd38414090d851"
+"Bodypart:A_Adamantium_Greaves_K" = "c886b9319065d262"
+"Bodypart:A_Adamantium_Greaves_UL" = "2d30f95bfeec62e0"
+"Bodypart:A_Adamantium_Pauldron_FA" = "8cff9c146cd0ffb0"
+"Bodypart:A_Adamantium_Pauldron_UA" = "fe76b675fb64826e"
+"Bodypart:a_adamantium_boot_a" = "f9aa872a0640cab7"
+"Bodypart:a_adamantium_boot_f" = "5a9f0a780708a0f3"
+"Bodypart:a_adamantium_bracer_w" = "0452b4dc73d996b0"
+"Bodypart:a_adamantium_cuirass_c" = "90bb3f8abd924f26"
+"Armor:adamantium boots" = "3f5fe323147fbc9b"
+"Armor:adamantium_bracer_left" = "e940b4135d496fc9"
+"Armor:adamantium_bracer_right" = "4be88a5ddbcca87a"
+"Armor:adamantium_cuirass" = "0c9d6db9d7fb95b2"
+"Armor:adamantium_greaves" = "63c7183b51efe59e"
+"Armor:adamantium_pauldron_left" = "7600d3972e056580"
+"Armor:adamantium_pauldron_right" = "2be25b2e56576c17"
+"Cell:-2,6" = "d9f0727398d41ab8"
+"Cell:Balmora, Meldor: Armorer" = "691e80ee7965a4ee"
+"Cell:Caldera, Hodlismod: Armorer" = "8677aa2bd706a3d8"
+"Cell:Vivec, Ralen Tilvur: Smith" = "4e8407ba66ae9e7a"
