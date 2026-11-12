@@ -78,11 +78,11 @@ earlier owner call go to the owner.
   with English Patch for Purists before, between or after core's plugins
   the game starts, holds `pueblo maldito` once and no `cursed people`,
   and gives every topic the same line order; with an English mod's
-  `content=` line removed it stops with "asks for parent file". Not run
-  in the engine: a renamed interior holding each object the mod adds
-  once (`load-order` checks it on the built plugins). The owner saw on
-  2026-11-12 the launcher untick each mod's `(es)` plugins with its
-  English mod.
+  `content=` line removed it stops with "asks for parent file". The owner saw on 2026-11-12 the
+  launcher untick each mod's `(es)` plugins with its English mod, and
+  accepted the `load-order` check on the built plugins in place of an
+  engine run for a renamed interior holding each object the mod adds
+  once. Both passes are closed.
 - **Mod zips on the Nexus page** (owner, 2026-11-11; plan/261111-1152/D9).
   `patch-for-purists-es` and `expansion-delay-es` ship as optional files
   of the `tes3-es` page from 0.0.7.

@@ -1542,9 +1542,9 @@ Rejected: dialogue only; sibling and dialogue evidence only (misses a spell whos
 
 ## DEC-0477. Patch for Purists becomes the first layer; the errata waits (2026-10-23, amends DEC-0431, DEC-0433)
 
-Rule: (1) The owner holds permission to translate Patch for Purists; a Spanish PfP layer is the first mod layer and the fix path, investigated now. (2) The errata ships only as DEC-0534 says; its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
+Rule: (1) A Spanish Patch for Purists layer is the first mod layer and the fix path. (2) The errata ships only as DEC-0534 says; its log, tables and checks stay live. (3) A lead relying on a record only PfP adds or changes is out of our log. (4) `layers/core/tables/pfp-leads.tsv` holds every judged lead with its PfP version, a fingerprint of the change and our verdict, and a log row from one is marked `pfp`; a new PfP version is diffed against it, and only new, changed or dropped leads are reviewed.
 
-Why: with permission, PfP's fixes can ship in Spanish whole; two plugins replacing the same records cannot both load.
+Why: as a layer, PfP's fixes ship in Spanish whole; two plugins replacing the same records cannot both load.
 
 Rejected: shipping both and asking players to pick one; keeping our plugin as the fix path and PfP after release.
 
