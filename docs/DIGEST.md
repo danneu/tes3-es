@@ -8,8 +8,8 @@
 > DEC-0447 spell these `## 417.`, `DECISIONS 417` and `A385`.
 <!-- /history-note -->
 
-The live rules of DECISIONS.md and TOOLING.md by topic. Each line cites its
-entries by token, no ranges; the logs hold the why. A new entry updates its
+The live rules of both logs by topic. Each line cites its
+entries by token; the logs hold the why. A new entry updates its
 line in its commit; one superseding another deletes it and its cite
 (DEC-0447). `just digest` checks the cites.
 
@@ -26,7 +26,7 @@ line in its commit; one superseding another deletes it and its cite
 - Each zip ships its layer's errata, `<name> - correcciones extra (es)`, built on each record's last definition in its chain; a mod's re-carries core's records its overlay defines. A record and its twin take the rest of their fix or all yield. (DEC-0534)
 - `errata-base` rejudges each errata: a carried record changes only its rows' parts and bits, each holding its fix; exactly DEC-0534(2)'s records and twins are carried; each DIAL and cell head is the last definition's. (TOOL-0535, TOOL-0627)
 - `errata.py` copies each logged line from core and changes no text, identity, order or `flags`, save a script delimiter fix. A null was adds a quest flag or a data-tied filter in a free slot; a null now drops a flag; PcSex takes the top slot. (DEC-0431, DEC-0434, DEC-0472, TOOL-0389, TOOL-0467, TOOL-0474)
-- Deliberate English (engine ids, in-world languages, ...) stays, its reason in a permanent `spell-allow.txt` section; "untranslated" holds only pending work. (DEC-0012)
+- Deliberate English (engine ids, in-world languages) stays, its reason in a permanent `spell-allow.txt` section; "untranslated" holds only pending work. (DEC-0012)
 - Repair English slips, journals included, by evident intent; a slip in a fact alone stays unless the sentence contradicts itself or misdirects the player. (DEC-0067)
 - Topic, Greeting, Persuasion and Voice lines gendering the player get a female twin after the male line (PcSex), gated so no half changes alone; a line only she hears that loses a topic id carries `@word#`. (DEC-0388)
 - To her: "la Encarnada", "la Elegida", "la Nerevarine", "señora", "hermana"; prophecy texts and %PCRank keep their form. Speaker-sex pairs split as four-way chains; a six-filter line is reworded neutrally, or `full-slots` on a mod's shared clip. (DEC-0388, DEC-0390)
@@ -139,7 +139,7 @@ line in its commit; one superseding another deletes it and its cite
 
 - Rename a topic id only through `rename_topic.py`; filters naming a class, race or faction stay. One DELETED Dialogue record deletes the English original once all its infos sit under the Spanish topic. (DEC-0004)
 - Spanish dialogue links exactly the topics its English links. `links.tsv` is the link manifest and the one list of per-line link exceptions, hand-edited from `check` output, never cleared by a reseed. (DEC-0173, TOOL-0301)
-- Every topic the English makes learnable stays learnable through the line the English uses, never by an AddTopic or keep row; every AddTopic names a live topic. A topic with no English counterpart and no DEC-0348 exception is removed. (DEC-0300, DEC-0348)
+- Every topic the English makes learnable stays learnable through the line the English uses, never by an AddTopic or keep row; every AddTopic names a live topic. A topic with no English counterpart and no DEC-0348 exception is removed. (DEC-0300, DEC-0348, TOOL-0629)
 - OpenMW links a topic id wherever it starts a word, nothing checked after it, only for an NPC who answers it; painting teaches it. So an id inside a longer word links half of it; a prefix id loses its link inside a longer id. (DEC-0064, DEC-0075, DEC-0235)
 - An ordinary-word or misspelled id at fault is renamed: a place or item to a qualified id, a verb or fragment to a noun phrase its responders say. An id linking its own concept or inflections stays, as does "salud" in "Saludos". (DEC-0054, DEC-0064)
 - Every line the English links says a renamed id, the teaching line first; a journal uses it only where it says the same thing. An id the English over-links alike stays; a clash with an unrelated verb is fixed in the line; the id fixes the term over a better word. (DEC-0064, DEC-0075)
@@ -147,7 +147,7 @@ line in its commit; one superseding another deletes it and its cite
 - Sanctioned drops: links born of mistranslations or typos, common-word accidents, ids a longer live topic subsumes. An accidental link never outranks fidelity, nor does a phrase only an upstream mistranslation brought in. (DEC-0054, DEC-0078, DEC-0133)
 - Reword a Spanish-only stray link only when a real NPC can say the line and answer the topic. Pick no synonym that is a topic id the English does not link. (DEC-0235, DEC-0336)
 - A topic that reached prose under another name takes the prose's settled form. (DEC-0224)
-- Fix a topic an inverted mark blocks by rewording, never punctuation tricks; a homonym the English does not link gets a `link-keep.tsv` row; `just links` is an optional diagnostic. (DEC-0150)
+- Fix a topic an inverted mark blocks by rewording, never punctuation tricks; a homonym the English does not link gets a `link-keep.tsv` row; `just links` only diagnoses. (DEC-0150)
 - Topic ids take sentence case after the English id's own first capital, title ids included. (DEC-0185, DEC-0356)
 - One Spanish topic per English topic across masters; a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only if each topic is reachable and no NPC answers both. (DEC-0176)
 - Books, quest names, DELETED topics and Voice lines carry no links; only Topic, Greeting and Persuasion lines do. (DEC-0042, DEC-0078, DEC-0133)
@@ -187,8 +187,8 @@ line in its commit; one superseding another deletes it and its cite
 - Identical English gives identical Spanish across books; a gendered variant differs only by gender. A book quoting another record or reviewed line takes its Spanish and capitals; a dialogue twin differs only where links bind it. (DEC-0143, DEC-0291, DEC-0293, DEC-0294, DEC-0298, DEC-0299, DEC-0304)
 - An invoice, contract or recipe list line is no heading: its item part follows the item record's name, the rest sentence case; materials the English lowers stay running text. (DEC-0188, DEC-0296, DEC-0309)
 - Sermons close "El final de las palabras es ALMSIVI" (sermon 18 "El final del mundo"); the 36 Lessons keep one word per image; a sermon repeating another's English takes its wording; only hand edits touch sermons. (DEC-0144, DEC-0158, DEC-0186, DEC-0336)
-- Verse stays literal, rhyming only when it comes free. Daedric-font inscriptions are capitals; a vocative epithet in an incantation fronts its adjective. The era format "426 3E" stays; 2920 datelines read "10 de Caída de la Escarcha, 2920". (DEC-0049, DEC-0144, DEC-0283, DEC-0356)
-- Formula families (deeds, charters, city guides, ...) are fixed in their entries and notes; a family's documents share their Spanish. (DEC-0296, DEC-0298, DEC-0299, DEC-0304, DEC-0309)
+- Verse stays literal, rhyming only when free; entertainers' ballad and jokes adapt. Daedric-font inscriptions are capitals; a vocative epithet in an incantation fronts its adjective. The era format "426 3E" stays; 2920 datelines read "10 de Caída de la Escarcha, 2920". (DEC-0049, DEC-0144, DEC-0283, DEC-0356, DEC-0628)
+- Formula families (deeds, charters, city guides) are fixed in their entries and notes; a family's documents share their Spanish. (DEC-0296, DEC-0298, DEC-0299, DEC-0304, DEC-0309)
 - `bk_Yagrum's_Book` and `bk_Artifacts_Tamriel` share one text from the artifact list on; the Saryoni grace texts and shrine MessageBoxes are edited together. (DEC-0316)
 - Typography: a signature "-- Name" is "—Name"; an unpaired " -- " break is "..."; quoted thoughts take straight double quotes, period outside. (DEC-0313, DEC-0375)
 - The Stranger prophecy reads alike in books and dialogue, subjunctive after a future "cuando". "pesado" for tedious; "la Morag Tong" is feminine. (DEC-0143, DEC-0144, DEC-0296)

@@ -1581,3 +1581,11 @@ Rule: `tools/build/errata.py#plan_ref` reads a Cell row's reference from core. `
 Why: a later file replaces one reference, not the cell; one judgment for lines and references gives both the same guarantees.
 
 Rejected: carrying the whole cell (it undoes a mod's other references); a second judging path for references; one fixed `mast_index` for every errata.
+
+## TOOL-0629. `linkmap-learnable` reads a mod's own renamed topic as carried (2026-11-12, plan/261112-1236/C10)
+
+Rule: `tools/links/linkmap.py#learnable` counts an English line as live in the Spanish game only when the Spanish carries it neither under its topic nor under that topic's Spanish id.
+
+Why: a mod layer renames a topic its mod adds and writes no stub of the English one, so the line looked live in English and its AddTopic dead. entertainers was the first mod with an AddTopic on a line of its own new topic. The English topic stays in the game, but no Spanish line or AddTopic names it.
+
+Rejected: a deleted stub of the English topic in the plugin (a logic change the English mod does not make); a keep row.

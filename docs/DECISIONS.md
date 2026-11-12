@@ -1694,3 +1694,11 @@ Rule: (1) A Cell row names an interior as core spells it and one of its referenc
 Why: EBQ_Artifact restates three Suran pen doors as the master has them, which undoes the key Patch for Purists gives them. Logged once, the fix reaches every set of plugins; the owner wants it there, not in one mod layer (2026-11-12).
 
 Rejected: an override row in the EBQ layer (it fixes only that mod's players); taking PfP's version of every record a mod restates unchanged (it would ship changes the leads ruled out).
+
+## DEC-0628. The entertainers plugin's song and jokes are adapted (2026-11-12, an exception to DEC-0144)
+
+Rule: (1) In `layers/entertainers/`, "The Battle of Molag Beran" is Spanish verse: eight-syllable lines with one assonance (e-a) on the even lines, each pair of lines keeping its English sense. (2) A joke of "I'm My Own Grandpa" may be reworded so it lands. (3) The song titles of "The Balladeer's Fakebook" are plain translations; nonsense words stay. (4) Core's verse stays under DEC-0144.
+
+Why: the player performs these in a tavern and the lines praise the song; a ballad that does not scan reads as a list of facts. The owner ruled it on 2026-11-12.
+
+Rejected: a literal ballad (it keeps the words and loses the song); free invention that drops a line's sense; rhyming core's verse to match (DEC-0144 still weighs meaning first there).

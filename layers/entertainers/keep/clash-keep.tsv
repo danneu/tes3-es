@@ -1,0 +1,12 @@
+# Records entertainers emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). entertainers loads after Patch for Purists
+# (`after` in layer.toml), as the English plugin loads after the English
+# Patch for Purists.esm; each row says what that does to the earlier
+# layer's change. also names the other records a note rests on (`-` for
+# none). pin is the fingerprint of both layers' changes to the record,
+# as the check prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+pfp	DialogueInfo:greeting 7:171343168140283456	-	8ca55c055172fb14	PfP only removes a double space from the English text; the plugin adds a sentence to Dulnea Ralaal's greeting, "Or do you want to entertain the patrons?", and the Spanish here is core's line with that sentence added
+pfp	DialogueInfo:pequeño secreto:31094156631656225366	-	586a094684a800c8	PfP only capitalizes a word of the English text ("Almsivi Intervention"); the plugin restates the line to point its next_id at the line it adds, and the Spanish is core's
+pfp	DialogueInfo:últimos rumores:2273810231244525640	-	57376e2e04a8f604	both add the C3_DestroyDagoth < 50 test core's errata also adds; PfP also keeps Temple members from saying the line (NotFaction Temple) and sets Random100 < 20, and the plugin sets Random100 < 30 and has no faction test, so that test is lost as under the English plugin loaded after the English PfP
+pfp	Npc:dorisa darvel	-	e75b726ca882a6a9	PfP clears her BLOCKED flag and adds a book to her stock (bk_WaroftheFirstCouncil); the plugin restates the vanilla record with "The Balladeer's Fakebook" added, so PfP's book and flag change are lost, as under the English plugin loaded after the English PfP

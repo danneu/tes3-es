@@ -29,7 +29,7 @@ translations.
 | Translation                                                               | Author                                    | What it is                                                                                           | Zip                    |
 | ------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------- |
 | Morrowind, Tribunal, Bloodmoon                                            | Bethesda Softworks                        | The whole game: dialogue, books, journal, menus, maps, voices                                        | `tes3-es`              |
-| Bethesda's official plugins                                               | Bethesda Softworks                        | Seven of the eight free plugins the GOTY edition ships, all but Entertainers, switched off by default | `tes3-es`              |
+| Bethesda's official plugins                                               | Bethesda Softworks                        | The eight free plugins the GOTY edition ships, switched off until you enable them                    | `tes3-es`              |
 | [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts                   | `patch-for-purists-es` |
 | [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3     | Half11                                    | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es`   |
 

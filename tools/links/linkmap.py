@@ -1052,7 +1052,11 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     for (topic, iid), args in es_info.items():
         es_sources.append((f"DialogueInfo {iid} ({topic})", args))
     for (topic, iid), args in en_info.items():
-        if (topic, iid) not in es_carried and topic not in es_deleted:
+        # A line the Spanish carries under the topic's Spanish id is carried:
+        # a mod layer renames its mod's own topic without a stub of the
+        # English one, which no Spanish line can reach.
+        renamed = any((partner, iid) in es_carried for partner in tree.es_of.get(topic, []))
+        if (topic, iid) not in es_carried and topic not in es_deleted and not renamed:
             es_sources.append((f"English DialogueInfo {iid} ({topic})", args))
     for sid, args in es_scripts.items():
         es_sources.append((f"Script {sid}", args))

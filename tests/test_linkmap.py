@@ -581,6 +581,16 @@ class LearnableTest(Fixture):
         self.assertEqual((result["smuggling"], result["dead:smuggling"]),
                          ("ok", "dead-addtopic"))
 
+    def test_a_line_carried_under_its_topics_spanish_id_is_not_an_english_source(self) -> None:
+        """No stub erases "smuggling" here, as in a mod layer's own topic:
+        the Spanish line s1 under "contrabando" still stands for it."""
+        self.english[1]["script_text"] = 'AddTopic "smuggling"'
+        self.spanish["contrabando"][1]["script_text"] = 'AddTopic "contrabando"'
+        self.seed()
+        result = self.learn()
+        self.assertEqual(result["smuggling"], "ok")
+        self.assertNotIn("dead:smuggling", result)
+
     def test_an_english_script_the_plugin_leaves_live_still_counts(self) -> None:
         """The built game runs the English script when the plugin carries no
         record of that id, and its AddTopic names the English id."""

@@ -52,6 +52,16 @@ the owner (`research/1/D4`). Script recompiling goes through a
 command-line tool in `danmw` (`research/1/D3`, roadmap B).
 `docs/VANILLA.md` lists each vanilla change and how to reverse it.
 
+### Cell names through `.cel` files
+
+Owned by `docs/research/2-cel-cell-names/`. The owner chose on 2026-11-12
+to replace the Spanish clones of renamed interiors (DEC-0162) with
+OpenMW's `.cel` files (`research/2/D1`), so that an untranslated mod's
+interior edits land in the right cell. Research only so far: nothing in
+the tree changes until its gate G1 passes. Its index row names the next
+task. Open for the owner: what to do about saves from 0.0.7
+(`research/2/D2`), once its save test has run.
+
 ## Open owner calls
 
 Blocked or deferred work. Each item names its entry and who can unblock
@@ -97,17 +107,18 @@ earlier owner call go to the owner.
   `docs/plans/wip/261112-1236-official-plugins.md`). Each of the
   eight official plugins gets a mod layer whose Spanish plugin loads on
   the English one; they ship inside core's zip, switched off in the paste
-  block, and 0.0.8 does not wait for entertainers. Done: the pilot,
+  block. All eight are built. Done: the pilot,
   `layers/adamantiumarmor/` (no new text), which the owner saw in game
   on 2026-11-12. Also built: `layers/bcsounds/`,
   `layers/lefemmarmor/`, `layers/areaeffectarrows/`,
-  `layers/firemoth/`, `layers/ebqartifact/` and `layers/masterindex/`
-  (none yet seen in game; the plan's C4 to C9 say where to look).
+  `layers/firemoth/`, `layers/ebqartifact/`, `layers/masterindex/` and
+  `layers/entertainers/`
+  (none yet seen in game; the plan's C4 to C10 say where to look).
   EBQ_Artifact has an errata of its own, which puts the Suran pen doors'
   key back (DEC-0626); to see it, open a pen with Dranas Sarathram's key
-  with EBQ_Artifact loaded. Left:
-  entertainers, which waits for the owner's call on how far its jokes
-  and verse may be adapted. A fresh clone needs, for each layer, `python3 -m
+  with EBQ_Artifact loaded. Left: the plan's C11 (PO5, the
+  game started with none and with all eight enabled; PO7, the check
+  time). A fresh clone needs, for each layer, `python3 -m
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test

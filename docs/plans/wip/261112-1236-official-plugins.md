@@ -165,7 +165,6 @@ Evidence:
 
 Asked one at a time when their plugin comes up:
 
-- entertainers: how far jokes, songs and verse may be adapted.
 - A ROADMAP pass for this work, so each commit can check it off.
 
 ## Implementation discretion
@@ -266,6 +265,22 @@ layers share a brief addendum.
   `coc "Campamento Urshilaku, Yurta de la Mujer Sabia"`, and after
   `player->additem index_master 1` and `journal MS_Master_Index 50` a
   trip out by a stronghold topic and back by a propylon.
-- [ ] C10. entertainers: its brief, then its run.
+- [x] C10. entertainers: Dulnea Ralaal's shows at the Eight Plates, 171
+  lines of one topic, a second topic, two rumors, a greeting and three
+  books. The owner let the song and the jokes be adapted (DEC-0628): the
+  ballad is eight-syllable verse with one assonance, the joke book's
+  jokes are reworded where they need it, the song titles are plain. The
+  topics are "entretener a los clientes" and "patada alta". No line
+  genders the player. Two English slips are not copied: "[Wipes his
+  eye.]" of a woman, and "With a lute" on the line for no lute. Four
+  records are shared with Patch for Purists and judged in
+  `clash-keep.tsv`; as in English, the plugin's copies win. The link
+  check called the topic's AddTopic dead; TOOL-0629 fixed the check. To
+  look in game: Dulnea Ralaal in `coc "Balmora, Ocho Platos"` (greeting,
+  "entretener a los clientes", each act), "patada alta", "últimos
+  rumores" in Balmora, and the books: the ballad in
+  `coc "Ald-ruhn, Cuarteles Morvayn"`, the songbook in
+  `coc "Balmora, Club del Muro Sur"`, the jokes in
+  `coc "Seyda Neen, Casa de Fargoth"`.
 - [ ] C11. README, the Nexus description and STATUS name the official
   plugins; PO5 and PO7 recorded.
