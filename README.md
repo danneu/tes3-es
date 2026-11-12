@@ -162,7 +162,8 @@ before the bundle's.
 ## Status
 
 Every translation pass is done. Releases up to 0.0.6 were builds for
-testers; 0.0.7 is to be the first public one, on Nexus Mods. The working
+testers; 0.0.7 is the first public one, on
+[Nexus Mods](https://www.nexusmods.com/morrowind/mods/60800). The working
 board is [STATUS.md](STATUS.md).
 
 ## Spanish voice acting

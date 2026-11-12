@@ -11,15 +11,15 @@
 The working board: what is in flight, queued and deferred. A run's
 commit subject ends in its `RUN-A###` token.
 
-## Current position (2026-11-09)
+## Current position (2026-11-12)
 
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.0.6 (the core zip and the two mod zips, one
-shared version since TOOL-0532) is private, for testers. 0.0.7 is to be
-the first public release, on Nexus Mods; "Waiting on the owner" lists
-what it waits for.
+Release 0.0.7 is the first public release: the owner published it on
+Nexus Mods on 2026-11-12 (https://www.nexusmods.com/morrowind/mods/60800),
+the core zip as the main file and the two mod zips as optional files. Every
+layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -64,47 +64,12 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
-- **Mod overlays before 0.0.7** (plan
-  `docs/plans/impl/261111-1152-mod-overlays.md`, DEC-0612). The mod
-  plugins now build as `(es)` overlays that load on top of the English
-  mods, `load-order` replays every place of the English mods, and the
-  player notes and README give one rule: install the English mod, then
-  ours on top. Each note names the English version its plugin is built for
-  (plan/261111-1152/AR7). The owner ruled on 2026-11-11 that 0.0.7 waits
-  for its in-game passes (plan/261111-1152/PO5, plan/261111-1152/PO6).
-  Seen by the owner on 2026-11-11, with the English mod before core:
-  `Pueblo Maldito` once, in Spanish. OpenMW runs on scratch installs of
-  the zips (owner accepted them on 2026-11-12 in place of playing) show:
-  with English Patch for Purists before, between or after core's plugins
-  the game starts, holds `pueblo maldito` once and no `cursed people`,
-  and gives every topic the same line order; with an English mod's
-  `content=` line removed it stops with "asks for parent file". The owner saw on 2026-11-12 the
-  launcher untick each mod's `(es)` plugins with its English mod, and
-  accepted the `load-order` check on the built plugins in place of an
-  engine run for a renamed interior holding each object the mod adds
-  once. Both passes are closed.
-- **Mod zips on the Nexus page** (owner, 2026-11-11; plan/261111-1152/D9).
-  `patch-for-purists-es` and `expansion-delay-es` ship as optional files
-  of the `tes3-es` page from 0.0.7.
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus page's address. Its
   own is 230 of the header's 256 bytes, so the address fits only if the
   mod's description is shortened.
-- **An errata per layer before 0.0.7** (owner, 2026-11-11; DEC-0534).
-  The owner ruled that 0.0.7 gives a player the fixes with any
-  set of mods, in a way that holds for many more mod layers: each layer
-  ships its own errata, loaded right after its plugin. The plan is
-  `docs/plans/impl/261111-1730-errata-per-layer.md`, now committed: each
-  zip ships its layer's errata, named for players "<English name> -
-  correcciones extra (es)", the checks prove each one on its chain, and
-  OpenMW gives the full set the same records as the old whole-set errata
-  (plan/261111-1730/E11). The owner saw on 2026-11-11, with Patch for
-  Purists loaded, Brerama Selas as a woman, and the launcher untick the
-  mod's errata with core's. With core alone, OpenMW loads her record as
-  `isMale=false` with a woman's head, and as `isMale=true` without the
-  errata (plan/261111-1730/PO8; a scratch run, accepted by the owner on
-  2026-11-12 in place of playing). A later idea: send its rows to Patch
-  for Purists' author.
+- **Errata rows for Patch for Purists** (owner; a later idea). Send the
+  errata's rows to Patch for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
   magic menu), check the 33 names that clipped in 0.0.4 in their new
@@ -154,7 +119,7 @@ earlier owner call go to the owner.
   own way (`errata-build` lists them); `errata-base` rejudges each
   record from the log. Each log row's `pfp` column says whether PfP
   makes the same fix, its own or none (TOOL-0556). Every zip ships its
-  layer's errata from the next release.
+  layer's errata.
   PfP 5.0.7's dialogue, NPC, creature and spell leads are all judged
   (`pfp-leads.tsv`, DEC-0552); Brerama Selas (female) and the corprus
   spell (disease immunity) are logged on the owner's ruling of
