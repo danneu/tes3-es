@@ -115,11 +115,12 @@ earlier owner call go to the owner.
   `layers/entertainers/`
   (none yet seen in game; the plan's C4 to C10 say where to look).
   A second reader read every record of the seven with text against the
-  English on 2026-11-12, and its errors are fixed. Two of its findings
-  wait on the owner: master_index's journal says Brilnosu Llarys hides
-  in "una cúpula" on Hlormaren, whose cell core names "Hlormaren,
-  Bóveda"; and core's ten `Warp_*` scripts say "No tienes el Índice de
-  este Propylon." against DEC-0030's lower case.
+  English on 2026-11-12, and its errors are fixed. One finding waits
+  on the owner: master_index's journal says Brilnosu Llarys hides in
+  "una cúpula" on Hlormaren, whose cell core names "Hlormaren, Bóveda",
+  and core's cells render "Dome" two ways ("Domo", "Bóveda"). An audit
+  of every cell name (`tmp/cell-audit/report.md`) lists such splits for
+  the owner to rule on before the `.cel` switch.
   EBQ_Artifact has an errata of its own, which puts the Suran pen doors'
   key back (DEC-0626); to see it, open a pen with Dranas Sarathram's key
   with EBQ_Artifact loaded. Left: the plan's C11 (PO5, the

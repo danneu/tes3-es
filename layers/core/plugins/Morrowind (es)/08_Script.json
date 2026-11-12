@@ -1454,7 +1454,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYbQUAcoonL4C36TNwE8ZJXYyi6HATMBhtfdt93Jwy7swcsHKoy4BQ+49jlxyIRnXH1truCpEyzOzY7Uoau/od3wRVnA2X/atnV9gpwEbeMjeTysyiNeCy42GFBQ7RHQrresE4oUeUsMugsCs5EFZqdh+iUjtOA0og8ZjJLYc1TmjgoOO8KOid9zCdwXCrnUFpNV40prvGjR1DKH+ev093zG13FwIDAJNTJV6qUqBh5gE=",
-    "text": "begin Warp_Andra\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Andra\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 540, 630, -368, 270, \"Andasreth, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n"
+    "text": "begin Warp_Andra\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Andra\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 540, 630, -368, 270, \"Andasreth, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n"
   },
   {
     "type": "Script",
@@ -1469,7 +1469,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYRQUAEsolLoDF6TNwM1fYsJEJmRM3BWcEWd/2Pm4WiTZzIGzU+mSdFo8zbBXBP0Bd228RKQPM7NjtNhq7+h3fmCrOg8v+1bMr7JSyjLfMzqQys2itXHY8rBAAQTp0waiQCHYNnt1pYHdydl8BUjvOgIzF8BrHI5+wtuQi0HFODvTQS6CeaLjVzqC0GiMe6q5xY8eLx6Po79Qdc9vdggQA6lTBU91wqYqGhpkH",
-    "text": "begin Warp_Beran\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Beran\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 540, 1024, -608, 270, \"Berandas, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n"
+    "text": "begin Warp_Beran\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Beran\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 540, 1024, -608, 270, \"Berandas, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1484,7 +1484,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYRQUAQsolLJBF6e/ypq8vdKvqHLEphdrIhmTv0OCQbdMgV1u4T3RfP7iU7xRtf2u7UUTKzNy47Traqvod3xkpToPLftWzJeu0sg23zIZJ5UXRarnseFjhdPD+THpVOP0F7BYM7D6E3Sew6wqR2nFuNJeDcx6XvIISTjAAHScFQf+4hOgKh1ntC0qKcWIRvTFm3JgBOQTdPXpjZrtLEAQA7VTBU91wqYqGhpkH",
-    "text": "begin Warp_Falas\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Falas\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 302, 504, -368, 270, \"Falasmaryon, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n"
+    "text": "begin Warp_Falas\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Falas\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 302, 504, -368, 270, \"Falasmaryon, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1499,7 +1499,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYTQUAQgomLZBF6es7OzuzYjMzU/vUQW1kQ7I7Nzhk8+JBrraGOUBsfQOX8p2i7W9tN4pIGczs2O02+rL6Hd8aKs7ssm/1bOo6rSzjLXNhUolVtFouOx5WyCmQDtEJK7QuCewSGOxKMgErZbuPAKkdZ2dzMbzH8chnSzjBAHSclAM99A6mJx5utTEoq8YIxXTXuLHjxeNR9Pfpjrnt7kAEAO1UwVPdcKmKhoaZBw==",
-    "text": "begin Warp_Falen\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Falen\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 410 898 -496 270, \"Falensarano, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n"
+    "text": "begin Warp_Falen\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Falen\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 410 898 -496 270, \"Falensarano, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n"
   },
   {
     "type": "Script",
@@ -1514,7 +1514,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYZQUAYkonL4C36TNwE8a4GZkMuVh1Isj6trufxzLujBfF5UhIliwjI3sEuyTk553d3/bfIlIGzNy47U7aqvod3wpSnBGX/apnS9apwUrcMi8mlRdF68Flx8MKJ4nnzewKp0plBHkCdgcI3kLVw0IOzDoFQO04GRYQGLdQLvBKZZTQ0HEWMOgbN/HuWJjVvqCkGDce740x48aRyh3n7u+Nme0uRAMAk1MlOqpSoGHmAQ==",
-    "text": "begin Warp_Hlor\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Hlor\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 4097, 3898, 12758, 180, \"Hlormaren, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n"
+    "text": "begin Warp_Hlor\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Hlor\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 4097, 3898, 12758, 180, \"Hlormaren, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1529,7 +1529,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYZQUAckonL4C36SuDZ2AeVsoMzAax+MFo69vK4yaWcWfmgNUjxoJA/z+OXbR6887g7/9vESkDu9u2qVK4ovgMzwcSbIhHPsXNUnU5oBOnu4uW0ZrkJHhk+DdfQsTzpqXVb0rYUORhUH1oUBUIuPSRuNQpLpNhKyAUMBxTOcAlbMhggWFDDfnGTUR/MMsmWy9ObB2Q6I0t27YSyx3n7tHbLlNVhwMAlFMlOqpSoGHmAQ==",
-    "text": "begin Warp_Indo\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Indo\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 489 766 -368 270, \"Indoranyon, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n"
+    "text": "begin Warp_Indo\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Indo\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 489 766 -368 270, \"Indoranyon, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1544,7 +1544,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYRQUAEsolLZBF6f/zt7+fI2dm+qYUVkI2JLtzg0O2HQ7IpUwcDhBb38ClqD9Fo7a13SgiZczs2O06+rL6Hd8bKs6Cy77Vs6nr1LKNt8yFSWVW0Xq57HhYYcdAOmRhcSEF7BII7E4yu9K1+wiR2nFiHIzhPY9LPmGFFQ1Ax0k50EPvYHri4VY7g7JqjFBMd40bO2ZAHkV/n+6Y2+4OBAQA6lTBU91wqYqGhpkH",
-    "text": "begin Warp_Maran\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Maran\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 244 888 -368 270, \"Marandus, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n\r\n"
+    "text": "begin Warp_Maran\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Maran\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 244 888 -368 270, \"Marandus, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1559,7 +1559,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYXQUAUgonL5A36f9zPzY2aru7MS8K6u8Nye6VgVD+neHwaQfI4QB6dWv44tQ3ztart1lmECkDzNy47Ua6Wv2G7wEKyoXHvtWyqfqJWYhbZoSc8aomzTw2/KOPgAG6Ix/tqc7IAR3sKiDsWgJ2obrrDhTaUBZMAAnXSF75VGckYNBQXhTzjmuQzmiY0b5erBgvGtIbY8aNH5M/z92lN2a2uwkBAwCSUyU6qlKgYeYB",
-    "text": "begin Warp_Roth\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Roth\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 244 888 -368 270, \"Rotheran, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n\r\n"
+    "text": "begin Warp_Roth\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Roth\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 244 888 -368 270, \"Rotheran, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1574,7 +1574,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYTQUAEgomLpBF6ccvb7q7P4vNzOyOCqiNbEh25waHbJsGQ7WBwRti6xu4FPWnaNS2thtFpAzM7NjtPhq7+h3fmipOg8v+1bMr7PSyjrfMhkllZtGKuex4WCHnQDpEazOkgF0ChN0KZWClgt1XkNSOs7OZDu+BfPILyp4yAB2nBUEPvQTqiodb7QxKq3FiQd01buy4EXkU/Z26Y267KxAEAOpUwVPdcKmKhoaZBw==",
-    "text": "begin Warp_Telas\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Telas\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 408 767 -484 270, \"Telasero, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
+    "text": "begin Warp_Telas\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif (  Player->GetItemCount, \"Index_Telas\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 408 767 -484 270, \"Telasero, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend\r\n\r\n\r\n\r\n\r\n\r\n\r\n"
   },
   {
     "type": "Script",
@@ -1589,7 +1589,7 @@
     },
     "variables": "KLUv/QBYIQAAAAAAAA==",
     "bytecode": "KLUv/QBYXQUAQoomLpBF6es7O7u7YjMzdfrUIYgQ2ZDsvRocsm0aLVcbMRmAfusbuJTvFG1/a7tRRMrM7NjtPhq7+h3fnCpOhMv+1bMr7PSyjrfMh0llZtGKuex4WCFAgnRo0qxCgU+T3QOF3alCsFLB7jNIascZ0Mkg3gM55bMl1GwGOk5Lgh56C9QXD7faGZRWYwWDumvc2HEj8ij6O3XH3HbXIAQA7VTBU91wqYqGhpkH",
-    "text": "begin Warp_Valen\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( Player->GetItemCount, \"Index_Valen\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 290, 778, -496, 720, \"Valenvaryon, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el Índice de este Propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend"
+    "text": "begin Warp_Valen\r\n\r\nif ( menumode == 1 )\r\n\treturn\r\nendif\r\n\r\nif ( OnActivate == 1 )\r\n\tif ( Player->GetItemCount, \"Index_Valen\" > 0 )\r\n\t\t\r\n\t\tPlaySound \"Thunder2\"\r\n\t\tPlayer->PositionCell, 290, 778, -496, 720, \"Valenvaryon, Cámara del Propylon\"\r\n\t\r\n\telse\r\n\t\tMessageBox \"No tienes el índice de este propylon.\"\r\n\r\n\tendif\r\n\r\nendif\r\n\r\nend"
   },
   {
     "type": "Script",
