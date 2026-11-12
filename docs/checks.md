@@ -518,21 +518,26 @@ and **Rule** (the log entry that holds the why).
   in the layer's chain) only in its rows' parts and logged bits, holds
   each part fixed and adds filters in free slots; each record and twin
   the rules say to carry is carried and no other; each DIAL equals the
-  topic's last definition; the header masters the layer's chain alone.
+  topic's last definition; each cell holds only its last definition's
+  name and DATA; the header masters the layer's chain alone. A cell
+  reference a Cell row is on counts as a record (TOOL-0627).
 - Report: none.
 - Fix: a build fault: see `tools/build/errata.py#errata`.
 - Keep: none.
-- Rule: DEC-0534, TOOL-0535, TOOL-0617.
+- Rule: DEC-0534, TOOL-0535, TOOL-0617, TOOL-0627.
 
 ### `errata`
 
 - Guards: every row's old value equals the English masters' and core's,
   and a plugin built from core plus the log differs from core only in the
-  logged fields. Rows the errata yields to a mod are checked too.
+  logged fields. Rows the errata yields to a mod are checked too. A Cell
+  row is proved on the master's reference of the same object at the same
+  place; its key is a MiscItem of the masters, and its reference is
+  locked or trapped.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/errata.tsv`.
 - Keep: none.
-- Rule: DEC-0431, DEC-0534.
+- Rule: DEC-0431, DEC-0534, DEC-0626.
 
 ### `audience`
 

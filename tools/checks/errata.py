@@ -42,6 +42,11 @@ check reports, one line each:
              bit row's flags string changed in another bit, a split line's
              twin is not generated with it, or a DIAL differs from core's;
   unused     a row the plan did not apply.
+A Cell row (DEC-0626) takes `missing` and `core` from the plan too; its
+`english` is a master's reference of the same object at the same place
+that holds another value than was, or no such reference; its `ref` a key
+that is no MiscItem of the masters; its `inert` a key on a reference with
+neither lock nor trap.
 Summary: `errata: N problems, R rows, L lines`. Exit 1 on any problem.
 
 It proves the whole log on core: a row the errata yields to a mod layer
@@ -161,7 +166,7 @@ def check_english(rows: list[Row], made: gen.Plan, found: dict[str, list[Record]
     topics = {row.line: str(o.hit.topic.get('id') or '') for o in made.overrides
               for row in o.rows}
     for row in rows:
-        if row.type in objects.TYPES:
+        if row.type in objects.TYPES or row.type == gen.CELL:
             continue
         recs = english_of(row, row.topic or topics.get(row.line, ''), found, pairs or [])
         if not recs:
@@ -223,6 +228,98 @@ def check_objects(rows: list[Row], made: gen.Plan, masters: objects.Masters) -> 
     return out
 
 
+Place = tuple[str, tuple[float, ...], tuple[float, ...]]
+
+
+def place_of(ref: Record) -> Place:
+    """What a renamed cell's reference keeps of its English one: its
+    object, position and rotation."""
+    return (str(ref.get('id') or '').lower(), tuple(ref.get('translation') or ()),
+            tuple(ref.get('rotation') or ()))
+
+
+def english_refs(dumps: list[Path], wanted: set[Place]) -> dict[Place, list[Record]]:
+    """The masters' live interior references at each place of `wanted`."""
+    found: dict[Place, list[Record]] = {}
+    ids = {place[0] for place in wanted}
+    for dump in dumps if wanted else []:
+        for rec in english.load(dump):
+            if rec.get('type') != gen.CELL or not gen.is_interior(rec):
+                continue
+            for ref in rec.get('references') or ():
+                if str(ref.get('id') or '').lower() in ids and not ref.get('deleted') \
+                        and place_of(ref) in wanted:
+                    found.setdefault(place_of(ref), []).append(ref)
+    return found
+
+
+def check_refs(made: gen.Plan, dumps: list[Path], masters: objects.Masters) -> list[Problem]:
+    """Each Cell row against the masters: the master's reference of the
+    same object at the same place holds was; now is a MiscItem of the
+    masters; and the reference is locked or trapped, or a key does nothing
+    (apps/openmw/mwclass/door.cpp#Door::activate)."""
+    out: list[Problem] = []
+    refs = [o for o in made.overrides if o.key is not None]
+    found = english_refs(dumps, {place_of(o.source) for o in refs})
+    for override in refs:
+        theirs = found.get(place_of(override.source)) or []
+        for row in override.rows:
+            name = gen.ref_field(row)
+            if not theirs:
+                out.append(Problem('english', row.where(), 'no reference of this object at '
+                                   'this place in the English masters'))
+            for ref in theirs:
+                if not gen.same(ref.get(name), row.was):
+                    out.append(Problem('english', row.where(), f'the master holds '
+                                       f'{json.dumps(ref.get(name))}, not the was '
+                                       f'{json.dumps(row.was)}'))
+            if name == 'key' and not masters.has('MiscItem', str(row.now)):
+                out.append(Problem('ref', row.where(), f'key {row.now!r} is no MiscItem of '
+                                   'the masters'))
+            if name == 'key' and not override.source.get('lock_level') \
+                    and not override.source.get('trap'):
+                out.append(Problem('inert', row.where(), 'the reference has neither lock nor '
+                                   'trap, so a key does nothing'))
+    return out
+
+
+def ref_plugin_problems(records: list[Record], made: gen.Plan) -> list[Problem]:
+    """The generated cells differ from core's references only in the logged
+    fields, each of which holds its row's now, and each cell is core's
+    head."""
+    out: list[Problem] = []
+    by_key = {o.key: o for o in made.overrides if o.key is not None}
+    heads = {o.key[1]: gen.strip_private(o.hit.topic) for o in by_key.values()}
+    for rec in records:
+        if rec.get('type') == gen.CELL \
+                and {k: v for k, v in rec.items() if k != 'references'} != heads.get(
+                    'int:' + str(rec.get('name') or '').lower()):
+            out.append(Problem('diff', f'Cell {rec.get("name")}', "the cell differs from core's "
+                               'name and DATA'))
+    seen: set[gen.Key] = set()
+    for key, ref in gen.keyed(records):
+        if key[0] != gen.CELL:
+            continue
+        where = f'Cell {key[1]} reference {key[2]}'
+        made_by = by_key.get(key)
+        if made_by is None:
+            out.append(Problem('diff', where, 'a reference no row made'))
+            continue
+        seen.add(key)
+        allowed = [gen.own_path(row) for row in made_by.rows]
+        for path in gen.differences(made_by.source, ref):
+            if path not in allowed:
+                out.append(Problem('diff', where, f'{gen.field_text(path)} changed, no row '
+                                   'logs it'))
+        for row in made_by.rows:
+            if ref.get(gen.ref_field(row)) != row.now:
+                out.append(Problem('diff', where, f'{row.field} holds '
+                                   f'{ref.get(gen.ref_field(row))!r}, not the now {row.now!r}'))
+    out += [Problem('diff', f'Cell {key[1]} reference {key[2]}', 'a row is on it, but the '
+                    'plugin lacks it') for key in by_key if key not in seen]
+    return out
+
+
 def object_problems(rec: Record, made_by: gen.Override) -> list[str]:
     """How a generated object record differs from core's beyond its rows."""
     out: list[str] = []
@@ -262,15 +359,18 @@ def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
     master's own PcSex 0 line has no twin to bring."""
     out: list[Problem] = []
     by_key = {(str(o.hit.topic.get('id')).lower(), str(o.source.get('id'))): o
-              for o in made.overrides}
+              for o in made.overrides if o.key is None}
     topics = {str(o.hit.topic.get('id')).lower(): gen.strip_private(o.hit.topic)
-              for o in made.overrides}
+              for o in made.overrides if o.key is None}
     things = {(str(o.source.get('type')), str(o.source.get('id'))): o for o in made.overrides
               if o.source.get('type') in objects.TYPES}
     ids = {str(r.get('id')) for r in records if r.get('type') == 'DialogueInfo'}
     current = ''
+    out += ref_plugin_problems(records, made)
     for rec in records[1:]:
         where = f'{rec.get("type")} {rec.get("id")}'
+        if rec.get('type') == gen.CELL:
+            continue
         if rec.get('type') in objects.TYPES:
             thing = things.get((str(rec.get('type')), str(rec.get('id'))))
             if thing is None:
@@ -321,13 +421,15 @@ def run(layer: str | None) -> tuple[list[Problem], int, int]:
     pairs = [p for p in align.read_id_pairs(ids) if p['id'] in logged]
     # The masters' object index costs a pass over every record: only for
     # a log with object rows.
-    index = objects.Masters() if any(r.type in objects.TYPES for r in rows) else None
+    index = (objects.Masters() if any(r.type in objects.TYPES or r.type == gen.CELL
+                                      for r in rows) else None)
     problems = list(made.problems)
     problems += check_english(rows, made,
                               english_records(dumps, logged | {p['en_id'] for p in pairs}, index),
                               pairs)
     if index is not None:
         problems += check_objects(rows, made, index)
+        problems += check_refs(made, dumps, index)
     problems += check_plugin(records, made)
     problems += [Problem('unused', row.where(), 'the plan did not apply it')
                  for row in rows if row.line not in made.used

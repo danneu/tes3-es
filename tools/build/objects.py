@@ -280,7 +280,7 @@ def value_problem(kind: str, path: tuple[Step, ...], was: Any, now: Any) -> str:
 
 # The record types `Masters` reads.
 INDEXED: frozenset[str] = TYPES | {'Class', 'Faction', 'Script', 'Bodypart', 'SoundGen',
-                                   'Enchanting'}
+                                   'Enchanting', 'MiscItem'}
 
 
 @dataclass

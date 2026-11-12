@@ -41,6 +41,16 @@ How the engine merges it (references/openmw f4bec414):
   (DEC-0475(1)), a flag bit row sets or clears one bit, and an append row
   adds one whole spell effect after core's last. Object records come
   before the topics; their order is free.
+- A CELL of a later plugin merges into the earlier one: its name and
+  DATA replace the earlier ones, and each reference replaces the one of
+  its RefNum, the file that owns it and its index there
+  (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load,
+  components/esm3/loadcell.cpp#adjustRefNum). So a Cell row (DEC-0626)
+  carries the cell's name and DATA as its last definition holds them
+  (`cell_head`) and the one reference whole, with only the logged field
+  changed. The reference is judged as a record of its own, keyed by its
+  cell and RefNum (`ref_key`); its `mast_index` is written for the
+  errata's own masters (`placed`). Cells come after the objects.
 - A string in a script ends only at `"`
   (components/compiler/scanner.cpp#Scanner::scanName), so a `"` string the
   master closes with `'` swallows the code after it. A `script_text` row
@@ -121,7 +131,11 @@ DIALOGUE = 'DialogueInfo'
 # The record types the generator can copy; another type needs its own
 # placement rules first. The object types take only the fields
 # tools/build/objects.py#LEAVES and #BITS list.
-TYPES: frozenset[str] = frozenset({DIALOGUE}) | objects.TYPES
+# A Cell row changes one reference of an interior (DEC-0626, `ref_field`).
+CELL = 'Cell'
+TYPES: frozenset[str] = frozenset({DIALOGUE, CELL}) | objects.TYPES
+# The fields of a reference a Cell row may set: the key that opens it.
+REF_FIELDS: frozenset[str] = frozenset({'key'})
 # Fields no row may change: the record's identity and place, its flags and
 # its text (DEC-0431(6): a wrong English line is a translation matter).
 # `script_text` holds strings too, so a row on it may fix only delimiters
@@ -625,6 +639,57 @@ def read(path: Path) -> list[Row]:
     return rows
 
 
+# --- cell references (DEC-0626) ----------------------------------------------------
+
+def ref_field(row: 'Row') -> str:
+    """The reference field a Cell row names, `references[<refr_index>].<field>`
+    with a field of `REF_FIELDS`, or ""."""
+    if row.type != CELL or len(row.path) != 3 or row.path[0] != 'references' \
+            or not isinstance(row.path[1], int) or row.path[2] not in REF_FIELDS:
+        return ''
+    return str(row.path[2])
+
+
+def own_path(row: 'Row') -> tuple[Step, ...]:
+    """The row's path inside the record the build carries: for a Cell row
+    the field of its reference, else the row's own."""
+    return (ref_field(row),) if ref_field(row) else row.path
+
+
+def gone(rec: Record) -> bool:
+    """Whether a record or a reference is a delete."""
+    return align.deleted(rec) or bool(rec.get('deleted'))
+
+
+def is_interior(rec: Record) -> bool:
+    return 'IS_INTERIOR' in str((rec.get('data') or {}).get('flags', ''))
+
+
+def cell_head(rec: Record) -> Record:
+    """What an errata writes of a cell beside its references: its name and
+    DATA, which a later record always replaces
+    (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load). Every other field
+    is left out, so the cell keeps the earlier files' (tools/mods/merge.py)."""
+    return {k: copy.deepcopy(rec[k]) for k in ('type', 'flags', 'name', 'data') if k in rec}
+
+
+def bare(ref: Record) -> Record:
+    """A reference without its `mast_index`, which counts the masters of
+    the file that holds it: the reference's key names its owner instead
+    (`ref_key`), and `placed` writes the index for the file it goes to."""
+    return {k: v for k, v in ref.items() if k != 'mast_index'}
+
+
+def placed(ref: Record, owner: str, masters: list[str]) -> Record:
+    """`ref` as a file with the header `masters` writes it: its
+    `mast_index` names `owner` (a folded file name) there."""
+    names = [m.lower() for m in masters]
+    if owner not in names:
+        raise ErrataError(f'reference {ref.get("refr_index")} {ref.get("id")}: its file {owner} '
+                          f'is no master of the errata ({", ".join(masters)})')
+    return {'mast_index': names.index(owner) + 1, **ref}
+
+
 # --- core ----------------------------------------------------------------------
 
 @dataclass
@@ -703,6 +768,53 @@ def find_objects(dirs: list[Path], keys: set[tuple[str, str]]) -> dict[tuple[str
     return found
 
 
+def cell_files(directory: Path) -> list[Path]:
+    return [path for group in sorted(directory.iterdir())
+            if group.is_dir() and group.name.endswith('_Cell')
+            for path in sorted(group.glob('*.json'))]
+
+
+def plugin_masters(directory: Path) -> list[str]:
+    """The masters a core plugin's header names, in order."""
+    head = json.loads((directory / '00_Header.json').read_text(encoding='utf-8'))[0]
+    return [str(m[0]) for m in head.get('masters') or []]
+
+
+@dataclass
+class CellHit:
+    """One live interior of a core plugin directory: its record, and the
+    file each of its references belongs to (`owners`, by position)."""
+    plugin: int
+    directory: Path
+    cell: Record
+    owners: list[str]
+
+
+def find_cells(dirs: list[Path], names: set[str]) -> dict[str, list[CellHit]]:
+    """Every live core interior named one of `names` (as core spells it),
+    by name, in load order. Only the files whose label
+    (tools/tree/split.py#safe_name) could hold one are read."""
+    found: dict[str, list[CellHit]] = {n: [] for n in names}
+    labels = {safe_name(n).lower() for n in names}
+    for plugin, directory in enumerate(dirs if names else []):
+        masters: list[str] | None = None
+        for path in cell_files(directory):
+            if path.stem.partition('_')[2].lower() not in labels:
+                continue
+            for rec in json.loads(path.read_text(encoding='utf-8')):
+                if rec.get('type') != CELL or rec.get('name') not in found \
+                        or not is_interior(rec) or align.deleted(rec):
+                    continue
+                if masters is None:
+                    masters = plugin_masters(directory)
+                own = f'{directory.name}.esp'
+                owners = [masters[i - 1] if 0 < i <= len(masters) else own
+                          for i in (int(ref.get('mast_index') or 0)
+                                    for ref in rec.get('references') or [])]
+                found[str(rec['name'])].append(CellHit(plugin, directory, rec, owners))
+    return found
+
+
 @dataclass(frozen=True)
 class Problem:
     kind: str
@@ -720,6 +832,10 @@ class Override:
     source: Record  # core's record, editor notes stripped
     record: Record
     rows: list[Row] = field(default_factory=list)
+    # For a reference (a Cell row's record, `bare`): its key (`ref_key`).
+    # Its hit's records are its cell's references, its topic the cell's
+    # head (`cell_head`).
+    key: 'Key | None' = None
 
 
 @dataclass
@@ -728,14 +844,19 @@ class Plan:
     problems: list[Problem] = field(default_factory=list)
     used: set[int] = field(default_factory=set)  # the lines of the rows applied
 
-    def records(self) -> list[Record]:
-        """The plugin's records after its header: the object records, then
-        each topic's DIAL and its lines, in load order and file order."""
-        things = sorted((o for o in self.overrides if o.source.get('type') != DIALOGUE),
+    def records(self, masters: list[str] | None = None) -> list[Record]:
+        """The plugin's records after its header: the object records, each
+        cell with its references, then each topic's DIAL and its lines, in
+        load order and file order. `masters` are the header's, which place
+        each reference (`placed`)."""
+        things = sorted((o for o in self.overrides
+                         if o.key is None and o.source.get('type') != DIALOGUE),
                         key=lambda o: (o.hit.plugin, str(o.source.get('type')), o.hit.pos))
         ordered = sorted((o for o in self.overrides if o.source.get('type') == DIALOGUE),
                          key=lambda o: (o.hit.plugin, str(o.hit.topic.get('id')), o.hit.pos))
         out: list[Record] = [o.record for o in things]
+        out += cell_records([(o.key, o.hit.topic, o.record, (o.hit.plugin, o.hit.pos))
+                             for o in self.overrides if o.key is not None], masters)
         topics: dict[str, int] = {}
         groups: list[list[Record]] = []
         for item in ordered:
@@ -755,6 +876,20 @@ class Plan:
         """The core plugin directories the records come from, in load order."""
         seen = {o.hit.plugin: o.hit.directory for o in self.overrides}
         return [seen[k] for k in sorted(seen)]
+
+
+def cell_records(refs: list[tuple['Key', Record, Record, tuple[int, int]]],
+                 masters: list[str] | None) -> list[Record]:
+    """The Cell records of some carried references, each given as its key,
+    its cell's head, the reference and its place: one record per cell, in
+    the order of its first reference, its references in place order."""
+    if refs and masters is None:
+        raise ErrataError('a reference needs the masters of the file it goes to')
+    cells: dict[str, Record] = {}
+    for key, head, ref, _place in sorted(refs, key=lambda item: item[3]):
+        cell = cells.setdefault(key[1], dict(strip_private(head), references=[]))
+        cell['references'].append(placed(strip_private(ref), ref_owner(key), masters or []))
+    return list(cells.values())
 
 
 def choose(row: Row, hits: list[Hit]) -> tuple[Hit | None, str]:
@@ -835,6 +970,69 @@ def plan_object(row: Row, hits: list[Hit], by_record: dict[tuple[int, int, int],
     out.used.add(row.line)
 
 
+def plan_ref(row: Row, hits: list[CellHit], by_record: dict[tuple[int, int, int], 'Override'],
+             out: Plan) -> None:
+    """Apply one Cell row to a copy of core's reference (DEC-0626), or add
+    the problem that stops it. The row names an interior as core spells it
+    and one of its references by `refr_index`; the reference is the last
+    core plugin's definition of it."""
+    def problem(kind: str, detail: str) -> None:
+        out.problems.append(Problem(kind, row.where(), detail))
+    name = ref_field(row)
+    if not name:
+        problem('field', 'a Cell row names references[<refr_index>].<field>, with a field of '
+                         f'{", ".join(sorted(REF_FIELDS))} (DEC-0626)')
+        return
+    if row.topic:
+        problem('field', 'a Cell row leaves the topic column empty')
+        return
+    if not isinstance(row.now, str) or not row.now \
+            or not (row.was is None or isinstance(row.was, str) and row.was):
+        problem('field', 'a Cell row holds null or an id in was and an id in now')
+        return
+    if same(row.was, row.now):
+        problem('same', 'was and now are equal')
+        return
+    if not hits:
+        problem('missing', 'no live interior of this name in core (as core spells it)')
+        return
+    index = int(row.path[1])
+    found = [(hit, pos, ref) for hit in hits
+             for pos, ref in enumerate(hit.cell.get('references') or [])
+             if ref.get('refr_index') == index]
+    owners = {hit.owners[pos].lower() for hit, pos, _ref in found}
+    if not found:
+        problem('missing', f'{row.id} has no reference with refr_index {index} in core')
+        return
+    if len(owners) > 1 or sum(1 for hit, _p, _r in found if hit is found[-1][0]) > 1:
+        problem('missing', f'{row.id} has more than one reference with refr_index {index}: '
+                           'the row cannot tell them apart')
+        return
+    hit, pos, ref = found[-1]
+    if gone(ref):
+        problem('missing', f'core deletes reference {index} of {row.id}')
+        return
+    held = ref.get(name, MISSING)
+    if held is MISSING and row.was is not None or held is not MISSING and not same(held, row.was):
+        shown = json.dumps(held) if held is not MISSING else 'nothing'
+        problem('core', f'reference {index} {ref.get("id")} holds {shown} as {name}, not the was '
+                        f'{json.dumps(row.was)} (core keeps the master, DEC-0348(3))')
+        return
+    references = hit.cell['references']
+    at = (hit.plugin, id(references), pos)
+    if at not in by_record:
+        source = bare(strip_private(ref))
+        by_record[at] = Override(
+            Hit(hit.plugin, hit.directory, references, pos, cell_head(hits[-1].cell)),
+            source, copy.deepcopy(source),
+            key=ref_key('int:' + str(hit.cell.get('name')), hit.owners[pos], index))
+        out.overrides.append(by_record[at])
+    override = by_record[at]
+    override.record[name] = row.now
+    override.rows.append(row)
+    out.used.add(row.line)
+
+
 def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> Plan:
     """Apply the rows to copies of core's records; every row that cannot
     apply is a problem, and the plan holds only the rows that can. `dumps`
@@ -844,6 +1042,7 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
     ties = Ties(dirs, dumps) if dumps is not None else None
     hits = find(dirs, {row.id for row in rows if row.type == DIALOGUE})
     things = find_objects(dirs, {(row.type, row.id) for row in rows if row.type in objects.TYPES})
+    cells = find_cells(dirs, {row.id for row in rows if row.type == CELL})
     by_record: dict[tuple[int, int, int], Override] = {}
     seen: dict[tuple[Any, ...], int] = {}
     for row in rows:
@@ -855,6 +1054,8 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
                  else (things.get((row.type, row.id)) or [None])[-1])
         key = ((row.type, found.plugin, id(found.records), found.pos) if found is not None
                else (row.type, row.id, row.topic.lower()), field_text(row.path))
+        if row.type == CELL:
+            key = ((row.type, row.id), field_text(row.path))
         if key in seen:
             problem('duplicate', f'line {seen[key]} logs the same field')
             continue
@@ -864,6 +1065,9 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
             continue
         if row.type in objects.TYPES:
             plan_object(row, things[(row.type, row.id)], by_record, out)
+            continue
+        if row.type == CELL:
+            plan_ref(row, cells[row.id], by_record, out)
             continue
         if str(row.path[0]) in FORBIDDEN:
             problem('field', f'{row.path[0]} is not a field an errata row may change '
@@ -992,8 +1196,10 @@ def header(sources: list[Path], count: int, order: list[str], out: Path) -> Reco
 def plugin_records(made: Plan, layer: str | None) -> list[Record]:
     """The plugin of a plan: its header, then its records."""
     layout = tree()
-    body = made.records()
-    return [header(made.sources(), len(body), layout.masters(layer), layout.out(layer))] + body
+    head = header(made.sources(), 0, layout.masters(layer), layout.out(layer))
+    body = made.records([str(m[0]) for m in head['masters']])
+    head['num_objects'] = len(body)
+    return [head] + body
 
 
 def generate(layer: str | None,
@@ -1019,15 +1225,42 @@ def key_of(kind: str, topic: str, iid: str) -> Key:
     return (kind, topic.lower() if kind == DIALOGUE else '', iid.lower())
 
 
+def ref_key(cell: str, owner: str, index: int) -> Key:
+    """A reference's identity: `Cell`, its cell's key (`int:<name>`, lower
+    case) and its RefNum, the file that owns it and its index there
+    (components/esm3/loadcell.cpp#adjustRefNum)."""
+    return (CELL, cell.lower(), f'{owner.lower()}#{index}')
+
+
+def ref_owner(key: Key) -> str:
+    """The file (lower case) that owns the reference of a `ref_key`."""
+    return key[2].rpartition('#')[0]
+
+
 def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
     """A plugin's records of the types the generator copies, in order, each
-    with its key; a DialogueInfo takes the topic of the DIAL before it."""
+    with its key; a DialogueInfo takes the topic of the DIAL before it.
+    An interior's references that belong to a master of the plugin come as
+    records too (`ref_key`, each `bare`), which needs the plugin's header:
+    a row is never on a reference the plugin itself adds."""
     out: list[tuple[Key, Record]] = []
     topic = ''
+    masters: list[str] = []
     for rec in records:
         kind = str(rec.get('type'))
-        if kind == 'Dialogue':
+        if kind == 'Header':
+            masters = [str(m[0]) for m in rec.get('masters') or []]
+        elif kind == 'Dialogue':
             topic = str(rec.get('id') or '')
+        elif kind == CELL:
+            if not masters or not is_interior(rec):
+                continue
+            cell = 'int:' + str(rec.get('name') or '')
+            for ref in rec.get('references') or []:
+                index = int(ref.get('mast_index') or 0)
+                if 0 < index <= len(masters):
+                    out.append((ref_key(cell, masters[index - 1],
+                                        int(ref.get('refr_index') or 0)), bare(ref)))
         elif kind in TYPES:
             out.append((key_of(kind, topic, str(rec.get('id'))), rec))
     return out
@@ -1073,6 +1306,17 @@ def mod_records(mods: ModPlugins) -> dict[Key, Last]:
     for name, records in mods:
         for key, rec in keyed(records):
             out[key] = Last(name, rec)
+    return out
+
+
+def mod_cells(mods: ModPlugins) -> dict[str, Last]:
+    """The last mod definition of each interior's head (`cell_head`), by
+    its cell key in lower case."""
+    out: dict[str, Last] = {}
+    for name, records in mods:
+        for rec in records:
+            if rec.get('type') == CELL and is_interior(rec):
+                out['int:' + str(rec.get('name') or '').lower()] = Last(name, cell_head(rec))
     return out
 
 
@@ -1204,7 +1448,7 @@ def held(unit: Unit, made: Override, base: Record) -> Held | None:
     script is in core's state when the fix replays on it, and fixed when
     its code already reads as the master's fixed one. Any other field is
     held when it holds the row's was or now. A deleted base holds nothing."""
-    if align.deleted(base):
+    if gone(base):
         return None
     row = unit.rows[0]
     if unit.keys:
@@ -1236,7 +1480,7 @@ def held(unit: Unit, made: Override, base: Record) -> Held | None:
         return Held((row,)) if same(get_at(base, row.path), row.now) else None
     value = (objects.read(row.type, base, row.path) if row.type in objects.TYPES
              else base.get(key_field(row), MISSING) if key_field(row)
-             else get_at(base, row.path))
+             else get_at(base, own_path(row)))
     if value is not MISSING and same(value, row.was) or value is MISSING and row.was is None:
         return Held(())
     if value is not MISSING and same(value, row.now) or value is MISSING and row.now is None:
@@ -1246,7 +1490,7 @@ def held(unit: Unit, made: Override, base: Record) -> Held | None:
 
 def shown(unit: Unit, rec: Record) -> str:
     """What `rec` holds of the unit, for the report."""
-    if align.deleted(rec):
+    if gone(rec):
         return 'the base deletes the record'
     if unit.keys:
         tests = [f'{f.get("id") or f.get("function")} {f.get("comparison")} '
@@ -1258,7 +1502,7 @@ def shown(unit: Unit, rec: Record) -> str:
     if row.path == SCRIPT_FIELD:
         return f'{unit.name()} is another script'
     value = (objects.read(row.type, rec, row.path) if row.type in objects.TYPES
-             else get_at(rec, row.path))
+             else get_at(rec, own_path(row)))
     return f'{unit.name()} holds ' + (json.dumps(value, ensure_ascii=False)
                                       if value is not MISSING else 'nothing')
 
@@ -1286,6 +1530,8 @@ def fix(unit: Unit, made: Override, record: Record, done: Held, free: list[int])
             del record[row.path[0]]
         elif row.path == SCRIPT_FIELD:
             record['script_text'] = done.script
+        elif ref_field(row):
+            record[ref_field(row)] = copy.deepcopy(row.now)
         else:
             set_at(record, row.path, row.now)
         return
@@ -1321,6 +1567,8 @@ class Fixed:
     def key(self) -> Key:
         """The record's identity; a twin only a mod splits shares its male
         line's `made`, so the record names it."""
+        if self.made.key is not None:
+            return self.made.key
         return key_of(str(self.record.get('type')), self.topic(), str(self.record.get('id')))
 
     def place(self) -> tuple[int, int]:
@@ -1349,23 +1597,31 @@ class Errata:
     # A mod layer's errata carries every record it judges, a yielded or
     # no-op one unchanged (`mod_errata`); any other only those it fixes.
     whole: bool = False
+    # The head of each cell the errata carries a reference of (`cell_head`).
+    cells: dict[str, Last] = field(default_factory=dict)
 
     def carried(self) -> list[Fixed]:
         """The records the errata carries: those with an applied row, or
         every judged one for a mod layer's (`whole`)."""
         return [f for f in self.fixed if f.applied or self.whole]
 
-    def records(self) -> list[Record]:
-        """The plugin's records after its header: the object records, then
-        each topic's DIAL and its lines, in core's load order and file
-        order, or a mod layer's lines in the overlay's (`Fixed.rank`)."""
+    def records(self, masters: list[str] | None = None) -> list[Record]:
+        """The plugin's records after its header: the object records, each
+        cell with its references, then each topic's DIAL and its lines, in
+        core's load order and file order, or a mod layer's lines in the
+        overlay's (`Fixed.rank`). `masters` are the header's, which place
+        each reference (`placed`)."""
         carried = self.carried()
-        things = sorted((f for f in carried if f.made.source.get('type') != DIALOGUE),
+        things = sorted((f for f in carried
+                         if f.made.key is None and f.made.source.get('type') != DIALOGUE),
                         key=lambda f: (f.made.hit.plugin, str(f.made.source.get('type')),
                                        f.made.hit.pos))
         lines = sorted((f for f in carried if f.made.source.get('type') == DIALOGUE),
                        key=lambda f: (f.topic().lower(), f.place()))
         out: list[Record] = [strip_private(f.record) for f in things]
+        out += cell_records([(f.made.key, self.cells[f.made.key[1]].record, f.record,
+                              (f.made.hit.plugin, f.made.hit.pos))
+                             for f in carried if f.made.key is not None], masters)
         current = None
         for item in lines:
             if item.topic().lower() != current:
@@ -1377,6 +1633,8 @@ class Errata:
 
 def own_key(override: Override) -> Key:
     """The identity of the record an override changes."""
+    if override.key is not None:
+        return override.key
     return key_of(str(override.source.get('type')), str(override.hit.topic.get('id') or ''),
                   str(override.source.get('id')))
 
@@ -1570,11 +1828,16 @@ def stale_keep(keep: dict[tuple[str, str, str], str],
 
 
 def add_dials(out: Errata, mods: ModPlugins, dirs: list[Path], layer: str) -> None:
-    """The DIAL of each topic `out` carries a line of: the last of `mods`
-    that defines it, else core's."""
+    """The DIAL of each topic `out` carries a line of, and the head of
+    each cell it carries a reference of: the last of `mods` that defines
+    it, else core's."""
     topics = {f.topic().lower() for f in out.carried() if f.made.source.get('type') == DIALOGUE}
     out.dials = core_dials(dirs, layer, topics)
     out.dials.update({k: v for k, v in mod_dials(mods).items() if k in topics})
+    # Each carried reference's cell: the last mod's head of it, else core's.
+    out.cells = {f.made.key[1]: Last(layer, f.made.hit.topic)
+                 for f in out.carried() if f.made.key is not None}
+    out.cells.update({k: v for k, v in mod_cells(mods).items() if k in out.cells})
 
 
 # --- the `pfp` column: each row against Patch for Purists alone (TOOL-0556) ----------
@@ -1689,6 +1952,14 @@ def errata_header(layer: str | None, count: int, after: list[list[Any]],
             'num_objects': count, 'masters': masters + after}
 
 
+def with_header(head: Record, result: 'Errata') -> list[Record]:
+    """An errata's records under its header `head`, whose masters place
+    its references and whose count the records set."""
+    body = result.records([str(m[0]) for m in head['masters']])
+    head['num_objects'] = len(body)
+    return [head] + body
+
+
 class Refused(ErrataError):
     """A log the plan refuses a row of: nothing is built from it."""
 
@@ -1726,7 +1997,8 @@ def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs
     wanted = {f.key() for f in core.carried()}
     out = Errata([], {}, set(), set(), set(), [], [], whole=True)
     for group in halves(made, defined, layer):
-        keys = [key_of(str(base.record.get('type')), str(half.hit.topic.get('id') or ''),
+        keys = [half.key if half.key is not None else
+                key_of(str(base.record.get('type')), str(half.hit.topic.get('id') or ''),
                        str(base.record.get('id'))) for half, base in group]
         mine = [k for k, (_half, base) in zip(keys, group) if base.layer == name]
         if not any(k in wanted for k in mine):
@@ -1767,8 +2039,7 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     keep = read_keep(layout.place(layer, 'errata-keep'))
     core = errata(made, [], dirs, root, keep, stale=False)
     core.rows = rows
-    body = core.records()
-    out = {root: ([errata_header(layer, len(body), [])] + body, core)}
+    out = {root: (with_header(errata_header(layer, 0, []), core), core)}
     stem = layout.errata_plugin(layer)
     pfp = pfp_layer(layer)
     for item in layout.descendants(layer):
@@ -1781,13 +2052,12 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
         if not result.fixed and not result.problems:
             continue  # plan/261111-1730/D1: nothing to carry, no errata
         result.rows = rows
-        body = result.records()
         # Its English mod with the size the overlay names it by.
         english = next((m for m in records[0].get('masters') or []
                         if str(m[0]).lower() == item.mod.lower()), [item.mod, 0])
         after = [sized(layout.out(layer) / f'{stem}.esp'), list(english),
                  sized(layout.out(item.id) / str(item.overlay))]
-        out[item.id] = ([errata_header(layer, len(body), after, item.id)] + body, result)
+        out[item.id] = (with_header(errata_header(layer, 0, after, item.id), result), result)
     kept: set[tuple[str, str, str]] = set()
     for _records, result in out.values():
         kept |= result.kept

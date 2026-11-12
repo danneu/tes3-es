@@ -1573,3 +1573,11 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 **Why.** EBQ_Artifact restates two vanilla greetings, so the English file pulls them from their place until our plugin puts them back. With the English file loaded after `Morrowind (es).esp`, four Cassius Olcinius greetings that Patch for Purists hangs on one of them stay a few lines early, among lines of other named NPCs. A line that names a speaker is only ever said by that NPC.
 
 **Rejected.** Restating the other layer's lines (the player may not load that layer). Demanding the English file load before core (players order plugins freely).
+
+## TOOL-0627. The errata judges a cell reference as a record of its own (2026-11-12, extends TOOL-0535, TOOL-0617)
+
+Rule: `tools/build/errata.py#plan_ref` reads a Cell row's reference from core. `keyed` keys each reference a plugin holds of one of its masters by cell and RefNum, without its `mast_index`, so `judge` treats it as any record; `placed` writes the index for each errata's masters, and each cell comes as its last definition's name and DATA (`cell_head`). `errata` proves was on the master's reference of the same object and place, the key a MiscItem, the reference locked or trapped. `errata-base` rejudges references and cell heads. `load-order` compares a reference by its RefNum, its `mast_index` aside.
+
+Why: a later file replaces one reference, not the cell; one judgment for lines and references gives both the same guarantees.
+
+Rejected: carrying the whole cell (it undoes a mod's other references); a second judging path for references; one fixed `mast_index` for every errata.

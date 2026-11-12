@@ -243,6 +243,8 @@ layers share a brief addendum.
   (now every mod layer's rule, DEV-CORE-20), and a greeting and three
   slave-pen doors that Patch for Purists fixes, whose fixes it undoes
   as the English plugin does (`layers/ebqartifact/keep/clash-keep.tsv`).
+  The doors' key is now an errata fix (DEC-0626), so the layer's own
+  errata puts it back; the greeting's filter is a lead judged out.
   `load-order` now reads two orders no NPC can tell apart as one
   (TOOL-0625). To look in game: "últimos rumores" in Dagon Fel, the
   brothers at Onnissiralis (`coc "Onnissiralis, Santuario"` is inside;

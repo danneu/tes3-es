@@ -563,7 +563,8 @@ def differences(want: View, got: View) -> list[str]:
         live_f = f[2] if f else {}
         for num in sorted(set(live_e) | set(live_f)):
             g, h = live_e.get(num), live_f.get(num)
-            if not same(g.record if g else None, h.record if h else None):
+            # The RefNum names the owner; its index counts each file's own masters.
+            if not same(g.record if g else None, h.record if h else None, ('mast_index',)):
                 out.append(f'reference {num[0]}#{num[1]} in Cell:{key} is '
                            + (f'live from {h.file}' if h else 'not live')
                            + (f'; the declared order\'s is from {g.file}' if g else
@@ -910,9 +911,8 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
                 middle.append(mine)
                 erratas.append(mine)
         judged = gen.errata(made, shipped, layout.plugin_dirs(root), root, keep)
-        whole = merge.File('the log judged on these plugins',
-                           [f.name for f in maps.english_files + maps.parent_files + overlays],
-                           judged.records())
+        behind = [f.name for f in maps.english_files + maps.parent_files + overlays]
+        whole = merge.File('the log judged on these plugins', behind, judged.records(behind))
         declared = Placed('the log judged on these plugins', maps.english_files + english
                           + maps.parent_files + overlays + [whole])
         where = scope(erratas + [whole], declared.files + middle)

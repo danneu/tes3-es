@@ -1686,3 +1686,11 @@ Rule: A mod layer's plugin is the English mod's name plus " (es)" (TOOL-0370). I
 Why: the same-named replacement failed in silence when the English mod stayed or loaded after core, and its install removed files (plan/261111-1152/E1, plan/261111-1152/E2). The overlay's own records fix every place the English mod can take (plan/261111-1152/D2); OpenMW keeps a line in place while its `prev_id` is unchanged (plan/261111-1152/E7).
 
 Rejected: the same-named replacement; an `(es)` replacement; only the English mod before core; fixes from replayed orders; only records whose text differs (plan/261111-1152/RI1-RI5).
+
+## DEC-0626. An errata row may set the key of a cell reference (2026-11-12, extends DEC-0475)
+
+Rule: (1) A Cell row names an interior as core spells it and one of its references by `refr_index`, and sets that reference's `key`. The errata carries the cell's name and DATA and that one reference whole. A reference's other fields (place, lock, trap, owner) and every exterior wait. (2) Its evidence is DEC-0475(2)'s; a key on a reference with neither lock nor trap is no fix.
+
+Why: EBQ_Artifact restates three Suran pen doors as the master has them, which undoes the key Patch for Purists gives them. Logged once, the fix reaches every set of plugins; the owner wants it there, not in one mod layer (2026-11-12).
+
+Rejected: an override row in the EBQ layer (it fixes only that mod's players); taking PfP's version of every record a mod restates unchanged (it would ship changes the leads ruled out).

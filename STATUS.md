@@ -102,7 +102,10 @@ earlier owner call go to the owner.
   on 2026-11-12. Also built: `layers/bcsounds/`,
   `layers/lefemmarmor/`, `layers/areaeffectarrows/`,
   `layers/firemoth/`, `layers/ebqartifact/` and `layers/masterindex/`
-  (none yet seen in game; the plan's C4 to C9 say where to look). Left:
+  (none yet seen in game; the plan's C4 to C9 say where to look).
+  EBQ_Artifact has an errata of its own, which puts the Suran pen doors'
+  key back (DEC-0626); to see it, open a pen with Dranas Sarathram's key
+  with EBQ_Artifact loaded. Left:
   entertainers, which waits for the owner's call on how far its jokes
   and verse may be adapted. A fresh clone needs, for each layer, `python3 -m
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.

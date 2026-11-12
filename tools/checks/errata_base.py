@@ -28,6 +28,8 @@ base itself (`state`). It reports, one line each:
   stray    a record no row is on, or one outside a mod layer's scope;
   dial     a DIAL that differs from the topic's last definition in what
            tes3conv writes (`dial_fields`);
+  cell     a cell whose name and DATA are not its last definition's, or
+           that holds another field (tools/build/errata.py#cell_head);
   header   masters other than its layer's chain
            (plan/261111-1730/D2, D3; `masters`);
   read     an errata's JSON or a mod layer's overlay cannot be read.
@@ -140,7 +142,7 @@ def value(part: Part, rec: Record) -> Any:
     row = part.rows[0]
     if row.type in gen.objects.TYPES:
         return gen.objects.read(row.type, rec, row.path)
-    return gen.get_at(rec, row.path)
+    return gen.get_at(rec, gen.own_path(row))
 
 
 def script_state(row: gen.Row, script: Any) -> tuple[str, Any]:
@@ -188,7 +190,7 @@ def state(part: Part, override: gen.Override, base: Record) -> str:
     """The part on `base`: as core holds it before the rows or with some
     of a filter part's rows applied (CORE: the build applies the rest), as
     the rows leave it (FIXED), or neither (OTHER); a deleted base is OTHER."""
-    if align.deleted(base):
+    if gen.gone(base):
         return OTHER
     if is_script(part):
         return script_state(part.rows[0], base.get('script_text'))[0]
@@ -240,7 +242,7 @@ def record_problems(rec: Record, base: Record, override: gen.Override) -> list[s
             if changed:
                 out.append(f'{gen.field_text(flags)} changed in {", ".join(sorted(changed))}, '
                            'no row logs it')
-        elif not any(path[:len(r.path)] == r.path for r in fields):
+        elif not any(path[:len(gen.own_path(r))] == gen.own_path(r) for r in fields):
             out.append(f'{gen.field_text(path)} changed, no row logs it')
     for part in found:
         if is_script(part):
@@ -281,7 +283,9 @@ def halves(made: gen.Plan, theirs: dict[gen.Key, gen.Last],
 
 
 def where_of(key: gen.Key, rec: Record) -> str:
-    kind, topic, _iid = key
+    kind, topic, iid = key
+    if kind == gen.CELL:
+        return f'reference {iid} {rec.get("id")} in {topic}'
     return f'{kind} {rec.get("id")}' + (f' in {topic}' if kind == gen.DIALOGUE else '')
 
 
@@ -382,7 +386,25 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
             problems.append(Found('dial', f'Dialogue {rec.get("id")}', f'{last.layer} defines '
                                   f'it last with another {", ".join(differ)}: '
                                   f'{json.dumps(wanted, ensure_ascii=False)}'))
+    heads = {o.key[1]: gen.Last(layer, o.hit.topic) for o in made.overrides if o.key is not None}
+    heads.update({k: v for k, v in gen.mod_cells(mods).items() if k in heads})
+    for rec in plugin:
+        if rec.get('type') != gen.CELL:
+            continue
+        head = heads.get('int:' + str(rec.get('name') or '').lower())
+        mine = {k: v for k, v in rec.items() if k != 'references'}
+        if head is None:
+            problems.append(Found('cell', f'Cell {rec.get("name")}', 'no row is on a reference '
+                                  'of it'))
+        elif mine != strip_private(head.record):
+            problems.append(Found('cell', f'Cell {rec.get("name")}', f'{last_of(head)} defines '
+                                  'it last with another name or DATA, or the errata writes '
+                                  f'another field: {json.dumps(mine, ensure_ascii=False)}'))
     return Result(problems, len(carried), sum(1 for r in plugin if r.get('type') == 'Dialogue'))
+
+
+def last_of(last: gen.Last) -> str:
+    return last.layer or 'core'
 
 
 def masters(layer: str) -> list[str]:
