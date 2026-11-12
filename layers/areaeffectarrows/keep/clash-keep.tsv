@@ -1,0 +1,11 @@
+# Records areaeffectarrows emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). areaeffectarrows loads after Patch for
+# Purists (`after` in layer.toml), as the English plugin loads after the
+# English Patch for Purists.esm, so its record is the live one in both
+# games; each row says what that does to the earlier layer's change.
+# also names the other records a note rests on (`-` for none). pin is
+# the fingerprint of both layers' changes to the record, as the check
+# prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+pfp	Cell:int:suran, casa de las delicias terrenales de desele	-	679d37148644ad5d	PfP changes references and the plugin restates the vanilla header and one door of its own; no reference is in both, and the plugin's header wins in the English game too
+pfp	Container:com_chest_01_arrows	-	8bdac20f738dd4d7	PfP renames the chest Chest; the plugin's copy keeps the vanilla Wooden Chest and wins in the English game too, so ours keeps Cofre de madera

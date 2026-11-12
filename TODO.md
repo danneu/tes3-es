@@ -39,6 +39,25 @@ names the pain point it removes.
       is developer text that stays its own; whether LEEME's plain-text
       layout can come from the same source as BBCode.
 
+## To reconsider
+
+Ideas the owner wants to think about later. None is decided.
+
+- [ ] **Coined compounds for the -bloom and storm families** (owner,
+      2026-11-12). The English names get their flair from compounds:
+      Shockbloom, Poisonbloom, Frostbloom, Firestorm. Core renders the
+      spells plainly ("Brote eléctrico", "Brote venenoso", "Brote de
+      hielo", "Tormenta de fuego", DEC-0152), and the AreaEffectArrows
+      names follow them ("Flecha horrenda de brote eléctrico"), so each
+      arrow names the spell it bursts into. The idea: one-word verb plus
+      noun compounds, as core's "Túnica tragafuegos" already is. Sketches,
+      not researched: "siembrarrayos", "siembraveneno", "siembrahielo",
+      "lluevefuego" ("Flecha horrenda siembrarrayos"). To keep the link
+      between an arrow and its spell, the spells, their rings and the
+      arrows of `layers/areaeffectarrows/` would change together, which
+      reopens DEC-0152 and touches core records. Read the family whole
+      first (`just term`, GUIDELINES "Context before interpretation").
+
 ## Owner
 
 Owner and other blocked items live in STATUS.md#open-owner-calls.

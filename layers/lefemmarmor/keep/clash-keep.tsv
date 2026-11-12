@@ -14,3 +14,4 @@ pfp	Container:de_p_chest_02_aryne	-	7b2771c83459ecd7	PfP renames the chest Woode
 pfp	Npc:dandera selaro	-	f4c9aa96e5863e4f	PfP changes two skills and clears the BLOCKED flag; the plugin's copy, which leaves her as vanilla, wins in the English game too, so ours keeps the plugin's (plan/261112-1236/OOS3)
 pfp	Npc:sirollus saccus	-	0eda45a1e8e1f009	PfP lowers one skill from 54 to 33; the plugin's copy, which adds the gold armor to his stock and holds 54, wins in the English game too, so ours keeps the plugin's (plan/261112-1236/OOS3)
 adamantiumarmor	Cell:ext:-2,6	-	1d1d9d0316dcb064	each plugin only adds references of its own to the cell; neither changes its header and no reference is in both
+areaeffectarrows	Cell:int:suran, casa de las delicias terrenales de desele	-	1c6edd6874498949	both plugins restate the same vanilla header; areaeffectarrows adds one door of its own and this plugin no reference, so neither drops anything of the other

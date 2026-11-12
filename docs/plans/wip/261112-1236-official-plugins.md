@@ -165,8 +165,6 @@ Evidence:
 
 Asked one at a time when their plugin comes up:
 
-- AreaEffectArrows: Cruel, Dire, Dread; Firestorm, Frostbloom,
-  Poisonbloom, Shockbloom; the names' width (DEC-0025).
 - Siege at Firemoth: "Ward of Akavir", the form of the `Firemoth, ...`
   cell names, "Firemoth Region".
 - EBQ_Artifact: "Adamantium Helm of Tohan".
@@ -213,8 +211,21 @@ layers share a brief addendum.
   `coc "Tel Aruhn, Aryne Telnim: Herrera"`, and Sirollus Saccus' stock
   in Ebonheart. This layer made `load-order` replay 25,200 orders and
   never end; TOOL-0621 fixed that in the commit before.
-- [ ] C6. AreaEffectArrows.
-- [ ] C7. Siege at Firemoth.
+- [x] C6. AreaEffectArrows: 36 ammunition names, the shop's banner and
+  cell, the launcher description. The words are core's own families
+  (Cruel "cruel", Dire "horrendo", Dread "espantoso" as the Dread Curse
+  spells; the head is the spell's name, "Tormenta de fuego", "Brote
+  eléctrico"); the owner kept them on 2026-11-12 and parked coined
+  compounds in `TODO.md`. Ammunition is in no clipping list, so the
+  length is free. The plugin adds the first new interior of any mod
+  layer, so `cells.tsv` was built for it (TOOL-0623): the shop is
+  "Vivec, Aradraen: Flechera". To look in game: the banner and the door
+  in `coc "Vivec, Cuartel Extranjero, Planta Central Inferior"`, then
+  `coc "Vivec, Aradraen: Flechera"` and Aradraen's stock.
+- [ ] C7. Siege at Firemoth. Its ten interiors take `cells.tsv` rows.
+  Still to build first: a prefix-matched cell value (a Cell filter, a
+  GetPCCell literal) that names one of them
+  (tools/mods/renames.py#Maps.cell reads only the parent's cells).
 - [ ] C8. EBQ_Artifact.
 - [ ] C9. master_index.
 - [ ] C10. entertainers: its brief, then its run.
