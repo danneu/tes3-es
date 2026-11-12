@@ -39,13 +39,26 @@ def english(layout: Tree, layer: str) -> str:
     return f'{Path(pin.file).stem} {pin.version}'
 
 
-def fill(layout: Tree, notes: str, version: str) -> str:
-    """Player notes with `@VERSION@` set to `version` and each
+def pasted(name: str, plugins: list[str], more: list[str] | None = None) -> list[str]:
+    """The lines of the folder `name`'s paste block that a player finds by
+    eye to remove it, with an example path: its data= line, its content=
+    lines and `more`. The notes list the lines rather than the block's
+    markers because the launcher rewrites openmw.cfg and moves every
+    content= line to its end."""
+    return [f'data="C:\\Mods\\{name}"', *(f'content={plugin}' for plugin in plugins),
+            *(more or [])]
+
+
+def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None) -> str:
+    """Player notes with `@VERSION@` set to `version`, each
     `@MOD_VERSION:<layer>@` to the version of the English mod that mod layer
-    pins. The plugin is built for that exact version, so the notes name it
-    (plan/261111-1152/AR7), from the pin rather than typed twice. A
-    placeholder left over is a ValueError."""
+    pins, and `@LINES@` to `lines` (`pasted`), indented. The plugin is built
+    for that exact version, so the notes name it (plan/261111-1152/AR7),
+    from the pin rather than typed twice. A placeholder left over is a
+    ValueError."""
     mods = {item.id for item in layout.mods()}
+    if lines is not None:
+        notes = notes.replace('@LINES@', '\n'.join(f'  {line}' for line in lines))
 
     def mod_version(match: re.Match[str]) -> str:
         layer = match.group(1)
@@ -90,7 +103,8 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     for plugin in plugins:
         shutil.copyfile(layout.out(item.id) / plugin, folder / plugin)
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
-    (folder / 'LEEME.txt').write_text(fill(layout, notes, item.version), encoding='utf-8')
+    (folder / 'LEEME.txt').write_text(
+        fill(layout, notes, item.version, pasted(item.release, plugins)), encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
         block(item.release, item.version, plugins, layout.layer(item.parent).release,

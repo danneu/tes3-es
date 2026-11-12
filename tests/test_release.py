@@ -297,6 +297,22 @@ class BundleTests(unittest.TestCase):
         folder = release.stage_bundle(self.tree, 'core-completo').folder
         self.assertEqual((folder / 'LEEME.txt').read_text(), 'completo 1.0.0: P 5.0, E 1.3\n')
 
+    def test_the_notes_list_the_pasted_lines_a_player_removes(self) -> None:
+        # The launcher moves content= lines out of a block, so the notes
+        # list the lines, from what the block holds.
+        release.fallback.lines.return_value = ['fallback=Level_Up,texto',
+                                               'fallback=Fonts_Font_0,F']
+        write(self.tree.place('pfp', 'leeme'), 'borra:\n@LINES@\n')
+        write(self.tree.place('core', 'leeme'), 'borra:\n@LINES@\n')
+        folder = release.stage(self.tree, 'pfp').folder
+        self.assertEqual((folder / 'LEEME.txt').read_text().splitlines(),
+                         ['borra:', '  data="C:\\Mods\\pfp"', '  content=P (es).esp',
+                          f'  content={PFP_ERRATA}'])
+        folder = release.stage(self.tree, 'core').folder
+        self.assertEqual((folder / 'LEEME.txt').read_text().splitlines(),
+                         ['borra:', '  data="C:\\Mods\\core"', '  content=M (es).esp',
+                          f'  content={CORE_ERRATA}', '  fallback=Fonts_Font_0,F'])
+
     def test_a_placeholder_the_notes_cannot_fill_is_an_error(self) -> None:
         for text, error in (('@MOD_VERSION:core@', 'names no mod layer'),
                             ('@MOD_VERSION@', 'unknown placeholder @MOD_VERSION@'),

@@ -317,8 +317,12 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
     pegar-en-openmw.cfg for the folder `name`, loading `content` in order."""
     item = layout.layer(layer)
     notes = layout.path(item.id, notes_part).read_text(encoding='utf-8')
-    (folder / 'LEEME.txt').write_text(mod_release.fill(layout, notes, item.version),
-                                      encoding='utf-8')
+    fallbacks = fallback.lines(layout.path(item.id, 'ini-built'), layout.path(item.id, 'font'))
+    # The font lines are listed; the notes describe the translated ones.
+    fonts = [line for line in fallbacks if line.startswith('fallback=Fonts_')]
+    (folder / 'LEEME.txt').write_text(
+        mod_release.fill(layout, notes, item.version, mod_release.pasted(name, content, fonts)),
+        encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     lines = [
         f'# --- {name}: inicio ---',
@@ -327,7 +331,7 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
         f'# data= por la ruta completa de la carpeta {name}.',
         f'data="/ruta/completa/a/{name}"',
         *(f'content={plugin}' for plugin in content),
-        *fallback.lines(layout.path(item.id, 'ini-built'), layout.path(item.id, 'font')),
+        *fallbacks,
         f'# --- {name}: fin ---',
     ]
     (folder / 'pegar-en-openmw.cfg').write_text('\n'.join(lines) + '\n', encoding='utf-8')

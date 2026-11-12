@@ -57,6 +57,11 @@ ACTUALIZAR Y DESINSTALAR
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
 borra la carpeta expansion-delay-es y descomprime la nueva en el mismo
 lugar. Si actualizas también el mod en inglés, usa la versión que nombra
-el nuevo LEEME.txt. Para desinstalar, borra de tu openmw.cfg todo lo que
-va de "expansion-delay-es: inicio" a "expansion-delay-es: fin" y después
-borra la carpeta. El mod en inglés se queda como estaba.
+el nuevo LEEME.txt.
+
+Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
+será la tuya) y después la carpeta expansion-delay-es:
+
+@LINES@
+
+El mod en inglés se queda como estaba.

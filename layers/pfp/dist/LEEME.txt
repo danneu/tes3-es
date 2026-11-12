@@ -83,6 +83,11 @@ ACTUALIZAR Y DESINSTALAR
 El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
 borra la carpeta patch-for-purists-es y descomprime la nueva en el mismo
 lugar. Si actualizas también el mod en inglés, usa la versión que nombra
-el nuevo LEEME.txt. Para desinstalar, borra de tu openmw.cfg todo lo que
-va de "patch-for-purists-es: inicio" a "patch-for-purists-es: fin" y
-después borra la carpeta. El mod en inglés se queda como estaba.
+el nuevo LEEME.txt.
+
+Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
+será la tuya) y después la carpeta patch-for-purists-es:
+
+@LINES@
+
+El mod en inglés se queda como estaba.

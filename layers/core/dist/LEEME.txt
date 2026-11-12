@@ -81,9 +81,9 @@ distribuye bajo la SIL Open Font License 1.1; ver
 Fonts/TES3ES_CardsFontLicense.txt.
 
 Si vuelves a ejecutar el asistente de importación de OpenMW, borra las
-líneas fallback= de tu openmw.cfg. Después, borra lo que quede de
-"tes3-es: inicio" a "tes3-es: fin", pega de nuevo el bloque y vuelve a
-corregir la ruta de data=.
+líneas fallback= de tu openmw.cfg. Después, borra las demás líneas que
+lista DESINSTALAR, pega de nuevo el bloque y vuelve a corregir la ruta de
+data=.
 
 CRÉDITOS Y LICENCIA
 
@@ -108,10 +108,14 @@ Tus ajustes, controles y partidas guardadas no se tocan: OpenMW los guarda
 en su propia carpeta, no en tes3-es.
 
 Luego compara el nuevo pegar-en-openmw.cfg con lo que pegaste antes. Si
-algo cambió, borra de tu openmw.cfg todo lo que va de "tes3-es: inicio" a
-"tes3-es: fin", pega el bloque nuevo y vuelve a corregir la ruta de data=.
+algo cambió, borra de tu openmw.cfg las líneas que lista DESINSTALAR, pega
+el bloque nuevo y vuelve a corregir la ruta de data=.
 
 DESINSTALAR
 
-Borra de tu openmw.cfg todo lo que va de "tes3-es: inicio" a
-"tes3-es: fin" y después borra la carpeta tes3-es.
+Borra estas líneas de tu openmw.cfg (la ruta de data= será la tuya) y
+después la carpeta tes3-es:
+
+@LINES@
+
+Borra también las líneas fallback= con texto en español.
