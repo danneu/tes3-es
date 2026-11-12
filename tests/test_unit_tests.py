@@ -78,6 +78,45 @@ class UnitTestRunnerTests(unittest.TestCase):
                 self.assertIn('FAILED', done.stderr)
                 self.assertIn(word, done.stderr)
 
+    def test_a_module_that_ran_long_is_split_and_each_test_runs_once(self) -> None:
+        # Each test leaves a file named after itself and its process.
+        marks = self.root / 'marks'
+        marks.mkdir()
+        self.write('test_long.py', 'import os, unittest\nfrom pathlib import Path\n'
+                   'class T(unittest.TestCase):\n' + ''.join(
+                       f'    def test_{n}(self):\n'
+                       f'        Path({str(marks)!r}, f"{n}-{{os.getpid()}}").touch()\n'
+                       for n in range(6)) + '    def test_fails(self):\n        self.fail()\n')
+        self.write('test_short.py', PASSING)
+        self.times.write_text(json.dumps({'test_long.py': unit_tests.SPLIT * 2.5,
+                                          'test_short.py': 0.1}))
+        done = self.run_tests(jobs=4)
+        self.assertEqual(done.returncode, 1, done.stderr)
+        self.assertIn('Ran 9 tests in 2 modules', done.stderr)
+        self.assertIn('failures=1', done.stderr)
+        self.assertIn('(4 processes)', done.stderr)
+        found = sorted(path.name.split('-') for path in marks.iterdir())
+        self.assertEqual([name for name, _pid in found], [str(n) for n in range(6)])
+        # One part runs every third test of the module's order (test_0 ..
+        # test_5, then test_fails, by name).
+        one = unit_tests.run_module(str(self.start), 'test_long.py', 1, 3)
+        self.assertEqual((one.run, one.failures), (2, 0))
+        last = unit_tests.run_module(str(self.start), 'test_long.py', 0, 3)
+        self.assertEqual((last.run, last.failures), (3, 1))
+
+    def test_a_part_that_crashes_fails_its_module(self) -> None:
+        self.write('test_bad.py', EXITING + '    def test_other(self):\n        pass\n')
+        self.times.write_text(json.dumps({'test_bad.py': unit_tests.SPLIT * 1.5}))
+        done = self.run_tests()
+        self.assertEqual(done.returncode, 1, done.stderr)
+        self.assertIn('modules not run=1', done.stderr)
+
+    def test_parts_grow_with_the_last_time_up_to_the_jobs(self) -> None:
+        self.assertEqual(unit_tests.parts(None, 8), 1)
+        self.assertEqual(unit_tests.parts(unit_tests.SPLIT, 8), 1)
+        self.assertEqual(unit_tests.parts(unit_tests.SPLIT * 2.5, 8), 3)
+        self.assertEqual(unit_tests.parts(unit_tests.SPLIT * 100, 8), 8)
+
     def test_no_modules_fails(self) -> None:
         self.assertEqual(self.run_tests().returncode, 1)
 

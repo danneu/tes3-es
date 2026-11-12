@@ -1,4 +1,4 @@
-"""Run the unit tests in several processes, one test module at a time.
+"""Run the unit tests in several processes, a test module or a part of one each.
 
 Usage: python3 -m tools.checks.unit_tests [--jobs N] [--start DIR] [--times FILE]
 
@@ -6,17 +6,19 @@ Usage: python3 -m tools.checks.unit_tests [--jobs N] [--start DIR] [--times FILE
 and the longest single job of the check set was this one. Here worker
 processes take the test modules longest first (by the time each took in
 the last run, `TIMES`, else by file size) and each loads its module as
-`discover` would (`run_module`), so a module's tests run together in one
-process, in their usual order. The output is unittest's: each module's
-report as it ends, then one summary. The exit code is 0 only when every
-module the start directory holds was loaded and passed.
+`discover` would (`run_module`). A module whose last run took longer
+than `SPLIT` is dealt out to several processes (`parts`), each running
+its share of the tests in their usual order, so no one module sets the
+length of the whole run; a test must therefore pass without the tests
+around it. The output is unittest's: each module's report as it ends,
+then one summary. The exit code is 0 only when every module the start
+directory holds was loaded and passed.
 
 Not done: one process per module (an interpreter start each), fixed
-groups of modules (one slow module holds its group back), a split below
-the module (modules keep their own fixtures and order), or pytest-xdist
-(a dependency for what the standard library does). A test writes only
-under its own temporary folder: tests run beside each other and beside
-the checks, so a write to the real tmp/ races.
+groups of modules (one slow module holds its group back), or
+pytest-xdist (a dependency for what the standard library does). A test
+writes only under its own temporary folder: tests run beside each other
+and beside the checks, so a write to the real tmp/ races.
 """
 from __future__ import annotations
 
@@ -39,6 +41,9 @@ from tools.repo import ROOT
 # the result.
 TIMES = ROOT / 'tmp' / 'unit-test-times.json'
 PATTERN = 'test*.py'
+# A module whose last run took longer is split, one part per this many
+# seconds of it.
+SPLIT = 8.0
 
 
 @dataclass(frozen=True)
@@ -53,11 +58,33 @@ class Outcome:
     report: str
 
 
-def run_module(start: str, name: str) -> Outcome:
-    """Load and run one test module as `discover -s start` would."""
+def tests_of(suite: unittest.TestSuite) -> list[unittest.TestCase]:
+    """The suite's tests in the order it would run them."""
+    out: list[unittest.TestCase] = []
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            out.extend(tests_of(item))
+        else:
+            out.append(item)
+    return out
+
+
+def parts(seconds: float | None, jobs: int) -> int:
+    """How many processes share a module that last took `seconds`."""
+    if seconds is None or seconds <= SPLIT:
+        return 1
+    return max(1, min(jobs, int(seconds // SPLIT) + 1))
+
+
+def run_module(start: str, name: str, part: int = 0, count: int = 1) -> Outcome:
+    """Load one test module as `discover -s start` would and run it, or,
+    of `count` parts, the tests at `part`, `part + count`, ... of its
+    order. A class's and the module's fixtures run in each part."""
     began = time.perf_counter()
     stream = io.StringIO()
     suite = unittest.TestLoader().discover(start, pattern=name)
+    if count > 1:
+        suite = unittest.TestSuite(tests_of(suite)[part::count])
     # `python3 -m unittest` shows warnings unless told otherwise.
     warnings = None if sys.warnoptions else 'default'
     result = unittest.TextTestRunner(stream=stream, verbosity=1,
@@ -117,9 +144,13 @@ def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
     outcomes: dict[str, Outcome] = {}
     broken: list[str] = []
     context = multiprocessing.get_context('spawn')
-    with ProcessPoolExecutor(max_workers=min(jobs, len(names)), mp_context=context) as pool:
+    shares = {name: parts(times.get(name), jobs) for name in names}
+    workers = min(jobs, sum(shares.values()))
+    left = dict(shares)
+    with ProcessPoolExecutor(max_workers=workers, mp_context=context) as pool:
         running: dict[Future[Outcome], str] = {
-            pool.submit(run_module, str(start), name): name for name in pending}
+            pool.submit(run_module, str(start), name, part, shares[name]): name
+            for name in pending for part in range(shares[name])}
         while running:
             done, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in done:
@@ -132,9 +163,18 @@ def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
                 except Exception as error:  # the module's run raised past unittest
                     broken.append(f'{name}: {type(error).__name__}: {error}')
                     continue
+                left[name] -= 1
+                before = outcomes.get(name)
+                if before is not None:
+                    outcome = Outcome(name, before.run + outcome.run,
+                                      before.failures + outcome.failures,
+                                      before.errors + outcome.errors,
+                                      before.skipped + outcome.skipped,
+                                      before.seconds + outcome.seconds, outcome.report)
                 outcomes[name] = outcome
                 sys.stderr.write(f'{name}\n{outcome.report}')
                 sys.stderr.flush()
+    outcomes = {name: outcome for name, outcome in outcomes.items() if not left[name]}
     measured = {**times, **{name: o.seconds for name, o in outcomes.items()}}
     write_times(times_path, {name: seconds for name, seconds in measured.items()
                              if name in names})
@@ -146,7 +186,7 @@ def run(start: Path, jobs: int, times_path: Path = TIMES) -> int:
         print(line, file=sys.stderr)
     print('-' * 70, file=sys.stderr)
     print(f'Ran {total} tests in {len(outcomes)} modules in '
-          f'{time.perf_counter() - began:.3f}s ({min(jobs, len(names))} processes)',
+          f'{time.perf_counter() - began:.3f}s ({workers} processes)',
           file=sys.stderr)
     passed = not broken and not failures and not errors and len(outcomes) == len(names)
     details = [f'{label}={count}' for label, count in

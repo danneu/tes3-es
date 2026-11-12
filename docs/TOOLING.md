@@ -1541,3 +1541,11 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 **Why.** The orders were a product over every mod layer: at least 25,200 with five, and the check never finished. A key's end state depends only on the order of the files that write it, so mods with nothing in common cannot change each other's result. LeFemmArmor's check went from no end to 13 seconds.
 
 **Rejected.** Replaying the whole set in the declared order only: it would stop proving the places TOOL-0614 promises. Sampling orders: a pass would prove nothing.
+
+## TOOL-0622. The unit-test runner splits a slow module across processes (2026-11-12, amends TOOL-0523)
+
+**Rule.** A test module whose last run took longer than `tools/checks/unit_tests.py#SPLIT` is dealt out to several worker processes, each running its share of the tests in order. A test must pass without the tests around it; a class's fixtures run in each part.
+
+**Why.** Modules ran whole, so the slowest set the length of every run: `tests/test_build_record.py` took 83 seconds alone, 125 inside a pre-commit run of 145. Its 50 tests each take one to twelve seconds; none is the culprit. Split, all 2,309 tests run in 38 seconds.
+
+**Rejected.** Keeping modules whole for their order (TOOL-0523's choice): no module needed it, and a test that leans on its neighbours is a fault to find. Rewriting the slow tests first: the split helps every module at once.
