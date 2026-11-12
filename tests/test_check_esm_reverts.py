@@ -552,9 +552,13 @@ class DeclaredTests(unittest.TestCase):
         Scenario: a new layer NEW, Patch for Purists and core each count a
         header, a renamed cell and an unknown excuse."""
         tally = collections.Counter({'header': 1, 'cell-rename': 2, 'new-excuse': 1})
-        live = frozenset({'DEV-CORE-18', 'DEV-CORE-19', 'DEV-PFP-4', 'DEV-PFP-6'})
+        live = frozenset({'DEV-CORE-18', 'DEV-CORE-19', 'DEV-CORE-20', 'DEV-PFP-4',
+                          'DEV-PFP-6'})
         self.assertEqual(drift.undeclared('NEW', tally, live, mod=True),
                          ['esm-reverts: new-excuse excuses 1 and names no DEV entry (DEVS)'])
+        # A vanilla line the mod restates takes core's split in every mod layer.
+        self.assertEqual(drift.undeclared('NEW', collections.Counter({'sex-split': 2}), live,
+                                          mod=True), [])
         self.assertEqual(drift.survey('NEW', tally, mod=True)[:2],
                          ['excused: cell-rename 2 (DEV-CORE-19)', 'excused: header 1 (DEV-CORE-18)'])
         self.assertEqual(drift.survey('PFP', tally, mod=True)[:2],

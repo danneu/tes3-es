@@ -723,7 +723,9 @@ has:
   It proves that on the declared order (the English mod right after its
   masters, the shipped plugin after the parent), then requires the same
   end state with each English mod anywhere before its overlay; two mods
-  move at once only when both write the same record. With the
+  move at once only when both write the same record. Two orders of a
+  topic that differ only between lines of different named speakers are
+  the same order (`tools/checks/load_order.py#heard`). With the
   erratas, each mod layer alone and the full set end as the log judged on
   those plugins leaves them, and core's errata placed after each overlay
   changes none of that mod's records.
@@ -734,7 +736,7 @@ has:
   the overlay fails to restate (tools/mods/overlay.py).
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617,
-  TOOL-0621.
+  TOOL-0621, TOOL-0625.
 
 ### `layer-clash`
 

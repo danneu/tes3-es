@@ -136,6 +136,7 @@ MOD_DEVS: dict[str, tuple[str, ...]] = {
     "cell-rename": ("DEV-CORE-19",),    # core's renames carried to the mod
     "clone-ref": ("DEV-CORE-19",),      # a renamed interior's reference on the clone's RefNum
     "topic-rename": ("DEV-CORE-19",),
+    "sex-split": ("DEV-CORE-20",),      # core's split on a vanilla line the mod restates
 }
 # What the plugins ship beside their records, which this check never reads,
 # by the entry that states it; each entry must be live.

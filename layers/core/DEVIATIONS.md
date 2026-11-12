@@ -241,3 +241,17 @@ cell core renames (the `cell-rename`, `clone-ref` and `topic-rename`
 counts of `just esm-reverts <layer>`); `mod-coverage` lists any the
 plugin misses.
 Why: TOOL-0480, TOOL-0483, DEC-0612, TOOL-0619.
+
+## DEV-CORE-20. A mod layer's copy of a line core splits is split as core's (2026-11-12)
+Source: a mod layer's English file restates a vanilla line as one line
+for either sex.
+Ours: where core splits that line by player or speaker sex (DEV-CORE-7,
+DEV-CORE-8), every mod layer's plugin writes both halves under core's
+ids, each with the mod's line and core's sex filter in the highest free
+slot, core's speaker sex and core's clip
+(tools/mods/renames.py#Maps.copies).
+Records: each line of a mod layer's plugin that core splits (the
+`sex-split` count of `just esm-reverts <layer>`). Patch for Purists
+states its own cases in DEV-PFP-3.
+Why: TOOL-0484, TOOL-0619; the mod's one line under core's male id would
+leave core's female half playing beside it or after it.

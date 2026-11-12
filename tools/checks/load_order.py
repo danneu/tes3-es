@@ -488,10 +488,31 @@ def view(merging: merge.Merge, where: Scope) -> View:
     return View(list(state.problems), topics, flat, cells, dict(world.grids), world.shared())
 
 
+def heard(lines: list[Record]) -> tuple[list[str], dict[str, list[tuple[str, int]]]]:
+    """What each speaker can hear of a topic's order. A line that names a
+    speaker id is only ever said by that one NPC, so two such lines of
+    different speakers never compete and their order shows nowhere. The
+    result is the order of the lines that name no speaker, and for each
+    speaker id its lines in order, each with the number of unnamed lines
+    before it. Two orders with equal results give every NPC the same
+    line."""
+    unnamed: list[str] = []
+    named: dict[str, list[tuple[str, int]]] = {}
+    for rec in lines:
+        rid = merge.fold(rec.get('id'))
+        speaker = merge.fold(rec.get('speaker_id') or '')
+        if speaker:
+            named.setdefault(speaker, []).append((rid, len(unnamed)))
+        else:
+            unnamed.append(rid)
+    return unnamed, named
+
+
 def differences(want: View, got: View) -> list[str]:
     """Where the view `got` differs from the declared order's, `want`: a
     problem the declared order lacks, a topic, its record, its live lines'
-    order or one line's values (links aside), a flat record, a watched
+    order as its speakers hear it (`heard`) or one line's values (links
+    aside), a flat record, a watched
     cell's header or live references, a path grid, or a RefNum live in two
     cells."""
     known = set(want.problems)
@@ -508,6 +529,13 @@ def differences(want: View, got: View) -> list[str]:
             continue
         ids_a = [merge.fold(rec.get('id')) for rec in a[1]]
         ids_b = [merge.fold(rec.get('id')) for rec in b[1]]
+        if ids_a != ids_b and heard(a[1]) == heard(b[1]):
+            theirs = dict(zip(ids_a, a[2]))
+            for rid, y in zip(ids_b, b[2]):
+                if not same(theirs[rid].record, y.record, LINKS):
+                    out.append(f'DialogueInfo:{key}:{rid} is live from {y.file} with other '
+                               'values')
+            continue
         if ids_a != ids_b:
             at = next((n for n, (x, y) in enumerate(zip(ids_a, ids_b)) if x != y),
                       min(len(ids_a), len(ids_b)))

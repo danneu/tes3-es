@@ -234,6 +234,41 @@ class GateTests(unittest.TestCase):
             "Mod.ESP after C2.esp: the topic 't' holds its lines in another order: line 2 is c, "
             "the declared order's n"])
 
+
+def said(iid: str, prev: str, speaker: str, text: str = '') -> Record:
+    return {**line(iid, prev, text), 'speaker_id': speaker}
+
+
+class HeardTests(unittest.TestCase):
+    """Two orders that no NPC can tell apart are one order."""
+
+    def replayed(self, first: str, second: str, text: str = '') -> list[str]:
+        """The master holds a then b, by the speakers given; the other
+        order loads a file that moves b before a."""
+        master = merge.File('M.esm', [], [dial('t'), said('a', '', first),
+                                          said('b', 'a', second)])
+        mover = merge.File('X.esp', ['M.esm'], [dial('t'), said('b', '', second, text)])
+        orders = [load_order.Placed('declared', [master]),
+                  load_order.Placed('moved', [master, mover])]
+        return load_order.replay(orders, load_order.scope([mover], [master, mover]))
+
+    def test_lines_of_two_named_speakers_may_swap(self) -> None:
+        self.assertEqual(self.replayed('ann', 'bob'), [])
+
+    def test_lines_of_one_speaker_may_not_swap(self) -> None:
+        self.assertEqual(self.replayed('ann', 'Ann'), [
+            "moved: the topic 't' holds its lines in another order: line 1 is b, the "
+            "declared order's a"])
+
+    def test_a_line_that_names_no_speaker_may_not_move(self) -> None:
+        self.assertTrue(self.replayed('ann', ''))
+        self.assertTrue(self.replayed('', 'bob'))
+
+    def test_a_swapped_line_is_still_compared_by_its_values(self) -> None:
+        self.assertEqual(self.replayed('ann', 'bob', 'Other.'), [
+            'moved: DialogueInfo:t:b is live from X.esp with other values'])
+
+
 class TrimTests(unittest.TestCase):
     def test_a_trimmed_file_keeps_what_the_scope_can_see(self) -> None:
         where = load_order.Scope(frozenset({'t'}), frozenset(), frozenset({'int:hall'}))

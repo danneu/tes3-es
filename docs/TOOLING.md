@@ -1520,7 +1520,7 @@ Rejected: a field beside `manual` (two fields for one fact); a note (nothing can
 
 ## TOOL-0619. What every mod layer's plugin does is declared once, in core's entries (2026-11-12, plan/261112-1236/D4, amends TOOL-0485, TOOL-0486)
 
-Rule: `layers/core/DEVIATIONS.md` states once what every mod layer's plugin does by construction: its header (DEV-CORE-18) and core's renames carried to its records (DEV-CORE-19). `esm-reverts` excuses a mod layer's category under those entries when the layer's own table names none (tools/checks/check_esm_reverts.py#MOD_DEVS); a category neither names fails as undeclared. A mod layer keeps a `DEVIATIONS.md` only for what is particular to it, and `deviations` asks none of a mod layer.
+Rule: `layers/core/DEVIATIONS.md` states once what every mod layer's plugin does by construction: its header (DEV-CORE-18), core's renames carried to its records (DEV-CORE-19) and core's sex splits on the vanilla lines it restates (DEV-CORE-20). `esm-reverts` excuses a mod layer's category under those entries when the layer's own table names none (tools/checks/check_esm_reverts.py#MOD_DEVS); a category neither names fails as undeclared. A mod layer keeps a `DEVIATIONS.md` only for what is particular to it, and `deviations` asks none of a mod layer.
 
 Why: the adamantiumarmor pilot repeated Expansion Delay's file and table row word for word, and seven more official plugins would too. The statements describe the generator, not a layer.
 
@@ -1565,3 +1565,11 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 **Why.** Siege at Firemoth adds an island and a quest. A later file's land replaces the earlier whole, and no one sees a journal id. Firemoth restates a vanilla greeting whose neighbour Patch for Purists also builds on: our plugin sets it before PfP's two lines, the English game after. The speakers differ, so nothing shows.
 
 **Rejected.** Leaving land to the English file, against DEC-0612. Computing one order for the whole set, which is a larger change for no visible gain.
+
+## TOOL-0625. `load-order` reads two orders no NPC can tell apart as one (2026-11-12, plan/261112-1236/C8, amends TOOL-0614)
+
+**Rule.** The replay compares a topic's order as its speakers hear it (`tools/checks/load_order.py#heard`): the order of the lines that name no speaker id, and each named speaker's lines with the count of unnamed lines before each. Two orders equal in that are one order; their lines are then compared by id.
+
+**Why.** EBQ_Artifact restates two vanilla greetings, so the English file pulls them from their place until our plugin puts them back. With the English file loaded after `Morrowind (es).esp`, four Cassius Olcinius greetings that Patch for Purists hangs on one of them stay a few lines early, among lines of other named NPCs. A line that names a speaker is only ever said by that NPC.
+
+**Rejected.** Restating the other layer's lines (the player may not load that layer). Demanding the English file load before core (players order plugins freely).
