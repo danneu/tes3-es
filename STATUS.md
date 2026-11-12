@@ -101,9 +101,10 @@ earlier owner call go to the owner.
   `layers/adamantiumarmor/` (no new text), which the owner saw in game
   on 2026-11-12. Also built: `layers/bcsounds/`,
   `layers/lefemmarmor/`, `layers/areaeffectarrows/`,
-  `layers/firemoth/` and `layers/ebqartifact/` (none yet seen in game;
-  the plan's C4 to C8 say where to look). Left, in order: master_index
-  and entertainers. A fresh clone needs, for each layer, `python3 -m
+  `layers/firemoth/`, `layers/ebqartifact/` and `layers/masterindex/`
+  (none yet seen in game; the plan's C4 to C9 say where to look). Left:
+  entertainers, which waits for the owner's call on how far its jokes
+  and verse may be adapted. A fresh clone needs, for each layer, `python3 -m
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test

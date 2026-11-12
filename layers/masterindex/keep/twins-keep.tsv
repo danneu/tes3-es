@@ -1,0 +1,9 @@
+# Twin-drift groups tools/checks/twin_drift.py reports for the masterindex
+# layer but we accept: one English line whose Spanish copies differ on
+# purpose. Columns: kind<TAB>who<TAB>en<TAB>variants<TAB>note, as
+# docs/checks.md#twins describes them. variants is the Spanish wordings
+# accepted, sorted and " || "-joined as the report prints them, compared
+# exactly. `#` comments allowed, note required; a row that excuses no group
+# is stale and fails the check (keeps.py).
+# kind	who	en	variants	note
+literal	any	I'm interested.	Estoy interesado. || Me interesa.	Core's button sits on a line it already splits by player sex, so it can say "interesado" and "interesada". Folms Mirel's offer genders no one; "Me interesa." keeps it one line and pairs with its other button, "No me interesa."

@@ -248,7 +248,22 @@ layers share a brief addendum.
   brothers at Onnissiralis (`coc "Onnissiralis, Santuario"` is inside;
   they stand at the door outside), both topics, the fight, the key, the
   helm in the chest, and the journal.
-- [ ] C9. master_index.
+- [x] C9. master_index: Folms Mirel's quest, 11 journal entries and 82
+  spoken lines, eight new topics and one name. The words are core's:
+  "índice propylon", "fortaleza dunmer", "cámara del propylon"; the new
+  item is "Índice propylon maestro", after "Índice propylon de
+  Andasreth". Seven stronghold names become topics and stay as they
+  are. No line genders the player, so none is split; the one button
+  that would ("I'm interested.") reads "Me interesa.", kept apart from
+  core's "Estoy interesado." by a `twins-keep.tsv` row. The journal
+  calls Brilnosu Llarys "he"; she is a woman in Folms Mirel's own line
+  and in core, so the Spanish says so (DEV-CORE-13). The scripts' text
+  and cell names are core's. To look in game: Folms Mirel in
+  `coc "Caldera, Gremio de Magos"` (greeting, "trabajo", "índice
+  propylon"), the index in the yurt of
+  `coc "Campamento Urshilaku, Yurta de la Mujer Sabia"`, and after
+  `player->additem index_master 1` and `journal MS_Master_Index 50` a
+  trip out by a stronghold topic and back by a propylon.
 - [ ] C10. entertainers: its brief, then its run.
 - [ ] C11. README, the Nexus description and STATUS name the official
   plugins; PO5 and PO7 recorded.
