@@ -1533,3 +1533,11 @@ Rule: a mod layer with `[mod] in_parent = true` declares no `release`; it has no
 Why: the eight official GOTY plugins are small and came in the box; a zip each would put eight optional files on the Nexus page. A live line for a plugin the player lacks stops OpenMW, so the lines are off until uncommented.
 
 Rejected: one extra zip (a second download and paste block); a block that enables the English plugins (not every edition has them).
+
+## TOOL-0621. `load-order` varies together only the English mods that share a record (2026-11-12, plan/261112-1236/PO7, amends TOOL-0614)
+
+**Rule.** The replay moves two English mods at once only when both write the same topic, record, cell or path grid (`tools/checks/load_order.py#together`). In the errata replay, a mod that writes nothing an errata writes stays in its declared place. If any file's first INFO could join the previous file's topic, every mod is varied with every other, as before.
+
+**Why.** The orders were a product over every mod layer: at least 25,200 with five, and the check never finished. A key's end state depends only on the order of the files that write it, so mods with nothing in common cannot change each other's result. LeFemmArmor's check went from no end to 13 seconds.
+
+**Rejected.** Replaying the whole set in the declared order only: it would stop proving the places TOOL-0614 promises. Sampling orders: a pass would prove nothing.

@@ -41,7 +41,8 @@ plan/261111-1152/E13), and each order's merged state must equal the
 declared order's (`differences`), which the checks above prove. Only what
 the English mods' place can change is compared (`Scope`), and each order
 loads only that (`trimmed`); orders that share their first files load them
-once (`walk`).
+once (`walk`). Mods that write nothing in common are not varied together
+(`together`), so the orders do not multiply with every mod layer.
 
 Last, the erratas are replayed in their places (`errata_replays`,
 plan/261111-1730/PO1, PO5): each per-layer errata, with the English mods
@@ -253,23 +254,39 @@ class Placed:
 
 
 def places(base: list[merge.File], middle: list[merge.File],
-           mods: list[tuple[merge.File, str]]) -> list[Placed]:
+           mods: list[tuple[merge.File, str]],
+           free: frozenset[int] | None = None) -> list[Placed]:
     """Every order of plan/261111-1152/E13: `base` (the English masters),
     then `middle` (the parent's plugins and the overlays, in load order),
     with each English mod of `mods` (each with its overlay's name) in any
     place before its overlay, and in each order where two share a place.
     The first is the declared one: each English mod right after `base`, in
     the order of `mods`. A place before one of the English mod's own
-    masters is left out: the engine would refuse the mod there."""
+    masters is left out: the engine would refuse the mod there. With
+    `free` (indexes into `mods`), only those mods leave the declared place
+    and change their order among themselves (`together`)."""
     names = [merge.fold(item.name) for item in middle]
     latest = [names.index(merge.fold(plugin)) for _mod, plugin in mods]
+    loose = frozenset(range(len(mods))) if free is None else free
+
+    def ways_of(members: list[int]) -> list[tuple[int, ...]]:
+        """The members of one place, the loose ones in each order among
+        the slots they hold."""
+        slots = [n for n in members if n in loose]
+        found: list[tuple[int, ...]] = []
+        for perm in itertools.permutations(slots):
+            turn = iter(perm)
+            found.append(tuple(next(turn) if n in loose else n for n in members))
+        return found
+
     out: list[Placed] = []
-    for gaps in itertools.product(*(range(n + 1) for n in latest)):
+    for gaps in itertools.product(*(range(n + 1) if i in loose else range(1)
+                                    for i, n in enumerate(latest))):
         groups: dict[int, list[int]] = {}
         for n, gap in enumerate(gaps):
             groups.setdefault(gap, []).append(n)
         keys = sorted(groups)
-        for ways in itertools.product(*(itertools.permutations(groups[k]) for k in keys)):
+        for ways in itertools.product(*(ways_of(groups[k]) for k in keys)):
             at = dict(zip(keys, ways))
             files = list(base)
             said: list[str] = []
@@ -285,6 +302,103 @@ def places(base: list[merge.File], middle: list[merge.File],
                    for mod, _plugin in mods for master in mod.masters):
                 out.append(Placed(', '.join(said), files))
     return out
+
+
+def carries(item: merge.File) -> bool:
+    """Whether the file's first INFO can join a topic an earlier file set:
+    no live DIAL and no record that resets the current topic comes before
+    it (tools/mods/merge.py#Merge.load; a deleted record resets nothing)."""
+    for rec in item.records:
+        if rec.get('type') in ('Header', 'TES3') or merge.deleted(rec):
+            continue
+        return rec.get('type') == 'DialogueInfo'
+    return False
+
+
+def written(item: merge.File, files: list[merge.File],
+            known: frozenset[str] = frozenset()) -> set[tuple[str, str]]:
+    """What an English mod can change among `files`: each topic and flat
+    record it writes, each cell it writes or that can place one of its
+    RefNums, and each path grid, under both cells it can land in
+    (tools/mods/merge.py#grid_key). An interior it is the first to define
+    (none of `known`, those of the files before every mod) decides where
+    another file's grid of that name lands, so it counts as that grid."""
+    out: set[tuple[str, str]] = set()
+    nums: set[merge.RefNum] = set()
+    for rec in item.records:
+        kind = rec.get('type')
+        if kind == 'Dialogue':
+            out.add(('topic', merge.fold(rec.get('id'))))
+        elif kind == 'Cell':
+            key = merge.cell_key(rec)
+            out.add(('cell', key))
+            if key.startswith('int:') and key not in known:
+                out.add(('grid', key))
+            nums.update(merge.ref_num(ref, item.name, item.masters)
+                        for ref in rec.get('references') or [])
+        else:
+            if kind == 'PathGrid':
+                out.add(('grid', 'int:' + merge.fold(rec.get('cell'))))
+                out.add(('grid', merge.grid_key(rec, set())))
+            flat = merge.flat_key(rec)
+            if flat is not None:
+                out.add(('flat', f'{flat[0]}:{flat[1]}'))
+    out.update(('cell', key) for key in merge.holding(files, nums))
+    return out
+
+
+def together(mods: list[merge.File], files: list[merge.File], where: Scope | None = None,
+             base: list[merge.File] | None = None) -> list[frozenset[int]]:
+    """The sets of English mods (indexes into `mods`) whose places must be
+    replayed together, `files` being every file of the orders and `base`
+    those that load before every mod. A record's, topic's, cell's or path
+    grid's end state depends only on the order of the files that write it,
+    so two mods that write nothing in common (`written`) reach the same
+    state wherever the other sits, and only the mods that share one are
+    varied together: the orders grow with the largest such set, not with
+    the number of mods. With `where`, only what a view of it compares
+    counts (`seen`), so a mod that writes none of it is in no set and stays
+    in its declared place. That holds while no file's first INFO joins a
+    topic of the file before it (`carries`); when one can, every mod is
+    varied with every other."""
+    everyone = frozenset(range(len(mods)))
+    if any(carries(item) for item in files):
+        return [everyone]
+    known = frozenset(merge.cell_key(rec) for item in base or [] for rec in item.records
+                      if rec.get('type') == 'Cell')
+    writers: dict[tuple[str, str], set[int]] = {}
+    for n, item in enumerate(mods):
+        for mark in written(item, files, known):
+            if where is None or seen(mark, where):
+                writers.setdefault(mark, set()).add(n)
+    sets = {frozenset(found) for found in writers.values()}
+    return sorted((one for one in sets if not any(one < other for other in sets)),
+                  key=sorted)
+
+
+def seen(mark: tuple[str, str], where: Scope) -> bool:
+    """Whether a view of `where` (`view`) can show a change to what `mark`
+    names (`written`). Path grids are compared whole."""
+    kind, key = mark
+    if kind == 'topic':
+        return key in where.topics
+    if kind == 'flat':
+        head, _colon, rest = key.partition(':')
+        return (head, rest) in where.flat
+    return kind == 'grid' or key in where.watch
+
+
+def every_place(base: list[merge.File], middle: list[merge.File],
+                mods: list[tuple[merge.File, str]], where: Scope | None = None) -> list[Placed]:
+    """The orders of `places` for each set of `together`, the declared
+    order first and each order once."""
+    files = base + [mod for mod, _plugin in mods] + middle
+    out: dict[str, Placed] = {}
+    sets = together([mod for mod, _plugin in mods], files, where, base)
+    for free in [frozenset[int]()] + sets:
+        for order in places(base, middle, mods, free):
+            out.setdefault(order.label, order)
+    return list(out.values())
 
 
 @dataclass(frozen=True)
@@ -696,8 +810,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                          if rid != other][:3]
                 out.append(f'the topic {topic!r} does not hold {item.id}\'s target order among '
                            'its lines: ' + ', '.join(moved))
-    orders = places(maps.english_files, maps.parent_files + plugins,
-                    [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
+    orders = every_place(maps.english_files, maps.parent_files + plugins,
+                         [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
     out += replay(orders, scope(english, maps.english_files + english + maps.parent_files
                                 + plugins))
     return [f'{shown}: {line}' for line in out]
@@ -762,11 +876,11 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
                            judged.records())
         declared = Placed('the log judged on these plugins', maps.english_files + english
                           + maps.parent_files + overlays + [whole])
-        orders = places(maps.english_files, middle,
-                        [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
+        where = scope(erratas + [whole], declared.files + middle)
+        orders = every_place(maps.english_files, middle, [
+            (mod, str(item.overlay)) for mod, item in zip(english, chain)], where)
         shown = ' + '.join([root] + [item.id for item in chain])
-        out += [f'errata, {shown}: {line}' for line in replay(
-            [declared] + orders, scope(erratas + [whole], declared.files + middle))]
+        out += [f'errata, {shown}: {line}' for line in replay([declared] + orders, where)]
         mine = errata_file(layout, chain[-1].id)
         if len(chain) == 1 and mine is not None:
             right = maps.english_files + english + maps.parent_files + [core, overlays[0], mine]

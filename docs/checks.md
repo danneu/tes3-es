@@ -722,7 +722,8 @@ has:
   every record, topic order and cell reference where the layer means it.
   It proves that on the declared order (the English mod right after its
   masters, the shipped plugin after the parent), then requires the same
-  end state with each English mod anywhere before its overlay. With the
+  end state with each English mod anywhere before its overlay; two mods
+  move at once only when both write the same record. With the
   erratas, each mod layer alone and the full set end as the log judged on
   those plugins leaves them, and core's errata placed after each overlay
   changes none of that mod's records.
@@ -732,7 +733,8 @@ has:
   order (`Patch for Purists.esm after Tribunal (es).esp: ...`) is a record
   the overlay fails to restate (tools/mods/overlay.py).
 - Keep: none.
-- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617.
+- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617,
+  TOOL-0621.
 
 ### `layer-clash`
 

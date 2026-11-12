@@ -122,6 +122,77 @@ class PlacesTests(unittest.TestCase):
                          ['Late.esp after C1.esp', 'Late.esp after C2.esp'])
 
 
+class TogetherTests(unittest.TestCase):
+    """tools/checks/load_order.py#together: only the mods that write
+    something in common are varied together."""
+
+    A = merge.File('A.esp', ['M.esm'], [dial('t'), line('n', 'a')])
+    B = merge.File('B.esp', ['M.esm'], [{'type': 'Static', 'id': 'rock'}])
+    C = merge.File('C.esp', ['M.esm'], [dial('t'), line('m', 'b')])
+    MIDDLE = [*CORE, merge.File('A (es).esp', [], []), merge.File('B (es).esp', [], []),
+              merge.File('C (es).esp', [], [])]
+    MODS = [(A, 'A (es).esp'), (B, 'B (es).esp'), (C, 'C (es).esp')]
+
+    def sets(self, mods: list[merge.File]) -> list[list[int]]:
+        return [sorted(one) for one in load_order.together(
+            mods, [MASTER, *mods, *self.MIDDLE], base=[MASTER])]
+
+    def test_mods_that_share_a_topic_go_together_and_the_rest_alone(self) -> None:
+        self.assertEqual(self.sets([self.A, self.B, self.C]), [[0, 2], [1]])
+
+    def test_a_grid_goes_with_the_mod_that_first_defines_its_interior(self) -> None:
+        grid = merge.File('G.esp', ['M.esm'], [
+            {'type': 'PathGrid', 'cell': 'Hall', 'data': {'grid': [0, 0]}}])
+        hall = merge.File('H.esp', ['M.esm'], [interior('Hall', [])])
+        # Hall is the master's, so its grid lands there wherever H.esp sits.
+        self.assertEqual(self.sets([grid, hall, self.B]), [[0], [1], [2]])
+        room = merge.File('R.esp', ['M.esm'], [interior('Room', [])])
+        mine = merge.File('P.esp', ['M.esm'], [
+            {'type': 'PathGrid', 'cell': 'Room', 'data': {'grid': [0, 0]}}])
+        self.assertEqual(self.sets([mine, room, self.B]), [[0, 1], [2]])
+
+    def test_a_reference_goes_with_the_mod_that_owns_it(self) -> None:
+        owner = merge.File('O.esp', ['M.esm'], [interior('Own', [ref('lamp', 1, 0)])])
+        mover = merge.File('V.esp', ['M.esm', 'O.esp'], [interior('Else', [ref('lamp', 1, 2)])])
+        self.assertEqual(self.sets([owner, mover]), [[0, 1]])
+
+    def test_a_file_whose_first_line_can_join_another_files_topic_joins_all(self) -> None:
+        loose = merge.File('L.esp', ['M.esm'], [dial('gone', deleted=True), line('x', '')])
+        self.assertTrue(load_order.carries(loose))
+        self.assertFalse(load_order.carries(self.A))
+        self.assertEqual(self.sets([self.A, self.B, loose]), [[0, 1, 2]])
+
+    def test_a_mod_that_writes_nothing_the_view_compares_stays_in_place(self) -> None:
+        files = [MASTER, self.A, self.B, self.C, *self.MIDDLE]
+        rock = load_order.Scope(frozenset(), frozenset({('Static', 'rock')}), frozenset())
+        self.assertEqual([sorted(one) for one in load_order.together(
+            [self.A, self.B, self.C], files, rock)], [[1]])
+        orders = load_order.every_place([MASTER], self.MIDDLE, self.MODS, rock)
+        self.assertEqual(len(orders), 4)
+        nothing = load_order.Scope(frozenset(), frozenset(), frozenset())
+        self.assertEqual([order.label for order in load_order.every_place(
+            [MASTER], self.MIDDLE, self.MODS, nothing)],
+            ['A.esp after M.esm, B.esp after A.esp, C.esp after B.esp'])
+
+    def test_every_place_holds_each_sets_orders_once_the_declared_first(self) -> None:
+        orders = load_order.every_place([MASTER], self.MIDDLE, self.MODS)
+        labels = [order.label for order in orders]
+        self.assertEqual(labels[0], 'A.esp after M.esm, B.esp after A.esp, C.esp after B.esp')
+        self.assertEqual(len(labels), len(set(labels)))
+        # A and C together (3 * 5 places, and both ways round in the three
+        # they share), B alone (4 places); the declared order is in both.
+        self.assertEqual(len(orders), 3 * 5 + 3 + 4 - 1)
+        self.assertLess(len(orders), len(load_order.places([MASTER], self.MIDDLE, self.MODS)))
+
+    def test_a_mod_held_in_place_keeps_its_declared_slot(self) -> None:
+        orders = load_order.places([MASTER], self.MIDDLE, self.MODS, frozenset({0, 2}))
+        for order in orders:
+            names = [item.name for item in order.files]
+            self.assertLess(names.index('B.esp'), names.index('C1.esp'))
+        self.assertIn(['M.esm', 'C.esp', 'B.esp', 'A.esp'],
+                      [[item.name for item in order.files[:4]] for order in orders])
+
+
 class GateTests(unittest.TestCase):
     def test_the_overlay_passes_both_gates(self) -> None:
         self.assertEqual(gates(shipped()), ([], []))
