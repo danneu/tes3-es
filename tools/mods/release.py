@@ -49,16 +49,39 @@ def pasted(name: str, plugins: list[str], more: list[str] | None = None) -> list
             *(more or [])]
 
 
-def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None) -> str:
+# The comment over a paste block's commented-out lines (`commented`).
+OPTIONAL_NOTE = ('# Opcionales: quita el "#" de la línea de cada plugin cuyo original en inglés '
+                 'tengas activado.')
+
+
+def commented(riders: list[tuple[str, list[str]]]) -> list[str]:
+    """The paste block's lines for the plugins that ship inside a folder
+    switched off (tools/build/release.py#copy_riders): a comment, then each
+    file's content= line commented out. None for no such plugin."""
+    lines = [f'#content={plugin}' for _, plugins in riders for plugin in plugins]
+    return [OPTIONAL_NOTE, *lines] if lines else []
+
+
+def optional(riders: list[tuple[str, list[str]]]) -> list[str]:
+    """The notes' list of those plugins: each English plugin and the line
+    a player who has it enabled uncomments."""
+    return [f'{english}: content={plugin}' for english, plugins in riders for plugin in plugins]
+
+
+def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
+         riders: list[str] | None = None) -> str:
     """Player notes with `@VERSION@` set to `version`, each
     `@MOD_VERSION:<layer>@` to the version of the English mod that mod layer
-    pins, and `@LINES@` to `lines` (`pasted`), indented. The plugin is built
+    pins, `@OPTIONAL@` to `riders` (`optional`) and `@LINES@` to `lines`
+    (`pasted`), each indented. The plugin is built
     for that exact version, so the notes name it (plan/261111-1152/AR7),
     from the pin rather than typed twice. A placeholder left over is a
     ValueError."""
     mods = {item.id for item in layout.mods()}
     if lines is not None:
         notes = notes.replace('@LINES@', '\n'.join(f'  {line}' for line in lines))
+    if riders is not None:
+        notes = notes.replace('@OPTIONAL@', '\n'.join(f'  {line}' for line in riders))
 
     def mod_version(match: re.Match[str]) -> str:
         layer = match.group(1)

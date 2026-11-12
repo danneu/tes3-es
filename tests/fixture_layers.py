@@ -27,6 +27,7 @@ class Declared:
     deviations: str | None = None
     after: list[str] = field(default_factory=list)
     author: str | None = None
+    in_parent: bool = False
 
 
 def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout.Tree:
@@ -36,7 +37,8 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
         layout.write_layer(root, layer.id, layer.parent, layer.masters, layer.plugins,
                            version=layer.version, mod=layer.mod,
                            draft=layer.draft, deviations=layer.deviations,
-                           after=layer.after, author=layer.author)
+                           after=layer.after, author=layer.author,
+                           in_parent=layer.in_parent)
     tree = layout.Tree(root)
     if decisions is not None:
         path = tree.doc('decisions')

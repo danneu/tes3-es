@@ -192,8 +192,11 @@ layers share a brief addendum.
   Patch for Purists keeps its own entries, which hold facts of that mod.
   The shared table covers the header and the renames; the sex splits
   and journal flags join it when a plugin with dialogue first needs them.
-- [ ] C3. D2, D3, D6: a layer ships in its parent's folder; the paste
-  block, `LEEME.txt` and the bundle; PO2.
+- [x] C3. D2, D3, D6: a layer ships in its parent's folder (`[mod]
+  in_parent`, TOOL-0620); the paste block, `LEEME.txt` and the bundle;
+  PO2. The commented lines come last in the bundle's block. In core's
+  own block they sit before a separate Patch for Purists block, so
+  core's `LEEME.txt` tells that player to move them below it.
 - [ ] C4. bcsounds.
 - [ ] C5. LeFemmArmor.
 - [ ] C6. AreaEffectArrows.

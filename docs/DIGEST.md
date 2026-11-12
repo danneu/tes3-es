@@ -241,7 +241,7 @@ line in its commit; one superseding another deletes it and its cite
 - A character's `effect` (Azura's echoes, EQ and lower layer) shapes every take it makes; `voice-effect` remakes older takes from their raw files. (TOOL-0602)
 - A voice's `effect` may add `tails`: delayed, quieter copies of the voice through one fixed reverb burst, a washed-out echo (the Glenmoril raven). (TOOL-0607)
 - A subtitle that is wholly `Name: '…'` speaks only the quoted words: takes leave the label out, and clip comparisons ignore it. (TOOL-0608)
-- `just build` makes a video once every line has a clip, deriving its stems with Demucs, the Spanish speech as loud in the mix as the English, and skips work while its inputs hold; an overrunning clip fails it; the release and the bundle ship it loose. (TOOL-0601)
+- `just build` makes a video once every line has a clip, deriving its stems with Demucs, the Spanish speech as loud in the mix as the English, and skips work while its inputs hold; an overrunning clip fails it; every release ships it loose. (TOOL-0601)
 - voice-ui caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
 - A promote writes its take's direction into `voice-tones`; deleting a clip writes it back. (TOOL-0604)
@@ -292,16 +292,16 @@ line in its commit; one superseding another deletes it and its cite
 
 ## Release
 
-- `just release` ships loose files: `LEEME.txt` (OpenMW 0.51+) and `pegar-en-openmw.cfg`, a block to paste at openmw.cfg's end; no BSA, `openmw.cfg` or `config=` chaining; a mod's clips ship with its plugin (TOOL-0569). `fallback=` covers only the ini text keys, each required.
+- `just release` ships loose files: `LEEME.txt` (OpenMW 0.51+) and `pegar-en-openmw.cfg`, pasted at openmw.cfg's end; no BSA, `openmw.cfg` or `config=` chaining; a mod's clips ship with its plugin (TOOL-0569). `fallback=` covers only the ini text keys, each required.
 - The default font is `TES3ES_Cards.*` (last pasted `fallback=`) and its vanilla bitmap `*_Vanilla.*`, rebuilt by `just font`; `just glyphs` needs each text character outside Daedric spans in cmap and Codes. Never drop "¿" or "¡". (TOOL-0374, TOOL-0563)
 - Every layer takes the version in core's `layer.toml`; a release starts with a bump and writes `release/<release>-<version>.zip`, its folder unversioned. (TOOL-0369)
-- Bare `just release` releases every layer and the bundle. A version's first release from a clean tree writes its zip and a `releases.tsv` row; a matching row is `unchanged`; other content or a dirty tree is refused, or with `--dirty` zipped as `-dirty`, no row. A refusal writes nothing; a dirty layer makes all dirty. (TOOL-0532)
-- Release notes come from the commits since the last `v*` tag, Spanish then English. `just publish` makes a GitHub draft of the clean zips only when rows, zip hashes, the commit on `origin/master` and tags agree; the owner publishes it. (TOOL-0533)
-- `just bsa` packs tracked asset overrides, for the custom engine only.
+- Bare `just release` releases every layer and the bundle; an `in_parent` mod layer ships switched off in its parent's. A version's first clean release writes its zip and `releases.tsv` row; a matching row is `unchanged`; other content or a dirty tree is refused, or `--dirty` zips it as `-dirty`. A refusal writes nothing; one dirty layer dirties all. (TOOL-0532, TOOL-0620)
+- Release notes cover the commits since the last `v*` tag, Spanish then English. `just publish` makes a GitHub draft of the clean zips only when rows, zip hashes, the commit on `origin/master` and tags agree; the owner publishes it. (TOOL-0533)
+- `just bsa` packs asset overrides for the custom engine only.
 - A Spanish plugin, its directory and companions take the English plugin's name plus " (es)"; `content=` lines are unquoted. Each is a master file listing every plugin before it at built size. (TOOL-0370, TOOL-0559, TOOL-0561)
 - Mod plugin: mod on core less `overrides.tsv`, with core's order, renames, clones, quest flags and sex splits; own text, else core's (same English, format twin, clip); a voiced line says its clip, or its own if moved in one voice. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536, TOOL-0566, TOOL-0574)
 - A mod plugin is `<mod> (es).esp`, loaded on its English mod, which it masters last at the pinned size. It writes every record the mod writes, live or deleted, each line twice; the build's own records stay one copy under the English name, and the shipped ones sit beside them. No release folder holds an English mod's file name. (DEC-0612, TOOL-0613)
-- `load-order` replays each English mod in every place after its masters and before its overlay, alone and as a set: each end state equals the declared order's. The overlay writes each topic's lines in prev_id chain order. Each mod layer alone and the full set, with every errata, end as the log judged on those plugins. (TOOL-0614, TOOL-0617)
+- `load-order` replays each English mod everywhere between its masters and its overlay, alone and as a set: each end state equals the declared order's. The overlay writes each topic's lines in prev_id chain order. Each mod layer alone and the full set, with every errata, end as the log judged on those plugins. (TOOL-0614, TOOL-0617)
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks the README and Nexus page. (TOOL-0615, TOOL-0616)
 - A mod's Say plays another sound file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file the mod's Say N plays. (TOOL-0610)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)

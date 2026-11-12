@@ -13,7 +13,8 @@ nothing.
 Then each layer is assembled under its tmp folder: core's plugins with
 their .top files, its tracked assets, `LEEME.txt`, `VERSION` and
 `pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
-from tools/mods/release.py#assemble. The bare form also assembles the
+from tools/mods/release.py#assemble. A mod layer that ships inside its
+parent's folder (`copy_riders`) has no folder, zip or row of its own. The bare form also assembles the
 bundle when the root layer keeps an errata log (`Tree.bundle`,
 plan/261111-1730/D5): every layer's zip content in one folder, with one
 `LEEME.txt` and one paste block (`assemble_bundle`). Each zip ships its
@@ -261,7 +262,23 @@ def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
     (docs/DEVELOPMENT.md#the-release-folder)."""
     item = layout.layer(layer)
     copy_translation(layout, item.id, folder)
-    write_notes(layout, item.id, folder, item.release, 'leeme', layout.shipped(item.id))
+    write_notes(layout, item.id, folder, item.release, 'leeme', layout.shipped(item.id),
+                copy_riders(layout, item.id, folder))
+
+
+def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[str]]]:
+    """Copy into `folder` the plugin, errata and clips of each mod layer
+    that ships inside the layer's folder (tools/layout.py#Tree.riders,
+    plan/261112-1236/D2). Returns each one's English plugin and the files
+    its player loads, in load order."""
+    found: list[tuple[str, list[str]]] = []
+    for item in layout.riders(layer):
+        plugins = layout.shipped(item.id)
+        for plugin in plugins:
+            copy_built(layout, layout.out(item.id) / plugin, folder)
+        mod_release.copy_audio(layout, item.id, folder)
+        found.append((str(item.mod), plugins))
+    return found
 
 
 def assemble_bundle(layout: Tree, folder: Path) -> None:
@@ -269,7 +286,9 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     every zip's content and nothing more (plan/261111-1730/D5): the root
     layer's folder, each mod layer's plugin, errata and clips
     (tools/mods/release.py#copy_audio), with the bundle's own LEEME.txt and
-    a paste block whose content= lines keep the zips' blocks' order."""
+    a paste block whose content= lines keep the zips' blocks' order. The
+    root's riders (`copy_riders`) come last, commented out, so one a player
+    enables loads after every mod layer it is declared `after`."""
     root = layout.layer()
     name = layout.bundle()
     if name is None:
@@ -277,11 +296,14 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     copy_translation(layout, root.id, folder)
     content = layout.shipped(root.id)
     for item in layout.mods():
+        if item.in_parent:
+            continue
         for plugin in layout.shipped(item.id):
             copy_built(layout, layout.out(item.id) / plugin, folder)
             content.append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
-    write_notes(layout, root.id, folder, name, 'leeme-bundle', content)
+    write_notes(layout, root.id, folder, name, 'leeme-bundle', content,
+                copy_riders(layout, root.id, folder))
 
 
 def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
@@ -312,16 +334,21 @@ def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
 
 
 def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: str,
-                content: list[str]) -> None:
+                content: list[str], riders: list[tuple[str, list[str]]]) -> None:
     """Write LEEME.txt from the layer's `notes_part`, VERSION and
-    pegar-en-openmw.cfg for the folder `name`, loading `content` in order."""
+    pegar-en-openmw.cfg for the folder `name`, loading `content` in order.
+    Each file of `riders` (`copy_riders`) gets a commented-out content=
+    line after them: pasted as it is, the block loads none of them, so it
+    starts the game whether or not the player has their English plugins
+    (plan/261112-1236/D3, I1)."""
     item = layout.layer(layer)
     notes = layout.path(item.id, notes_part).read_text(encoding='utf-8')
     fallbacks = fallback.lines(layout.path(item.id, 'ini-built'), layout.path(item.id, 'font'))
     # The font lines are listed; the notes describe the translated ones.
     fonts = [line for line in fallbacks if line.startswith('fallback=Fonts_')]
     (folder / 'LEEME.txt').write_text(
-        mod_release.fill(layout, notes, item.version, mod_release.pasted(name, content, fonts)),
+        mod_release.fill(layout, notes, item.version, mod_release.pasted(name, content, fonts),
+                         mod_release.optional(riders)),
         encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     lines = [
@@ -331,6 +358,7 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
         f'# data= por la ruta completa de la carpeta {name}.',
         f'data="/ruta/completa/a/{name}"',
         *(f'content={plugin}' for plugin in content),
+        *mod_release.commented(riders),
         *fallbacks,
         f'# --- {name}: fin ---',
     ]
@@ -340,6 +368,9 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
 def stage(layout: Tree, layer: str) -> Staged:
     """Assemble a layer's folder afresh under its tmp folder and hash it."""
     item = layout.layer(layer)
+    if item.in_parent:
+        raise ValueError(f'layer {item.id} ships inside the folder of {item.parent}; '
+                         f'release {item.parent}')
     folder = layout.tmp(item.id) / 'release' / item.release
     shutil.rmtree(folder, ignore_errors=True)
     if item.mod is not None:
@@ -374,8 +405,8 @@ def stage_bundle(layout: Tree, name: str) -> Staged:
 
 def units(layout: Tree) -> list[tuple[str, str]]:
     """What a bare `just release` ships, as (row key, zip name): every
-    layer, then the bundle when the tree has one."""
-    found = [(item.id, item.release) for item in layout.ordered()]
+    layer with a folder of its own, then the bundle when the tree has one."""
+    found = [(item.id, item.release) for item in layout.released()]
     bundle = layout.bundle()
     return found + ([(bundle, bundle)] if bundle else [])
 
@@ -416,7 +447,12 @@ def main(argv: list[str] | None = None,
     args = parse(argv)
     layout = tree()
     try:
-        selected = [layout.layer(args.layer)] if args.layer else layout.ordered()
+        selected = [layout.layer(args.layer)] if args.layer else layout.released()
+        for item in selected:
+            if item.in_parent:
+                # Before the checks, which take minutes.
+                raise ValueError(f'layer {item.id} ships inside the folder of {item.parent}; '
+                                 f'release {item.parent}')
         drafts = [item for item in selected if item.draft]
         for item in drafts:
             print(f'release: {item.id} {item.version} {REFUSED}: a draft ([mod] draft = true '

@@ -285,6 +285,13 @@ class Layer:
     # author plus our credit when that does not fit
     # (tools/mods/generate.py#Generator.header); None keeps the default.
     author: str | None = None
+    # A mod layer that ships inside its parent's release folder
+    # (plan/261112-1236/D2): it declares no release name, has no zip, notes
+    # or `releases` row of its own, and its plugin's content= line is
+    # written commented out in the parent's paste block
+    # (tools/build/release.py#write_notes). `Tree` sets its `release` to
+    # the parent's.
+    in_parent: bool = False
 
     @property
     def overlay(self) -> str | None:
@@ -318,6 +325,13 @@ def parse(path: Path) -> Layer:
     keys = {'id', 'parent', 'release', 'masters', 'plugins'}
     if not data.get('parent'):
         keys.add('version')
+    table = data.get('mod')
+    in_parent = table.get('in_parent', False) if isinstance(table, dict) else False
+    if not isinstance(in_parent, bool):
+        raise LayoutError(f'{path}: [mod] in_parent must be true or false')
+    if in_parent:
+        # Its release is its parent's (Tree fills it in).
+        keys.discard('release')
     if set(data) - {'mod', 'deviations'} != keys:
         raise LayoutError(f'{path}: keys must be exactly {sorted(keys)} (and an optional mod '
                           f'and deviations), not {sorted(data)}')
@@ -329,11 +343,11 @@ def parse(path: Path) -> Layer:
     after: list[str] = []
     author: str | None = None
     if 'mod' in data:
-        table = data['mod']
-        if not isinstance(table, dict) or set(table) - {'draft', 'after', 'author'} != {'plugin'} \
+        if not isinstance(table, dict) \
+                or set(table) - {'draft', 'after', 'author', 'in_parent'} != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft, after and author')
+                              'draft, after, author and in_parent')
         mod = table['plugin']
         draft = table.get('draft', False)
         if not isinstance(draft, bool):
@@ -374,9 +388,9 @@ def parse(path: Path) -> Layer:
                           'and no plugin')
     # A child's version is the root's; Tree fills it in.
     return Layer(id=name, parent=data['parent'] or None, version=data.get('version', ''),
-                 release=data['release'], masters=tuple(masters), plugins=tuple(plugins),
+                 release=data.get('release', ''), masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
-                 after=tuple(after), author=author)
+                 after=tuple(after), author=author, in_parent=in_parent)
 
 
 class Tree:
@@ -402,6 +416,13 @@ class Tree:
         version = self.layers[self.root_id].version
         self.layers = {name: replace(layer, version=version)
                        for name, layer in self.layers.items()}
+        for name, layer in self.layers.items():
+            if layer.in_parent:
+                parent = self.layers.get(layer.parent or '')
+                if parent is None or parent.mod is not None:
+                    raise LayoutError(f'layer {name}: in_parent needs a translation layer '
+                                      'as its parent')
+                self.layers[name] = replace(layer, release=parent.release)
         self.order: list[str] = []
         visiting: set[str] = set()
 
@@ -559,6 +580,18 @@ class Tree:
         """Every mod layer, in tree order (parents first, a layer after those
         its `after` names, then by id)."""
         return [layer for layer in self.ordered() if layer.mod is not None]
+
+    def riders(self, name: str | None = None) -> list[Layer]:
+        """The mod layers that ship inside the layer's release folder
+        (`Layer.in_parent`), in tree order. A draft one ships nothing, so it
+        is left out (plan/261112-1236/D6)."""
+        top = self.layer(name).id
+        return [layer for layer in self.mods()
+                if layer.in_parent and layer.parent == top and not layer.draft]
+
+    def released(self) -> list[Layer]:
+        """The layers with a release folder of their own, in tree order."""
+        return [layer for layer in self.ordered() if not layer.in_parent]
 
     def loads_after(self, name: str | None = None) -> list[Layer]:
         """The mod layers a mod layer loads after: those its `after` names
@@ -748,12 +781,14 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 plugins: list[tuple[str, str]], version: str = '0.0.0',
                 release: str | None = None, mod: str | None = None,
                 draft: bool = False, deviations: str | None = None,
-                after: list[str] | None = None, author: str | None = None) -> Path:
+                after: list[str] | None = None, author: str | None = None,
+                in_parent: bool = False) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
     layer generating that plugin, a draft one with `draft`, with its own header
-    `author`; `deviations` declares
+    `author`, one that ships in its parent's folder with `in_parent`;
+    `deviations` declares
     the layer's DEV tag; `version` is written for a root layer alone, since
     a child takes the root's. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
@@ -762,8 +797,9 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
     path.parent.mkdir(parents=True, exist_ok=True)
     lines = [f'id = {json.dumps(name)}',
              f'parent = {json.dumps(parent or "")}',
-             f'release = {json.dumps(release or name)}',
              f'masters = {json.dumps(masters, ensure_ascii=False)}']
+    if not in_parent:
+        lines.insert(2, f'release = {json.dumps(release or name)}')
     if parent is None:
         lines.insert(2, f'version = {json.dumps(version)}')
     if deviations is not None:
@@ -781,6 +817,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append(f'after = {json.dumps(after)}')
         if author is not None:
             lines.append(f'author = {json.dumps(author, ensure_ascii=False)}')
+        if in_parent:
+            lines.append('in_parent = true')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

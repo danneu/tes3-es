@@ -3,7 +3,6 @@
 
 id = "adamantiumarmor"
 parent = "core"
-release = "adamantiumarmor-es"
 masters = []
 plugins = []
 deviations = "ADA"
@@ -14,3 +13,5 @@ plugin = "adamantiumarmor.esp"
 # before every .esp, this plugin among them.
 after = ["pfp"]
 author = "Bethesda, traducido por danneu"
+# It ships inside core's folder, switched off (plan/261112-1236/D2).
+in_parent = true

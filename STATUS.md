@@ -99,8 +99,7 @@ earlier owner call go to the owner.
   the English one; they ship inside core's zip, switched off in the paste
   block, and 0.0.8 does not wait for entertainers. Done: the pilot,
   `layers/adamantiumarmor/` (no new text), which the owner saw in game
-  on 2026-11-12. Left, in order: the layers' shared deviations and the
-  ship-in-parent release step, then bcsounds, LeFemmArmor,
+  on 2026-11-12. Left, in order: bcsounds, LeFemmArmor,
   AreaEffectArrows, Siege at Firemoth, EBQ_Artifact, master_index and
   entertainers. A fresh clone needs `python3 -m tools.mods.source fetch
   --layer adamantiumarmor "$MW_DATA/adamantiumarmor.esp"`.

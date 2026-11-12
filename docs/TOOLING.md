@@ -1525,3 +1525,11 @@ Rule: `layers/core/DEVIATIONS.md` states once what every mod layer's plugin does
 Why: the adamantiumarmor pilot repeated Expansion Delay's file and table row word for word, and seven more official plugins would too. The statements describe the generator, not a layer.
 
 Rejected: a copy per layer (they drift); a file outside any layer (the `DEV-<TAG>-N` shape belongs to layers); moving Patch for Purists' entries too (they hold facts of that mod).
+
+## TOOL-0620. A mod layer may ship inside its parent's folder, switched off (2026-11-12, plan/261112-1236/D2, D3, D6)
+
+Rule: a mod layer with `[mod] in_parent = true` declares no `release`; it has no zip, `LEEME.txt` or `releases` row. Its plugin, errata and clips go in its parent's folder and the bundle (tools/build/release.py#copy_riders). The paste block writes its `content=` line commented out after every live one, and the notes list it at `@OPTIONAL@`. A draft one ships nothing and does not stop the release.
+
+Why: the eight official GOTY plugins are small and came in the box; a zip each would put eight optional files on the Nexus page. A live line for a plugin the player lacks stops OpenMW, so the lines are off until uncommented.
+
+Rejected: one extra zip (a second download and paste block); a block that enables the English plugins (not every edition has them).

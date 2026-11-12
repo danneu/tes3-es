@@ -175,6 +175,12 @@ core's (TOOL-0569). The plugin loads on top of the English mod, which the
 player installs and keeps (DEC-0612); no folder holds a file named as the
 English mod's plugin (`tools/build/release.py#no_english_mod`).
 
+A mod layer whose `layer.toml` says `[mod] in_parent = true` has no
+folder of its own: its plugin ships in its parent's folder and in the
+bundle, and its `content=` line is written commented out, after every live
+one, for the player who has the English plugin to uncomment (TOOL-0620).
+A draft one ships nothing.
+
 A plugin of a mod layer is built for the one English version its pin
 records, so every `LEEME.txt` that names a mod layer writes its version as
 `@MOD_VERSION:<layer>@`, filled from the pin, and a mod layer's paste

@@ -382,6 +382,52 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual([(folder / name).is_file() for name in content],
                                  [True] * len(content))
 
+    def test_a_layer_that_ships_in_its_parent_is_switched_off_there(self) -> None:
+        # plan/261112-1236/PO2: the plugin is in core's folder and the
+        # bundle, named only in a commented line; a draft is in neither.
+        layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
+                           in_parent=True)
+        layout.write_layer(self.root, 'wip', 'core', [], [], mod='W.esp', draft=True,
+                           in_parent=True)
+        tree = layout.Tree(self.root)
+        write(tree.out('off') / 'O (es).esp', 'o')
+        write(tree.out('wip') / 'W (es).esp', 'w')
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        self.assertEqual(tree.layer('off').release, 'core')
+        self.assertEqual([key for key, _ in release.units(tree)],
+                         ['core', 'pfp', 'ed', 'core-completo'])
+        for item in (release.stage(tree, 'core'), release.stage_bundle(tree, 'core-completo')):
+            with self.subTest(folder=item.name):
+                self.assertTrue((item.folder / 'O (es).esp').is_file())
+                self.assertFalse((item.folder / 'W (es).esp').exists())
+                block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+                named = [line for line in block if 'O (es).esp' in line]
+                self.assertEqual(named, ['#content=O (es).esp'])
+                self.assertEqual([line for line in block if 'W (es)' in line], [])
+                # After every live content= line, so after a mod layer it follows.
+                self.assertGreater(block.index(named[0]),
+                                   max(i for i, line in enumerate(block)
+                                       if line.startswith('content=')))
+                self.assertEqual(block[block.index(named[0]) - 1],
+                                 release.mod_release.OPTIONAL_NOTE)
+        self.assertEqual((release.stage(tree, 'core').folder / 'LEEME.txt').read_text(),
+                         'usa:\n  O.esp: content=O (es).esp\n')
+        with self.assertRaisesRegex(ValueError, 'ships inside the folder of core'):
+            release.stage(tree, 'off')
+        with layout.override(tree), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(release.main(['off'], checks=lambda _layer: self.fail('checked')), 1)
+            # The draft rider does not stop the bare form.
+            with patch.object(release, 'tree_is_clean', return_value=True), \
+                    patch.object(release, 'head', return_value='abc'), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(release.main([], checks=lambda _layer: 0), 0)
+        self.assertNotIn('off', [key for key, _ in release.read_records(self.table)])
+
+    def test_a_block_with_no_such_layer_has_no_commented_line(self) -> None:
+        block = (release.stage(self.tree, 'core').folder / 'pegar-en-openmw.cfg').read_text()
+        self.assertNotIn('#content=', block)
+        self.assertNotIn(release.mod_release.OPTIONAL_NOTE, block)
+
     def test_a_missing_errata_build_is_an_error(self) -> None:
         (self.tree.out('core') / CORE_ERRATA).unlink()
         for stage in (lambda: release.stage(self.tree, 'core'),
