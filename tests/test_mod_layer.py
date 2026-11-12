@@ -206,9 +206,32 @@ class GeneratorTests(Fixture):
         self.assertIn('DialogueInfo:kept:k2: text: stale own string', self.error())
 
     def test_an_unsupported_class_stops_the_build(self) -> None:
-        records = fx.source() + [fx.land((0, 0))]
+        records = fx.source() + [fx.unsupported()]
         self.make(records=records)
-        self.assertIn('Landscape:0,0: Landscape records are not supported', self.error())
+        self.assertIn('Unknown:None: Unknown records are not supported', self.error())
+
+    def test_land_is_copied_through_under_its_grid(self) -> None:
+        land = fx.land((0, 0))
+        self.make(records=fx.source() + [land])
+        self.assertIn(land, self.generate())
+        self.assertEqual(generate.mapped_key(Maps(self.tree, 'ed'), land, None),
+                         ('Landscape', '0,0'))
+
+    def test_a_new_journal_keeps_its_id_and_needs_no_topic_row(self) -> None:
+        quest = dict(fx.topic('q_new'), dialogue_type='Journal')
+        entry = fx.info('q1', '', 'I did it.')
+        entry['data'] = dict(entry['data'], dialogue_type='Journal', disposition=10)
+        records = fx.source() + [quest, entry]
+        self.make(records=records)
+        self.assertIn("DialogueInfo:q_new:q1: text: no Spanish of ours for 'I did it.'",
+                      self.error())
+        fx.write_store(self.tree, 'ed', [fx.header_own(records), fx.own(
+            'DialogueInfo', 'q1', {'text': 'I did it.'}, text='Lo hice.', _topic='q_new')],
+            topics={'q_new': 'Journal'})
+        out = self.generate()
+        self.assertIn(quest, out)
+        self.assertEqual(self.by_id(out)['q1']['text'], 'Lo hice.')
+        self.passes()
 
     def test_a_textless_record_the_parent_lacks_is_copied_through(self) -> None:
         sound = {'type': 'SoundGen', 'flags': '', 'id': 'bob0001', 'sound_gen_type': 'Moan',
@@ -392,7 +415,7 @@ class DraftTests(Fixture):
         """The fixture source with land (an unsupported kind) and a line
         the parent lacks (a new INFO)."""
         source = fx.source()
-        return (source[:4] + [fx.land((0, 0))] + source[4:]
+        return (source[:4] + [fx.unsupported()] + source[4:]
                 + [fx.info('k3', 'k2', 'Kept three.')])
 
     def build(self) -> tuple[int, str]:
@@ -407,20 +430,20 @@ class DraftTests(Fixture):
         self.assertEqual(self.build()[0], 0)
         self.assertFalse((self.tree.out('ed') / fx.MOD).exists())  # the pack's to write
         built = generate.read_built(self.tree, 'ed')
-        self.assertNotIn('Landscape', [r['type'] for r in built])
+        self.assertNotIn('Unknown', [r['type'] for r in built])
         ids = [r.get('id', r.get('name')) for r in built]
         self.assertNotIn('k3', ids)
         self.assertIn('k2', ids)
         self.assertEqual(built[0]['num_objects'], len(built) - 1)
         report = generate.refusal_report(self.tree, 'ed').read_text()
         self.assertIn('2 of 10.', report)
-        self.assertIn('# kind not supported: Landscape\t1\n', report)
+        self.assertIn('# kind not supported: Unknown\t1\n', report)
         # A new line is placed and waits only for its Spanish (plan G3).
         self.assertIn(f'# {generate.NEW_STRING}\t1\n', report)
         self.assertIn(f"\nDialogueInfo:kept:k3\t{generate.NEW_STRING}\ttext: no Spanish of "
                       "ours for 'Kept three.'", report)
         self.assertEqual(generate.read_refused(self.tree, 'ed'),
-                         {'Landscape:0,0': 'kind not supported: Landscape',
+                         {'Unknown:None': 'kind not supported: Unknown',
                           'DialogueInfo:kept:k3': generate.NEW_STRING})
         placed = self.by_id(generate.read_placed(self.tree, 'ed'))
         self.assertEqual((placed['k2']['next_id'], placed['k3']['prev_id']), ('k3', 'k2'))
@@ -430,7 +453,7 @@ class DraftTests(Fixture):
         self.make(records=self.records())
         code, err = self.build()
         self.assertEqual(code, 1)
-        self.assertIn('generate: Landscape:0,0: Landscape records are not supported', err)
+        self.assertIn('generate: Unknown:None: Unknown records are not supported', err)
         self.assertIn('generate: nothing built', err)
         self.assertFalse(generate.refusal_report(self.tree, 'ed').exists())
 
@@ -439,7 +462,7 @@ class DraftTests(Fixture):
         self.build()
         self.assertEqual(sorted(mod_coverage.problems(self.tree, 'ed')[0]),
                          [f'refused DialogueInfo:kept:k3: {generate.NEW_STRING}',
-                          'refused Landscape:0,0: kind not supported: Landscape'])
+                          'refused Unknown:None: kind not supported: Unknown'])
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
         self.assertEqual(check_esm_reverts.mod_findings('ed'), [])
         self.assertNotIn(('DialogueInfo', 'kept', 'k3'), layer_clash.emitted(self.tree, 'ed'))

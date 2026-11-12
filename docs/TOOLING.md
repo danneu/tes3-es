@@ -665,7 +665,7 @@ Rejected: the mod's words on a Spanish clip; a review row per twin; an override 
 
 ## TOOL-0491. Mod layers declare their load order (2026-10-24)
 
-Rule: `[mod] after` in a mod layer's `layer.toml` names the mod layers of the same parent it loads after (tools/layout.py#Tree.loads_after); the tree visits them first. `load-order` also replays the parent, each earlier layer's placed plugin and the layer's in that order (tools/checks/load_order.py#combined): every record is live from the last plugin that emits it, and each layer's line order holds. A layer's check set builds the layers it loads after, and its `load-order` and `layer-clash` wait for their builds (tools/checks/runner.py#after_of). Expansion Delay loads after PfP.
+Rule: `[mod] after` in a mod layer's `layer.toml` names the mod layers of the same parent it loads after (tools/layout.py#Tree.loads_after); the tree visits them first. `load-order` also replays the parent, each earlier layer's placed plugin and the layer's in that order (tools/checks/load_order.py#combined): every record is live from the last plugin that emits it, and each layer's line order holds among the lines its plugin writes. A layer's check set builds the layers it loads after, and its `load-order` and `layer-clash` wait for their builds (tools/checks/runner.py#after_of). Expansion Delay loads after PfP.
 
 Why: plan D7, G8 and I6: two replacement plugins change the same records, and the release order decides which wins.
 
@@ -1556,4 +1556,12 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 
 **Why.** AreaEffectArrows adds a shop and Siege at Firemoth ten interiors. With no rename the door and the map said "Vivec, Aradraen: Fletcher" under a banner reading "Aradraen: Flechera". An interior's name is its identity, so a rename is a second cell, as core's are (DEC-0162).
 
-**Rejected.** Leaving new cells in English. Not yet done: a prefix-matched value (a Cell filter, GetPCCell) that names such a cell; Firemoth needs it.
+**Rejected.** Leaving new cells in English. Not yet done: a prefix-matched value (a Cell filter, GetPCCell) that names such a cell; no plugin has one yet.
+
+## TOOL-0624. A mod layer carries its mod's land and new journals (2026-11-12, plan/261112-1236/C7)
+
+**Rule.** A Landscape record is keyed by its grid and copied as the mod has it (`tools/mods/merge.py#flat_key`); its texture indices count the same file's LandscapeTexture records, which the plugin restates too. A journal the parent lacks is the mod's record under its own id, with no `topics.tsv` row (`tools/mods/generate.py#Generator.dialogue`). In `load-order`'s replay of several layers, a layer's order is compared only among the lines its plugin writes.
+
+**Why.** Siege at Firemoth adds an island and a quest. A later file's land replaces the earlier whole, and no one sees a journal id. Firemoth restates a vanilla greeting whose neighbour Patch for Purists also builds on: our plugin sets it before PfP's two lines, the English game after. The speakers differ, so nothing shows.
+
+**Rejected.** Leaving land to the English file, against DEC-0612. Computing one order for the whole set, which is a larger change for no visible gain.

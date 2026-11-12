@@ -1322,7 +1322,8 @@ class Generator:
     def dialogue(self, rec: Record) -> list[Record]:
         """The parent's record of each Spanish topic the mod's dialogue
         maps to; a topic the parent lacks is the mod's record under the id
-        the layer's own topics.tsv gives it (G5)."""
+        the layer's own topics.tsv gives it (G5), and a journal the parent
+        lacks is the mod's record under its own id, which no one sees."""
         if merge.deleted(rec):
             raise MapError('a DELETED dialogue is not supported in a mod layer',
                            'DELETED dialogue')
@@ -1333,6 +1334,9 @@ class Generator:
             names = [self.maps.topic(english, kind)]
         new = kind == 'Topic' and fold(english) not in self.maps.topic_rows and bool(
             self.maps.own_rows.get(fold(english)))
+        if kind == 'Journal' and names == [english] and \
+                fold(english) not in self.maps.parent_state.topics:
+            return [copy.deepcopy(rec)]
         out: list[Record] = []
         for mapped in names:
             found = self.maps.parent_state.topics.get(fold(mapped))

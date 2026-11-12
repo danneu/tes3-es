@@ -31,8 +31,13 @@ after the masters and each plugin as it ships (a draft's from its placed
 records, as below), in tree order (`combined`): no refused file, no topic the parent
 erases live again, every record of each layer live from the last layer
 that emits it (or gone, where that one deletes it), and every touched topic
-holding each layer's target order among its own lines that are live. Its
-cells are left to the replay of each layer alone.
+holding each layer's target order among its own lines that are live: the
+lines its plugin writes. Where a line of one layer stands among the lines
+of another is not compared: a plugin sets each line it writes right after
+its `prev_id` (tools/mods/overlay.py), so a vanilla line one mod restates
+may stand before lines another mod put after the same neighbour, where the
+English game leaves it after them. Its cells are left to the replay of
+each layer alone.
 
 Then every place of the English mods (plan/261111-1152/PO1, I1): the
 layer alone, and the set of `combined`, are replayed with each English mod
@@ -765,9 +770,12 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     plugins: list[merge.File] = []
     keys: dict[Key, tuple[str, bool]] = {}
     targets: list[dict[str, list[str]]] = []
+    # The lines each layer's plugin writes, by folded topic.
+    wrote: list[dict[str, set[str]]] = []
     out: list[str] = []
     for item in chain:
         assert item.overlay is not None
+        wrote.append({})
         mine = maps if item.id == layout.layer(layer).id else maps.sibling(item.id)
         source = mod_source.load(layout, item.id)
         mod, size = overlay.english_file(layout, item.id, source)
@@ -779,6 +787,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
             for key, gone in generate.mapped_states(mine, rec, dial):
                 if key[0] != 'Header' and key[0] not in WORLD:
                     keys[key] = (item.overlay, gone)  # a later layer's record wins
+                if key[0] == 'DialogueInfo':
+                    wrote[-1].setdefault(key[1], set()).add(key[2])
         found, missed = target_orders(mine, source.records,
                                       generate.read_refused(layout, item.id))
         out += missed
@@ -798,13 +808,14 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
             out.append(f'{generate.show_key(key)} is not live')
         elif merge.fold(found_live[1]) != merge.fold(plugin):
             out.append(f'{generate.show_key(key)} is live from {found_live[1]}, not {plugin}')
-    for item, target in zip(chain, targets):
+    for item, target, own in zip(chain, targets, wrote):
         for topic, order in sorted(target.items()):
             now = [merge.fold(line.record.get('id')) for line in state.order(topic)]
-            wanted = {merge.fold(rid) for rid in order}
+            wanted = {merge.fold(rid) for rid in order} & own.get(topic, set())
             held = [rid for rid in now if rid in wanted]
             live = set(now)
-            want = [merge.fold(rid) for rid in order if merge.fold(rid) in live]
+            want = [merge.fold(rid) for rid in order
+                    if merge.fold(rid) in live and merge.fold(rid) in wanted]
             if held != want:
                 moved = [f'{rid} at {n}' for n, (rid, other) in enumerate(zip(held, want))
                          if rid != other][:3]

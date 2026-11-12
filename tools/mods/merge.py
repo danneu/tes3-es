@@ -69,11 +69,17 @@ def deleted(rec: Record) -> bool:
 
 def flat_key(rec: Record) -> tuple[str, str] | None:
     """The store key of a record that a later file replaces whole, or None
-    for the header, dialogue and the world records (cells and path grids
-    merge by `load_cells`; land, by grid, is no mod layer's yet)."""
+    for the header, dialogue, cells and path grids, which merge by
+    `load_cells`. Land is keyed by its grid: a later file's replaces it
+    whole (`apps/openmw/mwworld/store.cpp#Store<ESM::Land>::load`), and
+    its texture indices count the same file's LandscapeTexture records,
+    so a file that restates land restates those too."""
     kind = str(rec.get('type'))
-    if kind in ('Header', 'TES3', 'Dialogue', 'DialogueInfo', 'Cell', 'PathGrid', 'Landscape'):
+    if kind in ('Header', 'TES3', 'Dialogue', 'DialogueInfo', 'Cell', 'PathGrid'):
         return None
+    if kind == 'Landscape':
+        grid = rec.get('grid') or ['', '']
+        return (kind, f'{grid[0]},{grid[1]}')
     rid = rec.get('id')
     if kind == 'Skill':
         rid = rec.get('skill_id')

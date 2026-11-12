@@ -25,10 +25,12 @@ class Fixture(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
-    def make(self, after: list[str]) -> layout.Tree:
+    def make(self, after: list[str], **ed: Any) -> layout.Tree:
         """`ed` and `ed2`, which both change the line k2; `ed2` loads after
-        the layers `after` names."""
-        tree = fx.make(self.root, extra=[Declared('ed2', parent='core', mod=TWO, after=after)])
+        the layers `after` names. `ed` is the fixture's own mod layer, made
+        with the arguments `ed` (tests/mod_fixture.py#make)."""
+        tree = fx.make(self.root, extra=[Declared('ed2', parent='core', mod=TWO, after=after)],
+                       **ed)
         override = layout.override(tree)
         override.__enter__()
         self.addCleanup(override.__exit__, None, None, None)
@@ -82,6 +84,18 @@ class CombinedTests(Fixture):
         self.assertEqual(load_order.combined(self.tree, 'ed'), [])
         self.assertEqual(load_order.combined(self.tree, 'ed2'), [])
         self.assertEqual(load_order.problems(self.tree, 'ed2')[0], [])
+
+    def test_a_restated_line_may_stand_before_an_earlier_layers_new_line(self) -> None:
+        # `ed` puts a new line after k1; `ed2` restates k2, whose prev_id
+        # is k1 too, so its plugin sets k2 right after k1.
+        records = [fx.header([[f'{fx.MASTER}.esm', 100]], description='A mod.'),
+                   fx.topic('kept'), fx.info('kn', 'k1', 'Kept new.', 'k2')]
+        self.make(after=['ed'], records=records, store=[fx.header_own(records), fx.own(
+            'DialogueInfo', 'kn', {'text': 'Kept new.'}, text='Nuevo.', _topic='kept')])
+        self.build('ed')
+        self.build('ed2')
+        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])  # alone: k1, kn, k2
+        self.assertEqual(load_order.combined(self.tree, 'ed2'), [])
 
     def test_a_record_the_later_plugin_lacks_is_reported(self) -> None:
         self.make(after=['ed'])

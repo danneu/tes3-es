@@ -74,6 +74,11 @@ def land(grid: tuple[int, int]) -> Record:
     return {'type': 'Landscape', 'flags': '', 'grid': list(grid), 'landscape_flags': ''}
 
 
+def unsupported() -> Record:
+    """A record of a kind the generator has no key for."""
+    return {'type': 'Unknown', 'flags': ''}
+
+
 def path_grid(cell: str, grid: tuple[int, int]) -> Record:
     return {'type': 'PathGrid', 'flags': '', 'cell': cell,
             'data': {'grid': list(grid), 'granularity': 1024, 'point_count': 0},
