@@ -1,4 +1,4 @@
-tes3-es-completo: Morrowind en español para OpenMW, con dos mods
+tes3-es-completo: Morrowind en español para OpenMW, con sus mods
 Versión @VERSION@
 
 QUÉ ES
@@ -17,14 +17,14 @@ Todo tes3-es en una sola carpeta:
 
 Funciona solo con OpenMW 0.51 o posterior, no con el motor original de
 Morrowind. Necesitas el juego en inglés con las dos expansiones ya
-instalado en OpenMW, y los dos mods en inglés, descargados e instalados:
+instalado en OpenMW, y los mods en inglés, descargados e instalados:
 Patch for Purists @MOD_VERSION:pfp@ y Expansion Delay @MOD_VERSION:expansion-delay@. Esta carpeta trae
 Patch for Purists (es).esp y Expansion Delay (es).esp, que se cargan
 encima de los mods en inglés y ponen sus textos en español. Los mods en
 inglés se quedan instalados: las mallas, texturas, iconos e ilustraciones
 de Patch for Purists salen de su descarga.
 
-Esta carpeta está hecha para esas dos versiones exactas. Con otra versión
+Esta carpeta está hecha para esas versiones exactas. Con otra versión
 de un mod en inglés, OpenMW arranca igual, pero lo que esa versión cambie
 o añada puede salir en inglés, y algunos objetos pueden salir dos veces o
 fuera de su sitio.
@@ -37,10 +37,10 @@ INSTALACIÓN
      Linux:   ~/.config/openmw/openmw.cfg
 
 2. Si ya tienes tes3-es, patch-for-purists-es o expansion-delay-es, borra
-   de tu openmw.cfg sus bloques (todo lo que va de "inicio" a "fin" de cada uno)
-   y sus carpetas: esta carpeta los sustituye.
+   de tu openmw.cfg las líneas que lista DESINSTALAR en el LEEME.txt de
+   cada uno, y sus carpetas: esta carpeta los sustituye.
 
-3. Instala los dos mods en inglés como dicen sus autores y déjalos
+3. Instala los mods en inglés como dicen sus autores y déjalos
    activados: sus líneas data= y sus líneas content=Patch for Purists.esm
    y content=Expansion Delay.ESP se quedan en tu openmw.cfg.
 
@@ -57,12 +57,12 @@ INSTALACIÓN
 6. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
    ruta completa de la carpeta tes3-es-completo, entre comillas. Por
    ejemplo:
-     data="C:\Juegos\tes3-es-completo"
+     data="C:\Mods\tes3-es-completo"
      data="/Users/tu_usuario/Juegos/tes3-es-completo"
    No uses ~ ni rutas relativas.
 
 7. No cambies el orden de las líneas content= que pegaste. Deben quedar
-   después de las de Morrowind.esm, Tribunal.esm, Bloodmoon.esm y los dos
+   después de las de Morrowind.esm, Tribunal.esm, Bloodmoon.esm y los
    mods en inglés; al pegarlas al final del archivo ya quedan así. Si
    falta un archivo o quedan en otro orden, OpenMW no arranca y dice qué
    archivo falta o está fuera de orden.
@@ -72,8 +72,6 @@ INSTALACIÓN
 9. Para ver en español también los menús propios de OpenMW, ve a
    Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
    (aparece en inglés hasta que lo cambias).
-
-Una partida guardada con los mods en inglés se puede seguir jugando.
 
 CORRECCIONES EXTRA
 
