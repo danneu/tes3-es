@@ -1675,9 +1675,9 @@ Rejected: a core split or a neutral core rewording for a line only a mod makes f
 
 Rule: Core's devalFollow says "Thank you." on `Vo\D\M\Flw_DM004.mp3`, the clip every other Dark Elf male follower's "Thank you." plays, not the master's Flw_DM003; the change is DEV-CORE-17, kept by an `esm-drift-keep.tsv` row.
 
-Why: Flw_DM003 is the Hit clip "Careful with that, friend!", a slip every player of every zip would hear under "Gracias."; the errata ships only in the bundle (DEC-0534), and the owner wants the fix in every zip (owner, 2026-11-09). Patch for Purists keeps the slip.
+Why: Flw_DM003 is the Hit clip "Careful with that, friend!", a slip every player of every zip would hear under "Gracias."; a player may drop the errata (DEC-0431(4)), and the owner wants the fix for every player (owner, 2026-11-09). Patch for Purists keeps the slip.
 
-Rejected: an errata row (bundle players only); subtitling the clip's words (the owner kept "Gracias." in RUN-A424); leaving the slip.
+Rejected: an errata row (lost by a player who drops the errata); subtitling the clip's words (the owner kept "Gracias." in RUN-A424); leaving the slip.
 
 ## DEC-0612. A mod layer ships an `(es)` overlay on its English mod (2026-11-11, plan/261111-1152, amends DEC-0479)
 

@@ -315,7 +315,7 @@ original" (the original game or the original mod?).
 
 ## Follow Up
 
-- [ ] FU1. DEC-0609's Why and Rejected (`docs/DECISIONS.md#dec-0609`)
-  still say the errata ships only in the bundle, so an errata row
-  reached bundle players only. Every zip now ships core's errata; the
-  owner may want to revisit whether Deval's clip fix belongs in the log.
+- [x] FU1. DEC-0609's Why and Rejected (`docs/DECISIONS.md#dec-0609`)
+  said the errata ships only in the bundle. They now give the reason
+  that still holds: a player may drop the errata, and the clip fix is
+  for every player (owner, 2026-11-12).
