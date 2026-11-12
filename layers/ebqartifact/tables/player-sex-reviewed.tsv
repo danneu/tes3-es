@@ -1,0 +1,20 @@
+# One row per spoken line a player-sex sweep judged (RUN-A380),
+# read by tools/checks/player_sex_scan.py; the columns are explained in
+# tools/checks/player_sex_review.py. verdict twin: the line genders the
+# player and wants a female twin; none: it does not; full-slots: it stays
+# one line, every filter slot taken and its published clip speaking for
+# it (DEC-0390(4)). A row whose hash no longer matches the line is
+# unreviewed again.
+# plugin	id	topic	type	hash	verdict	source	words	shape	note
+EBQ_Artifact.esp	36182008517969942	Greeting 1	Greeting	143b41f2df05	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	188124870198021300	Greeting 1	Greeting	143b41f2df05	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	2446520884141521422	Greeting 1	Greeting	992a7a42c49f	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	2725290531860820515	Greeting 1	Greeting	1d2f9393fe26	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	3205113087239926396	Greeting 1	Greeting	ef61d3357edc	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	9787120001898823131	Greeting 1	Greeting	992a7a42c49f	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	10983293811786215385	Greeting 1	Greeting	f08619337b92	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	17161184441559432599	Greeting 1	Greeting	4d9bd1d8d8ef	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	292195281322747724	explorar estas ruinas	Topic	b2ff2aeb09b2	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	25679227561317327199	explorar estas ruinas	Topic	07845de942e4	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	138152507038544632	honor familiar	Topic	533e1165d9ff	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word
+EBQ_Artifact.esp	2699818230245425154	últimos rumores	Topic	490004d72276	none	editor			read against the built line: the brothers speak of themselves and address the player with no gendered word

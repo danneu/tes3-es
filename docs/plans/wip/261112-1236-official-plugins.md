@@ -165,7 +165,6 @@ Evidence:
 
 Asked one at a time when their plugin comes up:
 
-- EBQ_Artifact: "Adamantium Helm of Tohan".
 - entertainers: how far jokes, songs and verse may be adapted.
 - A ROADMAP pass for this work, so each commit can check it off.
 
@@ -235,7 +234,20 @@ layers share a brief addendum.
   `coc "Seyda Neen, Oficina del Censo e Impuestos"`, the crew on the
   dock behind it, the trip with Silm-Dar, `coc "Firemoth, Torreón"`,
   the shield in the tomb, and the journal.
-- [ ] C8. EBQ_Artifact.
+- [x] C8. EBQ_Artifact: the quest's 13 journal entries, 23 spoken
+  lines, two topics ("explorar estas ruinas", "honor familiar") and five
+  names. The helm is "Casco de adamantio de Tohan", as core has "Casco
+  de adamantio" and "Casco de ébano de Sarano". Eleven lines call the
+  player "friend" or "stranger" and are split (DEV-EBQ-1). The plugin
+  restates vanilla records, as its English does: a greeting core splits
+  (now every mod layer's rule, DEV-CORE-20), and a greeting and three
+  slave-pen doors that Patch for Purists fixes, whose fixes it undoes
+  as the English plugin does (`layers/ebqartifact/keep/clash-keep.tsv`).
+  `load-order` now reads two orders no NPC can tell apart as one
+  (TOOL-0625). To look in game: "últimos rumores" in Dagon Fel, the
+  brothers at Onnissiralis (`coc "Onnissiralis, Santuario"` is inside;
+  they stand at the door outside), both topics, the fight, the key, the
+  helm in the chest, and the journal.
 - [ ] C9. master_index.
 - [ ] C10. entertainers: its brief, then its run.
 - [ ] C11. README, the Nexus description and STATUS name the official
