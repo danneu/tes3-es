@@ -97,7 +97,7 @@ class Maps:
     PARENT_ONLY: tuple[str, ...] = (
         'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
         'english_files', 'parent_plugins', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
-        'cover', 'world', 'cell_pairs', 'spanish_clips', 'clip_owners', 'clip_partners',
+        'cover', 'parent_world', 'cell_pairs', 'spanish_clips', 'clip_owners', 'clip_partners',
         'parent_said')
 
     def sibling(self, layer: str) -> Maps:
@@ -450,11 +450,18 @@ class Maps:
         return cell_parity.Cover(pairs, unpaired, es)
 
     @cached_property
-    def world(self) -> World:
-        """The parent's cells for the mod's cell records
-        (tools/mods/cells.py#World; imported here, as it raises MapError)."""
+    def parent_world(self) -> World:
+        """The parent's cells (tools/mods/cells.py#World; imported here, as
+        it raises MapError)."""
         from tools.mods.cells import World
         return World(self.english_files, self.parent_files)
+
+    @cached_property
+    def world(self) -> World:
+        """The parent's cells for the mod's cell records, with the layer's
+        own names for the interiors its mod adds (its `cells.tsv`)."""
+        from tools.mods.cells import read_own
+        return self.parent_world.naming(read_own(self.layout.place(self.layer.id, 'cells')))
 
     @cached_property
     def cell_pairs(self) -> frozenset[tuple[str, str]]:
@@ -497,7 +504,11 @@ class Maps:
                               else 'no cell'), CELL_VALUE)
 
     def exact_cell(self, value: str) -> str:
-        """The Spanish name of the cell an exact cell argument names."""
+        """The Spanish name of the cell an exact cell argument names: the
+        layer's own for an interior its mod adds, else the parent's pair."""
+        own = self.world.own.get(fold(value))
+        if own is not None:
+            return own
         found = {p.spanish for p in self.cover.pairs if p.english == fold(value)}
         if len(found) != 1:
             raise MapError(f'cell {value!r}: core pairs it with {len(found)} Spanish cells',

@@ -369,5 +369,62 @@ class HiddenIdTests(unittest.TestCase):
             self.hidden('ShowMap Ghostgate Fort')
 
 
+class OwnCellTests(unittest.TestCase):
+    """An interior the mod adds, under the layer's own name
+    (tools/mods/cells.py#read_own, World.naming)."""
+
+    MASTER = merge.File('M.esm', [], [cell('Hall', [])])
+    MOD = [cell('Hall', [door(7, 1.0, 'Shop', master=0)]),
+           cell('Shop', [door(8, 2.0, 'Hall', master=0), ref('counter', 9, 3.0, master=0)]),
+           dict(fx.path_grid('Shop', (0, 0)))]
+
+    def world(self, own: dict[str, str]) -> cells.World:
+        return cells.World([self.MASTER], []).naming(own)
+
+    def test_the_cell_its_grid_and_the_doors_into_it_take_the_layers_name(self) -> None:
+        world = self.world({'shop': 'Tienda'})
+        hall, _needs = world.cell(self.MOD[0], ['M.esm'])
+        shop, _needs = world.cell(self.MOD[1], ['M.esm'])
+        grid_rec, _needs = world.path_grid(self.MOD[2])
+        self.assertEqual(hall['references'][0]['destination']['cell'], 'Tienda')
+        self.assertEqual(shop['name'], 'Tienda')
+        # Its references are the mod's own: they keep their RefNums.
+        self.assertEqual([(r['mast_index'], r['refr_index']) for r in shop['references']],
+                         [(0, 8), (0, 9)])
+        self.assertEqual(shop['references'][0]['destination']['cell'], 'Hall')
+        self.assertEqual(grid_rec['cell'], 'Tienda')
+        self.assertEqual(world.own_keys, frozenset({'int:shop'}))
+
+    def test_the_parents_world_is_left_without_the_name(self) -> None:
+        parent = cells.World([self.MASTER], [])
+        parent.naming({'shop': 'Tienda'})
+        self.assertEqual(parent.interior_name('Shop'), 'Shop')
+        self.assertEqual(parent.own_keys, frozenset())
+
+    def test_a_row_may_only_name_an_interior_the_mod_adds_by_a_free_name(self) -> None:
+        self.assertEqual(self.world({'shop': 'Tienda'}).own_problems(self.MOD, 'cells.tsv'), [])
+        found = self.world({'hall': 'Sala', 'nowhere': 'Nada', 'shop': 'Hall'}).own_problems(
+            self.MOD, 'cells.tsv')
+        self.assertEqual(len(found), 3)
+        self.assertIn("the interior 'hall' is the masters'", found[0])
+        self.assertIn("the mod adds no interior 'nowhere'", found[1])
+        self.assertIn("the Spanish name 'Hall' of 'shop' is already a cell", found[2])
+
+    def test_the_table_is_one_english_and_one_spanish_name_a_row(self) -> None:
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp, 'cells.tsv')
+            self.assertEqual(cells.read_own(path), {})
+            path.write_text('# a comment\nShop, Old\tTienda vieja\n', encoding='utf-8')
+            self.assertEqual(cells.read_own(path), {'shop, old': 'Tienda vieja'})
+            path.write_text('Shop\n', encoding='utf-8')
+            with self.assertRaises(cells.MapError):
+                cells.read_own(path)
+            path.write_text('Shop\tA\nshop\tB\n', encoding='utf-8')
+            with self.assertRaises(cells.MapError):
+                cells.read_own(path)
+
+
 if __name__ == '__main__':
     unittest.main()

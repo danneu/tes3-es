@@ -113,6 +113,56 @@ class RecordsTests(unittest.TestCase):
             overlay.records(copy.deepcopy(BUILT), ENGLISH, 300, [])
 
 
+class OwnCellTests(unittest.TestCase):
+    """An interior the mod adds and the layer renames
+    (tools/mods/cells.py#read_own)."""
+
+    # The mod adds the interior Shop with a counter, its path grid, and a
+    # door to it in the master's Hall; the build names it Tienda.
+    MOD = merge.File('Mod.ESP', ['M.esm'], [
+        interior('Hall', [ref('door', 7, 0, destination={'cell': 'Shop'})]),
+        interior('Shop', [ref('counter', 8, 0)]),
+        grid('Shop'),
+    ])
+    MADE = [
+        {'type': 'Header', 'masters': [['M.esm', 100]], 'num_objects': 3},
+        interior('Hall', [ref('door', 7, 0, destination={'cell': 'Tienda'})]),
+        interior('Tienda', [ref('counter', 8, 0)]),
+        grid('Tienda'),
+    ]
+
+    def records(self) -> list[Record]:
+        return overlay.records(copy.deepcopy(self.MADE), self.MOD, 300, [MASTER],
+                               frozenset({'int:shop'}))
+
+    def test_the_english_cell_is_the_mods_with_each_reference_deleted(self) -> None:
+        shop = next(r for r in self.records() if r['type'] == 'Cell' and r['name'] == 'Shop')
+        self.assertEqual(shop['data'], interior('Shop', [])['data'])
+        self.assertEqual([(r['id'], r['mast_index'], r['refr_index'], r['deleted'])
+                          for r in shop['references']], [('counter', 2, 8, True)])
+
+    def test_the_english_grid_is_deleted_not_an_exteriors_restated(self) -> None:
+        # With no interior Shop before the mod, a 0,0 grid would read as the
+        # exterior's; the mod's own cell makes it Shop's.
+        outside = merge.File('M.esm', [], MASTER.records + [
+            {'type': 'PathGrid', 'cell': 'Wilds', 'data': {'grid': [0, 0]},
+             'points': [[0, 0, 0]], 'connections': [0]}])
+        made = overlay.records(copy.deepcopy(self.MADE), self.MOD, 300, [outside],
+                               frozenset({'int:shop'}))
+        grids = [(r['cell'], r.get('flags')) for r in made if r['type'] == 'PathGrid']
+        self.assertEqual(grids, [('Shop', 'DELETED'), ('Tienda', None)])
+
+    def test_the_spanish_cell_holds_the_mods_reference_and_covers_the_mod(self) -> None:
+        made = self.records()
+        tienda = next(r for r in made if r['type'] == 'Cell' and r['name'] == 'Tienda')
+        self.assertEqual(tienda['references'], [ref('counter', 8, 2)])
+        self.assertEqual(overlay.uncovered(made, 'Mod (es).esp', self.MOD), [])
+
+    def test_a_new_cell_the_layer_does_not_rename_is_still_refused(self) -> None:
+        with self.assertRaisesRegex(overlay.OverlayError, "the cell 'shop'"):
+            overlay.records(copy.deepcopy(self.MADE), self.MOD, 300, [MASTER])
+
+
 class UncoveredTests(unittest.TestCase):
     def test_the_overlay_covers_the_english_mod(self) -> None:
         self.assertEqual(overlay.uncovered(shipped(), 'Mod (es).esp', ENGLISH), [])

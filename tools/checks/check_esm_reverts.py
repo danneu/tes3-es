@@ -1301,7 +1301,7 @@ def world_diff(world: World, ours: Record, source: Record, our_masters: list[str
         mine_d = str((ref.get("destination") or {}).get("cell") or "")
         their_d = str((partner.get("destination") or {}).get("cell") or "")
         if mine_d.lower() != their_d.lower():
-            if world.clones.get(their_d.lower(), "").lower() == mine_d.lower():
+            if world.interior_name(their_d).lower() == mine_d.lower():
                 count(tally, "cell-rename")
             else:
                 out.append(Finding(kind, label, shown + ".destination.cell", show(mine_d),

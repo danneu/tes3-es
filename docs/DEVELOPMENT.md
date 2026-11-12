@@ -15,6 +15,7 @@ when a check fails. AGENTS.md adds how agents work.
       ini/              the Morrowind.ini text as `Ini` records
       terms/            the term store
       topics.tsv        the topic registry
+      cells.tsv         a mod layer's names for the interiors its mod adds
       links.tsv         the declared topic links (docs/links.md)
       keep/             exception files and word lists
       tables/           hand-kept tables the tools read (docs/tables.md)

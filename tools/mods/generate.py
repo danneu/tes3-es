@@ -962,11 +962,13 @@ class Generated:
     # The English mod and the files under it that `shipped` reads.
     source: mod_source.Source | None = None
     base: list[merge.File] = field(default_factory=list)
+    # The keys of the interiors the mod adds and the layer renames.
+    renamed: frozenset[str] = frozenset()
 
     def shipped(self, layout: Tree, layer: str) -> list[Record]:
         """The shipped plugin's records (tools/mods/overlay.py#records)."""
         english, size = overlay.english_file(layout, layer, self.source)
-        return overlay.records(self.records, english, size, self.base)
+        return overlay.records(self.records, english, size, self.base, self.renamed)
 
 
 @dataclass
@@ -1179,6 +1181,8 @@ class Generator:
                     lost = key
         errors: list[str] = []
         problems = self.maps.own_problems()
+        problems += self.maps.world.own_problems(
+            self.source.records, str(self.layout.place(self.layer.id, 'cells')))
         problems += self.place([item for item in body if isinstance(item, Segment)])
         records = [rec for item in body
                    for rec in (item.records(False) if isinstance(item, Segment) else [item])]
@@ -1210,7 +1214,8 @@ class Generator:
         return Generated([header] + records, self.sources, refused, problems,
                          unique(self.texts.strings),
                          [dict(header, num_objects=len(placed))] + placed,
-                         self.source, self.maps.english_files + self.maps.parent_files)
+                         self.source, self.maps.english_files + self.maps.parent_files,
+                         self.maps.world.own_keys)
 
     def place(self, segments: list[Segment]) -> list[str]:
         """Set each placed INFO's prev_id and next_id from its Spanish

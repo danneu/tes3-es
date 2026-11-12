@@ -1231,7 +1231,7 @@ Rejected: mtimes; hand-kept input lists (miss what code reads).
 
 ## TOOL-0579. A clash-keep row is pinned to the changes it judged (2026-11-04)
 
-Rule: a `clash-keep` row (layer, record, also, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. A row whose clash changed fails, naming the new pin to write once the clash is judged again.
+Rule: a `clash-keep` row (layer, record, also, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. Two layers making the same change (`#change`) do not clash. A row whose clash changed fails, naming the new pin to write once the clash is judged again.
 
 Why: a row named only the record, so a second fix by PfP would be lost under Expansion Delay while the row passed (plan/261104-1800/D2, I3).
 
@@ -1549,3 +1549,11 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 **Why.** Modules ran whole, so the slowest set the length of every run: `tests/test_build_record.py` took 83 seconds alone, 125 inside a pre-commit run of 145. Split, all tests run in about 40 seconds. A split that followed the last run's times would change between runs, and a test leaning on another would fail only sometimes.
 
 **Rejected.** Keeping every module whole (TOOL-0523's choice). Rewriting the slow tests first: the split helps at once.
+
+## TOOL-0623. A mod layer names the interiors its mod adds in `cells.tsv` (2026-11-12, plan/261112-1236/C6)
+
+**Rule.** A row of `layers/<id>/cells.tsv` (`english<TAB>spanish`) gives a Spanish name to an interior the mod itself adds (`tools/mods/cells.py#read_own`). The build writes the cell, its path grid and every door into it under that name. The shipped plugin empties the English cell: the mod's header, each reference deleted, the grid deleted. The build refuses a row for a cell the masters or core hold, or a name already taken.
+
+**Why.** AreaEffectArrows adds a shop and Siege at Firemoth ten interiors. With no rename the door and the map said "Vivec, Aradraen: Fletcher" under a banner reading "Aradraen: Flechera". An interior's name is its identity, so a rename is a second cell, as core's are (DEC-0162).
+
+**Rejected.** Leaving new cells in English. Not yet done: a prefix-matched value (a Cell filter, GetPCCell) that names such a cell; Firemoth needs it.

@@ -20,8 +20,10 @@ writes, live or as a delete, save the lines of a topic it deletes.
   topics   a DELETED dialogue for each topic the mod writes whose id the
            build does not write (one core or the layer renames);
   cells    for each cell the mod writes under a key the build does not
-           write (an interior core renames or erases), the parent's own
-           record of it, references left out, then a delete of each
+           write (an interior core renames or erases, or one the mod adds
+           and the layer renames, tools/mods/cells.py#read_own), the
+           parent's own record of it, or the mod's for one the layer
+           renames, references left out, then a delete of each
            reference the mod writes there, under the English record's
            object id: the engine drops a delete whose object it cannot find
            (plan/261111-1152/E14,
@@ -74,10 +76,12 @@ def english_file(layout: Tree, layer: str,
 
 
 def records(built: list[Record], english: merge.File, size: int,
-            base: list[merge.File]) -> list[Record]:
+            base: list[merge.File], renamed: frozenset[str] = frozenset()) -> list[Record]:
     """The shipped plugin's records, header first (module doc), from the
     build's `built` and the English mod. `base` is the English masters and
-    the parent's plugins in load order, which hold each cell's own record."""
+    the parent's plugins in load order, which hold each cell's own record.
+    `renamed` are the keys of the interiors the mod adds and the layer
+    renames (tools/mods/cells.py#World.own_keys)."""
     if not built or built[0].get('type') != 'Header':
         raise OverlayError('the built records start with no header')
     head = built[0]
@@ -117,15 +121,23 @@ def records(built: list[Record], english: merge.File, size: int,
         parent = merge.load_cells(base, watch=frozenset(merge.cell_key(r) for r in lost))
         for rec in lost:
             key = merge.cell_key(rec)
-            if key not in parent.cells:
+            if key in parent.cells:
+                held = parent.cells[key].record
+            elif key in renamed:
+                held = rec
+            else:
                 raise OverlayError(f'the mod writes the cell {key[4:]!r}, which neither the build '
                                    'nor the parent writes')
-            fields = {k: v for k, v in parent.cells[key].record.items() if k != 'references'}
+            fields = {k: v for k, v in held.items() if k != 'references'}
             out.append(dict(fields, references=[
                 dict(ref, mast_index=english_index(ref), deleted=True)
                 for ref in rec.get('references') or []]))
+        # A grid lands in an interior the English mod itself adds too.
+        interiors = parent.interiors | {
+            merge.cell_key(r) for r in english.records
+            if r.get('type') == 'Cell' and merge.cell_key(r).startswith('int:')}
         for rec in lost_grids:
-            found = parent.grids.get(merge.grid_key(rec, parent.interiors))
+            found = parent.grids.get(merge.grid_key(rec, interiors))
             out.append(found[0] if found is not None else dict(rec, flags='DELETED'))
     for rec in chained(body):
         if rec.get('type') == 'Cell' and rec.get('references'):

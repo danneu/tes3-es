@@ -774,7 +774,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         english.append(mod)
         plugins.append(plugin_file(item.overlay, overlay.records(
             generate.read_placed(layout, item.id), mod, size,
-            mine.english_files + mine.parent_files)))
+            mine.english_files + mine.parent_files, mine.world.own_keys)))
         for rec, dial in generate.emitted_source(layout, item.id, source.records):
             for key, gone in generate.mapped_states(mine, rec, dial):
                 if key[0] != 'Header' and key[0] not in WORLD:
@@ -906,10 +906,11 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
     mod, size = overlay.english_file(layout, layer, source)
-    shipped = overlay.records(placed, mod, size, maps.english_files + maps.parent_files)
+    shipped = overlay.records(placed, mod, size, maps.english_files + maps.parent_files,
+                              maps.world.own_keys)
     plugin = plugin_file(name, shipped)
     files = (maps.english_files + [mod] + maps.parent_files + [plugin])
-    renamed = {'int:' + english for english in maps.world.clones}
+    renamed = {'int:' + english for english in maps.world.clones} | maps.world.own_keys
     orders = places(maps.english_files, maps.parent_files + [plugin], [(mod, name)])
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
                           targets, renamed, frozenset({merge.fold(mod.name)}))

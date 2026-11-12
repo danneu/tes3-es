@@ -21,6 +21,12 @@ cell record of the mod instead as the parent names it:
   path grid  an interior's under the clone's name, an exterior's under the
              parent's name for its grid.
 
+An interior the mod itself adds takes the Spanish name the layer's
+`cells.tsv` gives it (`read_own`, `World.own`): the cell, its path grid and
+every door into it. Its references are the mod's own and keep their
+RefNums; the shipped plugin empties the English cell
+(tools/mods/overlay.py#records). An interior with no row keeps its name.
+
 Every other field is the mod's. A reference whose RefNum moves to a parent
 plugin carries that plugin's name in `mast_index` until the generator knows
 the header's masters (`resolve_masters`).
@@ -29,6 +35,7 @@ from __future__ import annotations
 
 import copy
 from functools import cached_property
+from pathlib import Path
 from typing import Any
 
 from tools.checks import check_esm_reverts as reverts
@@ -41,6 +48,25 @@ Record = dict[str, Any]
 NO_PARTNER = "reference with no partner in the parent's clone"
 RENAMED = 'the mod renames a cell'
 LOST_DOOR = 'door to an interior the parent erases with no clone'
+
+
+def read_own(path: Path) -> dict[str, str]:
+    """A layer's `cells.tsv`: English interior name (folded) -> the Spanish
+    name the layer gives it, one `english<TAB>spanish` row each; `#` starts
+    a comment line. A layer with no file renames none."""
+    out: dict[str, str] = {}
+    if not path.is_file():
+        return out
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        parts = line.split('\t')
+        if len(parts) != 2 or not parts[0].strip() or not parts[1].strip():
+            raise MapError(f'{path}:{number}: a row is `english<TAB>spanish`')
+        if merge.fold(parts[0]) in out:
+            raise MapError(f'{path}:{number}: {parts[0]!r} has two rows')
+        out[merge.fold(parts[0])] = parts[1]
+    return out
 
 
 def layer(item: merge.File) -> reverts.Layer:
@@ -64,7 +90,46 @@ class World:
     def __init__(self, english: list[merge.File], parent: list[merge.File]) -> None:
         self.english = english
         self.parent = parent
+        # The layer's own names for the interiors its mod adds (`read_own`).
+        self.own: dict[str, str] = {}
         self._paired: dict[str, dict[reverts.RefNum, reverts.CloneRef]] = {}
+
+    def naming(self, own: dict[str, str]) -> World:
+        """This world for a layer that names the interiors `own` itself.
+        It shares every cache this one has filled; the parent's world is
+        left as it is."""
+        other = World(self.english, self.parent)
+        other.__dict__.update(self.__dict__)
+        other.own = dict(own)
+        return other
+
+    @property
+    def own_keys(self) -> frozenset[str]:
+        """The cell keys of the English interiors the layer renames."""
+        return frozenset('int:' + english for english in self.own)
+
+    def own_problems(self, mod: list[Record], where: str) -> list[str]:
+        """The rows of `own` that cannot name a new interior of the mod
+        (its records `mod`): one the mod does not add, one the masters or
+        the parent hold, or a Spanish name another cell already has."""
+        added = {merge.fold(rec.get('name')) for rec in mod
+                 if rec.get('type') == 'Cell' and interior(rec)}
+        held = {merge.fold(rec.get('name')) for item in self.english + self.parent
+                for rec in item.records if rec.get('type') == 'Cell' and interior(rec)}
+        out: list[str] = []
+        taken: set[str] = set()
+        for english, spanish in sorted(self.own.items()):
+            if english not in added:
+                out.append(f'{where}: the mod adds no interior {english!r}')
+            elif english in held:
+                out.append(f'{where}: the interior {english!r} is the masters\' or the '
+                           'parent\'s; a row may only name one the mod adds')
+            key = merge.fold(spanish)
+            if key in held or key in added or key in taken:
+                out.append(f'{where}: the Spanish name {spanish!r} of {english!r} is '
+                           'already a cell')
+            taken.add(key)
+        return out
 
     @cached_property
     def vanilla(self) -> dict[str, dict[reverts.RefNum, Record]]:
@@ -140,8 +205,10 @@ class World:
         return dead - live
 
     def interior_name(self, name: str) -> str:
-        """An interior's name after the parent: its clone's, or its own."""
-        return self.clones.get(merge.fold(name), name)
+        """An interior's name after the parent and the layer: the layer's
+        for one its mod adds, the parent's clone's, or its own."""
+        key = merge.fold(name)
+        return self.own.get(key) or self.clones.get(key, name)
 
     def exterior_name(self, grid: tuple[int, int], name: str) -> str:
         """An exterior's name after the parent: the parent's for its grid

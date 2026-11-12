@@ -121,7 +121,8 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     out += record_problems(maps, source.records, built, refused)
     try:
         english, size = overlay.english_file(layout, layer, source)
-        shipped = overlay.records(built, english, size, maps.english_files + maps.parent_files)
+        shipped = overlay.records(built, english, size, maps.english_files + maps.parent_files,
+                                  maps.world.own_keys)
     except overlay.OverlayError as error:
         out.append(str(error))
     else:

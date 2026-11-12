@@ -238,7 +238,8 @@ def write_shipped(tree: layout.Tree, layer: str, records: list[Record]) -> list[
     maps = Maps(tree, layer)
     english, size = overlay.english_file(tree, layer)
     try:
-        shipped = overlay.records(records, english, size, maps.english_files + maps.parent_files)
+        shipped = overlay.records(records, english, size, maps.english_files + maps.parent_files,
+                                  maps.world.own_keys)
     except overlay.OverlayError:
         shipped = records  # a fixture's broken records ship as they are
     write(generate.shipped_json(tree, layer), json.dumps(shipped, ensure_ascii=False))
