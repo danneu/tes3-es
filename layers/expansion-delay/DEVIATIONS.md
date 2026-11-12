@@ -38,7 +38,7 @@ Why: DEC-0479, DEC-0612.
 
 ## DEV-ED-2. The header author credits the translator (2026-10-24)
 Source: the author is "Half11".
-Ours: "Half11 (traducción: danneu)".
+Ours: "Half11, traducido por danneu".
 Records: the header.
 Why: DEC-0479.
 

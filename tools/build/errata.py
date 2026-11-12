@@ -130,6 +130,8 @@ FORBIDDEN: frozenset[str] = frozenset({'type', 'id', 'prev_id', 'next_id', 'flag
 FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
 STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
 AUTHOR = 'danneu'
+# The project's Nexus Mods page, as core's plugin headers give it.
+PAGE = 'https://www.nexusmods.com/morrowind/mods/60800'
 
 
 def description(layer: str | None) -> str:
@@ -140,7 +142,7 @@ def description(layer: str | None) -> str:
     item = layout.layer(layer)
     where = '' if item.mod is None else f' en los registros de {Path(item.mod).stem}'
     return (f'Correcciones extra de {layout.layer().release}: corrige errores del juego '
-            f'original{where}. Va justo después de {layout.content(item.id)[-1]}.')
+            f'original{where}. Va justo después de {layout.content(item.id)[-1]}. {PAGE}')
 
 
 class ErrataError(ValueError):

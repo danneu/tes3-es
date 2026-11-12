@@ -226,8 +226,8 @@ PFP_ERRATA = 'P - correcciones extra (es).esp'
 
 
 class BundleTests(unittest.TestCase):
-    """The bundle: every layer's plugins and the errata in one folder, in
-    the set's order (plan PO11 of docs/plans/20261025-errata-plugin.md)."""
+    """The bundle: every layer's plugins and erratas in one folder, in the
+    set's order."""
 
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()

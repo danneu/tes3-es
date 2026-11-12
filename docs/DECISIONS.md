@@ -1550,7 +1550,7 @@ Rejected: shipping both and asking players to pick one; keeping our plugin as th
 
 ## DEC-0479. A mod layer ships a same-named replacement generated onto core (2026-10-23, amends TOOL-0370)
 
-Rule: A mod layer pins an English mod by sha256 in `references/mods/<layer>/` (Git-ignored). The build generates a plugin, named and loaded as DEC-0612 says: the mod's logic, core's text or the layer's own records (its `plugins` part), ids, topics and cells mapped through core's renames. Its masters name core's plugins, so the engine refuses a wrong order. The author reads "<author> (traducción: danneu)" and the description is Spanish. It ships as its own zip and version, pasted after tes3-es. Expansion Delay 1.3 is the first.
+Rule: A mod layer pins an English mod by sha256 in `references/mods/<layer>/` (Git-ignored). The build generates a plugin, named and loaded as DEC-0612 says: the mod's logic, core's text or the layer's own records (its `plugins` part), ids, topics and cells mapped through core's renames. Its masters name core's plugins, so the engine refuses a wrong order. The author reads "<author>, traducido por danneu" and the description is Spanish. It ships as its own zip and version, pasted after tes3-es. Expansion Delay 1.3 is the first.
 
 Why: the English plugin loaded after core brings back renamed English topics and text, and before core it is undone. Generation makes non-text drift impossible.
 

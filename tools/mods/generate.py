@@ -115,7 +115,7 @@ Key = tuple[str, ...]
 
 # The header's author: the mod's author, then the translator (owner, Q6),
 # unless the layer writes its own (tools/layout.py#Layer.author).
-AUTHOR_SUFFIX = ' (traducción: danneu)'
+AUTHOR_SUFFIX = ', traducido por danneu'
 # The header fields' sizes in the plugin's Windows-1252 bytes
 # (components/esm3/loadtes3.hpp#ESM::Header, the HEDR subrecord).
 AUTHOR_BYTES = 32

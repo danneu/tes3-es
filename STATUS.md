@@ -85,13 +85,10 @@ earlier owner call go to the owner.
 - **Mod zips on the Nexus page** (owner, 2026-11-11; plan/261111-1152/D9).
   `patch-for-purists-es` and `expansion-delay-es` ship as optional files
   of the `tes3-es` page from 0.0.7.
-- **Plugin header text before 0.0.7** (owner, 2026-11-11). Each shipped
-  plugin's header author and description need a second look, and should
-  link the Nexus page once it has a URL. Core's three headers and the
-  errata's (`tools/build/errata.py`) no longer link the private GitHub
-  repository; they name no page yet. The mod layers' descriptions
-  (`layers/<layer>/plugins/Header.json`) translate the mod's own and name
-  neither us nor a page.
+- **Expansion Delay's header names no page** (2026-11-12). Every other
+  shipped plugin's description ends with the Nexus page's address. Its
+  own is 230 of the header's 256 bytes, so the address fits only if the
+  mod's description is shortened.
 - **An errata per layer before 0.0.7** (owner, 2026-11-11; DEC-0534).
   The owner ruled that 0.0.7 gives a player the fixes with any
   set of mods, in a way that holds for many more mod layers: each layer
