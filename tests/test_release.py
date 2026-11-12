@@ -423,6 +423,27 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual(release.main([], checks=lambda _layer: 0), 0)
         self.assertNotIn('off', [key for key, _ in release.read_records(self.table)])
 
+    def test_a_switched_off_layers_errata_ships_under_its_plugin(self) -> None:
+        # The errata's line follows its plugin's, both off; the notes name
+        # the English plugin once, so the two read as one plugin's lines.
+        layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
+                           in_parent=True)
+        tree = layout.Tree(self.root)
+        errata = 'O - correcciones extra (es).esp'
+        write(tree.out('off') / 'O (es).esp', 'o')
+        write(tree.out('off') / errata, 'e')
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        for item in (release.stage(tree, 'core'), release.stage_bundle(tree, 'core-completo')):
+            with self.subTest(folder=item.name):
+                self.assertTrue((item.folder / errata).is_file())
+                block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+                at = block.index(release.mod_release.OPTIONAL_NOTE)
+                self.assertEqual(block[at + 1:at + 3],
+                                 ['#content=O (es).esp', f'#content={errata}'])
+                self.assertNotIn(f'content={errata}', block)
+        self.assertEqual((release.stage(tree, 'core').folder / 'LEEME.txt').read_text(),
+                         f'usa:\n  O.esp: content=O (es).esp\n         content={errata}\n')
+
     def test_a_block_with_no_such_layer_has_no_commented_line(self) -> None:
         block = (release.stage(self.tree, 'core').folder / 'pegar-en-openmw.cfg').read_text()
         self.assertNotIn('#content=', block)

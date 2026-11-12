@@ -51,7 +51,7 @@ def pasted(name: str, plugins: list[str], more: list[str] | None = None) -> list
 
 # The comment over a paste block's commented-out lines (`commented`).
 OPTIONAL_NOTE = ('# Opcionales: quita el "#" de la línea de cada plugin cuyo original en inglés '
-                 'tengas activado.')
+                 'tengas activado, y de la de sus correcciones extra si la tiene.')
 
 
 def commented(riders: list[tuple[str, list[str]]]) -> list[str]:
@@ -63,9 +63,16 @@ def commented(riders: list[tuple[str, list[str]]]) -> list[str]:
 
 
 def optional(riders: list[tuple[str, list[str]]]) -> list[str]:
-    """The notes' list of those plugins: each English plugin and the line
-    a player who has it enabled uncomments."""
-    return [f'{english}: content={plugin}' for english, plugins in riders for plugin in plugins]
+    """The notes' list of those plugins: each English plugin and the lines
+    a player who has it enabled uncomments. A plugin with an errata has
+    two, so the second sits under the first rather than naming the English
+    plugin again, which would read as two plugins to choose from."""
+    lines: list[str] = []
+    for english, plugins in riders:
+        lead = f'{english}: '
+        for index, plugin in enumerate(plugins):
+            lines.append(f'{lead if index == 0 else " " * len(lead)}content={plugin}')
+    return lines
 
 
 def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
