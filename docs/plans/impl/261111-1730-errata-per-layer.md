@@ -1,7 +1,8 @@
 # Each layer ships its own errata
 
-Status: committed, 2026-11-11 (see Commit progress); PO8, the owner's
-in-game pass, is open. The owner ruled on 2026-11-11 that 0.0.7, the
+Status: committed, 2026-11-11 (see Commit progress); PO8 is closed
+(STATUS.md holds what the owner saw and what an OpenMW run showed in
+place of playing, 2026-11-12). The owner ruled on 2026-11-11 that 0.0.7, the
 first public release, waits for this work: a player gets the errata's
 fixes with any set of mods, in a way that holds for many more mod layers.
 It amends DEC-0534 (the errata is built on the whole set and ships only

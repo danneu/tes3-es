@@ -71,9 +71,17 @@ earlier owner call go to the owner.
   player notes and README give one rule: install the English mod, then
   ours on top. Each note names the English version its plugin is built for
   (plan/261111-1152/AR7). The owner ruled on 2026-11-11 that 0.0.7 waits
-  for its in-game passes (plan/261111-1152/PO5, plan/261111-1152/PO6),
-  which stay the owner's. Seen by the owner on 2026-11-11, with the
-  English mod before core: `Pueblo Maldito` once, in Spanish.
+  for its in-game passes (plan/261111-1152/PO5, plan/261111-1152/PO6).
+  Seen by the owner on 2026-11-11, with the English mod before core:
+  `Pueblo Maldito` once, in Spanish. OpenMW runs on scratch installs of
+  the zips (owner accepted them on 2026-11-12 in place of playing) show:
+  with English Patch for Purists before, between or after core's plugins
+  the game starts, holds `pueblo maldito` once and no `cursed people`,
+  and gives every topic the same line order; with an English mod's
+  `content=` line removed it stops with "asks for parent file". Not run
+  in the engine: a renamed interior holding each object the mod adds
+  once (`load-order` checks it on the built plugins), and the launcher
+  unticking our plugin with the English mod's.
 - **Mod zips on the Nexus page** (owner, 2026-11-11; plan/261111-1152/D9).
   `patch-for-purists-es` and `expansion-delay-es` ship as optional files
   of the `tes3-es` page from 0.0.7.
@@ -94,9 +102,11 @@ earlier owner call go to the owner.
   OpenMW gives the full set the same records as the old whole-set errata
   (plan/261111-1730/E11). The owner saw on 2026-11-11, with Patch for
   Purists loaded, Brerama Selas as a woman, and the launcher untick the
-  mod's errata with core's. Left for the owner: the same record with core
-  alone (plan/261111-1730/PO8). A later idea: send its rows to Patch for
-  Purists' author.
+  mod's errata with core's. With core alone, OpenMW loads her record as
+  `isMale=false` with a woman's head, and as `isMale=true` without the
+  errata (plan/261111-1730/PO8; a scratch run, accepted by the owner on
+  2026-11-12 in place of playing). A later idea: send its rows to Patch
+  for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
   magic menu), check the 33 names that clipped in 0.0.4 in their new

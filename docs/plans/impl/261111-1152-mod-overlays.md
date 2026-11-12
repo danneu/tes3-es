@@ -1,7 +1,9 @@
 # A mod layer ships an overlay on the English mod, under its own name
 
-Status: committed, 2026-11-11 (see Commit progress); PO5 and PO6, the
-owner's in-game passes, are open. The owner ruled
+Status: committed, 2026-11-11 (see Commit progress); PO5 and PO6 are
+closed but for two parts no one ran in the engine (STATUS.md lists them
+with what the owner saw and what OpenMW runs showed in place of playing,
+2026-11-12). The owner ruled
 on 2026-11-11 that 0.0.7, the first public release, waits for this work
 and its in-game pass. It reverses the same-name rule of DEC-0479, which rejected "`(es)` names" and "overlay
 plugins after the English mod", and D1 of
