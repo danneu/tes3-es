@@ -121,6 +121,7 @@ class ShapeTest(unittest.TestCase):
             "a/m/Hit_2.mp3": {"tool": "none", "reason": "grunt", "review": "auto"},
             "a/m/Hlo_1.mp3": {"tool": "elevenlabs", "review": "auto", "text": "Hola."},
             "a/m/Hlo_2.mp3": {"tool": "manual", "review": "approved"},
+            "a/m/Hlo_3.mp3": {"tool": "actor", "review": "approved", "text": "Hola."},
         }), [])
 
     def test_a_clip_with_no_review_fails(self) -> None:

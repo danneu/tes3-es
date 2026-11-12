@@ -116,6 +116,49 @@ class ReviewTests(ReviewCase):
         # The other take is older than the owner's pick, so it is passed over.
         self.assertNotIn("a/f/Hlo_AF003.mp3", self.queue())
 
+    def test_no_take_replaces_an_actors_recording(self) -> None:
+        # TOOL-0618: a person's work goes only on purpose, by a drop first.
+        path = "a/f/Hlo_AF003.mp3"
+        file = self.bundle.spanish_root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_bytes(b"actor")
+        self.bundle.store.set_provenance(path, {
+            "tool": "actor", "review": "approved", "text": "Sin clip.",
+            "source_text": "Sin clip."})
+        with self.assertRaises(server.ApiError) as refused:
+            self.state.promote(path, self.af3)
+        self.assertIn("voice-drop", str(refused.exception))
+        self.assertEqual(file.read_bytes(), b"actor")
+        self.assertEqual((self.bundle.store.provenance_for(path) or {})["tool"], "actor")
+
+    def test_installing_a_recording_publishes_it_as_the_actors(self) -> None:
+        path = "a/f/Hlo_AF003.mp3"
+        recording = self.bundle.spanish_root.parent / "take.wav"
+        recording.write_bytes(b"wav")
+
+        def normalize(source: Path, destination: Path, target: float) -> None:
+            destination.write_bytes(b"clip at %.1f" % target)
+
+        self.state.english_audio = mock.MagicMock(return_value=("en", recording))
+        with mock.patch.object(server.audio, "normalize", normalize), \
+                mock.patch.object(server.audio, "probe_duration", return_value=2.5), \
+                mock.patch.object(self.bundle.audio_cache, "loudness", return_value=-20.0):
+            shown = self.state.install_recording(path, recording)
+        self.assertEqual((self.bundle.spanish_root / path).read_bytes(), b"clip at -20.0")
+        made = self.bundle.store.provenance_for(path) or {}
+        self.assertEqual((made["tool"], made["review"], made["text"], made["source_text"],
+                          made["duration"], made["loudness_target"]),
+                         ("actor", "approved", "Sin clip.", "Sin clip.", 2.5, -20.0))
+        self.assertTrue(shown["actor"])
+        # The takes made before it wait no longer: the recording is the owner's pick.
+        self.assertNotIn(path, self.queue())
+
+    def test_a_missing_recording_changes_nothing(self) -> None:
+        path = "a/f/Hlo_AF003.mp3"
+        with self.assertRaises(server.ApiError):
+            self.state.install_recording(path, self.bundle.spanish_root / "none.wav")
+        self.assertIsNone(self.bundle.store.provenance_for(path))
+
     def test_a_take_after_the_owners_last_decision_queues_the_line_again(self) -> None:
         self.state.promote("a/f/Hlo_AF003.mp3", self.af3)
         self.take("a/f/Hlo_AF003.mp3", "2999-01-01T00:00:00Z")

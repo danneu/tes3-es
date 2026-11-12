@@ -160,6 +160,13 @@ voice-stale layer="" *args:
 voice-drop layer="" *targets:
     python3 -m tools.voice.clips drop --layer "{{layer}}" {{targets}}
 
+# Publish an actor's recording as a line's Spanish clip, which no take
+# replaces until it is dropped (TOOL-0618); with no arguments, count the
+# clips by kind and list the recordings.
+# `just voice-actor install <clip, as voice-ui shows it> <recording>`
+voice-actor *args: _need-mw-data
+    python3 -m tools.voice.actor {{args}}
+
 # Delete the takes waiting in review that say a line's old words (TOOL-0543).
 # `just voice-prune [layer] [--dry-run]`
 voice-prune layer="" *flags:

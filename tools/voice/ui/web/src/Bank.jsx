@@ -313,6 +313,12 @@ function Row(props) {
           <Show when={(f.sources || []).length}>
             <span class="row-src">{sourceText(f.sources[0])}</span>
           </Show>
+          {/* A person's recording, which no take replaces (TOOL-0618). */}
+          <Show when={f.actor}>
+            <span class="row-src" title="An actor's recording: drop it (just voice-drop) before a take can replace it">
+              actor's recording
+            </span>
+          </Show>
           {/* No record plays this clip: its text comes from a table (TOOL-0598). */}
           <Show when={f.unscripted}>
             <span class="row-src">{"unscripted: text from " + f.unscripted + ", not a record"}</span>

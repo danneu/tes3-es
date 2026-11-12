@@ -790,6 +790,10 @@ tools write the data files; edit them by hand only where noted.
   and its provenance entry, the fix for a `voice-text` mismatch (DEC-0399),
   writing its promoted direction and hinted text back to `tones.tsv`
   (TOOL-0604, TOOL-0605).
+- `just voice-actor install <clip> <recording>`: publish an actor's
+  recording as a line's clip, which no take replaces until it is dropped;
+  with no arguments, count the clips by kind and list the recordings
+  (TOOL-0618).
 - `just voice-prune [layer] [--dry-run]`: delete the takes waiting in
   review that say a line's old words; run it after any edit of voiced
   lines (TOOL-0543).

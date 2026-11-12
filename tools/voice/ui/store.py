@@ -35,7 +35,10 @@ VOICE_ID: re.Pattern[str] = re.compile(r"[A-Za-z0-9]{1,64}")
 # `auto` for a tool's no-speech mark until the owner keeps it, `approved`
 # once heard. A clip is only ever promoted by the owner, so it is
 # `approved` (TOOL-0528, plan/261023-0940/D5, I1).
-CLIP_TOOLS: frozenset[str] = frozenset({"elevenlabs", "manual"})
+# `actor` is a person's recording, installed whole
+# (tools/voice/ui/server.py#State.install_recording); no take replaces it.
+ACTOR_TOOL: str = "actor"
+CLIP_TOOLS: frozenset[str] = frozenset({"elevenlabs", "manual", ACTOR_TOOL})
 REVIEW_AUTO: str = "auto"
 REVIEW_APPROVED: str = "approved"
 REVIEWS: frozenset[str] = frozenset({REVIEW_AUTO, REVIEW_APPROVED})

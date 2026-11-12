@@ -32,6 +32,7 @@ from tools.voice import (box_says, characters, clips, hints, lines, pronounce,
                          rebuild as mod_rebuild, tones)
 from tools.voice.ui import audio, catalog, eleven, store
 from tools.repo import ROOT
+from tools.tree.atomic import atomic_binary
 
 HOST: str = "127.0.0.1"
 PORT: int = 8765
@@ -109,6 +110,15 @@ def refuse_split_twins(entry: dict[str, Any]) -> None:
             "agree before promoting one clip for them: " + " | ".join(texts),
             status=409,
         )
+
+
+def refuse_over_actor(path: str, made: dict[str, Any] | None) -> None:
+    """Refuse to put a take over an actor's recording: a person's work is
+    replaced only on purpose, by dropping it first (`just voice-drop`)."""
+    if made and made.get("tool") == store.ACTOR_TOOL:
+        raise ApiError(
+            f"{path} is an actor's recording; to replace it, drop it first "
+            f"(`just voice-drop`), then use the take", status=409)
 
 
 def refuse_video_mark(entry: dict[str, Any]) -> None:
@@ -980,6 +990,8 @@ class State:
             # owner hears it and marks it a grunt, or it is voiced (D4).
             "grunt_candidate": (not has_spanish and skip_reason is None
                                 and catalog.grunt_candidate(entry)),
+            # A person's recording, not a generated take (store.ACTOR_TOOL).
+            "actor": has_spanish and made.get("tool") == store.ACTOR_TOOL,
             "voice_id": made_voice_id,
             "voice_name": made_voice_name,
             "voice_stale": voice_stale(has_spanish, entry["spanish"] or "", source_text),
@@ -1682,6 +1694,7 @@ class State:
         if not normalized.is_file():
             raise ApiError(f"candidate {candidate_id} of {real_path} has no audio", status=404)
         meta = store.read_json(meta_path, {})
+        refuse_over_actor(real_path, bundle.store.provenance_for(real_path))
         twin_of = entry.get("twin_of")
         if twin_of:
             refuse_split_twins(entry)
@@ -1702,6 +1715,49 @@ class State:
             # The twins now have a clip of their own: move them onto it
             # (DEC-0399(3)). A mod layer's build moves its own
             # (tools/mods/generate.py#Generator.split).
+            clips.move_twins(bundle.voiced_lines(), twin_of, own=True)
+        self._count_publish()
+        self.run_voice_progress()
+        return self.file_json(entry)
+
+    def install_recording(self, path: str, source: Path) -> dict[str, Any]:
+        """Publish an actor's recording as the line's Spanish clip: brought
+        to the English file's loudness in the clips' format, with no effect,
+        and recorded as `store.ACTOR_TOOL`, approved, saying the line's
+        current text. It replaces a generated clip or another recording;
+        the owner checks by ear that it says the line."""
+        if not source.is_file():
+            raise ApiError(f"no recording at {source}", status=404)
+        entry, bundle = self.writing(path)
+        real_path = entry["path"]
+        spanish = (entry["spanish"] or "").strip()
+        if not spanish:
+            raise ApiError(f"{real_path} has no Spanish text for a recording to say", status=409)
+        twin_of = entry.get("twin_of")
+        if twin_of:
+            refuse_split_twins(entry)
+        target = bundle.audio_cache.loudness(*self.english_audio(entry))
+        destination = bundle.clip_path(real_path)
+        with tempfile.TemporaryDirectory(prefix="voice-actor-") as work:
+            made = Path(work) / "clip.mp3"
+            audio.normalize(source, made, target)
+            duration = audio.probe_duration(made)
+            if entry.get("video"):
+                self.refuse_video_overrun(entry, duration)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with made.open("rb") as clip, atomic_binary(destination) as out:
+                out.write(clip.read())
+        stamp = store.now_stamp()
+        record: dict[str, Any] = {
+            "tool": store.ACTOR_TOOL, "review": store.REVIEW_APPROVED, store.REVIEWED: stamp,
+            "promoted": stamp, "text": spanish, "source_text": spanish,
+            "loudness_target": target}
+        if duration is not None:
+            record["duration"] = duration
+        bundle.store.set_provenance(real_path, record)
+        bundle.audio_cache.put(f"es:{entry['key']}", duration=duration or 0.0)
+        bundle.audio_cache.save()
+        if twin_of and not bundle.mod:
             clips.move_twins(bundle.voiced_lines(), twin_of, own=True)
         self._count_publish()
         self.run_voice_progress()

@@ -1509,3 +1509,11 @@ Rule: `errata-build` writes each layer's errata (`tools/build/errata.py#erratas`
 Why: each errata must leave every logged record as a whole-set build on the installed plugins would, and a misplaced core errata must not undo a mod (plan/261111-1730).
 
 Rejected: replaying every subset of the layers (plan/261111-1730/I7 makes them redundant); replaying core alone (its errata is the oracle's own build).
+
+## TOOL-0618. An actor's recording is a clip kind of its own (2026-11-12)
+
+Rule: a clip a person recorded carries the provenance tool `actor` (`tools/voice/ui/store.py#ACTOR_TOOL`). `just voice-actor install <clip> <recording>` publishes one: brought to the English file's loudness in the clips' format, with no effect, approved, and recorded as saying the line's current text (`tools/voice/ui/server.py#State.install_recording`); the owner checks the words by ear. A promote refuses to put a take over it; `just voice-drop` removes it first. With no arguments the command counts each layer's clips by kind and lists the recordings, and voice-ui labels the line.
+
+Why: the owner pays actors for some lines (2026-11-12), and the Nexus page says most voices are AI-generated and some are actors' (DEC-0469). `manual` could not tell them apart: its clips were made by hand with ElevenLabs.
+
+Rejected: a field beside `manual` (two fields for one fact); a note (nothing can count it); marking the character (a character may mix recordings and takes).
