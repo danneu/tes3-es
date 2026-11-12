@@ -29,6 +29,7 @@ translations.
 | Translation                                                               | Author                                    | What it is                                                                                           | Zip                    |
 | ------------------------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------- |
 | Morrowind, Tribunal, Bloodmoon                                            | Bethesda Softworks                        | The whole game: dialogue, books, journal, menus, maps, voices                                        | `tes3-es`              |
+| Bethesda's official plugins                                               | Bethesda Softworks                        | Seven of the eight free plugins the GOTY edition ships, all but Entertainers, switched off by default | `tes3-es`              |
 | [Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096) 5.0.7 | The Morrowind community, edited by Half11 | Fixes thousands of bugs in the original game's dialogue, quests, items and scripts                   | `patch-for-purists-es` |
 | [Expansion Delay](https://www.nexusmods.com/morrowind/mods/47588) 1.3     | Half11                                    | Delays Tribunal's Dark Brotherhood attacks and gives Bloodmoon's conversation topics to a few people | `expansion-delay-es`   |
 
@@ -61,103 +62,16 @@ complete zip ships only with the GitHub releases.
 
 ## Install
 
-You need the English game with both expansions, already set up in OpenMW.
-For each mod you want in Spanish, install the English mod as its author
-says and leave it enabled. Then for each zip:
+The [Nexus Mods page](https://www.nexusmods.com/morrowind/mods/60800) has
+the steps and a full example load order, in Spanish. Its text is
+[layers/core/nexus/description.bbcode](layers/core/nexus/description.bbcode).
+Each folder's `LEEME.txt` repeats the steps for its zip, and
+`tes3-es-completo`'s covers the bundle.
 
-1. Unzip it anywhere.
-2. Paste its `pegar-en-openmw.cfg` at the end of your `openmw.cfg`.
-3. In the `data=` line you pasted, put the folder's full path.
-
-Each folder's `LEEME.txt` gives its steps in Spanish. To uninstall, remove
-the pasted block and the folder. The English mods stay as they were.
-
-### With the mods
-
-Each mod zip holds only its Spanish plugins. Patch for Purists' meshes,
-textures and icons still come from the English download, and the English
-plugins stay in the load order: ours restate every record they write.
-
-With both mods, the data and content lines of your `openmw.cfg` end up in
-this order:
-
-```
-# The English game, as OpenMW's installer set it up
-data="C:\Games\Morrowind\Data Files"
-# The English mods from nexusmods.com, installed as their authors say
-# (https://www.nexusmods.com/morrowind/mods/45096,
-#  https://www.nexusmods.com/morrowind/mods/47588)
-data="C:\Mods\Patch for Purists"
-data="C:\Mods\Expansion Delay"
-content=Morrowind.esm
-content=Tribunal.esm
-content=Bloodmoon.esm
-content=Patch for Purists.esm
-content=Expansion Delay.ESP
-
-# --- tes3-es: inicio ---
-data="C:\Mods\tes3-es"
-content=Morrowind (es).esp
-content=Tribunal (es).esp
-content=Bloodmoon (es).esp
-content=Morrowind - correcciones extra (es).esp
-fallback=...   (every fallback= line of tes3-es's pegar-en-openmw.cfg)
-# --- tes3-es: fin ---
-
-# --- patch-for-purists-es: inicio ---
-data="C:\Mods\patch-for-purists-es"
-content=Patch for Purists (es).esp
-content=Patch for Purists - correcciones extra (es).esp
-# --- patch-for-purists-es: fin ---
-
-# --- expansion-delay-es: inicio ---
-data="C:\Mods\expansion-delay-es"
-content=Expansion Delay (es).esp
-# --- expansion-delay-es: fin ---
-```
-
-- The English Patch for Purists `data=` line comes before tes3-es's, so
-  the textures tes3-es translates show in Spanish.
-- Each Spanish plugin masters its English mod, so OpenMW refuses to start
-  when the English mod is missing or loads after it. The English mod may
-  load before or after tes3-es's plugins.
-- The blocks go tes3-es, then patch-for-purists-es, then
-  expansion-delay-es. Expansion Delay goes last because its records
-  already carry Patch for Purists' fixes.
-
-### The complete zip
-
-`tes3-es-completo` replaces the three zips above: remove their blocks
-and folders first. It still needs both English mods, installed as above:
-Patch for Purists for its meshes and textures, which we may not
-redistribute, and both for the plugins ours load on. Its one block loads
-everything in the same order:
-
-```
-data="C:\Games\Morrowind\Data Files"
-data="C:\Mods\Patch for Purists"
-data="C:\Mods\Expansion Delay"
-content=Morrowind.esm
-content=Tribunal.esm
-content=Bloodmoon.esm
-content=Patch for Purists.esm
-content=Expansion Delay.ESP
-
-# --- tes3-es-completo: inicio ---
-data="C:\Mods\tes3-es-completo"
-content=Morrowind (es).esp
-content=Tribunal (es).esp
-content=Bloodmoon (es).esp
-content=Morrowind - correcciones extra (es).esp
-content=Patch for Purists (es).esp
-content=Patch for Purists - correcciones extra (es).esp
-content=Expansion Delay (es).esp
-fallback=...
-# --- tes3-es-completo: fin ---
-```
-
-As with the mod zips, the English Patch for Purists `data=` line comes
-before the bundle's.
+In short: unzip, paste the folder's `pegar-en-openmw.cfg` at the end of
+your `openmw.cfg`, and put the folder's full path in the `data=` line you
+pasted. The English game and each English mod stay installed and enabled:
+every Spanish plugin loads on top of its English one.
 
 ## Status
 
