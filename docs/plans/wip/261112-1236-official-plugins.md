@@ -165,7 +165,6 @@ Evidence:
 
 Asked one at a time when their plugin comes up:
 
-- LeFemmArmor: "Domina" and "Gold Armor".
 - AreaEffectArrows: Cruel, Dire, Dread; Firestorm, Frostbloom,
   Poisonbloom, Shockbloom; the names' width (DEC-0025).
 - Siege at Firemoth: "Ward of Akavir", the form of the `Firemoth, ...`
@@ -204,7 +203,16 @@ layers share a brief addendum.
   Neen (`coc "Seyda Neen"`), the chorus inside
   `coc "Gnaar Mok, Choza de Rostlogi"`, and the options menu still in
   Spanish (the plugin carries stray English menu strings).
-- [ ] C5. LeFemmArmor.
+- [x] C5. LeFemmArmor: twelve armor names (owner, 2026-11-12: the
+  Domina set keeps "Domina"; Gold Armor is "de oro") and the launcher
+  description. Its `clash-keep.tsv` judges six records it shares with
+  Patch for Purists and one cell with adamantiumarmor; where both change
+  a record (a chest's name, two NPCs' skills) the plugin's copy wins, as
+  in the English game. To look in game: the four gold pieces on show in
+  `coc "Vivec, Redoran, Banco"`, the Domina set in the chest of
+  `coc "Tel Aruhn, Aryne Telnim: Herrera"`, and Sirollus Saccus' stock
+  in Ebonheart. This layer made `load-order` replay 25,200 orders and
+  never end; TOOL-0621 fixed that in the commit before.
 - [ ] C6. AreaEffectArrows.
 - [ ] C7. Siege at Firemoth.
 - [ ] C8. EBQ_Artifact.

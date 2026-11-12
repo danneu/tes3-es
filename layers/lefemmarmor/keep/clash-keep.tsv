@@ -1,0 +1,16 @@
+# Records lefemmarmor emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). lefemmarmor loads after Patch for
+# Purists (`after` in layer.toml), as the English plugin loads after the
+# English Patch for Purists.esm, so its record is the live one in both
+# games; each row says what that does to the earlier layer's change.
+# also names the other records a note rests on (`-` for none). pin is
+# the fingerprint of both layers' changes to the record, as the check
+# prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+pfp	Cell:ext:-2,6	-	ac1bd4f681b3de38	PfP moves vanilla references and the plugin adds a container of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:18,4	-	722c0026ffd07fa7	PfP moves vanilla references and the plugin adds a container of its own; the headers are equal and no reference is in both
+pfp	Cell:int:suran, casa de las delicias terrenales de desele	-	f9e95d48a527e12c	PfP changes references and the plugin restates only the vanilla header, with no reference; none is in both, and the plugin's header wins in the English game too
+pfp	Container:de_p_chest_02_aryne	-	7b2771c83459ecd7	PfP renames the chest Wooden Chest; the plugin's copy, which adds the Domina armor, is named Chest and wins in the English game too, so ours keeps Cofre
+pfp	Npc:dandera selaro	-	f4c9aa96e5863e4f	PfP changes two skills and clears the BLOCKED flag; the plugin's copy, which leaves her as vanilla, wins in the English game too, so ours keeps the plugin's (plan/261112-1236/OOS3)
+pfp	Npc:sirollus saccus	-	0eda45a1e8e1f009	PfP lowers one skill from 54 to 33; the plugin's copy, which adds the gold armor to his stock and holds 54, wins in the English game too, so ours keeps the plugin's (plan/261112-1236/OOS3)
+adamantiumarmor	Cell:ext:-2,6	-	1d1d9d0316dcb064	each plugin only adds references of its own to the cell; neither changes its header and no reference is in both

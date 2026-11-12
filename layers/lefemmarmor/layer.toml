@@ -1,0 +1,14 @@
+id = "lefemmarmor"
+parent = "core"
+masters = []
+plugins = []
+deviations = "LFA"
+
+[mod]
+plugin = "LeFemmArmor.esp"
+# Patch for Purists.esm is a master file, which a load order lists
+# before every .esp, this plugin among them.
+after = ["pfp"]
+author = "Bethesda, traducido por danneu"
+# It ships inside core's folder, switched off (plan/261112-1236/D2).
+in_parent = true
