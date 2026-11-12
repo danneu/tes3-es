@@ -1,0 +1,15 @@
+# Records firemoth emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). firemoth loads after Patch for Purists
+# (`after` in layer.toml), as the English plugin loads after the English
+# Patch for Purists.esm; each row says what that does to the earlier
+# layer's change. also names the other records a note rests on (`-` for
+# none). pin is the fingerprint of both layers' changes to the record,
+# as the check prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+pfp	Cell:ext:-6,-10	-	4ac1983e78c20d72	PfP moves vanilla seabed references and the plugin adds rocks and plants of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:-6,-9	-	dd49bb275d207d38	PfP moves one vanilla rock and the plugin restates only the header, with no reference; the headers are equal
+bcsounds	Cell:ext:-1,-10	-	4aeb47bf1e12bdab	bcsounds adds references of its own and the plugin restates only the header, with no reference; the headers are equal
+bcsounds	Cell:ext:-1,-9	-	de32643dc2310224	the plugin changes one vanilla cave door and adds an NPC of its own, and bcsounds adds references of its own; the headers are equal and no reference is in both
+bcsounds	Cell:ext:-2,-10	-	55fa08bcec179794	bcsounds adds references of its own and the plugin restates only the header, with no reference; the headers are equal
+bcsounds	Cell:ext:-2,-9	-	6efbe168ddc4a1b3	the plugin deletes two vanilla gates and adds its own gates, crew and boat, and bcsounds adds references of its own; the headers are equal and no reference is in both
+bcsounds	Cell:ext:-5,-9	-	08da450dd0beef37	bcsounds adds references of its own and the plugin restates only the header, with no reference; the headers are equal

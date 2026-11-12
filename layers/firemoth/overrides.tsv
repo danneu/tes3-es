@@ -1,0 +1,9 @@
+# The firemoth layer's declared changes to its mod's logic
+# (tools/mods/overrides.py). record is the mod's pin key; filters is the
+# fingerprint of the mod's filters the row was written against; note is
+# the DEVIATIONS.md entry and a brief reason for the row.
+# record	change	filters	note
+DialogueInfo:Ward of Akavir:31285127991350025129	split	b949df52ee26d12b	DEV-FM-1: the line genders the player (its player-sex verdict)
+DialogueInfo:Greeting 1:18298208411770219941	split	093c6d8af330bd04	DEV-FM-1: the line genders the player (its player-sex verdict)
+DialogueInfo:Greeting 1:231724779969828437	split	c4e89b3423ce30d8	DEV-FM-1: the line genders the player (its player-sex verdict)
+DialogueInfo:Greeting 1:14500272529981491	split	123b4597e9d07cab	DEV-FM-1: the line genders the player (its player-sex verdict)

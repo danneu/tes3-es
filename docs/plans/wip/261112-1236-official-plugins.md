@@ -165,8 +165,6 @@ Evidence:
 
 Asked one at a time when their plugin comes up:
 
-- Siege at Firemoth: "Ward of Akavir", the form of the `Firemoth, ...`
-  cell names, "Firemoth Region".
 - EBQ_Artifact: "Adamantium Helm of Tohan".
 - entertainers: how far jokes, songs and verse may be adapted.
 - A ROADMAP pass for this work, so each commit can check it off.
@@ -222,10 +220,21 @@ layers share a brief addendum.
   "Vivec, Aradraen: Flechera". To look in game: the banner and the door
   in `coc "Vivec, Cuartel Extranjero, Planta Central Inferior"`, then
   `coc "Vivec, Aradraen: Flechera"` and Aradraen's stock.
-- [ ] C7. Siege at Firemoth. Its ten interiors take `cells.tsv` rows.
-  Still to build first: a prefix-matched cell value (a Cell filter, a
-  GetPCCell literal) that names one of them
-  (tools/mods/renames.py#Maps.cell reads only the parent's cells).
+- [x] C7. Siege at Firemoth: the quest's 16 spoken lines and two
+  journal entries, two topics, ten interiors, a region and 15 names. The
+  words are core's: "Firemoth" stays, as Moonmoth and Frostmoth do;
+  "Ward of Akavir" is "Protección de Akavir", as Eleidon's Ward is
+  "Protección de Eleidon"; "Región de Firemoth"; the cells take core's
+  parts ("Firemoth, Torreón", "Firemoth, Gran Salón", "Firemoth,
+  Mazmorra"). Four lines gender the player and are split (DEV-FM-1).
+  The plugin adds land and a journal, which the build now carries, and
+  shares a greeting's neighbour with Patch for Purists (TOOL-0624). No
+  value of the plugin names one of its cells by prefix, so that gap of
+  C6 stays open (tools/mods/renames.py#Maps.cell). To look in game:
+  Sellus Gravius' greeting and the topic "Firemoth" in
+  `coc "Seyda Neen, Oficina del Censo e Impuestos"`, the crew on the
+  dock behind it, the trip with Silm-Dar, `coc "Firemoth, Torreón"`,
+  the shield in the tomb, and the journal.
 - [ ] C8. EBQ_Artifact.
 - [ ] C9. master_index.
 - [ ] C10. entertainers: its brief, then its run.
