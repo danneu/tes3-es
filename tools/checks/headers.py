@@ -20,8 +20,9 @@ the list is its index for the cell references (`mast_index`), so the
 English masters keep their places and the Spanish ones follow them. Each
 plugin is a master file (`file_type` Esm) under its `.esp` name: the
 Construction Set resolves a reference into a master only when that master
-carries the flag (TOOL-0561). The errata builds
-its own header (tools/build/errata.py#header); a mod layer's comes
+carries the flag (TOOL-0561). Each errata builds
+its own header (tools/build/errata.py#errata_header), whose masters
+`errata-base` checks (tools/checks/errata_base.py#masters); a mod layer's comes
 from its source (tools/mods/generate.py#Generator.header) and keeps its
 file type. Its plugin as it ships (tools/mods/generate.py#read_shipped) must
 master the English mod's masters, then the parent plugins it names in

@@ -1420,7 +1420,7 @@ Rejected: making each recording's male and female clips together: it ties every 
 
 ## DEC-0431. The errata ships as a separate generated plugin (2026-10-22, amends DEC-0348)
 
-Rule: (1) Values the game's own data shows wrong (DEC-0433) are corrected; balance, taste and design are out. (2) Core stays a translation under DEC-0348(3). (3) A fix's only source is a log row beside core (record, field, old and new value, fault, evidence); a row on a split male line covers its twin. (4) The log is built into a separate plugin, loaded last and droppable (DEC-0534); git keeps no copied record. (5) A check proves each old value equals the English master, every row is used, and the plugin differs from core only in logged fields. (6) An errata row changes no text; a wrong English line is a translation matter (DEC-0067(2)).
+Rule: (1) Values the game's own data shows wrong (DEC-0433) are corrected; balance, taste and design are out. (2) Core stays a translation under DEC-0348(3). (3) A fix's only source is a log row beside core (record, field, old and new value, fault, evidence); a row on a split male line covers its twin. (4) The log builds a plugin per layer, loaded after its layer's and droppable (DEC-0534); git keeps no copied record. (5) A check proves each old value equals the English master, every row is used, and the plugin differs from core only in logged fields. (6) An errata row changes no text; a wrong English line is a translation matter (DEC-0067(2)).
 
 Why: a correct game, with no fix forgotten.
 
@@ -1591,13 +1591,13 @@ Why: "Hail" is the formal, old-fashioned greeting, the one a faction member give
 
 Rejected: "Hola" (loses the register); "Saludos" (merges "Hail" into "Greetings"); "Hola" for the warm Bosmer "Hail, friend." (an exception would bring the split back).
 
-## DEC-0534. The errata is built on the whole set and ships only in the bundle (2026-10-27, amends DEC-0431(4), DEC-0477(2))
+## DEC-0534. Each layer ships its own errata, built on its chain (2026-10-27, 2026-11-11, plan/261111-1730, amends DEC-0431(4), DEC-0477(2))
 
-Rule: (1) `Fe de erratas (es)` builds after the mod builds, loads last, and starts each record and DIAL from its last definition in the set. (2) A record's rows are judged with its twin: where a mod changed any part otherwise, all yield, listed; else it takes the rest of its fix. Filters match by what they test; too few free slots fail unless `errata-keep.tsv` lets it yield. (3) Its masters are every plugin of the set. (4) Only the `tes3-es-completo` bundle ships it. (5) Every row stays proved on core.
+Rule: (1) A layer whose plugins define a logged record ships an errata, built after the mod builds from each record's and DIAL's last definition in its chain. (2) A record's rows are judged with its twin: where a mod changed any part otherwise, all yield, listed; else it takes the rest of its fix. Too few free slots fail unless `errata-keep.tsv` lets it yield. (3) Each masters its chain; a mod layer's also core's errata, re-carrying core's records its overlay defines. (4) Every zip ships its layer's. (5) Every row stays proved on core.
 
-Why: the owner, 2026-10-27: holding rows off mod records shipped 29 of 723; where PfP fixed a slip its own way, its fix stands; per-row judging shipped half fixes.
+Why: holding rows off mod records shipped 29 of 723; PfP's own fix stands; per-row judging shipped half fixes (owner, 2026-10-27); fixes for any set of mods (owner, 2026-11-11).
 
-Rejected: holding rows off mod records; builds with and without PfP; ruling each mod-fixed row; overriding the mod's value; per-variable judging; silent yields for want of slots.
+Rejected: holding rows off mod records; ruling each mod-fixed row; overriding the mod's value; per-variable judging; one errata per set of mods; core's alone, loaded last.
 
 ## DEC-0538. A voiced line translates what its recording says (2026-10-27, amends DEC-0194, DEV-CORE-13)
 

@@ -50,23 +50,27 @@ class ProfileTests(unittest.TestCase):
                              if layout.place(m.id, 'audio').is_dir() else []
                          ) + [f'data="{layout.out(m.id)}"']])
         # Each English mod loads before core, the player's own line of it
-        # dropped, and its Spanish plugin on it (plan/261111-1152/D1).
+        # dropped, and its Spanish plugin on it (plan/261111-1152/D1), each
+        # layer's errata after its plugins (plan/261111-1730/D2, D3).
         self.assertEqual(content, ['content=Morrowind.esm', 'content=mine.esp', 'content=after.esp']
                          + [f'content={m.mod}' for m in mods]
-                         + [f'content={n}' for n in layout.content(core.id)]
-                         + [f'content={n}' for m in mods for n in layout.content(m.id)]
-                         + ['content=Fe de erratas (es).esp'])
+                         + [f'content={n}' for n in layout.shipped(core.id)]
+                         + [f'content={n}' for m in mods for n in layout.shipped(m.id)])
         self.assertIn('user-data="/p/userdata"', text)
         self.assertNotIn('Old', text)
 
-    def test_the_errata_loads_after_every_mod_and_no_release_lists_it(self) -> None:
-        # DEC-0534: it masters the whole set; only the bundle ships it.
+    def test_cores_errata_loads_right_after_cores_plugins(self) -> None:
+        # plan/261111-1730/D2: before any mod layer's plugin, whatever the
+        # player's own content lines held.
         layout = tree()
-        content = [line for line in playtest.profile(layout, USER_CFG, Path('/p')).splitlines()
+        core = layout.ordered()[0]
+        stem = layout.errata_plugin(core.id)
+        content = [line for line in playtest.profile(
+            layout, USER_CFG + f'content={stem}.esp\n', Path('/p')).splitlines()
                    if line.startswith('content=')]
-        self.assertEqual(content[-1], 'content=Fe de erratas (es).esp')
-        self.assertFalse(any('erratas' in n for layer in layout.ordered()
-                             for n in layout.content(layer.id)))
+        last = content.index(f'content={layout.content(core.id)[-1]}')
+        self.assertEqual(content[last + 1:last + 2], [f'content={stem}.esp'])
+        self.assertEqual(content.count(f'content={stem}.esp'), 1)
 
     def test_core_font_is_the_last_font_line(self) -> None:
         layout = tree()

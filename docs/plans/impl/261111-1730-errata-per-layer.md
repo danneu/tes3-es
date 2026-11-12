@@ -228,7 +228,7 @@ original" (the original game or the original mod?).
 ## Commit progress
 
 - [x] C1. feat(errata): judge an errata on one layer's chain, a mod layer's re-carrying its overlay's records
-- [ ] C2. feat(errata): each layer ships its errata, named "correcciones extra"
+- [x] C2. feat(errata): each layer ships its errata, named "correcciones extra"
 - [ ] C3. docs(errata): record the OpenMW runs of the per-layer erratas
 
 ## Implementation notes
@@ -254,3 +254,33 @@ original" (the original game or the original mod?).
   problems and no stale keep row; Expansion Delay none (D1).
 - C1. No TOOLING entry yet: C1 changes nothing the build writes. C2,
   which ships the erratas, adds it with the DEC-0534 amendment.
+- C2. A mod layer's errata sorts each line by its own overlay index,
+  not by its group's first half: the overlay may write a female twin
+  before its male line, and the twin then kept the male's `prev_id`
+  slot and broke the replay of core's errata after the overlay (PO5).
+  A half the overlay lacks still sorts by its partner's index.
+- C2. The `pfp` column and `just errata-pfp` stay; they read the same
+  per-layer judgment (`tools/build/errata.py#erratas`).
+- C2. `load-order` replays each mod layer alone and, from the last mod
+  layer, the full set; core alone is not replayed, since its errata is
+  the oracle's own build. The old `top` argument of `replay` is gone.
+- C2. A mod layer ships an errata when its built file exists
+  (`tools/layout.py#Tree.errata_files`): Expansion Delay's build writes
+  none. The bundle is still made only when core keeps an errata log.
+- C2. DEC-0534 and DEC-0431(4) now state D1 to D5 within the 150-word
+  cap. To fit, DEC-0534 drops the player name (TOOL-0370(2) and DIGEST
+  hold it), the 2026-10-27 Rejected item "builds with and without PfP"
+  (the per-layer builds are those builds now) and "silent yields for
+  want of slots" (Rule (2) already fails them). D6 to D8 live in the
+  notes, the headers and TOOL-0370(2). The new TOOLING entry is
+  TOOL-0617.
+- C2. Core's header description says only "corrige errores del juego
+  original": "en la traducción" read as fixes to the translation, the
+  misreading Open questions cites against "correcciones" alone.
+
+## Follow Up
+
+- [ ] FU1. DEC-0609's Why and Rejected (`docs/DECISIONS.md#dec-0609`)
+  still say the errata ships only in the bundle, so an errata row
+  reached bundle players only. Every zip now ships core's errata; the
+  owner may want to revisit whether Deval's clip fix belongs in the log.

@@ -18,7 +18,6 @@ from fixture_esp import Dialogue, Line, Script, plugin
 from fixture_layers import Declared, build, write
 from tools import layout as layout_module
 from tools.checks import cache, script_compile
-from tools.layout import ERRATA_PLUGIN
 from tools.mods import generate
 from tools.mods import source as mod_source
 from tools.tree import align
@@ -227,15 +226,19 @@ class ModTests(unittest.TestCase):
 
 
     def test_an_errata_record_a_mod_defines_is_judged_as_the_mods(self) -> None:
-        # The errata copies `c` from the mod, which repairs the master's
+        # The mod's errata copies `c` from the mod, which repairs the master's
         # refused result; the copy's break is the errata's, not vanilla's.
         write(self.tree.place('core', 'errata'), '')
         write(generate.built_json(self.tree, 'ed'), json.dumps(
             [mod_fixture.topic('rumores'), mod_fixture.info('c', 'b', 'Rumor C es.')]))
         write(Path(align.sources_path(str(self.tree.aligned('core')))),
               sources(('rumores', 'c', 'rumors', 'c', 'id')))
-        plugin(self.tree.out('core') / f'{ERRATA_PLUGIN}.esp',
-               ['M.esm', 'M (es).esp', mod_fixture.OVERLAY],
+        # Core's errata loads right after core's plugin; the mod's carries
+        # the copy (plan/261111-1730/D2).
+        core_errata = f'{self.tree.errata_plugin("core")}.esp'
+        plugin(self.tree.out('core') / core_errata, ['M.esm', 'M (es).esp'], [])
+        plugin(self.tree.out('ed') / f'{self.tree.errata_plugin("ed")}.esp',
+               ['M.esm', 'M (es).esp', core_errata, mod_fixture.MOD, mod_fixture.OVERLAY],
                [Dialogue('rumores'), Line('c', previous='b', result='ModDisposition 1.0x')])
         problems, reported, _judged = script_compile.check(self.tree, 'core')
         self.assertEqual(problems, ['errata: DialogueInfo rumores/c: line 1: '

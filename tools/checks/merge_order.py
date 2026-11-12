@@ -7,9 +7,9 @@ Plan/261104-2045/D5, I4. Every mod check and the mod generator rest on
 
 For a translation layer's build (the English masters and its plugins), a
 mod layer's (the parent's build with the English mod and the plugin on it,
-which holds each line twice, plan/261111-1152/PO2) and the errata's (the
-masters, every English mod, core, every mod layer and the errata, as the
-bundle ships it),
+which holds each line twice, plan/261111-1152/PO2) and the erratas' (the
+masters, every English mod, core and its errata, every mod layer and its
+errata, as the bundle ships them),
 the set of topics and
 each topic's live INFO ids, in order, deleted lines dropped, must be the
 same on both sides. Links (prev_id, next_id) are not compared: the order
@@ -19,7 +19,7 @@ two part.
 Our side merges what the build converted, so it holds what the plugins
 hold: the English dumps `align` writes, each translation layer's joined
 plugin JSON (tools/build/outputs.py#plugins), a mod layer's English mod and
-the records the pack packs (tools/mods/generate.py#read_shipped) and the
+the records the pack packs (tools/mods/generate.py#read_shipped) and each
 errata's
 (tools/build/errata.py#plugin_json), never a draft's placed records
 (`read_placed`), which hold lines the plugin refused. danmw's side reads
@@ -40,8 +40,8 @@ import sys
 
 from pathlib import Path
 
-from tools.checks.inspector import InspectError, ascii_fold, run, spanish_order, with_mods
-from tools.layout import ERRATA_PLUGIN, Tree, tree
+from tools.checks.inspector import InspectError, ascii_fold, run, spanish_order, with_erratas
+from tools.layout import Tree, tree
 from tools.mods import merge
 
 # A topic's folded id -> (its id as written, its live lines' folded ids).
@@ -50,15 +50,13 @@ Orders = dict[str, tuple[str, list[str]]]
 
 def builds(layout: Tree, layer: str, data: str) -> list[tuple[str, tuple[Path, ...]]]:
     """Each build the check compares, by name, with its load order: the
-    layer's; on the root layer with an errata log also the errata over the
-    whole set (the masters, core, every mod layer in tree order, the
-    errata), as it ships in the bundle (DEC-0534)."""
+    layer's; on the root layer with an errata log also the whole set with
+    each layer's errata (tools/checks/inspector.py#with_erratas), as the
+    bundle ships it (plan/261111-1730/D5)."""
     out = [(layer, spanish_order(layout, layer, data))]
     item = layout.layer(layer)
     if item.mod is None and item.parent is None and layout.errata_plugin(item.id):
-        mods = [m.id for m in layout.mods()]
-        out.append(('errata', (*with_mods(layout, item.id, mods, data),
-                               layout.out(item.id) / f'{ERRATA_PLUGIN}.esp')))
+        out.append(('errata', with_erratas(layout, item.id, data)))
     return out
 
 
@@ -82,14 +80,23 @@ def content(name: str, records: list[merge.Record]) -> merge.File:
 
 
 def errata_files(layout: Tree, layer: str) -> list[merge.File]:
-    """The errata build's content as our merge reads it: the layer's, every
-    mod layer's built JSON, then the errata's (tools/build/errata.py#plugin_json)."""
-    from tools.mods import generate
-    joined = layout.tmp(layer) / f'{ERRATA_PLUGIN}.json'
-    if not joined.is_file():
-        raise InspectError(f'{joined.relative_to(layout.root)} is missing; build the errata')
-    return with_mod_files(layout, layer, [m.id for m in layout.mods()]) + [
-        content(f'{ERRATA_PLUGIN}.esp', json.loads(joined.read_text(encoding='utf-8')))]
+    """The `errata` build's content as our merge reads it, in the order of
+    tools/checks/inspector.py#with_erratas: each errata's JSON
+    (tools/build/errata.py#plugin_json) right after its layer's plugins."""
+    from tools.build import errata as gen
+    mods = [m.id for m in layout.mods()]
+    plain = with_mod_files(layout, layer, mods)
+    count = len(plain) - len(mods)
+    out = plain[:count]
+    for item, plugins in [(layer, []), *((m, [plain[count + n]]) for n, m in enumerate(mods))]:
+        out += plugins
+        for name in layout.errata_files(item):
+            joined = gen.plugin_json(item)
+            if not joined.is_file():
+                raise InspectError(f'{joined.relative_to(layout.root)} is missing; '
+                                   'build the errata')
+            out.append(content(name, json.loads(joined.read_text(encoding='utf-8'))))
+    return out
 
 
 def with_mod_files(layout: Tree, layer: str, mods: list[str]) -> list[merge.File]:

@@ -6,12 +6,14 @@ each build a layer ships, this check compiles the English load order and
 the Spanish one, and judges every Script and result the Spanish build's
 own plugins win:
 
-  core     the English masters; the masters and core's plugins.
-  errata   the masters, every English mod, core's plugins, every mod
-           layer's plugin in tree order and the errata, which masters them
-           all (DEC-0534). Only
-           the records the errata wins. The errata copies a record's last
-           definition in the set, so one a mod's build defines is judged
+  core     the English masters; the masters, core's plugins and core's
+           errata (plan/261111-1730/D2).
+  errata   the masters, every English mod, core's plugins and errata, and
+           every mod layer's plugin and errata in tree order, as the
+           bundle loads them (tools/checks/inspector.py#with_erratas). Only
+           the records the mod layers' erratas win; core's build judges
+           core's. An errata copies a record's last
+           definition on its chain, so one a mod's build defines is judged
            as that mod's record, against its English; any other as core's.
   a mod    the masters and the English mod; the masters, the English
            mod, the parent's plugins and the mod layer's built plugin, which
@@ -56,8 +58,8 @@ from typing import Any
 # PROGRAM and InspectError are this check's names too (tests, the cache).
 from tools.checks.inspector import (PROGRAM, InspectError, ascii_fold, content,  # noqa: F401
                                     english_mod, masters, mod_plugin, run, spanish_order,
-                                    with_mods)
-from tools.layout import ERRATA_PLUGIN, Tree, tree
+                                    with_erratas)
+from tools.layout import Tree, tree
 
 # A script's key is ('script', id), a result's ('result', topic, info).
 # danmw-inspect folds case by ASCII alone (`ascii_fold`): its Key names one
@@ -124,12 +126,15 @@ def builds(layout: Tree, layer: str, data: str | None = None) -> list[Build]:
                       frozenset({str(plugin)}), (item.id,))]
     english = masters(layout, item.id, data)
     own = content(layout, item.id)
+    if item.parent is None:
+        own += [layout.out(item.id) / name for name in layout.errata_files(item.id)]
     out = [Build(item.id, (*english, *own), frozenset(map(str, own)), (item.id,))]
     if layout.errata_plugin(item.id) and item.parent is None:
-        errata = layout.out(item.id) / f'{ERRATA_PLUGIN}.esp'
         mods = [m.id for m in layout.mods()]
-        out.append(Build('errata', (*with_mods(layout, item.id, mods, data), errata),
-                         frozenset({str(errata)}), (item.id, *mods)))
+        erratas = {str(layout.out(name) / plugin) for name in mods
+                   for plugin in layout.errata_files(name)}
+        out.append(Build('errata', with_erratas(layout, item.id, data),
+                         frozenset(erratas), (item.id, *mods)))
     return out
 
 

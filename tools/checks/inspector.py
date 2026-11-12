@@ -79,6 +79,17 @@ def with_mods(layout: Tree, layer: str, mods: list[str], data: str) -> tuple[Pat
             *content(layout, layer), *(mod_plugin(layout, m) for m in mods))
 
 
+def with_erratas(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
+    """The whole set as its notes load it (plan/261111-1730/D2, D3): the
+    English masters, each English mod, the layer's plugins and its errata,
+    then each mod layer's plugin and its errata, in tree order
+    (tools/layout.py#Tree.shipped)."""
+    mods = [m.id for m in layout.mods()]
+    return (*masters(layout, layer, data), *(english_mod(layout, m) for m in mods),
+            *(layout.out(item) / name for item in [layout.layer(layer).id, *mods]
+              for name in layout.shipped(item)))
+
+
 def run(command: str, order: tuple[Path, ...]) -> list[dict[str, Any]]:
     """What `danmw-inspect <command>` prints over the load order, one
     object a line."""

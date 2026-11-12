@@ -1,12 +1,13 @@
-"""The errata plugin, generated from the errata log.
+"""The errata plugins, generated from the errata log.
 
 DEC-0431: core stays a translation, and every fix of a vanilla
 mistake is a row of the layer's `errata` log (tools/layout.py). This
 module reads the log, proves each row on its record in the layer's Spanish
-plugins (`plan`), then writes a separate plugin,
-`tools/layout.py#ERRATA_PLUGIN`, that loads after the whole set: core
-and every mod layer below it (DEC-0534, `errata`). No copied record is
-kept in git: the plugin is rebuilt from the built plugins on every build.
+plugins (`plan`), then writes a separate plugin per layer
+(tools/layout.py#Tree.errata_plugin, DEC-0534, `erratas`): core's, which
+loads right after core's plugins, and one for each mod layer whose overlay
+defines a record core's carries, right after that overlay. No copied
+record is kept in git: the plugins are rebuilt on every build.
 
 How the engine merges it (references/openmw f4bec414):
 
@@ -46,23 +47,24 @@ How the engine merges it (references/openmw f4bec414):
   may fix only such delimiters (`delimiter_fix`); core holds the script in
   Spanish, so the build replays the fix on core's script (`replay_fix`).
 
-Each record the errata carries starts from its last definition in the set,
-a mod layer's when one defines it, so it keeps the mod's other changes
-and its prev_id. A record's rows are judged there together with its
-twin's, never one by one (`judge`): the record takes its whole fix, or
-yields whole, listed, where a mod changed any part of it its own way.
-Filters are matched by what they test, never by list position. Each
-topic's DIAL is its own last definition.
-The header names every plugin of the set as a master (`set_header`), so
-the engine refuses the errata without the set, or in another order.
-
-`erratas` judges the log per layer instead (plan/261111-1730): core's
-errata on core's chain alone, and each mod layer's on core and its own
-overlay, re-carrying each record of core's errata the overlay defines
-(`mod_errata`). The build does not ship it yet.
+Each record an errata carries starts from its last definition on the
+errata's chain (`errata`), so it keeps a mod's other changes and its
+prev_id. A record's rows are judged there together with its twin's, never
+one by one (`judge`): the record takes its whole fix, or yields whole,
+listed, where a mod changed any part of it its own way. Filters are
+matched by what they test, never by list position. Each topic's DIAL is
+its own last definition. Core's errata judges every row on core's chain
+alone; a mod layer's on core and its own overlay, re-carrying each record
+of core's errata the overlay defines (`mod_errata`), so the place of
+core's errata never matters to the mod's records. Each header masters
+only its layer's chain (`errata_header`), so no install is refused for a
+mod the player does not use (plan/261111-1730/I3). The same judgment on
+the whole set (`errata` with every mod layer) is what the erratas must
+leave in game, which the `load-order` check replays
+(tools/checks/load_order.py#errata_replays).
 
 The build plans the whole log on core first and fails on any problem; it
-then reads each mod layer's generated plugin, which its build wrote, so it
+then reads each mod layer's shipped overlay, which its build wrote, so it
 runs after the mod builds and fails when one is missing. The
 `errata-base` check (tools/checks/errata_base.py) proves what it
 wrote against those plugins. The build checks no tie and reads no English
@@ -95,7 +97,7 @@ from typing import Any
 
 from tools.build import objects
 from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (re-exported)
-from tools.layout import ERRATA_PLUGIN, tree
+from tools.layout import tree
 from tools.tree import align
 from tools.tree import english as english_dumps
 from tools.tree.split import safe_name, strip_private
@@ -128,8 +130,17 @@ FORBIDDEN: frozenset[str] = frozenset({'type', 'id', 'prev_id', 'next_id', 'flag
 FIELD = re.compile(r'[A-Za-z_]\w*(?:\[\d+\]|\.[A-Za-z_]\w*)*')
 STEP = re.compile(r'([A-Za-z_]\w*)|\[(\d+)\]')
 AUTHOR = 'danneu'
-DESCRIPTION = ('Fe de erratas de tes3-es: corrige errores del juego original sobre la '
-               'traducción y sus mods. Se carga en último lugar.')
+
+
+def description(layer: str | None) -> str:
+    """A layer's errata's header description (plan/261111-1730/D6): what
+    it is and where it loads, under its name for players
+    (plan/261111-1730/D8)."""
+    layout = tree()
+    item = layout.layer(layer)
+    where = '' if item.mod is None else f' en los registros de {Path(item.mod).stem}'
+    return (f'Correcciones extra de {layout.layer().release}: corrige errores del juego '
+            f'original{where}. Va justo después de {layout.content(item.id)[-1]}.')
 
 
 class ErrataError(ValueError):
@@ -972,7 +983,7 @@ def header(sources: list[Path], count: int, order: list[str], out: Path) -> Reco
         built = out / f'{directory.name}.esp'
         masters.append([built.name, built.stat().st_size if built.is_file() else 0])
     return {'type': 'Header', 'flags': '', 'version': base.get('version', 1.3),
-            'file_type': 'Esp', 'author': AUTHOR, 'description': DESCRIPTION,
+            'file_type': 'Esp', 'author': AUTHOR, 'description': description(None),
             'num_objects': count, 'masters': masters}
 
 
@@ -987,14 +998,14 @@ def generate(layer: str | None,
              dumps: list[Path] | None = None) -> tuple[list[Record], Plan]:
     """The whole log's records, header first, and the plan they come from;
     with the English `dumps`, the plan also checks ties (`plan`). The
-    `errata` check proves this whole plan; `ship` chooses from it."""
+    `errata` check proves this whole plan; `erratas` judges it."""
     layout = tree()
     rows = read(layout.path(layer, 'errata'))
     made = plan(rows, layout.plugin_dirs(layer), dumps)
     return plugin_records(made, layer), made
 
 
-# --- the errata: the log on the whole set (DEC-0534) --------------------------------
+# --- judging the log on a chain of plugins (DEC-0534) --------------------------------
 
 # A record's identity (DEC-0045): its type, its topic in lower case for a
 # DialogueInfo ('' for an object) and its id in lower case. The engine
@@ -1527,9 +1538,11 @@ def judge(group: Halves, out: Errata, keep: dict[tuple[str, str, str], str],
 def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
            keep: dict[tuple[str, str, str], str] | None = None, dials: bool = True,
            stale: bool = True) -> Errata:
-    """The log on the whole set (DEC-0534): each record a row is on starts
-    from its last definition, a mod layer's when one defines it, else
-    core's, and is judged whole with its twin (`judge`). A `keep` row that
+    """The log on core and `mods` (DEC-0534): each record a row is on starts
+    from its last definition there, a mod layer's when one defines it, else
+    core's, and is judged whole with its twin (`judge`). With every mod
+    layer it is the whole set's judgment, which the erratas must leave in
+    game (plan/261111-1730/I1). A `keep` row that
     lets no record yield is a problem: it went stale. Without `stale` the
     caller judges that across erratas (`erratas`). Without `dials` the
     carried topics' DIALs are not read: the result only judges."""
@@ -1640,21 +1653,7 @@ def write_pfp(path: Path, values: dict[int, str]) -> int:
     return changed
 
 
-# --- the plugin of the errata --------------------------------------------------------
-
-def set_header(layer: str | None, count: int) -> Record:
-    """The errata's header (DEC-0534(3)): every plugin of the set as a
-    master, in load order, whether or not a record comes from it: the
-    English masters, core's plugins, then each mod layer's (its overlay,
-    which masters its English mod, plan/261111-1152/D1), each with the
-    size of its built file (0 before it is built; the engine compares
-    names only, components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices).
-    The set is fixed, so the errata loads after it and nowhere else."""
-    layout = tree()
-    built = [layout.out(item.id) / str(item.overlay) for item in layout.descendants(layer)
-             if item.mod is not None]
-    return errata_header(layer, count, [sized(path) for path in built])
-
+# --- the plugin of an errata ---------------------------------------------------------
 
 def sized(path: Path) -> list[Any]:
     """A master entry: the file's name and the size of its built file, 0
@@ -1663,9 +1662,12 @@ def sized(path: Path) -> list[Any]:
     return [path.name, path.stat().st_size if path.is_file() else 0]
 
 
-def errata_header(layer: str | None, count: int, after: list[list[Any]]) -> Record:
+def errata_header(layer: str | None, count: int, after: list[list[Any]],
+                  owner: str | None = None) -> Record:
     """An errata's header: the English masters core's plugins master, in
-    load order, then core's plugins, then the masters `after`."""
+    load order, then core's plugins, then the masters `after`; its
+    description is the errata of layer `owner`'s (`description`), core's
+    when None."""
     layout = tree()
     rank = {f'{m}.esm'.lower(): n for n, m in enumerate(layout.masters(layer))}
     english: dict[str, Any] = {}
@@ -1680,29 +1682,9 @@ def errata_header(layer: str | None, count: int, after: list[list[Any]]) -> Reco
                                 for name in sorted(english, key=lambda n: rank[n.lower()])]
     masters += [sized(layout.out(layer) / f'{d.name}.esp') for d in layout.plugin_dirs(layer)]
     return {'type': 'Header', 'flags': '', 'version': base.get('version', 1.3),
-            'file_type': 'Esp', 'author': AUTHOR, 'description': DESCRIPTION,
+            'file_type': 'Esp', 'author': AUTHOR,
+            'description': description(owner if owner is not None else layer),
             'num_objects': count, 'masters': masters + after}
-
-
-def ship(layer: str | None) -> tuple[list[Record], Errata]:
-    """The errata's records, header first, and how each row fared, on the
-    set and against PfP alone (`against_pfp`). A log the plan refuses any
-    row of is an error, so nothing is judged before every row is proved on
-    core."""
-    layout = tree()
-    rows = read(layout.path(layer, 'errata'))
-    made = plan(rows, layout.plugin_dirs(layer))
-    if made.problems:
-        raise Refused(made.problems)
-    mods, dirs, name = mod_plugins(layer), layout.plugin_dirs(layer), layout.layer(layer).id
-    keep = read_keep(layout.place(layer, 'errata-keep'))
-    result = errata(made, mods, dirs, name, keep)
-    result.rows = rows
-    pfp = pfp_layer(layer)
-    if pfp is not None:
-        result.pfp = against_pfp(made, mods, dirs, name, keep, pfp)
-    body = result.records()
-    return [set_header(layer, len(body))] + body, result
 
 
 class Refused(ErrataError):
@@ -1724,9 +1706,11 @@ def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs
     group is judged whole as on the set (`judge`): it takes the fix, or
     yields and is carried unchanged, a delete as a delete. So wherever
     core's errata loads, this errata leaves the overlay's records as a
-    build on the set would. Its lines follow the overlay's order, a half the
-    overlay lacks right after its partner, so a line moved by a misplaced
-    core errata goes back behind its own `prev_id`.
+    build on the set would. Each line takes the place of its last
+    definition in the overlay, a half the overlay lacks its partner's, so a
+    line moved by a misplaced core errata goes back where the overlay put
+    it: the overlay may give a twin its male line's `prev_id` and write the
+    twin first, and only that order lands the pair as the overlay does.
 
     Rejected: carrying only the records a row changes (a misplaced core
     errata would then undo the mod's other changes, plan/261111-1730/RI5);
@@ -1748,7 +1732,7 @@ def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs
         start = len(out.fixed)
         judge(group, out, keep, out.kept)
         for half, fixed in enumerate(out.fixed[start:]):
-            fixed.rank = (min(order[k] for k in mine), half)
+            fixed.rank = (order.get(fixed.key(), min(order[k] for k in mine)), half)
     add_dials(out, [overlay], dirs, layer)
     return out
 
@@ -1769,7 +1753,9 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     (plan/261111-1730/D2); each mod layer below that defines a record
     core's carries has its own (plan/261111-1730/D3 and D4), which reads
     its own overlay and no other mod's (plan/261111-1730/I7). A log the
-    plan refuses any row of is an error."""
+    plan refuses any row of is an error. Core's result also holds the
+    `pfp` column's judgment (`against_pfp`), on the overlay PfP's errata
+    reads."""
     layout = tree()
     rows = read(layout.path(layer, 'errata'))
     dirs, root = layout.plugin_dirs(layer), layout.layer(layer).id
@@ -1782,10 +1768,13 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     body = core.records()
     out = {root: ([errata_header(layer, len(body), [])] + body, core)}
     stem = layout.errata_plugin(layer)
+    pfp = pfp_layer(layer)
     for item in layout.descendants(layer):
         if item.mod is None:
             continue
         records = overlay_records(item.id)
+        if item.id == pfp:
+            core.pfp = against_pfp(made, [(item.id, records)], dirs, root, keep, item.id)
         result = mod_errata(made, (item.id, records), core, dirs, root, keep)
         if not result.fixed and not result.problems:
             continue  # plan/261111-1730/D1: nothing to carry, no errata
@@ -1796,7 +1785,7 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
                         if str(m[0]).lower() == item.mod.lower()), [item.mod, 0])
         after = [sized(layout.out(layer) / f'{stem}.esp'), list(english),
                  sized(layout.out(item.id) / str(item.overlay))]
-        out[item.id] = ([errata_header(layer, len(body), after)] + body, result)
+        out[item.id] = ([errata_header(layer, len(body), after, item.id)] + body, result)
     kept: set[tuple[str, str, str]] = set()
     for _records, result in out.values():
         kept |= result.kept
@@ -1827,54 +1816,87 @@ def report(result: Errata) -> list[str]:
 
 
 def plugin_json(layer: str | None) -> Path:
-    """The errata's tes3conv JSON, which the build converts and the
-    `errata-base` check reads."""
-    return tree().tmp(layer) / f'{ERRATA_PLUGIN}.json'
+    """A layer's errata as tes3conv JSON, which the build converts and the
+    checks read (tools/checks/errata_base.py, tools/checks/load_order.py)."""
+    layout = tree()
+    return layout.tmp(layer) / f'{layout.errata_plugin(layer)}.json'
+
+
+def mod_report(name: str, result: Errata) -> list[str]:
+    """A mod layer's errata's report, under its plugin's stem `name`: each
+    record it yielded or finished, each failing row, then its counts. The counts' line does not start with
+    a number, so the runner reads only core's summary
+    (tools/checks/runner.py#metrics)."""
+    out = [f'errata: {name}: {p.line().removeprefix("errata: ")}'
+           for p in result.listed + result.finished + result.problems]
+    out.append(f'errata: {name}: {len(result.applied)} applied, {len(result.noop)} no-op, '
+               f'{len(result.yielded)} yielded rows on {len(result.carried())} records')
+    return out
 
 
 def build(layer: str | None) -> int:
-    """Write the layer's errata to its out folder with tes3conv (`ship`).
-    It is built whenever the layer keeps a log; only the tes3-es-completo
-    bundle ships it (DEC-0534(4))."""
+    """Write each layer's errata (`erratas`) to that layer's out folder with
+    tes3conv, core's first. It is built whenever the layer keeps a log;
+    each layer's zip ships its own (plan/261111-1730/D5)."""
     layout = tree()
-    out = layout.out(layer)
-    target, source = out / f'{ERRATA_PLUGIN}.esp', plugin_json(layer)
+    names = [layout.layer(layer).id] + [item.id for item in layout.descendants(layer)
+                                        if item.mod is not None]
     # No plugin of an earlier build outlives a failed one, nor its JSON,
-    # which the `errata-base` check reads; tes3conv would also keep a
-    # numbered backup of an output it overwrites.
-    target.unlink(missing_ok=True)
-    source.unlink(missing_ok=True)
+    # which the checks read; nor the errata of a layer that now carries
+    # nothing (tools/layout.py#Tree.errata_files). tes3conv would also
+    # keep a numbered backup of an output it overwrites.
+    for name in names:
+        stem = layout.errata_plugin(name)
+        if stem is not None:
+            (layout.out(name) / f'{stem}.esp').unlink(missing_ok=True)
+            plugin_json(name).unlink(missing_ok=True)
     if layout.errata_plugin(layer) is None:
         print(f'errata: layer {layout.layer(layer).id} keeps no errata log')
         print('errata: pfp: 0 stale; no log')
         print('errata: 0 applied, 0 no-op, 0 yielded, 0 failing, 0 rows')
         return 0
     try:
-        records, result = ship(layer)
+        out, stale = erratas(layer)
     except ErrataError as error:
         for problem in error.problems if isinstance(error, Refused) else []:
             print(problem.line(), file=sys.stderr)
         print(f'errata: {error}; nothing built', file=sys.stderr)
         return 1
-    for line in report(result):
+    root = layout.layer(layer).id
+    core = out[root][1]
+    core.problems += stale
+    for line in report(core):
         print(line)
-    if pfp_stale(result):
-        # The plugin is still built: the column only records the overlap,
+    for name, (_records, result) in out.items():
+        if name != root:
+            for line in mod_report(str(layout.errata_plugin(name)), result):
+                print(line)
+    if pfp_stale(core):
+        # The plugins are still built: the column only records the overlap,
         # and the `errata-build` check gates it (TOOL-0556).
         print('errata: the pfp column is stale; `just errata-pfp --write` rewrites it',
               file=sys.stderr)
-    if result.problems:
+    if any(result.problems for _records, result in out.values()):
         print('errata: a row cannot be judged on its base; nothing built',
               file=sys.stderr)
         return 1
-    out.mkdir(parents=True, exist_ok=True)
-    source.parent.mkdir(parents=True, exist_ok=True)
-    source.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)], check=True)
-    infos = sum(1 for r in records if r.get('type') == DIALOGUE)
-    things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
-    print(f'build: {ERRATA_PLUGIN} ({infos} lines and {things} objects from '
-          f'{len(result.applied)} rows)')
+    sizes: dict[str, int] = {}
+    for name, (records, result) in out.items():
+        # A mod layer's errata masters core's at the size just written.
+        records[0]['masters'] = [[m, sizes.get(str(m).lower(), size)]
+                                 for m, size in records[0]['masters']]
+        source, target = plugin_json(name), layout.out(name) / f'{layout.errata_plugin(name)}.esp'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
+                          encoding='utf-8')
+        subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)],
+                       check=True)
+        sizes[target.name.lower()] = target.stat().st_size
+        infos = sum(1 for r in records if r.get('type') == DIALOGUE)
+        things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
+        print(f'build: {target.name} ({infos} lines and {things} objects, '
+              f'{len(result.applied)} rows applied)')
     return 0
 
 
@@ -1884,7 +1906,8 @@ def pfp_column(layer: str | None, write: bool) -> int:
     plugin is written."""
     layout = tree()
     try:
-        _records, result = ship(layer)
+        out, _stale = erratas(layer)
+        result = out[layout.layer(layer).id][1]
     except ErrataError as error:
         for problem in error.problems if isinstance(error, Refused) else []:
             print(problem.line(), file=sys.stderr)

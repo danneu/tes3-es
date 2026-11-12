@@ -38,11 +38,16 @@ Then every place of the English mods (plan/261111-1152/PO1, I1): the
 layer alone, and the set of `combined`, are replayed with each English mod
 anywhere after its masters and before its overlay (`places`, the orders of
 plan/261111-1152/E13), and each order's merged state must equal the
-declared order's (`differences`), which the checks above prove. The set
-is replayed again with the errata on top when the set is every mod layer
-the errata masters (`errata_on_top`). Only what the English mods' place
-can change is compared (`Scope`), and each order loads only that
-(`trimmed`); orders that share their first files load them once (`walk`).
+declared order's (`differences`), which the checks above prove. Only what
+the English mods' place can change is compared (`Scope`), and each order
+loads only that (`trimmed`); orders that share their first files load them
+once (`walk`).
+
+Last, the erratas are replayed in their places (`errata_replays`,
+plan/261111-1730/PO1, PO5): each per-layer errata, with the English mods
+anywhere, must leave what the log judged on the same plugins leaves, and
+a core errata moved after the overlay must change nothing the layer's
+errata settles.
 
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
@@ -63,7 +68,7 @@ import sys
 from typing import Any, Callable
 
 from tools.checks.check_esm_reverts import header_masters
-from tools.layout import ERRATA_PLUGIN, Layer, Tree, tree
+from tools.layout import Tree, tree
 from tools.mods import generate, merge, overlay, source as mod_source, topic_order
 from tools.mods.renames import MapError, Maps
 
@@ -491,20 +496,17 @@ def trimmed(item: merge.File, where: Scope) -> merge.File:
 SHOWN = 10
 
 
-def replay(orders: list[Placed], where: Scope, top: list[merge.File] | None = None
-           ) -> list[str]:
+def replay(orders: list[Placed], where: Scope) -> list[str]:
     """Each order's differences from the first's (`differences`), each line
-    prefixed with the order's label: after the order's files and, with
-    `top`, again after those files load on it. Orders that start with the
-    same files load them once (`walk`). Past `SHOWN` lines an order's rest
-    is one line."""
+    prefixed with the order's label. Orders that start with the same files
+    load them once (`walk`). Past `SHOWN` lines an order's rest is one
+    line."""
     lean: dict[int, merge.File] = {}
-    for item in [item for order in orders for item in order.files] + (top or []):
+    for item in [item for order in orders for item in order.files]:
         if id(item) not in lean:
             lean[id(item)] = trimmed(item, where)
     orders = [Placed(order.label, [lean[id(item)] for item in order.files])
               for order in orders]
-    top = [lean[id(item)] for item in top or []]
     shared = 0
     while all(len(order.files) > shared and order.files[shared] is orders[0].files[shared]
               for order in orders):
@@ -515,29 +517,14 @@ def replay(orders: list[Placed], where: Scope, top: list[merge.File] | None = No
     declared = head.copy()
     for item in orders[0].files[shared:]:
         declared.add(item)
-    first = [view(declared, where)]
-    if top:
-        for item in top:
-            declared.add(item)
-        first.append(view(declared, where))
-    # A file on top the declared order refuses or drops would hide every
-    # difference it should show.
-    out = [f'{orders[0].label}, {" + ".join(item.name for item in top or [])} on top: '
-           f'{problem}' for problem in (first[1].problems if top else [])
-           if problem not in first[0].problems]
+    first = view(declared, where)
+    out: list[str] = []
 
     def visit(order: Placed, merging: merge.Merge) -> None:
-        labels = [order.label]
-        if top:
-            labels.append(f'{order.label}, {" + ".join(item.name for item in top)} on top')
-        for stage, label in enumerate(labels):
-            if stage:
-                for item in top or []:
-                    merging.add(item)
-            lines = differences(first[stage], view(merging, where))
-            out.extend(f'{label}: {line}' for line in lines[:SHOWN])
-            if len(lines) > SHOWN:
-                out.append(f'{label}: and {len(lines) - SHOWN} more differences')
+        lines = differences(first, view(merging, where))
+        out.extend(f'{order.label}: {line}' for line in lines[:SHOWN])
+        if len(lines) > SHOWN:
+            out.append(f'{order.label}: and {len(lines) - SHOWN} more differences')
 
     if len(orders) > 1:
         walk(head, orders[1:], shared, visit)
@@ -709,32 +696,86 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                          if rid != other][:3]
                 out.append(f'the topic {topic!r} does not hold {item.id}\'s target order among '
                            'its lines: ' + ', '.join(moved))
-    top, missing = errata_on_top(layout, layer, chain)
-    out += missing
     orders = places(maps.english_files, maps.parent_files + plugins,
                     [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
     out += replay(orders, scope(english, maps.english_files + english + maps.parent_files
-                                + plugins + top), top)
+                                + plugins))
     return [f'{shown}: {line}' for line in out]
 
 
-def errata_on_top(layout: Tree, layer: str, chain: list[Layer]) -> tuple[list[merge.File],
-                                                                         list[str]]:
-    """The errata as a content file, when the parent keeps one and `chain`
-    is every mod layer it masters (tools/build/errata.py#set_header), and
-    the problem when its build is missing. The errata's build must be
-    current: the check set runs it first (tools/checks/runner.py#after_of)."""
-    parent = layout.layer(layer).parent
-    if parent is None or layout.errata_plugin(parent) is None:
-        return [], []
-    mods = {item.id for item in layout.descendants(parent) if item.mod is not None}
-    if mods != {item.id for item in chain}:
-        return [], []
-    joined = layout.tmp(parent) / f'{ERRATA_PLUGIN}.json'
-    if not joined.is_file():
-        return [], [f'{joined.relative_to(layout.root)} is missing; build the errata']
-    return [plugin_file(f'{ERRATA_PLUGIN}.esp',
-                        json.loads(joined.read_text(encoding='utf-8')))], []
+def errata_file(layout: Tree, layer: str) -> merge.File | None:
+    """A layer's errata as the build wrote it (tools/build/errata.py#plugin_json),
+    or None when it wrote none. The errata build must be current: the check
+    set runs it first (tools/checks/runner.py#after_of)."""
+    from tools.build import errata as gen
+    path = gen.plugin_json(layer)
+    if not path.is_file():
+        return None
+    return plugin_file(path.stem + '.esp', json.loads(path.read_text(encoding='utf-8')))
+
+
+def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
+    """The erratas in their places (plan/261111-1730/PO1, PO5), for the mod
+    layer alone and, from the last mod layer, for the whole set
+    (tools/layout.py#Tree.mods): each English mod anywhere after its
+    masters and before its overlay, core's errata right after core's
+    plugins and each mod layer's right after its overlay, must leave the
+    end state that the log judged on exactly those plugins
+    (tools/build/errata.py#errata) leaves loaded after them, within what an
+    errata writes (`Scope`). Then core's errata after the layer's overlay,
+    with the layer's errata last, must leave the state of its right place
+    (plan/261111-1730/I4). Core alone needs no replay: its errata is that judgment itself.
+    Nothing is replayed when the root layer keeps no errata log."""
+    from tools.build import errata as gen
+    root = layout.layer().id
+    if layout.errata_plugin(root) is None:
+        return []
+    core = errata_file(layout, root)
+    if core is None:
+        return [f'{gen.plugin_json(root).relative_to(layout.root)} is missing; build the errata']
+    made = gen.plan(gen.read(layout.path(root, 'errata')), layout.plugin_dirs(root))
+    keep = gen.read_keep(layout.place(root, 'errata-keep'))
+    mods = layout.mods()
+    chains = [[layout.layer(layer)]]
+    if len(mods) > 1 and mods[-1].id == layout.layer(layer).id:
+        chains.append(mods)
+    out: list[str] = []
+    for chain in chains:
+        english: list[merge.File] = []
+        overlays: list[merge.File] = []
+        middle = maps.parent_files + [core]
+        erratas = [core]
+        shipped: gen.ModPlugins = []
+        for item in chain:
+            assert item.overlay is not None
+            english.append(overlay.english_file(layout, item.id)[0])
+            shipped.append((item.id, generate.read_shipped(layout, item.id)))
+            overlays.append(plugin_file(str(item.overlay), shipped[-1][1]))
+            middle.append(overlays[-1])
+            mine = errata_file(layout, item.id)
+            if mine is not None:
+                middle.append(mine)
+                erratas.append(mine)
+        judged = gen.errata(made, shipped, layout.plugin_dirs(root), root, keep)
+        whole = merge.File('the log judged on these plugins',
+                           [f.name for f in maps.english_files + maps.parent_files + overlays],
+                           judged.records())
+        declared = Placed('the log judged on these plugins', maps.english_files + english
+                          + maps.parent_files + overlays + [whole])
+        orders = places(maps.english_files, middle,
+                        [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
+        shown = ' + '.join([root] + [item.id for item in chain])
+        out += [f'errata, {shown}: {line}' for line in replay(
+            [declared] + orders, scope(erratas + [whole], declared.files + middle))]
+        mine = errata_file(layout, chain[-1].id)
+        if len(chain) == 1 and mine is not None:
+            right = maps.english_files + english + maps.parent_files + [core, overlays[0], mine]
+            moved = maps.english_files + english + maps.parent_files + [overlays[0], core, mine]
+            out += [f'errata, {shown}: {line}' for line in replay(
+                [Placed('core\'s errata in its place', right),
+                 Placed(f'{core.name} after {overlays[0].name}', moved)],
+                scope([core], right))]
+    return out
 
 
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
@@ -759,7 +800,8 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
                           targets, renamed, frozenset({merge.fold(mod.name)}))
             + replay(orders, scope([mod], files))
-            + combined(layout, layer, maps), len(files))
+            + combined(layout, layer, maps)
+            + errata_replays(layout, layer, maps), len(files))
 
 
 def main(argv: list[str] | None = None) -> int:

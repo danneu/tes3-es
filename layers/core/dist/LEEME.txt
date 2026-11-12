@@ -37,6 +37,23 @@ INSTALACIÓN
    Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
    (aparece en inglés hasta que lo cambias).
 
+CORRECCIONES EXTRA
+
+Morrowind - correcciones extra (es).esp corrige errores del juego original
+que tes3-es encontró: líneas de diálogo que dice quien no debe,
+condiciones mal puestas, datos de objetos y personajes. Se carga justo
+después de los otros plugins de tes3-es; el bloque ya lo pone ahí.
+Muchos de estos arreglos también los hace Patch for Purists, que corrige
+muchísimo más:
+  https://www.nexusmods.com/morrowind/mods/45096
+La versión en español de un mod trae sus propias correcciones extra
+cuando las necesita, que respetan los arreglos del mod.
+
+Si prefieres jugar sin ellas, borra de tu openmw.cfg todas las líneas
+content= que terminan en "correcciones extra (es).esp", la de tes3-es y
+la de cada mod, o desmarca la de tes3-es en el lanzador de OpenMW: las de
+un mod no se cargan sin ella.
+
 PATCH FOR PURISTS
 
 Patch for Purists en inglés, sin su versión en español, no es compatible

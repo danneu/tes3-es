@@ -180,10 +180,11 @@ records, so every `LEEME.txt` that names a mod layer writes its version as
 `@MOD_VERSION:<layer>@`, filled from the pin, and a mod layer's paste
 block names it too (`tools/mods/release.py#fill`, TOOL-0615).
 
-The bundle, `tes3-es-completo`, is core's folder plus each mod layer's
-plugin and clips and the errata, with its own `LEEME.txt`
-(`layers/core/dist/LEEME-completo.txt`) and one paste block that loads
-them all, the errata last (DEC-0534). It ships no English mod's files:
+Every zip ships its layer's errata, which loads right after the layer's
+own plugins (`tools/layout.py#Tree.shipped`, DEC-0534). The bundle,
+`tes3-es-completo`, is every zip's content in one folder, with its own
+`LEEME.txt` (`layers/core/dist/LEEME-completo.txt`) and one paste block
+that loads them in the same order. It ships no English mod's files:
 the player keeps each English download, its `data=` line before the
 bundle's and its `content=` line (DEC-0612).
 

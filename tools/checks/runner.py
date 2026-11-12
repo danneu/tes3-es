@@ -55,7 +55,7 @@ from typing import Any, TypeAlias
 from tools.checks import cache, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import ERRATA_PLUGIN, LAYERS_DIR, Tree, tree
+from tools.layout import LAYERS_DIR, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -183,16 +183,16 @@ def is_draft(layout: Tree, name: str) -> bool:
 EXIT_ONLY: frozenset[str] = frozenset({'align', 'build', 'pack'})
 
 
-# The job that builds the errata: after the mod builds, before the
-# `errata` check (`after_of`).
+# The job that builds each layer's errata: after the mod builds, before
+# the `errata` check (`after_of`).
 ERRATA_BUILD = 'errata-build'
-# The check of what that build wrote against the set, after it.
+# The check of what that build wrote against each errata's chain, after it.
 ERRATA_BASE = 'errata-base'
-# The script gate reads core's built plugins and the errata, which masters
-# every mod layer's plugin (tools/checks/script_compile.py), so it waits for
-# the build and the errata build (`after_of`).
+# The script gate reads core's built plugins and each layer's errata
+# (tools/checks/script_compile.py), so it waits for the build and the
+# errata build (`after_of`).
 SCRIPT_COMPILE = 'script-compile'
-# The merge-order check reads the built plugins and the errata, so it waits
+# The merge-order check reads the built plugins and the erratas, so it waits
 # for the build and the errata build.
 MERGE_ORDER = 'merge-order'
 # Who hears each line in each shipped build, which reads every build's
@@ -223,8 +223,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     rebuilds them, `Rebuild`), a check in PLUGIN_READERS also for its
     pack, and its `load-order` and `layer-clash` also for the builds of
     the mod layers before it in tree order (tools/layout.py#Tree.mods),
-    whose records they read, the last one's `load-order` also for the
-    errata build. Only the jobs of this run count."""
+    whose records they read, its `load-order` also for the errata build.
+    Only the jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
     if name == ERRATA_BUILD:
         # Core's build first, which clears its out folder's plugins, then
@@ -257,9 +257,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             mods = [item.id for item in tree().mods()]
             earlier = mods[:mods.index(layer)] if layer in mods else []
             wanted += tuple(f'{other}{SEP}build' for other in earlier)
-            if base == 'load-order' and mods and layer == mods[-1]:
-                # It replays the whole set with the errata on top
-                # (tools/checks/load_order.py#errata_on_top).
+            if base == 'load-order':
+                # It replays the erratas in their places
+                # (tools/checks/load_order.py#errata_replays).
                 wanted += (ERRATA_BUILD,)
     return tuple(job for job in wanted if job in active and job != name)
 
@@ -291,7 +291,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # No script line is longer than the Construction Set compiles
         # (tools/checks/script_lines.py).
         'script-lines': ['python3', '-m', 'tools.checks.script_lines', '--layer', layer],
-        # Every Script and result core's build and the errata win compiles
+        # Every Script and result core's build and the erratas win compiles
         # where its English does, under OpenMW's grammar through
         # danmw-inspect (tools/checks/script_compile.py, plan/261104-2045/D3).
         # It reads the built plugins and align's sources, so it waits for
@@ -388,9 +388,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # has a phrase-forms row naming a live topic; no row goes unused
         # (tools/links/phrase_forms.py, DEC-0388(2)).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
-        # The errata: each row judged on its record's last definition in the
-        # set (tools/build/errata.py#ship, DEC-0534). It reads the
-        # plugins the mod builds wrote, so it waits for them (`after_of`).
+        # Each layer's errata: each row judged on its record's last
+        # definition on that layer's chain (tools/build/errata.py#erratas,
+        # DEC-0534). It reads the overlays the mod builds wrote, so it
+        # waits for them (`after_of`).
         ERRATA_BUILD: ['python3', '-m', 'tools.build.errata', 'build',
                             '--layer', layer],
         # Every row of the errata log holds the English
@@ -398,9 +399,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # core only in the logged fields (tools/checks/errata.py,
         # DEC-0431). Reads the English dumps `align` writes.
         'errata': ['python3', '-m', 'tools.checks.errata', '--layer', layer],
-        # Each record that build wrote differs from its last definition in
-        # the set only in its applied rows' fields, and each DIAL equals its
-        # last definition (tools/checks/errata_base.py, DEC-0534).
+        # Each record that build wrote differs from its last definition on
+        # its errata's chain only in its applied rows' fields, and each DIAL
+        # equals its last definition (tools/checks/errata_base.py, DEC-0534).
         ERRATA_BASE: ['python3', '-m', 'tools.checks.errata_base', '--layer', layer],
         # A line two shipped builds give one text but a different audience
         # by player sex, unless its keep row judged that exact text
@@ -1715,7 +1716,7 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     holds as outputs: `align`'s tes3conv dumps; a build's out folder and
     the assets the `bsa` recipe stages (written by tes3conv, rsync and the
     archive tool from the recipe's shell), with their copies under
-    OPENMW_DATA; the errata the tes3conv
+    OPENMW_DATA; each layer's errata the tes3conv
     tools/build/errata.py#build starts writes; a mod layer's dump of
     its source and its plugin (tools/mods/source.py#tes3conv)."""
     own, _, check = name.rpartition(SEP)
@@ -1731,7 +1732,9 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     if own:
         return set()
     if check == ERRATA_BUILD:
-        return {str(layout.out(layer) / f'{ERRATA_PLUGIN}.esp')}
+        return {str(layout.out(item.id) / f'{stem}.esp')
+                for item in [layout.layer(layer), *layout.descendants(layer)]
+                if (stem := layout.errata_plugin(item.id)) is not None}
     if check == 'align':
         return {str(layout.english(master)) for master in layout.masters(layer)}
     if check != 'build':

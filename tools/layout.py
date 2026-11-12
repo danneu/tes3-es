@@ -185,12 +185,12 @@ def keep_parts() -> list[str]:
     return [name for name, part in PARTS.items() if part.path.split('/')[0] == KEEP_DIR]
 
 
-# The stem of the errata, the plugin a layer's errata log builds; it
-# loads after the whole set, core and every mod layer below it (DEC-0534),
-# and only the tes3-es-completo bundle lists it. It is no `[[plugins]]`
-# entry of layer.toml: every check would then read it as the translation
-# of a master. Its name is the one exception to TOOL-0370(1).
-ERRATA_PLUGIN = 'Fe de erratas (es)'
+# The label of each layer's errata, the plugin the root layer's errata log
+# builds for that layer and that loads right after its plugins
+# (plan/261111-1730/D8, `Tree.errata_plugin`). An errata is no
+# `[[plugins]]` entry of layer.toml: every check would then read it as the
+# translation of a master. Its name is the one exception to TOOL-0370(1).
+ERRATA_LABEL = 'correcciones extra'
 # The bundle's name is the root layer's release name plus this.
 BUNDLE_SUFFIX = '-completo'
 
@@ -510,21 +510,46 @@ class Tree:
         return [base / plugin.directory for plugin in self.layer(name).plugins]
 
     def errata_plugin(self, name: str | None = None) -> str | None:
-        """The stem of the layer's generated errata, or None
-        when the layer keeps no errata log."""
-        return ERRATA_PLUGIN if self.has(name, 'errata') else None
+        """The stem of the layer's errata, `<English name> - <label> (es)`
+        (plan/261111-1730/D8): the English name is the root layer's first
+        master, or a mod layer's English mod without its extension. None
+        when the root layer keeps no errata log, which builds every
+        layer's."""
+        layer = self.layer(name)
+        if not self.has(self.ancestry(layer.id)[0].id, 'errata'):
+            return None
+        english = Path(layer.mod).stem if layer.mod is not None else self.masters(layer.id)[0]
+        return f'{english} - {ERRATA_LABEL} (es)'
+
+    def errata_files(self, name: str | None = None) -> list[str]:
+        """The layer's errata as a content file, when it ships one: the
+        root layer's whenever it keeps a log; a mod layer's only when the
+        errata build wrote one, as it writes none for a layer with nothing
+        to carry (plan/261111-1730/D1) and first deletes every earlier
+        one (tools/build/errata.py#build)."""
+        layer = self.layer(name)
+        stem = self.errata_plugin(layer.id)
+        if stem is None or layer.mod is not None and not (
+                self.out(layer.id) / f'{stem}.esp').is_file():
+            return []
+        return [f'{stem}.esp']
 
     def bundle(self) -> str | None:
-        """The name of the bundle that ships every layer with the errata
-        (DEC-0534(4)), or None when the root layer keeps no errata
-        log."""
+        """The name of the bundle that ships every layer, each with its
+        errata (plan/261111-1730/D5), or None when the root layer keeps no
+        errata log."""
         root = self.layer()
         return f'{root.release}{BUNDLE_SUFFIX}' if self.errata_plugin(root.id) else None
+
+    def shipped(self, name: str | None = None) -> list[str]:
+        """What the layer's zip loads, in order: its content files, then its
+        errata (`errata_files`), right after them (plan/261111-1730/D2, D3)."""
+        return self.content(name) + self.errata_files(name)
 
     def content(self, name: str | None = None) -> list[str]:
         """The layer's content files in load order: its Spanish plugins; a
         mod layer's is its one shipped plugin, which loads on the English
-        mod. No layer's lists the errata (DEC-0534(4))."""
+        mod. No layer's lists its errata (`shipped` does)."""
         layer = self.layer(name)
         if layer.overlay is not None:
             return [layer.overlay]

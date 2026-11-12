@@ -116,8 +116,8 @@ build layer="": (bsa layer)
     # layer's records never read them, so a mod chain's trace leaves this
     # step out, as it does the archive. A layer with no video table has none.
     TES3ES_BUILD_TRACE= python3 -m tools.video.build --layer "$L"
-    # This recipe does not build the errata: the errata reads the mod
-    # layers' plugins, so it is built after them (tools/build/errata.py,
+    # This recipe does not build the erratas: they read the mod layers'
+    # plugins, so they are built after them (tools/build/errata.py,
     # DEC-0534).
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
@@ -447,7 +447,7 @@ note *args:
 
 # The errata log's `pfp` column against Patch for Purists' own fixes, judged
 # as the errata build judges them (tools/build/errata.py#against_pfp,
-# TOOL-0556); it reads the mod layers' built plugins, so build them first.
+# TOOL-0556); it reads the mod layers' shipped overlays, so build them first.
 # List or rewrite the column: `just errata-pfp [--write] [--layer <id>]`
 [positional-arguments]
 errata-pfp *args:
@@ -573,7 +573,7 @@ replace fixes *args:
 # root layer's `releases` table, and only then writes: a clean release's zip and
 # row, or with --dirty a <name>-<version>-dirty.zip and no row. One refused
 # layer writes nothing (TOOL-0532). The bare form also releases the
-# tes3-es-completo bundle: every layer and the errata in one folder (DEC-0534).
+# tes3-es-completo bundle: every zip's content in one folder (DEC-0534).
 # Release every layer, or one: `just release [layer] [--dirty]`
 [positional-arguments]
 release *args:
@@ -592,8 +592,8 @@ export OPENMW_BIN := env_var_or_default("OPENMW_BIN", "/Applications/OpenMW.app/
 
 # Builds core once, then each mod layer's records and plugin onto it (what
 # `just build <mod>` does, less rebuilding core per mod and sealing no
-# record), then the errata. The profile
-# loads the errata after every layer, though only the bundle ships it.
+# record), then each layer's errata, which the profile loads right after
+# that layer's plugins, as its zip does.
 # Build every layer for a playtest profile
 playtest-build:
     #!/usr/bin/env bash
@@ -606,7 +606,7 @@ playtest-build:
         python3 -m tools.mods.generate build --layer "$L"
         python3 -m tools.mods.pack --layer "$L"
     done
-    # After the mod builds, whose plugins it reads (DEC-0534).
+    # After the mod builds, whose overlays it reads (DEC-0534).
     python3 -m tools.build.errata build
 
 # Writes the profile (tools/build/playtest.py) and starts OpenMW on it;

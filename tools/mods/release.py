@@ -1,9 +1,11 @@
 """Assemble a mod layer's player folder (plan D8).
 
 The folder holds the built plugin, which loads on the English mod under
-its own name (plan/261111-1152/D1), `LEEME.txt` (the layer's player notes,
-filled in by `fill`), `VERSION` and `pegar-en-openmw.cfg`: a block with a
-`data=` line and the plugin's `content=` line that the player pastes after
+its own name (plan/261111-1152/D1), and its errata when the layer has one
+(tools/layout.py#Tree.shipped, plan/261111-1730/D3), `LEEME.txt` (the
+layer's player notes, filled in by `fill`), `VERSION` and
+`pegar-en-openmw.cfg`: a block with a `data=` line and a `content=` line
+for each of them that the player pastes after
 the tes3-es block, since the plugin's masters make OpenMW refuse it
 before core's plugins or the English mod, and the layer's own voice
 clips, the tracked files of its `audio` part (plan/261103-1304/D6): each
@@ -58,16 +60,17 @@ def fill(layout: Tree, notes: str, version: str) -> str:
     return filled
 
 
-def block(name: str, version: str, plugin: str, parent: str, mod: str) -> str:
-    """The lines a player pastes at the end of openmw.cfg; `mod` is the
-    English mod the plugin is built for, with its version (`english`)."""
+def block(name: str, version: str, plugins: list[str], parent: str, mod: str) -> str:
+    """The lines a player pastes at the end of openmw.cfg, loading `plugins`
+    in order; `mod` is the English mod they are built for, with its version
+    (`english`)."""
     return '\n'.join([
         f'# --- {name}: inicio ---',
         f'# {name} {version}: {mod} en español, para {parent}. Instrucciones en LEEME.txt.',
         f'# Pega todo este bloque al final de tu openmw.cfg, después del bloque de {parent},',
         f'# y cambia la ruta de data= por la ruta completa de la carpeta {name}.',
         f'data="/ruta/completa/a/{name}"',
-        f'content={plugin}',
+        *(f'content={plugin}' for plugin in plugins),
         f'# --- {name}: fin ---',
     ]) + '\n'
 
@@ -78,16 +81,19 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     item = layout.layer(layer)
     if item.overlay is None or item.parent is None:
         raise ValueError(f'layer {item.id} is no mod layer')
-    built = layout.out(item.id) / item.overlay
-    if not built.is_file():
-        raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
+    plugins = layout.shipped(item.id)
+    for plugin in plugins:
+        built = layout.out(item.id) / plugin
+        if not built.is_file():
+            raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
     folder.mkdir(parents=True)
-    shutil.copyfile(built, folder / item.overlay)
+    for plugin in plugins:
+        shutil.copyfile(layout.out(item.id) / plugin, folder / plugin)
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
     (folder / 'LEEME.txt').write_text(fill(layout, notes, item.version), encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
-        block(item.release, item.version, item.overlay, layout.layer(item.parent).release,
+        block(item.release, item.version, plugins, layout.layer(item.parent).release,
               english(layout, item.id)),
         encoding='utf-8')
     copy_audio(layout, item.id, folder)

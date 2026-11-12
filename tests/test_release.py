@@ -220,6 +220,11 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('wip 0.0.0 refused', shown.getvalue())
 
 
+# The fixture's erratas (plan/261111-1730/D8): its root's first master is M.
+CORE_ERRATA = 'M - correcciones extra (es).esp'
+PFP_ERRATA = 'P - correcciones extra (es).esp'
+
+
 class BundleTests(unittest.TestCase):
     """The bundle: every layer's plugins and the errata in one folder, in
     the set's order (plan PO11 of docs/plans/20261025-errata-plugin.md)."""
@@ -245,8 +250,9 @@ class BundleTests(unittest.TestCase):
         # which the test replaces.
         write(self.tree.place('core', 'ini-built'), '')
         write(self.tree.place('core', 'font'), '')
-        for layer, plugin in (('core', 'M (es).esp'), ('core', f'{layout.ERRATA_PLUGIN}.esp'),
-                              ('pfp', 'P (es).esp'), ('ed', 'E (es).esp')):
+        for layer, plugin in (('core', 'M (es).esp'), ('core', CORE_ERRATA),
+                              ('pfp', 'P (es).esp'), ('pfp', PFP_ERRATA),
+                              ('ed', 'E (es).esp')):
             write(self.tree.out(layer) / plugin, plugin)
         env = isolated_git_env()
         for args in (['init', '-q'], ['add', '.']):
@@ -261,20 +267,21 @@ class BundleTests(unittest.TestCase):
         self.assertIsNone(self.tree.bundle())
         self.assertEqual([key for key, _ in release.units(self.tree)], ['core', 'pfp', 'ed'])
 
-    def test_the_folder_holds_every_plugin_and_loads_the_errata_last(self) -> None:
+    def test_the_folder_holds_every_zips_content_in_their_blocks_order(self) -> None:
+        # plan/261111-1730/D5: each layer's errata right after its plugins.
         item = release.stage_bundle(self.tree, 'core-completo')
         self.assertEqual((item.layer, item.name, item.version),
                          ('core-completo', 'core-completo', '1.0.0'))
         files = sorted(p.relative_to(item.folder).as_posix()
                        for p in item.folder.rglob('*') if p.is_file())
-        self.assertEqual(files, ['E (es).esp', 'Fe de erratas (es).esp',
-                                 'Fonts/TES3ES_Cards.omwfont', 'LEEME.txt',
-                                 'M (es).esp', 'P (es).esp', 'VERSION', 'pegar-en-openmw.cfg'])
+        self.assertEqual(files, ['E (es).esp', 'Fonts/TES3ES_Cards.omwfont', 'LEEME.txt',
+                                 'M (es).esp', CORE_ERRATA, 'P (es).esp', PFP_ERRATA,
+                                 'VERSION', 'pegar-en-openmw.cfg'])
         self.assertEqual((item.folder / 'LEEME.txt').read_text(), 'completo 1.0.0\n')
         block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
         self.assertEqual([line for line in block if line.startswith('content=')],
-                         ['content=M (es).esp', 'content=P (es).esp', 'content=E (es).esp',
-                          'content=Fe de erratas (es).esp'])
+                         ['content=M (es).esp', f'content={CORE_ERRATA}', 'content=P (es).esp',
+                          f'content={PFP_ERRATA}', 'content=E (es).esp'])
         self.assertIn('data="/ruta/completa/a/core-completo"', block)
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
 
@@ -347,10 +354,24 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual((item.folder / 'Video' / 'mw_intro.bik').read_text(), 'video')
                 self.assertEqual([f for f in files if f.endswith(('.json', '.mp3', '.wav'))], [])
 
+    def test_each_zip_ships_its_layers_errata_after_its_plugins(self) -> None:
+        # plan/261111-1730/D2, D3; Expansion Delay carries none (D1).
+        for layer, content in (('core', ['M (es).esp', CORE_ERRATA]),
+                               ('pfp', ['P (es).esp', PFP_ERRATA]), ('ed', ['E (es).esp'])):
+            with self.subTest(layer=layer):
+                folder = release.stage(self.tree, layer).folder
+                block = (folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+                self.assertEqual([line.removeprefix('content=') for line in block
+                                  if line.startswith('content=')], content)
+                self.assertEqual([(folder / name).is_file() for name in content],
+                                 [True] * len(content))
+
     def test_a_missing_errata_build_is_an_error(self) -> None:
-        (self.tree.out('core') / f'{layout.ERRATA_PLUGIN}.esp').unlink()
-        with self.assertRaisesRegex(ValueError, 'Fe de erratas'):
-            release.stage_bundle(self.tree, 'core-completo')
+        (self.tree.out('core') / CORE_ERRATA).unlink()
+        for stage in (lambda: release.stage(self.tree, 'core'),
+                      lambda: release.stage_bundle(self.tree, 'core-completo')):
+            with self.assertRaisesRegex(ValueError, 'M - correcciones extra'):
+                stage()
 
     def test_the_bare_form_releases_the_bundle_with_its_own_row(self) -> None:
         with layout.override(self.tree), patch.object(release, 'tree_is_clean',

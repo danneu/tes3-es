@@ -4,8 +4,9 @@ Usage: python3 -m tools.checks.audience [--layer <id>]
 
 One Spanish text (and one clip) serves every build we ship: the layer
 alone, the layer with each mod layer (after the mod layers it loads
-after), and the bundle: every mod layer, then the errata (DEC-0534(4)).
-A mod layer or the errata can change a line's player-sex filters, so one
+after), each of those with every layer's errata right after its plugins
+(plan/261111-1730/D2, D3), and the bundle: every layer with its errata.
+A mod layer or an errata can change a line's player-sex filters, so one
 text reaches a male player in one build and a female player in another
 (TOOL-0547). For every Topic, Greeting, Persuasion or Voice line a mod
 layer or the errata defines, or whose speaker's sex an NPC record of one
@@ -271,7 +272,7 @@ def assemble(name: str, dirs: list[Path], mods: list[tuple[str, list[Record]]],
              chains: list[tuple[str, list[str]]], wanted: set[LineKey] | None = None
              ) -> tuple[list[Build], set[LineKey]]:
     """The builds `builds_of` names, from the layer's plugin `dirs` and the
-    named plugins laid over them (each mod layer's, then the errata's):
+    named plugins laid over them (each mod layer's and each errata's):
     the layer alone, then each `(build, chain of plugin names)`. The keys
     are the lines a plugin defines and those whose speaker a plugin's NPC
     record redefines (`Npcs.redefined`): an NPC that turns female flips
@@ -301,21 +302,41 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None
     layer's own plugins are read only for those lines, and the keys are
     `wanted`: the cheap path `Hearing` takes for a few lines."""
     layout = tree()
+    root = layout.layer(layer).id
     mods = gen.mod_plugins(layer)
-    errata: list[Record] = []
+    # Each layer's errata by its plugin's stem, which no mod layer's store
+    # names, so a build that loads it says the same layer's text.
+    erratas: dict[str, tuple[str, list[Record]]] = {}
     if layout.errata_plugin(layer) is not None:
-        path = gen.plugin_json(layer)
-        if not path.is_file():
-            raise gen.ErrataError(f'{path.relative_to(layout.root)} is missing: the errata '
-                                  'build writes it')
-        errata = json.loads(path.read_text(encoding='utf-8'))
+        for name in [root] + [n for n, _r in mods]:
+            path = gen.plugin_json(name)
+            if path.is_file():
+                erratas[name] = (path.stem, json.loads(path.read_text(encoding='utf-8')))
+            elif name == root:
+                raise gen.ErrataError(f'{path.relative_to(layout.root)} is missing: the '
+                                      'errata build writes it')
+
+    def fixed(chain: list[str]) -> list[str]:
+        """The chain with each layer's errata right after its plugin."""
+        out: list[str] = []
+        for name in chain:
+            out += [name] + ([erratas[name][0]] if name in erratas else [])
+        return out
+
     chains = [(item.id, [other.id for other in layout.loads_after(item.id)] + [item.id])
               for item in layout.descendants(layer) if item.mod is not None]
-    bundle = layout.bundle()
-    if errata and bundle is not None:
-        chains.append((bundle, [n for n, _r in mods] + [gen.ERRATA_PLUGIN]))
-    return assemble(layout.layer(layer).id, layout.plugin_dirs(layer),
-                    mods + [(gen.ERRATA_PLUGIN, errata)], chains, wanted)
+    if root in erratas:
+        # With the erratas (plan/261111-1730/D2, D3): core's, each mod
+        # layer's, and the bundle's whole set; the builds above are the
+        # same installs with the erratas dropped.
+        core = [erratas[root][0]]
+        chains = [(f'{root}+errata', core)] + chains + [
+            (f'{name}+errata', core + fixed(chain)) for name, chain in chains]
+        bundle = layout.bundle()
+        if bundle is not None:
+            chains.append((bundle, core + fixed([n for n, _r in mods])))
+    return assemble(root, layout.plugin_dirs(layer),
+                    mods + list(erratas.values()), chains, wanted)
 
 
 def owned_lines(layer: str) -> dict[str, set[LineKey]]:

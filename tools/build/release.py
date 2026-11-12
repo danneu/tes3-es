@@ -15,8 +15,9 @@ their .top files, its tracked assets, `LEEME.txt`, `VERSION` and
 `pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
 from tools/mods/release.py#assemble. The bare form also assembles the
 bundle when the root layer keeps an errata log (`Tree.bundle`,
-DEC-0534(4)): every layer's plugins and the errata in one folder, with one
-`LEEME.txt` and one paste block (`assemble_bundle`). It is released like a
+plan/261111-1730/D5): every layer's zip content in one folder, with one
+`LEEME.txt` and one paste block (`assemble_bundle`). Each zip ships its
+layer's errata after its plugins (tools/layout.py#Tree.shipped). It is released like a
 layer, its row keyed by its name. The folder's content hash
 (`content_hash`) is compared with the root layer's `releases` table, which
 holds one row per clean release (`decide`):
@@ -254,42 +255,42 @@ def copy_built(layout: Tree, built: Path, folder: Path) -> None:
 
 def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Write a translation layer's player folder at `folder`, which must not
-    exist: the built plugins in load order with their .top files, the
-    tracked assets, LEEME.txt, VERSION and pegar-en-openmw.cfg, the block a
-    player pastes at the end of openmw.cfg (docs/DEVELOPMENT.md#the-release-folder)."""
+    exist: the built plugins in load order with their .top files and its
+    errata, the tracked assets, LEEME.txt, VERSION and pegar-en-openmw.cfg,
+    the block a player pastes at the end of openmw.cfg
+    (docs/DEVELOPMENT.md#the-release-folder)."""
     item = layout.layer(layer)
     copy_translation(layout, item.id, folder)
-    write_notes(layout, item.id, folder, item.release, 'leeme', layout.content(item.id))
+    write_notes(layout, item.id, folder, item.release, 'leeme', layout.shipped(item.id))
 
 
 def assemble_bundle(layout: Tree, folder: Path) -> None:
     """Write the bundle's player folder at `folder`, which must not exist:
-    the root layer's folder, each mod layer's plugin and clips
-    (tools/mods/release.py#copy_audio) and the errata, with
-    the bundle's own LEEME.txt and a paste block whose content= lines are
-    the set's order, the errata last (DEC-0534(4))."""
+    every zip's content and nothing more (plan/261111-1730/D5): the root
+    layer's folder, each mod layer's plugin, errata and clips
+    (tools/mods/release.py#copy_audio), with the bundle's own LEEME.txt and
+    a paste block whose content= lines keep the zips' blocks' order."""
     root = layout.layer()
-    name, errata = layout.bundle(), layout.errata_plugin(root.id)
-    if name is None or errata is None:
+    name = layout.bundle()
+    if name is None:
         raise ValueError(f'layer {root.id} keeps no errata log, so there is no bundle')
     copy_translation(layout, root.id, folder)
-    content = layout.content(root.id)
+    content = layout.shipped(root.id)
     for item in layout.mods():
-        for plugin in layout.content(item.id):
+        for plugin in layout.shipped(item.id):
             copy_built(layout, layout.out(item.id) / plugin, folder)
             content.append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
-    copy_built(layout, layout.out(root.id) / f'{errata}.esp', folder)
-    write_notes(layout, root.id, folder, name, 'leeme-bundle', [*content, f'{errata}.esp'])
+    write_notes(layout, root.id, folder, name, 'leeme-bundle', content)
 
 
 def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Make `folder` and copy a translation layer's built plugins, their
-    .top files, its built videos and its tracked assets into it."""
+    .top files, its errata, its built videos and its tracked assets into it."""
     item = layout.layer(layer)
     out = layout.out(item.id)
     folder.mkdir(parents=True)
-    for plugin in layout.content(item.id):
+    for plugin in layout.shipped(item.id):
         copy_built(layout, out / plugin, folder)
         top = out / f'{Path(plugin).stem}.top'
         if top.is_file():

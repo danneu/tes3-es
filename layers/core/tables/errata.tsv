@@ -3,9 +3,9 @@
 # sibling record, a pattern every other line follows. Balance, taste and
 # design changes are out, and so is text: a wrong English line is a
 # translation matter. Core keeps the master's value (DEC-0348(3)); the
-# errata, `Fe de erratas (es)`, is generated on the whole set: each
-# record's rows are judged together on its last definition, a mod layer's
-# when one defines it (tools/build/errata.py, DEC-0534), and the `errata` check
+# layer's errata, `<English name> - correcciones extra (es)`, is generated
+# on its chain: each record's rows are judged together on its last
+# definition there (tools/build/errata.py, DEC-0534), and the `errata` check
 # (tools/checks/errata.py) proves each row on core.
 #
 # Columns, tab-separated:

@@ -1,4 +1,4 @@
-tes3-es-completo: Morrowind en español para OpenMW, con dos mods y la fe de erratas
+tes3-es-completo: Morrowind en español para OpenMW, con dos mods
 Versión @VERSION@
 
 QUÉ ES
@@ -12,8 +12,8 @@ Todo tes3-es en una sola carpeta:
 - Expansion Delay @MOD_VERSION:expansion-delay@ en español, de Half11, que retrasa los ataques de la
   Hermandad Oscura de Tribunal y deja los temas de conversación de
   Bloodmoon en boca de unos pocos personajes;
-- Fe de erratas (es), que corrige errores del juego original que Patch
-  for Purists deja como estaban.
+- las correcciones extra de tes3-es y de Patch for Purists, que corrigen
+  errores del juego original (ver CORRECCIONES EXTRA).
 
 Funciona solo con OpenMW 0.51 o posterior, no con el motor original de
 Morrowind. Necesitas el juego en inglés con las dos expansiones ya
@@ -75,15 +75,23 @@ INSTALACIÓN
 
 Una partida guardada con los mods en inglés se puede seguir jugando.
 
-LA FE DE ERRATAS
+CORRECCIONES EXTRA
 
-Fe de erratas (es).esp corrige errores del juego original que tes3-es
-encontró y que Patch for Purists no corrige, o no del todo: líneas de
-diálogo que dice quien no debe, condiciones mal puestas, datos de
-objetos y personajes. Donde Patch for Purists ya arregló un error a su
-manera, se mantiene su arreglo. Se hizo para estos archivos exactos, así que
-se carga en último lugar y solo junto con ellos: no lo copies a otra
-instalación.
+Morrowind - correcciones extra (es).esp corrige errores del juego original
+que tes3-es encontró: líneas de diálogo que dice quien no debe,
+condiciones mal puestas, datos de objetos y personajes. Se carga justo
+después de los plugins de tes3-es. Patch for Purists - correcciones
+extra (es).esp se carga justo después de Patch for Purists (es).esp y
+lleva esos arreglos a los registros del mod: donde Patch for Purists ya
+arregló un error a su manera, se mantiene su arreglo. El bloque ya los
+pone en su sitio. Muchos de estos arreglos también los hace Patch for
+Purists, que corrige muchísimo más:
+  https://www.nexusmods.com/morrowind/mods/45096
+
+Si prefieres jugar sin ellas, borra de tu openmw.cfg las dos líneas
+content= que terminan en "correcciones extra (es).esp", o desmarca la de
+Morrowind en el lanzador de OpenMW: la de Patch for Purists no se carga
+sin ella.
 
 LA FUENTE
 

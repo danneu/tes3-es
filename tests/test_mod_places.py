@@ -163,32 +163,6 @@ class GateTests(unittest.TestCase):
             "Mod.ESP after C2.esp: the topic 't' holds its lines in another order: line 2 is c, "
             "the declared order's n"])
 
-    def test_the_errata_on_top_is_compared_too(self) -> None:
-        records = shipped()
-        plugin = load_order.plugin_file(OVERLAY, records)
-        orders = load_order.places([MASTER], [*CORE, plugin], [(ENGLISH, OVERLAY)])
-        # A file on top that changes a line in place, as the errata does.
-        top = merge.File('E.esp', [OVERLAY], [dial('t'), line('a', 'c', 'Fixed.')])
-        where = load_order.scope([ENGLISH], [MASTER, ENGLISH, *CORE, plugin, top])
-        self.assertEqual(load_order.replay(orders, where, [top]), [])
-        broken = without(records, lambda r: r.get('prev_id') == overlay.NOWHERE)
-        orders = load_order.places([MASTER], [*CORE, load_order.plugin_file(OVERLAY, broken)],
-                                   [(ENGLISH, OVERLAY)])
-        found = load_order.replay(orders, where, [top])
-        self.assertIn("Mod.ESP after C1.esp, E.esp on top: the topic 't' holds its lines in "
-                      "another order: line 2 is c, the declared order's n", found)
-
-
-    def test_a_refused_file_on_top_is_reported(self) -> None:
-        plugin = load_order.plugin_file(OVERLAY, shipped())
-        orders = load_order.places([MASTER], [*CORE, plugin], [(ENGLISH, OVERLAY)])
-        top = merge.File('E.esp', ['Other.esp'], [])
-        where = load_order.scope([ENGLISH], [MASTER, ENGLISH, *CORE, plugin, top])
-        self.assertEqual(load_order.replay(orders, where, [top]), [
-            'Mod.ESP after M.esm, E.esp on top: E.esp is refused: its master Other.esp is '
-            'missing or loads later'])
-
-
 class TrimTests(unittest.TestCase):
     def test_a_trimmed_file_keeps_what_the_scope_can_see(self) -> None:
         where = load_order.Scope(frozenset({'t'}), frozenset(), frozenset({'int:hall'}))

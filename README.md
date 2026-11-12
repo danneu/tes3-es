@@ -42,15 +42,22 @@ newer English version loads under ours with no warning: what its author
 changed or added can show in English, and an object its author moved can
 show twice. Each `LEEME.txt` names the version it is built for.
 
-`tes3-es-completo` holds all three in one folder, plus `Fe de erratas
-(es)`: our fixes to bugs in the original game that Patch for Purists
-leaves alone. Where Patch for Purists fixed a bug its own way, its fix
-stays. The errata is built for exactly these plugins, so it needs every
-one of them.
+Each zip also ships its "correcciones extra": our fixes to bugs in the
+original game, in a plugin of their own that loads right after the zip's
+other plugins (`Morrowind - correcciones extra (es).esp`,
+`Patch for Purists - correcciones extra (es).esp`). A mod's one keeps the
+mod's own fix wherever the mod fixed a bug its own way; a mod zip with
+nothing to add ships none. Many of these fixes are also in
+[Patch for Purists](https://www.nexusmods.com/morrowind/mods/45096),
+which fixes far more. To play without them, delete every
+`correcciones extra` line, `tes3-es`'s and each mod's, or untick
+`tes3-es`'s in the launcher: a mod's one cannot load without it.
+
+`tes3-es-completo` holds every zip's content in one folder.
 
 `tes3-es` goes on its Nexus Mods page, with each mod zip as an optional
 file. A mod zip may later move to a Nexus Mods page of its own. The
-complete zip, and so the errata, ships only with the GitHub releases.
+complete zip ships only with the GitHub releases.
 
 ## Install
 
@@ -67,7 +74,7 @@ the pasted block and the folder. The English mods stay as they were.
 
 ### With the mods
 
-Each mod zip holds only its Spanish plugin. Patch for Purists' meshes,
+Each mod zip holds only its Spanish plugins. Patch for Purists' meshes,
 textures and icons still come from the English download, and the English
 plugins stay in the load order: ours restate every record they write.
 
@@ -93,12 +100,14 @@ data="C:\Mods\tes3-es"
 content=Morrowind (es).esp
 content=Tribunal (es).esp
 content=Bloodmoon (es).esp
+content=Morrowind - correcciones extra (es).esp
 fallback=...   (every fallback= line of tes3-es's pegar-en-openmw.cfg)
 # --- tes3-es: fin ---
 
 # --- patch-for-purists-es: inicio ---
 data="C:\Mods\patch-for-purists-es"
 content=Patch for Purists (es).esp
+content=Patch for Purists - correcciones extra (es).esp
 # --- patch-for-purists-es: fin ---
 
 # --- expansion-delay-es: inicio ---
@@ -122,7 +131,7 @@ content=Expansion Delay (es).esp
 and folders first. It still needs both English mods, installed as above:
 Patch for Purists for its meshes and textures, which we may not
 redistribute, and both for the plugins ours load on. Its one block loads
-everything, the errata last:
+everything in the same order:
 
 ```
 data="C:\Games\Morrowind\Data Files"
@@ -139,9 +148,10 @@ data="C:\Mods\tes3-es-completo"
 content=Morrowind (es).esp
 content=Tribunal (es).esp
 content=Bloodmoon (es).esp
+content=Morrowind - correcciones extra (es).esp
 content=Patch for Purists (es).esp
+content=Patch for Purists - correcciones extra (es).esp
 content=Expansion Delay (es).esp
-content=Fe de erratas (es).esp
 fallback=...
 # --- tes3-es-completo: fin ---
 ```

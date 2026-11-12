@@ -84,16 +84,15 @@ earlier owner call go to the owner.
   (`layers/<layer>/plugins/Header.json`) translate the mod's own and name
   neither us nor a page.
 - **An errata per layer before 0.0.7** (owner, 2026-11-11; DEC-0534).
-  Today the errata masters every plugin of the set, so it ships only in
-  the bundle. The owner ruled that 0.0.7 gives a player the fixes with any
+  The owner ruled that 0.0.7 gives a player the fixes with any
   set of mods, in a way that holds for many more mod layers: each layer
   ships its own errata, loaded right after its plugin. The plan is
-  `docs/plans/impl/261111-1730-errata-per-layer.md`; it also renames the
-  errata for players to "correcciones extra". Its first commit is in:
-  the build can judge each layer's errata on its own chain
-  (`tools/build/errata.py#erratas`), but still ships the one errata in
-  the bundle until the next commit. A later idea:
-  send its rows to Patch for Purists' author.
+  `docs/plans/impl/261111-1730-errata-per-layer.md`. Its first two
+  commits are in: each zip ships its layer's errata, named for players
+  "<English name> - correcciones extra (es)", and the checks prove each
+  one on its chain. Open: the plan's OpenMW runs (its last commit)
+  and the owner's play of the zips (plan/261111-1730/PO8). A later idea: send its rows to Patch for
+  Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
   magic menu), check the 33 names that clipped in 0.0.4 in their new
@@ -136,17 +135,14 @@ earlier owner call go to the owner.
   `tmp/pfp/Patch for Purists.refused.tsv`; `python3 -m tools.mods.strings
   list --layer pfp --counts` counts the strings. A fresh clone needs `just
   mod-fetch pfp <download>`.
-- **Errata** (DEC-0431, DEC-0477, DEC-0534). The errata,
-  `Fe de erratas (es)`, is built on the whole set: each record's rows are
-  judged together on its last definition, and the record yields whole
-  where a mod changed part of the fix its own way (`errata-build` lists
-  them); `errata-base` rejudges each record from the log. Each log row's
-  `pfp` column says whether PfP makes the same fix, its own or none
-  (TOOL-0556).
-  The `tes3-es-completo` bundle ships it from the next release, with no
-  PfP assets (the player keeps the English download). Open: done test 3 of
-  `docs/plans/20261025-errata-plugin.md`, in game from that bundle
-  (owner).
+- **Errata** (DEC-0431, DEC-0477, DEC-0534). Each layer's errata,
+  `<English name> - correcciones extra (es)`, is built on its own chain:
+  each record's rows are judged together on its last definition there,
+  and the record yields whole where a mod changed part of the fix its
+  own way (`errata-build` lists them); `errata-base` rejudges each
+  record from the log. Each log row's `pfp` column says whether PfP
+  makes the same fix, its own or none (TOOL-0556). Every zip ships its
+  layer's errata from the next release.
   PfP 5.0.7's dialogue, NPC, creature and spell leads are all judged
   (`pfp-leads.tsv`, DEC-0552); Brerama Selas (female) and the corprus
   spell (disease immunity) are logged on the owner's ruling of

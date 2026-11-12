@@ -12,8 +12,9 @@ las frases que el mod cambia se oyen en español.
 Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya instalado
 y Patch for Purists @MOD_VERSION:pfp@ en inglés, descargado e instalado. Este zip trae
 el archivo Patch for Purists (es).esp, que se carga encima del mod en
-inglés y pone sus textos en español. El mod en inglés se queda instalado:
-sus mallas, texturas, iconos e ilustraciones salen de esa descarga.
+inglés y pone sus textos en español, y sus correcciones extra (ver
+CORRECCIONES EXTRA). El mod en inglés se queda instalado: sus mallas,
+texturas, iconos e ilustraciones salen de esa descarga.
 
 Este archivo está hecho para Patch for Purists @MOD_VERSION:pfp@. Con otra versión del
 mod en inglés, OpenMW arranca igual, pero lo que esa versión cambie o añada
@@ -52,6 +53,19 @@ Una partida guardada con el mod en inglés se puede seguir jugando.
 
 Los mods en inglés que dependen de Patch for Purists siguen funcionando,
 pero sus propios textos salen en inglés.
+
+CORRECCIONES EXTRA
+
+Patch for Purists - correcciones extra (es).esp lleva a los registros del
+mod las correcciones extra de tes3-es, los arreglos a errores del juego
+original que trae Morrowind - correcciones extra (es).esp: donde el mod ya
+arregló un error a su manera, se mantiene su arreglo. Se carga justo
+después de Patch for Purists (es).esp; el bloque ya lo pone ahí.
+
+Si prefieres jugar sin ellas, borra de tu openmw.cfg todas las líneas
+content= que terminan en "correcciones extra (es).esp", la de tes3-es y
+la de cada mod, o desmarca la de tes3-es en el lanzador de OpenMW: esta
+no se carga sin ella.
 
 CRÉDITOS
 

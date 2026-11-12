@@ -232,9 +232,10 @@ Rule: (1) Every Spanish plugin is its English plugin's stem plus " (es)"
 (`Morrowind (es).esp`), so stripping the suffix gives the master. Its
 directory under `layers/<id>/plugins/` and any `.cel`, `.top` or `.mrk`
 companion take the same stem, and `layer.toml` declares it once for every
-tool. (2) The one exception is the generated errata
-`Fe de erratas (es)` (`tools/layout.py#ERRATA_PLUGIN`): it translates no
-master but keeps the suffix that marks the file as the project's. (3)
+tool. (2) The one exception is a layer's generated errata,
+`<English name> - correcciones extra (es)`
+(`tools/layout.py#Tree.errata_plugin`): it translates no master but keeps
+the suffix that marks the file as ours. (3)
 `content=` lines are written unquoted.
 
 Why: one rule names any layer's plugins and reverses to the master. OpenMW
@@ -934,7 +935,7 @@ Rejected: a longer README section, which no test holds to the check set; a check
 
 ## TOOL-0532. `just release` releases every layer and records each clean release (2026-10-26)
 
-Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or one) and hashes each folder. Core's `releases` table holds a row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing; one dirty layer makes all dirty. Only the root layer.toml declares the shared version. The bare form also releases the bundle (DEC-0534(4)), its row keyed by its name.
+Rule: `just release [layer] [--dirty]` (`tools/build/release.py`) runs the check set once, assembles every layer (or one) and hashes each folder. Core's `releases` table holds a row per clean release. A version with no row, on a clean tree, writes `<name>-<version>.zip` and a row; a matching row is `unchanged`; a differing row or a dirty tree is refused, or with `--dirty` writes `<name>-<version>-dirty.zip` and no row. One refusal writes nothing; one dirty layer makes all dirty. Only the root layer.toml declares the shared version. The bare form also releases the bundle, every zip's content, keyed by its name.
 
 Why: a version could be zipped twice with different content. A mod layer's plugin carries core's text, so a core edit changes every zip: one version names the set that goes together.
 
@@ -948,7 +949,7 @@ Why: commits stay in English and need no extra line; one pass per release writes
 
 Rejected: `Changelog:` commit trailers (a line per commit that git drops silently when wrapped); git-cliff and release-please; publishing without the owner's review.
 
-## TOOL-0535. `errata-base` proves the errata against the set (2026-10-27)
+## TOOL-0535. `errata-base` proves each errata against its chain (2026-10-27)
 
 Rule: After `errata-build`, it rejudges the log itself, without the build's judgment (DEC-0534(2)). (1) A carried record differs from its base only in its rows' parts, a flags field only in logged bits; each part holds the fix (a script, the base's with the fix replayed); each added filter takes a free slot. (2) It walks the log, not the plugin: exactly the records and twins DEC-0534(2) carries are carried. (3) Each DIAL equals its last definition as tes3conv writes it, without notes or `text`.
 
@@ -1030,11 +1031,11 @@ Rejected: an override keeping the vanilla path (a DEVIATIONS entry for a fix tha
 
 ## TOOL-0547. One text, one audience in every shipped build (2026-10-28)
 
-Rule: `audience` (`tools/checks/audience.py`) finds each spoken line whose player-sex audience (PcSex, or SameSex with the speaker's sex) differs between two shipped builds on one text: core, core with each mod layer, the bundle. It reads the lines a mod layer or the errata defines and those whose speaker's sex an Npc record of one changes. An `audience-keep.tsv` row excuses only the exact Spanish judged.
+Rule: `audience` (`tools/checks/audience.py`) finds each spoken line whose player-sex audience (PcSex, or SameSex with the speaker's sex) differs between two shipped builds on one text: core, core with each mod layer, the bundle, each with its erratas. It reads the lines a mod layer or an errata defines and those whose speaker's sex an Npc record of one changes. An `audience-keep.tsv` row excuses only the exact Spanish judged.
 
 Why: one text serves every build, and PfP and the errata flip filters: "Out with it, woman!" (2462235541357816465) reached men in core and women in the bundle. PfP makes Brerama Selas female, which flips any SameSex line she says untouched.
 
-Rejected: a verdict per build in `player-sex-reviewed.tsv` (blind to builds disagreeing); a core plus errata build (the errata ships only in the bundle, DEC-0534); reading every Npc a mod defines (PfP's 242 cost a second; only sex moves an audience).
+Rejected: a verdict per build in `player-sex-reviewed.tsv` (blind to builds disagreeing); reading every Npc a mod defines (PfP's 242 cost a second; only sex moves an audience).
 
 ## TOOL-0548. A writer sees who hears a line in every build (2026-10-28)
 
@@ -1479,7 +1480,7 @@ Rejected: overlay records in place of the built ones (every reader would meet th
 
 ## TOOL-0614. `load-order` replays every place of the English mods (2026-11-11, plan/261111-1152, extends TOOL-0483)
 
-Rule: `load-order` also replays each English mod in every place after its masters and before its overlay (`tools/checks/load_order.py#places`), for the layer alone and for the set, then with the errata on top. Each end state must equal the declared order's within what the place can change (`Scope`). The overlay writes each topic's lines in prev_id chain order (`tools/mods/overlay.py#chained`). The last mod layer's `load-order` waits for the errata build.
+Rule: `load-order` also replays each English mod in every place after its masters and before its overlay (`tools/checks/load_order.py#places`), for the layer alone and for the set. Each end state must equal the declared order's within what the place can change (`Scope`). The overlay writes each topic's lines in prev_id chain order (`tools/mods/overlay.py#chained`). Every mod layer's `load-order` waits for the errata build and replays the erratas (TOOL-0617).
 
 Why: plan/261111-1152/I1. The replay found a line written before the line it follows left in a wrong place; no shipped plugin had one.
 
@@ -1500,3 +1501,11 @@ Rule: Where the README or the Nexus Mods description names a mod layer's English
 Why: GitHub shows the README as it is and the owner pastes the description as it is, so no release fills them (TOOL-0615) and a new pin left them naming the old version. The overlay is built for one exact version, and a player who reads the wrong one installs it with no warning from OpenMW (plan/261111-1152/AR7).
 
 Rejected: placeholders in the description with a command that prints the filled page (a second copy to paste from, and the README still needs a check); a check of its own (the pin's check already runs per mod layer and reads the pin).
+
+## TOOL-0617. Each layer's errata is built, checked and shipped on its chain (2026-11-11, plan/261111-1730, extends TOOL-0535, TOOL-0614)
+
+Rule: `errata-build` writes each layer's errata (`tools/build/errata.py#erratas`), core's first, and fails on any layer's problem. `errata-base` rejudges each from the log on its chain, its header masters included. `load-order` replays each mod layer alone and the full set with every errata in its place, against the log judged on those plugins, and core's errata after each overlay, against the right order. `merge-order`, `script-compile` and `audience` read the whole set with every errata. Every zip ships its layer's (`tools/layout.py#Tree.shipped`).
+
+Why: each errata must leave every logged record as a whole-set build on the installed plugins would, and a misplaced core errata must not undo a mod (plan/261111-1730).
+
+Rejected: replaying every subset of the layers (plan/261111-1730/I7 makes them redundant); replaying core alone (its errata is the oracle's own build).

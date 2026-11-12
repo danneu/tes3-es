@@ -140,8 +140,8 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: every Script and dialogue result a build's own plugins win
   compiles under OpenMW's grammar (`danmw-inspect compile`) where the
-  English record it came from compiles: core's build, the errata over
-  every mod layer, and each mod layer's build. A record with no English
+  English record it came from compiles: core's build with its errata,
+  each mod layer's build, and the mod layers' erratas over the whole set. A record with no English
   source, or two, fails.
 - Report: the log names each failure's record, line and reason; a
   record whose English is refused too is listed as `reported`, not gated.
@@ -149,21 +149,21 @@ and **Rule** (the log entry that holds the why).
   record with no source: see `tools/checks/script_compile.py`.
 - Keep: none. An English refusal danmw should accept is the owner's
   call, in danmw.
-- Rule: TOOL-0584.
+- Rule: TOOL-0584, TOOL-0617.
 
 ### `merge-order`
 
 - Guards: our dialogue merge (`tools/mods/merge.py`), which the mod checks
   and the generator rest on, leaves the topics and each topic's live
   lines in the order OpenMW does (`danmw-inspect order`): core's build,
-  each mod layer's, and the errata over the whole set, read from the
+  each mod layer's, and the whole set with every errata, read from the
   built plugins.
 - Report: each difference names the build, the topic and the first line
   where the two orders part.
 - Fix: a fault in `tools/mods/merge.py`, never in the records; see its
   docstring for the engine source it models.
 - Keep: none.
-- Rule: TOOL-0586.
+- Rule: TOOL-0586, TOOL-0617.
 
 ### `spell`
 
@@ -484,20 +484,23 @@ and **Rule** (the log entry that holds the why).
 
 ### `errata-build`
 
-- Guards: the errata is built after the mod layers' builds, each
-  record's rows judged together with its twin on its last definition in
-  the set: the record takes the rest of its fix, its rows already held
+- Guards: each layer's errata is built after the mod layers' builds:
+  core's on core's plugins, a mod layer's on its chain, re-carrying each
+  record of core's that its overlay defines. Each record's rows are
+  judged together with its twin on its last definition in that chain:
+  the record takes the rest of its fix, its rows already held
   are no-ops, or it yields whole (a mod changed part of the fix another
   way, so its version stands); a missing mod plugin fails it, and so do
   a row it cannot judge and too few free filter slots for a fix. Each
   row's `pfp` column must say how the build judges it on core and Patch
   for Purists alone: `same`, `differs` or `ours`; a stale or empty one
   fails it, the plugin still built.
-- Report: `out/<layer>/Fe de erratas (es).esp`; the log lists each yielded
+- Report: `out/<layer>/<English name> - correcciones extra (es).esp`
+  (`tools/layout.py#Tree.errata_plugin`); the log lists each yielded
   record with what its base holds and each record that took the rest of
   a fix its base held part of (a mod may have left the rest out on
   purpose), each stale `pfp` cell, and counts the rows by lead and by
-  `pfp` value.
+  `pfp` value; a mod layer's lines start with its errata's name.
 - Fix: a missing mod plugin: `just build <mod>` (a fresh clone first needs
   `just mod-fetch`); a refused row: see `errata`; too few slots: the
   owner rules the record (drop a row, or a keep row); a stale `pfp` cell,
@@ -506,19 +509,20 @@ and **Rule** (the log entry that holds the why).
 - Keep: `errata-keep.tsv` (type, id, topic, note): a record the owner
   lets yield for want of filter slots; a row whose record has room
   fails the build. `rename_topic.py` moves its topic with the log's.
-- Rule: DEC-0534, TOOL-0556.
+- Rule: DEC-0534, TOOL-0556, TOOL-0617.
 
 ### `errata-base`
 
-- Guards: from the log, without the build's judgment: each carried
-  record differs from its base (its last definition in the set) only in
-  its rows' parts and logged bits, holds each part fixed and adds filters
-  in free slots; each record and twin the rules say to carry is carried
-  and no other; each DIAL equals the topic's last definition.
+- Guards: from the log, without the build's judgment, for each layer's
+  errata: each carried record differs from its base (its last definition
+  in the layer's chain) only in its rows' parts and logged bits, holds
+  each part fixed and adds filters in free slots; each record and twin
+  the rules say to carry is carried and no other; each DIAL equals the
+  topic's last definition; the header masters the layer's chain alone.
 - Report: none.
 - Fix: a build fault: see `tools/build/errata.py#errata`.
 - Keep: none.
-- Rule: DEC-0534, TOOL-0535.
+- Rule: DEC-0534, TOOL-0535, TOOL-0617.
 
 ### `errata`
 
@@ -533,8 +537,8 @@ and **Rule** (the log entry that holds the why).
 ### `audience`
 
 - Guards: one spoken line, one text, one audience by player sex in every
-  shipped build: core, core with each mod layer, and the bundle with the
-  errata. A mod or the errata may flip a line's PcSex or SameSex filter
+  shipped build, each with its erratas: core, core with each mod layer,
+  and the bundle. A mod or the errata may flip a line's PcSex or SameSex filter
   while it keeps core's text, or change the sex of the NPC who says it.
 - Report: each finding prints the line, its text and who hears it in each
   build.
@@ -543,7 +547,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `audience-keep.tsv` (id, topic, spanish, note): the exact Spanish
   judged; an edit to the line leaves the row stale. `rename_topic.py`
   moves its topic.
-- Rule: TOOL-0547.
+- Rule: TOOL-0547, TOOL-0617.
 
 ### `pfp-leads`
 
@@ -718,15 +722,17 @@ has:
   every record, topic order and cell reference where the layer means it.
   It proves that on the declared order (the English mod right after its
   masters, the shipped plugin after the parent), then requires the same
-  end state with each English mod anywhere before its overlay, and for
-  the last mod layer also with the errata on top.
+  end state with each English mod anywhere before its overlay. With the
+  erratas, each mod layer alone and the full set end as the log judged on
+  those plugins leaves them, and core's errata placed after each overlay
+  changes none of that mod's records.
 - Report: none.
 - Fix: the problem names the record; a layer that must load after another
   names it in `[mod] after` in its `layer.toml`. A problem that names an
   order (`Patch for Purists.esm after Tribunal (es).esp: ...`) is a record
   the overlay fails to restate (tools/mods/overlay.py).
 - Keep: none.
-- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614.
+- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617.
 
 ### `layer-clash`
 

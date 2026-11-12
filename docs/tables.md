@@ -18,9 +18,9 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
   `tools/checks/glyphs.py`. Do not edit it by hand.
 - `errata.tsv` -- the errata log (DEC-0431): one
   row per field of a vanilla record the game's own data shows is wrong.
-  The errata is generated after the mod builds, each record's rows judged
-  together on its last definition in the set (`tools/build/errata.py`,
-  DEC-0534); the `errata` check (`tools/checks/errata.py`)
+  Each layer's errata is generated after the mod builds, each record's
+  rows judged together on its last definition in that layer's chain
+  (`tools/build/errata.py`, DEC-0534); the `errata` check (`tools/checks/errata.py`)
   proves each row against the English masters and core. A row whose was
   is null adds a filter in an empty slot, such as a cap on a ladder's mild
   rung (`tools/build/errata.py#empty_slot_problem`).

@@ -1,12 +1,13 @@
-"""The errata against the set it is built on (DEC-0534).
+"""Each layer's errata against the chain it is built on (DEC-0534).
 
 The build judges each record whole and carries it only with its whole
 fix (tools/build/errata.py#judge). This check proves what the build
-wrote, from the log, core's plugins, each mod layer's generated plugin
-and the errata's JSON, without the build's judgment (TOOL-0535). It
-splits each record's rows into parts as the build's units are defined
-(`parts`) and finds each part's state on each base itself (`state`).
-It reports, one line each:
+wrote, from the log, core's plugins, each mod layer's shipped overlay
+and each errata's JSON, without the build's judgment (TOOL-0535). Core's
+errata is judged on core alone; a mod layer's on core and its overlay
+(plan/261111-1730/D7). It splits each record's rows into parts as the
+build's units are defined (`parts`) and finds each part's state on each
+base itself (`state`). It reports, one line each:
 
   diff     a carried record that differs from its base in a field no row
            is on, in a flags bit no row logs, or in a filter no row is
@@ -14,18 +15,24 @@ It reports, one line each:
            with the fix replayed); whose added filter is outside the slots
            or in a used one; that is carried twice; or whose record or
            twin has a part a mod holds another way, so the build must
-           yield it;
+           yield it; in a mod layer's errata, a record carried for the
+           mod's sake (yielded or already fixed) that is not its base;
   missing  a record (or one half of a split line) the build must carry:
            every part of every half in core's state, on the way to the
            fix or fixed, and one of its own not yet fixed; a record the
-           errata keep lets yield for want of filter slots is not;
+           errata keep lets yield for want of filter slots is not; in a
+           mod layer's errata, every half of each group with a half the
+           overlay defines and core's errata carries
+           (plan/261111-1730/D4, `in_scope`);
   idle     a carried record whose base already holds every part fixed;
-  stray    a record no row is on;
+  stray    a record no row is on, or one outside a mod layer's scope;
   dial     a DIAL that differs from the topic's last definition in what
            tes3conv writes (`dial_fields`);
-  read     the errata's JSON or a mod layer's plugin cannot be read.
-Summary: `errata-base: N problems, R records, D dials`. Exit 1 on any
-problem.
+  header   masters other than its layer's chain
+           (plan/261111-1730/D2, D3; `masters`);
+  read     an errata's JSON or a mod layer's overlay cannot be read.
+Summary: `errata-base: N problems, R records, D dials`, over every
+errata. Exit 1 on any problem.
 
 It runs after the errata build (tools/checks/runner.py#after_of),
 which runs after the mod builds, so it reads the plugins this run wrote.
@@ -278,10 +285,24 @@ def where_of(key: gen.Key, rec: Record) -> str:
     return f'{kind} {rec.get("id")}' + (f' in {topic}' if kind == gen.DIALOGUE else '')
 
 
+Group = list[tuple[gen.Key, gen.Override, gen.Last]]
+
+
+def in_scope(group: Group, layer: str, wanted: set[gen.Key]) -> bool:
+    """Whether a mod layer's errata carries the group (plan/261111-1730/D4):
+    a half whose base is the mod's, not core's (`layer`), is a record core's
+    errata carries (`wanted`)."""
+    return any(last.layer != layer and key in wanted for key, _o, last in group)
+
+
 def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
           core_dials: dict[str, gen.Last], layer: str = '',
-          keep: dict[tuple[str, str, str], str] | None = None) -> Result:
-    """The problems of the errata against the log and its bases."""
+          keep: dict[tuple[str, str, str], str] | None = None,
+          wanted: set[gen.Key] | None = None) -> Result:
+    """The problems of an errata against the log and its bases. With
+    `wanted`, the keys core's errata carries, it is a mod layer's errata on
+    `mods`, its overlay: it carries exactly the groups `in_scope`, each
+    half the build yields or already holds fixed as its base, unchanged."""
     theirs = gen.mod_records(mods)
     keep = keep or {}
     carried: dict[gen.Key, Record] = {}
@@ -292,6 +313,8 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
         carried[key] = rec
     seen: set[gen.Key] = set()
     for group in halves(made, theirs, layer):
+        if wanted is not None and not in_scope(group, layer, wanted):
+            continue
         judged = []
         for key, override, last in group:
             base = strip_private(last.record)
@@ -311,6 +334,17 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
             seen.add(key)
             rec = carried.get(key)
             where = where_of(key, base)
+            if wanted is not None and rec is None:
+                problems.append(Found('missing', where, 'the overlay defines a half of its '
+                                      'group that core\'s errata carries, but this errata does '
+                                      'not carry it'))
+                continue
+            if wanted is not None and (conflict or not any(s == CORE for _p, s in states)):
+                assert rec is not None
+                if strip_private(rec) != base:
+                    problems.append(Found('diff', where, 'carried for the mod\'s sake (yielded '
+                                          'or already fixed), but not as its base'))
+                continue
             if conflict:
                 if rec is not None:
                     problems.append(Found('diff', where, 'carried, but '
@@ -329,7 +363,9 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
                 problems.append(Found('diff', where, why))
     for key, rec in carried.items():
         if key not in seen:
-            problems.append(Found('stray', where_of(key, rec), 'no row is on it'))
+            problems.append(Found('stray', where_of(key, rec), 'no row is on it' if wanted is None
+                                  else 'no row is on it, or the overlay defines none of its '
+                                       'group that core\'s errata carries'))
     dials = {**core_dials, **{k: v for k, v in gen.mod_dials(mods).items() if k in core_dials}}
     for rec in plugin:
         if rec.get('type') != 'Dialogue':
@@ -349,24 +385,75 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
     return Result(problems, len(carried), sum(1 for r in plugin if r.get('type') == 'Dialogue'))
 
 
+def masters(layer: str) -> list[str]:
+    """The masters a layer's errata names, from the layers' declarations
+    alone, not from the build's header code (plan/261111-1730/PO4): the
+    root's English masters and plugins (plan/261111-1730/D2), then for a
+    mod layer core's errata, its English mod and its overlay
+    (plan/261111-1730/D3)."""
+    layout = tree()
+    root = layout.layer().id
+    names = [f'{m}.esm' for m in layout.masters(root)] + layout.content(root)
+    item = layout.layer(layer)
+    if item.mod is not None:
+        names += [f'{layout.errata_plugin(root)}.esp', str(item.mod), str(item.overlay)]
+    return names
+
+
+def check_errata(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins, layer: str,
+                 keep: dict[tuple[str, str, str], str],
+                 wanted: set[gen.Key] | None = None) -> Result:
+    """`check` on one errata, with the DIALs of core's plugins (`layer`
+    is the root layer's id) its topics name."""
+    topics = {str(r.get('id')).lower() for r in plugin if r.get('type') == 'Dialogue'}
+    dials = gen.core_dials(tree().plugin_dirs(layer), layer, topics)
+    return check(plugin, made, mods, dials, layer, keep, wanted)
+
+
 def run(layer: str | None) -> Result:
+    """Every errata of the layer's tree: core's on core alone, then each mod
+    layer's on its overlay (`check` with `wanted`), whether or not the build
+    wrote one: a mod layer with groups in scope must have one."""
     layout = tree()
     if layout.errata_plugin(layer) is None:
         return Result([], 0, 0)
-    path = gen.plugin_json(layer)
+    root = layout.layer(layer).id
+    path = gen.plugin_json(root)
     if not path.is_file():
         return Result([Found('read', str(path.relative_to(layout.root)),
                              'missing: the errata build writes it')], 0, 0)
     try:
-        mods = gen.mod_plugins(layer)
         made = gen.plan(gen.read(layout.path(layer, 'errata')), layout.plugin_dirs(layer))
         keep = gen.read_keep(layout.place(layer, 'errata-keep'))
     except gen.ErrataError as error:
         return Result([Found('read', 'errata', str(error))], 0, 0)
-    plugin = json.loads(path.read_text(encoding='utf-8'))
-    topics = {str(r.get('id')).lower() for r in plugin if r.get('type') == 'Dialogue'}
-    dials = gen.core_dials(layout.plugin_dirs(layer), layout.layer(layer).id, topics)
-    return check(plugin, made, mods, dials, layout.layer(layer).id, keep)
+    core = json.loads(path.read_text(encoding='utf-8'))
+    wanted = {key for key, _rec in gen.keyed(core)}
+    out = Result([], 0, 0)
+    jobs: list[tuple[str, list[Record], gen.ModPlugins, set[gen.Key] | None]] = [
+        (root, core, [], None)]
+    for item in layout.descendants(layer):
+        if item.mod is None:
+            continue
+        try:
+            overlay = [(item.id, gen.overlay_records(item.id))]
+        except gen.ErrataError as error:
+            out.problems.append(Found('read', item.id, str(error)))
+            continue
+        mine = gen.plugin_json(item.id)
+        plugin = json.loads(mine.read_text(encoding='utf-8')) if mine.is_file() else []
+        jobs.append((item.id, plugin, overlay, wanted))
+    for name, plugin, mods, scope in jobs:
+        stem = layout.errata_plugin(name)
+        found = check_errata(plugin, made, mods, root, keep, scope)
+        heads = [r for r in plugin if r.get('type') == 'Header']
+        names = [str(m[0]) for m in (heads[0].get('masters') or [])] if heads else []
+        if plugin and names != masters(name):
+            found.problems.append(Found('header', 'masters', f'{names}, not {masters(name)}'))
+        out.problems += [Found(p.kind, f'{stem}: {p.where}', p.detail) for p in found.problems]
+        out.records += found.records
+        out.dials += found.dials
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

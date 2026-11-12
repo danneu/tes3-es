@@ -2009,7 +2009,7 @@ class RunnerTests(Fixture):
         for name in active:
             if name.startswith('ed:') and name not in ('ed:mod-source', 'ed:build', 'ed:pack'):
                 reads = runner.base_name(name) in runner.PLUGIN_READERS
-                # The last mod layer's load-order replays the errata on top.
+                # Each mod layer's load-order replays the erratas.
                 errata = runner.base_name(name) == 'load-order'
                 self.assertEqual(runner.after_of(name, active),
                                  ('align', 'ed:build', *(['ed:pack'] if reads else []),

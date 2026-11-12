@@ -16,7 +16,8 @@ from tools import layout
 from tools.build import errata as gen
 from tools.checks import errata as gate
 from tools.checks import errata_base as base
-from tools.mods import generate
+from tools.checks import load_order
+from tools.mods import generate, merge
 from tools.tree import align
 
 Record = dict[str, Any]
@@ -141,11 +142,14 @@ class GenerateTest(Fixture):
         self.assertEqual(records[2]['filters'][0]['comparison'], 'Equal')
         self.assertEqual(self.problems(), [])
 
-    def test_no_layers_content_lists_the_errata(self) -> None:
-        # DEC-0534(4): only the tes3-es-completo bundle ships it.
+    def test_a_layer_ships_its_errata_after_its_content(self) -> None:
+        # plan/261111-1730/D2, D8: core's errata is named for Morrowind and
+        # follows core's plugins; no layer's content lists it.
         self.log(ROW)
         self.assertEqual(self.tree.content('core'), ['Morrowind (es).esp', 'Tribunal (es).esp'])
-        self.assertEqual(self.tree.errata_plugin('core'), 'Fe de erratas (es)')
+        self.assertEqual(self.tree.errata_plugin('core'), 'Morrowind - correcciones extra (es)')
+        self.assertEqual(self.tree.shipped('core'), ['Morrowind (es).esp', 'Tribunal (es).esp',
+                                                     'Morrowind - correcciones extra (es).esp'])
 
     def test_a_malformed_log_is_a_read_problem(self) -> None:
         self.log('DialogueInfo\t1\t\tfilters[0].value.data\ttwo\t1\tw\te')
@@ -290,8 +294,32 @@ ROW_2 = 'DialogueInfo\t2\t\tfilters[0].comparison\t"GreaterEqual"\t"Equal"\tw\te
 ROW_ID = 'DialogueInfo\t0\t\tfilters[0].id\t"PCRace"\t"Random100"\tw\te'
 
 
+def whole_set() -> tuple[list[Record], gen.Errata]:
+    """The log judged on the whole set (tools/build/errata.py#errata), the
+    state the erratas must leave in game (plan/261111-1730/I1), header
+    first; a log the plan refuses a row of raises, as the build does."""
+    tree = layout.tree()
+    rows = gen.read(tree.path('core', 'errata'))
+    made = gen.plan(rows, tree.plugin_dirs('core'))
+    if made.problems:
+        raise gen.Refused(made.problems)
+    keep = gen.read_keep(tree.place('core', 'errata-keep'))
+    result = gen.errata(made, gen.mod_plugins('core'), tree.plugin_dirs('core'), 'core', keep)
+    result.rows = rows
+    body = result.records()
+    return [gen.errata_header('core', len(body), [])] + body, result
+
+
+def base_found(records: list[Record]) -> list[base.Found]:
+    """The `errata-base` problems of a whole-set errata (`whole_set`)."""
+    tree = layout.tree()
+    made = gen.plan(gen.read(tree.path('core', 'errata')), tree.plugin_dirs('core'))
+    keep = gen.read_keep(tree.place('core', 'errata-keep'))
+    return base.check_errata(records, made, gen.mod_plugins('core'), 'core', keep).problems
+
+
 class ErrataFixture(Fixture):
-    """DEC-0534: the errata on the whole set, core then two mod layers."""
+    """DEC-0534: the log judged on the whole set, core then two mod layers."""
 
     MODS = (PFP, ED)
 
@@ -305,7 +333,7 @@ class ErrataFixture(Fixture):
         write(generate.built_json(self.tree, layer), json.dumps([header()[0], *records]))
 
     def shipped(self) -> tuple[list[Record], gen.Errata]:
-        records, result = gen.ship('core')
+        records, result = whole_set()
         return records[1:], result
 
     def ids(self) -> list[str]:
@@ -402,15 +430,6 @@ class ErrataTest(ErrataFixture):
         self.mod('pfp', topic(), info('0', '', [race(3)]))
         self.assertEqual([p.kind for p in self.shipped()[1].problems], ['keep'])
 
-    def test_the_header_masters_the_whole_set(self) -> None:
-        # PO9: Expansion Delay's plugin is a master though no row is on it.
-        self.log(ROW)
-        records, _result = gen.ship('core')
-        self.assertEqual(records[0]['masters'],
-                         [['Morrowind.esm', 7], ['Tribunal.esm', 7], ['Morrowind (es).esp', 0],
-                          ['Tribunal (es).esp', 0], ['Patch for Purists (es).esp', 0],
-                          ['Expansion Delay (es).esp', 0]])
-
     def test_each_dial_is_its_last_definition(self) -> None:
         # A later mod's DIAL wins over the plugin the line comes from.
         self.log(ROW_2)
@@ -419,61 +438,13 @@ class ErrataTest(ErrataFixture):
         records, _result = self.shipped()
         self.assertEqual(records[0], topic() | {'dialogue_type': 'Topic'})
 
-    def test_the_build_fails_without_a_mods_generated_plugin(self) -> None:
-        # Before it converts anything: no tes3conv runs here.
-        self.log(ROW)
-        generate.built_json(self.tree, 'ed').unlink()
-        stale = self.tree.out('core') / 'Fe de erratas (es).esp'
-        write(stale, 'old')
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(gen.build('core'), 1)
-        self.assertIn('Expansion Delay.json is missing', err.getvalue())
-        self.assertIn('just build ed', err.getvalue())
-        self.assertFalse(stale.exists())
-
-    def test_the_pfp_column_is_each_row_judged_on_pfp_alone(self) -> None:
-        # TOOL-0556: PfP holds the fix (same), changed the record its own
-        # way (differs) or leaves it at the master's (ours); a later mod
-        # that yields a row on the set does not change the column.
-        self.log(ROW, ROW_2, ROW_ID)
-        self.mod('pfp', topic(), info('0', '', [race(3, 'Less')]), line_2(filters=[race(0)]))
-        self.mod('ed', topic(), info('1', '0F', [race(5), sex(0)], 'argoniano'))
-        _records, result = self.shipped()
-        self.assertEqual(result.pfp, {2: 'ours', 3: 'same', 4: 'differs'})
-        self.assertEqual((result.yielded, result.noop), ({2, 4}, {3}))
-        report = gen.report(result)
-        self.assertIn('errata: pfp line 2 DialogueInfo 1: the column says nothing, PfP alone '
-                      'judges ours', report)
-        self.assertIn('errata: pfp: 3 stale; 1 same, 1 differs, 1 ours', report)
-        self.assertIn('0 applied, 1 no-op, 2 yielded, 0 failing, 3 rows', report[-1])
-
-    def test_the_writer_rewrites_only_the_pfp_cells(self) -> None:
-        self.log(ROW, ROW_2)
-        self.mod('pfp', topic(), line_2(filters=[race(0)]))
-        place = self.tree.place('core', 'errata')
-        write(place, '# a comment\n' + place.read_text(encoding='utf-8')
-              .replace(ROW_2 + '\t\t', ROW_2 + '\tpfp\tdiffers'))
-        before = place.read_text(encoding='utf-8')
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            self.assertEqual(gen.main(['pfp']), 1)
-        self.assertIn('the column says differs, PfP alone judges same', out.getvalue())
-        with contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(gen.main(['pfp', '--write']), 0)
-        self.assertEqual(place.read_text(encoding='utf-8'),
-                         before.replace(ROW + '\t\t', ROW + '\t\tours')
-                         .replace(ROW_2 + '\tpfp\tdiffers', ROW_2 + '\tpfp\tsame'))
-        with contextlib.redirect_stdout(out):
-            self.assertEqual(gen.main(['pfp']), 0)
-        self.assertIn('errata: pfp: 0 stale; 1 same, 0 differs, 1 ours', out.getvalue())
-
     def test_a_row_on_a_mod_record_is_still_proved_on_core(self) -> None:
         self.log(ROW, ROW_2)
         self.mod('pfp', topic(), line_2(filters=[race(0, 'Less')]))
         self.assertEqual(self.problems(), [])
         self.log(ROW, 'DialogueInfo\t2\t\tfilters[0].comparison\t"Less"\t"Equal"\tw\te')
         self.assertEqual(self.problems(), ['core', 'english'])
+
 
 
 def dead(npc: str, slot: int) -> Record:
@@ -494,10 +465,9 @@ class RecordTest(ErrataFixture):
     of docs/plans/20261027-errata-record-judgment.md)."""
 
     def shipped(self) -> tuple[list[Record], gen.Errata]:
-        """The build's records; `errata-base` passes what it writes."""
-        records, result = gen.ship('core')
-        write(gen.plugin_json('core'), json.dumps(records))
-        self.assertEqual(base.run('core').problems, [])
+        """The whole set's records; `errata-base` passes them."""
+        records, result = whole_set()
+        self.assertEqual(base_found(records), [])
         return records[1:], result
 
     def test_a_mod_that_changed_part_of_a_filter_otherwise_yields_it_all(self) -> None:
@@ -588,14 +558,11 @@ class BaseCheckTest(ErrataFixture):
     definition."""
 
     def built(self) -> list[Record]:
-        records, _result = gen.ship('core')
-        write(gen.plugin_json('core'), json.dumps(records))
-        return records
+        self.last = whole_set()[0]
+        return copy.deepcopy(self.last)
 
     def found(self, plugin: list[Record] | None = None) -> list[str]:
-        if plugin is not None:
-            write(gen.plugin_json('core'), json.dumps(plugin))
-        return [p.kind for p in base.run('core').problems]
+        return [p.kind for p in base_found(plugin if plugin is not None else self.last)]
 
     def test_what_the_build_writes_passes(self) -> None:
         self.log(ROW, ROW_2, f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
@@ -741,7 +708,8 @@ class LayerErrataTest(LayerFixture):
         out = self.erratas()
         self.assertEqual(out['ed'][0][0]['masters'],
                          [['Morrowind.esm', 7], ['Tribunal.esm', 7], ['Morrowind (es).esp', 0],
-                          ['Tribunal (es).esp', 0], ['Fe de erratas (es).esp', 0],
+                          ['Tribunal (es).esp', 0],
+                          ['Morrowind - correcciones extra (es).esp', 0],
                           ['Expansion Delay.ESP', 11], ['Expansion Delay (es).esp', 0]])
         self.assertEqual([r['speaker_race'] for r in out['ed'][0][2:]], ['Dunmer'])
         self.assertEqual([r['speaker_race'] for r in out['pfp'][0][2:]], ['Nord'])
@@ -829,6 +797,87 @@ class LayerErrataTest(LayerFixture):
         self.overlay('pfp', topic(), info('0', '', [race(3)]))
         self.assertEqual([p.kind for p in gen.erratas('core')[1]], ['keep'])
 
+    def test_the_build_fails_without_a_mods_overlay(self) -> None:
+        # Before it converts anything: no tes3conv runs here, and no errata
+        # of an earlier build stays to ship.
+        self.log(ROW)
+        generate.shipped_json(self.tree, 'ed').unlink()
+        stale = [self.tree.out('core') / 'Morrowind - correcciones extra (es).esp',
+                 self.tree.out('pfp') / 'Patch for Purists - correcciones extra (es).esp']
+        for path in stale:
+            write(path, 'old')
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gen.build('core'), 1)
+        self.assertIn('just build ed', err.getvalue())
+        self.assertEqual([path.exists() for path in stale], [False, False])
+        self.assertEqual(self.tree.errata_files('pfp'), [])
+
+    def written(self) -> dict[str, list[Record]]:
+        """Each errata's JSON as the build writes it."""
+        out = {name: records for name, (records, _r) in self.erratas().items()}
+        for name, records in out.items():
+            write(gen.plugin_json(name), json.dumps(records))
+        return out
+
+    def base_kinds(self, pfp: list[Record] | None = None) -> list[str]:
+        if pfp is not None:
+            write(gen.plugin_json('pfp'), json.dumps(pfp))
+        return [p.kind for p in base.run('core').problems]
+
+    def test_the_base_check_proves_each_errata_on_its_chain(self) -> None:
+        # plan/261111-1730/D7, PO4: PfP fixed line 2 its own way, so its
+        # errata carries the mod's line unchanged; core's carries our fix.
+        self.log(ROW, ROW_2)
+        self.overlay('pfp', topic(), line_2(filters=[race(0, 'Less')]))
+        out = self.written()
+        self.assertEqual(self.base_kinds(), [])
+        ours = copy.deepcopy(out['pfp'])
+        ours[2]['filters'] = [race(0)]
+        self.assertEqual(self.base_kinds(ours), ['diff'])
+        self.assertEqual(self.base_kinds(out['pfp'][:2]), ['missing'])
+        gen.plugin_json('pfp').unlink()
+        self.assertEqual(self.base_kinds(), ['missing'])
+        heads = copy.deepcopy(out['pfp'])
+        heads[0]['masters'] = [m for m in heads[0]['masters']
+                               if m[0] != 'Morrowind - correcciones extra (es).esp']
+        self.assertEqual(self.base_kinds(heads), ['header'])
+
+    def test_a_core_errata_after_the_overlay_changes_nothing_the_mods_errata_settles(
+            self) -> None:
+        # plan/261111-1730/PO5, I4: the overlay links lines 0 and 1 other
+        # than core does, writes the twin first under its male line's
+        # prev_id, as tools/mods/overlay.py may, and deletes line 2.
+        self.log(ROW_ID, ROW, ROW_2)
+        mine = [topic(), info('1F', '', [race(2), sex(1)], 'argoniana'),
+                info('1', '', [race(2), sex(0)], 'argoniano') | {'next_id': '1F'},
+                info('0', '1F', [race(3)]), line_2(flags='DELETED')]
+        self.overlay('pfp', *mine)
+        out = self.erratas()
+        self.assertEqual([p.kind for p in out['pfp'][1].listed], ['yielded'])
+        tree = layout.tree()
+        english = [merge.File('Morrowind.esm', [], self.english['Morrowind'][1:]),
+                   merge.File('Tribunal.esm', ['Morrowind.esm'], []),
+                   merge.File('Patch for Purists.esm', ['Morrowind.esm'], [])]
+        core = [merge.File(f'{name}.esp', [f'{m}.esm' for m in ('Morrowind', 'Tribunal')
+                                           if m == 'Morrowind' or 'Tribunal' in name],
+                           self.spanish[name]) for name in ('Morrowind (es)', 'Tribunal (es)')]
+        overlay = load_order.plugin_file(str(tree.layer('pfp').overlay),
+                                         json.loads(generate.shipped_json(tree, 'pfp')
+                                                    .read_text(encoding='utf-8')))
+        errata, mods = (load_order.plugin_file(f'{tree.errata_plugin(name)}.esp', out[name][0])
+                        for name in ('core', 'pfp'))
+        right = english + core + [errata, overlay, mods]
+        moved = english + core + [overlay, errata, mods]
+        where = load_order.scope([errata], right)
+
+        def replayed(*orders: list[merge.File]) -> list[str]:
+            return load_order.replay([load_order.Placed(str(n), o) for n, o in enumerate(orders)],
+                                     where)
+        self.assertEqual(replayed(right, moved), [])
+        # Without the mod's errata, core's undoes the mod's order and delete.
+        self.assertNotEqual(replayed(right[:-1], moved[:-1]), [])
+
 
 class AddedLayerTest(LayerFixture):
     """plan/261111-1730/PO7 and I7: a tree that gains the Expansion Delay layer."""
@@ -849,6 +898,47 @@ class AddedLayerTest(LayerFixture):
         self.assertEqual({k: v for k, v in after.items() if k != 'ed'}, before)
 
 
+class PfpColumnTest(LayerFixture):
+    """TOOL-0556: the `pfp` column, judged on core and PfP's overlay alone."""
+
+    MODS = (PFP, ED)
+
+    def test_the_pfp_column_is_each_row_judged_on_pfp_alone(self) -> None:
+        # PfP holds the fix (same), changed the record its own way
+        # (differs) or leaves it at the master's (ours); another mod's
+        # version of a line does not change the column.
+        self.log(ROW, ROW_2, ROW_ID)
+        self.overlay('pfp', topic(), info('0', '', [race(3, 'Less')]), line_2(filters=[race(0)]))
+        self.overlay('ed', topic(), info('1', '0F', [race(5), sex(0)], 'argoniano'))
+        result = self.erratas()['core'][1]
+        self.assertEqual(result.pfp, {2: 'ours', 3: 'same', 4: 'differs'})
+        report = gen.report(result)
+        self.assertIn('errata: pfp line 2 DialogueInfo 1: the column says nothing, PfP alone '
+                      'judges ours', report)
+        self.assertIn('errata: pfp: 3 stale; 1 same, 1 differs, 1 ours', report)
+        self.assertIn('3 applied, 0 no-op, 0 yielded, 0 failing, 3 rows', report[-1])
+
+    def test_the_writer_rewrites_only_the_pfp_cells(self) -> None:
+        self.log(ROW, ROW_2)
+        self.overlay('pfp', topic(), line_2(filters=[race(0)]))
+        place = self.tree.place('core', 'errata')
+        write(place, '# a comment\n' + place.read_text(encoding='utf-8')
+              .replace(ROW_2 + '\t\t', ROW_2 + '\tpfp\tdiffers'))
+        before = place.read_text(encoding='utf-8')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(gen.main(['pfp']), 1)
+        self.assertIn('the column says differs, PfP alone judges same', out.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gen.main(['pfp', '--write']), 0)
+        self.assertEqual(place.read_text(encoding='utf-8'),
+                         before.replace(ROW + '\t\t', ROW + '\t\tours')
+                         .replace(ROW_2 + '\tpfp\tdiffers', ROW_2 + '\tpfp\tsame'))
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(gen.main(['pfp']), 0)
+        self.assertIn('errata: pfp: 0 stale; 1 same, 0 differs, 1 ours', out.getvalue())
+
+
 class ErrataObjectTest(ErrataFixture):
     def test_a_mods_object_is_the_base_whatever_the_case(self) -> None:
         self.objects = {('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}
@@ -864,13 +954,11 @@ class ErrataObjectTest(ErrataFixture):
         self.objects = {('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}
         self.write()
         self.log('Npc\tfargoth\t\tflags.PERSISTENT\tfalse\ttrue\tw\te')
-        records, _result = gen.ship('core')
+        records, _result = whole_set()
         self.assertEqual(records[1]['flags'], 'PERSISTENT | BLOCKED')
-        write(gen.plugin_json('core'), json.dumps(records))
-        self.assertEqual(base.run('core').problems, [])
+        self.assertEqual(base_found(records), [])
         records[1]['flags'] = 'PERSISTENT'  # BLOCKED cleared beside the logged bit
-        write(gen.plugin_json('core'), json.dumps(records))
-        self.assertEqual([p.kind for p in base.run('core').problems], ['diff'])
+        self.assertEqual([p.kind for p in base_found(records)], ['diff'])
 
 
 def cap(slot: int, value: int = 5, variable: str = 'PCRace') -> str:
@@ -1092,7 +1180,7 @@ class ScriptTest(Fixture):
     def test_the_base_check_wants_the_replayed_script(self) -> None:
         self.scripts(MASTER, 'Choice "Dáselo.\' 1 "Quédatelo." 2')
         self.row(MASTER, FIXED)
-        records, _result = gen.ship('core')
+        records = gen.erratas('core')[0]['core'][0]
         write(gen.plugin_json('core'), json.dumps(records))
         self.assertEqual(base.run('core').problems, [])
         records[2]['script_text'] = FIXED  # the English, not core's fixed
@@ -1156,9 +1244,8 @@ class ModScriptTest(ErrataFixture):
 
     def with_script(self, script: str) -> tuple[list[Record], gen.Errata]:
         self.mod('pfp', topic(), info('0', '', [race(3)]) | {'script_text': script})
-        records, result = gen.ship('core')
-        write(gen.plugin_json('core'), json.dumps(records))
-        self.assertEqual(base.run('core').problems, [])
+        records, result = whole_set()
+        self.assertEqual(base_found(records), [])
         return records[2:], result
 
     def test_the_fix_replays_on_the_mods_script_and_keeps_its_other_lines(self) -> None:
@@ -1464,12 +1551,11 @@ class ErrataAppendTest(ErrataFixture):
     def test_a_base_in_cores_state_takes_the_effect_and_passes_the_base_check(self) -> None:
         self.log(APPEND)
         self.mod('pfp', spell('absorb luck', 'Absorber PfP'))
-        records, result = gen.ship('core')
+        records, result = whole_set()
         self.assertEqual(records[1]['effects'], [effect(), effect(attribute='Luck')])
         self.assertEqual(records[1]['name'], 'Absorber PfP')
         self.assertEqual(result.applied, {2})
-        write(gen.plugin_json('core'), json.dumps(records))
-        self.assertEqual(base.run('core').problems, [])
+        self.assertEqual(base_found(records), [])
 
     def test_a_base_that_holds_the_effect_is_a_no_op(self) -> None:
         self.log(APPEND)
@@ -1484,8 +1570,7 @@ class ErrataAppendTest(ErrataFixture):
                 self.mod('pfp', spell('absorb luck', 'Absorber', effects=effects))
                 records, result = self.shipped()
                 self.assertEqual((records, result.yielded), ([], {2}))
-                write(gen.plugin_json('core'), json.dumps([header()[0]]))
-                self.assertEqual(base.run('core').problems, [])
+                self.assertEqual(base_found([header()[0]]), [])
 
     def test_a_mod_that_made_the_npc_female_its_own_way_yields_it_whole(self) -> None:
         self.log(FEMALE, FEMALE_HEAD, FEMALE_HAIR)

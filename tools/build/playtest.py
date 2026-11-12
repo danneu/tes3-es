@@ -12,8 +12,9 @@ right after the player's own content lines, as for a player who installed
 the mod first; core's assets and out folder with its content and fallback
 lines; then each mod layer's out folder and plugin, in
 `tools/layout.py#Tree.mods` order, which loads on the English plugin
-(plan/261111-1152/D1); last the errata, which masters the whole set
-(DEC-0534). Saves go to the
+(plan/261111-1152/D1). Each layer's errata loads right after its plugins,
+as its zip's block loads it (tools/layout.py#Tree.shipped,
+plan/261111-1730/D2, D3). Saves go to the
 profile's own `userdata/`; `settings.cfg` and `input_v3.xml` are copied
 from the player's config once, so later changes made in the test stay.
 
@@ -62,18 +63,12 @@ def quoted(path: Path) -> str:
     return f'"{path}"'
 
 
-def errata(layout: Tree) -> list[str]:
-    """Core's errata, when core keeps a log: it masters every plugin of
-    the set, so it loads last (DEC-0534)."""
-    stem = layout.errata_plugin(layout.ordered()[0].id)
-    return [f'{stem}.esp'] if stem else []
-
-
 def profile(layout: Tree, user_cfg: str, out: Path) -> str:
     core = layout.ordered()[0]
     mods = layout.mods()
-    loaded = {name.lower() for layer in layout.ordered() for name in layout.content(layer.id)}
-    loaded |= {name.lower() for name in errata(layout)}
+    loaded = {name.lower() for layer in layout.ordered() for name in layout.shipped(layer.id)}
+    loaded |= {f'{stem}.esp'.lower() for layer in layout.ordered()
+               if (stem := layout.errata_plugin(layer.id)) is not None}
     loaded |= {str(layer.mod).lower() for layer in mods}
     lines = own_lines(user_cfg, loaded)
     lines += ['', '# --- playtest (tools/build/playtest.py) ---',
@@ -82,7 +77,7 @@ def profile(layout: Tree, user_cfg: str, out: Path) -> str:
     lines += [f'data={quoted(layout.path(core.id, "assets"))}',
               f'data={quoted(layout.out(core.id))}']
     lines += [f'content={layer.mod}' for layer in mods]
-    lines += [f'content={name}' for name in layout.content(core.id)]
+    lines += [f'content={name}' for name in layout.shipped(core.id)]
     lines += fallback.lines(layout.path(core.id, 'ini-built'), layout.path(core.id, 'font'))
     for layer in mods:
         # The layer's own clips, on paths only its lines play
@@ -90,8 +85,7 @@ def profile(layout: Tree, user_cfg: str, out: Path) -> str:
         if layout.place(layer.id, 'audio').is_dir():
             lines.append(f'data={quoted(layout.place(layer.id, "assets"))}')
         lines.append(f'data={quoted(layout.out(layer.id))}')
-        lines += [f'content={name}' for name in layout.content(layer.id)]
-    lines += [f'content={name}' for name in errata(layout)]
+        lines += [f'content={name}' for name in layout.shipped(layer.id)]
     return '\n'.join(lines) + '\n'
 
 
@@ -101,9 +95,10 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
                 for layer in layout.ordered()
                 for path in [layout.out(layer.id) / name for name in layout.content(layer.id)]
                 if not path.is_file()]
+    core = layout.ordered()[0].id
     problems += [f'{path} is missing; run `python3 -m tools.build.errata build` after '
                  'the mod builds'
-                 for path in [layout.out(layout.ordered()[0].id) / n for n in errata(layout)]
+                 for path in [layout.out(core) / n for n in layout.errata_files(core)]
                  if not path.is_file()]
     problems += [f'{layout.source(layer.id)} is missing; '
                  f'run `just mod-fetch {layer.id} <download>`'

@@ -14,7 +14,6 @@ import fixture_esp as esp
 import mod_fixture as fx
 from fixture_layers import write
 from tools import layout
-from tools.layout import ERRATA_PLUGIN
 from tools.checks import cache, inspector, merge_order
 from tools.mods import generate, merge
 from tools.tree import split
@@ -125,14 +124,15 @@ class MergeOrderTests(unittest.TestCase):
         self.assertEqual(found, ['core: topic more: line 2: ours m2, OpenMW m3'])
 
     def test_the_errata_is_its_own_build_over_the_whole_set(self) -> None:
-        # The errata moves core's `o2` before `o1`, over core and the mod.
+        # Core's errata moves core's `o2` before `o1`; it loads right after
+        # core's plugins, before the mod's (plan/261111-1730/D2).
         write(self.tree.place('core', 'errata'), '')
-        errata = [fx.header([[f'{fx.MASTER}.esm', 0], [f'{fx.PLUGIN_DIR}.esp', 0],
-                             [fx.OVERLAY, 0]]),
+        stem = self.tree.errata_plugin('core')
+        errata = [fx.header([[f'{fx.MASTER}.esm', 0], [f'{fx.PLUGIN_DIR}.esp', 0]]),
                   fx.topic('otro'), fx.info('o2', '', 'Dos.', 'o1')]
-        write(self.tree.tmp('core') / f'{ERRATA_PLUGIN}.json', json.dumps(errata))
-        esp.plugin(self.tree.out('core') / f'{ERRATA_PLUGIN}.esp',
-                   [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp', fx.OVERLAY], esp.dialogue(errata))
+        write(self.tree.tmp('core') / f'{stem}.json', json.dumps(errata))
+        esp.plugin(self.tree.out('core') / f'{stem}.esp',
+                   [f'{fx.MASTER}.esm', f'{fx.PLUGIN_DIR}.esp'], esp.dialogue(errata))
         self.assertEqual([name for name, _order in merge_order.builds(
             self.tree, 'core', os.environ['MW_DATA'])], ['core', 'errata'])
         found, _topics = merge_order.check(self.tree, 'core')
