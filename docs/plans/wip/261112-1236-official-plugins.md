@@ -1,0 +1,199 @@
+# The official GOTY plugins in Spanish, inside the core zip
+
+Status: draft for the owner's review (2026-11-12).
+
+## Problem, outcome, evidence
+
+Morrowind GOTY ships eight official plugins beside the three masters:
+adamantiumarmor, bcsounds, LeFemmArmor, AreaEffectArrows, Siege at
+Firemoth, EBQ_Artifact, master_index and entertainers. Release 0.0.7
+translates none of them.
+
+Problem, for a player who enables one with 0.0.7:
+
+- Its new names and lines are English.
+- Its copies of vanilla records bring English names back where it loads
+  after core (armor, bows, doors, the `Warp_*` scripts).
+- It writes its references into interiors under their English names.
+  Core renames those interiors (DEV-CORE-4), so the references land in a
+  cell no door reaches. Every one of the eight does this; together they
+  write 23 such cell records. This is read from `tools/mods/cells.py`;
+  nobody has seen it in game.
+
+Outcome: release 0.0.8 ships a Spanish plugin for each official plugin,
+`<plugin> (es).esp`, which loads on top of the English one. The player
+downloads nothing new: the plugins sit in the core zip, switched off
+until the player enables the ones they use.
+
+Evidence:
+
+- Inventory of new text (2026-11-12, from tes3conv dumps of the GOG
+  files against the English masters):
+
+  | Plugin            | New names | New lines | Words (about) |
+  | ----------------- | --------- | --------- | ------------- |
+  | adamantiumarmor   | 0         | 0         | 0             |
+  | bcsounds          | 3, unseen | 0         | 0             |
+  | LeFemmArmor       | 12        | 0         | 0             |
+  | AreaEffectArrows  | 39        | 0         | 0             |
+  | Siege at Firemoth | about 25  | 20        | 400           |
+  | EBQ_Artifact      | 4         | 36        | 900           |
+  | master_index      | 1         | 93        | 2,200         |
+  | entertainers      | 3 books   | 177       | 7,500         |
+
+  No line of any of them has a sound file.
+- Pilot: `layers/adamantiumarmor/` built with the mod-layer tools
+  unchanged, `just check adamantiumarmor` passed, and the owner saw the
+  seven pieces in `Vivec, Ralen Tilvur: Herrero` with core's names
+  (2026-11-12).
+- The pilot needed by hand: a `layer.toml`, a pin, a Spanish header
+  description, a shorter author, and a `DEVIATIONS.md` plus a row of
+  `tools/checks/check_esm_reverts.py#DEVS` that state what every mod
+  layer's plugin does by construction.
+- One layer's check run summed to about 185 s, 43 s of it core's build.
+
+## Decisions
+
+- D1. Each official plugin is its own mod layer, built as Patch for
+  Purists and Expansion Delay are: a pin of the English file, the
+  layer's own Spanish, and a generated plugin that loads on the English
+  one (DEC-0612). The pin's source is the GOTY `Data Files` folder, not
+  a download page.
+- D2. An official-plugin layer ships inside its parent's release folder.
+  It declares so in its `layer.toml`. Such a layer has no zip, no
+  `LEEME.txt` and no row of the `releases` table of its own: its plugin
+  is part of core's folder and of the bundle, and core's content hash
+  covers it.
+- D3. In core's paste block and the bundle's, each such plugin's
+  `content=` line is written commented out, after core's own lines,
+  under a Spanish comment that says to uncomment the ones the player
+  uses. Core's `LEEME.txt` has a section that names the eight plugins
+  and says the same.
+- D4. What every mod layer's plugin does by construction is stated once
+  and holds for every mod layer: its header names the parent's plugins
+  and the English file as masters, its author credits the translator,
+  and it moves the English file's references onto the parent's renamed
+  cells. `esm-reverts` accepts these for any mod layer from that one
+  statement. A layer's own `DEVIATIONS.md` holds only what is particular
+  to it, and a layer with nothing particular needs none.
+- D5. Order: adamantiumarmor (the pilot), bcsounds, LeFemmArmor,
+  AreaEffectArrows, Siege at Firemoth, EBQ_Artifact, master_index,
+  entertainers. Names-only plugins come first because they need only
+  term rulings; entertainers comes last because it needs its own brief.
+- D6. Release 0.0.8 does not wait for entertainers (owner, 2026-11-12).
+  A layer still marked `draft` ships nothing: its plugin and its paste
+  line are left out of the folder.
+- D7. Names follow the term store: each new term is ruled by the owner
+  before its names are written, one at a time. Dialogue, journals and
+  books go through a batch run with the prose brief and a per-plugin
+  addendum (DEC-0051: Opus writes), then the player-sex sweep.
+  entertainers gets a brief of its own for jokes, songs and verse.
+- D8. No notice goes on the Nexus page for 0.0.7 (owner, 2026-11-12).
+  The 0.0.8 notes say the official plugins are now supported.
+
+## Invariants
+
+- I1. Core's paste block, pasted unchanged, starts the game whether or
+  not any official plugin is enabled: it holds no live `content=` line
+  for an official plugin's Spanish.
+- I2. No release folder holds a file named as an English plugin
+  (plan/261111-1152/I5 already holds this for mod layers).
+- I3. Every record's logic is the English plugin's; only text and the
+  parent's renames differ (the mod layers' existing rule).
+- I4. A change to one official plugin's layer cannot change another's
+  plugin.
+
+## Proof obligations
+
+- PO1. `just check <layer>` passes for each of the eight layers, and
+  `just check` for the tree.
+- PO2. A test of the release folder: core's staged folder holds each
+  non-draft official plugin's `(es)` file; its paste block names each
+  one only in a commented line; a draft layer's is in neither.
+- PO3. A test of D4: a new mod layer with no `DEVIATIONS.md` of its own
+  passes `esm-reverts`, and one that departs in an undeclared way still
+  fails.
+- PO4. In game, per plugin (owner, `just play`): the plugin's content is
+  in core's Spanish cell with Spanish names. The plan's commit for each
+  plugin lists what to look for and the `coc` lines.
+- PO5. In game, once: OpenMW starts from core's pasted block with no
+  official plugin enabled, and with all eight enabled and uncommented.
+- PO6. `load-order` passes for each layer with Patch for Purists and
+  Expansion Delay installed, and each record an official plugin and
+  Patch for Purists both write is listed and judged before its layer
+  ships.
+- PO7. `just check` wall time is measured before the second layer and
+  after the eighth. The numbers go in the commit that adds the eighth.
+
+## Out of scope
+
+- OOS1. The vanilla engine (ROADMAP pass 8, parked).
+- OOS2. Voice: no line of these plugins has a clip.
+- OOS3. Fixes to the official plugins' own bugs (the community patches
+  for them). The layers translate the GOTY files as they are.
+- OOS4. Editions whose plugin files differ from GOG's. The pins name
+  GOG GOTY 1.6.0.1820.
+
+## Accepted risks
+
+- AR1. A player uncomments a line for a plugin they have not enabled.
+  OpenMW stops and names the missing file. `LEEME.txt` says to enable
+  the English plugin first.
+- AR2. A player without the official plugins carries eight unused small
+  files in the folder.
+- AR3. Check time grows with eight more layers. PO7 measures it; a
+  speed-up is its own work if the owner finds the time too long.
+
+## Rejected ideas
+
+- RI1. One extra optional zip for the eight. A second download and a
+  second paste block for about 1 MB of files that came in the GOTY box.
+- RI2. One zip per plugin. Eight optional files on the Nexus page.
+- RI3. One layer that holds all eight plugins. About 30 tool files
+  assume one English file per mod layer, the voice tool among them; D4
+  removes the per-layer copies that made this attractive.
+- RI4. Spanish plugins that replace the English ones and need no
+  English file. They would switch the plugin on for a player who left
+  it off, and would ship Bethesda's records whole.
+- RI5. A paste block that enables the English plugins too. Not every
+  edition has the files, and a `content=` name listed twice stops
+  OpenMW.
+- RI6. Copying the pilot's `DEVIATIONS.md` and `DEVS` row seven times.
+  Eight copies of one statement drift.
+
+## Open owner calls
+
+Asked one at a time when their plugin comes up:
+
+- LeFemmArmor: "Domina" and "Gold Armor".
+- AreaEffectArrows: Cruel, Dire, Dread; Firestorm, Frostbloom,
+  Poisonbloom, Shockbloom; the names' width (DEC-0025).
+- Siege at Firemoth: "Ward of Akavir", the form of the `Firemoth, ...`
+  cell names, "Firemoth Region".
+- EBQ_Artifact: "Adamantium Helm of Tohan".
+- entertainers: how far jokes, songs and verse may be adapted.
+- A ROADMAP pass for this work, so each commit can check it off.
+
+## Implementation discretion
+
+The name of the `layer.toml` key of D2, where the one statement of D4
+lives, the wording of the paste block's comment, and whether the eight
+layers share a brief addendum.
+
+## Commit progress
+
+- [ ] C1. The pilot: `layers/adamantiumarmor/` as built, with its own
+  `DEVIATIONS.md` and `DEVS` row for now.
+- [ ] C2. D4: the standard statement, `esm-reverts` reading it for every
+  mod layer, PO3; the pilot's `DEVIATIONS.md` and `DEVS` row deleted.
+- [ ] C3. D2, D3, D6: a layer ships in its parent's folder; the paste
+  block, `LEEME.txt` and the bundle; PO2.
+- [ ] C4. bcsounds.
+- [ ] C5. LeFemmArmor.
+- [ ] C6. AreaEffectArrows.
+- [ ] C7. Siege at Firemoth.
+- [ ] C8. EBQ_Artifact.
+- [ ] C9. master_index.
+- [ ] C10. entertainers: its brief, then its run.
+- [ ] C11. README, the Nexus description and STATUS name the official
+  plugins; PO5 and PO7 recorded.
