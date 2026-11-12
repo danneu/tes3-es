@@ -305,4 +305,4 @@ line in its commit; one superseding another deletes it and its cite
 - A mod's Say plays another sound file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file the mod's Say N plays. (TOOL-0610)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
-- The release ships the l10n files (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` names Bethesda and the AI voices and credits no upstream translation; a public release ships only own art. (DEC-0469)
+- The release ships the l10n files (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` names Bethesda, the Nexus page mostly-AI voices; no upstream credit; a public release ships only own art. (DEC-0469)

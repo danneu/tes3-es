@@ -1,18 +1,16 @@
-[size=5][b]Descripción[/b][/size]
 Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y sus dos expansiones, [i]Tribunal[/i] y [i]Bloodmoon[/i].
 
-[size=5][b]Características principales[/b][/size]
+[size=5][b]Características[/b][/size]
 [list]
 [*][b]Todo el texto traducido:[/b] diálogos, libros, diario, menús, mapas y nombres de objetos, lugares y personajes.
 [*][b]Español latinoamericano neutro[/b], con la norma mexicana para desempatar.
 [*][b]Concordancia de género:[/b] títulos de facción, tratamientos y adjetivos cambian según el sexo de tu personaje.
-[*][b]Doblaje completo al español:[/b] diálogos y videos.
-[*][b]Revisión continua:[/b] cada versión corrige errores nuevos.
+[*][b]Doblaje completo al español:[/b] diálogos y videos. La mayoría de las voces se generaron con IA; algunas son de actores.
 [/list]
 
 [size=5][b]Requisitos[/b][/size]
 [list]
-[*][b]OpenMW 0.51 o posterior[/b] (por ahora es obligatorio). Los scripts se tradujeron como texto, sin recompilar. OpenMW compila los scripts desde su texto y los ve en español; el motor original ejecuta los scripts compilados en inglés.
+[*][b]OpenMW 0.51 o posterior[/b].
 [*][b]Morrowind en inglés con Tribunal y Bloodmoon[/b], ya configurado en OpenMW.
 [/list]
 
@@ -31,27 +29,73 @@ Dónde está [font=Courier New]openmw.cfg[/font]:
 [/list]
 El [font=Courier New]LEEME.txt[/font] de la carpeta repite estos pasos.
 
+[b]Ejemplo de un orden de carga completo:[/b]
+[code]# Carpetas, en este orden (las rutas son de ejemplo)
+data="C:\Juegos\Morrowind\Data Files"
+# Opcional: los mods originales, en inglés
+data="C:\Mods\Patch for Purists"
+data="C:\Mods\Expansion Delay"
+# tes3-es
+data="C:\Mods\tes3-es"
+# Opcional: las versiones en español de esos mods
+data="C:\Mods\patch-for-purists-es"
+data="C:\Mods\expansion-delay-es"
+
+# El juego
+content=Morrowind.esm
+content=Tribunal.esm
+content=Bloodmoon.esm
+# Opcional: los mods originales, en inglés
+content=Patch for Purists.esm
+content=Expansion Delay.ESP
+# tes3-es
+content=Morrowind (es).esp
+content=Tribunal (es).esp
+content=Bloodmoon (es).esp
+# Opcional: las correcciones extra de tes3-es
+content=Morrowind - correcciones extra (es).esp
+# Opcional: las versiones en español de esos mods
+content=Patch for Purists (es).esp
+content=Patch for Purists - correcciones extra (es).esp
+content=Expansion Delay (es).esp[/code]
+
 [b]Desinstalar:[/b] borra de tu [font=Courier New]openmw.cfg[/font] las líneas que lista el [font=Courier New]LEEME.txt[/font] y después la carpeta.
 
-[size=5][b]¿Juegas con Patch for Purists o Expansion Delay?[/b][/size]
-Entonces descarga también su versión en español. Está en esta misma página, en los archivos opcionales:
+[size=5][b]Traducciones de mods (opcional)[/b][/size]
+Si juegas con uno de estos mods, descarga también su versión en español. Está en los archivos opcionales de esta página.
 [list]
-[*][b]Patch for Purists (es)[/b], para [url=https://www.nexusmods.com/morrowind/mods/45096]Patch for Purists[/url] 5.0.7.
-[*][b]Expansion Delay (es)[/b], para [url=https://www.nexusmods.com/morrowind/mods/47588]Expansion Delay[/url] 1.3.
+[*][url=https://www.nexusmods.com/morrowind/mods/45096]Patch for Purists[/url] 5.0.7 → [b]Patch for Purists (es)[/b]. Trae correcciones extra.
+[*][url=https://www.nexusmods.com/morrowind/mods/47588]Expansion Delay[/url] 1.3 → [b]Expansion Delay (es)[/b].
 [/list]
-Sin ese archivo, el mod y la traducción se sobrescriben: parte del juego vuelve al inglés o se pierden arreglos del mod.
+Sin la versión en español del mod, el mod y tes3-es se sobrescriben: parte del juego vuelve al inglés o se pierden arreglos del mod.
 
-Cómo se instala:
+[b]Cómo se instala:[/b]
 [list=1]
-[*]Instala el mod original en inglés desde su página, como dice su autor, y déjalo activado. El archivo en español no lo reemplaza: solo pone sus textos en español. Con Patch for Purists, su línea [font=Courier New]data=[/font] tiene que ir antes de la de tes3-es.
-[*]Descomprime el archivo en español. Se crea una carpeta con el nombre del mod: [font=Courier New]patch-for-purists-es[/font] o [font=Courier New]expansion-delay-es[/font]. Pega su bloque al final de tu [font=Courier New]openmw.cfg[/font], después del bloque de tes3-es, igual que hiciste con tes3-es.
+[*]Instala el mod original en inglés desde su página y déjalo activado. El archivo en español no lo reemplaza.
+[*]Descomprime el archivo en español y pega su bloque al final de tu [font=Courier New]openmw.cfg[/font], después del bloque de tes3-es.
 [/list]
-Usa la versión del mod original que se indica arriba. Con otra versión el juego arranca, pero parte del texto puede salir en inglés. El [font=Courier New]LEEME.txt[/font] de cada archivo da los pasos completos.
+Con Patch for Purists, su línea [font=Courier New]data=[/font] tiene que ir antes de la de tes3-es.
 
-[size=5][b]Correcciones extra[/b][/size]
-[font=Courier New]Morrowind - correcciones extra (es).esp[/font] corrige errores del juego original que encontramos al traducir: líneas de diálogo que dice quien no debe, condiciones mal puestas, datos de objetos y personajes. Viene en la carpeta de tes3-es y se carga justo después de sus otros plugins; el bloque ya lo pone ahí. La versión en español de un mod trae sus propias correcciones extra cuando las necesita, por ejemplo [font=Courier New]Patch for Purists - correcciones extra (es).esp[/font], que respetan los arreglos del mod.
-Muchos de estos arreglos también los hace [url=https://www.nexusmods.com/morrowind/mods/45096]Patch for Purists[/url], que corrige muchísimo más.
-Si prefieres jugar sin ellas, borra de tu [font=Courier New]openmw.cfg[/font] todas las líneas [font=Courier New]content=[/font] que terminan en "correcciones extra (es).esp", la de tes3-es y la de cada mod, o desmarca la de tes3-es en el lanzador de OpenMW: las de un mod no se cargan sin ella.
+El ejemplo de Instalación muestra dónde va cada línea.
+
+Usa la versión del mod que se indica arriba. Con otra, parte del texto puede salir en inglés. El [font=Courier New]LEEME.txt[/font] de cada archivo da los pasos completos.
+
+[size=5][b]Correcciones extra (opcional)[/b][/size]
+[font=Courier New]Morrowind - correcciones extra (es).esp[/font] corrige errores del juego original que encontramos al traducir:
+[list]
+[*]Líneas de diálogo que dice quien no debe.
+[*]Condiciones mal puestas.
+[*]Datos de objetos y personajes.
+[/list]
+Viene en la carpeta de tes3-es y el bloque ya lo carga en su lugar.
+
+La versión en español de un mod trae sus propias correcciones extra cuando las necesita, y respetan los arreglos del mod.
+
+[b]Para jugar sin ellas[/b], elige una:
+[list]
+[*]Desmarca la de tes3-es en el lanzador de OpenMW. Las de un mod no se cargan sin ella.
+[*]Borra de tu [font=Courier New]openmw.cfg[/font] todas las líneas [font=Courier New]content=[/font] que terminan en "correcciones extra (es).esp".
+[/list]
 
 [size=5][b]Agradecimientos[/b][/size]
 [list]

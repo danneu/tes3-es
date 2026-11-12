@@ -1509,9 +1509,9 @@ Rejected:
 
 ## DEC-0469. Release licence and credits (2026-10-23)
 
-Rule: (1) The project's own Spanish text is CC BY-NC-SA 4.0 and its code MIT (`LICENSE`); Bethesda's data and the font keep their terms. (2) The player notice (`layers/core/dist/LEEME.txt`, "CRÉDITOS Y LICENCIA") names Bethesda's ownership and no affiliation and says the voices are AI-generated (ElevenLabs). Neither it nor `README.md` credits the upstream translation. (3) The public release, on Nexus Mods and GitHub, ships only the project's own art.
+Rule: (1) The project's own Spanish text is CC BY-NC-SA 4.0 and its code MIT (`LICENSE`); Bethesda's data and the font keep their terms. (2) `layers/core/dist/LEEME.txt` names Bethesda's ownership and no affiliation. The Nexus description says most voices are AI-generated and some actors', naming no tool or actor. No player text credits the upstream translation. (3) A public release ships only the project's own art.
 
-Why: the upstream maintainers cannot be reached for permission, so their art does not ship; the project's tools now redraw every map and button (TOOL-0516, TOOL-0517). The owner judged the upstream text fully replaced (2026-10-27), so the credit went. NC matches Bethesda's ban on selling mods; MIT lets other translation projects reuse the tools. The owner holds ElevenLabs' rights to the cloned voices.
+Why: the upstream maintainers cannot be reached, so their art does not ship; the tools redraw it (TOOL-0516, TOOL-0517). The owner judged the upstream text fully replaced (2026-10-27), so the credit went. NC matches Bethesda's ban on selling mods; MIT lets other projects reuse the tools. The owner holds ElevenLabs' rights to the cloned voices. Some voices are paid actors'; the page says so (owner, 2026-11-12).
 
 Rejected: all rights reserved (nobody could continue the translation); CC BY-SA (commercial reuse Bethesda forbids anyway).
 
