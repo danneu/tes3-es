@@ -1,0 +1,17 @@
+# Records bcsounds emits that an earlier mod layer emits too
+# (tools/checks/layer_clash.py). bcsounds loads after Patch for Purists
+# (`after` in layer.toml), as the English plugin loads after the English
+# Patch for Purists.esm; each row says what that does to the earlier
+# layer's change. also names the other records a note rests on (`-` for
+# none). pin is the fingerprint of both layers' changes to the record,
+# as the check prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+pfp	Cell:ext:-3,-10	-	1e14b46fd858acf7	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:-3,-7	-	b08acd45d81d02cb	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:-3,-9	-	afad844226c993d9	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:-5,-8	-	1e0b51e6fcd58e73	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:-6,-1	-	95282b6444c95346	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:-6,-4	-	4f32aecb399f2068	PfP moves a vanilla reference and the plugin adds references of its own and deletes one vanilla boat-creak marker; the headers are equal and no reference is in both
+pfp	Cell:ext:-6,3	-	52cd48bf91c01dd5	PfP moves a vanilla reference and the plugin adds references of its own and deletes one vanilla boat-creak marker; the headers are equal and no reference is in both
+pfp	Cell:ext:-8,0	-	3abdd7c9a2db84b7	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both
+pfp	Cell:ext:0,-10	-	7ed53830bed2fa33	PfP moves vanilla references and the plugin adds sound markers and dragonflies of its own; the headers are equal and no reference is in both

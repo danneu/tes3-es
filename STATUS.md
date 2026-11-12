@@ -99,10 +99,11 @@ earlier owner call go to the owner.
   the English one; they ship inside core's zip, switched off in the paste
   block, and 0.0.8 does not wait for entertainers. Done: the pilot,
   `layers/adamantiumarmor/` (no new text), which the owner saw in game
-  on 2026-11-12. Left, in order: bcsounds, LeFemmArmor,
+  on 2026-11-12. Also built: `layers/bcsounds/` (not yet seen in
+  game). Left, in order: LeFemmArmor,
   AreaEffectArrows, Siege at Firemoth, EBQ_Artifact, master_index and
-  entertainers. A fresh clone needs `python3 -m tools.mods.source fetch
-  --layer adamantiumarmor "$MW_DATA/adamantiumarmor.esp"`.
+  entertainers. A fresh clone needs, for each layer, `python3 -m
+  tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on

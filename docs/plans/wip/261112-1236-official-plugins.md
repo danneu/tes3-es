@@ -197,7 +197,13 @@ layers share a brief addendum.
   PO2. The commented lines come last in the bundle's block. In core's
   own block they sit before a separate Patch for Purists block, so
   core's `LEEME.txt` tells that player to move them below it.
-- [ ] C4. bcsounds.
+- [x] C4. bcsounds: no new text but the launcher description. The nine
+  exterior cells it shares with Patch for Purists are judged in its
+  `clash-keep.tsv`: no reference is in both, so order does not matter.
+  To look in game: the swamp chorus and the dragonflies outside Seyda
+  Neen (`coc "Seyda Neen"`), the chorus inside
+  `coc "Gnaar Mok, Choza de Rostlogi"`, and the options menu still in
+  Spanish (the plugin carries stray English menu strings).
 - [ ] C5. LeFemmArmor.
 - [ ] C6. AreaEffectArrows.
 - [ ] C7. Siege at Firemoth.
