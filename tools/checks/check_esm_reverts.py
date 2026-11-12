@@ -101,7 +101,8 @@ INFO_IDS = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction", "p
 # land on an excuse no entry declares. A category missing here, or naming
 # no entry, fails the same way. A mod layer's override rows
 # (tools/mods/overrides.py) and a keep row carry their own entry, counted as
-# `override <DEV id>` and `keep <DEV id>`.
+# `override <DEV id>` and `keep <DEV id>`. A mod layer's table holds only
+# what is particular to it (MOD_DEVS).
 DEVS: dict[str, dict[str, tuple[str, ...]]] = {
     "CORE": {
         "header": ("DEV-CORE-1",),          # each plugin's Header, not compared
@@ -125,16 +126,16 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "journal-flags": ("DEV-PFP-10",),   # core's quest flag on PfP's entry
         "own-clip": ("DEV-PFP-14",),        # a line kept on its own clip of one voice
     },
-    # Expansion Delay names no renamed topic or cell; one that appears fails
-    # as undeclared until the layer states it.
-    "ED": {
-        "header": ("DEV-ED-1", "DEV-ED-2"),
-    },
-    "ADA": {
-        "header": ("DEV-ADA-1", "DEV-ADA-2"),
-        "cell-rename": ("DEV-ADA-3",),      # core's renames carried to the plugin
-        "clone-ref": ("DEV-ADA-3",),        # a renamed interior's reference on the clone's RefNum
-    },
+}
+# What every mod layer's plugin does by construction, stated once in the
+# root layer's entries (TOOL-0619): a mod layer's category falls back to
+# these when its own table in DEVS names none, so a layer with nothing
+# particular declares nothing.
+MOD_DEVS: dict[str, tuple[str, ...]] = {
+    "header": ("DEV-CORE-18",),
+    "cell-rename": ("DEV-CORE-19",),    # core's renames carried to the mod
+    "clone-ref": ("DEV-CORE-19",),      # a renamed interior's reference on the clone's RefNum
+    "topic-rename": ("DEV-CORE-19",),
 }
 # What the plugins ship beside their records, which this check never reads,
 # by the entry that states it; each entry must be live.
@@ -148,21 +149,24 @@ def count(tally: "collections.Counter[str] | None", category: str, n: int = 1) -
         tally[category] += n
 
 
-def dev_ids(tag: str, category: str) -> tuple[str, ...] | None:
+def dev_ids(tag: str, category: str, mod: bool = False) -> tuple[str, ...] | None:
     """The entries that state a category's excuses; None or empty when none
-    is declared, which `undeclared` fails alike."""
+    is declared, which `undeclared` fails alike. `mod` says the tag is a
+    mod layer's, whose own table comes before MOD_DEVS."""
     kind, _, dev = category.partition(" ")
     if kind in ("override", "keep") and dev:
         return (dev,)
-    return DEVS.get(tag, {}).get(category)
+    own = DEVS.get(tag, {}).get(category)
+    return MOD_DEVS.get(category) if own is None and mod else own
 
 
-def undeclared(tag: str, tally: "collections.Counter[str]", live: frozenset[str]) -> list[str]:
+def undeclared(tag: str, tally: "collections.Counter[str]", live: frozenset[str],
+               mod: bool = False) -> list[str]:
     """A problem per category that excused something with no live entry
     behind it, and per NOT_READ entry that is not live."""
     out: list[str] = []
     for category, n in sorted(tally.items()):
-        ids = dev_ids(tag, category)
+        ids = dev_ids(tag, category, mod)
         if not ids:
             out.append(f"esm-reverts: {category} excuses {n} and names no DEV entry (DEVS)")
         out += [f"esm-reverts: {category} excuses {n} under {d}, no live entry"
@@ -172,9 +176,10 @@ def undeclared(tag: str, tally: "collections.Counter[str]", live: frozenset[str]
     return out
 
 
-def survey(tag: str, tally: "collections.Counter[str]") -> list[str]:
+def survey(tag: str, tally: "collections.Counter[str]", mod: bool = False) -> list[str]:
     """The count of each category's excuses, with its entries."""
-    out = [f"excused: {category} {n} ({', '.join(dev_ids(tag, category) or ()) or 'no DEV entry'})"
+    out = [f"excused: {category} {n} "
+           f"({', '.join(dev_ids(tag, category, mod) or ()) or 'no DEV entry'})"
            for category, n in sorted(tally.items())]
     return out + [f"not read: {what} ({d})" for what, d in NOT_READ.get(tag, ())]
 
@@ -1440,7 +1445,8 @@ def main(argv: list[str]) -> int:
     layer = layout.layer(args.layer).id
     tag = str(layout.layer(layer).deviations)
     tally: collections.Counter[str] = collections.Counter()
-    if layout.layer(layer).mod is not None:
+    mod = layout.layer(layer).mod is not None
+    if mod:
         findings = mod_findings(layer, tally)
         keep = args.keep or str(layout.place(layer, "esm-drift-keep"))
     else:
@@ -1458,7 +1464,7 @@ def main(argv: list[str]) -> int:
     # that states it, and the DEC or TOOL entry that holds the reason.
     live = deviations.live_ids(layout)
     own = frozenset(d for d in live if d.startswith(f"DEV-{tag}-"))
-    problems = undeclared(tag, tally, live)
+    problems = undeclared(tag, tally, live, mod)
     for row in kept.rows.values():
         problem = deviations.note_problem(row.note, own, cite=True)
         if problem is not None:
@@ -1483,7 +1489,7 @@ def main(argv: list[str]) -> int:
             print(f.line())
         for row in stale:
             print(row.stale_line("esm-reverts"))
-        for line in problems + survey(tag, tally):
+        for line in problems + survey(tag, tally, mod):
             print(line)
         print(f"esm-reverts: {len(left)} drift ({reverts} reverts), {keeps.summary(len(stale), len(kept))}, "
               f"{len(problems)} undeclared")

@@ -540,8 +540,28 @@ class DeclaredTests(unittest.TestCase):
                       drift.undeclared('CORE', tally, frozenset({'DEV-CORE-14', 'DEV-CORE-15'})))
         self.assertIn('esm-reverts: the font line (DEV-CORE-15) is no live entry',
                       drift.undeclared('CORE', collections.Counter(), frozenset({'DEV-CORE-14'})))
-        self.assertEqual(drift.survey('ED', collections.Counter({'header': 1, 'keep DEV-ED-3': 2})),
-                         ['excused: header 1 (DEV-ED-1, DEV-ED-2)', 'excused: keep DEV-ED-3 2 (DEV-ED-3)'])
+        self.assertEqual(drift.survey('CORE', collections.Counter({'header': 1, 'keep DEV-CORE-3': 2})),
+                         ['excused: header 1 (DEV-CORE-1)', 'excused: keep DEV-CORE-3 2 (DEV-CORE-3)',
+                          'not read: the .top files (DEV-CORE-14)',
+                          'not read: the font line (DEV-CORE-15)'])
+
+    def test_a_mod_layer_falls_back_to_the_shared_entries(self) -> None:
+        """Intent: a mod layer with no table of its own is excused for what
+        every mod layer does, and for nothing else. Why it exists: the
+        fallback must not excuse a translation layer or a new category.
+        Scenario: a new layer NEW, Patch for Purists and core each count a
+        header, a renamed cell and an unknown excuse."""
+        tally = collections.Counter({'header': 1, 'cell-rename': 2, 'new-excuse': 1})
+        live = frozenset({'DEV-CORE-18', 'DEV-CORE-19', 'DEV-PFP-4', 'DEV-PFP-6'})
+        self.assertEqual(drift.undeclared('NEW', tally, live, mod=True),
+                         ['esm-reverts: new-excuse excuses 1 and names no DEV entry (DEVS)'])
+        self.assertEqual(drift.survey('NEW', tally, mod=True)[:2],
+                         ['excused: cell-rename 2 (DEV-CORE-19)', 'excused: header 1 (DEV-CORE-18)'])
+        self.assertEqual(drift.survey('PFP', tally, mod=True)[:2],
+                         ['excused: cell-rename 2 (DEV-PFP-6)', 'excused: header 1 (DEV-PFP-4)'])
+        self.assertEqual(len(drift.undeclared('NEW', tally, live)), 3)
+        self.assertIn('esm-reverts: header excuses 1 under DEV-CORE-18, no live entry',
+                      drift.undeclared('NEW', tally, frozenset(), mod=True))
 
     def test_a_category_naming_no_entry_fails(self) -> None:
         """Regression: an empty tuple once let `topic-merge` excuse its
@@ -556,7 +576,8 @@ class DeclaredTests(unittest.TestCase):
         from tools.checks import deviations
         from tools.layout import tree
         live = deviations.live_ids(tree())
-        for tag, table in drift.DEVS.items():
+        root = str(tree().layer().deviations)
+        for tag, table in (*drift.DEVS.items(), (root, drift.MOD_DEVS)):
             for category, ids in table.items():
                 with self.subTest(tag=tag, category=category):
                     self.assertTrue(ids)

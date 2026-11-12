@@ -1517,3 +1517,11 @@ Rule: a clip a person recorded carries the provenance tool `actor` (`tools/voice
 Why: the owner pays actors for some lines (2026-11-12), and the Nexus page says most voices are AI-generated and some are actors' (DEC-0469). `manual` could not tell them apart: its clips were made by hand with ElevenLabs.
 
 Rejected: a field beside `manual` (two fields for one fact); a note (nothing can count it); marking the character (a character may mix recordings and takes).
+
+## TOOL-0619. What every mod layer's plugin does is declared once, in core's entries (2026-11-12, plan/261112-1236/D4, amends TOOL-0485, TOOL-0486)
+
+Rule: `layers/core/DEVIATIONS.md` states once what every mod layer's plugin does by construction: its header (DEV-CORE-18) and core's renames carried to its records (DEV-CORE-19). `esm-reverts` excuses a mod layer's category under those entries when the layer's own table names none (tools/checks/check_esm_reverts.py#MOD_DEVS); a category neither names fails as undeclared. A mod layer keeps a `DEVIATIONS.md` only for what is particular to it, and `deviations` asks none of a mod layer.
+
+Why: the adamantiumarmor pilot repeated Expansion Delay's file and table row word for word, and seven more official plugins would too. The statements describe the generator, not a layer.
+
+Rejected: a copy per layer (they drift); a file outside any layer (the `DEV-<TAG>-N` shape belongs to layers); moving Patch for Purists' entries too (they hold facts of that mod).

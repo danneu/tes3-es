@@ -21,7 +21,10 @@ logs, a file holds only live entries and git is the archive; an id is
 never reused, so a new entry takes the next number after the highest.
 
 A problem is:
-- a layer with no tag, or no DEVIATIONS.md;
+- a layer with no tag, or a translation layer with no DEVIATIONS.md (a mod
+  layer whose plugin does only what every mod layer's does keeps none:
+  tools/checks/check_esm_reverts.py#MOD_DEVS names the root layer's
+  entries that state it);
 - a tag two layers share, or one that is a cite prefix of the logs or runs
   (`RESERVED`);
 - a heading that is not an entry's shape, or names another layer's tag;
@@ -147,11 +150,13 @@ def parse(text: str, tag: str | None) -> tuple[list[Entry], list[tuple[int, str]
 
 
 def read(layout: Tree, layer: str) -> tuple[list[Entry], list[tuple[int, str]]]:
-    """A layer's entries and problems; a missing file is a problem."""
+    """A layer's entries and problems. A missing file is a problem, save a
+    mod layer's: one with nothing particular to it keeps none, since the
+    root layer's entries state what every mod layer does (TOOL-0619)."""
     item = layout.layer(layer)
     path = layout.place(item.id, 'deviations')
     if not path.is_file():
-        return [], [(0, 'missing')]
+        return [], ([] if item.mod is not None else [(0, 'missing')])
     return parse(path.read_text(encoding='utf-8'), item.deviations)
 
 

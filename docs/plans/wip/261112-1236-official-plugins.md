@@ -186,8 +186,12 @@ layers share a brief addendum.
   `DEVIATIONS.md` and `DEVS` row for now. It loads after Patch for
   Purists, and its `clash-keep.tsv` judges the four records both write
   (PO6 for this layer).
-- [ ] C2. D4: the standard statement, `esm-reverts` reading it for every
-  mod layer, PO3; the pilot's `DEVIATIONS.md` and `DEVS` row deleted.
+- [x] C2. D4: the standard statement (DEV-CORE-18, DEV-CORE-19,
+  TOOL-0619), `esm-reverts` reading it for every mod layer, PO3; the
+  pilot's and Expansion Delay's `DEVIATIONS.md` and `DEVS` rows deleted.
+  Patch for Purists keeps its own entries, which hold facts of that mod.
+  The shared table covers the header and the renames; the sex splits
+  and journal flags join it when a plugin with dialogue first needs them.
 - [ ] C3. D2, D3, D6: a layer ships in its parent's folder; the paste
   block, `LEEME.txt` and the bundle; PO2.
 - [ ] C4. bcsounds.

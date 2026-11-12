@@ -305,5 +305,5 @@ line in its commit; one superseding another deletes it and its cite
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks the README and Nexus page. (TOOL-0615, TOOL-0616)
 - A mod's Say plays another sound file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file the mod's Say N plays. (TOOL-0610)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
-- Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s. (TOOL-0486, TOOL-0491, TOOL-0492)
+- Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s or core's. (TOOL-0486, TOOL-0491, TOOL-0492, TOOL-0619)
 - The release ships the l10n files (DEC-0147). Own text CC BY-NC-SA 4.0, code MIT; `LEEME.txt` names Bethesda, the Nexus page mostly-AI voices; no upstream credit; a public release ships only own art. (DEC-0469)

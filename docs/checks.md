@@ -619,11 +619,11 @@ and **Rule** (the log entry that holds the why).
 ### `deviations`
 
 - Guards: each layer's `DEVIATIONS.md` holds well-formed, rising entries
-  under its tag.
+  under its tag. A mod layer with nothing particular to it keeps none.
 - Report: none.
 - Fix: edit the layer's `DEVIATIONS.md`.
 - Keep: none.
-- Rule: TOOL-0485.
+- Rule: TOOL-0485, TOOL-0619.
 
 ### `sizes`
 

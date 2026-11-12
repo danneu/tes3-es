@@ -211,3 +211,33 @@ Ours: it plays `Vo\D\M\Flw_DM004.mp3`, as every other Dark Elf male
 follower's "Thank you." does.
 Records: Script devalFollow (`layers/core/keep/esm-drift-keep.tsv`).
 Why: DEC-0609.
+
+## DEV-CORE-18. A mod layer's header names core's plugins and credits the translator (2026-11-12)
+Source: a mod layer's English file names only English masters and its
+own author.
+Ours: every mod layer's plugin names, after the English masters, each of
+core's Spanish plugins a record comes from, in load order
+(tools/mods/generate.py#Generator.header), then the English file at its
+pinned size (tools/mods/overlay.py#records), so the engine refuses the
+plugin without them or before them. Its author is the English one plus
+", traducido por danneu", or the layer's own short line where that is
+over the header's field (`[mod] author` in its layer.toml).
+Records: the Header record of each mod layer's plugin.
+Why: DEC-0479, DEC-0612, TOOL-0619.
+
+## DEV-CORE-19. A mod layer's records take core's renames (2026-11-12)
+Source: a mod layer's English file names topics and cells in English,
+puts its references in interiors under their English names, and loads
+alone.
+Ours: every mod layer's plugin loads on top of its English file and
+names each topic and cell as core does (DEV-CORE-4, DEV-CORE-5). A record
+of an interior core renames is written under the clone's name, each
+vanilla reference on the RefNum of the clone's reference that re-creates
+it (tools/mods/cells.py). The plugin deletes what the English file
+writes under an English name: each topic core renames, and each
+reference in an interior core renames (tools/mods/overlay.py#records).
+Records: the records of each mod layer's plugin that name a topic or
+cell core renames (the `cell-rename`, `clone-ref` and `topic-rename`
+counts of `just esm-reverts <layer>`); `mod-coverage` lists any the
+plugin misses.
+Why: TOOL-0480, TOOL-0483, DEC-0612, TOOL-0619.

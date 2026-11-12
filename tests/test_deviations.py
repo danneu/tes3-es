@@ -96,14 +96,23 @@ class CheckTest(unittest.TestCase):
         path = tree.place(name, part) if part else home / layout.DECLARATION
         return str(path.relative_to(self.root))
 
-    def test_every_layer_needs_a_tag_and_a_file(self) -> None:
-        tree = self.tree('CORE', None)
-        write(tree.place('core', 'deviations'), HEAD + entry('CORE', 1))
+    def test_every_layer_needs_a_tag_and_a_translation_layer_a_file(self) -> None:
+        tree = self.tree('CORE', None, 'B')
         problems, total = deviations.check(tree)
-        self.assertEqual(total, 1)
+        self.assertEqual(total, 0)
         self.assertEqual(problems, [
-            f'deviations: {self.where(tree, "a")}:0 declares no deviations tag',
-            f'deviations: {self.where(tree, "a", "deviations")}:0 missing'])
+            f'deviations: {self.where(tree, "core", "deviations")}:0 missing',
+            f'deviations: {self.where(tree, "a")}:0 declares no deviations tag'])
+
+    def test_a_mod_layer_file_is_still_checked_when_it_has_one(self) -> None:
+        tree = self.tree('CORE', 'A')
+        write(tree.place('core', 'deviations'), HEAD + entry('CORE', 1))
+        write(tree.place('a', 'deviations'), HEAD + entry('CORE', 2))
+        problems, total = deviations.check(tree)
+        self.assertEqual(total, 2)
+        self.assertEqual(problems, [
+            f"deviations: {self.where(tree, 'a', 'deviations')}:11 DEV-CORE-2 names tag CORE; "
+            "this layer's is A"])
 
     def test_a_shared_or_reserved_tag_is_a_problem(self) -> None:
         tree = self.tree('CORE', 'CORE', 'RUN')
