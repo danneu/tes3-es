@@ -56,6 +56,11 @@ topic's DIAL is its own last definition.
 The header names every plugin of the set as a master (`set_header`), so
 the engine refuses the errata without the set, or in another order.
 
+`erratas` judges the log per layer instead (plan/261111-1730): core's
+errata on core's chain alone, and each mod layer's on core and its own
+overlay, re-carrying each record of core's errata the overlay defines
+(`mod_errata`). The build does not ship it yet.
+
 The build plans the whole log on core first and fails on any problem; it
 then reads each mod layer's generated plugin, which its build wrote, so it
 runs after the mod builds and fails when one is missing. The
@@ -1293,9 +1298,20 @@ class Fixed:
     base: Last
     record: Record
     applied: list[Row] = field(default_factory=list)
+    # A mod layer's errata places its lines by the overlay's order, not
+    # core's (`mod_errata`); None takes core's.
+    rank: tuple[int, int] | None = None
 
     def topic(self) -> str:
         return str(self.made.hit.topic.get('id') or '')
+
+    def key(self) -> Key:
+        """The record's identity; a twin only a mod splits shares its male
+        line's `made`, so the record names it."""
+        return key_of(str(self.record.get('type')), self.topic(), str(self.record.get('id')))
+
+    def place(self) -> tuple[int, int]:
+        return self.rank if self.rank is not None else (self.made.hit.plugin, self.made.hit.pos)
 
 
 @dataclass
@@ -1315,21 +1331,27 @@ class Errata:
     # (`against_pfp`); a row that judgment cannot judge is missing. None
     # when no PfP layer is below the log's layer.
     pfp: dict[int, str] | None = None
+    # The keep rows a record yielded by (`judge`).
+    kept: set[tuple[str, str, str]] = field(default_factory=set)
+    # A mod layer's errata carries every record it judges, a yielded or
+    # no-op one unchanged (`mod_errata`); any other only those it fixes.
+    whole: bool = False
 
     def carried(self) -> list[Fixed]:
-        """The records with an applied row, the only ones the errata carries."""
-        return [f for f in self.fixed if f.applied]
+        """The records the errata carries: those with an applied row, or
+        every judged one for a mod layer's (`whole`)."""
+        return [f for f in self.fixed if f.applied or self.whole]
 
     def records(self) -> list[Record]:
         """The plugin's records after its header: the object records, then
         each topic's DIAL and its lines, in core's load order and file
-        order."""
+        order, or a mod layer's lines in the overlay's (`Fixed.rank`)."""
         carried = self.carried()
         things = sorted((f for f in carried if f.made.source.get('type') != DIALOGUE),
                         key=lambda f: (f.made.hit.plugin, str(f.made.source.get('type')),
                                        f.made.hit.pos))
         lines = sorted((f for f in carried if f.made.source.get('type') == DIALOGUE),
-                       key=lambda f: (f.topic().lower(), f.made.hit.plugin, f.made.hit.pos))
+                       key=lambda f: (f.topic().lower(), f.place()))
         out: list[Record] = [strip_private(f.record) for f in things]
         current = None
         for item in lines:
@@ -1503,28 +1525,41 @@ def judge(group: Halves, out: Errata, keep: dict[tuple[str, str, str], str],
 
 
 def errata(made: Plan, mods: ModPlugins, dirs: list[Path], layer: str,
-           keep: dict[tuple[str, str, str], str] | None = None, dials: bool = True) -> Errata:
+           keep: dict[tuple[str, str, str], str] | None = None, dials: bool = True,
+           stale: bool = True) -> Errata:
     """The log on the whole set (DEC-0534): each record a row is on starts
     from its last definition, a mod layer's when one defines it, else
     core's, and is judged whole with its twin (`judge`). A `keep` row that
-    lets no record yield is a problem: it went stale. Without `dials` the
+    lets no record yield is a problem: it went stale. Without `stale` the
+    caller judges that across erratas (`erratas`). Without `dials` the
     carried topics' DIALs are not read: the result only judges."""
     records = mod_records(mods)
     out = Errata([], {}, set(), set(), set(), [], [])
     keep = keep or {}
-    kept: set[tuple[str, str, str]] = set()
     for group in halves(made, records, layer):
-        judge(group, out, keep, kept)
-    for kind, iid, topic in sorted(set(keep) - kept):
-        out.problems.append(Problem('keep', f'{kind} {iid}' + (f' in {topic}' if topic else ''),
-                                    'the errata keep lets this record yield for want of slots, '
-                                    'but it does not lack them: delete the row'))
-    if not dials:
-        return out
+        judge(group, out, keep, out.kept)
+    if stale:
+        out.problems += stale_keep(keep, out.kept)
+    if dials:
+        add_dials(out, mods, dirs, layer)
+    return out
+
+
+def stale_keep(keep: dict[tuple[str, str, str], str],
+               kept: set[tuple[str, str, str]]) -> list[Problem]:
+    """A problem for each `keep` row no record yielded by."""
+    return [Problem('keep', f'{kind} {iid}' + (f' in {topic}' if topic else ''),
+                    'the errata keep lets this record yield for want of slots, '
+                    'but it does not lack them: delete the row')
+            for kind, iid, topic in sorted(set(keep) - kept)]
+
+
+def add_dials(out: Errata, mods: ModPlugins, dirs: list[Path], layer: str) -> None:
+    """The DIAL of each topic `out` carries a line of: the last of `mods`
+    that defines it, else core's."""
     topics = {f.topic().lower() for f in out.carried() if f.made.source.get('type') == DIALOGUE}
     out.dials = core_dials(dirs, layer, topics)
     out.dials.update({k: v for k, v in mod_dials(mods).items() if k in topics})
-    return out
 
 
 # --- the `pfp` column: each row against Patch for Purists alone (TOOL-0556) ----------
@@ -1616,6 +1651,22 @@ def set_header(layer: str | None, count: int) -> Record:
     names only, components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices).
     The set is fixed, so the errata loads after it and nowhere else."""
     layout = tree()
+    built = [layout.out(item.id) / str(item.overlay) for item in layout.descendants(layer)
+             if item.mod is not None]
+    return errata_header(layer, count, [sized(path) for path in built])
+
+
+def sized(path: Path) -> list[Any]:
+    """A master entry: the file's name and the size of its built file, 0
+    before it is built (the engine compares names only,
+    components/esm3/esmreader.cpp#ESMReader::resolveParentFileIndices)."""
+    return [path.name, path.stat().st_size if path.is_file() else 0]
+
+
+def errata_header(layer: str | None, count: int, after: list[list[Any]]) -> Record:
+    """An errata's header: the English masters core's plugins master, in
+    load order, then core's plugins, then the masters `after`."""
+    layout = tree()
     rank = {f'{m}.esm'.lower(): n for n, m in enumerate(layout.masters(layer))}
     english: dict[str, Any] = {}
     base: Record = {}
@@ -1627,13 +1678,10 @@ def set_header(layer: str | None, count: int) -> Record:
                 english.setdefault(name, size)
     masters: list[list[Any]] = [[name, english[name]]
                                 for name in sorted(english, key=lambda n: rank[n.lower()])]
-    built = [layout.out(layer) / f'{d.name}.esp' for d in layout.plugin_dirs(layer)]
-    built += [layout.out(item.id) / str(item.overlay) for item in layout.descendants(layer)
-              if item.mod is not None]
-    masters += [[path.name, path.stat().st_size if path.is_file() else 0] for path in built]
+    masters += [sized(layout.out(layer) / f'{d.name}.esp') for d in layout.plugin_dirs(layer)]
     return {'type': 'Header', 'flags': '', 'version': base.get('version', 1.3),
             'file_type': 'Esp', 'author': AUTHOR, 'description': DESCRIPTION,
-            'num_objects': count, 'masters': masters}
+            'num_objects': count, 'masters': masters + after}
 
 
 def ship(layer: str | None) -> tuple[list[Record], Errata]:
@@ -1663,6 +1711,96 @@ class Refused(ErrataError):
     def __init__(self, problems: list[Problem]) -> None:
         super().__init__(f'{len(problems)} problems')
         self.problems = problems
+
+
+# --- an errata per layer, each on its own chain (plan/261111-1730) -------------------
+
+def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs: list[Path],
+               layer: str, keep: dict[tuple[str, str, str], str]) -> Errata:
+    """A mod layer's errata (plan/261111-1730/D4): the log judged on core
+    and the layer's `overlay` (its name and the records it ships) alone,
+    carrying each record `core`'s errata carries and the overlay defines,
+    with the other half of its split line, whichever layer defines it. A
+    group is judged whole as on the set (`judge`): it takes the fix, or
+    yields and is carried unchanged, a delete as a delete. So wherever
+    core's errata loads, this errata leaves the overlay's records as a
+    build on the set would. Its lines follow the overlay's order, a half the
+    overlay lacks right after its partner, so a line moved by a misplaced
+    core errata goes back behind its own `prev_id`.
+
+    Rejected: carrying only the records a row changes (a misplaced core
+    errata would then undo the mod's other changes, plan/261111-1730/RI5);
+    core's order for the lines (a line placed before its `prev_id` lands
+    elsewhere when core's errata moved that one,
+    components/esm3/infoorder.hpp#InfoOrder::insertInfo)."""
+    name, records = overlay
+    defined = mod_records([overlay])
+    # Where the overlay defines each record: its last definition loads.
+    order = {key: n for n, (key, _rec) in enumerate(keyed(records))}
+    wanted = {f.key() for f in core.carried()}
+    out = Errata([], {}, set(), set(), set(), [], [], whole=True)
+    for group in halves(made, defined, layer):
+        keys = [key_of(str(base.record.get('type')), str(half.hit.topic.get('id') or ''),
+                       str(base.record.get('id'))) for half, base in group]
+        mine = [k for k, (_half, base) in zip(keys, group) if base.layer == name]
+        if not any(k in wanted for k in mine):
+            continue
+        start = len(out.fixed)
+        judge(group, out, keep, out.kept)
+        for half, fixed in enumerate(out.fixed[start:]):
+            fixed.rank = (min(order[k] for k in mine), half)
+    add_dials(out, [overlay], dirs, layer)
+    return out
+
+
+def overlay_records(name: str) -> list[Record]:
+    """A mod layer's overlay as it ships, which its build wrote
+    (tools/mods/generate.py#shipped_json)."""
+    from tools.mods.generate import GenerateError, read_shipped
+    try:
+        return read_shipped(tree(), name)
+    except GenerateError as error:
+        raise ErrataError(f'{error} (`just build {name}`)') from error
+
+
+def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], list[Problem]]:
+    """Each layer's errata, header first, by layer, and the keep rows no
+    errata used: core's carries every row on core's chain
+    (plan/261111-1730/D2); each mod layer below that defines a record
+    core's carries has its own (plan/261111-1730/D3 and D4), which reads
+    its own overlay and no other mod's (plan/261111-1730/I7). A log the
+    plan refuses any row of is an error."""
+    layout = tree()
+    rows = read(layout.path(layer, 'errata'))
+    dirs, root = layout.plugin_dirs(layer), layout.layer(layer).id
+    made = plan(rows, dirs)
+    if made.problems:
+        raise Refused(made.problems)
+    keep = read_keep(layout.place(layer, 'errata-keep'))
+    core = errata(made, [], dirs, root, keep, stale=False)
+    core.rows = rows
+    body = core.records()
+    out = {root: ([errata_header(layer, len(body), [])] + body, core)}
+    stem = layout.errata_plugin(layer)
+    for item in layout.descendants(layer):
+        if item.mod is None:
+            continue
+        records = overlay_records(item.id)
+        result = mod_errata(made, (item.id, records), core, dirs, root, keep)
+        if not result.fixed and not result.problems:
+            continue  # plan/261111-1730/D1: nothing to carry, no errata
+        result.rows = rows
+        body = result.records()
+        # Its English mod with the size the overlay names it by.
+        english = next((m for m in records[0].get('masters') or []
+                        if str(m[0]).lower() == item.mod.lower()), [item.mod, 0])
+        after = [sized(layout.out(layer) / f'{stem}.esp'), list(english),
+                 sized(layout.out(item.id) / str(item.overlay))]
+        out[item.id] = ([errata_header(layer, len(body), after)] + body, result)
+    kept: set[tuple[str, str, str]] = set()
+    for _records, result in out.values():
+        kept |= result.kept
+    return out, stale_keep(keep, kept)
 
 
 def report(result: Errata) -> list[str]:

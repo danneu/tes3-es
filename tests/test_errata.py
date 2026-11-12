@@ -686,6 +686,169 @@ class BaseCheckTest(ErrataFixture):
         self.assertEqual(self.found(plugin), ['dial'])
 
 
+class LayerFixture(Fixture):
+    """plan/261111-1730: an errata per layer, each judged on its own chain."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        for item in self.MODS:
+            self.overlay(item.id)
+
+    def overlay(self, layer: str, *records: Record) -> None:
+        """A mod layer's overlay as it ships: core's chain, then its English mod."""
+        tree = layout.tree()
+        head = header('Morrowind', 'Tribunal')[0]
+        head['masters'] += [['Morrowind (es).esp', 0], ['Tribunal (es).esp', 0],
+                            [tree.layer(layer).mod, 11]]
+        write(generate.shipped_json(tree, layer), json.dumps([head, *records]))
+
+    def erratas(self) -> dict[str, tuple[list[Record], gen.Errata]]:
+        out, stale = gen.erratas('core')
+        self.assertEqual(stale, [])
+        return out
+
+    def loaded(self, *plugins: list[Record]) -> dict[gen.Key, Record]:
+        """The last definition of each record once `plugins` load in order."""
+        state: dict[gen.Key, Record] = {}
+        for records in plugins:
+            state.update(gen.keyed(records))
+        return state
+
+    def core(self) -> list[Record]:
+        return [r for name in ('Morrowind (es)', 'Tribunal (es)') for r in self.spanish[name]]
+
+
+class LayerErrataTest(LayerFixture):
+    MODS = (PFP, ED)
+
+    def test_cores_errata_carries_every_row_on_cores_chain(self) -> None:
+        # plan/261111-1730/D2: the mod's own fix of line 2 does not touch core's errata.
+        self.log(ROW, ROW_2)
+        self.overlay('pfp', topic(), line_2(filters=[race(0, 'Less')]))
+        records, result = self.erratas()['core']
+        self.assertEqual([r['id'] for r in records[1:]], ['Hello', '1', '1F', '2'])
+        self.assertEqual(records[4]['filters'], [race(0)])
+        self.assertEqual((result.applied, result.yielded), ({2, 3}, set()))
+        self.assertEqual(records[0]['masters'],
+                         [['Morrowind.esm', 7], ['Tribunal.esm', 7], ['Morrowind (es).esp', 0],
+                          ['Tribunal (es).esp', 0]])
+
+    def test_a_mod_errata_masters_its_chain_and_cores_errata(self) -> None:
+        # plan/261111-1730/D3: no other mod layer's plugin, whatever the layer loads after.
+        self.log(ROW_2)
+        self.overlay('pfp', topic(), line_2(speaker_race='Nord'))
+        self.overlay('ed', topic(), line_2(speaker_race='Dunmer'))
+        out = self.erratas()
+        self.assertEqual(out['ed'][0][0]['masters'],
+                         [['Morrowind.esm', 7], ['Tribunal.esm', 7], ['Morrowind (es).esp', 0],
+                          ['Tribunal (es).esp', 0], ['Fe de erratas (es).esp', 0],
+                          ['Expansion Delay.ESP', 11], ['Expansion Delay (es).esp', 0]])
+        self.assertEqual([r['speaker_race'] for r in out['ed'][0][2:]], ['Dunmer'])
+        self.assertEqual([r['speaker_race'] for r in out['pfp'][0][2:]], ['Nord'])
+
+    def test_a_layer_that_defines_no_logged_record_has_no_errata(self) -> None:
+        # plan/261111-1730/D1; a record no row is on is not carried either.
+        self.log(ROW_2)
+        self.overlay('pfp', topic(), info('0', '', [race(3)]))
+        self.assertEqual(sorted(self.erratas()), ['core'])
+
+    def test_a_mod_errata_recarries_each_record_of_cores_the_overlay_defines(self) -> None:
+        # plan/261111-1730/D4: fixed, held already (no-op) or yielded, the overlay's record
+        # is carried, so a core errata loaded after the overlay undoes
+        # nothing of the mod's.
+        self.log(ROW_2)
+        cases = {'applied': (line_2(prev_id='X', speaker_race='Nord'),
+                             line_2(prev_id='X', speaker_race='Nord', filters=[race(0)])),
+                 'no-op': (line_2(filters=[race(0)]), line_2(filters=[race(0)])),
+                 'yielded': (line_2(filters=[race(0, 'Less')]), line_2(filters=[race(0, 'Less')])),
+                 'deleted': (line_2(flags='DELETED'), line_2(flags='DELETED'))}
+        for fate, (mine, carried) in cases.items():
+            with self.subTest(fate=fate):
+                self.overlay('pfp', topic(), mine)
+                out = self.erratas()
+                records, result = out['pfp']
+                self.assertEqual(records[1:], [topic(), carried])
+                state = {'applied': result.applied, 'no-op': result.noop}.get(fate, result.yielded)
+                self.assertEqual(state, {2})
+                core = out['core'][0][1:]
+                for order in ((core, [topic(), mine]), ([topic(), mine], core)):
+                    end = self.loaded(self.core(), *order, records[1:])
+                    self.assertEqual(end[gen.key_of(gen.DIALOGUE, 'Hello', '2')], carried)
+
+    def test_linked_lines_follow_the_overlays_order(self) -> None:
+        # The overlay moved line 0 after line 2: the errata writes 2 first,
+        # so a line moved by a misplaced core errata goes back behind its
+        # prev_id. Core's errata keeps core's order.
+        self.log(ROW_ID, ROW_2)
+        self.overlay('pfp', topic(), line_2(prev_id='1F'), info('0', '2', [race(3)]))
+        out = self.erratas()
+        self.assertEqual([r['id'] for r in out['core'][0][2:]], ['0', '2'])
+        self.assertEqual([(r['id'], r['prev_id']) for r in out['pfp'][0][2:]],
+                         [('2', '1F'), ('0', '2')])
+
+    def test_a_split_lines_halves_across_core_and_a_mod_land_or_yield_together(self) -> None:
+        # plan/261111-1730/PO6: the overlay defines only the twin core split; the group is
+        # judged whole, the male half from core's record.
+        self.log(ROW)
+        for twin, fixed in ((info('1F', '1', [race(2), sex(1)], 'argoniana'), True),
+                            (info('1F', '1', [race(7), sex(1)], 'argoniana'), False)):
+            with self.subTest(fixed=fixed):
+                self.overlay('pfp', topic(), twin)
+                out = self.erratas()
+                records = out['pfp'][0][1:]
+                self.assertEqual([r['id'] for r in records], ['Hello', '1', '1F'])
+                end = self.loaded(self.core(), out['core'][0][1:], [topic(), twin], records)
+                values = [end[gen.key_of(gen.DIALOGUE, 'Hello', i)]['filters'][0]['value']['data']
+                          for i in ('1', '1F')]
+                self.assertEqual(values, [1, 1] if fixed else [2, 7])
+
+    def test_a_twin_only_a_mod_splits_lands_or_yields_with_its_male_line(self) -> None:
+        # plan/261111-1730/PO6: core keeps line 0 whole; the mod splits it.
+        self.log(row('filters[0].value.data', 3, 1))
+        for data, fixed in ((3, True), (5, False)):
+            with self.subTest(fixed=fixed):
+                halves = [info('0', '', [race(3), sex(0)]), info('0F', '0', [race(data), sex(1)])]
+                self.overlay('pfp', topic(), *halves)
+                out = self.erratas()
+                records = out['pfp'][0][1:]
+                self.assertEqual([r['id'] for r in records], ['Hello', '0', '0F'])
+                end = self.loaded(self.core(), out['core'][0][1:], [topic(), *halves], records)
+                values = [end[gen.key_of(gen.DIALOGUE, 'Hello', i)]['filters'][0]['value']['data']
+                          for i in ('0', '0F')]
+                self.assertEqual(values, [1, 1] if fixed else [3, 5])
+
+    def test_a_keep_row_no_errata_uses_is_stale(self) -> None:
+        # The keep serves whichever errata lacks the slots.
+        self.log(f'DialogueInfo\t0\t\tfilters[1]\tnull\t{cap(1)}\tw\te')
+        keep = self.tree.place('core', 'errata-keep')
+        write(keep, 'DialogueInfo\t0\t\tthe mod keeps it off\n')
+        full = [race(3)] + [sex(0) | {'index': n} for n in range(1, gen.SLOTS)]
+        self.overlay('pfp', topic(), info('0', '', full))
+        out, stale = gen.erratas('core')
+        self.assertEqual((stale, out['pfp'][1].yielded), ([], {2}))
+        self.overlay('pfp', topic(), info('0', '', [race(3)]))
+        self.assertEqual([p.kind for p in gen.erratas('core')[1]], ['keep'])
+
+
+class AddedLayerTest(LayerFixture):
+    """plan/261111-1730/PO7 and I7: a tree that gains the Expansion Delay layer."""
+
+    MODS = (PFP,)
+
+    def test_adding_a_mod_layer_changes_no_other_layers_errata(self) -> None:
+        self.log(ROW, ROW_2)
+        self.overlay('pfp', topic(), line_2(speaker_race='Nord'))
+        before = {name: json.dumps(records) for name, (records, _r) in self.erratas().items()}
+        self.assertEqual(sorted(before), ['core', 'pfp'])
+        added = build(self.root, ED)
+        with layout.override(added):
+            # Expansion Delay redefines the same line its own way.
+            self.overlay('ed', topic(), line_2(filters=[race(0, 'Less')]))
+            after = {name: json.dumps(records) for name, (records, _r) in self.erratas().items()}
+        self.assertEqual(sorted(after), ['core', 'ed', 'pfp'])
+        self.assertEqual({k: v for k, v in after.items() if k != 'ed'}, before)
+
+
 class ErrataObjectTest(ErrataFixture):
     def test_a_mods_object_is_the_base_whatever_the_case(self) -> None:
         self.objects = {('Morrowind (es)', '19_Npc.json'): [npc('fargoth', 'Fargoth')]}

@@ -87,9 +87,13 @@ earlier owner call go to the owner.
   Today the errata masters every plugin of the set, so it ships only in
   the bundle. The owner ruled that 0.0.7 gives a player the fixes with any
   set of mods, in a way that holds for many more mod layers: each layer
-  ships its own errata, loaded right after its plugin. A plan is being
-  drafted; the errata's name is still open. A later idea: send its rows
-  to Patch for Purists' author.
+  ships its own errata, loaded right after its plugin. The plan is
+  `docs/plans/impl/261111-1730-errata-per-layer.md`; it also renames the
+  errata for players to "correcciones extra". Its first commit is in:
+  the build can judge each layer's errata on its own chain
+  (`tools/build/errata.py#erratas`), but still ships the one errata in
+  the bundle until the next commit. A later idea:
+  send its rows to Patch for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
   Where OpenMW clips with no ellipsis (repair, recharge, quick-key magic,
   magic menu), check the 33 names that clipped in 0.0.4 in their new
