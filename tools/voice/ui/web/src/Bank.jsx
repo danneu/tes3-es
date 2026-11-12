@@ -404,7 +404,8 @@ function Row(props) {
           </div>
           <Show when={f.has_spanish}>
             <div class="row-prov" classList={{ "row-prov-warn": !!f.voice_mismatch }}>
-              {"made with " + (f.voice_name || "an unrecorded voice") +
+              {f.actor ? "an actor's recording" :
+                "made with " + (f.voice_name || "an unrecorded voice") +
                 (f.voice_mismatch ? " -- not the voice its tone uses" : "")}
             </div>
           </Show>

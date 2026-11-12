@@ -113,12 +113,13 @@ def refuse_split_twins(entry: dict[str, Any]) -> None:
 
 
 def refuse_over_actor(path: str, made: dict[str, Any] | None) -> None:
-    """Refuse to put a take over an actor's recording: a person's work is
-    replaced only on purpose, by dropping it first (`just voice-drop`)."""
+    """Refuse to put a take or a no-speech mark over an actor's recording:
+    a person's work is replaced only on purpose, by dropping it first
+    (`just voice-drop`)."""
     if made and made.get("tool") == store.ACTOR_TOOL:
         raise ApiError(
             f"{path} is an actor's recording; to replace it, drop it first "
-            f"(`just voice-drop`), then use the take", status=409)
+            f"(`just voice-drop`)", status=409)
 
 
 def refuse_video_mark(entry: dict[str, Any]) -> None:
@@ -996,7 +997,8 @@ class State:
             "voice_name": made_voice_name,
             "voice_stale": voice_stale(has_spanish, entry["spanish"] or "", source_text),
             "generated_text": generated_text if isinstance(generated_text, str) else None,
-            "voice_mismatch": voice_mismatch(
+            # A recording was made with no voice, so it has none to mismatch.
+            "voice_mismatch": made.get("tool") != store.ACTOR_TOOL and voice_mismatch(
                 has_spanish, made_voice_id, tone.voice.get("voice_id") or None
             ),
             # Each candidate carries `unheard` (the module's `unheard`).
@@ -1964,6 +1966,7 @@ class State:
         """Replace a clip with a no-speech mark: the line keeps its English audio."""
         entry, bundle = self.writing(path)
         refuse_video_mark(entry)
+        refuse_over_actor(entry["path"], bundle.store.provenance_for(entry["path"]))
         clips.drop(entry["path"], bundle.voiced_lines(), bundle.spanish_root,
                    bundle.store, bundle.audio_cache, tones_path=bundle.tones_path)
         bundle.audio_cache.save()

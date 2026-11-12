@@ -105,7 +105,9 @@ def silence_profile(path: Path, duration: float, noise_db: float = -40.0,
 
 
 def normalize(source: Path, destination: Path, target_loudness: float) -> None:
-    """Write a mono 44.1 kHz 64 kbps mp3 loudness-matched to the English file."""
+    """Write a mono 44.1 kHz 64 kbps mp3 loudness-matched to the English
+    file: the first sound track alone, with none of the source's tags or
+    cover art, which a person's recording may carry (its date, its device)."""
     destination.parent.mkdir(parents=True, exist_ok=True)
     filters = f"loudnorm=I={target_loudness:.2f}:TP=-1.5:LRA=11"
     command = [
@@ -117,6 +119,10 @@ def normalize(source: Path, destination: Path, target_loudness: float) -> None:
         "-y",
         "-i",
         str(source),
+        "-map",
+        "0:a:0",
+        "-map_metadata",
+        "-1",
         "-af",
         filters,
         "-ac",

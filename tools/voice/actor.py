@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     state = server.State(server.REPO_ROOT, server.mw_data_dir(), tool="voice-actor")
     try:
         done = state.install_recording(args.clip, args.file)
-    except server.ApiError as error:
+    except (server.ApiError, RuntimeError) as error:  # a refusal, or ffmpeg could not read it
         print(f"voice-actor: {error}", file=sys.stderr)
         return 1
     print(f"voice-actor: {done['path']} is now the recording "

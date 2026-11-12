@@ -128,8 +128,13 @@ class ReviewTests(ReviewCase):
         with self.assertRaises(server.ApiError) as refused:
             self.state.promote(path, self.af3)
         self.assertIn("voice-drop", str(refused.exception))
+        # Nor does a no-speech mark, one key on the review card.
+        with self.assertRaises(server.ApiError):
+            self.state.clip_to_no_speech(path, "grunt")
         self.assertEqual(file.read_bytes(), b"actor")
         self.assertEqual((self.bundle.store.provenance_for(path) or {})["tool"], "actor")
+        # It was made with no voice, so the bank does not call it a mismatch.
+        self.assertFalse(self.state.file_json(self.state.entry(path))["voice_mismatch"])
 
     def test_installing_a_recording_publishes_it_as_the_actors(self) -> None:
         path = "a/f/Hlo_AF003.mp3"
