@@ -110,7 +110,9 @@ core's names too: a renamed interior's is written under its clone's name
 (DEV-PFP-7), an exterior's carries core's name for its grid, a door's
 destination names the clone, and a path grid names its cell as core does.
 Records: PfP's records that name a topic or cell core renames
-(tools/mods/renames.py#Maps, tools/mods/cells.py#World).
+(tools/mods/renames.py#Maps, tools/mods/cells.py#World; the
+`cell-rename`, `cell-value` and `topic-rename` counts of
+`just esm-reverts pfp`).
 Why: TOOL-0480, TOOL-0483; core's renames are DEV-CORE-4 and DEV-CORE-5.
 
 ## DEV-PFP-7. PfP's references in a renamed interior sit on core's clone (2026-10-24)

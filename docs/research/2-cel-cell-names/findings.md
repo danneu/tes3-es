@@ -125,7 +125,8 @@
     `Morrowind (es)/01_GameSetting.json`.
   - esm-reverts: `excused: cell-rename 1354 (DEV-CORE-4)`, 1200 of them
     the DELETED records.
-  - Cell values that differ from their master slot: 1965 (1450
+  - Superseded by F12, which pairs infos as `esm-reverts` does. Cell
+    values that differ from their master slot: 1965 (1450
     `speaker_cell`, 150 NotCell, 105 GetPCCell, 131 ShowMap, 108
     PositionCell, 20 AiFollowCell, 1 PlaceItemCell); 2898 equal; 1050
     more in twins and re-created infos that no master holds by id.
@@ -574,3 +575,85 @@
   there already); the short ones match the counts above. Sentence case
   and `just ctx` on one line print the same; ctx took about 0.3 s more.
 - Next action: plan roadmap B2.
+
+### F12 -- every cell value against its master slot (B2's inventory)
+
+- Status: observed by read-only scratch runs and a reviewer's independent
+  scans; supersedes F4's count of differing cell values.
+- Date and investigator: 2026-11-12; the subagent that drafted
+  `plan/261112-2029`, then its reviewer.
+- Commit and worktree state: 99a3fc4e; dumps in tmp/en from the last
+  `align`; the mod layers' built records from the last `just check`.
+- Commands, inputs, or reproduction: scratch scripts (not kept) that
+  wrapped the check's own pairing in
+  `tools/checks/check_esm_reverts.py`: `info_diff` (each info and its
+  chosen master partner), `cell_ok` (travel and AI cells) and `ref_diff`
+  (each door against its vanilla reference), plus every plugin Script
+  against the last master's. Each read script cell arguments with
+  `tools/checks/cell_refs.py#script_refs` and judged each differing value
+  with the predicate below. A second pass followed each Female copy and
+  player-sex twin through `copy_of` to its original's partner. The
+  reviewer scanned every string leaf equal to a cell or region name, the
+  path grids by OpenMW's interior rule, the cell filter shapes and the
+  partner ties.
+- Measurements, core. A value differs from its master slot in:
+
+  | Slot | Differs (on copies and twins) |
+  | --- | ---: |
+  | Info `speaker_cell` | 1866 (178) |
+  | Info NotCell filter (no core info has a Cell filter) | 164 (9) |
+  | Result script ShowMap / PositionCell / AiFollowCell | 136 (5) / 20 (1) / 26 (6) |
+  | Script GetPCCell / PositionCell / ShowMap / PlaceItemCell | 105 / 91 / 3 / 1 |
+  | Door destination | 2249 |
+  | Npc travel destination / AI package | 21 / 2 |
+  | Values, total | 4684 |
+  | DELETED Cell (an English interior name) | 1200 |
+  | Live interior no master defines (1196 clones, 4 stubs) | 1200 |
+  | Interior path grid no master defines | 1111 |
+  | Exterior path grid whose `cell` differs | 28 |
+  | Named exterior whose name differs | 49 |
+  | Region name / `sDefaultCellname` / `sStartCell` | 16 / 1 / 1 |
+  | Records, total | 3606 |
+
+  The copies and twins are 3963 twins and 101 Female copies. The 91st
+  script PositionCell is `ColonySeler`'s, whose vanilla line puts the
+  cell first (`PositionCell "Raven Rock, Bar" 4480 ...`). No info adds a
+  speaker cell its master lacks; no cell filter differs from its master
+  in index, type, function, comparison or value (107 infos); no other
+  record field holds a cell name. The 28 exterior grids differ from their
+  master grid only in `cell` ((18,3) "Wolverine Hall" to "Pabellón del
+  Carcayú"); the check keyed every grid with `cell` text as an interior,
+  so it never compared them.
+- Measurements, mod layers: with info cell slots compared, pfp's infos
+  differ in 410 values (296 speaker cells, 71 NotCell, 36 ShowMap, 6
+  PositionCell, 1 AiFollowCell), masterindex's in 12 (1 speaker cell, 10
+  PositionCell, 1 ShowMap), the other eight layers' in none.
+- Observation, one predicate explains every difference: some rename pair
+  (English, Spanish), case folded, has the Spanish name equal to our
+  value and the English name equal to the master value (an exact slot)
+  or starting with it (a prefix slot). Core's pairs are the rows of
+  `layers/core/tables/cell-names.tsv`, each Region's master and Spanish
+  names, and `sDefaultCellname`'s (26 ms to build); they are the check's
+  old `cell_pairs` plus the two Vor Lair rows and Wilderness. A mod
+  layer's are `tools/mods/renames.py#Maps.cell_pairs`. Seven values need
+  the prefix half: ShowMap "Dren" (the engine's first word of bare
+  `ShowMap Dren Plantation`) and "Solstheim, Gyldenhul". The table has no
+  key with two values and no value with two keys.
+- Observation, a naive strict comparison makes two artifacts. A master's
+  bare ShowMap argument against our quoted one (`ShowMap Ghostgate`,
+  `ShowMap "Puerta Espiritual"`, 25 infos) reads as logic drift, and cell
+  slots in the partner choice flip it among master infos that share an
+  id (five lines, info 100781054114564566). Masking a cell argument out of
+  the logic and leaving cells out of the partner choice removes both; 114
+  infos tie on the cell-blind count, and in none do the tied candidates
+  differ in a cell slot.
+- Observation, `sStartCell`: DEC-0184 keeps it verbatim as a cell name;
+  OpenMW reads it only in the editor
+  (`references/openmw/apps/opencs/model/world/defaultgmsts.cpp`); its
+  value is the table's row for "Cavern of the Incarnate".
+- Inference: F4's slot counts (1450 speaker cells, 150 NotCell, 128
+  ShowMap, 18 result PositionCell) paired infos by id only and missed
+  re-created infos, partners across topics and copies. A cell value
+  reverts from the slot the check pairs it with, so one iterator should
+  serve the check and the revert.
+- Next action: `plan/261112-2029`.

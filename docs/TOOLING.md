@@ -577,7 +577,7 @@ Rejected: whole-string flag rows; fingerprinting every field; a whole effects li
 
 ## TOOL-0478. esm-reverts compares script ids (2026-10-23, extends esm-reverts)
 
-Rule: Once the masked logic matches, `esm-reverts` compares a script's or result script's non-visible quoted strings with the master's, in order: ids, exact-cell arguments, AddTopic arguments and Say sound paths, ignoring case and slash direction. Only a topics.tsv rename or a mapped cell rename (interior clone, named exterior grid, region name) passes. MessageBox, Choice and Say text is left out; GetPCCell and ShowMap arguments are cell-parity's.
+Rule: Once the masked logic matches, `esm-reverts` compares a script's or result script's non-visible quoted strings with the master's, in order: ids, AddTopic arguments and Say sound paths, ignoring case and slash direction. Only a topics.tsv rename passes. MessageBox, Choice and Say text is left out; a cell function's arguments are cell values (TOOL-0633).
 
 Why: the logic mask hid every literal, so `ModPCFacRep "Imperial Legión"` passed; OpenMW ignores an unknown faction id silently, so three BM_MoonSugar lines never moved the Legion reputation.
 
@@ -1605,3 +1605,11 @@ Rule: a tool that needs a Spanish cell name asks `tools/tree/cell_table.py` for 
 Why: at research/2 roadmap C1 the Cell records go back to English, and a tool reading their names would go blind without failing (research/2/F11).
 
 Rejected: one answer for every reader (spell meets 42 unknown English words; protect would drop 67 kept names); a source sweep in place of behavioral tests.
+
+## TOOL-0633. `esm-reverts` compares every cell value with its master (2026-11-12, plan/261112-2029, amends TOOL-0478)
+
+Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. Until research/2 roadmap C1 (C2 for a mod layer), a difference passes as `cell-value` only when it renames a cell the master value names, or starts if a prefix.
+
+Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12).
+
+Rejected: a ratchet; cell-parity's cover; a new check.

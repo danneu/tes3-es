@@ -303,14 +303,19 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: every non-text value equals the GOG masters, save the excuses
   the code makes, each tied to a DEVIATIONS entry; every info's `prev_id`
-  and `next_id` names an info of its topic.
+  and `next_id` names an info of its topic. Every cell value (speaker
+  cell, cell filter, script cell argument, door, travel and AI cell)
+  equals the master's in the same slot, save today's renames, counted as
+  `cell-value` until research/2 roadmap C1.
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit. A `(link)` finding takes the English master's link
-  for that info.
+  for that info. A cell finding (`.speaker_cell`, `(cells)`,
+  `.destination.cell`, a travel or AI `.cell`) takes the master's value,
+  or the Spanish name of the master's cell's `cell-names` row.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
-- Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562.
+- Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562, TOOL-0633.
 
 ### `cell-stubs`
 

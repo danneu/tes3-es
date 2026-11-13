@@ -78,9 +78,11 @@ cell's Spanish name for its English one
 (tools/tree/cel_files.py#build).
 Records: each DELETED Cell record of the plugins and its clone, with the
 deleted references `just cell-stubs` checks
-(tools/checks/check_cell_stubs.py#check); the Script records and lines
-whose cell arguments name a renamed cell, exterior or region
-(tools/checks/check_esm_reverts.py#cell_pairs).
+(tools/checks/check_cell_stubs.py#check); every cell value that names a
+renamed cell, exterior or region: speaker cells, cell filters, script
+cell arguments, doors, travel and AI cells (the `cell-rename` and
+`cell-value` counts of `just esm-reverts`,
+tools/checks/check_esm_reverts.py#CellPairs).
 Why: DEC-0162, DEC-0236, DEC-0351.
 Cost: a game saved with the English names drops its state in the renamed
 interiors (references/openmw f4bec41
@@ -239,8 +241,8 @@ it (tools/mods/cells.py). The plugin deletes what the English file
 writes under an English name: each topic core renames, and each
 reference in an interior core renames (tools/mods/overlay.py#records).
 Records: the records of each mod layer's plugin that name a topic or
-cell core renames (the `cell-rename`, `clone-ref` and `topic-rename`
-counts of `just esm-reverts <layer>`); `mod-coverage` lists any the
+cell core renames (the `cell-rename`, `cell-value`, `clone-ref` and
+`topic-rename` counts of `just esm-reverts <layer>`); `mod-coverage` lists any the
 plugin misses.
 Why: TOOL-0480, TOOL-0483, DEC-0612, TOOL-0619.
 
