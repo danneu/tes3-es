@@ -57,10 +57,18 @@ command-line tool in `danmw` (`research/1/D3`, roadmap B).
 Owned by `docs/research/2-cel-cell-names/`. The owner chose on 2026-11-12
 to replace the Spanish clones of renamed interiors (DEC-0162) with
 OpenMW's `.cel` files (`research/2/D1`), so that an untranslated mod's
-interior edits land in the right cell. Research only so far: nothing in
-the tree changes until its gate G1 passes. Its index row names the next
-task. Open for the owner: what to do about saves from 0.0.7
-(`research/2/D2`), once its save test has run.
+interior edits land in the right cell. Its gate G1 passed on 2026-11-12:
+two game tests showed a `.cel` row on every screen that names a cell and
+an English plugin's cells merging under their Spanish names
+(`research/2/F3`, `F6`). Its roadmap holds the slices and its index row
+names the next one. The owner also ruled that region names move to
+`.cel` rows (`research/2/D3`) and that saves from 0.0.7 are not carried
+over (`research/2/D2`). Slice A1 landed (`plan/261112-1733`,
+TOOL-0630): `layers/core/tables/cell-names.tsv` holds each renamed
+cell's English and Spanish names, and `cell-names` checks it against the
+records. No plugin has changed yet, and nothing reads the table in a
+build. Until the records revert (roadmap C1), a cell rename also edits
+its row; the check names it.
 
 ## Open owner calls
 
@@ -124,8 +132,7 @@ earlier owner call go to the owner.
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
   name led to 106 renames, made with `rename_cell.py`; prose and signs
-  follow. The cell table of `docs/plans/wip/261112-1733-core-cell-table.md`
-  must copy those rows (its `cell-names` check lists them). Left, each
+  follow. The cell table holds those names (TOOL-0630). Left, each
   for the owner or that work:
   "Solstheim, Domo" is the proper name Domme, which a clone cannot take
   while the English record is deleted beside it; "Vivec, Hall

@@ -448,6 +448,19 @@ class ChecksTests(unittest.TestCase):
                          ({'problems': 0, 'stale': 0}, True))
         self.assertFalse(checks.metrics('phrase-forms', 'phrase-forms: 0 problems, 1 stale (2 kept)', '')[1])
 
+    def test_cell_names_is_a_gate_in_the_check_set(self) -> None:
+        commands = checks.commands_for('core')
+        self.assertEqual(commands['cell-names'],
+                         ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', 'core'])
+        # It reads the English dumps `align` writes.
+        self.assertEqual(checks.after_of('cell-names', commands), ('align',))
+        self.assertEqual(checks.metrics('cell-names', 'cell-names: 0 problems, 3 rows\n', ''),
+                         ({'problems': 0}, True))
+        failing = "cell-names: missing 'X' -- no row\ncell-names: 1 problems, 3 rows\n"
+        self.assertEqual(checks.metrics('cell-names', failing, ''), ({'problems': 1}, False))
+        with self.assertRaises(ValueError):
+            checks.metrics('cell-names', 'cell-names: done\n', '')
+
     def test_errata_is_a_gate_in_the_check_set(self) -> None:
         self.assertEqual(checks.commands_for('core')['errata'],
                          ['python3', '-m', 'tools.checks.errata', '--layer', 'core'])

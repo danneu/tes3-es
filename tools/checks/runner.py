@@ -283,6 +283,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # cells its English covers (value level, no record ids;
         # tools/checks/cell_parity.py).
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
+        # The cell-names table keys every row on a master's spelling of a
+        # cell, holds values the engine can show and no two alike, and,
+        # until the cells revert, equals what the records derive
+        # (tools/tree/cell_names.py). It reads the English dumps.
+        'cell-names': ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],
         # Each Spanish plugin masters the Spanish plugins loaded before it,
@@ -1059,6 +1064,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'box-says': ('problems', r'^box-says: (\d+) problems, \d+ rows$'),
         'videos': ('problems', r'^videos: (\d+) problems, \d+ lines$'),
         'characters': ('problems', r'^characters: (\d+) problems, \d+ characters$'),
+        'cell-names': ('problems', r'^cell-names: (\d+) problems, \d+ rows$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

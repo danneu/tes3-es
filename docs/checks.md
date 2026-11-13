@@ -92,6 +92,23 @@ and **Rule** (the log entry that holds the why).
   note `<DEV id>: <why>`).
 - Rule: DEC-0236.
 
+### `cell-names`
+
+- Guards: `layers/core/tables/cell-names.tsv`, the name the player sees
+  for each cell by its English name: its format, each key spelled as the
+  last master record spells the cell, no key twice, values the `.cel`
+  file can carry, the sort order, and no two cells showing one name.
+  Until the cells go back to English (research/2 roadmap C1), the table
+  must also equal what the records derive, plus the hand rows of
+  unpaired interiors.
+- Report: none.
+- Fix: edit the row. After a cell rename (`rename_cell.py`), copy the
+  value a `drift` or `missing` finding names. An `extra` row is a hand
+  row only when its key is an English interior nothing pairs and its
+  value a renamed Spanish interior no other row names.
+- Keep: none.
+- Rule: TOOL-0630.
+
 ### `typecheck`
 
 - Guards: an item name keeps its kind ("Ring" is no "Túnica").

@@ -70,7 +70,8 @@ the owner. Dialogue links and the vanilla setup wait on their audits.
 ## Unscoped
 
 - [ ] Renamed cells in vanilla. T5 found the risk real but untested in
-  play (H4, F9, F14).
+  play (H4, F9, F14). `2/D1` selects removing the clones; recheck this
+  line against research 2's outcome on resuming.
 - [x] PfP's references into the Spanish plugins resolve: the three
   Spanish plugins carry the master flag (D6, F18). TOOL-0561.
 - [ ] No info text over 512 bytes, and a check holds the limit. Gated

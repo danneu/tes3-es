@@ -1,0 +1,198 @@
+# Cell names through `.cel` files
+
+Research started: 2026-11-12.
+
+- [findings.md](findings.md) -- the append-only evidence chain.
+- [decisions.md](decisions.md) -- the auditable decision log.
+- [roadmap.md](roadmap.md) -- the provisional order of implementation slices.
+
+## Purpose
+
+This doc owns one question: how to move every Spanish cell name out of the
+plugins' cell records and into OpenMW's `<plugin>.cel` files, so that each
+cell keeps its English id and only the shown name is Spanish.
+
+Today a renamed interior is a Spanish clone beside DELETED records for
+every vanilla reference of the English cell (DEC-0162, DEC-0351). The
+owner chose to replace that with `.cel` (D1). This doc finds what must be
+true in game before the change, what the change deletes, and in what
+order it lands.
+
+The boundary:
+
+- The player reads the same Spanish place names as today, wherever a place
+  name shows.
+- OpenMW is the only engine in scope. Vanilla support is parked
+  (`1/README.md`); what `.cel` means for it is an open question here, not a
+  constraint.
+- Topic ids are out of scope. They are renamed by another mechanism and
+  need their own research if they are to change.
+
+## Investigation rules
+
+- A claim about what OpenMW does names the file and symbol in
+  `references/openmw` at its pinned commit. A claim about what the player
+  sees names a game run: the build, the steps and what showed.
+- A smoke build lives under `experiments/` in this folder and never writes
+  `layers/core/plugins/`.
+- A slice that retires DEC-0162 or DEC-0351 adds the DECISIONS entry that
+  replaces it and fixes the DIGEST lines in the same commit (AGENTS.md).
+- Each check a slice deletes names what now makes its error impossible, or
+  the check that replaces it.
+
+## Trigger and current evidence
+
+On 2026-11-12 a Nexus Mods user asked whether the translation works with
+Morrowind Rebirth. It does not, and the cause is structural: Rebirth edits
+interiors under their English names, while the translation moves each
+renamed interior to a Spanish-named clone and empties the English one. The
+same holds for any untranslated mod that edits a renamed interior.
+
+OpenMW already has a display-only map for cell names, loaded like the
+`.top` files the release ships (F1). The source reading says it covers
+every place the interface shows a cell name. Nothing has run in game yet.
+
+Release 0.0.7, the first public release, went out the same day
+(STATUS.md), so few players hold saves yet.
+
+## Current hypotheses
+
+### H1 -- a `.cel` row shows the Spanish name everywhere the player reads a cell name
+
+F1 found every interface use behind the `#{sCell=...}` tag. Confirmed if
+the smoke build (T1) shows the Spanish name on the door tooltip, the HUD,
+the map title, a world-map marker, a local-map door marker, the travel
+window and the save dialog, with the cell id still English. Rejected if
+any of those shows English and no row can fix it.
+
+### H2 -- an untranslated mod's edit to an interior lands in the cell the player enters
+
+With no clone, the mod's record and ours merge under one English id.
+Confirmed if an English plugin that adds an object to an un-renamed
+interior shows that object once, in the cell with the Spanish name (T4).
+Rejected if the object is missing or doubled.
+
+### H3 -- saves made on the clone build lose interior state on the `.cel` build
+
+A clone's references are the plugin's own copies (`1/F9`), and a save
+names an interior by its name. So a 0.0.7 save should lose what the player
+changed inside renamed interiors, and a save made inside one may not load.
+Confirmed or rejected by loading such a save on the smoke build (T3).
+
+### H4 -- scripts and dialogue filters need no cell rewriting
+
+With English ids, every cell argument and Cell filter equals its master.
+Confirmed if, on a tree with the renames reversed, `esm-reverts` passes
+with no mapped cell renames and `cell-parity` has nothing to compare (T2
+sizes this; the slice proves it).
+
+### H5 -- exterior names and the fallbacks work through `.cel` too
+
+A named exterior, a region name and `sDefaultCellname` all reach the
+interface through the same tag (F1). Confirmed if the smoke build shows a
+Spanish name for a named exterior cell whose record keeps its English
+name, even with an English plugin loaded after ours that overrides the
+cell (T1, T4).
+
+## Candidate direction, pending evidence
+
+Each layer builds `<plugin>.cel` from one tracked table of
+`English name<TAB>Spanish name` rows, as `tools/links/phrase_forms.py`
+builds the `.top` files. The plugins stop carrying clones, DELETED cells,
+stubs and rewritten cell arguments. A rename becomes a row edit. D1 holds
+the selection; the smoke test (T1) and the gate below verify it.
+
+## Task ledger
+
+### Phase 1 -- establish evidence
+
+- DONE: Read the pinned OpenMW source for every use of the cell-name map.
+  F1.
+- DONE: List what the tree holds today for renamed cells. F2 (first pass;
+  T2 completes it).
+- DONE: T1. Smoke test under `experiments/f3-smoke/`: one
+  `Morrowind (es).cel` whose rows key on cell names as the current build
+  holds them, so it needs no plugin. The owner walked `STEPS.md` in game
+  on 2026-11-12 and all twelve checks passed, among them `Addamasartus`,
+  a cell only `Morrowind.esm` defines, and a region name. H1 confirmed.
+  F3.
+- DONE: T2. Inventory: 1196 renamed interiors; a collision-free table
+  derives mechanically; nothing needs a Spanish id. F4,
+  [f4-inventory.md](f4-inventory.md). The derived table, as a snapshot:
+  [experiments/f4-core-cel.tsv](experiments/f4-core-cel.tsv). D3 holds
+  the region-name choice it raised.
+- REJECTED: T3, not run. The owner selected D2 A on 2026-11-12 without
+  it, so H3 stays untested. Reopen if a player reports a broken save and
+  the cost matters. The task was: Save test. Make a save on release 0.0.7 inside a renamed
+  interior after moving an object there, and one outside. Load both on the
+  smoke build. Record what loads and what state survives as F5. Feeds D2.
+- DONE: T4. Mod test under `experiments/f6-mod/`: an English test plugin
+  that loads last, adds a crate to `Addamasartus` and re-declares the
+  exterior `Ahemmusa Camp` under its English name, plus two `.cel` rows.
+  The owner ran it on 2026-11-12: the crate shows once in the cave, and
+  both cells keep their marked Spanish names. H2 and H5 confirmed. F6.
+- DONE: T5. Row rules, from the source: rows from every plugin's file
+  combine and the first-loaded plugin wins a shared key; a same-named
+  file in a later `data=` folder replaces the earlier one; a missing file
+  is silent. The `.top` build rule fits. F7.
+- DONE: Gate G1, passed on 2026-11-12. T1 showed the row's name on every
+  screen in H1 (F3), T4 confirmed H2 and H5 (F6), and T2 found nothing
+  that needs a Spanish cell id (F4). `roadmap.md` now holds the slices.
+  Its criteria were: go on to slicing when T1 shows Spanish on every
+  screen in H1, T4 confirms H2, and T2 finds no surface that needs the
+  cell id itself to be Spanish.
+
+### Phase 2 -- the owner's calls, then plans
+
+- DONE: D3, region names. The owner selected B on 2026-11-12: English in
+  the records, `.cel` rows for the names.
+- DONE: D2, saves. The owner selected A on 2026-11-12: accept the break.
+- DONE: Check whether `tools/tree/reasons.py` reads place names from Cell
+  records (F4 left it unchecked). It does not: it reads keep files and
+  the logs. It names the keep files of `cell-refs` and `cell-parity` in
+  its shape table, so roadmap D1 removes those rows; B1 does not touch
+  it.
+- DONE: Roadmap A1, by `plan/261112-1733`
+  (`docs/plans/impl/261112-1733-core-cell-table.md`), written on
+  2026-11-12; its grounding run is F8. The owner answered its open calls
+  on 2026-11-12 (keep the distinct-name rule; no `docs/ROADMAP.md` item;
+  leave the `rename_cell.py` instructions until C1). Two reviews ran and
+  the plan was revised (the table is its own inherited part,
+  `cell-names`). A subagent implemented it on 2026-11-12:
+  `tools/tree/cell_names.py`, `layers/core/tables/cell-names.tsv`,
+  `tests/test_cell_names.py`, TOOL-0630. The table was derived again
+  after the cell renames of DEC-0631 landed, so
+  `experiments/f4-core-cel.tsv` is a snapshot from before them and
+  differs in about a hundred Spanish names.
+- TODO: Plan roadmap A2 (the build writes each plugin's `.cel`).
+
+## Rejected
+
+### Keep the Spanish clones
+
+The state before this doc. It keeps old saves working. The owner rejected
+it on 2026-11-12 (D1): every mod that edits a renamed interior breaks, and
+the clones need the stubs and checks F2 lists. Reopen if G1 fails.
+
+## Open questions and caveats
+
+- Nothing in F1 has run in game. It is a source reading at one commit.
+- `%cell` in text and console output show the cell's own name, not the
+  mapped one (F1). No core record uses `%cell` today; a mod's might.
+- A Lua mod that prints `cell.name` instead of `cell.displayName` shows
+  English.
+- Map keys are case-sensitive and exact (F1). Whether two cells can need
+  the same key with different Spanish names is unchecked; T2 looks.
+- The travel window's order and any other list sorted by cell name may
+  follow the English name. T1 looks.
+- Rebirth stays untranslated either way: its topics, item names and NPC
+  names are separate from cell names. This doc removes the broken
+  interiors, not the mixed language.
+- Vanilla reads `.cel` files too, for its localized releases, but what it
+  does with one beside an English master is unknown. `1/H4` and the
+  "Renamed cells in vanilla" line of `1/roadmap.md` assume the clones;
+  they need a second look if research 1 resumes after this lands.
+
+## Outcome
+
+Investigation in progress.

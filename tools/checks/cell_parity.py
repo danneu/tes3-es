@@ -80,8 +80,9 @@ Not done, and why:
     no one-to-one partner, stays on the value pass;
   - pairing infos by id alone, across topics: the engine orders and
     replaces infos per dialogue;
-  - a committed English -> Spanish cell table: the doors and references
-    already say it, and a table would drift;
+  - pairing cells through the cell-names table (tools/tree/cell_names.py):
+    until the cells revert, that table's own check derives its rows from
+    `pair_cells`, and it holds no region names;
   - ShowMap read like a filter over every cell: it never marks an
     interior;
   - a record's values compared as sets: a value written twice where the

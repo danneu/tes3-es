@@ -134,6 +134,10 @@ PARTS: dict[str, Part] = {
     # The shown form of each explicit `@form#` link and its topic, built into
     # each plugin's .top (tools/links/phrase_forms.py, DEC-0388(2)).
     'phrase-forms': Part('tables/phrase-forms.tsv', INHERITED),
+    # The name the player sees for each cell whose name it changes, by the
+    # cell's English name, from which roadmap A2's build will write each
+    # plugin's .cel (tools/tree/cell_names.py, plan/261112-1733/D1).
+    'cell-names': Part('tables/cell-names.tsv', INHERITED),
     # The lines split by player sex and the hashes their halves were
     # accepted with (tools/checks/player_sex.py, DEC-0388(1), (5)).
     'player-sex-pairs': Part('tables/player-sex-pairs.tsv'),

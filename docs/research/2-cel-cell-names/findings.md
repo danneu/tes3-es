@@ -1,0 +1,375 @@
+# Findings
+
+### F1 -- OpenMW's cell-name map is display-only and sits behind one tag
+
+- Status: source reading; not run in game.
+- Date and investigator: 2026-11-12, orchestrator session.
+- Commit and worktree state: tes3-es d6c3e8ff; `references/openmw` f4bec41.
+- Commands, inputs, or reproduction:
+  `rg -n "translateCellName|sCell=|getCellName\(" references/openmw --glob '*.cpp'`,
+  then read each hit.
+- Observation:
+  - Loading. `apps/openmw/engine.cpp` calls
+    `components/translation/translation.cpp#Storage::loadTranslationData`
+    once per content file. It reads `<content file stem>.cel` beside the
+    `.top` and `.mrk` files, through the game's encoder. Each line is
+    `key<TAB>value`. The map is a `std::map` with `std::less`, filled with
+    `emplace`, so keys are exact and case-sensitive and the first row for
+    a key wins.
+  - Lookup. `Storage::translateCellName` returns the value for a key, or
+    the key itself when there is no row.
+  - Callers. Only two:
+    `apps/openmw/mwgui/windowmanagerimp.cpp#WindowManager::onRetrieveTag`,
+    for the tag `#{sCell=<name>}`, and the Lua property `displayName` in
+    `apps/openmw/mwlua/cellbindings.cpp`.
+  - Where the tag is used: the door tooltip
+    (`apps/openmw/mwclass/door.cpp#Door::getDestination`), the HUD cell
+    name (`mwgui/hud.cpp`), the map title and world-map markers
+    (`mwgui/mapwindow.cpp`), the travel window (`mwgui/travelwindow.cpp`)
+    and the save dialog (`mwgui/savegamedialog.cpp`). A local-map door
+    marker takes its name from `Door::getDestination`
+    (`mwworld/worldimp.cpp`, the door marker visitor), so it carries the
+    tag too.
+  - What the tag receives: `mwworld/worldimp.cpp#World::getCellName`. For
+    an interior or a named exterior that is the cell's name. For an
+    unnamed exterior it is the region's name, then the default cell name.
+  - What does not use the map: script cell arguments and `GetPCCell`
+    (`mwscript/cellextensions.cpp`), the dialogue Cell filter
+    (`mwdialogue/filter.cpp`), the `%cell` text define
+    (`components/interpreter/defines.cpp`,
+    `mwscript/interpretercontext.cpp#InterpreterContext::getCurrentCellName`)
+    and a console message in `mwscript/miscextensions.cpp`. These all read
+    the cell's own name.
+  - `rg -c -i "[%^]cell\b" layers/core/plugins --glob '*.json'` finds no
+    use of the `%cell` define in the core plugins.
+- Inference: a cell can keep its English id while every interface surface
+  shows a Spanish name from a `.cel` row. Scripts and filters keep working
+  on the English name with no rewriting.
+- Competing interpretations: a surface may build its caption some other
+  way that this search missed; only a game run shows that (T1).
+- Uncertainty: the search covered `apps/openmw`. It did not cover Lua
+  scripts shipped in `files/data`, which may show `cell.name`.
+- Next action: T1.
+
+### F2 -- what the tree holds today because cells are renamed (first pass)
+
+- Status: partial; T2 completes it with counts.
+- Date and investigator: 2026-11-12, orchestrator session.
+- Commit and worktree state: tes3-es d6c3e8ff.
+- Commands, inputs, or reproduction:
+  `rg -n -i "cell" docs/checks.md`,
+  `rg -n "^## (DEC-0162|DEC-0351|DEC-0014)" -A 12 docs/DECISIONS.md`,
+  `rg -l -i "rename_cell|cell_refs|cell_parity|cell.stubs|cells\.tsv" tools --glob '*.py'`.
+- Observation:
+  - Rules: DEC-0162 (a renamed interior is a clone plus DELETED records by
+    RefNum, with a stub per expansion) and DEC-0351(1) (how a clone is
+    compared with the masters).
+  - Checks in `docs/checks.md`: `cell-stubs`, `cell-refs`, `cell-parity`,
+    with the keep files `cell-refs-keep.tsv` and `cell-parity-keep.tsv`.
+    `esm-reverts` passes "mapped renames".
+  - Tools: `tools/edit/rename_cell.py`, `tools/checks/check_cell_stubs.py`,
+    `tools/checks/cell_refs.py`, `tools/checks/cell_parity.py`,
+    `tools/mods/cells.py`, `tools/mods/renames.py`, and the mod layers'
+    `cells.tsv`. Other files under `tools/` matched the search and are not
+    yet read.
+  - Size: `1/F9` counted 10,921 references that `Bloodmoon (es)` owns as
+    clone copies, against 11,005 it takes from `Bloodmoon.esm`.
+  - TOOL-0370 already names a plugin's `.cel` companion by its stem.
+- Inference: `.cel` would delete the clones, the DELETED cells, the stubs
+  and `cell-stubs`, and remove the reason for `cell-parity` and for the
+  rewriting half of `cell-refs`. Which tools shrink and which go is not
+  established.
+- Uncertainty: no counts for Morrowind or Tribunal; the role of each
+  matched tool is unread.
+- Next action: T2.
+
+### F4 -- inventory of what renamed cells cost today
+
+- Status: complete for the core layer and the mod sources; read-only.
+  Nothing ran in game.
+- Date and investigator: 2026-11-12, subagent.
+- Commit and worktree state: tes3-es d42c99ac; `layers/` clean; only
+  `docs/research/` is dirty. HEAD moved from d6c3e8ff during the run;
+  `git log d6c3e8ff..d42c99ac` touches no core plugin, mod cell table
+  or `errata.tsv`. `references/openmw` f4bec41. English dumps
+  in `tmp/en/` from `just align`.
+- Commands, inputs, or reproduction: six read-only Python scripts whose
+  logic [f4-inventory.md](f4-inventory.md#reproduction) records
+  (`f4_counts.py`, `f4_map.py`, `f4_crosscheck.py`, `f4_slots.py`,
+  `f4_refs.py`, `f4_mods.py`); `python3 -m tools.checks.check_cell_stubs`;
+  `python3 -m tools.checks.check_esm_reverts`;
+  `rg -l -i "rename_cell|cell_refs|cell_parity|cell.stubs|cells\.tsv|clone" tools tests justfile`;
+  `rg -n -i "cell" docs/checks.md docs/DIGEST.md`; reads of the OpenMW
+  files named below.
+- Result or artifact paths: [f4-inventory.md](f4-inventory.md) holds
+  every table: counts, the name table, collisions, surfaces, the tool
+  inventory with verdicts, the cell values, and suggested slices.
+- Measurements or examples (core layer, Morrowind / Tribunal /
+  Bloodmoon):
+  - Renamed interiors: 1196 distinct (1021 / 92 / 83), plus 4 stub
+    records for 3 cells. 132 of the 1328 English interiors keep their
+    name.
+  - DELETED Cell records: 1200 (1021 / 94 / 85), deleting 172,775
+    references; the clones own the same 172,775 references
+    (147,198 / 14,656 / 10,921). `cell-stubs: 0 missing, 0 orphan`.
+  - Named exteriors: 38 distinct English names translated over 49
+    records (26 names in 30 records / 0 / 12 in 19); 57 named-exterior
+    names kept.
+  - Exterior overrides: 383 records, of which 355 carry 1079 door
+    references. Live English-named interiors: 37; 20 are door retargets,
+    17 carry nothing.
+  - Clone path grids: 1111. Door destinations naming a clone: 2249.
+    Travel and AI cells naming a clone: 23.
+  - Regions: all 16 names translated in Region records (9 / 1 / 6), and
+    Firemoth's in its layer; `sDefaultCellname` "Tierra salvaje" in
+    `Morrowind (es)/01_GameSetting.json`.
+  - esm-reverts: `excused: cell-rename 1354 (DEV-CORE-4)`, 1200 of them
+    the DELETED records.
+  - Cell values that differ from their master slot: 1965 (1450
+    `speaker_cell`, 150 NotCell, 105 GetPCCell, 131 ShowMap, 108
+    PositionCell, 20 AiFollowCell, 1 PlaceItemCell); 2898 equal; 1050
+    more in twins and re-created infos that no master holds by id.
+  - Mod sources: PfP edits 202 vanilla interiors and holds 825
+    `speaker_cell` and 81 Cell/NotCell values; Firemoth adds 10
+    interiors and AreaEffectArrows 1, named in their `cells.tsv`.
+- Observation:
+  - No English -> Spanish cell table is tracked for core. The map lives
+    in the records, and three code paths derive it:
+    `tools/checks/cell_parity.py#pair_cells`,
+    `tools/checks/check_esm_reverts.py#clone_map` (reused by
+    `tools/mods/cells.py#World.clones`) and `tools/mods/renames.py#Maps`.
+    The `cell_parity.py` docstring rejects a committed table because
+    "a table would drift". The only tracked rows are the mod layers'
+    `cells.tsv` (10 and 1 rows).
+  - `pair_cells` yields 1249 rows that differ from their key: 1194
+    interiors, 38 exteriors, 16 regions, the default name. `clone_map`
+    agrees on all 1194 interiors, and the 843 doors the plugins override
+    by vanilla RefNum agree too. Two Bloodmoon interiors pair by no
+    method ("Vor Lair, Interior", "Vor Lair, Chambers of Alta Vor"):
+    their English records are empty and no door leads to them.
+  - Collisions: no English key needs two Spanish names, no two keys
+    differ only by case, and no Spanish name serves two keys. 189 keys
+    need no row. No core record and no pinned mod source writes a
+    master's cell name with other capitals, and no table row differs
+    from its key only by case.
+  - Region names and `sDefaultCellname` are cell values too:
+    `World::getCellName` returns them for unnamed exteriors
+    (`apps/openmw/mwworld/worldimp.cpp`), and both the GetPCCell and Cell
+    filter paths and `WorldModel::findCell` (`PositionCell`) read them
+    (`apps/openmw/mwworld/worldmodel.cpp`). Five vanilla values name a
+    Spanish region or the default today (3 `speaker_cell`, 2
+    `PositionCell`).
+  - `sStartCell` holds "Caverna del Encarnado", and OpenMW never reads
+    it: `rg` finds it only in `apps/opencs`.
+  - esm-reverts skips exactly what cell-parity guards: `speaker_cell` is
+    not in `INFO_IDS`, `norm_filters` drops Cell/NotCell filters, and
+    GetPCCell/ShowMap literals are left to cell-parity (TOOL-0478).
+  - Eight tools read Spanish place names from Cell records for text
+    work. The hub is `tools/checks/spell.py#record_texts`, which feeds
+    spell, variety, typography, replace and batch. The others are
+    `sentence_case.py#sign_names`, `protect.py`, `name_forms.py`,
+    `glossary.py`, `changed.py`, `bookart.py#place_names` and
+    `errata.py#find_cells`. The 4 errata Cell rows key the clone's own
+    `refr_index` (54811 and up), not Morrowind.esm's (351918 and up).
+  - `tools/voice/*` holds no cell name or key. Its "clone" hits mean
+    voice cloning. No `%cell` define appears in the masters or in any
+    pinned mod (`rg -a`).
+  - No mod layer renames a cell core maps, which answers F7's question.
+    The `cells.tsv` rows name only interiors the mod adds:
+    `tools/mods/cells.py#World.own_problems` refuses a row for a cell the
+    masters or core hold, and `World.exterior_name` refuses a mod that
+    renames a master's exterior.
+- Inference:
+  - No surface needs the cell id itself to be Spanish, so gate G1's T2
+    condition holds. The text tools are not blockers, but they must read
+    the table before the records revert. Otherwise, with the clones
+    gone, they silently stop seeing the Spanish names: spell loses them,
+    `sign_names` returns almost nothing (so `sentence_case` would recase
+    the banners), and protect lists no place names.
+  - A complete table can be produced mechanically today, plus two hand
+    rows. Under `.cel` the table is the source, so the "would drift"
+    reason inverts: the records stop holding the names.
+  - Cell values revert from their master slots, not through the table: a
+    prefix value has no row.
+  - cell-parity and cell-refs can go once esm-reverts compares every
+    cell value with the master. cell-stubs, `rename_cell.py` and the
+    clone half of esm-reverts, `cells.py` and `overlay.py` go with the
+    clones. DEV-PFP-9, its override row and its keep row lose their
+    reason.
+  - Regions and the default name need an owner choice between keeping
+    them translated in the records (no rows, 5 values stay Spanish) and
+    reverting them with 17 rows (every value equals its master, as H4
+    wants). Neither blocks.
+- Competing interpretations: the 154 non-DELETED `cell-rename` excuses
+  come from subtraction, not from a count by kind. The 17 empty
+  English-named interiors and Tribunal's 14 empty exteriors may exist
+  for something other than renames; DEC-0162 keeps them as
+  unverifiable.
+- Uncertainty: whether any interface shows a region name outside the
+  `#{sCell=...}` tag (T1). The mod layers' generated plugins were not
+  built; their counts come from the pinned sources. TOOL-0584's mention
+  of a DELETED cell was not reread.
+- Next action: ask the owner for the region option; T1. F7 settles how
+  rows combine. A draft slice order is in
+  [f4-inventory.md](f4-inventory.md#7-slices-the-inventory-suggests).
+
+### F7 -- how `.cel` files and their rows combine
+
+- Status: source reading; not run in game. Numbered ahead of F3 to F6,
+  which the task ledger reserves for T1 to T4.
+- Date and investigator: 2026-11-12, orchestrator session.
+- Commit and worktree state: tes3-es d6c3e8ff; `references/openmw` f4bec41.
+- Commands, inputs, or reproduction: read
+  `references/openmw/apps/openmw/engine.cpp` (the "Load translation data"
+  loop), `components/translation/translation.cpp` and
+  `components/files/multidircollection.cpp#MultiDirCollection::MultiDirCollection`;
+  read the docstring of `tools/links/phrase_forms.py`.
+- Observation:
+  - Rows. The engine loads one `.cel` per content file, in content order,
+    into one shared map with `emplace`. So rows from every plugin's file
+    combine, and for a key that two files hold, the file of the plugin
+    that loads first wins.
+  - Files. A `.cel` is found by name among the top level of every `data=`
+    folder, not inside a BSA. When two folders hold the same file name,
+    the later folder's file replaces the earlier one whole.
+  - Missing file. `Storage::loadData` does nothing when the file does not
+    exist, and logs nothing. It throws only when the file exists and
+    cannot be opened. A line with no tab, an empty key or an empty value
+    is skipped.
+  - The `.top` files already work this way, and
+    `tools/links/phrase_forms.py` writes the whole table into every
+    plugin's file so that each plugin works alone and no two can
+    disagree.
+- Inference:
+  - The same build rule fits `.cel`: one table per layer, inherited down
+    the ancestry, written whole to each of the layer's plugins.
+  - A mod layer can add rows for its own cells but cannot change the
+    shown name of a cell its parent already maps, since core loads first.
+    If a mod must rename a core cell, that needs a rule (T2 says whether
+    any does).
+  - A player who drops a `.cel` loses only shown names. Nothing else
+    reads the map (F1).
+- Uncertainty: whether a `.cel` whose content file is not in the load
+  order is ever read was not traced; the loop suggests not.
+- Next action: T1 confirms the file loads at all; fold these rules into
+  the build slice once G1 passes.
+
+### F3 -- T1: a `.cel` row shows on every screen checked
+
+- Status: run in game by the owner; all twelve checks passed.
+- Date and investigator: 2026-11-12, the owner in game, walked one check at
+  a time with the orchestrator session, which recorded the answers.
+- Commit and worktree state: tes3-es d42c99ac with other sessions'
+  uncommitted edits; the playtest profile in `tmp/playtest/` and the
+  `out/` build of 2026-11-12, not rebuilt for the test. OpenMW 0.52.0,
+  revision a042cd34d8 (`openmw --version`). The source reading in F1 and
+  F7 is of 0.51.0, f4bec41.
+- Commands, inputs, or reproduction:
+  [experiments/f3-smoke/STEPS.md](experiments/f3-smoke/STEPS.md), with
+  the file `experiments/f3-smoke/build.py` writes.
+- Measurements or examples: what the owner reported per check.
+  - 1, HUD in the exterior: `Seyda Neén [cel 1]`.
+  - 2, world-map marker: `Seyda Neén [cel 1]`.
+  - 3, door tooltip going in: `Seyda Neen, Taberna [cel 2]`.
+  - 4, local-map door marker: `Seyda Neen, Taberna [cel 2]`.
+  - 5, HUD and map title inside: `Seyda Neen, Taberna [cel 2]`.
+  - 6, door tooltip going out: `Seyda Neén [cel 1]`.
+  - 7, save dialog: `Seyda Neen, Taberna [cel 2]`.
+  - 8, control: the lighthouse door reads plain `Seyda Neen, Faro`.
+  - 9, travel window, from a screenshot: `Balmora [cel 4]`, then Vivec,
+    Suran, Gnisis, plain. The order is not alphabetical.
+  - 10, `Addamasartus`, a cell no plugin of ours holds: `Cueva
+    Addamasartus [cel 3]` on the door, the HUD and the map title.
+  - 11, region name north of town: `Costa Amarga [cel 5]`.
+  - 12, console: `coc "Addamasartus"` moves the player into the cave;
+    `coc "Cueva Addamasartus [cel 3]"` fails.
+  - `--start "Seyda Neen"` placed the player in the exterior.
+- Observation: every screen in H1's list showed the row's name. A key
+  with a comma, a key with an accent and a value with an accent all
+  matched and displayed. A key in the wrong case matched nothing. The
+  engine still finds a cell only by its own name.
+- Inference:
+  - H1 is confirmed on these screens. `Morrowind (es).cel` loads from a
+    `data=` folder other than the plugin's, under that name.
+  - A cell that only a master defines takes its shown name from a row
+    alone, so the migration needs no cell record to carry a name.
+  - A region name passes through the map (H5, first half; D3's
+    condition for B).
+  - The travel list follows the record's order, not the shown names, so
+    a Spanish name does not reorder it.
+- Competing interpretations: none for the marks; no record holds them.
+- Uncertainty: checks 1 to 8 and 10 to 12 are the owner's word that the
+  screen matched the expected text, not screenshots. Check 11's answer
+  was a bare "that" after a message that named both outcomes; the owner
+  did not correct the reading when asked. Not checked: the rest and
+  wait dialog, the loading screen, a Lua mod, a journal or dialogue
+  text that names a cell.
+- Next action: T4, then gate G1.
+
+### F6 -- T4: an English plugin's cells merge and keep their Spanish names
+
+- Status: run in game by the owner; all four checks passed.
+- Date and investigator: 2026-11-12, the owner in game, walked with the
+  orchestrator session, which recorded the answers.
+- Commit and worktree state: as F3; OpenMW 0.52.0, revision a042cd34d8.
+  Another session rebuilt `out/core` at 17:19 and the first launch failed
+  on the missing errata plugin; `python3 -m tools.build.errata build`
+  restored it before the run.
+- Commands, inputs, or reproduction:
+  [experiments/f6-mod/STEPS.md](experiments/f6-mod/STEPS.md), with the
+  plugin and rows `experiments/f6-mod/build.py` writes. The plugin
+  masters only `Morrowind.esm` and loads after every plugin of ours.
+- Measurements or examples: what the owner reported.
+  - `coc "Addamasartus"`: lands in the cave; the added crate is there;
+    the map title reads `Cueva Addamasartus [cel 3]`; "one of each thing"
+    near the entrance, nothing doubled.
+  - `coc "Ahemmusa Camp"`: lands in the camp; the map title reads
+    `Campamento Ahemmusa [cel 7]`.
+  - World-map marker of the camp: `Campamento Ahemmusa [cel 7]`.
+  - `coc "Campamento Ahemmusa"`: fails.
+  - `coc` does not trigger the HUD's name fade-in, so the map title
+    stood in for it.
+- Observation: a plugin that edits an interior under its English name
+  adds to the cell the player enters under the row's Spanish name. A
+  plugin that re-declares a named exterior takes the cell's own name back
+  to English, core's Spanish record name stops working as a cell name,
+  and the row still shows Spanish.
+- Inference: H2 is confirmed for a cell with no clone, which is every
+  cell after the migration. H5 is confirmed: with rows keyed on English
+  names, a later plugin cannot turn a shown exterior name back to English,
+  as it does today.
+- Uncertainty: the owner did not mention the lantern. The doubling check
+  covered the entrance only, by eye. The test plugin is ours, not a real
+  mod.
+- Next action: gate G1.
+
+### F8 -- what `pair_cells` derives against F4's snapshot
+
+- Status: observed once, by the subagent that drafted `plan/261112-1733`;
+  no second reader.
+- Date and investigator: 2026-11-12, a drafting subagent.
+- Commit and worktree state: d42c99ac, with other sessions' uncommitted
+  work in the tree.
+- Commands, inputs, or reproduction: a scratch script (not kept) that
+  loads the masters' dumps in `tmp/en/` and core's plugins into
+  `tools/checks/cell_parity.py#World`, calls `pair_cells`, and spells
+  each pair as the records spell it.
+- Measurements or examples: 1246 pairs whose names differ: 1194
+  interiors, 38 named exteriors, 13 region names and "Wilderness". On
+  interiors and named exteriors it equals
+  [experiments/f4-core-cel.tsv](experiments/f4-core-cel.tsv) row for row
+  (1232 rows). With F4's two hand rows that is 1234.
+- Observation: `pair_cells` returns lower-cased names, so a `.cel` key
+  must take its spelling from the records. It does not reach "Mournhold
+  Region", "Solstheim, Brodir Grove Region" or "Thirsk Region"; F4 read
+  region names from the Region records. The two unpaired English
+  interiors are the Vor Lair cells F4 names, and the two Spanish
+  interiors no pair claims are "Guarida Vor, Interior" and "Guarida Vor,
+  Cámaras de Alta Vor". No two cells would show the same name.
+- Inference: F4's interior and exterior rows hold up under a second
+  derivation. Region rows, if D3 selects B, come from the Region records
+  and the setting, not from `pair_cells`. Roadmap A1's table is the 1234
+  rows.
+- Uncertainty: the script was not kept; the plan's PO1 repeats the count
+  inside the check.
+- Next action: the owner's calls on `plan/261112-1733`.

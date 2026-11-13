@@ -1,0 +1,98 @@
+# Roadmap: cell names in `.cel` files, one slice at a time
+
+Provisional. A rough ordering of the slices that take the tree from
+"renamed interiors are Spanish clones" to "every cell keeps its English id
+and its Spanish name comes from a `.cel` row", each small enough to plan,
+review and land alone. The task ledger in [README.md](README.md) is the
+master list for research; nothing here is decided by being listed.
+
+How to use this file:
+
+- Check a slice off when its plan is promoted and its commits have landed.
+  Add the plan citation next to it, and the measured result when the slice
+  exists to move a number.
+- Edit freely. Reorder, split, merge, add or delete slices as evidence
+  arrives; note why in one line when the change is not obvious. Strike a
+  dropped slice (`- [ ] ~~B3. ...~~ Dropped: reason.`) rather than deleting
+  it. Keep numbering stable within a group so conversations can cite
+  `roadmap B2`.
+- A numbered slice goes through plan, review, revise, then impl. Letters
+  group; the ordering principle below sets the order.
+- Every slice names what is observable afterwards: a behavior, a test, or a
+  measurement. A slice with no observable outcome is not a slice.
+- Every slice cites the decision that scopes it and the finding that
+  justifies it. A slice whose decision is still open says so
+  (`Gated on D4.`) and is not planned until the decision is selected.
+
+Ordering principle: nothing the player sees changes until C1. The table
+and the `.cel` files come first, because rows keyed on English names
+match nothing while the cells still carry Spanish names. The tools that
+read Spanish place names from Cell records move to the table before the
+records revert, or they go blind without failing. Core reverts before
+the mod layers, which master it. The old checks and tools go last, once
+nothing calls them. Gate G1 passed on 2026-11-12; the slices follow F4's
+inventory, whose counts no second reader has checked.
+
+## A. The table and the `.cel` files (D1; F4, F7)
+
+- [x] A1. Core's cell-name table is a tracked file: F4's interior and
+  named-exterior rows plus its two hand rows, with a check that every
+  row's key is a master's cell name and no key repeats. Region rows join
+  at C1 (D3 B; F8). Observable: the check passes, and within that scope the
+  table equals what `tools/checks/cell_parity.py#pair_cells` derives
+  from today's records, spelled as the records spell the names.
+  `plan/261112-1733`; the check `cell-names` reports 0 problems over
+  1234 rows.
+- [ ] A2. The build writes each plugin's `.cel` from the table by F7's
+  rule, and the release ships it beside the `.top`. Observable: `just
+  build` leaves `out/core/Morrowind (es).cel`, the release folder holds
+  it, and the game reads as before.
+
+## B. Readers and the replacement check (D1; F4)
+
+- [ ] B1. The tools that read Spanish place names from Cell records read
+  the table. F4 lists eight; `tools/tree/reasons.py` is not one (it
+  reads keep files only). Observable: each tool's output on today's tree
+  is unchanged.
+- [ ] B2. `esm-reverts` compares every cell value with its master:
+  dialogue filters, script cell arguments, door and travel targets.
+  Observable: on today's tree it reports the values F4 counts as mapped
+  renames, and a planted wrong value fails it.
+
+## C. The revert (D1; F3, F4, F6)
+
+- [ ] C1. Core's cells go back to their English names: no clone, no
+  DELETED cell, no stub, every cell value restored from its master slot,
+  the errata's Cell rows rekeyed. Region names and the default cell name
+  go back to English too, and their rows join the table from the Region
+  records and the setting (D3 B; F8). Observable: `esm-reverts` reports no cell rename;
+  in game the screens of F3 show today's Spanish names; an English
+  plugin's interior edit shows as in F6.
+- [ ] C2. The mod layers drop their cell mapping, and each `cells.tsv`
+  moves into the layer's own `cell-names` table, the source of its
+  `.cel` rows. A row's key is the spelling the last record loaded gives
+  the cell (`plan/261112-1733/I1`), so a layer whose source respells a
+  core cell needs its own row. Observable: every mod
+  layer builds and passes `just check`; a Firemoth interior shows its
+  Spanish name in game.
+
+## D. Removal (D1; F4)
+
+- [ ] D1. Delete `rename_cell.py`, `cell-stubs`, `cell-refs` and
+  `cell-parity` with their keep files and tests, after moving the helpers
+  other tools import, and their rows in the shape table of
+  `tools/tree/reasons.py`. Replace DEC-0162 and DEC-0351(1), retire the DEV
+  entries F4 names, and fix DIGEST and `docs/checks.md`. Observable:
+  `just check` passes with those checks gone, and `just digest` passes.
+
+## E. Release (D2)
+
+- [ ] E1. The release notes and `LEEME.txt` say what happens to saves
+  from a clone build: they are not carried over (D2 A). Observable: the
+  release's notes hold that line.
+
+## Unscoped
+
+- [ ] The six non-door references in exterior overrides that F4 flags
+  (stronghold activators, an ebony shortsword, a belladonna): decide
+  whether they stay as records of ours before C1.

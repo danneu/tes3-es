@@ -19,6 +19,7 @@ when a check fails. AGENTS.md adds how agents work.
       links.tsv         the declared topic links (docs/links.md)
       keep/             exception files and word lists
       tables/           hand-kept tables the tools read (docs/tables.md)
+        cell-names.tsv  the name shown for each cell, by its English name (TOOL-0630)
       voice/            voice assignments, provenance, progress bar, unscripted clips' text
       video/            core's spoken videos: their lines and promoted clips (TOOL-0599)
       dist/             LEEME.txt

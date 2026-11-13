@@ -1589,3 +1589,11 @@ Rule: `tools/links/linkmap.py#learnable` counts an English line as live in the S
 Why: a mod layer renames a topic its mod adds and writes no stub of the English one, so the line looked live in English and its AddTopic dead. entertainers was the first mod with an AddTopic on a line of its own new topic. The English topic stays in the game, but no Spanish line or AddTopic names it.
 
 Rejected: a deleted stub of the English topic in the plugin (a logic change the English mod does not make); a keep row.
+
+## TOOL-0630. Core's cell names are a tracked table that `cell-names` checks (2026-11-12, plan/261112-1733)
+
+Rule: `layers/core/tables/cell-names.tsv` maps each interior and named exterior of the masters whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`). It is an inherited part; the build will write each plugin's `.cel` from it (research/2 roadmap A2). The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. Until the cells revert to English, the table must also equal what the records derive, plus a hand row for an English interior nothing pairs; a cell rename edits its row too.
+
+Why: OpenMW shows a cell's name from a `.cel` row keyed exactly on its English name (research/2/F1, F7). The records were the only copy of that map, read three ways.
+
+Rejected: the drift test inside `cell-parity`, which goes first; a marker column for hand rows; one table per plugin; the mod layers' `cells.tsv`, whose rule is the opposite.
