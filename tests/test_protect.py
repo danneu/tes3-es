@@ -97,8 +97,15 @@ class EngineMatchingTest(unittest.TestCase):
 
     def test_cell_names_never_count_as_links(self) -> None:
         idx = _index_class()()
-        idx.add_all([{"type": "Cell", "name": "Balmora"}])
+        idx.add_cells(["Balmora"])
         self.assertEqual(idx.topics_in("Vuelvo a Balmora."), set())
+
+    def test_a_cell_records_name_is_no_phrase(self) -> None:
+        # Cell names come from the table's answer (add_cells), never from a
+        # Cell record, whose name goes back to English (TOOL-0632).
+        idx = _index_class()()
+        idx.add_all([{"type": "Cell", "name": "Balmora"}])
+        self.assertEqual(idx.found("Vuelvo a Balmora."), [])
 
     def test_whole_word_drops_an_accidental_prefix_link(self) -> None:
         idx = self.vocab("entrega", "sanador")

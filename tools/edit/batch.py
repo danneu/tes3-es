@@ -30,7 +30,8 @@ Usage:
         lists the distinct "category:match" pairs the report holds for the
         group, in the order they occur in the text.
 
-        "protect" lists the Dialogue topic ids and Cell names that occur in
+        "protect" lists the Dialogue topic ids and cell names (as the game
+        shows them, TOOL-0632) that occur in
         "es" whole-word: engine identifiers the rewrite has to keep verbatim
         or the hyperlink and the map break (see protect.py); it is empty for
         a script, whose literals are never hyperlinked. For the text
@@ -231,6 +232,7 @@ from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any, TypeAlias, TypedDict
 
 from tools.tree import align  # noqa: E402
+from tools.tree import cell_names
 from tools.edit import ctx  # noqa: E402
 from tools.tree import markers
 from tools.tree import protect  # noqa: E402
@@ -702,7 +704,7 @@ def extract(args: argparse.Namespace) -> int:
     # (what a rewrite must keep verbatim) and the dialogue tree `context`
     # is read from.
     tree = ctx.Src()
-    vocab = tree.vocab
+    vocab = tree.vocab.add_cells(cell_names.shown(args.layer, args.english))
     said: dict[DialogueIdentity, list[str]] = {}
     said_ids: dict[DialogueIdentity, str] = {}
     topic_type = None
@@ -1373,7 +1375,8 @@ def apply(args: argparse.Namespace) -> int:
                     str((i.get("meta") or {}).get("topic") or "").lower()): str(i.get("note") or "")
                    for i in items}
     excused = identical_excuses(args.pairs)
-    vocab, index = protect.Vocabulary(), collections.defaultdict(list)
+    vocab = protect.Vocabulary().add_cells(cell_names.shown(args.layer, args.english))
+    index: collections.defaultdict[Any, list[tuple[str, Any]]] = collections.defaultdict(list)
     topic_as_written: dict[tuple[str, str, str], str] = {}
     for path, topic, rec in load_src(args.src_dirs):
         vocab.add(rec)

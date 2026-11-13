@@ -32,6 +32,9 @@ class BatchIdentityTests(unittest.TestCase):
         self.output = self.root / "batch.json"
         # No pair table: the real one is never read.
         self.pairs = self.root / "pairs.tsv"
+        # No master cell: the real English dumps are never read.
+        self.english = self.root / "english.json"
+        self.english.write_text("[]", encoding="utf-8")
 
     def write_records(self, name: str, records: Sequence[Mapping[str, object]]) -> Path:
         path = self.source / name
@@ -48,7 +51,8 @@ class BatchIdentityTests(unittest.TestCase):
     def run_batch(self, *arguments: str | Path) -> tuple[int, str]:
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
-            result = batch.main(list(map(str, arguments)))
+            result = batch.main(list(map(str, arguments)) + (
+                [] if "--english" in arguments else ["--english", str(self.english)]))
         return result, stdout.getvalue() + stderr.getvalue()
 
     def extract(self, *options: str | Path) -> tuple[int, str]:
@@ -679,6 +683,9 @@ class TopicLinkCheckTests(unittest.TestCase):
         # Header only: the layer's aligned table holds none of these records.
         self.aligned = self.root / "aligned.tsv"
         self.aligned.write_text("type\tid\tfield\ten\tes\tmatch\ttopic\n", encoding="utf-8")
+        # No master cell: the real English dumps are never read.
+        self.english = self.root / "english.json"
+        self.english.write_text("[]", encoding="utf-8")
 
     def write_records(self, name: str, records: Sequence[Mapping[str, object]]) -> Path:
         path = self.source / name
@@ -710,7 +717,8 @@ class TopicLinkCheckTests(unittest.TestCase):
             result = batch.main(["apply", str(self.batch), str(self.source),
                                  "--lexicon", str(self.lexicon),
                                  "--aligned", str(self.aligned),
-                                 "--pairs", str(self.root / "pairs.tsv"), *options])
+                                 "--pairs", str(self.root / "pairs.tsv"),
+                                 "--english", str(self.english), *options])
         return result, stdout.getvalue() + stderr.getvalue()
 
     def test_quest_name_record_without_meta_is_not_link_checked(self) -> None:
@@ -798,7 +806,8 @@ class TopicLinkCheckTests(unittest.TestCase):
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
             result = batch.main(["apply", str(self.batch), str(self.source),
-                                 "--lexicon", str(self.lexicon)])
+                                 "--lexicon", str(self.lexicon),
+                                 "--english", str(self.english)])
         return result, stdout.getvalue() + stderr.getvalue()
 
     def test_unprotect_lets_the_named_link_go(self) -> None:

@@ -177,7 +177,14 @@ the selection; the smoke test (T1) and the gate below verify it.
   built `Morrowind (es).cel` loads. The room was fully furnished: OpenMW
   reads none of a DELETED cell's deletions, so every renamed interior
   exists twice. F10.
-- TODO: Plan roadmap B1.
+- DONE: Roadmap B1, by `plan/261112-1915`
+  (`docs/plans/impl/261112-1915-cell-name-readers.md`), drafted, reviewed
+  once and revised on 2026-11-12; F11 is its reader inventory. Two
+  commits: spell, variety, typography, bookart, glyphs and `just changed`
+  read the table's rows with their output unchanged; protect and the sign
+  rule of sentence case take every shown name, and protect lists only
+  gained (57 names, no removal). TOOL-0632.
+- TODO: Plan roadmap B2.
 
 ## Rejected
 

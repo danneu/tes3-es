@@ -4,9 +4,11 @@
 Usage:
     python3 -m tools.edit.ctx [<type>] <id> [--layer <id>] [--aligned <tsv>]
                               [--full] [--no-twins] [--src <dir>...] [--map <tsv>]
+                              [--english <json>...]
 
-The aligned table, the plugin directories (the layer's ancestry's) and the
-manifest default to the layer's (tools/layout.py; default the root layer).
+The aligned table, the plugin directories (the layer's ancestry's), the
+manifest and the English master dumps default to the layer's
+(tools/layout.py; default the root layer).
 
 Prints plain text, one labelled section per kind of context. Sections that
 have nothing to say are left out.
@@ -68,10 +70,12 @@ have nothing to say are left out.
                          that must still link, the accidents that may
                          vanish, and the en rows (TOOL-0325). It is the
                          `links` object batch-extract gives the same line
-    protect:             Cell names, and for any text but a spoken line
-                         also Dialogue topic ids, that occur in the Spanish
-                         text -- engine identifiers a rewrite has to keep
-                         verbatim (see protect.py)
+    protect:             cell names as the game shows them (the masters'
+                         cells through the cell-names table, TOOL-0632),
+                         and for any text but a spoken line also Dialogue
+                         topic ids, that occur in the Spanish text --
+                         engine identifiers a rewrite has to keep verbatim
+                         (see protect.py)
 
 <type> may be left out, and both it and <id> are matched case-insensitively.
 `--full` prints long text fields whole instead of the first 600 characters
@@ -104,6 +108,7 @@ import sys
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypedDict
 
 from tools.tree import align  # noqa: E402
+from tools.tree import cell_names
 from tools.tree import markers
 from tools.tree import notes
 from tools.tree import protect  # noqa: E402
@@ -471,6 +476,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--src", nargs="+", help="plugin directories (default: the layer's "
                    "ancestry's)")
     p.add_argument("--map", help="the hyperlink manifest (default: the layer's)")
+    p.add_argument("--english", action="append", metavar="JSON",
+                   help="an English master dump, for the cell names protect keeps; "
+                        "repeatable, in load order (default: the layer's masters)")
     args = p.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
@@ -501,6 +509,7 @@ def main(argv: list[str] | None = None) -> int:
     src = Src(dirs, (want_type, want_id.lower()))
     if not src.hits:
         sys.exit(f"ctx: no record matching {' '.join(args.what)} in the plugins")
+    src.vocab.add_cells(cell_names.shown(layer, args.english))
 
     # A DialogueInfo id is unique only inside its topic: Bethesda reused a
     # few INFO ids, so an id can name two records and both are reported.

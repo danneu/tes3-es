@@ -49,7 +49,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from tools.layout import tree
-from tools.tree import align
+from tools.tree import align, cell_table
 from tools.tree import english as english_dumps
 # The table's rows and reader live in a module that reads nothing else, so
 # the build and the checks beside `align` can use them (plan/261112-1915/D1).
@@ -104,6 +104,17 @@ def cells(records: Iterable[Record]) -> Cells:
             grid = (rec.get("data") or {}).get("grid") or [0, 0]
             out.exteriors[(int(grid[0]), int(grid[1]))] = name
     return out
+
+
+def shown(layer: str | None, english: Sequence[str] | None = None) -> list[str]:
+    """Every name the game shows for a cell of the layer's masters
+    (`tools/tree/cell_table.py#shown_names`), from the English dumps
+    `english` in load order (default: the layer's masters)."""
+    layout = tree()
+    paths = english if english is not None else [
+        str(layout.english(master)) for master in layout.masters(layer)]
+    records = [rec for path in paths for rec in english_dumps.load(path)]
+    return cell_table.shown_names(layer, cells(records).named().values())
 
 
 def spellings(records: Iterable[Record], names: set[str]) -> dict[str, set[str]]:

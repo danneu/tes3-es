@@ -566,4 +566,11 @@
   their words no allow list holds (Caldera, Mar, Mora, Plaza, Redoran,
   Sil, Tel, Test, Vas, Vos) are words the dictionary knows, since both
   spell reports are empty.
-- Next action: `plan/261112-1915`'s second commit (protect, sign names).
+- Rerun at f868aaf9 (PO8 of the plan's second commit): the exact
+  `guarded` list of each of core's 49635 texts, in both modes, before and
+  after. The vocabulary's cell names went from 2522 to 1423. No list lost
+  a name or changed a kept one. The spoken mode gained 57 names in 325
+  texts and the other mode 45 in 138 (a name that is also a topic was
+  there already); the short ones match the counts above. Sentence case
+  and `just ctx` on one line print the same; ctx took about 0.3 s more.
+- Next action: plan roadmap B2.

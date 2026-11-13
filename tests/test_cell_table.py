@@ -1,6 +1,7 @@
-"""The Spanish cell names the tools read come from the cell-names table, never
-from a Cell record (plan/261112-1915): the table-only module, and each reader
-it feeds, on fixture trees that hold no English dump and no aligned table."""
+"""The cell names the tools read come from the cell-names table, never from a
+Cell record (plan/261112-1915): the table-only module, and each reader it
+feeds, on fixture trees that hold no aligned table and no English dump but
+the one a shown-names test writes and passes."""
 from __future__ import annotations
 
 import contextlib
@@ -16,7 +17,8 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.build import bookart
 from tools.checks import glyphs, spell, typography, variety
-from tools.tree import cell_table
+from tools.edit import sentence_case
+from tools.tree import cell_names, cell_table, protect
 
 # A cell the records name but no table row does: no reader may see it.
 RECORD_ONLY = 'Lugar Falso, Cogedero'
@@ -117,6 +119,49 @@ class ReaderTest(Fixture):
         # Glyphs reads every string of the plugins, the record's name too;
         # the row's value reaches it besides.
         self.assertIn((f'Cell:{ROW}', ROW), list(glyphs.texts('core')))
+
+
+class ShownTest(Fixture):
+    """PO3 for commit 2 (I3): every shown name is one per master interior
+    and named exterior, the row's value for a key, else the name, and it is
+    what protect and the sign rule take; a Cell record's name is not."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.dump = write(self.root / 'M.json', json.dumps([
+            {'type': 'Cell', 'name': 'Vas', 'data': {'flags': '', 'grid': [1, 2]}},
+            {'type': 'Cell', 'name': '', 'data': {'flags': '', 'grid': [3, 4]}},
+            {'type': 'Cell', 'name': 'Balmora, Council Club',
+             'data': {'flags': 'IS_INTERIOR'}},
+            {'type': 'Cell', 'name': 'Gone Place', 'data': {'flags': 'IS_INTERIOR'}},
+            {'type': 'Cell', 'name': 'Gone Place', 'flags': 'DELETED',
+             'data': {'flags': 'IS_INTERIOR'}}]))
+
+    def shown(self, layer: str) -> list[str]:
+        return cell_names.shown(layer, [str(self.dump)])
+
+    def test_a_key_shows_its_value_and_any_other_name_itself(self) -> None:
+        self.assertEqual(cell_table.shown_names('core', ['Balmora, Council Club', 'Vas']),
+                         [ROW, 'Vas'])
+
+    def test_the_masters_interiors_and_named_exteriors(self) -> None:
+        self.assertEqual(self.shown('core'), ['Vas', ROW])
+
+    def test_a_mod_layer_shows_its_parents_rows(self) -> None:
+        self.assertFalse(self.tree.has('mod', 'cell-names'))
+        self.assertEqual(self.shown('mod'), ['Vas', ROW])
+
+    def test_protect_keeps_the_shown_names_and_no_records_name(self) -> None:
+        records = json.loads((self.tree.plugin_dirs('core')[0] / '01_Cell' / '0001.json')
+                             .read_text(encoding='utf-8'))
+        vocab = protect.Vocabulary().add_all(records).add_cells(self.shown('core'))
+        text = f'De {RECORD_ONLY} a {ROW}, y luego a Vas.'
+        self.assertEqual(vocab.guarded(text, True), [(ROW, 'cell'), ('Vas', 'cell')])
+
+    def test_a_sign_names_a_shown_cell_and_no_records_cell(self) -> None:
+        signs = sentence_case.sign_names(self.shown('core'))
+        self.assertIn('Club del Consejo', signs)
+        self.assertNotIn('Cogedero', signs)
 
 
 class ModLayerTest(Fixture):

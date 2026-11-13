@@ -104,9 +104,12 @@ class ConsumersTest(unittest.TestCase):
                      "es": "Uno", "es_sources": json.dumps([str(sources[0])])},
                     {"type": "Book", "field": "name", "topic": "", "en": "Two",
                      "es": "Dos", "es_sources": json.dumps([str(sources[1])])}])
+        english = self.root / "english.json"  # no master: the real dumps are never read
+        english.write_text("[]")
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
-            ctx.main(["Book", "same", "--aligned", str(self.tsv), "--no-twins", "--src", str(plugin)])
+            ctx.main(["Book", "same", "--aligned", str(self.tsv), "--no-twins", "--src", str(plugin),
+                      "--english", str(english)])
         text = output.getvalue()
         self.assertLess(text.index("en: One"), text.index("es: Uno"))
         self.assertLess(text.index("es: Uno"), text.index("en: Two"))

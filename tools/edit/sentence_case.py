@@ -23,6 +23,9 @@ The source directories default to the layer's own plugin directories.
     --terms             also convert current Spanish forms in the term store,
                         validating the complete result before writing
     --limit <n>         stop after n changed names (for sampling)
+    --english <json>    an English master dump, for the cell names signs
+                        carry; repeatable, in load order (default: the
+                        layer's masters)
 
 Output is a TSV on stdout, one row per name the pass would change:
 
@@ -38,7 +41,8 @@ What is never touched:
     engine matches on (GUIDELINES, "What never changes");
   * Npc records, whose names are proper names throughout;
   * anything the exception table keeps;
-  * an Activator whose name is a sign naming a live cell (`sign_names`);
+  * an Activator whose name is a sign naming a cell the game shows
+    (`sign_names`);
   * the first word of a name, whatever it is;
   * words and phrases in the proper-noun table;
   * ALL-CAPS tokens (roman numerals, "NO", "LEER") and tokens with an internal
@@ -50,6 +54,7 @@ trailing newline), so an untouched record produces no diff and editor-only
 """
 
 import collections
+from collections.abc import Iterable
 import copy
 from dataclasses import dataclass
 import json
@@ -70,6 +75,7 @@ SMALL = {"de", "del", "la", "las", "el", "los", "y", "e", "en", "con", "a",
 WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*", re.UNICODE)
 
 from tools.layout import tree  # noqa: E402
+from tools.tree import cell_names  # noqa: E402
 
 
 def read_tsv(path):
@@ -219,13 +225,16 @@ def convert(name: str, words: set[str], demonyms: set[str], phrases: list[str],
     return "".join(out), changed
 
 
-def sign_names(records) -> set[str]:
-    """Every name a sign may carry to name a live cell (DEC-0014, DEC-0333).
+def sign_names(cells: Iterable[str]) -> set[str]:
+    """Every name a sign may carry to name a cell (DEC-0014, DEC-0333).
 
+    `cells` is every name the game shows for a cell
+    (`tools/tree/cell_names.py#shown`), never a Cell record's, whose name
+    goes back to English at research/2 roadmap C1 (TOOL-0632).
     A sign names its cell verbatim, with the cell's capitals: the part after
     the town ("Balmora, Ocho Platos" -> "Ocho Platos"). A Vivec canton cell
     "Vivec, <Cantón>, <Lugar>" gives its sign the natural order "<Lugar>
-    <Cantón>" (DEC-0014). A DELETED cell names no sign. An Activator whose
+    <Cantón>" (DEC-0014). An Activator whose
     name is one of these is a sign and keeps its casing, so this pass cannot
     undo it. Only an Activator is exempt, so an item that shares a cell's
     name still converts; exempting every Activator would also keep the
@@ -234,10 +243,8 @@ def sign_names(records) -> set[str]:
     table.
     """
     names: set[str] = set()
-    for rec in records:
-        if rec.get("type") != "Cell" or "DELETED" in str(rec.get("flags", "")):
-            continue
-        parts = str(rec.get("name") or "").split(", ")
+    for cell in cells:
+        parts = cell.split(", ")
         if len(parts) < 2:
             continue
         names.add(", ".join(parts[1:]))
@@ -321,6 +328,9 @@ def main(argv):
     terms = "--terms" in argv
     argv = [a for a in argv if a != "--terms"]
     limit = int(opt("--limit", "0"))
+    english: list[str] = []
+    while "--english" in argv:
+        english.append(opt("--english"))
     src_dirs = [a for a in argv if not a.startswith("-")] or [
         str(d) for d in layout.plugin_dirs(layer)]
 
@@ -336,7 +346,7 @@ def main(argv):
     files = list(json_files(src_dirs))
     loaded = list(load_records(files))
     prose = prose_lowercase_words(r for _, data in loaded for r in data)
-    signs = sign_names(r for _, data in loaded for r in data)
+    signs = sign_names(cell_names.shown(layer, english or None))
 
     stats = collections.Counter()
     unknown_words = collections.Counter()

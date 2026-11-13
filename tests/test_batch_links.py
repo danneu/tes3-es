@@ -32,11 +32,20 @@ class BatchFixture(Fixture):
             f.write("pattern\tnote\treplacement\n")
         self.topics = os.path.join(self.root, "topics.tsv")
         self.batch = os.path.join(self.root, "batch.json")
+        # The English master's cells, which protect's cell names come from
+        # (tools/tree/cell_names.py#shown): none until a test adds one.
+        self.cells = os.path.join(self.root, "cells.json")
+        self.master_cells([])
+
+    def master_cells(self, names: Sequence[str]) -> None:
+        with open(self.cells, "w", encoding="utf-8") as f:
+            json.dump([{"type": "Cell", "name": name, "data": {"flags": "", "grid": [i, 0]}}
+                       for i, name in enumerate(names)], f)
 
     def run_batch(self, *arguments: str) -> tuple[int, str]:
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
-            result = batch.main(list(arguments))
+            result = batch.main([*arguments, "--english", self.cells])
         return result, stdout.getvalue() + stderr.getvalue()
 
     def apply(self, items: Sequence[Item], *options: str) -> tuple[int, str]:
@@ -104,11 +113,13 @@ class BatchFixture(Fixture):
         return item
 
     def balmora(self) -> None:
-        """A Greeting naming the cell Balmora, with an en-drop row."""
+        """A Greeting naming the master's cell Balmora, with an en-drop row,
+        and a Spanish Cell record "Contrabando" no master cell shows."""
+        self.master_cells(["Balmora"])
         cells = os.path.join(self.plugin, "20_Cell")
         os.makedirs(cells)
         with open(os.path.join(cells, "000.json"), "w", encoding="utf-8") as f:
-            json.dump([{"type": "Cell", "name": "Balmora"}], f)
+            json.dump([{"type": "Cell", "name": "Contrabando"}], f)
         self.greeting("g1", "Smuggling in Balmora.",
                       "El contrabando en Balmora, ya vas viendo.")
         self.seed()
@@ -153,7 +164,8 @@ class CtxTest(BatchFixture):
         stdout = io.StringIO()
         with contextlib.redirect_stdout(stdout):
             result = ctx.main(["DialogueInfo", iid, "--aligned", self.aligned, "--no-twins",
-                               "--src", self.plugin, "--map", self.map, *options])
+                               "--src", self.plugin, "--map", self.map,
+                               "--english", self.cells, *options])
         self.assertEqual(result, 0)
         return stdout.getvalue()
 

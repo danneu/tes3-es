@@ -1,7 +1,15 @@
 # The tools that need Spanish cell names read the table
 
-Status: reviewed once and revised (2026-11-12); commit 1 implemented
-(2026-11-12), commit 2 not started. PO1 and PO2 ran: every capture equal,
+Status: reviewed once and revised (2026-11-12); implemented (2026-11-12),
+both commits. Commit 2: PO8 ran on every one of core's 49635 texts in
+both modes: no list lost a name, the spoken mode gained 57 names in 325
+texts, and the short additions match F11; `just ctx` took about 0.3 s
+more; sentence case printed the same. Its deviations: the shown names
+apply the rows of the layer's whole ancestry, as every ancestor's `.cel`
+loads, so a mod layer shows core's names; `cell_names.py#shown` loads the
+masters for the callers; ctx and sentence case gained `--english`, which
+batch had, so their tests read a fixture dump and never the real ones.
+Commit 1: PO1 and PO2 ran: every capture equal,
 and the readers now take the table's 1234 values instead of 1326 record
 names (`research/2/F11`). Deviations, all small: the module also has
 `own_rows`, `read` and `texts` (the `Cell:<name>` locations); the `Problem`

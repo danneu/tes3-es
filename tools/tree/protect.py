@@ -7,9 +7,10 @@ Two kinds of phrase are engine identifiers as well as prose:
     matching the topic id against the text, so dropping or bending the word
     breaks the link.
   * Cell names. A line that names a place the player can travel to has to
-    spell it the way the Cell record does, or the door and the map disagree.
+    spell it the way the game shows it, or the door and the map disagree.
 
-`Vocabulary` collects both from records and reports the ones a text uses.
+`Vocabulary` collects the topics from records and the cell names from the
+cell-names table's answer (`add_cells`), and reports the ones a text uses.
 The phrase list a rewrite is shown (`found`) matches whole-word,
 case-insensitive and accent-sensitive, on the word edges variety.py defines
 (which count accented letters as word characters, unlike `\\b`).
@@ -222,12 +223,18 @@ class Vocabulary:
             if "DELETED" in str(rec.get("flags", "")):
                 return
             self._put(self.topics, rec.get("id"))
-        elif t == "Cell":
-            self._put(self.cells, rec.get("name"))
 
     def add_all(self, records):
         for rec in records:
             self.add(rec)
+        return self
+
+    def add_cells(self, names: Iterable[str]) -> "Vocabulary":
+        """Collect cell names: every name the game shows
+        (`tools/tree/cell_names.py#shown`), never a Cell record's, whose
+        name goes back to English at research/2 roadmap C1 (TOOL-0632)."""
+        for name in names:
+            self._put(self.cells, name)
         return self
 
     def _put(self, into, name):

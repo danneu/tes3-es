@@ -54,10 +54,12 @@ inventory, whose counts no second reader has checked.
 
 ## B. Readers and the replacement check (D1; F4)
 
-- [ ] B1. The tools that read Spanish place names from Cell records read
-  the table. F4 lists eight; `tools/tree/reasons.py` is not one (it
-  reads keep files only). Observable: each tool's output on today's tree
-  is unchanged.
+- [x] B1. The tools that read Spanish place names from Cell records read
+  the table. F11 lists six (F4's eight was wrong);
+  `tools/tree/reasons.py` is not one (it reads keep files only).
+  Observable: commit 1 leaves each tool's output unchanged; commit 2 only
+  adds to protect lists. `plan/261112-1915`, TOOL-0632; protect gains 57
+  shown names and loses none.
 - [ ] B2. `esm-reverts` compares every cell value with its master:
   dialogue filters, script cell arguments, door and travel targets.
   Observable: on today's tree it reports the values F4 counts as mapped
@@ -69,7 +71,12 @@ inventory, whose counts no second reader has checked.
   DELETED cell, no stub, every cell value restored from its master slot,
   the errata's Cell rows rekeyed. Region names and the default cell name
   go back to English too, and their rows join the table from the Region
-  records and the setting (D3 B; F8). Observable: `esm-reverts` reports no cell rename;
+  records and the setting (D3 B; F8). When those rows join, every
+  consumer of aligned texts stops reading the reverted English values as
+  Spanish, and `tools/build/bookart.py` reads region names from the table
+  (`plan/261112-1915/D5`). `tools/build/errata.py#find_cells` moves with
+  the rows it finds, whose cell name and RefNum change with the records
+  (`plan/261112-1915/D7`). Observable: `esm-reverts` reports no cell rename;
   in game the screens of F3 show today's Spanish names; an English
   plugin's interior edit shows as in F6.
 - [ ] C2. The mod layers drop their cell mapping, and each `cells.tsv`

@@ -1597,3 +1597,11 @@ Rule: `layers/core/tables/cell-names.tsv` maps each interior and named exterior 
 Why: OpenMW shows a cell's name from a `.cel` row keyed exactly on its English name (research/2/F1, F7). The records were the only copy of that map, read three ways.
 
 Rejected: the drift test inside `cell-parity`, which goes first; a marker column for hand rows; one table per plugin; the mod layers' `cells.tsv`, whose rule is the opposite.
+
+## TOOL-0632. Tools take a Spanish cell name from the table, never from a Cell record (2026-11-12, plan/261112-1915, extends TOOL-0630)
+
+Rule: a tool that needs a Spanish cell name asks `tools/tree/cell_table.py` for one of two answers. A tool that checks text we wrote (spell, variety, typography, bookart, glyphs) takes the table's values, as `Cell:<name>`. A tool that needs every name a player reads (protect, the sign rule of sentence case) takes every shown name: each master interior and named exterior, its row's value or else its own name (`tools/tree/cell_names.py#shown`). `just changed` diffs the table's rows.
+
+Why: at research/2 roadmap C1 the Cell records go back to English, and a tool reading their names would go blind without failing (research/2/F11).
+
+Rejected: one answer for every reader (spell meets 42 unknown English words; protect would drop 67 kept names); a source sweep in place of behavioral tests.

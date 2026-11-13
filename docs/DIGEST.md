@@ -216,7 +216,7 @@ line in its commit; one superseding another deletes it and its cite
 
 ## Cells
 
-- Prose, topic ids and signs naming a place use its cell label's words, in natural order; fix a wrong label by renaming the cell with `rename_cell.py` and its `cell-names.tsv` row, one place one name; a manor is named as its cell. (DEC-0014, DEC-0333, TOOL-0630)
+- Prose, topic ids and signs naming a place use its cell label's words, in natural order; fix a wrong label by renaming the cell with `rename_cell.py` and its `cell-names.tsv` row, one place one name; a manor is named as its cell. (DEC-0014, DEC-0333, TOOL-0630, TOOL-0632)
 - A cell whose English is a bare proper noun keeps it; a generic head noun is translated. Cell names are title case, "de(l) + title-holder" too. (DEC-0187)
 - A cell id covered by an English filter, GetPCCell or ShowMap prefix starts with that prefix's Spanish, then ", <Parte>"; a Spanish filter covers exactly its English's cells. Dwemer ruins read "<Nombre>, Ruinas". (DEC-0236)
 - A sign or banner names its cell verbatim, capitals too; a Vivec canton sign takes natural order; enchanter banners say "Encantador", a woman's the feminine; banners naming the place otherwise keep their form. (DEC-0014, DEC-0333)

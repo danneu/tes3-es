@@ -72,11 +72,11 @@ them beside the `.top` files. No plugin has changed yet, and no name a
 player reaches by play has changed (`research/2/F9`). Until the records
 revert (roadmap C1), a cell rename also edits its row; the check names
 it. The owner saw the built file load in game on 2026-11-12
-(`plan/261112-1826/PO7`). Slice B1 (`plan/261112-1915`) is half done:
-spell, variety, typography, bookart, glyphs and `just changed` read the
-Spanish cell names from the table (`tools/tree/cell_table.py`), with
-unchanged output; its second commit moves `protect` and the sign names
-(`research/2/F11` lists the readers).
+(`plan/261112-1826/PO7`). Slice B1 landed (`plan/261112-1915`,
+TOOL-0632): no tool reads a Spanish cell name from a Cell record any
+more. The checks of our text take the table's names, and protect and the
+sign rule take every name the game shows, from the table and the
+masters (`tools/tree/cell_table.py`).
 
 ## Open owner calls
 

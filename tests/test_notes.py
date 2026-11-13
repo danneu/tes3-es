@@ -237,7 +237,10 @@ class NoteBatchTests(unittest.TestCase):
     def run_batch(self, *arguments: str | Path) -> tuple[int, str]:
         stdout, stderr = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
-            result = batch.main(list(map(str, arguments)))
+            # No master: the real English dumps are never read.
+            english = self.root / "english.json"
+            english.write_text("[]", encoding="utf-8")
+            result = batch.main([*map(str, arguments), "--english", str(english)])
         return result, stdout.getvalue() + stderr.getvalue()
 
     def apply(self, *items: dict[str, Any], dirs: Sequence[Path] = ()) -> tuple[int, str]:

@@ -1,4 +1,5 @@
-"""The cell-names table as the tools read it: its rows and the Spanish names.
+"""The cell-names table as the tools read it: its rows, the Spanish names
+and every shown name.
 
 A layer's `cell-names` part (tools/layout.py#PARTS) maps each cell whose
 shown name differs to that name: UTF-8, LF, no BOM, one
@@ -15,6 +16,7 @@ dump and no aligned table, so a check that runs beside `align` may call it
 from __future__ import annotations
 
 import codecs
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -122,6 +124,21 @@ def spanish_names(layer: str | None) -> list[str]:
     names a translator wrote, for the tools that check our text
     (plan/261112-1915/D2). Refused on a row the reader cannot read."""
     return [row.spanish for row in own_rows(layer)]
+
+
+def shown_names(layer: str | None, master_names: Iterable[str]) -> list[str]:
+    """The name the game shows for each of `master_names`, the masters'
+    interiors and named exteriors as they spell them: a row's value when the
+    name is a key, else the name itself, in the order given
+    (plan/261112-1915/D1, I3). The tables of the layer's ancestry all load,
+    as their `.cel` files do, so a nearer layer's row wins. The caller
+    passes the names (`tools/tree/cell_names.py#shown`), so this module
+    still reads no dump. Refused on a row the reader cannot read."""
+    layout = tree()
+    shown: dict[str, str] = {}
+    for item in layout.ancestry(layer):
+        shown.update((row.english, row.spanish) for row in own_rows(item.id))
+    return [shown.get(name, name) for name in master_names]
 
 
 def texts(layer: str | None) -> list[tuple[str, str]]:
