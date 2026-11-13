@@ -204,7 +204,8 @@ The commit carries, by AGENTS.md:
   closed, and the next step named as A2. The `Next` column of the doc's
   row in `docs/research/README.md`.
 - `STATUS.md`: the `.cel` section says the table is tracked and checked.
-- No DECISIONS.md entry. DEC-0162 and DEC-0351 still hold until C1, and
+- No DECISIONS.md entry. The clone rule (since replaced by DEC-0634) and
+  DEC-0351 still hold until C1, and
   subagents do not edit that file.
 
 ## Out of scope

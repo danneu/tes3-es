@@ -73,7 +73,7 @@ inventory, whose counts no second reader has checked.
 
 ## C. The revert (D1; F3, F4, F6)
 
-- [ ] C1. Core's cells go back to their English names: no clone, no
+- [x] C1. Core's cells go back to their English names: no clone, no
   DELETED cell, no stub, every cell value restored from its master slot,
   the errata's Cell rows rekeyed. Region names and the default cell name
   go back to English too, and their rows join the table from the Region
@@ -83,12 +83,19 @@ inventory, whose counts no second reader has checked.
   (`plan/261112-1915/D5`). `tools/build/errata.py#find_cells` moves with
   the rows it finds, whose cell name and RefNum change with the records
   (`plan/261112-1915/D7`). C1 restores each value from the slot
-  `esm-reverts` pairs it with (one iterator, `plan/261112-2029`'s pivot),
-  reverts `sStartCell`, and deletes core's rename excuse (its pairs and
-  its `cell-value` and `cell-rename` categories, `plan/261112-2029/D8`).
-  Observable: `esm-reverts` reports no `cell-value` or `cell-rename`;
-  in game the screens of F3 show today's Spanish names; an English
-  plugin's interior edit shows as in F6.
+  `esm-reverts` pairs it with, by a one-shot script that reads the
+  check's own partner choice (`plan/261112-2155/D2`, which replaces
+  `plan/261112-2029`'s one-iterator pivot), reverts `sStartCell`, and
+  deletes core's rename excuse (its pairs and its `cell-value` and
+  `cell-rename` categories, `plan/261112-2029/D8`). Observable:
+  `esm-reverts` reports no `cell-value` or `cell-rename`; in game the
+  screens of F3 show today's Spanish names; an English plugin's interior
+  edit shows as in F6. `plan/261112-2155`, DEC-0634, F13: 4684 cell
+  values restored, 2823 files gone (1200 DELETED cells, 1200 clones and
+  stubs, 1111 interior grids, and the Cell, PathGrid, Region and setting
+  records left equal to their master), `esm-reverts` core 0 drift with no
+  cell category, the table 1251 rows. The owner's game look
+  (`plan/261112-2155/PO14`) is open.
 - [ ] C2. The mod layers drop their cell mapping, and each `cells.tsv`
   moves into the layer's own `cell-names` table, the source of its
   `.cel` rows. A row's key is the spelling the last record loaded gives
@@ -104,8 +111,9 @@ inventory, whose counts no second reader has checked.
   other tools import, and their rows in the shape table of
   `tools/tree/reasons.py`. `esm-reverts` replaces `cell-parity` and
   `cell-refs`: every cell value equals its master's with no excuse, and no
-  cell or path grid of ours exists (`plan/261112-2029/I1`, D4). Replace DEC-0162 and DEC-0351(1), retire the DEV
-  entries F4 names, and fix DIGEST and `docs/checks.md`. Observable:
+  cell or path grid of ours exists (`plan/261112-2029/I1`, D4). The clone rule and DEC-0351(1)
+  went at C1 (DEC-0634 replaced them), so D1 deletes code only, with the lines of DIGEST and
+  `docs/checks.md` that name it. Observable:
   `just check` passes with those checks gone, and `just digest` passes.
 
 ## E. Release (D2)
@@ -116,6 +124,6 @@ inventory, whose counts no second reader has checked.
 
 ## Unscoped
 
-- [ ] The six non-door references in exterior overrides that F4 flags
-  (stronghold activators, an ebony shortsword, a belladonna): decide
-  whether they stay as records of ours before C1.
+- [x] The six non-door references in exterior overrides that F4 flags
+  (stronghold activators, an ebony shortsword, a belladonna): they equal
+  vanilla, so C1 deleted them with their cells (F13).

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Gate: every DELETED interior deletes every live vanilla reference of its cell.
 
-A renamed interior is a DELETED record of the English name next to a
-Spanish clone. OpenMW merges every file's record of an interior name and
+Core holds no DELETED interior since research/2 roadmap C1 (DEC-0634;
+empty until roadmap D1 deletes it). Before it, a renamed interior was a
+DELETED record of the English name next to a Spanish clone. OpenMW merges every file's record of an interior name and
 reads the deleted flag only after the references are in
 (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load), so the English cell
-stays empty only if its references are deleted one by one (DEC-0162).
+stays empty only if its references are deleted one by one.
 
 A reference is identified by its RefNum, (owner file, refr_index). In a
 master every reference with `mast_index` 0 is its own; otherwise, and in a

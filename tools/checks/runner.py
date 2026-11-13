@@ -285,9 +285,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # tools/checks/cell_parity.py).
         'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         # The cell-names table keys every row on a master's spelling of a
-        # cell, holds values the engine can show and no two alike, and,
-        # until the cells revert, equals what the records derive
-        # (tools/tree/cell_names.py). It reads the English dumps.
+        # cell, region or default name, and holds values the engine can
+        # show and no two alike (tools/tree/cell_names.py). It reads the
+        # English dumps.
         'cell-names': ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],
@@ -345,7 +345,8 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         'coverage': ['just', '_coverage', layer],
         'esm-reverts': ['just', '_esm-reverts', layer, '--json'],
         # Every DELETED interior deletes each vanilla reference of its cell, by
-        # RefNum (DEC-0162); a gate, no ratchet row.
+        # RefNum (DEC-0634; empty until roadmap D1 deletes it); a gate, no
+        # ratchet row.
         'cell-stubs': ['just', '_cell-stubs', layer, '--json'],
         'dupes': ['just', '_dupes', layer],
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);

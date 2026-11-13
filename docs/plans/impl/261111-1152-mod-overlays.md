@@ -67,7 +67,8 @@ same numbers.
   giladren` and `greeting 7` only with it between or after. They hold
   the same lines in every case.
 - E6. Core already deletes English topics and, by RefNum, the references
-  of renamed interiors (DEC-0162). A delete of a topic no plugin holds is
+  of renamed interiors (the clone rule, since replaced by
+  DEC-0634). A delete of a topic no plugin holds is
   harmless
   (`references/openmw/apps/openmw/mwworld/store.cpp#Store<ESM::Dialogue>::load`).
 - E7. Restating a line does not move it. OpenMW replaces a known line in

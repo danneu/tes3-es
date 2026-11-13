@@ -58,10 +58,11 @@
 - Commit and worktree state: tes3-es d6c3e8ff.
 - Commands, inputs, or reproduction:
   `rg -n -i "cell" docs/checks.md`,
-  `rg -n "^## (DEC-0162|DEC-0351|DEC-0014)" -A 12 docs/DECISIONS.md`,
+  `rg -n "^## (DEC-0351|DEC-0014)" -A 12 docs/DECISIONS.md` and the
+  same for the clone rule (gone at C1, DEC-0634),
   `rg -l -i "rename_cell|cell_refs|cell_parity|cell.stubs|cells\.tsv" tools --glob '*.py'`.
 - Observation:
-  - Rules: DEC-0162 (a renamed interior is a clone plus DELETED records by
+  - Rules: the clone rule (a renamed interior is a clone plus DELETED records by
     RefNum, with a stub per expansion) and DEC-0351(1) (how a clone is
     compared with the masters).
   - Checks in `docs/checks.md`: `cell-stubs`, `cell-refs`, `cell-parity`,
@@ -196,7 +197,7 @@
   - cell-parity and cell-refs can go once esm-reverts compares every
     cell value with the master. cell-stubs, `rename_cell.py` and the
     clone half of esm-reverts, `cells.py` and `overlay.py` go with the
-    clones. DEV-PFP-9, its override row and its keep row lose their
+    clones. PfP's Holamayan NotCell deviation, its override row and its keep row lose their
     reason.
   - Regions and the default name need an owner choice between keeping
     them translated in the records (no rows, 5 values stay Spanish) and
@@ -205,7 +206,7 @@
 - Competing interpretations: the 154 non-DELETED `cell-rename` excuses
   come from subtraction, not from a count by kind. The 17 empty
   English-named interiors and Tribunal's 14 empty exteriors may exist
-  for something other than renames; DEC-0162 keeps them as
+  for something other than renames; the clone rule kept them as
   unverifiable.
 - Uncertainty: whether any interface shows a region name outside the
   `#{sCell=...}` tag (T1). The mod layers' generated plugins were not
@@ -657,3 +658,78 @@
   reverts from the slot the check pairs it with, so one iterator should
   serve the check and the revert.
 - Next action: `plan/261112-2029`.
+
+### F13 -- C1: core's cells back to English, and what that changed
+
+- Status: observed on the working tree of `plan/261112-2155` commit 2;
+  confirms H4 for core.
+- Date and investigator: 2026-11-12; that commit's implementer.
+- Commit and worktree state: cb540b27 plus the revert; a copy of
+  cb540b27's tree served as "before" for every compare.
+- Commands, inputs, or reproduction: `experiments/c1-revert/revert.py`
+  (the one-shot revert, run once at cb540b27's code),
+  `experiments/c1-revert/diffcopy.py` (leaf diff of the plugins against
+  cb540b27), `experiments/c1-revert/modcmp.py` (each mod layer's built
+  and shipped records against cb540b27's build, by
+  `tools/mods/generate.py#emitted_key`) and
+  `experiments/c1-revert/align_cmp.py` (core's aligned outputs as line
+  multisets), `experiments/c1-revert/topic_stages.py` (below); then each check of `tools/checks/runner.py#layer_commands`
+  and `tools/checks/runner.py#mod_commands` singly.
+- Measurements, the revert: it started from esm-reverts' 3606
+  `cell-rename` records and 4684 `cell-value` findings and captured 36355
+  info partners with no conflict. Restored: speaker cell 1866, cell
+  filters 164, result-script cell arguments 182, Script cell arguments
+  200, Npc travel 21, AI packages 2, doors 1113, exterior names 49,
+  exterior grid `cell` 28, Region names 16, settings 2. Dropped: DELETED
+  cells 1200, live interiors no master defines 1200, interior grids 1111,
+  cells left equal to their master 420, exterior grids 28, Regions 16,
+  the two settings. It kept nothing it could not explain.
+- Measurements, the leaf diff: 5430 files byte-identical, 373 changed,
+  2823 gone (2820 cell files and 3 Region files), none added, no leaf
+  outside a cell slot.
+- Observation, the shallow-copy trap: `info_diff` hands `info_cells` a
+  shallow copy, so a restore written there misses 184 split male lines.
+  `revert.py` captures each partner in `info_diff` and writes to the
+  original record.
+- Measurements, core's checks: `esm-reverts` 0 drift, 0 stale (3 kept),
+  0 undeclared, no cell category. The table and keep edits of D13:
+  `player-sex sync` rehashed 184 rows (0 refused), the review replaced 3
+  "acompañar" rows, `cell-names` 0 problems over 1251 rows (17 new rows:
+  16 Regions and "Wilderness"), `cell-refs` lost one stale keep row. The
+  aligned table lost exactly 18 rows (16 Regions, two settings); its ids,
+  sources, candidates and coverage are unchanged. Every other core check
+  passes.
+- Measurements, `topics` heuristic warnings
+  (`experiments/c1-revert/topic_stages.py`, run on cb540b27's copy and on
+  the commit). All 18 old warnings were stage 3 (signature overlap)
+  guesses against the registry. With English cells on both sides, stage 3
+  gained 6 right pairings and 5 wrong ones, all five Bloodmoon topics
+  voting for "little advice"; "peregrinaje" moved from "pligrimage" to
+  "pilgrimage", two vanilla topics with one identical Ghostgate line
+  each. 24 warnings in all. Every stage-3 wrong guess, old and new, was an
+  English topic several Spanish topics claimed at once (town-wide lines
+  share their signature), and no registry row pairs one English topic
+  with two Spanish ones. Stage 3 now claims an English topic once, for
+  the strictly best share, else refuses (`claimed`): 2 warnings left,
+  21 wrong guesses and 3 right ones gone, the aligned table byte-identical.
+- Measurements, errata: four Suran rows rekey to "Suran, Suran Slave
+  Market" (refs 351918, 351919, 351920, 352003); `errata` 0 problems over
+  850 rows. Three `speaker_cell` rows held a Spanish `now` the old
+  speaker cells matched ("Vivec, Club de las Naciones Élficas", "Fuerte
+  de la Legión Moonmoth", "Fuerte de la Legión Buckmoth"); with English
+  cells they read stale against pfp until set to the English names. No
+  check ties an errata cell value to a live cell name.
+- Measurements, mod layers: generation changed exactly what the plan's
+  dry run predicted (pfp 296 speaker cells, 72 filters, 40 result
+  scripts, 31 Scripts, 18 doors, 8 exterior names, 169 cells rekeyed,
+  shipped 19496 to 19327; the small layers' rekeys). Six `clash-keep`
+  rows rekeyed to the English interiors; then `layer-clash` gives 0
+  clashes in every layer.
+- Observation, the region coupling: firemoth's own Region record
+  translated "Firemoth Region"; it shadowed the master region, so with
+  core's Regions gone it stayed the only Spanish region name in a record.
+  Deleting it lets the `.cel` row show the name.
+- Measurements, speed (median of 3, cb540b27 copy against the commit):
+  `esm-reverts` for core 8.37 s to 5.04 s; `just align` cached 2.18 s to
+  1.67 s; cold align one sample each, 10.40 s to 6.58 s.
+- Next action: roadmap C2 (the mod layers' own cell renames).

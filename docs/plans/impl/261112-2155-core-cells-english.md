@@ -1,12 +1,14 @@
 # Core's cells go back to their English names
 
 Status: draft (2026-11-12); reviewed once and revised (2026-11-12); in
-progress (2026-11-12). Slice C1 of `docs/research/2-cel-cell-names/roadmap.md`.
+progress (2026-11-12); both commits implemented (2026-11-12), the owner's
+game look (PO14) open. Slice C1 of `docs/research/2-cel-cell-names/roadmap.md`.
 
 ## Problem, outcome, evidence
 
 Core renames 1200 interiors by a Spanish clone beside a DELETED English
-record (DEC-0162, DEC-0351(1), DEV-CORE-4). OpenMW reads none of a DELETED
+record (the clone rule, since replaced by DEC-0634; DEC-0351(1);
+DEV-CORE-4). OpenMW reads none of a DELETED
 cell's reference deletions, so each renamed interior exists twice, and an
 English mod's interior edits land in the empty English copy (research/2
 F10, F6). Every cell value in the plugins names the clone, not the
@@ -148,7 +150,7 @@ false.
 - D3. Every record the revert leaves equal to its last master is deleted:
   Cell, PathGrid, Region and the two settings. They do nothing in game,
   `esm-reverts` proves them equal, and after D4 nothing reads them as
-  text. This reverses DEC-0162's "deleting empty header overrides:
+  text. This reverses the clone rule's (since replaced by DEC-0634) "deleting empty header overrides:
   unverifiable" and narrows DEC-0202's no-op rule (owner call 1's text).
 - D4. A cell name is not text. Region leaves `align.FIELDS`, and
   `align.texts` yields nothing for `sDefaultCellname` and `sStartCell`,
@@ -192,22 +194,24 @@ false.
   232c3a31555dd1b7; lefemmarmor pfp and areaeffectarrows on Desele's
   house, 26bf880e2d3a6899 and cbccda0848db8acb); the `cell-refs-keep` row
   `dbattackScriptOLD` goes; pfp's `cell-parity-keep` row, its
-  `overrides.tsv` `cell` row and DEV-PFP-9 go.
+  `overrides.tsv` `cell` row and pfp's cell-override deviation (since
+  deleted) go.
 - D10. DEV entries say what is true after C1. DEV-CORE-4: cell names show
   through `.cel` rows; Records: none; Cost: a surface that skips the
   `.cel` shows English, console `coc` takes English names, a save from a
   clone build loses its renamed interiors' state or fails to load (H3
   untested). DEV-CORE-2 drops cells. DEV-CORE-19, DEV-PFP-6 and
   DEV-PFP-16 drop their cell halves (DEV-CORE-19 keeps a layer's own
-  interiors from `cells.tsv` until C2). DEV-PFP-7 goes.
+  interiors from `cells.tsv` until C2). Pfp's clone-reference deviation
+  goes (since deleted).
 - D11. `rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity` stay
   until roadmap D1; each passes on the end state. No doc sends anyone to
   `rename_cell.py`: a rename is a table row edit. A clone it writes fails
   `esm-reverts` (`plan/261112-2029/D4`).
-- D12. Justfile: one comment. The `cell-stubs` recipe's "(DEC-0162)"
-  becomes "(DEC-NNNN; empty until roadmap D1 deletes it)"; the
+- D12. Justfile: one comment. The `cell-stubs` recipe's cite of the clone
+  rule becomes "(DEC-0634; empty until roadmap D1 deletes it)"; the
   `tools/checks/runner.py` comment and `check_cell_stubs.py` docstring
-  that cite DEC-0162 take the same words. No recipe changes.
+  that cite the clone rule take the same words. No recipe changes.
 - D13. Core's tables follow the records in commit 2, each by its tool,
   never by hand:
   - `python3 -m tools.checks.player_sex sync --layer core` (all rows;
@@ -339,9 +343,9 @@ the research folder and `docs/research/README.md` included.
   texts" below, once the owner approves.
 - DIGEST (commit 2, implementer), from a scratch script over today's
   51183 bytes:
-  - The DEC-0162 line becomes "- A cell keeps its master's name in every
+  - The clone rule's line becomes "- A cell keeps its master's name in every
     record and cell value; its Spanish name is a `cell-names.tsv` row the
-    `.cel` shows. No clone, DELETED cell or stub. (DEC-NNNN)": 204 to 168
+    `.cel` shows. No clone, DELETED cell or stub. (DEC-0634)": 204 to 168
     bytes.
   - The DEC-0014 line reads "fix a wrong label by its `cell-names.tsv`
     row": 273 to 229.
@@ -355,9 +359,9 @@ the research folder and `docs/research/README.md` included.
   - Net -98: 51085 bytes, 115 free; every line under 400 characters.
 - TOOLING (commit 2, implementer): TOOL-0633's until-clause names C2 for
   the mod layers only; TOOL-0630 drops its drift clause; TOOL-0623's Why
-  cites DEC-NNNN, not DEC-0162; TOOL-0502's last sentence says
-  `rename_cell.py` is retired by DEC-NNNN and goes at roadmap D1.
-- `docs/checks.md` (commit 2): `cell-stubs` Rule DEC-NNNN, empty until
+  cites DEC-0634, not the clone rule; TOOL-0502's last sentence says
+  `rename_cell.py` is retired by DEC-0634 and goes at roadmap D1.
+- `docs/checks.md` (commit 2): `cell-stubs` Rule DEC-0634, empty until
   roadmap D1; `cell-refs` Fix and the "Common record edits" line name a
   table row; `cell-parity` Rule drops DEC-0236's filter clause;
   `cell-names` loses its drift half; `esm-reverts` Guards say core's
@@ -377,11 +381,11 @@ the research folder and `docs/research/README.md` included.
   entries of D10; `STATUS.md`.
 - Research doc (commit 2, implementer): roadmap C1 checked with this
   plan's cite and counts; "one iterator" replaced by D2; D1's line no
-  longer replaces DEC-0162; the Unscoped item closed; the ledger and
+  longer replaces the clone rule; the Unscoped item closed; the ledger and
   `docs/research/README.md`'s Next.
 - `STATUS.md` (each commit): the `.cel` section; the "No-op records" item
   says cell, path grid, Region and cell-setting records are excepted
-  (DEC-NNNN), its count unchanged (none of them is a no-op today); firemoth's Region shows
+  (DEC-0634), its count unchanged (none of them is a no-op today); firemoth's Region shows
   English until C2; no release before C2 and E1 (owner call 2); the
   "Solstheim, Domo" note may now be a row edit.
 - E1's release-note line, drafted for that slice: "Esta versión devuelve
@@ -392,12 +396,12 @@ the research folder and `docs/research/README.md` included.
 
 ## Owner texts
 
-The new and reworded entries, for the owner in one place. DEC-NNNN is
+The new and reworded entries, for the owner in one place. DEC-0634 is
 the next free number (0634 today).
 
-New entry, replacing DEC-0162:
+New entry, replacing the clone rule:
 
-> ## DEC-NNNN. A cell keeps its English name; the `.cel` shows the Spanish (2026-11-12)
+> ## DEC-0634. A cell keeps its English name; the `.cel` shows the Spanish (2026-11-12)
 >
 > Rule: Every Cell, path grid and Region, `sDefaultCellname`,
 > `sStartCell` and every cell value (speaker cells, cell filters, script
@@ -413,7 +417,7 @@ New entry, replacing DEC-0162:
 > it (F10) and needed stubs and checks to hold.
 >
 > Rejected:
-> - Spanish clones beside DELETED records (DEC-0162): doubled interiors.
+> - Spanish clones beside DELETED records (the old clone rule): doubled interiors.
 > - Region names kept Spanish in the records: a mod's English region
 >   filter stops matching (research/2 D3).
 > - A converter for saves made on a clone build (research/2 D2).
@@ -424,7 +428,7 @@ and the two expansions, neither of which masters the other."
 
 DEC-0202, Rule's last sentence: "Records byte-identical to their last
 English master stay until coverage is settled (STATUS "No-op records"),
-save cell, path grid, Region and cell-setting records (DEC-NNNN)."
+save cell, path grid, Region and cell-setting records (DEC-0634)."
 
 DEC-0014, Rule's second sentence: "One place, one name: when the label is
 wrong, edit its `cell-names.tsv` row and the rest follows."
@@ -433,7 +437,7 @@ DEC-0184, Rule's third and fourth sentences: "Two families keep their
 case (the `gmst` rows of `layers/core/tables/case-exceptions.tsv`): the
 `sKeyName_` key caps, and `sStartCellError`, which quotes the start
 cell's shown name verbatim. `sStartCell` and `sDefaultCellname` are cell
-names (DEC-NNNN); "Tierra salvaje", the default's shown name, is a common
+names (DEC-0634); "Tierra salvaje", the default's shown name, is a common
 noun phrase." Why's last clause: "a cell name is shown verbatim."
 
 DEC-0236, Rule: drop "A Spanish filter covers exactly what its English
@@ -451,7 +455,7 @@ GUIDELINES "What never changes", the cell item: "Cell names are ids too:
 doors, path grids, AI packages, dialogue filters and scripts name a cell
 by its English name, as the masters do. A cell's Spanish name is its row
 in `layers/core/tables/cell-names.tsv`, which the `.cel` files show;
-edit the row, never a record (DEC-NNNN)."
+edit the row, never a record (DEC-0634)."
 
 ## Out of scope
 
@@ -489,7 +493,7 @@ edit the row, never a record (DEC-NNNN)."
   exception file for the end state.
 - RI5. The 17 rows in their own first commit: the drift half fails them
   twice, and teaching it region rows is code commit 2 deletes.
-- RI6. Keeping the no-op records (DEC-0162's rejected idea, DEC-0202):
+- RI6. Keeping the no-op records (the clone rule's rejected idea, DEC-0202):
   nothing reads them after D4, and the check proves them equal.
 - RI7. Keeping the Suran pen keys as a record of core instead of the
   errata: core keeps the master's values (DEC-0348(3)).
@@ -497,14 +501,14 @@ edit the row, never a record (DEC-NNNN)."
 ## Pivots worth pitching
 
 - P1. D2 replaces the roadmap's "one iterator".
-- P2. DEC-0162 and DEC-0351(1) go at C1, not roadmap D1: from commit 2
+- P2. The clone rule and DEC-0351(1) go at C1, not roadmap D1: from commit 2
   their Rule is false. Roadmap D1 then only deletes code.
 - P3. Region names leave the text fields at C1 for every layer, pulling
   firemoth's Region out one slice before its `.cel` exists (AR1).
 
 ## Owner calls
 
-1. Approve the texts under "Owner texts": DEC-NNNN and the DEC-0351,
+1. Approve the texts under "Owner texts": DEC-0634 and the DEC-0351,
    DEC-0202, DEC-0014, DEC-0184, DEC-0236, DEC-0626 and GUIDELINES
    rewordings. For DEC-0236, recommend keeping the "<Prefix>, <Parte>"
    naming shape as a style rule. Rejected: deleting DEC-0236, which lets
@@ -529,7 +533,7 @@ edit the row, never a record (DEC-NNNN)."
 - [x] Commit 1. feat(errata): a Cell row may name an interior core does
   not override. D8's `find_cells` fallback only (the rows still name the
   clone); PO1, PO11 to PO13.
-- [ ] Commit 2. feat(cells): core's cells go back to their English names.
+- [x] Commit 2. feat(cells): core's cells go back to their English names.
   D2 to D7, D8's rows and header, D9 to D13; PO2 to PO14; every
   deliverable.
 

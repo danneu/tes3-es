@@ -6,6 +6,6 @@
 # none). pin is the fingerprint of both layers' changes to the record,
 # as the check prints it; a change to either leaves the row stale.
 # layer	record	also	pin	note
-pfp	Cell:int:suran, mercado de esclavos de suran	-	29f099c5750e95f8	the plugin restates three of the four pen doors as vanilla has them, as the English plugin does, so they lose the key PfP gives them (key_Suran_slave); the layer's errata puts it back on all three (DEC-0626, the Cell rows of layers/core/tables/errata.tsv)
-pfp	Cell:int:tumba ancestral sandas	-	758d05a96a38f10e	the plugin restates one vanilla chest and the header's water and light, and PfP moves or deletes other references and sets no water or light; no reference is in both
+pfp	Cell:int:suran, suran slave market	-	232c3a31555dd1b7	the plugin restates three of the four pen doors as vanilla has them, as the English plugin does, so they lose the key PfP gives them (key_Suran_slave); the layer's errata puts it back on all three (DEC-0626, the Cell rows of layers/core/tables/errata.tsv)
+pfp	Cell:int:sandas ancestral tomb	-	0cc50e7a28090c3c	the plugin restates one vanilla chest and the header's water and light, and PfP moves or deletes other references and sets no water or light; no reference is in both
 pfp	DialogueInfo:greeting 1:257271491726010965	-	936bdec25c63017b	the plugin restates Vorar Helas's vanilla greeting, so it loses the Dead Rabinna filter PfP adds, as it does under the English plugin loaded after the English PfP; the lead for that filter is judged out, no-evidence, in layers/core/tables/pfp-leads.tsv, so no errata row adds it; both halves of core's split carry the same filters

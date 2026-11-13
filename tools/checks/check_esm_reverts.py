@@ -4,8 +4,8 @@
 DEC-0348(3): the plugins carry only the translation. Every non-text
 value equals the last master that defines it (Morrowind.esm, Tribunal.esm,
 Bloodmoon.esm load in that order and every ESP loads after them), except
-what translating requires: renamed topics and cells with their DELETED
-stubs, speaker-sex and player-sex splits, and journal flags. Those and the
+what translating requires: renamed topics with their DELETED stubs,
+speaker-sex and player-sex splits, and journal flags. Those and the
 other excuses the code makes are counted by category, and each category
 names the layer's DEVIATIONS.md entries that state it (DEVS); one that
 excuses anything with no live entry behind it fails (TOOL-0485). Anything
@@ -23,15 +23,11 @@ What is compared:
              (ids, see script_ids) one by one, then its cell slots
              (cell_slots); mesh and icon paths fold case and slashes; a
              record no master defines is a finding;
-  cells      a reference naming a vanilla RefNum against that reference; a
-             renamed interior's clone (every plugin's record of the Spanish
-             name) against the English cell's merged references, by object
-             and position; cell data against the last master (an
-             interior's data.grid is not read by the engine); a clone's
-             path grid against the English cell's; a cell's and a path
-             grid's name (grid_key) against the master's, and a cell or
-             interior path grid no master defines, or a DELETED cell, only
-             as a rename (`cell-rename`);
+  cells      a reference naming a vanilla RefNum against that reference;
+             cell data against the last master (an interior's data.grid
+             is not read by the engine); a cell's and a path grid's name
+             (grid_key) against the master's; a DELETED cell, or a cell or
+             interior path grid no master defines, is a finding (DEC-0634);
   dialogue   each info against the master info of the same id with the
              fewest differences, cells left out, across topics (or the one
              cell_parity.refit_keys pairs a re-created info with; a female
@@ -50,8 +46,8 @@ What is compared:
 
 A cell value (an info's speaker cell and cell filter ids, a script's cell
 arguments, a door's destination, a travel or AI cell) must equal the
-master's in the same slot; until research/2 roadmap C1 (C2 for a mod
-layer) it may be a rename of it, counted as `cell-value` (CellPairs,
+master's in the same slot (DEC-0634). Until research/2 roadmap C2 a mod
+layer's may be a rename of it, counted as `cell-value` (CellPairs,
 plan/261112-2029).
 
 One script and one keep file serve every kind, so the check has one
@@ -119,8 +115,6 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
         "header": ("DEV-CORE-1",),          # each plugin's Header, not compared
         "bytecode": ("DEV-CORE-2",),        # a Script's bytecode is not its source's
         "expansion": ("DEV-CORE-3",),       # last defined by a master the plugin does not name
-        "cell-rename": ("DEV-CORE-4",),     # DELETED cells
-        "cell-value": ("DEV-CORE-4",),      # a cell value renamed (CellPairs)
         "topic-rename": ("DEV-CORE-5",),    # DELETED topics, AddTopic ids, re-created infos
         "topic-merge": ("DEV-CORE-16",),    # two English topics under one Spanish one
         "speaker-sex": ("DEV-CORE-7",),     # Female copies
@@ -132,9 +126,6 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
     "PFP": {
         "header": ("DEV-PFP-4",),
         "sex-split": ("DEV-PFP-3",),        # core's PcSex, speaker sex and F clip on PfP's lines
-        "cell-rename": ("DEV-PFP-6",),      # core's renames carried to the mod
-        "cell-value": ("DEV-PFP-6",),
-        "clone-ref": ("DEV-PFP-7",),        # a renamed interior's reference on the clone's RefNum
         "topic-rename": ("DEV-PFP-6",),
         "journal-flags": ("DEV-PFP-10",),   # core's quest flag on PfP's entry
         "own-clip": ("DEV-PFP-14",),        # a line kept on its own clip of one voice
@@ -146,7 +137,7 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
 # particular declares nothing.
 MOD_DEVS: dict[str, tuple[str, ...]] = {
     "header": ("DEV-CORE-18",),
-    "cell-rename": ("DEV-CORE-19",),    # core's renames carried to the mod
+    "cell-rename": ("DEV-CORE-19",),    # the layer's own cells.tsv renames, until roadmap C2
     "cell-value": ("DEV-CORE-19",),
     "clone-ref": ("DEV-CORE-19",),      # a renamed interior's reference on the clone's RefNum
     "topic-rename": ("DEV-CORE-19",),
@@ -302,9 +293,9 @@ TEXT_ARG = re.compile(r"^(showmap|addtopic|choice)\b")
 # --- cell values -----------------------------------------------------------
 #
 # Every value that names a cell must equal the master's in the same slot
-# (plan/261112-2029). Until research/2 roadmap C1 (C2 for a mod layer) the
-# plugins rename cells, so a differing value passes when it is the rename of
-# the master's value, counted as `cell-value`.
+# (plan/261112-2029). Until research/2 roadmap C2 a mod layer renames cells,
+# so its differing value passes when it is the rename of the master's
+# value, counted as `cell-value`; the root layer renames none (DEC-0634).
 
 class CellPairs:
     """(English, Spanish) cell renames, folded, read on the first
@@ -1469,40 +1460,19 @@ def registry_map(path: str) -> dict[str, set[str]]:
     return out
 
 
-def rename_pairs(rows: Iterable[tuple[str, str]], masters: list[Layer],
-                 plugins: list[Layer]) -> list[tuple[str, str]]:
-    """Core's (English, Spanish) cell renames, folded (plan/261112-2029 D6):
-    the `cell-names` table's rows, and each Region's and
-    `sDefaultCellname`'s last master value with the plugins' last, which
-    are what an unnamed exterior shows. The last two come from the plugins
-    themselves until their rows join the table at research/2 roadmap C1."""
-    out = [(en.lower(), es.lower()) for en, es in rows]
-    names: list[dict[str, str]] = [{}, {}]
-    for n, layers in enumerate((masters, plugins)):
-        for layer in layers:
-            for rec in layer.records:
-                t, rid = rec.get("type"), str(rec.get("id", "")).lower()
-                if t == "Region" and rec.get("name"):
-                    names[n]["region:" + rid] = str(rec["name"]).lower()
-                elif t == "GameSetting" and rid == "sdefaultcellname":
-                    names[n][rid] = str((rec.get("value") or {}).get("data") or "").lower()
-    out += [(names[0][key], es) for key, es in names[1].items() if key in names[0]]
-    return out
-
-
 def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str, str, str]],
           es_to_en: dict[str, set[str]],
-          tally: "collections.Counter[str] | None" = None,
-          cells: CellPairs = NO_CELLS) -> list[Finding]:
-    """Every finding of the plugins against the masters; `tally` counts the
-    excuses made, each plugin's Header among them (DEVS); `cells` holds the
-    cell renames a cell value may carry (rename_pairs)."""
+          tally: "collections.Counter[str] | None" = None) -> list[Finding]:
+    """Every finding of the root layer's plugins against the masters;
+    `tally` counts the excuses made, each plugin's Header among them
+    (DEVS). The root layer renames no cell (DEC-0634), so every cell value
+    must equal its master's."""
     world = vanilla_world(masters)
     clone = clone_map(masters, plugins, world[0])
     count(tally, "header", len(plugins))
-    return (check_records(masters, plugins, Renames(es_to_en, cells), tally)
-            + check_cells(masters, plugins, clone, tally, world, cells)
-            + check_dialogue(masters, plugins, refit, es_to_en, cells, tally))
+    return (check_records(masters, plugins, Renames(es_to_en), tally)
+            + check_cells(masters, plugins, clone, tally, world)
+            + check_dialogue(masters, plugins, refit, es_to_en, NO_CELLS, tally))
 
 
 def world_diff(world: World, ours: Record, source: Record, our_masters: list[str],
@@ -1618,10 +1588,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])
     src_masters = header_masters(src.records)
-    # The parent's renames, and the layer's own Region names, which come
-    # from its plugin as core's do (rename_pairs) until roadmap C2.
-    renames = Renames(maps.es_to_en, CellPairs(lambda: rename_pairs(maps.cell_pairs, masters,
-                                                                    [plugin])))
+    # A mod layer's cell values may carry the renames Maps.cell_pairs
+    # pairs until roadmap C2.
+    renames = Renames(maps.es_to_en, CellPairs(lambda: maps.cell_pairs))
     count(tally, "header")
     out = check_records(masters, [plugin], renames, tally)
     partners: dict[tuple[str, ...], Record] = {}
@@ -1720,12 +1689,10 @@ def main(argv: list[str]) -> int:
         registry = str(layout.place(layer, "topics"))
         masters = load_masters(dumps)
         plugins = [load_plugin(r) for r in roots]
-        from tools.tree import cell_table  # noqa: E402
-        cells = CellPairs(lambda: rename_pairs(((r.english, r.spanish)
-                                                for r in cell_table.own_rows(layer)),
-                                               masters, plugins))
+        # The root layer renames no cell (DEC-0634): every cell value
+        # equals its master's.
         findings = check(masters, plugins, refit_pairs(masters, plugins, roots, registry),
-                         registry_map(registry), tally, cells)
+                         registry_map(registry), tally)
     kept = keeps.read(keep, KEEP_COLUMNS, wildcard=("field",))
     # A keep row sanctions a logic change, so it names the layer's live entry
     # that states it, and the DEC or TOOL entry that holds the reason.

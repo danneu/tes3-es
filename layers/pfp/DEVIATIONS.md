@@ -99,39 +99,16 @@ them or before them.
 Records: the header.
 Why: DEC-0479, DEC-0612.
 
-## DEV-PFP-6. Core's renames carry over to PfP's records (2026-10-24)
-Source: PfP's records name topics and cells in English: its lines sit under
-English topic ids, and its scripts, filters, travel and AI packages name
-English cells, exteriors and regions.
-Ours: each takes core's Spanish name: a line of a topic core renames sits
-under core's Spanish topic, an AddTopic names the Spanish id, and a cell
-argument names core's Spanish cell, exterior or region. A cell record keeps
-core's names too: a renamed interior's is written under its clone's name
-(DEV-PFP-7), an exterior's carries core's name for its grid, a door's
-destination names the clone, and a path grid names its cell as core does.
-Records: PfP's records that name a topic or cell core renames
-(tools/mods/renames.py#Maps, tools/mods/cells.py#World; the
-`cell-rename`, `cell-value` and `topic-rename` counts of
+## DEV-PFP-6. Core's topic renames carry over to PfP's records (2026-10-24)
+Source: PfP's lines sit under English topic ids, and its AddTopic calls
+name them.
+Ours: a line of a topic core renames sits under core's Spanish topic, and
+an AddTopic names the Spanish id. Cells keep their English names, as core's
+do (DEC-0634).
+Records: PfP's records that name a topic core renames
+(tools/mods/renames.py#Maps; the `topic-rename` count of
 `just esm-reverts pfp`).
-Why: TOOL-0480, TOOL-0483; core's renames are DEV-CORE-4 and DEV-CORE-5.
-
-## DEV-PFP-7. PfP's references in a renamed interior sit on core's clone (2026-10-24)
-Source: PfP's records of interiors core renames carry the English name, and
-each vanilla reference they change or delete keeps its vanilla RefNum.
-Ours: each such record is written under the clone's name, and each vanilla
-reference on the RefNum of the clone's reference that re-creates it: core's
-plugin and its `refr_index`, paired by object and position
-(tools/checks/check_esm_reverts.py#clone_refs). A reference PfP adds keeps
-PfP's `refr_index`. The header names each core plugin that owns such a
-reference (DEV-PFP-4).
-Records: PfP's records of the interiors core renames (the `clone-ref` count
-of `just esm-reverts`, tools/mods/cells.py#World.cell).
-Why: core renames an interior by a clone beside a DELETED stub whose
-vanilla references it deletes (DEV-CORE-4). OpenMW never erases a DELETED
-cell, and a later file's reference replaces a deleted one by RefNum, so
-PfP's record under the English name would bring them back there
-(references/openmw f4bec41 apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load,
-apps/openmw/mwworld/cellstore.cpp#CellStore::loadRef); TOOL-0489.
+Why: TOOL-0480, TOOL-0483; core's renames are DEV-CORE-5.
 
 ## DEV-PFP-8. A line on a Spanish clip says the clip, not PfP's new words (2026-10-24)
 Source: PfP changes the words of vanilla lines that core has voiced in
@@ -149,21 +126,6 @@ Why: plan D4 of docs/plans/20261023-pfp-replacement-layer.md (owner,
 recorded again.
 Cost: where PfP's fix changes the meaning, the player hears and reads
 core's older line until the owner records it again (STATUS, PfP item).
-
-## DEV-PFP-9. One NotCell names Holamayan's monastery alone (2026-10-24)
-Source: `Morrowind lore` 250417798244615144, a Dark Elf line praising the
-Tribunal over the Daedra, has NotCell "Holamayan", which in English covers
-the exterior cell Holamayan and the interior Holamayan Monastery.
-Ours: core calls the interior "Monasterio Holamayan", so no one Spanish
-value covers both cells; the filter reads "Monasterio Holamayan"
-(`layers/pfp/overrides.tsv`, tools/mods/overrides.py `cell`).
-Records: `Morrowind lore` 250417798244615144.
-Why: the filter keeps the Dissident Priests from saying the line. All nine
-NPCs of the two cells stand in the monastery and none in the exterior
-(Morrowind.esm), so the line fires for the same NPCs as PfP's. Core did
-the same for vanilla's NotCell "Holamayan Monastery" (`Holamayan`
-19590300433089114560).
-Cost: an NPC another mod puts in the exterior cell would say the line.
 
 ## DEV-PFP-10. Core's journal flag fixes carry over to PfP's entries (2026-10-24)
 Source: PfP rewrites journal entries whose quest flag it copies from
@@ -230,16 +192,11 @@ Records: Script devalFollow.
 Why: DEC-0609.
 
 ## DEV-PFP-16. The plugin deletes what the English PfP writes and the build renames (2026-11-11)
-Source: Patch for Purists.esm loads alone, under its English topic ids and
-cells.
+Source: Patch for Purists.esm loads alone, under its English topic ids.
 Ours: the plugin loads on top of it and writes every record it writes:
 a delete of each English topic whose id core or the layer renames
-(`Cursed People`, `layers/pfp/topics.tsv`), a delete of each reference it
-puts in an interior core renames, under the English object id, the
-parent's header of each English interior core renames or deletes, and
-each line twice, first with a `prev_id` no plugin holds
-(tools/mods/overlay.py#records).
-Records: at PfP 5.0.7, 749 Dialogue deletes, and 169 Cells core
-deletes, each with its header again and 695 reference deletes in all;
-`mod-coverage` lists any the plugin misses.
+(`Cursed People`, `layers/pfp/topics.tsv`), and each line twice, first
+with a `prev_id` no plugin holds (tools/mods/overlay.py#records).
+Records: at PfP 5.0.7, 749 Dialogue deletes; `mod-coverage` lists any the
+plugin misses.
 Why: DEC-0612.

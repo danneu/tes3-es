@@ -366,7 +366,8 @@ roadmap's slices.
   doc's row in `docs/research/README.md`.
 - `STATUS.md` (each commit): the `.cel` section says what the check now
   counts.
-- No DECISIONS.md entry: DEC-0162 and DEC-0236 still hold until C1, and
+- No DECISIONS.md entry: the clone rule (since replaced by DEC-0634) and
+  DEC-0236 still hold until C1, and
   DEC-0184 already calls `sStartCell` a cell name.
 
 ## Out of scope

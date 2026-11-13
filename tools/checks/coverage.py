@@ -30,7 +30,9 @@ What "live" means is what the alignment means by it, and nothing more:
   * an empty or blank field is not a gap on either side;
   * Cell names and Dialogue topic ids are the record's identity rather than
     a field of it, so they are outside the table by construction: the topic
-    pairing is gated by `just topics` and cell names by rename_cell.py.
+    pairing is gated by `just topics`; a cell name, a Region's name and the
+    two cell settings keep the master's (DEC-0634), and their Spanish is a
+    cell-names.tsv row that `cell-names` checks.
 
 What it reports (one line each on stderr, exit 1 if any):
   * `en-only`: an English field of Morrowind, Tribunal or Bloodmoon that no

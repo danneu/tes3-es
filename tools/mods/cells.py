@@ -1,8 +1,12 @@
 """A mod layer's cells and path grids on the parent's renamed cells (plan G7).
 
-The parent (core) renames an interior by a Spanish clone beside a DELETED
-record of its English name, whose vanilla references it deletes one by one
-(DEV-CORE-4). OpenMW never erases a DELETED cell and lets a later file's
+Since research/2 roadmap C1 the parent (core) renames no cell: its cells
+keep their English names and a `.cel` row shows the Spanish (DEC-0634), so
+the mapping below is the identity for the parent's cells until roadmap C2
+removes it; it still names a layer's own interiors (`cells.tsv`). Before
+C1 the parent renamed an interior by a Spanish clone beside a DELETED
+record of its English name, whose vanilla references it deleted one by
+one. OpenMW never erases a DELETED cell and lets a later file's
 reference replace an earlier one by RefNum
 (`tools/mods/merge.py#load_cells`), so a mod's record of the English cell
 would bring its references back under the English name, against plan I3 of

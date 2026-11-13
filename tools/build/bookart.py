@@ -153,15 +153,12 @@ def head(path: Path, pattern: re.Pattern[str]) -> str | None:
 
 
 def place_names(plugins: Path, terms: Path, cells: Iterable[str]) -> set[str]:
-    """Our names of places: `cells`, the Spanish cell names of the cell-names
-    table (and each part of one, so the town before the comma and a quarter
-    after it, as in "Vivec, Hlaalu"; plan/261112-1915/D2), regions, dialogue
-    topics (Foyada Mamaea is only a topic) and the place terms. A Cell
-    record's name goes back to English at research/2 roadmap C1, so none is
-    read here."""
+    """Our names of places: `cells`, the Spanish cell and region names of the
+    cell-names table (and each part of one, so the town before the comma and
+    a quarter after it, as in "Vivec, Hlaalu"; plan/261112-1915/D2), dialogue
+    topics (Foyada Mamaea is only a topic) and the place terms. A Cell or
+    Region record keeps its English name (DEC-0634), so none is read here."""
     names: set[str] = set()
-    for path in plugins.glob('*/*_Region.json'):
-        names.update(rec['name'] for rec in json.loads(path.read_text(encoding='utf-8')))
     for name in cells:
         names.update({name, *name.split(', ')})
     for path in plugins.glob('*/*_Dialogue/*.json'):

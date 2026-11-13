@@ -109,6 +109,7 @@ from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypedDict
 
 from tools.tree import align  # noqa: E402
 from tools.tree import cell_names
+from tools.tree import cell_table
 from tools.tree import markers
 from tools.tree import notes
 from tools.tree import protect  # noqa: E402
@@ -278,6 +279,9 @@ class Src:
         self.by_id: dict[str, list[int]] = {}     # entry id -> [index into infos]
         self.by_topic: dict[str, list[int]] = {}  # topic id (lower) -> [index]
         self.hits: list[SourceCopy] = []          # (path, topic, record) for want
+        # Folded English cell name -> shown name (cell_table.shown_by_key),
+        # set by the caller that knows the layer.
+        self.shown_cells: dict[str, str] = {}
         self.want = want
         self._path: str | None = None
         self._topic: str | None = None
@@ -510,6 +514,7 @@ def main(argv: list[str] | None = None) -> int:
     if not src.hits:
         sys.exit(f"ctx: no record matching {' '.join(args.what)} in the plugins")
     src.vocab.add_cells(cell_names.shown(layer, args.english))
+    src.shown_cells = cell_table.shown_by_key(layer)
 
     # A DialogueInfo id is unique only inside its topic: Bethesda reused a
     # few INFO ids, so an id can name two records and both are reported.
@@ -701,12 +706,20 @@ class DialogueContext(TypedDict, total=False):
 CANDIDATES_SHOWN = 12
 
 
-def speaker_line(rec: dict[str, Any]) -> str:
-    """The speaker id and every speaker condition the entry sets."""
+def speaker_line(rec: dict[str, Any], shown: dict[str, str] | None = None) -> str:
+    """The speaker id and every speaker condition the entry sets. A cell
+    carries its master's English name (DEC-0634); `shown`
+    (`tools/tree/cell_table.py#shown_by_key`) adds the name the player
+    sees, which a line that names the place must use."""
     bits = [f"{k}={rec[s]!r}" for k, s in
             (("race", "speaker_race"), ("class", "speaker_class"),
              ("faction", "speaker_faction"), ("cell", "speaker_cell"),
              ("pc_faction", "player_faction")) if rec.get(s)]
+    cell = str(rec.get("speaker_cell") or "")
+    spanish = (shown or {}).get(cell.lower())
+    if spanish and spanish != cell:
+        at = bits.index(f"cell={cell!r}")
+        bits[at] += f" (shown {spanish!r})"
     data = rec.get("data") or {}
     if data.get("speaker_sex") not in (None, "Any"):
         bits.append(f"sex={data['speaker_sex']}")
@@ -742,7 +755,7 @@ def dialogue_context(rec: dict[str, Any], rid: str, topic: str | None, en_text: 
                      hearing: "Hearing | None" = None) -> DialogueContext:
     """Speaker, topic, filters, audience (with `hearing`), script,
     journals, neighbours and candidates."""
-    out: DialogueContext = {"speaker": speaker_line(rec)}
+    out: DialogueContext = {"speaker": speaker_line(rec, src.shown_cells)}
     at = entry_index(src, rid, topic, source)
     info = src.infos[at] if at is not None else None
     if info and info["topic"]:

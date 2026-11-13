@@ -12,9 +12,10 @@ This doc owns one question: how to move every Spanish cell name out of the
 plugins' cell records and into OpenMW's `<plugin>.cel` files, so that each
 cell keeps its English id and only the shown name is Spanish.
 
-Today a renamed interior is a Spanish clone beside DELETED records for
-every vanilla reference of the English cell (DEC-0162, DEC-0351). The
-owner chose to replace that with `.cel` (D1). This doc finds what must be
+Until roadmap C1 a renamed interior was a Spanish clone beside DELETED
+records for every vanilla reference of the English cell. The owner chose
+to replace that with `.cel` (D1); since C1 core's cells keep their
+English names (DEC-0634), and the mod layers follow at C2. This doc finds what must be
 true in game before the change, what the change deletes, and in what
 order it lands.
 
@@ -35,7 +36,8 @@ The boundary:
   sees names a game run: the build, the steps and what showed.
 - A smoke build lives under `experiments/` in this folder and never writes
   `layers/core/plugins/`.
-- A slice that retires DEC-0162 or DEC-0351 adds the DECISIONS entry that
+- A slice that retires a cell rule (C1 retired the clone rule for
+  DEC-0634; DEC-0351 is left) adds the DECISIONS entry that
   replaces it and fixes the DIGEST lines in the same commit (AGENTS.md).
 - Each check a slice deletes names what now makes its error impossible, or
   the check that replaces it.
@@ -191,7 +193,15 @@ the selection; the smoke test (T1) and the gate below verify it.
   renames counted as `cell-value`), then every cell, path grid, Region and
   cell setting name (3606 as `cell-rename`). With the pairs emptied all
   8290 are drift, which is C1's gate. TOOL-0633.
-- TODO: Plan roadmap C1.
+- DONE: Roadmap C1, by `plan/261112-2155`
+  (`docs/plans/impl/261112-2155-core-cells-english.md`), drafted,
+  reviewed once and revised on 2026-11-12; the owner approved DEC-0634.
+  Two commits: the errata finds an interior core does not override, then
+  a one-shot script (`experiments/c1-revert/`) reverts every cell value
+  of core to its master slot and deletes what is left equal to its
+  master. F13 holds the counts and checks; H4 confirmed on core. The
+  owner's game look (`plan/261112-2155/PO14`) is open.
+- TODO: Plan roadmap C2.
 
 ## Rejected
 

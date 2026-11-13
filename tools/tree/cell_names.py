@@ -10,9 +10,11 @@ cell's own name, the value shown in its place (research/2/F1, F7). The
 layer's `cell-names` part (tools/layout.py#PARTS) is the tracked source of
 those rows: UTF-8, LF, no BOM, one `english<TAB>spanish` row per cell, a
 line starting with `#` a comment, no header, rows sorted by the English name
-in code point order. It holds the interiors and named exteriors of the
-English masters whose shown name differs from the English, and nothing else
-(plan/261112-1733/D4). This module owns the table's rules and checks them.
+in code point order. It holds the interiors, named exteriors and regions of
+the English masters, and the default exterior name, whose shown name
+differs from the English, and nothing else (plan/261112-1733/D4,
+plan/261112-2155/D5). The records keep every English name (DEC-0634).
+This module owns the table's rules and checks them.
 The rows and their reader live in tools/tree/cell_table.py, which reads
 nothing but the table, so tools/tree/cel_files.py and the checks beside
 `align` can use them without the English dumps this gate reads
@@ -23,17 +25,17 @@ nothing but the table, so tools/tree/cel_files.py and the checks beside
   format      the file is not UTF-8, starts with a BOM, has a CR LF line
               end, or a row is not exactly two non-empty fields (I0);
   key         a key is not exactly the name the last master record gives an
-              interior or a named exterior (I1);
+              interior, a named exterior or a region, nor the last master's
+              `sDefaultCellname` (I1);
   spelling    the masters spell a cell name, or a named travel destination,
               two ways: the engine keys on one spelling only (I1);
   repeat      a key repeats, case folded (I2);
   value       a value is the key itself, holds a CR, has a space at an end,
               or has a character Windows-1252 cannot encode (I3);
   order       a row sorts before the row above it (I4);
-  shown       two cells would show the same name, case folded (I5);
+  shown       two cells or regions would show the same name, case folded (I5).
 
-and, until the cells go back to their English names (roadmap C1), the drift
-test of `drift`, whose kinds that function lists. Summary:
+Summary:
     cell-names: N problems, R rows
 Exit 1 on any problem.
 """
@@ -41,15 +43,13 @@ Exit 1 on any problem.
 from __future__ import annotations
 
 import argparse
-import os
 import sys
-from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
 from tools.layout import tree
-from tools.tree import align, cell_table
+from tools.tree import cell_table
 from tools.tree import english as english_dumps
 # The table's rows and reader live in a module that reads nothing else, so
 # the build and the checks beside `align` can use them (plan/261112-1915/D1).
@@ -136,13 +136,33 @@ def spellings(records: Iterable[Record], names: set[str]) -> dict[str, set[str]]
     return out
 
 
-# --- the lasting rules ----------------------------------------------------------
+def unnamed_names(records: Iterable[Record]) -> dict[str, str]:
+    """Folded name -> spelling of each name the engine shows for an unnamed
+    exterior, after `records` in load order: the last record's name of each
+    Region, and the last `sDefaultCellname` (research/2 D3, F1). A `.cel`
+    row renames them as it renames a cell (plan/261112-2155/D5)."""
+    regions: dict[str, str] = {}
+    default = ""
+    for rec in records:
+        kind, rid = rec.get("type"), str(rec.get("id") or "").lower()
+        if kind == "Region" and rid:
+            if deleted(rec):
+                regions.pop(rid, None)
+            else:
+                regions[rid] = str(rec.get("name") or "")
+        elif kind == "GameSetting" and rid == "sdefaultcellname":
+            default = str((rec.get("value") or {}).get("data") or "")
+    names = [*regions.values(), default]
+    return {name.lower(): name for name in names if name}
+
+
+# --- the rules ------------------------------------------------------------------
 
 def lasting(rows: Sequence[Row], english: Sequence[Record]) -> list[Problem]:
     """I1 to I5: the table against the English masters' records, in load
-    order. These rules outlive the clones."""
+    order."""
     problems: list[Problem] = []
-    named = cells(english).named()
+    named = {**unnamed_names(english), **cells(english).named()}
     exact = set(named.values())
     for low, found in sorted(spellings(english, set(named)).items()):
         if len(found) > 1:
@@ -155,7 +175,8 @@ def lasting(rows: Sequence[Row], english: Sequence[Record]) -> list[Problem]:
             problems.append(Problem("key", row.where, (
                 f"{row.english!r} is spelled {spelled!r} by the last master record"
                 if spelled is not None else
-                f"{row.english!r} names no interior or named exterior of the masters")))
+                f"{row.english!r} names no interior, named exterior, region or "
+                "default name of the masters")))
     first: dict[str, Row] = {}
     for row in rows:
         seen = first.setdefault(row.english.lower(), row)
@@ -199,117 +220,12 @@ def value_problems(row: Row) -> list[str]:
     return out
 
 
-# --- the drift test, until roadmap C1 ---------------------------------------------
-# Self-contained, so C1 deletes it whole: once the records carry the English
-# names again, nothing derives a row and this test would fail every row
-# (plan/261112-1733/D7).
-
-def interiors(records: Iterable[Record]) -> list[Record]:
-    return [rec for rec in records if rec.get("type") == "Cell" and is_interior(rec)]
-
-
-def drift(rows: Sequence[Row], english: Sequence[Record],
-          spanish: Sequence[Record]) -> list[Problem]:
-    """I6 and I7: the table against what today's records say, `english`
-    the masters' records and `spanish` the Spanish plugins', each in load
-    order. Kinds:
-
-      drift       a row whose value is not the name the records give; the
-                  fix is to copy the derived value the line names (I7);
-      missing     a cell the records rename that has no row;
-      extra       a row the records do not derive and that is no hand row:
-                  a hand row's key is an English interior the pairing leaves
-                  unpaired, and its value a renamed Spanish interior no
-                  other row names (plan/261112-1733/D5);
-      emptied     a Spanish override empties a named exterior's name, so the
-                  engine would show the region's name instead;
-      two-values  a key the records show two ways, an unchanged name
-                  counting as one: one row would rename them all;
-      unclaimed   a renamed Spanish interior that is not the value of
-                  exactly one row.
-
-    A named exterior pairs by grid, an interior kept under its name by
-    that name, and a renamed interior as
-    tools/checks/cell_parity.py#pair_cells pairs it. Names are compared as
-    spelled, so a change of capitals alone is a row.
-    """
-    from tools.checks.cell_parity import World, pair_cells
-    problems: list[Problem] = []
-    values: dict[str, set[str]] = {}
-    en_cells, es_cells = cells(english), cells([*english, *spanish])
-    for grid, name in sorted(en_cells.exteriors.items()):
-        if not name:
-            continue
-        shown = es_cells.exteriors.get(grid, name)
-        if not shown:
-            problems.append(Problem("emptied", f"grid {grid[0]},{grid[1]}",
-                                    f"a Spanish record empties the name {name!r}"))
-            continue
-        values.setdefault(name, set()).add(shown)
-    en, es = World(), World()
-    masters = interiors(english)
-    en.load(masters)
-    es.load(masters)
-    es.load(interiors(spanish))
-    pairs, unpaired = pair_cells(en, es)
-    for pair in pairs:
-        values.setdefault(en.interiors[pair.english], set()).add(es.interiors[pair.spanish])
-    derived: dict[str, str] = {}
-    for key, found in sorted(values.items()):
-        if len(found) > 1:
-            problems.append(Problem("two-values", repr(key),
-                                    f"the records show it as {sorted(found)}"))
-        elif found != {key}:
-            derived[key] = next(iter(found))
-    by_key = {row.english: row for row in reversed(rows)}
-    for key, value in derived.items():
-        row = by_key.get(key)
-        if row is None:
-            problems.append(Problem("missing", repr(key),
-                                    f"no row; the records show it as {value!r}"))
-        elif row.spanish != value:
-            problems.append(Problem("drift", row.where,
-                                    f"{key!r}: the table says {row.spanish!r}, the records "
-                                    f"{value!r}; copy {value!r}"))
-    renamed = {low: name for low, name in es.interiors.items() if low not in en.interiors}
-    named = Counter(row.spanish.lower() for row in rows)
-    taken = {value.lower() for value in derived.values()}
-    for row in rows:
-        if row.english in derived or len(values.get(row.english, ())) > 1:
-            continue
-        if row.english in values:
-            reason = "the records keep this name"
-        elif row.english not in unpaired:
-            reason = "no unpaired English interior has this name"
-        elif renamed.get(row.spanish.lower()) != row.spanish:
-            reason = f"{row.spanish!r} is no renamed Spanish interior"
-        elif named[row.spanish.lower()] > 1 or row.spanish.lower() in taken:
-            reason = f"{row.spanish!r} is another row's value"
-        else:
-            continue
-        problems.append(Problem("extra", row.where, f"{row.english!r}: {reason}"))
-    for low, name in sorted(renamed.items()):
-        if named[low] != 1:
-            problems.append(Problem("unclaimed", repr(name),
-                                    f"the value of {named[low]} rows, not one"))
-    return problems
-
-
 # --- the gate -----------------------------------------------------------------------
 
-def check(data: bytes, name: str, english: Sequence[Record],
-          spanish: Sequence[Record]) -> tuple[list[Row], list[Problem]]:
-    """The table's rows and every problem: I0, then I1 to I5, then I6."""
+def check(data: bytes, name: str, english: Sequence[Record]) -> tuple[list[Row], list[Problem]]:
+    """The table's rows and every problem: I0, then I1 to I5."""
     rows, problems = parse(data, name)
-    return rows, problems + lasting(rows, english) + drift(rows, english, spanish)
-
-
-def cell_files(dirs: Sequence[str]) -> list[str]:
-    """The plugin files that can hold a Cell record: tools/tree/split.py
-    writes each plugin's cells, with their path grids, into its one
-    `NN_Cell` folder."""
-    return [path for path in align.src_paths(dirs)
-            if os.path.basename(os.path.dirname(path)).partition("_")[2] == "Cell"]
+    return rows, problems + lasting(rows, english)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -326,9 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     path = layout.path(layer, PART)
     english = [rec for master in layout.masters(layer)
                for rec in english_dumps.load(layout.english(master))]
-    dirs = [str(d) for d in layout.plugin_dirs(layer)]
-    spanish = [rec for file in cell_files(dirs) for rec in align.read_json(file)]
-    rows, problems = check(path.read_bytes(), path.name, english, spanish)
+    rows, problems = check(path.read_bytes(), path.name, english)
     for problem in problems:
         print(problem.line())
     print(f"cell-names: {len(problems)} problems, {len(rows)} rows")

@@ -476,5 +476,26 @@ class AlignmentTests(unittest.TestCase):
         self.assert_rejected("claimed by core and child", "child")
 
 
+class CellNameTextTests(unittest.TestCase):
+    """plan/261112-2155/D4: a cell name is no text. A Region's name and the
+    two cell settings are shown through `.cel` rows (DEC-0634);
+    `sStartCellError` quotes the shown name, so it stays text."""
+
+    @staticmethod
+    def gmst(gid: str, value: str) -> dict[str, Any]:
+        return {"type": "GameSetting", "id": gid, "value": {"type": "String", "data": value}}
+
+    def test_a_region_and_the_cell_settings_are_no_text(self) -> None:
+        for rec in ({"type": "Region", "id": "ai", "name": "Ascadian Isles Region"},
+                    self.gmst("sDefaultCellname", "Wilderness"),
+                    self.gmst("sStartCell", "Cavern of the Incarnate")):
+            with self.subTest(rec.get("id")):
+                self.assertEqual(list(align.texts(rec)), [])
+
+    def test_the_start_cell_error_is_text(self) -> None:
+        rec = self.gmst("sStartCellError", "No cell.")
+        self.assertEqual(list(align.texts(rec)), [("value", "No cell.")])
+
+
 if __name__ == "__main__":
     unittest.main()

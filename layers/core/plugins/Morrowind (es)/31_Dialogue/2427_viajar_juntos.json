@@ -202,7 +202,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 5\r\nAiFollowCell Player \"Campamento Zainab, Yurta del Ashkhan\" 0 -33 366 -252 0\r\nGoodbye"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 5\r\nAiFollowCell Player \"Zainab Camp, Ashkhan's Yurt\" 0 -33 366 -252 0\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -271,7 +271,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 5\r\nAiFollowCell Player \"Campamento Zainab, Yurta del Ashkhan\" 0 -33 366 -252 0\r\nGoodbye"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 5\r\nAiFollowCell Player \"Zainab Camp, Ashkhan's Yurt\" 0 -33 366 -252 0\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -536,7 +536,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 3; \r\nAiFollowCell Player \"Campamento Zainab, Yurta del Ashkhan\" 0 -33 366 -252 0\r\nGoodbye"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 3; \r\nAiFollowCell Player \"Zainab Camp, Ashkhan's Yurt\" 0 -33 366 -252 0\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -605,7 +605,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 3; \r\nAiFollowCell Player \"Campamento Zainab, Yurta del Ashkhan\" 0 -33 366 -252 0\r\nGoodbye"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 3; \r\nAiFollowCell Player \"Zainab Camp, Ashkhan's Yurt\" 0 -33 366 -252 0\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -812,7 +812,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 1; \r\nAiFollowCell Player \"Campamento Zainab, Yurta del Ashkhan\" 0 -33 366 -252 0\r\nGoodbye"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 1; \r\nAiFollowCell Player \"Zainab Camp, Ashkhan's Yurt\" 0 -33 366 -252 0\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -881,7 +881,7 @@
         }
       }
     ],
-    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 1; \r\nAiFollowCell Player \"Campamento Zainab, Yurta del Ashkhan\" 0 -33 366 -252 0\r\nGoodbye"
+    "script_text": "; Falura Llervu; Journal \"B3_ZainabBride\" >= 45; Journal \"B3_ZainabBride\" < 47 ; CHOICE 1; \r\nAiFollowCell Player \"Zainab Camp, Ashkhan's Yurt\" 0 -33 366 -252 0\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -1312,7 +1312,7 @@
         }
       }
     ],
-    "script_text": ";troublesome thugs do NOT attack;\r\nAiFollowCell, Player, \"Vivec, Libros Raros de Jobasha\", 0, 42, -120, -138, 0\r\nJournal, \"A1_7HuleeyaInformant\", 18\r\nGoodbye"
+    "script_text": ";troublesome thugs do NOT attack;\r\nAiFollowCell, Player, \"Vivec, Jobasha's Rare Books\", 0, 42, -120, -138, 0\r\nJournal, \"A1_7HuleeyaInformant\", 18\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -1348,7 +1348,7 @@
         }
       }
     ],
-    "script_text": ";troublesome thugs attack;\r\nAiFollowCell, Player, \"Vivec, Libros Raros de Jobasha\", 0, 42, -120, -138 0\r\nJournal, \"A1_7HuleeyaInformant\", 18\r\n\"Favel Gobor\"->ModFight 40\r\n\"Urven Davor\"->ModFight 40\r\n\"Ethys Savil\"->ModFight 40\r\n\"Favel Gobor\"->StartCombat Player\r\n\"Urven Davor\"->StartCombat Player\r\n\"Ethys Savil\"->StartCombat Player\r\nGoodbye"
+    "script_text": ";troublesome thugs attack;\r\nAiFollowCell, Player, \"Vivec, Jobasha's Rare Books\", 0, 42, -120, -138 0\r\nJournal, \"A1_7HuleeyaInformant\", 18\r\n\"Favel Gobor\"->ModFight 40\r\n\"Urven Davor\"->ModFight 40\r\n\"Ethys Savil\"->ModFight 40\r\n\"Favel Gobor\"->StartCombat Player\r\n\"Urven Davor\"->StartCombat Player\r\n\"Ethys Savil\"->StartCombat Player\r\nGoodbye"
   },
   {
     "type": "DialogueInfo",
@@ -1525,7 +1525,7 @@
         }
       }
     ],
-    "script_text": "AiFollowCell Player \"Pelagiad, Taberna a Medio Camino\" 0 240 -250 0 0\r\nJournal MG_EscortScholar2 50"
+    "script_text": "AiFollowCell Player \"Pelagiad, Halfway Tavern\" 0 240 -250 0 0\r\nJournal MG_EscortScholar2 50"
   },
   {
     "type": "DialogueInfo",
@@ -3407,7 +3407,7 @@
         }
       }
     ],
-    "script_text": "Journal IL_RescuePilgrim 50\r\n;AiFollow Player 0 -84592 124240 1306 0\r\nAiFollowCell, Player, \"Ald Velothi, Puesto Avanzado\", 0, 775, -539, -99, 0"
+    "script_text": "Journal IL_RescuePilgrim 50\r\n;AiFollow Player 0 -84592 124240 1306 0\r\nAiFollowCell, Player, \"Ald Velothi, Outpost\", 0, 775, -539, -99, 0"
   },
   {
     "type": "DialogueInfo",
@@ -3443,7 +3443,7 @@
         }
       }
     ],
-    "script_text": "Journal IL_RescuePilgrim 50\r\n;AiFollow Player 0 -84592 124240 1306 0\r\nAiFollowCell, Player, \"Ald Velothi, Puesto Avanzado\", 0, 775, -539, -99, 0 \r\n;below makes them attack if they're still around and you haven't paid the ransom\r\n\"abassel asserbassalit\"->SetFight 100\r\n\"rawia ashirbibi\"->SetFight 100\r\n\"kund assarnibani\"->SetFight 100\r\n\"abassel asserbassalit\"->StartCombat Player\r\n\"rawia ashirbibi\"->StartCombat Player\r\n\"kund assarnibani\"->StartCombat Player"
+    "script_text": "Journal IL_RescuePilgrim 50\r\n;AiFollow Player 0 -84592 124240 1306 0\r\nAiFollowCell, Player, \"Ald Velothi, Outpost\", 0, 775, -539, -99, 0 \r\n;below makes them attack if they're still around and you haven't paid the ransom\r\n\"abassel asserbassalit\"->SetFight 100\r\n\"rawia ashirbibi\"->SetFight 100\r\n\"kund assarnibani\"->SetFight 100\r\n\"abassel asserbassalit\"->StartCombat Player\r\n\"rawia ashirbibi\"->StartCombat Player\r\n\"kund assarnibani\"->StartCombat Player"
   },
   {
     "type": "DialogueInfo",
@@ -3683,7 +3683,7 @@
         }
       }
     ],
-    "script_text": "Journal IL_ProtectEntius 50\r\nAiFollowCell Player \"Ebonheart, Cuartel de la Legión Hawkmoth\" 0 1040 2544 -288 0"
+    "script_text": "Journal IL_ProtectEntius 50\r\nAiFollowCell Player \"Ebonheart, Hawkmoth Legion Garrison\" 0 1040 2544 -288 0"
   },
   {
     "type": "DialogueInfo",
@@ -4114,7 +4114,7 @@
         }
       }
     ],
-    "script_text": "\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Misión argoniana\" 0 22 19 5 0"
+    "script_text": "\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Argonian Mission\" 0 22 19 5 0"
   },
   {
     "type": "DialogueInfo",
@@ -4161,7 +4161,7 @@
         }
       }
     ],
-    "script_text": "\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Misión argoniana\" 0 22 19 5 0"
+    "script_text": "\"Rabinna\"->AiFollowCell  Player \"Ebonheart, Argonian Mission\" 0 22 19 5 0"
   },
   {
     "type": "DialogueInfo",

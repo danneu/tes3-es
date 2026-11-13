@@ -61,7 +61,7 @@ from `references/pfp`; scratch scripts and data in `tmp/pfp-replace/`):
     references appended (`apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load`).
     A reference matches by RefNum within one cell
     (`components/esm3/loadcell.cpp#adjustRefNum`). A DELETED cell does
-    nothing, which is why core deletes references one by one (DEC-0162).
+    nothing, which is why core deletes references one by one (the clone rule, since replaced by DEC-0634).
     A path grid is replaced whole.
   - Saves map content files by name only and apply saved reference state
     only when RefNum and base id match

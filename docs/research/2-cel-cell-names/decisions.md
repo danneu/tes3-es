@@ -8,7 +8,7 @@
 - Candidate solutions:
   - A. `.cel` rows. Cells keep their English ids; each plugin ships a
     `<plugin>.cel` that maps the English name to the Spanish one.
-  - B. Spanish clones, as today (DEC-0162).
+  - B. Spanish clones, as then (the clone rule DEC-0634 replaced).
 - Tradeoffs and correctness risks:
   - A makes a wrong cell reference impossible to write: no cell argument,
     filter or door target differs from its master. An untranslated mod's

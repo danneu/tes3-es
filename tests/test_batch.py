@@ -668,6 +668,27 @@ class ContextBundleTests(unittest.TestCase):
                          ["Primera línea.", "Segunda línea, nueva."])
 
 
+class ShownCellTests(unittest.TestCase):
+    """A writer sees the cell name the player sees beside the master's."""
+
+    REC = {"type": "DialogueInfo", "speaker_cell": "Skaal Village", "data": {}}
+    SHOWN = {"skaal village": "Poblado Skaal", "solstheim": "Solstheim"}
+
+    def test_batch_meta_names_the_shown_cell(self) -> None:
+        meta = batch.meta_for(self.REC, "nieve", "Topic", 1, self.SHOWN)
+        self.assertEqual((meta["cell"], meta["cell_shown"]), ("Skaal Village", "Poblado Skaal"))
+
+    def test_batch_meta_leaves_out_a_cell_shown_as_is(self) -> None:
+        meta = batch.meta_for({**self.REC, "speaker_cell": "Solstheim"}, "nieve", "Topic", 1,
+                              self.SHOWN)
+        self.assertNotIn("cell_shown", meta)
+
+    def test_ctx_speaker_line_names_the_shown_cell(self) -> None:
+        self.assertEqual(ctx.speaker_line(self.REC, self.SHOWN),
+                         "(anyone)  cell='Skaal Village' (shown 'Poblado Skaal')")
+        self.assertEqual(ctx.speaker_line(self.REC), "(anyone)  cell='Skaal Village'")
+
+
 class TopicLinkCheckTests(unittest.TestCase):
     """The link check reads the record, and matches the way the engine does."""
 

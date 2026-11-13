@@ -16,7 +16,7 @@ From `f4_counts.py` unless the row says otherwise.
 | Interior records, live | 1039 | 98 | 100 | 1237 |
 | Interior records, DELETED (English name) | 1021 | 94 | 85 | 1200 |
 | Spanish clones, first declaration | 1021 | 92 | 83 | 1196 |
-| Stubs (a clone an earlier core plugin declares, DEC-0162) | 0 | 2 | 2 | 4 |
+| Stubs (a clone an earlier core plugin declares, the clone rule) | 0 | 2 | 2 | 4 |
 | Live interiors with an English name | 18 | 4 | 15 | 37 |
 | References in the clones (all `mast_index` 0, the plugin's own) | 147,198 | 14,656 | 10,921 | 172,775 |
 | Deleted references in the DELETED records | 147,198 | 14,656 | 10,921 | 172,775 |
@@ -44,7 +44,7 @@ Notes:
   "Norenen-dur") and 2 records with no reference ("Sotha Sil,",
   "Mournhold"); in Bloodmoon (es), 15 records with no reference
   ("Solstheim, Fjell", "Draugr Test" and so on). Tribunal's 14 exterior
-  overrides carry no name and no reference. DEC-0162 keeps these "empty
+  overrides carry no name and no reference. The clone rule kept these "empty
   header overrides" as unverifiable; nothing shows they exist for the
   renames.
 - No cell file carries a `"_note"` key (`rg -c '"_note"'` over the three
@@ -88,8 +88,9 @@ from its pinned source (`tools/mods/cells.py#World.cell`). The sources
   `layers/areaeffectarrows/cells.tsv` the one new Vivec shop
   (TOOL-0623). They are the only tracked English -> Spanish cell rows in
   the tree.
-- `layers/firemoth/plugins/Region.json` translates the mod's region
-  "firemoth region" to "Región de Firemoth".
+- Firemoth's store translated the mod's region "firemoth region" to
+  "Región de Firemoth" in its `Region.json`, deleted at roadmap C1
+  (DEC-0634); git keeps it.
 - DEV-PFP-16 states what PfP's overlay writes because of the renames: 169
   English interiors core deletes, each with its header again, and 695
   reference deletes.
@@ -202,7 +203,7 @@ job but must read the name from the table before the records revert).
 | Path | What it does | Verdict | Used by |
 | --- | --- | --- | --- |
 | `tools/edit/rename_cell.py` | Renames a cell and every reference to it; `--repair`; moves keep rows (`KEEP_CELLS`) | DELETE; a rename becomes a table row edit | `rename_topic.py` (`dump`, `move_file`), `cell_refs.py` (`load_corpus`): move those helpers first |
-| `tools/checks/check_cell_stubs.py` (`just cell-stubs`) | Gate: DELETED interiors delete every vanilla RefNum (DEC-0162) | DELETE: no DELETED cell is left | runner, justfile |
+| `tools/checks/check_cell_stubs.py` (`just cell-stubs`) | Gate: DELETED interiors delete every vanilla RefNum (the clone rule) | DELETE: no DELETED cell is left | runner, justfile |
 | `tools/checks/cell_refs.py` (`just cell-refs`) | Every filter or script cell value names a live cell, English records left running included | DELETE, replaced by esm-reverts comparing every cell value with its master (below) | `check_esm_reverts` (`FUNC_RE`, `code_part`, `PREFIX_FUNCS`), `cell_parity` (`Names`, `refs`, `interior`), `generate.py` (`FUNC_RE`, `code_part`, `script_refs`, `ARG_RE`): move the script parsing first |
 | `tools/checks/cell_parity.py` (`just cell-parity`, core and each mod layer) | A Spanish cell value covers the cells its English covers | DELETE, replaced by esm-reverts as above | `check_esm_reverts` (`refit_keys`), `renames.py` (`World`, `pair_cells`, `Cover`), `rename_topic.py` (`check_masters`): move `refit_keys` and `check_masters` first |
 | `tools/checks/check_esm_reverts.py` | Non-text values equal the masters | SHRINK and GROW. Goes: `clone_map`, `clone_refs`, `pair_clone_refs`, `cell_pairs`, the clone comparison in `check_cells`, the travel/AI clone excuse, the `cell-rename` and `clone-ref` categories in `DEVS`. Grows: today it skips `speaker_cell` (not in `INFO_IDS`), drops Cell/NotCell filters (`norm_filters`) and leaves GetPCCell/ShowMap literals to cell-parity (TOOL-0478); comparing those with the master is what replaces cell-parity and cell-refs | `cells.py` (`clone_map`, `clone_refs`) |
@@ -210,7 +211,7 @@ job but must read the name from the table before the records revert).
 | `tools/mods/renames.py#Maps` cell part | `cover`, `parent_world`, `world`, `cell_pairs`, `cell`, `cell_within`, `exact_cell` | SHRINK: the cell part goes; topics, infos and literals stay | `generate.py`, `load_order.py`, `check_esm_reverts.py` |
 | `tools/mods/generate.py` | Maps cell filters, cell arguments (`hidden_ids`), cell and path grid keys and records through core's renames | SHRINK: the cell mapping goes; mod cell records ship as the mod writes them | - |
 | `tools/mods/overlay.py` | Empties English interiors core renames and the mod's own renamed interiors | SHRINK: the cell deletes go (DEV-PFP-16's 169 cells and 695 reference deletes) | - |
-| `tools/mods/overrides.py` `cell <slot> <value>` change | Writes a Spanish cell value narrower than the English (TOOL-0490) | DELETE: its one row (DEV-PFP-9) exists because no Spanish value covered both Holamayan cells | - |
+| `tools/mods/overrides.py` `cell <slot> <value>` change | Writes a Spanish cell value narrower than the English (TOOL-0490) | DELETE: its one row (PfP's Holamayan deviation) exists because no Spanish value covered both Holamayan cells | - |
 | `tools/checks/load_order.py#world_problems` | Mod cells live under the parent's name; no renamed English interior holds a reference | SHRINK: the renamed-interior half goes; the RefNum-in-two-cells test stays | - |
 | `tools/build/errata.py#find_cells`, `#plan_ref` | A Cell row's reference is read from core's interior | REWIRE: read the master's reference under the English name | - |
 | `tools/checks/spell.py#record_texts` | Yields Cell names as visible text; feeds spell, `variety.py`, `typography.py`, `edit/replace.py`, `edit/batch.py`, `runs/spell_batch.py` | REWIRE: yield the table's Spanish names, or these checks silently stop seeing them | - |
@@ -237,7 +238,7 @@ job but must read the name from the table before the records revert).
 | --- | ---: | --- |
 | `layers/core/keep/cell-refs-keep.tsv` | 2 (`Todd's Interior Wonderland`, dead in English too; `dbattackScriptOLD`, an English Tribunal script no plugin overrides) | DELETE with the check: the first is vanilla's own dead value, and the second names "Seyda Neen, Census and Excise Office", which exists again once the English cell stays live |
 | `layers/core/keep/cell-parity-keep.tsv` | 0 | DELETE |
-| `layers/pfp/keep/cell-parity-keep.tsv` | 1 (DEV-PFP-9) | DELETE |
+| `layers/pfp/keep/cell-parity-keep.tsv` | 1 (PfP's Holamayan deviation) | DELETE |
 | `layers/pfp/overrides.tsv` row `cell 5 Monasterio Holamayan` | 1 | DELETE: the English NotCell "Holamayan" covers what it covers in English |
 | `layers/core/keep/esm-drift-keep.tsv` header | mentions renamed cells | SHRINK the comment |
 | `layers/core/tables/errata.tsv` Cell rows | 4 | KEEP, rekeyed (section 4) |
@@ -262,7 +263,7 @@ job but must read the name from the table before the records revert).
 
 | Entry | Verdict |
 | --- | --- |
-| DEC-0162 (renamed interior = clone + DELETED by RefNum) | DELETE; a new entry states the `.cel` rule |
+| The clone rule (renamed interior = clone + DELETED by RefNum) | DELETE; a new entry states the `.cel` rule (done at C1, DEC-0634) |
 | DEC-0351(1) (clone compared as the union of every plugin's record) | SHRINK: (1) goes, (2) and (3) stay |
 | DEC-0236 (a cell id keeps the English prefix coverage) | SHRINK: the coverage reason and `cell-parity` go, since filters stay English; the naming pattern (", <Parte>", colons) is the owner's call |
 | DEC-0014 (a place is named by its cell label; fix a label with `rename_cell.py`) | SHRINK: the fix becomes a table row edit |
@@ -287,8 +288,8 @@ job but must read the name from the table before the records revert).
 | DEV-CORE-2 (bytecode; "renamed cell and topic ids") | SHRINK: topics only |
 | DEV-CORE-19 (a mod layer takes core's renames) | SHRINK: topics only |
 | DEV-PFP-6 | SHRINK: topics only |
-| DEV-PFP-7 (PfP's references on core's clone) | DELETE |
-| DEV-PFP-9 (one NotCell names the monastery alone) | DELETE |
+| PfP's references on core's clone | DELETE (done at C1) |
+| PfP's one NotCell naming the monastery alone | DELETE (done at C1) |
 | DEV-PFP-16 (overlay deletes) | SHRINK: the 169 cells and 695 reference deletes go |
 
 DIGEST.md lines (section `## Cells` and others): the `rename_cell.py`
@@ -389,7 +390,7 @@ Rough order; nothing here is decided (roadmap rules apply):
    1050 twin and re-created-info values that differ from the line they
    copy (not counted), and the 23 travel and AI values; rekey the 4
    errata rows; apply the region option. Write the DECISIONS entry that replaces
-   DEC-0162 and fix the DIGEST lines (README rule).
+   the clone rule and fix the DIGEST lines (README rule).
 6. Delete `cell-stubs`, `cell-refs`, `cell-parity`, `rename_cell.py`,
    their keep files, tests, just targets and runner rows, after moving
    the shared helpers.

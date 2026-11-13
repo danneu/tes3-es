@@ -379,7 +379,8 @@ _esm-reverts layer="" *args:
     python3 -m tools.checks.check_esm_reverts --layer "{{layer}}" {{args}}
 
 # Every DELETED interior deletes each vanilla reference of its cell, matched
-# by RefNum (DEC-0162); must report 0 missing, 0 orphan. Needs the
+# by RefNum (DEC-0634; empty until roadmap D1 deletes it); must report 0
+# missing, 0 orphan. Needs the
 # English dumps.
 cell-stubs layer="": (align layer)
     just _cell-stubs "{{layer}}"

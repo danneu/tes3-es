@@ -54,36 +54,21 @@ command-line tool in `danmw` (`research/1/D3`, roadmap B).
 
 ### Cell names through `.cel` files
 
-Owned by `docs/research/2-cel-cell-names/`. The owner chose on 2026-11-12
-to replace the Spanish clones of renamed interiors (DEC-0162) with
-OpenMW's `.cel` files (`research/2/D1`), so that an untranslated mod's
-interior edits land in the right cell. Its gate G1 passed on 2026-11-12:
-two game tests showed a `.cel` row on every screen that names a cell and
-an English plugin's cells merging under their Spanish names
-(`research/2/F3`, `F6`). Its roadmap holds the slices and its index row
-names the next one. The owner also ruled that region names move to
-`.cel` rows (`research/2/D3`) and that saves from 0.0.7 are not carried
-over (`research/2/D2`). Slice A1 landed (`plan/261112-1733`,
-TOOL-0630): `layers/core/tables/cell-names.tsv` holds each renamed
-cell's English and Spanish names, and `cell-names` checks it against the
-records. Slice A2 landed (`plan/261112-1826`): the build writes a
-`.cel` for each of core's plugins from the table, and the release ships
-them beside the `.top` files. No plugin has changed yet, and no name a
-player reaches by play has changed (`research/2/F9`). Until the records
-revert (roadmap C1), a cell rename also edits its row; the check names
-it. The owner saw the built file load in game on 2026-11-12
-(`plan/261112-1826/PO7`). Slice B1 landed (`plan/261112-1915`,
-TOOL-0632): no tool reads a Spanish cell name from a Cell record any
-more. The checks of our text take the table's names, and protect and the
-sign rule take every name the game shows, from the table and the
-masters (`tools/tree/cell_table.py`). Slice B2 landed
-(`plan/261112-2029`, TOOL-0633): `esm-reverts` compares every cell value
-with the master's slot, copies and twins included, and every cell, path
-grid, Region and cell setting name; until C1 it counts each rename
-(core: `cell-value` 4684, `cell-rename` 3606). C1 runs by
-`plan/261112-2155`: its first commit lets an errata Cell row name an
-interior core does not override, which then resolves to the last
-master's; the revert itself is its second.
+Owned by `docs/research/2-cel-cell-names/`; its roadmap holds the slices
+and its index row names the next one. Since C1 (`plan/261112-2155`,
+DEC-0634) core's cells, regions and cell settings keep their masters'
+English names in every record and cell value, and the Spanish names
+reach the player only through the `.cel` rows the build writes from
+`layers/core/tables/cell-names.tsv` (1251 rows: interiors, named
+exteriors, the 16 regions and "Wilderness"). A rename edits its row.
+`esm-reverts` passes core with no cell excuse. The owner's game look at
+C1 (`plan/261112-2155/PO14`) is open. Left: C2 moves the mod layers'
+own cell names (`cells.tsv`) and firemoth's region, which shows
+"Firemoth Region" until then (its Spanish was "Región de Firemoth");
+D1 deletes `rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity`;
+E1 writes the save note. No release before C2 and E1 (owner,
+2026-11-12): a save made on 0.0.7 loses the renamed interiors' state or
+fails to load.
 
 ## Open owner calls
 
@@ -116,7 +101,9 @@ earlier owner call go to the owner.
 - **No-op records** (DEC-0202; owner). 4574 records byte-identical to
   their last English master stay in the plugins. Deleting them fails `just
   coverage` (2727 en-only), and a gate that accepts absence would hide
-  untranslated names. Revisit at the project's end.
+  untranslated names. Revisit at the project's end. Cell, path grid,
+  Region and cell-setting records are excepted: they are deleted
+  (DEC-0634); none was a no-op before C1, so the count holds.
 - **Voiced female twins** (DEC-0399(3), DEC-0415; owner). A voiced twin
   plays its male line's clip until the owner makes it its own.
 - **Preferred locale** (owner; not a call). No release file sets
@@ -126,6 +113,10 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
+- **Errata cell values go unchecked** (research/2 F13). No check ties an
+  errata row's cell value to a live cell: three `speaker_cell` rows kept
+  a Spanish `now` after C1 and were fixed by hand. `errata` should fail a
+  cell value no master or core record names.
 - **Official GOTY plugins** (owner, 2026-11-12; for 0.0.8; plan
   `docs/plans/wip/261112-1236-official-plugins.md`). Each of the
   eight official plugins gets a mod layer whose Spanish plugin loads on
@@ -147,9 +138,9 @@ earlier owner call go to the owner.
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
   name led to 117 renames, made with `rename_cell.py`; prose and signs
-  follow. The cell table holds those names (TOOL-0630). One is left for
-  the `.cel` work: "Solstheim, Domo" is the proper name Domme, which a
-  clone cannot take while the English record is deleted beside it.
+  follow. The cell table holds those names (TOOL-0630). One is left:
+  "Solstheim, Domo" is the proper name Domme, which a clone could not
+  take; since C1 (DEC-0634) it is a row edit of `cell-names.tsv`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on

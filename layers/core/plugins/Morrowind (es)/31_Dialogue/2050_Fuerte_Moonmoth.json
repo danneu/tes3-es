@@ -27,7 +27,7 @@
     "sound_path": "",
     "text": "El Fuerte Moonmoth es la guarnición de la Legión Imperial al sureste de Balmora, justo a las afueras de la ciudad. Radd Corazón-de-Piedra es el caballero al mando. Entre el personal de las Legiones imperiales y del Culto Imperial, allí hay cerca de una docena de proveedores de servicios.",
     "filters": [],
-    "script_text": "ShowMap \"Fuerte de la Legión Moonmoth\""
+    "script_text": "ShowMap \"Moonmoth Legion Fort\""
   },
   {
     "type": "DialogueInfo",
@@ -56,7 +56,7 @@
         "filter_type": "NotCell",
         "function": "NotCell",
         "comparison": "Equal",
-        "id": "Balmora, Club del Consejo",
+        "id": "Balmora, Council Club",
         "value": {
           "type": "Integer",
           "data": 1
@@ -74,6 +74,6 @@
         }
       }
     ],
-    "script_text": "ShowMap \"Fuerte de la Legión Moonmoth\""
+    "script_text": "ShowMap \"Moonmoth Legion Fort\""
   }
 ]

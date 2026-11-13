@@ -233,6 +233,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias, TypedDict
 
 from tools.tree import align  # noqa: E402
 from tools.tree import cell_names
+from tools.tree import cell_table
 from tools.edit import ctx  # noqa: E402
 from tools.tree import markers
 from tools.tree import protect  # noqa: E402
@@ -268,8 +269,9 @@ VARIETY_KEEP = re.compile(r"(?:^|[.;]\s+)keeps archaic register:", re.IGNORECASE
 
 FIELD_RE = re.compile(r"^([A-Za-z_]+)(?:\[(\d+)\])?$")
 
-# Fields whose value is an identifier the engine matches on: a rename has to
-# go through rename_topic.py / rename_cell.py, never through a batch.
+# Fields whose value is an identifier the engine matches on: a topic rename
+# goes through rename_topic.py and a cell's shown name is a cell-names.tsv
+# row (DEC-0634), never a batch edit.
 ID_FIELDS = {"id"}
 
 FieldIdentity: TypeAlias = tuple[str, str, str, str]
@@ -618,7 +620,10 @@ def plugin_of(path: str) -> str:
     return os.path.basename(os.path.dirname(os.path.dirname(path)))
 
 
-def meta_for(rec, topic, topic_type, copies):
+def meta_for(rec, topic, topic_type, copies, shown: dict[str, str] | None = None):
+    """An item's speaker conditions. "cell" is the master's English name
+    (DEC-0634); "cell_shown" the name the player sees, from `shown`
+    (`tools/tree/cell_table.py#shown_by_key`), when it differs."""
     meta = {}
     if rec.get("type") == "DialogueInfo":
         for key, src in (("speaker", "speaker_id"), ("race", "speaker_race"),
@@ -627,6 +632,9 @@ def meta_for(rec, topic, topic_type, copies):
                          ("cell", "speaker_cell")):
             if rec.get(src):
                 meta[key] = rec[src]
+        spanish = (shown or {}).get(str(meta.get("cell", "")).lower())
+        if spanish and spanish != meta.get("cell"):
+            meta["cell_shown"] = spanish
         if topic:
             meta["topic"] = topic
         dtype = topic_type or (rec.get("data") or {}).get("dialogue_type")
@@ -705,6 +713,7 @@ def extract(args: argparse.Namespace) -> int:
     # is read from.
     tree = ctx.Src()
     vocab = tree.vocab.add_cells(cell_names.shown(args.layer, args.english))
+    tree.shown_cells = cell_table.shown_by_key(args.layer)
     said: dict[DialogueIdentity, list[str]] = {}
     said_ids: dict[DialogueIdentity, str] = {}
     topic_type = None
@@ -775,7 +784,7 @@ def extract(args: argparse.Namespace) -> int:
                       next(t for t in texts if t is not None))
             shown = texts.index(es)
             rec = recs[shown]
-            meta = meta_for(rec, *topics[key], len(recs))
+            meta = meta_for(rec, *topics[key], len(recs), tree.shown_cells)
             meta.update(layer="core", scope="core")
             if len({t for t in texts if t is not None}) > 1:
                 meta["copies_disagree"] = True

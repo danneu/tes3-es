@@ -91,8 +91,9 @@ as `--layer <id>`; the default is `core`.
     just voice-ui                   # every layer's voice lines in a local browser tool
     just voice-progress             # redraw the README progress bar
 
-Rename topic ids only with `tools/edit/rename_topic.py` and cell names only
-with `tools/edit/rename_cell.py`. No script edits a record in
+Rename topic ids only with `tools/edit/rename_topic.py`. Rename a cell by
+editing its row in `layers/core/tables/cell-names.tsv`, never a record
+(DEC-0634). No script edits a record in
 `spell-nofix.txt` or `variety-keep.txt`.
 
 ## Checks

@@ -41,10 +41,10 @@ the game.
 ## DEV-CORE-2. Scripts carry edited source over the master's bytecode (2026-10-24)
 Source: each Script record holds its source text and the bytecode
 compiled from it.
-Ours: the source changes its shown strings and renamed cell and topic ids
-(DEV-CORE-4, DEV-CORE-5); the bytecode stays the master's. OpenMW compiles
-the source at load; an engine that runs the bytecode gets the English
-strings and the English cell and topic names, which these plugins delete.
+Ours: the source changes its shown strings and renamed topic ids
+(DEV-CORE-5); the bytecode stays the master's. OpenMW compiles the source
+at load; an engine that runs the bytecode gets the English strings and
+the English topic names, which these plugins delete.
 Records: every Script record the plugins override.
 Why: DEC-0200, DEC-0316.
 Cost: the plugins run only on OpenMW (README.md#tes3-es).
@@ -62,34 +62,21 @@ Records: every record whose last master is one its plugin does not name
 tools/checks/check_esm_reverts.py#DEVS).
 Why: DEC-0200, DEC-0202.
 
-## DEV-CORE-4. Renamed cells are new cells, and cell arguments take the Spanish names (2026-10-24)
-Source: an interior cell is named in English and holds the master's
-references; a named exterior and a region show English names; scripts,
-filters, travel and AI packages name all three in English.
-Ours: a renamed interior is a Spanish clone, beside a DELETED record of
-its English name; every vanilla reference of the English cell is deleted
-by RefNum and re-created in the clone, and a plugin that masters an
-expansion re-declares the clone with that expansion's references. A named
-exterior or a region keeps its record under a Spanish name. Every script,
-filter, travel and AI cell argument names the clone, the exterior or the
-region by its Spanish name ("Roca del Cuervo", "Solstheim, Glaciar
-Mortrag"). Each plugin also ships a `<plugin>.cel` that shows a renamed
-cell's Spanish name for its English one
-(tools/tree/cel_files.py#build).
-Records: each DELETED Cell record of the plugins and its clone and the
-clone's path grid, with the deleted references `just cell-stubs` checks
-(tools/checks/check_cell_stubs.py#check); each named exterior, exterior
-path grid and Region record under a Spanish name, and the
-`sDefaultCellname` and `sStartCell` settings (the `cell-rename` count of
-`just esm-reverts`); every cell value that names a renamed cell, exterior
-or region: speaker cells, cell filters, script cell arguments, doors,
-travel and AI cells (its `cell-value` count;
-tools/checks/check_esm_reverts.py#CellPairs).
-Why: DEC-0162, DEC-0236, DEC-0351.
-Cost: a game saved with the English names drops its state in the renamed
-interiors (references/openmw f4bec41
-apps/openmw/mwworld/worldmodel.cpp#WorldModel::readRecord), and console
-commands take the Spanish names.
+## DEV-CORE-4. Cell names show in Spanish through `.cel` files (2026-10-24)
+Source: every cell, region and the default exterior name show their
+English names; the masters ship no `.cel` file.
+Ours: every record and cell value keeps the master's English name. Each
+plugin ships a `<plugin>.cel` whose rows show a cell's, a region's or the
+default name's Spanish name for its English one
+(tools/tree/cel_files.py#build), written from
+`layers/core/tables/cell-names.tsv`.
+Records: none; the `.cel` files beside the plugins.
+Why: DEC-0634.
+Cost: a surface that skips the `.cel` shows the English name (a Lua mod
+reading `cell.name`, a console message); console `coc` takes the English
+names; a game saved on a build of release 0.0.7 or earlier, whose renamed
+interiors were Spanish clones, loses those interiors' state or fails to
+load (research/2 D2, H3 untested).
 
 ## DEV-CORE-5. Renamed topics replace the English ones (2026-10-24)
 Source: each topic has its English id, and its infos sit under it.
@@ -231,21 +218,22 @@ over the header's field (`[mod] author` in its layer.toml).
 Records: the Header record of each mod layer's plugin.
 Why: DEC-0479, DEC-0612, TOOL-0619.
 
-## DEV-CORE-19. A mod layer's records take core's renames (2026-11-12)
+## DEV-CORE-19. A mod layer's records take core's topic renames and its own cell renames (2026-11-12)
 Source: a mod layer's English file names topics and cells in English,
 puts its references in interiors under their English names, and loads
 alone.
 Ours: every mod layer's plugin loads on top of its English file and
-names each topic and cell as core does (DEV-CORE-4, DEV-CORE-5). A record
-of an interior core renames is written under the clone's name, each
-vanilla reference on the RefNum of the clone's reference that re-creates
-it (tools/mods/cells.py). The plugin deletes what the English file
-writes under an English name: each topic core renames, and each
-reference in an interior core renames (tools/mods/overlay.py#records).
-Records: the records of each mod layer's plugin that name a topic or
-cell core renames (the `cell-rename`, `cell-value`, `clone-ref` and
-`topic-rename` counts of `just esm-reverts <layer>`); `mod-coverage` lists any the
-plugin misses.
+names each topic as core does (DEV-CORE-5); core renames no cell
+(DEC-0634). Until research/2 roadmap C2, an interior the mod itself adds
+and the layer's `cells.tsv` names is written under that Spanish name,
+with its path grid and every door into it (tools/mods/cells.py,
+TOOL-0623). The plugin deletes what the English file writes under an
+English name: each topic core renames, and each reference in an interior
+the layer renames (tools/mods/overlay.py#records).
+Records: the records of each mod layer's plugin that name a topic core
+renames or an interior its `cells.tsv` renames (the `cell-rename`,
+`cell-value`, `clone-ref` and `topic-rename` counts of `just esm-reverts
+<layer>`); `mod-coverage` lists any the plugin misses.
 Why: TOOL-0480, TOOL-0483, DEC-0612, TOOL-0619.
 
 ## DEV-CORE-20. A mod layer's copy of a line core splits is split as core's (2026-11-12)

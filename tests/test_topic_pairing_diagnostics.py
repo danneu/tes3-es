@@ -44,6 +44,22 @@ class PairingDiagnosticTests(unittest.TestCase):
         self.assertEqual(failures[0]['topic_es'], 'dos')
         self.assertEqual({c['topic_en'] for c in failures[0]['candidates']}, {'first', 'second'})
 
+    def test_stage_three_claims_an_english_topic_once(self) -> None:
+        # Town-wide lines share their signature with every topic of the town:
+        # "little advice" covers all of "pequeño consejo" and half of "nieve".
+        english = [topic('little advice', ['town', 'fort']), topic('snow', ['z'])]
+        spanish = [topic('nieve', ['town', 'hut']), topic('pequeño consejo', ['town', 'fort'])]
+        failures: list[dict[str, Any]] = []
+        self.assertEqual(align.pair_topics(english, spanish, failures), [(1, 0)])
+        self.assertEqual([(f['topic_es'], f['reason']) for f in failures], [('nieve', 'claimed')])
+
+    def test_stage_three_pairs_none_of_an_equal_claim(self) -> None:
+        english = [topic('little advice', ['town', 'fort'])]
+        spanish = [topic('nieve', ['town']), topic('lobos', ['fort'])]
+        failures: list[dict[str, Any]] = []
+        self.assertEqual(align.pair_topics(english, spanish, failures), [])
+        self.assertEqual([f['reason'] for f in failures], ['claimed', 'claimed'])
+
     def test_no_overlap_and_duplicate_names_have_explicit_evidence(self) -> None:
         english = [topic('Advancement', ['a']), topic('Advancement', ['a'], 'copy')]
         spanish = [topic('Avance', ['a']), topic('sin respuesta', [])]

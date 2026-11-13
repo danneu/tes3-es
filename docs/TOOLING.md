@@ -745,7 +745,7 @@ Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding th
 
 ## TOOL-0502. `rename_topic` carries a rename into mod layers; `rename_cell` takes a case-only change (2026-10-24)
 
-Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`), errata log rows too; under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` refuses only the identical name, renames a renamed cell's file as `split` names it, and moves keep rows naming the whole cell, in the layer and each below (`tools/edit/rename_cell.py#KEEP_CELLS`).
+Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`), errata log rows too; under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` is retired by DEC-0634 and goes at research/2 roadmap D1.
 
 Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6). Audience and errata rows kept an old topic until KEEP_TOPICS listed them.
 
@@ -1554,7 +1554,7 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 
 **Rule.** A row of `layers/<id>/cells.tsv` (`english<TAB>spanish`) gives a Spanish name to an interior the mod itself adds (`tools/mods/cells.py#read_own`). The build writes the cell, its path grid and every door into it under that name. The shipped plugin empties the English cell: the mod's header, each reference deleted, the grid deleted. The build refuses a row for a cell the masters or core hold, or a name already taken.
 
-**Why.** AreaEffectArrows adds a shop and Siege at Firemoth ten interiors. With no rename the door and the map said "Vivec, Aradraen: Fletcher" under a banner reading "Aradraen: Flechera". An interior's name is its identity, so a rename is a second cell, as core's are (DEC-0162).
+**Why.** AreaEffectArrows adds a shop and Siege at Firemoth ten interiors. With no rename the door and the map said "Vivec, Aradraen: Fletcher" under a banner reading "Aradraen: Flechera". An interior's name is its identity, so a rename is a second cell until research/2 roadmap C2 makes it a `.cel` row, as DEC-0634 did for core.
 
 **Rejected.** Leaving new cells in English. Not yet done: a prefix-matched value (a Cell filter, GetPCCell) that names such a cell; no plugin has one yet.
 
@@ -1592,7 +1592,7 @@ Rejected: a deleted stub of the English topic in the plugin (a logic change the 
 
 ## TOOL-0630. Core's cell names are a tracked table that `cell-names` checks (2026-11-12, plan/261112-1733, plan/261112-1826)
 
-Rule: `layers/core/tables/cell-names.tsv` maps each interior and named exterior of the masters whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`). It is an inherited part; the build writes core's plugins' `.cel` from it (`tools/tree/cel_files.py`), which the release ships. The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. Until the cells revert to English, the table must also equal what the records derive, plus a hand row for an English interior nothing pairs; a cell rename edits its row.
+Rule: `layers/core/tables/cell-names.tsv` maps each interior, named exterior and region of the masters, and `sDefaultCellname`, whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`, plan/261112-2155/D5). It is an inherited part; the build writes core's plugins' `.cel` from it (`tools/tree/cel_files.py`), which the release ships. The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. A cell rename edits its row (DEC-0634).
 
 Why: OpenMW shows a cell's name from a `.cel` row keyed exactly on its English name (research/2/F1, F7). The records were the only copy of that map, read three ways.
 
@@ -1608,7 +1608,7 @@ Rejected: one answer for every reader (spell meets 42 unknown English words; pro
 
 ## TOOL-0633. `esm-reverts` compares every cell value with its master (2026-11-12, plan/261112-2029, amends TOOL-0478)
 
-Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. So do cell, path grid (interior as OpenMW decides), Region, `sDefaultCellname` and `sStartCell` names; a cell or grid no master defines, or a DELETED cell, fails unless a rename (`cell-rename`). Until research/2 roadmap C1 (C2 for a mod layer), a difference passes as `cell-value` only when it renames a cell the master value names, or starts if a prefix.
+Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. So do cell, path grid (interior as OpenMW decides), Region, `sDefaultCellname` and `sStartCell` names; a cell or grid no master defines, or a DELETED cell, fails unless a mod layer's rename (`cell-rename`). Core renames no cell (DEC-0634). Until research/2 roadmap C2, a mod layer's difference passes as `cell-value` only when it renames a cell the master value names, or starts if a prefix.
 
 Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12).
 

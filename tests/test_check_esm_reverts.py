@@ -50,7 +50,8 @@ def run_records(masters: list[Layer], ours: list[Record],
     return drift.check_records(masters, [plugin(ours)], drift.Renames({}, cells), tally)
 
 
-# Cell renames as the `cell-names` table holds them (rename_pairs).
+# Cell renames as a mod layer's maps pair them until roadmap C2
+# (tools/mods/renames.py#Maps.cell_pairs).
 CELLS = drift.CellPairs(lambda: [
     ('Balmora, Guild of Mages', 'Balmora, Gremio de Magos'),
     ('Dren Plantation', 'Plantación Dren'), ('Ghostgate', 'Puerta Espiritual'),
@@ -460,22 +461,33 @@ class ScriptIdTests(unittest.TestCase):
         self.assertEqual(run_dialogue(en, es, {'escultor': {'sculptor'}}), [])
         self.assertEqual(fields(run_dialogue(en, es)), [('DialogueInfo', '1', '.script_text(ids)')])
 
-    def test_rename_pairs_read_the_table_regions_and_the_default_name(self) -> None:
-        en = [master('Bloodmoon.esm', [{'type': 'Region', 'id': 'Hirstaang',
-                                        'name': 'Solstheim, Hirstaang Forest'},
-                                       gmst('sDefaultCellname', 'Wilderness')])]
-        es = [plugin([{'type': 'Region', 'id': 'Hirstaang', 'name': 'Solstheim, Bosque Hirstaang'},
-                      gmst('sDefaultCellname', 'Tierra salvaje')])]
-        self.assertEqual(sorted(drift.rename_pairs([('Raven Rock, Bar', 'Roca del Cuervo, Bar')],
-                                                   en, es)), [
-            ('raven rock, bar', 'roca del cuervo, bar'),
-            ('solstheim, hirstaang forest', 'solstheim, bosque hirstaang'),
-            ('wilderness', 'tierra salvaje')])
+class RootRenamesNoCellTests(unittest.TestCase):
+    """plan/261112-2155/I1: the root layer's check takes no cell renames
+    (DEC-0634), so a Spanish cell value, cell, Region or cell setting is
+    drift, and a clone beside a DELETED cell fails."""
+
+    def test_a_spanish_cell_value_or_name_is_drift(self) -> None:
+        en = [topic('t'), info('1', speaker_cell='Balmora, Guild of Mages'),
+              {'type': 'Region', 'id': 'ai', 'name': 'Ascadian Isles Region'},
+              gmst('sDefaultCellname', 'Wilderness'), interior('Eggmine', [])]
+        es = [topic('t'), info('1', speaker_cell='Balmora, Gremio de Magos'),
+              {'type': 'Region', 'id': 'ai', 'name': 'Región de las Islas Ascadian'},
+              gmst('sDefaultCellname', 'Tierra salvaje'),
+              interior('Eggmine', [], deleted=True), interior('Mina', [])]
+        tally: collections.Counter[str] = collections.Counter()
+        found = drift.check([master('Morrowind.esm', en)], [plugin(es)], {}, {}, tally)
+        self.assertEqual(sorted(fields(found)), [
+            ('Cell', 'int:eggmine', '<deleted>'), ('Cell', 'int:mina', '<record>'),
+            ('DialogueInfo', '1', '.speaker_cell'),
+            ('GameSetting', 'sdefaultcellname', '.value.data'), ('Region', 'ai', '.name')])
+        self.assertNotIn('cell-value', tally)
+        self.assertNotIn('cell-rename', tally)
 
 
 class CellValueTests(unittest.TestCase):
     """Every cell value equals the master's in the same slot, or until
-    research/2 roadmap C1 is its rename, counted (plan/261112-2029 D1, D5)."""
+    research/2 roadmap C2 is a mod layer's rename, counted
+    (plan/261112-2029 D1, D5)."""
 
     def assert_kinds(self, run: Any, field: str) -> None:
         """`run(cells, tally)` with a renamed value passes and counts one
@@ -651,9 +663,10 @@ def path_grid(cell: str, grid: list[int]) -> Record:
 
 class CellNameTests(unittest.TestCase):
     """A cell's, path grid's, Region's and cell setting's name equals the
-    master's, or until research/2 roadmap C1 is its rename, counted as
+    master's, or is a rename the caller's pairs hold, counted as
     `cell-rename`; a cell or interior grid no master defines and a DELETED
-    cell fail unless a rename makes them (plan/261112-2029 D1, D4)."""
+    cell fail unless a rename makes them (plan/261112-2029 D1, D4). The
+    root layer passes no pairs since C1 (RootRenamesNoCellTests)."""
 
     PAIRS = drift.CellPairs(lambda: [('Eggmine', 'Mina'), ('Wolverine Hall', 'Pabellón del Carcayú'),
                                      ('Cavern of the Incarnate', 'Caverna del Encarnado'),
@@ -704,8 +717,6 @@ class CellNameTests(unittest.TestCase):
         self.assertEqual(self.cells(en, es, drift.NO_CELLS), [('PathGrid', 'ext:0,0', '.cell')])
 
     def test_a_region_and_a_cell_setting_take_injected_pairs(self) -> None:
-        # rename_pairs takes these pairs from the plugin itself (AR6), so
-        # only pairs a test injects can fail a value.
         region = {'type': 'Region', 'id': 'AI', 'name': 'Ascadian Isles Region'}
         en = [region, gmst('sDefaultCellname', 'Wilderness'),
               gmst('sStartCell', 'Cavern of the Incarnate'), gmst('sStartCellError', 'No cell.')]
@@ -813,8 +824,9 @@ class DeclaredTests(unittest.TestCase):
                                           mod=True), [])
         self.assertEqual(drift.survey('NEW', tally, mod=True)[:2],
                          ['excused: cell-rename 2 (DEV-CORE-19)', 'excused: header 1 (DEV-CORE-18)'])
+        # PfP's own table wins where it names a category, as for its header.
         self.assertEqual(drift.survey('PFP', tally, mod=True)[:2],
-                         ['excused: cell-rename 2 (DEV-PFP-6)', 'excused: header 1 (DEV-PFP-4)'])
+                         ['excused: cell-rename 2 (DEV-CORE-19)', 'excused: header 1 (DEV-PFP-4)'])
         self.assertEqual(len(drift.undeclared('NEW', tally, live)), 3)
         self.assertIn('esm-reverts: header excuses 1 under DEV-CORE-18, no live entry',
                       drift.undeclared('NEW', tally, frozenset(), mod=True))

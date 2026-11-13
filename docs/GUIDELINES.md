@@ -250,9 +250,9 @@ respect the batch's scope.
   fix does. Rename topics only with `tools/edit/rename_topic.py`, which also
   updates every AddTopic reference.
 - Cell names are ids too: doors, path grids, AI packages, dialogue filters
-  and scripts all name a cell as a string. Rename cells only with
-  `tools/edit/rename_cell.py`, which updates every reference, including the
-  cell literals in scripts.
+  and scripts name a cell by its English name, as the masters do. A cell's
+  Spanish name is its row in `layers/core/tables/cell-names.tsv`, which the
+  `.cel` files show; edit the row, never a record (DEC-0634).
 - Records listed in `spell-nofix.txt` contain deliberate misspellings
   (illiterate letters, drunk or hissing speech). Scripted passes skip them;
   edit them by hand only.

@@ -75,10 +75,9 @@ and **Rule** (the log entry that holds the why).
 - Guards: every cell name in a dialogue filter or a script literal names a
   live cell, English records the plugins leave running included.
 - Report: none.
-- Fix: rename with `tools/edit/rename_cell.py`; a reference a rename left
-  behind with `rename_cell.py --repair --en <master.json>... <old> <new>
-  <src_dir>...`; quote a bare multi-word argument; give a dead English
-  record a Spanish override.
+- Fix: give the value its master's English cell name, as every cell value
+  is (DEC-0634); a Spanish name is a `cell-names.tsv` row; quote a bare
+  multi-word argument.
 - Keep: `cell-refs-keep.tsv` (record, value, note).
 - Rule: no entry; see `tools/checks/cell_refs.py`.
 
@@ -90,25 +89,22 @@ and **Rule** (the log entry that holds the why).
 - Fix: write the Spanish value whose prefix covers the English cells.
 - Keep: `cell-parity-keep.tsv` (kind and value as the report prints them,
   note `<DEV id>: <why>`).
-- Rule: DEC-0236.
+- Rule: DEC-0236 for a mod layer's own names until research/2 roadmap C2;
+  core's values equal the masters' (DEC-0634).
 
 ### `cell-names`
 
 - Guards: `layers/core/tables/cell-names.tsv`, the name the player sees
-  for each cell by its English name: its format, each key spelled as the
-  last master record spells the cell, no key twice, values the `.cel`
-  file can carry, the sort order, and no two cells showing one name.
-  Until the cells go back to English (research/2 roadmap C1), the table
-  must also equal what the records derive, plus the hand rows of
-  unpaired interiors. The build writes core's `.cel` files from the
-  table (`tools/tree/cel_files.py`), and `spell`, `variety`, `typography`,
-  `bookart`, `glyphs` and `just changed` read its Spanish names through
-  `tools/tree/cell_table.py` (plan/261112-1915).
+  for each cell, region and the default exterior name by its English
+  name: its format, each key spelled as the last master record spells
+  it, no key twice, values the `.cel` file can carry, the sort order, and
+  no two cells or regions showing one name. The build writes core's
+  `.cel` files from the table (`tools/tree/cel_files.py`), and `spell`,
+  `variety`, `typography`, `bookart`, `glyphs` and `just changed` read
+  its Spanish names through `tools/tree/cell_table.py` (plan/261112-1915).
 - Report: none.
-- Fix: edit the row. After a cell rename (`rename_cell.py`), copy the
-  value a `drift` or `missing` finding names. An `extra` row is a hand
-  row only when its key is an English interior nothing pairs and its
-  value a renamed Spanish interior no other row names.
+- Fix: edit the row; a rename is a row edit, never a record edit
+  (DEC-0634).
 - Keep: none.
 - Rule: TOOL-0630.
 
@@ -305,19 +301,19 @@ and **Rule** (the log entry that holds the why).
   the code makes, each tied to a DEVIATIONS entry; every info's `prev_id`
   and `next_id` names an info of its topic. Every cell value (speaker
   cell, cell filter, script cell argument, door, travel and AI cell)
-  equals the master's in the same slot, save today's renames, counted as
-  `cell-value` until research/2 roadmap C1. So does every cell record's
-  name: a named exterior's, a path grid's (interior or exterior as OpenMW
+  equals the master's in the same slot. So does every cell record's name:
+  a named exterior's, a path grid's (interior or exterior as OpenMW
   decides), a Region's, `sDefaultCellname` and `sStartCell`; a cell or
-  interior path grid no master defines, and a DELETED cell, fail unless a
-  rename makes them, counted as `cell-rename` until then.
+  interior path grid no master defines, and a DELETED cell, fail. Core
+  renames no cell (DEC-0634); until research/2 roadmap C2 a mod layer's
+  cell renames pass, counted as `cell-value` and `cell-rename`.
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit. A `(link)` finding takes the English master's link
   for that info. A cell finding (`.speaker_cell`, `(cells)`,
   `.destination.cell`, a travel or AI `.cell`, a cell's or grid's
-  `.name`, `.cell`, `<record>` or `<deleted>`) takes the master's value,
-  or the Spanish name of the master's cell's `cell-names` row.
+  `.name`, `.cell`, `<record>` or `<deleted>`) takes the master's value;
+  the Spanish name is the cell's `cell-names` row.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
 - Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562, TOOL-0633.
@@ -327,10 +323,10 @@ and **Rule** (the log entry that holds the why).
 - Guards: each DELETED interior deletes every vanilla reference of its
   cell, by RefNum.
 - Report: none.
-- Fix: add the missing deleted references to the plugin that masters
-  their owner; drop an orphan one.
+- Fix: none since core holds no DELETED interior: `esm-reverts` fails one
+  first.
 - Keep: none.
-- Rule: DEC-0162.
+- Rule: DEC-0634; empty until research/2 roadmap D1 deletes it.
 
 ### `dupes`
 
@@ -568,9 +564,11 @@ and **Rule** (the log entry that holds the why).
 - Guards: every row's old value equals the English masters' and core's,
   and a plugin built from core plus the log differs from core only in the
   logged fields. Rows the errata yields to a mod are checked too. A Cell
-  row is proved on the master's reference of the same object at the same
-  place; its key is a MiscItem of the masters, and its reference is
-  locked or trapped.
+  row names its interior as its last definition on core's chain spells
+  it, core's record or else the last master's
+  (`tools/build/errata.py#find_cells`, plan/261112-2155/D8). It is proved
+  on the master's reference of the same object at the same place; its key
+  is a MiscItem of the masters, and its reference is locked or trapped.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/errata.tsv`.
 - Keep: none.
@@ -901,9 +899,8 @@ tools write the data files; edit them by hand only where noted.
 - `python3 -m tools.edit.rename_topic [--dry-run] [--english <id>] <old>
   <new> <src_dir>...`: rename a topic id with its stub, registry row, links
   and keep rows; the only way to rename a topic.
-- `python3 -m tools.edit.rename_cell [--dry-run] <old> <new> <src_dir>...`
-  (or `--map <tsv>`): rename a cell and every reference; the only way to
-  rename a cell.
+- Rename a cell by editing its row in `layers/core/tables/cell-names.tsv`;
+  every record keeps the master's name (DEC-0634).
 - `just replace <fixes.tsv> [--dry-run]`: whole-word replacements over the
   Spanish text, skipping `spell-nofix.txt`.
 - `just lint-fix [layer] [--dry-run]`: rewrite name fields to the glossary.

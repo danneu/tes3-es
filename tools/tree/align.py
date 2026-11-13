@@ -265,7 +265,8 @@ FIELDS = {
     "Npc": ("id", ["name"]),
     "Probe": ("id", ["name"]),
     "Race": ("id", ["name", "description"]),
-    "Region": ("id", ["name"]),
+    # No Region: a region name is a cell name, shown through a
+    # cell-names.tsv row and the `.cel` (DEC-0634).
     "RepairItem": ("id", ["name"]),
     "Skill": ("skill_id", ["description"]),
     "Spell": ("id", ["name"]),
@@ -277,10 +278,18 @@ def esc(s):
     return s.replace("\\", "\\\\").replace("\t", "\\t").replace("\r", "\\r").replace("\n", "\\n")
 
 
+# The String GameSettings that hold a cell name, not text: the engine
+# matches them against cell names, and their Spanish is a cell-names.tsv
+# row (DEC-0634). `sStartCellError` quotes the shown name, so it stays text.
+CELL_SETTINGS = frozenset({"sdefaultcellname", "sstartcell"})
+
+
 def texts(rec):
     """Yield (field, text) for each translatable string in a record."""
     spec = FIELDS.get(rec.get("type"))
     if not spec:
+        return
+    if rec.get("type") == "GameSetting" and str(rec.get("id", "")).lower() in CELL_SETTINGS:
         return
     for field in spec[1]:
         v = rec.get(field)
@@ -656,14 +665,14 @@ def index(records):
 # for `tools/links/topics.py check` and is never used as a pairing.
 REGISTRY_KINDS = ("Topic",)
 
-# The filter fields stage 4 compares. `speaker_cell` is deliberately absent:
-# cell names are translated (tools/edit/rename_cell.py), so "Skaal Village"
-# becomes "Poblado Skaal" and the signature `info_sig` builds diverges on
-# every cell-filtered entry -- which is exactly why the Bloodmoon ambient
-# topics, written per settlement, never reach MIN_TOPIC_OVERLAP. Only
-# whether a cell filter is present is kept. SIG_FIELDS is left alone: it
-# decides the entry pairing inside an already paired topic, and changing it
-# would move the whole alignment.
+# The filter fields stage 4 compares. `speaker_cell` is absent: until
+# research/2 roadmap C1 the plugins renamed cells, so "Skaal Village" read
+# "Poblado Skaal" and the signature `info_sig` builds diverged on every
+# cell-filtered entry. Core's cells now keep their English names
+# (DEC-0634), so it could join; that moves the pairing and is measured
+# first (plan/261112-2155/FU1). Only whether a cell filter is present is
+# kept. SIG_FIELDS is left alone: it decides the entry pairing inside an
+# already paired topic, and changing it would move the whole alignment.
 PAIR_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                "speaker_faction", "player_faction")
 
@@ -696,9 +705,10 @@ def entry_shape(rec) -> str:
 def cell_blind(flt):
     """A filter with the cell name of a Cell / NotCell filter blanked.
 
-    The cell name is translated like `speaker_cell` (tools/checks/cell_refs.py
-    keeps it naming a live, Spanish cell); that the filter tests a cell is
-    kept.
+    Blanked because a mod layer's own interiors still carry Spanish names
+    until research/2 roadmap C2; core's cell values equal their masters'
+    since C1 (DEC-0634), and whether stage 4 should compare them is
+    plan/261112-2155/FU1. That the filter tests a cell is kept.
     """
     if isinstance(flt, dict) and flt.get("filter_type") in ("Cell", "NotCell"):
         return {**flt, "id": ""}
@@ -988,7 +998,16 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
             continue
         for s in {s for _i, s, _sp, _st in infos}:
             by_sig.setdefault(s, []).append(i)
-    for n in rest2:  # 3. signature overlap, when it names one topic
+    # 3. signature overlap, when it names one topic. A translation turns
+    # one English topic into one Spanish topic, so an English topic is
+    # claimed once here: where several Spanish topics name it, the one whose
+    # signatures it covers by the strictly largest share takes it, and the
+    # rest are refused (`claimed`). Lines that fire anywhere in a town share
+    # their signature with every such topic of the town (Bloodmoon's "little
+    # advice" and five Skaal topics), so a lone vote proves nothing.
+    picks: dict[int, list[tuple[float, int]]] = {}
+    judged: list[tuple[int, int | None, dict[str, Any]]] = []
+    for n in rest2:
         topic = es_topics[n]
         sigs = {s for _i, s, _sp, _st in topic[2]}
         votes = collections.Counter()
@@ -1000,16 +1019,32 @@ def pair_topics(en_topics: list[Topic], es_topics: list[Topic],
         reason = ('no_overlap' if not votes else
                   'tied_candidates' if sum(v == most for v in votes.values()) > 1 else
                   'below_threshold' if most < MIN_TOPIC_OVERLAP * len(sigs) else '')
+        row = dict(topic_es=topic[0], spanish_topic_index=n,
+                   reason=reason, signature_count=len(sigs), best_overlap=most,
+                   minimum_overlap=MIN_TOPIC_OVERLAP * len(sigs),
+                   candidates=[dict(topic_en=en_topics[i][0], english_topic_index=i,
+                                    overlap=count, best=count == most)
+                               for i, count in sorted(votes.items(),
+                                   key=lambda item: (-item[1], en_topics[item[0]][0].lower(), item[0]))])
         if reason:
-            refused.append(dict(topic_es=topic[0], spanish_topic_index=n,
-                reason=reason, signature_count=len(sigs), best_overlap=most,
-                minimum_overlap=MIN_TOPIC_OVERLAP * len(sigs),
-                candidates=[dict(topic_en=en_topics[i][0], english_topic_index=i,
-                                 overlap=count, best=count == most)
-                            for i, count in sorted(votes.items(),
-                                key=lambda item: (-item[1], en_topics[item[0]][0].lower(), item[0]))]))
+            judged.append((n, None, row))
             continue
-        pairs.append((n, votes.most_common(1)[0][0]))
+        i = votes.most_common(1)[0][0]
+        picks.setdefault(i, []).append((most / len(sigs), n))
+        judged.append((n, i, row))
+    owner: dict[int, int] = {}
+    for i, claims in picks.items():
+        best = max(share for share, _n in claims)
+        winners = [n for share, n in claims if share == best]
+        if len(winners) == 1:
+            owner[i] = winners[0]
+    for n, i, row in judged:
+        if i is None:
+            refused.append(row)
+        elif owner.get(i) == n:
+            pairs.append((n, i))
+        else:
+            refused.append({**row, "reason": "claimed"})
 
     # 4. the renamed topics stage 3 cannot see: same master, same entry
     # count, the same cell-insensitive filter sequence, and where that still

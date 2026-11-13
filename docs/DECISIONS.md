@@ -96,7 +96,7 @@ Rejected: "mi señora" for every Milady (it loses the courtly register).
 
 ## DEC-0014. A place is named by its cell label (2026-09-03)
 
-Rule: Prose, topic ids and signs naming a place use its cell label's words, the part after the town ("Feudo Sarethi", "Ocho Platos"); a sign also takes its capitals. One place, one name: when the label is wrong, rename the cell with `rename_cell.py` and the rest follows. Prose and signs put a prefix-shaped id (DEC-0236) in natural order ("la Tesorería Hlaalu"), and prose naming the place as a common noun, as its English does, stays lower case ("el cuartel de la Legión Hawkmoth").
+Rule: Prose, topic ids and signs naming a place use its cell label's words, the part after the town ("Feudo Sarethi", "Ocho Platos"); a sign also takes its capitals. One place, one name: when the label is wrong, edit its `cell-names.tsv` row and the rest follows. Prose and signs put a prefix-shaped id (DEC-0236) in natural order ("la Tesorería Hlaalu"), and prose naming the place as a common noun, as its English does, stays lower case ("el cuartel de la Legión Hawkmoth").
 
 Why: The player reads the label on the door, the map and the sign, so any other wording reads as another place.
 
@@ -651,19 +651,6 @@ Rejected: a second term beside a `.legacy` one (ambiguous matches).
 Rejected: retiring the `.legacy` ids (exceptions reference them).
 Rejected: name exceptions for common words (the store forbids them).
 
-## DEC-0162. A renamed interior is retired by deleting every vanilla reference (2026-09-10)
-
-Rule: A renamed interior is a DELETED record of its English name beside its Spanish clone; all plugins' DELETED records delete every live vanilla reference of the cell by RefNum (owner file, refr_index). An expansion's reference needs a stub in the plugin that masters it, which re-declares the clone with that master's cell data and references. Keep these files, their lists and the unflagged English-named cells (door retargets). `just cell-stubs` gates it.
-
-Why: OpenMW merges every file's record of an interior and reads the deleted flag after its references (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load), so a bare DELETED cell leaves a ghost that `coc` and scripts reach.
-
-Rejected:
-- Deleting these files as orphans, or stripping lists for size.
-- Deleting empty header overrides: unverifiable, no gain.
-- Leaving ghosts no door reaches: scripts do.
-- Matching refr_index alone: collides across masters.
-- Deleting expansion references from Morrowind's plugin: it lacks their master.
-
 ## DEC-0173. Spanish dialogue links exactly the topics its English links (2026-09-10)
 
 Rule: A dialogue line links in Spanish exactly the topics its English links. A missing or extra link is accepted one line at a time, with its reason, in `layers/core/links.tsv`: an English accident (a common word in another sense), an inflection no Spanish line can carry, or a link to the concept the line is about. A `*` row is only for a Spanish id narrowed on purpose (`docs/links.md`). "business" in the trade sense is "negocio" and does not link Tribunal's "asuntos".
@@ -693,9 +680,9 @@ Rejected: exception rows for duplicated lines (a duplicate is a bug, not a note)
 
 ## DEC-0184. GameSetting string values take sentence case (2026-09-11)
 
-Rule: Interface labels in GameSettings follow the names rule: the first word of each sentence and proper nouns keep their capital, nothing else. Recasing never rewords. Two families keep their case (the `gmst` rows of `layers/core/tables/case-exceptions.tsv`): the `sKeyName_` key caps, and `sStartCell`/`sStartCellError`, which carry a cell name verbatim. `sDefaultCellname` "Tierra salvaje" is a common noun phrase.
+Rule: Interface labels in GameSettings follow the names rule: the first word of each sentence and proper nouns keep their capital, nothing else. Recasing never rewords. Two families keep their case (the `gmst` rows of `layers/core/tables/case-exceptions.tsv`): the `sKeyName_` key caps, and `sStartCellError`, which quotes the start cell's shown name verbatim. `sStartCell` and `sDefaultCellname` are cell names (DEC-0634); "Tierra salvaje", the default's shown name, is a common noun phrase.
 
-Why: The labels are ordinary Spanish, like every other name (DEC-0026). A key cap is the text printed on a key, and a cell name is an id the engine matches.
+Why: The labels are ordinary Spanish, like every other name (DEC-0026). A key cap is the text printed on a key, and a cell name is shown verbatim.
 
 Rejected: rewording a label while recasing it, since each wording is its own call; recasing a topic id that quotes a label, which is a `rename_topic.py` decision and not a casing one.
 
@@ -769,7 +756,7 @@ Rejected: dropping the reverted records (most carry a Spanish name); recompiling
 
 ## DEC-0202. Which plugin overrides a record; journal ids and titles (2026-09-11)
 
-Rule: Only the Morrowind plugin overrides a record that vanilla defines only in Morrowind.esm. It also keeps the expansion-only GameSettings, which need no master. A live journal or info id never changes, and quest titles sit on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin. Records byte-identical to their last English master stay until coverage is settled (STATUS "No-op records").
+Rule: Only the Morrowind plugin overrides a record that vanilla defines only in Morrowind.esm. It also keeps the expansion-only GameSettings, which need no master. A live journal or info id never changes, and quest titles sit on the vanilla-id Name record in both the Tribunal and the Bloodmoon plugin. Records byte-identical to their last English master stay until coverage is settled (STATUS "No-op records"), except DEC-0634's.
 
 Why: a second copy translates nothing and drifts. Saved games find a journal entry by its id, and the engine finds a title by its Name flag (references/openmw f4bec414, `apps/openmw/mwdialogue/quest.cpp`). `just coverage` pairs records field by field, so a deleted copy reads as untranslated.
 
@@ -889,13 +876,12 @@ Rejected:
 
 ## DEC-0236. A cell id keeps the English prefix coverage (2026-09-23)
 
-Rule: When an English dialogue cell filter, GetPCCell or ShowMap literal covers a cell by prefix, the Spanish id starts with the Spanish of that prefix, then ", <Parte>" ("Vivec, Hlaalu, Tesorería", "Caldera, Mina", "Cueva Koal, Entrada"). A sub-room follows its parent, and a colon in the English stays a colon, siblings alike ("Mournhold, Templo: Sótano", "Mournhold, Palacio Real: Salón del Trono"). A Spanish filter covers exactly what its English covers (`just cell-parity`); a Vivec interior whose English starts with no canton keeps its name; Dwemer ruin exteriors read "<Nombre>, Ruinas".
+Rule: When an English dialogue cell filter, GetPCCell or ShowMap literal covers a cell by prefix, the Spanish id starts with the Spanish of that prefix, then ", <Parte>" ("Vivec, Hlaalu, Tesorería", "Caldera, Mina", "Cueva Koal, Entrada"). A sub-room follows its parent, and a colon in the English stays a colon, siblings alike ("Mournhold, Templo: Sótano", "Mournhold, Palacio Real: Salón del Trono"). A Vivec interior whose English starts with no canton keeps its name; Dwemer ruin exteriors read "<Nombre>, Ruinas".
 
-Why: Filters, GetPCCell and ShowMap match a case-insensitive prefix (openmw f4bec414, apps/openmw/mwdialogue/filter.cpp, apps/openmw/mwscript/cellextensions.cpp, guiextensions.cpp); qualifier-first Spanish fell outside them. Ruins share one map label.
+Why: Siblings share the prefix on the map and in prose, so a family of rooms reads as one place. Until C1 the prefix also kept the filters, GetPCCell and ShowMap covering the right cells (openmw f4bec414, apps/openmw/mwdialogue/filter.cpp). Ruins share one map label.
 
 Rejected:
 - "Vivec, Hlaalu Tesorería": not Spanish word order.
-- Widening the filters: a filter names one prefix.
 - A second ShowMap line for "Ruinas de Nchuleft": its map label would differ from its siblings.
 
 ## DEC-0244. A god's epithet in apposition is lower case; a byname keeps its capitals (2026-09-23)
@@ -1284,9 +1270,9 @@ Rejected: restoring the master's value, which loses the journal entry and, on 'c
 
 ## DEC-0351. How the non-text drift is restored to the masters (2026-10-19)
 
-Rule: (1) A Spanish clone of a renamed interior is compared with the masters as the union of every plugin's record of its name; a plugin that masters an expansion re-declares the clone with the references that expansion adds there. (2) Info order is fixed only on a live record whose prev_id contradicts the English order (`components/esm3/infoorder.hpp#InfoOrder::insertInfo`). (3) A Tribunal.esm info that Bloodmoon.esm re-saves carries one id in both plugins: the Bloodmoon plugin's copy takes the Tribunal plugin's id and overrides it, as Bloodmoon.esm does, and each plugin keeps its copy for an install without the other.
+Rule: (1) Info order is fixed only on a live record whose prev_id contradicts the English order (`components/esm3/infoorder.hpp#InfoOrder::insertInfo`). (2) A Tribunal.esm info that Bloodmoon.esm re-saves carries one id in both plugins: the Bloodmoon plugin's copy takes the Tribunal plugin's id and overrides it, as Bloodmoon.esm does, and each plugin keeps its copy for an install without the other.
 
-Why: this is DEC-0348(3) applied to clones, info order and the two expansions, neither of which masters the other.
+Why: this is DEC-0348(3) applied to info order and the two expansions, neither of which masters the other.
 
 Rejected: resetting prev_id and next_id from the masters wholesale: it detaches the female copies and points re-created infos at ids their topic lacks.
 
@@ -1689,7 +1675,7 @@ Rejected: the same-named replacement; an `(es)` replacement; only the English mo
 
 ## DEC-0626. An errata row may set the key of a cell reference (2026-11-12, extends DEC-0475)
 
-Rule: (1) A Cell row names an interior as core spells it and one of its references by `refr_index`, and sets that reference's `key`. The errata carries the cell's name and DATA and that one reference whole. A reference's other fields (place, lock, trap, owner) and every exterior wait. (2) Its evidence is DEC-0475(2)'s; a key on a reference with neither lock nor trap is no fix.
+Rule: (1) A Cell row names an interior as its last definition on core's chain spells it (core's, else the last master's) and one of its references by `refr_index`, and sets that reference's `key`. The errata carries the cell's name and DATA and that one reference whole. A reference's other fields (place, lock, trap, owner) and every exterior wait. (2) Its evidence is DEC-0475(2)'s; a key on a reference with neither lock nor trap is no fix.
 
 Why: EBQ_Artifact restates three Suran pen doors as the master has them, which undoes the key Patch for Purists gives them. Logged once, the fix reaches every set of plugins; the owner wants it there, not in one mod layer (2026-11-12).
 
@@ -1710,3 +1696,14 @@ Rule: Across cells, an English head noun or modifier takes one Spanish word unle
 Why: an audit found each split with no difference in the places; prose already said "cúpula" for a dome and "bóveda" for a strongroom.
 
 Rejected: "Bóveda" and "Domo" for Dome; one word for every Hall; "Vacía"; "Cubil"; "Armero"; "Cueva-Morada".
+
+## DEC-0634. A cell keeps its English name; the `.cel` shows the Spanish (2026-11-12)
+
+Rule: Every Cell, path grid and Region, `sDefaultCellname`, `sStartCell` and every cell value (speaker cells, cell filters, script cell arguments, door, travel and AI targets) keeps its master's name. A cell's Spanish name is its row in the layer's `cell-names.tsv`, keyed on the last master's spelling; the build writes it to the plugin's `.cel`. A rename edits the row. No clone, DELETED cell or stub, and no record that only restates its master.
+
+Why: OpenMW shows a `.cel` row wherever it shows a cell name, and merges an English plugin's interior edits into the cell (research/2 F3, F6). A clone doubled every renamed interior under a mod that edits it (F10).
+
+Rejected:
+- Spanish clones beside DELETED records, the rule this replaces: doubled interiors.
+- Region names kept Spanish in the records: a mod's English region filter stops matching (research/2 D3).
+- A converter for clone-build saves (research/2 D2).

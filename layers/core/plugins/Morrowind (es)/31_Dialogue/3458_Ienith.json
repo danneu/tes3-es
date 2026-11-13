@@ -418,7 +418,7 @@
         }
       }
     ],
-    "script_text": "Journal MT_WritNavil 10\r\nPlayer->AddItem \"writ_navil\" 1\r\nShowMap \"Plantación Dren\""
+    "script_text": "Journal MT_WritNavil 10\r\nPlayer->AddItem \"writ_navil\" 1\r\nShowMap \"Dren Plantation\""
   },
   {
     "type": "DialogueInfo",
@@ -619,6 +619,6 @@
     "sound_path": "",
     "text": "A Navil y Ranes Ienith los encontrarás en la Plantación Dren. El Gremio de Ladrones no estará a salvo de la Camonna Tong hasta que mueran sus mejores matones. Mátalos y vuelve a informarme.",
     "filters": [],
-    "script_text": "Journal TG_KillIenith 10\r\nShowMap \"Plantación Dren\""
+    "script_text": "Journal TG_KillIenith 10\r\nShowMap Dren"
   }
 ]

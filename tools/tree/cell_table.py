@@ -141,6 +141,18 @@ def shown_names(layer: str | None, master_names: Iterable[str]) -> list[str]:
     return [shown.get(name, name) for name in master_names]
 
 
+def shown_by_key(layer: str | None) -> dict[str, str]:
+    """Folded English name -> the shown name, for each row of the layer's
+    ancestry (a nearer layer's row wins, as in `shown_names`): what a
+    writer is told a `speaker_cell` or cell filter shows as. Refused on a
+    row the reader cannot read."""
+    layout = tree()
+    shown: dict[str, str] = {}
+    for item in layout.ancestry(layer):
+        shown.update((row.english.lower(), row.spanish) for row in own_rows(item.id))
+    return shown
+
+
 def texts(layer: str | None) -> list[tuple[str, str]]:
     """(location, Spanish name) for each of `spanish_names`, located as a
     Cell record was, `Cell:<name>`, so a skip, keep or nofix row naming a

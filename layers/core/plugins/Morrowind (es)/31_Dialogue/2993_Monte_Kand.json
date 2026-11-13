@@ -27,7 +27,7 @@
     "sound_path": "",
     "text": "El Monte Kand se encuentra en la región de Molag Amur. Habla con Nevosi Hlan, capitán de barco en los muelles de Ebonheart. Toma un barco hasta Tel Branora; allí podrás embarcarte rumbo a Molag Mar. Desde Molag Mar, sigue a pie los caminos hacia el norte y fíjate en las señales que indican el camino al Monte Kand. No conozco la región, pero dicen que es agreste y peligrosa, y que es fácil perderse.",
     "filters": [],
-    "script_text": "ShowMap \"Molag Mar\"\r\nShowMap \"Monte Kand\""
+    "script_text": "ShowMap \"Molag Mar\"\r\nShowMap \"Mount Kand\""
   },
   {
     "type": "DialogueInfo",
@@ -419,6 +419,6 @@
         }
       }
     ],
-    "script_text": "Journal TT_MountKand 10\r\nShowMap \"Monte Kand\"\r\nPlayer->AddItem \"p_night-eye_q\" 4"
+    "script_text": "Journal TT_MountKand 10\r\nShowMap \"Mount Kand\"\r\nPlayer->AddItem \"p_night-eye_q\" 4"
   }
 ]

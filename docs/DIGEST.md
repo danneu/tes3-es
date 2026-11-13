@@ -205,7 +205,7 @@ line in its commit; one superseding another deletes it and its cite
 - Engine UI strings, in the l10n `es.yaml` files, take common Spanish software-menu forms, exempt from the plugins' LatAm target; file location draws the line. (DEC-0145)
 - A malformed l10n file drops its context to English. `just l10n` checks the files against the pinned en.yaml; `just spell` and `lint` read their values, `variety` does not. (DEC-0145)
 - A GMST-covered l10n key copies its GameSetting's Spanish, others take sentence case; other renderings are DEC-0147's. `sDifficulty`, `sEasy` and `sHard` must exist as GameSettings, else OpenMW shows English. (DEC-0145, DEC-0147)
-- GameSetting strings take sentence case, a sentence ending in a period; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` is "Tierra salvaje". (DEC-0184, DEC-0499)
+- GameSetting strings take sentence case, a sentence ending in a period; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` shows as "Tierra salvaje". (DEC-0184, DEC-0499)
 - Persuasion and refusal titles ("s" + topic id) are Spanish. (DEC-0178)
 - Engine-read values: `sMagicCreature01-03ID` and sMagicFabricantID keep creature ids; sLevelUpMenu1 is "Has subido al nivel", no trailing space. Summon effects say "Invocar"/"Llamar". (DEC-0200)
 - Tutorials use LatAm input words ("presiona", "haz clic"); a controller is "control", never "mando"; the mouse "ratón". (DEC-0135, DEC-0335)
@@ -216,11 +216,11 @@ line in its commit; one superseding another deletes it and its cite
 
 ## Cells
 
-- Prose, topic ids and signs naming a place use its cell label's words, in natural order; fix a wrong label by renaming the cell with `rename_cell.py` and its `cell-names.tsv` row, one place one name; a manor is named as its cell. (DEC-0014, DEC-0333, TOOL-0630, TOOL-0632)
+- Prose, topic ids and signs naming a place use its cell label's words, in natural order; fix a wrong label by its `cell-names.tsv` row, one place one name; a manor is named as its cell. (DEC-0014, DEC-0333, TOOL-0630, TOOL-0632)
 - A cell whose English is a bare proper noun keeps it; a generic head noun is translated. Cell names are title case, "de(l) + title-holder" too. (DEC-0187)
-- A cell id covered by an English filter, GetPCCell or ShowMap prefix starts with that prefix's Spanish, then ", <Parte>"; a Spanish filter covers exactly its English's cells. Dwemer ruins read "<Nombre>, Ruinas". (DEC-0236)
+- A cell id covered by an English filter, GetPCCell or ShowMap prefix starts with that prefix's Spanish, then ", <Parte>". Dwemer ruins read "<Nombre>, Ruinas". (DEC-0236)
 - A sign or banner names its cell verbatim, capitals too; a Vivec canton sign takes natural order; enchanter banners say "Encantador", a woman's the feminine; banners naming the place otherwise keep their form. (DEC-0014, DEC-0333)
-- Never delete an English-named cell file. DELETED records delete by RefNum every live vanilla reference of a renamed cell; an expansion's needs a stub of the clone in its own plugin. (DEC-0162, DEC-0351)
+- A cell keeps its master's name in every record and cell value; its Spanish name is a `cell-names.tsv` row the `.cel` shows. No clone, DELETED cell or stub. (DEC-0634)
 - Cell forms are fixed in their entries and rows; a cell word must not paint a wrong topic. (DEC-0129, DEC-0333, DEC-0335, DEC-0631)
 ## Build and tooling
 
@@ -279,7 +279,7 @@ line in its commit; one superseding another deletes it and its cite
 - Reuse (`just check-quick`) verifies nothing; a full `just check` does. `--ratchet` refuses a receipt with a reused row; reuse needs every input, traced or declared, unchanged since a pass. (TOOL-0440, TOOL-0522)
 - Spelling: `just run finish` runs `just spell-batch` on a run's verified text before apply; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives while used, its reason fitting its hits. `just spell` splits at a literal `\n`. (DEC-0331)
 - `coverage` reads a missing record as untranslated and gates every live field in either language; an English Script showing the player text needs a Spanish override or a `coverage-keep.tsv` row saying why it is dead. (DEC-0178, DEC-0202)
-- `esm-reverts` checks each non-text value, script ids and cell values too, against the masters (renames pass, counted), and that each info link names an info; `cell-stubs` needs 0 missing and 0 orphan deleted RefNums. (TOOL-0478, TOOL-0562, TOOL-0633)
+- `esm-reverts` checks each non-text value, script ids and cell values too, against the masters (topic renames and a mod layer's cell renames pass, counted), and that each info link names an info; `cell-stubs` needs 0 missing and 0 orphan deleted RefNums. (TOOL-0478, TOOL-0562, TOOL-0633)
 - `script-compile` fails a winning Script or result that danmw refuses where its traced English source compiles; English refusals are listed. (TOOL-0584)
 - `merge-order`: our merge's topics and live line order equal `danmw-inspect order`'s. (TOOL-0586)
 - `cell_refs.py` checks that every cell argument, live English records included, names a live cell, as the engine compiles it. `cell_parity.py` compares each Spanish cell value with its English per role and live copy.
@@ -298,7 +298,7 @@ line in its commit; one superseding another deletes it and its cite
 - Release notes cover commits since the last `v*` tag, Spanish first. `just publish` drafts the clean zips on GitHub only when rows, zip hashes, the commit on `origin/master` and tags agree; the owner publishes. (TOOL-0533)
 - `just bsa` packs asset overrides for the custom engine.
 - A Spanish plugin, its directory and companions take the English plugin's name plus " (es)"; `content=` lines unquoted. Each is a master file listing every plugin before it at built size. (TOOL-0370, TOOL-0559, TOOL-0561)
-- Mod plugin: mod on core less `overrides.tsv`, with core's order, renames, clones, quest flags and sex splits; own text, else core's (same English, format twin, clip); a voiced line says its clip, or its own if moved in one voice. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536, TOOL-0566, TOOL-0574)
+- Mod plugin: mod on core less `overrides.tsv`, with core's order, renames, quest flags and sex splits; own text, else core's (same English, format twin, clip); a voiced line says its clip, or its own if moved in one voice. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536, TOOL-0566, TOOL-0574)
 - A mod plugin is `<mod> (es).esp`, loaded on its English mod, mastered last at the pinned size. It writes each record the mod writes, live or deleted, each line twice; the build keeps a copy under the English name, the shipped ones beside it. No release folder holds an English mod's file name. `cells.tsv` names its new interiors; land is copied. (DEC-0612, TOOL-0613, TOOL-0623, TOOL-0624)
 - `load-order` replays each English mod anywhere from masters to overlay, alone and as a set (together if sharing a record): each ends as the declared one, bar order across named speakers. The overlay writes a topic's lines in prev_id order. Each layer and the set, with every errata, end as the log judged. (TOOL-0614, TOOL-0617, TOOL-0621, TOOL-0625)
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks README and Nexus. (TOOL-0615, TOOL-0616)

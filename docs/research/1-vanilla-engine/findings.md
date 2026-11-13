@@ -157,7 +157,8 @@
 - Date and investigator: 2026-10-29, orchestrator session; raised by a side
   agent's note.
 - Commands, inputs, or reproduction: counted `"mast_index"` values in
-  `layers/core/plugins/Bloodmoon (es)/23_Cell/`.
+  the `23_Cell` folder of `layers/core/plugins/Bloodmoon (es)/` (gone
+  since research/2 roadmap C1, DEC-0634; git keeps it).
 - Measurements or examples: before roadmap A1, 11,005 references had
   index 2 (`Bloodmoon.esm`) and 10,921 had index 0 (the plugin's own).
   The same counts sit in pairs of cells, for example `Raven Rock, Bar`
