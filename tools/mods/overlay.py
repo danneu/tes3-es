@@ -9,18 +9,22 @@ instead loads on top of the English mod, under its own name
 own masters. So it must also undo what the English mod writes and the
 build does not restate. The rule needs only the two plugins' own records
 (plan/261111-1152/D2): the plugin writes every record the English mod
-writes, live or as a delete, save the lines of a topic it deletes.
-`records` makes the shipped records from the build's:
+writes, live or as a delete, save the lines of a topic it deletes and the
+world records (`WORLD`), which it leaves to the English mod
+(plan/261113-0850/D2). `records` makes the shipped records from the
+build's:
 
   masters  the build's, then the English mod with its size, so the engine
            refuses the plugin without it or before it (plan/261111-1152/I4);
-  RefNums  each reference the build owns keeps the English mod's RefNum
-           (plan/261111-1152/D3): the build owns only the references the
-           mod adds;
   topics   a DELETED dialogue for each topic the mod writes whose id the
            build does not write (one core or the layer renames);
-  cells    the build writes every cell and path grid of the mod under the
-           mod's key (DEC-0634), so one it does not write is an error;
+  world    no layer changes a cell, path grid, land or region (DEC-0634,
+           TOOL-0635), so the build writes each as the mod has it, and the
+           plugin writes none: a restated cell would undo what a plugin
+           loaded between the two changed (DEC-0626). A world record the
+           build writes otherwise than the mod, or that only one of them
+           writes, is an error (`same_world`). So the plugin places no
+           reference, and a save's RefNums stay the English mod's;
   lines    each INFO twice: first with a prev_id no plugin holds
            (`NOWHERE`), then as built. OpenMW keeps a known line in place
            when its prev_id is unchanged
@@ -31,9 +35,10 @@ writes, live or as a delete, save the lines of a topic it deletes.
            their prev_id chain (`chained`), so each second copy follows a
            line already in its place.
 
-`uncovered` is the rule as a check: what the English mod writes that the
-shipped records do not, and each reference delete whose object is not the
-English reference's (plan/261111-1152/PO1, plan/261111-1152/PO3).
+`uncovered` is the rule as a check, stated over store keys rather than
+records: each key the English mod writes that the shipped records do not,
+unless it is a world key the build holds as the mod does, and each world
+record they hold (plan/261111-1152/PO1, plan/261113-0850/D5).
 
 `on_english` is the other way round: what the store holds of the two once
 the shipped plugin loads on the English mod, which the errata reads
@@ -58,6 +63,60 @@ class OverlayError(ValueError):
     """The build's records and the English mod cannot make an overlay."""
 
 
+# The record types no layer changes (DEC-0634, TOOL-0635), which the
+# shipped plugin leaves to the English mod (plan/261113-0850/D2). Land and
+# its textures go together: a Landscape's texture indices count its own
+# file's LandscapeTexture records (TOOL-0624).
+WORLD = ('Cell', 'PathGrid', 'Landscape', 'LandscapeTexture', 'Region')
+
+
+def world_key(rec: Record) -> Key | None:
+    """A world record's store key (tools/mods/merge.py), or None for any
+    other record."""
+    kind = rec.get('type')
+    if kind == 'Cell':
+        return (kind, merge.cell_key(rec))
+    if kind == 'PathGrid':
+        return (kind, merge.grid_key(rec))
+    return merge.flat_key(rec) if kind in WORLD else None
+
+
+def as_written(rec: Record, item: merge.File) -> Any:
+    """A world record as its file writes it into the store: a Cell's
+    references by RefNum, each without its `mast_index`, which counts the
+    file's own masters (`tools/mods/merge.py#ref_num`)."""
+    if rec.get('type') != 'Cell':
+        return rec
+    refs = sorted(((merge.ref_num(ref, item.name, item.masters),
+                    {k: v for k, v in ref.items() if k != 'mast_index'})
+                   for ref in rec.get('references') or []), key=lambda pair: pair[0])
+    return ({k: v for k, v in rec.items() if k != 'references'}, refs)
+
+
+def same_world(built: merge.File, english: merge.File) -> None:
+    """Refuse a world record the build writes otherwise than the English
+    mod, or that only one of them writes: the shipped plugin leaves every
+    one to the mod (module doc), so the build's would be lost."""
+    def written(item: merge.File) -> dict[Key, list[Any]]:
+        out: dict[Key, list[Any]] = {}
+        for rec in item.records:
+            key = world_key(rec)
+            if key is not None:
+                out.setdefault(key, []).append(as_written(rec, item))
+        return out
+
+    ours, theirs = written(built), written(english)
+    for key in sorted(ours.keys() | theirs.keys(), key=show):
+        if key not in ours:
+            raise OverlayError(f'the mod writes {show(key)}, which the build does not')
+        if key not in theirs:
+            raise OverlayError(f'the build writes {show(key)}, which the mod does not; no '
+                               'layer adds a cell, path grid, land or region')
+        if ours[key] != theirs[key]:
+            raise OverlayError(f'the build writes {show(key)} otherwise than the mod; no layer '
+                               'changes a cell, path grid, land or region (DEC-0634)')
+
+
 def english_file(layout: Tree, layer: str,
                  source: mod_source.Source | None = None) -> tuple[merge.File, int]:
     """The layer's pinned English mod as a content file, and its size."""
@@ -80,10 +139,12 @@ def records(built: list[Record], english: merge.File, size: int) -> list[Record]
     places = {merge.fold(m[0]): n + 1 for n, m in enumerate(masters)}
     if len(places) != len(masters):
         raise OverlayError(f'the build already names {english.name} as a master')
-    mine = places[merge.fold(english.name)]
     body = built[1:]
+    # The build replays the mod in its place and under its name, so a
+    # reference it owns is the mod's.
+    same_world(merge.File(english.name, [str(m[0]) for m in head.get('masters') or []], body),
+               english)
     topics = {merge.fold(r.get('id')) for r in body if r.get('type') == 'Dialogue'}
-    cells = {merge.cell_key(r) for r in body if r.get('type') == 'Cell'}
     out: list[Record] = []
     seen: set[str] = set()
     for rec in english.records:
@@ -94,20 +155,10 @@ def records(built: list[Record], english: merge.File, size: int) -> list[Record]
             seen.add(key)
             out.append({'type': 'Dialogue', 'flags': 'DELETED', 'id': rec.get('id'),
                         'dialogue_type': rec.get('dialogue_type')})
-    grids = {merge.grid_key(r) for r in body if r.get('type') == 'PathGrid'}
-    lost = [merge.cell_key(r) for r in english.records
-            if r.get('type') == 'Cell' and merge.cell_key(r) not in cells]
-    lost += [merge.grid_key(r) for r in english.records
-             if r.get('type') == 'PathGrid' and merge.grid_key(r) not in grids]
-    if lost:
-        raise OverlayError(f'the mod writes the cell or path grid {lost[0]!r}, which the build '
-                           'does not')
     for rec in chained(body):
-        if rec.get('type') == 'Cell' and rec.get('references'):
-            rec = dict(rec, references=[
-                ref if int(ref.get('mast_index') or 0) else dict(ref, mast_index=mine)
-                for ref in rec['references']])
-        elif rec.get('type') == 'DialogueInfo':
+        if rec.get('type') in WORLD:
+            continue
+        if rec.get('type') == 'DialogueInfo':
             out.append(dict(rec, prev_id=NOWHERE))
         out.append(rec)
     return [dict(head, masters=masters, num_objects=len(out))] + out
@@ -235,27 +286,50 @@ def show(key: Key) -> str:
     return ':'.join(str(part) for part in key)
 
 
-def uncovered(shipped: list[Record], name: str, english: merge.File) -> list[str]:
+def unplaced(key: Key, rec: Record) -> Any:
+    """A store key's record as the key holds it: a cell's header without its
+    references, which have keys of their own; a reference without its
+    `mast_index`, which its key already reads."""
+    if key[0] == 'Cell':
+        return {k: v for k, v in rec.items() if k != 'references'}
+    if key[0] == 'Reference':
+        return {k: v for k, v in rec.items() if k != 'mast_index'}
+    return rec
+
+
+def uncovered(shipped: list[Record], name: str, english: merge.File,
+              built: list[Record]) -> list[str]:
     """Where the shipped records `shipped` of the plugin `name` break the
-    rule of plan/261111-1152/D2 against the English mod (module doc): each
-    store key the mod writes that they do not, a line of a topic they
-    delete aside, and each reference they delete under another object than
-    the mod's."""
+    rule of plan/261111-1152/D2 and plan/261113-0850/D2 against the English
+    mod and the build's records `built` (module doc): each store key the
+    mod writes that they do not, a line of a topic they delete aside, and a
+    world key the build holds as the mod does aside (a cell, a reference in
+    it, a path grid, land or region); and each world record they hold. With
+    no reference shipped, plan/261111-1152/PO3's delete of another object
+    cannot occur."""
     plugin = merge.File(name, header_masters(shipped),
                         [r for r in shipped if r.get('type') not in ('Header', 'TES3')])
+    # The build replays the mod under its name (module doc).
+    build = merge.File(english.name, header_masters(built),
+                       [r for r in built if r.get('type') not in ('Header', 'TES3')])
     theirs = store_keys(english)
     ours = store_keys(plugin)
+    held = store_keys(build)
     dropped = {key[1] for key, rec in ours.items()
                if key[0] == 'Dialogue' and merge.deleted(rec)}
-    out: list[str] = []
+    out = [f'{show(key)}: {name} writes it; a mod plugin leaves every cell, path grid, land '
+           'and region to its English mod' for key in ours if key[0] in WORLD]
     for key, rec in theirs.items():
         if key[0] == 'DialogueInfo' and key[1] in dropped:
             continue
-        mine = ours.get(key)
-        if mine is None:
+        if key in ours:
+            continue
+        if key[0] not in WORLD and key[0] != 'Reference':
             out.append(f'{show(key)}: {english.name} writes it, {name} does not')
-        elif key[0] == 'Reference' and mine.get('deleted') and \
-                merge.fold(mine.get('id')) != merge.fold(rec.get('id')):
-            out.append(f'{show(key)}: {name} deletes {mine.get("id")!r}, {english.name} places '
-                       f'{rec.get("id")!r}; the engine drops a delete of another object')
+        elif key not in held:
+            out.append(f'{show(key)}: {english.name} writes it, and neither {name} nor the '
+                       'build does')
+        elif unplaced(key, held[key]) != unplaced(key, rec):
+            out.append(f'{show(key)}: {english.name} writes it, {name} does not, and the build '
+                       'holds it otherwise')
     return out

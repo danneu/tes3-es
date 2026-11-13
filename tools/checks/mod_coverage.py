@@ -20,10 +20,11 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
            Spanish it resolves to;
   overlay  the plugin as it ships, on the English mod, writes every record
            the English mod writes, live or as a delete, save the lines of a
-           topic it deletes, and deletes each reference under the English
-           record's object (tools/mods/overlay.py#uncovered,
+           topic it deletes and each cell, reference, path grid, land or
+           region the build holds as the mod does; and it writes no cell,
+           path grid, land or region (tools/mods/overlay.py#uncovered,
            plan/261111-1152/D2, plan/261111-1152/PO1,
-           plan/261111-1152/PO3).
+           plan/261113-0850/D5).
 
 A draft layer's build refuses records instead of failing: each refusal is
 one problem here, and the record is not expected in the plugin (plan I1 of
@@ -129,7 +130,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
         kept = merge.File(english.name, english.masters, [
             rec for rec, dial in generate.with_dialogue(english.records)
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused])
-        out += overlay.uncovered(shipped, str(layout.layer(layer).overlay), kept)
+        out += overlay.uncovered(shipped, str(layout.layer(layer).overlay), kept, built)
         try:
             if generate.read_shipped(layout, layer) != shipped:
                 out.append('the shipped records differ from the overlay of the records; '

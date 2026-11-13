@@ -1463,7 +1463,7 @@ Rejected: a name on the voice-owning group; a row per clip naming its speaker; a
 
 ## TOOL-0613. A mod layer's build writes its shipped overlay beside its records (2026-11-11, plan/261111-1152, extends TOOL-0480)
 
-Rule: The build's records stay one copy of each line under the English mod's name (`tools/layout.py#Layer.mod`). Beside them it writes `<stem>.shipped.json` (`tools/mods/overlay.py#records`), which the pack packs into `out/<layer>/<stem> (es).esp`. `mod-coverage` fails what the overlay leaves uncovered, a reference delete of another object, and shipped records that are not the built ones' overlay. `headers` checks a mod layer's masters (`tools/checks/headers.py#mod_problems`). The orders the checks and playtest load put each English mod after its masters (`tools/checks/inspector.py#with_mods`). Release refuses a folder holding an English mod's name (`tools/build/release.py#no_english_mod`).
+Rule: The build's records stay one copy of each line under the English mod's name (`tools/layout.py#Layer.mod`). Beside them it writes `<stem>.shipped.json` (`tools/mods/overlay.py#records`), which the pack packs into `out/<layer>/<stem> (es).esp`. `mod-coverage` fails a key the English mod writes that the overlay neither writes nor leaves to it by TOOL-0636's rule, a world record the overlay writes, and shipped records that are not the built ones' overlay. `headers` checks a mod layer's masters (`tools/checks/headers.py#mod_problems`). The orders the checks and playtest load put each English mod after its masters (`tools/checks/inspector.py#with_mods`). Release refuses a folder holding an English mod's name (`tools/build/release.py#no_english_mod`).
 
 Why: DEC-0612. The tools that read the built records, and the player-sex rows keyed on the English name, stay unchanged.
 
@@ -1543,11 +1543,11 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 
 ## TOOL-0624. A mod layer carries its mod's land and new journals (2026-11-12, plan/261112-1236/C7)
 
-**Rule.** A Landscape record is keyed by its grid and copied as the mod has it (`tools/mods/merge.py#flat_key`); its texture indices count the same file's LandscapeTexture records, which the plugin restates too. A journal the parent lacks is the mod's record under its own id, with no `topics.tsv` row (`tools/mods/generate.py#Generator.dialogue`). In `load-order`'s replay of several layers, a layer's order is compared only among the lines its plugin writes.
+**Rule.** A Landscape record is keyed by its grid and copied as the mod has it (`tools/mods/merge.py#flat_key`); its texture indices count the same file's LandscapeTexture records, which the build copies too; the shipped plugin leaves both to the English file (TOOL-0636). A journal the parent lacks is the mod's record under its own id, with no `topics.tsv` row (`tools/mods/generate.py#Generator.dialogue`). In `load-order`'s replay of several layers, a layer's order is compared only among the lines its plugin writes.
 
 **Why.** Siege at Firemoth adds an island and a quest. A later file's land replaces the earlier whole, and no one sees a journal id. Firemoth restates a vanilla greeting whose neighbour Patch for Purists also builds on: our plugin sets it before PfP's two lines, the English game after. The speakers differ, so nothing shows.
 
-**Rejected.** Leaving land to the English file, against DEC-0612. Computing one order for the whole set, which is a larger change for no visible gain.
+**Rejected.** Computing one order for the whole set, which is a larger change for no visible gain.
 
 ## TOOL-0625. `load-order` reads two orders no NPC can tell apart as one (2026-11-12, plan/261112-1236/C8, amends TOOL-0614)
 
@@ -1604,3 +1604,11 @@ Rule: a mod layer's records keep its English mod's cell names. Its `layers/<laye
 Why: a renamed interior doubled the English one under OpenMW (research/2 F10); the `.cel` shows a name with no record (F3).
 
 Rejected: keeping `cells.tsv` beside the table (two lists of one name).
+
+## TOOL-0636. A mod layer's plugin leaves cells, land and regions to its English mod (2026-11-13, plan/261113-0850, amends TOOL-0613, TOOL-0624)
+
+Rule: `tools/mods/overlay.py#records` writes no cell, path grid, land, land texture or region. The build writes each as the English mod does; one it writes otherwise, or alone, is a build error (`#same_world`). Dialogue always ships. `mod-coverage` fails a shipped world record, and a world key left out that the build holds otherwise. `load-order` compares only what a file of ours writes; `layer-clash` only what both plugins ship. The errata reads a layer's records on its English mod.
+
+Why: a restated cell undoes what any plugin between the English mod and ours changed (DEC-0626's pen doors). A `.cel` row names a cell whatever plugin defines it, so the Spanish names stay.
+
+Rejected: thinning dialogue (a line not restated keeps the English mod's place, plan/261111-1152/E5); dropping records in the build (every built-record reader would meet gaps).

@@ -27,8 +27,13 @@ def grid(cell: str) -> Record:
 
 
 # The English mod: a topic it renames and one it erases, its own lamp and
-# the master's chair in Hall, and Hall's path grid.
+# the master's chair in Hall, Hall's path grid, a land square on its own
+# texture, a region and a rock.
 HALL = interior('Hall', [ref('chair', 1, 1, scale=2.0), ref('lamp', 5, 0)])
+LAND = {'type': 'Landscape', 'grid': [3, 4], 'texture_indices': [1]}
+TEXTURE = {'type': 'LandscapeTexture', 'id': 'sand', 'index': 0, 'file_name': 'sand.dds'}
+REGION = {'type': 'Region', 'id': 'Isle', 'name': 'Isle'}
+ROCK = {'type': 'Static', 'id': 'rock', 'mesh': 'rock.nif'}
 ENGLISH = merge.File('Mod.ESP', ['M.esm'], [
     {'type': 'Dialogue', 'id': 'greet', 'dialogue_type': 'Topic'},
     {'type': 'DialogueInfo', 'id': 'i1', 'prev_id': '', 'next_id': ''},
@@ -36,15 +41,17 @@ ENGLISH = merge.File('Mod.ESP', ['M.esm'], [
     {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': '', 'next_id': ''},
     HALL,
     grid('Hall'),
+    TEXTURE, LAND, REGION, ROCK,
 ])
-# The build: the line under its Spanish topic, Hall and its grid as the
-# mod has them (DEC-0634).
+# The build: the line under its Spanish topic, and every world record and
+# the rock as the mod has them (DEC-0634).
 BUILT = [
-    {'type': 'Header', 'masters': [['M.esm', 100]], 'num_objects': 4},
+    {'type': 'Header', 'masters': [['M.esm', 100]], 'num_objects': 8},
     {'type': 'Dialogue', 'id': 'saludo', 'dialogue_type': 'Topic'},
     {'type': 'DialogueInfo', 'id': 'i1', 'prev_id': '', 'next_id': ''},
     HALL,
     grid('Hall'),
+    TEXTURE, LAND, REGION, ROCK,
 ]
 
 
@@ -62,11 +69,49 @@ class RecordsTests(unittest.TestCase):
         dropped = [r['id'] for r in shipped() if r['type'] == 'Dialogue' and merge.deleted(r)]
         self.assertEqual(dropped, ['greet', 'old'])
 
-    def test_the_builds_own_references_take_the_english_mods_refnum(self) -> None:
-        hall = next(r for r in shipped() if r['type'] == 'Cell')
-        # The master's chair keeps the master's index; the mod's lamp takes
-        # the English mod's.
-        self.assertEqual(hall['references'], [ref('chair', 1, 1, scale=2.0), ref('lamp', 5, 2)])
+    def test_every_world_record_is_left_to_the_english_mod(self) -> None:
+        # plan/261113-0850/D2, I1: the build holds each as the mod does.
+        self.assertEqual([r['type'] for r in shipped()[1:]],
+                         ['Dialogue', 'Dialogue', 'Dialogue', 'DialogueInfo', 'DialogueInfo',
+                          'Static'])
+
+    def test_an_equal_flat_record_and_the_dialogue_still_ship(self) -> None:
+        # Until plan/261113-0850/C4, only world records are left out; a line
+        # equal to the mod's ships twice whatever happens to flat records.
+        built = copy.deepcopy(BUILT)
+        built[1] = {'type': 'Dialogue', 'id': 'greet', 'dialogue_type': 'Topic'}
+        records = overlay.records(built, ENGLISH, 300)
+        self.assertEqual(records[-1], ROCK)
+        self.assertEqual([(r['type'], r['id']) for r in records[1:]],
+                         [('Dialogue', 'old'), ('Dialogue', 'greet'), ('DialogueInfo', 'i1'),
+                          ('DialogueInfo', 'i1'), ('Static', 'rock')])
+
+    def test_a_cell_equal_but_for_its_masters_order_is_left_out(self) -> None:
+        # References compare by RefNum, so a master's index may differ.
+        english = merge.File('Mod.ESP', ['A.esm', 'M.esm'], [
+            interior('Hall', [ref('chair', 1, 2, scale=2.0), ref('lamp', 5, 0)])])
+        built = [{'type': 'Header', 'masters': [['M.esm', 100], ['A.esm', 50]]},
+                 interior('Hall', [ref('lamp', 5, 0), ref('chair', 1, 1, scale=2.0)])]
+        self.assertEqual(overlay.records(built, english, 300)[1:], [])
+
+    def test_a_world_record_the_build_changes_is_refused(self) -> None:
+        cases: list[tuple[str, int, Record]] = [
+            ('Cell:int:hall', 3, interior('Hall', [ref('chair', 1, 1, scale=2.0),
+                                                   ref('lamp', 5, 0, scale=3.0)])),
+            ('Cell:int:hall', 3, interior('Hall', [ref('chair', 1, 1, scale=2.0)])),
+            ('Cell:int:hall', 3, dict(HALL, name='Sala')),
+            ('PathGrid:int:hall', 4, dict(grid('Hall'), points=[])),
+            ('LandscapeTexture:sand', 5, dict(TEXTURE, file_name='arena.dds')),
+            ('Landscape:3,4', 6, dict(LAND, texture_indices=[2])),
+            ('Region:isle', 7, dict(REGION, name='Isla')),
+        ]
+        for key, at, changed in cases:
+            with self.subTest(key=key, record=changed):
+                built = copy.deepcopy(BUILT)
+                built[at] = changed
+                with self.assertRaisesRegex(overlay.OverlayError,
+                                            f'(writes {key} otherwise|writes {key}, which)'):
+                    overlay.records(built, ENGLISH, 300)
 
     def test_each_line_comes_first_from_nowhere_then_as_built(self) -> None:
         lines = [r for r in shipped() if r['type'] == 'DialogueInfo']
@@ -97,44 +142,74 @@ class RecordsTests(unittest.TestCase):
         with self.assertRaisesRegex(overlay.OverlayError, 'already names Mod.ESP'):
             overlay.records(built, ENGLISH, 300)
 
-    def test_a_cell_or_grid_the_build_does_not_write_is_refused(self) -> None:
-        # The build writes every cell and grid of the mod under its key
+    def test_a_world_record_the_build_does_not_write_is_refused(self) -> None:
+        # The build writes every world record of the mod under its key
         # (DEC-0634), so one it leaves out has nothing to stand for it.
-        for kind in ('Cell', 'PathGrid'):
+        for kind, key in (('Cell', 'Cell:int:hall'), ('PathGrid', 'PathGrid:int:hall'),
+                          ('Region', 'Region:isle')):
             with self.subTest(kind=kind):
                 built = [r for r in copy.deepcopy(BUILT) if r['type'] != kind]
-                with self.assertRaisesRegex(overlay.OverlayError, "path grid 'int:hall'"):
+                with self.assertRaisesRegex(overlay.OverlayError,
+                                            f'the mod writes {key}, which the build does not'):
                     overlay.records(built, ENGLISH, 300)
+
+    def test_a_world_record_only_the_build_writes_is_refused(self) -> None:
+        built = copy.deepcopy(BUILT) + [interior('Attic', [])]
+        with self.assertRaisesRegex(overlay.OverlayError,
+                                    'the build writes Cell:int:attic, which the mod does not'):
+            overlay.records(built, ENGLISH, 300)
 
 
 class UncoveredTests(unittest.TestCase):
+    """plan/261113-0850/D5, PO2: `mod-coverage`'s rule over store keys."""
+
+    def uncovered(self, records: list[Record], built: list[Record] = BUILT) -> list[str]:
+        return overlay.uncovered(records, 'Mod (es).esp', ENGLISH, built)
+
     def test_the_overlay_covers_the_english_mod(self) -> None:
-        self.assertEqual(overlay.uncovered(shipped(), 'Mod (es).esp', ENGLISH), [])
+        self.assertEqual(self.uncovered(shipped()), [])
 
     def test_a_record_the_overlay_leaves_alone_is_reported(self) -> None:
         records = [r for r in shipped() if not (r['type'] == 'Dialogue' and r['id'] == 'old')]
-        found = overlay.uncovered(records, 'Mod (es).esp', ENGLISH)
         # The topic, and its line, which no delete of the topic now hides.
-        self.assertEqual(found, ['Dialogue:old: Mod.ESP writes it, Mod (es).esp does not',
-                                 'DialogueInfo:old:i2: Mod.ESP writes it, Mod (es).esp does not'])
+        self.assertEqual(self.uncovered(records), [
+            'Dialogue:old: Mod.ESP writes it, Mod (es).esp does not',
+            'DialogueInfo:old:i2: Mod.ESP writes it, Mod (es).esp does not'])
 
-    def test_a_lost_cell_the_overlay_leaves_alone_is_reported(self) -> None:
-        records = [r for r in shipped() if not (r['type'] == 'Cell' and r['name'] == 'Hall')]
-        found = overlay.uncovered(records, 'Mod (es).esp', ENGLISH)
-        self.assertEqual(found, [
-            'Cell:int:hall: Mod.ESP writes it, Mod (es).esp does not',
-            'Reference:int:hall:m.esm:1: Mod.ESP writes it, Mod (es).esp does not',
-            'Reference:int:hall:mod.esp:5: Mod.ESP writes it, Mod (es).esp does not'])
+    def test_an_equal_flat_record_left_out_is_reported(self) -> None:
+        # Until plan/261113-0850/C4, only world records may be left out.
+        records = [r for r in shipped() if r['type'] != 'Static']
+        self.assertEqual(self.uncovered(records),
+                         ['Static:rock: Mod.ESP writes it, Mod (es).esp does not'])
 
-    def test_a_delete_of_another_object_is_reported(self) -> None:
-        # plan/261111-1152/PO3: the engine drops a delete whose object id is not the one it
-        # placed, so the English lamp would stay.
-        records = shipped()
-        hall = next(r for r in records if r['type'] == 'Cell' and r['name'] == 'Hall')
-        hall['references'][1] = dict(hall['references'][1], id='lampara', deleted=True)
-        found = overlay.uncovered(records, 'Mod (es).esp', ENGLISH)
-        self.assertEqual(len(found), 1)
-        self.assertIn("deletes 'lampara', Mod.ESP places 'lamp'", found[0])
+    def test_a_shipped_world_record_is_reported(self) -> None:
+        for record in (HALL, grid('Hall'), LAND, TEXTURE, REGION):
+            with self.subTest(type=record['type']):
+                found = self.uncovered(shipped() + [record])
+                self.assertEqual(len(found), 1, found)
+                self.assertIn('Mod (es).esp writes it; a mod plugin leaves every cell', found[0])
+
+    def test_a_world_record_the_build_holds_otherwise_is_reported(self) -> None:
+        # The overlay refuses such a build; here the check sees it alone.
+        cases = [
+            (3, interior('Hall', [ref('chair', 1, 1, scale=2.0), ref('lamp', 5, 0, scale=3.0)]),
+             ['Reference:int:hall:mod.esp:5: Mod.ESP writes it, Mod (es).esp does not, and the '
+              'build holds it otherwise']),
+            (3, dict(HALL, water_height=5.0),
+             ['Cell:int:hall: Mod.ESP writes it, Mod (es).esp does not, and the build holds it '
+              'otherwise']),
+            (7, dict(REGION, name='Isla'),
+             ['Region:isle: Mod.ESP writes it, Mod (es).esp does not, and the build holds it '
+              'otherwise']),
+            (3, interior('Hall', [ref('chair', 1, 1, scale=2.0)]),
+             ['Reference:int:hall:mod.esp:5: Mod.ESP writes it, and neither Mod (es).esp nor the '
+              'build does']),
+        ]
+        for at, changed, want in cases:
+            with self.subTest(record=changed):
+                built = copy.deepcopy(BUILT)
+                built[at] = changed
+                self.assertEqual(self.uncovered(shipped(), built), want)
 
 
 if __name__ == '__main__':

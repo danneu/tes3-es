@@ -9,6 +9,4 @@
 # to any of them leaves the row stale.
 # layer	record	also	pin	note
 pfp	Armor:adamantium_pauldron_right	-	d38fb8862d24f4ca	PfP lowers the enchant capacity from 100 to 30; the plugin's copy holds 100 and wins in the English game too, so ours keeps the plugin's (plan/261112-1236/OOS3)
-pfp	Cell:ext:-2,6	-	21d6748d0c78aab6	each layer only adds references of its own to the cell; neither changes its header
-pfp	Cell:int:caldera, hodlismod: armorer	-	2f7489176e9b8929	PfP moves vanilla references and the plugin adds two of its own; no reference is in both
 pfp	Container:de_p_chest_02_meldor	-	c1f2279112cda615	PfP renames the chest Wooden Chest; the plugin's copy, which adds the armor, is named Chest and wins in the English game too, so ours keeps Cofre

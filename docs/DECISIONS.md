@@ -1667,9 +1667,9 @@ Rejected: an errata row (lost by a player who drops the errata); subtitling the 
 
 ## DEC-0612. A mod layer ships an `(es)` overlay on its English mod (2026-11-11, plan/261111-1152, amends DEC-0479)
 
-Rule: A mod layer's plugin is the English mod's name plus " (es)" (TOOL-0370). It loads on top of the English mod, which stays installed, and masters it last at its pinned size. It writes every record the English mod writes, live or deleted, save the lines of a topic it deletes; each line comes twice, first with a `prev_id` no plugin holds. No release folder holds a file named as an English mod's plugin.
+Rule: A mod layer's plugin is the English mod's name plus " (es)" (TOOL-0370). It loads on top of the English mod, which stays installed, and masters it last at its pinned size. It writes every record the English mod writes, live or deleted, save the lines of a topic it deletes and every cell, path grid, land and region, which it leaves to the English mod; each line comes twice, first with a `prev_id` no plugin holds. No release folder holds a file named as an English mod's plugin.
 
-Why: the same-named replacement failed in silence when the English mod stayed or loaded after core, and its install removed files (plan/261111-1152/E1, plan/261111-1152/E2). The overlay's own records fix every place the English mod can take (plan/261111-1152/D2); OpenMW keeps a line in place while its `prev_id` is unchanged (plan/261111-1152/E7).
+Why: the same-named replacement failed silently beside the English mod (plan/261111-1152/E1, plan/261111-1152/E2); the overlay holds in every place the mod can take (plan/261111-1152/D2, plan/261111-1152/E7). A restated record undoes what a plugin between the two changed (plan/261113-0850).
 
 Rejected: the same-named replacement; an `(es)` replacement; only the English mod before core; fixes from replayed orders; only records whose text differs (plan/261111-1152/RI1-RI5).
 

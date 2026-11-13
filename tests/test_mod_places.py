@@ -74,12 +74,13 @@ def shipped() -> list[Record]:
     return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300)
 
 
-def gates(records: list[Record]) -> tuple[list[str], list[str]]:
-    """(mod-coverage's problems, the replay's) for the shipped records."""
+def gates(records: list[Record], built: list[Record] = BUILT) -> tuple[list[str], list[str]]:
+    """(mod-coverage's problems, the replay's) for the shipped records and
+    the build's records `built`."""
     plugin = load_order.plugin_file(OVERLAY, records)
     orders = load_order.places([MASTER], [*CORE, plugin], [(ENGLISH, OVERLAY)])
     files = [MASTER, ENGLISH, *CORE, plugin]
-    return (overlay.uncovered(records, OVERLAY, ENGLISH),
+    return (overlay.uncovered(records, OVERLAY, ENGLISH, built),
             load_order.replay(orders, load_order.scope([ENGLISH], files, [*CORE, plugin])))
 
 
@@ -206,21 +207,25 @@ class GateTests(unittest.TestCase):
         self.assertIn("Mod.ESP after C2.esp: the topic 'greet' is live; the declared order "
                       'erases it', replayed)
 
-    def test_a_missing_reference_fails(self) -> None:
-        records = shipped()
-        hall = next(r for r in records if r['type'] == 'Cell' and r['name'] == 'Hall')
-        hall['references'] = []
-        covered, _replayed = gates(records)
-        self.assertEqual(covered, ['Reference:int:hall:mod.esp:5: Mod.ESP writes it, '
-                                   'Mod (es).esp does not'])
+    def test_the_overlay_leaves_every_cell_to_the_english_mod(self) -> None:
+        # plan/261113-0850/I1: the build holds Hall and Gone as the mod does.
+        self.assertFalse([r for r in shipped() if r['type'] == 'Cell'])
 
-    def test_a_missing_cell_header_fails_coverage(self) -> None:
-        # No core plugin writes Gone, so every place gives it the mod's
-        # header: only mod-coverage sees the overlay leave it out.
-        covered, replayed = gates(without(
-            shipped(), lambda r: r['type'] == 'Cell' and r['name'] == 'Gone'))
-        self.assertEqual(covered, ['Cell:int:gone: Mod.ESP writes it, Mod (es).esp does not'])
+    def test_a_reference_the_build_changes_fails_coverage(self) -> None:
+        # The overlay refuses such a build (tools/mods/overlay.py#same_world);
+        # left out anyway, only mod-coverage sees it: the replay compares no
+        # cell, as no file of ours writes one.
+        built = copy.deepcopy(BUILT)
+        built[5] = interior('Hall', [ref('lamp', 5, 0, scale=2.0)])
+        covered, replayed = gates(shipped(), built)
+        self.assertEqual(covered, ['Reference:int:hall:mod.esp:5: Mod.ESP writes it, '
+                                   'Mod (es).esp does not, and the build holds it otherwise'])
         self.assertEqual(replayed, [])
+
+    def test_a_shipped_cell_header_fails_coverage(self) -> None:
+        covered, _replayed = gates(shipped() + [interior('Gone', [])])
+        self.assertEqual(covered, ['Cell:int:gone: Mod (es).esp writes it; a mod plugin leaves '
+                                   'every cell, path grid, land and region to its English mod'])
 
     def test_a_missing_first_copy_fails_the_replay_alone(self) -> None:
         # Core moves a, which the mod's n follows: loaded before core, n

@@ -228,7 +228,8 @@ Ours: every mod layer's plugin loads on top of its English file and
 names each topic as core does (DEV-CORE-5), and deletes what the English
 file writes under the English id of a topic core renames
 (tools/mods/overlay.py#records). It keeps every cell name of its English
-file (DEC-0634); the `.cel` shows the Spanish (DEV-CORE-4).
+file (DEC-0634); the `.cel` shows the Spanish (DEV-CORE-4). It leaves to
+the English file every cell, path grid, land and region (TOOL-0636).
 Records: the records of each mod layer's plugin that name a topic core
 renames (the `topic-rename` count of `just esm-reverts <layer>`);
 `mod-coverage` lists any the plugin misses.

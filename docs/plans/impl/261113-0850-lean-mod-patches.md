@@ -567,11 +567,33 @@ español: no muestra texto." With option A no player text changes.
   writes is still compared. masterindex `load-order`, three interleaved
   runs on a loaded machine: user 54.0, 54.0, 50.5 s before; 53.5, 51.4,
   46.9 s after.
-- [ ] C3. feat(mods): a mod plugin leaves world records to its English
+- [x] C3. feat(mods): a mod plugin leaves world records to its English
   mod. D2's world half, D5's world half, I1; PO1, PO2's C3 part, PO4,
   PO5, PO6; the C3 deliverables, TOOL-NNNN, AR1 (D11). No engine run: no
   release before C4 (D8). Orchestrator texts: DEC-0612's interim Rule
   and Why line; the DIGEST mod-plugin line for TOOL-NNNN.
+  TOOL-NNNN is TOOL-0636. `tools/mods/overlay.py#records` skips every
+  type in `#WORLD` after `#same_world` proves the build writes each
+  world key as the English mod does (a Cell's references by RefNum,
+  `mast_index` aside). `#uncovered` takes the build's records: a world
+  key left out passes only when the build holds it as the mod does, and a
+  shipped world record fails; plan/261111-1152/PO3's reference-delete
+  rule is gone, as no reference ships. The DEVIATIONS texts state C3's
+  truth (world records only); C4 widens them to the deliverables' text.
+  Results (2026-11-13), every mod layer rebuilt and the erratas built:
+  I5, each built JSON byte-identical; I6, each shipped JSON is the old
+  one minus its world records, order kept (pfp 346, firemoth 110,
+  bcsounds 73, lefemmarmor 7, areaeffectarrows 5, ebqartifact 5,
+  adamantiumarmor 4, entertainers 3, masterindex 3, expansion-delay 0),
+  and each plugin's bytes equal the Evidence table's World column. PO4:
+  every errata JSON's body and header equal, bar the overlay's size in
+  the pfp, ebqartifact and entertainers headers; core's errata
+  byte-identical. Module runs, all ten layers: `mod-coverage` 0 problems,
+  `load-order` 0 problems, `layer-clash` 0 clashes and 0 stale, kept
+  counts down by exactly the 26 Cell rows removed; `errata-base` 0
+  problems. PO6 was not re-measured at the owner's request (timing slowed
+  the work); one masterindex `load-order` run took user 36.5 s, against
+  46.9 to 53.5 s after C2.
 - [ ] C4. feat(mods): a mod plugin leaves to its English mod the records
   it would only restate. D2's flat half, D5's flat half, I2; PO1, PO2's
   C4 part, PO4, PO5. Orchestrator texts: DEC-0612's final Rule (D12) and

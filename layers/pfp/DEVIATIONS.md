@@ -193,7 +193,8 @@ Why: DEC-0609.
 
 ## DEV-PFP-16. The plugin deletes what the English PfP writes and the build renames (2026-11-11)
 Source: Patch for Purists.esm loads alone, under its English topic ids.
-Ours: the plugin loads on top of it and writes every record it writes:
+Ours: the plugin loads on top of it and writes every record it writes
+but its cells, path grids, land and regions (TOOL-0636):
 a delete of each English topic whose id core or the layer renames
 (`Cursed People`, `layers/pfp/topics.tsv`), and each line twice, first
 with a `prev_id` no plugin holds (tools/mods/overlay.py#records).
