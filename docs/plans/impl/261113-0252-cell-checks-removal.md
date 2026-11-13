@@ -333,7 +333,7 @@ None. D7 is a tooling call under DEC-0634 and DEC-0348(3).
 
 - [x] Commit 1. refactor(checks): delete the clone-era cell checks and
   the cell renamer. D1 to D6; PO1 to PO5.
-- [ ] Commit 2. feat(esm-reverts): core holds no cell, path grid,
+- [x] Commit 2. feat(esm-reverts): core holds no cell, path grid,
   landscape, region or cell setting. D7; PO1 to PO4, PO6.
 
 ## Follow-ups

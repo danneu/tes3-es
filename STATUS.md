@@ -67,9 +67,10 @@ C1 (`plan/261112-2155/PO14`) passed on 2026-11-13. Since C2
 names too, and their cell mapping code is gone: two mod tables, firemoth's (11 rows, "Región de
 Firemoth" among them) and areaeffectarrows' (1), feed their overlays'
 `.cel`. D1 (`plan/261113-0252`) deleted `rename_cell.py`, `cell-stubs`,
-`cell-refs` and `cell-parity`. E1, the save note, is struck
-(research/2 D2): see "Saves from 0.0.7" below. Left: the owner's
-look (`plan/261113-0007/PO10`), then research/2 closes.
+`cell-refs` and `cell-parity`; `esm-reverts` fails any cell, path
+grid, landscape, region or cell setting in core. E1, the save note,
+is struck (research/2 D2): see "Saves from 0.0.7" below. Left: the
+owner's look (`plan/261113-0007/PO10`), then research/2 closes.
 
 ## Open owner calls
 
@@ -124,8 +125,9 @@ earlier owner call go to the owner.
   keys `.cel` rows case-sensitively (`plan/261113-0007` F-A), but
   `esm-reverts` folds case (`tools/checks/check_esm_reverts.py#same`,
   `#cell_value`), so a mod layer's Cell, PathGrid, Region or cell
-  setting respelled in another case passes and loses its row. Compare
-  a mod layer's names exactly in `world_diff` and `name_slots`.
+  setting respelled in another case passes and loses its row. Core
+  holds none of these since D1. Compare a mod layer's names exactly in
+  `world_diff` and `name_slots`.
 - **Errata cell values go unchecked** (research/2 F13). No check ties an
   errata row's cell value to a live cell: three `speaker_cell` rows kept
   a Spanish `now` after C1 and were fixed by hand. `errata` should fail a

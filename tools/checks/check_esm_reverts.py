@@ -23,11 +23,9 @@ What is compared:
              (ids, see script_ids) one by one, then its cell slots
              (cell_slots); mesh and icon paths fold case and slashes; a
              record no master defines is a finding;
-  cells      a reference naming a vanilla RefNum against that reference;
-             cell data against the last master (an interior's data.grid
-             is not read by the engine); a cell's and a path grid's name
-             (grid_key) against the master's; a DELETED cell, or a cell or
-             interior path grid no master defines, is a finding (DEC-0634);
+  cells      the root layer's plugins hold no Cell, PathGrid, Landscape or
+             Region record and no CELL_GMSTS setting, live, DELETED or
+             equal to its master (DEC-0634);
   dialogue   each info against the master info of the same id with the
              fewest differences, cells left out, across topics (or the one
              refit_keys pairs a re-created info with; a female twin
@@ -91,7 +89,6 @@ KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
 Record = dict[str, Any]
 Key = tuple[str, str]
-RefNum = tuple[str, int]
 
 WORLD = frozenset({"Cell", "PathGrid", "Landscape"})
 DIALOGUE = frozenset({"Dialogue", "DialogueInfo"})
@@ -223,10 +220,6 @@ class Layer:
 def is_deleted(rec: Record) -> bool:
     flags = rec.get("flags")
     return (isinstance(flags, str) and "DELETED" in flags) or bool(rec.get("deleted"))
-
-
-def is_interior(rec: Record) -> bool:
-    return "IS_INTERIOR" in str(rec.get("data", {}).get("flags", ""))
 
 
 def show(value: Any) -> str:
@@ -662,145 +655,34 @@ def check_records(masters: list[Layer], plugins: list[Layer],
     return out
 
 
-# --- cells ---------------------------------------------------------------
+# --- the root layer's world ----------------------------------------------
+#
+# Core ships no cell record (DEC-0634), and a record that only restates its
+# master is not translation (DEC-0348(3)): its plugins hold none of these.
 
-def cell_key(rec: Record) -> str:
-    if is_interior(rec):
-        return "int:" + str(rec.get("name", "")).lower()
-    return "ext:%d,%d" % tuple(rec.get("data", {}).get("grid", [0, 0]))
-
-
-def owner(layer: Layer, ref: Record) -> str:
-    mi = int(ref.get("mast_index", 0))
-    return layer.name if mi == 0 else layer.masters[mi - 1]
+ROOT_HELD = WORLD | {"Region"}
 
 
-REF_SKIP = frozenset({".mast_index", ".refr_index", ".destination.cell", ".id"})
-# The top-level fields REF_SKIP names, as keys.
-REF_TOP_SKIP = frozenset(p[1:] for p in REF_SKIP if p.count(".") == 1)
-CELL_DATA_SKIP = frozenset({".references", ".type", ".name", ".flags"})
-
-
-def ref_diff(ours: Record, van: Record) -> list[tuple[str, Any, Any]]:
-    a, b = dict(ours), dict(van)
-    for d in (a, b):   # explicit tes3conv defaults equal absence
-        if d.get("object_count") == 1:
-            d.pop("object_count")
-    # Most references are untouched copies: when every field `walk` would
-    # visit is skipped or equal, it would find no leaf.
-    if all(k in REF_TOP_SKIP or a.get(k, "<missing>") == b.get(k, "<missing>")
-           for keys in ((k for k in a if not k.startswith("_")), b) for k in keys):
-        return []
-    leaves: list[tuple[str, Any, Any]] = []
-    walk("", a, b, REF_SKIP, leaves)
-    return leaves
-
-
-def interiors(layers: Iterable[Layer]) -> set[str]:
-    """The folded names of the live interior Cells `layers` hold."""
-    return {str(rec.get("name", "")).lower() for layer in layers for rec in layer.records
-            if rec.get("type") == "Cell" and is_interior(rec) and not is_deleted(rec)}
-
-
-def grid_key(rec: Record, inside: set[str]) -> str:
-    """The cell a path grid belongs to, by OpenMW's rule
-    (references/openmw/apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load):
-    an interior's when its grid is (0,0) and its `cell` names an interior
-    of the load order (`inside`), else the exterior's at its grid, whose
-    `cell` holds the cell's or its region's name."""
-    grid = tuple((rec.get("data") or {}).get("grid", [0, 0]))
-    cell = str(rec.get("cell") or "").lower()
-    return "int:" + cell if grid == (0, 0) and cell in inside else "ext:%d,%d" % grid
-
-
-def vanilla_world(masters: list[Layer]) -> tuple[dict[str, dict[RefNum, Record]], dict[str, Record], dict[str, Record]]:
-    refs: dict[str, dict[RefNum, Record]] = collections.defaultdict(dict)
-    cells: dict[str, Record] = {}
-    grids: dict[str, Record] = {}
-    inside = interiors(masters)
-    for layer in masters:
-        for rec in layer.records:
-            if rec.get("type") == "Cell":
-                k = cell_key(rec)
-                cells[k] = rec
-                for ref in rec.get("references", []) or []:
-                    num = (owner(layer, ref), int(ref["refr_index"]))
-                    if ref.get("deleted"):
-                        refs[k].pop(num, None)
-                    else:
-                        refs[k][num] = ref
-            elif rec.get("type") == "PathGrid":
-                grids[grid_key(rec, inside)] = rec
-    return refs, cells, grids
-
-
-def door_diff(ref: Record, van: Record) -> tuple[str, Any, Any] | None:
-    """A door's destination cell against the vanilla reference's, a cell
-    value (cell_value); ref_diff compares the rest of the destination."""
-    mine, theirs = ref.get("destination"), van.get("destination")
-    if not mine or not theirs:  # one added or dropped is ref_diff's
-        return None
-    a, b = str(mine.get("cell") or ""), str(theirs.get("cell") or "")
-    return None if cell_value(a, b) else (".destination.cell", a, b)
-
-
-def check_cells(masters: list[Layer], plugins: list[Layer],
-                world: tuple[dict[str, dict[RefNum, Record]], dict[str, Record],
-                             dict[str, Record]] | None = None) -> list[Finding]:
-    """The findings of every cell and path grid. A cell's or path grid's
-    name is a cell value: it equals the master's at the same key. A DELETED
-    cell, a live interior or an interior path grid no master defines is a
-    finding (DEC-0634). `world` is vanilla_world's, when the caller has
-    it."""
-    van_refs, van_cell, van_grid = world if world is not None else vanilla_world(masters)
+def held(plugins: list[Layer]) -> list[Finding]:
+    """A `<held>` finding for each ROOT_HELD record in `plugins`, live or
+    DELETED, and each CELL_GMSTS setting, even one equal to its master. A
+    record is shown by its id, else its name, else its grid."""
     out: list[Finding] = []
-    live: dict[str, list[tuple[Layer, Record]]] = collections.defaultdict(list)
-    grids: dict[str, list[Record]] = collections.defaultdict(list)
-    inside = interiors(list(masters) + list(plugins))
     for layer in plugins:
         for rec in layer.records:
-            if rec.get("type") == "PathGrid":
-                grids[grid_key(rec, inside)].append(rec)
-            elif rec.get("type") == "Cell" and not is_deleted(rec):
-                live[cell_key(rec)].append((layer, rec))
-            elif rec.get("type") == "Cell":
-                out.append(Finding("Cell", cell_key(rec), "<deleted>",
-                                   show(str(rec.get("name") or "")), "a DELETED cell"))
-    for k, entries in sorted(live.items()):
-        for layer, rec in entries:
-            for ref in rec.get("references", []) or []:
-                if int(ref.get("mast_index", 0)) == 0 or ref.get("deleted"):
-                    continue
-                num = (owner(layer, ref), int(ref["refr_index"]))
-                v = van_refs.get(k, {}).get(num)
-                if v is None:
-                    out.append(Finding("Cell", k, f"{num[0]}#{num[1]}", str(ref.get("id")), "no vanilla reference"))
-                    continue
-                door = door_diff(ref, v)
-                for path, a, b in ref_diff(ref, v) + ([door] if door else []):
-                    out.append(Finding("Cell", k, f"{num[0]}#{num[1]} {ref.get('id')}{path}", show(a), show(b)))
-            if k in van_cell:
-                skip = CELL_DATA_SKIP | ({".data.grid"} if is_interior(van_cell[k]) else set())
-                leaves: list[tuple[str, Any, Any]] = []
-                walk("", rec, van_cell[k], frozenset(skip), leaves)
-                out += [Finding("Cell", k, path, show(a), show(b)) for path, a, b in leaves]
-                mine_n, theirs_n = str(rec.get("name") or ""), str(van_cell[k].get("name") or "")
-                if not cell_value(mine_n, theirs_n):
-                    out.append(Finding("Cell", k, ".name", show(mine_n), show(theirs_n)))
-            elif k.startswith("int:"):
-                out.append(Finding("Cell", k, "<record>", "defined", "no master defines it"))
-    for k, found in sorted(grids.items()):
-        vg = van_grid.get(k)
-        for g in found:
-            if vg is not None:
-                if not same({x: y for x, y in g.items() if x not in ("cell", "type")},
-                            {x: y for x, y in vg.items() if x not in ("cell", "type")}):
-                    out.append(Finding("PathGrid", k, "<grid>", "differs", "vanilla"))
-                mine_n, theirs_n = str(g.get("cell") or ""), str(vg.get("cell") or "")
-                if not cell_value(mine_n, theirs_n):
-                    out.append(Finding("PathGrid", k, ".cell", show(mine_n), show(theirs_n)))
+            kind = str(rec.get("type"))
+            if kind == "GameSetting" and str(rec.get("id", "")).lower() in CELL_GMSTS:
+                name: Any = (rec.get("value") or {}).get("data")
+            elif kind in ROOT_HELD:
+                name = rec.get("grid") if kind == "Landscape" \
+                    else rec.get("cell" if kind == "PathGrid" else "name")
             else:
-                out.append(Finding("PathGrid", k, "<record>", "defined", "no master defines it"))
+                continue
+            grid = rec.get("grid") or (rec.get("data") or {}).get("grid") or [0, 0]
+            label = str(rec.get("id") or "").lower() or str(rec.get("cell") or rec.get("name") or "") \
+                or "%s,%s" % tuple(grid)
+            out.append(Finding(kind, label, "<held>", show(name),
+                               "core holds no world record (DEC-0634)"))
     return out
 
 
@@ -1371,10 +1253,10 @@ def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str
     """Every finding of the root layer's plugins against the masters;
     `tally` counts the excuses made, each plugin's Header among them
     (DEVS). No layer renames a cell (DEC-0634), so every cell value must
-    equal its master's."""
+    equal its master's, and the plugins hold no world record (held)."""
     count(tally, "header", len(plugins))
     return (check_records(masters, plugins, Renames(es_to_en), tally)
-            + check_cells(masters, plugins, vanilla_world(masters))
+            + held(plugins)
             + check_dialogue(masters, plugins, refit, es_to_en, tally))
 
 

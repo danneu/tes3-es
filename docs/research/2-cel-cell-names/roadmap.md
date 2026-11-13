@@ -114,7 +114,7 @@ inventory, whose counts no second reader has checked.
 
 ## D. Removal (D1; F4)
 
-- [ ] D1. Delete `rename_cell.py`, `cell-stubs`, `cell-refs` and
+- [x] D1. Delete `rename_cell.py`, `cell-stubs`, `cell-refs` and
   `cell-parity` with their keep files and tests, after moving the helpers
   other tools import, and their rows in the shape table of
   `tools/tree/reasons.py`. `esm-reverts` replaces `cell-parity` and

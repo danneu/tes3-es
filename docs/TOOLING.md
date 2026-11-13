@@ -1591,9 +1591,9 @@ Rejected: one answer for every reader (spell meets 42 unknown English words; pro
 
 ## TOOL-0633. `esm-reverts` compares every cell value with its master (2026-11-12, plan/261112-2029, amends TOOL-0478)
 
-Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. So do cell, path grid (interior as OpenMW decides), Region, `sDefaultCellname` and `sStartCell` names; a cell or grid no master defines, or a DELETED cell, fails. No layer renames a cell (DEC-0634, TOOL-0635).
+Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. A mod layer's cell, path grid, Region, `sDefaultCellname` and `sStartCell` names equal its source's. The root layer's plugins hold no Cell, PathGrid, Landscape or Region record and no `sDefaultCellname` or `sStartCell` setting: each fails, even equal to its master. No layer renames a cell (DEC-0634, TOOL-0635).
 
-Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12).
+Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12). A record that restates its master passes equality, and a case-only name passes the fold while `.cel` keys match exactly (plan/261113-0252).
 
 Rejected: a ratchet; cell-parity's cover; a new check.
 

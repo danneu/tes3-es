@@ -230,10 +230,11 @@ the selection; the smoke test (T1) and the gate below verify it.
 - REJECTED: Roadmap E1, the save note. The owner chose on 2026-11-13 to
   write no note in `LEEME.txt` or the release notes, since nobody uses
   the mod yet (D2). F15 records what an old save does.
-- NEXT: Roadmap D1 (delete `rename_cell.py`, `cell-stubs`, `cell-refs`
-  and `cell-parity`), and the owner's look of C2
-  (`plan/261113-0007/PO10`). With those, the doc can close; nothing waits
-  on a release.
+- DONE: Roadmap D1, by `plan/261113-0252`: deleted `rename_cell.py`,
+  `cell-stubs`, `cell-refs` and `cell-parity`; `esm-reverts` fails any
+  cell, path grid, landscape, region or cell setting in core.
+- NEXT: the owner's look of C2 (`plan/261113-0007/PO10`). With it, the
+  doc can close.
 
 ## Rejected
 

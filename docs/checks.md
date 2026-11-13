@@ -287,18 +287,17 @@ and **Rule** (the log entry that holds the why).
   the code makes, each tied to a DEVIATIONS entry; every info's `prev_id`
   and `next_id` names an info of its topic. Every cell value (speaker
   cell, cell filter, script cell argument, door, travel and AI cell)
-  equals the master's in the same slot. So does every cell record's name:
-  a named exterior's, a path grid's (interior or exterior as OpenMW
-  decides), a Region's, `sDefaultCellname` and `sStartCell`; a cell or
-  interior path grid no master defines, and a DELETED cell, fail. No
-  layer renames a cell (DEC-0634, TOOL-0635).
+  equals the master's in the same slot. Core's plugins hold no Cell,
+  PathGrid, Landscape or Region record and no `sDefaultCellname` or
+  `sStartCell` setting, even one equal to its master; a mod layer's
+  equal its source's. No layer renames a cell (DEC-0634, TOOL-0635).
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit. A `(link)` finding takes the English master's link
   for that info. A cell finding (`.speaker_cell`, `(cells)`,
-  `.destination.cell`, a travel or AI `.cell`, a cell's or grid's
-  `.name`, `.cell`, `<record>` or `<deleted>`) takes the master's value;
-  the Spanish name is the cell's `cell-names` row.
+  `.destination.cell`, a travel or AI `.cell`, a mod layer's cell or grid
+  `.name` or `.cell`) takes the master's value; a `<held>` record leaves
+  core's plugins. The Spanish name is the cell's `cell-names` row.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
 - Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562, TOOL-0633.

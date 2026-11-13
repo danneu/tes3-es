@@ -157,49 +157,6 @@ class KeepTests(unittest.TestCase):
         self.assertEqual(len(kept.stale(set())), 1)
 
 
-class CellTests(unittest.TestCase):
-    def test_reference_override_field_change_is_flagged(self) -> None:
-        mw = master('Morrowind.esm', [interior('Guard Quarters', [ref(5, 'door', (1, 1, 1), lock_level=50)])])
-        es = plugin([interior('Guard Quarters', [ref(5, 'door', (1, 1, 1), 1, owner='hlaalu guard')])])
-        found = drift.check_cells([mw], [es])
-        self.assertEqual(sorted(f.field for f in found),
-                         ['Morrowind.esm#5 door.lock_level', 'Morrowind.esm#5 door.owner'])
-
-    def test_far_exterior_reference_move_is_flagged(self) -> None:
-        # At coordinates near 1e5, a move of a few units must still show; a
-        # value written with more digits than a float32 holds must not.
-        far = (98304.0, -65536.0, 512.0)
-        mw = master('Morrowind.esm', [interior('Vos', [ref(7, 'crate', far)])])
-        moved = plugin([interior('Vos', [ref(7, 'crate', (98304.0 + 4.0, -65536.0, 512.0), 1)])])
-        self.assertEqual(len(drift.check_cells([mw], [moved])), 1)
-        same = plugin([interior('Vos', [ref(7, 'crate', (98304.000001, -65536.0, 512.0), 1)])])
-        self.assertEqual(drift.check_cells([mw], [same]), [])
-
-    def test_ref_diff_reads_past_its_equal_fast_path(self) -> None:
-        # The fast path returns no leaf only where the walk finds none.
-        van = {'id': 'door', 'refr_index': 5, 'mast_index': 1, 'translation': [1, 2, 3],
-               'destination': {'cell': 'Hall', 'translation': [0, 0, 0]}}
-        same = dict(van, id='DOOR', mast_index=0, object_count=1, _note='x')
-        self.assertEqual(drift.ref_diff(same, van), [])
-        renamed = dict(van, destination={'cell': 'Sala', 'translation': [0, 0, 0]})
-        self.assertEqual(drift.ref_diff(renamed, van), [])
-        moved = dict(van, translation=[1, 2, 4], destination={'cell': 'Sala',
-                                                              'translation': [0, 0, 1]})
-        self.assertEqual(drift.ref_diff(moved, van),
-                         [('.destination.translation', [0, 0, 1], [0, 0, 0]),
-                          ('.translation', [1, 2, 4], [1, 2, 3])])
-        self.assertEqual(drift.ref_diff(dict(van, object_count=2), van),
-                         [('.object_count', 2, '<missing>')])
-        # Not equal, yet the walk's own rules find no leaf.
-        self.assertEqual(drift.ref_diff(van, dict(van, _flag=1)), [])
-        self.assertEqual(drift.ref_diff(dict(van, translation=[1, 2, 3.00000001]), van), [])
-
-    def test_interior_grid_is_ignored(self) -> None:
-        mw = master('Morrowind.esm', [interior('Hall', [], data={'flags': 'IS_INTERIOR', 'grid': [123, 456]})])
-        es = plugin([interior('Hall', [])])
-        self.assertEqual(drift.check_cells([mw], [es]), [])
-
-
 class DialogueTests(unittest.TestCase):
     def test_info_filter_change_is_flagged(self) -> None:
         journal = {'index': 0, 'filter_type': 'Journal', 'function': 'JournalType', 'comparison': 'Less',
@@ -429,8 +386,8 @@ class ScriptIdTests(unittest.TestCase):
 
 class RootRenamesNoCellTests(unittest.TestCase):
     """plan/261112-2155/I1: the root layer's check takes no cell renames
-    (DEC-0634), so a Spanish cell value, cell, Region or cell setting is
-    drift, and a clone beside a DELETED cell fails."""
+    (DEC-0634), so a Spanish cell value is drift, and a cell, Region or
+    cell setting is held whatever its name (plan/261113-0252 D7)."""
 
     def test_a_spanish_cell_value_or_name_is_drift(self) -> None:
         en = [topic('t'), info('1', speaker_cell='Balmora, Guild of Mages'),
@@ -443,9 +400,38 @@ class RootRenamesNoCellTests(unittest.TestCase):
         tally: collections.Counter[str] = collections.Counter()
         found = drift.check([master('Morrowind.esm', en)], [plugin(es)], {}, {}, tally)
         self.assertEqual(sorted(fields(found)), [
-            ('Cell', 'int:eggmine', '<deleted>'), ('Cell', 'int:mina', '<record>'),
+            ('Cell', 'Eggmine', '<held>'), ('Cell', 'Mina', '<held>'),
             ('DialogueInfo', '1', '.speaker_cell'),
-            ('GameSetting', 'sdefaultcellname', '.value.data'), ('Region', 'ai', '.name')])
+            ('GameSetting', 'sdefaultcellname', '.value.data'),
+            ('GameSetting', 'sdefaultcellname', '<held>'),
+            ('Region', 'ai', '.name'), ('Region', 'ai', '<held>')])
+
+
+class RootHoldsNoWorldTests(unittest.TestCase):
+    """The root layer's plugins hold no Cell, PathGrid, Landscape or Region
+    record and no CELL_GMSTS setting, even one equal to its master
+    (plan/261113-0252 D7, DEC-0634)."""
+
+    def test_each_world_record_equal_to_its_master_is_held(self) -> None:
+        region = {'type': 'Region', 'id': 'AI', 'name': 'Ascadian Isles Region'}
+        land = {'type': 'Landscape', 'flags': '', 'grid': [-2, 3], 'landscape_flags': 'USES_VERTEX_HEIGHTS'}
+        settings = [gmst('sDefaultCellname', 'Wilderness'), gmst('sStartCell', 'Cavern of the Incarnate')]
+        world = [interior('Eggmine', []), exterior('', [-2, 3]), path_grid('Eggmine', [0, 0]), land]
+        en = world + [region] + settings + [gmst('sStartCellError', 'No cell.')]
+        es = world + [region] + settings + [gmst('sStartCellError', 'Sin celda.')]
+        found = drift.check([master('Morrowind.esm', en)], [plugin(es)], {}, {})
+        self.assertEqual(fields(found), [
+            ('Cell', 'Eggmine', '<held>'), ('Cell', '-2,3', '<held>'),
+            ('PathGrid', 'Eggmine', '<held>'), ('Landscape', '-2,3', '<held>'),
+            ('Region', 'ai', '<held>'), ('GameSetting', 'sdefaultcellname', '<held>'),
+            ('GameSetting', 'sstartcell', '<held>')])
+        self.assertEqual(run_records([master('Morrowind.esm', en)], [region] + settings), [])
+
+    def test_a_deleted_world_record_is_held(self) -> None:
+        en = [interior('Eggmine', [])]
+        found = drift.check([master('Morrowind.esm', en)],
+                            [plugin([interior('Eggmine', [], deleted=True)])], {}, {})
+        self.assertEqual(fields(found), [('Cell', 'Eggmine', '<held>')])
 
 
 class RefitTests(unittest.TestCase):
@@ -616,17 +602,6 @@ class CellValueTests(unittest.TestCase):
         found = run_dialogue(en, [topic('a'), info('1', speaker_cell='Vivec')])
         self.assertEqual([(f.field, f.master) for f in found], [('.speaker_cell', '"Balmora"')])
 
-    def test_a_door_destination_is_compared(self) -> None:
-        def door(cell: str, mast: int = 0) -> Record:
-            return ref(5, 'door', (1, 1, 1), mast,
-                       destination={'cell': cell, 'translation': [0, 0, 0], 'rotation': [0, 0, 0]})
-        mw = master('Morrowind.esm', [interior('Hall', [door('Balmora, Guild of Mages')])])
-        values = {'same': 'BALMORA, GUILD OF MAGES', 'renamed': 'Balmora, Gremio de Magos'}
-
-        def run(kind: str) -> list[drift.Finding]:
-            return drift.check_cells([mw], [plugin([interior('Hall', [door(values[kind], 1)])])])
-        self.assert_kinds(run, 'Morrowind.esm#5 door.destination.cell')
-
     def test_cell_slots_read_each_argument_as_the_engine_does(self) -> None:
         text = ('if ( GetPCCell "Vivec, Arena" == 1 ) ; "comentario"\n'
                 'ShowMap Dren Plantation\n'
@@ -653,47 +628,8 @@ def path_grid(cell: str, grid: list[int]) -> Record:
 
 
 class CellNameTests(unittest.TestCase):
-    """A cell's, path grid's, Region's and cell setting's name equals the
-    master's, case aside; a cell or interior grid no master defines and a
-    DELETED cell fail (plan/261112-2029 D1, D4, DEC-0634)."""
-
-    def cells(self, en: list[Record], es: list[Record]) -> list[tuple[str, str, str]]:
-        return fields(drift.check_cells([master('Morrowind.esm', en)], [plugin(es)]))
-
-    def test_a_renamed_interior_is_drift(self) -> None:
-        en = [interior('Eggmine', []), path_grid('Eggmine', [0, 0])]
-        es = [interior('Eggmine', [], deleted=True), interior('Mina', []), path_grid('Mina', [0, 0])]
-        self.assertEqual(self.cells(en, es), [
-            ('Cell', 'int:eggmine', '<deleted>'), ('Cell', 'int:mina', '<record>'),
-            ('PathGrid', 'int:mina', '<record>')])
-        self.assertEqual(self.cells(en, [interior('EGGMINE', []), path_grid('eggmine', [0, 0])]),
-                         [])
-
-    def test_an_interior_or_grid_no_master_defines_is_drift(self) -> None:
-        en = [interior('Eggmine', [])]
-        es = [interior('Mina Nueva', []), path_grid('Mina Nueva', [0, 0]),
-              interior('Hall', [], deleted=True)]
-        self.assertEqual(self.cells(en, es), [
-            ('Cell', 'int:hall', '<deleted>'), ('Cell', 'int:mina nueva', '<record>'),
-            ('PathGrid', 'int:mina nueva', '<record>')])
-
-    def test_an_exterior_name_and_grid_cell_are_compared(self) -> None:
-        en = [exterior('Wolverine Hall', [18, 3]), path_grid('Wolverine Hall', [18, 3])]
-        for value, want in (('wolverine hall', []),
-                            ('Pabellón del Carcayú', [('Cell', 'ext:18,3', '.name'),
-                                                      ('PathGrid', 'ext:18,3', '.cell')])):
-            with self.subTest(value):
-                es = [exterior(value, [18, 3]), path_grid(value, [18, 3])]
-                self.assertEqual(self.cells(en, es), want)
-
-    def test_a_grid_at_0_0_naming_no_interior_is_an_exteriors(self) -> None:
-        # OpenMW's rule: (0,0) is an interior's grid only when its cell
-        # names an interior; a region name there keys the exterior.
-        en = [exterior('', [0, 0], region='Ascadian Isles Region'),
-              path_grid('Ascadian Isles Region', [0, 0])]
-        self.assertEqual(self.cells(en, [path_grid('Ascadian Isles Region', [0, 0])]), [])
-        self.assertEqual(self.cells(en, [path_grid('Región de las Islas Ascadias', [0, 0])]),
-                         [('PathGrid', 'ext:0,0', '.cell')])
+    """A Region's and cell setting's name equals the master's, case aside,
+    as a mod layer's must (plan/261112-2029 D1, D4, DEC-0634)."""
 
     def test_a_region_and_a_cell_setting_keep_the_masters_name(self) -> None:
         region = {'type': 'Region', 'id': 'AI', 'name': 'Ascadian Isles Region'}
