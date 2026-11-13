@@ -101,25 +101,14 @@ earlier owner call go to the owner.
   or the release notes, since nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
-- **Official GOTY plugins** (owner, 2026-11-12; for 0.0.8; plan
-  `docs/plans/wip/261112-1236-official-plugins.md`). Each of the
-  eight official plugins gets a mod layer whose Spanish plugin loads on
-  the English one; they ship inside core's zip, switched off in the paste
-  block. All eight are built. Done: the pilot,
-  `layers/adamantiumarmor/` (no new text), which the owner saw in game
-  on 2026-11-12. Also built: `layers/bcsounds/`,
-  `layers/lefemmarmor/`, `layers/areaeffectarrows/`,
-  `layers/firemoth/`, `layers/ebqartifact/`, `layers/masterindex/` and
-  `layers/entertainers/`
-  (none yet seen in game; the plan's C4 to C10 say where to look).
-  A second reader read every record of the seven with text against the
-  English on 2026-11-12, and its errors are fixed.
-  EBQ_Artifact has an errata of its own, which puts the Suran pen doors'
-  key back (DEC-0626); to see it, open a pen with Dranas Sarathram's key
-  with EBQ_Artifact loaded. Left: the plan's C11 (PO5, the
-  game started with none and with all eight enabled; PO7, the check
-  time). A fresh clone needs, for each layer, `python3 -m
-  tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
+- **Official GOTY plugins** (owner, 2026-11-12; plan
+  `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
+  verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched
+  off in the paste block; the plan's Status and C4 to C11 hold the
+  results. Optional, not done: the full Firemoth trip and the
+  EBQ_Artifact fight played by hand. A fresh clone needs, for each
+  layer, `python3 -m tools.mods.source fetch --layer <layer>
+  "$MW_DATA/<plugin>"`.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
   name led to 117 renames; prose and signs follow. The cell table holds those names (TOOL-0630). One is left:
   "Solstheim, Domo" is the proper name Domme, which a clone could not

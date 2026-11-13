@@ -267,7 +267,7 @@ under `docs/plans/impl/` keep theirs as history; `just cites` and
   `docs/DIGEST.md` mod-layer line; DEV-CORE-19 (reworded, below);
   `docs/research/2-cel-cell-names/f4-inventory.md` lines on `cells.tsv`
   and that entry's row ("The `cells.tsv` entry ... REPLACED by TOOL-NNNN
-  at C2", without its number); `docs/plans/wip/261112-1236-official-plugins.md`
+  at C2", without its number); `docs/plans/impl/261112-1236-official-plugins.md`
   (its cells.tsv aside becomes "its cell-names row, TOOL-NNNN");
   TOOL-0630 (drops its `cells.tsv` Rejected clause).
 - Commit 1, firemoth's and areaeffectarrows' cells.tsv, deleted in commit
@@ -282,7 +282,7 @@ under `docs/plans/impl/` keep theirs as history; `just cites` and
   for mod cells on the parent's renamed cells | DELETE (done at C2)").
 - Commit 2, the mods cells.py module (deleted): that entry's body (deleted
   with it); `docs/plans/impl/261112-1733-core-cell-table.md`,
-  `docs/plans/wip/261112-1236-official-plugins.md`, the f4 inventory and
+  `docs/plans/impl/261112-1236-official-plugins.md`, the f4 inventory and
   `docs/research/2-cel-cell-names/findings.md` name it `mods/cells.py`
   (no longer a path); the docstrings of `tools/mods/overlay.py`,
   `tools/mods/generate.py`, `tools/mods/renames.py`, `tools/layout.py` and

@@ -1,6 +1,9 @@
 # The official GOTY plugins in Spanish, inside the core zip
 
-Status: draft for the owner's review (2026-11-12).
+Status: implemented 2026-11-12 to 2026-11-13; verified 2026-11-13
+(OpenMW 0.52, current build): PO1, PO4, PO5 and PO7 below. All eight
+layers ship in 0.0.8. Optional and not done: the full Firemoth trip and
+the EBQ_Artifact fight played by hand.
 
 ## Problem, outcome, evidence
 
@@ -106,7 +109,8 @@ Evidence:
 ## Proof obligations
 
 - PO1. `just check <layer>` passes for each of the eight layers, and
-  `just check` for the tree.
+  `just check` for the tree. Done 2026-11-13: `just check` passed, and
+  core's run runs every mod layer's checks, `load-order` among them.
 - PO2. A test of the release folder: core's staged folder holds each
   non-draft official plugin's `(es)` file; its paste block names each
   one only in a commented line; a draft layer's is in neither.
@@ -115,15 +119,30 @@ Evidence:
   fails.
 - PO4. In game, per plugin (owner, `just play`): the plugin's content is
   in core's Spanish cell with Spanish names. The plan's commit for each
-  plugin lists what to look for and the `coc` lines.
+  plugin lists what to look for and the `coc` lines. A `coc` line names
+  the English cell: since DEC-0634 a cell is found only by its English
+  name, and the game shows the Spanish one. Done 2026-11-13:
+  the owner's look passed for each plugin (C4 to C10 say what was seen;
+  adamantiumarmor on 2026-11-12). A scripted run with all eight loaded
+  found, for each plugin, no record or line left in English, every new
+  reference of the English plugin present, and every teleport door
+  leading where the English plugin's does. A north marker is not
+  counted: OpenMW reads it for the map and makes no object of it.
 - PO5. In game, once: OpenMW starts from core's pasted block with no
   official plugin enabled, and with all eight enabled and uncommented.
+  Done 2026-11-13 by scripted runs: with none of the eight, with all
+  eight, and with all eight plus Patch for Purists. No log warning names
+  a file of ours: the only three, on the scripts lookoutScript and
+  fallingScript, show in the run with none of the eight too.
 - PO6. `load-order` passes for each layer with Patch for Purists and
   Expansion Delay installed, and each record an official plugin and
   Patch for Purists both write is listed and judged before its layer
   ships.
 - PO7. `just check` wall time is measured before the second layer and
   after the eighth. The numbers go in the commit that adds the eighth.
+  Done 2026-11-13: before the second layer, one layer's run summed to
+  about 185 s (Evidence); after the eighth, `just check` took 291.85 s
+  wall and `just check firemoth` 59.77 s.
 
 ## Out of scope
 
@@ -195,18 +214,22 @@ layers share a brief addendum.
   `clash-keep.tsv`: no reference is in both, so order does not matter.
   To look in game: the swamp chorus and the dragonflies outside Seyda
   Neen (`coc "Seyda Neen"`), the chorus inside
-  `coc "Gnaar Mok, Choza de Rostlogi"`, and the options menu still in
-  Spanish (the plugin carries stray English menu strings).
+  `coc "Gnaar Mok, Rostlogi's Shack"`, and the options menu still in
+  Spanish (the plugin carries stray English menu strings). Seen
+  2026-11-13: the swamp chorus and the dragonflies in Seyda Neen, and
+  the options menu in Spanish.
 - [x] C5. LeFemmArmor: twelve armor names (owner, 2026-11-12: the
   Domina set keeps "Domina"; Gold Armor is "de oro") and the launcher
   description. Its `clash-keep.tsv` judges six records it shares with
   Patch for Purists and one cell with adamantiumarmor; where both change
   a record (a chest's name, two NPCs' skills) the plugin's copy wins, as
   in the English game. To look in game: the four gold pieces on show in
-  `coc "Vivec, Redoran, Banco"`, the Domina set in the chest of
-  `coc "Tel Aruhn, Aryne Telnim: Herrera"`, and Sirollus Saccus' stock
+  `coc "Vivec, Redoran Vaults"`, the Domina set in the chest of
+  `coc "Tel Aruhn, Aryne Telnim: Smith"`, and Sirollus Saccus' stock
   in Ebonheart. This layer made `load-order` replay 25,200 orders and
-  never end; TOOL-0621 fixed that in the commit before.
+  never end; TOOL-0621 fixed that in the commit before. Seen
+  2026-11-13: the gold pieces in the Redoran Vaults look right, on show
+  and worn.
 - [x] C6. AreaEffectArrows: 36 ammunition names, the shop's banner and
   cell, the launcher description. The words are core's own families
   (Cruel "cruel", Dire "horrendo", Dread "espantoso" as the Dread Curse
@@ -216,8 +239,10 @@ layers share a brief addendum.
   length is free. The plugin adds the first new interior of any mod
   layer, so it has its cell-names row (TOOL-0635): the shop is
   "Vivec, Aradraen: Flechera". To look in game: the banner and the door
-  in `coc "Vivec, Cuartel Extranjero, Planta Central Inferior"`, then
-  `coc "Vivec, Aradraen: Flechera"` and Aradraen's stock.
+  in `coc "Vivec, Foreign Quarter Lower Waistworks"`, then
+  `coc "Vivec, Aradraen: Fletcher"` and Aradraen's stock. Seen
+  2026-11-13: the shop's name and its door, and the long arrow names fit
+  in Aradraen's barter list.
 - [x] C7. Siege at Firemoth: the quest's 16 spoken lines and two
   journal entries, two topics, ten interiors, a region and 15 names. The
   words are core's: "Firemoth" stays, as Moonmoth and Frostmoth do;
@@ -230,9 +255,16 @@ layers share a brief addendum.
   value of the plugin names one of its cells by prefix, so that gap of
   C6 stays open (tools/mods/renames.py#Maps.cell). To look in game:
   Sellus Gravius' greeting and the topic "Firemoth" in
-  `coc "Seyda Neen, Oficina del Censo e Impuestos"`, the crew on the
-  dock behind it, the trip with Silm-Dar, `coc "Firemoth, Torreón"`,
-  the shield in the tomb, and the journal.
+  `coc "Seyda Neen, Census and Excise Office"`, the crew on the
+  dock behind it, the trip with Silm-Dar, `coc "Firemoth, Keep"`,
+  the shield in the tomb, and the journal. Sellus Gravius gives the
+  Firemoth greeting only once character creation is over (`CharGenState`
+  -1). Seen 2026-11-13: after character creation, his Firemoth
+  greeting, the topic "Firemoth" with its two choices and the
+  "Protección de Akavir" link; the cell names and the region's name.
+  The scripted run found every door of the island leading where the
+  English plugin's does, the dungeon door's key and lock among them.
+  Not played by hand: the full trip.
 - [x] C8. EBQ_Artifact: the quest's 13 journal entries, 23 spoken
   lines, two topics ("explorar estas ruinas", "honor familiar") and five
   names. The helm is "Casco de adamantio de Tohan", as core has "Casco
@@ -246,9 +278,13 @@ layers share a brief addendum.
   errata puts it back; the greeting's filter is a lead judged out.
   `load-order` now reads two orders no NPC can tell apart as one
   (TOOL-0625). To look in game: "últimos rumores" in Dagon Fel, the
-  brothers at Onnissiralis (`coc "Onnissiralis, Santuario"` is inside;
+  brothers at Onnissiralis (`coc "Onnissiralis, Shrine"` is inside;
   they stand at the door outside), both topics, the fight, the key, the
-  helm in the chest, and the journal.
+  helm in the chest, and the journal. Seen 2026-11-13: Haema la
+  Vidente's "últimos rumores" in Dagon Fel, and the journal updated. The
+  scripted run found the four Suran pen doors holding `key_suran_slave`:
+  the door stays locked without the key and opens with it. Not played by
+  hand: the fight.
 - [x] C9. master_index: Folms Mirel's quest, 11 journal entries and 82
   spoken lines, eight new topics and one name. The words are core's:
   "índice propylon", "fortaleza dunmer", "cámara del propylon"; the new
@@ -260,11 +296,14 @@ layers share a brief addendum.
   calls Brilnosu Llarys "he"; she is a woman in Folms Mirel's own line
   and in core, so the Spanish says so (DEV-CORE-13). The scripts' text
   and cell names are core's. To look in game: Folms Mirel in
-  `coc "Caldera, Gremio de Magos"` (greeting, "trabajo", "índice
+  `coc "Caldera, Guild of Mages"` (greeting, "trabajo", "índice
   propylon"), the index in the yurt of
-  `coc "Campamento Urshilaku, Yurta de la Mujer Sabia"`, and after
+  `coc "Urshilaku Camp, Wise Woman's Yurt"`, and after
   `player->additem index_master 1` and `journal MS_Master_Index 50` a
-  trip out by a stronghold topic and back by a propylon.
+  trip out by a stronghold topic and back by a propylon. Seen
+  2026-11-13: Folms Mirel's greeting offers "trabajo". The scripted run
+  found the propylon refusing without the index, in Spanish, and
+  travelling to Caldera with it.
 - [x] C10. entertainers: Dulnea Ralaal's shows at the Eight Plates, 171
   lines of one topic, a second topic, two rumors, a greeting and three
   books. The owner let the song and the jokes be adapted (DEC-0628): the
@@ -276,11 +315,13 @@ layers share a brief addendum.
   records are shared with Patch for Purists and judged in
   `clash-keep.tsv`; as in English, the plugin's copies win. The link
   check called the topic's AddTopic dead; TOOL-0629 fixed the check. To
-  look in game: Dulnea Ralaal in `coc "Balmora, Ocho Platos"` (greeting,
+  look in game: Dulnea Ralaal in `coc "Balmora, Eight Plates"` (greeting,
   "entretener a los clientes", each act), "patada alta", "últimos
   rumores" in Balmora, and the books: the ballad in
-  `coc "Ald-ruhn, Aposentos Morvayn"`, the songbook in
-  `coc "Balmora, Club del Muro Sur"`, the jokes in
-  `coc "Seyda Neen, Casa de Fargoth"`.
-- [ ] C11. README, the Nexus description and STATUS name the official
-  plugins; PO5 and PO7 recorded.
+  `coc "Ald-ruhn, Morvayn Quarters"`, the songbook in
+  `coc "Balmora, South Wall Cornerclub"`, the jokes in
+  `coc "Seyda Neen, Fargoth's House"`. Seen 2026-11-13: the joke book,
+  "Soy mi propio abuelo", reads well; its blank after the first joke is
+  the English book's.
+- [x] C11. README, the Nexus description and STATUS name the official
+  plugins; PO1, PO4, PO5 and PO7 recorded (2026-11-13).
