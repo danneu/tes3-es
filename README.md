@@ -75,8 +75,7 @@ every Spanish plugin loads on top of its English one.
 
 ## Status
 
-Every translation pass is done. Releases up to 0.0.6 were builds for
-testers; 0.0.7 is the first public one, on
+Every translation pass is done. The mod is public on
 [Nexus Mods](https://www.nexusmods.com/morrowind/mods/60800). The working
 board is [STATUS.md](STATUS.md).
 
