@@ -136,10 +136,14 @@ earlier owner call go to the owner.
   files sit below). The notes tell that player to drag them down.
   Next, owner's call: the pair plugins of the shelved
   `docs/plans/wip/261113-1144-official-plugins-on.md` (D4), which the
-  launcher's own sorting would place right, so the step can go. Open:
-  the same replay showed the chargen captain's lines of `greeting 1`
-  in another order than the English game's under our documented order
-  with Siege at Firemoth and Patch for Purists; not seen in game.
+  launcher's own sorting would place right, so the step can go. Known
+  and left for the pair plugins: with Siege at Firemoth and Patch for
+  Purists, our documented order puts the chargen captain's "Soy %name"
+  line of `greeting 1` before his "¿Dónde están tus papeles?" (the
+  replay, and OpenMW's own list read through Lua's
+  `core.dialogue.greeting`, 2026-11-13). The two papers hand-over lines
+  still come first, so the game start works; only a player who reaches
+  him without the papers hears the other line.
   The owner's launcher pictures are in `screenshots/` and on the Nexus
   page, and the description shows two of them;
   `screenshots/annotate.py` redraws the labelled ones.
