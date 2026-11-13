@@ -530,7 +530,8 @@ español: no muestra texto." With option A no player text changes.
 
 ## Could not establish
 
-- PO7 and PO8: no engine run was made for this plan.
+- PO8: the owner's in-game look is open. By script (PO7), no path grid
+  and no region name could be read: OpenMW's Lua API shows neither.
 - The lean records were made by a scratch rule outside the tools and
   converted by tes3conv; no check ran on them, and the round trip of an
   unchanged shipped JSON was not byte-identical to `out/` (it differs
@@ -640,8 +641,36 @@ español: no muestra texto." With option A no player text changes.
   true for a tes3conv header alone and false for every plugin under
   `out/`; every release folder and the bundle, staged before and after,
   hold the same files with the same hashes.
-- [ ] C5. docs: record PO7, PO8 and PO11 in this plan and STATUS.
+- [x] C5. docs: record PO7, PO8 and PO11 in this plan and STATUS.
   Orchestrator texts: none.
+  PO7 and PO11 (2026-11-13, OpenMW 0.52, a throwaway config, the
+  documented order; ten runs, each exit 0, no missing-master or ESM
+  warning, no warning new against plan/261112-1236's runs). "Before" is
+  the mod plugins saved after C2, on the same core files. A Lua driver
+  dumped every record's fields and one row per placed object (position,
+  rotation, scale, count, lock, key, door destination); two dumps were
+  compared as sets of rows.
+  - All eight official plugins, and those plus Patch for Purists and
+    Expansion Delay: before and lean differ in no row (the larger run
+    has 95,517 rows for Patch for Purists alone), bar the positions of
+    NPCs walking in the player's cell. Every layer's Spanish text is in
+    force (0 problems, 0 English-only).
+  - "Firemoth, Keep" shows "Firemoth, Torreón" from the `.cel`;
+    Firemoth's 22 cells load 2584 references and 31 doors.
+  - The Suran pen door holds `key_suran_slave` at lock 75; it is locked
+    without the key and opens with it (DEC-0626).
+  - A probe plugin between the English mods and core moved one bcsounds
+    reference and changed one leveled list of Patch for Purists that
+    core does not write. Before, our plugins undid both; lean, both
+    stay. No other row differs.
+  - A save made on the before build inside "Firemoth, Keep" loads on the
+    lean build in the same cell, with no warning.
+  - PO11: with no `bcsounds (es).esp`, no bcsounds row differs (15,652
+    rows, the nine cells Patch for Purists shares among them) and the
+    nine menu settings are Spanish. With the English bcsounds after
+    core they turn English; our plugin after it turns them back, which
+    is owner call 4's option A.
+  PO8 is open: the owner's look, listed in STATUS.
 
 ## Follow-ups
 
