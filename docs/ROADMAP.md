@@ -14,8 +14,9 @@ Mechanical, no style judgment.
 
 - [x] `just spell` with an allowlist seeded from the English masters; the
       report triaged and fixed with `just replace`, skipping `spell-nofix.txt`
-- [x] Topic ids and cells carrying a misspelling renamed with
-      `rename_topic.py` and `rename_cell.py`; "yurt" is "yurta"
+- [x] Topic ids and cells carrying a misspelling renamed; "yurt" is
+      "yurta". `tools/edit/rename_topic.py` renames a topic; a cell's
+      name is now a row of `layers/core/tables/cell-names.tsv`
 - [x] Done: `just spell` reports zero unallowed words
 
 ## 2. Correctness: translation errors
