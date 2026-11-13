@@ -530,8 +530,8 @@ español: no muestra texto." With option A no player text changes.
 
 ## Could not establish
 
-- PO8: the owner's in-game look is open. By script (PO7), no path grid
-  and no region name could be read: OpenMW's Lua API shows neither.
+- By script (PO7), no path grid and no region name could be read:
+  OpenMW's Lua API shows neither. The owner's look (PO8) covers both.
 - The lean records were made by a scratch rule outside the tools and
   converted by tes3conv; no check ran on them, and the round trip of an
   unchanged shipped JSON was not byte-identical to `out/` (it differs
@@ -670,7 +670,13 @@ español: no muestra texto." With option A no player text changes.
     nine menu settings are Spanish. With the English bcsounds after
     core they turn English; our plugin after it turns them back, which
     is owner call 4's option A.
-  PO8 is open: the owner's look, listed in STATUS.
+  PO8 (owner, 2026-11-13, in game, every layer on): all five good.
+  "Firemoth, Keep" reads "Firemoth, Torreón", its NPCs walk, and outside
+  the region reads "Región de Firemoth" with land and walls standing;
+  "Vivec, Aradraen: Fletcher" reads "Vivec, Aradraen: Flechera" with
+  Spanish stock; Seyda Neen has its swamp chorus and dragonflies; the
+  Suran pen doors are locked and open with their key; a save from
+  before the change loads with no warning.
 
 ## Follow-ups
 

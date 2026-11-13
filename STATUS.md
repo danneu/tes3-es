@@ -103,16 +103,10 @@ earlier owner call go to the owner.
 
 - **Lean mod patches** (owner, 2026-11-13; plan
   `docs/plans/impl/261113-0850-lean-mod-patches.md`). Before 0.0.8, each
-  mod layer's plugin stops restating what its English mod writes. C1 to
-  C4 are done: the errata reads a mod layer's records on its English mod,
-  `load-order` and `layer-clash` judge only what our files write, and the
-  plugins write no cell, path grid, land or region, nor any other record
-  the English mod writes alike that no core plugin writes (TOOL-0636).
-  C6 is done: a layer whose plugin would do nothing ships none
-  (TOOL-0637); none qualifies today. The scripted OpenMW 0.52 runs pass
-  (the plan's C5 holds them). Open before 0.0.8: the owner's in-game
-  look (the plan's PO8), path grids and the "Región de Firemoth" name
-  among it, since no script can read those.
+  mod layer's plugin stops restating what its English mod writes
+  (TOOL-0636, TOOL-0637). Done: every commit is in, the scripted OpenMW
+  0.52 runs pass and the owner's in-game look was good on all five
+  points (the plan's C5 holds both). It ships with 0.0.8.
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
   verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched
