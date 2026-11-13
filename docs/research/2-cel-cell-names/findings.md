@@ -373,3 +373,116 @@
 - Uncertainty: the script was not kept; the plan's PO1 repeats the count
   inside the check.
 - Next action: the owner's calls on `plan/261112-1733`.
+
+### F9 -- no reachable cell carries a table key today
+
+- Status: observed twice by scratch replays that agree, then a third
+  time by the kept script (see the rerun below).
+- Date and investigator: 2026-11-12; the subagent that drafted
+  `plan/261112-1826`, then its reviewer, independently.
+- Commit and worktree state: a9c2e746; the reviewer read the built JSON
+  under `tmp/` from that evening's build, not HEAD exactly.
+- Commands, inputs, or reproduction: each script replays a load order
+  over the built plugins, keeps each Cell record's and reference's last
+  state as the engine does, and asks which cells whose own name is a key
+  of `layers/core/tables/cell-names.tsv` a player can reach.
+- Measurements or examples:
+  - Playtest order, every layer on: no exterior grid's last name is a
+    key, exactly or case-folded. All 1196 interior keys are cells last
+    declared DELETED. None holds a live reference; no live door and no
+    travel destination names one.
+  - Shipped default, the official plugins' Spanish riders off: 24 live
+    references sit in emptied English interiors (the adamantium pieces
+    in `Vivec, Ralen Tilvur: Smith`, for one), and one live door leads
+    from the plugin-added `Vivec, Aradraen: Fletcher` to `Vivec, Foreign
+    Quarter Lower Waistworks`. Both ends are reachable only from an
+    emptied cell.
+- Observation: OpenMW 0.51 keeps a DELETED cell in its store
+  (`references/openmw/apps/openmw/mwworld/esmstore.cpp` calls
+  `eraseStatic`, which `Store<ESM::Cell>` does not override). So the
+  emptied English interiors exist, and a `.cel` row would name them.
+- Inference: shipping core's `.cel` files before the revert changes no
+  name a player reaches by play. It changes the name shown in an emptied
+  English interior, reached by console or through an untranslated
+  plugin; that room is already broken. The riders-off case also shows
+  the fault this doc removes arising in the shipped default, with an
+  official plugin on and its Spanish layer off.
+- Uncertainty: a source reading of 0.51, and the owner plays 0.52.
+  Script `PositionCell` targets, region names and the default name were
+  not replayed. A player's own plugins are outside it.
+- Next action: `plan/261112-1826`, on the owner's go-ahead.
+- Rerun, 2026-11-12, on the tree of `plan/261112-1826`'s commit after
+  `just check` rebuilt every layer (the table at f3547683, 1234 rows).
+  The reviewer's script is kept as
+  [experiments/f9-replay/replay.py](experiments/f9-replay/replay.py);
+  its docstring gives the command. Both orders gave the counts above:
+  no exterior grid, no live interior key, 1196 interior keys present
+  and DELETED, none respelled; with every layer on, no live reference,
+  door or travel destination; with the riders off, 24 live references
+  and the one door. The 24 come from adamantiumarmor (9),
+  AreaEffectArrows (5), LeFemmArmor (4), entertainers (3), bcsounds (2)
+  and EBQ_Artifact (1).
+- Superseded in part by F10: in OpenMW the English interiors are not
+  emptied. The replay models the records, not what OpenMW reads of
+  them.
+
+### F10 -- OpenMW reads none of a DELETED cell's reference deletions
+
+- Status: observed in game once, and explained by a byte reading of the
+  built plugin against the pinned source. The source step is a reading,
+  not a run.
+- Date and investigator: 2026-11-12; the owner in game (OpenMW 0.52,
+  `just play`), then the orchestrator.
+- Commit and worktree state: the tree of `plan/261112-1826`'s commit,
+  before it was committed.
+- Commands, inputs, or reproduction: in game, `coc "Seyda Neen,
+  Arrille's Tradehouse"`, then `tcl` to fly. On the built plugin,
+  `python3 docs/research/2-cel-cell-names/experiments/f9-replay/subs.py
+  "out/core/Morrowind (es).esp" "Seyda Neen, Arrille's Tradehouse"`.
+- Observation:
+  - The owner landed under the staircase of a fully furnished Arrille's
+    Tradehouse, with its NPCs, and fell through the floor. The map
+    title read "Seyda Neen, Taberna de Arrille".
+  - The DELETED cell's record is written as `NAME DATA WHGT AMBI DELE`,
+    then `FRMR NAME DELE` for each reference.
+  - `references/openmw/components/esm3/loadcell.cpp#Cell::loadNameAndData`
+    accepts `DELE` only among `NAME` and `DATA`; it stops at `WHGT`.
+    `#Cell::loadCell` then stops at the `DELE` and saves the reading
+    position there. `#Cell::getNextRef` returns at once when the next
+    subrecord is not `FRMR`.
+  - The owner then ran `coc "Seyda Neen, Taberna de Arrille"` and
+    landed inside the front door, facing Arrille, as after walking in.
+    So the clone and the English cell are two cells, and only the
+    clone's doors have doors that lead back to it.
+  - The English cell looked darker than the clone. Its DELETED record
+    carries an all-zero `AMBI` (ambient, sunlight and fog), which
+    `#Cell::loadCell` reads before it stops, so the record blacks out
+    the master's lighting; only the room's own lights show.
+- Inference: OpenMW does not see the cell as deleted and reads none of
+  the record's references, so no reference of the English master is
+  deleted. Every renamed interior exists twice in OpenMW: the Spanish
+  clone, and the English original in full. This has held since the
+  clones began; play never reaches the English one, so nobody saw it.
+  The `coc` landing spot is the first static's position
+  (`references/openmw/apps/openmw/mwworld/worldimp.cpp#World::findInteriorPosition`),
+  since the room's doors lead to cells whose doors lead back to the
+  clone.
+- What it changes:
+  - F9's "emptied" and "no live reference" hold for the records, not
+    for OpenMW. Its conclusion stands: no door, travel row or exterior
+    cell that play reaches leads to a keyed cell.
+  - The `.cel` proof stands: the console finds a cell by its English
+    id, and the title showed the row's value.
+  - An untranslated plugin's door into a renamed interior leads to a
+    furnished English room under its Spanish name, not to an empty one.
+    Its objects show there. The room's own text is English, and its
+    state is apart from the clone's.
+  - F9's remark on `eraseStatic` is moot: the store is never told the
+    cell is deleted.
+- Uncertainty: whether the vanilla engine honours the record is not
+  known here (`1/F9` is the nearest evidence). One cell was seen; the
+  byte order is the writer's, so every DELETED cell should match, but
+  only this one was printed.
+- Next action: none before C1, which removes both the clones and the
+  DELETED records. Do not fix the subrecord order meanwhile: that would
+  empty rooms that untranslated plugins now reach furnished.

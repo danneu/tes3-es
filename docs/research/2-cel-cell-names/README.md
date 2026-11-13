@@ -164,7 +164,20 @@ the selection; the smoke test (T1) and the gate below verify it.
   after the cell renames of DEC-0631 landed, so
   `experiments/f4-core-cel.tsv` is a snapshot from before them and
   differs in about a hundred Spanish names.
-- TODO: Plan roadmap A2 (the build writes each plugin's `.cel`).
+- DONE: Roadmap A2, by `plan/261112-1826`
+  (`docs/plans/impl/261112-1826-core-cel-files.md`), drafted, reviewed
+  once and revised on 2026-11-12; F9 is its evidence that the files are
+  inert today. A subagent implemented it on the owner's go-ahead:
+  `tools/tree/cel_files.py` writes the files and
+  `tools/build/companions.py` holds the shared format and suffix list.
+  `just check` passed from a tree with no `.cel` in `out/core/`.
+- DONE: The owner's game look of `plan/261112-1826/PO7`, on 2026-11-12
+  on `just play`: `coc "Seyda Neen, Arrille's Tradehouse"` landed in
+  the English cell, titled "Seyda Neen, Taberna de Arrille". So the
+  built `Morrowind (es).cel` loads. The room was fully furnished: OpenMW
+  reads none of a DELETED cell's deletions, so every renamed interior
+  exists twice. F10.
+- TODO: Plan roadmap B1.
 
 ## Rejected
 

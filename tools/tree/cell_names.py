@@ -12,8 +12,10 @@ those rows: UTF-8, LF, no BOM, one `english<TAB>spanish` row per cell, a
 line starting with `#` a comment, no header, rows sorted by the English name
 in code point order. It holds the interiors and named exteriors of the
 English masters whose shown name differs from the English, and nothing else
-(plan/261112-1733/D4). This module owns the table: it reads and checks it,
-and will build the `.cel` files from it (roadmap A2).
+(plan/261112-1733/D4). This module owns the table's format and rules: it
+reads and checks it. tools/tree/cel_files.py builds the `.cel` files from
+it with `parse`, apart from here because the build must not read the
+English dumps this gate reads (plan/261112-1826/D5).
 
 `check` is the gate, on the root layer. One line per problem:
 

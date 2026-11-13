@@ -214,10 +214,12 @@ class DeclaredInputTests(unittest.TestCase):
             root = Path(temp).resolve()
             layout = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
             write(layout.out('core') / 'core.esp', 'x')
+            write(layout.out('core') / 'core.cel', 'x')
             write(layout.tmp('core') / 'bsa-data' / 'Textures' / 'a.dds', 'a')
             with patch.dict(os.environ, {'OPENMW_DATA': '/data'}):
                 found = runner.declared_outputs(layout, 'core', 'build')
             self.assertEqual(found, {str(layout.out('core') / 'core.esp'), '/data/core.esp',
+                                     str(layout.out('core') / 'core.cel'), '/data/core.cel',
                                      str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})
             self.assertEqual(runner.declared_outputs(layout, 'core', 'typecheck'), set())
 

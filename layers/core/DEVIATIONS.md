@@ -73,7 +73,9 @@ expansion re-declares the clone with that expansion's references. A named
 exterior or a region keeps its record under a Spanish name. Every script,
 filter, travel and AI cell argument names the clone, the exterior or the
 region by its Spanish name ("Roca del Cuervo", "Solstheim, Glaciar
-Mortrag").
+Mortrag"). Each plugin also ships a `<plugin>.cel` that shows a renamed
+cell's Spanish name for its English one
+(tools/tree/cel_files.py#build).
 Records: each DELETED Cell record of the plugins and its clone, with the
 deleted references `just cell-stubs` checks
 (tools/checks/check_cell_stubs.py#check); the Script records and lines

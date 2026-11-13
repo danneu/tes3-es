@@ -531,7 +531,7 @@ class DeclaredTests(unittest.TestCase):
     def test_a_category_excuses_only_under_live_entries(self) -> None:
         tally = collections.Counter({'header': 3, 'topic-merge': 2, 'new-excuse': 1,
                                      'override DEV-CORE-99': 1})
-        live = frozenset({'DEV-CORE-1', 'DEV-CORE-14', 'DEV-CORE-15'})
+        live = frozenset({'DEV-CORE-1', 'DEV-CORE-4', 'DEV-CORE-14', 'DEV-CORE-15'})
         self.assertEqual(drift.undeclared('CORE', tally, live), [
             'esm-reverts: new-excuse excuses 1 and names no DEV entry (DEVS)',
             'esm-reverts: override DEV-CORE-99 excuses 1 under DEV-CORE-99, no live entry',
@@ -543,6 +543,7 @@ class DeclaredTests(unittest.TestCase):
         self.assertEqual(drift.survey('CORE', collections.Counter({'header': 1, 'keep DEV-CORE-3': 2})),
                          ['excused: header 1 (DEV-CORE-1)', 'excused: keep DEV-CORE-3 2 (DEV-CORE-3)',
                           'not read: the .top files (DEV-CORE-14)',
+                          'not read: the .cel files (DEV-CORE-4)',
                           'not read: the font line (DEV-CORE-15)'])
 
     def test_a_mod_layer_falls_back_to_the_shared_entries(self) -> None:
@@ -573,7 +574,8 @@ class DeclaredTests(unittest.TestCase):
         tally = collections.Counter({'header': 1})
         with mock.patch.dict(drift.DEVS, {'CORE': {'header': ()}}):
             self.assertEqual(drift.undeclared('CORE', tally,
-                                              frozenset({'DEV-CORE-14', 'DEV-CORE-15'})),
+                                              frozenset({'DEV-CORE-4', 'DEV-CORE-14',
+                                                         'DEV-CORE-15'})),
                              ['esm-reverts: header excuses 1 and names no DEV entry (DEVS)'])
 
     def test_every_declared_entry_is_live_and_the_layers_own(self) -> None:

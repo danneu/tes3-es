@@ -10,6 +10,7 @@ from typing import Any
 from fixture_layers import Declared, build, write
 
 from tools import layout
+from tools.build.companions import companion_bytes
 from tools.links import phrase_forms as pf
 from tools.tree import markers
 
@@ -28,8 +29,8 @@ def line(iid: str, text: str, kind: str = "Greeting", script: str = "") -> Recor
 
 class TopFileTest(unittest.TestCase):
     def test_the_bytes_match_the_file_the_smoke_test_proved_in_game(self) -> None:
-        data = pf.top_bytes([("forastera", "forastero"),
-                             ("pequeña sugerencia", "pequeño consejo")])
+        data = companion_bytes([("forastera", "forastero"),
+                                ("pequeña sugerencia", "pequeño consejo")])
         self.assertEqual(data, (SMOKE / "Espanol - Morrowind.top").read_bytes())
 
     def test_build_writes_one_top_per_plugin_and_removes_them_when_empty(self) -> None:

@@ -54,6 +54,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from tools.build.companions import companion_bytes
 from tools.layout import LayoutError, tree
 from tools.tree import align, markers
 from tools.tree.literals import script_literals
@@ -168,17 +169,10 @@ def renamed(path: str, old: str, new: str, dry_run: bool = False) -> int:
     return changed
 
 
-def top_bytes(rows: Iterable[tuple[str, str]]) -> bytes:
-    """The `.top` file the engine reads: one `phrase<TAB>topic` per line,
-    CRLF, in Windows-1252 (`Storage::loadDataFromStream` strips the CR and
-    decodes through the game's encoder)."""
-    return "".join(f"{phrase}\t{topic}\r\n" for phrase, topic in rows).encode(ENCODING)
-
-
 def build(layer: str | None, out: Path) -> list[Path]:
     """Write `<plugin>.top` for each plugin of the layer; the paths written."""
     rows = [(row.phrase, row.topic) for row in layer_rows(layer)]
-    data = top_bytes(rows)
+    data = companion_bytes(rows)
     written: list[Path] = []
     out.mkdir(parents=True, exist_ok=True)
     for plugin in tree().layer(layer).plugins:

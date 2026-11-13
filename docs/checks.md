@@ -100,7 +100,8 @@ and **Rule** (the log entry that holds the why).
   file can carry, the sort order, and no two cells showing one name.
   Until the cells go back to English (research/2 roadmap C1), the table
   must also equal what the records derive, plus the hand rows of
-  unpaired interiors.
+  unpaired interiors. The build writes core's `.cel` files from the
+  table (`tools/tree/cel_files.py`).
 - Report: none.
 - Fix: edit the row. After a cell rename (`rename_cell.py`), copy the
   value a `drift` or `missing` finding names. An `extra` row is a hand
@@ -121,9 +122,10 @@ and **Rule** (the log entry that holds the why).
 ### `build`
 
 - Guards: each plugin joins and converts to an `.esp`, with its `.top`
-  file.
+  and `.cel` files; a cell-names row the reader cannot read fails it.
 - Report: `out/<layer>/`.
-- Fix: the failing step names the file; fix its JSON by hand.
+- Fix: the failing step names the file; fix its JSON or the table row by
+  hand.
 - Keep: none.
 - Rule: TOOL-0358.
 

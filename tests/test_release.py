@@ -269,14 +269,19 @@ class BundleTests(unittest.TestCase):
 
     def test_the_folder_holds_every_zips_content_in_their_blocks_order(self) -> None:
         # plan/261111-1730/D5: each layer's errata right after its plugins.
+        # plan/261112-1826/I3: a plugin's companion files ship beside it.
+        for companion in ('M (es).cel', 'M (es).top'):
+            write(self.tree.out('core') / companion, companion)
+        core = release.stage(self.tree, 'core').folder
+        self.assertLessEqual({'M (es).cel', 'M (es).top'}, {p.name for p in core.iterdir()})
         item = release.stage_bundle(self.tree, 'core-completo')
         self.assertEqual((item.layer, item.name, item.version),
                          ('core-completo', 'core-completo', '1.0.0'))
         files = sorted(p.relative_to(item.folder).as_posix()
                        for p in item.folder.rglob('*') if p.is_file())
         self.assertEqual(files, ['E (es).esp', 'Fonts/TES3ES_Cards.omwfont', 'LEEME.txt',
-                                 'M (es).esp', CORE_ERRATA, 'P (es).esp', PFP_ERRATA,
-                                 'VERSION', 'pegar-en-openmw.cfg'])
+                                 'M (es).cel', 'M (es).esp', 'M (es).top', CORE_ERRATA,
+                                 'P (es).esp', PFP_ERRATA, 'VERSION', 'pegar-en-openmw.cfg'])
         self.assertEqual((item.folder / 'LEEME.txt').read_text(), 'completo 1.0.0\n')
         block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
         self.assertEqual([line for line in block if line.startswith('content=')],

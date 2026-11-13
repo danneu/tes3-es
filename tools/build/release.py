@@ -50,7 +50,7 @@ import subprocess
 import sys
 import zipfile
 
-from tools.build import fallback
+from tools.build import companions, fallback
 from tools.layout import Tree, tree
 from tools.mods import release as mod_release
 from tools.tree import keeps
@@ -308,15 +308,17 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
 
 def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Make `folder` and copy a translation layer's built plugins, their
-    .top files, its errata, its built videos and its tracked assets into it."""
+    companion files (tools/build/companions.py#SUFFIXES), its errata, its
+    built videos and its tracked assets into it."""
     item = layout.layer(layer)
     out = layout.out(item.id)
     folder.mkdir(parents=True)
     for plugin in layout.shipped(item.id):
         copy_built(layout, out / plugin, folder)
-        top = out / f'{Path(plugin).stem}.top'
-        if top.is_file():
-            shutil.copyfile(top, folder / top.name)
+        for suffix in companions.SUFFIXES:
+            beside = out / f'{Path(plugin).stem}{suffix}'
+            if beside.is_file():
+                shutil.copyfile(beside, folder / beside.name)
     # The build keeps its out folder to exactly the voiced videos
     # (tools/video/build.py#build), so each one ships, loose as the game reads it.
     for video in sorted((out / video_build.FOLDER).glob('*.bik')):

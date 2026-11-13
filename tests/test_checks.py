@@ -353,7 +353,8 @@ class ChecksTests(unittest.TestCase):
                    'sizes': ['tools.checks.sizes', 'tools.checks.cites'],
                    'orphans': ['tools.checks.orphans', 'tools.checks.cites',
                                'tools.checks.doc_paths'],
-                   'build': ['tools.links.phrase_forms', 'tools.build.ini_text'],
+                   'build': ['tools.links.phrase_forms', 'tools.tree.cel_files',
+                             'tools.build.companions', 'tools.build.ini_text'],
                    'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
         for name in sorted(checks.BESIDE_ALIGN):
             command = checks.commands_for('core')[name]

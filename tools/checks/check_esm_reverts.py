@@ -141,7 +141,8 @@ MOD_DEVS: dict[str, tuple[str, ...]] = {
 # What the plugins ship beside their records, which this check never reads,
 # by the entry that states it; each entry must be live.
 NOT_READ: dict[str, tuple[tuple[str, str], ...]] = {
-    "CORE": (("the .top files", "DEV-CORE-14"), ("the font line", "DEV-CORE-15")),
+    "CORE": (("the .top files", "DEV-CORE-14"), ("the .cel files", "DEV-CORE-4"),
+             ("the font line", "DEV-CORE-15")),
 }
 
 

@@ -66,9 +66,13 @@ names the next one. The owner also ruled that region names move to
 over (`research/2/D2`). Slice A1 landed (`plan/261112-1733`,
 TOOL-0630): `layers/core/tables/cell-names.tsv` holds each renamed
 cell's English and Spanish names, and `cell-names` checks it against the
-records. No plugin has changed yet, and nothing reads the table in a
-build. Until the records revert (roadmap C1), a cell rename also edits
-its row; the check names it.
+records. Slice A2 landed (`plan/261112-1826`): the build writes a
+`.cel` for each of core's plugins from the table, and the release ships
+them beside the `.top` files. No plugin has changed yet, and no name a
+player reaches by play has changed (`research/2/F9`). Until the records
+revert (roadmap C1), a cell rename also edits its row; the check names
+it. The owner saw the built file load in game on 2026-11-12
+(`plan/261112-1826/PO7`).
 
 ## Open owner calls
 

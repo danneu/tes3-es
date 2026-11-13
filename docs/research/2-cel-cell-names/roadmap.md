@@ -43,10 +43,14 @@ inventory, whose counts no second reader has checked.
   from today's records, spelled as the records spell the names.
   `plan/261112-1733`; the check `cell-names` reports 0 problems over
   1234 rows.
-- [ ] A2. The build writes each plugin's `.cel` from the table by F7's
-  rule, and the release ships it beside the `.top`. Observable: `just
-  build` leaves `out/core/Morrowind (es).cel`, the release folder holds
-  it, and the game reads as before.
+- [x] A2. The build writes each of core's plugins' `.cel` from the table
+  by F7's rule, and the release ships it beside the `.top`. The mod
+  layers get theirs at C2. Observable: `just build` leaves
+  `out/core/Morrowind (es).cel`, the release folder holds it, and every
+  screen reached by play reads as before; a console `coc` into an
+  emptied English interior shows its row's Spanish name (F9).
+  `plan/261112-1826`; three files of 1234 rows each. The owner saw
+  the `coc` case in game on 2026-11-12.
 
 ## B. Readers and the replacement check (D1; F4)
 

@@ -52,6 +52,7 @@ import time
 from collections.abc import Callable
 from typing import Any, TypeAlias
 
+from tools.build import companions
 from tools.checks import cache, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
@@ -1750,9 +1751,9 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     out = layout.out(built)
     found = {str(p) for p in out.glob('*') if p.is_file()}
     install = os.environ.get('OPENMW_DATA')
-    if install:  # justfile#build copies the plugins, archive and .top files
+    if install:  # justfile#build copies the plugins, archive and companion files
         found |= {os.path.join(install, os.path.basename(p)) for p in found
-                  if p.endswith(('.esp', '.bsa', '.top'))}
+                  if p.endswith(('.esp', '.bsa', *companions.SUFFIXES))}
     found |= {str(p) for p in (layout.tmp(built) / 'bsa-data').rglob('*') if p.is_file()}
     return found
 

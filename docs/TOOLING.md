@@ -1590,9 +1590,9 @@ Why: a mod layer renames a topic its mod adds and writes no stub of the English 
 
 Rejected: a deleted stub of the English topic in the plugin (a logic change the English mod does not make); a keep row.
 
-## TOOL-0630. Core's cell names are a tracked table that `cell-names` checks (2026-11-12, plan/261112-1733)
+## TOOL-0630. Core's cell names are a tracked table that `cell-names` checks (2026-11-12, plan/261112-1733, plan/261112-1826)
 
-Rule: `layers/core/tables/cell-names.tsv` maps each interior and named exterior of the masters whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`). It is an inherited part; the build will write each plugin's `.cel` from it (research/2 roadmap A2). The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. Until the cells revert to English, the table must also equal what the records derive, plus a hand row for an English interior nothing pairs; a cell rename edits its row too.
+Rule: `layers/core/tables/cell-names.tsv` maps each interior and named exterior of the masters whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`). It is an inherited part; the build writes core's plugins' `.cel` from it (`tools/tree/cel_files.py`), which the release ships. The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. Until the cells revert to English, the table must also equal what the records derive, plus a hand row for an English interior nothing pairs; a cell rename edits its row.
 
 Why: OpenMW shows a cell's name from a `.cel` row keyed exactly on its English name (research/2/F1, F7). The records were the only copy of that map, read three ways.
 
