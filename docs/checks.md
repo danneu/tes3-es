@@ -543,10 +543,16 @@ and **Rule** (the log entry that holds the why).
   (`tools/build/errata.py#find_cells`, plan/261112-2155/D8). It is proved
   on the master's reference of the same object at the same place; its key
   is a MiscItem of the masters, and its reference is locked or trapped.
+  Each cell value a row writes (a speaker cell, a Cell or NotCell
+  filter's id; `tools/checks/errata.py#cell_values`) starts, ignoring
+  case, a name a cell goes by in the masters or the layer's chain: a
+  cell's, a Region's or `sDefaultCellname`'s
+  (`tools/checks/errata.py#CellNames`), as the engine matches it.
 - Report: none.
-- Fix: edit `layers/<layer>/tables/errata.tsv`.
+- Fix: edit `layers/<layer>/tables/errata.tsv`. A `cell` finding takes
+  the English name the cell's last master gives it (DEC-0634).
 - Keep: none.
-- Rule: DEC-0431, DEC-0534, DEC-0626.
+- Rule: DEC-0431, DEC-0534, DEC-0626, TOOL-0633.
 
 ### `audience`
 

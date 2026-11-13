@@ -41,6 +41,10 @@ check reports, one line each:
              row logs, a logged field does not hold its row's now, a flag
              bit row's flags string changed in another bit, a split line's
              twin is not generated with it, or a DIAL differs from core's;
+  cell       a cell value a row writes (`cell_values`) that starts no name
+             a cell can go by in game (`CellNames`), in the masters or the
+             layer's chain: the engine would match no cell, as with a
+             Spanish name left after DEC-0634;
   unused     a row the plan did not apply.
 A Cell row (DEC-0626) takes `missing` and `core` from the plan too; its
 `english` is a master's reference of the same object at the same place
@@ -66,6 +70,7 @@ Usage: python3 -m tools.checks.errata [--layer <id>]
 from __future__ import annotations
 
 import argparse
+import bisect
 import json
 import sys
 from pathlib import Path
@@ -74,21 +79,121 @@ from typing import Any
 from tools.build import errata as gen
 from tools.build import objects
 from tools.build.errata import Problem, Record, Row
+from tools.checks.check_esm_reverts import CELL_FILTERS
 from tools.layout import tree
 from tools.tree import align, english
 
 
+# The GameSetting whose value an exterior with neither name nor region
+# goes by.
+DEFAULT_CELL = 'sdefaultcellname'
+
+
+class CellNames:
+    """Every name a cell can go by in game, in lower case: what OpenMW's
+    getCellName returns (references/openmw/apps/openmw/mwworld/worldimp.cpp
+    #World::getCellName), an interior's or a named exterior's name, a
+    Region's name (its id when it has none) for an unnamed exterior, and
+    the value of `sDefaultCellname`. A speaker cell and a cell filter match
+    a prefix of it, ignoring case
+    (references/openmw/apps/openmw/mwdialogue/filter.cpp#Filter::testPlayer,
+    #Filter::getSelectStructBoolean)."""
+
+    def __init__(self) -> None:
+        self.names: set[str] = set()
+        self.ordered: list[str] = []
+
+    def add(self, rec: Record) -> None:
+        """Take the name `rec` gives a cell, if any."""
+        kind = rec.get('type')
+        if align.deleted(rec):
+            return
+        if kind == gen.CELL:
+            name = rec.get('name')
+        elif kind == 'Region':
+            name = rec.get('name') or rec.get('id')
+        elif kind == 'GameSetting' and str(rec.get('id') or '').lower() == DEFAULT_CELL:
+            name = (rec.get('value') or {}).get('data')
+        else:
+            return
+        if name:
+            self.names.add(str(name).lower())
+            self.ordered = []
+
+    def matches(self, value: str) -> bool:
+        """Whether `value` starts some name, ignoring case."""
+        if not self.ordered:
+            self.ordered = sorted(self.names)
+        value = value.lower()
+        at = bisect.bisect_left(self.ordered, value)
+        return at < len(self.ordered) and self.ordered[at].startswith(value)
+
+
+def chain_cells(dirs: list[Path], names: CellNames) -> None:
+    """Add to `names` what the chain's plugins name: their cells
+    (tools/build/errata.py#cell_files), Regions and `sDefaultCellname`."""
+    for directory in dirs:
+        paths = gen.cell_files(directory) + sorted(directory.glob('*_Region.json')) \
+            + sorted(directory.glob('*_GameSetting.json'))
+        for path in paths:
+            for rec in json.loads(path.read_text(encoding='utf-8')):
+                names.add(rec)
+
+
+def cell_values(made: gen.Plan) -> list[tuple[Row, str, str]]:
+    """(row, slot, value) for each cell value a row writes on a line, as
+    the plan leaves the line: a `speaker_cell` row's now, and the id of a
+    Cell or NotCell filter whose whole, `filter_type` or `id` a row sets.
+    Once per row: a split line's twin takes the same value."""
+    out: list[tuple[Row, str, str]] = []
+    seen: set[int] = set()
+    for override in made.overrides:
+        if override.source.get('type') != gen.DIALOGUE:
+            continue
+        for row in override.rows:
+            path = row.path
+            if row.line in seen:
+                continue
+            if path == ('speaker_cell',):
+                slot, value = row.field, override.record.get('speaker_cell')
+            elif path[0] == 'filters' and len(path) > 1 and isinstance(path[1], int) \
+                    and (len(path) == 2 or path[2] in ('filter_type', 'id')):
+                filters = override.record.get('filters') or []
+                item = filters[path[1]] if path[1] < len(filters) else {}
+                if item.get('filter_type') not in CELL_FILTERS:
+                    continue
+                slot, value = f'filters[{path[1]}].id', item.get('id')
+            else:
+                continue
+            seen.add(row.line)
+            if value:
+                out.append((row, slot, str(value)))
+    return out
+
+
+def check_cells(values: list[tuple[Row, str, str]], names: CellNames) -> list[Problem]:
+    """Each cell value a row writes (`cell_values`) starts a name in
+    `names`, else the engine matches no cell with it."""
+    return [Problem('cell', row.where(), f'{slot} {value!r} starts no cell, region or '
+                    'sDefaultCellname name of the masters or the chain')
+            for row, slot, value in values if not names.matches(value)]
+
+
 def english_records(dumps: list[Path], ids: set[str],
-                    index: objects.Masters | None = None) -> dict[str, list[Record]]:
+                    index: objects.Masters | None = None,
+                    cells: CellNames | None = None) -> dict[str, list[Record]]:
     """The live English DialogueInfo of each id in the last master that
     defines it (a master's own copies, if the id sits in two topics). With
-    `index`, the same pass indexes the masters' records for object rows."""
+    `index`, the same pass indexes the masters' records for object rows;
+    with `cells`, it gathers the names a cell goes by (`CellNames`)."""
     found: dict[str, list[Record]] = {}
     for dump in dumps:
         here: dict[str, list[Record]] = {}
         topic: Record = {}
         for rec in english.load(dump):
             kind = rec.get('type')
+            if cells is not None and kind in (gen.CELL, 'Region', 'GameSetting'):
+                cells.add(rec)
             if kind == 'Dialogue':
                 topic = rec
             elif kind == 'DialogueInfo':
@@ -423,10 +528,18 @@ def run(layer: str | None) -> tuple[list[Problem], int, int]:
     # a log with object rows.
     index = (objects.Masters() if any(r.type in objects.TYPES or r.type == gen.CELL
                                       for r in rows) else None)
+    # The cell names cost a look at each master record: only for a log
+    # that writes a cell value.
+    values = cell_values(made)
+    cells = CellNames() if values else None
     problems = list(made.problems)
     problems += check_english(rows, made,
-                              english_records(dumps, logged | {p['en_id'] for p in pairs}, index),
+                              english_records(dumps, logged | {p['en_id'] for p in pairs}, index,
+                                              cells),
                               pairs)
+    if cells is not None:
+        chain_cells(layout.plugin_dirs(layer), cells)
+        problems += check_cells(values, cells)
     if index is not None:
         problems += check_objects(rows, made, index)
         problems += check_refs(made, dumps, index)

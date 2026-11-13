@@ -101,10 +101,6 @@ earlier owner call go to the owner.
   or the release notes, since nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
-- **Errata cell values go unchecked** (research/2 F13). No check ties an
-  errata row's cell value to a live cell: three `speaker_cell` rows kept
-  a Spanish `now` after C1 and were fixed by hand. `errata` should fail a
-  cell value no master or core record names.
 - **Official GOTY plugins** (owner, 2026-11-12; for 0.0.8; plan
   `docs/plans/wip/261112-1236-official-plugins.md`). Each of the
   eight official plugins gets a mod layer whose Spanish plugin loads on

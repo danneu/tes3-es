@@ -288,6 +288,63 @@ class GateTest(Fixture):
                          ['the master holds 4, not the was 3 (in Other)'])
 
 
+def cell(name: str, interior: bool, region: str = '') -> Record:
+    return {'type': 'Cell', 'flags': '', 'name': name,
+            'data': {'flags': 'IS_INTERIOR' if interior else '', 'grid': [0, 0]},
+            'region': region, 'references': []}
+
+
+def not_cell(name: str) -> str:
+    return json.dumps({'index': 0, 'filter_type': 'NotCell', 'function': 'NotCell',
+                       'comparison': 'Equal', 'id': name,
+                       'value': {'type': 'Integer', 'data': 0}})
+
+
+class CellValueTest(Fixture):
+    """research/2 F13: a cell value a row writes must start a name some
+    cell goes by in game (tools/checks/errata.py#CellNames)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.spanish['Morrowind (es)'][1]['speaker_cell'] = ''
+        self.english['Morrowind'][2]['speaker_cell'] = ''
+        self.english['Morrowind'] += [
+            cell('Balmora, Guild of Mages', True), cell('Balmora', False, 'Bitter Coast Region'),
+            {'type': 'Region', 'flags': '', 'id': 'Bitter Coast Region',
+             'name': 'Bitter Coast Region'},
+            {'type': 'GameSetting', 'flags': '', 'id': 'sDefaultCellname',
+             'value': {'type': 'String', 'data': 'Wilderness'}}]
+        self.write()
+
+    def speaker(self, value: str) -> list[str]:
+        self.log(f'DialogueInfo\t0\t\tspeaker_cell\t""\t{json.dumps(value)}\tw\te')
+        return self.problems()
+
+    def test_a_speaker_cell_must_start_a_name_a_cell_goes_by(self) -> None:
+        for value in ('Balmora, Guild of Mages', 'balmora, guild', 'Balmora', 'Bitter Coast',
+                      'Wilderness'):
+            with self.subTest(value=value):
+                self.assertEqual(self.speaker(value), [])
+        for value in ('Balmora, Gremio de Magos', 'Balmora, Guild of Magse', 'Costa Amarga'):
+            with self.subTest(value=value):
+                self.assertEqual(self.speaker(value), ['cell'])
+
+    def test_a_cell_filter_must_start_a_name_a_cell_goes_by(self) -> None:
+        race_3 = json.dumps(race(3))
+        self.log(f'DialogueInfo\t0\t\tfilters[0]\t{race_3}\t{not_cell("Balmora, Guild")}\tw\te')
+        self.assertEqual(self.problems(), [])
+        self.log(f'DialogueInfo\t0\t\tfilters[0]\t{race_3}\t{not_cell("Gremio")}\tw\te')
+        self.assertEqual([p.detail for p in gate.run('core')[0]],
+                         ["filters[0].id 'Gremio' starts no cell, region or sDefaultCellname "
+                          'name of the masters or the chain'])
+
+    def test_a_cell_of_the_chain_counts(self) -> None:
+        self.assertEqual(self.speaker('Nueva Celda'), ['cell'])
+        write(self.tree.place('core', 'plugins') / 'Tribunal (es)' / '02_Cell' / '0000_x.json',
+              json.dumps([cell('Nueva Celda', True)]))
+        self.assertEqual(self.problems(), [])
+
+
 PFP = Declared('pfp', parent='core', mod='Patch for Purists.esm')
 ED = Declared('ed', parent='core', mod='Expansion Delay.ESP', after=['pfp'])
 ROW_2 = 'DialogueInfo\t2\t\tfilters[0].comparison\t"GreaterEqual"\t"Equal"\tw\te'

@@ -369,5 +369,5 @@ What would justify follow-up research:
   respelled in another case would pass and lose its row. The fix is a
   check, tracked there; a mod that ships such a respelling would be the
   evidence to look further.
-- STATUS.md also tracks "Errata cell values go unchecked" (F13), a
-  check to add, not a question for this doc.
+- The errata's cell values (F13) are checked now: `errata` fails a
+  row's cell value that starts no master or chain cell name (TOOL-0633).
