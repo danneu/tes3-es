@@ -1620,3 +1620,11 @@ Rule: the release judges each mod layer on its build (`tools/mods/release.py#shi
 Why: the owner's rule that a Spanish mod patch doing nothing is dropped (DEC-0612). A `.cel` loads only beside its plugin, and an errata masters it.
 
 Rejected: no plugin from the pack (the errata, built after it, masters the plugin and reads its size); a hand list of empty layers (it goes stale with a pin).
+
+## TOOL-0638. Core's folder ships a second paste file for a launcher install (2026-11-13)
+
+Rule: core's folder also holds `pegar-textos-y-fuente.cfg` (`tools/build/release.py#write_texts`): the `fallback=` lines of `pegar-en-openmw.cfg` and nothing else. The notes give the launcher route first (append the folder, tick the errata, paste this file) and the full block as the manual route. The bundle and the mod folders ship no such file.
+
+Why: the owner found that the launcher installs a folder with two clicks, and ticking the errata ticks the plugins it masters in order (OpenMW 0.51, 2026-11-13). It cannot write a `fallback=` line, and without the font line "¿", "¡" and "Ñ" do not draw and accented capitals lose their accent (the owner's message box test).
+
+Rejected: one file for both routes (pasted after a launcher install it repeats each `content=` line, and OpenMW quits); dropping the paste step.

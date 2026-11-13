@@ -12,30 +12,50 @@ INSTALACIÓN
 
 1. Descomprime el zip en cualquier lugar. Se crea la carpeta tes3-es.
 
-2. Abre tu openmw.cfg con un editor de texto. Está en:
+2. Abre el lanzador de OpenMW. En la pestaña "Data Directories", pulsa
+   "Append" y elige la carpeta tes3-es.
+
+3. En la pestaña "Content Files", marca
+   "Morrowind - correcciones extra (es).esp". Los otros tres archivos
+   (es) se marcan solos.
+
+4. Cierra el lanzador.
+
+5. Abre tu openmw.cfg con un editor de texto. Está en:
      Windows: Documentos\My Games\OpenMW\openmw.cfg
      macOS:   tu carpeta de usuario, Library/Preferences/openmw/openmw.cfg
      Linux:   ~/.config/openmw/openmw.cfg
 
-3. Abre pegar-en-openmw.cfg (está dentro de la carpeta tes3-es), copia
+6. Abre pegar-textos-y-fuente.cfg (está dentro de la carpeta tes3-es),
+   copia todo su contenido y pégalo al final de tu openmw.cfg. Guarda.
+   Sin esto no se ven "¿", "¡", "Ñ" ni las mayúsculas con tilde.
+
+7. Inicia OpenMW. Para ver en español también sus menús, ve a Opciones,
+   pestaña "Language", y en "Primary Language" elige "Spanish" (aparece
+   en inglés hasta que lo cambias).
+
+INSTALACIÓN MANUAL (AVANZADO)
+
+Si prefieres editar openmw.cfg a mano, haz esto en vez de los pasos 2 a
+6. Usa una sola de las dos formas: si un archivo queda dos veces, OpenMW
+no arranca.
+
+1. Abre tu openmw.cfg (el paso 5 dice dónde está).
+
+2. Abre pegar-en-openmw.cfg (está dentro de la carpeta tes3-es), copia
    todo su contenido y pégalo al final de tu openmw.cfg.
 
-4. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+3. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
    ruta completa de la carpeta tes3-es, entre comillas. Por ejemplo:
      data="C:\Mods\tes3-es"
      data="/Users/tu_usuario/Juegos/tes3-es"
    No uses ~ ni rutas relativas.
 
-5. No cambies el orden de las líneas content=. Deben quedar después de
-   las de Morrowind.esm, Tribunal.esm y Bloodmoon.esm; al pegarlas al
-   final del archivo ya quedan así. Si falta una o quedan en otro orden,
-   OpenMW no arranca y dice qué archivo falta o está fuera de orden.
+4. No cambies el orden de las líneas content=. Si falta una o quedan en
+   otro orden, OpenMW no arranca y dice qué archivo falta o está fuera
+   de orden.
 
-6. Guarda openmw.cfg e inicia OpenMW.
-
-7. Para ver en español también los menús propios de OpenMW, ve a
-   Opciones, pestaña "Language", y en "Primary Language" elige "Spanish"
-   (aparece en inglés hasta que lo cambias).
+5. Guarda openmw.cfg.
 
 CORRECCIONES EXTRA
 
@@ -77,18 +97,22 @@ PLUGINS OFICIALES
 Esta carpeta trae en español los plugins oficiales de Bethesda, apagados.
 
 - ¿No usas ninguno? No hagas nada.
-- ¿Tienes alguno activado en inglés? Quita el # de su línea en el
-  bloque que pegaste. Si tiene dos líneas, de las dos.
+- ¿Tienes alguno activado en inglés? Marca también su archivo (es) en
+  el lanzador. Si tiene dos, los dos.
+- Con la instalación manual, quita el # de su línea en el bloque que
+  pegaste.
 - Si no lo haces, ese plugin sale en inglés y pierde objetos.
 
 A la izquierda, el plugin en inglés:
 
 @OPTIONAL@
 
-- No quites el # de un plugin que no tengas activado en inglés:
-  OpenMW no arranca.
-- ¿Usas Patch for Purists en español? Mueve estas líneas debajo de
-  las suyas.
+- En el lanzador, un archivo (es) con un triángulo amarillo es de un
+  plugin que no tienes activado en inglés. Déjalo sin marcar.
+- Con la instalación manual, no quites el # de un plugin que no tengas
+  activado en inglés: OpenMW no arranca.
+- ¿Usas Patch for Purists en español? Estas líneas van debajo de las
+  suyas en tu openmw.cfg.
 
 LA FUENTE
 

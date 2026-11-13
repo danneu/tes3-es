@@ -476,6 +476,17 @@ class BundleTests(unittest.TestCase):
         self.assertNotIn('#content=', block)
         self.assertNotIn(release.mod_release.OPTIONAL_NOTE, block)
 
+    def test_the_launcher_paste_file_holds_the_blocks_fallback_lines_alone(self) -> None:
+        # A player who set the folder and ticked the plugins in the launcher
+        # pastes this file: a data= or content= line in it would repeat one,
+        # and OpenMW quits on a repeated content= line.
+        folder = release.stage(self.tree, 'core').folder
+        block = (folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+        texts = (folder / release.TEXTS_FILE).read_text().splitlines()
+        live = [line for line in texts if not line.startswith('#')]
+        self.assertTrue(live)
+        self.assertEqual(live, [line for line in block if line.startswith('fallback=')])
+
     def test_a_mod_layer_with_cell_rows_ships_its_cel_or_stops_the_release(self) -> None:
         # plan/261113-0007/PO5: the player would read English names with no
         # `.cel`, so a rider and a standalone layer with rows need theirs.

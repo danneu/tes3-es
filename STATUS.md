@@ -118,8 +118,16 @@ earlier owner call go to the owner.
   (owner, 2026-11-13; the shelved
   `docs/plans/wip/261113-1144-official-plugins-on.md` holds what a
   ticked plugin without our line loses). Unreleased: shorter player
-  texts for this step, for 0.0.9; the Nexus page needs the new
-  `layers/core/nexus/description.bbcode` pasted in. Optional, not done: the full Firemoth trip and the
+  texts for this step, for 0.0.9.
+- **Launcher-first install** (owner, 2026-11-13; TOOL-0638). Unreleased,
+  for 0.0.9: core's LEEME and the Nexus description lead with the OpenMW
+  launcher and keep the paste block as the manual route; core's folder
+  gains `pegar-textos-y-fuente.cfg`. Open: the same route in the two mod
+  folders' notes and the description's mod section (Patch for Purists
+  has a folder-order rule to respect); the bundle keeps the paste route.
+  Do not paste the new description into the Nexus page before 0.0.9: it
+  names a file 0.0.8 lacks. The owner's labelled launcher pictures are
+  in `screenshots/` (untracked). Optional, not done: the full Firemoth trip and the
   EBQ_Artifact fight played by hand. A fresh clone needs, for each
   layer, `python3 -m tools.mods.source fetch --layer <layer>
   "$MW_DATA/<plugin>"`.

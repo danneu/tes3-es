@@ -286,6 +286,7 @@ def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
     copy_translation(layout, item.id, folder)
     write_notes(layout, item.id, folder, item.release, 'leeme', layout.shipped(item.id),
                 copy_riders(layout, item.id, folder))
+    write_texts(layout, item.id, folder, item.release)
 
 
 def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[str]]]:
@@ -390,6 +391,10 @@ def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
             shutil.copy2(source, folder / name)
 
 
+# The paste file of the launcher route: the fallback= lines alone.
+TEXTS_FILE = 'pegar-textos-y-fuente.cfg'
+
+
 def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: str,
                 content: list[str], riders: list[tuple[str, list[str]]]) -> None:
     """Write LEEME.txt from the layer's `notes_part`, VERSION and
@@ -420,6 +425,25 @@ def write_notes(layout: Tree, layer: str, folder: Path, name: str, notes_part: s
         f'# --- {name}: fin ---',
     ]
     (folder / 'pegar-en-openmw.cfg').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def write_texts(layout: Tree, layer: str, folder: Path, name: str) -> None:
+    """Write the paste file of the launcher route (`TEXTS_FILE`) for the
+    folder `name`. The launcher sets the folder and ticks the plugins but
+    cannot write a fallback= line, so a player who installs with it pastes
+    only these. A separate file, because pasting the whole block as well
+    would list each plugin twice, and OpenMW quits on a repeated content=
+    line. The bundle has none: its LEEME gives the paste route alone."""
+    item = layout.layer(layer)
+    fallbacks = fallback.lines(layout.path(item.id, 'ini-built'), layout.path(item.id, 'font'))
+    texts = [
+        f'# --- {name} (textos y fuente): inicio ---',
+        f'# {name} {item.version}: solo si instalaste con el lanzador de OpenMW.',
+        '# Pega todo este bloque al final de tu openmw.cfg, con el lanzador cerrado.',
+        *fallbacks,
+        f'# --- {name} (textos y fuente): fin ---',
+    ]
+    (folder / TEXTS_FILE).write_text('\n'.join(texts) + '\n', encoding='utf-8')
 
 
 def stage(layout: Tree, layer: str) -> Staged:

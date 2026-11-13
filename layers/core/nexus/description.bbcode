@@ -17,17 +17,29 @@ Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y su
 [size=5][b]Instalación[/b][/size]
 [list=1]
 [*]Descomprime el archivo en cualquier carpeta, por ejemplo [font=Courier New]C:\Mods[/font]. Se crea la carpeta [font=Courier New]tes3-es[/font].
-[*]Abre [font=Courier New]pegar-en-openmw.cfg[/font] y pega su contenido al final de tu [font=Courier New]openmw.cfg[/font].
-[*]En la línea [font=Courier New]data=[/font] que pegaste, pon la ruta completa de esa carpeta.
-[*]Para ver en español también los menús propios de OpenMW, ve a Opciones, pestaña "Language", y en "Primary Language" elige "Spanish".
-[/list]
-Dónde está [font=Courier New]openmw.cfg[/font]:
+[*]Abre el lanzador de OpenMW. En la pestaña "Data Directories", pulsa "Append" y elige la carpeta [font=Courier New]tes3-es[/font].
+[*]En la pestaña "Content Files", marca [font=Courier New]Morrowind - correcciones extra (es).esp[/font]. Los otros tres archivos [font=Courier New](es)[/font] se marcan solos.
+[*]Cierra el lanzador.
+[*]Abre tu [font=Courier New]openmw.cfg[/font] con un editor de texto. Está en:
 [list]
 [*]Windows: [font=Courier New]Documentos\My Games\OpenMW\openmw.cfg[/font]
 [*]macOS: [font=Courier New]~/Library/Preferences/openmw/openmw.cfg[/font]
 [*]Linux: [font=Courier New]~/.config/openmw/openmw.cfg[/font]
 [/list]
+[*]Abre [font=Courier New]pegar-textos-y-fuente.cfg[/font] y pega su contenido al final de tu [font=Courier New]openmw.cfg[/font]. Guarda. Sin esto no se ven "¿", "¡", "Ñ" ni las mayúsculas con tilde.
+[*]Inicia OpenMW. Para ver en español también sus menús, ve a Opciones, pestaña "Language", y en "Primary Language" elige "Spanish".
+[/list]
 El [font=Courier New]LEEME.txt[/font] de la carpeta repite estos pasos.
+
+[b]Desinstalar:[/b] borra de tu [font=Courier New]openmw.cfg[/font] las líneas que lista el [font=Courier New]LEEME.txt[/font] y después la carpeta.
+
+[size=5][b]Instalación manual (avanzado)[/b][/size]
+Si prefieres editar [font=Courier New]openmw.cfg[/font] a mano, haz esto en vez de los pasos 2 a 6:
+[list=1]
+[*]Abre [font=Courier New]pegar-en-openmw.cfg[/font] y pega su contenido al final de tu [font=Courier New]openmw.cfg[/font] (el paso 5 dice dónde está).
+[*]En la línea [font=Courier New]data=[/font] que pegaste, pon la ruta completa de la carpeta.
+[/list]
+Usa una sola de las dos formas. Si un archivo queda dos veces, OpenMW no arranca.
 
 [b]Ejemplo de un orden de carga completo:[/b]
 [code]# Carpetas, en este orden (las rutas son de ejemplo)
@@ -79,8 +91,6 @@ content=Siege at Firemoth (es).esp
 content=LeFemmArmor (es).esp
 content=master_index (es).esp[/code]
 
-[b]Desinstalar:[/b] borra de tu [font=Courier New]openmw.cfg[/font] las líneas que lista el [font=Courier New]LEEME.txt[/font] y después la carpeta.
-
 [size=5][b]Traducciones de mods (opcional)[/b][/size]
 Si juegas con uno de estos mods, descarga también su versión en español. Está en los archivos opcionales de esta página.
 [list]
@@ -97,7 +107,7 @@ Sin la versión en español del mod, el mod y tes3-es se sobrescriben: parte del
 [/list]
 Con Patch for Purists, su línea [font=Courier New]data=[/font] tiene que ir antes de la de tes3-es.
 
-El ejemplo de Instalación muestra dónde va cada línea.
+El ejemplo de Instalación manual muestra dónde va cada línea.
 
 Usa la versión del mod que se indica arriba. Con otra, parte del texto puede salir en inglés. El [font=Courier New]LEEME.txt[/font] de cada archivo da los pasos completos.
 
@@ -113,7 +123,14 @@ Morrowind GOTY trae los plugins oficiales de Bethesda. La carpeta de tes3-es ya 
 [*]Master Index ([font=Courier New]master_index.esp[/font])
 [*]Siege at Firemoth ([font=Courier New]Siege at Firemoth.esp[/font])
 [/list]
-El bloque que pegaste trae una línea apagada para cada uno. Si tienes alguno activado en inglés, quita el # de su línea en el bloque. Si no, sale en inglés y pierde objetos. Si tiene dos líneas, de las dos. Si también usas Patch for Purists (es), mueve esas líneas debajo de las suyas, como en el ejemplo de Instalación. No actives la línea de un plugin que no tengas activado en inglés: OpenMW no arranca. El [font=Courier New]LEEME.txt[/font] dice qué línea es de cada plugin.
+[list]
+[*]¿No usas ninguno? No hagas nada.
+[*]¿Tienes alguno activado en inglés? Marca también su archivo [font=Courier New](es)[/font] en el lanzador. Si tiene dos, los dos. Si no lo haces, ese plugin sale en inglés y pierde objetos.
+[*]Un archivo [font=Courier New](es)[/font] con un triángulo amarillo es de un plugin que no tienes activado en inglés. Déjalo sin marcar.
+[*]Con la instalación manual, cada uno tiene una línea apagada en el bloque: quita el # de las que uses.
+[*]¿Usas Patch for Purists (es)? Estas líneas van debajo de las suyas, como en el ejemplo de Instalación manual.
+[/list]
+El [font=Courier New]LEEME.txt[/font] dice qué archivo es de cada plugin.
 
 [size=5][b]Correcciones extra (opcional)[/b][/size]
 [font=Courier New]Morrowind - correcciones extra (es).esp[/font] corrige errores del juego original que encontramos al traducir:

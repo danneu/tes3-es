@@ -290,7 +290,7 @@ line in its commit; one superseding another deletes it and its cite
 
 ## Release
 
-- `just release` ships loose files: `LEEME.txt` (OpenMW 0.51+) and `pegar-en-openmw.cfg`, pasted at openmw.cfg's end; no BSA, `openmw.cfg` or `config=` chaining; a mod's clips ship with its plugin (TOOL-0569). `fallback=` covers only the ini text keys, each required.
+- `just release` ships loose files: `LEEME.txt` (OpenMW 0.51+), `pegar-en-openmw.cfg`, pasted at openmw.cfg's end; core's `pegar-textos-y-fuente.cfg` for the launcher (TOOL-0638); no BSA, `openmw.cfg` or `config=` chaining; a mod's clips ship with its plugin (TOOL-0569). `fallback=` covers only the ini text keys, each required.
 - The default font is `TES3ES_Cards.*` (last pasted `fallback=`) and its vanilla bitmap `*_Vanilla.*`, rebuilt by `just font`; `just glyphs` needs each text character outside Daedric spans in cmap and Codes. Never drop "¿" or "¡". (TOOL-0374, TOOL-0563)
 - Every layer takes the version in core's `layer.toml`; a release starts with a bump, writing `release/<release>-<version>.zip`, folder unversioned. (TOOL-0369)
 - Bare `just release` releases every layer and the bundle; an `in_parent` mod layer ships switched off in its parent's. A version's first clean release writes its zip and `releases.tsv` row; a matching row is `unchanged`; other content or a dirty tree is refused, or `--dirty` zips it as `-dirty`. A refusal writes nothing; a dirty layer dirties all. (TOOL-0532, TOOL-0620)
