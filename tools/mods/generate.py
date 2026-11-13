@@ -937,8 +937,11 @@ class Generated:
     refused, each once. `placed` is the plugin with every INFO refused
     only for a string put back with its text unresolved: the records whose
     order the `load-order` check proves (plan G3); it is `records` when
-    nothing is refused for a string."""
+    nothing is refused for a string. `core` holds the flat keys the core
+    plugins write, which the shipped plugin restates
+    (tools/mods/overlay.py#core_keys)."""
     records: list[Record]
+    core: frozenset[overlay.Key]
     sources: set[str] = field(default_factory=set)
     refused: list[Refusal] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
@@ -950,7 +953,7 @@ class Generated:
     def shipped(self, layout: Tree, layer: str) -> list[Record]:
         """The shipped plugin's records (tools/mods/overlay.py#records)."""
         english, size = overlay.english_file(layout, layer, self.source)
-        return overlay.records(self.records, english, size)
+        return overlay.records(self.records, english, size, self.core)
 
 
 @dataclass
@@ -1190,7 +1193,8 @@ class Generator:
             errors = [f'{item.record}: {item.detail}' for item in refused] + problems + errors
         if errors:
             raise GenerateError('\n'.join(errors))
-        return Generated([header] + records, self.sources, refused, problems,
+        return Generated([header] + records, overlay.core_keys(self.maps.parent_files),
+                         self.sources, refused, problems,
                          unique(self.texts.strings),
                          [dict(header, num_objects=len(placed))] + placed,
                          self.source)

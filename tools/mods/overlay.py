@@ -8,11 +8,11 @@ instead loads on top of the English mod, under its own name
 (tools/layout.py#overlay_name), wherever the English mod sits after its
 own masters. So it must also undo what the English mod writes and the
 build does not restate. The rule needs only the two plugins' own records
-(plan/261111-1152/D2): the plugin writes every record the English mod
-writes, live or as a delete, save the lines of a topic it deletes and the
-world records (`WORLD`), which it leaves to the English mod
-(plan/261113-0850/D2). `records` makes the shipped records from the
-build's:
+and the parent's (plan/261111-1152/D2, plan/261113-0850/D2): the plugin
+writes every record the English mod writes, live or as a delete, save the
+lines of a topic it deletes, the world records (`WORLD`) and each record it
+would only restate, which it leaves to the English mod. `records` makes the
+shipped records from the build's:
 
   masters  the build's, then the English mod with its size, so the engine
            refuses the plugin without it or before it (plan/261111-1152/I4);
@@ -25,6 +25,10 @@ build's:
            build writes otherwise than the mod, or that only one of them
            writes, is an error (`same_world`). So the plugin places no
            reference, and a save's RefNums stay the English mod's;
+  flat     a record the build writes as the mod does, under the same store
+           key, is left out for the same reason (`restates`), unless a core
+           plugin writes that key (`core_keys`): the English mod may load
+           before core, and only our plugin then puts the mod's record back;
   lines    each INFO twice: first with a prev_id no plugin holds
            (`NOWHERE`), then as built. OpenMW keeps a known line in place
            when its prev_id is unchanged
@@ -35,10 +39,15 @@ build's:
            their prev_id chain (`chained`), so each second copy follows a
            line already in its place.
 
+Dialogue is outside the flat rule: every topic and line ships, each line
+twice (plan/261113-0850/F7).
+
 `uncovered` is the rule as a check, stated over store keys rather than
 records: each key the English mod writes that the shipped records do not,
-unless it is a world key the build holds as the mod does, and each world
-record they hold (plan/261111-1152/PO1, plan/261113-0850/D5).
+unless it is a world key the build holds as the mod does or a flat key the
+build holds as the mod does and no core plugin writes; each world record
+they hold; and each flat record they hold that the mod writes alike and no
+core plugin writes (plan/261111-1152/PO1, plan/261113-0850/D5).
 
 `on_english` is the other way round: what the store holds of the two once
 the shipped plugin loads on the English mod, which the errata reads
@@ -117,6 +126,29 @@ def same_world(built: merge.File, english: merge.File) -> None:
                                'changes a cell, path grid, land or region (DEC-0634)')
 
 
+def core_keys(files: list[merge.File]) -> frozenset[Key]:
+    """The flat store keys (`tools/mods/merge.py#flat_key`) the core plugins
+    `files` write, live or as a delete. A record under one of them ships
+    even when it equals the English mod's (plan/261113-0850/D2, F4)."""
+    return frozenset(key for item in files for rec in item.records
+                     if (key := merge.flat_key(rec)) is not None)
+
+
+def flat_records(item: merge.File) -> dict[Key, Record]:
+    """Each flat record (not dialogue, not world) a file writes, by store
+    key, the last one where it writes a key twice."""
+    return {key: rec for rec in item.records
+            if rec.get('type') not in WORLD and (key := merge.flat_key(rec)) is not None}
+
+
+def restates(rec: Record, english: dict[Key, Record], core: frozenset[Key]) -> bool:
+    """Whether the shipped plugin leaves the built flat record `rec` to the
+    English mod, whose flat records are `english`: the mod writes its key
+    alike and no core plugin writes it (plan/261113-0850/D2)."""
+    key = merge.flat_key(rec)
+    return key is not None and key not in core and english.get(key) == rec
+
+
 def english_file(layout: Tree, layer: str,
                  source: mod_source.Source | None = None) -> tuple[merge.File, int]:
     """The layer's pinned English mod as a content file, and its size."""
@@ -129,9 +161,11 @@ def english_file(layout: Tree, layer: str,
                       ), source.pin.size
 
 
-def records(built: list[Record], english: merge.File, size: int) -> list[Record]:
+def records(built: list[Record], english: merge.File, size: int,
+            core: frozenset[Key]) -> list[Record]:
     """The shipped plugin's records, header first (module doc), from the
-    build's `built` and the English mod."""
+    build's `built`, the English mod and the flat keys the core plugins
+    write (`core_keys`)."""
     if not built or built[0].get('type') != 'Header':
         raise OverlayError('the built records start with no header')
     head = built[0]
@@ -155,11 +189,15 @@ def records(built: list[Record], english: merge.File, size: int) -> list[Record]
             seen.add(key)
             out.append({'type': 'Dialogue', 'flags': 'DELETED', 'id': rec.get('id'),
                         'dialogue_type': rec.get('dialogue_type')})
+    theirs = flat_records(english)
     for rec in chained(body):
-        if rec.get('type') in WORLD:
+        kind = rec.get('type')
+        if kind in WORLD:
             continue
-        if rec.get('type') == 'DialogueInfo':
+        if kind == 'DialogueInfo':
             out.append(dict(rec, prev_id=NOWHERE))
+        elif kind != 'Dialogue' and restates(rec, theirs, core):
+            continue
         out.append(rec)
     return [dict(head, masters=masters, num_objects=len(out))] + out
 
@@ -298,14 +336,17 @@ def unplaced(key: Key, rec: Record) -> Any:
 
 
 def uncovered(shipped: list[Record], name: str, english: merge.File,
-              built: list[Record]) -> list[str]:
+              built: list[Record], core: frozenset[Key]) -> list[str]:
     """Where the shipped records `shipped` of the plugin `name` break the
     rule of plan/261111-1152/D2 and plan/261113-0850/D2 against the English
-    mod and the build's records `built` (module doc): each store key the
-    mod writes that they do not, a line of a topic they delete aside, and a
-    world key the build holds as the mod does aside (a cell, a reference in
-    it, a path grid, land or region); and each world record they hold. With
-    no reference shipped, plan/261111-1152/PO3's delete of another object
+    mod, the build's records `built` and the flat keys the core plugins
+    write `core` (module doc): each store key the mod writes that they do
+    not, a line of a topic they delete aside, a world key the build holds as
+    the mod does aside (a cell, a reference in it, a path grid, land or
+    region), and a flat key the build holds as the mod does and core does
+    not write aside; each world record they hold; and each flat record they
+    hold as the mod writes it under a key core does not write. With no
+    reference shipped, plan/261111-1152/PO3's delete of another object
     cannot occur."""
     plugin = merge.File(name, header_masters(shipped),
                         [r for r in shipped if r.get('type') not in ('Header', 'TES3')])
@@ -319,12 +360,18 @@ def uncovered(shipped: list[Record], name: str, english: merge.File,
                if key[0] == 'Dialogue' and merge.deleted(rec)}
     out = [f'{show(key)}: {name} writes it; a mod plugin leaves every cell, path grid, land '
            'and region to its English mod' for key in ours if key[0] in WORLD]
+    dialogue = ('Dialogue', 'DialogueInfo')
+    out += [f'{show(key)}: {name} writes it as {english.name} does, and no core plugin writes '
+            'it; a mod plugin leaves such a record to its English mod'
+            for key, rec in ours.items()
+            if key[0] not in (*WORLD, *dialogue, 'Reference') and key not in core
+            and key in theirs and theirs[key] == rec]
     for key, rec in theirs.items():
         if key[0] == 'DialogueInfo' and key[1] in dropped:
             continue
         if key in ours:
             continue
-        if key[0] not in WORLD and key[0] != 'Reference':
+        if key[0] in dialogue:
             out.append(f'{show(key)}: {english.name} writes it, {name} does not')
         elif key not in held:
             out.append(f'{show(key)}: {english.name} writes it, and neither {name} nor the '
@@ -332,4 +379,7 @@ def uncovered(shipped: list[Record], name: str, english: merge.File,
         elif unplaced(key, held[key]) != unplaced(key, rec):
             out.append(f'{show(key)}: {english.name} writes it, {name} does not, and the build '
                        'holds it otherwise')
+        elif key[0] not in WORLD and key in core:
+            out.append(f'{show(key)}: {english.name} writes it, {name} does not, and a core '
+                       'plugin writes it')
     return out

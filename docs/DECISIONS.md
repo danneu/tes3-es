@@ -1667,11 +1667,11 @@ Rejected: an errata row (lost by a player who drops the errata); subtitling the 
 
 ## DEC-0612. A mod layer ships an `(es)` overlay on its English mod (2026-11-11, plan/261111-1152, amends DEC-0479)
 
-Rule: A mod layer's plugin is the English mod's name plus " (es)" (TOOL-0370). It loads on top of the English mod, which stays installed, and masters it last at its pinned size. It writes every record the English mod writes, live or deleted, save the lines of a topic it deletes and every cell, path grid, land and region, which it leaves to the English mod; each line comes twice, first with a `prev_id` no plugin holds. No release folder holds a file named as an English mod's plugin.
+Rule: A mod layer's plugin is the English mod's name plus " (es)" (TOOL-0370). It loads on top of the English mod, which stays installed, and masters it last at its pinned size. It writes every record it changes and every record a core plugin also writes, live or deleted, save the lines of a topic it deletes, and all its dialogue, each line twice, first with a `prev_id` no plugin holds. Any other record, and every cell, path grid, land and region, it leaves to the English mod. No release folder holds a file named as an English mod's plugin.
 
-Why: the same-named replacement failed silently beside the English mod (plan/261111-1152/E1, plan/261111-1152/E2); the overlay holds in every place the mod can take (plan/261111-1152/D2, plan/261111-1152/E7). A restated record undoes what a plugin between the two changed (plan/261113-0850).
+Why: the overlay holds wherever the English mod loads (plan/261111-1152/D2). A restated record undoes what a plugin between the two changed (plan/261113-0850).
 
-Rejected: the same-named replacement; an `(es)` replacement; only the English mod before core; fixes from replayed orders; only records whose text differs (plan/261111-1152/RI1-RI5).
+Rejected: the same-named replacement; an `(es)` replacement; only the English mod before core; fixes from replayed orders; only records whose text differs (plan/261111-1152/RI1-RI5); restating every record.
 
 ## DEC-0626. An errata row may set the key of a cell reference (2026-11-12, extends DEC-0475)
 

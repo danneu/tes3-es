@@ -852,6 +852,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     # The lines each layer's plugin writes, by folded topic.
     wrote: list[dict[str, set[str]]] = []
     out: list[str] = []
+    core = overlay.core_keys(maps.parent_files)
     for item in chain:
         assert item.overlay is not None
         wrote.append({})
@@ -860,7 +861,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         mod, size = overlay.english_file(layout, item.id, source)
         english.append(mod)
         placed = generate.read_placed(layout, item.id)
-        plugins.append(plugin_file(item.overlay, overlay.records(placed, mod, size)))
+        plugins.append(plugin_file(item.overlay, overlay.records(placed, mod, size, core)))
         held = {generate.emitted_key(rec, dial): rec
                 for rec, dial in generate.with_dialogue(placed)}
         for rec, dial in generate.emitted_source(layout, item.id, source.records):
@@ -1003,7 +1004,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
     mod, size = overlay.english_file(layout, layer, source)
-    shipped = overlay.records(placed, mod, size)
+    shipped = overlay.records(placed, mod, size, overlay.core_keys(maps.parent_files))
     plugin = plugin_file(name, shipped)
     files = (maps.english_files + [mod] + maps.parent_files + [plugin])
     orders = places(maps.english_files, maps.parent_files + [plugin], [(mod, name)])

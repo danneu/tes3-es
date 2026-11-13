@@ -70,18 +70,19 @@ BUILT = [
 ]
 
 
-def shipped() -> list[Record]:
-    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300)
+def shipped(built: list[Record] = BUILT, english: merge.File = ENGLISH) -> list[Record]:
+    return overlay.records(copy.deepcopy(built), english, 300, overlay.core_keys(CORE))
 
 
-def gates(records: list[Record], built: list[Record] = BUILT) -> tuple[list[str], list[str]]:
-    """(mod-coverage's problems, the replay's) for the shipped records and
-    the build's records `built`."""
+def gates(records: list[Record], built: list[Record] = BUILT,
+          english: merge.File = ENGLISH) -> tuple[list[str], list[str]]:
+    """(mod-coverage's problems, the replay's) for the shipped records, the
+    build's records `built` and the English mod `english`."""
     plugin = load_order.plugin_file(OVERLAY, records)
-    orders = load_order.places([MASTER], [*CORE, plugin], [(ENGLISH, OVERLAY)])
-    files = [MASTER, ENGLISH, *CORE, plugin]
-    return (overlay.uncovered(records, OVERLAY, ENGLISH, built),
-            load_order.replay(orders, load_order.scope([ENGLISH], files, [*CORE, plugin])))
+    orders = load_order.places([MASTER], [*CORE, plugin], [(english, OVERLAY)])
+    files = [MASTER, english, *CORE, plugin]
+    return (overlay.uncovered(records, OVERLAY, english, built, overlay.core_keys(CORE)),
+            load_order.replay(orders, load_order.scope([english], files, [*CORE, plugin])))
 
 
 def without(records: list[Record], drop: Any) -> list[Record]:
@@ -220,6 +221,29 @@ class GateTests(unittest.TestCase):
         covered, replayed = gates(shipped(), built)
         self.assertEqual(covered, ['Reference:int:hall:mod.esp:5: Mod.ESP writes it, '
                                    'Mod (es).esp does not, and the build holds it otherwise'])
+        self.assertEqual(replayed, [])
+
+    def test_an_equal_flat_record_ships_only_where_core_writes_its_key(self) -> None:
+        # plan/261113-0850/D2: the English mod writes the rock, which core's
+        # C2.esp writes too, and a tree; the build holds both as it does.
+        rock = {'type': 'Static', 'id': 'rock', 'mesh': 'r.nif'}
+        tree = {'type': 'Static', 'id': 'tree', 'mesh': 't.nif'}
+        english = merge.File('Mod.ESP', ['M.esm'], [*ENGLISH.records, rock, tree])
+        built = [*BUILT, rock, tree]
+        records = shipped(built, english)
+        self.assertIn(rock, records)
+        self.assertNotIn(tree, records)
+        self.assertEqual(gates(records, built, english), ([], []))
+        covered, replayed = gates(without(records, lambda r: r is rock or r == rock),
+                                  built, english)
+        self.assertEqual(covered, ['Static:rock: Mod.ESP writes it, Mod (es).esp does not, and '
+                                   'a core plugin writes it'])
+        self.assertTrue(replayed)
+        self.assertTrue(all('Static:rock' in line for line in replayed), replayed)
+        covered, replayed = gates(records + [tree], built, english)
+        self.assertEqual(covered, ['Static:tree: Mod (es).esp writes it as Mod.ESP does, and no '
+                                   'core plugin writes it; a mod plugin leaves such a record to '
+                                   'its English mod'])
         self.assertEqual(replayed, [])
 
     def test_a_shipped_cell_header_fails_coverage(self) -> None:

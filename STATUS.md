@@ -104,10 +104,12 @@ earlier owner call go to the owner.
 - **Lean mod patches** (owner, 2026-11-13; plan
   `docs/plans/impl/261113-0850-lean-mod-patches.md`). Before 0.0.8, each
   mod layer's plugin stops restating what its English mod writes. C1 to
-  C3 are done: the errata reads a mod layer's records on its English mod,
+  C4 are done: the errata reads a mod layer's records on its English mod,
   `load-order` and `layer-clash` judge only what our files write, and the
-  plugins write no cell, path grid, land or region (TOOL-0636). The
-  plan's Commit progress lists the rest; no release between C3 and C4.
+  plugins write no cell, path grid, land or region, nor any other record
+  the English mod writes alike that no core plugin writes (TOOL-0636).
+  Next: C6 (a layer that would do nothing ships none), then the engine
+  runs and owner looks of C5; the plan's Commit progress lists them.
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
   verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched

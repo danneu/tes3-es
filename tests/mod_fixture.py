@@ -235,9 +235,11 @@ def write_shipped(tree: layout.Tree, layer: str, records: list[Record]) -> list[
     """Write beside the built records what a build of `records` ships
     (tools/mods/generate.py#shipped_json), and return it."""
     from tools.mods import generate, overlay
+    from tools.mods.renames import Maps
     english, size = overlay.english_file(tree, layer)
     try:
-        shipped = overlay.records(records, english, size)
+        shipped = overlay.records(records, english, size,
+                                  overlay.core_keys(Maps(tree, layer).parent_files))
     except overlay.OverlayError:
         shipped = records  # a fixture's broken records ship as they are
     write(generate.shipped_json(tree, layer), json.dumps(shipped, ensure_ascii=False))

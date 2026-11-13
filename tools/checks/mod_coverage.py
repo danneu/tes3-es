@@ -20,9 +20,11 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
            Spanish it resolves to;
   overlay  the plugin as it ships, on the English mod, writes every record
            the English mod writes, live or as a delete, save the lines of a
-           topic it deletes and each cell, reference, path grid, land or
-           region the build holds as the mod does; and it writes no cell,
-           path grid, land or region (tools/mods/overlay.py#uncovered,
+           topic it deletes, each cell, reference, path grid, land or
+           region the build holds as the mod does, and each other record
+           but dialogue the build holds as the mod does that no core plugin
+           writes; and it writes no cell, path grid, land or region, and
+           none of those other records (tools/mods/overlay.py#uncovered,
            plan/261111-1152/D2, plan/261111-1152/PO1,
            plan/261113-0850/D5).
 
@@ -122,7 +124,8 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     out += record_problems(maps, source.records, built, refused)
     try:
         english, size = overlay.english_file(layout, layer, source)
-        shipped = overlay.records(built, english, size)
+        core = overlay.core_keys(maps.parent_files)
+        shipped = overlay.records(built, english, size, core)
     except overlay.OverlayError as error:
         out.append(str(error))
     else:
@@ -130,7 +133,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
         kept = merge.File(english.name, english.masters, [
             rec for rec, dial in generate.with_dialogue(english.records)
             if mod_source.record_key(rec, str((dial or {}).get('id', ''))) not in refused])
-        out += overlay.uncovered(shipped, str(layout.layer(layer).overlay), kept, built)
+        out += overlay.uncovered(shipped, str(layout.layer(layer).overlay), kept, built, core)
         try:
             if generate.read_shipped(layout, layer) != shipped:
                 out.append('the shipped records differ from the overlay of the records; '

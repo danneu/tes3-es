@@ -717,10 +717,11 @@ has:
 - Guards: the layer's own strings and its plugin are complete and current:
   every visible string resolves, one record per source record. The
   shipped records write every record the English mod writes, live or
-  deleted, save the lines of a topic they delete and each cell, reference,
-  path grid, land or region the build holds as the mod does; they write
-  no cell, path grid, land or region; and they are the overlay of the
-  built records.
+  deleted, save the lines of a topic they delete, each cell, reference,
+  path grid, land or region the build holds as the mod does, and each
+  other record but dialogue the build holds as the mod does that no core
+  plugin writes; they write none of those; and they are the overlay of
+  the built records.
 - Report: the refusal and strings reports beside the built JSON in
   `tmp/<layer>/`.
 - Fix: write the layer's own Spanish through `just batch-extract` and

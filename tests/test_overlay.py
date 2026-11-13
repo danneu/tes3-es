@@ -53,10 +53,13 @@ BUILT = [
     grid('Hall'),
     TEXTURE, LAND, REGION, ROCK,
 ]
+# The flat keys core's plugins write: none, or the rock.
+NO_CORE: frozenset[overlay.Key] = frozenset()
+CORE_ROCK: frozenset[overlay.Key] = frozenset({('Static', 'rock')})
 
 
 def shipped() -> list[Record]:
-    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300)
+    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300, NO_CORE)
 
 
 class RecordsTests(unittest.TestCase):
@@ -69,22 +72,43 @@ class RecordsTests(unittest.TestCase):
         dropped = [r['id'] for r in shipped() if r['type'] == 'Dialogue' and merge.deleted(r)]
         self.assertEqual(dropped, ['greet', 'old'])
 
-    def test_every_world_record_is_left_to_the_english_mod(self) -> None:
-        # plan/261113-0850/D2, I1: the build holds each as the mod does.
+    def test_every_world_record_and_an_equal_flat_one_are_left_to_the_english_mod(self) -> None:
+        # plan/261113-0850/D2, I1, I2: the build holds each as the mod does,
+        # and no core plugin writes the rock.
         self.assertEqual([r['type'] for r in shipped()[1:]],
-                         ['Dialogue', 'Dialogue', 'Dialogue', 'DialogueInfo', 'DialogueInfo',
-                          'Static'])
+                         ['Dialogue', 'Dialogue', 'Dialogue', 'DialogueInfo', 'DialogueInfo'])
 
-    def test_an_equal_flat_record_and_the_dialogue_still_ship(self) -> None:
-        # Until plan/261113-0850/C4, only world records are left out; a line
-        # equal to the mod's ships twice whatever happens to flat records.
+    def test_an_equal_flat_record_a_core_plugin_writes_ships(self) -> None:
+        # With the English mod before core, only our copy puts its record back.
+        records = overlay.records(copy.deepcopy(BUILT), ENGLISH, 300, CORE_ROCK)
+        self.assertEqual(records[-1], ROCK)
+
+    def test_a_flat_record_the_build_changes_ships(self) -> None:
+        cases = [dict(ROCK, mesh='roca.nif'), dict(ROCK, flags='DELETED'),
+                 dict(ROCK, id='Rock2')]
+        for changed in cases:
+            with self.subTest(record=changed):
+                built = copy.deepcopy(BUILT)
+                built[8] = changed
+                self.assertEqual(overlay.records(built, ENGLISH, 300, NO_CORE)[-1], changed)
+
+    def test_an_equal_topic_and_line_ship_the_line_twice(self) -> None:
+        # Dialogue is outside the rule (plan/261113-0850/F7).
         built = copy.deepcopy(BUILT)
         built[1] = {'type': 'Dialogue', 'id': 'greet', 'dialogue_type': 'Topic'}
-        records = overlay.records(built, ENGLISH, 300)
-        self.assertEqual(records[-1], ROCK)
+        records = overlay.records(built, ENGLISH, 300, NO_CORE)
         self.assertEqual([(r['type'], r['id']) for r in records[1:]],
                          [('Dialogue', 'old'), ('Dialogue', 'greet'), ('DialogueInfo', 'i1'),
-                          ('DialogueInfo', 'i1'), ('Static', 'rock')])
+                          ('DialogueInfo', 'i1')])
+        self.assertEqual(records[2:], [built[1], dict(built[2], prev_id=overlay.NOWHERE),
+                                       built[2]])
+
+    def test_core_keys_are_every_flat_key_a_core_plugin_writes(self) -> None:
+        files = [merge.File('C1.esp', [], [
+            {'type': 'Dialogue', 'id': 'greet'}, {'type': 'DialogueInfo', 'id': 'i1'},
+            interior('Hall', []), dict(ROCK, id='Rock', flags='DELETED')]),
+            merge.File('C2.esp', [], [{'type': 'Skill', 'skill_id': 'Block'}])]
+        self.assertEqual(overlay.core_keys(files), {('Static', 'rock'), ('Skill', 'block')})
 
     def test_a_cell_equal_but_for_its_masters_order_is_left_out(self) -> None:
         # References compare by RefNum, so a master's index may differ.
@@ -92,7 +116,7 @@ class RecordsTests(unittest.TestCase):
             interior('Hall', [ref('chair', 1, 2, scale=2.0), ref('lamp', 5, 0)])])
         built = [{'type': 'Header', 'masters': [['M.esm', 100], ['A.esm', 50]]},
                  interior('Hall', [ref('lamp', 5, 0), ref('chair', 1, 1, scale=2.0)])]
-        self.assertEqual(overlay.records(built, english, 300)[1:], [])
+        self.assertEqual(overlay.records(built, english, 300, NO_CORE)[1:], [])
 
     def test_a_world_record_the_build_changes_is_refused(self) -> None:
         cases: list[tuple[str, int, Record]] = [
@@ -111,7 +135,7 @@ class RecordsTests(unittest.TestCase):
                 built[at] = changed
                 with self.assertRaisesRegex(overlay.OverlayError,
                                             f'(writes {key} otherwise|writes {key}, which)'):
-                    overlay.records(built, ENGLISH, 300)
+                    overlay.records(built, ENGLISH, 300, NO_CORE)
 
     def test_each_line_comes_first_from_nowhere_then_as_built(self) -> None:
         lines = [r for r in shipped() if r['type'] == 'DialogueInfo']
@@ -124,7 +148,7 @@ class RecordsTests(unittest.TestCase):
         built = copy.deepcopy(BUILT)
         built[3:3] = [{'type': 'DialogueInfo', 'id': 'i3', 'prev_id': 'i2', 'next_id': ''},
                       {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': 'i1', 'next_id': 'i3'}]
-        lines = [r for r in overlay.records(built, ENGLISH, 300)
+        lines = [r for r in overlay.records(built, ENGLISH, 300, NO_CORE)
                  if r['type'] == 'DialogueInfo']
         self.assertEqual([(r['id'], r['prev_id']) for r in lines][1::2],
                          [('i1', ''), ('i2', 'i1'), ('i3', 'i2')])
@@ -134,13 +158,13 @@ class RecordsTests(unittest.TestCase):
         built[2] = dict(built[2], prev_id='i2')
         built.insert(3, {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': 'i1', 'next_id': ''})
         with self.assertRaisesRegex(overlay.OverlayError, 'name each other'):
-            overlay.records(built, ENGLISH, 300)
+            overlay.records(built, ENGLISH, 300, NO_CORE)
 
     def test_a_build_that_already_masters_the_english_mod_is_refused(self) -> None:
         built = copy.deepcopy(BUILT)
         built[0]['masters'].append(['Mod.ESP', 300])
         with self.assertRaisesRegex(overlay.OverlayError, 'already names Mod.ESP'):
-            overlay.records(built, ENGLISH, 300)
+            overlay.records(built, ENGLISH, 300, NO_CORE)
 
     def test_a_world_record_the_build_does_not_write_is_refused(self) -> None:
         # The build writes every world record of the mod under its key
@@ -151,20 +175,21 @@ class RecordsTests(unittest.TestCase):
                 built = [r for r in copy.deepcopy(BUILT) if r['type'] != kind]
                 with self.assertRaisesRegex(overlay.OverlayError,
                                             f'the mod writes {key}, which the build does not'):
-                    overlay.records(built, ENGLISH, 300)
+                    overlay.records(built, ENGLISH, 300, NO_CORE)
 
     def test_a_world_record_only_the_build_writes_is_refused(self) -> None:
         built = copy.deepcopy(BUILT) + [interior('Attic', [])]
         with self.assertRaisesRegex(overlay.OverlayError,
                                     'the build writes Cell:int:attic, which the mod does not'):
-            overlay.records(built, ENGLISH, 300)
+            overlay.records(built, ENGLISH, 300, NO_CORE)
 
 
 class UncoveredTests(unittest.TestCase):
     """plan/261113-0850/D5, PO2: `mod-coverage`'s rule over store keys."""
 
-    def uncovered(self, records: list[Record], built: list[Record] = BUILT) -> list[str]:
-        return overlay.uncovered(records, 'Mod (es).esp', ENGLISH, built)
+    def uncovered(self, records: list[Record], built: list[Record] = BUILT,
+                  core: frozenset[overlay.Key] = NO_CORE) -> list[str]:
+        return overlay.uncovered(records, 'Mod (es).esp', ENGLISH, built, core)
 
     def test_the_overlay_covers_the_english_mod(self) -> None:
         self.assertEqual(self.uncovered(shipped()), [])
@@ -176,11 +201,35 @@ class UncoveredTests(unittest.TestCase):
             'Dialogue:old: Mod.ESP writes it, Mod (es).esp does not',
             'DialogueInfo:old:i2: Mod.ESP writes it, Mod (es).esp does not'])
 
-    def test_an_equal_flat_record_left_out_is_reported(self) -> None:
-        # Until plan/261113-0850/C4, only world records may be left out.
-        records = [r for r in shipped() if r['type'] != 'Static']
-        self.assertEqual(self.uncovered(records),
-                         ['Static:rock: Mod.ESP writes it, Mod (es).esp does not'])
+    def test_an_equal_flat_record_left_out_passes_unless_core_writes_it(self) -> None:
+        self.assertNotIn('Static', [r['type'] for r in shipped()])
+        self.assertEqual(self.uncovered(shipped(), core=CORE_ROCK), [
+            'Static:rock: Mod.ESP writes it, Mod (es).esp does not, and a core plugin writes it'])
+
+    def test_a_flat_record_the_build_changes_left_out_is_reported(self) -> None:
+        built = copy.deepcopy(BUILT)
+        built[8] = dict(ROCK, mesh='roca.nif')
+        self.assertEqual(self.uncovered(shipped(), built), [
+            'Static:rock: Mod.ESP writes it, Mod (es).esp does not, and the build holds it '
+            'otherwise'])
+        self.assertEqual(self.uncovered(shipped(), [r for r in BUILT if r is not ROCK]), [
+            'Static:rock: Mod.ESP writes it, and neither Mod (es).esp nor the build does'])
+
+    def test_a_shipped_flat_record_the_rule_leaves_out_is_reported(self) -> None:
+        # plan/261113-0850/D5, PO2: the reverse, and its control with core.
+        records = shipped() + [ROCK]
+        self.assertEqual(self.uncovered(records), [
+            'Static:rock: Mod (es).esp writes it as Mod.ESP does, and no core plugin writes it; '
+            'a mod plugin leaves such a record to its English mod'])
+        self.assertEqual(self.uncovered(records, core=CORE_ROCK), [])
+        self.assertEqual(self.uncovered(shipped() + [dict(ROCK, mesh='roca.nif')],
+                                        [*BUILT[:8], dict(ROCK, mesh='roca.nif')]), [])
+
+    def test_an_equal_line_shipped_is_not_reported(self) -> None:
+        built = copy.deepcopy(BUILT)
+        built[1] = {'type': 'Dialogue', 'id': 'greet', 'dialogue_type': 'Topic'}
+        self.assertEqual(self.uncovered(overlay.records(built, ENGLISH, 300, NO_CORE), built),
+                         [])
 
     def test_a_shipped_world_record_is_reported(self) -> None:
         for record in (HALL, grid('Hall'), LAND, TEXTURE, REGION):

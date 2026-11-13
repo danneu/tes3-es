@@ -594,10 +594,30 @@ español: no muestra texto." With option A no player text changes.
   problems. PO6 was not re-measured at the owner's request (timing slowed
   the work); one masterindex `load-order` run took user 36.5 s, against
   46.9 to 53.5 s after C2.
-- [ ] C4. feat(mods): a mod plugin leaves to its English mod the records
+- [x] C4. feat(mods): a mod plugin leaves to its English mod the records
   it would only restate. D2's flat half, D5's flat half, I2; PO1, PO2's
   C4 part, PO4, PO5. Orchestrator texts: DEC-0612's final Rule (D12) and
   Rejected addition; the DIGEST mod-plugin line's final text.
+  `tools/mods/overlay.py#core_keys` takes the flat keys core's plugins
+  write, live or deleted (`tools/mods/renames.py#Maps.parent_files`);
+  `#records` skips a non-dialogue record by `#restates`, and the build,
+  `mod-coverage` and `load-order` pass it those keys. `#uncovered` states
+  the rule over store keys on its own: an equal flat key left out passes
+  unless core writes it, and a shipped one fails unless core writes it.
+  Results (2026-11-13), every mod layer rebuilt and the erratas built,
+  against a snapshot after C3: I5, each built JSON byte-identical; I6,
+  each shipped JSON is the old one minus D2's flat records, computed
+  apart from the tools from core's built JSON, order kept (pfp 177,
+  firemoth 23, lefemmarmor 18, areaeffectarrows 17, entertainers 14,
+  bcsounds 13, adamantiumarmor 10, ebqartifact 9, masterindex 3,
+  expansion-delay 1); record counts and plugin bytes equal the Evidence
+  table's Lean columns. No plugin ends empty (bcsounds keeps its 9
+  GameSettings). PO4: every errata JSON's body and header equal, bar the
+  overlay's size in the pfp, ebqartifact and entertainers headers; core's
+  errata byte-identical. Module runs, all ten layers: `mod-coverage` 0
+  problems, `load-order` 0 problems, `layer-clash` 0 clashes and 0 stale
+  with C3's kept counts; `errata-base` 0 problems. No keep row went
+  stale.
 - [ ] C6. feat(release): a mod layer whose plugin would do nothing ships
   none. D13, PO10; lands after C4 and before C5. Orchestrator texts:
   DEC-0612's D13 sentence; with option B of owner call 4, the player
