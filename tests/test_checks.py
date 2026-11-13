@@ -202,15 +202,6 @@ class ChecksTests(unittest.TestCase):
         counts['voice'] = 0
         self.assertTrue(checks.ratchet(path, receipt, only={'twins'})['passed'])
 
-    def test_cell_parity_problems_and_stale_rows_block(self) -> None:
-        self.assertEqual(checks.metrics('cell-parity', 'cell-parity: 0 problems, 0 stale (3 kept)', ''),
-                         ({'problems': 0, 'stale': 0}, True))
-        for text in ('cell-parity: 1 problems, 0 stale (0 kept)',
-                     'cell-parity: 0 problems, 1 stale (1 kept)'):
-            self.assertFalse(checks.metrics('cell-parity', text, '')[1])
-        with self.assertRaises(ValueError):
-            checks.metrics('cell-parity', 'cell-parity: done', '')
-
     def test_missing_malformed_and_duplicate_summaries_fail(self) -> None:
         for n, text in enumerate(['', 'typecheck: unknown',
                                   'typecheck: 0 kind mismatches\ntypecheck: 0 kind mismatches']):
@@ -414,14 +405,6 @@ class ChecksTests(unittest.TestCase):
                     {'reverts': 0, 'drift': 0, 'stale': 1, 'undeclared': 0},
                     {'reverts': 0, 'drift': 0, 'stale': 0, 'undeclared': 1}):
             self.assertEqual(checks.metrics('esm-reverts', json.dumps(bad), ''), (bad, False))
-
-    def test_cell_stubs_metric_parses_json_receipt(self) -> None:
-        self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 0}', ''),
-                         ({'missing': 0, 'orphan': 0}, True))
-        self.assertEqual(checks.metrics('cell-stubs', '{"missing": 3, "orphan": 0}', ''),
-                         ({'missing': 3, 'orphan': 0}, False))
-        self.assertEqual(checks.metrics('cell-stubs', '{"missing": 0, "orphan": 1}', ''),
-                         ({'missing': 0, 'orphan': 1}, False))
 
     def test_digest_metric_gates_missing_unknown_and_empty(self) -> None:
         ok = '{"missing": 0, "unknown": 0, "empty": 0}'
@@ -631,10 +614,6 @@ class ChecksTests(unittest.TestCase):
         digest = self.tree.doc('digest')
         write(digest, '- (D1)\n')
         self.assertIn(self.rel(digest), checks.basis(self.tree, 'core'))
-
-    def test_cell_stubs_is_a_structural_gate(self) -> None:
-        self.assertEqual(checks.commands_for('core')['cell-stubs'],
-                         ['just', '_cell-stubs', 'core', '--json'])
 
     def test_linkmap_metrics_gate_problems_but_not_accident_only(self) -> None:
         clean = ('linkmap: 0 unreachable, 0 undeclared, 0 new-accident, '

@@ -15,8 +15,6 @@ columns and the column a `*` may stand in:
     dupes-keep                kind, topic, id, note       (`*` id)
     twins-keep                kind, who, en, variants, note  (pinned variants)
     twins-sex-words           masculine, feminine, note
-    cell-refs-keep            record, value, note
-    cell-parity-keep          kind, value, note
     esm-drift-keep            type, id, field, note       (`*` field)
     typography-keep           rule, record, note
     voice-text-keep           id, clip, note

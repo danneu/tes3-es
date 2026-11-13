@@ -102,7 +102,7 @@ records: a clone's name beside a DELETED English record, an exterior's
 name per grid, a Region's `name`, and the `sDefaultCellname` GameSetting.
 Three tools derive it, each its own way:
 
-- `tools/checks/cell_parity.py#pair_cells`: exteriors by grid, interiors
+- `checks/cell_parity.py#pair_cells`: exteriors by grid, interiors
   by shared references (object id and rounded position).
 - `tools/checks/check_esm_reverts.py#clone_map`: interiors by the clone
   with the most shared (object, position) pairs.
@@ -110,7 +110,7 @@ Three tools derive it, each its own way:
   `cell_pairs`, `exact_cell`) and `mods/cells.py` (`World.clones`)
   reads `clone_map`.
 
-`tools/edit/rename_cell.py --map` reads a `old<TAB>new` file, but no such
+`edit/rename_cell.py --map` reads a `old<TAB>new` file, but no such
 file is tracked. The `cell_parity.py` docstring rejects a committed table
 on purpose: "the doors and references already say it, and a table would
 drift".
@@ -202,10 +202,10 @@ job but must read the name from the table before the records revert).
 
 | Path | What it does | Verdict | Used by |
 | --- | --- | --- | --- |
-| `tools/edit/rename_cell.py` | Renames a cell and every reference to it; `--repair`; moves keep rows (`KEEP_CELLS`) | DELETE; a rename becomes a table row edit | `rename_topic.py` (`dump`, `move_file`), `cell_refs.py` (`load_corpus`): move those helpers first |
-| `tools/checks/check_cell_stubs.py` (`just cell-stubs`) | Gate: DELETED interiors delete every vanilla RefNum (the clone rule) | DELETE: no DELETED cell is left | runner, justfile |
-| `tools/checks/cell_refs.py` (`just cell-refs`) | Every filter or script cell value names a live cell, English records left running included | DELETE, replaced by esm-reverts comparing every cell value with its master (below) | `check_esm_reverts` (`FUNC_RE`, `code_part`, `PREFIX_FUNCS`), `cell_parity` (`Names`, `refs`, `interior`), `generate.py` (`FUNC_RE`, `code_part`, `script_refs`, `ARG_RE`): move the script parsing first |
-| `tools/checks/cell_parity.py` (`just cell-parity`, core and each mod layer) | A Spanish cell value covers the cells its English covers | DELETE, replaced by esm-reverts as above | `check_esm_reverts` (`refit_keys`), `renames.py` (`World`, `pair_cells`, `Cover`), `rename_topic.py` (`check_masters`): move `refit_keys` and `check_masters` first |
+| `edit/rename_cell.py` | Renames a cell and every reference to it; `--repair`; moves keep rows (`KEEP_CELLS`) | DELETE (done at D1); a rename becomes a table row edit | `rename_topic.py` (`dump`, `move_file`), `cell_refs.py` (`load_corpus`): move those helpers first |
+| `checks/check_cell_stubs.py` (`just cell-stubs`) | Gate: DELETED interiors delete every vanilla RefNum (the clone rule) | DELETE (done at D1): no DELETED cell is left | runner, justfile |
+| `checks/cell_refs.py` (`just cell-refs`) | Every filter or script cell value names a live cell, English records left running included | DELETE (done at D1), replaced by esm-reverts comparing every cell value with its master (below) | `check_esm_reverts` (`FUNC_RE`, `code_part`, `PREFIX_FUNCS`), `cell_parity` (`Names`, `refs`, `interior`), `generate.py` (`FUNC_RE`, `code_part`, `script_refs`, `ARG_RE`): move the script parsing first |
+| `checks/cell_parity.py` (`just cell-parity`, core and each mod layer) | A Spanish cell value covers the cells its English covers | DELETE (done at D1), replaced by esm-reverts as above | `check_esm_reverts` (`refit_keys`), `renames.py` (`World`, `pair_cells`, `Cover`), `rename_topic.py` (`check_masters`): move `refit_keys` and `check_masters` first |
 | `tools/checks/check_esm_reverts.py` | Non-text values equal the masters | SHRINK and GROW. Goes: `clone_map`, `clone_refs`, `pair_clone_refs`, `cell_pairs`, the clone comparison in `check_cells`, the travel/AI clone excuse, the `cell-rename` and `clone-ref` categories in `DEVS`. Grows: today it skips `speaker_cell` (not in `INFO_IDS`), drops Cell/NotCell filters (`norm_filters`) and leaves GetPCCell/ShowMap literals to cell-parity (TOOL-0478); comparing those with the master is what replaces cell-parity and cell-refs | `cells.py` (`clone_map`, `clone_refs`) |
 | `mods/cells.py` | Writes a mod's cells onto core's clones; reads `cells.tsv` (`read_own`) | DELETE but `read_own`, which moves to the `.cel` builder (done at C2) | `generate.py`, `renames.py`, `overlay.py` (`own_keys`), `load_order.py`, `check_esm_reverts.py` |
 | `tools/mods/renames.py#Maps` cell part | `cover`, `parent_world`, `world`, `cell_pairs`, `cell`, `cell_within`, `exact_cell` | SHRINK: the cell part goes; topics, infos and literals stay | `generate.py`, `load_order.py`, `check_esm_reverts.py` |
@@ -236,8 +236,8 @@ job but must read the name from the table before the records revert).
 
 | Path | Rows | Verdict |
 | --- | ---: | --- |
-| `layers/core/keep/cell-refs-keep.tsv` | 2 (`Todd's Interior Wonderland`, dead in English too; `dbattackScriptOLD`, an English Tribunal script no plugin overrides) | DELETE with the check: the first is vanilla's own dead value, and the second names "Seyda Neen, Census and Excise Office", which exists again once the English cell stays live |
-| `layers/core/keep/cell-parity-keep.tsv` | 0 | DELETE |
+| `keep/cell-refs-keep.tsv` | 2 (`Todd's Interior Wonderland`, dead in English too; `dbattackScriptOLD`, an English Tribunal script no plugin overrides) | DELETE (done at D1) with the check: the first is vanilla's own dead value, and the second names "Seyda Neen, Census and Excise Office", which exists again once the English cell stays live |
+| `keep/cell-parity-keep.tsv` | 0 | DELETE (done at D1) |
 | PfP's `cell-parity-keep.tsv` | 1 (PfP's Holamayan deviation) | DELETE (done at C2) |
 | `layers/pfp/overrides.tsv` row `cell 5 Monasterio Holamayan` | 1 | DELETE: the English NotCell "Holamayan" covers what it covers in English |
 | `layers/core/keep/esm-drift-keep.tsv` header | mentions renamed cells | SHRINK the comment |
@@ -250,10 +250,10 @@ job but must read the name from the table before the records revert).
 
 | Path | Verdict |
 | --- | --- |
-| `tests/test_rename_cell.py` | DELETE (keep tests of `dump`/`move_file` wherever they move) |
-| `tests/test_check_cell_stubs.py` | DELETE |
-| `tests/test_cell_refs.py` | DELETE (move script-parsing tests with the helpers) |
-| `tests/test_cell_parity.py` (26 tests) | DELETE (move `refit_keys` tests) |
+| `test_rename_cell.py` | DELETE (done at D1; keep tests of `dump`/`move_file` wherever they move) |
+| `test_check_cell_stubs.py` | DELETE (done at D1) |
+| `test_cell_refs.py` | DELETE (done at D1; move script-parsing tests with the helpers) |
+| `test_cell_parity.py` (26 tests) | DELETE (done at D1; move `refit_keys` tests) |
 | `tests/test_mod_cells.py` (28 tests) | SHRINK: the clone and rename cases go; merge and load-order cases stay |
 | `tests/test_check_esm_reverts.py` | SHRINK: `clone_map` and `cell_pairs` cases go; add cases for the new cell-value comparison |
 | `tests/test_checks.py` | SHRINK: `test_cell_parity_problems_and_stale_rows_block`, `test_cell_stubs_metric_parses_json_receipt`, `test_cell_stubs_is_a_structural_gate` go |
@@ -313,7 +313,7 @@ true of the shown name).
 
 Each live core DialogueInfo is compared with the master info of the same
 id, and each Script with the master script of the same id, value by
-value in order (`tools/checks/cell_refs.py#script_refs` for scripts).
+value in order (`checks/cell_refs.py#script_refs` for scripts).
 No record had a different number of values than its master.
 
 | Value | Differs from master | Equal |
@@ -411,7 +411,7 @@ The scripts ran with `python3 <script>` from the repository root, with
   already declared that name. Exteriors are compared with the last
   master's name for the same `data.grid`. Path grids at grid 0,0 whose
   `cell` is no English interior are clone grids.
-- `f4_map.py`: `tools/checks/cell_parity.py#World` loaded with the
+- `f4_map.py`: `checks/cell_parity.py#World` loaded with the
   masters (English) and with the masters then the plugins (Spanish);
   `cell_parity.pair_cells(en, es)`; rows: interiors through
   `World.interiors` for both spellings, exteriors per grid through

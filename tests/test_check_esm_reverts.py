@@ -448,6 +448,58 @@ class RootRenamesNoCellTests(unittest.TestCase):
             ('GameSetting', 'sdefaultcellname', '.value.data'), ('Region', 'ai', '.name')])
 
 
+class RefitTests(unittest.TestCase):
+    """An info the upstream translation re-created under a new id pairs with
+    the English its shape pairs (check_esm_reverts.py#refit_keys), through
+    `refit_pairs` and the master the plugin folder declares."""
+
+    ROOT = 'Traducción'
+
+    def run_refit(self, en: list[Record], es: list[Record],
+                  empty: bool = False) -> list[drift.Finding]:
+        """`check` over a plugin folder named unlike its master, with a
+        registry row from the first English topic to the first Spanish one;
+        `empty` passes no refit at all."""
+        masters = [master('Morrowind.esm', en)]
+        ours = Layer('Traducción.esp', ['Morrowind.esm'], es,
+                     ['Traducción/04_Dialogue/0001_raices.json'] * len(es))
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = Path(tmp) / 'topics.tsv'
+            registry.write_text(f"Morrowind\tTopic\t{en[0]['id']}\t{es[0]['id']}\t\n",
+                                encoding='utf-8')
+            with mock.patch('tools.layout.tree') as tree:
+                tree.return_value.plugin_master.side_effect = {self.ROOT: 'Morrowind'}.__getitem__
+                refit = {} if empty else drift.refit_pairs(masters, [ours], [self.ROOT],
+                                                           str(registry))
+            return drift.check(masters, [ours], refit, drift.registry_map(str(registry)))
+
+    def test_a_recreated_info_of_a_renamed_topic_pairs_by_its_declared_master(self) -> None:
+        en = [topic('roots'), info('10', speaker_cell='Raven Rock, Mine')]
+        es = [topic('raíces'), info('99', speaker_cell='Raven Rock, Mine', text='Hola.')]
+        self.assertEqual(self.run_refit(en, es), [])
+        self.assertEqual(fields(self.run_refit(en, es, empty=True)),
+                         [('DialogueInfo', '99', '<info>')])
+
+    def test_a_recreated_info_is_compared_with_the_english_it_pairs(self) -> None:
+        en = [topic('roots'), info('10', speaker_cell='Raven Rock, Mine')]
+        es = [topic('raíces'), info('99', speaker_cell='Raven Rock, Mine Entrance')]
+        self.assertEqual(fields(self.run_refit(en, es)),
+                         [('DialogueInfo', '99', '.speaker_cell')])
+
+    def test_recreated_infos_that_swap_their_cells_are_drift(self) -> None:
+        # Pairing by info_sig would follow each cell to the English that has
+        # it, and the swap would pass.
+        en = [topic('rumors'), info('60', speaker_cell='Ald Velothi'),
+              info('61', '60', speaker_cell='Gnaar Mok')]
+        for swap in (False, True):
+            cells = ['Gnaar Mok', 'Ald Velothi'] if swap else ['Ald Velothi', 'Gnaar Mok']
+            es = [topic('rumores'), info('70', speaker_cell=cells[0]),
+                  info('71', '70', speaker_cell=cells[1])]
+            want = ([('DialogueInfo', '70', '.speaker_cell'), ('DialogueInfo', '71', '.speaker_cell')]
+                    if swap else [])
+            self.assertEqual(sorted(fields(self.run_refit(en, es))), want, swap)
+
+
 class CellValueTests(unittest.TestCase):
     """Every cell value equals the master's in the same slot, case aside;
     no layer renames a cell (plan/261112-2029 D1, DEC-0634, TOOL-0635)."""

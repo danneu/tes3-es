@@ -1254,7 +1254,7 @@ Rejected: "tu lord". "de tu facción, %Faction".
 
 ## DEC-0348. The project's scope: vanilla GOTY on its own terms (2026-10-19)
 
-Rule: (1) The target is vanilla Morrowind GOTY (Morrowind, Tribunal, Bloodmoon) as GOG ships it, translated end to end. (2) The upstream translation was a bootstrap with no authority, kept alive nowhere: any term may be replaced; upstream wording that passed review is the project's own. (3) The plugins carry only the translation: every non-text value equals the GOG masters, even in records one master alone defines, except renamed topics and cells with their DELETED stubs, the ids of infos upstream re-created in renamed topics, speaker-sex splits and journal flags. The errata ships outside core (DEC-0431). (4) Mods come only after vanilla, one 1:1 plugin each.
+Rule: (1) The target is vanilla Morrowind GOTY (Morrowind, Tribunal, Bloodmoon) as GOG ships it, translated end to end. (2) The upstream translation was a bootstrap with no authority, kept alive nowhere: any term may be replaced; upstream wording that passed review is the project's own. (3) The plugins carry only the translation: every non-text value equals the GOG masters, even in records one master alone defines, except renamed topics with their DELETED stubs, the ids of infos upstream re-created in renamed topics, speaker-sex splits and journal flags. The errata ships outside core (DEC-0431). (4) Mods come only after vanilla, one 1:1 plugin each.
 
 Why: a translation differing from the masters only in text is auditable.
 

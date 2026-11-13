@@ -68,9 +68,9 @@
   - Checks in `docs/checks.md`: `cell-stubs`, `cell-refs`, `cell-parity`,
     with the keep files `cell-refs-keep.tsv` and `cell-parity-keep.tsv`.
     `esm-reverts` passes "mapped renames".
-  - Tools: `tools/edit/rename_cell.py`, `tools/checks/check_cell_stubs.py`,
-    `tools/checks/cell_refs.py`, `tools/checks/cell_parity.py`,
-    `mods/cells.py` (deleted at C2), `tools/mods/renames.py`, and the mod layers'
+  - Tools: `edit/rename_cell.py`, `checks/check_cell_stubs.py`,
+    `checks/cell_refs.py`, `checks/cell_parity.py`,
+    `mods/cells.py` (deleted at C2; the four before it at D1), `tools/mods/renames.py`, and the mod layers'
     `cells.tsv`. Other files under `tools/` matched the search and are not
     yet read.
   - Size: `1/F9` counted 10,921 references that `Bloodmoon (es)` owns as
@@ -137,7 +137,7 @@
 - Observation:
   - No English -> Spanish cell table is tracked for core. The map lives
     in the records, and three code paths derive it:
-    `tools/checks/cell_parity.py#pair_cells`,
+    `checks/cell_parity.py#pair_cells`,
     `tools/checks/check_esm_reverts.py#clone_map` (reused by
     `mods/cells.py`, `World.clones`) and `tools/mods/renames.py#Maps`.
     The `cell_parity.py` docstring rejects a committed table because
@@ -355,7 +355,7 @@
   work in the tree.
 - Commands, inputs, or reproduction: a scratch script (not kept) that
   loads the masters' dumps in `tmp/en/` and core's plugins into
-  `tools/checks/cell_parity.py#World`, calls `pair_cells`, and spells
+  `checks/cell_parity.py#World`, calls `pair_cells`, and spells
   each pair as the records spell it.
 - Measurements or examples: 1246 pairs whose names differ: 1194
   interiors, 38 named exteriors, 13 region names and "Wilderness". On
@@ -591,7 +591,7 @@
   chosen master partner), `cell_ok` (travel and AI cells) and `ref_diff`
   (each door against its vanilla reference), plus every plugin Script
   against the last master's. Each read script cell arguments with
-  `tools/checks/cell_refs.py#script_refs` and judged each differing value
+  `checks/cell_refs.py#script_refs` and judged each differing value
   with the predicate below. A second pass followed each Female copy and
   player-sex twin through `copy_of` to its original's partner. The
   reviewer scanned every string leaf equal to a cell or region name, the

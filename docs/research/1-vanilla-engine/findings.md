@@ -164,7 +164,7 @@
   The same counts sit in pairs of cells, for example `Raven Rock, Bar`
   and `Roca del Cuervo, Bar` with 380 each.
 - Observation: an interior cell is known by its name, so a renamed cell
-  is a new cell. `tools/edit/rename_cell.py` keeps the English cell's
+  is a new cell. `edit/rename_cell.py` keeps the English cell's
   references and gives the Spanish cell its own copies.
 - Inference: OpenMW plays this as intended. Vanilla is unchecked: a save
   made before the rename may lose the state of the objects it moved, and

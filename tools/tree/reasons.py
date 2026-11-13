@@ -72,8 +72,6 @@ KEEPS: dict[str, KeepShape | None] = {
     'esm-drift-keep': KeepShape((1,), type_column=0),
     'errata-keep': KeepShape((1,), type_column=0, topic_column=2),
     'said-keep': KeepShape((1,), topic_column=0, rtype=INFO),
-    'cell-refs-keep': KeepShape((0, 1)),
-    'cell-parity-keep': KeepShape((1,)),
     'typography-keep': KeepShape((1,)),
     'format-reviewed': KeepShape((0,)),
     'clash-keep': KeepShape((1,)),

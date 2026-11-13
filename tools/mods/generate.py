@@ -97,8 +97,7 @@ import sys
 import tempfile
 from typing import Any
 
-from tools.checks import cell_refs
-from tools.checks.check_esm_reverts import ADDTOPIC, line_ids
+from tools.checks.check_esm_reverts import ADDTOPIC, ARG_RE, code_part, line_ids
 from tools.layout import Tree, tree
 from tools.mods import (merge, overlay, overrides, source as mod_source,
                         store as mod_store, topic_order)
@@ -874,7 +873,7 @@ def hidden_ids(maps: Maps, text: str) -> str:
     for number, line in enumerate(lines):
         if '"' not in line and not ADDTOPIC.search(line):
             continue
-        code = cell_refs.code_part(line)
+        code = code_part(line)
         changes: dict[str, str] = {}
         for role, value in line_ids(code):
             if role == 'topic':
@@ -885,12 +884,12 @@ def hidden_ids(maps: Maps, text: str) -> str:
             if f'"{old}"' in code:
                 code = code.replace(f'"{old}"', f'"{new}"')
                 continue
-            bare = [m for m in cell_refs.ARG_RE.finditer(code) if m.group(3) == old]
+            bare = [m for m in ARG_RE.finditer(code) if m.group(3) == old]
             if len(bare) != 1:
                 raise MapError(f'line {number + 1}: the bare id {old} would become {new!r} '
                                'and cannot be quoted in place', 'bare id in a script')
             code = code[:bare[0].start()] + f'"{new}"' + code[bare[0].end():]
-        lines[number] = code + line[len(cell_refs.code_part(line)):]
+        lines[number] = code + line[len(code_part(line)):]
     return '\n'.join(lines)
 
 

@@ -96,8 +96,6 @@ PARTS: dict[str, Part] = {
     'coverage-keep': Part('keep/coverage-keep.tsv'),
     'dupes-keep': Part('keep/dupes-keep.tsv'),
     'link-keep': Part('keep/link-keep.tsv'),
-    'cell-refs-keep': Part('keep/cell-refs-keep.tsv'),
-    'cell-parity-keep': Part('keep/cell-parity-keep.tsv'),
     'esm-drift-keep': Part('keep/esm-drift-keep.tsv'),
     'twins-keep': Part('keep/twins-keep.tsv'),
     'typography-keep': Part('keep/typography-keep.tsv'),

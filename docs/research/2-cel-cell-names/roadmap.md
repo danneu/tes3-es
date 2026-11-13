@@ -39,7 +39,7 @@ inventory, whose counts no second reader has checked.
   named-exterior rows plus its two hand rows, with a check that every
   row's key is a master's cell name and no key repeats. Region rows join
   at C1 (D3 B; F8). Observable: the check passes, and within that scope the
-  table equals what `tools/checks/cell_parity.py#pair_cells` derives
+  table equals what `checks/cell_parity.py#pair_cells` derives
   from today's records, spelled as the records spell the names.
   `plan/261112-1733`; the check `cell-names` reports 0 problems over
   1234 rows.

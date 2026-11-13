@@ -191,9 +191,8 @@ Rule: `layers/core/plugins/` is the only source of the Spanish plugins.
 Nothing regenerates it, and no copy of the upstream plugins is tracked.
 Git history is the way back to them: commit `fc08b69d` still
 holds them in the retired `original` folder. Parity is
-checked against the GOG masters (`tools/checks/check_esm_reverts.py`,
-`tools/checks/check_cell_stubs.py`), never against upstream. tes3cmd is
-optional, for ad hoc inspection.
+checked against the GOG masters (`tools/checks/check_esm_reverts.py`),
+never against upstream. tes3cmd is optional, for ad hoc inspection.
 
 Why: upstream has no authority (DEC-0348(2)), and after thousands of
 edits a diff against it is noise. A tracked copy invites a tool to read
@@ -581,7 +580,7 @@ Rule: Once the masked logic matches, `esm-reverts` compares a script's or result
 
 Why: the logic mask hid every literal, so `ModPCFacRep "Imperial Legión"` passed; OpenMW ignores an unknown faction id silently, so three BM_MoonSugar lines never moved the Legion reputation.
 
-Rejected: a separate check, which would repeat the pairing of re-created infos; pairing infos by id alone, which misses exactly those; `cell_parity.pair_cells` as the cell map (2.7 s against 0.02 s).
+Rejected: a separate check, which would repeat the pairing of re-created infos; pairing infos by id alone, which misses exactly those.
 
 ## TOOL-0480. Mod layer tooling and checks (2026-10-23)
 
@@ -633,7 +632,7 @@ Rejected: DECISIONS entries per record; hand-edited records; digest or orphan co
 
 ## TOOL-0486. Every excuse esm-reverts makes names its deviation (2026-10-24)
 
-Rule: `esm-reverts` counts each excuse it makes in code by category, and tools/checks/check_esm_reverts.py#DEVS names, per layer tag, the DEV entries that state each category; a category that excuses anything with no live entry behind it fails the check (`undeclared`), and the report lists each category's count and entries. What a layer ships beside its records (`.top` files, the font line) is a fixed list whose entries must be live. A row of `esm-drift-keep` or `cell-parity-keep` reads `<DEV id>: <why>`, the why citing its DEC or TOOL entry (tools/checks/deviations.py#note_problem, shared with `overrides.tsv`). Amends TOOL-0485.
+Rule: `esm-reverts` counts each excuse it makes in code by category, and tools/checks/check_esm_reverts.py#DEVS names, per layer tag, the DEV entries that state each category; a category that excuses anything with no live entry behind it fails the check (`undeclared`), and the report lists each category's count and entries. What a layer ships beside its records (`.top` files, the font line) is a fixed list whose entries must be live. A row of `esm-drift-keep` reads `<DEV id>: <why>`, the why citing its DEC or TOOL entry (tools/checks/deviations.py#note_problem, shared with `overrides.tsv`). Amends TOOL-0485.
 
 Why: a logic change must not land without a DEV entry, and the survey of a layer's deviations becomes the tool's, not a scratch script.
 
@@ -735,11 +734,11 @@ Why: Tribunal's "Strange customs, strange ways, <race>" said "modos" for some ra
 
 Rejected: a hand-kept Spanish race list, which a mod's race outgrows; finding the slot by common prefix and suffix, which swallows drift beside it; class and faction slots, whose names ("Guard") are common words.
 
-## TOOL-0502. `rename_topic` carries a rename into mod layers; `rename_cell` takes a case-only change (2026-10-24)
+## TOOL-0502. `rename_topic` carries a rename into mod layers (2026-10-24)
 
-Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`), errata log rows too; under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds. `rename_cell.py` is retired by DEC-0634 and goes at research/2 roadmap D1.
+Rule: A topic rename carries into each mod layer below: its store, links.tsv (`drop` rows too), player-sex verdicts and format-reviewed keys. Keep rows naming the topic follow in every layer (`tools/edit/rename_topic.py#KEEP_TOPICS`), errata log rows too; under `--english`, those of the chosen lines. Given a mod layer's store folder, `rename_topic.py` renames a topic the layer's own topics.tsv adds.
 
-Why: Renaming "Mina Vassir Didanat" and "Hoyo de prueba de Ken" took hand edits (618ceff6). Audience and errata rows kept an old topic until KEEP_TOPICS listed them.
+Why: Audience and errata rows kept an old topic until KEEP_TOPICS listed them.
 
 Rejected: keying a mod layer's store and tables by the mod's English topic, which every reader would map back to the Spanish id; a separate command per mod layer, a step the caller can forget.
 
@@ -1580,7 +1579,7 @@ Rule: `layers/core/tables/cell-names.tsv` maps each interior, named exterior and
 
 Why: OpenMW shows a cell's name from a `.cel` row keyed exactly on its English name (research/2/F1, F7). The records were the only copy of that map, read three ways.
 
-Rejected: the drift test inside `cell-parity`, which goes first; a marker column for hand rows; one table per plugin.
+Rejected: a marker column for hand rows; one table per plugin.
 
 ## TOOL-0632. Tools take a Spanish cell name from the table, never from a Cell record (2026-11-12, plan/261112-1915, extends TOOL-0630)
 

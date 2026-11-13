@@ -34,7 +34,7 @@ A problem is:
 tools/checks/cites.py#check resolves every `DEV-` cite against
 `live_ids`, and tools/mods/overrides.py refuses an override whose entry is
 not live. A row that sanctions a logic change (an override, an
-esm-drift-keep or cell-parity-keep row) reads `<DEV id>: <why>` with a
+esm-drift-keep row) reads `<DEV id>: <why>` with a
 live id (`note_problem`), and tools/checks/check_esm_reverts.py#DEVS ties
 each excuse it makes in code to its entries.
 

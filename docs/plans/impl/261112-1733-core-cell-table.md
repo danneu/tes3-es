@@ -18,7 +18,7 @@ table yet (A2 does), and the records keep their Spanish names until C1.
 
 Evidence, from a read-only run on 2026-11-12 at d42c99ac with the dumps in
 `tmp/en/` (a scratch script that loads the masters and core's plugins into
-`tools/checks/cell_parity.py#World`, calls `pair_cells`, and spells each
+`checks/cell_parity.py#World`, calls `pair_cells`, and spells each
 pair as the records spell it):
 
 - `pair_cells` yields 1246 rows whose names differ: 1194 interiors, 38
@@ -196,7 +196,7 @@ The commit carries, by AGENTS.md:
   Keep: none, and Rule.
 - Corrected text that would otherwise go wrong. A line for the new part
   where `docs/DEVELOPMENT.md` lists a layer's tables. The "Not done" line
-  of `tools/checks/cell_parity.py` that rejects a committed table because
+  of `checks/cell_parity.py` that rejects a committed table because
   "a table would drift": the table now exists, and `cell-names` checks the
   drift.
 - In the research doc: roadmap A1 checked off with this plan's cite and

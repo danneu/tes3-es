@@ -33,7 +33,7 @@ whose Dialogue record was actually renamed are touched.
 
 The topic's file under NN_Dialogue/ is renamed too, keeping the SSSS_ order
 prefix and deriving the slug with split.safe_name, so that `split.py split`
-of the built plugin produces the same filename. Files are written with rename_cell.dump: the
+of the built plugin produces the same filename. Files are written with `dump`: the
 format split.py writes, so only the changed lines show up in a diff, but
 keeping editor-only "_note" keys instead of stripping them.
 
@@ -123,12 +123,13 @@ Usage:
 """
 
 from dataclasses import dataclass
+import json
 import os
 import re
+import subprocess
 import sys
 
 from tools.tree import align
-from tools.edit import rename_cell
 from tools.layout import tree
 from tools.tree import split
 from tools.links import topics
@@ -137,6 +138,55 @@ from tools.checks import player_sex, player_sex_review
 from tools.links import linkmap  # noqa: E402
 from tools.links import phrase_forms
 from tools.mods import store as mod_store
+
+
+def dump(records: list[dict[str, object]], path: str) -> None:
+    """Write like split.dump, but keep editor-only "_" keys.
+
+    Writes a sibling temporary file and renames it over the target, so an
+    interrupted run cannot leave a half-written record file behind.
+    """
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(records, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def git_tracked(path: str) -> bool:
+    """Whether git tracks `path` (False outside a repository)."""
+    try:
+        done = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", os.path.basename(path)],
+            cwd=os.path.dirname(path) or ".", capture_output=True)
+    except OSError:
+        return False
+    return done.returncode == 0
+
+
+def move_file(path: str, dst: str) -> None:
+    """Rename a topic file, through git when git tracks it.
+
+    A name that differs only by case goes through a temporary name: macOS
+    refuses a no-op case rename in one step. With core.ignorecase (the
+    macOS default) a plain rename leaves git's index on the old spelling,
+    and `git add` keeps it there, so a tracked file moves with `git mv`
+    and the commit carries the new name.
+    """
+    steps = [(path, dst)]
+    if os.path.basename(path).lower() == os.path.basename(dst).lower():
+        tmp = dst + ".tmp"
+        steps = [(path, tmp), (tmp, dst)]
+    use_git = git_tracked(path)
+    for src, to in steps:
+        if use_git:
+            subprocess.run(["git", "mv", "--", os.path.basename(src),
+                            os.path.basename(to)],
+                           cwd=os.path.dirname(src) or ".", check=True,
+                           capture_output=True)
+        else:
+            os.rename(src, to)
+
 
 # Word characters for the purposes of a topic id: letters (including accented
 # ones), digits and the apostrophe that Morrowind ids use.
@@ -299,7 +349,7 @@ def write_stub(dialogue_dir: str, old: str, dry_run: bool = False) -> str:
     name = next_stub_name(dialogue_dir, old)
     path = os.path.join(dialogue_dir, name)
     if not dry_run:
-        rename_cell.dump(
+        dump(
             [{"type": "Dialogue", "flags": "DELETED", "id": old,
               "dialogue_type": "Topic"}],
             path,
@@ -423,7 +473,7 @@ def rename_in_dir(
             continue
 
         if not dry_run:
-            rename_cell.dump(records, path)
+            dump(records, path)
         counts["files"] += 1
         print(f"  {path}")
 
@@ -444,7 +494,7 @@ def rename_in_dir(
                     if os.path.exists(dst) and not same_file:
                         print(f"  warning: {dst} exists, not renaming {path}")
                     else:
-                        rename_cell.move_file(path, dst)
+                        move_file(path, dst)
                         print(f"  renamed file -> {want}")
 
     if skipped_types:
@@ -473,7 +523,7 @@ def master_of_dir(src_dir: str) -> str:
 def check_masters(dirs: list[str], path: str) -> None:
     """Exit before any file is touched when a directory's master is in no
     registry row: its topics.tsv rows could not be updated. A missing or
-    empty registry checks nothing (cell_parity.check_masters does the same)."""
+    empty registry checks nothing."""
     registry = topics.read_registry(path)
     if not len(registry):
         return

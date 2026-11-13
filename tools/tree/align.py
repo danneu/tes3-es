@@ -1147,8 +1147,8 @@ def dialogue_fallback(en_topics: list[Topic], es_topics: list[Topic],
     `entry_shape` alone (it needs the metas): `info_sig` carries
     `speaker_cell`, so where a cell name is the same in both languages a
     signature group follows a value swapped between two entries, and a
-    caller comparing the cells themselves (cell_parity.py) must not pair by
-    them.
+    caller comparing the cells themselves (check_esm_reverts.py) must not
+    pair by them.
 
     The second value holds the English entries of a paired topic that no
     Spanish entry claimed, so ctx.py can offer them as candidates where the

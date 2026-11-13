@@ -32,7 +32,7 @@ The speaker test reads the Spanish records, and places an NPC no Spanish
 cell holds by the English masters' cells, which a plugin leaves out when it
 does not change them (`place_from_masters`). A speaker_cell or Cell
 filter matches a cell whose name starts with it, case aside, as the engine
-reads it (tools/checks/cell_parity.py cites the OpenMW source); an
+reads it (references/openmw/apps/openmw/mwdialogue/filter.cpp); an
 unnamed exterior goes by its region. A Local filter needs the variable in
 the NPC's script, its locals as the engine binds them over the build's
 whole load order, the English masters included (`danmw-inspect locals`,

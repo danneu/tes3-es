@@ -29,7 +29,7 @@ says where to go.
   (TOOL-0550). Delete a stale row in the commit that makes it stale. A keep row is for a finding that is no fault, never for
   unfinished work.
 - **Notes that cite a deviation.** A row that sanctions a logic change
-  (`esm-drift-keep`, `cell-parity-keep`, a fold in `topics.tsv`, an
+  (`esm-drift-keep`, a fold in `topics.tsv`, an
   `overrides.tsv` row) has the note `<DEV id>: <why>`, the id a live entry
   of the layer's `DEVIATIONS.md` (TOOL-0485).
 - **Mod layers.** A mod layer's checks run as `<layer>:<name>` (for example
@@ -69,28 +69,6 @@ and **Rule** (the log entry that holds the why).
   topic), or a sense rule (`matching.excluded_english`) for a whole class;
   a lowered name takes a `layers/<layer>/tables/proper-nouns.tsv` row.
 - Rule: TOOL-0080, TOOL-0459.
-
-### `cell-refs`
-
-- Guards: every cell name in a dialogue filter or a script literal names a
-  live cell, English records the plugins leave running included.
-- Report: none.
-- Fix: give the value its master's English cell name, as every cell value
-  is (DEC-0634); a Spanish name is a `cell-names.tsv` row; quote a bare
-  multi-word argument.
-- Keep: `cell-refs-keep.tsv` (record, value, note).
-- Rule: no entry; see `tools/checks/cell_refs.py`.
-
-### `cell-parity`
-
-- Guards: each Spanish cell filter and GetPCCell/ShowMap literal covers the
-  same cells its English covers.
-- Report: none.
-- Fix: write the Spanish value whose prefix covers the English cells.
-- Keep: `cell-parity-keep.tsv` (kind and value as the report prints them,
-  note `<DEV id>: <why>`).
-- Rule: core's values equal the masters' (DEC-0634); research/2 roadmap
-  D1 deletes the check.
 
 ### `cell-names`
 
@@ -324,16 +302,6 @@ and **Rule** (the log entry that holds the why).
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
 - Rule: DEC-0348, TOOL-0478, TOOL-0486, TOOL-0562, TOOL-0633.
-
-### `cell-stubs`
-
-- Guards: each DELETED interior deletes every vanilla reference of its
-  cell, by RefNum.
-- Report: none.
-- Fix: none since core holds no DELETED interior: `esm-reverts` fails one
-  first.
-- Keep: none.
-- Rule: DEC-0634; empty until research/2 roadmap D1 deletes it.
 
 ### `dupes`
 

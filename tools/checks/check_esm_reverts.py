@@ -30,8 +30,8 @@ What is compared:
              interior path grid no master defines, is a finding (DEC-0634);
   dialogue   each info against the master info of the same id with the
              fewest differences, cells left out, across topics (or the one
-             cell_parity.refit_keys pairs a re-created info with; a female
-             twin takes its male line's, whose PcSex slot is excused): speakers,
+             refit_keys pairs a re-created info with; a female twin
+             takes its male line's, whose PcSex slot is excused): speakers,
              data, sound path, filters (a cell filter's id as a cell value),
              script logic (the arguments of ShowMap, AddTopic and Choice
              are text, a cell argument a cell value) and ids (an AddTopic id
@@ -78,12 +78,14 @@ import re
 import struct
 import sys
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import TYPE_CHECKING, Any, Iterable
 
-from tools.checks import cell_refs
 from tools.tree import align, markers
 from tools.tree import shared
 from tools.tree.english import load as load_english
+
+if TYPE_CHECKING:
+    from tools.links import topics
 
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
@@ -292,6 +294,50 @@ QUOTED = re.compile(r'"[^"\r\n]*"?')
 TEXT_ARG = re.compile(r"^(showmap|addtopic|choice)\b")
 
 
+# --- script cell arguments -------------------------------------------------
+#
+# How the engine finds a cell argument in a script line. Functions whose
+# argument is matched as a prefix of the cell name, then those that must
+# name a cell outright.
+PREFIX_FUNCS: tuple[str, ...] = ("GetPCCell", "ShowMap")
+EXACT_FUNCS: tuple[str, ...] = (
+    "PositionCell",
+    "PlaceItemCell",
+    "AiEscortCell",
+    "AiFollowCell",
+    "CenterOnCell",
+)
+FUNC_RE = re.compile(
+    r"\b(" + "|".join(PREFIX_FUNCS + EXACT_FUNCS) + r")\b", re.IGNORECASE
+)
+# Where each function's cell argument sits among its arguments.
+CELL_ARG: dict[str, int] = {
+    "getpccell": 0,
+    "showmap": 0,
+    "centeroncell": 0,
+    "positioncell": 4,
+    "placeitemcell": 1,
+    "aiescortcell": 1,
+    "aifollowcell": 1,
+}
+# One argument: a quoted string or a bare token; commas separate, a closing
+# parenthesis ends the call.
+ARG_RE = re.compile(r'"([^"\r\n]*)"|(\))|([^\s,()"]+)')
+NUMBER_RE = re.compile(r"[-+]?\d")
+WORD_RE = re.compile(r"[^\W\d_]", re.UNICODE)
+
+
+def code_part(line: str) -> str:
+    """The line up to a comment, ignoring ';' inside quotes."""
+    inq = False
+    for i, ch in enumerate(line):
+        if ch == '"':
+            inq = not inq
+        elif ch == ";" and not inq:
+            return line[:i]
+    return line
+
+
 # --- cell values -----------------------------------------------------------
 #
 # Every value that names a cell must equal the master's in the same slot
@@ -303,7 +349,7 @@ def cell_value(ours: str, master: str) -> bool:
     return ours.lower() == master.lower()
 
 
-CELL_EXACT = frozenset(f.lower() for f in cell_refs.EXACT_FUNCS)
+CELL_EXACT = frozenset(f.lower() for f in EXACT_FUNCS)
 
 
 @dataclass(frozen=True)
@@ -318,18 +364,18 @@ class CellSlot:
 
 def cell_spans(code: str) -> list[CellSlot]:
     """The cell slots of one code line (comment dropped), in order: the
-    argument in each cell function's cell position (cell_refs.CELL_ARG),
+    argument in each cell function's cell position (CELL_ARG),
     quoted or bare, a bare one read as the engine reads it (by its first
-    word, a number skipped, as cell_refs.script_refs reads it), and every
+    word, a number skipped), and every
     other quoted string up to the next cell function (exact), as
     `line_ids` once read them (ColonySeler's misplaced argument)."""
     out: list[CellSlot] = []
-    calls = list(cell_refs.FUNC_RE.finditer(code))
+    calls = list(FUNC_RE.finditer(code))
     for n, m in enumerate(calls):
         func = m.group(1).lower()
         end = calls[n + 1].start() if n + 1 < len(calls) else len(code)
-        pos, index, closed = cell_refs.CELL_ARG[func], 0, False
-        for a in cell_refs.ARG_RE.finditer(code, m.end(), end):
+        pos, index, closed = CELL_ARG[func], 0, False
+        for a in ARG_RE.finditer(code, m.end(), end):
             if a.group(2):
                 closed = True
                 continue
@@ -338,8 +384,8 @@ def cell_spans(code: str) -> list[CellSlot]:
             if a.group(1) is not None:
                 out.append(CellSlot(a.start(), a.end(), a.group(1),
                                     func in CELL_EXACT or not at_cell))
-            elif at_cell and not cell_refs.NUMBER_RE.match(a.group(3)) \
-                    and cell_refs.WORD_RE.match(a.group(3)):
+            elif at_cell and not NUMBER_RE.match(a.group(3)) \
+                    and WORD_RE.match(a.group(3)):
                 out.append(CellSlot(a.start(), a.end(), a.group(3), func in CELL_EXACT))
     return out
 
@@ -347,11 +393,11 @@ def cell_spans(code: str) -> list[CellSlot]:
 def cell_slots(text: str) -> list[tuple[str, bool]]:
     """(value, exact) for each cell slot of a script, in order (cell_spans)."""
     out: list[tuple[str, bool]] = []
-    if not text or not cell_refs.FUNC_RE.search(text):
+    if not text or not FUNC_RE.search(text):
         return out
     for raw in str(text).replace("\r", "").split("\n"):
-        if cell_refs.FUNC_RE.search(raw):
-            out += [(s.value, s.exact) for s in cell_spans(cell_refs.code_part(raw))]
+        if FUNC_RE.search(raw):
+            out += [(s.value, s.exact) for s in cell_spans(code_part(raw))]
     return out
 
 
@@ -377,8 +423,8 @@ def norm_line(raw: str, cells: bool = True) -> str:
     arguments of ShowMap, AddTopic and Choice (cell names, topic ids,
     labels: text) masked, case and blanks folded. `cells` false says the
     line calls no cell function."""
-    if cells and cell_refs.FUNC_RE.search(raw):
-        raw = cell_refs.code_part(raw)
+    if cells and FUNC_RE.search(raw):
+        raw = code_part(raw)
         for slot in reversed(cell_spans(raw)):
             raw = raw[:slot.start] + '"S"' + raw[slot.end:]
     line = QUOTED.sub('"S"', raw)
@@ -396,7 +442,7 @@ def norm_line(raw: str, cells: bool = True) -> str:
 
 def logic(text: str) -> list[str]:
     text = str(text or "")
-    cells = cell_refs.FUNC_RE.search(text) is not None
+    cells = FUNC_RE.search(text) is not None
     return [n for n in (norm_line(r, cells) for r in text.replace("\r", "").split("\n")) if n]
 
 
@@ -442,7 +488,7 @@ def line_ids(code: str) -> list[Id]:
         if head.group(1).lower() == "say":
             out += [("path", s) for s in STRING.findall(code[head.end():])[:1]]
         return out
-    calls = sorted([(m.start(), m.end(), m.group(1).lower()) for m in cell_refs.FUNC_RE.finditer(code)]
+    calls = sorted([(m.start(), m.end(), m.group(1).lower()) for m in FUNC_RE.finditer(code)]
                    + [(m.start(), m.end(), "addtopic") for m in ADDTOPIC.finditer(code)])
     if not calls:
         return [("id", s) for s in STRING.findall(code)]
@@ -463,7 +509,7 @@ def script_ids(text: str) -> list[Id]:
     out: list[Id] = []
     for raw in str(text or "").replace("\r", "").split("\n"):
         if '"' in raw or ADDTOPIC.search(raw):
-            out += line_ids(cell_refs.code_part(raw))
+            out += line_ids(code_part(raw))
     return out
 
 
@@ -1238,12 +1284,59 @@ def load_plugin(root: str) -> Layer:
     return Layer(os.path.basename(os.path.normpath(root)) + ".esp", masters, recs, paths)
 
 
+RecKey = tuple[str, ...]
+
+
+def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
+               registry: topics.Registry | None,
+               file_master: dict[str, str]) -> dict[int, RecKey]:
+    """id(Spanish info) -> the key of the English info it translates, for the
+    Spanish infos whose ids no English info has (the upstream translation
+    re-created them under new ids).
+
+    The pairing is align.dialogue_fallback's: the topics as pair_topics pairs
+    them (topics.tsv first), and inside a paired topic the entries by
+    `entry_shape` alone, in record order where both sides hold as many of a
+    shape (shape_only). The signature groups are skipped on purpose: their
+    `info_sig` carries speaker_cell, so where a cell name is the same in both
+    languages they would pair a swapped info with the English whose value it
+    took, and the swap would pass.
+    """
+    en_files = list(masters.items())
+    es_files = list(corpus.items())
+    _en, en_topics, _en_in = align.scan(recs for _p, recs in en_files)
+    _es, es_topics, _es_in = align.scan(recs for _p, recs in es_files)
+    fallback, _spare, paired = align.dialogue_fallback(
+        en_topics, es_topics, scoped=True,
+        en_meta=align.topic_meta(en_files, lambda p: file_master[p]),
+        es_meta=align.topic_meta(es_files, lambda p: file_master[p]),
+        registry=registry, shape_only=True)
+    en_ids = {str(rec.get("id", "")).lower() for recs in masters.values() for rec in recs
+              if rec.get("type") == "DialogueInfo"}
+    out: dict[int, RecKey] = {}
+    n = -1
+    for _path, records in es_files:
+        here: int | None = None   # scan does not carry a topic across files
+        for rec in records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                n += 1
+                here = n
+                continue
+            rid = str(rec.get("id", "")).lower()
+            if t != "DialogueInfo" or here is None or rid in en_ids:
+                continue
+            en_id = fallback.get((here, rid))
+            if en_id is not None and here in paired:
+                out[id(rec)] = ("DialogueInfo", en_topics[paired[here]][0].lower(), en_id)
+    return out
+
+
 def refit_pairs(masters: list[Layer], plugins: list[Layer], roots: list[str],
                 registry: str) -> dict[int, tuple[str, str, str]]:
-    """The re-created Spanish infos paired by cell_parity.refit_keys, over the
+    """The re-created Spanish infos paired by refit_keys, over the
     records already loaded (the masters' headers left out change nothing:
     refit_keys reads only dialogue)."""
-    from tools.checks import cell_parity  # noqa: E402
     from tools.layout import tree  # noqa: E402
     from tools.links import topics  # noqa: E402
     names = [layer.name.removesuffix(".esm") for layer in masters]
@@ -1259,7 +1352,7 @@ def refit_pairs(masters: list[Layer], plugins: list[Layer], roots: list[str],
         for path, recs in by_path.items():
             corpus[path] = recs
             file_master[path] = master
-    return cell_parity.refit_keys(dumps, corpus, topics.read_registry(registry), file_master)
+    return refit_keys(dumps, corpus, topics.read_registry(registry), file_master)
 
 
 def registry_map(path: str) -> dict[str, set[str]]:

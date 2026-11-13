@@ -279,13 +279,6 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # a person runs.
         'align': ['just', 'align', layer],
         'lint': ['just', '_lint', layer, '--json'],
-        # Every cell a filter or script names must still exist at runtime
-        # (English masters from `align`, then the Spanish plugins).
-        'cell-refs': ['python3', '-m', 'tools.checks.cell_refs', '--layer', layer],
-        # Every Spanish cell filter and GetPCCell/ShowMap literal covers the
-        # cells its English covers (value level, no record ids;
-        # tools/checks/cell_parity.py).
-        'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
         # The cell-names table keys every row on a master's spelling of a
         # cell, region or default name, and holds values the engine can
         # show and no two alike (tools/tree/cell_names.py). It reads the
@@ -346,10 +339,6 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         'topics': ['just', '_topics', layer],
         'coverage': ['just', '_coverage', layer],
         'esm-reverts': ['just', '_esm-reverts', layer, '--json'],
-        # Every DELETED interior deletes each vanilla reference of its cell, by
-        # RefNum (DEC-0634; empty until roadmap D1 deletes it); a gate, no
-        # ratchet row.
-        'cell-stubs': ['just', '_cell-stubs', layer, '--json'],
         'dupes': ['just', '_dupes', layer],
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);
         # ratcheted at 0, deliberate groups in the layer's twins keep file.
@@ -813,13 +802,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         # tree's registry of records no script may rewrite, so a row with no
         # peninsular usage left is a question for the owner, not a failure.
         return {'hits': hits, 'stale': stale}, hits == 0
-    if name == 'cell-refs':
-        found = re.search(r'^cell-refs: (\d+) problems, (\d+) stale \(\d+ kept\)$',
-                          stdout + '\n' + stderr, re.MULTILINE)
-        if found is None:
-            raise ValueError('cell-refs summary line not found')
-        problems, stale = int(found.group(1)), int(found.group(2))
-        return {'problems': problems, 'stale': stale}, problems == 0 and stale == 0
     if name == 'typography':
         found = re.search(r'^typography: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
@@ -831,7 +813,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         names = one_count(r'^typography names: (\d+) problems$', stdout + '\n' + stderr)
         return ({'problems': problems, 'stale': stale, 'names': names},
                 problems == 0 and stale == 0 and (names == 0 or not layered))
-    if name in ('cell-parity', 'phrase-forms', 'voice-text', AUDIENCE):
+    if name in ('phrase-forms', 'voice-text', AUDIENCE):
         found = re.search(rf'^{name}: (\d+) problems, (\d+) stale \(\d+ kept\)$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
@@ -925,12 +907,6 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if not all(isinstance(value, int) for value in counts.values()):
             raise ValueError('invalid esm-reverts counts')
         return counts, counts['drift'] == 0 and counts['stale'] == 0 and counts['undeclared'] == 0
-    if name == 'cell-stubs':
-        report = json.loads(stdout)
-        counts = {key: report[key] for key in ('missing', 'orphan')}
-        if not all(isinstance(value, int) for value in counts.values()):
-            raise ValueError('invalid cell-stubs counts')
-        return counts, not any(counts.values())
     if name == 'digest':
         report = json.loads(stdout)
         counts = {key: report[key] for key in ('missing', 'unknown', 'empty')}

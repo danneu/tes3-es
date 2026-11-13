@@ -66,10 +66,10 @@ C1 (`plan/261112-2155/PO14`) passed on 2026-11-13. Since C2
 (`plan/261113-0007`, TOOL-0635) the mod layers keep their mods' cell
 names too, and their cell mapping code is gone: two mod tables, firemoth's (11 rows, "Región de
 Firemoth" among them) and areaeffectarrows' (1), feed their overlays'
-`.cel`. Left: the owner's look (`plan/261113-0007/PO10`) is open;
-next D1 deletes
-`rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity`. E1, the
-save note, is struck (research/2 D2): see "Saves from 0.0.7" below.
+`.cel`. D1 (`plan/261113-0252`) deleted `rename_cell.py`, `cell-stubs`,
+`cell-refs` and `cell-parity`. E1, the save note, is struck
+(research/2 D2): see "Saves from 0.0.7" below. Left: the owner's
+look (`plan/261113-0007/PO10`), then research/2 closes.
 
 ## Open owner calls
 
@@ -120,6 +120,12 @@ earlier owner call go to the owner.
   or the release notes, since nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
+- **Case-only cell names in mod layers** (`plan/261113-0252`). OpenMW
+  keys `.cel` rows case-sensitively (`plan/261113-0007` F-A), but
+  `esm-reverts` folds case (`tools/checks/check_esm_reverts.py#same`,
+  `#cell_value`), so a mod layer's Cell, PathGrid, Region or cell
+  setting respelled in another case passes and loses its row. Compare
+  a mod layer's names exactly in `world_diff` and `name_slots`.
 - **Errata cell values go unchecked** (research/2 F13). No check ties an
   errata row's cell value to a live cell: three `speaker_cell` rows kept
   a Spanish `now` after C1 and were fixed by hand. `errata` should fail a
@@ -144,8 +150,7 @@ earlier owner call go to the owner.
   time). A fresh clone needs, for each layer, `python3 -m
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
-  name led to 117 renames, made with `rename_cell.py`; prose and signs
-  follow. The cell table holds those names (TOOL-0630). One is left:
+  name led to 117 renames; prose and signs follow. The cell table holds those names (TOOL-0630). One is left:
   "Solstheim, Domo" is the proper name Domme, which a clone could not
   take; since C1 (DEC-0634) it is a row edit of `cell-names.tsv`.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1

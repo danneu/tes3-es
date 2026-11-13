@@ -1,6 +1,6 @@
 # Exceptions to `just esm-reverts` (tools/checks/check_esm_reverts.py): non-text
 # values that differ from the GOG masters on purpose. The excuses the check
-# makes in code (renamed topics and cells with their stubs, sex splits,
+# makes in code (renamed topics with their stubs, sex splits,
 # journal flags and the rest) need no row; each names its DEVIATIONS.md entry
 # in tools/checks/check_esm_reverts.py#DEVS. A row's note reads `<DEV id>: <why>`: the
 # layer's live entry that states the change, then why, citing the DECISIONS

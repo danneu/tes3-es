@@ -309,18 +309,6 @@ _links layer="":
     python3 -m tools.links.link_marks --layer "{{layer}}" \
         --aligned "$({{layout}} aligned "{{layer}}")"
 
-# Every dialogue cell filter and script cell literal must name a live cell
-# (tools/checks/cell_refs.py); exceptions in the layer's cell-refs-keep
-# file
-cell-refs layer="": (align layer)
-    python3 -m tools.checks.cell_refs --layer "{{layer}}"
-
-# Every Spanish cell filter and GetPCCell/ShowMap literal must cover the
-# cells its English covers (tools/checks/cell_parity.py); exceptions in
-# the layer's cell-parity-keep file
-cell-parity layer="": (align layer)
-    python3 -m tools.checks.cell_parity --layer "{{layer}}"
-
 # Rewrite the name fields `lint` reports to the glossary form, over every
 # layer's plugins (pass --dry-run first): `just lint-fix [layer] [--dry-run]`
 lint-fix layer="" *args: (align layer)
@@ -377,16 +365,6 @@ esm-reverts layer="": (align layer)
 
 _esm-reverts layer="" *args:
     python3 -m tools.checks.check_esm_reverts --layer "{{layer}}" {{args}}
-
-# Every DELETED interior deletes each vanilla reference of its cell, matched
-# by RefNum (DEC-0634; empty until roadmap D1 deletes it); must report 0
-# missing, 0 orphan. Needs the
-# English dumps.
-cell-stubs layer="": (align layer)
-    just _cell-stubs "{{layer}}"
-
-_cell-stubs layer="" *args:
-    python3 -m tools.checks.check_cell_stubs --layer "{{layer}}" {{args}}
 
 # Exceptions: the layer's dupes-keep file. A Spanish line the English still
 # says beside it, and a renamed topic whose English original is still live;
