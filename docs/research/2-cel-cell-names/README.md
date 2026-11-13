@@ -81,6 +81,12 @@ names an interior by its name. So a 0.0.7 save should lose what the player
 changed inside renamed interiors, and a save made inside one may not load.
 Confirmed or rejected by loading such a save on the smoke build (T3).
 
+Answered by F15, 2026-11-13: confirmed, and worse. Every 0.0.7 save loads
+with no warning and loses each renamed interior's state; a save made
+inside one puts the player in the wilderness; in a visited exterior the
+saved doors still lead to the deleted Spanish cells, so they fail and the
+HUD freezes, and saving again keeps the fault.
+
 ### H4 -- scripts and dialogue filters need no cell rewriting
 
 With English ids, every cell argument and Cell filter equals its master.
@@ -123,11 +129,13 @@ the selection; the smoke test (T1) and the gate below verify it.
   [f4-inventory.md](f4-inventory.md). The derived table, as a snapshot:
   [experiments/f4-core-cel.tsv](experiments/f4-core-cel.tsv). D3 holds
   the region-name choice it raised.
-- REJECTED: T3, not run. The owner selected D2 A on 2026-11-12 without
-  it, so H3 stays untested. Reopen if a player reports a broken save and
-  the cost matters. The task was: Save test. Make a save on release 0.0.7 inside a renamed
-  interior after moving an object there, and one outside. Load both on the
-  smoke build. Record what loads and what state survives as F5. Feeds D2.
+- DONE: T3, late. Rejected at first: the owner selected D2 A on
+  2026-11-12 without it. The task was: Save test. Make a save on release
+  0.0.7 inside a renamed interior after moving an object there, and one
+  outside. Load both on the smoke build. Record what loads and what state
+  survives as F5. Feeds D2. It ran on 2026-11-13 as a scripted OpenMW
+  0.52 run against the current build, three saves, and is F15 (F5 stays
+  unused). H3 confirmed; the owner re-selected D2 A on it.
 - DONE: T4. Mod test under `experiments/f6-mod/`: an English test plugin
   that loads last, adds a crate to `Addamasartus` and re-declares the
   exterior `Ahemmusa Camp` under its English name, plus two `.cel` rows.
@@ -149,6 +157,9 @@ the selection; the smoke test (T1) and the gate below verify it.
 - DONE: D3, region names. The owner selected B on 2026-11-12: English in
   the records, `.cel` rows for the names.
 - DONE: D2, saves. The owner selected A on 2026-11-12: accept the break.
+  Re-selected on 2026-11-13 knowing F15: a new game is required, and a
+  save converter and an in-game Lua repair are rejected. The owner also
+  chose no player note, since nobody uses the mod yet.
 - DONE: Check whether `tools/tree/reasons.py` reads place names from Cell
   records (F4 left it unchecked). It does not: it reads keep files and
   the logs. It names the keep files of `cell-refs` and `cell-parity` in
@@ -216,8 +227,13 @@ the selection; the smoke test (T1) and the gate below verify it.
   `cell` override and the clone half of `esm-reverts`) with every built
   file byte-identical. Open: the owner's look of
   `plan/261113-0007/PO10`.
+- REJECTED: Roadmap E1, the save note. The owner chose on 2026-11-13 to
+  write no note in `LEEME.txt` or the release notes, since nobody uses
+  the mod yet (D2). F15 records what an old save does.
 - NEXT: Roadmap D1 (delete `rename_cell.py`, `cell-stubs`, `cell-refs`
-  and `cell-parity`), then E1 (the save note).
+  and `cell-parity`), and the owner's look of C2
+  (`plan/261113-0007/PO10`). With those, the doc can close; nothing waits
+  on a release.
 
 ## Rejected
 
@@ -226,6 +242,22 @@ the selection; the smoke test (T1) and the gate below verify it.
 The state before this doc. It keeps old saves working. The owner rejected
 it on 2026-11-12 (D1): every mod that edits a renamed interior breaks, and
 the clones need the stubs and checks F2 lists. Reopen if G1 fails.
+
+### Repair old saves (a converter or an in-game Lua script)
+
+Raised after F15 showed what breaks: the saved door destinations and the
+dropped interior states, both mappable through the cell table. The owner
+rejected both on 2026-11-13 (D2): neither brings back a dropped
+interior's state, each is code to keep for few saves, and a new game is
+the plain answer. Reopen if many players report old saves they cannot
+give up.
+
+### A player note on old saves
+
+Roadmap E1: a paragraph in `LEEME.txt` and the release notes saying 0.0.7
+saves break and naming the symptom. The owner rejected it on 2026-11-13
+(D2): nobody uses the mod yet. Reopen if a player reports a broken old
+save.
 
 ## Open questions and caveats
 

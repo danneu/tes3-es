@@ -35,8 +35,10 @@
 
 ### D2 -- what happens to saves made on a clone build
 
-- Status: selected, A, without T3.
-- Evidence used: `1/F9`; STATUS.md (release 0.0.7 public on 2026-11-12).
+- Status: selected, A; re-selected on 2026-11-13 on measured evidence
+  (F15), with no player note (roadmap E1 struck).
+- Evidence used: `1/F9`; STATUS.md (release 0.0.7 public on 2026-11-12);
+  F15.
 - Candidate solutions:
   - A. Accept the break. Say so in the release notes and `LEEME.txt`, and
     land the change soon, while few players hold saves.
@@ -44,16 +46,38 @@
     Feasibility unknown.
   - C. Ship the English-id cells and keep the clones for one release.
     This keeps the mod conflict, so it defeats D1.
+  - D. An in-game Lua repair: a script that, on loading an old save,
+    points each saved door at its English cell. Raised after F15.
 - Tradeoffs and correctness risks: A in the worst case costs a player the
   state of every renamed interior, or a save that does not load (H3,
   untested). B's cost is unknown until T3 shows what a save holds.
-- Recommendation: A, provisional until T3.
-- Direction review: asked on 2026-11-12 with recommendation A.
+  - F15 measured the worst case. A 0.0.7 save loads with no warning, then
+    loses every renamed interior's state, and in any visited exterior its
+    doors fail and the HUD freezes, for good. No warning tells the
+    player.
+  - B and D are feasible now that F15 shows the fault is the saved door
+    destinations and the dropped cell states. Each would map those back
+    through the cell table. Neither brings back a dropped interior's
+    state, and each is new code to keep for a few players' saves.
+- Recommendation: A, provisional until T3. After F15: A.
+- Direction review: asked on 2026-11-12 with recommendation A. Asked again
+  on 2026-11-13 with F15's measurements.
 - Selected direction: A, by the owner on 2026-11-12 ("don't worry about
   0.0.7"). No converter and no transition release. The owner ruled
   without T3, so what exactly a 0.0.7 save loses stays unmeasured (H3
   untested).
-- Behavioral verification: none planned.
+  - Re-selected by the owner on 2026-11-13, knowing F15: saves from 0.0.7
+    or earlier are not supported on the new version and a new game is
+    required. Rejected: B, a save converter, and D, an in-game Lua
+    repair.
+  - The same day the owner chose to write no note: rejected, a note in
+    `LEEME.txt` and the release notes saying old saves break, because
+    nobody uses the mod yet. This drops the "say so" half of A.
+- Behavioral verification: none planned. F15 is the measurement.
+- Decision and rationale: A, without a note. The break is real and
+  permanent for an old save, but nobody uses the mod yet (0.0.7 is the
+  first public release), a repair would not bring back the dropped
+  interiors, and D1 needs the English cells.
 
 ### D3 -- region names and the default cell name
 

@@ -68,10 +68,8 @@ names too, and their cell mapping code is gone: two mod tables, firemoth's (11 r
 Firemoth" among them) and areaeffectarrows' (1), feed their overlays'
 `.cel`. Left: the owner's look (`plan/261113-0007/PO10`) is open;
 next D1 deletes
-`rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity`; E1 writes
-the save note. No release before C2 and E1 (owner,
-2026-11-12): a save made on 0.0.7 loses the renamed interiors' state or
-fails to load.
+`rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity`. E1, the
+save note, is struck (research/2 D2): see "Saves from 0.0.7" below.
 
 ## Open owner calls
 
@@ -115,6 +113,12 @@ earlier owner call go to the owner.
   obscure.
 
 ### Open for the orchestrator
+
+- **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
+  from 0.0.7 or earlier break under the next release: doors in visited
+  places fail and the HUD freezes. The owner chose no note in `LEEME.txt`
+  or the release notes, since nobody uses the mod yet. Reopen if a player
+  reports a broken old save.
 
 - **Errata cell values go unchecked** (research/2 F13). No check ties an
   errata row's cell value to a live cell: three `speaker_cell` rows kept

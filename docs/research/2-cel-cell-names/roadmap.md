@@ -127,9 +127,10 @@ inventory, whose counts no second reader has checked.
 
 ## E. Release (D2)
 
-- [ ] E1. The release notes and `LEEME.txt` say what happens to saves
+- [ ] ~~E1. The release notes and `LEEME.txt` say what happens to saves
   from a clone build: they are not carried over (D2 A). Observable: the
-  release's notes hold that line.
+  release's notes hold that line.~~ Dropped: the owner chose no note on
+  2026-11-13 (D2), since nobody uses the mod yet; F15 stays the record.
 
 ## Unscoped
 

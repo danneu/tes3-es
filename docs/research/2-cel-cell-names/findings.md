@@ -764,3 +764,102 @@
   `plan/261113-0007/PO10`.
 - Next action: C2's commit 2 deletes the mod cell mapping.
 
+### F15 -- a 0.0.7 save on the `.cel` build: loads, then breaks (H3, T3)
+
+- Status: run in game once by a script; answers H3. This is the run T3
+  described, made after the owner had ruled D2 without it, so it is F15,
+  not the F5 the ledger had reserved.
+- Date and investigator: 2026-11-13, the orchestrator session, by a
+  scripted run with no hand at the keyboard.
+- Commit and worktree state: tes3-es b367a348 (C2 commit 2), with `out/`
+  from the last build, which C2's commit 2 left byte-identical. OpenMW
+  0.52.0; the source reading is of 0.51.0 in `references/openmw`
+  (f4bec41, as F1).
+- Commands, inputs, or reproduction: everything under
+  [experiments/save-0.0.7/](experiments/save-0.0.7/).
+  [mkprof.py](experiments/save-0.0.7/mkprof.py) writes two profiles that
+  share one user-data folder and load the same content names (the
+  masters, Patch for Purists, Expansion Delay, our plugins and the Lua
+  driver [gt.omwscripts](experiments/save-0.0.7/data/gt.omwscripts)):
+  `p007` from `release/tes3-es-completo-0.0.7.zip` unzipped, `phead`
+  from `out/`. The [driver](experiments/save-0.0.7/data/scripts/gt/player.lua)
+  polls a command file; [gt.py](experiments/save-0.0.7/gt.py) appends a
+  command, prints the log lines it caused, or takes a screenshot.
+  [cmd.txt](experiments/save-0.0.7/data/gt/cmd.txt) is the run's whole
+  command list. [savedump.py](experiments/save-0.0.7/savedump.py) prints
+  a save's player cell, cell states, journal and topics;
+  [dnam.py](experiments/save-0.0.7/dnam.py) prints every door
+  destination a save holds. The saves, logs and screenshots stayed in
+  the session's scratch folder and are not kept.
+- Steps: on 0.0.7, three saves. A: inside "Seyda Neen, Oficina del Censo
+  e Impuestos" (English "Seyda Neen, Census and Excise Office") after
+  taking gold from the chest, picking up `bk_firmament`, picking up and
+  dropping `misc_inkwell`, setting quest `A1_1_FindSpymaster` to 1 and
+  adding the topic "tareas". B: then outdoors in Seyda Neen. C: then
+  inside `Addamasartus`, a cave no plugin of ours renamed, after taking
+  from a crate and dropping the book. Then each save loaded on the
+  current build.
+- Observation, every save: it loads with no warning dialog. The log
+  drops the state of every renamed interior the save holds: "Dropping
+  state for cell "Seyda Neen, Oficina del Censo e Impuestos" (cell no
+  longer exists)", and the same for "Barco Prisión Imperial". Inventory,
+  journal, quest stages and topics survive. A Mark placed in a renamed
+  cell is dropped.
+- Observation, save A (inside a renamed building): the log adds "Player
+  character's cell no longer exists, changing to the default cell", and
+  the player lands in the wilderness at the map's centre (Ashlands, grid
+  0,0). Teleporting back into the office by its English name: the dropped inkwell
+  is back on its table, the emptied chest is full again, and the book
+  taken earlier is both in the inventory and on its shelf.
+- Observation, save B (outdoors): the player stays where they saved.
+  Every door in each exterior cell the save had visited still leads to
+  the Spanish cell 0.0.7 named. `dnam.py` on that save lists 23 doors in
+  four Seyda Neen cells, each with its 0.0.7 destination ("Seyda Neen,
+  Taberna de Arrille", "Seyda Neen, Faro", "Addamasartus"). Activating
+  one fails with "Cell does not exist"; the log writes "Error in frame:
+  Cell does not exist: ..." every frame (save B's log holds 54930 such
+  lines); the HUD bars and the minimap stop updating. A new save made
+  there keeps the fault. Dialogue and travel windows open and work.
+- Observation, save C (a never-renamed interior): the cave is as left,
+  until the player walks out into a visited exterior cell; then it is
+  save B.
+- Observation, the cause in source:
+  - Every door carries a Lua script, and attaching one marks the
+    reference changed
+    (`references/openmw/apps/openmw/mwworld/refdata.cpp#RefData::setLuaScripts`),
+    so the save writes every door of a visited cell whole, destination
+    included
+    (`references/openmw/apps/openmw/mwworld/cellstore.cpp#writeReferenceCollection`
+    skips only unchanged references).
+  - On load,
+    `references/openmw/apps/openmw/mwworld/livecellref.cpp#LiveCellRefBase::loadImp`
+    replaces the plugin's reference with the saved one, so the 0.0.7
+    destination wins over the reverted plugin.
+  - `references/openmw/apps/openmw/mwworld/worldmodel.cpp#WorldModel::readRecord`
+    drops the state of a cell that no longer exists, and
+    `references/openmw/apps/openmw/mwstate/statemanagerimp.cpp#StateManager::loadGame`
+    moves a player whose cell is gone to the default cell.
+  - The minimap's door markers ask each door for its destination every
+    frame and throw on the missing cell
+    (`references/openmw/apps/openmw/mwgui/mapwindow.cpp#LocalMapBase::onFrame`); the frozen
+    HUD fits an interface update cut short each frame, which the run
+    showed but the source reading did not trace.
+- Inference:
+  - H3 is confirmed, and worse than it guessed: a 0.0.7 save loads, but
+    it loses every renamed interior's state, and once the player stands
+    in a visited exterior it is broken for good: its doors lead nowhere
+    and the HUD freezes. No warning tells the player.
+  - The break is not in our records: the save holds the old door
+    destinations itself. No change to the plugins can repair a save; only
+    a save converter or a script run inside the game could.
+  - So an old save cannot be carried over: a new game is required (D2 A,
+    re-selected on this evidence). The owner chose to write no player
+    note (D2).
+- Uncertainty: one short game per save, in Seyda Neen only. Not tested:
+  custom map markers, and long saves with many visited cells, quests in
+  renamed interiors, or followers. That every door carries a Lua script is
+  a reading of the logs and the source, not checked against a profile
+  with no Lua mods; the run had only the driver and OpenMW's built-in
+  scripts.
+- Next action: D2.
+

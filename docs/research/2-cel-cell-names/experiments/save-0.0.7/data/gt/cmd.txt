@@ -1,0 +1,60 @@
+0 X start
+1 P tpcell|Seyda Neen, Oficina del Censo e Impuestos|0|0|0
+2 P tpcell|Seyda Neen, Oficina del Censo e Impuestos|0|0|0
+3 P report
+4 P cont|chest_small_02_rndgold
+5 P take|chest_small_02_rndgold|gold_001
+6 P pickup|bk_firmament
+7 P pickup|misc_inkwell
+8 P drop|misc_inkwell
+9 P inv
+10 P find|misc_inkwell
+11 P cont|chest_small_02_rndgold
+12 P quest|a1_1_findspymaster|1
+13 P topic|tareas
+14 P journal
+15 M save|st-a-censo|sta
+16 P tpext|-11000|-70500|500
+17 M save|st-b-exterior|stb
+18 P report
+19 P tpcell|Addamasartus|0|0|0
+20 P report
+21 P cont|crate_02_moonsugar
+22 P take|crate_02_moonsugar|ingred_moon_sugar_01
+23 P drop|bk_firmament
+24 M save|st-c-addamasartus|stc
+25 M quit
+26 P report
+27 P report
+28 P inv
+29 P journal
+30 P tpcell|Seyda Neen, Census and Excise Office|-66|340|212
+31 P find|misc_inkwell
+32 P find|bk_firmament
+33 P cont|chest_small_02_rndgold
+34 M save|st-a-head|staHead
+35 M quit
+36 P inv
+37 P inv
+38 P journal
+39 P report
+40 P near|darvame hleran|100
+41 P mode|Dialogue|darvame hleran
+42 P mode|Travel|darvame hleran
+43 M quit
+44 X noop
+45 P doors
+46 P activate|chargendoorjournal
+47 P report
+48 P tpcell|Seyda Neen, Census and Excise Office|0|0|0
+49 P find|misc_inkwell
+50 P cont|chest_small_02_rndgold
+51 M save|st-b-head|stbHead
+52 M quit
+53 X noop
+54 P find|bk_firmament
+55 P cont|crate_02_moonsugar
+56 P inv
+57 P report
+58 P activate|ex_cave_door_01
+59 M quit
