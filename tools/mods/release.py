@@ -54,8 +54,8 @@ def pasted(name: str, plugins: list[str], more: list[str] | None = None) -> list
 
 
 # The comment over a paste block's commented-out lines (`commented`).
-OPTIONAL_NOTE = ('# Opcionales: activa solo las líneas de los plugins cuyo original en inglés '
-                 'tengas activado.')
+OPTIONAL_NOTE = ('# Plugins oficiales: si tienes uno activado en inglés, quita el # de su '
+                 'línea.')
 
 
 def commented(riders: list[tuple[str, list[str]]]) -> list[str]:

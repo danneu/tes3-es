@@ -113,7 +113,13 @@ earlier owner call go to the owner.
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
   verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched
   off in the paste block; the plan's Status and C4 to C11 hold the
-  results. Optional, not done: the full Firemoth trip and the
+  results. They stay switched off: the game's `Morrowind.ini` enables
+  only the three masters, so a player who changes nothing has them off
+  (owner, 2026-11-13; the shelved
+  `docs/plans/wip/261113-1144-official-plugins-on.md` holds what a
+  ticked plugin without our line loses). Unreleased: shorter player
+  texts for this step, for 0.0.9; the Nexus page needs the new
+  `layers/core/nexus/description.bbcode` pasted in. Optional, not done: the full Firemoth trip and the
   EBQ_Artifact fight played by hand. A fresh clone needs, for each
   layer, `python3 -m tools.mods.source fetch --layer <layer>
   "$MW_DATA/<plugin>"`.
