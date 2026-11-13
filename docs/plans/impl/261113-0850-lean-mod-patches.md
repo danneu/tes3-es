@@ -151,6 +151,30 @@ GameSettings, Bodyparts, Statics, Sounds, Scripts and a few NPCs.
   `script-compile` (`tools/checks/script_compile.py` judges only the
   records our plugin wins; a dropped Script is the English mod's),
   `merge-order` and `audience` (dialogue only).
+- F11. The record "in force" before our plugin, in the documented order
+  (`layers/core/nexus/description.bbcode`: every English mod before core,
+  official mods before `Patch for Purists.esm`), is core's last plugin's
+  record when core writes the key, else an earlier overlay's when a layer
+  it loads after (`[mod] after`, e.g. pfp) ships it, else the English
+  mod's. A rule that drops a record equal to that alone is not sound: in
+  the other places `load-order` replays (the English mod after core), the
+  English mod's record wins. Measured on the lean records at 13cef67d
+  (scratchpad inforce.py), records equal to core's but not to the English
+  mod's: pfp 413, areaeffectarrows 15, firemoth 11, masterindex 11,
+  lefemmarmor 10, entertainers 10, ebqartifact 9, bcsounds 9 (all it
+  keeps). bcsounds' nine are GameSettings the English plugin restates in
+  English (s3dHardware, s3dSoftware, sAuto_Run, sCreateClassMenuWarning,
+  sDifficulty, sEasy, sHard, sMaximumSaveGameMessage, sSaveGameNoMemory):
+  with the English bcsounds after core, only our plugin keeps the options
+  and save menus in Spanish. A launcher that appends a newly ticked
+  plugin puts it there.
+- F12. The sound extension, equal to the English mod's record and to
+  core's last record (whoever wins, the value is ours), drops 20 more
+  records: pfp 16 NPCs and a creature, masterindex 2 NPCs, entertainers
+  1, lefemmarmor 1. One of them, lefemmarmor's `dandera selaro`, is a
+  record pfp ships changed, so dropping it would let pfp's copy win where
+  lefemmarmor's wins today (AR2's case, which `load-order` fails). Under
+  D2 or this extension no layer's plugin ends empty; bcsounds keeps 9.
 
 ## Decisions
 
@@ -220,6 +244,30 @@ GameSettings, Bodyparts, Statics, Sounds, Scripts and a few NPCs.
   world record (F1); C4 adds the core-key condition. Dialogue stays as it
   is (F7, FU1). No release happens between C3 and C4; that is why C3 may
   land without an engine run (PO7 runs after C4).
+- D13. Owner-selected (2026-11-13): "any spanish mod that ends up doing
+  nothing should get dropped". A mod layer ships no plugin when its
+  shipped records hold no record after the header and it has no
+  cell-names rows and no errata (a `.cel` loads only beside a content
+  file in the list, F2; a mod errata masters the overlay). Clips need no
+  plugin of their own: a layer with no record has no line to play them.
+  The rule is computed from the build, as the mod errata already is
+  (`tools/layout.py#Tree.errata_files`): the pack writes no `.esp` for
+  such a layer and removes a stale one; `tools/layout.py#Tree.content`
+  then lists nothing for it, so `#shipped`, `#riders`, the paste block,
+  the `@OPTIONAL@` list of LEEME, the bundle and
+  `tools/build/release.py#example` (which then refuses a page that still
+  lists it) all follow. A later pin that adds a real record ships the
+  plugin again by itself. The layer stays in the tree with its checks:
+  `mod-source`, the build, `esm-reverts`, `mod-coverage` (D5 holds for
+  an empty set) and `load-order` (which then proves the English mod alone
+  ends as the build in every place) run as now; `pack` writes nothing;
+  `headers`, `script-compile`, `merge-order` and `layer-clash` print one
+  line that the layer ships no plugin and pass. A plugin that does
+  nothing cannot ship: the release, and `headers`, fail a mod plugin with
+  no record unless the layer has cell-names rows or an errata. "Nothing"
+  is judged by D2 only, never by the documented order (F11): under D2 an
+  empty plugin is sound wherever the English mod sits. Today no layer
+  qualifies (F12); bcsounds would only under owner call 4's option B.
 
 ## Invariants
 
@@ -294,6 +342,25 @@ GameSettings, Bodyparts, Statics, Sounds, Scripts and a few NPCs.
   4. `coc "Suran, Suran Slave Market"`: the pen doors are locked; after
      `player->additem key_suran_slave 1` they open.
   5. Load a save made before this change: it loads with no warning.
+  6. With the bcsounds line of the paste block commented out and the
+     English bcsounds on: in Seyda Neen the chorus still plays, and the
+     options menu reads "Dificultad". Then move the English bcsounds
+     after core's plugins in the launcher: with option A of owner call 4
+     and our plugin on, the menu stays Spanish; without our plugin it
+     shows "Difficulty".
+- PO10. D13 tests (`tests/test_release.py`, `tests/test_overlay.py`): a
+  mod layer whose shipped records are all left out writes no plugin,
+  removes a stale one, has no `content=` line in its parent's block or
+  the bundle's, no LEEME row, and `example` refuses a page that lists it;
+  the same layer with one cell-names row, or with an errata, ships a
+  header-only plugin; a header-only plugin with neither fails the release
+  and `headers`; a pin change that adds a differing record ships it again.
+- PO11. Scripted engine run (with PO7): the all-eight profile once with
+  `bcsounds (es).esp` left out, the English bcsounds on: its sound
+  records, activators and the sound markers of the nine shared exterior
+  cells are present and equal to the run with our plugin; the nine
+  GameSettings read Spanish in the documented order and English with the
+  English bcsounds after core.
 - PO9. `just precommit` passes after each commit.
 
 ## Deliverables beside the code
@@ -383,6 +450,23 @@ Why adds, with C3: "A restated record undoes what a plugin between the
 two changed (plan/261113-0850)." Rejected keeps its list; with C4,
 "restating every record" joins it.
 
+DEC-0612's Rule adds, with C6 (D13): "A layer whose plugin would hold no
+record, with no `.cel` rows and no errata, ships none."
+
+Player texts, only if the owner picks option B of owner call 4 and
+bcsounds ships nothing. `layers/core/nexus/description.bbcode` keeps
+bcsounds in the list of eight, worded:
+
+> [*]Bitter Coast Sounds (bcsounds.esp): no necesita archivo en español,
+> porque no muestra texto. Basta con activar el plugin inglés.
+
+and its example drops the commented `content=bcsounds (es).esp` line.
+`README.md`'s "eight free plugins" row reads "seven Spanish plugins;
+Bitter Coast Sounds needs none (it shows no text)". Core's `LEEME.txt`
+section is filled from the layout (`@OPTIONAL@`), so it loses the line by
+itself; its fixed text gains: "Bitter Coast Sounds no lleva archivo en
+español: no muestra texto." With option A no player text changes.
+
 ## Out of scope
 
 - OOS1. Thinning dialogue (FU1).
@@ -432,6 +516,18 @@ two changed (plan/261113-0850)." Rejected keeps its list; with C4,
 - RI5. A `.cel` workaround (rows in core's file, or a stub cell). Not
   needed: the `.cel` is global by name (F2).
 
+## Owner calls
+
+4. bcsounds under D13. The owner selected option A on 2026-11-13, so
+   no player text changes and option B's texts are not used. Option A: keep `bcsounds (es).esp`;
+   by D2 it does something, keeping nine menu strings Spanish when the
+   English bcsounds loads after core (F11). Option B: judge "nothing"
+   against the documented order for bcsounds and ship no plugin; a player
+   whose launcher puts the English bcsounds after core reads those nine
+   strings in English, and `load-order` must stop replaying that place
+   for this layer. Rejected: a general documented-order rule (F11 counts
+   488 records it would drop unsoundly).
+
 ## Could not establish
 
 - PO7 and PO8: no engine run was made for this plan.
@@ -444,9 +540,17 @@ two changed (plan/261113-0850)." Rejected keeps its list; with C4,
 
 ## Commit progress
 
-- [ ] C1. refactor(errata): read a mod layer's records on its English
+- [x] C1. refactor(errata): read a mod layer's records on its English
   mod. D4; PO4 on today's overlays (no output changes, since the overlay
   restates everything). Orchestrator texts: none.
+  `tools/mods/overlay.py#on_english` builds the view: the English records
+  the plugin leaves standing, then the plugin's, under its header; a
+  topic it deletes takes its English lines. Not `merge.load`'s store,
+  which keeps no delete. PO4 (2026-11-13): `python3 -m tools.build.errata
+  build` before and after; `shasum -a 256 -c` on the four errata plugins
+  under `out/` and their JSON under `tmp/`: all eight OK, and the build's
+  report (the `pfp` column's included) is identical. `errata-base` 0
+  problems. Build user time 2.9 s to 3.3 s.
 - [ ] C2. refactor(checks): `load-order` and `layer-clash` judge what our
   files write. D6, D7, PO3, PO6's first timing; on today's overlays no
   result changes. Orchestrator texts: none.
@@ -459,8 +563,12 @@ two changed (plan/261113-0850)." Rejected keeps its list; with C4,
   it would only restate. D2's flat half, D5's flat half, I2; PO1, PO2's
   C4 part, PO4, PO5. Orchestrator texts: DEC-0612's final Rule (D12) and
   Rejected addition; the DIGEST mod-plugin line's final text.
-- [ ] C5. docs: record PO7 and PO8 in this plan and STATUS. Orchestrator
-  texts: none.
+- [ ] C6. feat(release): a mod layer whose plugin would do nothing ships
+  none. D13, PO10; lands after C4 and before C5. Orchestrator texts:
+  DEC-0612's D13 sentence; with option B of owner call 4, the player
+  texts of Owner texts. Owner call 4 before it.
+- [ ] C5. docs: record PO7, PO8 and PO11 in this plan and STATUS.
+  Orchestrator texts: none.
 
 ## Follow-ups
 

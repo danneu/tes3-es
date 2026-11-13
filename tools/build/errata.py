@@ -64,8 +64,9 @@ one by one (`judge`): the record takes its whole fix, or yields whole,
 listed, where a mod changed any part of it its own way. Filters are
 matched by what they test, never by list position. Each topic's DIAL is
 its own last definition. Core's errata judges every row on core's chain
-alone; a mod layer's on core and its own overlay, re-carrying each record
-of core's errata the overlay defines (`mod_errata`), so the place of
+alone; a mod layer's on core and its own records on its English mod
+(`on_english`), re-carrying each record of core's errata they define
+(`mod_errata`), so the place of
 core's errata never matters to the mod's records. Each header masters
 only its layer's chain (`errata_header`), so no install is refused for a
 mod the player does not use (plan/261111-1730/I3). The same judgment on
@@ -74,12 +75,12 @@ leave in game, which the `load-order` check replays
 (tools/checks/load_order.py#errata_replays).
 
 The build plans the whole log on core first and fails on any problem; it
-then reads each mod layer's shipped overlay, which its build wrote, so it
-runs after the mod builds and fails when one is missing. The
-`errata-base` check (tools/checks/errata_base.py) proves what it
-wrote against those plugins. The build checks no tie and reads no English
-dump. The `errata` check (tools/checks/errata.py) proves the
-whole log on core: it passes the dumps, so the plan also checks each
+then reads each mod layer's shipped overlay, which its build wrote, on
+the pinned English mod, so it runs after the mod builds and fails when
+one is missing. The `errata-base` check (tools/checks/errata_base.py)
+proves what it wrote against those plugins. The build checks no tie and
+reads no English master's dump. The `errata` check
+(tools/checks/errata.py) proves the whole log on core: it passes the dumps, so the plan also checks each
 added filter's tie (`Ties`, DEC-0472), and compares the rows with the
 English masters.
 
@@ -2015,7 +2016,8 @@ class Refused(ErrataError):
 def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs: list[Path],
                layer: str, keep: dict[tuple[str, str, str], str]) -> Errata:
     """A mod layer's errata (plan/261111-1730/D4): the log judged on core
-    and the layer's `overlay` (its name and the records it ships) alone,
+    and the layer's `overlay` (its name and its records on its English
+    mod, `on_english`) alone,
     carrying each record `core`'s errata carries and the overlay defines,
     with the other half of its split line, whichever layer defines it. A
     group is judged whole as on the set (`judge`): it takes the fix, or
@@ -2053,14 +2055,24 @@ def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs
     return out
 
 
-def overlay_records(name: str) -> list[Record]:
-    """A mod layer's overlay as it ships, which its build wrote
-    (tools/mods/generate.py#shipped_json)."""
+def on_english(name: str) -> list[Record]:
+    """A mod layer's records as the engine holds them on its English mod,
+    under its shipped plugin's header (tools/mods/overlay.py#on_english):
+    the plugin its build wrote (tools/mods/generate.py#shipped_json) and
+    each English record it leaves standing. So a record the plugin leaves
+    to the English mod is still the layer's (plan/261113-0850/D4)."""
+    from tools.mods import overlay
     from tools.mods.generate import GenerateError, read_shipped
+    from tools.mods.source import SourceError
+    layout = tree()
     try:
-        return read_shipped(tree(), name)
+        shipped = read_shipped(layout, name)
     except GenerateError as error:
         raise ErrataError(f'{error} (`just build {name}`)') from error
+    try:
+        return overlay.on_english(shipped, overlay.english_file(layout, name)[0])
+    except (SourceError, overlay.OverlayError) as error:
+        raise ErrataError(f'{name}: {error}') from error
 
 
 def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], list[Problem]]:
@@ -2068,10 +2080,10 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     errata used: core's carries every row on core's chain
     (plan/261111-1730/D2); each mod layer below that defines a record
     core's carries has its own (plan/261111-1730/D3 and D4), which reads
-    its own overlay and no other mod's (plan/261111-1730/I7). A log the
-    plan refuses any row of is an error. Core's result also holds the
-    `pfp` column's judgment (`against_pfp`), on the overlay PfP's errata
-    reads."""
+    its own overlay on its English mod (`on_english`) and no other mod's
+    (plan/261111-1730/I7). A log the plan refuses any row of is an error.
+    Core's result also holds the `pfp` column's judgment (`against_pfp`),
+    on the records PfP's errata reads."""
     layout = tree()
     rows = read(layout.path(layer, 'errata'))
     dirs, root = layout.plugin_dirs(layer), layout.layer(layer).id
@@ -2087,7 +2099,7 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     for item in layout.descendants(layer):
         if item.mod is None:
             continue
-        records = overlay_records(item.id)
+        records = on_english(item.id)
         if item.id == pfp:
             core.pfp = against_pfp(made, [(item.id, records)], dirs, root, keep, item.id)
         result = mod_errata(made, (item.id, records), core, dirs, root, keep)

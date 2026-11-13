@@ -66,7 +66,7 @@ class CellFixture(LayerFixture):
         """The `errata-base` problems of one layer's errata as built."""
         out = self.erratas()
         made = gen.plan(gen.read(self.tree.path('core', 'errata')), self.tree.plugin_dirs('core'))
-        mods = [] if layer == 'core' else [(layer, gen.overlay_records(layer))]
+        mods = [] if layer == 'core' else [(layer, gen.on_english(layer))]
         wanted = None if layer == 'core' else {k for k, _r in gen.keyed(out['core'][0])}
         records = plugin if plugin is not None else out[layer][0]
         return [p.kind for p in base.check_errata(records, made, mods, 'core', {}, wanted).problems]
@@ -173,6 +173,25 @@ class CellErrataTest(CellFixture):
                 state = {'applied': result.applied, 'no-op': result.noop}.get(fate, result.yielded)
                 self.assertEqual(state, {2})
                 self.assertEqual(self.found('pfp'), [])
+
+    def test_a_cell_the_overlay_leaves_to_the_english_mod_is_still_recarried(self) -> None:
+        # plan/261113-0850/D4, PO4: the English mod relocked the master's door. Restated
+        # or left out by the overlay, the mod's errata carries the same door and head.
+        self.log(KEY_ROW.replace(SHOP, 'Shop'))
+        english = cell('Shop', door(mast_index=2, lock_level=90), crate())
+        # Its masters run Tribunal first: its index 2 is the overlay's 1.
+        self.english_mod('pfp', english, masters=('Tribunal', 'Morrowind'))
+        restated = cell('Shop', door(mast_index=1, lock_level=90), crate() | {'mast_index': 5})
+        carried = []
+        for overlay in ([restated], []):
+            with self.subTest(restated=bool(overlay)):
+                self.overlay('pfp', *overlay)
+                records, result = self.erratas()['pfp']
+                carried.append(records[1:])
+                self.assertEqual(result.applied, {2})
+                self.assertEqual(self.found('pfp'), [])
+        self.assertEqual(carried, 2 * [[head_of(english) | {
+            'references': [door(mast_index=1, lock_level=90, key='key_shop')]}]])
 
     def test_a_reference_the_overlay_adds_or_leaves_alone_brings_no_errata(self) -> None:
         self.log(KEY_ROW)

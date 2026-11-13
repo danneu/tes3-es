@@ -101,6 +101,11 @@ earlier owner call go to the owner.
   or the release notes, since nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
+- **Lean mod patches** (owner, 2026-11-13; plan
+  `docs/plans/impl/261113-0850-lean-mod-patches.md`). Before 0.0.8, each
+  mod layer's plugin stops restating what its English mod writes. C1 is
+  done: the errata reads a mod layer's records on its English mod. The
+  plan's Commit progress lists the rest; no release between C3 and C4.
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
   verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched

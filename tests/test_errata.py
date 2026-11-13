@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from fixture_layers import Declared, build, write
+from mod_fixture import write_source
 
 from tools import layout
 from tools.build import errata as gen
@@ -716,7 +717,13 @@ class LayerFixture(Fixture):
     def setUp(self) -> None:
         super().setUp()
         for item in self.MODS:
+            self.english_mod(item.id)
             self.overlay(item.id)
+
+    def english_mod(self, layer: str, *records: Record,
+                    masters: tuple[str, ...] = ('Morrowind',)) -> None:
+        """A mod layer's pinned English mod, which the overlay loads on."""
+        write_source(self.tree, layer, [header(*masters)[0], *records])
 
     def overlay(self, layer: str, *records: Record) -> None:
         """A mod layer's overlay as it ships: core's chain, then its English mod."""
@@ -799,6 +806,18 @@ class LayerErrataTest(LayerFixture):
                 for order in ((core, [topic(), mine]), ([topic(), mine], core)):
                     end = self.loaded(self.core(), *order, records[1:])
                     self.assertEqual(end[gen.key_of(gen.DIALOGUE, 'Hello', '2')], carried)
+
+    def test_a_topic_the_overlay_deletes_keeps_none_of_its_english_lines(self) -> None:
+        # plan/261113-0850/D4: the engine erases a DELETED topic with its lines, so
+        # the English mod's line 2 is not the layer's and no errata carries it.
+        self.log(ROW_2)
+        self.english_mod('pfp', topic(), line_2(filters=[race(0, 'Less')]))
+        self.overlay('pfp', topic() | {'flags': 'DELETED'})
+        self.assertEqual([r['type'] for r in gen.on_english('pfp')], ['Header', 'Dialogue'])
+        self.assertEqual(sorted(self.erratas()), ['core'])
+        # Left to the English mod, the line is the layer's: it yields there.
+        self.overlay('pfp')
+        self.assertEqual(self.erratas()['pfp'][1].yielded, {2})
 
     def test_linked_lines_follow_the_overlays_order(self) -> None:
         # The overlay moved line 0 after line 2: the errata writes 2 first,
@@ -949,6 +968,7 @@ class AddedLayerTest(LayerFixture):
         added = build(self.root, ED)
         with layout.override(added):
             # Expansion Delay redefines the same line its own way.
+            write_source(added, 'ed', header('Morrowind'))
             self.overlay('ed', topic(), line_2(filters=[race(0, 'Less')]))
             after = {name: json.dumps(records) for name, (records, _r) in self.erratas().items()}
         self.assertEqual(sorted(after), ['core', 'ed', 'pfp'])

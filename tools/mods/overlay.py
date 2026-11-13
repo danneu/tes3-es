@@ -34,6 +34,10 @@ writes, live or as a delete, save the lines of a topic it deletes.
 `uncovered` is the rule as a check: what the English mod writes that the
 shipped records do not, and each reference delete whose object is not the
 English reference's (plan/261111-1152/PO1, plan/261111-1152/PO3).
+
+`on_english` is the other way round: what the store holds of the two once
+the shipped plugin loads on the English mod, which the errata reads
+(plan/261113-0850/D4).
 """
 from __future__ import annotations
 
@@ -107,6 +111,51 @@ def records(built: list[Record], english: merge.File, size: int) -> list[Record]
             out.append(dict(rec, prev_id=NOWHERE))
         out.append(rec)
     return [dict(head, masters=masters, num_objects=len(out))] + out
+
+
+def on_english(shipped: list[Record], english: merge.File) -> list[Record]:
+    """The shipped plugin's records on its English mod, as one record list
+    under the plugin's header: each English record the plugin leaves
+    standing, then the plugin's own, so the last definition of each key
+    is the one that loads, a delete included (tools/mods/merge.py). A
+    DELETED dialogue of the plugin erases the English topic with its lines,
+    as the engine does, so none comes back. Each English reference's
+    `mast_index` is rewritten against the plugin's masters, so the one
+    header names every reference's file.
+
+    Rejected: the store `merge.load` returns (it keeps no delete, and the
+    errata carries a delete as a delete)."""
+    if not shipped or shipped[0].get('type') != 'Header':
+        raise OverlayError('the shipped records start with no header')
+    head, body = shipped[0], shipped[1:]
+    places = {merge.fold(m[0]): n + 1 for n, m in enumerate(head.get('masters') or [])}
+    owners = [places.get(merge.fold(m)) for m in english.masters]
+    mine = places.get(merge.fold(english.name))
+    if mine is None:
+        raise OverlayError(f'the plugin does not master {english.name}')
+
+    def placed(ref: Record) -> Record:
+        index = int(ref.get('mast_index') or 0)
+        place = owners[index - 1] if 0 < index <= len(owners) else mine
+        if place is None:
+            raise OverlayError(f'reference {ref.get("refr_index")} {ref.get("id")}: the plugin '
+                               f'does not master {english.masters[index - 1]}')
+        return ref if place == index else dict(ref, mast_index=place)
+
+    erased = {merge.fold(r.get('id')) for r in body
+              if r.get('type') == 'Dialogue' and merge.deleted(r)}
+    out: list[Record] = [head]
+    topic = ''
+    for rec in english.records:
+        kind = rec.get('type')
+        if kind == 'Dialogue':
+            topic = merge.fold(rec.get('id'))
+        if kind in ('Dialogue', 'DialogueInfo') and topic in erased:
+            continue
+        if kind == 'Cell' and rec.get('references'):
+            rec = dict(rec, references=[placed(ref) for ref in rec['references']])
+        out.append(rec)
+    return out + body
 
 
 def chained(records: list[Record]) -> list[Record]:

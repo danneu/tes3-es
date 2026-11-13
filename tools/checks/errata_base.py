@@ -5,8 +5,9 @@ fix (tools/build/errata.py#judge). This check proves what the build
 wrote, from the log, core's plugins, each mod layer's shipped overlay
 and each errata's JSON, without the build's judgment (TOOL-0535). Core's
 errata is judged on core alone; a mod layer's on core and its overlay
-(plan/261111-1730/D7). It splits each record's rows into parts as the
-build's units are defined (`parts`) and finds each part's state on each
+on its English mod, as the build reads it
+(tools/build/errata.py#on_english, plan/261111-1730/D7). It splits each
+record's rows into parts as the build's units are defined (`parts`) and finds each part's state on each
 base itself (`state`). It reports, one line each:
 
   diff     a carried record that differs from its base in a field no row
@@ -32,7 +33,8 @@ base itself (`state`). It reports, one line each:
            that holds another field (tools/build/errata.py#cell_head);
   header   masters other than its layer's chain
            (plan/261111-1730/D2, D3; `masters`);
-  read     an errata's JSON or a mod layer's overlay cannot be read.
+  read     an errata's JSON, or a mod layer's overlay or English mod,
+           cannot be read.
 Summary: `errata-base: N problems, R records, D dials`, over every
 errata. Exit 1 on any problem.
 
@@ -458,7 +460,7 @@ def run(layer: str | None) -> Result:
         if item.mod is None:
             continue
         try:
-            overlay = [(item.id, gen.overlay_records(item.id))]
+            overlay = [(item.id, gen.on_english(item.id))]
         except gen.ErrataError as error:
             out.problems.append(Found('read', item.id, str(error)))
             continue
