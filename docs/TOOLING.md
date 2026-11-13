@@ -680,7 +680,7 @@ Rejected: hand rows after the run; writing into the parent's manifest.
 
 ## TOOL-0494. A check skips work only behind an exact test (2026-10-24, extends TOOL-0405)
 
-Rule: A check skips a walk only behind a test that is a superset by construction, and a unit test still names a problem through the slow path: `glyphs` walks only a file whose raw bytes hold a character outside the font, or a JSON escape that could hide one (`tools/checks/glyphs.py#Drawable`). Work repeated inside one run is done once: `variety` scans each distinct text once, `phrase-forms` reads the plugin tree once for both passes, `esm-reverts` builds the vanilla world once. `spell_env` runs a plain `just spell` recipe in its own process (`tools/checks/zygote.py#plan`), so spell keeps the loader's parse.
+Rule: A check skips a walk only behind a test that is a superset by construction, and a unit test still names a problem through the slow path: `glyphs` walks only a file whose raw bytes hold a character outside the font, or a JSON escape that could hide one (`tools/checks/glyphs.py#Drawable`). Work repeated inside one run is done once: `variety` scans each distinct text once, `phrase-forms` reads the plugin tree once for both passes, `esm-reverts` builds the vanilla world once; `load-order` branches copy-on-write (`tools/mods/merge.py#Merge.own`). `spell_env` runs a plain `just spell` recipe in its own process (`tools/checks/zygote.py#plan`), so spell keeps the loader's parse.
 
 Why: these walks and re-parses cost about 8 CPU seconds per `just check`, with no change to any output.
 

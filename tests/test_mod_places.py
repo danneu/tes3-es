@@ -279,5 +279,46 @@ class TrimTests(unittest.TestCase):
         self.assertEqual(kept[-1]['references'], [])
 
 
+def ids(state: merge.State) -> dict[str, list[str]]:
+    """Each topic's live line ids and its record's text, by topic key."""
+    return {key: [str(topic.record.get('text', ''))]
+            + [str(line.record['id']) for line in topic.order.final()]
+            for key, topic in sorted(state.topics.items())}
+
+
+class BranchTests(unittest.TestCase):
+    """`Merge.copy` shares the topics until one side changes one, so each
+    branch must end as a merge of its own files from the start would."""
+
+    def test_each_branch_ends_as_its_files_merged_alone(self) -> None:
+        start = merge.File('M.esm', [], [dial('t'), line('a', ''), line('b', 'a'),
+                                         dial('u'), line('u1', ''), dial('u', deleted=True)])
+        # `u` is erased but stays the current topic, so the INFO that opens
+        # each next file joins it, out of the store.
+        left = merge.File('L.esp', ['M.esm'], [
+            line('orphan', ''), dict(dial('t'), text='left'), line('c', 'a')])
+        right = merge.File('R.esp', ['M.esm'], [line('stray', 'u1'), dial('t'),
+                                                 line('b', ''), dial('v'), line('v1', '')])
+        last = merge.File('Z.esp', ['M.esm'], [line('more', ''), dial('t'), line('z', 'b')])
+        head = merge.Merge()
+        head.add(start)
+        # The side copied from changes first, so a merge that kept changing
+        # the topics it shares would show in the copy.
+        branch = head.copy()
+        head.add(right)
+        branch.add(left)
+        twig = branch.copy()
+        branch.add(right)
+        twig.add(last)
+        for merging, files in ((head, [start, right]), (branch, [start, left, right]),
+                               (twig, [start, left, last])):
+            alone = merge.load(files)
+            self.assertEqual(ids(merging.done()), ids(alone))
+            self.assertEqual(merging.done().problems, alone.problems)
+        self.assertEqual(ids(head.done())['t'], ['', 'b', 'a'])
+        # `t` is current when Z.esp opens, so `more` joins it first.
+        self.assertEqual(ids(twig.done())['t'], ['left', 'more', 'a', 'c', 'b', 'z'])
+
+
 if __name__ == '__main__':
     unittest.main()

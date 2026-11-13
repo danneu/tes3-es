@@ -235,6 +235,22 @@ class Merge:
     # The DELETED DIAL the current topic has outlived, if any record since
     # then has left it standing: an INFO now attaches to the wrong topic.
     erased: tuple[str, str] | None = None
+    # The topics this merge made since it last branched, by id (the objects
+    # held, so no id is reused): only these it changes in place. Any other
+    # topic a branch shares, and `own` copies it before a change.
+    owned: dict[int, Topic] = field(default_factory=dict)
+
+    def own(self, topic: Topic) -> Topic:
+        """The topic, or a copy of it this merge may change, put in the
+        store's place when the store holds the shared one."""
+        if id(topic) in self.owned:
+            return topic
+        mine = Topic(topic.record, topic.file, topic.order.copy())
+        self.owned[id(mine)] = mine
+        key = fold(topic.record.get('id'))
+        if self.state.topics.get(key) is topic:
+            self.state.topics[key] = mine
+        return mine
 
     def add(self, content: File) -> None:
         """Load one more content file, unless the engine refuses it."""
@@ -253,21 +269,15 @@ class Merge:
 
     def copy(self) -> Merge:
         """A merge to add to that leaves this one as it is; the records are
-        shared."""
-        topics: dict[str, Topic] = {}
-        by_id: dict[int, Topic] = {}
-        for key, topic in self.state.topics.items():
-            topics[key] = by_id[id(topic)] = Topic(topic.record, topic.file, topic.order.copy())
-        current = self.current
-        if current is not None:
-            current = by_id.get(id(current)) or Topic(current.record, current.file,
-                                                      current.order.copy())
-        state = State(dict(self.state.flat), topics, list(self.state.problems))
+        shared, and the topics until either merge changes one (`own`)."""
+        self.owned = {}
+        state = State(dict(self.state.flat), dict(self.state.topics), list(self.state.problems))
         return Merge(state, self.cells.copy() if self.cells is not None else None,
-                     set(self.seen), list(self.refused), current, self.erased)
+                     set(self.seen), list(self.refused), self.current, self.erased, {})
 
     def load(self, content: File) -> None:
         state = self.state
+        owned = self.owned
         current, erased = self.current, self.erased
         for rec in content.records:
             kind = rec.get('type')
@@ -283,6 +293,8 @@ class Merge:
                         f'{content.name}: INFO {rec.get("id")} follows the DELETED DIAL '
                         f'{erased[1]!r} of {erased[0]} and attaches to '
                         f'{current.record.get("id")!r}')
+                if id(current) not in owned:
+                    current = self.own(current)
                 current.order.insert(rec, content.name)
                 continue
             if kind == 'Dialogue':
@@ -294,7 +306,9 @@ class Merge:
                 found = state.topics.get(key)
                 if found is None:
                     found = state.topics[key] = Topic(rec, content.name)
+                    owned[id(found)] = found
                 else:
+                    found = self.own(found)
                     found.record = dict(found.record, **{k: v for k, v in rec.items()
                                                          if k != 'id'})
                     found.file = content.name
