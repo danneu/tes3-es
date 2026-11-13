@@ -117,9 +117,7 @@ earlier owner call go to the owner.
   off in the paste block; the plan's Status and C4 to C11 hold the
   results. They stay switched off: the game's `Morrowind.ini` enables
   only the three masters, so a player who changes nothing has them off
-  (owner, 2026-11-13; the shelved
-  `docs/plans/wip/261113-1144-official-plugins-on.md` holds what a
-  ticked plugin without our line loses). 0.0.9 says so in shorter
+  (owner, 2026-11-13). 0.0.9 says so in shorter
   player texts. Optional, not done: the full Firemoth trip and the
   EBQ_Artifact fight played by hand. A fresh clone needs, for each
   layer, `python3 -m tools.mods.source fetch --layer <layer>
@@ -134,11 +132,13 @@ earlier owner call go to the owner.
   with `tools/mods/merge.py#Merge`, 2026-11-13: 7 records, 4 lines and
   2 topics' order; clean without mods, and clean once the official
   files sit below). The notes tell that player to drag them down.
-  Next, owner's call: the pair plugins of the shelved
-  `docs/plans/wip/261113-1144-official-plugins-on.md` (D4), which the
-  launcher's own sorting would place right, so the step can go. Known
-  and left for the pair plugins: with Siege at Firemoth and Patch for
-  Purists, our documented order puts the chargen captain's "Soy %name"
+  Won't fix unless a player reports it (owner, 2026-11-13): the loss is
+  small and the drag note covers it. The fix would be a third plugin
+  per official plugin that masters both sides and restates what both
+  write, which adds files with warnings to every player's launcher
+  list; the deleted plan `261113-1144-official-plugins-on` in git holds
+  the design (D4). Also known and left: with Siege at Firemoth and
+  Patch for Purists, our documented order puts the chargen captain's "Soy %name"
   line of `greeting 1` before his "¿Dónde están tus papeles?" (the
   replay, and OpenMW's own list read through Lua's
   `core.dialogue.greeting`, 2026-11-13). The two papers hand-over lines
