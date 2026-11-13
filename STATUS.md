@@ -16,12 +16,14 @@ commit subject ends in its `RUN-A###` token.
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.0.8 is the current one: on 2026-11-13 it went up on GitHub
-(tag `v0.0.8`) and the owner uploaded it to Nexus Mods
-(https://www.nexusmods.com/morrowind/mods/60800), the core zip as the
-main file and the two mod zips as optional files. It adds the official
-plugins in Spanish, the `.cel` place names and the lean mod patches. Every
-layer shares one version (TOOL-0532).
+Release 0.0.9 is the current one: on 2026-11-13 it went up on GitHub
+(tag `v0.0.9`), the same day as 0.0.8. It changes no game text: its
+notes lead with the OpenMW launcher (TOOL-0638). The owner uploads it
+to Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core
+zip as the main file and the two mod zips as optional files, and pastes
+in the new description. 0.0.8 added the official plugins in Spanish, the
+`.cel` place names and the lean mod patches. Every layer shares one
+version (TOOL-0532).
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -117,10 +119,13 @@ earlier owner call go to the owner.
   only the three masters, so a player who changes nothing has them off
   (owner, 2026-11-13; the shelved
   `docs/plans/wip/261113-1144-official-plugins-on.md` holds what a
-  ticked plugin without our line loses). Unreleased: shorter player
-  texts for this step, for 0.0.9.
-- **Launcher-first install** (owner, 2026-11-13; TOOL-0638). Unreleased,
-  for 0.0.9: core's LEEME and the Nexus description lead with the OpenMW
+  ticked plugin without our line loses). 0.0.9 says so in shorter
+  player texts. Optional, not done: the full Firemoth trip and the
+  EBQ_Artifact fight played by hand. A fresh clone needs, for each
+  layer, `python3 -m tools.mods.source fetch --layer <layer>
+  "$MW_DATA/<plugin>"`.
+- **Launcher-first install** (owner, 2026-11-13; TOOL-0638). Released
+  in 0.0.9: core's LEEME and the Nexus description lead with the OpenMW
   launcher and keep the paste block as the manual route; core's folder
   gains `pegar-textos-y-fuente.cfg`. The two mod folders' notes and the
   description's mod section follow; the bundle keeps the paste route.
@@ -135,13 +140,9 @@ earlier owner call go to the owner.
   the same replay showed the chargen captain's lines of `greeting 1`
   in another order than the English game's under our documented order
   with Siege at Firemoth and Patch for Purists; not seen in game.
-  Do not paste the new description into the Nexus page before 0.0.9: it
-  names a file 0.0.8 lacks. The owner's launcher pictures are in `screenshots/`
-  and on the Nexus page; `screenshots/annotate.py` redraws the labelled
-  ones. Optional, not done: the full Firemoth trip and the
-  EBQ_Artifact fight played by hand. A fresh clone needs, for each
-  layer, `python3 -m tools.mods.source fetch --layer <layer>
-  "$MW_DATA/<plugin>"`.
+  The owner's launcher pictures are in `screenshots/` and on the Nexus
+  page, and the description shows two of them;
+  `screenshots/annotate.py` redraws the labelled ones.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
   name led to 117 renames; prose and signs follow. The cell table holds those names (TOOL-0630).
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
