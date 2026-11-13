@@ -131,15 +131,10 @@ earlier owner call go to the owner.
   time). A fresh clone needs, for each layer, `python3 -m
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
-  name led to 106 renames, made with `rename_cell.py`; prose and signs
-  follow. The cell table holds those names (TOOL-0630). Left, each
-  for the owner or that work:
-  "Solstheim, Domo" is the proper name Domme, which a clone cannot take
-  while the English record is deleted beside it; "Vivec, Hall
-  Underworks" is "Vivec, Planta Subterránea, Entrada"; the Gnisis Cave
-  Dwellings are "Cueva-Morada"; "Mina de X" in five mines against
-  "Mina X", where two are also topic ids; about a dozen lines say "Sala
-  del Consejo Telvanni/Hlaalu" where the cells say "Casa" and "Feudo".
+  name led to 117 renames, made with `rename_cell.py`; prose and signs
+  follow. The cell table holds those names (TOOL-0630). One is left for
+  the `.cel` work: "Solstheim, Domo" is the proper name Domme, which a
+  clone cannot take while the English record is deleted beside it.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
