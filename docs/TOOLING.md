@@ -888,8 +888,8 @@ Rejected: mtime alone (a tool can set it back); a stat cache kept between runs (
 
 ## TOOL-0526. No pre-commit hook; the committer runs `just precommit` (2026-10-25)
 
-Rule: The repository has no git hook. Before a commit, the committer runs
-`just precommit` and sees it pass (TOOL-0440). A receipt still records the tree it
+Rule: The repository has no git hook. Before a commit that a check reads, the committer runs
+`just precommit` and sees it pass (TOOL-0440); plain prose docs need none (owner, 2026-11-13: it is slow). A receipt still records the tree it
 verified and the outside inputs (`tools/checks/runner.py#execute`), and
 the unit tests still run git with every `GIT_*` variable removed and an
 isolated config.
