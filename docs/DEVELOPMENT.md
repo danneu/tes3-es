@@ -191,7 +191,8 @@ folder of its own: its plugin with its `.cel`, and its errata when it has
 one, ship in its parent's folder and in the bundle, and each one's `content=` line is
 written commented out, after every live one, for the player who has the
 English plugin to uncomment (TOOL-0620).
-A draft one ships nothing.
+A draft one ships nothing, and neither does one whose plugin would do
+nothing: no record, no `.cel` rows and no errata (TOOL-0637).
 
 A plugin of a mod layer is built for the one English version its pin
 records, so every `LEEME.txt` that names a mod layer writes its version as

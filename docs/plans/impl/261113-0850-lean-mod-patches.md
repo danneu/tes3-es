@@ -618,10 +618,28 @@ español: no muestra texto." With option A no player text changes.
   problems, `load-order` 0 problems, `layer-clash` 0 clashes and 0 stale
   with C3's kept counts; `errata-base` 0 problems. No keep row went
   stale.
-- [ ] C6. feat(release): a mod layer whose plugin would do nothing ships
+- [x] C6. feat(release): a mod layer whose plugin would do nothing ships
   none. D13, PO10; lands after C4 and before C5. Orchestrator texts:
   DEC-0612's D13 sentence; with option B of owner call 4, the player
   texts of Owner texts. Owner call 4 before it.
+  TOOL-0637. The release decides, not the pack:
+  `tools/mods/release.py#shipped` lists nothing for a mod layer whose
+  built plugin is a header alone (`#header_only`, read from the file's
+  record heads) with no cell-names rows and no errata.
+  `tools/build/release.py#copy_riders` and `#assemble_bundle` skip such a
+  layer (no file, clip, `content=` line or `@OPTIONAL@` row), so
+  `#example` refuses a page that lists it; `tools/mods/release.py#assemble`
+  refuses a layer with a folder of its own. The pack still writes the
+  plugin, so `headers`, `script-compile`, `merge-order`, `layer-clash` and
+  `just play` read it unchanged, and neither `headers` nor the release
+  needs a failure for a header-only plugin: it cannot ship. Deviation
+  from D13: the pack cannot drop the plugin, since the errata, built
+  after it, masters it and reads its size
+  (`tools/build/errata.py#erratas`). Results (2026-11-13): PO10 in
+  `tests/test_release.py` and `tests/test_overlay.py`; `header_only` is
+  true for a tes3conv header alone and false for every plugin under
+  `out/`; every release folder and the bundle, staged before and after,
+  hold the same files with the same hashes.
 - [ ] C5. docs: record PO7, PO8 and PO11 in this plan and STATUS.
   Orchestrator texts: none.
 

@@ -20,6 +20,17 @@ from tools.mods import source as mod_source
 HEADER = '# layer\tversion\tsha256\tnote\n'
 
 
+def record(tag: bytes, body: bytes) -> bytes:
+    """One plugin record: its tag, its body's size, eight bytes of flags,
+    then the body."""
+    return tag + len(body).to_bytes(4, 'little') + bytes(8) + body
+
+
+def tes3(count: int) -> bytes:
+    """A plugin file: a TES3 header, then `count` records."""
+    return record(b'TES3', b'HEDR' + bytes(304)) + record(b'STAT', b'NAME') * count
+
+
 class ReleaseTests(unittest.TestCase):
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -492,6 +503,62 @@ class BundleTests(unittest.TestCase):
         write(tree.place('pfp', 'cell-names'), '# none yet\n')
         (tree.out('pfp') / 'P (es).cel').unlink()
         self.assertFalse((release.stage(tree, 'pfp').folder / 'P (es).cel').exists())
+
+    def test_a_mod_layer_whose_plugin_would_do_nothing_ships_none(self) -> None:
+        # plan/261113-0850/D13, PO10: no file, no line, no notes row, no clip.
+        layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
+                           in_parent=True)
+        tree = layout.Tree(self.root)
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        write(tree.place('off', 'audio') / 'a/m/O1.mp3', 'clip')
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True, capture_output=True)
+        plugin = tree.out('off') / 'O (es).esp'
+        plugin.parent.mkdir(parents=True)
+        plugin.write_bytes(tes3(1))
+        shipping = [release.stage(tree, 'core'), release.stage_bundle(tree, 'core-completo')]
+        self.assertEqual([(i.folder / 'O (es).esp').is_file() for i in shipping], [True, True])
+        plugin.write_bytes(tes3(0))
+        for item in (release.stage(tree, 'core'), release.stage_bundle(tree, 'core-completo')):
+            with self.subTest(folder=item.name):
+                # Staged afresh, so the earlier copy is gone.
+                self.assertFalse((item.folder / 'O (es).esp').exists())
+                self.assertFalse((item.folder / 'Sound/Vo/a/m/O1.mp3').exists())
+                text = (item.folder / 'pegar-en-openmw.cfg').read_text()
+                self.assertNotIn('O (es)', text)
+                self.assertNotIn(release.mod_release.OPTIONAL_NOTE, text)
+        self.assertEqual((release.stage(tree, 'core').folder / 'LEEME.txt').read_text(),
+                         'usa:\n\n')
+        # The description's example may not list it.
+        page = tree.place('core', 'nexus') / 'description.bbcode'
+        lines = [f'content={name}' for name in
+                 ['M.esm', 'P.esm', 'E.ESP', 'O.esp', 'M (es).esp', CORE_ERRATA, 'P (es).esp',
+                  PFP_ERRATA, 'E (es).esp']]
+        write(page, '\n'.join(lines + ['#content=O (es).esp']) + '\n')
+        release.stage_bundle(tree, 'core-completo')
+        write(page, '\n'.join(lines + ['content=O (es).esp']) + '\n')
+        with self.assertRaisesRegex(ValueError, r'no layer ships O \(es\)\.esp'):
+            release.stage_bundle(tree, 'core-completo')
+        page.unlink()
+        # A cell-names row or an errata keeps the header-only plugin: the
+        # `.cel` loads only beside it, and the errata masters it.
+        write(tree.place('off', 'cell-names'), 'Hall\tSala\n')
+        write(tree.out('off') / 'O (es).cel', 'Hall\tSala\r\n')
+        self.assertTrue((release.stage(tree, 'core').folder / 'O (es).esp').is_file())
+        tree.place('off', 'cell-names').unlink()
+        (tree.out('off') / 'O (es).cel').unlink()
+        errata = 'O - correcciones extra (es).esp'
+        write(tree.out('off') / errata, 'e')
+        folder = release.stage(tree, 'core').folder
+        self.assertEqual([(folder / name).is_file() for name in ('O (es).esp', errata)],
+                         [True, True])
+
+    def test_a_standalone_mod_layer_whose_plugin_would_do_nothing_is_refused(self) -> None:
+        # Its zip would hold no plugin (plan/261113-0850/D13).
+        (self.tree.out('ed') / 'E (es).esp').write_bytes(tes3(0))
+        with self.assertRaisesRegex(ValueError, r'layer ed: E \(es\)\.esp would hold no record'):
+            release.stage(self.tree, 'ed')
+        self.assertNotIn('E (es).esp', (release.stage_bundle(self.tree, 'core-completo').folder
+                                        / 'pegar-en-openmw.cfg').read_text())
 
     def test_a_missing_errata_build_is_an_error(self) -> None:
         (self.tree.out('core') / CORE_ERRATA).unlink()

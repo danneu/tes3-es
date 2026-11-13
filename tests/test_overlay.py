@@ -118,6 +118,18 @@ class RecordsTests(unittest.TestCase):
                  interior('Hall', [ref('lamp', 5, 0), ref('chair', 1, 1, scale=2.0)])]
         self.assertEqual(overlay.records(built, english, 300, NO_CORE)[1:], [])
 
+    def test_a_mod_the_build_only_restates_ships_its_header_alone(self) -> None:
+        # plan/261113-0850/D13, PO10: such a plugin would do nothing, so the
+        # release ships none (tools/mods/release.py#shipped); a pin whose
+        # record the build changes ships it again.
+        english = merge.File('Mod.ESP', ['M.esm'], [HALL, grid('Hall'), ROCK])
+        built = [{'type': 'Header', 'masters': [['M.esm', 100]]}, HALL, grid('Hall'), ROCK]
+        records = overlay.records(copy.deepcopy(built), english, 300, NO_CORE)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]['num_objects'], 0)
+        built[3] = dict(ROCK, mesh='roca.nif')
+        self.assertEqual(overlay.records(built, english, 300, NO_CORE)[1:], [built[3]])
+
     def test_a_world_record_the_build_changes_is_refused(self) -> None:
         cases: list[tuple[str, int, Record]] = [
             ('Cell:int:hall', 3, interior('Hall', [ref('chair', 1, 1, scale=2.0),

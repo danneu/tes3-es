@@ -15,7 +15,9 @@ their .top and .cel files (`copy_companions`, which every folder's plugins
 go through), its tracked assets, `LEEME.txt`, `VERSION` and
 `pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
 from tools/mods/release.py#assemble. A mod layer that ships inside its
-parent's folder (`copy_riders`) has no folder, zip or row of its own. The bare form also assembles the
+parent's folder (`copy_riders`) has no folder, zip or row of its own. A
+mod layer whose plugin would do nothing ships no file and no line
+(tools/mods/release.py#shipped, plan/261113-0850/D13). The bare form also assembles the
 bundle when the root layer keeps an errata log (`Tree.bundle`,
 plan/261111-1730/D5): every layer's zip content in one folder, with one
 `LEEME.txt` and one paste block (`assemble_bundle`). Each zip ships its
@@ -291,10 +293,14 @@ def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[
     (`copy_companions`), errata and clips of each mod layer that ships
     inside the layer's folder (tools/layout.py#Tree.riders,
     plan/261112-1236/D2). Returns each one's English plugin and the files
-    its player loads, in load order."""
+    its player loads, in load order. A layer whose plugin would do nothing
+    (tools/mods/release.py#shipped) ships none of them and is not
+    returned, so no paste block or notes name it."""
     found: list[tuple[str, list[str]]] = []
     for item in layout.riders(layer):
-        plugins = layout.shipped(item.id)
+        plugins = mod_release.shipped(layout, item.id)
+        if not plugins:
+            continue  # plan/261113-0850/D13: no line, so no clip plays
         for plugin in plugins:
             copy_built(layout, layout.out(item.id) / plugin, folder)
             copy_companions(layout, item.id, plugin, folder)
@@ -310,7 +316,9 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     (tools/mods/release.py#copy_audio), with the bundle's own LEEME.txt and
     a paste block whose content= lines keep the zips' blocks' order. The
     root's riders (`copy_riders`) come last, commented out, so one a player
-    enables loads after every mod layer it is declared `after`."""
+    enables loads after every mod layer it is declared `after`. A mod layer
+    that ships nothing (tools/mods/release.py#shipped) is left out, so the
+    description's example must not list it (`example`)."""
     root = layout.layer()
     name = layout.bundle()
     if name is None:
@@ -318,9 +326,10 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     copy_translation(layout, root.id, folder)
     content = layout.shipped(root.id)
     for item in layout.mods():
-        if item.in_parent:
+        plugins = [] if item.in_parent else mod_release.shipped(layout, item.id)
+        if not plugins:
             continue
-        for plugin in layout.shipped(item.id):
+        for plugin in plugins:
             copy_built(layout, layout.out(item.id) / plugin, folder)
             copy_companions(layout, item.id, plugin, folder)
             content.append(plugin)

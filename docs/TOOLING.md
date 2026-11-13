@@ -1612,3 +1612,11 @@ Rule: `tools/mods/overlay.py#records` writes no world record (`#WORLD`), and no 
 Why: a restated cell or record undoes what any plugin between the English mod and ours changed (DEC-0626's pen doors). Core may load after the English mod, so what core writes is restated. A `.cel` row names a cell whatever plugin defines it.
 
 Rejected: thinning dialogue (a line not restated keeps the English mod's place, plan/261111-1152/E5); dropping records in the build (every built-record reader would meet gaps).
+
+## TOOL-0637. A mod plugin that would do nothing ships nowhere (2026-11-13, plan/261113-0850, extends TOOL-0636)
+
+Rule: the release judges each mod layer on its build (`tools/mods/release.py#shipped`). A plugin that holds no record after its header (`#header_only`), in a layer with no cell-names rows and no errata, ships no file, no `content=` line and no notes row, nor the layer's clips; the bundle and the description's example leave it out (`tools/build/release.py#example`). A layer with a folder of its own stops the release instead. The pack and every check still see the plugin.
+
+Why: the owner's rule that a Spanish mod patch doing nothing is dropped (DEC-0612). A `.cel` loads only beside its plugin, and an errata masters it.
+
+Rejected: no plugin from the pack (the errata, built after it, masters the plugin and reads its size); a hand list of empty layers (it goes stale with a pin).

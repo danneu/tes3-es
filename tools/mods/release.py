@@ -13,7 +13,8 @@ before core's plugins or the English mod, and the layer's own voice
 clips, the tracked files of its `audio` part (plan/261103-1304/D6): each
 sits on a path only the layer's
 lines play, so none shadows one of core's (tools/checks/voice_text.py).
-It ships no ini text, font or other assets: those are core's.
+It ships no ini text, font or other assets: those are core's. A plugin
+that would do nothing ships nowhere (`shipped`, plan/261113-0850/D13).
 `just release` checks, assembles, records and zips it
 (tools/build/release.py); a draft layer is refused there (plan D6 of
 docs/plans/20261023-pfp-replacement-layer.md).
@@ -27,6 +28,7 @@ import subprocess
 
 from tools.layout import Tree
 from tools.mods import source as mod_source
+from tools.tree import cell_table
 
 # A mod layer's English version in player notes: `@MOD_VERSION:<layer>@`.
 MOD_VERSION = re.compile(r'@MOD_VERSION:([^@\s]*)@')
@@ -120,13 +122,49 @@ def block(name: str, version: str, plugins: list[str], parent: str, mod: str) ->
     ]) + '\n'
 
 
+def header_only(path: Path) -> bool:
+    """Whether the plugin at `path` is a TES3 header and nothing more. Each
+    record starts with a 16-byte head, its tag and then its body's size, so
+    a file that ends with its header holds no record."""
+    with path.open('rb') as stream:
+        head = stream.read(16)
+    return len(head) == 16 and head[:4] == b'TES3' \
+        and path.stat().st_size == 16 + int.from_bytes(head[4:8], 'little')
+
+
+def shipped(layout: Tree, layer: str) -> list[str]:
+    """What the layer's player loads (tools/layout.py#Tree.shipped), but
+    nothing for a mod layer whose plugin would do nothing
+    (plan/261113-0850/D13): its built plugin holds no record after the
+    header, and the layer has no cell-names rows and no errata. A `.cel`
+    loads only beside a content file, and an errata masters the plugin, so
+    either keeps it. It is judged on each build, so a pin that adds a
+    record ships the plugin again. A missing build is left to the copy,
+    which names it."""
+    item = layout.layer(layer)
+    files = layout.shipped(item.id)
+    if item.overlay is None or files != [item.overlay]:
+        return files
+    plugin = layout.out(item.id) / item.overlay
+    if not plugin.is_file() or not header_only(plugin) \
+            or cell_table.rows_of(item.id, layout):
+        return files
+    return []
+
+
 def assemble(layout: Tree, layer: str, folder: Path) -> None:
     """Write the mod layer's player folder at `folder`, which must not exist;
-    a missing build is a ValueError."""
+    a missing build is a ValueError, and so is a layer that ships nothing
+    (`shipped`), since its zip would hold no plugin."""
     item = layout.layer(layer)
     if item.overlay is None or item.parent is None:
         raise ValueError(f'layer {item.id} is no mod layer')
-    plugins = layout.shipped(item.id)
+    plugins = shipped(layout, item.id)
+    if not plugins:
+        raise ValueError(f'layer {item.id}: {item.overlay} would hold no record, and the layer '
+                         'has no cell-names rows and no errata, so it ships nothing '
+                         '(plan/261113-0850/D13); a layer with a folder of its own cannot '
+                         'release empty')
     for plugin in plugins:
         built = layout.out(item.id) / plugin
         if not built.is_file():
