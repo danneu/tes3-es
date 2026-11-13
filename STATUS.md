@@ -136,8 +136,9 @@ earlier owner call go to the owner.
   in another order than the English game's under our documented order
   with Siege at Firemoth and Patch for Purists; not seen in game.
   Do not paste the new description into the Nexus page before 0.0.9: it
-  names a file 0.0.8 lacks. The owner's labelled launcher pictures are
-  in `screenshots/` (untracked). Optional, not done: the full Firemoth trip and the
+  names a file 0.0.8 lacks. The owner's launcher pictures are in `screenshots/`
+  and on the Nexus page; `screenshots/annotate.py` redraws the labelled
+  ones. Optional, not done: the full Firemoth trip and the
   EBQ_Artifact fight played by hand. A fresh clone needs, for each
   layer, `python3 -m tools.mods.source fetch --layer <layer>
   "$MW_DATA/<plugin>"`.
