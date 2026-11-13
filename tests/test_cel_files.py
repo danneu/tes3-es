@@ -1,5 +1,5 @@
-"""The root layer's `.cel` files, built from its cell-names table
-(plan/261112-1826)."""
+"""A layer's `.cel` files, built from its own cell-names table
+(plan/261112-1826, plan/261113-0007)."""
 import contextlib
 import importlib.util
 import io
@@ -81,16 +81,23 @@ class CelFilesTest(unittest.TestCase):
         self.assertIn('cell-names.tsv:2', stderr.getvalue())
         self.assertEqual(list(self.out.glob('*.cel')), [])
 
-    def test_a_mod_layer_is_refused(self) -> None:
-        # D9: its plugins list is empty, so a build would write nothing and
-        # say nothing.
+    def test_a_mod_layer_writes_its_own_rows_beside_its_overlay(self) -> None:
+        # plan/261113-0007/PO4: OpenMW reads `<content file stem>.cel`, and
+        # core's rows load from core's own files.
         self.table('A\tUno\n')
-        stderr = io.StringIO()
-        with contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(cel_files.main(['build', '--layer', 'mod',
-                                             '--out', str(self.out)]), 1)
-        self.assertIn('mod is not the root layer', stderr.getvalue())
-        self.assertFalse(self.out.exists())
+        write(self.tree.place('mod', 'cell-names'), '# why\nM Hall\tSala de M\n')
+        self.assertEqual([p.name for p in cel_files.build('mod', self.out)], ['M (es).cel'])
+        self.assertEqual((self.out / 'M (es).cel').read_bytes(), b'M Hall\tSala de M\r\n')
+
+    def test_a_mod_layer_without_rows_writes_none_and_removes_a_stale_one(self) -> None:
+        self.table('A\tUno\n')
+        stale = write(self.out / 'M (es).cel', 'old')
+        self.assertEqual(cel_files.build('mod', self.out), [])
+        self.assertFalse(stale.exists())
+        write(self.out / 'M (es).cel', 'old')
+        write(self.tree.place('mod', 'cell-names'), '# no rows yet\n')
+        self.assertEqual(cel_files.build('mod', self.out), [])
+        self.assertEqual(list(self.out.glob('*.cel')), [])
 
 
 if __name__ == '__main__':

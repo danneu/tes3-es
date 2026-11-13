@@ -179,5 +179,54 @@ class UnnamedExteriorTest(unittest.TestCase):
         self.assertIn("shown", kinds(run(table)))
 
 
+MOD: list[Record] = [
+    interior("Firemoth, Keep"),
+    interior("Firemoth, Mine"),
+    interior(TRADEHOUSE),
+    exterior(9, "Firemoth"),
+    region("firemoth region", "Firemoth Region"),
+]
+MOD_TABLE = ("Firemoth Region\tRegión de Firemoth\n"
+             "Firemoth, Keep\tFiremoth, Torreón\n")
+SHOWN = ["Región de la Costa Amarga", "Seyda Neén", "Seyda Neen, Casa de Arrille",
+         "Guarida Vor, Interior"]
+
+
+def run_mod(table: str = MOD_TABLE, held: dict[str, str] | None = None) -> list[cn.Problem]:
+    rows, problems = cn.parse(table.encode("utf-8"), "cell-names.tsv")
+    return problems + cn.mod_lasting(rows, ENGLISH, MOD, held or {}, SHOWN)
+
+
+class ModLayerTest(unittest.TestCase):
+    """plan/261113-0007/PO3: a mod layer's row keys a cell or region its mod
+    adds and no master spells, and shows a name nothing else shows."""
+
+    def test_the_mods_own_interior_and_region_pass(self) -> None:
+        self.assertEqual(run_mod(), [])
+
+    def test_a_master_key_is_refused(self) -> None:
+        found = run_mod(MOD_TABLE + f"{TRADEHOUSE.lower()}\tCasa\n")
+        self.assertIn("key", kinds(found))
+        self.assertIn("core's .cel loads first", found[0].detail)
+
+    def test_a_key_another_layer_holds_is_refused(self) -> None:
+        found = run_mod(held={"firemoth, keep": "other"})
+        self.assertEqual(kinds(found), ["key"])
+        self.assertIn("layer other", found[0].detail)
+
+    def test_a_name_the_mod_does_not_give_is_refused(self) -> None:
+        self.assertEqual(kinds(run_mod(MOD_TABLE + "Firemoth, keep2\tX\n")), ["key"])
+
+    def test_a_value_shown_elsewhere_is_refused(self) -> None:
+        for value in ("seyda neén", "Firemoth, Mine", "Firemoth Region", "Región de Firemoth"):
+            with self.subTest(value=value):
+                table = MOD_TABLE.replace("\tFiremoth, Torreón", f"\t{value}")
+                self.assertEqual(kinds(run_mod(table)), ["shown"])
+
+    def test_an_unsorted_row_is_refused(self) -> None:
+        first, second = MOD_TABLE.splitlines(keepends=True)
+        self.assertEqual(kinds(run_mod(second + first)), ["order"])
+
+
 if __name__ == "__main__":
     unittest.main()

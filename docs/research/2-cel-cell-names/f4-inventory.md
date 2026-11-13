@@ -84,10 +84,10 @@ from its pinned source (`tools/mods/cells.py#World.cell`). The sources
 | masterindex | 3 | 0 | 0 | 0 | 0 | 1 | 0 |
 | expansion-delay | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
 
-- `layers/firemoth/cells.tsv` names the 10 new Firemoth interiors and
-  `layers/areaeffectarrows/cells.tsv` the one new Vivec shop
-  (TOOL-0623). They are the only tracked English -> Spanish cell rows in
-  the tree.
+- Firemoth's cells.tsv named the 10 new Firemoth interiors and
+  AreaEffectArrows' the one new Vivec shop. They were the only tracked
+  English -> Spanish cell rows in the tree; at roadmap C2 they became
+  each layer's `cell-names` table (TOOL-0635).
 - Firemoth's store translated the mod's region "firemoth region" to
   "Región de Firemoth" in its `Region.json`, deleted at roadmap C1
   (DEC-0634); git keeps it.
@@ -238,12 +238,12 @@ job but must read the name from the table before the records revert).
 | --- | ---: | --- |
 | `layers/core/keep/cell-refs-keep.tsv` | 2 (`Todd's Interior Wonderland`, dead in English too; `dbattackScriptOLD`, an English Tribunal script no plugin overrides) | DELETE with the check: the first is vanilla's own dead value, and the second names "Seyda Neen, Census and Excise Office", which exists again once the English cell stays live |
 | `layers/core/keep/cell-parity-keep.tsv` | 0 | DELETE |
-| `layers/pfp/keep/cell-parity-keep.tsv` | 1 (PfP's Holamayan deviation) | DELETE |
+| PfP's `cell-parity-keep.tsv` | 1 (PfP's Holamayan deviation) | DELETE (done at C2) |
 | `layers/pfp/overrides.tsv` row `cell 5 Monasterio Holamayan` | 1 | DELETE: the English NotCell "Holamayan" covers what it covers in English |
 | `layers/core/keep/esm-drift-keep.tsv` header | mentions renamed cells | SHRINK the comment |
 | `layers/core/tables/errata.tsv` Cell rows | 4 | KEEP, rekeyed (section 4) |
 | `layers/core/tables/case-exceptions.tsv` | policy "Cell names ... only through rename_cell.py", policy "Shop and tavern signs", `gmst ^sStartCell(Error)?$`, `name` rows for signs | SHRINK the cell-name policy wording; KEEP the sign rows; `sStartCell` is the owner's call (OpenMW never reads it) |
-| `layers/firemoth/cells.tsv`, `layers/areaeffectarrows/cells.tsv` | 10, 1 | KEEP, repurposed: already `english<TAB>spanish`, they become the source of each mod's `.cel` |
+| Firemoth's and AreaEffectArrows' `cells.tsv` | 10, 1 | KEEP, repurposed (done at C2, TOOL-0635): each is its layer's `cell-names` table, the source of its overlay's `.cel` |
 | Core's `.cel` source table | does not exist | NEW: 1249 rows from `f4_map.py` plus the 2 Vor Lair rows (fewer under region option A) |
 
 ### Tests
@@ -282,11 +282,11 @@ job but must read the name from the table before the records revert).
 | TOOL-0549 (`just changed` lists interior cell names) | SHRINK: list table row changes |
 | TOOL-0584 (mentions a DELETED cell) | KEEP; reread when slicing |
 | TOOL-0614 | KEEP |
-| TOOL-0623 (`cells.tsv` names a mod's new interiors as a second cell) | SHRINK: the rows feed the mod's `.cel`; the build stops renaming and emptying the cell |
+| The `cells.tsv` entry (a mod's new interiors named as a second cell) | REPLACED by TOOL-0635 at C2 |
 | TOOL-0627 (errata judges a cell reference) | SHRINK: English name, master RefNum |
 | DEV-CORE-4 | DELETE; what ships beside the records (`.cel`) is listed as `.top` is under DEV-CORE-14 and esm-reverts' `NOT_READ` |
 | DEV-CORE-2 (bytecode; "renamed cell and topic ids") | SHRINK: topics only |
-| DEV-CORE-19 (a mod layer takes core's renames) | SHRINK: topics only |
+| DEV-CORE-19 (a mod layer takes core's renames) | SHRINK: topics only (done at C2) |
 | DEV-PFP-6 | SHRINK: topics only |
 | PfP's references on core's clone | DELETE (done at C1) |
 | PfP's one NotCell naming the monastery alone | DELETE (done at C1) |

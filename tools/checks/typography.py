@@ -459,11 +459,16 @@ def json_records(path: Path) -> list[dict[str, Any]]:
 
 
 def mod_texts(layer: str) -> Iterator[Text]:
-    """A mod layer's own Spanish, its store's owned strings
-    (tools/mods/store.py), each with the English of its source string from
-    the build's strings report; a string taken from core is checked there."""
+    """A mod layer's own Spanish: its cell-names rows and its store's owned
+    strings (tools/mods/store.py), each string with the English of its
+    source string from the build's strings report; a string taken from core
+    is checked there."""
     from tools.mods import generate, store
     layout = tree()
+    # The layer's own Spanish cell names, which its `.cel` shows (TOOL-0635);
+    # no aligned pair holds their English.
+    for record, name in cell_table.texts(layer):
+        yield Text(record, 'name', name, None)
     own = store.own_texts(layout, layer)
     if not own:
         return

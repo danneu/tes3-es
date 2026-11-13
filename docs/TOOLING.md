@@ -585,7 +585,7 @@ Rejected: a separate check, which would repeat the pairing of re-created infos; 
 
 ## TOOL-0480. Mod layer tooling and checks (2026-10-23)
 
-Rule: `tools/mods/` pins, fetches, generates and releases a mod layer (`just mod-fetch`, `just mod-pin`). `just check` runs each mod layer's set after core's under one receipt, as `<layer>:<check>`: `mod-source` (the pin, naming changed records), build, `mod-coverage` (every visible string is its row's Spanish; the exact record set), `esm-reverts` and `cell-parity` against masters plus the mod, `load-order` (OpenMW's merge of the release order: no resurrected topic, no English left live), `layer-clash`, spell and typography. A missing source fails. The fingerprint holds each source's hash; check-quick may reuse these checks (TOOL-0522).
+Rule: `tools/mods/` pins, fetches, generates and releases a mod layer (`just mod-fetch`, `just mod-pin`). `just check` runs each mod layer's set after core's under one receipt, as `<layer>:<check>`: `mod-source` (the pin, naming changed records), build, `mod-coverage` (every visible string is its row's Spanish; the exact record set), `esm-reverts` against masters plus the mod, `cell-names`, `load-order` (OpenMW's merge of the release order: no resurrected topic, no English left live), `layer-clash`, spell and typography. A missing source fails. The fingerprint holds each source's hash; check-quick may reuse these checks (TOOL-0522).
 
 Why: a core change can break a layer unseen, and the source sits outside git.
 
@@ -649,7 +649,7 @@ Rejected: one master at a time (the engine merges across them); moving the share
 
 ## TOOL-0489. A mod layer's cells land on the parent's renamed cells (2026-10-24)
 
-Rule: the generator writes a mod's Cell and PathGrid records under the parent's names (tools/mods/cells.py): a renamed interior's under its clone, each vanilla reference on the RefNum of the clone's reference that re-creates it (tools/checks/check_esm_reverts.py#clone_refs, by object and position), an added one on the mod's index; an exterior's name, a door's destination and a path grid's cell are the parent's. `esm-reverts` pairs each reference with the source's (`world_diff`), `cell-parity` checks exact cell names, and `load-order` replays the cells (tools/mods/merge.py#load_cells): parent names, nothing back under an English name, no RefNum in two cells. Amends TOOL-0480.
+Rule: the generator writes a mod's Cell and PathGrid records under the parent's names (tools/mods/cells.py): a renamed interior's under its clone, each vanilla reference on the RefNum of the clone's reference that re-creates it (tools/checks/check_esm_reverts.py#clone_refs, by object and position), an added one on the mod's index; an exterior's name, a door's destination and a path grid's cell are the parent's. `esm-reverts` pairs each reference with the source's (`world_diff`), and `load-order` replays the cells (tools/mods/merge.py#load_cells): parent names, nothing back under an English name, no RefNum in two cells. Amends TOOL-0480.
 
 Why: OpenMW never erases a DELETED cell and lets a later reference undelete one by RefNum, so the mod's English records resurrect core's stubs (plan G7, I3).
 
@@ -1550,14 +1550,6 @@ Rejected: one extra zip (a second download and paste block); a block that enable
 
 **Rejected.** Keeping every module whole (TOOL-0523's choice). Rewriting the slow tests first: the split helps at once.
 
-## TOOL-0623. A mod layer names the interiors its mod adds in `cells.tsv` (2026-11-12, plan/261112-1236/C6)
-
-**Rule.** A row of `layers/<id>/cells.tsv` (`english<TAB>spanish`) gives a Spanish name to an interior the mod itself adds (`tools/mods/cells.py#read_own`). The build writes the cell, its path grid and every door into it under that name. The shipped plugin empties the English cell: the mod's header, each reference deleted, the grid deleted. The build refuses a row for a cell the masters or core hold, or a name already taken.
-
-**Why.** AreaEffectArrows adds a shop and Siege at Firemoth ten interiors. With no rename the door and the map said "Vivec, Aradraen: Fletcher" under a banner reading "Aradraen: Flechera". An interior's name is its identity, so a rename is a second cell until research/2 roadmap C2 makes it a `.cel` row, as DEC-0634 did for core.
-
-**Rejected.** Leaving new cells in English. Not yet done: a prefix-matched value (a Cell filter, GetPCCell) that names such a cell; no plugin has one yet.
-
 ## TOOL-0624. A mod layer carries its mod's land and new journals (2026-11-12, plan/261112-1236/C7)
 
 **Rule.** A Landscape record is keyed by its grid and copied as the mod has it (`tools/mods/merge.py#flat_key`); its texture indices count the same file's LandscapeTexture records, which the plugin restates too. A journal the parent lacks is the mod's record under its own id, with no `topics.tsv` row (`tools/mods/generate.py#Generator.dialogue`). In `load-order`'s replay of several layers, a layer's order is compared only among the lines its plugin writes.
@@ -1592,15 +1584,15 @@ Rejected: a deleted stub of the English topic in the plugin (a logic change the 
 
 ## TOOL-0630. Core's cell names are a tracked table that `cell-names` checks (2026-11-12, plan/261112-1733, plan/261112-1826)
 
-Rule: `layers/core/tables/cell-names.tsv` maps each interior, named exterior and region of the masters, and `sDefaultCellname`, whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`, plan/261112-2155/D5). It is an inherited part; the build writes core's plugins' `.cel` from it (`tools/tree/cel_files.py`), which the release ships. The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. A cell rename edits its row (DEC-0634).
+Rule: `layers/core/tables/cell-names.tsv` maps each interior, named exterior and region of the masters, and `sDefaultCellname`, whose shown name differs to that name, keyed on the last master record's spelling (`tools/tree/cell_names.py`, plan/261112-2155/D5). It is an inherited part; the build writes core's plugins' `.cel` from it (`tools/tree/cel_files.py`), which the release ships; a mod layer has its own (TOOL-0635). The `cell-names` gate checks its format, keys, values, order, and that no two cells show one name. A cell rename edits its row (DEC-0634).
 
 Why: OpenMW shows a cell's name from a `.cel` row keyed exactly on its English name (research/2/F1, F7). The records were the only copy of that map, read three ways.
 
-Rejected: the drift test inside `cell-parity`, which goes first; a marker column for hand rows; one table per plugin; the mod layers' `cells.tsv`, whose rule is the opposite.
+Rejected: the drift test inside `cell-parity`, which goes first; a marker column for hand rows; one table per plugin.
 
 ## TOOL-0632. Tools take a Spanish cell name from the table, never from a Cell record (2026-11-12, plan/261112-1915, extends TOOL-0630)
 
-Rule: a tool that needs a Spanish cell name asks `tools/tree/cell_table.py` for one of two answers. A tool that checks text we wrote (spell, variety, typography, bookart, glyphs) takes the table's values, as `Cell:<name>`. A tool that needs every name a player reads (protect, the sign rule of sentence case) takes every shown name: each master interior and named exterior, its row's value or else its own name (`tools/tree/cell_names.py#shown`). `just changed` diffs the table's rows.
+Rule: a tool that needs a Spanish cell name asks `tools/tree/cell_table.py` for one of two answers. A tool that checks text we wrote (spell, variety, typography, bookart, glyphs) takes the table's values, as `Cell:<name>`. A tool that needs every name a player reads (protect, the sign rule of sentence case) takes every shown name: each interior and named exterior of the masters and, for a mod layer, of its mod, its row's value or else its own name (`tools/tree/cell_names.py#shown`). `just changed` diffs the table's rows.
 
 Why: at research/2 roadmap C1 the Cell records go back to English, and a tool reading their names would go blind without failing (research/2/F11).
 
@@ -1613,3 +1605,11 @@ Rule: `esm-reverts` compares every cell value with the master's in the same plac
 Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12).
 
 Rejected: a ratchet; cell-parity's cover; a new check.
+
+## TOOL-0635. A mod layer's cells keep its mod's names; its `.cel` shows the Spanish (2026-11-13, plan/261113-0007)
+
+Rule: a mod layer's records keep its English mod's cell names. Its `layers/<layer>/tables/cell-names.tsv` holds a row for each interior, named exterior or region the mod adds that no master spells (`tools/tree/cell_names.py#mod_lasting`); a master's spelling is a `key` problem, since core's `.cel` loads first and wins. Pack writes the rows to `<overlay stem>.cel` beside the overlay (`tools/tree/cel_files.py#write`); every release path copies it, and a layer with rows whose file is missing stops the release. A layer with no rows ships none.
+
+Why: a renamed interior doubled the English one under OpenMW (research/2 F10); the `.cel` shows a name with no record (F3).
+
+Rejected: keeping `cells.tsv` beside the table (two lists of one name).

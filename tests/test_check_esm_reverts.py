@@ -815,8 +815,8 @@ class DeclaredTests(unittest.TestCase):
         Scenario: a new layer NEW, Patch for Purists and core each count a
         header, a renamed cell and an unknown excuse."""
         tally = collections.Counter({'header': 1, 'cell-rename': 2, 'new-excuse': 1})
-        live = frozenset({'DEV-CORE-18', 'DEV-CORE-19', 'DEV-CORE-20', 'DEV-PFP-4',
-                          'DEV-PFP-6'})
+        live = frozenset({'DEV-CORE-4', 'DEV-CORE-18', 'DEV-CORE-19', 'DEV-CORE-20',
+                          'DEV-PFP-4', 'DEV-PFP-6'})
         self.assertEqual(drift.undeclared('NEW', tally, live, mod=True),
                          ['esm-reverts: new-excuse excuses 1 and names no DEV entry (DEVS)'])
         # A vanilla line the mod restates takes core's split in every mod layer.
@@ -830,6 +830,12 @@ class DeclaredTests(unittest.TestCase):
         self.assertEqual(len(drift.undeclared('NEW', tally, live)), 3)
         self.assertIn('esm-reverts: header excuses 1 under DEV-CORE-18, no live entry',
                       drift.undeclared('NEW', tally, frozenset(), mod=True))
+        # Every mod layer's .cel is unread, under core's entry (TOOL-0635).
+        self.assertEqual(drift.survey('NEW', tally, mod=True)[-1],
+                         'not read: the .cel file (DEV-CORE-4)')
+        self.assertIn('esm-reverts: the .cel file (DEV-CORE-4) is no live entry',
+                      drift.undeclared('NEW', tally, frozenset(), mod=True))
+        self.assertNotIn('not read: the .cel file (DEV-CORE-4)', drift.survey('NEW', tally))
 
     def test_a_category_naming_no_entry_fails(self) -> None:
         """Regression: an empty tuple once let `topic-merge` excuse its
@@ -846,6 +852,8 @@ class DeclaredTests(unittest.TestCase):
         from tools.layout import tree
         live = deviations.live_ids(tree())
         root = str(tree().layer().deviations)
+        for _what, dev in drift.MOD_NOT_READ:
+            self.assertIn(dev, live)
         for tag, table in (*drift.DEVS.items(), (root, drift.MOD_DEVS)):
             for category, ids in table.items():
                 with self.subTest(tag=tag, category=category):

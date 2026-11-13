@@ -733,3 +733,34 @@
   `esm-reverts` for core 8.37 s to 5.04 s; `just align` cached 2.18 s to
   1.67 s; cold align one sample each, 10.40 s to 6.58 s.
 - Next action: roadmap C2 (the mod layers' own cell renames).
+
+### F14 -- a rider's `.cel` loads only while its plugin is on
+
+- Status: source reading; not run in game. Closes F7's open point for
+  the plugins that ship switched off in core's folder.
+- Date and investigator: 2026-11-13, the implementer of
+  `plan/261113-0007` commit 1 (the plan's F-A).
+- Commit and worktree state: tes3-es e1dd6fdc; `references/openmw`
+  f4bec41.
+- Commands, inputs, or reproduction: read the "Load translation data"
+  loop of `references/openmw/apps/openmw/engine.cpp#OMW::Engine::prepareEngine`
+  and `references/openmw/components/translation/translation.cpp#Storage::loadDataFromStream`.
+- Observation:
+  - The loop calls `loadTranslationData` once per entry of the content
+    list, so the engine looks for `<content file stem>.cel` only for a
+    plugin the player has on. A `.cel` beside a switched-off plugin is
+    never read.
+  - Rows go into one case-sensitive map with `emplace`, so the file loaded
+    first keeps a key.
+- Inference:
+  - A mod layer's file is named for its overlay, `<overlay stem>.cel`, and
+    holds only its own rows; core's rows reach the player from core's
+    files. A rider (`in_parent`) can ship its file in core's folder with
+    no effect until the player uncomments its `content=` line.
+  - A mod row on a master's spelling would never show, since core's
+    plugins load first and win the key. The mod keys are the 12 names no
+    master spells (firemoth 11, areaeffectarrows 1), so nothing shadows.
+- Uncertainty: none beyond F7's; the in-game look is
+  `plan/261113-0007/PO10`.
+- Next action: C2's commit 2 deletes the mod cell mapping.
+

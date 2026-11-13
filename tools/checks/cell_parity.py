@@ -99,9 +99,6 @@ Not done, and why:
     cell_refs.py: that check reads names, not what a function can
     reach, and the covers are computed here.
 
-A mod layer (tools/layout.py) compares its generated plugin with its
-pinned English source instead (`mod_check`).
-
 Usage:
     cell_parity.py --en <master.json>... --src <plugin_dir>... [--registry topics.tsv]
 Prints one block per problem, then
@@ -129,7 +126,6 @@ from tools.tree.english import load as load_english
 
 if TYPE_CHECKING:
     from tools.layout import Tree
-    from tools.mods.renames import Maps
 
 Record = dict[str, Any]
 RefKey = tuple[str, int, int, int]
@@ -694,104 +690,6 @@ def check(masters: dict[str, list[Record]], corpus: dict[str, list[Record]],
     return lines
 
 
-def mod_check(layer: str, kept: keeps.Keeps, used: set[keeps.Key]) -> list[str]:
-    """A mod layer's record findings (plan D7): each record of its plugin
-    against the pinned source record it maps from
-    (tools/mods/generate.py#mapped_key), each role's values compared as a
-    multiset of the cells they cover, with the parent's pairing and cover
-    (tools/mods/renames.py#Maps.cover); a cell or path grid's exact cell
-    names by `world_check`. Only the layer's records are read (plan I6)."""
-    from tools.layout import tree
-    from tools.mods import generate, source as mod_source
-    from tools.mods.renames import Maps
-    layout = tree()
-    maps = Maps(layout, layer)
-    src = mod_source.load(layout, layer)
-    built = generate.read_built(layout, layer)
-    partners = {key: rec
-                for rec, dial in generate.emitted_source(layout, layer, src.records)
-                for key in generate.mapped_keys(maps, rec, dial)}
-    plugin = str(layout.layer(layer).mod)
-    lines: list[str] = []
-    for rec, dial in generate.with_dialogue(built):
-        if rec.get("type") in ("Cell", "PathGrid"):
-            partner = partners.get(generate.emitted_key(rec, dial))
-            lines += world_check(maps, rec, partner, kept, used)
-            continue
-        if rec.get("type") not in ("DialogueInfo", "Script"):
-            continue
-        partner = partners.get(generate.emitted_key(rec, dial))
-        ours = record_values(plugin, rec, english=False)
-        theirs = record_values(src.pin.file, partner, english=True) if partner else []
-        if not ours and not theirs:
-            continue
-        cover = maps.cover
-        got = Counter((rl, value[0], cover.runtime(value)) for rl, value in ours)
-        want = Counter((rl, value[0], cover.english(value)) for rl, value in theirs)
-        if got == want:
-            continue
-        rid = f"{rec.get('type')} {rec.get('id')}"
-        hit = kept.match(("record", rid.lower()))
-        if hit is not None:
-            used.add(hit)
-            continue
-        block = [f"cell-parity: record {rid!r}: covers other cells than its source record "
-                 f"({plugin})"]
-        for (rl, _m, cells), n in (want - got).items():
-            block += [f"  LOST   {rl} {s}" for s in cover.shown(cells)] or [f"  LOST   {rl}"]
-        for (rl, _m, cells), n in (got - want).items():
-            block += [f"  GAINED {rl} {s}" for s in cover.shown(cells)] or [f"  GAINED {rl}"]
-        lines.append("\n".join(block))
-    return lines
-
-
-def world_names(rec: Record) -> list[tuple[str, str]]:
-    """(role, name) of each exact cell name a cell or path grid record
-    holds: an interior's own name, each door's destination, an interior
-    path grid's cell. An exterior's name is load-order's: it pairs by grid,
-    not by name."""
-    out: list[tuple[str, str]] = []
-    if rec.get("type") == "PathGrid":
-        grid = (rec.get("data") or {}).get("grid") or [0, 0]
-        if not grid[0] and not grid[1]:
-            out.append(("path grid", str(rec.get("cell") or "")))
-        return out
-    if cell_refs.interior(rec):
-        out.append(("cell", str(rec.get("name") or "")))
-    for ref in rec.get("references") or []:
-        dest = ref.get("destination")
-        if isinstance(dest, dict) and dest.get("cell") and not ref.get("deleted"):
-            out.append(("door", str(dest["cell"])))
-    return out
-
-
-def world_check(maps: Maps, rec: Record, partner: Record | None, kept: keeps.Keeps,
-                used: set[keeps.Key]) -> list[str]:
-    """A mod layer's cell or path grid (plan G7): each exact cell name it
-    holds is the Spanish cell the parent pairs with the name its source
-    record holds in that role (tools/mods/renames.py#Maps.exact_cell)."""
-    from tools.mods.renames import MapError
-    got = Counter((role, name.lower()) for role, name in world_names(rec))
-    want: Counter[tuple[str, str]] = Counter()
-    for role, name in world_names(partner) if partner is not None else []:
-        try:
-            want[(role, maps.exact_cell(name).lower())] += 1
-        except MapError:
-            want[(role, f"<unpaired {name}>")] += 1
-    if got == want:
-        return []
-    kind = str(rec.get("type"))
-    rid = f"{kind} {rec.get('cell' if kind == 'PathGrid' else 'name') or ''}"
-    hit = kept.match(("record", rid.lower()))
-    if hit is not None:
-        used.add(hit)
-        return []
-    block = [f"cell-parity: record {rid!r}: names other cells than its source record"]
-    block += [f"  LOST   {role} {name}" for (role, name), _n in (want - got).items()]
-    block += [f"  GAINED {role} {name}" for (role, name), _n in (got - want).items()]
-    return ["\n".join(block)]
-
-
 def load_json(path: str) -> list[Record]:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -826,17 +724,10 @@ def main(argv: list[str]) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     if layout.layer(layer).mod is not None:
-        kept = keeps.read(args.keep or str(layout.place(layer, "cell-parity-keep")),
-                          KEEP_COLUMNS, choices={"kind": KINDS})
-        used: set[keeps.Key] = set()
-        lines = keep_notes(layout, layer, kept) + mod_check(layer, kept, used)
-        for line in lines:
-            print(line)
-        stale = kept.stale(used)
-        for row in stale:
-            print(row.stale_line("cell-parity"))
-        print(f"cell-parity: {len(lines)} problems, {keeps.summary(len(stale), len(kept))}")
-        return 0 if not lines and not stale else 1
+        # A mod layer keeps its mod's cell names (DEC-0634, TOOL-0635).
+        print(f"cell-parity: {layer} is a mod layer; esm-reverts compares its cell values "
+              "with its English mod's", file=sys.stderr)
+        return 2
     en = args.en or [str(layout.english(m)) for m in layout.masters(layer)]
     src = args.src or [str(d) for item in layout.ancestry(layer)
                        for d in layout.plugin_dirs(item.id)]
@@ -853,7 +744,7 @@ def main(argv: list[str]) -> int:
         corpus.update(part)
         file_master.update(dict.fromkeys(part, layout.plugin_master(directory)))
     kept = keeps.read(keep, KEEP_COLUMNS, choices={"kind": KINDS})
-    used = set()
+    used: set[keeps.Key] = set()
     lines = keep_notes(layout, layer, kept) + check(masters, corpus, kept, used,
                                                     topics.read_registry(registry), file_master)
     for line in lines:

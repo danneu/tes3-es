@@ -13,14 +13,19 @@ line starting with `#` a comment, no header, rows sorted by the English name
 in code point order. It holds the interiors, named exteriors and regions of
 the English masters, and the default exterior name, whose shown name
 differs from the English, and nothing else (plan/261112-1733/D4,
-plan/261112-2155/D5). The records keep every English name (DEC-0634).
+plan/261112-2155/D5). A mod layer's own table holds the interiors, named
+exteriors and regions its English mod adds and no master spells
+(`mod_lasting`, plan/261113-0007/D3, D4, TOOL-0635). The records keep
+every English name (DEC-0634).
 This module owns the table's rules and checks them.
 The rows and their reader live in tools/tree/cell_table.py, which reads
 nothing but the table, so tools/tree/cel_files.py and the checks beside
 `align` can use them without the English dumps this gate reads
 (plan/261112-1826/D5, plan/261112-1915/D1).
 
-`check` is the gate, on the root layer. One line per problem:
+`check` is the gate, on the root layer or a mod layer (`mod_main`, which
+reads the layer's pinned English mod; a mod layer with no table passes).
+One line per problem, the root layer's rules first:
 
   format      the file is not UTF-8, starts with a BOM, has a CR LF line
               end, or a row is not exactly two non-empty fields (I0);
@@ -35,6 +40,12 @@ nothing but the table, so tools/tree/cel_files.py and the checks beside
   order       a row sorts before the row above it (I4);
   shown       two cells or regions would show the same name, case folded (I5).
 
+A mod layer's table keeps `format`, `repeat`, `value` and `order`; its
+`key` is a name the mod's last record gives an interior, a named exterior
+or a region that no master spells and no other layer's table keys; its
+`shown` is a value that a master's cell, an unrenamed name of the mod,
+another row or a key of the layer already shows (`mod_lasting`).
+
 Summary:
     cell-names: N problems, R rows
 Exit 1 on any problem.
@@ -48,7 +59,7 @@ from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
-from tools.layout import tree
+from tools.layout import Tree, tree
 from tools.tree import cell_table
 from tools.tree import english as english_dumps
 # The table's rows and reader live in a module that reads nothing else, so
@@ -109,11 +120,17 @@ def cells(records: Iterable[Record]) -> Cells:
 def shown(layer: str | None, english: Sequence[str] | None = None) -> list[str]:
     """Every name the game shows for a cell of the layer's masters
     (`tools/tree/cell_table.py#shown_names`), from the English dumps
-    `english` in load order (default: the layer's masters)."""
+    `english` in load order (default: the layer's masters). With the
+    default, a mod layer adds the cells of its pinned English mod, which
+    load last, so its own rows show too (plan/261113-0007/D12)."""
     layout = tree()
     paths = english if english is not None else [
         str(layout.english(master)) for master in layout.masters(layer)]
     records = [rec for path in paths for rec in english_dumps.load(path)]
+    item = layout.layer(layer)
+    if english is None and item.mod is not None:
+        from tools.mods import source as mod_source
+        records += mod_source.load(layout, item.id).records
     return cell_table.shown_names(layer, cells(records).named().values())
 
 
@@ -177,6 +194,25 @@ def lasting(rows: Sequence[Row], english: Sequence[Record]) -> list[Problem]:
                 if spelled is not None else
                 f"{row.english!r} names no interior, named exterior, region or "
                 "default name of the masters")))
+    problems += row_problems(rows)
+    by_key ={row.english: row for row in reversed(rows)}
+    shown: dict[str, list[str]] = {}
+    for low in sorted(named):
+        spelled = named[low]
+        hit = by_key.get(spelled)
+        shown.setdefault((hit.spanish if hit else spelled).lower(), []).append(spelled)
+    for name, owners in sorted(shown.items()):
+        if len(owners) > 1:
+            hits = [by_key[o].where for o in owners if o in by_key]
+            problems.append(Problem("shown", hits[0] if hits else repr(name),
+                                    f"{owners} would all show {name!r}"))
+    return problems
+
+
+def row_problems(rows: Sequence[Row]) -> list[Problem]:
+    """I2 to I4, which every layer's table keeps alike: no repeated key, a
+    value the engine can show, rows in order."""
+    problems: list[Problem] = []
     first: dict[str, Row] = {}
     for row in rows:
         seen = first.setdefault(row.english.lower(), row)
@@ -189,17 +225,69 @@ def lasting(rows: Sequence[Row], english: Sequence[Record]) -> list[Problem]:
         if row.english < before.english:
             problems.append(Problem("order", row.where,
                                     f"{row.english!r} sorts before {before.english!r}"))
-    by_key = {row.english: row for row in reversed(rows)}
-    shown: dict[str, list[str]] = {}
-    for low in sorted(named):
-        spelled = named[low]
-        hit = by_key.get(spelled)
-        shown.setdefault((hit.spanish if hit else spelled).lower(), []).append(spelled)
-    for name, owners in sorted(shown.items()):
-        if len(owners) > 1:
-            hits = [by_key[o].where for o in owners if o in by_key]
-            problems.append(Problem("shown", hits[0] if hits else repr(name),
-                                    f"{owners} would all show {name!r}"))
+    return problems
+
+
+def mod_names(mod: Sequence[Record]) -> dict[str, str]:
+    """Folded name -> spelling of each interior, named exterior and Region
+    the English mod's records leave, each by the mod's last record of it."""
+    regions: dict[str, str] = {}
+    for rec in mod:
+        rid = str(rec.get("id") or "").lower()
+        if rec.get("type") == "Region" and rid:
+            if deleted(rec):
+                regions.pop(rid, None)
+            else:
+                regions[rid] = str(rec.get("name") or "")
+    out = {name.lower(): name for name in regions.values() if name}
+    out.update(cells(mod).named())
+    return out
+
+
+def mod_lasting(rows: Sequence[Row], english: Sequence[Record], mod: Sequence[Record],
+                held: dict[str, str], masters_shown: Sequence[str]) -> list[Problem]:
+    """A mod layer's table (plan/261113-0007/D3, D4): each key is exactly a
+    name its English mod `mod` gives an interior, a named exterior or a
+    Region and no master spells, folded: core's `.cel` loads first and wins
+    a master's key, so such a row never shows. A key another layer's table
+    holds (`held`, folded key -> layer) is refused too. No value may show
+    as a name the game already shows: a master's cell, region or default
+    name with the ancestry's rows applied (`masters_shown`), a name of the
+    mod no row renames, another row's value or a key of the layer. I2 to
+    I4 are core's (`row_problems`)."""
+    problems: list[Problem] = []
+    masters = {**unnamed_names(english), **cells(english).named()}
+    named = {low: name for low, name in mod_names(mod).items() if low not in masters}
+    exact = set(named.values())
+    for row in rows:
+        low = row.english.lower()
+        if low in masters:
+            problems.append(Problem("key", row.where, (
+                f"{row.english!r} is the masters' {masters[low]!r}: core's .cel loads first "
+                "and wins its key, so the row never shows")))
+        elif row.english not in exact:
+            spelled = named.get(low)
+            problems.append(Problem("key", row.where, (
+                f"{row.english!r} is spelled {spelled!r} by the mod's last record"
+                if spelled is not None else
+                f"{row.english!r} names no interior, named exterior or region the mod adds")))
+        elif low in held:
+            problems.append(Problem("key", row.where,
+                                    f"{row.english!r} is a key of layer {held[low]}'s table"))
+    problems += row_problems(rows)
+    keys = {row.english for row in rows}
+    taken: dict[str, str] = {}
+    for name in masters_shown:
+        taken.setdefault(name.lower(), f"the name a master's cell shows, {name!r}")
+    for name in sorted(exact - keys):
+        taken.setdefault(name.lower(), f"the mod's {name!r}, which no row renames")
+    for key in sorted(keys):
+        taken.setdefault(key.lower(), f"the key {key!r}")
+    for row in rows:
+        clash = taken.get(row.spanish.lower())
+        if clash is not None and clash != f"the key {row.english!r}":
+            problems.append(Problem("shown", row.where, f"{row.spanish!r} is also {clash}"))
+        taken.setdefault(row.spanish.lower(), f"the value at {row.where}")
     return problems
 
 
@@ -228,6 +316,34 @@ def check(data: bytes, name: str, english: Sequence[Record]) -> tuple[list[Row],
     return rows, problems + lasting(rows, english)
 
 
+def mod_main(layout: Tree, layer: str) -> int:
+    """The gate on a mod layer's own table (`mod_lasting`); a layer with no
+    table passes with no rows and reads nothing else."""
+    if not layout.has(layer, PART):
+        print("cell-names: 0 problems, 0 rows")
+        return 0
+    from tools.mods import source as mod_source
+    path = layout.path(layer, PART)
+    rows, problems = parse(path.read_bytes(), path.name)
+    english = [rec for master in layout.masters(layer)
+               for rec in english_dumps.load(layout.english(master))]
+    mod = mod_source.load(layout, layer).records
+    held: dict[str, str] = {}
+    for item in layout.ordered():
+        if item.id != layer and layout.has(item.id, PART):
+            other = layout.path(item.id, PART)
+            held.update((row.english.lower(), item.id)
+                        for row in parse(other.read_bytes(), other.name)[0])
+    parent = layout.layer(layer).parent
+    masters = {**unnamed_names(english), **cells(english).named()}
+    problems += mod_lasting(rows, english, mod, held,
+                            cell_table.shown_names(parent, masters.values()))
+    for problem in problems:
+        print(problem.line())
+    print(f"cell-names: {len(problems)} problems, {len(rows)} rows")
+    return 0 if not problems else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("command", choices=("check",))
@@ -235,9 +351,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
+    if layout.layer(layer).mod is not None:
+        return mod_main(layout, layer)
     if layer != layout.root_id:
-        # A mod layer's rows join at roadmap C2 (plan/261112-1733/OOS4).
-        print(f"cell-names: {layer} is not the root layer", file=sys.stderr)
+        print(f"cell-names: {layer} is neither the root layer nor a mod layer",
+              file=sys.stderr)
         return 2
     path = layout.path(layer, PART)
     english = [rec for master in layout.masters(layer)

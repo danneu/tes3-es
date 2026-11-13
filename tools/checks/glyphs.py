@@ -132,6 +132,9 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
         from tools.mods import store
         for own in store.own_texts(layout, layer):
             yield f'{own.location} {own.field}', default_face(own.spanish)
+        # Its own Spanish cell names, which its `.cel` shows (TOOL-0635).
+        for where, text in cell_table.texts(layer):
+            yield where, default_face(text)
         return
     files: list[Path] = []
     for directory in layout.plugin_dirs(layer):

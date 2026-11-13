@@ -12,6 +12,12 @@ Construction Set and the vanilla engine compare
 (tools/build/master_sizes.py), and converts the result with tes3conv into
 the layer's out folder, replaced whole. It runs no generation.
 
+Beside the plugin it writes `<overlay stem>.cel` from the layer's own
+cell-names table, or removes it when the layer has no rows
+(tools/tree/cel_files.py#write, plan/261113-0007/D6, TOOL-0635). The table
+is read before anything is written, so a table its reader refuses is a
+pack error; the build's trace holds the read, so a table edit packs again.
+
 Last it writes what it packed beside the records (`packed_path`): the
 digests of the records and the shipped records it read, each size it wrote
 and the digest of the plugin it put in place. The plugin's record holds them
@@ -33,6 +39,7 @@ from typing import Any
 
 from tools.layout import Tree, tree
 from tools.mods import generate, source as mod_source
+from tools.tree import cel_files, cell_table
 
 Record = dict[str, Any]
 
@@ -100,6 +107,12 @@ def pack(layout: Tree, layer: str) -> Path:
     records: list[Record] = json.loads(form)
     if not records or records[0].get('type') != 'Header':
         raise PackError(f'{shipped.relative_to(layout.root)} starts with no header')
+    # Read before anything is written, so a table its reader refuses keeps
+    # the previous plugin and `.cel` (module doc).
+    try:
+        rows = cell_table.rows_of(name, layout)
+    except cell_table.Refused as refused:
+        raise PackError('\n'.join(refused.lines)) from None
     sizes = fill(layout, name, records[0])
     target = layout.out(name) / plugin
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -120,7 +133,8 @@ def pack(layout: Tree, layer: str) -> Path:
     # mod's name; left in the out folder, it would shadow the English mod
     # there (tools/build/playtest.py).
     (layout.out(name) / str(layout.layer(name).mod)).unlink(missing_ok=True)
-    done = {'records': hashlib.sha256(data).hexdigest(),
+    cel_files.write(rows, name, layout.out(name), layout)
+    done ={'records': hashlib.sha256(data).hexdigest(),
             'shipped': hashlib.sha256(form).hexdigest(), 'sizes': sizes,
             'plugin': plugin_digest}
     packed = packed_path(layout, name)

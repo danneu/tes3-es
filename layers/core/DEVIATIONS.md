@@ -65,13 +65,16 @@ Why: DEC-0200, DEC-0202.
 ## DEV-CORE-4. Cell names show in Spanish through `.cel` files (2026-10-24)
 Source: every cell, region and the default exterior name show their
 English names; the masters ship no `.cel` file.
-Ours: every record and cell value keeps the master's English name. Each
-plugin ships a `<plugin>.cel` whose rows show a cell's, a region's or the
-default name's Spanish name for its English one
-(tools/tree/cel_files.py#build), written from
-`layers/core/tables/cell-names.tsv`.
+Ours: every record and cell value keeps the master's English name, or a
+mod layer's English mod's. Each plugin of every layer ships a
+`<plugin>.cel` whose rows show a cell's, a region's or the default name's
+Spanish name for its English one (tools/tree/cel_files.py#write), written
+from its layer's own `cell-names` table: core's
+`layers/core/tables/cell-names.tsv` for the masters' names, a mod layer's
+for the names its mod adds (TOOL-0635). A mod layer with no rows ships
+none.
 Records: none; the `.cel` files beside the plugins.
-Why: DEC-0634.
+Why: DEC-0634, TOOL-0635.
 Cost: a surface that skips the `.cel` shows the English name (a Lua mod
 reading `cell.name`, a console message); console `coc` takes the English
 names; a game saved on a build of release 0.0.7 or earlier, whose renamed
@@ -218,22 +221,17 @@ over the header's field (`[mod] author` in its layer.toml).
 Records: the Header record of each mod layer's plugin.
 Why: DEC-0479, DEC-0612, TOOL-0619.
 
-## DEV-CORE-19. A mod layer's records take core's topic renames and its own cell renames (2026-11-12)
-Source: a mod layer's English file names topics and cells in English,
-puts its references in interiors under their English names, and loads
+## DEV-CORE-19. A mod layer's records take core's topic renames (2026-11-12)
+Source: a mod layer's English file names topics in English and loads
 alone.
 Ours: every mod layer's plugin loads on top of its English file and
-names each topic as core does (DEV-CORE-5); core renames no cell
-(DEC-0634). Until research/2 roadmap C2, an interior the mod itself adds
-and the layer's `cells.tsv` names is written under that Spanish name,
-with its path grid and every door into it (tools/mods/cells.py,
-TOOL-0623). The plugin deletes what the English file writes under an
-English name: each topic core renames, and each reference in an interior
-the layer renames (tools/mods/overlay.py#records).
+names each topic as core does (DEV-CORE-5), and deletes what the English
+file writes under the English id of a topic core renames
+(tools/mods/overlay.py#records). It keeps every cell name of its English
+file (DEC-0634); the `.cel` shows the Spanish (DEV-CORE-4).
 Records: the records of each mod layer's plugin that name a topic core
-renames or an interior its `cells.tsv` renames (the `cell-rename`,
-`cell-value`, `clone-ref` and `topic-rename` counts of `just esm-reverts
-<layer>`); `mod-coverage` lists any the plugin misses.
+renames (the `topic-rename` count of `just esm-reverts <layer>`);
+`mod-coverage` lists any the plugin misses.
 Why: TOOL-0480, TOOL-0483, DEC-0612, TOOL-0619.
 
 ## DEV-CORE-20. A mod layer's copy of a line core splits is split as core's (2026-11-12)

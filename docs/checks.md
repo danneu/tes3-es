@@ -89,8 +89,8 @@ and **Rule** (the log entry that holds the why).
 - Fix: write the Spanish value whose prefix covers the English cells.
 - Keep: `cell-parity-keep.tsv` (kind and value as the report prints them,
   note `<DEV id>: <why>`).
-- Rule: DEC-0236 for a mod layer's own names until research/2 roadmap C2;
-  core's values equal the masters' (DEC-0634).
+- Rule: core's values equal the masters' (DEC-0634); research/2 roadmap
+  D1 deletes the check.
 
 ### `cell-names`
 
@@ -102,11 +102,19 @@ and **Rule** (the log entry that holds the why).
   `.cel` files from the table (`tools/tree/cel_files.py`), and `spell`,
   `variety`, `typography`, `bookart`, `glyphs` and `just changed` read
   its Spanish names through `tools/tree/cell_table.py` (plan/261112-1915).
+  On a mod layer, its own `layers/<layer>/tables/cell-names.tsv`, which
+  pack writes to its overlay's `.cel`: the same format, values and order;
+  each key a name the mod's last record gives an interior, a named
+  exterior or a region that no master spells (core's `.cel` loads first
+  and wins its key) and no other layer's table keys; no value that a
+  master's cell, an unrenamed name of the mod, another row or a key of
+  the layer already shows (`tools/tree/cell_names.py#mod_lasting`). A mod
+  layer with no table passes.
 - Report: none.
 - Fix: edit the row; a rename is a row edit, never a record edit
   (DEC-0634).
 - Keep: none.
-- Rule: TOOL-0630.
+- Rule: TOOL-0630, TOOL-0635.
 
 ### `typecheck`
 
@@ -686,7 +694,7 @@ and **Rule** (the log entry that holds the why).
 ## Mod-layer checks
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
-`cell-parity`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
+`cell-names`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
 `glyphs`, `variety`, `notes`, `said`, `script-compile` and `merge-order`
 (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584, TOOL-0586). Their entries above
@@ -695,7 +703,8 @@ stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are
 the layer's recorded rebuild: `build` runs only when the records are
 stale (TOOL-0578), then seals their record, and passes unrun when they are
-current; `pack` does the same for the plugin file (TOOL-0588).
+current; `pack` does the same for the plugin file (TOOL-0588), and
+writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin file, so
 they wait for `pack` (`tools/checks/runner.py#PLUGIN_READERS`); the rest
 read the records. A job that waits for any failed job, `align` included,

@@ -12,10 +12,9 @@ import unittest
 import mod_fixture as fx
 from fixture_layers import write
 from test_mod_layer import Fixture
-from tools.checks import cell_parity, check_esm_reverts, load_order, mod_coverage
+from tools.checks import check_esm_reverts, load_order, mod_coverage
 from tools.mods import cells, generate, merge, overlay
 from tools.mods.renames import Maps
-from tools.tree import keeps
 
 Record = dict[str, Any]
 
@@ -154,16 +153,11 @@ class CheckTests(CellFixture):
         self.write_built(built)
         return built
 
-    def parity(self) -> list[str]:
-        return cell_parity.mod_check('ed', keeps.read('/nonexistent', ('kind', 'value', 'note')),
-                                     set())
-
     def test_the_generated_cells_pass(self) -> None:
         self.built()
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
         self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
         self.assertEqual([f.line() for f in check_esm_reverts.mod_findings('ed')], [])
-        self.assertEqual(self.parity(), [])
 
     def test_shipped_records_without_a_lines_first_copy_fail(self) -> None:
         # plan/261111-1152/E7: both copies of a line share one store key, so
@@ -210,18 +204,6 @@ class CheckTests(CellFixture):
         self.assertEqual(len(found), 2, found)
         self.assertIn('no source reference', found[0] + found[1])
         self.assertIn('missing', found[0] + found[1])
-
-    def test_cell_parity_fails_an_english_name_or_door(self) -> None:
-        built = self.built()
-        plugin = copy.deepcopy(built)
-        world = self.world(plugin)
-        world['Cell:Sala']['name'] = 'Hall'
-        world['Cell:Roca']['references'][0]['destination']['cell'] = 'Hallway'
-        self.write_built(plugin)
-        found = self.parity()
-        self.assertEqual(len(found), 2, found)
-        self.assertIn('GAINED cell hall', '\n'.join(found))
-        self.assertIn('LOST   door pasillo\n  GAINED door hallway', '\n'.join(found))
 
 
 class LoadOrderTests(CellFixture):

@@ -15,11 +15,11 @@ when a check fails. AGENTS.md adds how agents work.
       ini/              the Morrowind.ini text as `Ini` records
       terms/            the term store
       topics.tsv        the topic registry
-      cells.tsv         a mod layer's names for the interiors its mod adds
       links.tsv         the declared topic links (docs/links.md)
       keep/             exception files and word lists
       tables/           hand-kept tables the tools read (docs/tables.md)
-        cell-names.tsv  the name shown for each cell, by its English name (TOOL-0630)
+        cell-names.tsv  the name shown for each cell, by its English name (TOOL-0630,
+                        TOOL-0635)
       voice/            voice assignments, provenance, progress bar, unscripted clips' text
       video/            core's spoken videos: their lines and promoted clips (TOOL-0599)
       dist/             LEEME.txt
@@ -92,8 +92,8 @@ as `--layer <id>`; the default is `core`.
     just voice-progress             # redraw the README progress bar
 
 Rename topic ids only with `tools/edit/rename_topic.py`. Rename a cell by
-editing its row in `layers/core/tables/cell-names.tsv`, never a record
-(DEC-0634). No script edits a record in
+editing its row in its layer's `layers/<layer>/tables/cell-names.tsv`
+(core's for the masters' cells), never a record (DEC-0634). No script edits a record in
 `spell-nofix.txt` or `variety-keep.txt`.
 
 ## Checks
@@ -173,15 +173,16 @@ font the default (TOOL-0374). What the folder leaves out, and why:
   (`components/vfs/registerarchives.cpp#VFS::registerArchives`). `just bsa`
   builds one for the custom engine only.
 
-A mod layer's folder holds its plugin, `<mod> (es).esp`, and its own
-voice clips, on paths only its lines play, so none overrides one of
-core's (TOOL-0569). The plugin loads on top of the English mod, which the
+A mod layer's folder holds its plugin, `<mod> (es).esp`, with its
+`<mod> (es).cel` beside it when its `cell-names` table has rows
+(TOOL-0635), and its own voice clips, on paths only its lines play, so
+none overrides one of core's (TOOL-0569). The plugin loads on top of the English mod, which the
 player installs and keeps (DEC-0612); no folder holds a file named as the
 English mod's plugin (`tools/build/release.py#no_english_mod`).
 
 A mod layer whose `layer.toml` says `[mod] in_parent = true` has no
-folder of its own: its plugin, and its errata when it has one, ship in its
-parent's folder and in the bundle, and each one's `content=` line is
+folder of its own: its plugin with its `.cel`, and its errata when it has
+one, ship in its parent's folder and in the bundle, and each one's `content=` line is
 written commented out, after every live one, for the player who has the
 English plugin to uncomment (TOOL-0620).
 A draft one ships nothing.

@@ -214,7 +214,7 @@ layers share a brief addendum.
   eléctrico"); the owner kept them on 2026-11-12 and parked coined
   compounds in `TODO.md`. Ammunition is in no clipping list, so the
   length is free. The plugin adds the first new interior of any mod
-  layer, so `cells.tsv` was built for it (TOOL-0623): the shop is
+  layer, so it has its cell-names row (TOOL-0635): the shop is
   "Vivec, Aradraen: Flechera". To look in game: the banner and the door
   in `coc "Vivec, Cuartel Extranjero, Planta Central Inferior"`, then
   `coc "Vivec, Aradraen: Flechera"` and Aradraen's stock.

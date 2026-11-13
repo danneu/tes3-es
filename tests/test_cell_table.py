@@ -18,6 +18,7 @@ from tools import layout
 from tools.build import bookart
 from tools.checks import glyphs, spell, typography, variety
 from tools.edit import sentence_case
+from tools.mods import source as mod_source
 from tools.tree import cell_names, cell_table, protect
 
 # A cell the records name but no table row does: no reader may see it.
@@ -120,6 +121,13 @@ class ReaderTest(Fixture):
         # the row's value reaches it besides.
         self.assertIn((f'Cell:{ROW}', ROW), list(glyphs.texts('core')))
 
+    def test_a_mod_layers_typography_and_glyphs_read_its_own_rows(self) -> None:
+        # plan/261113-0007/D10: its `.cel` shows them; core's rows are core's.
+        write(self.tree.place('mod', 'cell-names'), 'Mod Keep\tTorreón del Mod\n')
+        mine = ('Cell:Torreón del Mod', 'Torreón del Mod')
+        self.assertEqual([(t.record, t.es) for t in typography.texts('mod')], [mine])
+        self.assertEqual(list(glyphs.texts('mod')), [mine])
+
 
 class ShownTest(Fixture):
     """PO3 for commit 2 (I3): every shown name is one per master interior
@@ -150,6 +158,19 @@ class ShownTest(Fixture):
     def test_a_mod_layer_shows_its_parents_rows(self) -> None:
         self.assertFalse(self.tree.has('mod', 'cell-names'))
         self.assertEqual(self.shown('mod'), ['Vas', ROW])
+
+    def test_a_mod_layer_shows_its_own_rows_for_its_mods_cells(self) -> None:
+        # plan/261113-0007/PO7: by default a mod layer reads its English mod
+        # too, so the rows of its own table join its parent's.
+        write(self.tree.place('mod', 'cell-names'), 'Mod Keep\tTorreón del Mod\n')
+        source = mod_source.Source(
+            mod_source.Pin('M2.esp', '', '1', '0' * 64, 0, ''), self.root / 'M2.esp',
+            [{'type': 'Cell', 'name': 'Mod Keep', 'data': {'flags': 'IS_INTERIOR'}}])
+        with mock.patch.object(layout.Tree, 'english', lambda _tree, _master: self.dump), \
+                mock.patch.object(mod_source, 'load', return_value=source) as load:
+            self.assertEqual(cell_names.shown('mod'), ['Vas', ROW, 'Torreón del Mod'])
+            self.assertEqual(self.shown('mod'), ['Vas', ROW])
+        self.assertEqual(load.call_count, 1)
 
     def test_protect_keeps_the_shown_names_and_no_records_name(self) -> None:
         records = json.loads((self.tree.plugin_dirs('core')[0] / '01_Cell' / '0001.json')

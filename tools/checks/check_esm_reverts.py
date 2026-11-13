@@ -64,7 +64,7 @@ The layer (default: the root layer, tools/layout.py) names the English
 masters, their dumps, the plugin directories (its ancestry's, in load order),
 the topic registry and the keep file. Prints the findings, the stale rows,
 the undeclared problems, then `excused: <category> <count> (<DEV ids>)` per
-category and `not read: <what> (<DEV id>)` per NOT_READ item. --json prints
+category and `not read: <what> (<DEV id>)` per `not_read` item. --json prints
 {"reverts": N, "drift": M, "stale": K, "undeclared": U}. Exit status 1 if
 any finding is left, any keep row is stale or any problem is undeclared.
 """
@@ -137,7 +137,7 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
 # particular declares nothing.
 MOD_DEVS: dict[str, tuple[str, ...]] = {
     "header": ("DEV-CORE-18",),
-    "cell-rename": ("DEV-CORE-19",),    # the layer's own cells.tsv renames, until roadmap C2
+    "cell-rename": ("DEV-CORE-19",),    # none since TOOL-0635; roadmap C2 deletes these three
     "cell-value": ("DEV-CORE-19",),
     "clone-ref": ("DEV-CORE-19",),      # a renamed interior's reference on the clone's RefNum
     "topic-rename": ("DEV-CORE-19",),
@@ -149,6 +149,15 @@ NOT_READ: dict[str, tuple[tuple[str, str], ...]] = {
     "CORE": (("the .top files", "DEV-CORE-14"), ("the .cel files", "DEV-CORE-4"),
              ("the font line", "DEV-CORE-15")),
 }
+# What a mod layer's plugin ships beside its records, used where NOT_READ
+# has no entry for its tag (TOOL-0635).
+MOD_NOT_READ: tuple[tuple[str, str], ...] = (("the .cel file", "DEV-CORE-4"),)
+
+
+def not_read(tag: str, mod: bool = False) -> tuple[tuple[str, str], ...]:
+    """What the layer's plugins ship that this check never reads, with the
+    entry that states it."""
+    return NOT_READ.get(tag) or (MOD_NOT_READ if mod else ())
 
 
 def count(tally: "collections.Counter[str] | None", category: str, n: int = 1) -> None:
@@ -178,7 +187,7 @@ def undeclared(tag: str, tally: "collections.Counter[str]", live: frozenset[str]
             out.append(f"esm-reverts: {category} excuses {n} and names no DEV entry (DEVS)")
         out += [f"esm-reverts: {category} excuses {n} under {d}, no live entry"
                 for d in ids or () if d not in live]
-    out += [f"esm-reverts: {what} ({d}) is no live entry" for what, d in NOT_READ.get(tag, ())
+    out += [f"esm-reverts: {what} ({d}) is no live entry" for what, d in not_read(tag, mod)
             if d not in live]
     return out
 
@@ -188,7 +197,7 @@ def survey(tag: str, tally: "collections.Counter[str]", mod: bool = False) -> li
     out = [f"excused: {category} {n} "
            f"({', '.join(dev_ids(tag, category, mod) or ()) or 'no DEV entry'})"
            for category, n in sorted(tally.items())]
-    return out + [f"not read: {what} ({d})" for what, d in NOT_READ.get(tag, ())]
+    return out + [f"not read: {what} ({d})" for what, d in not_read(tag, mod)]
 
 
 @dataclass(frozen=True)

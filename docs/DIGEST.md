@@ -220,7 +220,7 @@ line in its commit; one superseding another deletes it and its cite
 - A cell whose English is a bare proper noun keeps it; a generic head noun is translated. Cell names are title case, "de(l) + title-holder" too. (DEC-0187)
 - A cell id covered by an English filter, GetPCCell or ShowMap prefix starts with that prefix's Spanish, then ", <Parte>". Dwemer ruins read "<Nombre>, Ruinas". (DEC-0236)
 - A sign or banner names its cell verbatim, capitals too; a Vivec canton sign takes natural order; enchanter banners say "Encantador", a woman's the feminine; banners naming the place otherwise keep their form. (DEC-0014, DEC-0333)
-- A cell keeps its master's name in every record and cell value; its Spanish name is a `cell-names.tsv` row the `.cel` shows. No clone, DELETED cell or stub. (DEC-0634)
+- A cell keeps its master's name in every record and cell value, a mod's own cell its mod's; its Spanish name is its layer's `cell-names.tsv` row the `.cel` shows. No clone, DELETED cell or stub. (DEC-0634, TOOL-0635)
 - Cell forms are fixed in their entries and rows; a cell word must not paint a wrong topic. (DEC-0129, DEC-0333, DEC-0335, DEC-0631)
 ## Build and tooling
 
@@ -299,7 +299,7 @@ line in its commit; one superseding another deletes it and its cite
 - `just bsa` packs asset overrides for the custom engine.
 - A Spanish plugin, its directory and companions take the English plugin's name plus " (es)"; `content=` lines unquoted. Each is a master file listing every plugin before it at built size. (TOOL-0370, TOOL-0559, TOOL-0561)
 - Mod plugin: mod on core less `overrides.tsv`, with core's order, renames, quest flags and sex splits; own text, else core's (same English, format twin, clip); a voiced line says its clip, or its own if moved in one voice. (DEC-0479, TOOL-0480, TOOL-0481, TOOL-0482, TOOL-0483, TOOL-0484, TOOL-0485, TOOL-0489, TOOL-0490, TOOL-0495, TOOL-0497, TOOL-0498, TOOL-0536, TOOL-0566, TOOL-0574)
-- A mod plugin is `<mod> (es).esp`, loaded on its English mod, mastered last at the pinned size. It writes each record the mod writes, live or deleted, each line twice; the build keeps a copy under the English name, the shipped ones beside it. No release folder holds an English mod's file name. `cells.tsv` names its new interiors; land is copied. (DEC-0612, TOOL-0613, TOOL-0623, TOOL-0624)
+- A mod plugin is `<mod> (es).esp`, loaded on its English mod, mastered last at the pinned size. It writes each record the mod writes, live or deleted, each line twice; the build keeps a copy under the English name, the shipped ones beside it. No release folder holds an English mod's file name. Land is copied. (DEC-0612, TOOL-0613, TOOL-0624)
 - `load-order` replays each English mod anywhere from masters to overlay, alone and as a set (together if sharing a record): each ends as the declared one, bar order across named speakers. The overlay writes a topic's lines in prev_id order. Each layer and the set, with every errata, end as the log judged. (TOOL-0614, TOOL-0617, TOOL-0621, TOOL-0625)
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks README and Nexus. (TOOL-0615, TOOL-0616)
 - A mod's Say plays another file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file its Say N plays. (TOOL-0610)

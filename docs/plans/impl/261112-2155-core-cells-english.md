@@ -1,8 +1,13 @@
 # Core's cells go back to their English names
 
 Status: draft (2026-11-12); reviewed once and revised (2026-11-12); in
-progress (2026-11-12); both commits implemented (2026-11-12), the owner's
-game look (PO14) open. Slice C1 of `docs/research/2-cel-cell-names/roadmap.md`.
+progress (2026-11-12); both commits implemented (2026-11-12); the owner's
+game look (PO14) passed (2026-11-13): the owner saw steps 1 to 5, the
+world-map marker label, guild-guide travel and the save list by hand, and
+a scripted OpenMW 0.52 run on e1dd6fdc showed Desele's house by its door
+(Spanish name, the room once, PfP's and the arrows mod's edits present),
+the cell-filtered "tareas" topic and save and load with no cell errors in
+the log. Slice C1 of `docs/research/2-cel-cell-names/roadmap.md`.
 
 ## Problem, outcome, evidence
 

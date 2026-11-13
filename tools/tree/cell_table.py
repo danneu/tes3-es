@@ -20,7 +20,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
-from tools.layout import tree
+from tools.layout import Tree, tree
 
 COMMENT = "#"
 PART = "cell-names"
@@ -90,9 +90,9 @@ def parse(data: bytes, name: str) -> tuple[list[Row], list[Problem]]:
 
 def own_rows(layer: str | None) -> list[Row]:
     """The rows of the layer's own table, none when it has no part of its
-    own (every mod layer until roadmap C2), or Refused naming each line the
-    reader cannot read: `parse` skips a broken row, which would drop it
-    unseen."""
+    own (a mod layer whose mod adds no cell it names, TOOL-0635), or Refused
+    naming each line the reader cannot read: `parse` skips a broken row,
+    which would drop it unseen."""
     layout = tree()
     item = layout.layer(layer)
     if not layout.has(item.id, PART):
@@ -108,14 +108,14 @@ def read(path: Path) -> list[Row]:
     return rows
 
 
-def rows_of(layer: str | None) -> list[Row]:
-    """The root layer's rows for the `.cel` build, or Refused: a mod layer
-    gets its `.cel` at roadmap C2 (plan/261112-1826/D2, D9)."""
-    layout = tree()
+def rows_of(layer: str | None, layout: Tree | None = None) -> list[Row]:
+    """The layer's own rows for its `.cel` files, or Refused. The root layer
+    must have a table; a mod layer may have none, and then ships no `.cel`
+    (plan/261113-0007/D5). `layout` defaults to the checkout's tree."""
+    layout = layout or tree()
     item = layout.layer(layer)
-    if item.id != layout.root_id:
-        raise Refused([f"cel-files: {item.id} is not the root layer; a mod layer "
-                       "gets its .cel at roadmap C2"])
+    if item.id != layout.root_id and not layout.has(item.id, PART):
+        return []
     return read(layout.path(item.id, PART))
 
 

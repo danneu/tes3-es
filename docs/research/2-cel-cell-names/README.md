@@ -199,9 +199,20 @@ the selection; the smoke test (T1) and the gate below verify it.
   Two commits: the errata finds an interior core does not override, then
   a one-shot script (`experiments/c1-revert/`) reverts every cell value
   of core to its master slot and deletes what is left equal to its
-  master. F13 holds the counts and checks; H4 confirmed on core. The
-  owner's game look (`plan/261112-2155/PO14`) is open.
-- TODO: Plan roadmap C2.
+  master. F13 holds the counts and checks; H4 confirmed on core.
+- DONE: The owner's game look of `plan/261112-2155/PO14`, on 2026-11-13.
+  By hand: steps 1 to 5, the world-map marker label, guild-guide travel
+  and the save list. A scripted OpenMW 0.52 run on e1dd6fdc: Desele's
+  house by its door showed the Spanish name, the room once, and PfP's and
+  the arrows mod's edits; the cell-filtered "tareas" topic answered; a
+  save and load logged no cell error.
+- DOING: Roadmap C2, by `plan/261113-0007`
+  (`docs/plans/impl/261113-0007-mod-cells-english.md`), drafted, reviewed
+  and revised on 2026-11-13. Commit 1 implemented: Firemoth and
+  AreaEffectArrows keep their mods' English cells and ship a `.cel` from
+  their own `cell-names` table; `cell-parity` leaves the mod layers
+  (TOOL-0635). F14 is the rider evidence. Left: commit 2 (delete the
+  mapping code) and the owner's look of `plan/261113-0007/PO10`.
 
 ## Rejected
 

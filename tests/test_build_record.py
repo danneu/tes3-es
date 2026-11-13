@@ -219,6 +219,28 @@ class RecordTests(ModLayer):
         packed = json.loads(pack.packed_path(self.tree, 'ed').read_text())
         self.assertEqual(packed['records'], self.sealed()['built'][0])
 
+    def test_the_pack_writes_the_layers_cel_and_a_table_edit_packs_again(self) -> None:
+        # plan/261113-0007/D6, PO4: the pack writes the table's rows beside
+        # the plugin and removes them with the rows; its record holds the
+        # table, so an edit, a new table or a removed one stales the plugin.
+        cel = self.tree.out('ed') / fx.OVERLAY.replace('.esp', '.cel')
+        self.record_pack()
+        self.assertFalse(cel.exists())
+        table = write(self.tree.place('ed', 'cell-names'), 'Hall\tSala\n')
+        self.assert_plugin_stale('.')
+        self.record_pack()
+        self.assertEqual(cel.read_bytes(), b'Hall\tSala\r\n')
+        self.assert_plugin_current()
+        table.write_text('Hall\tSalón\n', encoding='utf-8')
+        self.assert_plugin_stale(re.escape('cell-names.tsv changed'))
+        self.record_pack()
+        self.assertEqual(cel.read_bytes(), 'Hall\tSalón\r\n'.encode('cp1252'))
+        table.unlink()
+        self.assert_plugin_stale('.')
+        self.record_pack()
+        self.assertFalse(cel.exists())
+        self.assert_plugin_current()
+
     def test_a_plugin_replaced_right_after_the_pack_publishes_it_is_not_vouched_for(self) -> None:
         # Regression (review of plan/261105-0615/C1): the pack hashed the
         # target after publishing it, so bytes another writer put there in

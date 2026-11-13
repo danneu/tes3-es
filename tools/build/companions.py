@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 # Each suffix names a `<plugin stem><suffix>` file the build writes into a
-# layer's out folder. tools/build/release.py#copy_translation ships each
+# layer's out folder. tools/build/release.py#copy_companions ships each
 # beside its plugin and tools/checks/runner.py#declared_outputs declares its
 # OPENMW_DATA copy, so a kind built here cannot be left out of either.
 SUFFIXES: tuple[str, ...] = ('.top', '.cel')

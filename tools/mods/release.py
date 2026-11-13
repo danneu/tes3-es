@@ -1,7 +1,9 @@
 """Assemble a mod layer's player folder (plan D8).
 
 The folder holds the built plugin, which loads on the English mod under
-its own name (plan/261111-1152/D1), and its errata when the layer has one
+its own name (plan/261111-1152/D1), with its `.cel` when the layer's
+cell-names table has rows (tools/build/release.py#copy_companions,
+TOOL-0635), and its errata when the layer has one
 (tools/layout.py#Tree.shipped, plan/261111-1730/D3), `LEEME.txt` (the
 layer's player notes, filled in by `fill`), `VERSION` and
 `pegar-en-openmw.cfg`: a block with a `data=` line and a `content=` line
@@ -130,8 +132,11 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
         if not built.is_file():
             raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
     folder.mkdir(parents=True)
+    # Imported here: tools/build/release.py imports this module.
+    from tools.build.release import copy_companions
     for plugin in plugins:
         shutil.copyfile(layout.out(item.id) / plugin, folder / plugin)
+        copy_companions(layout, item.id, plugin, folder)
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
     (folder / 'LEEME.txt').write_text(
         fill(layout, notes, item.version, pasted(item.release, plugins)), encoding='utf-8')

@@ -106,7 +106,9 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'mod-coverage': ['python3', '-m', 'tools.checks.mod_coverage', '--layer', layer],
         'esm-reverts': ['python3', '-m', 'tools.checks.check_esm_reverts', '--layer', layer,
                         '--json'],
-        'cell-parity': ['python3', '-m', 'tools.checks.cell_parity', '--layer', layer],
+        # The layer's own cell-names table keys only the cells and regions
+        # its mod adds, and shows no name twice (tools/tree/cell_names.py#mod_lasting).
+        'cell-names': ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', layer],
         'load-order': ['python3', '-m', 'tools.checks.load_order', '--layer', layer],
         # The plugin as it ships masters the parent's plugins and then the
         # English mod, so the engine refuses it without them or before them

@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Write the root layer's `.cel` files from its cell-names table.
+"""Write a layer's `.cel` files from its own cell-names table.
 
 Usage:
     python3 -m tools.tree.cel_files build [--layer <id>] [--out <dir>]
 
-`build` writes the whole table to `<plugin>.cel` for each plugin of the
-root layer, in the layer's out folder, in the bytes of a `.top`
+`build` writes the layer's own rows to `<content file stem>.cel` for each
+content file of the layer (tools/layout.py#Tree.content), in the layer's
+out folder, in the bytes of a `.top`
 (tools/build/companions.py#companion_bytes), and removes them when the
-table has no rows (plan/261112-1826/D1, D3, D6). A table its reader cannot
-read fails the build and writes nothing (D4); the `cell-names` gate owns
-every other rule. A mod layer is refused: its plugin loads after core's,
-so no row could win a key until it has rows of its own (roadmap C2; D2, D9).
+layer has no rows (plan/261112-1826/D1, D3, D6). The root layer's files
+are its plugins'; a mod layer's is its overlay's, `<overlay stem>.cel`,
+which OpenMW reads only while that plugin is on (research/2 F7,
+plan/261113-0007/D6). A mod layer with no table writes none. A table its
+reader cannot read fails the build and writes nothing (plan/261112-1826/D4);
+the `cell-names` gate owns every other rule. `just build` runs this for
+the root layer; tools/mods/pack.py#pack calls `write` for a mod layer.
 
 Apart from tools/tree/cell_names.py, whose gate reads the English dumps,
 because the build runs beside `align`: this module reads only the table (D5),
@@ -25,26 +29,28 @@ import sys
 from pathlib import Path
 
 from tools.build.companions import companion_bytes
-from tools.layout import tree
+from tools.layout import Tree, tree
 from tools.tree.cell_table import Refused, Row, rows_of
 
 SUFFIX = '.cel'
 
 
 def build(layer: str | None, out: Path) -> list[Path]:
-    """Write `<plugin>.cel` for each plugin of the root layer; the paths
-    written."""
+    """Write the layer's `.cel` files (module doc); the paths written."""
     return write(rows_of(layer), layer, out)
 
 
-def write(rows: list[Row], layer: str | None, out: Path) -> list[Path]:
-    """Write `rows` as each plugin's `.cel`, or remove the files when there
-    are none; the paths written."""
+def write(rows: list[Row], layer: str | None, out: Path,
+          layout: Tree | None = None) -> list[Path]:
+    """Write `rows` as the `.cel` of each content file of the layer, or
+    remove those files when there are none; the paths written. `layout`
+    defaults to the checkout's tree."""
+    layout = layout or tree()
     data = companion_bytes((row.english, row.spanish) for row in rows)
     written: list[Path] = []
     out.mkdir(parents=True, exist_ok=True)
-    for plugin in tree().layer(layer).plugins:
-        path = out / f'{plugin.directory}{SUFFIX}'
+    for content in layout.content(layer):
+        path = out / f'{Path(content).stem}{SUFFIX}'
         if rows:
             path.write_bytes(data)
             written.append(path)

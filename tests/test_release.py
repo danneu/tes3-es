@@ -5,6 +5,7 @@ import contextlib
 import io
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -453,6 +454,34 @@ class BundleTests(unittest.TestCase):
         block = (release.stage(self.tree, 'core').folder / 'pegar-en-openmw.cfg').read_text()
         self.assertNotIn('#content=', block)
         self.assertNotIn(release.mod_release.OPTIONAL_NOTE, block)
+
+    def test_a_mod_layer_with_cell_rows_ships_its_cel_or_stops_the_release(self) -> None:
+        # plan/261113-0007/PO5: the player would read English names with no
+        # `.cel`, so a rider and a standalone layer with rows need theirs.
+        layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', in_parent=True)
+        tree = layout.Tree(self.root)
+        write(tree.out('off') / 'O (es).esp', 'o')
+        for layer in ('off', 'pfp'):
+            write(tree.place(layer, 'cell-names'), 'Hall\tSala\n')
+        cels = {'pfp': 'P (es).cel', 'off': 'O (es).cel'}
+        for layer, stage in (('pfp', lambda: release.stage(tree, 'pfp')),
+                             ('off', lambda: release.stage(tree, 'core')),
+                             ('pfp', lambda: release.stage_bundle(tree, 'core-completo'))):
+            with self.subTest(layer=layer), self.assertRaisesRegex(
+                    ValueError, re.escape(f'out/{layer}/{cels[layer]} is missing; build it first')):
+                stage()
+        for layer, cel in cels.items():
+            write(tree.out(layer) / cel, 'Hall\tSala\r\n')
+        for folder, names in ((release.stage(tree, 'pfp').folder, ['P (es).cel']),
+                              (release.stage(tree, 'core').folder, ['O (es).cel']),
+                              (release.stage_bundle(tree, 'core-completo').folder,
+                               list(cels.values()))):
+            for name in names:
+                self.assertEqual((folder / name).read_bytes(), b'Hall\tSala\r\n')
+        # A layer whose table has no rows needs none.
+        write(tree.place('pfp', 'cell-names'), '# none yet\n')
+        (tree.out('pfp') / 'P (es).cel').unlink()
+        self.assertFalse((release.stage(tree, 'pfp').folder / 'P (es).cel').exists())
 
     def test_a_missing_errata_build_is_an_error(self) -> None:
         (self.tree.out('core') / CORE_ERRATA).unlink()

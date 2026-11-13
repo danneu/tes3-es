@@ -11,7 +11,8 @@ the root's set, and a mod layer runs its own. A failing check releases
 nothing.
 
 Then each layer is assembled under its tmp folder: core's plugins with
-their .top files, its tracked assets, `LEEME.txt`, `VERSION` and
+their .top and .cel files (`copy_companions`, which every folder's plugins
+go through), its tracked assets, `LEEME.txt`, `VERSION` and
 `pegar-en-openmw.cfg` (`assemble_translation`); a mod layer's folder comes
 from tools/mods/release.py#assemble. A mod layer that ships inside its
 parent's folder (`copy_riders`) has no folder, zip or row of its own. The bare form also assembles the
@@ -53,7 +54,7 @@ import zipfile
 from tools.build import companions, fallback
 from tools.layout import Tree, tree
 from tools.mods import release as mod_release
-from tools.tree import keeps
+from tools.tree import cel_files, cell_table, keeps
 from tools.video import build as video_build
 
 # The columns of the `releases` table, the note last (tools/tree/keeps.py).
@@ -254,9 +255,28 @@ def copy_built(layout: Tree, built: Path, folder: Path) -> None:
     shutil.copyfile(built, folder / built.name)
 
 
+def copy_companions(layout: Tree, layer: str, plugin: str, folder: Path) -> None:
+    """Copy into `folder` each companion file the build wrote beside the
+    layer's `plugin` (tools/build/companions.py#SUFFIXES). Every release
+    path calls it, so no folder ships a plugin without them. The `.cel` of
+    a content file is required while the layer's own cell-names table has
+    rows: a missing one is a ValueError, since the player would read the
+    English names (plan/261113-0007/D7, TOOL-0635). The table is read
+    through `layout`, not the checkout's tree."""
+    out = layout.out(layer)
+    for suffix in companions.SUFFIXES:
+        beside = out / f'{Path(plugin).stem}{suffix}'
+        if beside.is_file():
+            shutil.copyfile(beside, folder / beside.name)
+        elif suffix == cel_files.SUFFIX and plugin in layout.content(layer) \
+                and layout.has(layer, cell_table.PART) \
+                and cell_table.read(layout.path(layer, cell_table.PART)):
+            raise ValueError(f'{beside.relative_to(layout.root)} is missing; build it first')
+
+
 def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
     """Write a translation layer's player folder at `folder`, which must not
-    exist: the built plugins in load order with their .top files and its
+    exist: the built plugins in load order with their companion files and its
     errata, the tracked assets, LEEME.txt, VERSION and pegar-en-openmw.cfg,
     the block a player pastes at the end of openmw.cfg
     (docs/DEVELOPMENT.md#the-release-folder)."""
@@ -267,8 +287,9 @@ def assemble_translation(layout: Tree, layer: str, folder: Path) -> None:
 
 
 def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[str]]]:
-    """Copy into `folder` the plugin, errata and clips of each mod layer
-    that ships inside the layer's folder (tools/layout.py#Tree.riders,
+    """Copy into `folder` the plugin with its companion files
+    (`copy_companions`), errata and clips of each mod layer that ships
+    inside the layer's folder (tools/layout.py#Tree.riders,
     plan/261112-1236/D2). Returns each one's English plugin and the files
     its player loads, in load order."""
     found: list[tuple[str, list[str]]] = []
@@ -276,6 +297,7 @@ def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[
         plugins = layout.shipped(item.id)
         for plugin in plugins:
             copy_built(layout, layout.out(item.id) / plugin, folder)
+            copy_companions(layout, item.id, plugin, folder)
         mod_release.copy_audio(layout, item.id, folder)
         found.append((str(item.mod), plugins))
     return found
@@ -300,6 +322,7 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
             continue
         for plugin in layout.shipped(item.id):
             copy_built(layout, layout.out(item.id) / plugin, folder)
+            copy_companions(layout, item.id, plugin, folder)
             content.append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
     write_notes(layout, root.id, folder, name, 'leeme-bundle', content,
@@ -315,10 +338,7 @@ def copy_translation(layout: Tree, layer: str, folder: Path) -> None:
     folder.mkdir(parents=True)
     for plugin in layout.shipped(item.id):
         copy_built(layout, out / plugin, folder)
-        for suffix in companions.SUFFIXES:
-            beside = out / f'{Path(plugin).stem}{suffix}'
-            if beside.is_file():
-                shutil.copyfile(beside, folder / beside.name)
+        copy_companions(layout, item.id, plugin, folder)
     # The build keeps its out folder to exactly the voiced videos
     # (tools/video/build.py#build), so each one ships, loose as the game reads it.
     for video in sorted((out / video_build.FOLDER).glob('*.bik')):

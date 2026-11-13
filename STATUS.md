@@ -62,11 +62,14 @@ reach the player only through the `.cel` rows the build writes from
 `layers/core/tables/cell-names.tsv` (1251 rows: interiors, named
 exteriors, the 16 regions and "Wilderness"). A rename edits its row.
 `esm-reverts` passes core with no cell excuse. The owner's game look at
-C1 (`plan/261112-2155/PO14`) is open. Left: C2 moves the mod layers'
-own cell names (`cells.tsv`) and firemoth's region, which shows
-"Firemoth Region" until then (its Spanish was "Región de Firemoth");
-D1 deletes `rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity`;
-E1 writes the save note. No release before C2 and E1 (owner,
+C1 (`plan/261112-2155/PO14`) passed on 2026-11-13. Since C2's first
+commit (`plan/261113-0007`, TOOL-0635) the mod layers keep their mods'
+cell names too: two mod tables, firemoth's (11 rows, "Región de
+Firemoth" among them) and areaeffectarrows' (1), feed their overlays'
+`.cel`. Left: C2's second commit deletes the mod cell mapping, and the
+owner's look (`plan/261113-0007/PO10`) is open; then D1 deletes
+`rename_cell.py`, `cell-stubs`, `cell-refs` and `cell-parity`; E1 writes
+the save note. No release before C2 and E1 (owner,
 2026-11-12): a save made on 0.0.7 loses the renamed interiors' state or
 fails to load.
 

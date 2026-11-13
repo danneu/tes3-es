@@ -1699,7 +1699,7 @@ Rejected: "Bóveda" and "Domo" for Dome; one word for every Hall; "Vacía"; "Cub
 
 ## DEC-0634. A cell keeps its English name; the `.cel` shows the Spanish (2026-11-12)
 
-Rule: Every Cell, path grid and Region, `sDefaultCellname`, `sStartCell` and every cell value (speaker cells, cell filters, script cell arguments, door, travel and AI targets) keeps its master's name. A cell's Spanish name is its row in the layer's `cell-names.tsv`, keyed on the last master's spelling; the build writes it to the plugin's `.cel`. A rename edits the row. No clone, DELETED cell or stub, and no record that only restates its master.
+Rule: Every Cell, path grid and Region, `sDefaultCellname`, `sStartCell` and every cell value (speaker cells, cell filters, script cell arguments, door, travel and AI targets) keeps the name the last English plugin gives it. Its Spanish name is a row in the `cell-names.tsv` of the layer translating that plugin; the build writes the layer's `.cel`. A rename edits the row. No clone, DELETED cell or stub, and no record that only restates its master.
 
 Why: OpenMW shows a `.cel` row wherever it shows a cell name, and merges an English plugin's interior edits into the cell (research/2 F3, F6). A clone doubled every renamed interior under a mod that edits it (F10).
 

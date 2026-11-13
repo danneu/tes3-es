@@ -95,12 +95,16 @@ inventory, whose counts no second reader has checked.
   stubs, 1111 interior grids, and the Cell, PathGrid, Region and setting
   records left equal to their master), `esm-reverts` core 0 drift with no
   cell category, the table 1251 rows. The owner's game look
-  (`plan/261112-2155/PO14`) is open.
+  (`plan/261112-2155/PO14`) passed on 2026-11-13: by hand, steps 1 to 5,
+  a world-map marker, guild-guide travel and the save list; by a scripted
+  OpenMW 0.52 run on e1dd6fdc, Desele's house by its door (Spanish name,
+  the room once, both mods' edits in it), the cell-filtered "tareas"
+  topic, and save and load with no cell errors.
 - [ ] C2. The mod layers drop their cell mapping, and each `cells.tsv`
   moves into the layer's own `cell-names` table, the source of its
-  `.cel` rows. A row's key is the spelling the last record loaded gives
-  the cell (`plan/261112-1733/I1`), so a layer whose source respells a
-  core cell needs its own row. Observable: every mod
+  overlay's `.cel`. A row keys, exactly as the mod spells it, a cell or
+  region the layer's mod adds and no master spells; a master's cell is
+  core's row, which loads first and wins its key. Observable: every mod
   layer builds and passes `just check`; a Firemoth interior shows its
   Spanish name in game.
 

@@ -705,10 +705,11 @@ def entry_shape(rec) -> str:
 def cell_blind(flt):
     """A filter with the cell name of a Cell / NotCell filter blanked.
 
-    Blanked because a mod layer's own interiors still carry Spanish names
-    until research/2 roadmap C2; core's cell values equal their masters'
-    since C1 (DEC-0634), and whether stage 4 should compare them is
-    plan/261112-2155/FU1. That the filter tests a cell is kept.
+    Every layer's cell values equal their English plugin's (DEC-0634,
+    TOOL-0635), so no rename hides behind the blank any more. It stays
+    because comparing the name moves the whole alignment, which must be
+    measured first (plan/261112-2155/FU1). That the filter tests a cell is
+    kept.
     """
     if isinstance(flt, dict) and flt.get("filter_type") in ("Cell", "NotCell"):
         return {**flt, "id": ""}
