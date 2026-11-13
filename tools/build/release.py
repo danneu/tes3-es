@@ -325,8 +325,34 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
             copy_companions(layout, item.id, plugin, folder)
             content.append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
-    write_notes(layout, root.id, folder, name, 'leeme-bundle', content,
-                copy_riders(layout, root.id, folder))
+    riders = copy_riders(layout, root.id, folder)
+    example(layout, content + [plugin for _, plugins in riders for plugin in plugins])
+    write_notes(layout, root.id, folder, name, 'leeme-bundle', content, riders)
+
+
+def example(layout: Tree, loaded: list[str]) -> None:
+    """Refuse a Nexus Mods description whose example load order is not the
+    bundle's: its `content=` lines, less the English masters' and mods',
+    are `loaded`, what the bundle's block loads and offers, in order
+    (TOOL-0616). The owner pastes the page as it is, so no release fills
+    it. A tree with no description has no example."""
+    page = layout.place(layout.root_id, 'nexus') / 'description.bbcode'
+    if not page.is_file():
+        return
+    english = {f'{master}.esm' for master in layout.masters_everywhere()}
+    english |= {str(item.mod) for item in layout.mods()}
+    listed = [line[len('content='):].removesuffix('[/code]').strip()
+              for line in page.read_text(encoding='utf-8').splitlines()
+              if line.startswith('content=')]
+    ours = [plugin for plugin in listed if plugin not in english]
+    if ours != loaded:
+        lacks = [plugin for plugin in loaded if plugin not in ours]
+        extra = [plugin for plugin in ours if plugin not in loaded]
+        why = '; '.join(filter(None, [
+            lacks and f'it lacks {", ".join(lacks)}',
+            extra and f'no layer ships {", ".join(extra)}'])) or 'the order differs'
+        raise ValueError(f'{page.relative_to(layout.root)}: the example load order is not the '
+                         f'bundle\'s ({why}); it loads {", ".join(loaded)}')
 
 
 def copy_translation(layout: Tree, layer: str, folder: Path) -> None:

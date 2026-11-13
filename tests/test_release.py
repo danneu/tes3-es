@@ -500,6 +500,25 @@ class BundleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'M - correcciones extra'):
                 stage()
 
+    def test_a_description_whose_example_is_not_the_bundles_block_is_refused(self) -> None:
+        # TOOL-0616: the page's example load order is typed by hand.
+        page = self.tree.place('core', 'nexus') / 'description.bbcode'
+        english = ['M.esm', 'P.esm', 'E.ESP']
+        ours = ['M (es).esp', CORE_ERRATA, 'P (es).esp', PFP_ERRATA, 'E (es).esp']
+
+        def stage(plugins: list[str]) -> None:
+            lines = [f'content={plugin}' for plugin in english + plugins]
+            write(page, '\n'.join(['[code]data="x"', *lines]) + '[/code]\n')
+            release.stage_bundle(self.tree, 'core-completo')
+
+        stage(ours)
+        with self.assertRaisesRegex(ValueError, f'it lacks {re.escape(PFP_ERRATA)}'):
+            stage([plugin for plugin in ours if plugin != PFP_ERRATA])
+        with self.assertRaisesRegex(ValueError, r'no layer ships X \(es\)\.esp'):
+            stage([*ours, 'X (es).esp'])
+        with self.assertRaisesRegex(ValueError, 'the order differs'):
+            stage(ours[::-1])
+
     def test_the_bare_form_releases_the_bundle_with_its_own_row(self) -> None:
         with layout.override(self.tree), patch.object(release, 'tree_is_clean',
                                                       return_value=True), \

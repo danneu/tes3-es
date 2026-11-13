@@ -1487,7 +1487,7 @@ Rejected: typing the version in each note (two places to update on a new pin); a
 
 ## TOOL-0616. `mod-source` fails a text that names another version of the English mod than the pin (2026-11-11, extends TOOL-0615)
 
-Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/mod_source.py#stale`). The name may be a Markdown or BBCode link.
+Rule: Where the README or the Nexus Mods description names a mod layer's English mod with a version after it, the version is the pin's (`tools/checks/mod_source.py#stale`). The name may be a Markdown or BBCode link. `just release` refuses a description whose example load order is not the bundle's block (`tools/build/release.py#example`).
 
 Why: GitHub shows the README as it is and the owner pastes the description as it is, so no release fills them (TOOL-0615) and a new pin left them naming the old version. The overlay is built for one exact version, and a player who reads the wrong one installs it with no warning from OpenMW (plan/261111-1152/AR7).
 
