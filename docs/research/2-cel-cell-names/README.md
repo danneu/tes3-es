@@ -184,7 +184,14 @@ the selection; the smoke test (T1) and the gate below verify it.
   read the table's rows with their output unchanged; protect and the sign
   rule of sentence case take every shown name, and protect lists only
   gained (57 names, no removal). TOOL-0632.
-- TODO: Plan roadmap B2.
+- DONE: Roadmap B2, by `plan/261112-2029`
+  (`docs/plans/impl/261112-2029-esm-reverts-cell-values.md`), reviewed
+  once and revised on 2026-11-12; F12 is its inventory. Two commits:
+  `esm-reverts` compares every cell value with its master slot (4684
+  renames counted as `cell-value`), then every cell, path grid, Region and
+  cell setting name (3606 as `cell-rename`). With the pairs emptied all
+  8290 are drift, which is C1's gate. TOOL-0633.
+- TODO: Plan roadmap C1.
 
 ## Rejected
 

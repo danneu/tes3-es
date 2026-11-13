@@ -28,7 +28,10 @@ What is compared:
              name) against the English cell's merged references, by object
              and position; cell data against the last master (an
              interior's data.grid is not read by the engine); a clone's
-             path grid against the English cell's;
+             path grid against the English cell's; a cell's and a path
+             grid's name (grid_key) against the master's, and a cell or
+             interior path grid no master defines, or a DELETED cell, only
+             as a rename (`cell-rename`);
   dialogue   each info against the master info of the same id with the
              fewest differences, cells left out, across topics (or the one
              cell_parity.refit_keys pairs a re-created info with; a female
@@ -312,13 +315,21 @@ class CellPairs:
     def __init__(self, compute: Callable[[], Iterable[tuple[str, str]]]) -> None:
         self.compute = compute
         self.found: dict[str, set[str]] | None = None
+        self.english: set[str] = set()
 
     def english_of(self, spanish: str) -> set[str]:
+        """The English names a Spanish name renames, folded."""
         if self.found is None:
             self.found = collections.defaultdict(set)
             for en, es in self.compute():
                 self.found[es.lower()].add(en.lower())
-        return self.found.get(spanish, set())
+                self.english.add(en.lower())
+        return self.found.get(spanish.lower(), set())
+
+    def renames(self, english: str) -> bool:
+        """Whether some pair renames the English name `english`."""
+        self.english_of("")
+        return english.lower() in self.english
 
     def renamed(self, master: str, ours: str, exact: bool) -> bool:
         """Whether `ours` renames a cell `master` names: some pair's Spanish
@@ -336,13 +347,15 @@ NO_CELLS = CellPairs(lambda: ())
 
 
 def cell_value(ours: str, master: str, exact: bool, cells: CellPairs,
-               tally: "collections.Counter[str] | None" = None) -> bool:
+               tally: "collections.Counter[str] | None" = None,
+               category: str = "cell-value") -> bool:
     """Whether a cell value passes: equal to the master's, case folded, or
-    its rename (counted)."""
+    its rename, counted under `category` (`cell-rename` for a record's own
+    name)."""
     if ours.lower() == master.lower():
         return True
     if cells.renamed(master, ours, exact):
-        count(tally, "cell-value")
+        count(tally, category)
         return True
     return False
 
@@ -582,12 +595,30 @@ def record_skip(rec: Record) -> frozenset[str]:
     return frozenset(skip)
 
 
+# The String GameSettings that hold a cell name, an identity, not text:
+# what an unnamed exterior shows, and the cell a new game starts in, which
+# OpenMW reads only in its editor (research/2/F12).
+CELL_GMSTS = frozenset({"sdefaultcellname", "sstartcell"})
+
+
+def name_slots(rec: Record, last: Record) -> list[tuple[str, str, str]]:
+    """(path, ours, master) for each cell name a record holds that is not a
+    cell value: a Region's name, and the value of a CELL_GMSTS setting."""
+    if rec.get("type") == "Region":
+        return [(".name", str(rec.get("name") or ""), str(last.get("name") or ""))]
+    if rec.get("type") == "GameSetting" and str(rec.get("id", "")).lower() in CELL_GMSTS:
+        return [(".value.data", str((rec.get("value") or {}).get("data") or ""),
+                 str((last.get("value") or {}).get("data") or ""))]
+    return []
+
+
 def check_records(masters: list[Layer], plugins: list[Layer],
                   renames: Renames = NO_RENAMES,
                   tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """The findings of every record that is not world or dialogue; `tally`
     counts the excuses made (DEVS). A travel or AI cell and a Script's
-    cell slots are cell values (cell_value)."""
+    cell slots are cell values (cell_value); a Region's name and a
+    CELL_GMSTS value are cell names (`cell-rename`)."""
     tables: list[dict[Key, Record]] = []
     for layer in masters:
         table: dict[Key, Record] = {}
@@ -620,6 +651,9 @@ def check_records(masters: list[Layer], plugins: list[Layer],
             for path, ours, theirs in leaves:
                 revert = any(same(ours, lookup(e, path)) for e in earlier)
                 out.append(Finding(key[0], key[1], path, show(ours), show(theirs), revert))
+            for path, mine_n, theirs_n in name_slots(rec, last):
+                if not cell_value(mine_n, theirs_n, True, renames.cells, tally, "cell-rename"):
+                    out.append(Finding(key[0], key[1], path, show(mine_n), show(theirs_n)))
             if key[0] == "Script" and logic(rec.get("text", "")) != logic(last.get("text", "")):
                 revert = any(logic(rec.get("text", "")) == logic(e.get("text", "")) for e in earlier)
                 out.append(Finding(key[0], key[1], ".text(logic)", "", "", revert))
@@ -684,10 +718,28 @@ def ref_diff(ours: Record, van: Record) -> list[tuple[str, Any, Any]]:
     return leaves
 
 
+def interiors(layers: Iterable[Layer]) -> set[str]:
+    """The folded names of the live interior Cells `layers` hold."""
+    return {str(rec.get("name", "")).lower() for layer in layers for rec in layer.records
+            if rec.get("type") == "Cell" and is_interior(rec) and not is_deleted(rec)}
+
+
+def grid_key(rec: Record, inside: set[str]) -> str:
+    """The cell a path grid belongs to, by OpenMW's rule
+    (references/openmw/apps/openmw/mwworld/store.cpp#Store<ESM::Pathgrid>::load):
+    an interior's when its grid is (0,0) and its `cell` names an interior
+    of the load order (`inside`), else the exterior's at its grid, whose
+    `cell` holds the cell's or its region's name."""
+    grid = tuple((rec.get("data") or {}).get("grid", [0, 0]))
+    cell = str(rec.get("cell") or "").lower()
+    return "int:" + cell if grid == (0, 0) and cell in inside else "ext:%d,%d" % grid
+
+
 def vanilla_world(masters: list[Layer]) -> tuple[dict[str, dict[RefNum, Record]], dict[str, Record], dict[str, Record]]:
     refs: dict[str, dict[RefNum, Record]] = collections.defaultdict(dict)
     cells: dict[str, Record] = {}
     grids: dict[str, Record] = {}
+    inside = interiors(masters)
     for layer in masters:
         for rec in layer.records:
             if rec.get("type") == "Cell":
@@ -700,8 +752,7 @@ def vanilla_world(masters: list[Layer]) -> tuple[dict[str, dict[RefNum, Record]]
                     else:
                         refs[k][num] = ref
             elif rec.get("type") == "PathGrid":
-                cell = str(rec.get("cell", ""))
-                grids["int:" + cell.lower() if cell else "ext:%d,%d" % tuple(rec["data"]["grid"])] = rec
+                grids[grid_key(rec, inside)] = rec
     return refs, cells, grids
 
 
@@ -794,23 +845,36 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
                 world: tuple[dict[str, dict[RefNum, Record]], dict[str, Record],
                              dict[str, Record]] | None = None,
                 cells: CellPairs = NO_CELLS) -> list[Finding]:
-    """The findings of every cell and path grid; `tally` counts each
-    DELETED cell, which only a rename makes (DEV-CORE-4), and each door
-    destination `cells` renames. `world` is vanilla_world's, when the
-    caller has it."""
+    """The findings of every cell and path grid. A cell's or path grid's
+    name is a cell name: a named exterior's and an exterior grid's equal
+    the master's at the same grid, or rename it. A DELETED cell, a live
+    interior or an interior path grid no master defines is a finding
+    unless it is a rename: the DELETED name a renamed master interior's,
+    the live one its Spanish name. `tally` counts each rename under
+    `cell-rename`, and each door destination `cells` renames under
+    `cell-value`. `world` is vanilla_world's, when the caller has it."""
     van_refs, van_cell, van_grid = world if world is not None else vanilla_world(masters)
     out: list[Finding] = []
     live: dict[str, list[tuple[Layer, Record]]] = collections.defaultdict(list)
     grids: dict[str, list[Record]] = collections.defaultdict(list)
+    inside = interiors(list(masters) + list(plugins))
+
+    def renamed_interior(name: str) -> bool:
+        return any("int:" + en in van_cell for en in cells.english_of(name))
+
     for layer in plugins:
         for rec in layer.records:
             if rec.get("type") == "PathGrid":
-                cell = str(rec.get("cell", ""))
-                grids["int:" + cell.lower() if cell else "ext:%d,%d" % tuple(rec["data"]["grid"])].append(rec)
+                grids[grid_key(rec, inside)].append(rec)
             elif rec.get("type") == "Cell" and not is_deleted(rec):
                 live[cell_key(rec)].append((layer, rec))
             elif rec.get("type") == "Cell":
-                count(tally, "cell-rename")
+                name = str(rec.get("name") or "")
+                if cell_key(rec) in van_cell and cells.renames(name):
+                    count(tally, "cell-rename")
+                else:
+                    out.append(Finding("Cell", cell_key(rec), "<deleted>", show(name),
+                                       "no master interior a rename replaces"))
     cell_skip = CELL_DATA_SKIP
 
     def data_diff(k: str, rec: Record, van: Record, label: str) -> None:
@@ -835,11 +899,27 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
                     out.append(Finding("Cell", k, f"{num[0]}#{num[1]} {ref.get('id')}{path}", show(a), show(b)))
             if k in van_cell:
                 data_diff(k, rec, van_cell[k], k)
-        if k in van_grid:
-            for g in grids.get(k, []):
+                mine_n, theirs_n = str(rec.get("name") or ""), str(van_cell[k].get("name") or "")
+                if not cell_value(mine_n, theirs_n, True, cells, tally, "cell-rename"):
+                    out.append(Finding("Cell", k, ".name", show(mine_n), show(theirs_n)))
+            elif k.startswith("int:") and renamed_interior(str(rec.get("name") or "")):
+                count(tally, "cell-rename")
+            elif k.startswith("int:"):
+                out.append(Finding("Cell", k, "<record>", "defined", "no master defines it"))
+    for k, found in sorted(grids.items()):
+        vg = van_grid.get(k)
+        for g in found:
+            if vg is not None:
                 if not same({x: y for x, y in g.items() if x not in ("cell", "type")},
-                            {x: y for x, y in van_grid[k].items() if x not in ("cell", "type")}):
+                            {x: y for x, y in vg.items() if x not in ("cell", "type")}):
                     out.append(Finding("PathGrid", k, "<grid>", "differs", "vanilla"))
+                mine_n, theirs_n = str(g.get("cell") or ""), str(vg.get("cell") or "")
+                if not cell_value(mine_n, theirs_n, True, cells, tally, "cell-rename"):
+                    out.append(Finding("PathGrid", k, ".cell", show(mine_n), show(theirs_n)))
+            elif k.startswith("int:") and renamed_interior(k[4:]):
+                count(tally, "cell-rename")
+            else:
+                out.append(Finding("PathGrid", k, "<record>", "defined", "no master defines it"))
     for name, cname in sorted(clone.items()):
         k, ck = "int:" + name, "int:" + cname
         label = f"{k} -> {cname}"
@@ -1538,7 +1618,10 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])
     src_masters = header_masters(src.records)
-    renames = Renames(maps.es_to_en, CellPairs(lambda: maps.cell_pairs))
+    # The parent's renames, and the layer's own Region names, which come
+    # from its plugin as core's do (rename_pairs) until roadmap C2.
+    renames = Renames(maps.es_to_en, CellPairs(lambda: rename_pairs(maps.cell_pairs, masters,
+                                                                    [plugin])))
     count(tally, "header")
     out = check_records(masters, [plugin], renames, tally)
     partners: dict[tuple[str, ...], Record] = {}

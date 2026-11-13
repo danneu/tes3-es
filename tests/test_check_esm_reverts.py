@@ -177,7 +177,8 @@ class CellTests(unittest.TestCase):
                      interior('Complejo Caverna', [ref(1, 'rock', (1, 2, 3))])])
         clone = drift.clone_map([mw, tr], [es])
         self.assertEqual(clone, {'facility cavern': 'complejo caverna'})
-        found = drift.check_cells([mw, tr], [es], clone)
+        found = drift.check_cells([mw, tr], [es], clone, None, None,
+                                  drift.CellPairs(lambda: clone.items()))
         self.assertEqual(len(found), 1)
         self.assertIn('Tribunal.esm#26303 teleport_enabler', found[0].field)
 
@@ -205,7 +206,8 @@ class CellTests(unittest.TestCase):
         mw = master('Morrowind.esm', [interior('Eggmine', [ref(1, 'egg', (1, 1, 1))]), grid])
         es_grid = dict(grid, cell='Mina', points=[{'location': [9, 9, 9]}])
         es = plugin([interior('Eggmine', [], deleted=True), interior('Mina', [ref(1, 'egg', (1, 1, 1))]), es_grid])
-        found = drift.check_cells([mw], [es], {'eggmine': 'mina'})
+        found = drift.check_cells([mw], [es], {'eggmine': 'mina'}, None, None,
+                                  drift.CellPairs(lambda: [('Eggmine', 'Mina')]))
         self.assertEqual(fields(found), [('PathGrid', 'int:eggmine -> mina', '<grid>')])
 
     def test_ref_diff_reads_past_its_equal_fast_path(self) -> None:
@@ -632,6 +634,92 @@ class CellValueTests(unittest.TestCase):
         self.assertFalse(CELLS.renamed('', 'Balmora, Gremio de Magos', False))
         self.assertTrue(CELLS.renamed('balmora', 'Balmora, Gremio de Magos', False))
         self.assertFalse(CELLS.renamed('balmora', 'Balmora, Gremio de Magos', True))
+
+
+def exterior(name: str, grid: list[int], **over: Any) -> Record:
+    rec: Record = {'type': 'Cell', 'flags': '', 'name': name, 'data': {'flags': '', 'grid': grid},
+                   'references': []}
+    rec.update(over)
+    return rec
+
+
+def path_grid(cell: str, grid: list[int]) -> Record:
+    return {'type': 'PathGrid', 'cell': cell, 'data': {'grid': grid, 'granularity': 1024,
+                                                     'point_count': 1},
+            'points': [{'location': [0, 0, 0]}]}
+
+
+class CellNameTests(unittest.TestCase):
+    """A cell's, path grid's, Region's and cell setting's name equals the
+    master's, or until research/2 roadmap C1 is its rename, counted as
+    `cell-rename`; a cell or interior grid no master defines and a DELETED
+    cell fail unless a rename makes them (plan/261112-2029 D1, D4)."""
+
+    PAIRS = drift.CellPairs(lambda: [('Eggmine', 'Mina'), ('Wolverine Hall', 'Pabellón del Carcayú'),
+                                     ('Cavern of the Incarnate', 'Caverna del Encarnado'),
+                                     ('Wilderness', 'Tierra salvaje'),
+                                     ('Ascadian Isles Region', 'Región de las Islas Ascadias')])
+
+    def cells(self, en: list[Record], es: list[Record], pairs: drift.CellPairs,
+              tally: 'collections.Counter[str] | None' = None) -> list[tuple[str, str, str]]:
+        return fields(drift.check_cells([master('Morrowind.esm', en)], [plugin(es)], {}, tally,
+                                        None, pairs))
+
+    def test_a_renamed_interior_passes_and_counts(self) -> None:
+        en = [interior('Eggmine', []), path_grid('Eggmine', [0, 0])]
+        es = [interior('Eggmine', [], deleted=True), interior('Mina', []), path_grid('Mina', [0, 0])]
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(self.cells(en, es, self.PAIRS, tally), [])
+        self.assertEqual(tally, {'cell-rename': 3})
+        self.assertEqual(self.cells(en, es, drift.NO_CELLS), [
+            ('Cell', 'int:eggmine', '<deleted>'), ('Cell', 'int:mina', '<record>'),
+            ('PathGrid', 'int:mina', '<record>')])
+
+    def test_an_interior_or_grid_no_master_defines_is_drift(self) -> None:
+        en = [interior('Eggmine', [])]
+        es = [interior('Mina Nueva', []), path_grid('Mina Nueva', [0, 0]),
+              interior('Hall', [], deleted=True)]
+        self.assertEqual(self.cells(en, es, self.PAIRS), [
+            ('Cell', 'int:hall', '<deleted>'), ('Cell', 'int:mina nueva', '<record>'),
+            ('PathGrid', 'int:mina nueva', '<record>')])
+
+    def test_an_exterior_name_and_grid_cell_are_compared(self) -> None:
+        en = [exterior('Wolverine Hall', [18, 3]), path_grid('Wolverine Hall', [18, 3])]
+        for name, value, want in (('renamed', 'Pabellón del Carcayú', []),
+                                  ('wrong', 'Sadrith Mora', [('Cell', 'ext:18,3', '.name'),
+                                                             ('PathGrid', 'ext:18,3', '.cell')])):
+            with self.subTest(name):
+                tally: collections.Counter[str] = collections.Counter()
+                es = [exterior(value, [18, 3]), path_grid(value, [18, 3])]
+                self.assertEqual(self.cells(en, es, self.PAIRS, tally), want)
+                self.assertEqual(tally['cell-rename'], 0 if want else 2)
+
+    def test_a_grid_at_0_0_naming_no_interior_is_an_exteriors(self) -> None:
+        # OpenMW's rule: (0,0) is an interior's grid only when its cell
+        # names an interior; a region name there keys the exterior.
+        en = [exterior('', [0, 0], region='Ascadian Isles Region'),
+              path_grid('Ascadian Isles Region', [0, 0])]
+        es = [path_grid('Región de las Islas Ascadias', [0, 0])]
+        self.assertEqual(self.cells(en, es, self.PAIRS), [])
+        self.assertEqual(self.cells(en, es, drift.NO_CELLS), [('PathGrid', 'ext:0,0', '.cell')])
+
+    def test_a_region_and_a_cell_setting_take_injected_pairs(self) -> None:
+        # rename_pairs takes these pairs from the plugin itself (AR6), so
+        # only pairs a test injects can fail a value.
+        region = {'type': 'Region', 'id': 'AI', 'name': 'Ascadian Isles Region'}
+        en = [region, gmst('sDefaultCellname', 'Wilderness'),
+              gmst('sStartCell', 'Cavern of the Incarnate'), gmst('sStartCellError', 'No cell.')]
+        good = [dict(region, name='Región de las Islas Ascadias'),
+                gmst('sDefaultCellname', 'Tierra salvaje'),
+                gmst('sStartCell', 'Caverna del Encarnado'), gmst('sStartCellError', 'Sin celda.')]
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(run_records([master('Morrowind.esm', en)], good, self.PAIRS, tally), [])
+        self.assertEqual(tally, {'cell-rename': 3})
+        bad = [dict(region, name='Islas'), gmst('sDefaultCellname', 'Campo'),
+               gmst('sStartCell', 'Cueva')]
+        self.assertEqual(fields(run_records([master('Morrowind.esm', en)], bad, self.PAIRS)), [
+            ('Region', 'ai', '.name'), ('GameSetting', 'sdefaultcellname', '.value.data'),
+            ('GameSetting', 'sstartcell', '.value.data')])
 
 
 class OrderTests(unittest.TestCase):

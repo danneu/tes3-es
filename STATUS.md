@@ -76,11 +76,11 @@ it. The owner saw the built file load in game on 2026-11-12
 TOOL-0632): no tool reads a Spanish cell name from a Cell record any
 more. The checks of our text take the table's names, and protect and the
 sign rule take every name the game shows, from the table and the
-masters (`tools/tree/cell_table.py`). Slice B2's first commit landed
+masters (`tools/tree/cell_table.py`). Slice B2 landed
 (`plan/261112-2029`, TOOL-0633): `esm-reverts` compares every cell value
-with the master's slot, copies and twins included, and counts each
-rename as `cell-value` (4684 on core). Its second commit, the Cell, path
-grid and region names, is next.
+with the master's slot, copies and twins included, and every cell, path
+grid, Region and cell setting name; until C1 it counts each rename
+(core: `cell-value` 4684, `cell-rename` 3606). Next: a plan for C1.
 
 ## Open owner calls
 

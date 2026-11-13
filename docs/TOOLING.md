@@ -1608,7 +1608,7 @@ Rejected: one answer for every reader (spell meets 42 unknown English words; pro
 
 ## TOOL-0633. `esm-reverts` compares every cell value with its master (2026-11-12, plan/261112-2029, amends TOOL-0478)
 
-Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. Until research/2 roadmap C1 (C2 for a mod layer), a difference passes as `cell-value` only when it renames a cell the master value names, or starts if a prefix.
+Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. So do cell, path grid (interior as OpenMW decides), Region, `sDefaultCellname` and `sStartCell` names; a cell or grid no master defines, or a DELETED cell, fails unless a rename (`cell-rename`). Until research/2 roadmap C1 (C2 for a mod layer), a difference passes as `cell-value` only when it renames a cell the master value names, or starts if a prefix.
 
 Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12).
 

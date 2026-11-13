@@ -1,7 +1,7 @@
 # esm-reverts compares every cell value with its master
 
-Status: reviewed once and revised (2026-11-12); commit 1 implemented
-(2026-11-12), commit 2 not started. Slice B2 of
+Status: reviewed once and revised (2026-11-12); implemented, both
+commits (2026-11-12). Slice B2 of
 `docs/research/2-cel-cell-names/roadmap.md`.
 
 ## Problem, outcome, evidence
@@ -476,9 +476,18 @@ roadmap's, which slices edit.
   (the 410 info values plus 64 in Script records, AR5) and masterindex 32
   (12 plus 20); their `cell-rename` fell by the exact script arguments
   that moved to `cell-value` (pfp 231 to 199, masterindex 32 to 2).
-- [ ] Commit 2. feat(esm-reverts): compare cell, path grid and region names.
+- [x] Commit 2. feat(esm-reverts): compare cell, path grid and region names.
   D1's last item, D4; PO3 to PO7; the entry's added sentence, the
-  research doc.
+  research doc. Done: core `cell-rename 3606` (DELETED 1200, live
+  interiors 1200, interior grids 1111, exterior grids 28, exterior names
+  49, Regions and the two settings 18), `cell-value 4684`, 0 drift; with
+  the pairs emptied all 8290 differences are drift (8117 findings, one per
+  record field). Standalone median 7.69 s before, 7.64 s after.
+  Deviation: Firemoth's layer translates its mod's own Region, which no
+  parent pair holds, so a mod layer's pairs also take its own Region and
+  default-name pairs from its plugin, as core's do (D6, AR6);
+  firemoth's `cell-rename` goes from 53 to 54. A plugin's exterior path
+  grid at a grid no master has a grid for is a finding too (none today).
 
 ## Implementation discretion
 

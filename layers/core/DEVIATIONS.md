@@ -76,12 +76,14 @@ region by its Spanish name ("Roca del Cuervo", "Solstheim, Glaciar
 Mortrag"). Each plugin also ships a `<plugin>.cel` that shows a renamed
 cell's Spanish name for its English one
 (tools/tree/cel_files.py#build).
-Records: each DELETED Cell record of the plugins and its clone, with the
-deleted references `just cell-stubs` checks
-(tools/checks/check_cell_stubs.py#check); every cell value that names a
-renamed cell, exterior or region: speaker cells, cell filters, script
-cell arguments, doors, travel and AI cells (the `cell-rename` and
-`cell-value` counts of `just esm-reverts`,
+Records: each DELETED Cell record of the plugins and its clone and the
+clone's path grid, with the deleted references `just cell-stubs` checks
+(tools/checks/check_cell_stubs.py#check); each named exterior, exterior
+path grid and Region record under a Spanish name, and the
+`sDefaultCellname` and `sStartCell` settings (the `cell-rename` count of
+`just esm-reverts`); every cell value that names a renamed cell, exterior
+or region: speaker cells, cell filters, script cell arguments, doors,
+travel and AI cells (its `cell-value` count;
 tools/checks/check_esm_reverts.py#CellPairs).
 Why: DEC-0162, DEC-0236, DEC-0351.
 Cost: a game saved with the English names drops its state in the renamed

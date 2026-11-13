@@ -60,10 +60,16 @@ inventory, whose counts no second reader has checked.
   Observable: commit 1 leaves each tool's output unchanged; commit 2 only
   adds to protect lists. `plan/261112-1915`, TOOL-0632; protect gains 57
   shown names and loses none.
-- [ ] B2. `esm-reverts` compares every cell value with its master:
-  dialogue filters, script cell arguments, door and travel targets.
-  Observable: on today's tree it reports the values F4 counts as mapped
-  renames, and a planted wrong value fails it.
+- [x] B2. `esm-reverts` compares every cell value with its master:
+  speaker cells, dialogue filters, script cell arguments, door, travel
+  and AI targets, copies and twins included; and every cell record and
+  name C1 reverts: Cell and path grid names (interior or exterior as
+  OpenMW decides), Region names, `sDefaultCellname` and `sStartCell`.
+  Observable: on today's tree it counts each rename and reports no drift,
+  and a planted wrong value fails it. The values are F12's, by the
+  check's own pairing, not F4's counts. `plan/261112-2029`, TOOL-0633;
+  core counts `cell-value 4684` and `cell-rename 3606`; with the pairs
+  emptied all 8290 are drift.
 
 ## C. The revert (D1; F3, F4, F6)
 
@@ -76,7 +82,11 @@ inventory, whose counts no second reader has checked.
   Spanish, and `tools/build/bookart.py` reads region names from the table
   (`plan/261112-1915/D5`). `tools/build/errata.py#find_cells` moves with
   the rows it finds, whose cell name and RefNum change with the records
-  (`plan/261112-1915/D7`). Observable: `esm-reverts` reports no cell rename;
+  (`plan/261112-1915/D7`). C1 restores each value from the slot
+  `esm-reverts` pairs it with (one iterator, `plan/261112-2029`'s pivot),
+  reverts `sStartCell`, and deletes core's rename excuse (its pairs and
+  its `cell-value` and `cell-rename` categories, `plan/261112-2029/D8`).
+  Observable: `esm-reverts` reports no `cell-value` or `cell-rename`;
   in game the screens of F3 show today's Spanish names; an English
   plugin's interior edit shows as in F6.
 - [ ] C2. The mod layers drop their cell mapping, and each `cells.tsv`
@@ -92,7 +102,9 @@ inventory, whose counts no second reader has checked.
 - [ ] D1. Delete `rename_cell.py`, `cell-stubs`, `cell-refs` and
   `cell-parity` with their keep files and tests, after moving the helpers
   other tools import, and their rows in the shape table of
-  `tools/tree/reasons.py`. Replace DEC-0162 and DEC-0351(1), retire the DEV
+  `tools/tree/reasons.py`. `esm-reverts` replaces `cell-parity` and
+  `cell-refs`: every cell value equals its master's with no excuse, and no
+  cell or path grid of ours exists (`plan/261112-2029/I1`, D4). Replace DEC-0162 and DEC-0351(1), retire the DEV
   entries F4 names, and fix DIGEST and `docs/checks.md`. Observable:
   `just check` passes with those checks gone, and `just digest` passes.
 

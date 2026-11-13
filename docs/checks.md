@@ -306,12 +306,17 @@ and **Rule** (the log entry that holds the why).
   and `next_id` names an info of its topic. Every cell value (speaker
   cell, cell filter, script cell argument, door, travel and AI cell)
   equals the master's in the same slot, save today's renames, counted as
-  `cell-value` until research/2 roadmap C1.
+  `cell-value` until research/2 roadmap C1. So does every cell record's
+  name: a named exterior's, a path grid's (interior or exterior as OpenMW
+  decides), a Region's, `sDefaultCellname` and `sStartCell`; a cell or
+  interior path grid no master defines, and a DELETED cell, fail unless a
+  rename makes them, counted as `cell-rename` until then.
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit. A `(link)` finding takes the English master's link
   for that info. A cell finding (`.speaker_cell`, `(cells)`,
-  `.destination.cell`, a travel or AI `.cell`) takes the master's value,
+  `.destination.cell`, a travel or AI `.cell`, a cell's or grid's
+  `.name`, `.cell`, `<record>` or `<deleted>`) takes the master's value,
   or the Spanish name of the master's cell's `cell-names` row.
 - Keep: `esm-drift-keep.tsv` (type, id, field or `*`, note `<DEV id>:
   <why>`).
