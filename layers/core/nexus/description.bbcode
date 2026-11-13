@@ -1,9 +1,9 @@
-Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y sus dos expansiones, [i]Tribunal[/i] y [i]Bloodmoon[/i].
+Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y sus dos expansiones, [i]Tribunal[/i] y [i]Bloodmoon[/i], para OpenMW.
 
 [size=5][b]Características[/b][/size]
 [list]
 [*][b]Todo el texto traducido:[/b] diálogos, libros, diario, menús, mapas y nombres de objetos, lugares y personajes.
-[*][b]Español latinoamericano neutro[/b], con la norma mexicana para desempatar.
+[*][b]Español latinoamericano neutro:[/b] "ustedes" y no "vosotros", sin palabras de España ni jerga de un solo país.
 [*][b]Concordancia de género:[/b] títulos de facción, tratamientos y adjetivos cambian según el sexo de tu personaje.
 [*][b]Doblaje completo al español:[/b] diálogos y videos. La mayoría de las voces se generaron con IA; algunas son de actores.
 [*][b]Fuente propia:[/b] dibuja ¿, ¡, Ñ, ª, º y las mayúsculas con tilde (Á, É, Í, Ó, Ú), que la fuente original del juego no tiene.
@@ -32,10 +32,14 @@ Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y su
 Mejor: en vez de esa línea, pega todo el contenido de [font=Courier New]pegar-textos-y-fuente.cfg[/font]. Trae la misma línea y también los textos de subir de nivel y las preguntas de la creación del personaje, que si no salen en inglés.
 [*]Inicia OpenMW. Para ver en español también sus menús, ve a Opciones, pestaña "Language", y en "Primary Language" elige "Spanish".
 [/list]
-El [font=Courier New]LEEME.txt[/font] de la carpeta repite estos pasos.
 
-[b]Así debe quedar la pestaña "Content Files":[/b]
+[b]Así debe quedar la pestaña "Data Directories" (paso 2):[/b]
+[img]https://staticdelivery.nexusmods.com/mods/100/images/60800/60800-1794593862-829643941.png[/img]
+
+[b]Y la pestaña "Content Files" (paso 3):[/b]
 [img]https://staticdelivery.nexusmods.com/mods/100/images/60800/60800-1794596087-1970653173.png[/img]
+
+[b]Actualizar:[/b] borra la carpeta [font=Courier New]tes3-es[/font] y descomprime la nueva versión en el mismo lugar. Tus partidas guardadas no se tocan.
 
 [b]Desinstalar:[/b] borra de tu [font=Courier New]openmw.cfg[/font] las líneas que lista el [font=Courier New]LEEME.txt[/font] y después la carpeta.
 
@@ -116,14 +120,13 @@ Sin la versión en español del mod, el mod y tes3-es se sobrescriben: parte del
 [*]En "Content Files", marca su último archivo: [font=Courier New]Patch for Purists - correcciones extra (es).esp[/font] o [font=Courier New]Expansion Delay (es).esp[/font].
 [*]¿Tienes marcados plugins oficiales en español? Arrástralos debajo de los archivos de Patch for Purists. Si quedan encima, pierden objetos.
 [/list]
-A mano: pega el bloque del archivo al final de tu [font=Courier New]openmw.cfg[/font] y pon la ruta de su carpeta en la línea [font=Courier New]data=[/font].
+A mano: pega el bloque del archivo al final de tu [font=Courier New]openmw.cfg[/font] y pon la ruta de su carpeta en la línea [font=Courier New]data=[/font]. El ejemplo de Instalación manual muestra dónde va cada línea.
 
 [b]Ejemplo completo, con los dos mods y los plugins oficiales:[/b]
+[img]https://staticdelivery.nexusmods.com/mods/100/images/60800/60800-1794595962-831137032.png[/img]
+Con Patch for Purists, la carpeta del mod en inglés tiene que estar encima de la de tes3-es (su línea [font=Courier New]data=[/font], antes).
 [img]https://staticdelivery.nexusmods.com/mods/100/images/60800/60800-1794596087-2000235944.png[/img]
 El orden de los plugins oficiales puede variar. Solo importa que queden debajo de los archivos de Patch for Purists.
-Con Patch for Purists, la carpeta del mod en inglés tiene que estar encima de la de tes3-es en "Data Directories" (su línea [font=Courier New]data=[/font], antes).
-
-El ejemplo de Instalación manual muestra dónde va cada línea.
 
 Usa la versión del mod que se indica arriba. Con otra, parte del texto puede salir en inglés. El [font=Courier New]LEEME.txt[/font] de cada archivo da los pasos completos.
 
@@ -139,6 +142,7 @@ Morrowind GOTY trae los plugins oficiales de Bethesda. La carpeta de tes3-es ya 
 [*]Master Index ([font=Courier New]master_index.esp[/font])
 [*]Siege at Firemoth ([font=Courier New]Siege at Firemoth.esp[/font])
 [/list]
+[b]Qué hacer:[/b]
 [list]
 [*]¿No usas ninguno? No hagas nada.
 [*]¿Tienes alguno activado en inglés? Marca también su archivo [font=Courier New](es)[/font] en el lanzador. Si tiene dos, los dos. Si no lo haces, ese plugin sale en inglés y pierde objetos.
@@ -155,7 +159,7 @@ El [font=Courier New]LEEME.txt[/font] dice qué archivo es de cada plugin.
 [*]Condiciones mal puestas.
 [*]Datos erróneos de objetos y personajes.
 [/list]
-Viene en la carpeta de tes3-es y el bloque ya lo carga en su lugar.
+Viene en la carpeta de tes3-es y la instalación ya lo activa.
 
 La versión en español de un mod trae sus propias correcciones extra cuando las necesita, que respetan los arreglos del mod.
 
