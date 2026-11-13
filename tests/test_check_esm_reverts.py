@@ -628,16 +628,21 @@ def path_grid(cell: str, grid: list[int]) -> Record:
 
 
 class CellNameTests(unittest.TestCase):
-    """A Region's and cell setting's name equals the master's, case aside,
-    as a mod layer's must (plan/261112-2029 D1, D4, DEC-0634)."""
+    """A Region's and cell setting's name equals the master's exactly, case
+    included, since a `.cel` row is keyed by it (plan/261112-2029 D1, D4,
+    DEC-0634)."""
 
     def test_a_region_and_a_cell_setting_keep_the_masters_name(self) -> None:
         region = {'type': 'Region', 'id': 'AI', 'name': 'Ascadian Isles Region'}
         en = [region, gmst('sDefaultCellname', 'Wilderness'),
               gmst('sStartCell', 'Cavern of the Incarnate'), gmst('sStartCellError', 'No cell.')]
-        good = [dict(region, name='ascadian isles region'), gmst('sDefaultCellname', 'Wilderness'),
+        good = [region, gmst('sDefaultCellname', 'Wilderness'),
                 gmst('sStartCell', 'Cavern of the Incarnate'), gmst('sStartCellError', 'Sin celda.')]
         self.assertEqual(run_records([master('Morrowind.esm', en)], good), [])
+        respelled = [dict(region, name='ascadian isles region'),
+                     gmst('sDefaultCellname', 'wilderness')]
+        self.assertEqual(fields(run_records([master('Morrowind.esm', en)], respelled)), [
+            ('Region', 'ai', '.name'), ('GameSetting', 'sdefaultcellname', '.value.data')])
         bad = [dict(region, name='Región de las Islas Ascadias'),
                gmst('sDefaultCellname', 'Tierra salvaje'),
                gmst('sStartCell', 'Caverna del Encarnado')]
@@ -665,6 +670,15 @@ class WorldDiffTests(unittest.TestCase):
         grid = path_grid('Hall', [0, 0])
         self.assertEqual(fields(drift.world_diff(dict(grid, cell='Sala'), grid, masters, masters)),
                          [('PathGrid', 'Sala', '.cell')])
+
+    def test_a_name_respelled_in_another_case_is_drift(self) -> None:
+        source = interior('Hall', [])
+        masters = ['Morrowind.esm']
+        self.assertEqual(fields(drift.world_diff(dict(source, name='hall'), source, masters, masters)),
+                         [('Cell', 'hall', '.name')])
+        grid = path_grid('Hall', [0, 0])
+        self.assertEqual(fields(drift.world_diff(dict(grid, cell='HALL'), grid, masters, masters)),
+                         [('PathGrid', 'HALL', '.cell')])
 
 
 class OrderTests(unittest.TestCase):

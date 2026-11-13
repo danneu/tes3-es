@@ -630,7 +630,9 @@ def check_records(masters: list[Layer], plugins: list[Layer],
                 revert = any(same(ours, lookup(e, path)) for e in earlier)
                 out.append(Finding(key[0], key[1], path, show(ours), show(theirs), revert))
             for path, mine_n, theirs_n in name_slots(rec, last):
-                if not cell_value(mine_n, theirs_n):
+                # Exact: a `.cel` row is keyed by this spelling, case and
+                # all (tools/tree/cell_names.py).
+                if mine_n != theirs_n:
                     out.append(Finding(key[0], key[1], path, show(mine_n), show(theirs_n)))
             if key[0] == "Script" and logic(rec.get("text", "")) != logic(last.get("text", "")):
                 revert = any(logic(rec.get("text", "")) == logic(e.get("text", "")) for e in earlier)
@@ -1274,6 +1276,11 @@ def world_diff(ours: Record, source: Record, our_masters: list[str],
     walk("", {k: v for k, v in ours.items() if k != "references"},
          {k: v for k, v in source.items() if k != "references"}, frozenset(), leaves)
     out += [Finding(kind, label, path, show(a), show(b)) for path, a, b in leaves]
+    # `walk` folds case, but a `.cel` row is keyed by the name's exact
+    # spelling (tools/tree/cell_names.py), so a respelled name loses its row.
+    mine_n, theirs_n = str(ours.get(name_field) or ""), str(source.get(name_field) or "")
+    if mine_n != theirs_n and same(mine_n, theirs_n):
+        out.append(Finding(kind, label, "." + name_field, show(mine_n), show(theirs_n)))
     if kind != "Cell":
         return out
 

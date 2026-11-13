@@ -101,13 +101,6 @@ earlier owner call go to the owner.
   or the release notes, since nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
-- **Case-only cell names in mod layers** (`plan/261113-0252`). OpenMW
-  keys `.cel` rows case-sensitively (`plan/261113-0007` F-A), but
-  `esm-reverts` folds case (`tools/checks/check_esm_reverts.py#same`,
-  `#cell_value`), so a mod layer's Cell, PathGrid, Region or cell
-  setting respelled in another case passes and loses its row. Core
-  holds none of these since D1. Compare a mod layer's names exactly in
-  `world_diff` and `name_slots`.
 - **Errata cell values go unchecked** (research/2 F13). No check ties an
   errata row's cell value to a live cell: three `speaker_cell` rows kept
   a Spanish `now` after C1 and were fixed by hand. `errata` should fail a
