@@ -481,7 +481,7 @@ class DonorSplitTests(Fixture):
                         self.assertEqual(
                             (lines[rid]['filters'], lines[rid]['sound_path'],
                              lines[rid]['script_text'], lines[rid]['flags']),
-                            ([fx.not_cell('Pasillo', 0), fx.pc_sex(value)], sound,
+                            ([fx.not_cell('Hallway', 0), fx.pc_sex(value)], sound,
                              'Journal "q" 10', ''))
                     maps = Maps(self.tree, 'ed')
                     from tools.checks import load_order

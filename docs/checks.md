@@ -312,9 +312,8 @@ and **Rule** (the log entry that holds the why).
   equals the master's in the same slot. So does every cell record's name:
   a named exterior's, a path grid's (interior or exterior as OpenMW
   decides), a Region's, `sDefaultCellname` and `sStartCell`; a cell or
-  interior path grid no master defines, and a DELETED cell, fail. Core
-  renames no cell (DEC-0634); until research/2 roadmap C2 a mod layer's
-  cell renames pass, counted as `cell-value` and `cell-rename`.
+  interior path grid no master defines, and a DELETED cell, fail. No
+  layer renames a cell (DEC-0634, TOOL-0635).
 - Report: none.
 - Fix: put the master's value back. A base-game slip is an errata row,
   never a core edit. A `(link)` finding takes the English master's link
@@ -784,8 +783,8 @@ has:
   order (`Patch for Purists.esm after Tribunal (es).esp: ...`) is a record
   the overlay fails to restate (tools/mods/overlay.py).
 - Keep: none.
-- Rule: TOOL-0483, TOOL-0489, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617,
-  TOOL-0621, TOOL-0625.
+- Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
+  TOOL-0625.
 
 ### `layer-clash`
 

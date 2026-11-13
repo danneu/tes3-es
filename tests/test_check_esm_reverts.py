@@ -45,18 +45,8 @@ def script(text: str, **over: Any) -> Record:
 
 
 def run_records(masters: list[Layer], ours: list[Record],
-                cells: drift.CellPairs = drift.NO_CELLS,
                 tally: 'collections.Counter[str] | None' = None) -> list[drift.Finding]:
-    return drift.check_records(masters, [plugin(ours)], drift.Renames({}, cells), tally)
-
-
-# Cell renames as a mod layer's maps pair them until roadmap C2
-# (tools/mods/renames.py#Maps.cell_pairs).
-CELLS = drift.CellPairs(lambda: [
-    ('Balmora, Guild of Mages', 'Balmora, Gremio de Magos'),
-    ('Dren Plantation', 'Plantación Dren'), ('Ghostgate', 'Puerta Espiritual'),
-    ('Raven Rock, Bar', 'Roca del Cuervo, Bar'),
-    ('Ebonheart, Grand Council Chambers', 'Ebonheart, Cámaras del Gran Consejo')])
+    return drift.check_records(masters, [plugin(ours)], drift.NO_RENAMES, tally)
 
 
 def interior(name: str, refs: list[Record], deleted: bool = False, **over: Any) -> Record:
@@ -90,10 +80,9 @@ def info(iid: str, prev: str = '', **over: Any) -> Record:
 
 
 def run_dialogue(en: list[Record], es: list[Record], es_to_en: dict[str, set[str]] | None = None,
-                 cells: drift.CellPairs = drift.NO_CELLS,
                  tally: 'collections.Counter[str] | None' = None) -> list[drift.Finding]:
     return drift.check_dialogue([master('Morrowind.esm', en)], [plugin(es)], {}, es_to_en or {},
-                                cells, tally)
+                                tally)
 
 
 class RecordTests(unittest.TestCase):
@@ -169,24 +158,10 @@ class KeepTests(unittest.TestCase):
 
 
 class CellTests(unittest.TestCase):
-    def test_clone_missing_vanilla_reference_is_flagged(self) -> None:
-        # An expansion adds a reference to a renamed base-game cell.
-        mw = master('Morrowind.esm', [interior('Facility Cavern', [ref(1, 'rock', (1, 2, 3))])])
-        tr = master('Tribunal.esm', [interior('Facility Cavern', [ref(26303, 'teleport_enabler', (5, 5, 5))])],
-                    ['Morrowind.esm'])
-        es = plugin([interior('Facility Cavern', [ref(1, 'rock', (0, 0, 0), 1, deleted=True)], deleted=True),
-                     interior('Complejo Caverna', [ref(1, 'rock', (1, 2, 3))])])
-        clone = drift.clone_map([mw, tr], [es])
-        self.assertEqual(clone, {'facility cavern': 'complejo caverna'})
-        found = drift.check_cells([mw, tr], [es], clone, None, None,
-                                  drift.CellPairs(lambda: clone.items()))
-        self.assertEqual(len(found), 1)
-        self.assertIn('Tribunal.esm#26303 teleport_enabler', found[0].field)
-
     def test_reference_override_field_change_is_flagged(self) -> None:
         mw = master('Morrowind.esm', [interior('Guard Quarters', [ref(5, 'door', (1, 1, 1), lock_level=50)])])
         es = plugin([interior('Guard Quarters', [ref(5, 'door', (1, 1, 1), 1, owner='hlaalu guard')])])
-        found = drift.check_cells([mw], [es], {})
+        found = drift.check_cells([mw], [es])
         self.assertEqual(sorted(f.field for f in found),
                          ['Morrowind.esm#5 door.lock_level', 'Morrowind.esm#5 door.owner'])
 
@@ -196,20 +171,9 @@ class CellTests(unittest.TestCase):
         far = (98304.0, -65536.0, 512.0)
         mw = master('Morrowind.esm', [interior('Vos', [ref(7, 'crate', far)])])
         moved = plugin([interior('Vos', [ref(7, 'crate', (98304.0 + 4.0, -65536.0, 512.0), 1)])])
-        self.assertEqual(len(drift.check_cells([mw], [moved], {})), 1)
+        self.assertEqual(len(drift.check_cells([mw], [moved])), 1)
         same = plugin([interior('Vos', [ref(7, 'crate', (98304.000001, -65536.0, 512.0), 1)])])
-        self.assertEqual(drift.check_cells([mw], [same], {}), [])
-
-    def test_clone_pathgrid_must_equal_english_grid(self) -> None:
-        grid = {'type': 'PathGrid', 'cell': 'Eggmine', 'data': {'grid': [0, 0], 'granularity': 1024,
-                                                               'point_count': 1},
-                'points': [{'location': [0, 0, 0]}]}
-        mw = master('Morrowind.esm', [interior('Eggmine', [ref(1, 'egg', (1, 1, 1))]), grid])
-        es_grid = dict(grid, cell='Mina', points=[{'location': [9, 9, 9]}])
-        es = plugin([interior('Eggmine', [], deleted=True), interior('Mina', [ref(1, 'egg', (1, 1, 1))]), es_grid])
-        found = drift.check_cells([mw], [es], {'eggmine': 'mina'}, None, None,
-                                  drift.CellPairs(lambda: [('Eggmine', 'Mina')]))
-        self.assertEqual(fields(found), [('PathGrid', 'int:eggmine -> mina', '<grid>')])
+        self.assertEqual(drift.check_cells([mw], [same]), [])
 
     def test_ref_diff_reads_past_its_equal_fast_path(self) -> None:
         # The fast path returns no leaf only where the walk finds none.
@@ -233,7 +197,7 @@ class CellTests(unittest.TestCase):
     def test_interior_grid_is_ignored(self) -> None:
         mw = master('Morrowind.esm', [interior('Hall', [], data={'flags': 'IS_INTERIOR', 'grid': [123, 456]})])
         es = plugin([interior('Hall', [])])
-        self.assertEqual(drift.check_cells([mw], [es], {}), [])
+        self.assertEqual(drift.check_cells([mw], [es]), [])
 
 
 class DialogueTests(unittest.TestCase):
@@ -414,7 +378,7 @@ class DialogueTests(unittest.TestCase):
 
 
 class ScriptIdTests(unittest.TestCase):
-    RENAMES = drift.Renames({'escultor': {'sculptor'}}, CELLS)
+    RENAMES = drift.Renames({'escultor': {'sculptor'}})
 
     def test_line_ids_reads_roles_and_skips_visible_text(self) -> None:
         text = ('"Falco"->MessageBox "Hola %s" "Sí"\n'
@@ -439,13 +403,15 @@ class ScriptIdTests(unittest.TestCase):
         ours = script('Say "vo/a.mp3" "Hola"\nPCJoinFaction "imperial legion"')
         self.assertEqual(run_records([mw], [ours]), [])
 
-    def test_a_mapped_cell_or_topic_rename_passes_and_no_other(self) -> None:
+    def test_a_mapped_topic_rename_passes_and_no_cell_rename(self) -> None:
         mw = master('Morrowind.esm', [script('PositionCell 1 2 3 0 "Raven Rock, Bar"\nAddTopic "sculptor"')])
-        ours = script('PositionCell 1 2 3 0 "Roca del Cuervo, Bar"\nAddTopic "Escultor"')
+        ours = script('PositionCell 1 2 3 0 "Raven Rock, Bar"\nAddTopic "Escultor"')
         self.assertEqual(drift.check_records([mw], [plugin([ours])], self.RENAMES), [])
-        self.assertEqual(fields(run_records([mw], [ours])),
-                         [('Script', 's', '.text(ids)'), ('Script', 's', '.text(cells)')])
-        # a cell name in a non-cell slot is an id: no cell rename excuses it
+        self.assertEqual(fields(run_records([mw], [ours])), [('Script', 's', '.text(ids)')])
+        spanish = script('PositionCell 1 2 3 0 "Roca del Cuervo, Bar"\nAddTopic "Escultor"')
+        self.assertEqual(fields(drift.check_records([mw], [plugin([spanish])], self.RENAMES)),
+                         [('Script', 's', '.text(cells)')])
+        # a cell name in a non-cell slot is an id
         mw2 = master('Morrowind.esm', [script('ModPCFacRep 5 "Raven Rock, Bar"')])
         ours2 = script('ModPCFacRep 5 "Roca del Cuervo, Bar"')
         self.assertEqual(len(drift.check_records([mw2], [plugin([ours2])], self.RENAMES)), 1)
@@ -480,82 +446,63 @@ class RootRenamesNoCellTests(unittest.TestCase):
             ('Cell', 'int:eggmine', '<deleted>'), ('Cell', 'int:mina', '<record>'),
             ('DialogueInfo', '1', '.speaker_cell'),
             ('GameSetting', 'sdefaultcellname', '.value.data'), ('Region', 'ai', '.name')])
-        self.assertNotIn('cell-value', tally)
-        self.assertNotIn('cell-rename', tally)
 
 
 class CellValueTests(unittest.TestCase):
-    """Every cell value equals the master's in the same slot, or until
-    research/2 roadmap C2 is a mod layer's rename, counted
-    (plan/261112-2029 D1, D5)."""
+    """Every cell value equals the master's in the same slot, case aside;
+    no layer renames a cell (plan/261112-2029 D1, DEC-0634, TOOL-0635)."""
 
     def assert_kinds(self, run: Any, field: str) -> None:
-        """`run(cells, tally)` with a renamed value passes and counts one
-        `cell-value`; with no pairs, or with a wrong value, it is drift."""
-        tally: collections.Counter[str] = collections.Counter()
-        self.assertEqual(run('renamed', CELLS, tally), [])
-        self.assertEqual(tally, {'cell-value': 1})
-        self.assertIn(field, [f.field for f in run('renamed', drift.NO_CELLS, None)])
-        self.assertIn(field, [f.field for f in run('wrong', CELLS, None)])
+        """`run(kind)` passes with the master's value in another case
+        (`same`) and is drift with its Spanish name (`renamed`)."""
+        self.assertEqual(run('same'), [])
+        self.assertIn(field, [f.field for f in run('renamed')])
 
     def test_a_record_cell_value_is_compared(self) -> None:
-        values = {'renamed': 'Ebonheart, Cámaras del Gran Consejo', 'wrong': 'Mournhold'}
+        values = {'same': 'EBONHEART, GRAND COUNCIL CHAMBERS',
+                  'renamed': 'Ebonheart, Cámaras del Gran Consejo'}
         trip = {'translation': [0.0, 0.0, 0.0], 'rotation': [0.0, 0.0, 0.0],
                 'cell': 'Ebonheart, Grand Council Chambers'}
         mw = master('Morrowind.esm', [npc(travel_destinations=[trip], ai_packages=[dict(trip)])])
         for listname in ('travel_destinations', 'ai_packages'):
             with self.subTest(listname):
-                def run(kind: str, cells: drift.CellPairs, tally: Any) -> list[drift.Finding]:
+                def run(kind: str) -> list[drift.Finding]:
                     ours = npc(travel_destinations=[trip], ai_packages=[dict(trip)])
                     ours[listname] = [dict(trip, cell=values[kind])]
-                    return run_records([mw], [ours], cells, tally)
+                    return run_records([mw], [ours])
                 self.assert_kinds(run, f'.{listname}[].cell')
 
     def test_a_script_cell_argument_is_compared_quoted_or_bare(self) -> None:
-        cases = {  # master text, ours with {} for the value, the rename
+        cases = {  # master text, ours with {} for the value, the English, the Spanish
             'quoted': ('PositionCell 1 2 3 0 "Raven Rock, Bar"', 'PositionCell 1 2 3 0 "{}"',
-                       'Roca del Cuervo, Bar'),
+                       'raven rock, bar', 'Roca del Cuervo, Bar'),
             'bare': ('PlaceItemCell "gold_001" Ghostgate 1 2 3 0',
-                     'PlaceItemCell "gold_001" "{}" 1 2 3 0', 'Puerta Espiritual'),
+                     'PlaceItemCell "gold_001" "{}" 1 2 3 0', 'GHOSTGATE', 'Puerta Espiritual'),
             # ColonySeler: the cell first, where the engine reads none
             'misplaced': ('PositionCell "Raven Rock, Bar" 4480 3968 15820 0',
-                          'PositionCell "{}" 4480 3968 15820 0', 'Roca del Cuervo, Bar')}
-        for name, (text, ours, spanish) in cases.items():
+                          'PositionCell "{}" 4480 3968 15820 0', 'raven rock, bar',
+                          'Roca del Cuervo, Bar')}
+        for name, (text, ours, english, spanish) in cases.items():
             with self.subTest(name):
                 mw = master('Morrowind.esm', [script(text)])
 
-                def run(kind: str, cells: drift.CellPairs, tally: Any) -> list[drift.Finding]:
-                    value = spanish if kind == 'renamed' else 'Vivec'
-                    return run_records([mw], [script(ours.format(value))], cells, tally)
+                def run(kind: str) -> list[drift.Finding]:
+                    value = english if kind == 'same' else spanish
+                    return run_records([mw], [script(ours.format(value))])
                 self.assert_kinds(run, '.text(cells)')
 
     def test_a_bare_value_quoted_is_one_cell_value_and_no_logic(self) -> None:
         en = [topic('t'), info('1', script_text='ShowMap Ghostgate')]
-        es = [topic('t'), info('1', script_text='ShowMap "Puerta Espiritual"')]
-        tally: collections.Counter[str] = collections.Counter()
-        self.assertEqual(run_dialogue(en, es, cells=CELLS, tally=tally), [])
-        self.assertEqual(tally, {'cell-value': 1})
+        es = [topic('t'), info('1', script_text='ShowMap "Ghostgate"')]
+        self.assertEqual(run_dialogue(en, es), [])
         bare = [topic('t'), info('1', script_text='GetPCCell Balmora\nPositionCell 1 2 3 0 Vivec')]
         quoted = [topic('t'), info('1', script_text='GetPCCell "Balmora"\nPositionCell 1 2 3 0 "Vivec"')]
         self.assertEqual(run_dialogue(bare, quoted), [])
 
-    def test_a_prefix_value_passes_when_it_renames_a_cell_the_master_starts(self) -> None:
-        # The engine reads bare `ShowMap Dren Plantation` as "Dren".
-        en = [topic('t'), info('1', script_text='ShowMap Dren Plantation', speaker_cell='Balmora, Guild')]
-        es = [topic('t'), info('1', script_text='ShowMap "Plantación Dren"',
-                               speaker_cell='Balmora, Gremio de Magos')]
-        tally: collections.Counter[str] = collections.Counter()
-        self.assertEqual(run_dialogue(en, es, cells=CELLS, tally=tally), [])
-        self.assertEqual(tally, {'cell-value': 2})
-        # an exact slot needs the whole name
-        mw = master('Morrowind.esm', [script('PositionCell 1 2 3 0 "Raven Rock"')])
-        self.assertEqual(fields(run_records([mw], [script('PositionCell 1 2 3 0 "Roca del Cuervo, Bar"')],
-                                            CELLS)), [('Script', 's', '.text(cells)')])
-
     def test_an_info_cell_value_is_compared(self) -> None:
         notcell = {'index': 0, 'filter_type': 'NotCell', 'function': 'NotCell', 'comparison': 'Equal',
                    'id': 'Balmora, Guild of Mages', 'value': {'type': 'Integer', 'data': 0}}
-        values = {'renamed': 'Balmora, Gremio de Magos', 'wrong': 'Vivec'}
+        values = {'same': 'balmora, guild of mages', 'renamed': 'Balmora, Gremio de Magos'}
         en_speaker = [topic('t'), info('1', speaker_cell='Balmora, Guild of Mages')]
         en_filter = [topic('t'), info('1', filters=[notcell])]
         en_script = [topic('t'), info('1', script_text='AiFollowCell "x" "Balmora, Guild of Mages" 0 0 0 0')]
@@ -566,37 +513,36 @@ class CellValueTests(unittest.TestCase):
                 '1', script_text=f'AiFollowCell "x" "{v}" 0 0 0 0'))}
         for field, (en, make) in cases.items():
             with self.subTest(field):
-                def run(kind: str, cells: drift.CellPairs, tally: Any) -> list[drift.Finding]:
-                    return run_dialogue(en, [topic('t'), make(values[kind])], cells=cells, tally=tally)
+                def run(kind: str) -> list[drift.Finding]:
+                    return run_dialogue(en, [topic('t'), make(values[kind])])
                 self.assert_kinds(run, field)
 
     def test_a_value_added_or_reshaped_is_drift(self) -> None:
         notcell = {'index': 0, 'filter_type': 'NotCell', 'function': 'NotCell', 'comparison': 'Equal',
                    'id': 'Balmora, Guild of Mages', 'value': {'type': 'Integer', 'data': 0}}
-        renamed = dict(notcell, id='Balmora, Gremio de Magos')
         cases = {
-            # every name starts with "", so only the empty-master rule fails it
-            'speaker cell added': ([info('1')], info('1', speaker_cell='Balmora, Gremio de Magos'),
+            'speaker cell added': ([info('1')], info('1', speaker_cell='Balmora, Guild of Mages'),
                                    '.speaker_cell'),
             'NotCell turned Cell': ([info('1', filters=[notcell])],
-                                    info('1', filters=[dict(renamed, filter_type='Cell', function='Cell')]),
+                                    info('1', filters=[dict(notcell, filter_type='Cell', function='Cell')]),
                                     '.filters'),
-            'filter added': ([info('1')], info('1', filters=[renamed]), '.filters(cells)'),
+            'filter added': ([info('1')], info('1', filters=[notcell]), '.filters(cells)'),
             'filter dropped': ([info('1', filters=[notcell])], info('1'), '.filters(cells)'),
             'argument added': ([info('1', script_text='GetPCCell "Ghostgate"')],
-                               info('1', script_text='GetPCCell "Puerta Espiritual"\n'
-                                                     'GetPCCell "Puerta Espiritual"'),
+                               info('1', script_text='GetPCCell "Ghostgate"\n'
+                                                     'GetPCCell "Ghostgate"'),
                                '.script_text(cells)')}
         for name, (en, es, field) in cases.items():
             with self.subTest(name):
-                found = run_dialogue([topic('t')] + en, [topic('t'), es], cells=CELLS)
+                found = run_dialogue([topic('t')] + en, [topic('t'), es])
                 self.assertIn(field, [f.field for f in found])
 
     def test_copies_and_twins_are_compared_with_their_originals_master(self) -> None:
         pc = DialogueTests.pc
         data = info('1')['data']
         en = [topic('t'), info('1', speaker_cell='Balmora, Guild of Mages')]
-        for value, findings, counted in (('Balmora, Gremio de Magos', [], 3), ('Vivec', ['1', '1F', '2f'], 0)):
+        for value, findings in (('Balmora, Guild of Mages', []),
+                                ('Balmora, Gremio de Magos', ['1', '1F', '2f'])):
             with self.subTest(value):
                 male = dict(data, speaker_sex='Male')
                 es = [topic('t'),
@@ -606,9 +552,8 @@ class CellValueTests(unittest.TestCase):
                       info('2f', '1F', filters=[pc(0)], speaker_cell=value,
                            data=dict(data, speaker_sex='Female'), text='Hola, señora.')]
                 tally: collections.Counter[str] = collections.Counter()
-                found = run_dialogue(en, es, cells=CELLS, tally=tally)
+                found = run_dialogue(en, es, tally=tally)
                 self.assertEqual(sorted(f.id for f in found if f.field == '.speaker_cell'), findings)
-                self.assertEqual(tally['cell-value'], counted)
                 self.assertEqual((tally['player-sex'], tally['speaker-sex']), (1, 1))
 
     def test_the_partner_choice_ignores_cell_values(self) -> None:
@@ -624,11 +569,10 @@ class CellValueTests(unittest.TestCase):
             return ref(5, 'door', (1, 1, 1), mast,
                        destination={'cell': cell, 'translation': [0, 0, 0], 'rotation': [0, 0, 0]})
         mw = master('Morrowind.esm', [interior('Hall', [door('Balmora, Guild of Mages')])])
-        values = {'renamed': 'Balmora, Gremio de Magos', 'wrong': 'Vivec'}
+        values = {'same': 'BALMORA, GUILD OF MAGES', 'renamed': 'Balmora, Gremio de Magos'}
 
-        def run(kind: str, cells: drift.CellPairs, tally: Any) -> list[drift.Finding]:
-            es = plugin([interior('Hall', [door(values[kind], 1)])])
-            return drift.check_cells([mw], [es], {}, tally, None, cells)
+        def run(kind: str) -> list[drift.Finding]:
+            return drift.check_cells([mw], [plugin([interior('Hall', [door(values[kind], 1)])])])
         self.assert_kinds(run, 'Morrowind.esm#5 door.destination.cell')
 
     def test_cell_slots_read_each_argument_as_the_engine_does(self) -> None:
@@ -641,11 +585,6 @@ class CellValueTests(unittest.TestCase):
             ('Vivec, Arena', False), ('Dren', False), ('Vivec', True), ('Raven Rock, Bar', True),
             ('x', True), ('Vos', True), ('gold_001', True)])
         self.assertEqual(drift.logic(text)[2], '"s"->positioncell 1 2 3 0 "s"')
-
-    def test_an_empty_master_value_renames_nothing(self) -> None:
-        self.assertFalse(CELLS.renamed('', 'Balmora, Gremio de Magos', False))
-        self.assertTrue(CELLS.renamed('balmora', 'Balmora, Gremio de Magos', False))
-        self.assertFalse(CELLS.renamed('balmora', 'Balmora, Gremio de Magos', True))
 
 
 def exterior(name: str, grid: list[int], **over: Any) -> Record:
@@ -663,74 +602,81 @@ def path_grid(cell: str, grid: list[int]) -> Record:
 
 class CellNameTests(unittest.TestCase):
     """A cell's, path grid's, Region's and cell setting's name equals the
-    master's, or is a rename the caller's pairs hold, counted as
-    `cell-rename`; a cell or interior grid no master defines and a DELETED
-    cell fail unless a rename makes them (plan/261112-2029 D1, D4). The
-    root layer passes no pairs since C1 (RootRenamesNoCellTests)."""
+    master's, case aside; a cell or interior grid no master defines and a
+    DELETED cell fail (plan/261112-2029 D1, D4, DEC-0634)."""
 
-    PAIRS = drift.CellPairs(lambda: [('Eggmine', 'Mina'), ('Wolverine Hall', 'Pabellón del Carcayú'),
-                                     ('Cavern of the Incarnate', 'Caverna del Encarnado'),
-                                     ('Wilderness', 'Tierra salvaje'),
-                                     ('Ascadian Isles Region', 'Región de las Islas Ascadias')])
+    def cells(self, en: list[Record], es: list[Record]) -> list[tuple[str, str, str]]:
+        return fields(drift.check_cells([master('Morrowind.esm', en)], [plugin(es)]))
 
-    def cells(self, en: list[Record], es: list[Record], pairs: drift.CellPairs,
-              tally: 'collections.Counter[str] | None' = None) -> list[tuple[str, str, str]]:
-        return fields(drift.check_cells([master('Morrowind.esm', en)], [plugin(es)], {}, tally,
-                                        None, pairs))
-
-    def test_a_renamed_interior_passes_and_counts(self) -> None:
+    def test_a_renamed_interior_is_drift(self) -> None:
         en = [interior('Eggmine', []), path_grid('Eggmine', [0, 0])]
         es = [interior('Eggmine', [], deleted=True), interior('Mina', []), path_grid('Mina', [0, 0])]
-        tally: collections.Counter[str] = collections.Counter()
-        self.assertEqual(self.cells(en, es, self.PAIRS, tally), [])
-        self.assertEqual(tally, {'cell-rename': 3})
-        self.assertEqual(self.cells(en, es, drift.NO_CELLS), [
+        self.assertEqual(self.cells(en, es), [
             ('Cell', 'int:eggmine', '<deleted>'), ('Cell', 'int:mina', '<record>'),
             ('PathGrid', 'int:mina', '<record>')])
+        self.assertEqual(self.cells(en, [interior('EGGMINE', []), path_grid('eggmine', [0, 0])]),
+                         [])
 
     def test_an_interior_or_grid_no_master_defines_is_drift(self) -> None:
         en = [interior('Eggmine', [])]
         es = [interior('Mina Nueva', []), path_grid('Mina Nueva', [0, 0]),
               interior('Hall', [], deleted=True)]
-        self.assertEqual(self.cells(en, es, self.PAIRS), [
+        self.assertEqual(self.cells(en, es), [
             ('Cell', 'int:hall', '<deleted>'), ('Cell', 'int:mina nueva', '<record>'),
             ('PathGrid', 'int:mina nueva', '<record>')])
 
     def test_an_exterior_name_and_grid_cell_are_compared(self) -> None:
         en = [exterior('Wolverine Hall', [18, 3]), path_grid('Wolverine Hall', [18, 3])]
-        for name, value, want in (('renamed', 'Pabellón del Carcayú', []),
-                                  ('wrong', 'Sadrith Mora', [('Cell', 'ext:18,3', '.name'),
-                                                             ('PathGrid', 'ext:18,3', '.cell')])):
-            with self.subTest(name):
-                tally: collections.Counter[str] = collections.Counter()
+        for value, want in (('wolverine hall', []),
+                            ('Pabellón del Carcayú', [('Cell', 'ext:18,3', '.name'),
+                                                      ('PathGrid', 'ext:18,3', '.cell')])):
+            with self.subTest(value):
                 es = [exterior(value, [18, 3]), path_grid(value, [18, 3])]
-                self.assertEqual(self.cells(en, es, self.PAIRS, tally), want)
-                self.assertEqual(tally['cell-rename'], 0 if want else 2)
+                self.assertEqual(self.cells(en, es), want)
 
     def test_a_grid_at_0_0_naming_no_interior_is_an_exteriors(self) -> None:
         # OpenMW's rule: (0,0) is an interior's grid only when its cell
         # names an interior; a region name there keys the exterior.
         en = [exterior('', [0, 0], region='Ascadian Isles Region'),
               path_grid('Ascadian Isles Region', [0, 0])]
-        es = [path_grid('Región de las Islas Ascadias', [0, 0])]
-        self.assertEqual(self.cells(en, es, self.PAIRS), [])
-        self.assertEqual(self.cells(en, es, drift.NO_CELLS), [('PathGrid', 'ext:0,0', '.cell')])
+        self.assertEqual(self.cells(en, [path_grid('Ascadian Isles Region', [0, 0])]), [])
+        self.assertEqual(self.cells(en, [path_grid('Región de las Islas Ascadias', [0, 0])]),
+                         [('PathGrid', 'ext:0,0', '.cell')])
 
-    def test_a_region_and_a_cell_setting_take_injected_pairs(self) -> None:
+    def test_a_region_and_a_cell_setting_keep_the_masters_name(self) -> None:
         region = {'type': 'Region', 'id': 'AI', 'name': 'Ascadian Isles Region'}
         en = [region, gmst('sDefaultCellname', 'Wilderness'),
               gmst('sStartCell', 'Cavern of the Incarnate'), gmst('sStartCellError', 'No cell.')]
-        good = [dict(region, name='Región de las Islas Ascadias'),
-                gmst('sDefaultCellname', 'Tierra salvaje'),
-                gmst('sStartCell', 'Caverna del Encarnado'), gmst('sStartCellError', 'Sin celda.')]
-        tally: collections.Counter[str] = collections.Counter()
-        self.assertEqual(run_records([master('Morrowind.esm', en)], good, self.PAIRS, tally), [])
-        self.assertEqual(tally, {'cell-rename': 3})
-        bad = [dict(region, name='Islas'), gmst('sDefaultCellname', 'Campo'),
-               gmst('sStartCell', 'Cueva')]
-        self.assertEqual(fields(run_records([master('Morrowind.esm', en)], bad, self.PAIRS)), [
+        good = [dict(region, name='ascadian isles region'), gmst('sDefaultCellname', 'Wilderness'),
+                gmst('sStartCell', 'Cavern of the Incarnate'), gmst('sStartCellError', 'Sin celda.')]
+        self.assertEqual(run_records([master('Morrowind.esm', en)], good), [])
+        bad = [dict(region, name='Región de las Islas Ascadias'),
+               gmst('sDefaultCellname', 'Tierra salvaje'),
+               gmst('sStartCell', 'Caverna del Encarnado')]
+        self.assertEqual(fields(run_records([master('Morrowind.esm', en)], bad)), [
             ('Region', 'ai', '.name'), ('GameSetting', 'sdefaultcellname', '.value.data'),
             ('GameSetting', 'sstartcell', '.value.data')])
+
+
+class WorldDiffTests(unittest.TestCase):
+    """A mod layer's cell or path grid equals its source record, the name
+    and each door destination included (plan/261113-0007/PO8)."""
+
+    def test_a_renamed_interior_grid_or_door_is_drift(self) -> None:
+        door = ref(5, 'door', (1, 1, 1), 1, destination={'cell': 'Shop', 'translation': [0, 0, 0]})
+        source = interior('Hall', [door, ref(7, 'lamp', (2, 2, 2))])
+        masters = ['Morrowind.esm']
+        self.assertEqual(drift.world_diff(source, source, masters, masters), [])
+        renamed = dict(source, name='Sala')
+        self.assertEqual(fields(drift.world_diff(renamed, source, masters, masters)),
+                         [('Cell', 'Sala', '.name')])
+        moved = dict(source, references=[
+            dict(door, destination=dict(door['destination'], cell='Tienda')), source['references'][1]])
+        self.assertEqual(fields(drift.world_diff(moved, source, masters, masters)),
+                         [('Cell', 'Hall', 'morrowind.esm#5 door.destination.cell')])
+        grid = path_grid('Hall', [0, 0])
+        self.assertEqual(fields(drift.world_diff(dict(grid, cell='Sala'), grid, masters, masters)),
+                         [('PathGrid', 'Sala', '.cell')])
 
 
 class OrderTests(unittest.TestCase):
@@ -785,7 +731,7 @@ class DeclaredTests(unittest.TestCase):
               info('2f', '2', data=dict(data, speaker_sex='Female'), text='Hola, señora.'),
               dict(topic('old'), flags='DELETED')]
         tally: collections.Counter[str] = collections.Counter()
-        found = drift.check_dialogue([master('Morrowind.esm', en)], [plugin(es)], {}, {}, drift.NO_CELLS, tally)
+        found = drift.check_dialogue([master('Morrowind.esm', en)], [plugin(es)], {}, {}, tally)
         self.assertEqual(found, [])
         self.assertEqual(tally, {'journal-flags': 1, 'player-sex': 1, 'voiced-twin': 1,
                                  'markers': 1, 'speaker-sex': 1, 'topic-rename': 1})
@@ -813,8 +759,8 @@ class DeclaredTests(unittest.TestCase):
         every mod layer does, and for nothing else. Why it exists: the
         fallback must not excuse a translation layer or a new category.
         Scenario: a new layer NEW, Patch for Purists and core each count a
-        header, a renamed cell and an unknown excuse."""
-        tally = collections.Counter({'header': 1, 'cell-rename': 2, 'new-excuse': 1})
+        header, a renamed topic and an unknown excuse."""
+        tally = collections.Counter({'header': 1, 'topic-rename': 2, 'new-excuse': 1})
         live = frozenset({'DEV-CORE-4', 'DEV-CORE-18', 'DEV-CORE-19', 'DEV-CORE-20',
                           'DEV-PFP-4', 'DEV-PFP-6'})
         self.assertEqual(drift.undeclared('NEW', tally, live, mod=True),
@@ -822,11 +768,15 @@ class DeclaredTests(unittest.TestCase):
         # A vanilla line the mod restates takes core's split in every mod layer.
         self.assertEqual(drift.undeclared('NEW', collections.Counter({'sex-split': 2}), live,
                                           mod=True), [])
-        self.assertEqual(drift.survey('NEW', tally, mod=True)[:2],
-                         ['excused: cell-rename 2 (DEV-CORE-19)', 'excused: header 1 (DEV-CORE-18)'])
-        # PfP's own table wins where it names a category, as for its header.
-        self.assertEqual(drift.survey('PFP', tally, mod=True)[:2],
-                         ['excused: cell-rename 2 (DEV-CORE-19)', 'excused: header 1 (DEV-PFP-4)'])
+        self.assertEqual(drift.survey('NEW', tally, mod=True)[:3],
+                         ['excused: header 1 (DEV-CORE-18)',
+                          'excused: new-excuse 1 (no DEV entry)',
+                          'excused: topic-rename 2 (DEV-CORE-19)'])
+        # PfP's own table wins where it names a category.
+        self.assertEqual(drift.survey('PFP', tally, mod=True)[:3],
+                         ['excused: header 1 (DEV-PFP-4)',
+                          'excused: new-excuse 1 (no DEV entry)',
+                          'excused: topic-rename 2 (DEV-PFP-6)'])
         self.assertEqual(len(drift.undeclared('NEW', tally, live)), 3)
         self.assertIn('esm-reverts: header excuses 1 under DEV-CORE-18, no live entry',
                       drift.undeclared('NEW', tally, frozenset(), mod=True))

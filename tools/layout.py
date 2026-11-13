@@ -65,9 +65,6 @@ PARTS: dict[str, Part] = {
     'term-ledger': Part('terms/legacy'),
     'migration-report': Part('terms/legacy/migration-report.json'),
     'topics': Part('topics.tsv'),
-    # A mod layer's Spanish names for the interiors its mod adds
-    # (tools/mods/cells.py#read_own).
-    'cells': Part('cells.tsv'),
     'links': Part('links.tsv'),
     # The characters that own the voices (tools/voice/characters.py) and
     # the respellings, read along the ancestry, the nearer layer winning: a

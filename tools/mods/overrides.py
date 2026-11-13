@@ -8,11 +8,7 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
 
     record    the mod's pin key (tools/mods/source.py#record_key);
     change    `drop-filter <slot>`: the build leaves out the mod's filter in
-              that slot; `cell <slot> <value>`: the build writes the Spanish
-              cell value in that slot's Cell or NotCell filter, where no one
-              Spanish value covers the English value's cells (it must cover
-              some of them and nothing else, tools/mods/renames.py#Maps.cell_within);
-              `unsplit`: the build keeps the mod's line whole
+              that slot; `unsplit`: the build keeps the mod's line whole
               under the parent's id of the line the parent splits by player
               sex, emits each of the parent's copies DELETED, and takes the
               line's text from the layer's own Spanish alone, or keeps a
@@ -41,8 +37,7 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               brief reason for this row, so the file reads on its own.
 
 A row whose DEV entry is not live, whose fingerprint is not the mod's,
-whose slot holds no filter (no cell filter, for `cell`; no Say, for
-`say-sound`), or that the build never applies stops the build: an
+whose slot holds no filter (no Say, for `say-sound`), or that the build never applies stops the build: an
 `own-text` row counts only where its line has donors, whatever other rows
 its record has. Only INFO filters, player-sex splits, a line's own text and
 a Say's sound file are covered: a layer needs nothing else yet.
@@ -72,10 +67,6 @@ Record = dict[str, Any]
 
 COLUMNS: tuple[str, ...] = ('record', 'change', 'filters', 'note')
 DROP = re.compile(r'drop-filter ([0-5])')
-CELL = re.compile(r'cell ([0-5]) (\S.*)')
-# The key a `cell` row marks its filter with: the mod's English value, for
-# the build's check (tools/mods/generate.py#Generator.mapped_fields).
-CELL_ENGLISH = '_override_english'
 UNSPLIT = 'unsplit'
 SPLIT = 'split'
 OWN_TEXT = 'own-text'
@@ -98,12 +89,6 @@ class Override:
     def slot(self) -> int | None:
         m = DROP.fullmatch(self.change)
         return int(m.group(1)) if m else None
-
-    @property
-    def cell(self) -> tuple[int, str] | None:
-        """(slot, Spanish value) of a `cell` row."""
-        m = CELL.fullmatch(self.change)
-        return (int(m.group(1)), m.group(2).strip()) if m else None
 
     @property
     def say_sound(self) -> tuple[int, str] | None:
@@ -171,21 +156,10 @@ class Overrides:
 
     def filters(self, key: str, rec: Record) -> list[Record]:
         """The filters the plugin writes for the mod's INFO `rec`: the mod's,
-        less each slot a row drops, with each `cell` row's value in its slot
-        (marked with the English value under CELL_ENGLISH)."""
+        less each slot a row drops."""
         self.check(key, rec)
         filters = [dict(f) for f in rec.get('filters') or []]
         for row in self.of(key):
-            if row.cell is not None:
-                slot, value = row.cell
-                found = [f for f in filters if f.get('index') == slot
-                         and f.get('filter_type') in ('Cell', 'NotCell')]
-                if not found:
-                    raise OverrideError(f'{row.where}: {row.record}: no Cell or NotCell '
-                                        f'filter in slot {slot}')
-                found[0][CELL_ENGLISH] = str(found[0].get('id') or '')
-                found[0]['id'] = value
-                continue
             slot = row.slot
             if slot is None:
                 continue
@@ -244,11 +218,9 @@ def read(layout: Tree, layer: str) -> Overrides:
         record, change, digest = row.values
         where = row.where()
         say = SAY_SOUND.fullmatch(change)
-        if change not in (UNSPLIT, SPLIT, OWN_TEXT) and not DROP.fullmatch(change) \
-                and not CELL.fullmatch(change) and not say:
-            raise OverrideError(f'{where}: change must be `drop-filter <slot>`, '
-                                f'`cell <slot> <value>`, `unsplit`, `split`, `own-text` or '
-                                f'`say-sound <N> <path>`, not {change!r}')
+        if change not in (UNSPLIT, SPLIT, OWN_TEXT) and not DROP.fullmatch(change) and not say:
+            raise OverrideError(f'{where}: change must be `drop-filter <slot>`, `unsplit`, '
+                                f'`split`, `own-text` or `say-sound <N> <path>`, not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
             raise OverrideError(f'{where}: {problem}')

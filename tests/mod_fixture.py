@@ -2,8 +2,8 @@
 
 Core translates one master `M` in the plugin directory `M (es)`: it renames
 the topic `rumors` to `rumores` (a DELETED stub, then the Spanish topic,
-with the first line's id regenerated as `A2`), keeps the topic `kept`, and
-renames the interiors `Hall` and `Hallway` to `Sala` and `Pasillo`. The mod
+with the first line's id regenerated as `A2`) and keeps the topic `kept`;
+it writes no cell, as core writes none (DEC-0634). The mod
 layer `ed` (plugin `Mod.ESP`) changes the logic of the script `scr`, adds a
 script `new` to the NPC `bob`, and changes lines of both topics. Its source
 file is never converted: its dump is written where tools/mods/source.py
@@ -122,10 +122,6 @@ def core() -> dict[str, list[Record]]:
         '00_Header.json': [header([[f'{MASTER}.esm', 100]])],
         '01_Script.json': [script('scr', 'MessageBox "Hola."', 'PlaceAtPC "thing" 1 1 1')],
         '02_Npc.json': [npc('bob', 'Bob')],
-        '03_Cell/0000_Hall.json': [interior('Hall', [], deleted=True)],
-        '03_Cell/0001_Hallway.json': [interior('Hallway', [], deleted=True)],
-        '03_Cell/0002_Sala.json': [interior('Sala', ['a', 'b'])],
-        '03_Cell/0003_Pasillo.json': [interior('Pasillo', ['c'])],
         '04_Dialogue/0000_rumors.json': [topic('rumors', deleted=True)],
         '04_Dialogue/0001_rumores.json': [
             topic('rumores'), info('A2', '', 'Rumor A es.', 'b'),
@@ -239,12 +235,9 @@ def write_shipped(tree: layout.Tree, layer: str, records: list[Record]) -> list[
     """Write beside the built records what a build of `records` ships
     (tools/mods/generate.py#shipped_json), and return it."""
     from tools.mods import generate, overlay
-    from tools.mods.renames import Maps
-    maps = Maps(tree, layer)
     english, size = overlay.english_file(tree, layer)
     try:
-        shipped = overlay.records(records, english, size, maps.english_files + maps.parent_files,
-                                  maps.world.own_keys)
+        shipped = overlay.records(records, english, size)
     except overlay.OverlayError:
         shipped = records  # a fixture's broken records ship as they are
     write(generate.shipped_json(tree, layer), json.dumps(shipped, ensure_ascii=False))

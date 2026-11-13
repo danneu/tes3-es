@@ -68,7 +68,7 @@ They are bare proper nouns (DEC-0187): Abanabi, Ashmelech, Corprusarium,
 
 No mod layer tracks Cell records: `find layers -maxdepth 3` lists no Cell
 file under any mod layer's `plugins/`. The build generates a mod's cells
-from its pinned source (`tools/mods/cells.py#World.cell`). The sources
+from its pinned source (`mods/cells.py`, `World.cell`; deleted at C2). The sources
 (`f4_mods.py`, through `tools/mods/source.py#load`):
 
 | Layer | Vanilla interiors edited | New interiors | Named exteriors | Unnamed exteriors | Path grids | Info speaker_cell | Info Cell/NotCell |
@@ -107,7 +107,7 @@ Three tools derive it, each its own way:
 - `tools/checks/check_esm_reverts.py#clone_map`: interiors by the clone
   with the most shared (object, position) pairs.
 - `tools/mods/renames.py#Maps` reads `pair_cells` (`cover`,
-  `cell_pairs`, `exact_cell`) and `tools/mods/cells.py#World.clones`
+  `cell_pairs`, `exact_cell`) and `mods/cells.py` (`World.clones`)
   reads `clone_map`.
 
 `tools/edit/rename_cell.py --map` reads a `old<TAB>new` file, but no such
@@ -207,7 +207,7 @@ job but must read the name from the table before the records revert).
 | `tools/checks/cell_refs.py` (`just cell-refs`) | Every filter or script cell value names a live cell, English records left running included | DELETE, replaced by esm-reverts comparing every cell value with its master (below) | `check_esm_reverts` (`FUNC_RE`, `code_part`, `PREFIX_FUNCS`), `cell_parity` (`Names`, `refs`, `interior`), `generate.py` (`FUNC_RE`, `code_part`, `script_refs`, `ARG_RE`): move the script parsing first |
 | `tools/checks/cell_parity.py` (`just cell-parity`, core and each mod layer) | A Spanish cell value covers the cells its English covers | DELETE, replaced by esm-reverts as above | `check_esm_reverts` (`refit_keys`), `renames.py` (`World`, `pair_cells`, `Cover`), `rename_topic.py` (`check_masters`): move `refit_keys` and `check_masters` first |
 | `tools/checks/check_esm_reverts.py` | Non-text values equal the masters | SHRINK and GROW. Goes: `clone_map`, `clone_refs`, `pair_clone_refs`, `cell_pairs`, the clone comparison in `check_cells`, the travel/AI clone excuse, the `cell-rename` and `clone-ref` categories in `DEVS`. Grows: today it skips `speaker_cell` (not in `INFO_IDS`), drops Cell/NotCell filters (`norm_filters`) and leaves GetPCCell/ShowMap literals to cell-parity (TOOL-0478); comparing those with the master is what replaces cell-parity and cell-refs | `cells.py` (`clone_map`, `clone_refs`) |
-| `tools/mods/cells.py` | Writes a mod's cells onto core's clones; reads `cells.tsv` (`read_own`) | DELETE but `read_own`, which moves to the `.cel` builder | `generate.py`, `renames.py`, `overlay.py` (`own_keys`), `load_order.py`, `check_esm_reverts.py` |
+| `mods/cells.py` | Writes a mod's cells onto core's clones; reads `cells.tsv` (`read_own`) | DELETE but `read_own`, which moves to the `.cel` builder (done at C2) | `generate.py`, `renames.py`, `overlay.py` (`own_keys`), `load_order.py`, `check_esm_reverts.py` |
 | `tools/mods/renames.py#Maps` cell part | `cover`, `parent_world`, `world`, `cell_pairs`, `cell`, `cell_within`, `exact_cell` | SHRINK: the cell part goes; topics, infos and literals stay | `generate.py`, `load_order.py`, `check_esm_reverts.py` |
 | `tools/mods/generate.py` | Maps cell filters, cell arguments (`hidden_ids`), cell and path grid keys and records through core's renames | SHRINK: the cell mapping goes; mod cell records ship as the mod writes them | - |
 | `tools/mods/overlay.py` | Empties English interiors core renames and the mod's own renamed interiors | SHRINK: the cell deletes go (DEV-PFP-16's 169 cells and 695 reference deletes) | - |
@@ -275,7 +275,7 @@ job but must read the name from the table before the records revert).
 | TOOL-0370 (names a `.cel` companion by the plugin stem) | KEEP |
 | TOOL-0478 (mapped cell renames pass esm-reverts; GetPCCell/ShowMap are cell-parity's) | SHRINK and amend: esm-reverts compares every cell value |
 | TOOL-0480, TOOL-0486 (cell-parity in the mod set and keep notes) | SHRINK |
-| TOOL-0489 (mod cells land on the parent's renamed cells) | DELETE |
+| The entry for mod cells on the parent's renamed cells | DELETE (done at C2) |
 | TOOL-0490 (the `cell` override change) | SHRINK: that part goes |
 | TOOL-0498(1) (bare renamed cell in a mod script) | SHRINK: topics only |
 | TOOL-0502 (`rename_cell` keep rows and case-only change) | SHRINK: the `rename_cell` half goes |

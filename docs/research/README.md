@@ -32,7 +32,7 @@ the new doc and the successor from the old doc. Do not reopen the old doc.
 | # | Doc | Owns | Next |
 | --- | --- | --- | --- |
 | 1 | [vanilla-engine](1-vanilla-engine/README.md) | Making every shipped plugin load in the Construction Set and run in the vanilla engine | Parked by the owner until the OpenMW translation has players; on resuming, the CS box count on the link-fixed build and the compile step (B2) |
-| 2 | [cel-cell-names](2-cel-cell-names/README.md) | Moving every Spanish cell name from cloned cell records to OpenMW's `.cel` files | Roadmap A1 to C1 landed (C1: `plan/261112-2155`, DEC-0634; its game look passed); C2 (`plan/261113-0007`) commit 1 implemented; next its commit 2 and game look |
+| 2 | [cel-cell-names](2-cel-cell-names/README.md) | Moving every Spanish cell name from cloned cell records to OpenMW's `.cel` files | Roadmap A1 to C1 landed (C1: `plan/261112-2155`, DEC-0634; its game look passed); C2 (`plan/261113-0007`) implemented, its game look open; next D1 and E1 |
 
 ## Closed
 

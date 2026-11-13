@@ -1,7 +1,8 @@
 """The one reader of a parent layer's rename maps for a mod layer (plan D5).
 
-A mod layer's records name English topics, INFO ids, cells and script
-literals; its parent (core) renamed some of them. Both the generator
+A mod layer's records name English topics, INFO ids and script literals;
+its parent (core) renamed some of them. A cell keeps its English name in
+every layer (DEC-0634), so this module maps none. Both the generator
 (tools/mods/generate.py) and the mod layer's checks ask this module, so
 they cannot disagree, and nothing copies a map into the layer:
 
@@ -13,10 +14,6 @@ they cannot disagree, and nothing copies a map into the layer:
   infos     an English INFO -> the parent's paired id (align's id pairs,
             `tools/tree/align.py#id_pairs_path`, else the same id under the
             one Spanish topic that holds it) and back;
-  cells     a cell value -> the Spanish value that covers the same cells
-            (cell-parity's pairing and cover, tools/checks/cell_parity.py),
-            and an exact cell name -> its Spanish name; the mod's cell
-            records on the parent's clones (`world`, tools/mods/cells.py);
   literals  a script's English visible literal -> the parent's Spanish one,
             paired by position (plan E7).
 
@@ -33,9 +30,8 @@ from dataclasses import dataclass, field
 from functools import cached_property
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
 
-from tools.checks import cell_parity
 from tools.checks.check_esm_reverts import Layer, header_masters, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
@@ -44,9 +40,6 @@ from tools.mods.source import record_key
 from tools.tree import align, said as said_table
 from tools.tree.english import load as load_english
 from tools.tree.literals import script_literals
-
-if TYPE_CHECKING:
-    from tools.mods.cells import World
 
 Record = dict[str, Any]
 
@@ -63,7 +56,6 @@ class MapError(ValueError):
 
 
 # Refusal reasons more than one lookup gives.
-CELL_VALUE = 'cell value with no Spanish value'
 PER_MASTER = 'topic core renames per master'
 NEW_TOPIC = 'new topic'
 LITERALS = "literals core's script pairs by position do not match"
@@ -97,8 +89,7 @@ class Maps:
     PARENT_ONLY: tuple[str, ...] = (
         'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
         'english_files', 'parent_plugins', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
-        'cover', 'parent_world', 'cell_pairs', 'spanish_clips', 'clip_owners', 'clip_partners',
-        'parent_said')
+        'spanish_clips', 'clip_owners', 'clip_partners', 'parent_said')
 
     def sibling(self, layer: str) -> Maps:
         """The maps of another layer of the same parent, sharing every cache
@@ -435,86 +426,6 @@ class Maps:
             if found is not None and line is not None and not line.deleted:
                 return str(found.record.get('id')), str(line.record.get('id'))
         return None
-
-    # --- cells --------------------------------------------------------------
-
-    @cached_property
-    def cover(self) -> cell_parity.Cover:
-        en, es = cell_parity.World(), cell_parity.World()
-        for item in self.english_files:
-            en.load(item.records)
-            es.load(item.records)
-        for item in self.parent_files:
-            es.load(item.records)
-        pairs, unpaired = cell_parity.pair_cells(en, es)
-        return cell_parity.Cover(pairs, unpaired, es)
-
-    @cached_property
-    def parent_world(self) -> World:
-        """The parent's cells (tools/mods/cells.py#World; imported here, as
-        it raises MapError)."""
-        from tools.mods.cells import World
-        return World(self.english_files, self.parent_files)
-
-    @cached_property
-    def world(self) -> World:
-        """The parent's cells for the mod's cell records, with the layer's
-        own names for the interiors its mod adds (its `cells.tsv`)."""
-        from tools.mods.cells import read_own
-        return self.parent_world.naming(read_own(self.layout.place(self.layer.id, 'cells')))
-
-    @cached_property
-    def cell_pairs(self) -> frozenset[tuple[str, str]]:
-        """(English, Spanish) cell names, folded, as cell-parity pairs them."""
-        return frozenset((p.english, p.spanish) for p in self.cover.pairs)
-
-    def cell(self, value: str, showmap: bool = False) -> str:
-        """The Spanish value of a prefix-matched cell value (a Cell or
-        NotCell filter, a speaker cell, a GetPCCell or ShowMap literal):
-        one whose runtime cover is the Spanish of the English value's cover.
-        The value itself when it still covers them, else the common start of
-        the covered cells' Spanish names; anything else is an error."""
-        cover = self.cover
-        target = cover.english((showmap, value))
-        lost = cover.lost((showmap, value))
-        if lost:
-            raise MapError(f'cell value {value!r} covers English cells core pairs with '
-                           f'no Spanish cell: {", ".join(lost)}', CELL_VALUE)
-        if cover.runtime((showmap, value)) == target:
-            return value
-        shown = cover.shown(target)
-        if shown:
-            start = os.path.commonprefix([s.lower() for s in shown])
-            candidate = shown[0][:len(start)]
-            if candidate and cover.runtime((showmap, candidate)) == target:
-                return candidate
-        raise MapError(f'cell value {value!r}: no Spanish value covers the same '
-                       f'{len(target)} cells', CELL_VALUE)
-
-    def cell_within(self, english: str, spanish: str) -> None:
-        """Refuse a Spanish cell value a `cell` override row writes for the
-        English `english` (tools/mods/overrides.py) unless it covers some
-        of the English value's cells and no other."""
-        target = self.cover.english((False, english))
-        got = self.cover.runtime((False, spanish))
-        if not got or not got <= target:
-            extra = self.cover.shown(got - target)
-            raise MapError(f'cell value {spanish!r} for {english!r} covers '
-                           + (f'cells the English does not: {", ".join(extra)}' if got
-                              else 'no cell'), CELL_VALUE)
-
-    def exact_cell(self, value: str) -> str:
-        """The Spanish name of the cell an exact cell argument names: the
-        layer's own for an interior its mod adds, else the parent's pair."""
-        own = self.world.own.get(fold(value))
-        if own is not None:
-            return own
-        found = {p.spanish for p in self.cover.pairs if p.english == fold(value)}
-        if len(found) != 1:
-            raise MapError(f'cell {value!r}: core pairs it with {len(found)} Spanish cells',
-                           CELL_VALUE)
-        spanish = next(iter(found))
-        return self.cover.shown_as.get(spanish, spanish)
 
     # --- literals -----------------------------------------------------------
 

@@ -100,13 +100,17 @@ inventory, whose counts no second reader has checked.
   OpenMW 0.52 run on e1dd6fdc, Desele's house by its door (Spanish name,
   the room once, both mods' edits in it), the cell-filtered "tareas"
   topic, and save and load with no cell errors.
-- [ ] C2. The mod layers drop their cell mapping, and each `cells.tsv`
+- [x] C2. The mod layers drop their cell mapping, and each `cells.tsv`
   moves into the layer's own `cell-names` table, the source of its
   overlay's `.cel`. A row keys, exactly as the mod spells it, a cell or
   region the layer's mod adds and no master spells; a master's cell is
   core's row, which loads first and wins its key. Observable: every mod
   layer builds and passes `just check`; a Firemoth interior shows its
-  Spanish name in game.
+  Spanish name in game. Done by `plan/261113-0007`, TOOL-0635: firemoth
+  11 rows and areaeffectarrows 1; 12 cells and 12 grids back to their
+  English keys; `esm-reverts` 0 drift with no cell category in every
+  layer; the mapping code gone. The owner's look
+  (`plan/261113-0007/PO10`) is open.
 
 ## D. Removal (D1; F4)
 
@@ -117,7 +121,8 @@ inventory, whose counts no second reader has checked.
   `cell-refs`: every cell value equals its master's with no excuse, and no
   cell or path grid of ours exists (`plan/261112-2029/I1`, D4). The clone rule and DEC-0351(1)
   went at C1 (DEC-0634 replaced them), so D1 deletes code only, with the lines of DIGEST and
-  `docs/checks.md` that name it. Observable:
+  `docs/checks.md` that name it. C2 already deleted `cell-parity`'s mod
+  branch and the clone half of `esm-reverts`. Observable:
   `just check` passes with those checks gone, and `just digest` passes.
 
 ## E. Release (D2)

@@ -18,10 +18,7 @@ parent's content, then the layer's plugin as it ships, on the English mod
   - cells (tools/mods/merge.py#load_cells, plan G7, I3): every cell the
     source writes is live under the parent's name, every path grid live
     from the plugin, and every reference the plugin writes live from it
-    where it writes it (or gone, where it deletes one); no English interior
-    the parent renames holds a reference the parent, read without the
-    English mod, leaves out of it; and
-    no RefNum the plugin writes is live in two cells, as the engine's
+    where it writes it (or gone, where it deletes one); and no RefNum the plugin writes is live in two cells, as the engine's
     reference registry holds one object per RefNum (plan AR2). Only the
     cells the plugin can change are modeled.
 
@@ -104,9 +101,8 @@ WORLD = ('Cell', 'PathGrid')
 
 
 def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
-                   renamed: set[str], english: frozenset[str] = frozenset()) -> list[str]:
-    """The cell problems of the module docstring. `renamed` are the cell
-    keys of the English interiors the parent renames, and `english` the
+                   english: frozenset[str] = frozenset()) -> list[str]:
+    """The cell problems of the module docstring. `english` are the
     English mods (folded): what the parent gives a cell is read without
     them. A refused plugin writes nothing, which `load` reports."""
     loaded, _problems = merge.loadable(files)
@@ -115,11 +111,8 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
     if at is None:
         return []
     mine = loaded[at]
-    # Only the cells the plugin can change are modeled: its own, the
-    # renamed interiors, and every cell that can place one of its RefNums.
-    # An interior gains references only from a record of its own (a moved
-    # reference goes only to an exterior), so only the renamed interiors
-    # the plugin writes can gain one.
+    # Only the cells the plugin can change are modeled: its own and every
+    # cell that can place one of its RefNums.
     nums: set[merge.RefNum] = set()
     written: set[str] = set()
     for rec in mine.records:
@@ -127,7 +120,6 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             written.add(merge.cell_key(rec))
             nums.update(merge.ref_num(ref, mine.name, mine.masters)
                         for ref in rec.get('references') or [])
-    renamed = renamed & written
     watch = {key[1] for key, _gone in keys if key[0] == 'Cell'} | written
     watch |= merge.holding(loaded, nums)
     cells = merge.Cells(watch=frozenset(watch))
@@ -140,8 +132,6 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             if merge.fold(item.name) not in english:
                 parent.load(item)
     names = {key[1]: parent.name(key[1]) for key, _gone in keys if key[0] == 'Cell'}
-    before = {key: set(parent.cells[key].live()) if key in parent.cells else set()
-              for key in renamed}
     for item in loaded[at:]:
         cells.load(item)
     out: list[str] = []
@@ -180,12 +170,6 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
                 out.append(f'{shown} is not live')
             elif found.record is not ref:
                 out.append(f'{shown} is live from {found.file}, not {plugin}')
-    for key in sorted(renamed):
-        now = set(cells.cells[key].live()) if key in cells.cells else set()
-        added = now - before[key]
-        if added:
-            out.append(f'the English interior {key[4:]!r}, which the parent renames, holds '
-                       f'{len(added)} references the parent leaves out of it')
     for num, where in sorted(cells.shared().items()):
         if num not in nums:
             continue
@@ -197,7 +181,6 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
 def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
           erased: set[str], parent: merge.State, built: dict[Key, Record],
           targets: dict[str, list[str]] | None = None,
-          renamed: set[str] | None = None,
           english: frozenset[str] = frozenset()) -> list[str]:
     """Every problem of the merged state of `files` for the plugin named
     `plugin` (see the module docstring). `keys` are the source's records'
@@ -245,8 +228,8 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
                        + ('(the parent\'s)' if topic not in targets else
                           "(the mod's English order mapped to the parent)") + ': '
                        + ', '.join(moved[:5]))
-    if renamed is not None or any(key[0] in WORLD for key, _gone in keys):
-        out += world_problems(files, plugin, keys, renamed or set(), english)
+    if any(key[0] in WORLD for key, _gone in keys):
+        out += world_problems(files, plugin, keys, english)
     return out
 
 
@@ -810,8 +793,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         mod, size = overlay.english_file(layout, item.id, source)
         english.append(mod)
         plugins.append(plugin_file(item.overlay, overlay.records(
-            generate.read_placed(layout, item.id), mod, size,
-            mine.english_files + mine.parent_files, mine.world.own_keys)))
+            generate.read_placed(layout, item.id), mod, size)))
         for rec, dial in generate.emitted_source(layout, item.id, source.records):
             for key, gone in generate.mapped_states(mine, rec, dial):
                 if key[0] != 'Header' and key[0] not in WORLD:
@@ -945,14 +927,12 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     by_key = {generate.emitted_key(rec, dial): rec
               for rec, dial in generate.with_dialogue(built)}
     mod, size = overlay.english_file(layout, layer, source)
-    shipped = overlay.records(placed, mod, size, maps.english_files + maps.parent_files,
-                              maps.world.own_keys)
+    shipped = overlay.records(placed, mod, size)
     plugin = plugin_file(name, shipped)
     files = (maps.english_files + [mod] + maps.parent_files + [plugin])
-    renamed = {'int:' + english for english in maps.world.clones} | maps.world.own_keys
     orders = places(maps.english_files, maps.parent_files + [plugin], [(mod, name)])
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
-                          targets, renamed, frozenset({merge.fold(mod.name)}))
+                          targets, frozenset({merge.fold(mod.name)}))
             + replay(orders, scope([mod], files))
             + combined(layout, layer, maps)
             + errata_replays(layout, layer, maps), len(files))

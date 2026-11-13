@@ -26,28 +26,30 @@ def grid(cell: str) -> Record:
             'points': [[0, 0, 0]], 'connections': [0]}
 
 
-MASTER = merge.File('M.esm', [], [interior('Hall', [ref('chair', 1, 0)]), grid('Hall')])
 # The English mod: a topic it renames and one it erases, its own lamp and
 # the master's chair in Hall, and Hall's path grid.
+HALL = interior('Hall', [ref('chair', 1, 1, scale=2.0), ref('lamp', 5, 0)])
 ENGLISH = merge.File('Mod.ESP', ['M.esm'], [
     {'type': 'Dialogue', 'id': 'greet', 'dialogue_type': 'Topic'},
     {'type': 'DialogueInfo', 'id': 'i1', 'prev_id': '', 'next_id': ''},
     {'type': 'Dialogue', 'id': 'old', 'dialogue_type': 'Topic'},
     {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': '', 'next_id': ''},
-    interior('Hall', [ref('chair', 1, 1, scale=2.0), ref('lamp', 5, 0)]),
+    HALL,
     grid('Hall'),
 ])
-# The build: the line under its Spanish topic, the lamp in Sala.
+# The build: the line under its Spanish topic, Hall and its grid as the
+# mod has them (DEC-0634).
 BUILT = [
-    {'type': 'Header', 'masters': [['M.esm', 100]], 'num_objects': 3},
+    {'type': 'Header', 'masters': [['M.esm', 100]], 'num_objects': 4},
     {'type': 'Dialogue', 'id': 'saludo', 'dialogue_type': 'Topic'},
     {'type': 'DialogueInfo', 'id': 'i1', 'prev_id': '', 'next_id': ''},
-    interior('Sala', [ref('lamp', 5, 0)]),
+    HALL,
+    grid('Hall'),
 ]
 
 
-def shipped(base: list[merge.File] | None = None) -> list[Record]:
-    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300, base or [MASTER])
+def shipped() -> list[Record]:
+    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300)
 
 
 class RecordsTests(unittest.TestCase):
@@ -60,24 +62,11 @@ class RecordsTests(unittest.TestCase):
         dropped = [r['id'] for r in shipped() if r['type'] == 'Dialogue' and merge.deleted(r)]
         self.assertEqual(dropped, ['greet', 'old'])
 
-    def test_a_lost_cell_is_the_parents_with_each_english_reference_deleted(self) -> None:
-        hall = next(r for r in shipped() if r['type'] == 'Cell' and r['name'] == 'Hall')
-        # The master's chair under the master's index, the mod's lamp under
-        # the mod's, each under the English object id.
-        self.assertEqual([(r['id'], r['mast_index'], r['refr_index'], r['deleted'])
-                          for r in hall['references']],
-                         [('chair', 1, 1, True), ('lamp', 2, 5, True)])
-
-    def test_a_lost_path_grid_is_the_parents_else_deleted(self) -> None:
-        grids = [r for r in shipped() if r['type'] == 'PathGrid']
-        self.assertEqual(grids, [grid('Hall')])
-        bare = merge.File('M.esm', [], [interior('Hall', [ref('chair', 1, 0)])])
-        grids = [r for r in shipped([bare]) if r['type'] == 'PathGrid']
-        self.assertEqual(grids, [dict(grid('Hall'), flags='DELETED')])
-
     def test_the_builds_own_references_take_the_english_mods_refnum(self) -> None:
-        sala = next(r for r in shipped() if r['type'] == 'Cell' and r['name'] == 'Sala')
-        self.assertEqual(sala['references'], [ref('lamp', 5, 2)])
+        hall = next(r for r in shipped() if r['type'] == 'Cell')
+        # The master's chair keeps the master's index; the mod's lamp takes
+        # the English mod's.
+        self.assertEqual(hall['references'], [ref('chair', 1, 1, scale=2.0), ref('lamp', 5, 2)])
 
     def test_each_line_comes_first_from_nowhere_then_as_built(self) -> None:
         lines = [r for r in shipped() if r['type'] == 'DialogueInfo']
@@ -90,7 +79,7 @@ class RecordsTests(unittest.TestCase):
         built = copy.deepcopy(BUILT)
         built[3:3] = [{'type': 'DialogueInfo', 'id': 'i3', 'prev_id': 'i2', 'next_id': ''},
                       {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': 'i1', 'next_id': 'i3'}]
-        lines = [r for r in overlay.records(built, ENGLISH, 300, [MASTER])
+        lines = [r for r in overlay.records(built, ENGLISH, 300)
                  if r['type'] == 'DialogueInfo']
         self.assertEqual([(r['id'], r['prev_id']) for r in lines][1::2],
                          [('i1', ''), ('i2', 'i1'), ('i3', 'i2')])
@@ -100,67 +89,22 @@ class RecordsTests(unittest.TestCase):
         built[2] = dict(built[2], prev_id='i2')
         built.insert(3, {'type': 'DialogueInfo', 'id': 'i2', 'prev_id': 'i1', 'next_id': ''})
         with self.assertRaisesRegex(overlay.OverlayError, 'name each other'):
-            overlay.records(built, ENGLISH, 300, [MASTER])
+            overlay.records(built, ENGLISH, 300)
 
     def test_a_build_that_already_masters_the_english_mod_is_refused(self) -> None:
         built = copy.deepcopy(BUILT)
         built[0]['masters'].append(['Mod.ESP', 300])
         with self.assertRaisesRegex(overlay.OverlayError, 'already names Mod.ESP'):
-            overlay.records(built, ENGLISH, 300, [MASTER])
+            overlay.records(built, ENGLISH, 300)
 
-    def test_a_cell_neither_the_build_nor_the_parent_writes_is_refused(self) -> None:
-        with self.assertRaisesRegex(overlay.OverlayError, "the cell 'hall'"):
-            overlay.records(copy.deepcopy(BUILT), ENGLISH, 300, [])
-
-
-class OwnCellTests(unittest.TestCase):
-    """An interior the mod adds and the layer renames
-    (tools/mods/cells.py#read_own)."""
-
-    # The mod adds the interior Shop with a counter, its path grid, and a
-    # door to it in the master's Hall; the build names it Tienda.
-    MOD = merge.File('Mod.ESP', ['M.esm'], [
-        interior('Hall', [ref('door', 7, 0, destination={'cell': 'Shop'})]),
-        interior('Shop', [ref('counter', 8, 0)]),
-        grid('Shop'),
-    ])
-    MADE = [
-        {'type': 'Header', 'masters': [['M.esm', 100]], 'num_objects': 3},
-        interior('Hall', [ref('door', 7, 0, destination={'cell': 'Tienda'})]),
-        interior('Tienda', [ref('counter', 8, 0)]),
-        grid('Tienda'),
-    ]
-
-    def records(self) -> list[Record]:
-        return overlay.records(copy.deepcopy(self.MADE), self.MOD, 300, [MASTER],
-                               frozenset({'int:shop'}))
-
-    def test_the_english_cell_is_the_mods_with_each_reference_deleted(self) -> None:
-        shop = next(r for r in self.records() if r['type'] == 'Cell' and r['name'] == 'Shop')
-        self.assertEqual(shop['data'], interior('Shop', [])['data'])
-        self.assertEqual([(r['id'], r['mast_index'], r['refr_index'], r['deleted'])
-                          for r in shop['references']], [('counter', 2, 8, True)])
-
-    def test_the_english_grid_is_deleted_not_an_exteriors_restated(self) -> None:
-        # With no interior Shop before the mod, a 0,0 grid would read as the
-        # exterior's; the mod's own cell makes it Shop's.
-        outside = merge.File('M.esm', [], MASTER.records + [
-            {'type': 'PathGrid', 'cell': 'Wilds', 'data': {'grid': [0, 0]},
-             'points': [[0, 0, 0]], 'connections': [0]}])
-        made = overlay.records(copy.deepcopy(self.MADE), self.MOD, 300, [outside],
-                               frozenset({'int:shop'}))
-        grids = [(r['cell'], r.get('flags')) for r in made if r['type'] == 'PathGrid']
-        self.assertEqual(grids, [('Shop', 'DELETED'), ('Tienda', None)])
-
-    def test_the_spanish_cell_holds_the_mods_reference_and_covers_the_mod(self) -> None:
-        made = self.records()
-        tienda = next(r for r in made if r['type'] == 'Cell' and r['name'] == 'Tienda')
-        self.assertEqual(tienda['references'], [ref('counter', 8, 2)])
-        self.assertEqual(overlay.uncovered(made, 'Mod (es).esp', self.MOD), [])
-
-    def test_a_new_cell_the_layer_does_not_rename_is_still_refused(self) -> None:
-        with self.assertRaisesRegex(overlay.OverlayError, "the cell 'shop'"):
-            overlay.records(copy.deepcopy(self.MADE), self.MOD, 300, [MASTER])
+    def test_a_cell_or_grid_the_build_does_not_write_is_refused(self) -> None:
+        # The build writes every cell and grid of the mod under its key
+        # (DEC-0634), so one it leaves out has nothing to stand for it.
+        for kind in ('Cell', 'PathGrid'):
+            with self.subTest(kind=kind):
+                built = [r for r in copy.deepcopy(BUILT) if r['type'] != kind]
+                with self.assertRaisesRegex(overlay.OverlayError, "path grid 'int:hall'"):
+                    overlay.records(built, ENGLISH, 300)
 
 
 class UncoveredTests(unittest.TestCase):
@@ -187,7 +131,7 @@ class UncoveredTests(unittest.TestCase):
         # placed, so the English lamp would stay.
         records = shipped()
         hall = next(r for r in records if r['type'] == 'Cell' and r['name'] == 'Hall')
-        hall['references'][1]['id'] = 'lampara'
+        hall['references'][1] = dict(hall['references'][1], id='lampara', deleted=True)
         found = overlay.uncovered(records, 'Mod (es).esp', ENGLISH)
         self.assertEqual(len(found), 1)
         self.assertIn("deletes 'lampara', Mod.ESP places 'lamp'", found[0])

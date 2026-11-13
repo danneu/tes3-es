@@ -1,6 +1,7 @@
 # The mod layers' cells keep their mods' English names
 
-Status: revision 2 (2026-11-13); commit 1 implemented 2026-11-13, commit 2 open. Slice C2 of
+Status: revision 2 (2026-11-13); both commits implemented 2026-11-13; the
+owner's game look (PO10) open. Slice C2 of
 `docs/research/2-cel-cell-names/roadmap.md`. Follows C1
 (`docs/plans/impl/261112-2155-core-cells-english.md`, DEC-0634).
 TOOL-NNNN is the next free number (0635 on 2026-11-13). New files are
@@ -11,7 +12,7 @@ written as `layers/<layer>/tables/cell-names.tsv`.
 After C1, core holds no Cell, PathGrid or Region record, and its Spanish
 cell names reach the player only through `.cel` rows
 (`layers/core/tables/cell-names.tsv`, `tools/tree/cel_files.py`). The mod
-layers still rename cells in records. `tools/mods/cells.py` reads each
+layers still rename cells in records. The mods cells.py module reads each
 layer's `cells.tsv` and writes Spanish clones of the mod's own interiors;
 `tools/mods/renames.py#Maps` maps every cell value onto the parent's names;
 `tools/mods/overlay.py#records` ships the English interiors with every
@@ -156,7 +157,7 @@ committed there, and ran the full `just check` in each (Check runs).
   comparing the name moves the whole alignment, which must be measured
   first (`plan/261112-2155/FU1`). The docstring says so.
 - D14. Commit 2 deletes (each named by symbol):
-  - `tools/mods/cells.py`, the whole module.
+  - The mods cells.py module, whole.
   - `tools/mods/renames.py`: the `# --- cells` section of `Maps` (`cover`,
     `parent_world`, `world`, `cell_pairs`, `cell`, `cell_within`,
     `exact_cell`), the PARENT_ONLY cell caches, CELL_VALUE, the import of
@@ -269,12 +270,12 @@ under `docs/plans/impl/` keep theirs as history; `just cites` and
   and the `docs/DEVELOPMENT.md` layout line.
 - Commit 1, pfp's cell-parity keep file, deleted in commit 1: the f4
   inventory row, as "PfP's `cell-parity-keep.tsv` ... DELETE (done at C2)".
-- Commit 1, DEV-CORE-19: cites the cells.tsv tooling entry and `tools/mods/cells.py`; it is
+- Commit 1, DEV-CORE-19: cites the cells.tsv tooling entry and the mods cells.py module; it is
   reworded to topics only (Deliverables), citing DEC-0634 and DEV-CORE-4.
-- Commit 2, TOOL-0489 (deleted): `docs/checks.md` (the `load-order` Rule),
+- Commit 2, the mod-cells tooling entry (deleted): `docs/checks.md` (the `load-order` Rule),
   `docs/DIGEST.md` (the mod build line), the f4 inventory row ("The entry
   for mod cells on the parent's renamed cells | DELETE (done at C2)").
-- Commit 2, `tools/mods/cells.py` (deleted): the TOOL-0489 body (deleted
+- Commit 2, the mods cells.py module (deleted): that entry's body (deleted
   with it); `docs/plans/impl/261112-1733-core-cell-table.md`,
   `docs/plans/wip/261112-1236-official-plugins.md`, the f4 inventory and
   `docs/research/2-cel-cell-names/findings.md` name it `mods/cells.py`
@@ -347,7 +348,7 @@ Commit 1:
   renames"; it keeps every cell name of its English file (DEC-0634,
   DEV-CORE-4) and loses its cell counts and its cites of the cells.tsv
   tooling entry (deleted in commit 1) and
-  `tools/mods/cells.py` cites.
+  cites of the mods cells.py module.
 - `docs/DEVELOPMENT.md`: the `cells.tsv` layout line goes; the
   `cell-names.tsv` line cites TOOL-0630 and TOOL-NNNN; the rename sentence
   names "its layer's `layers/<layer>/tables/cell-names.tsv`";
@@ -360,7 +361,7 @@ Commit 1:
   `cell-names`.
 - `docs/TOOLING.md`: delete the cells.tsv tooling entry; add TOOL-NNNN (below); TOOL-0480's
   mod set reads "`esm-reverts` against masters plus the mod,
-  `cell-names`,"; TOOL-0489 drops "`cell-parity` checks exact cell names";
+  `cell-names`,"; the mod-cells tooling entry drops "`cell-parity` checks exact cell names";
   TOOL-0630 reads "the build writes core's plugins' `.cel` from it ...; a
   mod layer has its own (TOOL-NNNN)" and drops its `cells.tsv` Rejected
   clause; TOOL-0632's "every shown name" names the masters' cells and, for
@@ -400,15 +401,17 @@ Commit 1:
 
 Commit 2:
 
-- `docs/TOOLING.md`: delete TOOL-0489; TOOL-0490 loses "cell values" from
+- `docs/TOOLING.md`: delete the mod-cells tooling entry; TOOL-0490 loses "cell values" from
   its title, its `cell` override sentence, its Holamayan Why clause and
   "dropping the cell filter"; TOOL-0633's last sentences become "a cell or
   grid no master defines, or a DELETED cell, fails. No layer renames a
   cell (DEC-0634, TOOL-NNNN)."
 - `docs/DIGEST.md`: the `esm-reverts` line reads "(topic renames pass,
-  counted)"; the mod build line drops TOOL-0489.
+  counted)"; the mod build line drops its cite of
+  the mod-cells tooling entry.
 - `docs/checks.md`: the `esm-reverts` text reads "No layer renames a cell
-  (DEC-0634, TOOL-NNNN)."; the `load-order` Rule drops TOOL-0489.
+  (DEC-0634, TOOL-NNNN)."; the `load-order` Rule drops its cite of
+  the mod-cells tooling entry.
 - The `mods/cells.py` renames in the history docs (Cites).
 - `STATUS.md`: the mod cell mapping is gone; next is roadmap D1.
 - `docs/research/2-cel-cell-names/README.md` ledger and
@@ -537,7 +540,7 @@ and the clone half of `esm-reverts`."
 - [x] Commit 1. feat(cells): a mod layer's cells keep its mod's names; the
   `.cel` shows Spanish (TOOL-NNNN). D2 to D13; PO1 to PO7, PO9, PO10; the
   commit-1 deliverables.
-- [ ] Commit 2. refactor(mods): delete the mod layers' cell mapping. D14;
+- [x] Commit 2. refactor(mods): delete the mod layers' cell mapping. D14;
   PO8, PO9; the commit-2 deliverables and the roadmap check.
 
 ## Follow-ups

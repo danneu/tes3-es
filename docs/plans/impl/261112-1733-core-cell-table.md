@@ -67,11 +67,11 @@ The roadmap's A1 wording needs two corrections, made in the same commit:
   header. Rows are sorted by the English name in code point order. A2
   will write `.cel` from this part. At C2 the mod layers' `cells.tsv`
   rows move into their own `cell-names.tsv`, and the `cells` part and
-  `tools/mods/cells.py#read_own` go.
+  `read_own` in `mods/cells.py` go.
 - D2. The part has its own reader, which keeps each name exactly as
   written. `read_own` stays as it is until C2: it folds the English
   name, which loses the spelling a `.cel` key needs, and its rows answer
-  to the opposite rule (`tools/mods/cells.py#World.own_problems`).
+  to the opposite rule (`World.own_problems` in `mods/cells.py`).
 - D3. One table for the whole layer, not one per plugin. The engine merges
   every plugin's `.cel` into one map (`research/2/F7`). A2 will write the
   whole table into each plugin's file, as `tools/links/phrase_forms.py`
@@ -216,7 +216,7 @@ The commit carries, by AGENTS.md:
 - OOS4. Mod layers. Their `cells.tsv`, their reader and a `cell-names`
   run per mod layer join at C2, when their keys become "a cell name of
   the layer's English sources". Until then their build checks their rows
-  (`tools/mods/cells.py#World.own_problems`), and the `cells` part is
+  (`World.own_problems` in `mods/cells.py`), and the `cells` part is
   untouched.
 - OOS5. Teaching `rename_cell.py` to update the table. The tool is
   deleted at D1, and I7's message makes the hand edit a copy.

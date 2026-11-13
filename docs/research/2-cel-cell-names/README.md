@@ -206,13 +206,18 @@ the selection; the smoke test (T1) and the gate below verify it.
   house by its door showed the Spanish name, the room once, and PfP's and
   the arrows mod's edits; the cell-filtered "tareas" topic answered; a
   save and load logged no cell error.
-- DOING: Roadmap C2, by `plan/261113-0007`
+- DONE: Roadmap C2, by `plan/261113-0007`
   (`docs/plans/impl/261113-0007-mod-cells-english.md`), drafted, reviewed
-  and revised on 2026-11-13. Commit 1 implemented: Firemoth and
+  and revised on 2026-11-13. Commit 1: Firemoth and
   AreaEffectArrows keep their mods' English cells and ship a `.cel` from
   their own `cell-names` table; `cell-parity` leaves the mod layers
-  (TOOL-0635). F14 is the rider evidence. Left: commit 2 (delete the
-  mapping code) and the owner's look of `plan/261113-0007/PO10`.
+  (TOOL-0635). F14 is the rider evidence. Commit 2 deleted the mapping
+  code (the mods cells module, the cell half of the renames, the
+  `cell` override and the clone half of `esm-reverts`) with every built
+  file byte-identical. Open: the owner's look of
+  `plan/261113-0007/PO10`.
+- NEXT: Roadmap D1 (delete `rename_cell.py`, `cell-stubs`, `cell-refs`
+  and `cell-parity`), then E1 (the save note).
 
 ## Rejected
 

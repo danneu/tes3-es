@@ -647,21 +647,13 @@ Why: "Empire" and "the Empire" shared "Imperio" unseen and shadowed lines (DEC-0
 
 Rejected: one master at a time (the engine merges across them); moving the shared id's link rows by guess.
 
-## TOOL-0489. A mod layer's cells land on the parent's renamed cells (2026-10-24)
+## TOOL-0490. A mod's plugin keeps more of core: voiced text, journal flags (2026-10-24)
 
-Rule: the generator writes a mod's Cell and PathGrid records under the parent's names (tools/mods/cells.py): a renamed interior's under its clone, each vanilla reference on the RefNum of the clone's reference that re-creates it (tools/checks/check_esm_reverts.py#clone_refs, by object and position), an added one on the mod's index; an exterior's name, a door's destination and a path grid's cell are the parent's. `esm-reverts` pairs each reference with the source's (`world_diff`), and `load-order` replays the cells (tools/mods/merge.py#load_cells): parent names, nothing back under an English name, no RefNum in two cells. Amends TOOL-0480.
+Rule: a mod's changed or new line on a Spanish clip of the parent's takes the text of the parent's line on that clip (its own line's, else the clip owners' one text, else refused `voice`; tools/mods/generate.py#Generator.voice); its status is `voiced`, and an own entry for it is a store problem. A female twin's format-only change takes its male line's review row. A journal entry keeping the masters' quest flag takes the parent's (`carry_quest_state`).
 
-Why: OpenMW never erases a DELETED cell and lets a later reference undelete one by RefNum, so the mod's English records resurrect core's stubs (plan G7, I3).
+Why: plan D4 (voice-text); DEV-CORE-9's flag fixes.
 
-Rejected: copying the mod's cells; new RefNums for changed references, which drop save state.
-
-## TOOL-0490. A mod's plugin keeps more of core: voiced text, journal flags, cell values (2026-10-24)
-
-Rule: a mod's changed or new line on a Spanish clip of the parent's takes the text of the parent's line on that clip (its own line's, else the clip owners' one text, else refused `voice`; tools/mods/generate.py#Generator.voice); its status is `voiced`, and an own entry for it is a store problem. A female twin's format-only change takes its male line's review row. A journal entry keeping the masters' quest flag takes the parent's (`carry_quest_state`). An `overrides.tsv` change `cell <slot> <value>` writes a Spanish cell value that covers part of the English value's cells and no other (tools/mods/renames.py#Maps.cell_within).
-
-Why: plan D4 (voice-text); DEV-CORE-9's flag fixes; core's renames can split one English prefix in two ("Holamayan", "Monasterio Holamayan").
-
-Rejected: the mod's words on a Spanish clip; a review row per twin; an override row per flag; dropping the cell filter.
+Rejected: the mod's words on a Spanish clip; a review row per twin; an override row per flag.
 
 ## TOOL-0491. Mod layers declare their load order (2026-10-24)
 
@@ -1600,7 +1592,7 @@ Rejected: one answer for every reader (spell meets 42 unknown English words; pro
 
 ## TOOL-0633. `esm-reverts` compares every cell value with its master (2026-11-12, plan/261112-2029, amends TOOL-0478)
 
-Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. So do cell, path grid (interior as OpenMW decides), Region, `sDefaultCellname` and `sStartCell` names; a cell or grid no master defines, or a DELETED cell, fails unless a mod layer's rename (`cell-rename`). Core renames no cell (DEC-0634). Until research/2 roadmap C2, a mod layer's difference passes as `cell-value` only when it renames a cell the master value names, or starts if a prefix.
+Rule: `esm-reverts` compares every cell value with the master's in the same place: speaker cells, Cell and NotCell filters (every field), script cell arguments (quoted or bare, as the engine reads them), door, travel and AI cells; copies and twins against their original's master. So do cell, path grid (interior as OpenMW decides), Region, `sDefaultCellname` and `sStartCell` names; a cell or grid no master defines, or a DELETED cell, fails. No layer renames a cell (DEC-0634, TOOL-0635).
 
 Why: with English cell ids, equality is the whole rule, and C1 needs its proof (research/2/F12).
 

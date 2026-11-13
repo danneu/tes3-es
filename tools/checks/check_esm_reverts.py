@@ -46,9 +46,8 @@ What is compared:
 
 A cell value (an info's speaker cell and cell filter ids, a script's cell
 arguments, a door's destination, a travel or AI cell) must equal the
-master's in the same slot (DEC-0634). Until research/2 roadmap C2 a mod
-layer's may be a rename of it, counted as `cell-value` (CellPairs,
-plan/261112-2029).
+master's in the same slot, case folded (DEC-0634). No layer renames a
+cell (TOOL-0635).
 
 One script and one keep file serve every kind, so the check has one
 receipt row. A String GameSetting is text unless its id ends in `ID`;
@@ -79,15 +78,12 @@ import re
 import struct
 import sys
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any, Callable, Iterable
+from typing import Any, Iterable
 
 from tools.checks import cell_refs
 from tools.tree import align, markers
 from tools.tree import shared
 from tools.tree.english import load as load_english
-
-if TYPE_CHECKING:
-    from tools.mods.cells import World
 
 KEEP_COLUMNS: tuple[str, ...] = ("type", "id", "field", "note")
 
@@ -137,9 +133,6 @@ DEVS: dict[str, dict[str, tuple[str, ...]]] = {
 # particular declares nothing.
 MOD_DEVS: dict[str, tuple[str, ...]] = {
     "header": ("DEV-CORE-18",),
-    "cell-rename": ("DEV-CORE-19",),    # none since TOOL-0635; roadmap C2 deletes these three
-    "cell-value": ("DEV-CORE-19",),
-    "clone-ref": ("DEV-CORE-19",),      # a renamed interior's reference on the clone's RefNum
     "topic-rename": ("DEV-CORE-19",),
     "sex-split": ("DEV-CORE-20",),      # core's split on a vanilla line the mod restates
 }
@@ -302,62 +295,12 @@ TEXT_ARG = re.compile(r"^(showmap|addtopic|choice)\b")
 # --- cell values -----------------------------------------------------------
 #
 # Every value that names a cell must equal the master's in the same slot
-# (plan/261112-2029). Until research/2 roadmap C2 a mod layer renames cells,
-# so its differing value passes when it is the rename of the master's
-# value, counted as `cell-value`; the root layer renames none (DEC-0634).
+# (plan/261112-2029): no layer renames a cell (DEC-0634, TOOL-0635).
 
-class CellPairs:
-    """(English, Spanish) cell renames, folded, read on the first
-    difference: a mod layer's (tools/mods/renames.py#Maps.cell_pairs) loads
-    every cell of its parent, which a layer with no differing value never
-    needs."""
-
-    def __init__(self, compute: Callable[[], Iterable[tuple[str, str]]]) -> None:
-        self.compute = compute
-        self.found: dict[str, set[str]] | None = None
-        self.english: set[str] = set()
-
-    def english_of(self, spanish: str) -> set[str]:
-        """The English names a Spanish name renames, folded."""
-        if self.found is None:
-            self.found = collections.defaultdict(set)
-            for en, es in self.compute():
-                self.found[es.lower()].add(en.lower())
-                self.english.add(en.lower())
-        return self.found.get(spanish.lower(), set())
-
-    def renames(self, english: str) -> bool:
-        """Whether some pair renames the English name `english`."""
-        self.english_of("")
-        return english.lower() in self.english
-
-    def renamed(self, master: str, ours: str, exact: bool) -> bool:
-        """Whether `ours` renames a cell `master` names: some pair's Spanish
-        is `ours` and its English is `master` (an exact slot) or starts with
-        it (a prefix slot). An empty master value renames nothing, so a
-        value added where the master has none fails."""
-        a = master.lower()
-        if not a:
-            return False
-        names = self.english_of(ours.lower())
-        return a in names if exact else any(en.startswith(a) for en in names)
-
-
-NO_CELLS = CellPairs(lambda: ())
-
-
-def cell_value(ours: str, master: str, exact: bool, cells: CellPairs,
-               tally: "collections.Counter[str] | None" = None,
-               category: str = "cell-value") -> bool:
-    """Whether a cell value passes: equal to the master's, case folded, or
-    its rename, counted under `category` (`cell-rename` for a record's own
-    name)."""
-    if ours.lower() == master.lower():
-        return True
-    if cells.renamed(master, ours, exact):
-        count(tally, category)
-        return True
-    return False
+def cell_value(ours: str, master: str) -> bool:
+    """Whether a cell value passes: equal to the master's, case folded, as
+    the engine matches a cell name."""
+    return ours.lower() == master.lower()
 
 
 CELL_EXACT = frozenset(f.lower() for f in cell_refs.EXACT_FUNCS)
@@ -412,11 +355,9 @@ def cell_slots(text: str) -> list[tuple[str, bool]]:
     return out
 
 
-def cells_diff(ours_text: str, master_text: str, cells: CellPairs,
-               tally: "collections.Counter[str] | None" = None) -> tuple[str, str] | None:
+def cells_diff(ours_text: str, master_text: str) -> tuple[str, str] | None:
     """(ours, master) when a script's cell slots differ from the master's
-    beyond a rename, or are not as many, else None; `tally` counts the
-    renames passed. The master's slot says exact or prefix."""
+    (cell_value), or are not as many, else None."""
     if ours_text == master_text:
         return None
     ours, theirs = cell_slots(ours_text), cell_slots(master_text)
@@ -424,7 +365,7 @@ def cells_diff(ours_text: str, master_text: str, cells: CellPairs,
         return None
     if len(ours) != len(theirs):
         return (", ".join(repr(v) for v, _e in ours), ", ".join(repr(v) for v, _e in theirs))
-    bad = [(a, b) for a, b in zip(ours, theirs) if not cell_value(a[0], b[0], b[1], cells, tally)]
+    bad = [(a, b) for a, b in zip(ours, theirs) if not cell_value(a[0], b[0])]
     if not bad:
         return None
     return (", ".join(repr(a) for (a, _e), _b in bad), ", ".join(repr(b) for _a, (b, _e) in bad))
@@ -480,11 +421,9 @@ Id = tuple[str, str]   # (role, value): role "id", "topic" or "path"
 @dataclass(frozen=True)
 class Renames:
     """The renames a plugin value may carry: Spanish topic id -> its
-    English ids (topics.tsv, registry_map), for a script's topic ids, and
-    the cell renames (CellPairs), for a cell value. Empty, values must be
-    equal."""
+    English ids (topics.tsv, registry_map), for a script's topic ids.
+    Empty, values must be equal."""
     topics: dict[str, set[str]] = field(default_factory=dict)
-    cells: CellPairs = NO_CELLS
 
 
 NO_RENAMES = Renames()
@@ -616,9 +555,9 @@ def check_records(masters: list[Layer], plugins: list[Layer],
                   renames: Renames = NO_RENAMES,
                   tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """The findings of every record that is not world or dialogue; `tally`
-    counts the excuses made (DEVS). A travel or AI cell and a Script's
-    cell slots are cell values (cell_value); a Region's name and a
-    CELL_GMSTS value are cell names (`cell-rename`)."""
+    counts the excuses made (DEVS). A travel or AI cell, a Script's cell
+    slots, a Region's name and a CELL_GMSTS value are cell values
+    (cell_value)."""
     tables: list[dict[Key, Record]] = []
     for layer in masters:
         table: dict[Key, Record] = {}
@@ -652,7 +591,7 @@ def check_records(masters: list[Layer], plugins: list[Layer],
                 revert = any(same(ours, lookup(e, path)) for e in earlier)
                 out.append(Finding(key[0], key[1], path, show(ours), show(theirs), revert))
             for path, mine_n, theirs_n in name_slots(rec, last):
-                if not cell_value(mine_n, theirs_n, True, renames.cells, tally, "cell-rename"):
+                if not cell_value(mine_n, theirs_n):
                     out.append(Finding(key[0], key[1], path, show(mine_n), show(theirs_n)))
             if key[0] == "Script" and logic(rec.get("text", "")) != logic(last.get("text", "")):
                 revert = any(logic(rec.get("text", "")) == logic(e.get("text", "")) for e in earlier)
@@ -662,8 +601,7 @@ def check_records(masters: list[Layer], plugins: list[Layer],
                 revert = any(ids_diff(rec.get("text", ""), e.get("text", ""), renames) is None
                              for e in earlier)
                 out.append(Finding(key[0], key[1], ".text(ids)", bad[0], bad[1], revert))
-            if key[0] == "Script" and (bad := cells_diff(rec.get("text", ""), last.get("text", ""),
-                                                          renames.cells, tally)):
+            if key[0] == "Script" and (bad := cells_diff(rec.get("text", ""), last.get("text", ""))):
                 out.append(Finding(key[0], key[1], ".text(cells)", bad[0], bad[1]))
             # A list of another length is a finding of the walk above.
             for listname in ("travel_destinations", "ai_packages"):
@@ -672,8 +610,7 @@ def check_records(masters: list[Layer], plugins: list[Layer],
                     for a, b in zip(mine, theirs_l):
                         if not (isinstance(a, dict) and isinstance(b, dict) and ("cell" in a or "cell" in b)):
                             continue
-                        if not cell_value(str(a.get("cell", "")), str(b.get("cell", "")), True,
-                                          renames.cells, tally):
+                        if not cell_value(str(a.get("cell", "")), str(b.get("cell", ""))):
                             out.append(Finding(key[0], key[1], f".{listname}[].cell",
                                                show(a.get("cell")), show(b.get("cell"))))
     return out
@@ -685,11 +622,6 @@ def cell_key(rec: Record) -> str:
     if is_interior(rec):
         return "int:" + str(rec.get("name", "")).lower()
     return "ext:%d,%d" % tuple(rec.get("data", {}).get("grid", [0, 0]))
-
-
-def pos_key(ref: Record) -> tuple[str, int, int, int]:
-    t = ref.get("translation", [0, 0, 0])
-    return (str(ref.get("id", "")).lower(), round(t[0]), round(t[1]), round(t[2]))
 
 
 def owner(layer: Layer, ref: Record) -> str:
@@ -756,112 +688,29 @@ def vanilla_world(masters: list[Layer]) -> tuple[dict[str, dict[RefNum, Record]]
     return refs, cells, grids
 
 
-def clone_map(masters: list[Layer], plugins: list[Layer],
-              van_refs: dict[str, dict[RefNum, Record]] | None = None) -> dict[str, str]:
-    """English interior name -> Spanish clone name (both folded), by the
-    clone that shares the most (object, position) pairs; `van_refs` is
-    vanilla_world's, when the caller has it."""
-    if van_refs is None:
-        van_refs = vanilla_world(masters)[0]
-    stubs: set[str] = set()
-    index: dict[tuple[str, int, int, int], set[str]] = collections.defaultdict(set)
-    for layer in plugins:
-        for rec in layer.records:
-            if rec.get("type") != "Cell" or not is_interior(rec):
-                continue
-            if is_deleted(rec):
-                stubs.add(str(rec.get("name", "")).lower())
-                continue
-            for ref in rec.get("references", []) or []:
-                if int(ref.get("mast_index", 0)) == 0 and not ref.get("deleted"):
-                    index[pos_key(ref)].add(str(rec.get("name", "")).lower())
-    out: dict[str, str] = {}
-    for name in stubs:
-        votes: collections.Counter[str] = collections.Counter()
-        for ref in van_refs.get("int:" + name, {}).values():
-            for c in index.get(pos_key(ref), set()):
-                if c not in stubs:
-                    votes[c] += 1
-        if votes:
-            out[name] = votes.most_common(1)[0][0]
-    return out
-
-
-def clone_own(records: list[tuple[Layer, Record]]) -> list[tuple[Layer, Record]]:
-    """The live references a renamed interior's clone records create, each
-    with the plugin that owns it, in plugin and record order."""
-    return [(layer, ref) for layer, rec in records for ref in rec.get("references", []) or []
-            if int(ref.get("mast_index", 0)) == 0 and not ref.get("deleted")]
-
-
-def pair_clone_refs(vanilla: dict[RefNum, Record], own: list[Record]) -> dict[RefNum, int]:
-    """Each vanilla reference of a renamed interior -> the position in `own`
-    (the clone's references, `clone_own`) of the one that re-creates it: by
-    object and position (pos_key), the vanilla RefNums in sorted order, each
-    taking the first such reference not taken yet. A vanilla reference with
-    none is left out."""
-    free: dict[tuple[str, int, int, int], list[int]] = collections.defaultdict(list)
-    for i, ref in enumerate(own):
-        free[pos_key(ref)].append(i)
-    out: dict[RefNum, int] = {}
-    for num, v in sorted(vanilla.items()):
-        cands = free.get(pos_key(v))
-        if cands:
-            out[num] = cands.pop(0)
-    return out
-
-
-@dataclass(frozen=True)
-class CloneRef:
-    """A clone's reference that re-creates a vanilla one: the plugin that
-    owns it and the reference."""
-    file: str
-    ref: Record
-
-
-def clone_refs(vanilla: dict[RefNum, Record],
-               records: list[tuple[Layer, Record]]) -> dict[RefNum, CloneRef]:
-    """Each vanilla reference of a renamed interior (by RefNum) -> the clone's
-    reference that re-creates it, over the clone's records in load order,
-    paired as check_cells pairs them (pair_clone_refs)."""
-    own = clone_own(records)
-    paired = pair_clone_refs(vanilla, [ref for _l, ref in own])
-    return {num: CloneRef(own[i][0].name, own[i][1]) for num, i in paired.items()}
-
-
-def door_diff(ref: Record, van: Record, cells: CellPairs,
-              tally: "collections.Counter[str] | None" = None) -> tuple[str, Any, Any] | None:
+def door_diff(ref: Record, van: Record) -> tuple[str, Any, Any] | None:
     """A door's destination cell against the vanilla reference's, a cell
     value (cell_value); ref_diff compares the rest of the destination."""
     mine, theirs = ref.get("destination"), van.get("destination")
     if not mine or not theirs:  # one added or dropped is ref_diff's
         return None
     a, b = str(mine.get("cell") or ""), str(theirs.get("cell") or "")
-    return None if a == b or cell_value(a, b, True, cells, tally) else (".destination.cell", a, b)
+    return None if cell_value(a, b) else (".destination.cell", a, b)
 
 
-def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str],
-                tally: "collections.Counter[str] | None" = None,
+def check_cells(masters: list[Layer], plugins: list[Layer],
                 world: tuple[dict[str, dict[RefNum, Record]], dict[str, Record],
-                             dict[str, Record]] | None = None,
-                cells: CellPairs = NO_CELLS) -> list[Finding]:
+                             dict[str, Record]] | None = None) -> list[Finding]:
     """The findings of every cell and path grid. A cell's or path grid's
-    name is a cell name: a named exterior's and an exterior grid's equal
-    the master's at the same grid, or rename it. A DELETED cell, a live
-    interior or an interior path grid no master defines is a finding
-    unless it is a rename: the DELETED name a renamed master interior's,
-    the live one its Spanish name. `tally` counts each rename under
-    `cell-rename`, and each door destination `cells` renames under
-    `cell-value`. `world` is vanilla_world's, when the caller has it."""
+    name is a cell value: it equals the master's at the same key. A DELETED
+    cell, a live interior or an interior path grid no master defines is a
+    finding (DEC-0634). `world` is vanilla_world's, when the caller has
+    it."""
     van_refs, van_cell, van_grid = world if world is not None else vanilla_world(masters)
     out: list[Finding] = []
     live: dict[str, list[tuple[Layer, Record]]] = collections.defaultdict(list)
     grids: dict[str, list[Record]] = collections.defaultdict(list)
     inside = interiors(list(masters) + list(plugins))
-
-    def renamed_interior(name: str) -> bool:
-        return any("int:" + en in van_cell for en in cells.english_of(name))
-
     for layer in plugins:
         for rec in layer.records:
             if rec.get("type") == "PathGrid":
@@ -869,21 +718,8 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
             elif rec.get("type") == "Cell" and not is_deleted(rec):
                 live[cell_key(rec)].append((layer, rec))
             elif rec.get("type") == "Cell":
-                name = str(rec.get("name") or "")
-                if cell_key(rec) in van_cell and cells.renames(name):
-                    count(tally, "cell-rename")
-                else:
-                    out.append(Finding("Cell", cell_key(rec), "<deleted>", show(name),
-                                       "no master interior a rename replaces"))
-    cell_skip = CELL_DATA_SKIP
-
-    def data_diff(k: str, rec: Record, van: Record, label: str) -> None:
-        skip = cell_skip | ({".data.grid"} if is_interior(van) else set())
-        leaves: list[tuple[str, Any, Any]] = []
-        walk("", rec, van, frozenset(skip), leaves)
-        for path, a, b in leaves:
-            out.append(Finding("Cell", label, path, show(a), show(b)))
-
+                out.append(Finding("Cell", cell_key(rec), "<deleted>",
+                                   show(str(rec.get("name") or "")), "a DELETED cell"))
     for k, entries in sorted(live.items()):
         for layer, rec in entries:
             for ref in rec.get("references", []) or []:
@@ -894,16 +730,17 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
                 if v is None:
                     out.append(Finding("Cell", k, f"{num[0]}#{num[1]}", str(ref.get("id")), "no vanilla reference"))
                     continue
-                door = door_diff(ref, v, cells, tally)
+                door = door_diff(ref, v)
                 for path, a, b in ref_diff(ref, v) + ([door] if door else []):
                     out.append(Finding("Cell", k, f"{num[0]}#{num[1]} {ref.get('id')}{path}", show(a), show(b)))
             if k in van_cell:
-                data_diff(k, rec, van_cell[k], k)
+                skip = CELL_DATA_SKIP | ({".data.grid"} if is_interior(van_cell[k]) else set())
+                leaves: list[tuple[str, Any, Any]] = []
+                walk("", rec, van_cell[k], frozenset(skip), leaves)
+                out += [Finding("Cell", k, path, show(a), show(b)) for path, a, b in leaves]
                 mine_n, theirs_n = str(rec.get("name") or ""), str(van_cell[k].get("name") or "")
-                if not cell_value(mine_n, theirs_n, True, cells, tally, "cell-rename"):
+                if not cell_value(mine_n, theirs_n):
                     out.append(Finding("Cell", k, ".name", show(mine_n), show(theirs_n)))
-            elif k.startswith("int:") and renamed_interior(str(rec.get("name") or "")):
-                count(tally, "cell-rename")
             elif k.startswith("int:"):
                 out.append(Finding("Cell", k, "<record>", "defined", "no master defines it"))
     for k, found in sorted(grids.items()):
@@ -914,40 +751,10 @@ def check_cells(masters: list[Layer], plugins: list[Layer], clone: dict[str, str
                             {x: y for x, y in vg.items() if x not in ("cell", "type")}):
                     out.append(Finding("PathGrid", k, "<grid>", "differs", "vanilla"))
                 mine_n, theirs_n = str(g.get("cell") or ""), str(vg.get("cell") or "")
-                if not cell_value(mine_n, theirs_n, True, cells, tally, "cell-rename"):
+                if not cell_value(mine_n, theirs_n):
                     out.append(Finding("PathGrid", k, ".cell", show(mine_n), show(theirs_n)))
-            elif k.startswith("int:") and renamed_interior(k[4:]):
-                count(tally, "cell-rename")
             else:
                 out.append(Finding("PathGrid", k, "<record>", "defined", "no master defines it"))
-    for name, cname in sorted(clone.items()):
-        k, ck = "int:" + name, "int:" + cname
-        label = f"{k} -> {cname}"
-        vrefs = van_refs.get(k, {})
-        own = [ref for _l, ref in clone_own(live.get(ck, []))]
-        paired = pair_clone_refs(vrefs, own)
-        used = set(paired.values())
-        for num, v in sorted(vrefs.items()):
-            if num not in paired:
-                out.append(Finding("Cell", label, f"{num[0]}#{num[1]} {v.get('id')}", "missing", show(v.get("translation"))))
-                continue
-            door = door_diff(own[paired[num]], v, cells, tally)
-            for path, a, b in ref_diff(own[paired[num]], v) + ([door] if door else []):
-                out.append(Finding("Cell", label, f"{num[0]}#{num[1]} {v.get('id')}{path}", show(a), show(b)))
-        for i, ref in enumerate(own):
-            if i not in used:
-                out.append(Finding("Cell", label, f"#{ref.get('refr_index')} {ref.get('id')}", "added", show(ref.get("translation"))))
-        if k in van_cell:
-            for _l, rec in live.get(ck, []):
-                data_diff(k, rec, van_cell[k], label)
-        vg = van_grid.get(k)
-        cg = grids.get(ck, [])
-        if vg is not None and not cg:
-            out.append(Finding("PathGrid", label, "<grid>", "missing", "vanilla"))
-        for g in cg:
-            if vg is None or not same({x: y for x, y in g.items() if x not in ("cell", "type")},
-                                      {x: y for x, y in vg.items() if x not in ("cell", "type")}):
-                out.append(Finding("PathGrid", label, "<grid>", "differs", "vanilla" if vg else "none"))
     return out
 
 
@@ -1068,24 +875,22 @@ def norm_filters(fs: list[Record], cells: bool = True) -> list[Any]:
             for f in fs or [] if cells or f.get("filter_type") not in CELL_FILTERS]
 
 
-def info_cells(rec: Record, last: Record, cells: CellPairs,
-               tally: "collections.Counter[str] | None" = None) -> list[tuple[str, Any, Any]]:
-    """The cell values where `rec` differs from the master's `last` beyond
-    a rename (cell_value): the speaker cell and each Cell or NotCell
-    filter's id, matched by prefix, and the result script's cell slots
-    (cells_diff). Cell filters that are not as many are a finding."""
+def info_cells(rec: Record, last: Record) -> list[tuple[str, Any, Any]]:
+    """The cell values where `rec` differs from the master's `last`
+    (cell_value): the speaker cell, each Cell or NotCell filter's id and
+    the result script's cell slots (cells_diff). Cell filters that are not
+    as many are a finding."""
     out: list[tuple[str, Any, Any]] = []
     a, b = str(rec.get("speaker_cell") or ""), str(last.get("speaker_cell") or "")
-    if a != b and not cell_value(a, b, False, cells, tally):
+    if not cell_value(a, b):
         out.append((".speaker_cell", rec.get("speaker_cell"), last.get("speaker_cell")))
     fs, gs = rec.get("filters") or [], last.get("filters") or []
     if fs or gs:
         mine = [str(f.get("id") or "") for f in fs if f.get("filter_type") in CELL_FILTERS]
         theirs = [str(f.get("id") or "") for f in gs if f.get("filter_type") in CELL_FILTERS]
-        if len(mine) != len(theirs) or not all([cell_value(x, y, False, cells, tally)
-                                                for x, y in zip(mine, theirs)]):
+        if len(mine) != len(theirs) or not all([cell_value(x, y) for x, y in zip(mine, theirs)]):
             out.append((".filters(cells)", mine, theirs))
-    if (bad := cells_diff(rec.get("script_text", ""), last.get("script_text", ""), cells, tally)):
+    if (bad := cells_diff(rec.get("script_text", ""), last.get("script_text", ""))):
         out.append((".script_text(cells)", bad[0], bad[1]))
     return out
 
@@ -1100,11 +905,10 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
     `sex_split` excuses the speaker sex of a line split by speaker sex
     (DEC-0274); `player_split` the `PcSex 0` a line split by player
     sex adds in its last slot (DEC-0388, align.is_split_male); `renames`
-    the topic renames a script id may carry (ids_diff) and the cell renames
-    a cell value may (info_cells). `tally` counts the renames and a
-    Journal entry's changed quest_state. With `cells` false the cell values
-    and cell filters are left out, as the choice of a partner needs: until
-    research/2 roadmap C1 every renamed value differs from every candidate.
+    the topic renames a script id may carry (ids_diff). `tally` counts the
+    renames and a Journal entry's changed quest_state. With `cells` false
+    the cell values and cell filters (info_cells) are left out, as the
+    choice of a partner does.
     """
     if player_split:
         rec = dict(rec, filters=list(rec.get("filters") or [])[:-1])
@@ -1122,7 +926,7 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
     if not same(norm_filters(rec.get("filters", []), cells), norm_filters(last.get("filters", []), cells)):
         out.append((".filters", rec.get("filters"), last.get("filters")))
     if cells:
-        out += info_cells(rec, last, renames.cells, tally)
+        out += info_cells(rec, last)
     if logic(rec.get("script_text", "")) != logic(last.get("script_text", "")):
         out.append((".script_text(logic)", rec.get("script_text"), last.get("script_text")))
     elif (bad := ids_diff(rec.get("script_text", ""), last.get("script_text", ""), renames, tally)):
@@ -1220,12 +1024,11 @@ def dangling_links(masters: list[Layer], plugins: list[Layer]) -> list[Finding]:
 
 def check_dialogue(masters: list[Layer], plugins: list[Layer],
                    refit: dict[int, tuple[str, str, str]], es_to_en: dict[str, set[str]],
-                   cells: CellPairs = NO_CELLS,
                    tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """The findings of every topic and info; `tally` counts the excuses made
-    (DEVS), `cells` the cell renames a cell value may carry."""
+    (DEVS)."""
     out: list[Finding] = []
-    renames = Renames(es_to_en, cells)
+    renames = Renames(es_to_en)
     en_order, en_dials = merged_topics(masters)
     by_info_id: dict[str, list[tuple[str, Record]]] = collections.defaultdict(list)
     for topic, infos in en_order.items():
@@ -1342,7 +1145,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                     climbed.add(id(up))
                     p = partner.get(id(up))
                     up = copies.get((topic, up["id"]))
-                for path, a, b in info_cells(rec, p[1], renames.cells, tally) if p else []:
+                for path, a, b in info_cells(rec, p[1]) if p else []:
                     out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
                 continue
             if p is None:
@@ -1474,46 +1277,30 @@ def check(masters: list[Layer], plugins: list[Layer], refit: dict[int, tuple[str
           tally: "collections.Counter[str] | None" = None) -> list[Finding]:
     """Every finding of the root layer's plugins against the masters;
     `tally` counts the excuses made, each plugin's Header among them
-    (DEVS). The root layer renames no cell (DEC-0634), so every cell value
-    must equal its master's."""
-    world = vanilla_world(masters)
-    clone = clone_map(masters, plugins, world[0])
+    (DEVS). No layer renames a cell (DEC-0634), so every cell value must
+    equal its master's."""
     count(tally, "header", len(plugins))
     return (check_records(masters, plugins, Renames(es_to_en), tally)
-            + check_cells(masters, plugins, clone, tally, world)
-            + check_dialogue(masters, plugins, refit, es_to_en, NO_CELLS, tally))
+            + check_cells(masters, plugins, vanilla_world(masters))
+            + check_dialogue(masters, plugins, refit, es_to_en, tally))
 
 
-def world_diff(world: World, ours: Record, source: Record, our_masters: list[str],
-               source_masters: list[str],
-               tally: "collections.Counter[str] | None" = None) -> list[Finding]:
-    """A mod layer's cell or path grid against its source record
-    (tools/mods/cells.py, plan G7). The name may be the parent's name of the
-    same cell (`cell-rename`); every other field is the source's. Each
-    reference pairs with the source's by RefNum, a renamed interior's
-    through the clone's references that re-create the vanilla ones
-    (`clone-ref`: the RefNum is the clone's), and differs only in a door
-    destination the parent renames (`cell-rename`). `world` is the layer's
-    tools/mods/cells.py#World."""
+def world_diff(ours: Record, source: Record, our_masters: list[str],
+               source_masters: list[str]) -> list[Finding]:
+    """A mod layer's cell, path grid or landscape against its source
+    record: every field is the source's, the name and each door
+    destination included (DEC-0634, TOOL-0635). Each reference pairs with
+    the source's by RefNum, read through each side's own masters."""
     kind = str(ours.get("type"))
     name_field = "cell" if kind == "PathGrid" else "name"
     label = str(ours.get(name_field) or "%d,%d" % tuple((ours.get("data") or {}).get("grid", [0, 0])))
     out: list[Finding] = []
-    if str(ours.get(name_field) or "") != str(source.get(name_field) or ""):
-        count(tally, "cell-rename")
     leaves: list[tuple[str, Any, Any]] = []
     walk("", {k: v for k, v in ours.items() if k != "references"},
-         {k: v for k, v in source.items() if k != "references"},
-         frozenset({"." + name_field}), leaves)
+         {k: v for k, v in source.items() if k != "references"}, frozenset(), leaves)
     out += [Finding(kind, label, path, show(a), show(b)) for path, a, b in leaves]
     if kind != "Cell":
         return out
-    english = str(source.get("name") or "")
-    back: dict[tuple[str, int], tuple[str, int]] = {}
-    if is_interior(source) and english.lower() in world.clones:
-        for num, found in world.clone_refs(english).items():
-            back[(found.file.lower(), int(found.ref.get("refr_index") or 0))] = (
-                num[0].lower(), num[1])
 
     def num_of(ref: Record, masters: list[str], own: str) -> tuple[str, int]:
         index = int(ref.get("mast_index") or 0)
@@ -1524,9 +1311,6 @@ def world_diff(world: World, ours: Record, source: Record, our_masters: list[str
     seen: set[tuple[str, int]] = set()
     for ref in ours.get("references") or []:
         num = num_of(ref, our_masters, "<mod>")
-        if num in back:
-            num = back[num]
-            count(tally, "clone-ref")
         seen.add(num)
         partner = theirs.get(num)
         shown = f"{num[0]}#{num[1]} {ref.get('id')}"
@@ -1534,17 +1318,8 @@ def world_diff(world: World, ours: Record, source: Record, our_masters: list[str
             out.append(Finding(kind, label, shown, "defined", "no source reference"))
             continue
         diffs: list[tuple[str, Any, Any]] = []
-        walk("", ref, partner, frozenset({".mast_index", ".refr_index", ".destination.cell"}),
-             diffs)
+        walk("", ref, partner, frozenset({".mast_index", ".refr_index"}), diffs)
         out += [Finding(kind, label, shown + path, show(a), show(b)) for path, a, b in diffs]
-        mine_d = str((ref.get("destination") or {}).get("cell") or "")
-        their_d = str((partner.get("destination") or {}).get("cell") or "")
-        if mine_d.lower() != their_d.lower():
-            if world.interior_name(their_d).lower() == mine_d.lower():
-                count(tally, "cell-rename")
-            else:
-                out.append(Finding(kind, label, shown + ".destination.cell", show(mine_d),
-                                   show(their_d)))
     out += [Finding(kind, label, f"{num[0]}#{num[1]} {ref.get('id')}", "missing",
                     "a source reference")
             for num, ref in theirs.items() if num not in seen]
@@ -1556,12 +1331,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     masters plus the pinned source, the Spanish side the layer's plugin, and
     each emitted record is compared with the source record it maps from
     (tools/mods/generate.py#mapped_key). Only the mapped classes may differ:
-    topic and INFO ids, prev_id and next_id (the `load-order` check's), cell
-    values by a rename of the parent's (`cell-value`, CellPairs over
-    tools/mods/renames.py#Maps.cell_pairs), hidden script ids by a mapped
-    rename, and a cell
-    or path grid's names and a renamed interior's RefNums (`world_diff`). Each
-    half of a line the parent splits by sex (generate.mapped_keys) may also
+    topic and INFO ids, prev_id and next_id (the `load-order` check's) and
+    hidden script ids by a mapped rename; every cell value and each cell
+    and path grid (`world_diff`) is the source's. Each half of a line the parent splits by sex (generate.mapped_keys) may also
     add the split's `PcSex` filter and speaker sex, and a twin on its own
     clip its path. The layer's declared changes (tools/mods/overrides.py)
     are the source's logic for it: its dropped filter slots, a Say's sound
@@ -1597,9 +1369,7 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     plugin = Layer(str(layout.layer(layer).mod), header_masters(built) + [src.pin.file],
                    [r for r in built if r.get("type") not in plain])
     src_masters = header_masters(src.records)
-    # A mod layer's cell values may carry the renames Maps.cell_pairs
-    # pairs until roadmap C2.
-    renames = Renames(maps.es_to_en, CellPairs(lambda: maps.cell_pairs))
+    renames = Renames(maps.es_to_en)
     count(tally, "header")
     out = check_records(masters, [plugin], renames, tally)
     partners: dict[tuple[str, ...], Record] = {}
@@ -1649,7 +1419,7 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
             out.append(Finding(kind, str(rec.get("id")), ".dialogue_type",
                                show(rec.get("dialogue_type")), show(partner.get("dialogue_type"))))
         elif kind in WORLD:
-            out += world_diff(maps.world, rec, partner, plugin.masters, src_masters, tally)
+            out += world_diff(rec, partner, plugin.masters, src_masters)
         elif kind == "DialogueInfo" and key in dropped:
             continue
         elif kind == "DialogueInfo":
@@ -1698,8 +1468,6 @@ def main(argv: list[str]) -> int:
         registry = str(layout.place(layer, "topics"))
         masters = load_masters(dumps)
         plugins = [load_plugin(r) for r in roots]
-        # The root layer renames no cell (DEC-0634): every cell value
-        # equals its master's.
         findings = check(masters, plugins, refit_pairs(masters, plugins, roots, registry),
                          registry_map(registry), tally)
     kept = keeps.read(keep, KEEP_COLUMNS, wildcard=("field",))

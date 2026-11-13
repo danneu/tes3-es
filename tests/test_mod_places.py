@@ -43,16 +43,12 @@ MASTER = merge.File('M.esm', [], [
     dial('t'), line('a', ''), line('b', 'a'), line('c', 'b'),
     interior('Hall', [ref('chair', 1, 0)]), interior('Gone', []),
 ])
-# Core in two plugins: the first renames greet to saludo, puts a last in
-# t, renames Hall to Sala by deleting the chair there and placing it in
-# Sala, and deletes Gone; the second adds an object.
+# Core in two plugins: the first renames greet to saludo and puts a last
+# in t, and writes no cell (DEC-0634); the second adds an object.
 CORE = [
     merge.File('C1.esp', ['M.esm'], [
         dial('greet', deleted=True), dial('saludo'), line('g1', '', 'Hola.'),
         dial('t'), line('b', ''), line('c', 'b'), line('a', 'c'),
-        interior('Hall', [ref('chair', 1, 1, deleted=True)]),
-        interior('Sala', [ref('chair', 1, 0)]),
-        interior('Gone', [], deleted=True),
     ]),
     merge.File('C2.esp', ['M.esm', 'C1.esp'], [{'type': 'Static', 'id': 'rock'}]),
 ]
@@ -64,17 +60,18 @@ ENGLISH = merge.File('Mod.ESP', ['M.esm'], [
     interior('Hall', [ref('lamp', 5, 0)]), interior('Gone', []),
 ])
 OVERLAY = 'Mod (es).esp'
-# The build: g1 under saludo, n after a, the lamp in Sala.
+# The build: g1 under saludo, n after a, and the mod's Hall and Gone as it
+# writes them.
 BUILT = [
     {'type': 'Header', 'masters': [['M.esm', 1], ['C1.esp', 1], ['C2.esp', 1]]},
     dial('saludo'), line('g1', '', 'Hola, tú.'),
     dial('t'), line('n', 'a', 'Nuevo.'),
-    interior('Sala', [ref('lamp', 5, 0)]),
+    interior('Hall', [ref('lamp', 5, 0)]), interior('Gone', []),
 ]
 
 
 def shipped() -> list[Record]:
-    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300, [MASTER, *CORE])
+    return overlay.records(copy.deepcopy(BUILT), ENGLISH, 300)
 
 
 def gates(records: list[Record]) -> tuple[list[str], list[str]]:
@@ -207,7 +204,7 @@ class GateTests(unittest.TestCase):
         self.assertIn("Mod.ESP after C2.esp: the topic 'greet' is live; the declared order "
                       'erases it', replayed)
 
-    def test_a_missing_reference_delete_fails(self) -> None:
+    def test_a_missing_reference_fails(self) -> None:
         records = shipped()
         hall = next(r for r in records if r['type'] == 'Cell' and r['name'] == 'Hall')
         hall['references'] = []
@@ -215,12 +212,13 @@ class GateTests(unittest.TestCase):
         self.assertEqual(covered, ['Reference:int:hall:mod.esp:5: Mod.ESP writes it, '
                                    'Mod (es).esp does not'])
 
-    def test_a_missing_cell_header_fails(self) -> None:
+    def test_a_missing_cell_header_fails_coverage(self) -> None:
+        # No core plugin writes Gone, so every place gives it the mod's
+        # header: only mod-coverage sees the overlay leave it out.
         covered, replayed = gates(without(
             shipped(), lambda r: r['type'] == 'Cell' and r['name'] == 'Gone'))
-        self.assertTrue(covered)
-        self.assertIn('Mod.ESP after C2.esp: Cell:int:gone has another header, from Mod.ESP',
-                      replayed)
+        self.assertEqual(covered, ['Cell:int:gone: Mod.ESP writes it, Mod (es).esp does not'])
+        self.assertEqual(replayed, [])
 
     def test_a_missing_first_copy_fails_the_replay_alone(self) -> None:
         # Core moves a, which the mod's n follows: loaded before core, n

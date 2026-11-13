@@ -17,7 +17,7 @@ Problem, for a player who enables one with 0.0.7:
 - It writes its references into interiors under their English names.
   Core renames those interiors (DEV-CORE-4), so the references land in a
   cell no door reaches. Every one of the eight does this; together they
-  write 23 such cell records. This is read from `tools/mods/cells.py`;
+  write 23 such cell records. This is read from `mods/cells.py` (deleted at C2);
   nobody has seen it in game.
 
 Outcome: release 0.0.8 ships a Spanish plugin for each official plugin,

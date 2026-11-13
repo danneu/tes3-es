@@ -15,8 +15,7 @@ the mod. The rules, per record class:
               line the parent lacks; prev_id and next_id are the lines
               around it in the mod's merged English order mapped onto the
               parent (tools/mods/topic_order.py, G3). A DELETED one deletes
-              the parent's line (G5). Cell values cover what their English
-              covers (`Maps.cell`). A line the parent splits by player or
+              the parent's line (G5). A line the parent splits by player or
               speaker sex (`Maps.copies`) becomes each half (G6): the mod's
               line under the half's id, with the PcSex filter and speaker
               sex the parent's split gives that half (`Generator.split`)
@@ -31,15 +30,13 @@ the mod. The rules, per record class:
               takes the id the layer's own topics.tsv gives it (G5), and
               without a row it is an error.
   Script      the mod's text, each visible literal ours or the parent's,
-              each hidden topic or cell id through the renames, and each
+              each hidden topic id through the renames, and each
               Say's sound file the layer's declared changes give it
               (tools/mods/overrides.py `say-sound`); the engine compiles
               the text, so header and bytecode stay the mod's.
-  Cell        the mod's record under the parent's name: a renamed
-              interior's onto the parent's clone, each vanilla reference on
-              the clone's RefNum, an exterior's name the parent's for its
-              grid, a door's destination the clone (tools/mods/cells.py, G7).
-  PathGrid    the mod's record under the parent's cell name.
+  Cell        the mod's record as the source has it: a cell keeps its
+  PathGrid    English name and its Spanish one is a `.cel` row (DEC-0634,
+              TOOL-0635).
   object      an align.FIELDS type: the mod's record with each text field
               ours or the parent's partner's (`Texts`).
   flat        any other record a later file replaces whole
@@ -101,9 +98,9 @@ import tempfile
 from typing import Any
 
 from tools.checks import cell_refs
-from tools.checks.check_esm_reverts import ADDTOPIC, header_masters, line_ids
+from tools.checks.check_esm_reverts import ADDTOPIC, line_ids
 from tools.layout import Tree, tree
-from tools.mods import (cells, merge, overlay, overrides, source as mod_source,
+from tools.mods import (merge, overlay, overrides, source as mod_source,
                         store as mod_store, topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
@@ -238,9 +235,9 @@ def mapped_key(maps: Maps, rec: Record, dial: Record | None) -> Key:
                                str(dial.get('dialogue_type')))
         return ('DialogueInfo', fold(topic), fold(rid))
     if kind == 'Cell':
-        return ('Cell', maps.world.cell_key(rec))
+        return ('Cell', merge.cell_key(rec))
     if kind == 'PathGrid':
-        return ('PathGrid', maps.world.grid_key(rec))
+        return ('PathGrid', merge.grid_key(rec))
     flat = merge.flat_key(rec)
     if flat is None:
         raise MapError(f'{kind} records are not supported in a mod layer',
@@ -869,30 +866,19 @@ def literal_pairs(english: str, spanish: str) -> dict[str, str]:
 # --- scripts -----------------------------------------------------------------------
 
 def hidden_ids(maps: Maps, text: str) -> str:
-    """A script with each hidden topic and cell id through the renames
-    (TOOL-0478's classes): an AddTopic id to the parent's topic, an exact
-    cell argument to the paired cell, a GetPCCell or ShowMap literal to the
-    value that covers the same cells. A bare value that changes is written
-    quoted, as core writes it (vanilla's `ShowMap Ghostgate` is core's
-    `ShowMap "Puerta Espiritual"`); a bare value followed by another word,
-    which the engine reads as its first word only, or one written twice
-    bare on its line, is an error."""
+    """A script with each hidden topic id through the renames (TOOL-0478's
+    classes): an AddTopic id to the parent's topic. A cell argument keeps
+    its English name (DEC-0634). A bare value that changes is written
+    quoted; one written twice bare on its line is an error."""
     lines = text.split('\n')
     for number, line in enumerate(lines):
-        if ('"' not in line and not ADDTOPIC.search(line)
-                and not cell_refs.FUNC_RE.search(line)):
+        if '"' not in line and not ADDTOPIC.search(line):
             continue
         code = cell_refs.code_part(line)
         changes: dict[str, str] = {}
-        multiword: set[str] = set()
         for role, value in line_ids(code):
             if role == 'topic':
                 changes[value] = maps.topic(value)
-        for value, _line, exact, several, func in cell_refs.script_refs(code):
-            changes[value] = maps.exact_cell(value) if exact else maps.cell(value,
-                                                                           func == 'showmap')
-            if several:
-                multiword.add(value)
         for old, new in changes.items():
             if new == old:
                 continue
@@ -900,7 +886,7 @@ def hidden_ids(maps: Maps, text: str) -> str:
                 code = code.replace(f'"{old}"', f'"{new}"')
                 continue
             bare = [m for m in cell_refs.ARG_RE.finditer(code) if m.group(3) == old]
-            if old in multiword or len(bare) != 1:
+            if len(bare) != 1:
                 raise MapError(f'line {number + 1}: the bare id {old} would become {new!r} '
                                'and cannot be quoted in place', 'bare id in a script')
             code = code[:bare[0].start()] + f'"{new}"' + code[bare[0].end():]
@@ -959,16 +945,13 @@ class Generated:
     problems: list[str] = field(default_factory=list)
     strings: list[Resolved] = field(default_factory=list)
     placed: list[Record] = field(default_factory=list)
-    # The English mod and the files under it that `shipped` reads.
+    # The English mod, which `shipped` reads.
     source: mod_source.Source | None = None
-    base: list[merge.File] = field(default_factory=list)
-    # The keys of the interiors the mod adds and the layer renames.
-    renamed: frozenset[str] = frozenset()
 
     def shipped(self, layout: Tree, layer: str) -> list[Record]:
         """The shipped plugin's records (tools/mods/overlay.py#records)."""
         english, size = overlay.english_file(layout, layer, self.source)
-        return overlay.records(self.records, english, size, self.base, self.renamed)
+        return overlay.records(self.records, english, size)
 
 
 @dataclass
@@ -1165,7 +1148,7 @@ class Generator:
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
                 elif kind in ('Cell', 'PathGrid'):
-                    body.append(self.world(rec))
+                    body.append(copy.deepcopy(rec))
                 else:
                     body.append(self.flat(rec, key))
             except MapError as error:
@@ -1181,8 +1164,6 @@ class Generator:
                     lost = key
         errors: list[str] = []
         problems = self.maps.own_problems()
-        problems += self.maps.world.own_problems(
-            self.source.records, str(self.layout.place(self.layer.id, 'cells')))
         problems += self.place([item for item in body if isinstance(item, Segment)])
         records = [rec for item in body
                    for rec in (item.records(False) if isinstance(item, Segment) else [item])]
@@ -1192,7 +1173,6 @@ class Generator:
             if head is None:
                 raise MapError('the source has no header')
             header = self.header(head, len(records), refused if self.layer.draft else None)
-            cells.resolve_masters(records, [str(m[0]) for m in header['masters']])
         except MapError as error:
             errors.append(f'Header: {error}')
             header = {}
@@ -1214,8 +1194,7 @@ class Generator:
         return Generated([header] + records, self.sources, refused, problems,
                          unique(self.texts.strings),
                          [dict(header, num_objects=len(placed))] + placed,
-                         self.source, self.maps.english_files + self.maps.parent_files,
-                         self.maps.world.own_keys)
+                         self.source)
 
     def place(self, segments: list[Segment]) -> list[str]:
         """Set each placed INFO's prev_id and next_id from its Spanish
@@ -1412,19 +1391,6 @@ class Generator:
                                SPLIT_SOUND)
             out['sound_path'] = align.twin_sound_path(path)
 
-    def mapped_fields(self, out: Record) -> Record:
-        """An INFO's speaker cell and cell filters through the renames."""
-        if out.get('speaker_cell'):
-            out['speaker_cell'] = self.maps.cell(str(out['speaker_cell']))
-        for item in out.get('filters') or []:
-            english = item.pop(overrides.CELL_ENGLISH, None)
-            if english is not None:
-                # A `cell` override row's Spanish value (tools/mods/overrides.py).
-                self.maps.cell_within(english, str(item['id']))
-            elif item.get('filter_type') in ('Cell', 'NotCell') and item.get('id'):
-                item['id'] = self.maps.cell(str(item['id']))
-        return out
-
     def info(self, rec: Record, dial: Record, key: str) -> list[Line]:
         """The INFOs the plugin holds for one of the mod's: the line, or
         each half of a line the parent splits by sex (G6, plan I4), their
@@ -1497,7 +1463,7 @@ class Generator:
             self.sources.add(line.file)
             out: list[Line] = []
             for parent, of in [(line.record, '')] + chain:
-                gone = self.mapped_fields(copy.deepcopy(rec))
+                gone = copy.deepcopy(rec)
                 gone['id'] = str(parent['id'])
                 gone['prev_id'] = str(parent.get('prev_id') or '')
                 gone['next_id'] = str(parent.get('next_id') or '')
@@ -1684,7 +1650,6 @@ class Generator:
             out['text'] = pending.take(
                 lambda: self.texts.spanish(at, 'text', str(rec['text']), partner, voice, inherit),
                 '')
-        self.mapped_fields(out)
         if rec.get('script_text'):
             def literals() -> dict[str, str]:
                 if parent is None or en_line is None:
@@ -1792,22 +1757,6 @@ class Generator:
             pending)
         pending.done()
         return out
-
-    def world(self, rec: Record) -> Record:
-        """A cell or path grid as the parent names it, its references on
-        the parent's clones (tools/mods/cells.py, plan G7)."""
-        world = self.maps.world
-        if rec.get('type') == 'Cell':
-            out, needs = world.cell(rec, self.source_masters)
-        else:
-            out, needs = world.path_grid(rec)
-        self.sources |= needs
-        return out
-
-    @cached_property
-    def source_masters(self) -> list[str]:
-        """The mod's header masters, which its references' `mast_index` count."""
-        return header_masters(self.source.records)
 
     @staticmethod
     def where(rec: Record, key: str, flat: Key) -> Where:

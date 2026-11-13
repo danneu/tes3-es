@@ -70,7 +70,7 @@
     `esm-reverts` passes "mapped renames".
   - Tools: `tools/edit/rename_cell.py`, `tools/checks/check_cell_stubs.py`,
     `tools/checks/cell_refs.py`, `tools/checks/cell_parity.py`,
-    `tools/mods/cells.py`, `tools/mods/renames.py`, and the mod layers'
+    `mods/cells.py` (deleted at C2), `tools/mods/renames.py`, and the mod layers'
     `cells.tsv`. Other files under `tools/` matched the search and are not
     yet read.
   - Size: `1/F9` counted 10,921 references that `Bloodmoon (es)` owns as
@@ -139,7 +139,7 @@
     in the records, and three code paths derive it:
     `tools/checks/cell_parity.py#pair_cells`,
     `tools/checks/check_esm_reverts.py#clone_map` (reused by
-    `tools/mods/cells.py#World.clones`) and `tools/mods/renames.py#Maps`.
+    `mods/cells.py`, `World.clones`) and `tools/mods/renames.py#Maps`.
     The `cell_parity.py` docstring rejects a committed table because
     "a table would drift". The only tracked rows are the mod layers'
     `cells.tsv` (10 and 1 rows).
@@ -179,7 +179,7 @@
     pinned mod (`rg -a`).
   - No mod layer renames a cell core maps, which answers F7's question.
     The `cells.tsv` rows name only interiors the mod adds:
-    `tools/mods/cells.py#World.own_problems` refuses a row for a cell the
+    `mods/cells.py` (`World.own_problems`) refused a row for a cell the
     masters or core hold, and `World.exterior_name` refuses a mod that
     renames a master's exterior.
 - Inference:

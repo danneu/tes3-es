@@ -138,8 +138,8 @@ class GeneratorTests(Fixture):
         self.assertEqual((lines['A2']['prev_id'], lines['A2']['next_id']), ('', 'b'))
         self.assertEqual((lines['b']['prev_id'], lines['b']['next_id']), ('A2', 'c'))
         self.assertEqual(lines['A2']['text'], 'Rumor A es.')
-        # The cell value covers what its English covered: Hallway is Pasillo now.
-        self.assertEqual(lines['A2']['filters'][0]['id'], 'Pasillo')
+        # A cell value keeps its English name (DEC-0634).
+        self.assertEqual(lines['A2']['filters'][0]['id'], 'Hallway')
         # Every other field is the mod's.
         self.assertEqual(lines['b']['speaker_race'], 'Imperial')
 
@@ -248,12 +248,6 @@ class GeneratorTests(Fixture):
         fx.write_store(self.tree, 'ed', [fx.header_own(records),
                                          fx.own('Npc', 'ann', {'name': 'Ann'}, name='Ana')])
         self.assertEqual(self.by_id(self.generate())['ann']['name'], 'Ana')
-
-    def test_a_cell_value_with_no_spanish_cover_stops_the_build(self) -> None:
-        records = fx.source()
-        records[5]['filters'] = [fx.not_cell('Hal')]
-        self.make(records=records)
-        self.assertIn("cell value 'Hal': no Spanish value covers the same 2 cells", self.error())
 
     def test_a_topic_with_no_spanish_id_stops_the_build(self) -> None:
         records = fx.source() + [fx.topic('unknown'), fx.info('u1', '', '')]
@@ -804,7 +798,7 @@ class SexSplitTests(Fixture):
             with self.subTest(rid=rid):
                 line = lines[rid]
                 self.assertEqual((line['text'], line['speaker_class']), (text, 'Scout'))
-                self.assertEqual(line['filters'], [dict(fx.not_cell('Pasillo', 0)),
+                self.assertEqual(line['filters'], [dict(fx.not_cell('Hallway', 0)),
                                                    fx.pc_sex(value)])
         self.assertEqual((lines['k2']['next_id'], lines['k2F']['prev_id']), ('k2F', 'k2'))
         self.assertEqual(self.order(built, 'kept'), ['k1', 'k2', 'k2F'])
@@ -949,28 +943,6 @@ class OverrideTests(Fixture):
             with self.subTest(kwargs=kwargs):
                 self.declare('drop-filter 5', self.SIX[:4], **kwargs)
                 self.assertIn(wanted, self.error())
-
-    def test_a_cell_row_writes_a_spanish_value_that_covers_part_of_the_english(self) -> None:
-        """"Hall" covers Hall and Hallway, which core calls Sala and Pasillo:
-        no one Spanish value covers both, so a row picks the part that
-        matters; the build refuses a value that covers no cell or another
-        one."""
-        records = fx.source()
-        records[5]['filters'] = [fx.not_cell('Hall')]
-        record = 'DialogueInfo:rumors:a'
-        self.make(records=records)
-        self.declare('cell 0 Sala', records[5]['filters'], record=record)
-        lines = self.by_id(self.passes())
-        self.assertEqual(lines['A2']['filters'], [fx.not_cell('Sala')], sorted(lines))
-        self.declare('cell 0 Pasillo x', records[5]['filters'], record=record)
-        self.assertIn('covers no cell', self.error())
-        hallway = [fx.not_cell('Hallway')]
-        records[5]['filters'] = hallway
-        self.make(records=records)
-        self.declare('cell 0 Sala', hallway, record=record)
-        self.assertIn('cells the English does not: Sala', self.error())
-        self.declare('cell 1 Sala', records[5]['filters'], record=record)
-        self.assertIn('no Cell or NotCell filter in slot 1', self.error())
 
     def test_an_unsplit_line_is_one_line_with_our_text_and_its_twin_deleted(self) -> None:
         records = fx.source()
