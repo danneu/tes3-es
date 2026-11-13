@@ -122,9 +122,19 @@ earlier owner call go to the owner.
 - **Launcher-first install** (owner, 2026-11-13; TOOL-0638). Unreleased,
   for 0.0.9: core's LEEME and the Nexus description lead with the OpenMW
   launcher and keep the paste block as the manual route; core's folder
-  gains `pegar-textos-y-fuente.cfg`. Open: the same route in the two mod
-  folders' notes and the description's mod section (Patch for Purists
-  has a folder-order rule to respect); the bundle keeps the paste route.
+  gains `pegar-textos-y-fuente.cfg`. The two mod folders' notes and the
+  description's mod section follow; the bundle keeps the paste route.
+  The launcher sorts the official plugins' Spanish files above the
+  Patch for Purists ones, where they lose what both write (a replay
+  with `tools/mods/merge.py#Merge`, 2026-11-13: 7 records, 4 lines and
+  2 topics' order; clean without mods, and clean once the official
+  files sit below). The notes tell that player to drag them down.
+  Next, owner's call: the pair plugins of the shelved
+  `docs/plans/wip/261113-1144-official-plugins-on.md` (D4), which the
+  launcher's own sorting would place right, so the step can go. Open:
+  the same replay showed the chargen captain's lines of `greeting 1`
+  in another order than the English game's under our documented order
+  with Siege at Firemoth and Patch for Purists; not seen in game.
   Do not paste the new description into the Nexus page before 0.0.9: it
   names a file 0.0.8 lacks. The owner's labelled launcher pictures are
   in `screenshots/` (untracked). Optional, not done: the full Firemoth trip and the

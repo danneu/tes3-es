@@ -6,6 +6,7 @@ Traducción completa al español de [i]The Elder Scrolls III: Morrowind[/i] y su
 [*][b]Español latinoamericano neutro[/b], con la norma mexicana para desempatar.
 [*][b]Concordancia de género:[/b] títulos de facción, tratamientos y adjetivos cambian según el sexo de tu personaje.
 [*][b]Doblaje completo al español:[/b] diálogos y videos. La mayoría de las voces se generaron con IA; algunas son de actores.
+[*][b]Fuente propia:[/b] dibuja ¿, ¡, Ñ, ª, º y las mayúsculas con tilde (Á, É, Í, Ó, Ú), que la fuente original del juego no tiene.
 [/list]
 
 [size=5][b]Requisitos[/b][/size]
@@ -102,10 +103,12 @@ Sin la versión en español del mod, el mod y tes3-es se sobrescriben: parte del
 [b]Cómo se instala:[/b]
 [list=1]
 [*]Instala el mod original en inglés desde su página y déjalo activado. El archivo en español no lo reemplaza.
-[*]Descomprime el archivo en español y pega su bloque al final de tu [font=Courier New]openmw.cfg[/font], después del bloque de tes3-es.
-[*]En su línea [font=Courier New]data=[/font], pon la ruta completa de su carpeta.
+[*]Descomprime el archivo en español. En el lanzador, pestaña "Data Directories", pulsa "Append" y elige su carpeta.
+[*]En "Content Files", marca su último archivo: [font=Courier New]Patch for Purists - correcciones extra (es).esp[/font] o [font=Courier New]Expansion Delay (es).esp[/font].
+[*]¿Tienes marcados plugins oficiales en español? Arrástralos debajo de los archivos de Patch for Purists. Si quedan encima, pierden objetos.
 [/list]
-Con Patch for Purists, su línea [font=Courier New]data=[/font] tiene que ir antes de la de tes3-es.
+A mano: pega el bloque del archivo al final de tu [font=Courier New]openmw.cfg[/font] y pon la ruta de su carpeta en la línea [font=Courier New]data=[/font].
+Con Patch for Purists, la carpeta del mod en inglés tiene que estar encima de la de tes3-es en "Data Directories" (su línea [font=Courier New]data=[/font], antes).
 
 El ejemplo de Instalación manual muestra dónde va cada línea.
 
@@ -128,7 +131,7 @@ Morrowind GOTY trae los plugins oficiales de Bethesda. La carpeta de tes3-es ya 
 [*]¿Tienes alguno activado en inglés? Marca también su archivo [font=Courier New](es)[/font] en el lanzador. Si tiene dos, los dos. Si no lo haces, ese plugin sale en inglés y pierde objetos.
 [*]Un archivo [font=Courier New](es)[/font] con un triángulo amarillo es de un plugin que no tienes activado en inglés. Déjalo sin marcar.
 [*]Con la instalación manual, cada uno tiene una línea apagada en el bloque: quita el # de las que uses.
-[*]¿Usas Patch for Purists (es)? Estas líneas van debajo de las suyas, como en el ejemplo de Instalación manual.
+[*]¿Usas Patch for Purists (es)? Estos archivos van debajo de los suyos: arrástralos en el lanzador. El ejemplo de Instalación manual muestra el orden.
 [/list]
 El [font=Courier New]LEEME.txt[/font] dice qué archivo es de cada plugin.
 
