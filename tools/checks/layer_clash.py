@@ -4,7 +4,8 @@ Plan D7. Two mod layers that both replace one record of their parent (by
 mapped key, tools/mods/generate.py#mapped_key) cannot both win: the one
 that loads later silently drops the other's change. For a layer, every
 record it emits that an earlier mod layer (tree order) also emits is a
-clash, unless both make the same change to it (`change`: two official
+clash when both layers' shipped plugins write it (`shipped`; a key only
+the English mods write is their interplay, plan/261113-0850/D7), unless both make the same change to it (`change`: two official
 plugins that carry the same stray game settings, say) or a row of the layer's `clash-keep` file (layer, record, also,
 pin, note) names that earlier layer, the record's key and the clash's pin.
 
@@ -75,6 +76,13 @@ def sources(layout: Tree, layer: str, maps: Maps | None = None) -> dict[generate
 def emitted(layout: Tree, layer: str, maps: Maps | None = None) -> set[generate.Key]:
     """The mapped keys of `sources`."""
     return set(sources(layout, layer, maps))
+
+
+def shipped(layout: Tree, layer: str) -> set[generate.Key]:
+    """The keys the layer's shipped plugin writes, read from the shipped
+    records its build wrote (tools/mods/overlay.py#records)."""
+    return {generate.emitted_key(rec, dial)
+            for rec, dial in generate.with_dialogue(generate.read_shipped(layout, layer))}
 
 
 def split_logic(rec: Record, copied: str) -> Record:
@@ -256,8 +264,8 @@ def judging(kept: keeps.Keeps) -> dict[keeps.Key, keeps.Row]:
 def clashes(layout: Tree, layer: str,
             kept: keeps.Keeps | None = None) -> list[tuple[str, generate.Key, str]]:
     """(earlier layer, key, pin) for each record `layer` and an earlier mod
-    layer both emit. A clash a row of `kept` judges is pinned with the
-    records the row's `also` names."""
+    layer both emit and both ship. A clash a row of `kept` judges is pinned
+    with the records the row's `also` names."""
     order = [item.id for item in layout.mods()]
     name = layout.layer(layer).id
     maps = Maps(layout, name)
@@ -265,16 +273,18 @@ def clashes(layout: Tree, layer: str,
     rows = judging(kept) if kept is not None else {}
     out: list[tuple[str, generate.Key, str]] = []
     earlier = order[:order.index(name)]
+    ours: set[generate.Key] = set()
     if earlier:
         # Loaded here, so the siblings share it: both layers' keys and the
         # pins' halves read it.
         maps.parent_dialogue  # noqa: B018
+        ours = set(mine) & shipped(layout, name)
     for other in earlier:
         # The other layer's maps share this one's parent caches, loaded once.
         theirs_maps = maps.sibling(other)
         theirs = sources(layout, other, theirs_maps)
         emitted = {generate.show_key(key).lower(): key for key in set(mine) | set(theirs)}
-        for key in sorted(set(mine) & set(theirs)):
+        for key in sorted(ours & set(theirs) & shipped(layout, other)):
             if change(theirs_maps, theirs[key]) == change(maps, mine[key]):
                 # Both make one change, so neither drops the other's.
                 continue

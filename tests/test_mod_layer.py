@@ -2086,7 +2086,27 @@ class ClashTests(Fixture):
         fx.write_source(tree, 'ed2', self.later())
         return tree
 
+    def ship(self) -> None:
+        """Write, as each layer's shipped records, a stand-in that writes
+        every key its source emits, as an overlay restating them all would
+        (plan/261113-0850/D7): the check reads only their keys, and some of
+        these trees do not build."""
+        for layer in ('ed', 'ed2'):
+            records: list[Record] = []
+            for key in sorted(layer_clash.emitted(self.tree, layer)):
+                if key[0] == 'DialogueInfo':
+                    records += [{'type': 'Dialogue', 'id': key[1]},
+                                {'type': 'DialogueInfo', 'id': key[2]}]
+                else:
+                    records.append({'type': key[0], 'id': key[1]})
+            write(generate.shipped_json(self.tree, layer), json.dumps(records))
+
+    def clashes(self, layer: str) -> list[tuple[str, generate.Key, str]]:
+        self.ship()
+        return layer_clash.clashes(self.tree, layer)
+
     def run_check(self) -> tuple[int, str]:
+        self.ship()
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = layer_clash.main(['--layer', 'ed2'])
@@ -2095,6 +2115,7 @@ class ClashTests(Fixture):
     def pin(self) -> str:
         """Today's pin of the clash, with the `also` of the row that judges
         it, if any."""
+        self.ship()
         kept = keeps.read(str(self.tree.place('ed2', 'clash-keep')),
                           layer_clash.KEEP_COLUMNS, pinned=('pin',))
         (other, key, pin), = layer_clash.clashes(self.tree, 'ed2', kept)
@@ -2141,14 +2162,23 @@ class ClashTests(Fixture):
 
     def test_two_layers_that_make_the_same_change_do_not_clash(self) -> None:
         tree = self.make_two()
-        self.assertEqual(len(layer_clash.clashes(tree, 'ed2')), 1)  # control
+        self.assertEqual(len(self.clashes('ed2')), 1)  # control
         same = next(r for r in fx.source() if r.get('id') == 'k2')
         fx.write_source(tree, 'ed2', [fx.header([]), fx.topic('kept'), same])
-        self.assertEqual(layer_clash.clashes(tree, 'ed2'), [])
+        self.assertEqual(self.clashes('ed2'), [])
+
+    def test_a_record_one_layer_leaves_to_its_english_mod_does_not_clash(self) -> None:
+        # plan/261113-0850/D7: a key only the English mods write is theirs.
+        self.make_two()
+        self.assertEqual(len(self.clashes('ed2')), 1)  # control
+        path = generate.shipped_json(self.tree, 'ed')
+        records = json.loads(path.read_text(encoding='utf-8'))
+        write(path, json.dumps([r for r in records if r.get('id') != 'k2']))
+        self.assertEqual(layer_clash.clashes(self.tree, 'ed2'), [])
 
     def test_a_clash_fails_unless_the_later_layer_names_it(self) -> None:
-        tree = self.make_two()
-        self.assertEqual(layer_clash.clashes(tree, 'ed'), [])
+        self.make_two()
+        self.assertEqual(self.clashes('ed'), [])
         code, out = self.run_check()
         self.assertEqual(code, 1)
         self.assertIn(f'ed2 and ed both emit DialogueInfo:kept:k2 (pin {self.pin()})', out)

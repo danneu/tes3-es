@@ -103,8 +103,9 @@ earlier owner call go to the owner.
 
 - **Lean mod patches** (owner, 2026-11-13; plan
   `docs/plans/impl/261113-0850-lean-mod-patches.md`). Before 0.0.8, each
-  mod layer's plugin stops restating what its English mod writes. C1 is
-  done: the errata reads a mod layer's records on its English mod. The
+  mod layer's plugin stops restating what its English mod writes. C1 and
+  C2 are done: the errata reads a mod layer's records on its English mod,
+  and `load-order` and `layer-clash` judge only what our files write. The
   plan's Commit progress lists the rest; no release between C3 and C4.
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are

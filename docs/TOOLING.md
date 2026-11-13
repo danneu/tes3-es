@@ -656,7 +656,7 @@ Rejected: the mod's words on a Spanish clip; a review row per twin; an override 
 
 ## TOOL-0491. Mod layers declare their load order (2026-10-24)
 
-Rule: `[mod] after` in a mod layer's `layer.toml` names the mod layers of the same parent it loads after (tools/layout.py#Tree.loads_after); the tree visits them first. `load-order` also replays the parent, each earlier layer's placed plugin and the layer's in that order (tools/checks/load_order.py#combined): every record is live from the last plugin that emits it, and each layer's line order holds among the lines its plugin writes. A layer's check set builds the layers it loads after, and its `load-order` and `layer-clash` wait for their builds (tools/checks/runner.py#after_of). Expansion Delay loads after PfP.
+Rule: `[mod] after` in a mod layer's `layer.toml` names the mod layers of the same parent it loads after (tools/layout.py#Tree.loads_after); the tree visits them first. `load-order` also replays the parent, each earlier layer's placed plugin and the layer's in that order (tools/checks/load_order.py#combined): every record is live from the last plugin that emits it (or, one that plugin leaves out, from its English mod with the build's values), and each layer's line order holds among the lines its plugin writes. A layer's check set builds the layers it loads after, and its `load-order` and `layer-clash` wait for their builds (tools/checks/runner.py#after_of). Expansion Delay loads after PfP.
 
 Why: plan D7, G8 and I6: two replacement plugins change the same records, and the release order decides which wins.
 
@@ -1222,7 +1222,7 @@ Rejected: mtimes; hand-kept input lists (miss what code reads).
 
 ## TOOL-0579. A clash-keep row is pinned to the changes it judged (2026-11-04)
 
-Rule: a `clash-keep` row (layer, record, also, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. Two layers making the same change (`#change`) do not clash. A row whose clash changed fails, naming the new pin to write once the clash is judged again.
+Rule: a `clash-keep` row (layer, record, also, pin, note) excuses its clash only at its pin, a fingerprint (`tools/checks/layer_clash.py#pin`) of each layer's source record, neighbour links aside, its `overrides.tsv` changes to it and the keys its build emits for it, and of the filters and data of the parent's split line and halves. Inherited wording is not in it. Two layers making the same change (`#change`) do not clash, nor do two whose shipped plugins do not both write the record (`#shipped`, plan/261113-0850/D7). A row whose clash changed fails, naming the new pin to write once the clash is judged again.
 
 Why: a row named only the record, so a second fix by PfP would be lost under Expansion Delay while the row passed (plan/261104-1800/D2, I3).
 
@@ -1471,7 +1471,7 @@ Rejected: overlay records in place of the built ones (every reader would meet th
 
 ## TOOL-0614. `load-order` replays every place of the English mods (2026-11-11, plan/261111-1152, extends TOOL-0483)
 
-Rule: `load-order` also replays each English mod in every place after its masters and before its overlay (`tools/checks/load_order.py#places`), for the layer alone and for the set. Each end state must equal the declared order's within what the place can change (`Scope`). The overlay writes each topic's lines in prev_id chain order (`tools/mods/overlay.py#chained`). Every mod layer's `load-order` waits for the errata build and replays the erratas (TOOL-0617).
+Rule: `load-order` also replays each English mod in every place after its masters and before its overlay (`tools/checks/load_order.py#places`), for the layer alone and for the set. Each end state must equal the declared order's within what the place can change and a file of ours writes (`Scope`, plan/261113-0850/D6). The overlay writes each topic's lines in prev_id chain order (`tools/mods/overlay.py#chained`). Every mod layer's `load-order` waits for the errata build and replays the erratas (TOOL-0617).
 
 Why: plan/261111-1152/I1. The replay found a line written before the line it follows left in a wrong place; no shipped plugin had one.
 

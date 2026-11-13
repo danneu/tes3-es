@@ -743,7 +743,12 @@ has:
   every record, topic order and cell reference where the layer means it.
   It proves that on the declared order (the English mod right after its
   masters, the shipped plugin after the parent), then requires the same
-  end state with each English mod anywhere before its overlay; two mods
+  end state with each English mod anywhere before its overlay, for every
+  record, topic, cell header, reference and path grid a file of ours
+  writes (core's plugins, the overlays, the erratas); what only English
+  files write ends as the English game leaves it. A record the plugin
+  leaves to its English mod may be live from it with the build's values,
+  unless it is dialogue. Two mods
   move at once only when both write the same record. Two orders of a
   topic that differ only between lines of different named speakers are
   the same order (`tools/checks/load_order.py#heard`). With the
@@ -754,14 +759,16 @@ has:
 - Fix: the problem names the record; a layer that must load after another
   names it in `[mod] after` in its `layer.toml`. A problem that names an
   order (`Patch for Purists.esm after Tribunal (es).esp: ...`) is a record
-  the overlay fails to restate (tools/mods/overlay.py).
+  a file of ours writes that ends otherwise there, often one the overlay
+  fails to restate (tools/mods/overlay.py).
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
   TOOL-0625.
 
 ### `layer-clash`
 
-- Guards: no two mod layers emit the same record unseen, and no keep row
+- Guards: no two mod layers emit the same record unseen where both
+  shipped plugins write it, and no keep row
   excuses a clash after either layer's change to the record changed.
   Two layers that make the same change to a record do not clash.
 - Report: each clash prints its pin; one a row no longer excuses names

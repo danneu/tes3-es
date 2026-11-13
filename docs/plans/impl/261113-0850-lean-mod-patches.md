@@ -551,9 +551,22 @@ español: no muestra texto." With option A no player text changes.
   under `out/` and their JSON under `tmp/`: all eight OK, and the build's
   report (the `pfp` column's included) is identical. `errata-base` 0
   problems. Build user time 2.9 s to 3.3 s.
-- [ ] C2. refactor(checks): `load-order` and `layer-clash` judge what our
+- [x] C2. refactor(checks): `load-order` and `layer-clash` judge what our
   files write. D6, D7, PO3, PO6's first timing; on today's overlays no
   result changes. Orchestrator texts: none.
+  `tools/checks/load_order.py#scope` takes the files of ours a pass loads;
+  `#left_to` lets a non-dialogue record the plugin leaves out be live from
+  the English mod with the build's values, and `#world_problems` reads
+  the cells the plugin leaves out from it.
+  `tools/checks/layer_clash.py#shipped` limits clashes to keys both
+  shipped plugins write. Results (2026-11-13), every mod layer, module
+  runs before and after: `load-order: 0 problems, 8 files` and the same
+  `layer-clash` lines (0 clashes, 0 stale; kept 0, 5, 4, 2, 9, 3, 4, 7,
+  8, 0). Per layer, the replay's topics, flat records and watched cells
+  are the old scope's, and every reference and path grid the English mod
+  writes is still compared. masterindex `load-order`, three interleaved
+  runs on a loaded machine: user 54.0, 54.0, 50.5 s before; 53.5, 51.4,
+  46.9 s after.
 - [ ] C3. feat(mods): a mod plugin leaves world records to its English
   mod. D2's world half, D5's world half, I1; PO1, PO2's C3 part, PO4,
   PO5, PO6; the C3 deliverables, TOOL-NNNN, AR1 (D11). No engine run: no

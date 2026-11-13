@@ -10,7 +10,10 @@ parent's content, then the layer's plugin as it ships, on the English mod
   - no live topic whose English id the parent erases (a renamed topic);
   - every record the source defines live from the layer's plugin, by
     mapped key, with the plugin's text, and every INFO it deletes gone (a
-    draft's refused records aside, tools/mods/generate.py#read_refused);
+    draft's refused records aside, tools/mods/generate.py#read_refused); a
+    record the plugin leaves to the English mod may be live from it, with
+    the build's values, unless it is dialogue (`left_to`,
+    plan/261113-0850/D6);
   - each topic the plugin touches in its target order: the mod's merged
     English order mapped onto the parent, per Spanish topic, with the new,
     moved and deleted lines (tools/mods/topic_order.py#target); a topic
@@ -19,15 +22,17 @@ parent's content, then the layer's plugin as it ships, on the English mod
     source writes is live under the parent's name, every path grid live
     from the plugin, and every reference the plugin writes live from it
     where it writes it (or gone, where it deletes one); and no RefNum the plugin writes is live in two cells, as the engine's
-    reference registry holds one object per RefNum (plan AR2). Only the
-    cells the plugin can change are modeled.
+    reference registry holds one object per RefNum (plan AR2). A cell or
+    path grid the plugin leaves out is read from the English mod in its
+    place. Only the cells the plugin can change are modeled.
 
 A mod layer that loads after others (tools/layout.py#Tree.loads_after,
 plan D7 and I6) is replayed a second time after them, each English mod
 after the masters and each plugin as it ships (a draft's from its placed
 records, as below), in tree order (`combined`): no refused file, no topic the parent
 erases live again, every record of each layer live from the last layer
-that emits it (or gone, where that one deletes it), and every touched topic
+that emits it, or its English mod as above (or gone, where that one
+deletes it), and every touched topic
 holding each layer's target order among its own lines that are live: the
 lines its plugin writes. Where a line of one layer stands among the lines
 of another is not compared: a plugin sets each line it writes right after
@@ -41,7 +46,9 @@ layer alone, and the set of `combined`, are replayed with each English mod
 anywhere after its masters and before its overlay (`places`, the orders of
 plan/261111-1152/E13), and each order's merged state must equal the
 declared order's (`differences`), which the checks above prove. Only what
-the English mods' place can change is compared (`Scope`), and each order
+the English mods' place can change and a file of ours writes is compared
+(`Scope`, plan/261113-0850/D6): a key only English files write ends as the
+English game leaves it in that order. Each order
 loads only that (`trimmed`); orders that share their first files load them
 once (`walk`). Mods that write nothing in common are not varied together
 (`together`), so the orders do not multiply with every mod layer.
@@ -98,28 +105,48 @@ def live_file(state: merge.State, key: Key) -> tuple[Record, str] | None:
 
 
 WORLD = ('Cell', 'PathGrid')
+DIALOGUE = ('Dialogue', 'DialogueInfo')
+
+
+def left_to(found: tuple[Record, str], key: Key, english: frozenset[str],
+            want: Record | None) -> bool:
+    """Whether a record live from an English mod (`english`, folded) is one
+    the plugin may leave to it (plan/261113-0850/D2, D6): not dialogue,
+    which always ships, and live with the build's values `want`."""
+    return (merge.fold(found[1]) in english and key[0] not in DIALOGUE
+            and want is not None and found[0] == want)
 
 
 def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
                    english: frozenset[str] = frozenset()) -> list[str]:
     """The cell problems of the module docstring. `english` are the
     English mods (folded): what the parent gives a cell is read without
-    them. A refused plugin writes nothing, which `load` reports."""
+    them, and a cell or path grid the plugin leaves out is theirs to write.
+    A refused plugin writes nothing, which `load` reports."""
     loaded, _problems = merge.loadable(files)
     at = next((n for n, item in enumerate(loaded) if merge.fold(item.name) == merge.fold(plugin)),
               None)
     if at is None:
         return []
     mine = loaded[at]
+    # Each cell the layer means live, with the file that writes it: the
+    # plugin's, else the last English mod's (plan/261113-0850/D6).
+    owned: dict[str, list[tuple[Record, merge.File]]] = {}
+    for item in [item for item in loaded[:at] if merge.fold(item.name) in english] + [mine]:
+        records: dict[str, list[tuple[Record, merge.File]]] = {}
+        for rec in item.records:
+            if rec.get('type') == 'Cell':
+                records.setdefault(merge.cell_key(rec), []).append((rec, item))
+        owned.update(records)
+    # The path grids the plugin writes; any other may be live from an English mod.
+    grids = {merge.grid_key(rec) for rec in mine.records if rec.get('type') == 'PathGrid'}
     # Only the cells the plugin can change are modeled: its own and every
     # cell that can place one of its RefNums.
     nums: set[merge.RefNum] = set()
-    written: set[str] = set()
-    for rec in mine.records:
-        if rec.get('type') == 'Cell':
-            written.add(merge.cell_key(rec))
-            nums.update(merge.ref_num(ref, mine.name, mine.masters)
-                        for ref in rec.get('references') or [])
+    written = set(owned)
+    for rec, item in (pair for pairs in owned.values() for pair in pairs):
+        nums.update(merge.ref_num(ref, item.name, item.masters)
+                    for ref in rec.get('references') or [])
     watch = {key[1] for key, _gone in keys if key[0] == 'Cell'} | written
     watch |= merge.holding(loaded, nums)
     cells = merge.Cells(watch=frozenset(watch))
@@ -147,15 +174,14 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             grid = cells.grids.get(key[1])
             if grid is None:
                 out.append(f'{generate.show_key(key)} is not live')
-            elif merge.fold(grid[1]) != merge.fold(plugin):
+            elif merge.fold(grid[1]) != merge.fold(plugin) and (
+                    key[1] in grids or merge.fold(grid[1]) not in english):
                 out.append(f'{generate.show_key(key)} is live from {grid[1]}, not {plugin}')
     live: dict[str, dict[merge.RefNum, merge.Ref]] = {}
-    for rec in mine.records:
-        if rec.get('type') != 'Cell':
-            continue
-        home = merge.cell_key(rec)
+    for home, rec, item in ((home, rec, item) for home, pairs in owned.items()
+                            for rec, item in pairs):
         for ref in rec.get('references') or []:
-            num = merge.ref_num(ref, mine.name, mine.masters)
+            num = merge.ref_num(ref, item.name, item.masters)
             moved = ref.get('moved_cell')
             where = f'ext:{int(moved[0])},{int(moved[1])}' if moved and home.startswith(
                 'ext:') else home
@@ -165,11 +191,11 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             shown = f'reference {num[0]}#{num[1]} {ref.get("id")} in Cell:{where}'
             if ref.get('deleted'):
                 if found is not None:
-                    out.append(f'{shown} is live from {found.file}; {plugin} deletes it')
+                    out.append(f'{shown} is live from {found.file}; {item.name} deletes it')
             elif found is None:
                 out.append(f'{shown} is not live')
             elif found.record is not ref:
-                out.append(f'{shown} is live from {found.file}, not {plugin}')
+                out.append(f'{shown} is live from {found.file}, not {item.name}')
     for num, where in sorted(cells.shared().items()):
         if num not in nums:
             continue
@@ -212,7 +238,8 @@ def check(files: list[merge.File], plugin: str, keys: list[tuple[Key, bool]],
         elif found is None:
             out.append(f'{generate.show_key(key)} is not live')
         elif merge.fold(found[1]) != merge.fold(plugin):
-            out.append(f'{generate.show_key(key)} is live from {found[1]}, not {plugin}')
+            if not left_to(found, key, english, built.get(key)):
+                out.append(f'{generate.show_key(key)} is live from {found[1]}, not {plugin}')
         elif key[0] != 'Dialogue' and key in built and found[0] != built[key]:
             out.append(f'{generate.show_key(key)} is live with other values than {plugin} holds')
     for topic in sorted(touched):
@@ -366,14 +393,16 @@ def together(mods: list[merge.File], files: list[merge.File], where: Scope | Non
 
 def seen(mark: tuple[str, str], where: Scope) -> bool:
     """Whether a view of `where` (`view`) can show a change to what `mark`
-    names (`written`). Path grids are compared whole."""
+    names (`written`)."""
     kind, key = mark
     if kind == 'topic':
         return key in where.topics
     if kind == 'flat':
         head, _colon, rest = key.partition(':')
         return (head, rest) in where.flat
-    return kind == 'grid' or key in where.watch
+    if kind == 'grid':
+        return key in where.grids
+    return key in where.watch
 
 
 def every_place(base: list[merge.File], middle: list[merge.File],
@@ -391,39 +420,68 @@ def every_place(base: list[merge.File], middle: list[merge.File],
 
 @dataclass(frozen=True)
 class Scope:
-    """What can differ between the orders `places` gives: the records of
-    each key an English mod writes (its topics, flat records and cells) and
-    of each cell that can place a reference of its RefNums. Every other key
-    meets the same records in the same order wherever the English mods sit,
-    so its end state is the same in every order. Path grids are compared
-    whole: a grid's cell depends on the interiors loaded before it."""
+    """What the replay compares: what can differ between the orders
+    `places` gives and a file of ours writes (plan/261113-0850/D6), at the
+    engine's grain. What can differ is each key an English mod writes (its
+    topics, flat records and cells) and each cell that can place a
+    reference of its RefNums: every other key meets the same records in the
+    same order wherever the English mods sit. A key only English files
+    write ends as the English game leaves it in that order, so it is not
+    compared. `watch` are the cells modeled, `heads` those whose header is
+    compared, `refs` the references compared, by RefNum, and `grids` the
+    path grids compared, under each cell key they can land in."""
     topics: frozenset[str]
     flat: frozenset[tuple[str, str]]
     watch: frozenset[str]
+    heads: frozenset[str]
+    refs: frozenset[merge.RefNum]
+    grids: frozenset[str]
 
 
-def scope(english: list[merge.File], files: list[merge.File]) -> Scope:
-    """The scope of the English mods `english` over all the files of the
-    orders, `files`."""
-    topics: set[str] = set()
-    flat: set[tuple[str, str]] = set()
-    cells: set[str] = set()
-    nums: set[merge.RefNum] = set()
-    for item in english:
+@dataclass
+class Writes:
+    """What some files write, as `Scope` reads it: topics, flat records,
+    cells, references by RefNum, and path grids under both cell keys they
+    can land in (tools/mods/merge.py#grid_key)."""
+    topics: set[str] = field(default_factory=set)
+    flat: set[tuple[str, str]] = field(default_factory=set)
+    cells: set[str] = field(default_factory=set)
+    nums: set[merge.RefNum] = field(default_factory=set)
+    grids: set[str] = field(default_factory=set)
+
+
+def writes(files: list[merge.File]) -> Writes:
+    out = Writes()
+    for item in files:
         for rec in item.records:
             kind = rec.get('type')
             if kind == 'Dialogue':
-                topics.add(merge.fold(rec.get('id')))
+                out.topics.add(merge.fold(rec.get('id')))
             elif kind == 'Cell':
-                cells.add(merge.cell_key(rec))
-                nums.update(merge.ref_num(ref, item.name, item.masters)
-                            for ref in rec.get('references') or [])
+                out.cells.add(merge.cell_key(rec))
+                out.nums.update(merge.ref_num(ref, item.name, item.masters)
+                                for ref in rec.get('references') or [])
+            elif kind == 'PathGrid':
+                out.grids.add('int:' + merge.fold(rec.get('cell')))
+                out.grids.add(merge.grid_key(rec, set()))
             else:
                 key = merge.flat_key(rec)
                 if key is not None:
-                    flat.add(key)
-    return Scope(frozenset(topics), frozenset(flat),
-                 frozenset(cells | merge.holding(files, nums)))
+                    out.flat.add(key)
+    return out
+
+
+def scope(english: list[merge.File], files: list[merge.File],
+          ours: list[merge.File]) -> Scope:
+    """The scope of the English mods `english` over all the files of the
+    orders, `files`, of which `ours` are the files of ours a pass loads
+    (core's plugins, the overlays, the erratas; plan/261113-0850/D9)."""
+    theirs, mine = writes(english), writes(ours)
+    watch = ((theirs.cells | merge.holding(files, theirs.nums))
+             & (mine.cells | merge.holding(files, mine.nums)))
+    return Scope(frozenset(theirs.topics & mine.topics), frozenset(theirs.flat & mine.flat),
+                 frozenset(watch), frozenset(mine.cells & watch), frozenset(mine.nums),
+                 frozenset(mine.grids))
 
 
 LINKS = ('prev_id', 'next_id')
@@ -446,7 +504,7 @@ class View:
     """What an order's merged state holds within a `Scope`, read once: the
     load's problems, each live topic's record with its live lines and their
     records, each live flat record, each watched cell's header with its
-    live references, every path grid, and each RefNum live in two cells."""
+    live references, each path grid, and each RefNum live in two cells."""
     problems: list[str]
     topics: dict[str, tuple[Record, list[Record], list[merge.Line]]]
     flat: dict[tuple[str, str], tuple[Record, str]]
@@ -466,9 +524,15 @@ def view(merging: merge.Merge, where: Scope) -> View:
             topics[key] = (topic.record, [line.record for line in lines], lines)
     flat = {key: state.flat[key] for key in where.flat if key in state.flat}
     world = merging.cells or merge.Cells()
-    cells = {key: (cell.record, cell.file, cell.live()) for key, cell in world.cells.items()
-             if key in where.watch}
-    return View(list(state.problems), topics, flat, cells, dict(world.grids), world.shared())
+    refs = where.refs
+    # A header or reference outside the scope reads as None or absent, the
+    # same in every order.
+    cells = {key: (cell.record if key in where.heads else None, cell.file,
+                   {num: ref for num, ref in cell.live().items() if num in refs})
+             for key, cell in world.cells.items() if key in where.watch}
+    grids = {key: grid for key, grid in world.grids.items() if key in where.grids}
+    shared = {num: keys for num, keys in world.shared().items() if num in refs}
+    return View(list(state.problems), topics, flat, cells, grids, shared)
 
 
 def heard(lines: list[Record]) -> tuple[list[str], dict[str, list[tuple[str, int]]]]:
@@ -780,7 +844,10 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     shown = ' + '.join([str(maps.parent)] + [item.id for item in chain])
     english: list[merge.File] = []
     plugins: list[merge.File] = []
-    keys: dict[Key, tuple[str, bool]] = {}
+    # Each key: the overlay that writes it last, its English mod, and
+    # whether it deletes it; and the record that layer's build holds there.
+    keys: dict[Key, tuple[str, str, bool]] = {}
+    values: dict[Key, Record] = {}
     targets: list[dict[str, list[str]]] = []
     # The lines each layer's plugin writes, by folded topic.
     wrote: list[dict[str, set[str]]] = []
@@ -792,12 +859,18 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         source = mod_source.load(layout, item.id)
         mod, size = overlay.english_file(layout, item.id, source)
         english.append(mod)
-        plugins.append(plugin_file(item.overlay, overlay.records(
-            generate.read_placed(layout, item.id), mod, size)))
+        placed = generate.read_placed(layout, item.id)
+        plugins.append(plugin_file(item.overlay, overlay.records(placed, mod, size)))
+        held = {generate.emitted_key(rec, dial): rec
+                for rec, dial in generate.with_dialogue(placed)}
         for rec, dial in generate.emitted_source(layout, item.id, source.records):
             for key, gone in generate.mapped_states(mine, rec, dial):
                 if key[0] != 'Header' and key[0] not in WORLD:
-                    keys[key] = (item.overlay, gone)  # a later layer's record wins
+                    keys[key] = (item.overlay, mod.name, gone)  # a later layer's record wins
+                    if key in held:
+                        values[key] = held[key]
+                    else:
+                        values.pop(key, None)
                 if key[0] == 'DialogueInfo':
                     wrote[-1].setdefault(key[1], set()).add(key[2])
         found, missed = target_orders(mine, source.records,
@@ -809,7 +882,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     for topic in sorted(maps.erased_topics & set(state.topics)):
         out.append(f'the topic {state.topics[topic].record.get("id")!r}, which the parent '
                    f'erases, is live again from {state.topics[topic].file}')
-    for key, (plugin, gone) in keys.items():
+    for key, (plugin, mod_name, gone) in keys.items():
         found_live = live_file(state, key)
         if gone:
             if found_live is not None:
@@ -817,7 +890,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                            'deletes it')
         elif found_live is None:
             out.append(f'{generate.show_key(key)} is not live')
-        elif merge.fold(found_live[1]) != merge.fold(plugin):
+        elif merge.fold(found_live[1]) != merge.fold(plugin) and not left_to(
+                found_live, key, frozenset({merge.fold(mod_name)}), values.get(key)):
             out.append(f'{generate.show_key(key)} is live from {found_live[1]}, not {plugin}')
     for item, target, own in zip(chain, targets, wrote):
         for topic, order in sorted(target.items()):
@@ -835,7 +909,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     orders = every_place(maps.english_files, maps.parent_files + plugins,
                          [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
     out += replay(orders, scope(english, maps.english_files + english + maps.parent_files
-                                + plugins))
+                                + plugins, maps.parent_files + plugins))
     return [f'{shown}: {line}' for line in out]
 
 
@@ -897,7 +971,9 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
         whole = merge.File('the log judged on these plugins', behind, judged.records(behind))
         declared = Placed('the log judged on these plugins', maps.english_files + english
                           + maps.parent_files + overlays + [whole])
-        where = scope(erratas + [whole], declared.files + middle)
+        # Every file this pass loads but the English ones is ours (D9).
+        where = scope(erratas + [whole], declared.files + middle,
+                      maps.parent_files + overlays + erratas + [whole])
         orders = every_place(maps.english_files, middle, [
             (mod, str(item.overlay)) for mod, item in zip(english, chain)], where)
         shown = ' + '.join([root] + [item.id for item in chain])
@@ -909,7 +985,7 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
             out += [f'errata, {shown}: {line}' for line in replay(
                 [Placed('core\'s errata in its place', right),
                  Placed(f'{core.name} after {overlays[0].name}', moved)],
-                scope([core], right))]
+                scope([core], right, maps.parent_files + [core, overlays[0], mine]))]
     return out
 
 
@@ -933,7 +1009,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     orders = places(maps.english_files, maps.parent_files + [plugin], [(mod, name)])
     return (found + check(files, name, keys, maps.erased_topics, maps.parent_state, by_key,
                           targets, frozenset({merge.fold(mod.name)}))
-            + replay(orders, scope([mod], files))
+            + replay(orders, scope([mod], files, maps.parent_files + [plugin]))
             + combined(layout, layer, maps)
             + errata_replays(layout, layer, maps), len(files))
 

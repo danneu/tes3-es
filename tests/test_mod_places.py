@@ -80,7 +80,7 @@ def gates(records: list[Record]) -> tuple[list[str], list[str]]:
     orders = load_order.places([MASTER], [*CORE, plugin], [(ENGLISH, OVERLAY)])
     files = [MASTER, ENGLISH, *CORE, plugin]
     return (overlay.uncovered(records, OVERLAY, ENGLISH),
-            load_order.replay(orders, load_order.scope([ENGLISH], files)))
+            load_order.replay(orders, load_order.scope([ENGLISH], files, [*CORE, plugin])))
 
 
 def without(records: list[Record], drop: Any) -> list[Record]:
@@ -161,12 +161,14 @@ class TogetherTests(unittest.TestCase):
 
     def test_a_mod_that_writes_nothing_the_view_compares_stays_in_place(self) -> None:
         files = [MASTER, self.A, self.B, self.C, *self.MIDDLE]
-        rock = load_order.Scope(frozenset(), frozenset({('Static', 'rock')}), frozenset())
+        rock = load_order.Scope(frozenset(), frozenset({('Static', 'rock')}), frozenset(),
+                                frozenset(), frozenset(), frozenset())
         self.assertEqual([sorted(one) for one in load_order.together(
             [self.A, self.B, self.C], files, rock)], [[1]])
         orders = load_order.every_place([MASTER], self.MIDDLE, self.MODS, rock)
         self.assertEqual(len(orders), 4)
-        nothing = load_order.Scope(frozenset(), frozenset(), frozenset())
+        nothing = load_order.Scope(frozenset(), frozenset(), frozenset(), frozenset(),
+                                   frozenset(), frozenset())
         self.assertEqual([order.label for order in load_order.every_place(
             [MASTER], self.MIDDLE, self.MODS, nothing)],
             ['A.esp after M.esm, B.esp after A.esp, C.esp after B.esp'])
@@ -233,6 +235,82 @@ class GateTests(unittest.TestCase):
             "the declared order's n"])
 
 
+class OursTests(unittest.TestCase):
+    """plan/261113-0850/D6, D9, PO3: `load-order` judges the end state of
+    what a file of ours writes; a record the plugin leaves to its English
+    mod may be live from it."""
+
+    ROCK = {'type': 'Static', 'id': 'rock', 'mesh': 'r.nif'}
+    TREE = {'type': 'Static', 'id': 'tree', 'mesh': 't.nif'}
+
+    def declared(self, plugin: list[Record]) -> list[str]:
+        """`check` on the declared order, the English mod writing the rock
+        (which core's C2.esp writes too) and the tree as the build has them,
+        and the overlay holding `plugin`."""
+        english = merge.File('Mod.ESP', ['M.esm'], [self.ROCK, self.TREE, interior('Hall', [
+            ref('lamp', 5, 0)])])
+        mine = merge.File(OVERLAY, ['M.esm', 'C1.esp', 'C2.esp', 'Mod.ESP'], plugin)
+        keys = [(('Static', 'rock'), False), (('Static', 'tree'), False),
+                (('Cell', 'int:hall'), False)]
+        built = {('Static', 'rock'): self.ROCK, ('Static', 'tree'): self.TREE}
+        return load_order.check([MASTER, english, *CORE, mine], OVERLAY, keys, set(),
+                                merge.State(), built, None, frozenset({'mod.esp'}))
+
+    def test_a_record_left_to_the_english_mod_passes_unless_core_writes_it(self) -> None:
+        self.assertEqual(self.declared([self.ROCK]), [])
+        self.assertEqual(self.declared([]),
+                         ['Static:rock is live from C2.esp, not Mod (es).esp'])
+
+    def test_a_cell_left_to_the_english_mod_is_read_from_it(self) -> None:
+        # The overlay leaves Hall and its lamp to Mod.ESP: they pass while
+        # live from it, and fail where a later file changes the lamp.
+        english = merge.File('Mod.ESP', ['M.esm'], [interior('Hall', [ref('lamp', 5, 0)])])
+        later = merge.File('Z.esp', ['M.esm', 'Mod.ESP'], [interior('Hall', [
+            ref('lamp', 5, 2, scale=2.0)])])
+        mine = merge.File(OVERLAY, ['M.esm', 'Mod.ESP'], [])
+        keys = [(('Cell', 'int:hall'), False)]
+        self.assertEqual(load_order.world_problems(
+            [MASTER, english, mine], OVERLAY, keys, frozenset({'mod.esp'})), [])
+        self.assertEqual(load_order.world_problems(
+            [MASTER, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
+            ['reference mod.esp#5 lamp in Cell:int:hall is live from Z.esp, not Mod.ESP'])
+
+    # Two English mods that write Hall's header differently, and their
+    # overlays, which leave it to them.
+    A = merge.File('A.esp', ['M.esm'], [dict(interior('Hall', []), water_height=1.0)])
+    B = merge.File('B.esp', ['M.esm'], [dict(interior('Hall', []), water_height=2.0)])
+    OVERLAYS = [merge.File('A (es).esp', ['M.esm', 'A.esp'], []),
+                merge.File('B (es).esp', ['M.esm', 'B.esp'], [])]
+
+    def replayed(self, core: list[merge.File], after: list[merge.File],
+                 english_ours: bool = False) -> list[str]:
+        """The replay of A and B in every place, with `core` for core's
+        plugins and `after` loaded after the overlays; with `english_ours`,
+        the English mods counted as files of ours."""
+        middle = [*core, *self.OVERLAYS, *after]
+        mods = [(self.A, 'A (es).esp'), (self.B, 'B (es).esp')]
+        orders = load_order.places([MASTER], middle, mods)
+        files = [MASTER, self.A, self.B, *middle]
+        ours = files if english_ours else middle
+        return load_order.replay(orders, load_order.scope([self.A, self.B], files, ours))
+
+    def test_a_header_only_english_mods_write_is_not_compared(self) -> None:
+        self.assertEqual(self.replayed(CORE, []), [])
+        self.assertTrue(self.replayed(CORE, [], english_ours=True))  # control
+
+    def test_a_header_core_writes_is_compared(self) -> None:
+        # Loaded after core's Hall, either English mod's header wins over it.
+        hall = merge.File('C3.esp', ['M.esm'], [interior('Hall', [])])
+        found = self.replayed([*CORE, hall], [])
+        self.assertTrue(found)
+        self.assertTrue(all('Cell:int:hall has another header' in line for line in found), found)
+
+    def test_a_header_an_errata_carries_ends_equal_in_every_order(self) -> None:
+        errata = merge.File('E.esp', ['M.esm', 'A (es).esp', 'B (es).esp'],
+                            [dict(interior('Hall', []), water_height=1.0)])
+        self.assertEqual(self.replayed(CORE, [errata]), [])
+
+
 def said(iid: str, prev: str, speaker: str, text: str = '') -> Record:
     return {**line(iid, prev, text), 'speaker_id': speaker}
 
@@ -248,7 +326,7 @@ class HeardTests(unittest.TestCase):
         mover = merge.File('X.esp', ['M.esm'], [dial('t'), said('b', '', second, text)])
         orders = [load_order.Placed('declared', [master]),
                   load_order.Placed('moved', [master, mover])]
-        return load_order.replay(orders, load_order.scope([mover], [master, mover]))
+        return load_order.replay(orders, load_order.scope([mover], [master, mover], [mover]))
 
     def test_lines_of_two_named_speakers_may_swap(self) -> None:
         self.assertEqual(self.replayed('ann', 'bob'), [])
@@ -269,7 +347,8 @@ class HeardTests(unittest.TestCase):
 
 class TrimTests(unittest.TestCase):
     def test_a_trimmed_file_keeps_what_the_scope_can_see(self) -> None:
-        where = load_order.Scope(frozenset({'t'}), frozenset(), frozenset({'int:hall'}))
+        where = load_order.Scope(frozenset({'t'}), frozenset(), frozenset({'int:hall'}),
+                                 frozenset({'int:hall'}), frozenset(), frozenset())
         item = merge.File('X.esp', [], [
             line('orphan', ''), dial('other'), line('o1', ''), {'type': 'Static', 'id': 'rock'},
             line('after', ''), dial('t'), line('t1', ''), interior('Gone', [ref('x', 1, 0)])])

@@ -945,7 +945,7 @@ class LayerErrataTest(LayerFixture):
                         for name in ('core', 'pfp'))
         right = english + core + [errata, overlay, mods]
         moved = english + core + [overlay, errata, mods]
-        where = load_order.scope([errata], right)
+        where = load_order.scope([errata], right, right)
 
         def replayed(*orders: list[merge.File]) -> list[str]:
             return load_order.replay([load_order.Placed(str(n), o) for n, o in enumerate(orders)],
