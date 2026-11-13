@@ -93,6 +93,15 @@ class ProfileTests(unittest.TestCase):
                  if line.startswith('fallback=Fonts_Font_0,')]
         self.assertEqual(fonts[-1], f'fallback=Fonts_Font_0,{layout.path(None, "font").stem}')
 
+    def test_the_install_notes_spell_the_font_line_the_release_writes(self) -> None:
+        # The launcher route gives the font line inline, for a player who
+        # pastes nothing else: a renamed font must not leave it behind.
+        layout = tree()
+        line = f'fallback=Fonts_Font_0,{layout.path(None, "font").stem}'
+        for path in (layout.path(None, 'leeme'), layout.path(None, 'nexus') / 'description.bbcode'):
+            with self.subTest(path=path.name):
+                self.assertIn(line, path.read_text(encoding='utf-8'))
+
 
 if __name__ == '__main__':
     unittest.main()

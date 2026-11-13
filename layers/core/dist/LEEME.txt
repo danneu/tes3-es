@@ -26,9 +26,14 @@ INSTALACIÓN
      macOS:   tu carpeta de usuario, Library/Preferences/openmw/openmw.cfg
      Linux:   ~/.config/openmw/openmw.cfg
 
-6. Abre pegar-textos-y-fuente.cfg (está dentro de la carpeta tes3-es),
-   copia todo su contenido y pégalo al final de tu openmw.cfg. Guarda.
-   Sin esto no se ven "¿", "¡", "Ñ" ni las mayúsculas con tilde.
+6. Añade esta línea al final de tu openmw.cfg y guarda:
+     fallback=Fonts_Font_0,TES3ES_Cards
+   Sin ella no se ven "¿", "¡", "Ñ" ni las mayúsculas con tilde.
+
+   Mejor: en vez de esa línea, pega todo el contenido de
+   pegar-textos-y-fuente.cfg (está dentro de la carpeta tes3-es). Trae
+   la misma línea y también los textos de subir de nivel y las preguntas
+   de la creación del personaje, que si no salen en inglés.
 
 7. Inicia OpenMW. Para ver en español también sus menús, ve a Opciones,
    pestaña "Language", y en "Primary Language" elige "Spanish" (aparece
