@@ -110,9 +110,7 @@ earlier owner call go to the owner.
   layer, `python3 -m tools.mods.source fetch --layer <layer>
   "$MW_DATA/<plugin>"`.
 - **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
-  name led to 117 renames; prose and signs follow. The cell table holds those names (TOOL-0630). One is left:
-  "Solstheim, Domo" is the proper name Domme, which a clone could not
-  take; since C1 (DEC-0634) it is a row edit of `cell-names.tsv`.
+  name led to 117 renames; prose and signs follow. The cell table holds those names (TOOL-0630).
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
