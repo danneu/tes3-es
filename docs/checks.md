@@ -101,7 +101,9 @@ and **Rule** (the log entry that holds the why).
   Until the cells go back to English (research/2 roadmap C1), the table
   must also equal what the records derive, plus the hand rows of
   unpaired interiors. The build writes core's `.cel` files from the
-  table (`tools/tree/cel_files.py`).
+  table (`tools/tree/cel_files.py`), and `spell`, `variety`, `typography`,
+  `bookart`, `glyphs` and `just changed` read its Spanish names through
+  `tools/tree/cell_table.py` (plan/261112-1915).
 - Report: none.
 - Fix: edit the row. After a cell rename (`rename_cell.py`), copy the
   value a `drift` or `missing` finding names. An `extra` row is a hand
@@ -186,7 +188,9 @@ and **Rule** (the log entry that holds the why).
 
 ### `spell`
 
-- Guards: hunspell es_ES knows every word of the layer's Spanish.
+- Guards: hunspell es_ES knows every word of the layer's Spanish. Cell
+  names come from the layer's `cell-names` table, not from Cell records
+  (`tools/tree/cell_table.py`).
 - Report: `tmp/<layer>/spell.tsv` (word, count, kind, suggestions,
   examples). It needs `nix` on PATH.
 - Fix: edit the text; many words at once with `just replace <fixes.tsv>`.
@@ -198,7 +202,8 @@ and **Rule** (the log entry that holds the why).
 
 ### `variety`
 
-- Guards: no peninsular usage (vosotros, coger, vale...) is left.
+- Guards: no peninsular usage (vosotros, coger, vale...) is left, cell
+  names read from the `cell-names` table.
 - Report: `tmp/<layer>/variety.tsv`, which `just batch-extract` reads.
 - Fix: a batch pass or a hand edit. A new peninsular word is a row of
   `variety-lexicon.tsv` (pattern, note).
@@ -210,7 +215,8 @@ and **Rule** (the log entry that holds the why).
 
 ### `glyphs`
 
-- Guards: the shipped default font draws every character the text uses.
+- Guards: the shipped default font draws every character the text uses,
+  the `cell-names` table's Spanish cell names included.
 - Report: none.
 - Fix: replace the character; a new font or coverage table comes from
   `just font`.
@@ -219,7 +225,8 @@ and **Rule** (the log entry that holds the why).
 
 ### `bookart`
 
-- Guards: the scroll-map table: labels name places at a legible size and
+- Guards: the scroll-map table: labels name places (cells from the
+  `cell-names` table, regions, topics, place terms) at a legible size and
   stay on their original map, each map has its texture and a book tag that
   fits. Needs `MW_DATA`.
 - Report: none.
@@ -234,6 +241,7 @@ and **Rule** (the log entry that holds the why).
   quotes, dashes, the capitals the logs lower, numbers, gold sums, months,
   "Lord", placeholders and book tags against the English, and the name
   rules (one spelling per name). `tools/checks/typography.py` lists them.
+  Cell names come from the `cell-names` table, not from Cell records.
 - Report: none.
 - Fix: edit the text.
 - Keep: `typography-keep.tsv` (rule, record, note); one row excuses every

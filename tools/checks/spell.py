@@ -12,11 +12,14 @@ misspellings and the records exempt from spellcheck (D10). A record list is
 the layer's own because it names the layer's records; a word list is shared
 down the ancestry, so it holds words only.
 
-Checks every translatable field align.py knows about, plus Cell names,
+Checks every translatable field align.py knows about, plus
 Topic/Greeting/Persuasion dialogue ids (the topic name shown to the player),
 and the player-visible string literals of scripts and dialogue result scripts
 (MessageBox/Choice arguments and Say subtitles). With the default
-sources it also checks the values of the layer's l10n files (`l10n_texts`),
+sources it also checks the Spanish cell names of the layer's `cell-names`
+table, each located as `Cell:<name>` (tools/tree/cell_table.py#texts; a
+Cell record's name goes back to English at research/2 roadmap C1,
+plan/261112-1915/D3), and the values of the layer's l10n files (`l10n_texts`),
 each located as `L10n:<context>:<key>`; DEC-0145's menu forms are words
 the dictionary knows, and the English terms the engine keeps ("HUD",
 "shader") are rows of the word list. It also checks the Spanish of the
@@ -63,7 +66,7 @@ import unicodedata
 
 from tools.layout import Tree
 from tools.tree import align  # noqa: E402
-from tools.tree import markers
+from tools.tree import cell_table, markers
 # The literal reader lives in tools/tree/literals.py, where the alignment's
 # coverage can import it; these names stay importable from here.
 from tools.tree.literals import (  # noqa: F401
@@ -88,7 +91,10 @@ def strip_accents(s):
 
 
 def record_texts(rec):
-    """Yield (field, text) for everything a player can read in this record."""
+    """Yield (field, text) for everything a player can read in this record.
+
+    Not a Cell's name: the Spanish cell names come from the cell-names
+    table (tools/tree/cell_table.py#texts, plan/261112-1915/D3)."""
     t = rec.get("type")
     if "DELETED" in str(rec.get("flags", "")):
         return
@@ -96,9 +102,7 @@ def record_texts(rec):
         # A dialogue line shows an explicit link `@form#` as its form
         # (tools/tree/markers.py); the checks read what the player reads.
         yield field, markers.shown(text) if t == "DialogueInfo" else text
-    if t == "Cell" and rec.get("name"):
-        yield "name", rec["name"]
-    elif t == "Dialogue" and rec.get("dialogue_type") in TOPIC_TYPES:
+    if t == "Dialogue" and rec.get("dialogue_type") in TOPIC_TYPES:
         yield "id", rec["id"]
     for field in ("script_text", "text") if t in ("DialogueInfo", "Script") else ():
         v = rec.get(field)
@@ -333,6 +337,8 @@ def main(argv: list[str]) -> None:
     # `Unscripted:<clip path>` and `Video:<video stem>/<line>`, so a skip
     # list can name one.
     extra: list[tuple[str, str]] = []
+    if not args.src_dirs:
+        extra += cell_table.texts(layer)
     if not args.src_dirs and layout.has(layer, "l10n"):
         extra += l10n_texts(str(layout.path(layer, "l10n")))
     if not args.src_dirs:

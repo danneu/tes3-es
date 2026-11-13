@@ -8,8 +8,10 @@ plugins, a mod layer's store, tools/mods/store.py) or its ini source
 (default HEAD), staged or not, untracked files included, and prints each
 text a player can see that changed: the record, the old text and the new.
 A player sees a record's text fields (tools/tree/align.py#texts), a
-Topic's id, an interior cell's name, the literals of a script
-(tools/tree/literals.py#script_literals) and a store's own literals.
+Topic's id, the literals of a script
+(tools/tree/literals.py#script_literals), a store's own literals, and a
+cell's shown name, which each layer's cell-names table holds, not its Cell
+record (`table_changes`, plan/261112-1915/D8).
 
 Texts are compared per plugin directory (a mod layer's store is one), so a
 record that only moves between the files of one plugin is no change. An
@@ -37,7 +39,7 @@ from typing import Any
 
 from tools.layout import Tree, tree
 from tools.repo import ROOT
-from tools.tree import align
+from tools.tree import align, cell_table
 from tools.tree.literals import script_literals
 
 Record = dict[str, Any]
@@ -84,8 +86,6 @@ def visible(records: Iterable[Record]) -> Iterator[tuple[str, str, str, str, str
         here = topic if kind == 'DialogueInfo' else ''
         if kind == 'Dialogue' and rec.get('dialogue_type') == 'Topic':
             yield kind, '', rid, 'id', rid
-        if kind == 'Cell' and rec.get('name'):
-            yield kind, '', str(rec['name']), 'name', str(rec['name'])
         for field, text in align.texts(rec):
             yield kind, here, rid, field, text
         code = rec.get(CODE.get(kind, ''))
@@ -200,6 +200,40 @@ def at_ref(root: Path, ref: str, paths: list[str]) -> dict[str, bytes]:
     return out
 
 
+def table_rows(data: bytes | None, name: str) -> dict[str, str]:
+    """English -> Spanish of a cell-names table's bytes, none for an absent
+    one; a row its reader cannot read is left out, as the gate names it."""
+    if data is None:
+        return {}
+    rows, _problems = cell_table.parse(data, name)
+    return {row.english: row.spanish for row in rows}
+
+
+def row_changes(label: str, old: dict[str, str], new: dict[str, str]) -> list[Change]:
+    """Every cell whose shown name differs between two versions of a
+    cell-names table, keyed by its English name."""
+    return [Change(label, ('Cell', '', key), 'name', old.get(key), new.get(key))
+            for key in sorted(old.keys() | new.keys()) if old.get(key) != new.get(key)]
+
+
+def table_changes(root: Path, ref: str, layout: Tree) -> list[Change]:
+    """The shown cell names each layer's cell-names table changes against
+    `ref`: a cell's Spanish name lives there, not in its Cell record, which
+    goes back to English at research/2 roadmap C1 (plan/261112-1915/D8)."""
+    tables = {layer.id: layout.place(layer.id, cell_table.PART).relative_to(layout.root)
+              .as_posix() for layer in layout.ordered()}
+    old = at_ref(root, ref, list(tables.values()))
+    out: list[Change] = []
+    for layer, path in tables.items():
+        before = old.get(path)
+        after = (root / path).read_bytes() if (root / path).is_file() else None
+        if before != after:
+            name = Path(path).name
+            out += row_changes(f'{layer}/{cell_table.PART}', table_rows(before, name),
+                               table_rows(after, name))
+    return out
+
+
 def records(data: bytes) -> list[Record]:
     found = json.loads(data)
     return found if isinstance(found, list) else []
@@ -209,18 +243,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('ref', nargs='?', default='HEAD', help='the git ref (default HEAD)')
     args = parser.parse_args(argv)
-    places = homes(tree())
+    layout = tree()
+    places = homes(layout)
     try:
         git(ROOT, 'rev-parse', '--verify', '--quiet', f'{args.ref}^{{commit}}')
         paths = changed_paths(ROOT, args.ref, places)
         old_files = at_ref(ROOT, args.ref, paths)
+        cells = table_changes(ROOT, args.ref, layout)
     except RuntimeError as error:
         print(f'changed: {error or "no such ref " + args.ref}', file=sys.stderr)
         return 2
     old = texts_of(((p, records(data)) for p, data in old_files.items()), places)
     new = texts_of(((p, records((ROOT / p).read_bytes())) for p in paths
                     if (ROOT / p).is_file()), places)
-    found = changes(old, new)
+    found = changes(old, new) + cells
     for change in found:
         print('\n'.join(change.lines()))
     records_touched = {(c.plugin, *c.record) for c in found}

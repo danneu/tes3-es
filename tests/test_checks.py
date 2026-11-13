@@ -347,15 +347,23 @@ class ChecksTests(unittest.TestCase):
         # A check beside `align` must not read the English dumps or the
         # aligned table: it would race their rewrite. Direct readers name
         # the layout helpers for them; a new one must leave BESIDE_ALIGN.
-        modules = {'variety': ['tools.checks.variety'], 'digest': ['tools.checks.digest_check'],
+        # tools.tree.cell_table gives the readers their Spanish cell names
+        # (plan/261112-1915/D1); tests/test_cell_table.py runs each of them
+        # on a tree with no dump and no aligned table.
+        modules = {'variety': ['tools.checks.variety', 'tools.tree.cell_table'],
+                   'bookart': ['tools.build.bookart', 'tools.tree.cell_table'],
+                   'glyphs': ['tools.checks.glyphs', 'tools.tree.cell_table'],
+                   'digest': ['tools.checks.digest_check'],
                    'doc-paths': ['tools.checks.doc_paths'],
                    'cites': ['tools.checks.cites', 'tools.checks.doc_paths'],
                    'sizes': ['tools.checks.sizes', 'tools.checks.cites'],
                    'orphans': ['tools.checks.orphans', 'tools.checks.cites',
                                'tools.checks.doc_paths'],
                    'build': ['tools.links.phrase_forms', 'tools.tree.cel_files',
-                             'tools.build.companions', 'tools.build.ini_text'],
-                   'spell': ['tools.checks.spell_env', 'tools.checks.spell']}
+                             'tools.tree.cell_table', 'tools.build.companions',
+                             'tools.build.ini_text'],
+                   'spell': ['tools.checks.spell_env', 'tools.checks.spell',
+                             'tools.tree.cell_table']}
         for name in sorted(checks.BESIDE_ALIGN):
             command = checks.commands_for('core')[name]
             for module in modules.get(name) or [command[command.index('-m') + 1]]:

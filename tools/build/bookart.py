@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import argparse
 import base64
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 import json
 import math
@@ -53,6 +53,7 @@ import sys
 import tempfile
 
 from tools.layout import Tree, tree
+from tools.tree import cell_table
 
 SCALE = 4
 INK = '#2a1c0e'
@@ -140,30 +141,29 @@ def place(text: str) -> str:
     return joined
 
 
-NAME = re.compile(r'"name":\s*"((?:[^"\\]|\\.)*)"')
 TOPIC = re.compile(r'"id":\s*"((?:[^"\\]|\\.)*)",\s*"dialogue_type":\s*"Topic"')
 
 
 def head(path: Path, pattern: re.Pattern[str]) -> str | None:
-    """The first match in a record file's head: a cell's name and a topic's
-    id come before the bulk of the file."""
+    """The first match in a record file's head: a topic's id comes before
+    the bulk of the file."""
     with path.open(encoding='utf-8') as handle:
         found = pattern.search(handle.read(2048))
     return json.loads(f'"{found.group(1)}"') if found else None
 
 
-def place_names(plugins: Path, terms: Path) -> set[str]:
-    """Our names of places: cells (and each part of an interior's name, so the
-    town before the comma and a quarter after it, as in "Vivec, Hlaalu"),
-    regions, dialogue topics (Foyada Mamaea is only a topic) and the place
-    terms."""
+def place_names(plugins: Path, terms: Path, cells: Iterable[str]) -> set[str]:
+    """Our names of places: `cells`, the Spanish cell names of the cell-names
+    table (and each part of one, so the town before the comma and a quarter
+    after it, as in "Vivec, Hlaalu"; plan/261112-1915/D2), regions, dialogue
+    topics (Foyada Mamaea is only a topic) and the place terms. A Cell
+    record's name goes back to English at research/2 roadmap C1, so none is
+    read here."""
     names: set[str] = set()
     for path in plugins.glob('*/*_Region.json'):
         names.update(rec['name'] for rec in json.loads(path.read_text(encoding='utf-8')))
-    for path in plugins.glob('*/*_Cell/*.json'):
-        name = head(path, NAME)
-        if name:
-            names.update({name, *name.split(', ')})
+    for name in cells:
+        names.update({name, *name.split(', ')})
     for path in plugins.glob('*/*_Dialogue/*.json'):
         names.add(head(path, TOPIC) or '')
     for term in json.loads(terms.read_text(encoding='utf-8'))['terms']:
@@ -236,7 +236,8 @@ def problems(layout: Tree, layer: str, maps: dict[str, list[Row]],
     """What `--check` fails on. The edge check reads the originals from
     `data`, the English Data Files."""
     plugins = layout.path(layer, 'plugins')
-    names = place_names(plugins, layout.path(layer, 'terms'))
+    names = place_names(plugins, layout.path(layer, 'terms'),
+                        cell_table.spanish_names(layer))
     out: list[str] = []
     for rows in maps.values():
         for row in rows:

@@ -12,10 +12,11 @@ those rows: UTF-8, LF, no BOM, one `english<TAB>spanish` row per cell, a
 line starting with `#` a comment, no header, rows sorted by the English name
 in code point order. It holds the interiors and named exteriors of the
 English masters whose shown name differs from the English, and nothing else
-(plan/261112-1733/D4). This module owns the table's format and rules: it
-reads and checks it. tools/tree/cel_files.py builds the `.cel` files from
-it with `parse`, apart from here because the build must not read the
-English dumps this gate reads (plan/261112-1826/D5).
+(plan/261112-1733/D4). This module owns the table's rules and checks them.
+The rows and their reader live in tools/tree/cell_table.py, which reads
+nothing but the table, so tools/tree/cel_files.py and the checks beside
+`align` can use them without the English dumps this gate reads
+(plan/261112-1826/D5, plan/261112-1915/D1).
 
 `check` is the gate, on the root layer. One line per problem:
 
@@ -40,7 +41,6 @@ Exit 1 on any problem.
 from __future__ import annotations
 
 import argparse
-import codecs
 import os
 import sys
 from collections import Counter
@@ -51,67 +51,14 @@ from typing import Any
 from tools.layout import tree
 from tools.tree import align
 from tools.tree import english as english_dumps
+# The table's rows and reader live in a module that reads nothing else, so
+# the build and the checks beside `align` can use them (plan/261112-1915/D1).
+from tools.tree.cell_table import PART, Problem, Row, parse  # noqa: F401
 
 ENCODING = "cp1252"
-COMMENT = "#"
-PART = "cell-names"
 
 Record = dict[str, Any]
 Grid = tuple[int, int]
-
-
-@dataclass(frozen=True)
-class Row:
-    """One cell: its English name as the masters spell it, the name shown."""
-    english: str
-    spanish: str
-    where: str
-
-
-@dataclass(frozen=True)
-class Problem:
-    kind: str
-    where: str
-    detail: str
-
-    def line(self) -> str:
-        return f"cell-names: {self.kind} {self.where} -- {self.detail}"
-
-
-def parse(data: bytes, name: str) -> tuple[list[Row], list[Problem]]:
-    """The rows of the table's bytes, and each break of its format (I0).
-
-    Its own reader: a key keeps its exact spelling, which a `.cel` key needs
-    (plan/261112-1733/D2), so no field is stripped or folded.
-    """
-    problems: list[Problem] = []
-    if data.startswith(codecs.BOM_UTF8):
-        problems.append(Problem("format", f"{name}:1", "starts with a byte order mark"))
-        data = data[len(codecs.BOM_UTF8):]
-    try:
-        text = data.decode("utf-8")
-    except UnicodeDecodeError as error:
-        return [], [*problems, Problem("format", name, f"not UTF-8 at byte {error.start}")]
-    lines = text.split("\n")
-    if lines and lines[-1] == "":
-        lines.pop()
-    rows: list[Row] = []
-    for number, body in enumerate(lines, 1):
-        where = f"{name}:{number}"
-        if body.endswith("\r"):
-            problems.append(Problem("format", where, "a CR LF line end"))
-            body = body[:-1]
-        if body.startswith(COMMENT):
-            continue
-        fields = body.split("\t")
-        if len(fields) != 2:
-            problems.append(Problem("format", where,
-                                    f"{len(fields)} fields, not english<TAB>spanish"))
-        elif not all(fields):
-            problems.append(Problem("format", where, "an empty field"))
-        else:
-            rows.append(Row(fields[0], fields[1], where))
-    return rows, problems
 
 
 # --- the masters' cells -------------------------------------------------------

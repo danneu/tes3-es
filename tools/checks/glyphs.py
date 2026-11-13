@@ -13,6 +13,9 @@ reports every character outside both sets, with the record that holds it:
   (references/openmw components/fontloader/fontloader.cpp#FontLoader::getFontForFace).
   Other strings that never reach the screen (ids, script source) are read
   too; that only makes the check stricter.
+- the Spanish cell names of the layer's cell-names table, located as
+  `Cell:<name>` (tools/tree/cell_table.py#texts): the game shows them from
+  the `.cel` files once the Cell records go back to English.
 - every non-comment line of the layer's l10n files.
 
 A plugin or ini file whose raw bytes show that none of its strings can
@@ -42,7 +45,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.layout import tree
-from tools.tree import markers, shared
+from tools.tree import cell_table, markers, shared
 
 EXEMPT: frozenset[str] = frozenset(' \t\r\n')
 FONT_TAG = re.compile(r'<font\b[^>]*>', re.IGNORECASE)
@@ -148,6 +151,11 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
                 record = dict(record, text=markers.shown(record['text']))
             for text in strings(record):
                 yield name, default_face(text)
+    # The Spanish cell names, which the game shows from the layer's `.cel`
+    # once the Cell records go back to English (tools/tree/cell_table.py,
+    # plan/261112-1915/D2).
+    for where, text in cell_table.texts(layer):
+        yield where, default_face(text)
     if layout.has(layer, 'l10n'):
         for path in sorted(p for p in layout.path(layer, 'l10n').rglob('*') if p.is_file()):
             for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):

@@ -164,7 +164,8 @@
   - esm-reverts skips exactly what cell-parity guards: `speaker_cell` is
     not in `INFO_IDS`, `norm_filters` drops Cell/NotCell filters, and
     GetPCCell/ShowMap literals are left to cell-parity (TOOL-0478).
-  - Eight tools read Spanish place names from Cell records for text
+  - Superseded by F11, whose second reading corrects this list. Eight
+    tools read Spanish place names from Cell records for text
     work. The hub is `tools/checks/spell.py#record_texts`, which feeds
     spell, variety, typography, replace and batch. The others are
     `sentence_case.py#sign_names`, `protect.py`, `name_forms.py`,
@@ -486,3 +487,83 @@
 - Next action: none before C1, which removes both the clones and the
   DELETED records. Do not fix the subrecord order meanwhile: that would
   empty rooms that untranslated plugins now reach furnished.
+
+### F11 -- who reads Spanish place names from Cell records (second reading of F4)
+
+- Status: observed by reads and read-only scratch runs; a reviewer added
+  glyphs. Supersedes F4's reader list.
+- Date and investigator: 2026-11-12; the subagent that drafted
+  `plan/261112-1915`, then its reviewer.
+- Commit and worktree state: f3547683 for the inventory and measurements,
+  rechecked at 97b4c207 for PO2 of the plan's first commit; dumps in
+  tmp/en from the last `align`.
+- Commands, inputs, or reproduction:
+  `rg -n -l "== ?['\"]Cell['\"]|'Cell'|\"Cell\"" tools --glob '*.py'`,
+  `rg -n -l "_Cell|speaker_cell|travel_destinations|Region" tools --glob '*.py'`,
+  `rg -n "record_texts" tools tests`,
+  `rg -n "Vocabulary\(|add_all\(|\.add\(rec" tools`,
+  `rg -n "Region|sDefaultCellname|sCell" tools --glob '*.py'`; each hit
+  read. Scratch scripts (not kept) loaded core's plugins with
+  `tools/tree/align.py#load_src_dirs`, the table, and the dumps with
+  `tools/tree/english.py#load`, and compared the names each source gives.
+- Observation, the readers. Six places take a place name from Cell
+  records for text work:
+  - `tools/checks/spell.py#record_texts`, its Cell branch: the words of
+    spell, variety and typography, and through typography the known
+    names of `tools/checks/name_forms.py#labels`.
+  - `tools/build/bookart.py#place_names`: the first name of every
+    `*_Cell` file, DELETED ones included, split at ", ".
+  - `tools/tree/protect.py#Vocabulary.add`, its Cell branch, DELETED
+    cells included: the protect lists of ctx and batch.
+  - `tools/edit/sentence_case.py#sign_names`: the Activator names sentence
+    case leaves alone.
+  - `tools/edit/changed.py#visible`, its Cell branch: `just changed`.
+  - `tools/checks/glyphs.py#texts`, which reads every string of every
+    plugin file with no regard to type.
+  Every other hit needs a cell's identity, which equals the master's after
+  C1: `tools/build/errata.py#find_cells` (it moves at C1 with the rows it
+  finds), the filter and condition readers (`speaker_sex.py#place`,
+  `layer_clash.py#split_logic`, `linkmap.py#SPEAKER`, topic_collisions,
+  topic_graph, link_marks, pfp leads, `align.py#cell_blind`, dupes, the
+  condition lines of ctx and batch), `glossary.py#master_texts` (English
+  names from the dumps), and the clone machinery C1, C2 and D1 remove.
+  Region names and `sDefaultCellname` reach spell, variety and typography
+  as aligned texts (`tools/tree/align.py#FIELDS`), and bookart reads the
+  Region records.
+- Observation, F4's list. `glossary.py` is no reader; `find_cells` needs
+  an identity; `record_texts` feeds no replace, batch or spell-batch tool;
+  `name_forms.py` reads typography's texts, not records; F4 missed glyphs
+  and the DELETED English names protect and bookart read.
+- Measurements (core, at f3547683):
+  - 2820 Cell records: 1620 live, 1200 DELETED. No live record is named
+    by a table key, exactly or folded; every DELETED one is (1196 names).
+    Every table value is a live record's name. The 92 other live names
+    keep their English name ("Balmora", "Vivec, Hlaalu").
+  - The masters' 1423 interiors and named exteriors give 1423 distinct
+    shown names through the table; no core record carries 97 of them.
+  - From the table's values instead of the records: the spell and variety
+    reports stay empty, typography and the name rules give the same
+    findings, all 43 bookart labels pass (26 of them only as the town
+    part of a value), and sentence case converts the same names. From
+    every shown name: spell meets 42 words no allow list holds, and the
+    name rules gain two "Arvs-Drelen" findings.
+  - Protect from every shown name only gains: 57 of the 97 occur, in about
+    389 texts (a whole-word count, not the `guarded` lists), among them
+    the short "Shara" (6), "Nammu" (9), "Shal" (3), "Sud" (1), "Mat" (0),
+    "Ansi" (0). It drops only DELETED English names, which no Spanish
+    text holds. From the table's values it would drop 67 kept names that
+    occur in 6171 texts.
+  - The name rules lose 40 labels (whole kept names and their comma
+    parts) when the kept names go; no finding changes.
+  - Loading the three dumps from the cache took 1.5 s.
+- Inference: tools that check text we wrote need the table's values; tools
+  that need every name a player reads need every shown name, which the
+  table and the masters give. Neither depends on a Spanish Cell record, so
+  neither changes at C1 except by the region rows.
+- Rerun at 97b4c207 (PO2 of the plan's first commit): the readers took
+  1326 distinct names from 1358 live records and now take the table's
+  1234 values, all among them; the 92 left out are the kept names, and
+  their words no allow list holds (Caldera, Mar, Mora, Plaza, Redoran,
+  Sil, Tel, Test, Vas, Vos) are words the dictionary knows, since both
+  spell reports are empty.
+- Next action: `plan/261112-1915`'s second commit (protect, sign names).

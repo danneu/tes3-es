@@ -62,7 +62,11 @@ class LayerTest(unittest.TestCase):
             "typography: name-form Npc:hort name: 'Hort Ledd' for 'Hort-Ledd' (1 vs 2)"])
 
     def test_a_cell_and_a_topic_may_spell_a_name_two_ways(self) -> None:
-        self.records('01_Cell.json', [{'type': 'Cell', 'id': 'Ald-ruhn', 'name': 'Ald-ruhn'}])
+        # The cell's name comes from the cell-names table (plan/261112-1915/D3);
+        # a cell that keeps its name has no row, so the town part of a
+        # renamed one gives the label.
+        write(self.tree.place('core', 'cell-names'),
+              'Ald-ruhn, Guild of Mages\tAld-ruhn, Gremio de Magos\n')
         self.records('02_Dialogue.json', topic(
             "Ald'ruhn", ('1', "Ald'ruhn queda al norte."), ('2', 'Ve a Ald-ruhn.')))
         self.assertEqual(self.run_check(), [])

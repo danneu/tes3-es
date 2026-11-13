@@ -65,6 +65,7 @@ from tools.checks import spell  # noqa: E402
 from tools.checks.literals import Rule, fold  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
+from tools.tree import cell_table  # noqa: E402
 from tools.tree.align import listed_key as listed  # noqa: E402
 
 
@@ -436,6 +437,7 @@ def main(argv=None):
     args = p.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer).id
+    explicit = bool(args.src_dirs)
     if not args.src_dirs:
         args.src_dirs = [str(d) for d in layout.plugin_dirs(layer)] + (
             [str(layout.path(layer, "ini"))] if layout.has(layer, "ini") else [])
@@ -486,8 +488,23 @@ def main(argv=None):
             skipped += 1
             continue
         rows.extend(kept_rows(found, kept_by, used))
+    # The Spanish cell names come from the cell-names table, not from Cell
+    # records (tools/tree/cell_table.py#texts, plan/261112-1915/D3); an
+    # explicit source list takes none, as it takes no store text.
+    for loc, text in [] if explicit else cell_table.texts(layer):
+        rtype, _, rid = loc.partition(":")
+        skipped_by, kept_by = listed(loc.lower(), skip), listed(loc.lower(), keep)
+        found = []
+        if skipped_by is None or kept_by is not None:
+            found = [(rtype, rid, "name", category, word, snippet(text, a, b))
+                     for a, b, word, category in text_hits(text)]
+        if skipped_by is not None:
+            kept_rows(found, kept_by, used)
+            skipped += 1
+            continue
+        rows.extend(kept_rows(found, kept_by, used))
 
-    stale = [keep[key] for key in keep if key not in used]
+    stale =[keep[key] for key in keep if key not in used]
 
     rows.sort(key=lambda r: (r[3], r[4].lower(), r[0], r[1]))
     with open(args.report, "w", encoding="utf-8") as f:

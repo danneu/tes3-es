@@ -1,8 +1,9 @@
 """Typography gates over the Spanish text a player reads.
 
 Reads what `tools/checks/spell.py#record_texts` reads (every translatable
-field, cell names, topic ids, the player-visible script literals) from the
-layer's own plugin and ini JSON, plus every value of the layer's l10n files
+field, topic ids, the player-visible script literals) from the layer's own
+plugin and ini JSON, plus the Spanish cell names of its cell-names table
+(tools/tree/cell_table.py#texts), every value of the layer's l10n files
 and the Spanish of its `voice-unscripted` table (tools/voice/unscripted.py)
 and of its video lines (tools/video/table.py), located as
 `Unscripted:<clip path>` and `Video:<video stem>/<line>`.
@@ -111,7 +112,7 @@ from typing import Any
 from tools.checks import name_forms, spell
 from tools.links import topics
 from tools.layout import tree
-from tools.tree import keeps, shared
+from tools.tree import cell_table, keeps, shared
 from tools.tree.english import load as load_english
 from tools.video import table as video_table
 from tools.voice import unscripted
@@ -517,6 +518,11 @@ def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
                     en = english.get((kind, rid, field, here),
                                      english.get((kind, rid, field, '')))
                 yield Text(record, field, value, en)
+    # The Spanish cell names come from the cell-names table, not from Cell
+    # records (tools/tree/cell_table.py#texts, plan/261112-1915/D3); the
+    # aligned table pairs no cell name, so none has its English here.
+    for record, name in cell_table.texts(layer):
+        yield Text(record, 'name', name, None)
     if layout.has(layer, 'l10n'):
         root = layout.path(layer, 'l10n')
         for path in sorted(p for p in root.rglob('*.yaml') if p.is_file()):

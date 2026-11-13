@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from typing import Any
 
+from fixture_layers import Declared, build, write
+
 from tools.edit import changed
 
 HELLO = 'core/Morrowind (es)/31_Dialogue/0001_Hello.json'
@@ -74,6 +76,21 @@ class ChangesTest(unittest.TestCase):
             [['core/Morrowind (es) DialogueInfo a 1 text', '  - Viejo.'],
              ['core/Morrowind (es) DialogueInfo a 2 text', '  + Nuevo.']])
 
+    def test_a_cell_records_name_is_no_visible_text(self) -> None:
+        # The shown name lives in the cell-names table (plan/261112-1915/D8).
+        cell = {'type': 'Cell', 'name': 'Balmora, Club del Consejo'}
+        self.assertEqual(shown([(HELLO, [cell])],
+                               [(HELLO, [dict(cell, name='Balmora, Club Consistorial')])]), [])
+
+    def test_a_cell_rename_is_one_change_of_its_table_row(self) -> None:
+        old = {'Balmora, Council Club': 'Balmora, Club del Consejo', 'Gone': 'Ido'}
+        new = {'Balmora, Council Club': 'Balmora, Club Consistorial', 'New': 'Nuevo'}
+        self.assertEqual([c.lines() for c in changed.row_changes('core/cell-names', old, new)], [
+            ['core/cell-names Cell Balmora, Council Club name',
+             '  - Balmora, Club del Consejo', '  + Balmora, Club Consistorial'],
+            ['core/cell-names Cell Gone name', '  - Ido'],
+            ['core/cell-names Cell New name', '  + Nuevo']])
+
     def test_a_long_text_shows_only_the_words_around_its_change(self) -> None:
         words = [f'palabra{n}' for n in range(80)]
         old, new = ' '.join(words), ' '.join(words[:40] + ['cambio'] + words[41:])
@@ -116,6 +133,17 @@ class GitTest(unittest.TestCase):
         old = changed.at_ref(self.root, 'HEAD', paths)
         self.assertEqual(sorted(old), [HELLO, OTHER])
         self.assertEqual(json.loads(old[OTHER]), [topic('b'), info('2', 'Adiós.')])
+
+    def test_a_table_row_edit_is_read_against_the_ref(self) -> None:
+        tree = build(self.root, Declared('core', masters=['M']))
+        table = tree.place('core', 'cell-names')
+        write(table, 'A\tA uno\nB\tBe\n')
+        self.git('add', '.')
+        self.git('commit', '-q', '-m', 'table')
+        write(table, 'A\tA dos\nB\tBe\n')
+        found = changed.table_changes(self.root, 'HEAD', tree)
+        self.assertEqual([c.lines() for c in found],
+                         [['core/cell-names Cell A name', '  - A uno', '  + A dos']])
 
 
 if __name__ == '__main__':

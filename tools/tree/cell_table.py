@@ -1,0 +1,131 @@
+"""The cell-names table as the tools read it: its rows and the Spanish names.
+
+A layer's `cell-names` part (tools/layout.py#PARTS) maps each cell whose
+shown name differs to that name: UTF-8, LF, no BOM, one
+`english<TAB>spanish` row per cell, a line starting with `#` a comment
+(plan/261112-1733/D1). tools/tree/cell_names.py checks it and
+tools/tree/cel_files.py writes the `.cel` files from it.
+
+A tool that needs a Spanish cell name takes it from here, never from a Cell
+record, whose name goes back to English at research/2 roadmap C1
+(plan/261112-1915/D1, D3). This module reads only the table: no English
+dump and no aligned table, so a check that runs beside `align` may call it
+(tools/checks/runner.py#BESIDE_ALIGN).
+"""
+from __future__ import annotations
+
+import codecs
+from dataclasses import dataclass
+from pathlib import Path
+
+from tools.layout import tree
+
+COMMENT = "#"
+PART = "cell-names"
+
+
+@dataclass(frozen=True)
+class Row:
+    """One cell: its English name as the masters spell it, the name shown."""
+    english: str
+    spanish: str
+    where: str
+
+
+@dataclass(frozen=True)
+class Problem:
+    kind: str
+    where: str
+    detail: str
+
+    def line(self) -> str:
+        return f"cell-names: {self.kind} {self.where} -- {self.detail}"
+
+
+class Refused(ValueError):
+    """The table cannot be read: one line per reason."""
+
+    def __init__(self, lines: list[str]) -> None:
+        super().__init__("\n".join(lines))
+        self.lines = lines
+
+
+def parse(data: bytes, name: str) -> tuple[list[Row], list[Problem]]:
+    """The rows of the table's bytes, and each break of its format (I0).
+
+    A key keeps its exact spelling, which a `.cel` key needs
+    (plan/261112-1733/D2), so no field is stripped or folded.
+    """
+    problems: list[Problem] = []
+    if data.startswith(codecs.BOM_UTF8):
+        problems.append(Problem("format", f"{name}:1", "starts with a byte order mark"))
+        data = data[len(codecs.BOM_UTF8):]
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as error:
+        return [], [*problems, Problem("format", name, f"not UTF-8 at byte {error.start}")]
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    rows: list[Row] = []
+    for number, body in enumerate(lines, 1):
+        where = f"{name}:{number}"
+        if body.endswith("\r"):
+            problems.append(Problem("format", where, "a CR LF line end"))
+            body = body[:-1]
+        if body.startswith(COMMENT):
+            continue
+        fields = body.split("\t")
+        if len(fields) != 2:
+            problems.append(Problem("format", where,
+                                    f"{len(fields)} fields, not english<TAB>spanish"))
+        elif not all(fields):
+            problems.append(Problem("format", where, "an empty field"))
+        else:
+            rows.append(Row(fields[0], fields[1], where))
+    return rows, problems
+
+
+def own_rows(layer: str | None) -> list[Row]:
+    """The rows of the layer's own table, none when it has no part of its
+    own (every mod layer until roadmap C2), or Refused naming each line the
+    reader cannot read: `parse` skips a broken row, which would drop it
+    unseen."""
+    layout = tree()
+    item = layout.layer(layer)
+    if not layout.has(item.id, PART):
+        return []
+    return read(layout.path(item.id, PART))
+
+
+def read(path: Path) -> list[Row]:
+    """The rows of the table at `path`, or Refused naming each broken line."""
+    rows, problems = parse(path.read_bytes(), path.name)
+    if problems:
+        raise Refused([problem.line() for problem in problems])
+    return rows
+
+
+def rows_of(layer: str | None) -> list[Row]:
+    """The root layer's rows for the `.cel` build, or Refused: a mod layer
+    gets its `.cel` at roadmap C2 (plan/261112-1826/D2, D9)."""
+    layout = tree()
+    item = layout.layer(layer)
+    if item.id != layout.root_id:
+        raise Refused([f"cel-files: {item.id} is not the root layer; a mod layer "
+                       "gets its .cel at roadmap C2"])
+    return read(layout.path(item.id, PART))
+
+
+def spanish_names(layer: str | None) -> list[str]:
+    """The Spanish cell names of the layer's own table, in table order: the
+    names a translator wrote, for the tools that check our text
+    (plan/261112-1915/D2). Refused on a row the reader cannot read."""
+    return [row.spanish for row in own_rows(layer)]
+
+
+def texts(layer: str | None) -> list[tuple[str, str]]:
+    """(location, Spanish name) for each of `spanish_names`, located as a
+    Cell record was, `Cell:<name>`, so a skip, keep or nofix row naming a
+    cell keeps matching (plan/261112-1915/D3)."""
+    return [(f"Cell:{name}", name) for name in spanish_names(layer)]
