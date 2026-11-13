@@ -97,6 +97,32 @@ class CellPlanTest(CellFixture):
                 with self.subTest(row=line):
                     self.assertEqual(self.kinds(line)[0], kind)
 
+    def test_a_row_on_an_interior_core_does_not_define_applies_to_the_masters(self) -> None:
+        # plan/261112-2155/D8: once core holds no Cell, a row names the master's interior.
+        master = self.english['Morrowind'][-2]
+        self.log(KEY_ROW.replace(SHOP, 'Shop'))
+        records, made = gen.generate('core')
+        self.assertEqual(records[1:], [head_of(master) | {
+            'references': [door(mast_index=1, key='key_shop')]}])
+        self.assertEqual([m[0] for m in records[0]['masters']],
+                         ['Morrowind.esm', 'Morrowind (es).esp'])
+        self.assertEqual(made.overrides[0].key, (gen.CELL, 'int:shop', 'morrowind.esm#7'))
+        self.assertEqual(self.problems(), [])
+
+    def test_core_s_interior_wins_over_the_masters_of_the_same_name(self) -> None:
+        self.english['Morrowind'][-2] = cell(SHOP, door(lock_level=10), crate())
+        self.write()
+        self.log(KEY_ROW)
+        records, _made = gen.generate('core')
+        self.assertEqual(records[1:], [head_of(self.shop) | {
+            'references': [door(mast_index=2, key='key_shop')]}])
+
+    def test_a_name_core_only_deletes_finds_no_master_interior(self) -> None:
+        self.objects[('Morrowind (es)', '30_Cell/0002_Shop.json')] = [
+            cell('Shop', door(mast_index=1)) | {'flags': 'DELETED'}]
+        self.write()
+        self.assertEqual(self.kinds(KEY_ROW.replace(SHOP, 'Shop')), ['missing'])
+
     def test_two_rows_on_one_reference_field_are_a_duplicate(self) -> None:
         self.assertIn('duplicate', self.kinds(KEY_ROW, KEY_ROW))
 

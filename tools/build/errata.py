@@ -782,19 +782,32 @@ def plugin_masters(directory: Path) -> list[str]:
 
 @dataclass
 class CellHit:
-    """One live interior of a core plugin directory: its record, and the
-    file each of its references belongs to (`owners`, by position)."""
+    """One live interior a Cell row may name: its record, and the file each
+    of its references belongs to (`owners`, by position). `plugin` and
+    `directory` are the core plugin the errata overrides it through: the
+    one that holds it, or for a master's interior the core plugin of that
+    master (`master_cells`)."""
     plugin: int
     directory: Path
     cell: Record
     owners: list[str]
 
 
+def ref_owners(rec: Record, masters: list[str], own: str) -> list[str]:
+    """The file each reference of a cell belongs to, by position: the
+    master its `mast_index` names, or `own` for 0."""
+    return [masters[i - 1] if 0 < i <= len(masters) else own
+            for i in (int(ref.get('mast_index') or 0) for ref in rec.get('references') or [])]
+
+
 def find_cells(dirs: list[Path], names: set[str]) -> dict[str, list[CellHit]]:
-    """Every live core interior named one of `names` (as core spells it),
-    by name, in load order. Only the files whose label
+    """Every live interior named one of `names`, by name, in load order, as
+    its last definition on core's chain spells it: core's interiors, and
+    for a name no core plugin defines, live or deleted, the masters'
+    (`master_cells`). Only the core files whose label
     (tools/tree/split.py#safe_name) could hold one are read."""
     found: dict[str, list[CellHit]] = {n: [] for n in names}
+    defined: set[str] = set()
     labels = {safe_name(n).lower() for n in names}
     for plugin, directory in enumerate(dirs if names else []):
         masters: list[str] | None = None
@@ -803,16 +816,43 @@ def find_cells(dirs: list[Path], names: set[str]) -> dict[str, list[CellHit]]:
                 continue
             for rec in json.loads(path.read_text(encoding='utf-8')):
                 if rec.get('type') != CELL or rec.get('name') not in found \
-                        or not is_interior(rec) or align.deleted(rec):
+                        or not is_interior(rec):
+                    continue
+                defined.add(str(rec['name']))
+                if align.deleted(rec):
                     continue
                 if masters is None:
                     masters = plugin_masters(directory)
-                own = f'{directory.name}.esp'
-                owners = [masters[i - 1] if 0 < i <= len(masters) else own
-                          for i in (int(ref.get('mast_index') or 0)
-                                    for ref in rec.get('references') or [])]
+                owners = ref_owners(rec, masters, f'{directory.name}.esp')
                 found[str(rec['name'])].append(CellHit(plugin, directory, rec, owners))
+    master_cells(dirs, names - defined, found)
     return found
+
+
+def master_cells(dirs: list[Path], names: set[str], found: dict[str, list[CellHit]]) -> None:
+    """Add to `found` each live interior of `names` in the English dumps of
+    the core plugins' masters, in load order. A hit's plugin is the core
+    plugin whose declared master the dump is, so the errata masters that
+    plugin as for core's own interiors (`header`); its references belong
+    to the files the dump's `mast_index` names. A dump `just align` has not
+    written is skipped: the row then finds nothing."""
+    if not names:
+        return
+    layout = tree()
+    for plugin, directory in enumerate(dirs):
+        master = layout.plugin_master(directory)
+        dump = layout.english(master)
+        if not dump.is_file():
+            continue
+        records: list[Record] = english_dumps.load(dump)
+        head = records[0] if records and records[0].get('type') == 'Header' else {}
+        masters = [str(m[0]) for m in head.get('masters') or []]
+        for rec in records:
+            if rec.get('type') != CELL or rec.get('name') not in names \
+                    or not is_interior(rec) or align.deleted(rec):
+                continue
+            owners = ref_owners(rec, masters, f'{master}.esm')
+            found[str(rec['name'])].append(CellHit(plugin, directory, rec, owners))
 
 
 @dataclass(frozen=True)
@@ -973,9 +1013,10 @@ def plan_object(row: Row, hits: list[Hit], by_record: dict[tuple[int, int, int],
 def plan_ref(row: Row, hits: list[CellHit], by_record: dict[tuple[int, int, int], 'Override'],
              out: Plan) -> None:
     """Apply one Cell row to a copy of core's reference (DEC-0626), or add
-    the problem that stops it. The row names an interior as core spells it
-    and one of its references by `refr_index`; the reference is the last
-    core plugin's definition of it."""
+    the problem that stops it. The row names an interior as its last
+    definition on core's chain spells it (`find_cells`) and one of its
+    references by `refr_index`; the reference is the last definition of
+    it there."""
     def problem(kind: str, detail: str) -> None:
         out.problems.append(Problem(kind, row.where(), detail))
     name = ref_field(row)
@@ -994,7 +1035,8 @@ def plan_ref(row: Row, hits: list[CellHit], by_record: dict[tuple[int, int, int]
         problem('same', 'was and now are equal')
         return
     if not hits:
-        problem('missing', 'no live interior of this name in core (as core spells it)')
+        problem('missing', 'no live interior of this name in core, nor in its masters where '
+                           'core defines none (as the last definition spells it)')
         return
     index = int(row.path[1])
     found = [(hit, pos, ref) for hit in hits

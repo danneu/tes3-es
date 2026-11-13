@@ -80,7 +80,10 @@ masters (`tools/tree/cell_table.py`). Slice B2 landed
 (`plan/261112-2029`, TOOL-0633): `esm-reverts` compares every cell value
 with the master's slot, copies and twins included, and every cell, path
 grid, Region and cell setting name; until C1 it counts each rename
-(core: `cell-value` 4684, `cell-rename` 3606). Next: a plan for C1.
+(core: `cell-value` 4684, `cell-rename` 3606). C1 runs by
+`plan/261112-2155`: its first commit lets an errata Cell row name an
+interior core does not override, which then resolves to the last
+master's; the revert itself is its second.
 
 ## Open owner calls
 
