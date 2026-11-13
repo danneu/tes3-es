@@ -52,26 +52,6 @@ the owner (`research/1/D4`). Script recompiling goes through a
 command-line tool in `danmw` (`research/1/D3`, roadmap B).
 `docs/VANILLA.md` lists each vanilla change and how to reverse it.
 
-### Cell names through `.cel` files
-
-Owned by `docs/research/2-cel-cell-names/`; its roadmap holds the slices
-and its index row names the next one. Since C1 (`plan/261112-2155`,
-DEC-0634) core's cells, regions and cell settings keep their masters'
-English names in every record and cell value, and the Spanish names
-reach the player only through the `.cel` rows the build writes from
-`layers/core/tables/cell-names.tsv` (1251 rows: interiors, named
-exteriors, the 16 regions and "Wilderness"). A rename edits its row.
-`esm-reverts` passes core with no cell excuse. The owner's game look at
-C1 (`plan/261112-2155/PO14`) passed on 2026-11-13. Since C2
-(`plan/261113-0007`, TOOL-0635) the mod layers keep their mods' cell
-names too, and their cell mapping code is gone: two mod tables, firemoth's (11 rows, "Región de
-Firemoth" among them) and areaeffectarrows' (1), feed their overlays'
-`.cel`. D1 (`plan/261113-0252`) deleted `rename_cell.py`, `cell-stubs`,
-`cell-refs` and `cell-parity`; `esm-reverts` fails any cell, path
-grid, landscape, region or cell setting in core. E1, the save note,
-is struck (research/2 D2): see "Saves from 0.0.7" below. Left: the
-owner's look (`plan/261113-0007/PO10`), then research/2 closes.
-
 ## Open owner calls
 
 Blocked or deferred work. Each item names its entry and who can unblock

@@ -1,7 +1,12 @@
 # The mod layers' cells keep their mods' English names
 
 Status: revision 2 (2026-11-13); both commits implemented 2026-11-13; the
-owner's game look (PO10) open. Slice C2 of
+owner's game look (PO10) passed (2026-11-13, OpenMW, current build) on
+all four steps: `coc "Firemoth, Keep"` worked and showed the Spanish
+name; `coc "Firemoth, Torreón"` failed; the island's region read "Región
+de Firemoth"; the arrows shop read "Vivec, Aradraen: Flechera" inside
+and on its door in the Foreign Quarter's Lower Waistworks, and the door
+worked both ways. Slice C2 of
 `docs/research/2-cel-cell-names/roadmap.md`. Follows C1
 (`docs/plans/impl/261112-2155-core-cells-english.md`, DEC-0634).
 TOOL-NNNN is the next free number (0635 on 2026-11-13). New files are
@@ -491,7 +496,8 @@ and the clone half of `esm-reverts`."
 ## Accepted risks
 
 - AR1. Saves made inside the 11 interiors on a clone build lose the
-  player's place (research/2 D2); E1 covers it.
+  player's place (research/2 D2); E1 was struck, since the owner chose
+  no player note (D2).
 - AR2. An English mod's own later edits to those interiors now merge into
   them. That is the point of the slice, but it changes play for anyone who
   layers another Firemoth mod.
@@ -532,7 +538,7 @@ and the clone half of `esm-reverts`."
 - The new tests of PO3, PO5 and PO7 are specified, not prototyped.
 - D14's second list (CellPairs, the clone half) was not deleted in the
   prototype.
-- PO10, the in-game look.
+- PO10, the in-game look (passed later, by the owner; see Status).
 - The speed of `just check` as a whole.
 
 ## Commit progress

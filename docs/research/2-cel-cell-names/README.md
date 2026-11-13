@@ -15,7 +15,8 @@ cell keeps its English id and only the shown name is Spanish.
 Until roadmap C1 a renamed interior was a Spanish clone beside DELETED
 records for every vanilla reference of the English cell. The owner chose
 to replace that with `.cel` (D1); since C1 core's cells keep their
-English names (DEC-0634), and the mod layers follow at C2. This doc finds what must be
+English names (DEC-0634), and since C2 the mod layers' cells keep their
+mods' names (TOOL-0635). This doc finds what must be
 true in game before the change, what the change deletes, and in what
 order it lands.
 
@@ -67,12 +68,20 @@ the map title, a world-map marker, a local-map door marker, the travel
 window and the save dialog, with the cell id still English. Rejected if
 any of those shows English and no row can fix it.
 
+Answered by F3, 2026-11-12: confirmed on every screen listed. The
+migrated tree showed it again at C1 and C2 (`plan/261112-2155/PO14`,
+`plan/261113-0007/PO10`).
+
 ### H2 -- an untranslated mod's edit to an interior lands in the cell the player enters
 
 With no clone, the mod's record and ours merge under one English id.
 Confirmed if an English plugin that adds an object to an un-renamed
 interior shows that object once, in the cell with the Spanish name (T4).
 Rejected if the object is missing or doubled.
+
+Answered by F6, 2026-11-12: confirmed. On the C1 tree, Desele's house
+showed PfP's and the arrows mod's edits once each
+(`plan/261112-2155/PO14`).
 
 ### H3 -- saves made on the clone build lose interior state on the `.cel` build
 
@@ -94,6 +103,10 @@ Confirmed if, on a tree with the renames reversed, `esm-reverts` passes
 with no mapped cell renames and `cell-parity` has nothing to compare (T2
 sizes this; the slice proves it).
 
+Answered by F13 and C2, 2026-11-13: confirmed. `esm-reverts` reports 0
+drift with no cell category in core and in every mod layer, and
+`cell-parity` is deleted (roadmap C1, C2, D1).
+
 ### H5 -- exterior names and the fallbacks work through `.cel` too
 
 A named exterior, a region name and `sDefaultCellname` all reach the
@@ -102,6 +115,10 @@ Spanish name for a named exterior cell whose record keeps its English
 name, even with an English plugin loaded after ours that overrides the
 cell (T1, T4).
 
+Answered by F3 and F6, 2026-11-12: confirmed for a named exterior and a
+region name. Region rows showed on the migrated tree too
+(`plan/261112-2155/PO14` step 5, `plan/261113-0007/PO10`).
+
 ## Candidate direction, pending evidence
 
 Each layer builds `<plugin>.cel` from one tracked table of
@@ -109,6 +126,7 @@ Each layer builds `<plugin>.cel` from one tracked table of
 builds the `.top` files. The plugins stop carrying clones, DELETED cells,
 stubs and rewritten cell arguments. A rename becomes a row edit. D1 holds
 the selection; the smoke test (T1) and the gate below verify it.
+Selected and shipped; see Outcome.
 
 ## Task ledger
 
@@ -225,16 +243,22 @@ the selection; the smoke test (T1) and the gate below verify it.
   (TOOL-0635). F14 is the rider evidence. Commit 2 deleted the mapping
   code (the mods cells module, the cell half of the renames, the
   `cell` override and the clone half of `esm-reverts`) with every built
-  file byte-identical. Open: the owner's look of
-  `plan/261113-0007/PO10`.
+  file byte-identical.
+- DONE: The owner's game look of `plan/261113-0007/PO10`, on 2026-11-13
+  on OpenMW and the current build, all four steps passed:
+  `coc "Firemoth, Keep"` worked and showed the Spanish name;
+  `coc "Firemoth, Torreón"` failed; the island's region read "Región de
+  Firemoth"; the arrows shop read "Vivec, Aradraen: Flechera" inside and
+  on its door in the Foreign Quarter's Lower Waistworks, and the door
+  worked both ways.
 - REJECTED: Roadmap E1, the save note. The owner chose on 2026-11-13 to
   write no note in `LEEME.txt` or the release notes, since nobody uses
   the mod yet (D2). F15 records what an old save does.
 - DONE: Roadmap D1, by `plan/261113-0252`: deleted `rename_cell.py`,
   `cell-stubs`, `cell-refs` and `cell-parity`; `esm-reverts` fails any
   cell, path grid, landscape, region or cell setting in core.
-- NEXT: the owner's look of C2 (`plan/261113-0007/PO10`). With it, the
-  doc can close.
+- DONE: Close, 2026-11-13. Every roadmap slice is checked off or struck,
+  every hypothesis is answered, and nothing waits on anyone.
 
 ## Rejected
 
@@ -262,23 +286,88 @@ save.
 
 ## Open questions and caveats
 
+At closing, each line below is either answered or a standing caveat that
+no work of this doc can remove.
+
 - Nothing in F1 has run in game. It is a source reading at one commit.
+  Answered: F3, F6 and the owner's looks at C1 and C2 ran it in game.
 - `%cell` in text and console output show the cell's own name, not the
   mapped one (F1). No core record uses `%cell` today; a mod's might.
+  Standing caveat.
 - A Lua mod that prints `cell.name` instead of `cell.displayName` shows
-  English.
+  English. Standing caveat.
 - Map keys are case-sensitive and exact (F1). Whether two cells can need
   the same key with different Spanish names is unchecked; T2 looks.
+  Answered by F4: no key needs two names and no two keys differ only by
+  case. A mod layer's record respelled in another case is not caught by
+  `esm-reverts`; STATUS.md holds that gap ("Case-only cell names in mod
+  layers").
 - The travel window's order and any other list sorted by cell name may
-  follow the English name. T1 looks.
+  follow the English name. T1 looks. Answered by F3: the travel list
+  follows the record's order, not the shown name.
 - Rebirth stays untranslated either way: its topics, item names and NPC
   names are separate from cell names. This doc removes the broken
   interiors, not the mixed language.
 - Vanilla reads `.cel` files too, for its localized releases, but what it
   does with one beside an English master is unknown. `1/H4` and the
   "Renamed cells in vanilla" line of `1/roadmap.md` assume the clones;
-  they need a second look if research 1 resumes after this lands.
+  they need a second look if research 1 resumes after this lands. Handed
+  to research 1: that roadmap line already says to recheck it against
+  this outcome on resuming.
 
 ## Outcome
 
-Investigation in progress.
+Closed on 2026-11-13. Shipped: every cell keeps its English id, and its
+Spanish name reaches the player only through a `.cel` row.
+
+What was learned:
+
+- OpenMW shows a `.cel` row wherever the interface shows a cell, region
+  or default cell name, and an English plugin's interior edits merge
+  into the cell under its Spanish name (F1, F3, F6). The travel list
+  keeps the record's order (F3).
+- OpenMW reads none of a DELETED cell's reference deletions, so every
+  clone-renamed interior existed twice (F10).
+- Rows combine across plugins and the first-loaded file wins a key (F7);
+  a rider's file is read only while its plugin is on (F14).
+- A save from 0.0.7 loads with no warning, then loses every renamed
+  interior's state, and its visited exteriors' doors fail for good
+  (F15). No change to the plugins can repair it.
+
+What graduated where:
+
+- DEC-0634: a cell, path grid, region, `sDefaultCellname`, `sStartCell`
+  and every cell value keep the English plugin's name; the Spanish name
+  is a row; no clone, DELETED cell or stub.
+- TOOL-0630 and TOOL-0632: core's table, `layers/core/tables/cell-names.tsv`,
+  checked by `cell-names`, and the tools that read Spanish place names
+  from it.
+- The `.cel` build: `tools/tree/cel_files.py` writes each plugin's file
+  from its layer's table, and the release ships it.
+- TOOL-0633: `esm-reverts` compares every cell value with its master,
+  and core holds no cell, path grid, landscape, region or cell setting.
+- TOOL-0635: a mod layer's cells keep its mod's names; firemoth's and
+  areaeffectarrows' `cell-names.tsv` feed their overlays' `.cel`.
+- Deleted (roadmap D1): `rename_cell.py`, `cell-stubs`, `cell-refs` and
+  `cell-parity`.
+
+What was rejected (see Rejected and D2, D3):
+
+- Region names kept Spanish in the records (D3 A): a mod's English
+  region filter would stop matching.
+- A save converter and an in-game Lua repair (D2 B, D): neither brings
+  back a dropped interior's state.
+- A player note on old saves (roadmap E1): nobody uses the mod yet.
+- Keeping the Spanish clones (D1 B).
+
+What would justify follow-up research:
+
+- A player reporting a broken 0.0.7 save (STATUS.md "Saves from
+  0.0.7"): reopen the converter or Lua repair under a new doc.
+- The case-only cell name gap in mod layers (STATUS.md "Case-only cell
+  names in mod layers"): `esm-reverts` folds case, so a mod layer's cell
+  respelled in another case would pass and lose its row. The fix is a
+  check, tracked there; a mod that ships such a respelling would be the
+  evidence to look further.
+- STATUS.md also tracks "Errata cell values go unchecked" (F13), a
+  check to add, not a question for this doc.

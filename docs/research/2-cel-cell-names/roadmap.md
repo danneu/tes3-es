@@ -110,7 +110,10 @@ inventory, whose counts no second reader has checked.
   11 rows and areaeffectarrows 1; 12 cells and 12 grids back to their
   English keys; `esm-reverts` 0 drift with no cell category in every
   layer; the mapping code gone. The owner's look
-  (`plan/261113-0007/PO10`) is open.
+  (`plan/261113-0007/PO10`) passed on 2026-11-13: `coc "Firemoth, Keep"`
+  showed the Spanish name, `coc "Firemoth, Torreón"` failed, the region
+  read "Región de Firemoth", and the arrows shop read "Vivec, Aradraen:
+  Flechera" inside and on its door, which worked both ways.
 
 ## D. Removal (D1; F4)
 
@@ -124,6 +127,8 @@ inventory, whose counts no second reader has checked.
   `docs/checks.md` that name it. C2 already deleted `cell-parity`'s mod
   branch and the clone half of `esm-reverts`. Observable:
   `just check` passes with those checks gone, and `just digest` passes.
+  Done by `plan/261113-0252`; `esm-reverts` also fails any landscape in
+  core.
 
 ## E. Release (D2)
 

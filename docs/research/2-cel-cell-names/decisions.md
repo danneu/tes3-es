@@ -2,8 +2,9 @@
 
 ### D1 -- where a Spanish cell name lives
 
-- Status: direction selected and verified in game (F3, F6); not yet
-  implemented.
+- Status: direction selected and verified in game (F3, F6); implemented
+  by roadmap A1 to D1 and verified in game on the migrated tree
+  (`plan/261112-2155/PO14`, `plan/261113-0007/PO10`, both 2026-11-13).
 - Evidence used: F1, F2, `1/F9`.
 - Candidate solutions:
   - A. `.cel` rows. Cells keep their English ids; each plugin ships a
@@ -81,7 +82,8 @@
 
 ### D3 -- region names and the default cell name
 
-- Status: selected, B; not yet implemented. T1 showed the `[cel 5]` row
+- Status: selected, B; implemented at roadmap C1 (DEC-0634, F13) and for
+  firemoth's region at C2 (TOOL-0635). T1 showed the `[cel 5]` row
   (F3), so the condition on B was met.
 - Evidence used: F1, F4.
 - Candidate solutions:
@@ -105,3 +107,6 @@
   rows. Their rows come from the Region records and the setting, since
   `pair_cells` misses three regions (F8).
 - Behavioral verification: pending, in roadmap C1.
+  - Done on 2026-11-13: the owner saw "Región de la Costa Amarga" west of
+    Seyda Neen (`plan/261112-2155/PO14` step 5) and "Región de Firemoth"
+    on the island (`plan/261113-0007/PO10`).
