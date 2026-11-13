@@ -213,6 +213,16 @@ class ReleaseTests(unittest.TestCase):
         stage.assert_not_called()
         self.assertEqual(calls, ['core', 'mod'])
 
+    def test_the_release_runs_every_check_and_reuses_none(self) -> None:
+        # A commit's `just precommit` may reuse stored results; the release's
+        # run is the full one that bounds a stale reused pass (TOOL-0440).
+        with patch.object(release.subprocess, 'run') as run:
+            run.return_value = subprocess.CompletedProcess([], 0)
+            self.assertEqual(release.run_checks('core'), 0)
+        command: list[str] = run.call_args.args[0]
+        self.assertEqual(command[1:], ['-m', 'tools.checks.runner', '--layer', 'core'])
+        self.assertNotIn('--reuse', command)
+
     def test_a_draft_is_refused_before_any_check(self) -> None:
         tree = build(self.root / 'draft', Declared('core'),
                      Declared('wip', parent='core', mod='W.esp', draft=True))

@@ -80,9 +80,9 @@ as `--layer <id>`; the default is `core`.
     just nexus-clip <shot> [...]    # a Nexus video shot, recorded in OpenMW (macOS)
     just nexus-reel                 # the Nexus video, joined from every shot's clip
     just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
-    just check [layer]              # the full check set, with a receipt
-    just check-quick [layer]        # reuses unchanged checks; never verifies
-    just precommit                  # just check, then just changed: run before a commit
+    just check [layer]              # the full check set: a release, a ratchet change
+    just check-quick [layer]        # the set, reusing results whose inputs are unchanged
+    just precommit                  # check-quick, then just changed: run before a commit
     nix develop -c just spell       # 0 unknown words
     just batch-extract / batch-apply    # the reviewed-batch round trip
     just run prepare|finish ...     # a batch run (TOOL-0345)
@@ -98,14 +98,17 @@ editing its row in its layer's `layers/<layer>/tables/cell-names.tsv`
 
 ## Checks
 
-`just check` runs the whole set (`tools/checks/runner.py#commands_for`) and
-must pass before every commit (TOOL-0526); `just precommit` runs it, then
-`just changed`. It rebuilds a stale mod layer itself, `check-quick` too,
+`just check` runs the whole set (`tools/checks/runner.py#commands_for`).
+`just check-quick` runs it too, but reuses each stored result whose inputs
+are unchanged (`tools/checks/cache.py`). `just precommit` runs
+`just check-quick`, then `just changed`, and must pass before every commit
+(TOOL-0526). The full `just check` is for a release, which runs it itself,
+and a ratchet change, which `--ratchet` refuses from a reused receipt
+(TOOL-0440). Both rebuild a stale mod layer,
 so no hand `just build <mod>` comes first (TOOL-0582). A mod layer has two
 products, its records and its plugin file, each with its own record; the
 voice tools rebuild only the records, and `just build <mod>` or a check
-run packs the plugin file (TOOL-0588). `just check-quick`
-is for fast feedback only. A reviewed finding is accepted by a row in the
+run packs the plugin file (TOOL-0588). A reviewed finding is accepted by a row in the
 layer's `keep/`; a row that excuses nothing fails its check.
 
 ## A batch run
@@ -133,8 +136,10 @@ A pass that edits many records against a written spec runs on
 
 Only when the owner asks. Every layer shares core's version.
 
-1. Bump `version` in `layers/core/layer.toml`; `just check`; commit.
-2. `just release`: every layer and the `tes3-es-completo` bundle must
+1. Bump `version` in `layers/core/layer.toml`; the full `just check`,
+   not `just precommit`; commit.
+2. `just release`, which runs the full set again and reuses nothing:
+   every layer and the `tes3-es-completo` bundle must
    come out `clean`. Commit the `releases.tsv` rows it writes, and push.
 3. Write the notes from `git log v<previous>..`: what a player would
    notice, a section per layer, Spanish first and the English under a

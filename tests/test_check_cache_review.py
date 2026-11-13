@@ -193,8 +193,8 @@ class ReviewFindingTests(CacheFixture):
 
 class SecondReviewTests(CacheFixture):
     """Stale passes a second review found (TOOLING 440). A full
-    `just check` never reuses a row, so these only keep
-    `just check-quick` from misleading."""
+    `just check` never reuses a row, so these keep `just check-quick`,
+    which a commit runs, from passing a stale result."""
 
     def test_a_module_imported_from_its_bytecode_is_keyed_by_its_source(self) -> None:
         source = self.root / 'fixturemod.py'

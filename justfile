@@ -253,12 +253,13 @@ en a b="" layer="":
 changed ref="HEAD":
     @python3 -m tools.edit.changed "{{ref}}"
 
-# The full check set, then every visible text the working tree (staged and
-# unstaged) changes against HEAD, for the committer to hold against the
-# owner's request; a failed check stops it (TOOL-0549).
-# Run before every commit: `just check`, then `just changed`.
+# The check set, reusing each stored result whose inputs are unchanged
+# (tools/checks/cache.py), then every visible text the working tree (staged
+# and unstaged) changes against HEAD, for the committer to hold against the
+# owner's request; a failed check stops it (TOOL-0549). Run before every
+# commit. A release and a ratchet change need the full `just check`.
 precommit:
-    just check
+    just check-quick
     @python3 -m tools.edit.changed HEAD
     @echo "precommit: confirm each record listed above is in the owner's request."
 
@@ -510,8 +511,8 @@ check layer="" out="":
     python3 -m tools.checks.runner --layer "{{layer}}" {{ if out == "" { "" } else { "--out " + quote(out) } }}
 
 # The check set reusing stored results whose inputs are unchanged
-# (tools/checks/cache.py): fast feedback while editing, not verification;
-# run `just check` before committing.
+# (tools/checks/cache.py): what `just precommit` runs. Only the full
+# `just check` verifies a release or a ratchet change.
 check-quick layer="":
     python3 -m tools.checks.runner --layer "{{layer}}" --reuse
 

@@ -867,8 +867,8 @@ tools write the data files; edit them by hand only where noted.
 - `just find "<text>" [layer]`: find the record of a phrase seen in game.
 - `just en [<type>] <id> [layer]`: a record's English and Spanish.
 - `just changed [ref]`: every visible text the working tree changes against
-  HEAD (or ref), old and new. `just precommit` runs `just check` and then
-  it, before a commit (TOOL-0549).
+  HEAD (or ref), old and new. `just precommit` runs `just check-quick` and
+  then it, before a commit (TOOL-0549).
 - `just ctx [<type>] <id> [--full] [--layer <id>]`: all the context for one
   record: note, terms, its errata, pfp-leads and keep rows with the entries
   they cite, speaker, filters, audience, journal, twins, links.

@@ -8,9 +8,9 @@ where one does not read another's output (`execute`), into a receipt that
 records the tree it verified and the outside inputs it read. Every check
 executes. With `--reuse` (`just check-quick`), a check whose inputs are all
 unchanged since a run where it executed and passed is not run again: its
-row names that run in `reused_from` (tools/checks/cache.py). That is fast
-feedback while editing, never verification: `--ratchet` refuses a receipt
-with a reused row, and only a full `just check` shows the tree passes.
+row names that run in `reused_from` (tools/checks/cache.py). That is what
+a commit runs (`just precommit`); a release runs every check, and
+`--ratchet` refuses a receipt with a reused row (TOOL-0440).
 Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 

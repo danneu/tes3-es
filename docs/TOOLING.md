@@ -379,24 +379,24 @@ Rejected: (1) A `twin` or `none` call per line: each ends in a full scan.
 an INFO id can sit in two topics. (3) Blocking apply on a missing verdict:
 the check set fails it.
 
-## TOOL-0440. Reuse never verifies (2026-10-21)
+## TOOL-0440. A commit passes on reused results; a release or ratchet on a full run (2026-10-21, amended 2026-11-13)
 
-Rule: A best-effort shortcut, such as reusing a check's earlier result,
-may speed feedback while editing (`just check-quick`), but never
-verifies a tree: only a full `just check` does. `--ratchet` refuses a
-receipt in which any row was reused, or whose rows cannot say
-(`tools/checks/runner.py#reused`). The refusal reads the rows, so no
-receipt-level flag can vouch.
+Rule: `just precommit` runs `just check-quick`, which reuses each stored
+result whose inputs are unchanged (`tools/checks/cache.py`). A release
+runs the full `just check` itself (`tools/build/release.py#run_checks`).
+`--ratchet` refuses a receipt with a reused row, or rows that cannot say
+(`tools/checks/runner.py#reused`); it reads the rows, so no receipt-level
+flag can vouch.
 
-Why: A trace sees only what Python's hooks see, so the cache can never
-prove it saw every input. Two reviews found fourteen holes, and each fix
-closed only one. A wrong pass is worse than a slow check.
+Why: A full run reran every check per commit (292 s wall); replaying the
+saved cache entries, a commit touching one tool or only docs reran about
+25 s of checks plus the unit tests. A stale pass can slip through a gap
+`tools/checks/cache.py` lists; the release's full run bounds it.
 
 Rejected:
-- Letting a reused row verify and closing holes as reviews find them:
-  nothing bounds the next hole.
-- A `--fresh` flag or `TES3ES_NO_REUSE`: with reuse off by default, they
-  only mislead.
+- A full run per commit: minutes each for a rare gap.
+- Reuse only for docs-only commits: a one-tool commit saves as much.
+- A reused row passing a release or ratchet: nothing bounds the next gap.
 
 ## TOOL-0448. Gates hold the doc rules, in the commit that breaks them (2026-10-22, extends DEC-0447)
 
@@ -886,10 +886,10 @@ Why: a no-change `just check-quick` spent 0.9 CPU-s on the end scan and 3.6 on l
 
 Rejected: mtime alone (a tool can set it back); a stat cache kept between runs (a full run should read every file it vouches for).
 
-## TOOL-0526. No pre-commit hook; the committer runs `just check` (2026-10-25)
+## TOOL-0526. No pre-commit hook; the committer runs `just precommit` (2026-10-25)
 
 Rule: The repository has no git hook. Before a commit, the committer runs
-a full `just check` and sees it pass. A receipt still records the tree it
+`just precommit` and sees it pass (TOOL-0440). A receipt still records the tree it
 verified and the outside inputs (`tools/checks/runner.py#execute`), and
 the unit tests still run git with every `GIT_*` variable removed and an
 isolated config.
@@ -1038,7 +1038,7 @@ Rejected: grouping builds by built text (a built plugin lags the edit being made
 
 ## TOOL-0549. `just changed` lists the text a commit would change (2026-10-28)
 
-Rule: `just changed [ref]` (`tools/edit/changed.py`) prints every player-visible text (text fields, Topic ids, interior cell names, script and store literals) that the working tree changes against `ref` (default HEAD) in every layer's plugins, mod stores and ini source: plugin, record, old text, new text. Records are compared per plugin directory, so a move between files is no change. `just precommit` runs `just check` and then `just changed`, ending with a line asking the committer to confirm each listed record is in the owner's request.
+Rule: `just changed [ref]` (`tools/edit/changed.py`) prints every player-visible text (text fields, Topic ids, interior cell names, script and store literals) that the working tree changes against `ref` (default HEAD) in every layer's plugins, mod stores and ini source: plugin, record, old text, new text. Records are compared per plugin directory, so a move between files is no change. `just precommit` runs `just check-quick` (TOOL-0440) and then `just changed`, ending with a line asking the committer to confirm each listed record is in the owner's request.
 
 Why: the owner wants to see side edits before a commit, and an advisory step is easy to skip; `git diff` of the JSON buries a changed line among escapes, ids and moved records.
 

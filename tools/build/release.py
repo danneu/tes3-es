@@ -449,7 +449,9 @@ def head(root: Path) -> str:
 
 
 def run_checks(layer: str) -> int:
-    """`just check <layer>`, which also builds what the release ships."""
+    """`just check <layer>`, which also builds what the release ships. A
+    full run, never `--reuse`: it bounds a stale pass a commit's reuse let
+    through (TOOL-0440)."""
     return subprocess.run([sys.executable, '-m', 'tools.checks.runner', '--layer', layer]
                           ).returncode
 
