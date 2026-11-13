@@ -16,12 +16,11 @@ commit subject ends in its `RUN-A###` token.
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.0.8 is the current one, published on GitHub on 2026-11-13
-(tag `v0.0.8`). It adds the official plugins in Spanish, the `.cel` place
-names and the lean mod patches. The public page is on Nexus Mods
-(https://www.nexusmods.com/morrowind/mods/60800), first published with
-0.0.7 on 2026-11-12: the core zip is the main file and the two mod zips
-are optional files; the owner uploads each release there. Every
+Release 0.0.8 is the current one: on 2026-11-13 it went up on GitHub
+(tag `v0.0.8`) and the owner uploaded it to Nexus Mods
+(https://www.nexusmods.com/morrowind/mods/60800), the core zip as the
+main file and the two mod zips as optional files. It adds the official
+plugins in Spanish, the `.cel` place names and the lean mod patches. Every
 layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
 
