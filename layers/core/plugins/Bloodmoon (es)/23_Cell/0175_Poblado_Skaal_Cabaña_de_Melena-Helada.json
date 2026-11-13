@@ -1,0 +1,1814 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Poblado Skaal, Cabaña de Melena-Helada",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3157537,
+        1061997773
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        40,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        40,
+        0
+      ],
+      "fog_color": [
+        33,
+        46,
+        48,
+        0
+      ],
+      "fog_density": 0.8
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 4479,
+        "id": "risi ice-mane",
+        "temporary": false,
+        "translation": [
+          52.230244,
+          -174.74934,
+          -224.9725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4480,
+        "id": "bk_BMtrial_unique",
+        "temporary": false,
+        "translation": [
+          304.9483,
+          293.3007,
+          -184.32994
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4481,
+        "id": "ex_S_door_rounded",
+        "temporary": false,
+        "translation": [
+          -70.69474,
+          -627.33997,
+          -130.3603
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -161064.28,
+            211083.52,
+            3040.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4482,
+        "id": "In_S_longhouse_med",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4483,
+        "id": "In_S_doorjam_rounded",
+        "temporary": true,
+        "translation": [
+          -8.0,
+          -632.0,
+          -124.68851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4484,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          614.4451,
+          -238.08101,
+          -156.68799
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4485,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          332.51126,
+          -321.8512,
+          -206.66228
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5876114
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4486,
+        "id": "light_logpile10",
+        "temporary": true,
+        "translation": [
+          -219.44463,
+          578.758,
+          -216.11987
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4487,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          333.49057,
+          -2.1366987,
+          -81.05538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.599999
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4488,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -63.212612,
+          503.67654,
+          -217.90459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4489,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -344.74374,
+          7.273837,
+          -217.90459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4490,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -307.67694,
+          102.47499,
+          31.592571
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683188
+        ],
+        "scale": 0.88000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4491,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          285.82504,
+          111.11453,
+          51.22739
+        ],
+        "rotation": [
+          0.10000002,
+          6.0831857,
+          3.283188
+        ],
+        "scale": 0.78000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4492,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          -330.82166,
+          -346.44528,
+          -72.30756
+        ],
+        "rotation": [
+          6.1831856,
+          0.7000001,
+          5.983186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4493,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -289.8826,
+          116.43181,
+          -27.624338
+        ],
+        "rotation": [
+          1.2000004,
+          0.6999995,
+          6.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4494,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -333.8128,
+          -398.0412,
+          -71.83613
+        ],
+        "rotation": [
+          1.1831868,
+          4.9168124,
+          2.3999991
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4495,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -296.56738,
+          121.56329,
+          12.568909
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.983186
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4496,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -334.66812,
+          -366.77402,
+          15.697398
+        ],
+        "rotation": [
+          6.1831856,
+          0.39999998,
+          0.08318677
+        ],
+        "scale": 1.6100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4497,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -323.6759,
+          -353.56705,
+          -25.050812
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4498,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          -377.6929,
+          77.38233,
+          -72.93769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4499,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -324.0787,
+          -391.18094,
+          -28.537556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8000002
+        ],
+        "scale": 1.32
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4500,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          59.24609,
+          590.8208,
+          -219.06964
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4501,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          323.42114,
+          227.26071,
+          -217.95303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4502,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          183.01979,
+          404.40515,
+          -229.59511
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.7831879
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4503,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          357.94226,
+          39.09619,
+          -214.18602
+        ],
+        "rotation": [
+          0.083185196,
+          3.3168128,
+          5.083186
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4504,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          -341.3426,
+          17.166096,
+          -180.84267
+        ],
+        "rotation": [
+          0.0,
+          3.1415927,
+          4.6831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4505,
+        "id": "furn_rug_whitewolf",
+        "temporary": true,
+        "translation": [
+          228.6737,
+          325.2064,
+          -182.35245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.98
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4506,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          349.50867,
+          -303.6777,
+          -169.88171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4507,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -214.85796,
+          607.2732,
+          36.05548
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6292021
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4508,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -276.22916,
+          272.63733,
+          -224.05531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0831869
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4509,
+        "id": "furn_de_p_shelf_02",
+        "temporary": true,
+        "translation": [
+          -381.84232,
+          107.15096,
+          -90.28297
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4510,
+        "id": "furn_de_p_bookshelf_01",
+        "temporary": true,
+        "translation": [
+          -358.53253,
+          -364.24255,
+          -161.20383
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831882
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4511,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          339.776,
+          426.60278,
+          -215.89218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7
+        ],
+        "scale": 1.11
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4512,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          340.7068,
+          425.6978,
+          -173.5893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4513,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -331.0601,
+          -490.34787,
+          -37.112324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.5831857
+        ],
+        "scale": 0.76000005,
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4514,
+        "id": "Furn_S_tapestry02",
+        "temporary": true,
+        "translation": [
+          -390.12027,
+          -100.72349,
+          -71.79749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4515,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          341.0991,
+          -4.5088573,
+          -66.52331
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4999992
+        ],
+        "scale": 1.0500001,
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4516,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -325.16702,
+          -492.64047,
+          -48.994423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1000001
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4517,
+        "id": "potion_nord_mead",
+        "temporary": true,
+        "translation": [
+          -360.2497,
+          -313.42487,
+          -105.454094
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4518,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          312.8861,
+          -358.65686,
+          -157.5792
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4519,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          320.8,
+          -263.1293,
+          -171.96689
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4520,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          312.19357,
+          -305.1631,
+          -173.45938
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4521,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          347.09702,
+          -382.63058,
+          -159.72017
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4522,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          306.13174,
+          -254.24022,
+          -172.57927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000001
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4523,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          -41.335426,
+          -1.3813219,
+          -25.11518
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5831872
+        ],
+        "scale": 1.0500001,
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4524,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          338.29294,
+          -254.04787,
+          -165.51015
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4525,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          242.39436,
+          326.08292,
+          -204.96658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4526,
+        "id": "active_de_p_bed_14",
+        "temporary": true,
+        "translation": [
+          237.52817,
+          544.793,
+          -204.96658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4527,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          222.77927,
+          545.828,
+          -180.54407
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783187
+        ],
+        "scale": 1.0300001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4528,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          -265.73322,
+          288.1203,
+          -218.85855
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.570796
+        ],
+        "scale": 0.97
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4529,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          -276.5459,
+          -568.0326,
+          -219.2304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4530,
+        "id": "potion_nord_mead",
+        "temporary": true,
+        "translation": [
+          -355.34933,
+          -292.9681,
+          -104.997765
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4531,
+        "id": "misc_com_wood_fork",
+        "temporary": true,
+        "translation": [
+          346.57065,
+          -281.9643,
+          -172.57927
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.8831854
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4532,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          335.8094,
+          -293.65683,
+          -170.02545
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4999994
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4533,
+        "id": "furn_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -365.27872,
+          -127.09663,
+          -196.0077
+        ],
+        "rotation": [
+          0.39999992,
+          4.783187,
+          0.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4534,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          349.35092,
+          -317.52643,
+          -169.88171
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.183186
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4535,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          -30.649881,
+          -204.2084,
+          -38.83475
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4536,
+        "id": "misc_com_wood_spoon_02",
+        "temporary": true,
+        "translation": [
+          -363.70844,
+          -391.06857,
+          -150.20975
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4537,
+        "id": "misc_com_wood_knife",
+        "temporary": true,
+        "translation": [
+          -349.02884,
+          -377.18842,
+          -150.09364
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683188
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4538,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -364.14297,
+          -369.082,
+          -142.89795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4831882
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4539,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          -357.44855,
+          -351.2233,
+          -142.89795
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4540,
+        "id": "Misc_Com_Pitcher_Metal_01",
+        "temporary": true,
+        "translation": [
+          -349.74927,
+          -315.33987,
+          -136.47693
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4541,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -349.8206,
+          -438.289,
+          -147.80199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4542,
+        "id": "misc_com_wood_bowl_04",
+        "temporary": true,
+        "translation": [
+          -362.47488,
+          -413.31427,
+          -144.76007
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4543,
+        "id": "misc_com_wood_bowl_03",
+        "temporary": true,
+        "translation": [
+          -367.4199,
+          -443.04034,
+          -147.80199
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4544,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -366.216,
+          -425.84152,
+          -188.43323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4545,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -358.59235,
+          -443.15778,
+          -188.55936
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4546,
+        "id": "misc_com_wood_cup_01",
+        "temporary": true,
+        "translation": [
+          -349.96164,
+          -431.65494,
+          -188.43323
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4547,
+        "id": "misc_de_basket_01",
+        "temporary": true,
+        "translation": [
+          -359.5065,
+          -375.33325,
+          -194.99042
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.583188
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4548,
+        "id": "com_basket_01_empty",
+        "temporary": true,
+        "translation": [
+          -351.4126,
+          -236.57423,
+          -201.35806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4549,
+        "id": "com_basket_01_ingredien",
+        "temporary": true,
+        "translation": [
+          337.17493,
+          -462.63235,
+          -201.35806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4550,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          305.33163,
+          -587.68915,
+          -201.35806
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4551,
+        "id": "ex_S_window",
+        "temporary": true,
+        "translation": [
+          -195.34193,
+          -661.66077,
+          -45.63718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2533917
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4552,
+        "id": "ex_S_window",
+        "temporary": true,
+        "translation": [
+          184.06088,
+          -657.9759,
+          -45.63718
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2533917
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4553,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          312.76218,
+          544.04584,
+          -177.85791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4554,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          313.60748,
+          321.1653,
+          -177.85791
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4555,
+        "id": "com_chest_02_lev_gold",
+        "temporary": true,
+        "translation": [
+          296.45505,
+          431.1211,
+          -215.60117
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4556,
+        "id": "bk_PigChildren",
+        "temporary": true,
+        "translation": [
+          324.42126,
+          225.1866,
+          -196.4537
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000001
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4557,
+        "id": "light_de_candle_03_64",
+        "temporary": true,
+        "translation": [
+          324.14426,
+          221.70334,
+          -189.52647
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4558,
+        "id": "bk_yellowbookofriddles",
+        "temporary": true,
+        "translation": [
+          -379.80554,
+          118.36512,
+          -78.30833
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4559,
+        "id": "misc_com_bottle_02",
+        "temporary": true,
+        "translation": [
+          -359.18192,
+          -430.49442,
+          -89.45949
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4560,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -355.57993,
+          -299.4355,
+          -194.62053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4561,
+        "id": "misc_com_metal_plate_04",
+        "temporary": true,
+        "translation": [
+          -368.50293,
+          -327.90887,
+          -194.62053
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2831883
+        ],
+        "owner": "risi ice-mane",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4562,
+        "id": "ex_S_window_closed",
+        "temporary": true,
+        "translation": [
+          404.02612,
+          -151.98694,
+          -37.914238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4563,
+        "id": "ex_S_window_closed",
+        "temporary": true,
+        "translation": [
+          405.2946,
+          -267.45145,
+          -37.914238
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.683187
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4564,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          194.3296,
+          -313.82004,
+          -230.72746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.96
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4565,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          -388.90024,
+          374.17886,
+          -55.286873
+        ],
+        "rotation": [
+          1.5707964,
+          1.5707964,
+          0.0
+        ],
+        "scale": 1.4100001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4566,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -400.7937,
+          324.3018,
+          15.596427
+        ],
+        "rotation": [
+          1.6000001,
+          1.5707964,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4567,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          -237.17538,
+          -317.27097,
+          -230.72746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999995
+        ],
+        "scale": 1.96
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4568,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          -214.728,
+          441.7364,
+          -230.72746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6
+        ],
+        "scale": 1.96
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4569,
+        "id": "furn_rug_redwolf",
+        "temporary": true,
+        "translation": [
+          91.54076,
+          503.2191,
+          -234.04308
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.370796
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4570,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -397.75818,
+          424.75797,
+          10.466301
+        ],
+        "rotation": [
+          1.6000001,
+          1.5707964,
+          6.268584
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4571,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          78.93307,
+          212.32422,
+          -39.389725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4572,
+        "id": "Furn_rug_bearskin",
+        "temporary": true,
+        "translation": [
+          29.960983,
+          309.00977,
+          -230.72746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "scale": 1.96
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Poblado Skaal, Cabaña de Melena-Helada",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 9
+    },
+    "points": [
+      {
+        "location": [
+          -22,
+          -520,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          189,
+          -371,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          203,
+          -19,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          8,
+          147,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          46,
+          344,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -162,
+          316,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -190,
+          -6,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -249,
+          -324,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          -8,
+          -264,
+          -231
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      }
+    ],
+    "connections": "KLUv/QBYNQIAdAIgAAAAAQAAAAcAAAAIAAcAAAACAQMEAAAABQAAAAYFBAEAAgcAAAAMADdZZpwHbPxkN2EubvZbyQxkeTPLSr4zszYAJQ=="
+  }
+]

@@ -1,0 +1,3870 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Mournhold, Librera",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3223332,
+        1056964608
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        86,
+        66,
+        58,
+        0
+      ],
+      "sunlight_color": [
+        26,
+        23,
+        21,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.5
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 2221,
+        "id": "Bedal Alen",
+        "temporary": false,
+        "translation": [
+          137.79077,
+          301.89206,
+          -97.08237
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2222,
+        "id": "Sanaso Sarothran",
+        "temporary": false,
+        "translation": [
+          -14.062726,
+          285.80164,
+          -369.22485
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2223,
+        "id": "In_MH_door_01",
+        "temporary": false,
+        "translation": [
+          -0.13179708,
+          -143.99757,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "destination": {
+          "translation": [
+            2101.5554,
+            1389.5426,
+            142.2774
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7999997
+          ],
+          "cell": "Mournhold, Gran Bazar"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2224,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2225,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          255.99998,
+          256.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2226,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          255.99997,
+          4.5776367e-05,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2227,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -3.0517578e-05,
+          4.5776367e-05,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2228,
+        "id": "in_MH_int_corner_02",
+        "temporary": true,
+        "translation": [
+          -1.5258789e-05,
+          256.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2229,
+        "id": "in_MH_int_entrance_01",
+        "temporary": true,
+        "translation": [
+          2.4922518e-05,
+          6.1035156e-05,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2230,
+        "id": "in_MH_doorjamb_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          -128.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2231,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2232,
+        "id": "in_MH_int_stairs_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.00006,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2233,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          512.00006,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2234,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2235,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          256.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2236,
+        "id": "in_MH_int_center_01",
+        "temporary": true,
+        "translation": [
+          -1.5258789e-05,
+          256.00006,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415925
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2237,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          255.99998,
+          256.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707966
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2238,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          255.99997,
+          4.5776367e-05,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2239,
+        "id": "in_MH_int_wall_01",
+        "temporary": true,
+        "translation": [
+          0.0,
+          512.0,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2240,
+        "id": "in_MH_int_corner_01",
+        "temporary": true,
+        "translation": [
+          -256.00006,
+          0.00010681152,
+          -256.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2241,
+        "id": "in_MH_window_01",
+        "temporary": true,
+        "translation": [
+          221.02444,
+          -94.53745,
+          -254.61305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2242,
+        "id": "in_MH_int_rail_01",
+        "temporary": true,
+        "translation": [
+          -256.0,
+          256.00006,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2243,
+        "id": "chest_small_01_gold_25",
+        "temporary": true,
+        "translation": [
+          93.666954,
+          208.15227,
+          -312.67676
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.785005
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2244,
+        "id": "Furn_De_Bar_03",
+        "temporary": true,
+        "translation": [
+          96.0,
+          160.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2245,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          96.0,
+          288.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2246,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          96.0,
+          224.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2247,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          96.0,
+          352.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2248,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -46.151524,
+          591.7246,
+          -292.059
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2249,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          -52.349224,
+          590.6169,
+          -292.059
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2250,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -27.465822,
+          589.85406,
+          -291.059
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2251,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -40.057774,
+          591.0161,
+          -291.05902
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2252,
+        "id": "bk_Anticipations",
+        "temporary": true,
+        "translation": [
+          -33.873688,
+          591.7675,
+          -291.059
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2253,
+        "id": "bk_reflectionsoncultworship...",
+        "temporary": true,
+        "translation": [
+          21.175688,
+          581.0285,
+          -336.59613
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2254,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -15.488022,
+          590.14465,
+          -291.95895
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2255,
+        "id": "bk_specialfloraoftamriel",
+        "temporary": true,
+        "translation": [
+          -21.453484,
+          590.38837,
+          -291.95895
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2256,
+        "id": "bk_tamrielicreligions",
+        "temporary": true,
+        "translation": [
+          -9.121566,
+          589.84265,
+          -292.059
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2257,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          25.25221,
+          595.9055,
+          -303.42596
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2258,
+        "id": "bk_MixedUnitTactics",
+        "temporary": true,
+        "translation": [
+          24.29329,
+          589.1338,
+          -295.78705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583187
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2259,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          24.47847,
+          589.55756,
+          -289.78345
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2260,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          83.42373,
+          589.3551,
+          -308.06226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2261,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          58.709785,
+          596.56195,
+          -291.95898
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2262,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          65.12993,
+          595.4477,
+          -291.95898
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2263,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          71.258644,
+          589.59863,
+          -289.559
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2264,
+        "id": "misc_de_pot_redware_01",
+        "temporary": true,
+        "translation": [
+          -62.81073,
+          587.16034,
+          -308.06226
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2265,
+        "id": "bk_BiographyBarenziah1",
+        "temporary": true,
+        "translation": [
+          -62.624508,
+          592.49927,
+          -336.59613
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2266,
+        "id": "bk_BiographyBarenziah2",
+        "temporary": true,
+        "translation": [
+          -56.318893,
+          593.2557,
+          -336.59613
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2267,
+        "id": "bk_BiographyBarenziah3",
+        "temporary": true,
+        "translation": [
+          -50.135544,
+          592.6995,
+          -336.59613
+        ],
+        "rotation": [
+          0.0,
+          4.712389,
+          4.712389
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2268,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -72.01676,
+          583.2622,
+          -356.09933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2269,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          -39.487022,
+          587.11414,
+          -356.09933
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2270,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          46.874706,
+          593.2003,
+          -347.08472
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.2831874
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2271,
+        "id": "bk_wildelves",
+        "temporary": true,
+        "translation": [
+          49.455822,
+          593.434,
+          -353.09128
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.783186
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2272,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          47.53175,
+          591.4816,
+          -341.8444
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831866
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2273,
+        "id": "bk_BrothersOfDarkness",
+        "temporary": true,
+        "translation": [
+          3.0980358,
+          587.1405,
+          -353.0913
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7683716e-07
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2274,
+        "id": "Misc_DE_pot_redware_03",
+        "temporary": true,
+        "translation": [
+          3.5102072,
+          580.3342,
+          -350.08536
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2275,
+        "id": "light_de_candle_05",
+        "temporary": true,
+        "translation": [
+          302.32834,
+          512.95123,
+          -246.57797
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2276,
+        "id": "chest_small_01_gold_25",
+        "temporary": true,
+        "translation": [
+          -8.788235,
+          591.5146,
+          -251.47145
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2277,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          335.79102,
+          188.92105,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2278,
+        "id": "bk_Mysticism",
+        "temporary": true,
+        "translation": [
+          335.09033,
+          195.24338,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2279,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          335.63428,
+          201.7349,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2280,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          328.94016,
+          296.7796,
+          -257.52213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2281,
+        "id": "bk_truenatureoforcs",
+        "temporary": true,
+        "translation": [
+          329.45383,
+          228.14279,
+          -254.30766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.4000006
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2282,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          331.76047,
+          226.3616,
+          -242.28363
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.883187
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2283,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          329.05746,
+          225.81845,
+          -248.29666
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2284,
+        "id": "bk_PigChildren",
+        "temporary": true,
+        "translation": [
+          336.368,
+          323.70013,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2285,
+        "id": "bk_PigChildren",
+        "temporary": true,
+        "translation": [
+          335.9835,
+          308.12518,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2286,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          338.2065,
+          315.85593,
+          -227.91936
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2287,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          331.85608,
+          178.35696,
+          -257.52213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2288,
+        "id": "misc_de_pot_redware_04",
+        "temporary": true,
+        "translation": [
+          331.14816,
+          340.22852,
+          -257.52213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2289,
+        "id": "bk_vampiresofvvardenfell1",
+        "temporary": true,
+        "translation": [
+          327.8153,
+          194.94746,
+          -299.17584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2290,
+        "id": "bk_wildelves",
+        "temporary": true,
+        "translation": [
+          325.77185,
+          201.39351,
+          -305.18002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2291,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          330.96826,
+          198.41951,
+          -293.17538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2292,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          327.99197,
+          336.9102,
+          -307.81293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004,
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2293,
+        "id": "bk_nchunaksfireandfaith",
+        "temporary": true,
+        "translation": [
+          331.401,
+          203.2436,
+          -286.41556
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2294,
+        "id": "bk_OriginOfTheMagesGuild",
+        "temporary": true,
+        "translation": [
+          331.05722,
+          272.24747,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2295,
+        "id": "bk_OriginOfTheMagesGuild",
+        "temporary": true,
+        "translation": [
+          331.37448,
+          265.99634,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2296,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          333.3718,
+          298.5665,
+          -298.61423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.70000005
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2297,
+        "id": "bk_AedraAndDaedra",
+        "temporary": true,
+        "translation": [
+          331.80978,
+          293.6041,
+          -304.61465
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2298,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          325.44595,
+          324.99307,
+          -288.3097
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2299,
+        "id": "misc_de_pot_blue_02",
+        "temporary": true,
+        "translation": [
+          329.12625,
+          252.38539,
+          -307.81293
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 0.83000004,
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2300,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          331.43347,
+          203.98877,
+          -346.55402
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2301,
+        "id": "bk_AnnotatedAnuad",
+        "temporary": true,
+        "translation": [
+          332.4889,
+          205.98895,
+          -352.84195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2302,
+        "id": "bk_onoblivion",
+        "temporary": true,
+        "translation": [
+          330.69495,
+          203.74088,
+          -341.31372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2303,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          331.67737,
+          256.87448,
+          -339.74673
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2304,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          325.77982,
+          343.29636,
+          -355.85
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2305,
+        "id": "bk_ChildrenOfTheSky",
+        "temporary": true,
+        "translation": [
+          331.73462,
+          250.58989,
+          -339.74673
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2306,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          330.8212,
+          285.6481,
+          -347.60162
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.583186
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2307,
+        "id": "bk_ChangedOnes",
+        "temporary": true,
+        "translation": [
+          331.75797,
+          284.23325,
+          -352.84195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2308,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          334.2554,
+          333.05942,
+          -336.3468
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2309,
+        "id": "bk_vivecandmephala",
+        "temporary": true,
+        "translation": [
+          334.11197,
+          326.99905,
+          -336.3468
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2310,
+        "id": "misc_de_pot_green_01",
+        "temporary": true,
+        "translation": [
+          324.91748,
+          240.32463,
+          -355.85
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2311,
+        "id": "bk_yellowbookofriddles",
+        "temporary": true,
+        "translation": [
+          329.5641,
+          230.0464,
+          -336.3468
+        ],
+        "rotation": [
+          4.712389,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2312,
+        "id": "bk_ABCs",
+        "temporary": true,
+        "translation": [
+          336.60886,
+          329.75525,
+          -241.51886
+        ],
+        "rotation": [
+          4.712389,
+          6.2831855,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2313,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          -96.0,
+          160.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2314,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          -32.0,
+          160.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2315,
+        "id": "Furn_De_Bar_01",
+        "temporary": true,
+        "translation": [
+          32.0,
+          160.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2316,
+        "id": "Furn_De_Bar_04",
+        "temporary": true,
+        "translation": [
+          96.0,
+          416.0,
+          -352.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "owner": "dorisa darvel",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2317,
+        "id": "light_de_candle_05",
+        "temporary": true,
+        "translation": [
+          80.34174,
+          265.15625,
+          -308.03262
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2318,
+        "id": "furn_de_tapestry_07",
+        "temporary": true,
+        "translation": [
+          -108.888306,
+          258.13657,
+          -177.33273
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6415927
+        ],
+        "scale": 0.84000003
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2319,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          330.50198,
+          -68.7779,
+          -181.40466
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.4831862
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2320,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          315.30118,
+          -53.944454,
+          -250.0822
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0750001
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2321,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -314.39008,
+          -52.436028,
+          -250.52788
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.7750003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2322,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -331.05847,
+          -65.59892,
+          -181.85033
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2323,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          323.18045,
+          588.4569,
+          -181.54185
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831878
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2324,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          317.00293,
+          488.83694,
+          -339.7467
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2325,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          331.41718,
+          476.25037,
+          -339.7467
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2326,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          328.11685,
+          483.5245,
+          -339.7467
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2327,
+        "id": "bk_ArcturianHeresy",
+        "temporary": true,
+        "translation": [
+          320.54263,
+          483.16254,
+          -339.7467
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2328,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          294.25986,
+          511.3621,
+          -339.84677
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2329,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          313.68332,
+          496.42245,
+          -339.84674
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2330,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          309.65375,
+          502.13226,
+          -339.84677
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2331,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          303.796,
+          504.10352,
+          -339.84677
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2332,
+        "id": "bk_ChildrensAnuad",
+        "temporary": true,
+        "translation": [
+          299.5976,
+          509.2097,
+          -339.84677
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2333,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          310.705,
+          505.5442,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2334,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          335.9092,
+          487.83286,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2335,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          330.3345,
+          490.348,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2336,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          324.78207,
+          493.58243,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2337,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          321.35526,
+          500.22864,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2338,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          315.2233,
+          501.34802,
+          -290.80966
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2339,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          216.17354,
+          566.2142,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2340,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          236.35562,
+          547.1679,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2341,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          231.2419,
+          550.7924,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2342,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          226.8382,
+          556.74133,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2343,
+        "id": "bk_LivesOfTheSaints",
+        "temporary": true,
+        "translation": [
+          221.86562,
+          561.19135,
+          -290.8097
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2344,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          208.6683,
+          564.7974,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2345,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          190.39034,
+          569.5472,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2346,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          203.79771,
+          568.92676,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2347,
+        "id": "bk_legionsofthedead",
+        "temporary": true,
+        "translation": [
+          196.8099,
+          567.9997,
+          -291.70963
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          6.2831855
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2348,
+        "id": "misc_com_bottle_12",
+        "temporary": true,
+        "translation": [
+          261.06158,
+          539.1236,
+          -339.9991
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2349,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          285.4609,
+          518.0169,
+          -337.9748
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2350,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          300.2006,
+          515.18463,
+          -290.91187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.683186
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2351,
+        "id": "Misc_Com_Bottle_14",
+        "temporary": true,
+        "translation": [
+          300.751,
+          503.06635,
+          -290.91187
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2352,
+        "id": "misc_skull00",
+        "temporary": true,
+        "translation": [
+          245.78069,
+          545.6252,
+          -301.76767
+        ],
+        "rotation": [
+          0.0,
+          5.5977874,
+          0.2707962
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2353,
+        "id": "misc_de_pot_blue_01",
+        "temporary": true,
+        "translation": [
+          315.67535,
+          500.50632,
+          -257.52213
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2354,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          325.07034,
+          495.22272,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2355,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          328.37946,
+          487.76385,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2356,
+        "id": "bk_MysteriousAkavir",
+        "temporary": true,
+        "translation": [
+          331.48245,
+          480.24255,
+          -233.77135
+        ],
+        "rotation": [
+          4.712389,
+          5.1836276,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2357,
+        "id": "misc_de_goblet_02",
+        "temporary": true,
+        "translation": [
+          267.98383,
+          518.6913,
+          -301.65707
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2358,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          213.90091,
+          558.3868,
+          -346.84018
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2359,
+        "id": "bk_HouseOfTroubles_c",
+        "temporary": true,
+        "translation": [
+          208.3511,
+          563.06305,
+          -352.84195
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2360,
+        "id": "furn_com_rm_table_04",
+        "temporary": true,
+        "translation": [
+          -11.62056,
+          269.23172,
+          -97.985245
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999995
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2361,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -58.807858,
+          208.79958,
+          -90.609604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.799999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2362,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          -0.88995516,
+          321.00262,
+          -90.925674
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.241591
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2363,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          264.92908,
+          531.1262,
+          -303.41208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.6977892
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2364,
+        "id": "urn_03_food",
+        "temporary": true,
+        "translation": [
+          194.93584,
+          -64.61949,
+          -86.36424
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.9498278
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2365,
+        "id": "light_de_candle_07_64",
+        "temporary": true,
+        "translation": [
+          -31.28341,
+          270.51154,
+          -51.78276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.356193
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2366,
+        "id": "furn_de_tapestry_05",
+        "temporary": true,
+        "translation": [
+          24.614172,
+          -109.8426,
+          77.05588
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.029203407
+        ],
+        "scale": 0.89000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2367,
+        "id": "active_de_pr_bed_23",
+        "temporary": true,
+        "translation": [
+          34.91766,
+          1.3048463,
+          -82.3179
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.008405685
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2368,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          129.39539,
+          303.52438,
+          -130.31766
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4999998
+        ],
+        "scale": 1.2900001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2369,
+        "id": "de_p_desk_01_pos2",
+        "temporary": true,
+        "translation": [
+          286.80734,
+          -19.52838,
+          -75.3173
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1000006
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2370,
+        "id": "bk_HomiliesOfBlessedAlmalexia",
+        "temporary": true,
+        "translation": [
+          283.55545,
+          -9.793323,
+          -53.7844
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.885397
+        ],
+        "scale": 0.85,
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2371,
+        "id": "furn_com_rm_chair_03",
+        "temporary": true,
+        "translation": [
+          5.172689,
+          215.40865,
+          -90.609634
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0999994
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2372,
+        "id": "com_chest_02_books",
+        "temporary": true,
+        "translation": [
+          -302.2061,
+          517.8027,
+          -362.08722
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7276297
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2373,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          -44.219425,
+          93.576164,
+          -102.630486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.3
+        ],
+        "scale": 0.82000005
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2374,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          24.057592,
+          588.5234,
+          -13.238069
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2375,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          0.33250368,
+          590.1768,
+          -13.238069
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2376,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          6.0306387,
+          589.5077,
+          -13.238069
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2377,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          12.194266,
+          588.45996,
+          -13.238069
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2378,
+        "id": "bk_easternprovincesimpartial",
+        "temporary": true,
+        "translation": [
+          18.078293,
+          589.7138,
+          -13.23813
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2379,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          55.084965,
+          583.3734,
+          -16.638033
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          0.010471975
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2380,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          30.049227,
+          587.1691,
+          -16.638033
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2381,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          55.37492,
+          597.2807,
+          -16.638033
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          6.2415915
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2382,
+        "id": "bk_InvocationOfAzura",
+        "temporary": true,
+        "translation": [
+          53.11912,
+          589.91626,
+          -16.638033
+        ],
+        "rotation": [
+          1.5707964,
+          0.0,
+          6.2415915
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2383,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          -49.119125,
+          584.4058,
+          -56.110508
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2384,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          -61.477085,
+          587.2832,
+          -56.110508
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2385,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          -55.20068,
+          583.9582,
+          -56.110508
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2386,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          -42.67729,
+          584.961,
+          -56.110508
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2387,
+        "id": "bk_OverviewOfGodsAndWorship",
+        "temporary": true,
+        "translation": [
+          -36.42355,
+          588.0673,
+          -56.110508
+        ],
+        "rotation": [
+          0.0,
+          1.5707964,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2388,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          -3.573465,
+          587.73987,
+          -60.72098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2389,
+        "id": "bk_PilgrimsPath",
+        "temporary": true,
+        "translation": [
+          -3.573465,
+          587.73987,
+          -69.977486
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2390,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          42.358955,
+          585.92065,
+          -100.786
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2391,
+        "id": "bk_SaryonisSermons",
+        "temporary": true,
+        "translation": [
+          44.47527,
+          586.7009,
+          -110.04251
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6707954
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2392,
+        "id": "misc_de_bowl_bugdesign_01",
+        "temporary": true,
+        "translation": [
+          -24.917265,
+          584.2401,
+          -30.9584
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1999996
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2393,
+        "id": "misc_de_pot_redware_02",
+        "temporary": true,
+        "translation": [
+          4.291189,
+          592.27454,
+          -56.09147
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.7999995
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2394,
+        "id": "furn_com_rm_bookshelf_02",
+        "temporary": true,
+        "translation": [
+          4.782399,
+          590.45197,
+          -36.99313
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2415915
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2395,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          43.093803,
+          595.0476,
+          31.149662
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2396,
+        "id": "furn_bone_skull_01",
+        "temporary": true,
+        "translation": [
+          25.325575,
+          595.8186,
+          19.497044
+        ],
+        "rotation": [
+          0.1,
+          0.1,
+          0.3168133
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2397,
+        "id": "Furn_de_rug_big_01",
+        "temporary": true,
+        "translation": [
+          89.89545,
+          197.40111,
+          -386.60513
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "scale": 1.45
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2398,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          5.0715857,
+          596.608,
+          -303.6614
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0977895
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2399,
+        "id": "Furn_De_R_Bookshelf_02",
+        "temporary": true,
+        "translation": [
+          333.59604,
+          259.3054,
+          -303.41208
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6977887
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2400,
+        "id": "de_r_drawers_01_fcloth",
+        "temporary": true,
+        "translation": [
+          324.95505,
+          250.79156,
+          -79.32962
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6000003
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2401,
+        "id": "de_r_closet_01_fcloth01",
+        "temporary": true,
+        "translation": [
+          257.6724,
+          517.02716,
+          -51.415184
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.80000055
+        ],
+        "scale": 0.96000004,
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2402,
+        "id": "light_de_candle_02_64",
+        "temporary": true,
+        "translation": [
+          -37.931343,
+          100.53267,
+          -61.80072
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.8269928
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2403,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          -33.200947,
+          1.4794227,
+          -72.36433
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.12,
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2404,
+        "id": "light_de_lamp_03_128",
+        "temporary": true,
+        "translation": [
+          -308.89096,
+          570.39606,
+          5.286446
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2750003
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2405,
+        "id": "furn_de_tapestry_10",
+        "temporary": true,
+        "translation": [
+          -323.1999,
+          586.09155,
+          73.96392
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4000003
+        ],
+        "scale": 0.8
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2406,
+        "id": "misc_de_pitcher_01",
+        "temporary": true,
+        "translation": [
+          -11.288669,
+          255.4097,
+          -55.02062
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0000737
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2407,
+        "id": "misc_de_bowl_01",
+        "temporary": true,
+        "translation": [
+          18.930689,
+          268.00305,
+          -62.922726
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.22500001
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2408,
+        "id": "misc_de_goblet_04",
+        "temporary": true,
+        "translation": [
+          45.09944,
+          254.47461,
+          -62.35234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.77500004
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2409,
+        "id": "misc_de_foldedcloth00",
+        "temporary": true,
+        "translation": [
+          324.21414,
+          285.56784,
+          -30.659267
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2000002
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2410,
+        "id": "misc_com_bottle_10",
+        "temporary": true,
+        "translation": [
+          337.9441,
+          276.97882,
+          -12.784056
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5000001
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2411,
+        "id": "chest_small_02_silverwa",
+        "temporary": true,
+        "translation": [
+          329.44968,
+          243.3576,
+          -24.359276
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6999998
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2412,
+        "id": "light_com_candle_07_77",
+        "temporary": true,
+        "translation": [
+          256.9144,
+          -49.9979,
+          -35.876713
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7168132
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2413,
+        "id": "com_chest_02_books",
+        "temporary": true,
+        "translation": [
+          -231.78726,
+          585.98236,
+          -106.08725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1276293
+        ],
+        "owner": "Sanaso Sarothran",
+        "health_left": 0,
+        "object_count": 1,
+        "lock_level": 50
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2414,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          345.0762,
+          254.2004,
+          107.18198
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2123892
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2415,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          341.962,
+          250.68036,
+          88.20883
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6391277e-07
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2416,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          -127.209206,
+          273.72742,
+          106.062805
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1123893
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2417,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          -129.95644,
+          269.91406,
+          87.08966
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2418,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          124.12469,
+          128.1505,
+          -145.21779
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2419,
+        "id": "light_de_lantern_03_128",
+        "temporary": true,
+        "translation": [
+          123.91167,
+          383.68307,
+          -144.71306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 2420,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          577.66064,
+          204.13939,
+          -47.999878
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Mournhold, Librera",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 16
+    },
+    "points": [
+      {
+        "location": [
+          1,
+          -16,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          233,
+          38,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          239,
+          439,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          108,
+          510,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -27,
+          498,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -21,
+          252,
+          -381
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -226,
+          504,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          -140,
+          6,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -263,
+          109,
+          -384
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -252,
+          408,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          -133,
+          507,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          120,
+          504,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          250,
+          348,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          137,
+          311,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          245,
+          83,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          63,
+          114,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBYpQIAFAMkAAAAAQAAAAcAAgMEBQAAAAYEAAAICQoLAAAADQwLAAAADgoMAAAADw0AAAAOAAAADgArRmdmBvJ7yWJmVpDZSxZb5TTV7kynwLEXJzPdxQAS"
+  }
+]

@@ -1511,7 +1511,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Guíame hasta la Taberna A Medio Camino en Pelagiad, %PCName.",
+    "text": "Guíame hasta la Taberna a Medio Camino en Pelagiad, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -1525,7 +1525,7 @@
         }
       }
     ],
-    "script_text": "AiFollowCell Player \"Pelagiad, Taberna A Medio Camino\" 0 240 -250 0 0\r\nJournal MG_EscortScholar2 50"
+    "script_text": "AiFollowCell Player \"Pelagiad, Taberna a Medio Camino\" 0 240 -250 0 0\r\nJournal MG_EscortScholar2 50"
   },
   {
     "type": "DialogueInfo",
@@ -2626,7 +2626,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Llévame a la Taberna A Medio Camino en Pelagiad.",
+    "text": "Llévame a la Taberna a Medio Camino en Pelagiad.",
     "filters": [
       {
         "index": 0,
@@ -2734,7 +2734,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Sigo contigo hasta la Taberna A Medio Camino, en Pelagiad?",
+    "text": "¿Sigo contigo hasta la Taberna a Medio Camino, en Pelagiad?",
     "filters": [],
     "script_text": "Choice \"Sígueme.\" 1 \"Espera aquí.\" 2"
   },

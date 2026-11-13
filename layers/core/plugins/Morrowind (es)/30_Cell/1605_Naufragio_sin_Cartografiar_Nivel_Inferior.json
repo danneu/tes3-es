@@ -1,0 +1,289 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio sin Cartografiar, Nivel Inferior",
+    "data": {
+      "flags": "IS_INTERIOR",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 36643,
+        "id": "Rat",
+        "temporary": false,
+        "translation": [
+          3627.738,
+          4069.158,
+          13792.508
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36644,
+        "id": "Rat",
+        "temporary": false,
+        "translation": [
+          3996.1077,
+          4041.0862,
+          13768.443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1999998
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36645,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4475.506,
+          4080.14,
+          13976.838
+        ],
+        "rotation": [
+          0.31415927,
+          3.1415927,
+          1.5707964
+        ],
+        "scale": 1.0300001,
+        "destination": {
+          "translation": [
+            4688.1025,
+            4134.9336,
+            -1247.7585
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            4.6955743
+          ],
+          "cell": "Naufragio sin Cartografiar, Nivel Superior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36646,
+        "id": "crate_01_skooma",
+        "temporary": true,
+        "translation": [
+          3298.8125,
+          4094.2996,
+          13788.912
+        ],
+        "rotation": [
+          0.3141556,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36647,
+        "id": "crate_01_skooma",
+        "temporary": true,
+        "translation": [
+          3463.594,
+          3989.905,
+          13822.394
+        ],
+        "rotation": [
+          0.3141556,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36648,
+        "id": "crate_01_skooma",
+        "temporary": true,
+        "translation": [
+          3420.6396,
+          4107.1587,
+          13781.08
+        ],
+        "rotation": [
+          0.3141556,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36649,
+        "id": "crate_01_skooma",
+        "temporary": true,
+        "translation": [
+          3416.57,
+          4180.7583,
+          13786.065
+        ],
+        "rotation": [
+          0.98539627,
+          1.5650933,
+          5.8838987
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36650,
+        "id": "com_sack_02_gold_100",
+        "temporary": true,
+        "translation": [
+          3355.4375,
+          4135.8975,
+          13769.819
+        ],
+        "rotation": [
+          5.7595863,
+          5.934119,
+          4.363323
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36651,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          5047.4795,
+          4257.979,
+          13971.605
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36652,
+        "id": "in_de_ship_lowerlevel",
+        "temporary": true,
+        "translation": [
+          3790.009,
+          4106.916,
+          13997.42
+        ],
+        "rotation": [
+          0.31415927,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36653,
+        "id": "barrel_01_arrows",
+        "temporary": true,
+        "translation": [
+          3389.0002,
+          4051.262,
+          13797.807
+        ],
+        "rotation": [
+          4.883186,
+          5.8663716,
+          3.883186
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Naufragio sin Cartografiar, Nivel Inferior",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          3612,
+          3948,
+          13795
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3829,
+          3951,
+          13793
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3821,
+          4108,
+          13736
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4214,
+          4012,
+          13770
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3558,
+          4089,
+          13734
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      }
+    ],
+    "connections": "KLUv/QBY7QAAiAoAAAABAAAABAADBAICAAAABAAgy858u8wG0AU="
+  }
+]

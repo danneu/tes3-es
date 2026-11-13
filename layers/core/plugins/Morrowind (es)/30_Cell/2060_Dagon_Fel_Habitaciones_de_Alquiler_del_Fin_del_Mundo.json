@@ -1,0 +1,2777 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Dagon Fel, Habitaciones de Alquiler del Fin del Mundo",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        4669490,
+        1061158912
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        55,
+        50,
+        45,
+        0
+      ],
+      "sunlight_color": [
+        61,
+        40,
+        20,
+        0
+      ],
+      "fog_color": [
+        50,
+        64,
+        71,
+        0
+      ],
+      "fog_density": 0.75
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 101354,
+        "id": "hjotra the peacock",
+        "temporary": false,
+        "translation": [
+          697.33203,
+          1.704974,
+          -123.169426
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.9831862
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101355,
+        "id": "hreirek the lean",
+        "temporary": false,
+        "translation": [
+          1021.1652,
+          -301.71573,
+          136.16582
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101356,
+        "id": "in_c_door_wood_square",
+        "temporary": false,
+        "translation": [
+          -133.89201,
+          67.12022,
+          127.663
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.0200001,
+        "destination": {
+          "translation": [
+            -257.9826,
+            -240.49736,
+            464.00006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "cell": "Dagon Fel, El Fin del Mundo"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101357,
+        "id": "ex_common_door_01",
+        "temporary": false,
+        "translation": [
+          408.013,
+          1.293,
+          -27.959
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "destination": {
+          "translation": [
+            60263.01,
+            181942.64,
+            536.55
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            3.1415927
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101358,
+        "id": "active_com_bed_02",
+        "temporary": true,
+        "translation": [
+          1067.1874,
+          255.87016,
+          159.29993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101359,
+        "id": "misc_com_bottle_06",
+        "temporary": true,
+        "translation": [
+          1002.9411,
+          171.26527,
+          199.30266
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101360,
+        "id": "misc_com_metal_goblet_02",
+        "temporary": true,
+        "translation": [
+          985.8983,
+          180.42079,
+          189.8107
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101361,
+        "id": "bk_truenoblescode",
+        "temporary": true,
+        "translation": [
+          999.94476,
+          201.04247,
+          186.33234
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.3999999
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101362,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          965.6574,
+          182.00371,
+          198.92538
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.2000003
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101363,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          256.4337,
+          -0.93695503,
+          327.03848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101364,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          723.3897,
+          333.3784,
+          233.52274
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": -1082130432,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101365,
+        "id": "bk_varietiesoffaithintheempire",
+        "temporary": true,
+        "translation": [
+          802.199,
+          338.17825,
+          228.91206
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.7853982
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101366,
+        "id": "crate_01_food_misc01",
+        "temporary": true,
+        "translation": [
+          441.68488,
+          -327.92795,
+          160.00012
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101367,
+        "id": "crate_01_eggs",
+        "temporary": true,
+        "translation": [
+          440.35315,
+          -260.33353,
+          160.0001
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.1831856
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101368,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          425.62363,
+          -298.98984,
+          218.19997
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9
+        ],
+        "scale": 1.24,
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101369,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          831.5938,
+          -0.009875174,
+          330.53088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101370,
+        "id": "active_com_bed_02",
+        "temporary": true,
+        "translation": [
+          1073.5029,
+          -258.91803,
+          -98.26507
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 0.95000005,
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101371,
+        "id": "bk_frontierconquestaccommodat",
+        "temporary": true,
+        "translation": [
+          972.3237,
+          -310.10223,
+          -69.66768
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.856194
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101372,
+        "id": "light_com_candle_08",
+        "temporary": true,
+        "translation": [
+          986.0374,
+          -341.56494,
+          -63.814793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101373,
+        "id": "com_closet_01_empty",
+        "temporary": true,
+        "translation": [
+          767.1637,
+          -172.92177,
+          -46.03443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101374,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          512.1477,
+          -277.95856,
+          71.712814
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101375,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          1023.8307,
+          -255.65971,
+          71.09906
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101376,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          1023.73505,
+          250.02074,
+          70.35126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101377,
+        "id": "in_c_door_arched",
+        "temporary": true,
+        "translation": [
+          580.4377,
+          -121.72522,
+          -127.958725
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ],
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101378,
+        "id": "in_c_door_arched",
+        "temporary": true,
+        "translation": [
+          445.59982,
+          122.60347,
+          130.88951
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ],
+        "lock_level": 15
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101379,
+        "id": "in_c_door_arched",
+        "temporary": true,
+        "translation": [
+          640.7358,
+          -320.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "lock_level": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101380,
+        "id": "p_disease_resistance_s",
+        "temporary": true,
+        "translation": [
+          657.4675,
+          -83.323906,
+          -48.138577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101381,
+        "id": "p_fortify_health_s",
+        "temporary": true,
+        "translation": [
+          626.2843,
+          -77.83962,
+          -48.138577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101382,
+        "id": "p_fortify_magicka_c",
+        "temporary": true,
+        "translation": [
+          638.5122,
+          -65.32058,
+          -48.13858
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101383,
+        "id": "p_spell_absorption_e",
+        "temporary": true,
+        "translation": [
+          655.13965,
+          -60.931847,
+          -48.138577
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101384,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          651.4237,
+          80.78896,
+          -49.414597
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101385,
+        "id": "Potion_Cyro_Whiskey_01",
+        "temporary": true,
+        "translation": [
+          636.25104,
+          65.45084,
+          -54.38423
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101386,
+        "id": "potion_t_bug_musk_01",
+        "temporary": true,
+        "translation": [
+          622.43933,
+          80.39024,
+          -52.95848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101387,
+        "id": "repair_journeyman_01",
+        "temporary": true,
+        "translation": [
+          639.2022,
+          32.697666,
+          -62.17382
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.0853983
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101388,
+        "id": "repair_prongs",
+        "temporary": true,
+        "translation": [
+          624.79803,
+          43.17654,
+          -62.536526
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.883505
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 25,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101389,
+        "id": "hammer_repair",
+        "temporary": true,
+        "translation": [
+          644.6354,
+          13.809637,
+          -62.31036
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.583185
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 20,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101390,
+        "id": "ingred_hackle-lo_leaf_01",
+        "temporary": true,
+        "translation": [
+          627.7185,
+          -37.60728,
+          -62.56319
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.083185
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 1,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101391,
+        "id": "silver dagger",
+        "temporary": true,
+        "translation": [
+          861.1188,
+          -54.148197,
+          -61.503338
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2999997
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101392,
+        "id": "silver flameblade",
+        "temporary": true,
+        "translation": [
+          848.49,
+          -60.24867,
+          -61.309746
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0997047
+        ],
+        "owner": "hjotra the peacock",
+        "charge_left": 1101004800,
+        "health_left": 270,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101393,
+        "id": "cephalopod_helm",
+        "temporary": true,
+        "translation": [
+          825.40857,
+          -60.599438,
+          -53.53826
+        ],
+        "rotation": [
+          5.783186,
+          6.183186,
+          2.8999994
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 80,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101394,
+        "id": "fur_colovian_helm",
+        "temporary": true,
+        "translation": [
+          859.1644,
+          -88.015045,
+          -60.633587
+        ],
+        "rotation": [
+          0.8000008,
+          0.0,
+          3.2000003
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 70,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101395,
+        "id": "in_c_plain_endcap",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101396,
+        "id": "in_c_plain_hall_small",
+        "temporary": true,
+        "translation": [
+          0.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101397,
+        "id": "in_c_plain_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101398,
+        "id": "in_c_plain_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101399,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101400,
+        "id": "in_c_plain_endcap",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101401,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          768.0,
+          256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101402,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          768.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101403,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101404,
+        "id": "in_c_plain_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101405,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101406,
+        "id": "in_c_plain_corner",
+        "temporary": true,
+        "translation": [
+          512.0,
+          256.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101407,
+        "id": "in_c_djamb_plain_square",
+        "temporary": true,
+        "translation": [
+          -139.58601,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101408,
+        "id": "in_c_plain_hall_small",
+        "temporary": true,
+        "translation": [
+          256.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101409,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          983.11475,
+          193.08986,
+          155.85686
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101410,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          878.8253,
+          254.4133,
+          126.07305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.22
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101411,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          768.0,
+          128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101412,
+        "id": "in_c_djamb_plain_arched",
+        "temporary": true,
+        "translation": [
+          635.4035,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101413,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101414,
+        "id": "in_c_wall_plain",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -128.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101415,
+        "id": "in_c_djamb_plain_arched",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -128.0,
+          -127.79875
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101416,
+        "id": "in_c_doorframe_01",
+        "temporary": true,
+        "translation": [
+          400.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101417,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          512.3087,
+          79.40394,
+          -130.1346
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ],
+        "scale": 1.2
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101418,
+        "id": "furn_com_rm_table_05",
+        "temporary": true,
+        "translation": [
+          972.4986,
+          -320.7139,
+          -100.14315
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101419,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          766.90875,
+          -368.12555,
+          78.014595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101420,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          893.55035,
+          255.50783,
+          -129.7993
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101421,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          880.2781,
+          -0.05596625,
+          76.7673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101422,
+        "id": "Furn_Com_RM_Bar_05",
+        "temporary": true,
+        "translation": [
+          842.32996,
+          -73.983154,
+          -94.97677
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101423,
+        "id": "Furn_Com_RM_Bar_01",
+        "temporary": true,
+        "translation": [
+          640.0,
+          0.0,
+          -95.525055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101424,
+        "id": "Furn_Com_RM_Bar_02",
+        "temporary": true,
+        "translation": [
+          640.0,
+          64.0,
+          -95.525055
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101425,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          148.14534,
+          197.24672,
+          -81.70078
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101426,
+        "id": "com_drawers_01_g1",
+        "temporary": true,
+        "translation": [
+          772.11145,
+          334.65317,
+          177.014
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101427,
+        "id": "Furn_Com_RM_Bar_04",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -64.0,
+          -95.52552
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101428,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          769.3377,
+          -113.20578,
+          76.7673
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101429,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          399.01678,
+          255.43448,
+          78.014595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101430,
+        "id": "in_c_djamb_plain_arched",
+        "temporary": true,
+        "translation": [
+          512.0,
+          128.0,
+          128.20126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101431,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          73.02251,
+          0.0,
+          126.97893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101432,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          458.9372,
+          -163.86981,
+          163.25443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.058185
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101433,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          424.2947,
+          -202.19417,
+          163.25443
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.708185
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101434,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          495.94913,
+          -161.03993,
+          148.91202
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.0500002
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101435,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          429.38913,
+          -342.7059,
+          213.71574
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.55
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101436,
+        "id": "com_sack_02_chpfood3",
+        "temporary": true,
+        "translation": [
+          459.30807,
+          -199.45476,
+          149.54257
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1750004
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101437,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          445.45398,
+          -266.02805,
+          207.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.608184
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101438,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          419.8125,
+          -262.91696,
+          207.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.19999886
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101439,
+        "id": "misc_com_bottle_03",
+        "temporary": true,
+        "translation": [
+          434.03882,
+          -247.55011,
+          207.851
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.0750003
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101440,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          1065.8387,
+          186.8799,
+          183.50523
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.575
+        ],
+        "scale": 1.21,
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101441,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          399.5177,
+          256.59918,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101442,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1024.6781,
+          -367.41803,
+          76.45304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101443,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1136.3218,
+          -254.62917,
+          76.45304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101444,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1023.4724,
+          -143.63356,
+          76.45304
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101445,
+        "id": "misc_uni_pillow_01",
+        "temporary": true,
+        "translation": [
+          1072.0405,
+          -325.29623,
+          -74.87691
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5207963
+        ],
+        "scale": 1.12,
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101446,
+        "id": "Gold_025",
+        "temporary": true,
+        "translation": [
+          659.3958,
+          64.62513,
+          -62.480247
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 25
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101447,
+        "id": "Gold_001",
+        "temporary": true,
+        "translation": [
+          650.4926,
+          59.110287,
+          -62.503628
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.6831865
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101448,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          900.682,
+          -245.84372,
+          126.07305
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.33
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101449,
+        "id": "light_com_chandelier_01",
+        "temporary": true,
+        "translation": [
+          -0.07923463,
+          0.5616363,
+          326.95282
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101450,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          768.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101451,
+        "id": "in_c_plain_endcap",
+        "temporary": true,
+        "translation": [
+          512.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101452,
+        "id": "in_c_plain_3way",
+        "temporary": true,
+        "translation": [
+          512.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101453,
+        "id": "in_c_plain_room_corner",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101454,
+        "id": "in_c_stair_plain_tall_01",
+        "temporary": true,
+        "translation": [
+          1024.0,
+          0.0,
+          -128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101455,
+        "id": "in_c_plain_room_side",
+        "temporary": true,
+        "translation": [
+          768.0,
+          0.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101456,
+        "id": "in_c_djamb_plain_arched",
+        "temporary": true,
+        "translation": [
+          633.2015,
+          -256.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101457,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          768.3054,
+          -255.92012,
+          330.09915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101458,
+        "id": "in_c_pillar_wood",
+        "temporary": true,
+        "translation": [
+          640.0,
+          -128.0,
+          128.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101459,
+        "id": "in_c_railing_01",
+        "temporary": true,
+        "translation": [
+          902.2649,
+          -9.0809765,
+          180.71365
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101460,
+        "id": "furn_de_rug_big_06",
+        "temporary": true,
+        "translation": [
+          434.99026,
+          0.0,
+          126.97893
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ],
+        "scale": 1.21
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101461,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          1058.7709,
+          328.8999,
+          -110.54032
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101462,
+        "id": "flora_bush_01",
+        "temporary": true,
+        "translation": [
+          1055.1865,
+          324.9762,
+          -44.617256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1415937
+        ],
+        "scale": 0.85
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101463,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          769.22595,
+          0.39133158,
+          70.35126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101464,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          480.71,
+          0.39133158,
+          70.35126
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.2831855
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101465,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          431.1825,
+          338.18332,
+          145.45767
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101466,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          436.43616,
+          332.6588,
+          189.32088
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.126991
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101467,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          436.51315,
+          -329.56265,
+          -67.868935
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.31239
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101468,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          428.9199,
+          -330.24393,
+          -111.73215
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.3831863
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101469,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          652.1067,
+          -26.660818,
+          -54.883106
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "owner": "hjotra the peacock",
+        "health_left": -1082130432,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101470,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          399.01678,
+          -256.3538,
+          78.014595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707964
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101471,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          510.63852,
+          -368.12555,
+          78.014595
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101472,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          504.122,
+          369.06534,
+          336.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101473,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          768.6742,
+          143.48843,
+          336.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101474,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1024.1125,
+          143.4884,
+          336.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101475,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          768.67426,
+          112.46742,
+          336.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101476,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          1024.1127,
+          369.06534,
+          336.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101477,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          256.2431,
+          112.30729,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101478,
+        "id": "furn_com_tapestry_01",
+        "temporary": true,
+        "translation": [
+          1024.0264,
+          112.2785,
+          335.63083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101479,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1136.747,
+          256.59918,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101480,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          512.2888,
+          -112.31074,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101481,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1136.747,
+          -255.74698,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101482,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1136.747,
+          -0.6983413,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101483,
+        "id": "flora_grass_01",
+        "temporary": true,
+        "translation": [
+          849.39,
+          73.77935,
+          188.76324
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.126991
+        ],
+        "scale": 1.5000001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101484,
+        "id": "Furn_Com_Planter",
+        "temporary": true,
+        "translation": [
+          844.13635,
+          79.303856,
+          144.90002
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101485,
+        "id": "furn_com_tapestry_03",
+        "temporary": true,
+        "translation": [
+          768.67426,
+          369.06534,
+          336.5083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415927
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101486,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          767.9935,
+          -368.3609,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101487,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1023.04205,
+          -368.36096,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101488,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1.1947327,
+          112.307365,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101489,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          256.24313,
+          -112.31074,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101490,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          1.1947317,
+          -112.31068,
+          335.8867
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.283185
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101491,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          767.1528,
+          368.7534,
+          80.339615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101492,
+        "id": "furn_com_tapestry_02",
+        "temporary": true,
+        "translation": [
+          512.1045,
+          368.75345,
+          80.339615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.1415923
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101493,
+        "id": "furn_com_pm_chair_02",
+        "temporary": true,
+        "translation": [
+          845.89374,
+          -11.778991,
+          -111.15336
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.1999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101494,
+        "id": "misc_com_broom_01",
+        "temporary": true,
+        "translation": [
+          672.7472,
+          -107.15077,
+          -68.89076
+        ],
+        "rotation": [
+          6.0831857,
+          0.2,
+          0.0
+        ],
+        "scale": 1.1500001,
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101495,
+        "id": "misc_com_bucket_01",
+        "temporary": true,
+        "translation": [
+          707.0296,
+          -86.483604,
+          -112.52109
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.2
+        ],
+        "scale": 0.87000006,
+        "owner": "hjotra the peacock",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101496,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          1024.5432,
+          47.599495,
+          330.09915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101497,
+        "id": "light_com_candle_07_64",
+        "temporary": true,
+        "translation": [
+          452.96133,
+          -244.63576,
+          207.484
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.9999995
+        ],
+        "scale": 0.74
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101498,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          1060.015,
+          -255.92012,
+          330.09915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101499,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          511.9431,
+          255.73105,
+          327.03848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 101500,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          511.9431,
+          -0.93695503,
+          327.03848
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.712389
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Dagon Fel, Habitaciones de Alquiler del Fin del Mundo",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 21
+    },
+    "points": [
+      {
+        "location": [
+          -19,
+          -7,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          249,
+          -2,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          511,
+          5,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          756,
+          3,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          754,
+          -256,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          1025,
+          -257,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1022,
+          -126,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1030,
+          0,
+          0
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          1042,
+          176,
+          -112
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          928,
+          247,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          767,
+          275,
+          -125
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          514,
+          248,
+          -126
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          520,
+          -25,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          515,
+          -257,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          756,
+          -289,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          546,
+          -256,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          516,
+          239,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          778,
+          240,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          909,
+          279,
+          128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          927,
+          -237,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          748,
+          36,
+          -128
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYtQIA5AIoAAAAAQACAwAAABAEBQAAAA8GBwgJCgsAAAAUDA0OEwIAAAAREg4AAAAKAAAAEQCvLPbIeobMQJaXfCCzmfmBLCAfyOwlC8gXZAWZzczvJYsBFAE="
+  }
+]

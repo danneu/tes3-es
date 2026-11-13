@@ -279,7 +279,7 @@ layers share a brief addendum.
   look in game: Dulnea Ralaal in `coc "Balmora, Ocho Platos"` (greeting,
   "entretener a los clientes", each act), "patada alta", "últimos
   rumores" in Balmora, and the books: the ballad in
-  `coc "Ald-ruhn, Cuarteles Morvayn"`, the songbook in
+  `coc "Ald-ruhn, Aposentos Morvayn"`, the songbook in
   `coc "Balmora, Club del Muro Sur"`, the jokes in
   `coc "Seyda Neen, Casa de Fargoth"`.
 - [ ] C11. README, the Nexus description and STATUS name the official

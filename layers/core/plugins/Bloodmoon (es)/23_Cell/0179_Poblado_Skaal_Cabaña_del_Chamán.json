@@ -1,0 +1,1065 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Poblado Skaal, Cabaña del Chamán",
+    "data": {
+      "flags": "IS_INTERIOR | RESTING_IS_ILLEGAL",
+      "grid": [
+        3223332,
+        1061997773
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        50,
+        50,
+        40,
+        0
+      ],
+      "sunlight_color": [
+        80,
+        60,
+        40,
+        0
+      ],
+      "fog_color": [
+        36,
+        47,
+        49,
+        0
+      ],
+      "fog_density": 0.8
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 4808,
+        "id": "korst wind-eye",
+        "temporary": false,
+        "translation": [
+          0.0,
+          -80.0,
+          -215.55405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4809,
+        "id": "In_S_door",
+        "temporary": false,
+        "translation": [
+          220.87708,
+          -249.02208,
+          -141.3672
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.682816
+        ],
+        "scale": 1.1500001,
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1,
+        "destination": {
+          "translation": [
+            -161904.0,
+            213072.0,
+            2928.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4810,
+        "id": "In_S_longhouse_small",
+        "temporary": true,
+        "translation": [
+          -8.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9999999
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4811,
+        "id": "in_nord_fireplace_01",
+        "temporary": true,
+        "translation": [
+          -189.14148,
+          278.15442,
+          51.03778
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.92920196
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4812,
+        "id": "furn_de_ex_table_03",
+        "temporary": true,
+        "translation": [
+          259.14188,
+          -17.219482,
+          -206.02217
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.170797
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4813,
+        "id": "light_logpile10",
+        "temporary": true,
+        "translation": [
+          -182.14185,
+          253.42859,
+          -223.00658
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.5
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4814,
+        "id": "light_com_lantern_01_128",
+        "temporary": true,
+        "translation": [
+          -177.06271,
+          -256.1026,
+          -101.05877
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.783186
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4815,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          -439.86707,
+          55.87494,
+          178.372
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4816,
+        "id": "furn_com_cauldron_02",
+        "temporary": true,
+        "translation": [
+          -87.7023,
+          307.9233,
+          -222.0138
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.1
+        ],
+        "scale": 0.5
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4817,
+        "id": "furn_de_ex_bench_01",
+        "temporary": true,
+        "translation": [
+          214.43657,
+          -52.61693,
+          -217.90459
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.1
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4818,
+        "id": "furn_de_p_bench_04",
+        "temporary": true,
+        "translation": [
+          -94.93861,
+          -307.712,
+          -217.79564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4819,
+        "id": "furn_de_rope_04",
+        "temporary": true,
+        "translation": [
+          -282.68076,
+          -29.517242,
+          42.005604
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4820,
+        "id": "Furn_De_Rope_06",
+        "temporary": true,
+        "translation": [
+          129.80847,
+          205.45447,
+          42.56952
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.0831876
+        ],
+        "scale": 0.62
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4821,
+        "id": "furn_de_shack_basket_01",
+        "temporary": true,
+        "translation": [
+          269.75333,
+          2.0713558,
+          -46.52069
+        ],
+        "rotation": [
+          0.0,
+          5.4831862,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4822,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          -260.97293,
+          -36.74308,
+          -23.01386
+        ],
+        "rotation": [
+          0.0,
+          5.283186,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4823,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          325.56482,
+          -69.77809,
+          -35.75966
+        ],
+        "rotation": [
+          1.1831868,
+          1.7168139,
+          1.6999993
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4824,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          -261.0894,
+          -38.877598,
+          23.116083
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4825,
+        "id": "furn_de_rope_03",
+        "temporary": true,
+        "translation": [
+          285.2435,
+          -31.25636,
+          20.251034
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.4831867
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4826,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          309.12207,
+          -63.215897,
+          0.942749
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.7831864
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4827,
+        "id": "furn_de_rug_big_04",
+        "temporary": true,
+        "translation": [
+          27.239372,
+          -109.19106,
+          -239.922
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          2.526991
+        ],
+        "scale": 1.1800001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4828,
+        "id": "active_de_bedroll",
+        "temporary": true,
+        "translation": [
+          -297.83997,
+          88.62225,
+          -224.05531
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.8831859
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4829,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          279.4659,
+          -6.484546,
+          -165.14615
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4830,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          261.83463,
+          1.9611263,
+          1.0624452
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.6999999
+        ],
+        "scale": 1.19
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4831,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          8.851885,
+          378.61108,
+          -218.29256
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4832,
+        "id": "furn_de_ex_stool_02",
+        "temporary": true,
+        "translation": [
+          -177.06203,
+          152.31735,
+          -217.95303
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.2
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4833,
+        "id": "misc_com_tankard_01",
+        "temporary": true,
+        "translation": [
+          256.40598,
+          12.993774,
+          -166.69836
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4834,
+        "id": "furn_de_shack_basket_02",
+        "temporary": true,
+        "translation": [
+          142.86421,
+          185.54108,
+          -19.013456
+        ],
+        "rotation": [
+          1.7831869,
+          3.1999989,
+          3.483187
+        ],
+        "scale": 1.0500001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4835,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          126.4988,
+          210.662,
+          20.891907
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000014
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4836,
+        "id": "furn_de_p_bench_04",
+        "temporary": true,
+        "translation": [
+          -144.89682,
+          -220.39117,
+          -217.79564
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          4.183186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4837,
+        "id": "furn_rug_whitewolf",
+        "temporary": true,
+        "translation": [
+          20.497135,
+          286.5293,
+          -233.84961
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          1.6707964
+        ],
+        "scale": 1.1400001
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4838,
+        "id": "In_S_doorjam",
+        "temporary": true,
+        "translation": [
+          208.1417,
+          -270.22488,
+          -121.67981
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4839,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          -173.07883,
+          -130.27554,
+          -202.67705
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4840,
+        "id": "chest_small_01_ingred10",
+        "temporary": true,
+        "translation": [
+          14.899956,
+          -194.72446,
+          39.63532
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.6831856
+        ],
+        "scale": 0.64000005,
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4841,
+        "id": "apparatus_j_mortar_01",
+        "temporary": true,
+        "translation": [
+          264.35397,
+          -45.36598,
+          -173.2976
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4842,
+        "id": "ingred_chokeweed_01",
+        "temporary": true,
+        "translation": [
+          254.47833,
+          -5.5785646,
+          -173.48158
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4843,
+        "id": "ingred_fire_petal_01",
+        "temporary": true,
+        "translation": [
+          247.50652,
+          -21.317234,
+          -173.31355
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4844,
+        "id": "ingred_gold_kanet_01",
+        "temporary": true,
+        "translation": [
+          294.62125,
+          -42.452198,
+          -174.0429
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4845,
+        "id": "bk_five_far_stars",
+        "temporary": true,
+        "translation": [
+          241.29784,
+          133.66309,
+          -122.91038
+        ],
+        "rotation": [
+          4.783187,
+          0.5,
+          0.0
+        ],
+        "scale": 0.69000006,
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4846,
+        "id": "potion_comberry_brandy_01",
+        "temporary": true,
+        "translation": [
+          -219.863,
+          165.61435,
+          -223.60074
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4847,
+        "id": "ingred_bread_01",
+        "temporary": true,
+        "translation": [
+          -200.2163,
+          203.72566,
+          -220.38281
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.5831857
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4848,
+        "id": "ex_S_window_closed",
+        "temporary": true,
+        "translation": [
+          320.70657,
+          -216.9386,
+          -38.714207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4849,
+        "id": "ex_S_window_closed",
+        "temporary": true,
+        "translation": [
+          102.877525,
+          -367.3159,
+          -38.714207
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.683186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4850,
+        "id": "light_com_chandelier_01_128",
+        "temporary": true,
+        "translation": [
+          -32.05623,
+          -11.476699,
+          -20.725782
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4851,
+        "id": "com_basket_01_food",
+        "temporary": true,
+        "translation": [
+          210.05118,
+          87.48251,
+          -200.71793
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4852,
+        "id": "Light_Com_Candle_01_64",
+        "temporary": true,
+        "translation": [
+          81.92433,
+          383.0274,
+          -127.19769
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          5.1831865
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4853,
+        "id": "light_de_candle_06_64",
+        "temporary": true,
+        "translation": [
+          -386.5895,
+          172.72856,
+          -126.24803
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 1123024896,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4854,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          150.34996,
+          174.78903,
+          24.211218
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          3.9831862
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4855,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          127.806786,
+          213.37805,
+          -11.129629
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4856,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          121.85276,
+          222.68134,
+          -9.105438
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4857,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          120.54478,
+          219.96529,
+          22.916098
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000014
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4858,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          294.9924,
+          -36.814777,
+          -46.268745
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4859,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          293.68442,
+          -39.53083,
+          -14.24721
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000014
+        ],
+        "scale": 1.24
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4860,
+        "id": "Contain_BM_belladonna_0",
+        "temporary": true,
+        "translation": [
+          300.24167,
+          -46.283764,
+          -41.325558
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000001
+        ],
+        "owner": "korst wind-eye",
+        "health_left": 0,
+        "object_count": 1
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 4861,
+        "id": "furn_de_shack_hook",
+        "temporary": true,
+        "translation": [
+          298.9337,
+          -48.999813,
+          -9.304022
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.9000014
+        ],
+        "scale": 1.24
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Poblado Skaal, Cabaña del Chamán",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 6
+    },
+    "points": [
+      {
+        "location": [
+          166,
+          -236,
+          -239
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          148,
+          -85,
+          -236
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          47,
+          259,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -184,
+          35,
+          -241
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          -26,
+          15,
+          -245
+        ],
+        "auto_generated": 1,
+        "connection_count": 5
+      },
+      {
+        "location": [
+          -8,
+          -221,
+          -237
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      }
+    ],
+    "connections": "KLUv/QBYnQEA4BYAAAAEAAAAAQAAAAUABAIEAAAAAwACAQQAAAAJAE9l+YoAyAcy/yR2Ztadmb1kYQBK"
+  }
+]

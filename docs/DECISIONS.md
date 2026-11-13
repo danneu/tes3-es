@@ -1702,3 +1702,11 @@ Rule: (1) In `layers/entertainers/`, "The Battle of Molag Beran" is Spanish vers
 Why: the player performs these in a tavern and the lines praise the song; a ballad that does not scan reads as a list of facts. The owner ruled it on 2026-11-12.
 
 Rejected: a literal ballad (it keeps the words and loses the song); free invention that drops a line's sense; rhyming core's verse to match (DEC-0144 still weighs meaning first there).
+
+## DEC-0631. One English cell head takes one Spanish word (2026-11-12)
+
+Rule: Across cells, an English head noun or modifier takes one Spanish word unless the places differ in kind. Dome is "Cúpula"; a Hall that is a room in a ruin is "Salón" (institutions keep "Sala"); Quarters where people live are "Aposentos", Guard Quarters "Cuarteles de la Guardia"; Vacant is "Desocupado/a"; Lair "Guarida"; a bare Underground "Subterráneos"; Hut "Cabaña", Shack "Choza"; a Vault that is no tomb or bank "Bóveda"; Weaponsmith "Forjador de Armas". An unnamed shop takes its trade noun in the keeper's gender. Each shipwreck adjective renders its own English.
+
+Why: an audit of every cell name found each split with no difference in the places; prose already said "cúpula" for a dome and "bóveda" for a strongroom. The owner ruled each on 2026-11-12.
+
+Rejected: "Bóveda" and "Domo" for Dome; one word for every Hall; "Vacía" (none is empty); "Cubil"; "Armero" for Weaponsmith.

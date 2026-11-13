@@ -115,18 +115,24 @@ earlier owner call go to the owner.
   `layers/entertainers/`
   (none yet seen in game; the plan's C4 to C10 say where to look).
   A second reader read every record of the seven with text against the
-  English on 2026-11-12, and its errors are fixed. One finding waits
-  on the owner: master_index's journal says Brilnosu Llarys hides in
-  "una cúpula" on Hlormaren, whose cell core names "Hlormaren, Bóveda",
-  and core's cells render "Dome" two ways ("Domo", "Bóveda"). An audit
-  of every cell name (`tmp/cell-audit/report.md`) lists such splits for
-  the owner to rule on before the `.cel` switch.
+  English on 2026-11-12, and its errors are fixed.
   EBQ_Artifact has an errata of its own, which puts the Suran pen doors'
   key back (DEC-0626); to see it, open a pen with Dranas Sarathram's key
   with EBQ_Artifact loaded. Left: the plan's C11 (PO5, the
   game started with none and with all eight enabled; PO7, the check
   time). A fresh clone needs, for each layer, `python3 -m
   tools.mods.source fetch --layer <layer> "$MW_DATA/<plugin>"`.
+- **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
+  name led to 106 renames, made with `rename_cell.py`; prose and signs
+  follow. The cell table of `docs/plans/wip/261112-1733-core-cell-table.md`
+  must copy those rows (its `cell-names` check lists them). Left, each
+  for the owner or that work:
+  "Solstheim, Domo" is the proper name Domme, which a clone cannot take
+  while the English record is deleted beside it; "Vivec, Hall
+  Underworks" is "Vivec, Planta Subterránea, Entrada"; the Gnisis Cave
+  Dwellings are "Cueva-Morada"; "Mina de X" in five mines against
+  "Mina X", where two are also topic ids; about a dozen lines say "Sala
+  del Consejo Telvanni/Hlaalu" where the cells say "Casa" and "Feudo".
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on

@@ -1,0 +1,427 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Desamparado, Nivel Superior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        3027723,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        18,
+        27,
+        36,
+        0
+      ],
+      "sunlight_color": [
+        36,
+        58,
+        64,
+        0
+      ],
+      "fog_color": [
+        11,
+        51,
+        46,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 103567,
+        "id": "skeleton",
+        "temporary": false,
+        "translation": [
+          4132.169,
+          4050.2507,
+          105.99005
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103568,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          3955.259,
+          4640.553,
+          -71.058
+        ],
+        "rotation": [
+          0.20245819,
+          0.19198622,
+          2.8221974
+        ],
+        "scale": 1.08,
+        "destination": {
+          "translation": [
+            3987.388,
+            4398.941,
+            -100.35006
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.7838001
+          ],
+          "cell": "Naufragio Desamparado, Nivel Inferior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103569,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4348.722,
+          3601.198,
+          461.352
+        ],
+        "rotation": [
+          0.20245819,
+          3.3335788,
+          0.3159046
+        ],
+        "destination": {
+          "translation": [
+            -51568.574,
+            151530.2,
+            550.225
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            5.784021
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103570,
+        "id": "misc_com_bottle_07_float",
+        "temporary": true,
+        "translation": [
+          3838.6265,
+          4565.4473,
+          4.66405
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103571,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          3807.976,
+          4336.9165,
+          -13.809039
+        ],
+        "rotation": [
+          1.6000004,
+          5.0831857,
+          2.2831876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103572,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          3808.185,
+          4483.303,
+          -45.059174
+        ],
+        "rotation": [
+          1.600467,
+          5.3825955,
+          1.982694
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103573,
+        "id": "barrel_02_pants",
+        "temporary": true,
+        "translation": [
+          4212.7085,
+          4560.6924,
+          18.312206
+        ],
+        "rotation": [
+          6.1831856,
+          4.9831867,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103574,
+        "id": "Com_Chest_11_empty",
+        "temporary": true,
+        "translation": [
+          4140.786,
+          4476.153,
+          9.472921
+        ],
+        "rotation": [
+          0.20000005,
+          0.20000002,
+          5.883186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103575,
+        "id": "misc_de_cloth10",
+        "temporary": true,
+        "translation": [
+          4034.938,
+          3771.426,
+          118.11161
+        ],
+        "rotation": [
+          0.10000002,
+          0.2,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103576,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          4407.566,
+          3473.8994,
+          282.2387
+        ],
+        "rotation": [
+          0.0,
+          1.8000007,
+          2.9831865
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103577,
+        "id": "barrel_01_Ingredients",
+        "temporary": true,
+        "translation": [
+          4397.61,
+          3543.3267,
+          266.26996
+        ],
+        "rotation": [
+          1.7000005,
+          2.983188,
+          1.7831876
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103578,
+        "id": "misc_de_goblet_08",
+        "temporary": true,
+        "translation": [
+          3918.0674,
+          3813.7017,
+          90.53544
+        ],
+        "rotation": [
+          5.983186,
+          4.7831864,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103579,
+        "id": "in_de_shipwreck_top",
+        "temporary": true,
+        "translation": [
+          4184.614,
+          3928.052,
+          244.954
+        ],
+        "rotation": [
+          0.20420352,
+          0.19198622,
+          5.96379
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103580,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          4664.1885,
+          3714.8018,
+          430.4306
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          6.0831857
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103581,
+        "id": "p_water_breathing_s",
+        "temporary": true,
+        "translation": [
+          3803.4229,
+          4298.1094,
+          -29.99628
+        ],
+        "rotation": [
+          0.0,
+          4.6831865,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 103582,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          4233.918,
+          3950.8057,
+          78.71611
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Naufragio Desamparado, Nivel Superior",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 10
+    },
+    "points": [
+      {
+        "location": [
+          3975,
+          4193,
+          7
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4192,
+          4260,
+          47
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4371,
+          3922,
+          165
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4123,
+          3740,
+          147
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4304,
+          3340,
+          271
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          3985,
+          4540,
+          -50
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          4032,
+          4405,
+          -11
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4075,
+          4051,
+          76
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4528,
+          3245,
+          332
+        ],
+        "auto_generated": 1,
+        "connection_count": 2
+      },
+      {
+        "location": [
+          4360,
+          3733,
+          190
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      }
+    ],
+    "connections": "KLUv/QBYDQIAtAIXAAAAAQAAAAYAAAAHAAIBAAAAAwAAAAkECAAAAAAFBAAAAAgAAAACAAAACABTLUhpepUzWLbTsZtOvjgBA0o="
+  }
+]

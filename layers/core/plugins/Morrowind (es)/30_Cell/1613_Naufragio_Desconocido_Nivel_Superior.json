@@ -1,0 +1,318 @@
+[
+  {
+    "type": "Cell",
+    "flags": "",
+    "name": "Naufragio Desconocido, Nivel Superior",
+    "data": {
+      "flags": "IS_INTERIOR | HAS_WATER | RESTING_IS_ILLEGAL",
+      "grid": [
+        2631703,
+        1065353216
+      ]
+    },
+    "water_height": 0.0,
+    "atmosphere_data": {
+      "ambient_color": [
+        35,
+        54,
+        54,
+        0
+      ],
+      "sunlight_color": [
+        10,
+        16,
+        15,
+        0
+      ],
+      "fog_color": [
+        23,
+        40,
+        40,
+        0
+      ],
+      "fog_density": 1.0
+    },
+    "references": [
+      {
+        "mast_index": 0,
+        "refr_index": 36736,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          3699.467,
+          4532.323,
+          106.456
+        ],
+        "rotation": [
+          0.20245819,
+          3.3335788,
+          3.403392
+        ],
+        "destination": {
+          "translation": [
+            132416.14,
+            38151.97,
+            255.009
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            2.6005406
+          ],
+          "cell": ""
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36737,
+        "id": "ex_de_ship_trapdoor",
+        "temporary": false,
+        "translation": [
+          4120.063,
+          3383.657,
+          188.513
+        ],
+        "rotation": [
+          0.20245819,
+          0.19198622,
+          6.0213857
+        ],
+        "scale": 1.0500001,
+        "destination": {
+          "translation": [
+            4199.55,
+            3722.795,
+            -6.3749866
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            6.0824723
+          ],
+          "cell": "Naufragio Desconocido, Nivel Inferior"
+        }
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36738,
+        "id": "in_de_shipwreck_top",
+        "temporary": true,
+        "translation": [
+          3889.255,
+          4155.641,
+          106.394
+        ],
+        "rotation": [
+          0.20420352,
+          0.19198622,
+          2.8797932
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36739,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          3982.9575,
+          4493.3823,
+          132.84283
+        ],
+        "rotation": [
+          0.20000002,
+          0.20000038,
+          1.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36740,
+        "id": "NorthMarker",
+        "temporary": true,
+        "translation": [
+          5038.2817,
+          4239.691,
+          385.915
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36741,
+        "id": "misc_hook",
+        "temporary": true,
+        "translation": [
+          4165.7,
+          3929.1316,
+          276.15134
+        ],
+        "rotation": [
+          0.20000002,
+          0.20000038,
+          6.1831856
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36742,
+        "id": "com_basket_01_pillows",
+        "temporary": true,
+        "translation": [
+          4281.55,
+          3507.5933,
+          225.75749
+        ],
+        "rotation": [
+          0.20420352,
+          7.4505806e-08,
+          5.383186
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36743,
+        "id": "com_sack_gold_05",
+        "temporary": true,
+        "translation": [
+          4282.8457,
+          3601.8433,
+          205.50093
+        ],
+        "rotation": [
+          0.3,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36744,
+        "id": "com_sack_01",
+        "temporary": true,
+        "translation": [
+          4203.5376,
+          3711.2883,
+          137.12094
+        ],
+        "rotation": [
+          0.0,
+          0.1999999,
+          0.3
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36745,
+        "id": "barrel_02_floater",
+        "temporary": true,
+        "translation": [
+          3840.3462,
+          4824.4956,
+          -52.985344
+        ],
+        "rotation": [
+          0.0,
+          1.5,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36746,
+        "id": "barrel_02_floater",
+        "temporary": true,
+        "translation": [
+          3689.8376,
+          4694.1787,
+          -32.70211
+        ],
+        "rotation": [
+          5.683186,
+          6.0831857,
+          0.0
+        ]
+      },
+      {
+        "mast_index": 0,
+        "refr_index": 36747,
+        "id": "Sound_Boat_Creak00",
+        "temporary": true,
+        "translation": [
+          3845.39,
+          3987.9556,
+          9.378
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "type": "PathGrid",
+    "flags": "",
+    "cell": "Naufragio Desconocido, Nivel Superior",
+    "data": {
+      "grid": [
+        0,
+        0
+      ],
+      "granularity": 1024,
+      "point_count": 5
+    },
+    "points": [
+      {
+        "location": [
+          4034,
+          4099,
+          17
+        ],
+        "auto_generated": 1,
+        "connection_count": 1
+      },
+      {
+        "location": [
+          3967,
+          3778,
+          70
+        ],
+        "auto_generated": 1,
+        "connection_count": 4
+      },
+      {
+        "location": [
+          4212,
+          3716,
+          131
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          3947,
+          3485,
+          126
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      },
+      {
+        "location": [
+          4096,
+          3470,
+          159
+        ],
+        "auto_generated": 1,
+        "connection_count": 3
+      }
+    ],
+    "connections": "KLUv/QBYLQEAqA4AAAABAAIAAAADAAAABAQBAwAAAAYALwQgwM98MzO7meUA4A=="
+  }
+]
