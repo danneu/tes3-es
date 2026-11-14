@@ -58,7 +58,9 @@ Usage:
         English Script's text (tools/tree/notes.py#English.script), read
         from the English master dumps (`--english`), since the aligned table
         holds no scripts. `apply` refuses an explicit link
-        `@form#` new to any text but a female twin's spoken line.
+        `@form#` new to any text but a female twin's spoken line, unless
+        the form is a topic id in the case the engine does not fold and
+        the line is spoken (DEC-0639).
 
         A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
         shows about the line beyond the fields above, computed by its
@@ -992,6 +994,16 @@ def link_kind(item: Mapping[str, Any],
     return (rec.get("data") or {}).get("dialogue_type"), rec.get("quest_state")
 
 
+def case_form(form: str, vocab: protect.Vocabulary) -> bool:
+    """Whether `form` is a live topic id but for case, in a letter the
+    engine's fold (tools/tree/fold.py#engine_fold) tells apart: the mark
+    DEC-0639(2) allows in a line anyone hears. The `phrase-forms` check
+    holds its row to the same rule (tools/links/phrase_forms.py#case_form).
+    """
+    return (protect.engine_fold(form) not in vocab.topics
+            and any(name.lower() == form.lower() for name in vocab.topics.values()))
+
+
 def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     """-> (failures, warnings, noop) for one batch item. `kept`: the
     layer's `variety-keep` list names the record, so its archaic register
@@ -1007,14 +1019,20 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     if base_field(field) in ID_FIELDS:
         fails.append("field 'id' is an engine identifier: use rename_topic.py")
 
-    # An explicit link `@form#` belongs only in the text of a female twin's
-    # spoken line (DEC-0388(2)); anywhere else the player sees the marks.
+    # An explicit link `@form#` belongs only in a spoken line's text; anywhere
+    # else the player sees the marks. There it is a female twin's
+    # (DEC-0388(2)), or it restores a link a capital breaks (DEC-0639(2)).
     if markers.has_marker(es_new) and not markers.has_marker(es):
         dialogue_kind = link_kind(item, rec)[0]
         if not (item.get("type") == "DialogueInfo" and base_field(field) == "text"
-                and dialogue_kind in markers.MARKED_KINDS
-                and str(item.get("id", "")).endswith(align.TWIN_SUFFIX)):
-            fails.append("an explicit link @...# outside a female twin's spoken line")
+                and dialogue_kind in markers.MARKED_KINDS):
+            fails.append("an explicit link @...# outside a spoken line")
+        elif not str(item.get("id", "")).endswith(align.TWIN_SUFFIX):
+            other = sorted({form for _beg, _end, form in markers.explicit(es_new)
+                            if not case_form(form, vocab)})
+            if other:
+                fails.append("an explicit link outside a female twin that is not a topic id "
+                             "in another case: " + ", ".join(f"@{form}#" for form in other))
 
     old = typography.placeholders(es)
     new = typography.placeholders(es_new)

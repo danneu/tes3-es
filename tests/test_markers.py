@@ -64,19 +64,31 @@ class ShownTextTest(unittest.TestCase):
 
 
 class BatchApplyTest(unittest.TestCase):
-    def check(self, iid: str, kind: str) -> list[str]:
+    def check(self, iid: str, kind: str, new: str = "Bienvenida, @forastera#.") -> list[str]:
         item = {"type": "DialogueInfo", "id": iid, "field": "text",
-                "es_new": "Bienvenida, @forastera#.", "note": "keeps archaic register: none",
+                "es_new": new, "note": "keeps archaic register: none",
                 "meta": {"dialogue_type": kind}}
         rec = {"type": "DialogueInfo", "id": iid, "data": {"dialogue_type": kind}}
-        fails, _warns, _noop = batch.check_item(item, "Bienvenida, forastera.",
-                                                protect.Vocabulary(), [], rec)
+        vocab = protect.Vocabulary()
+        for topic in ("forastero", "órdenes"):
+            vocab.add({"type": "Dialogue", "id": topic, "dialogue_type": "Topic"})
+        fails, _warns, _noop = batch.check_item(item, "Bienvenida, forastera.", vocab, [], rec)
         return [f for f in fails if "explicit link" in f]
 
     def test_a_marker_is_refused_outside_a_female_twins_spoken_line(self) -> None:
         self.assertEqual(self.check("10F", "Greeting"), [])
         self.assertEqual(len(self.check("10", "Greeting")), 1)
         self.assertEqual(len(self.check("10F", "Voice")), 1)
+
+    def test_a_case_form_may_mark_a_spoken_line_anyone_hears(self) -> None:
+        # The engine folds A to Z only, so "Órdenes" needs the mark (DEC-0639).
+        self.assertEqual(self.check("10", "Greeting", "@Órdenes# nuevas."), [])
+        self.assertEqual(self.check("10", "Voice", "@Órdenes# nuevas."),
+                         ["an explicit link @...# outside a spoken line"])
+        # A to Z folds, so this capital needs no mark; a second form is named.
+        self.assertEqual(self.check("10", "Greeting", "@Forastero#, @Órdenes# y @forastera#."),
+                         ["an explicit link outside a female twin that is not a topic id in "
+                          "another case: @Forastero#, @forastera#"])
 
 
 if __name__ == "__main__":
