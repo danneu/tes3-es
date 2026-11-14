@@ -111,10 +111,10 @@ earlier owner call go to the owner.
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
   Caius never offers his orders. Fixed in the tree: the id is "órdenes",
   the ship topic is "Columbrete-Élfico", and two Bloodmoon lines carry
-  `@Órdenes#`. Left: a release (owner's call), and a look in OpenMW that
-  Caius offers the topic; nobody has run the fix in the engine. Not
-  checked: what a 0.0.9 save that already learned "Órdenes" does with
-  the new id.
+  `@Órdenes#`. The owner saw Caius offer the topic in OpenMW on a new
+  game, by the journal stage and by handing him the package; 0.0.10
+  carries the fix. Not checked: what a 0.0.9 save that already learned
+  "Órdenes" does with the new id.
 
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release: doors in visited
