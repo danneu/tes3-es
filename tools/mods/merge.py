@@ -56,11 +56,15 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+from tools.tree.fold import engine_fold
+
 Record = dict[str, Any]
 
 
 def fold(value: Any) -> str:
-    return str(value or '').lower()
+    """An id, a plugin name or a cell name as the engine compares it
+    (tools/tree/fold.py#engine_fold); a missing one is the empty name."""
+    return engine_fold(str(value or ''))
 
 
 def deleted(rec: Record) -> bool:

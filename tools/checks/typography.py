@@ -576,7 +576,7 @@ def check(layer: str) -> tuple[list[Problem], list[keeps.Row], int]:
     own = list(texts(layer))
     found = [problem for text in own for problem in problems_of(text)]
     for problem in found + name_problems(layer, own):
-        key = kept.match((problem.rule, problem.record.lower()))
+        key = kept.match(kept.key(problem.rule, problem.record))
         if key is not None:
             used.add(key)
         else:

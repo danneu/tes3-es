@@ -105,8 +105,6 @@ KINDS = ("line", "topic")
 ANY_ID = keeps.ANY
 TEXT_WIDTH = 80
 
-# (kind, topic lower, id lower); the id may be ANY_ID in a `topic` row.
-Key = tuple[str, str, str]
 Record = dict[str, object]
 ContentFile = tuple[str, str, str, list[Record]]  # side, plugin, path, records
 
@@ -324,8 +322,7 @@ def review(found: list[Problem], keep: keeps.Keeps
     used: set[keeps.Key] = set()
     kept = 0
     for problem in found:
-        key: Key = (problem.kind, problem.topic.lower(), problem.id.lower())
-        excuse = keep.match(key)
+        excuse = keep.match(keep.key(problem.kind, problem.topic, problem.id))
         if excuse is not None:
             used.add(excuse)
             kept += 1

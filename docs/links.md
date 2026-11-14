@@ -60,7 +60,7 @@ agree.
 The format is TSV, the same as every other exception file in the tree
 (`tools/tree/keeps.py`): `#` comment lines, one required header line, tab
 separated, keys compared as the engine folds an id
-(`tools/tree/protect.py#engine_fold`, TOOL-0640), a duplicate key is an
+(`tools/tree/fold.py#engine_fold`, TOOL-0640), a duplicate key is an
 error. TSV was
 chosen over JSON for four reasons:
 

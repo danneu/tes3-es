@@ -444,7 +444,7 @@ def reviewed(layout: Tree, layer: str) -> keeps.Keeps:
 
 
 def review_key(key: Key, name: str, english: str) -> keeps.Key:
-    return (show_key(key).lower(), name.lower(), fingerprint(english))
+    return (fold(show_key(key)), fold(name), fold(fingerprint(english)))
 
 
 # --- own texts, for the text gates -----------------------------------------------

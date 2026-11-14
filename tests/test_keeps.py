@@ -56,6 +56,14 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(keep.match(('en', 'bk_one', 'text')),
                          ('en', 'bk_one', 'text'))
 
+    def test_a_key_folds_as_the_engine_folds_an_id(self) -> None:
+        # "Órdenes" and "órdenes" are two ids to the game, "BK" and "bk" one.
+        keep = self.read('en\tÓrdenes\ttext\tthe capital id\n')
+        self.assertEqual(keep.match(keep.key('en', 'Órdenes', 'TEXT')),
+                         ('en', 'Órdenes', 'text'))
+        self.assertIsNone(keep.match(keep.key('en', 'órdenes', 'text')))
+        self.read('en\tÓrdenes\ttext\tone id\nen\tórdenes\ttext\tanother\n')
+
     def test_a_wildcard_stands_in_for_its_column(self) -> None:
         keep = self.read('en\tbk_one\t*\tevery field of this book\n')
         self.assertEqual(keep.match(('en', 'bk_one', 'name')),

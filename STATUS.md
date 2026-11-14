@@ -121,11 +121,13 @@ earlier owner call go to the owner.
   on any layer. Left: its Linux build is not shown, and FU1, a scripted
   OpenMW run that asserts Caius offers "órdenes".
 
-- **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640). Keep files
-  (`tools/tree/keeps.py`), the mod store (`tools/mods/merge.py#fold`,
-  `tools/mods/renames.py#fold`) and `tools/tree/align.py`'s info
-  signatures fold "Ó" where the engine does not. Moving keep files
-  changes how every keep file matches: the owner's call.
+- **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640). Keep
+  files, the mod store and `tools/tree/align.py`'s info signatures now
+  key by `tools/tree/fold.py#engine_fold`. Left: the id maps single
+  checks build for themselves (`twin_drift`, `audience`, `voice_text`,
+  `typography`, `script_compile`, `tools/mods/batch.py`,
+  `tools/mods/overrides.py`). Each lowers both sides of its own lookup,
+  so it errs only on two ids that differ in an accented capital.
 
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release: doors in visited

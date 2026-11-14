@@ -1467,7 +1467,7 @@ def main(argv: list[str]) -> int:
     used: set[keeps.Key] = set()
     left: list[Finding] = []
     for f in findings:
-        hit = kept.match((f.type.lower(), f.id.lower(), f.field.lower()))
+        hit = kept.match(kept.key(f.type, f.id, f.field))
         if hit is None:
             left.append(f)
         else:

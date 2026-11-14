@@ -75,6 +75,7 @@ from typing import TYPE_CHECKING, Any
 from tools.checks.inspector import InspectError, ascii_fold, locals_of, spanish_order
 from tools.layout import Tree, tree
 from tools.tree import align, keeps
+from tools.tree.fold import engine_fold
 from tools.tree.english import load as load_english
 
 if TYPE_CHECKING:
@@ -180,7 +181,7 @@ class World:
 def conditions(rec: Record) -> str:
     """When a line fires, its speaker sex aside."""
     data = {k: v for k, v in (rec.get("data") or {}).items() if k != "speaker_sex"}
-    return json.dumps([str(rec.get(f) or "").lower() for f in align.SIG_FIELDS]
+    return json.dumps([engine_fold(str(rec.get(f) or "")) for f in align.SIG_FIELDS]
                       + [data, rec.get("filters") or []], sort_keys=True)
 
 

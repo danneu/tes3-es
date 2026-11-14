@@ -473,7 +473,7 @@ class CaseOnlyTests(RenameTopicTest):
 
 
 class EngineFoldTests(RenameTopicTest):
-    """The engine folds only A to Z (tools/tree/protect.py#engine_fold), so
+    """The engine folds only A to Z (tools/tree/fold.py#engine_fold), so
     a capital outside A to Z makes another id."""
 
     def records(self) -> list[Record]:

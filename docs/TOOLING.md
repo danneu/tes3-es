@@ -1631,7 +1631,7 @@ Rejected: one file for both routes (pasted after a launcher install it repeats e
 
 ## TOOL-0640. The link tools fold case as the engine does (2026-11-13, amends TOOL-0142)
 
-Rule: tools/tree/protect.py#engine_fold lowers A to Z only, as `Misc::StringUtils::toLower` does (references/openmw, components/misc/strings/lower.hpp). The link tools match a topic in a text and key every record id through it, so a row, an `AddTopic` or an `unprotect` in the other case of an accented letter names no topic. An explicit link opens a topic only where the folds agree (tools/tree/protect.py#explicit_topic). Still lowercased: keep files (tools/tree/keeps.py), the mod store (tools/mods/merge.py#fold) and tools/tree/align.py's info signatures. `phrase-forms` excuses a case form from `not-twin` (tools/links/phrase_forms.py#case_form, DEC-0639).
+Rule: tools/tree/fold.py#engine_fold lowers A to Z only, as `Misc::StringUtils::toLower` does (references/openmw, components/misc/strings/lower.hpp). The link tools match a topic in a text and key every record id through it, so a row, an `AddTopic` or an `unprotect` in the other case of an accented letter names no topic. An explicit link opens a topic only where the folds agree (tools/tree/protect.py#explicit_topic). Keep files (tools/tree/keeps.py#Keeps::key), the mod store (tools/mods/merge.py#fold) and tools/tree/align.py's info signatures key by it too. `phrase-forms` excuses a case form from `not-twin` (tools/links/phrase_forms.py#case_form, DEC-0639).
 
 Why: the tools folded with `str.lower`, which lowers "Ó" too, so `linkmap` passed 172 links to "Órdenes" that the game never drew (0.0.9).
 

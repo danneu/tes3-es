@@ -2,7 +2,7 @@
 """Rename a Dialogue topic id and every reference to it, across plugin trees.
 
 Morrowind links a topic into dialogue text by matching the topic id verbatim
-inside the text, folding only A to Z (tools/tree/protect.py#engine_fold), so
+inside the text, folding only A to Z (tools/tree/fold.py#engine_fold), so
 a topic whose id keeps an old misspelling stops linking once the text is
 corrected. Renaming the topic means touching every place the id is stored as
 an identifier:

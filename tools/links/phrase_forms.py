@@ -153,7 +153,7 @@ def forms_for_dirs(src_dirs: Iterable[str]) -> dict[str, str]:
 def renamed(path: str, old: str, new: str, dry_run: bool = False) -> int:
     """Rename the topic `old` to `new` in the table's rows (rename_topic.py
     keeps the table in step); how many rows changed. A row names the topic
-    when the engine folds the two ids alike (tools/tree/protect.py#engine_fold).
+    when the engine folds the two ids alike (tools/tree/fold.py#engine_fold).
     Comments stay as written."""
     if not os.path.exists(path):
         return 0
@@ -214,7 +214,7 @@ def female_only(rec: Record) -> bool:
 def case_form(row: Row) -> bool:
     """Whether the row only restores a link that a capital breaks: the
     phrase is its topic id but for case, and the engine's fold
-    (tools/tree/protect.py#engine_fold) tells the two apart. Such a mark
+    (tools/tree/fold.py#engine_fold) tells the two apart. Such a mark
     serves every player, so `not-twin` does not apply to it (DEC-0639)."""
     return (row.phrase.lower() == row.topic.lower()
             and protect.engine_fold(row.phrase) != protect.engine_fold(row.topic))
@@ -248,7 +248,7 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
     """(problems, unused rows) for the table against the records.
 
     `live` holds the live Spanish Topic ids as the engine folds them
-    (tools/tree/protect.py#engine_fold): a row whose topic differs from
+    (tools/tree/fold.py#engine_fold): a row whose topic differs from
     its id in a capital the engine does not fold opens nothing.
     """
     problems: list[Problem] = []

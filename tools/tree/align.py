@@ -117,6 +117,7 @@ from typing import TYPE_CHECKING, TypedDict, Any
 from tools.build import products
 from tools.tree import align_cache, english
 from tools.tree.aligned import AlignedRow
+from tools.tree.fold import engine_fold
 from tools.tree import shared
 from tools.tree.atomic import atomic_binary
 from tools.tree.literals import script_literals, sub_script_literals
@@ -388,7 +389,7 @@ sorted_json = json.JSONEncoder(sort_keys=True).encode
 
 def info_sig(rec):
     """The structural signature of a DialogueInfo, as a hashable string."""
-    return sorted_json([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+    return sorted_json([engine_fold(str(rec.get(f) or "")) for f in SIG_FIELDS]
                        + [rec.get("data"), rec.get("filters")])
 
 
@@ -396,7 +397,7 @@ def _without_sex(rec: dict[str, Any]) -> str:
     """Everything that decides when and how an entry fires, but its speaker sex."""
     data = dict(rec.get("data") or {})
     data.pop("speaker_sex", None)
-    return sorted_json([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+    return sorted_json([engine_fold(str(rec.get(f) or "")) for f in SIG_FIELDS]
                        + [data, rec.get("filters"), rec.get("script_text") or "",
                           rec.get("sound_path") or ""])
 
@@ -509,7 +510,7 @@ def _shared_with_twin(rec: dict[str, Any]) -> str:
     decides when and how the line fires but its PcSex value, and its result
     script with the shown literals (Choice labels, messages) blanked."""
     script = sub_script_literals(str(rec.get("script_text") or ""), lambda _s: "")
-    return sorted_json([str(rec.get(f) or "").lower() for f in SIG_FIELDS]
+    return sorted_json([engine_fold(str(rec.get(f) or "")) for f in SIG_FIELDS]
                        + [rec.get("data"), (rec.get("filters") or [])[:-1], script,
                           rec.get("sound_path") or ""])
 
@@ -694,7 +695,7 @@ def entry_shape(rec) -> str:
     """
     data = rec.get("data") or {}
     return sorted_json([
-        [str(rec.get(f) or "").lower() for f in PAIR_FIELDS],
+        [engine_fold(str(rec.get(f) or "")) for f in PAIR_FIELDS],
         bool(str(rec.get("speaker_cell") or "").strip()),
         str(data.get("speaker_sex") or "").lower(),
         data.get("speaker_rank"), data.get("player_rank"),

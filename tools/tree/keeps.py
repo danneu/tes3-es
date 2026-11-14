@@ -46,9 +46,9 @@ The format is the same in all of them:
     row is stale on the same terms as any other: it matched nothing;
   * two rows with the same key are an error, not a silent overwrite.
 
-Keys are compared case-folded, as the checkers compare the ids and topics
-they name, save a pinned column. A pinned column holds the text the row
-judged, compared exactly: a row that names a record by its id alone keeps
+Keys are compared folded as the engine folds an id
+(tools/tree/fold.py#engine_fold: A to Z only), save a pinned column. A
+pinned column holds the text the row judged, compared exactly: a row that names a record by its id alone keeps
 excusing it after any rewording, unseen, while a row pinned to the text
 excuses nothing once the text changes, so it goes stale and the finding
 comes back to be judged afresh (as tools/checks/notes.py pins a note). A
@@ -64,6 +64,8 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+
+from tools.tree.fold import engine_fold
 
 ANY = "*"
 
@@ -114,7 +116,7 @@ class Keeps:
         and case-folded save the pinned."""
         if len(values) != len(self.columns):
             raise ValueError(f"{self.path}: a key has {len(self.columns)} columns")
-        return tuple(v.strip() if c in self.pinned else v.strip().lower()
+        return tuple(v.strip() if c in self.pinned else engine_fold(v.strip())
                      for c, v in zip(self.columns, values))
 
     def match(self, key: Key) -> Key | None:
@@ -182,7 +184,7 @@ def read(path: str, columns: tuple[str, ...], wildcard: tuple[str, ...] = (),
                                      + " or ".join(allowed))
             if not note:
                 raise ValueError(f"{path}:{number}: a row needs a note")
-            key: Key = tuple(v if c in pinned else v.lower()
+            key: Key = tuple(v if c in pinned else engine_fold(v)
                              for c, v in zip(keys, values))
             if key in rows:
                 raise ValueError(f"{path}:{number}: duplicate row, "

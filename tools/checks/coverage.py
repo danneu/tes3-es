@@ -77,8 +77,6 @@ SIDES = ("en", "es")
 ANY_FIELD = keeps.ANY
 TEXT_WIDTH = 80
 
-# (side, type lower, id lower, field lower); the field may be ANY_FIELD.
-Key = tuple[str, str, str, str]
 
 
 @dataclass(frozen=True)
@@ -137,12 +135,6 @@ def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS, KEEP_WILDCARD, {"side": SIDES})
 
 
-def keys_for(row: dict[str, str]) -> Key:
-    """The exact key of a gap row; `Keeps.match` adds the whole-record rule."""
-    return (row["side"], row["type"].lower(), row["id"].lower(),
-            row["field"].lower())
-
-
 def review(gaps: list[dict[str, str]], keep: keeps.Keeps
            ) -> tuple[list[Problem], int]:
     """(the problems, how many gaps the exceptions excused)."""
@@ -150,7 +142,7 @@ def review(gaps: list[dict[str, str]], keep: keeps.Keeps
     used: set[keeps.Key] = set()
     kept = 0
     for row in gaps:
-        excuse = keep.match(keys_for(row))
+        excuse = keep.match(keep.key(row["side"], row["type"], row["id"], row["field"]))
         if excuse is not None:
             used.add(excuse)
             kept += 1

@@ -22,7 +22,7 @@ type. `topic_es` empty means the English topic has no Spanish record of its
 own; `topic_en` empty means the Spanish topic has no English original --
 either a Spanish-only addition or a pairing still unsettled. Both cases need
 a note. Ids are stored as the records write them and compared as the engine
-folds them (tools/tree/protect.py#engine_fold).
+folds them (tools/tree/fold.py#engine_fold).
 
 Which kinds need rows
 ---------------------

@@ -369,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     found_all, split = problems(files, recorded, silent, owned, links)
     for found in found_all:
-        hit = kept.match((found.id.lower(), found.clip.lower()))
+        hit = kept.match(kept.key(found.id, found.clip))
         if hit is None:
             left.append(found)
         else:

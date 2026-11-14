@@ -288,7 +288,7 @@ def clashes(layout: Tree, layer: str,
             if change(theirs_maps, theirs[key]) == change(maps, mine[key]):
                 # Both make one change, so neither drops the other's.
                 continue
-            row = rows.get((other.lower(), generate.show_key(key).lower()))
+            row = rows.get((fold(other), fold(generate.show_key(key))))
             also = rests_on(row, key, maps, emitted) if row is not None else []
             out.append((other, key, pin(key, (theirs_maps, theirs), (maps, mine), also)))
     return out
@@ -316,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
     left = 0
     for other, key, now in found:
         shown = generate.show_key(key)
-        row = rows.get((other.lower(), shown.lower()))
+        row = rows.get((fold(other), fold(shown)))
         if row is not None and row.values[held] == now:
             used.add(row.key)
             continue

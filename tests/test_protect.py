@@ -122,6 +122,18 @@ class EngineMatchingTest(unittest.TestCase):
         self.assertEqual(idx.topics_in("Soy el Nerevarine", whole_word=True),
                          {"nerevarine"})
 
+    def test_the_mod_store_and_the_aligner_key_ids_by_the_same_fold(self) -> None:
+        from tools.mods import merge, renames
+        from tools.tree import align
+        for fold in (merge.fold, renames.fold):
+            self.assertEqual(fold("Plan"), "plan")
+            self.assertNotEqual(fold("Órdenes"), fold("órdenes"))
+            self.assertEqual(fold(None), "")
+        self.assertEqual(align.info_sig({"speaker_id": "Caius"}),
+                         align.info_sig({"speaker_id": "caius"}))
+        self.assertNotEqual(align.info_sig({"speaker_id": "Élan"}),
+                            align.info_sig({"speaker_id": "élan"}))
+
     def test_only_ascii_capitals_fold(self) -> None:
         # Intent: a capital outside A-Z matches only itself, as the engine's
         # ASCII-only toLower leaves it.

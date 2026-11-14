@@ -63,8 +63,7 @@ LITERALS = "literals core's script pairs by position do not match"
 AUDIO_SUFFIXES: frozenset[str] = frozenset({'.mp3', '.wav'})
 
 
-def fold(value: Any) -> str:
-    return str(value or '').lower()
+fold = merge.fold
 
 
 class Maps:

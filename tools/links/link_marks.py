@@ -116,14 +116,11 @@ def keep_row(keep: keeps.Keeps, rid: str, topic: str) -> keeps.Key | None:
 
     A twin keeps its male line's wording around the topic, so the male
     line's row covers it, as `align.listed_key` does for the record lists.
-    The keep file lowercases its keys as every keep file does
-    (tools/tree/keeps.py), so the topic takes that key here, not
-    `engine_fold`.
     """
-    own = keep.match((rid.lower(), topic.lower()))
+    own = keep.match(keep.key(rid, topic))
     suffix = align.TWIN_SUFFIX.lower()
     if own is None and rid.lower().endswith(suffix):
-        return keep.match((rid.lower()[:-len(suffix)], topic.lower()))
+        return keep.match(keep.key(rid[:-len(suffix)], topic))
     return own
 
 
