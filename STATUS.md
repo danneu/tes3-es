@@ -116,6 +116,11 @@ earlier owner call go to the owner.
   carries the fix. Not checked: what a 0.0.9 save that already learned
   "Órdenes" does with the new id.
 
+- **Engine comparison check** (2026-11-13; plan/261113-1855). C1 is in:
+  `tools/links/link_oracle.py` builds OpenMW's own matcher and answers
+  what it links. Left: C2, the `link-oracle` check over every spoken
+  line, its TOOLING entry, and the byte-length overlap question (D7).
+
 - **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640). Keep files
   (`tools/tree/keeps.py`), the mod store (`tools/mods/merge.py#fold`,
   `tools/mods/renames.py#fold`) and `tools/tree/align.py`'s info
