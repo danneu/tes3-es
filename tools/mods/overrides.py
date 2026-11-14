@@ -61,6 +61,7 @@ from tools.checks import deviations
 from tools.layout import Tree, tree
 from tools.mods.source import fingerprint
 from tools.tree import keeps
+from tools.tree.fold import engine_fold
 from tools.tree.literals import say_sounds, sub_say_sound
 
 Record = dict[str, Any]
@@ -113,14 +114,14 @@ class Overrides:
     def __init__(self, rows: list[Override]) -> None:
         self.rows: dict[str, list[Override]] = {}
         for row in rows:
-            self.rows.setdefault(row.record.lower(), []).append(row)
+            self.rows.setdefault(engine_fold(row.record), []).append(row)
         self.used: set[Override] = set()
 
     def __bool__(self) -> bool:
         return bool(self.rows)
 
     def of(self, key: str) -> list[Override]:
-        return self.rows.get(key.lower(), [])
+        return self.rows.get(engine_fold(key), [])
 
     def unsplit(self, key: str) -> Override | None:
         """The row that keeps the line of pin key `key` whole, if any."""
@@ -247,10 +248,10 @@ def new_rows(records: list[Record], change: str, note: str, specs: list[str],
     from tools.mods.source import record_key  # noqa: E402
     say = SAY_SOUND.fullmatch(change)
     if say:
-        scripts = {str(r.get('id')).lower(): r for r in records if r.get('type') == 'Script'}
+        scripts = {engine_fold(str(r.get('id'))): r for r in records if r.get('type') == 'Script'}
         rows: list[str] = []
         for spec in specs:
-            rec = scripts.get(spec.lower())
+            rec = scripts.get(engine_fold(spec))
             if rec is None:
                 raise OverrideError(f'{spec}: no script of the mod')
             n, sounds = int(say.group(1)), say_sounds(str(rec.get('text') or ''))
@@ -270,10 +271,10 @@ def new_rows(records: list[Record], change: str, note: str, specs: list[str],
     for spec in specs:
         iid, _at, want = spec.partition('@')
         found = [(t, r) for t, _k, r in infos if str(r.get('id')) == iid
-                 and (not want or t.lower() == want.lower())]
+                 and (not want or engine_fold(t) == engine_fold(want))]
         if not found and parent_id is not None:
-            found = [(t, r) for t, k, r in infos if parent_id(t, k, r).lower() == iid.lower()
-                     and (not want or t.lower() == want.lower())]
+            found = [(t, r) for t, k, r in infos if engine_fold(parent_id(t, k, r)) == engine_fold(iid)
+                     and (not want or engine_fold(t) == engine_fold(want))]
         if len(found) != 1:
             raise OverrideError(f'{spec}: {len(found)} INFOs of the mod; name its English topic '
                                 'as <id>@<topic>' if found else f'{spec}: no INFO of the mod')
@@ -313,8 +314,8 @@ def main(argv: list[str]) -> int:
     if not args.write:
         print('\n'.join(made))
         return 0
-    taken = {(row.record.lower(), row.change) for rows_ in have.rows.values() for row in rows_}
-    fresh = [row for row in made if (row.split('\t')[0].lower(), args.change) not in taken]
+    taken = {(engine_fold(row.record), row.change) for rows_ in have.rows.values() for row in rows_}
+    fresh = [row for row in made if (engine_fold(row.split('\t')[0]), args.change) not in taken]
     path = layout.place(args.layer, 'overrides')
     with open(path, 'a', encoding='utf-8') as f:
         f.writelines(row + '\n' for row in fresh)

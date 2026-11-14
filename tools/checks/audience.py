@@ -50,6 +50,7 @@ from tools.build import errata as gen
 from tools.checks.player_sex_scan import SPLIT_KINDS, fixed_player_sex
 from tools.layout import tree
 from tools.tree import align, keeps
+from tools.tree.fold import engine_fold
 from tools.tree.split import safe_name
 
 Record = dict[str, Any]
@@ -81,7 +82,7 @@ class Npcs:
         every, female = set(self.every), set(self.female)
         for rec in records:
             if rec.get('type') == 'Npc':
-                iid = str(rec.get('id') or '').lower()
+                iid = engine_fold(str(rec.get('id') or ''))
                 every.add(iid)
                 female.discard(iid)
                 if is_female(rec):
@@ -97,7 +98,7 @@ class Npcs:
         for records in plugins:
             for rec in records:
                 if rec.get('type') == 'Npc':
-                    iid = str(rec.get('id') or '').lower()
+                    iid = engine_fold(str(rec.get('id') or ''))
                     if iid not in self.every or (iid in self.female) != is_female(rec):
                         out.add(iid)
         return out
@@ -145,9 +146,9 @@ def add_lines(records: list[Record], lines: dict[LineKey, Record],
         kind = rec.get('type')
         if kind == 'Dialogue':
             topic = str(rec.get('id') or '')
-            topics.setdefault(topic.lower(), topic)
-        elif kind == 'DialogueInfo' and (only is None or topic.lower() in only):
-            lines[(topic.lower(), str(rec.get('id') or '').lower())] = rec
+            topics.setdefault(engine_fold(topic), topic)
+        elif kind == 'DialogueInfo' and (only is None or engine_fold(topic) in only):
+            lines[(engine_fold(topic), engine_fold(str(rec.get('id') or '')))] = rec
 
 
 def overlay(name: str, base: Build, plugins: list[tuple[str, list[Record]]]) -> Build:
@@ -261,10 +262,10 @@ def spoken_by(dirs: list[Path], speakers: set[str]) -> set[LineKey]:
             topic = ''
             for rec in align.read_json(str(path)):
                 if rec.get('type') == 'Dialogue':
-                    topic = str(rec.get('id') or '').lower()
+                    topic = engine_fold(str(rec.get('id') or ''))
                 elif rec.get('type') == 'DialogueInfo' \
-                        and str(rec.get('speaker_id') or '').lower() in speakers:
-                    out.add((topic, str(rec.get('id') or '').lower()))
+                        and engine_fold(str(rec.get('speaker_id') or '')) in speakers:
+                    out.add((topic, engine_fold(str(rec.get('id') or ''))))
     return out
 
 
@@ -443,7 +444,7 @@ class Hearing:
         """The audience line of a line, or None for no spoken line."""
         if self.error:
             return f'unknown, a build cannot be read: {self.error}'
-        found = hearing(self.builds, (topic.lower(), iid.lower()), self.owned, self.view)
+        found = hearing(self.builds, (engine_fold(topic), engine_fold(iid)), self.owned, self.view)
         return heard_line(found) if found else None
 
 

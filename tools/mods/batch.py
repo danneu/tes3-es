@@ -157,7 +157,7 @@ def halves_of(strings: list[generate.Resolved]) -> Halves:
     out: Halves = {}
     for item in strings:
         if item.where.twin_of:
-            out.setdefault((item.where.key[1], item.where.twin_of.lower(), item.field,
+            out.setdefault((item.where.key[1], engine_fold(item.where.twin_of), item.field,
                             item.english), item)
     return out
 
@@ -172,7 +172,7 @@ def pair_of(found: generate.Resolved, current: dict[tuple[str, str, str], genera
     if where.type != 'DialogueInfo':
         return None
     if where.twin_of:
-        other = current.get((f'dialogueinfo:{where.key[1]}:{where.twin_of}'.lower(), found.field,
+        other = current.get((engine_fold(f'dialogueinfo:{where.key[1]}:{where.twin_of}'), found.field,
                              found.english))
     else:
         other = halves.get((where.key[1], where.key[2], found.field, found.english))
@@ -239,7 +239,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     maps = Maps(layout, name)
     made = mod_strings.generated(layout, name, maps)
     resolved = made.strings
-    current = {(mod_store.show_key(s.where.key).lower(), s.field, s.english): s
+    current = {(engine_fold(mod_store.show_key(s.where.key)), s.field, s.english): s
                for s in resolved}
     halves = halves_of(resolved)
     source = {key: rec for key, rec in mod_source.keyed(mod_source.load(layout, name).records)}
@@ -249,7 +249,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     items: list[dict[str, Any]] = []
     missing = 0
     for row in rows:
-        found = current.get((row['key'].lower(), row['field'], row['english']))
+        found = current.get((engine_fold(row['key']), row['field'], row['english']))
         if found is None:
             missing += 1
             print(f'batch: {row["key"]} {row["field"]}: no such string in the source now',
@@ -283,7 +283,7 @@ def add_audience(layer: str, items: list[dict[str, Any]]) -> None:
     """Put into each spoken line's `context` who hears it in each shipped
     build the layer's text reaches (tools/checks/audience.py#Hearing), as
     core's items carry it (TOOL-0548); the builds are read once."""
-    lines = {(str(i['meta']['topic']).lower(), str(i['id']).lower())
+    lines = {(engine_fold(str(i['meta']['topic'])), engine_fold(str(i['id'])))
              for i in items if i['type'] == 'DialogueInfo'}
     if not lines:
         return
@@ -472,7 +472,7 @@ def apply(args: argparse.Namespace) -> int:
         return 1
     maps = Maps(layout, layer)
     made = mod_strings.generated(layout, layer, maps)
-    current = {(mod_store.show_key(s.where.key).lower(), s.field, s.english): s
+    current = {(engine_fold(mod_store.show_key(s.where.key)), s.field, s.english): s
                for s in made.strings}
     source = dict(mod_source.keyed(mod_source.load(layout, layer).records))
     store = mod_store.read(layout, layer)
@@ -484,7 +484,7 @@ def apply(args: argparse.Namespace) -> int:
         meta = item.get('meta') if isinstance(item, dict) else None
         found = None
         if isinstance(meta, dict):
-            found = current.get((str(meta.get('key', '')).lower(), str(item.get('field')),
+            found = current.get((engine_fold(str(meta.get('key', ''))), str(item.get('field')),
                                  str(meta.get('english', ''))))
         where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
         problems = problems_of(item, found)

@@ -113,6 +113,7 @@ from tools.checks import name_forms, spell
 from tools.links import topics
 from tools.layout import tree
 from tools.tree import cell_table, keeps, shared
+from tools.tree.fold import engine_fold
 from tools.tree.english import load as load_english
 from tools.video import table as video_table
 from tools.voice import unscripted
@@ -412,10 +413,10 @@ def english_fields(aligned: Path) -> dict[tuple[str, str, str, str], str]:
     with aligned.open(encoding='utf-8', newline='') as stream:
         for row in csv.DictReader(stream, delimiter='\t', quoting=csv.QUOTE_NONE):
             if row.get('en'):
-                key = (row['type'], row['id'].lower(), row['field'])
+                key = (row['type'], engine_fold(row['id']), row['field'])
                 # A line's English is what its recording says (tools/tree/said.py).
                 en = unescape(row.get('said') or row['en'])
-                out[(*key, (row.get('topic') or '').lower())] = en
+                out[(*key, engine_fold(row.get('topic') or ''))] = en
                 out.setdefault((*key, ''), en)
     return out
 
@@ -431,11 +432,11 @@ def english_literals(masters: list[Path]) -> dict[tuple[str, str, str], list[str
         for rec in load_english(path):
             kind = rec.get('type')
             if kind == 'Dialogue':
-                topic = str(rec.get('id', '')).lower()
+                topic = engine_fold(str(rec.get('id', '')))
             field = 'text' if kind == 'Script' else 'script_text' if kind == 'DialogueInfo' else ''
             if field and isinstance(rec.get(field), str):
                 found = spell.script_literals(rec[field])
-                rid = str(rec['id']).lower()
+                rid = engine_fold(str(rec['id']))
                 if kind == 'DialogueInfo':
                     out[(kind, rid, topic)] = found
                 out.setdefault((kind, rid, ''), found)
@@ -449,7 +450,7 @@ def english_topics(registry: Path) -> dict[str, str]:
     if registry.is_file():
         for row in topics.read_registry(registry).rows:
             if row.topic_en and row.topic_es:
-                out[row.topic_es.lower()] = row.topic_en.lower()
+                out[engine_fold(row.topic_es)] = engine_fold(row.topic_en)
     return out
 
 
@@ -476,10 +477,10 @@ def mod_texts(layer: str) -> Iterator[Text]:
     for row in generate.read_strings(layout, layer):
         name = row['field']
         mark = row['english'] if name.endswith(store.LITERAL) else store.fingerprint(row['english'])
-        english[(row['key'].lower(), f'{name}\t{mark}')] = row['english']
+        english[(engine_fold(row['key']), f'{name}\t{mark}')] = row['english']
     for item in own:
         yield Text(item.location, item.field, item.spanish,
-                   english.get((store.show_key(item.key).lower(),
+                   english.get((engine_fold(store.show_key(item.key)),
                                 f'{item.field}\t{item.english}')))
 
 
@@ -504,9 +505,9 @@ def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
         for rec in json_records(path):
             kind = str(rec.get('type'))
             if kind == 'Dialogue':
-                topic = str(rec.get('id', '')).lower()
+                topic = engine_fold(str(rec.get('id', '')))
             record = spell.location(rec)
-            rid = record.split(':', 1)[1].lower()
+            rid = engine_fold(record.split(':', 1)[1])
             here = topic if kind == 'DialogueInfo' else ''
             index: dict[str, int] = {}
             for field, value in spell.record_texts(rec):

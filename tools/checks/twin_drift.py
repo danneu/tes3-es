@@ -168,6 +168,7 @@ from typing import Any, Protocol
 
 from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
+from tools.tree.fold import engine_fold  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree.aligned import AlignedRow, read_aligned, said_english  # noqa: E402
@@ -305,9 +306,9 @@ def split_by_sex(a: list[str], b: list[str], sex: dict[str, str],
     Exempting every opposite-sex pair would be wrong: the English itself
     filters most Voice lines by sex, and those copies must still agree."""
     def all_copies(ids: list[str]) -> bool:
-        return all(i.lower() in copies for i in ids)
-    return (opposite_sexes({sex.get(i.lower(), "any") for i in a},
-                           {sex.get(i.lower(), "any") for i in b})
+        return all(engine_fold(i) in copies for i in ids)
+    return (opposite_sexes({sex.get(engine_fold(i), "any") for i in a},
+                           {sex.get(engine_fold(i), "any") for i in b})
             and (all_copies(a) or all_copies(b)))
 
 
@@ -468,12 +469,12 @@ def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
     copies = copies or set()
     words = words or no_sex_words()
     texts = list(variants)
-    names = [{faction.get(i.lower(), "") for i in variants[t]} for t in texts]
+    names = [{faction.get(engine_fold(i), "") for i in variants[t]} for t in texts]
 
     def agree(i: int, j: int) -> bool:
         a, b = variants[texts[i]], variants[texts[j]]
         if split_by_sex(a, b, sex, copies):
-            male_first = sex.get(a[0].lower()) == "male"
+            male_first = sex.get(engine_fold(a[0])) == "male"
             male, female = (texts[i], texts[j]) if male_first else (texts[j], texts[i])
             return words.agree(male, female)
         return same_but_agreement(texts[i], texts[j], other_factions(names[i], names[j]))
@@ -487,8 +488,8 @@ def speakers(files: Files) -> dict[str, str]:
     for records in files:
         for rec in records:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
-                out[str(rec.get("id") or "").lower()] = \
-                    str(rec.get("speaker_id") or "").strip().lower()
+                out[engine_fold(str(rec.get("id") or ""))] = \
+                    engine_fold(str(rec.get("speaker_id") or "").strip())
     return out
 
 
@@ -499,8 +500,8 @@ def factions(files: Files) -> dict[str, str]:
     for records in files:
         for rec in records:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
-                out[str(rec.get("id") or "").lower()] = \
-                    str(rec.get("speaker_faction") or "").strip().lower()
+                out[engine_fold(str(rec.get("id") or ""))] = \
+                    engine_fold(str(rec.get("speaker_faction") or "").strip())
     return out
 
 
@@ -511,7 +512,7 @@ def sexes(files: Files) -> dict[str, str]:
     for records in files:
         for rec in records:
             if rec.get("type") == "DialogueInfo" and not align.deleted(rec):
-                out[str(rec.get("id") or "").lower()] = \
+                out[engine_fold(str(rec.get("id") or ""))] = \
                     str((rec.get("data") or {}).get("speaker_sex") or "Any").lower()
     return out
 
@@ -522,7 +523,7 @@ def voice_topics(files: Files) -> set[str]:
     for records in files:
         for rec in records:
             if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Voice":
-                out.add(str(rec.get("id") or "").lower())
+                out.add(engine_fold(str(rec.get("id") or "")))
     return out
 
 
@@ -561,7 +562,7 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
         en, es = " ".join(said_english(row).split()), row["es"].strip()
         if "@" in es:  # a substring test first: few lines hold a marker
             es = markers.shown(es)
-        speaker = who.get(row["id"].lower(), "")
+        speaker = who.get(engine_fold(row["id"]), "")
         if not en or not es or bool(speaker) == speakerless:
             continue
         if slots is not None:
@@ -569,7 +570,7 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
             if frame is None:
                 continue
             if english is not None:
-                english[row["id"].lower()] = en
+                english[engine_fold(row["id"])] = en
             en, es = frame, slots.mask(es)
         who_key = row["topic"] if speakerless else speaker
         if row["match"] == align.MATCH_PLAYER_SEX_COPY:
@@ -577,11 +578,11 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
             # female twins of its group: identical English and filters get
             # identical Spanish, and its PcSex 1 filter is its own.
             who_key += FEMALE_PLAYER
-            twins.add(row["id"].lower())
+            twins.add(engine_fold(row["id"]))
         key = (who_key, en)
         if row["match"] == align.MATCH_SEX_COPY:
-            copies.add(row["id"].lower())
-        if row["topic"].lower() not in voices:
+            copies.add(engine_fold(row["id"]))
+        if engine_fold(row["topic"]) not in voices:
             spoken.add(key)
         ids = table[key][es]
         if row["id"] not in ids:
@@ -659,7 +660,7 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
         table, spoken, copies = collect(rows, who, voices, speakerless, frame, english)
         for key, variants in table.items():
             voice = key not in spoken
-            lines = {english[i.lower()] for ids in variants.values() for i in ids}
+            lines = {english[engine_fold(i)] for ids in variants.values() for i in ids}
             if len(variants) > 1 and len(lines) > 1 and not deliberate(
                     key[1], variants, voice, faction, sex, copies, words):
                 kind = "speaker" if not speakerless else "voice" if voice else "spoken"
@@ -703,14 +704,14 @@ def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
     differs in words. A group shows its most common English line, and each
     variant as the Spanish of its first line, so a report and a keep row
     read as the game does."""
-    spanish = {row["id"].lower(): row["es"].strip() for row in rows
+    spanish = {engine_fold(row["id"]): row["es"].strip() for row in rows
                if row["type"] == "DialogueInfo" and row["field"] == "text"}
     out: list[tuple[str, Group]] = []
     for kind, (key, _frame, variants), english in frame_groups(
             rows, who, voices, FormatFrame(), faction, sex, words):
-        lines = Counter(english[i.lower()] for ids in variants.values() for i in ids)
+        lines = Counter(english[engine_fold(i)] for ids in variants.values() for i in ids)
         shown_en = min(lines, key=lambda line: (-lines[line], line))
-        out.append((kind, (key, shown_en, {spanish[ids[0].lower()]: ids
+        out.append((kind, (key, shown_en, {spanish[engine_fold(ids[0])]: ids
                                            for ids in variants.values()})))
     return sorted(out, key=lambda g: (g[1][0], g[1][1]))
 
@@ -780,7 +781,7 @@ def record_pairs(pairs: list[tuple[str, str, str]], texts: list[RecordText],
     out: list[tuple[str, str, str]] = []
     seen: set[tuple[str, str, str]] = set()
     for en, es, where in pairs:
-        if where.lower() in twins:
+        if engine_fold(where) in twins:
             continue
         for text, kind, i in index.get(span_key(en), []):
             spanish = spans(text.es)
@@ -802,7 +803,7 @@ def journal_topics(files: Files) -> set[str]:
     for records in files:
         for rec in records:
             if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Journal":
-                out.add(str(rec.get("id") or "").lower())
+                out.add(engine_fold(str(rec.get("id") or "")))
     return out
 
 
@@ -828,7 +829,7 @@ def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], B
         for rec in load_english(path):
             kind = rec.get("type")
             if kind == "Dialogue":
-                topic = str(rec.get("id", "")).lower()
+                topic = engine_fold(str(rec.get("id", "")))
             field = "text" if kind == "Script" else "script_text" if kind == "DialogueInfo" else ""
             if not field:
                 continue
@@ -837,7 +838,7 @@ def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], B
             if kind == "DialogueInfo":
                 by_text[(topic, str(rec.get("text") or "").strip())].add(tuple(found))
             if isinstance(script, str):
-                rid = str(rec["id"]).lower()
+                rid = engine_fold(str(rec["id"]))
                 if kind == "DialogueInfo":
                     by_id[(kind, rid, topic)] = found
                 by_id.setdefault((kind, rid, ""), found)
@@ -859,14 +860,14 @@ def aligned_lines(aligned: str | list[AlignedRow], journals: set[str] | None = N
     for row in rows:
         kind = row["type"]
         if ((kind, row["field"]) in RECORD_FIELDS and row["en"] and row["es"]
-                and (kind != "DialogueInfo" or row["topic"].lower() in journals)):
+                and (kind != "DialogueInfo" or engine_fold(row["topic"]) in journals)):
             texts.append(RecordText(f"{kind}:{row['id']}", typography.unescape(row["en"]),
                                     typography.unescape(row["es"])))
         if kind != "DialogueInfo" or row["field"] != "text":
             continue
-        rid = row["id"].lower()
+        rid = engine_fold(row["id"])
         if row["en"] and row["topic"]:
-            english[(row["topic"].lower(), rid)] = typography.unescape(row["en"])
+            english[(engine_fold(row["topic"]), rid)] = typography.unescape(row["en"])
         if row["match"] == align.MATCH_PLAYER_SEX_COPY:
             twins.add(f"dialogueinfo:{rid}")
     return english, twins, texts
@@ -897,14 +898,14 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files,
         for rec in records:
             kind = rec.get("type")
             if kind == "Dialogue":
-                topic = str(rec.get("id") or "").lower()
+                topic = engine_fold(str(rec.get("id") or ""))
             field = "text" if kind == "Script" else "script_text" if kind == "DialogueInfo" else ""
             if not field or align.deleted(rec) or not isinstance(rec.get(field), str):
                 continue
             shown = script_literals(rec[field])
             if not shown:
                 continue
-            rid = str(rec.get("id") or "").lower()
+            rid = engine_fold(str(rec.get("id") or ""))
             here = topic if kind == "DialogueInfo" else ""
             en_topic = to_english.get(here, here)
             found = english.get((str(kind), rid, en_topic), english.get((str(kind), rid, "")))
@@ -937,7 +938,7 @@ def literal_groups(pairs: list[tuple[str, str, str]],
     twins = twins or set()
     table: dict[tuple[str, str], dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for en, es, where in pairs:
-        who = ANY_SPEAKER + (FEMALE_PLAYER if where.lower() in twins else "")
+        who = ANY_SPEAKER + (FEMALE_PLAYER if engine_fold(where) in twins else "")
         ids = table[(who, en)][es]
         if where not in ids:
             ids.append(where)
@@ -1054,11 +1055,11 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     for found in english.topics.values():
         for line in found.order.final():
             text = str(line.record.get("text") or "")
-            rid = str(line.record.get("id") or "").lower()
-            english_text[(str(found.record.get("id") or "").lower(), rid)] = text
+            rid = engine_fold(str(line.record.get("id") or ""))
+            english_text[(engine_fold(str(found.record.get("id") or "")), rid)] = text
             english_text.setdefault(("", rid), text)
     parent_rows = list(read_aligned(layout.aligned(parent), core_only=True))
-    rows = {(row["topic"].lower(), row["id"].lower()): row for row in parent_rows
+    rows = {(engine_fold(row["topic"]), engine_fold(row["id"])): row for row in parent_rows
             if row["type"] == "DialogueInfo" and row["field"] == "text"}
     ours: set[str] = set()
     written: set[str] = set()
@@ -1068,21 +1069,21 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     for rec in live.records:
         if rec.get("type") == "Dialogue":
             topic, prev = str(rec.get("id") or ""), None
-            written.add(topic.lower())
+            written.add(engine_fold(topic))
             continue
         iid = str(rec.get("id") or "")
-        key = (topic.lower(), iid.lower())
+        key = (engine_fold(topic), engine_fold(iid))
         alive.add(key)
         before, prev = prev, rec
         if id(rec) not in live.ours:
             continue
-        ours.add(iid.lower())
+        ours.add(engine_fold(iid))
         twin = before is not None and align.player_sex_copy_of(rec, before) is not None
         back = maps.english_of(topic, str(before.get("id")) if twin and before else iid)
         if back is None and before is not None and (twin or align.sex_copy_of(rec, before)):
             back = maps.english_of(topic, str(before.get("id")))
-        en = (english_text.get((back[0].lower(), back[1].lower()), "") if back else
-              english_text.get(("", iid.lower()), ""))
+        en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back else
+              english_text.get(("", engine_fold(iid)), ""))
         old = rows.get(key)
         match = (align.MATCH_PLAYER_SEX_COPY if twin else
                  old["match"] if old is not None else "")
@@ -1097,26 +1098,26 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     table = [row for key, row in rows.items() if key[0] not in written or key in alive]
     files: Files = [item.records for item in maps.parent_files] + [live.records]
     built = generate.read_built(layout, name)
-    emitted = {f"{rec.get('type')}:{rec.get('id')}".lower() for rec in built
+    emitted = {engine_fold(f"{rec.get('type')}:{rec.get('id')}") for rec in built
                if rec.get("type") in ("Script", "DialogueInfo")}
     english_by_line, _twins, _texts = aligned_lines(parent_rows)
     pairs = [pair for pair in literal_pairs([layout.english(m) for m in layout.masters(parent)],
                                             layout.place(parent, "topics"),
                                             [item.records for item in maps.parent_files],
                                             english_by_line)
-             if pair[2].lower() not in emitted]
+             if engine_fold(pair[2]) not in emitted]
     for item in generate.read_strings(layout, name):
         if str(item["field"]).endswith(":literal") and item["spanish"] \
-                and f"{item['type']}:{item['id']}".lower() in emitted:
+                and engine_fold(f"{item['type']}:{item['id']}") in emitted:
             pairs.append((str(item["english"]).strip(), str(item["spanish"]).strip(),
                           f"{item['type']}:{item['id']}"))
-            ours.add(f"{item['type']}:{item['id']}".lower())
+            ours.add(engine_fold(f"{item['type']}:{item['id']}"))
     return table, files, ours, pairs, race_slots(parent_rows)
 
 
 def mine(found: list[Group], ours: set[str]) -> list[Group]:
     """The groups that hold a line or record the mod layer's plugin writes."""
-    return [g for g in found if any(i.lower() in ours for ids in g[2].values() for i in ids)]
+    return [g for g in found if any(engine_fold(i) in ours for ids in g[2].values() for i in ids)]
 
 
 def mod_main(layer: str, args: argparse.Namespace) -> int:
@@ -1142,7 +1143,7 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     said, voiced = speakerless_groups(table, who, voices, faction, sex, words)
     said, kept_said = left(said, "topic")
     voiced, kept_voiced = left(voiced, "topic")
-    twins = {f"dialogueinfo:{row['id'].lower()}" for row in table
+    twins = {f"dialogueinfo:{engine_fold(row['id'])}" for row in table
              if row["match"] == align.MATCH_PLAYER_SEX_COPY}
     literals, kept_literals = left(literal_groups(pairs, twins), "literal")
     races: list[tuple[str, Group]] = []
