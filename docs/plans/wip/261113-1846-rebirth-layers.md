@@ -449,7 +449,7 @@ Ordering constraints, not commit slices (slice-plan sets those).
 ## Follow-ups
 
 - FU1. Read Rebirth's book-art images; any with English words goes
-  through `tables/bookart.tsv` as core's do.
+  through `layers/<layer>/tables/bookart.tsv` as core's do.
 
 ## Implementation discretion
 
