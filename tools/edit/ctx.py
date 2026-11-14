@@ -600,7 +600,7 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
             forms = phrase_forms.forms_for_dirs(args.links.src_dirs)
             print("explicit links:")
             for _beg, _end, form in explicit:
-                print(f"  @{form}# -> {markers.topic_of(form, forms)}"
+                print(f"  @{form}# -> {markers.standard_form(form, forms)}"
                       + ("" if form in forms else "  (no phrase-forms row)"))
     spoken = linkmap.is_spoken(rtype, (rec.get("data") or {}).get("dialogue_type"))
     if spoken:

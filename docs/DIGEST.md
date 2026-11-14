@@ -138,14 +138,14 @@ line in its commit; one superseding another deletes it and its cite
 ## Topics and links
 
 - Rename a topic id only through `rename_topic.py`; filters naming a class, race or faction stay. One DELETED Dialogue record deletes the English original once all its infos sit under the Spanish topic. (DEC-0004)
-- Spanish dialogue links exactly the topics its English links. `links.tsv` is the link manifest and the one list of per-line link exceptions, hand-edited from `check` output, never cleared by a reseed. (DEC-0173, TOOL-0301)
+- Spanish dialogue links exactly the topics its English links. `links.tsv` is the link manifest and the one list of per-line link exceptions, hand-edited from `check` output, never reseeded. (DEC-0173, TOOL-0301)
 - Every topic the English makes learnable stays learnable through the line the English uses, never by an AddTopic or keep row; every AddTopic names a live topic. A topic with no English counterpart and no DEC-0348 exception is removed. (DEC-0300, DEC-0348, TOOL-0629)
-- OpenMW links a topic id wherever it starts a word, nothing checked after it, only for an NPC who answers it; painting teaches it. So an id inside a longer word links half of it; a prefix id loses its link inside a longer id. (DEC-0064, DEC-0075, DEC-0235)
-- An ordinary-word or misspelled id at fault is renamed: a place or item to a qualified id, a verb or fragment to a noun phrase its responders say. An id linking its own concept or inflections stays, as does "salud" in "Saludos". (DEC-0054, DEC-0064)
+- OpenMW links a topic id wherever it starts a word, whatever follows, only for an NPC answering it; painting teaches it. So an id in a longer word links half; a prefix id loses its link in a longer id. It folds only A-Z: an id takes its lines' case or `@Form#`. (DEC-0064, DEC-0075, DEC-0235, DEC-0639)
+- An ordinary-word or misspelled id is renamed: a place or item to a qualified id, a verb or fragment to a noun phrase its responders say. An id linking its own concept or inflections stays, as does "salud" in "Saludos". (DEC-0054, DEC-0064)
 - Every line the English links says a renamed id, the teaching line first; a journal uses it only where it says the same thing. An id the English over-links alike stays; a clash with an unrelated verb is fixed in the line; the id fixes the term over a better word. (DEC-0064, DEC-0075)
-- A topic no possible speaker of the line answers never links, so its phrase need not be kept. (DEC-0067, DEC-0076, DEC-0077, DEC-0128)
+- A topic no speaker of the line answers has no phrase to keep. (DEC-0067, DEC-0076, DEC-0077, DEC-0128)
 - Sanctioned drops: links born of mistranslations or typos, common-word accidents, ids a longer live topic subsumes. An accidental link never outranks fidelity, nor does a phrase only an upstream mistranslation brought in. (DEC-0054, DEC-0078, DEC-0133)
-- Reword a Spanish-only stray link only when a real NPC can say the line and answer the topic. Pick no synonym that is a topic id the English does not link. (DEC-0235, DEC-0336)
+- Reword a Spanish-only stray link only when a real NPC can say the line and answer the topic. Pick no synonym that is an id the English does not link. (DEC-0235, DEC-0336)
 - A topic that reached prose under another name takes the prose's settled form. (DEC-0224)
 - Fix a topic an inverted mark blocks by rewording, never punctuation tricks; a homonym the English does not link gets a `link-keep.tsv` row; `just links` only diagnoses. (DEC-0150)
 - Topic ids take sentence case after the English id's own first capital, title ids included. (DEC-0185, DEC-0356)
@@ -254,7 +254,7 @@ line in its commit; one superseding another deletes it and its cite
 - Batch round trip: `links.tsv` rules spoken links (`links_new`, `unprotect`; a mod layer drops parent rows by note, rows follow moved text), whole-word `protect` the rest; apply ignores ctx `context`. (TOOL-0325, TOOL-0327, TOOL-0493, TOOL-0496)
 - A batch script item is never link-checked; its "en" is the English script, its `pair.other_es` the other half's.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips an accepted female twin only scan rows name; `spell-batch` checks a Choice item's shown strings; `just run finish` fails, applying nothing, if it cannot run.
-- Link tools match topic ids as OpenMW's KeywordSearch does; a reference text counts only whole-word links. (TOOL-0142)
+- Link tools match topic ids as OpenMW's KeywordSearch does; a reference text counts only whole-word links. (TOOL-0142, TOOL-0640)
 - `just voice-unit` makes a voice run's chunks: a bank's lines and those that must read alike, each set whole in one chunk; no cries. A Script with a voiced Say is a line, its item the whole script; `scripts` takes them alone. (TOOL-0545, TOOL-0603)
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)

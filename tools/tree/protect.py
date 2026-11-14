@@ -25,6 +25,7 @@ Used by batch.py (the topic-link check in `apply`, the `protect` list in
 
 from collections.abc import Iterable, Mapping
 import re
+import string
 
 from tools.checks import variety  # noqa: E402
 from tools.tree import markers
@@ -85,17 +86,53 @@ Trie = dict[str, list]          # {char: [subtrie, phrase | None]}
 Match = tuple[int, int, str]    # (begin, end, phrase)
 
 
-def build_trie(terms: Iterable[str]) -> Trie:
-    """A char trie over lowercased phrases: {char: [subtrie, phrase | None]}."""
+_ASCII_LOWER = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
+
+
+def engine_fold(text: str) -> str:
+    """`text` as the engine folds it to compare a topic id with a line.
+
+    `Misc::StringUtils::toLower` (references/openmw,
+    components/misc/strings/lower.hpp) lowers A to Z and leaves every other
+    character alone, so "Ó" and "ó" never match. Every link decision goes
+    through this fold; `str.lower` is only the tools' own key for an id.
+    """
+    return text.translate(_ASCII_LOWER)
+
+
+def build_trie(ids: Iterable[str]) -> Trie:
+    """A char trie over topic ids as written: {char: [subtrie, phrase | None]}.
+
+    A path spells an id as the engine folds it (`engine_fold`); the phrase
+    at its end is the id lowercased, the key the link tools know it by.
+    """
     root: Trie = {}
-    for term in terms:
+    for name in ids:
+        path = engine_fold(name)
         node = root
-        for ch in term[:-1]:
+        for ch in path[:-1]:
             node = node.setdefault(ch, [{}, None])[0]
-        if term:
-            last = node.setdefault(term[-1], [{}, None])
-            last[1] = term
+        if path:
+            last = node.setdefault(path[-1], [{}, None])
+            last[1] = name.lower()
     return root
+
+
+def explicit_topic(standard_form: str, trie: Trie) -> str | None:
+    """The phrase of the topic an explicit link to `standard_form` opens.
+
+    `parseHyperText` folds the standard form and looks it up among the
+    folded topic ids (keywordsearch.cpp, apps/openmw/mwgui/dialogue.cpp), so
+    it opens a topic only where the two folds are equal; None otherwise.
+    """
+    node: Trie = trie
+    phrase: str | None = None
+    for ch in engine_fold(standard_form):
+        step = node.get(ch)
+        if step is None:
+            return None
+        node, phrase = step
+    return phrase
 
 
 def trie_matches(text: str, trie: Trie) -> list[Match]:
@@ -108,7 +145,7 @@ def trie_matches(text: str, trie: Trie) -> list[Match]:
     with no boundary required after it. Positions ascend, and for one
     position the shorter phrase comes first.
     """
-    low = text.lower()
+    low = engine_fold(text)
     out: list[Match] = []
     for i in range(len(low)):
         if i and low[i - 1] not in LINK_SEPARATORS:
@@ -157,10 +194,11 @@ def hyperlinks(text: str, trie: Trie,
     """Every link the engine makes in `text`, explicit and plain, in order.
 
     Mirrors `KeywordSearch::parseHyperText` (openmw f4bec414,
-    apps/openmw/mwdialogue/keywordsearch.cpp): each `@form#` marker is a
-    link to `markers.topic_of(form, forms)` spanning both marks, and the
-    keyword walk with its overlap resolution runs on each stretch of plain
-    text between markers alone. With no marker this is
+    apps/openmw/mwdialogue/keywordsearch.cpp): each `@form#` marker whose
+    standard form names a topic (`explicit_topic`) is a link to it spanning
+    both marks, and the keyword walk with its overlap resolution runs on
+    each stretch of plain text between markers alone. A marker that names
+    no topic links nothing. With no marker this is
     `resolve_overlaps(trie_matches(text, trie))`.
     """
     if "@" not in text:
@@ -169,8 +207,10 @@ def hyperlinks(text: str, trie: Trie,
     for offset, plain in markers.segments(text):
         out.extend((beg + offset, end + offset, phrase) for beg, end, phrase
                    in resolve_overlaps(trie_matches(plain, trie)))
-    out.extend((beg, end, markers.topic_of(form, forms or {}))
-               for beg, end, form in markers.explicit(text))
+    for beg, end, form in markers.explicit(text):
+        phrase = explicit_topic(markers.standard_form(form, forms or {}), trie)
+        if phrase is not None:
+            out.append((beg, end, phrase))
     out.sort(key=lambda m: m[0])
     return out
 
@@ -291,7 +331,7 @@ class Vocabulary:
 
     def topic_trie(self) -> Trie:
         if self._trie is None:
-            self._trie = build_trie(self.topics)
+            self._trie = build_trie(self.topics.values())
         return self._trie
 
     def topics_in(self, text: str | None, whole_word: bool = False) -> set[str]:

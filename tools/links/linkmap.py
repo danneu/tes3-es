@@ -430,7 +430,8 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
     raw = [m for offset, plain in markers.segments(line.text)
            for m in ((b + offset, e + offset, t)
                      for b, e, t in protect.trie_matches(plain, spanish.trie()))]
-    if any(markers.topic_of(form, spanish.forms) == topic for form in explicit):
+    if any(protect.explicit_topic(markers.standard_form(form, spanish.forms),
+                                  spanish.trie()) == topic for form in explicit):
         return "the speaker has no response on this topic"
     mine = [m for m in raw if m[2] == topic]
     if not mine:

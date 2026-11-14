@@ -833,8 +833,9 @@ def main(argv: list[str]) -> None:
     if not old or not new:
         sys.exit("rename_topic: old and new ids must be non-empty")
 
-    # A case-only rename keeps the id the engine sees (ids compare without
-    # case), so it neither moves into an English topic nor leaves one live.
+    # A case-only rename neither moves into an English topic nor leaves one
+    # live. It can still change what links: the engine folds only A to Z
+    # (tools/tree/protect.py#engine_fold).
     case_only = old != new and old.lower() == new.lower()
     if not force and not case_only:
         owner = any_live_english_topic(new.lower())

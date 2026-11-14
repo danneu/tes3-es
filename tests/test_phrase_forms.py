@@ -85,6 +85,23 @@ class GateTest(unittest.TestCase):
         self.assertEqual(self.problems([row("forastera", "forastero")], [her]), [])
         self.assertEqual(self.problems([row("forastera", "forastero")], [him]), ["not-twin"])
 
+    def test_a_case_form_may_sit_in_a_line_anyone_hears(self) -> None:
+        # DEC-0639: a capital the engine does not fold breaks the link for
+        # every player, so the mark that restores it is not hers alone.
+        live = {"órdenes", "forastero"}
+        rows = [row("Órdenes", "órdenes")]
+        found, stale = pf.check(rows, [line("10", "@Órdenes# del capitán.")], live)
+        self.assertEqual((found, stale), ([], []))
+        # A capital the engine folds needs no mark, so it earns no exception.
+        found, _stale = pf.check([row("Forastero", "forastero")],
+                                 [line("10", "@Forastero#, hola.")], live)
+        self.assertEqual([p.kind for p in found], ["not-twin"])
+
+    def test_a_row_must_spell_its_topic_as_the_engine_folds_it(self) -> None:
+        found, _stale = pf.check([row("mandatos", "Órdenes")],
+                                 [line("10F", "@mandatos#")], {"órdenes"})
+        self.assertEqual([p.kind for p in found], ["dead"])
+
     def test_each_planted_defect_fails(self) -> None:
         good = row("forastera", "forastero")
         cases: dict[str, tuple[list[pf.Row], list[Record], list[str]]] = {
@@ -139,8 +156,8 @@ class MarkerTest(unittest.TestCase):
         self.assertEqual(markers.explicit(text), [(6, 17, "forastera")])
         self.assertEqual(markers.shown(text), "Hola, forastera. Un # suelto y una @ suelta.")
         self.assertEqual(list(markers.segments("a@b#c")), [(0, "a"), (4, "c")])
-        self.assertEqual(markers.topic_of("Forastera", {"Forastera": "forastero"}), "forastero")
-        self.assertEqual(markers.topic_of("forastera", {"Forastera": "forastero"}), "forastera")
+        self.assertEqual(markers.standard_form("Forastera", {"Forastera": "forastero"}), "forastero")
+        self.assertEqual(markers.standard_form("forastera", {"Forastera": "forastero"}), "forastera")
 
 
 if __name__ == "__main__":

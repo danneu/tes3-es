@@ -1,5 +1,5 @@
 # The shown form of an explicit link `@form#` and the topic it opens
-# (DEC-0388(2)), read by tools/links/phrase_forms.py and built into
+# (DEC-0388(2), DEC-0639), read by tools/links/phrase_forms.py and built into
 # each plugin's .top. The form is matched exactly and case-sensitively:
 # "Forastera" at the start of a sentence needs its own row. Every row must
 # be used by a marker, and every marker needs a row.
@@ -42,3 +42,4 @@ maestra del Gremio	maestro del Gremio	The rank "maestro del Gremio" said of a wo
 archimaga	archimago	The rank "archimago" said of a woman who holds it (DEC-0444(1)).
 ascendida a operativa	ascendido a operativo	The topic "ascendido a operativo" said of a woman promoted to the rank (DEC-0444(1)).
 ascendido a operativa	ascendido a operativo	The topic "ascendido a operativo" after "te han", where the participle stays invariable and only the rank agrees with a woman (DEC-0444(1)).
+Órdenes	órdenes	The topic "órdenes" at a sentence start: the engine does not fold "Ó" (DEC-0639).

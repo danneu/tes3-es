@@ -31,9 +31,10 @@ without the `.top` sees a marked word as plain text, with no link.
               script, a Script, a book or any other record. Only the
               dialogue window parses hypertext; a subtitle or a book would
               show the marks;
-  not-twin    a marker in a line only a male player may hear: not a
-              female twin (`<id>F`) nor a line testing PcSex == 1
-              (DEC-0388(2): only lines she alone hears carry markers);
+  not-twin    a marker in a line a male player may hear: not a female
+              twin (`<id>F`) nor a line testing PcSex == 1 (DEC-0388(2):
+              only lines she alone hears carry markers), unless its row
+              is a case form (`case_form`, DEC-0639);
   unmapped    a marker whose shown form has no row;
   dead        a row whose topic is no live Spanish Topic id;
   bad-row     a row the engine cannot read as written: a form or topic with
@@ -56,7 +57,7 @@ from typing import Any
 
 from tools.build.companions import companion_bytes
 from tools.layout import LayoutError, tree
-from tools.tree import align, markers
+from tools.tree import align, markers, protect
 from tools.tree.literals import script_literals
 
 COLUMNS: tuple[str, ...] = ("phrase", "topic", "note")
@@ -207,6 +208,15 @@ def female_only(rec: Record) -> bool:
                for f in rec.get("filters") or [])
 
 
+def case_form(row: Row) -> bool:
+    """Whether the row only restores a link that a capital breaks: the
+    phrase is its topic id but for case, and the engine's fold
+    (tools/tree/protect.py#engine_fold) tells the two apart. Such a mark
+    serves every player, so `not-twin` does not apply to it (DEC-0639)."""
+    return (row.phrase.lower() == row.topic.lower()
+            and protect.engine_fold(row.phrase) != protect.engine_fold(row.topic))
+
+
 def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, bool, bool]]:
     """(where, text, female only, parsed) for every text of the records
     that holds a marker. `parsed` is whether the engine parses it as
@@ -234,7 +244,9 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
           ) -> tuple[list[Problem], list[Row]]:
     """(problems, unused rows) for the table against the records.
 
-    `live` holds the lowercased live Spanish Topic ids.
+    `live` holds the live Spanish Topic ids as the engine folds them
+    (tools/tree/protect.py#engine_fold): a row whose topic differs from
+    its id in a capital the engine does not fold opens nothing.
     """
     problems: list[Problem] = []
     by_phrase = {row.phrase: row for row in rows}
@@ -249,7 +261,7 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
             if bad:
                 problems.append(Problem("bad-row", row.where(),
                                         f"{name} {value!r} holds {', '.join(map(repr, bad))}"))
-        if row.topic.lower() not in live:
+        if protect.engine_fold(row.topic) not in live:
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
     for where, text, hers, parsed in marked_texts(records):
@@ -258,7 +270,7 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
                 problems.append(Problem("misplaced", where,
                                         f"@{form}# where the engine shows the marks"))
                 continue
-            if not hers:
+            if not hers and not (form in by_phrase and case_form(by_phrase[form])):
                 problems.append(Problem("not-twin", where,
                                         f"@{form}# in a line a male player hears (DEC-0388(2))"))
             if form in by_phrase:
@@ -277,8 +289,8 @@ def plugin_records(layer: str | None) -> Iterator[Record]:
 
 def live_topics(layer: str | None,
                 parsed: Mapping[str, list[Record]] | None = None) -> set[str]:
-    """The lowercased live Spanish Topic ids of the layer's ancestry. A
-    dialogue file `parsed` holds (path -> records, `layer_records`) is not
+    """The live Spanish Topic ids of the layer's ancestry, as the engine
+    folds them. A dialogue file `parsed` holds (path -> records, `layer_records`) is not
     read again."""
     from tools.links import topic_graph  # topic_graph reads this module's table
     layout = tree()
@@ -288,7 +300,7 @@ def live_topics(layer: str | None,
              for path in topic_graph.spanish_dialogue_files(dirs))
     side, _lines, _topics, _dead = topic_graph.scan_spanish_files(
         files, forms_for_dirs(dirs), structural=False)
-    return set(side.names)
+    return {protect.engine_fold(name) for name in side.names.values()}
 
 
 def layer_records(layer: str | None) -> dict[str, list[Record]]:
@@ -310,7 +322,7 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     layout = tree()
     built = generate.read_built(layout, layer)
     live = live_topics(layout.layer(layer).parent) | {
-        str(rec.get("id") or "").lower() for rec in built
+        protect.engine_fold(str(rec.get("id") or "")) for rec in built
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
     problems, stale = check(rows, built, live)
     own = str(layout.place(layer, "phrase-forms"))

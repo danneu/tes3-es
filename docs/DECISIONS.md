@@ -1707,3 +1707,11 @@ Rejected:
 - Spanish clones beside DELETED records, the rule this replaces: doubled interiors.
 - Region names kept Spanish in the records: a mod's English region filter stops matching (research/2 D3).
 - A converter for clone-build saves (research/2 D2).
+
+## DEC-0639. A topic id is spelled as its lines write it; a capital the engine does not fold takes a mark (2026-11-13, extends DEC-0054, DEC-0388)
+
+Rule: (1) A topic id takes the case its lines write for a letter outside A to Z: "órdenes", "Columbrete-Élfico". (2) A line the English links that must write the other case ("Órdenes" at a sentence start) carries `@Órdenes#`, mapped by a `phrase-forms.tsv` row. DEC-0388(2) does not confine this mark to lines she alone hears; Voice, journals, scripts and books still take none.
+
+Why: OpenMW lowers only A to Z to match a topic (tools/tree/protect.py#engine_fold). 0.0.9 had the id "Órdenes" while Caius's greeting said "órdenes": he never offered the topic and the main quest stopped.
+
+Rejected: leaving the capitalised mentions unlinked (the English links them); "órdenes" after a full stop (DEC-0054).

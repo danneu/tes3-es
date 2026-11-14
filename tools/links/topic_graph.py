@@ -172,7 +172,7 @@ class Side:
 
     def trie(self) -> protect.Trie:
         if self._trie is None:
-            self._trie = protect.build_trie(self.names)
+            self._trie = protect.build_trie(self.names.values())
         return self._trie
 
     def matches(self, text: str) -> list[protect.Match]:

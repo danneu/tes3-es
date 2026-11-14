@@ -122,6 +122,23 @@ class EngineMatchingTest(unittest.TestCase):
         self.assertEqual(idx.topics_in("Soy el Nerevarine", whole_word=True),
                          {"nerevarine"})
 
+    def test_only_ascii_capitals_fold(self) -> None:
+        # Intent: a capital outside A-Z matches only itself, as the engine's
+        # ASCII-only toLower leaves it.
+        # Why it exists: release 0.0.9 shipped the topic "Órdenes" while
+        # Caius's greeting said "órdenes"; the checks folded "Ó" and passed,
+        # the game never offered the topic and the main quest stopped.
+        # Scenario: each spelling of the id against each spelling in a line.
+        low = self.vocab("órdenes")
+        self.assertEqual(low.topics_in("Discutamos tus órdenes."), {"órdenes"})
+        self.assertEqual(low.topics_in("Órdenes nuevas."), set())
+        cap = self.vocab("Órdenes")
+        self.assertEqual(cap.topics_in("Órdenes nuevas."), {"órdenes"})
+        self.assertEqual(cap.topics_in("Discutamos tus órdenes."), set())
+        mixed = self.vocab("Columbrete-Élfico")
+        self.assertEqual(mixed.topics_in("Un COLUMBRETE-Élfico."), {"columbrete-élfico"})
+        self.assertEqual(mixed.topics_in("Un columbrete-élfico."), set())
+
     def test_an_empty_vocabulary_matches_nothing(self) -> None:
         self.assertEqual(self.vocab().topics_in("Cualquier cosa."), set())
 

@@ -482,12 +482,13 @@ and **Rule** (the log entry that holds the why).
 
 ### `phrase-forms`
 
-- Guards: every `@form#` link sits in a female twin's spoken line and has
-  a row naming a live topic; no row goes unused.
+- Guards: every `@form#` link sits in a female twin's spoken line, or
+  restores a link a capital outside A to Z breaks, and has a row naming a
+  live topic as the engine folds it; no row goes unused.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
 - Keep: none.
-- Rule: DEC-0388.
+- Rule: DEC-0388, DEC-0639, TOOL-0640.
 
 ### `errata-build`
 

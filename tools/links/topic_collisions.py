@@ -520,11 +520,11 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
         # occurrence is a real, intended translation of it, so it is
         # narrowed with protect.whole_word_only rather than left as an
         # engine-true (prefix-permitting) match.
-        origin_trie = protect.build_trie(o.lower() for o in origins) if origins else None
+        origin_trie = protect.build_trie(origins) if origins else None
         cands[t.lower()] = (t, "; ".join(origins), origin_trie, topics[t])
     if not cands:
         return 0, 0
-    topic_trie = protect.build_trie(cands)
+    topic_trie = protect.build_trie(cand[0] for cand in cands.values())
 
     manifest = read_manifest(map_path)
     by_manifest: set[tuple[str, str, str]] = set()

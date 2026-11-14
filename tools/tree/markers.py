@@ -65,11 +65,12 @@ def shown(text: str) -> str:
     return MARKER.sub(lambda m: m.group(1), text)
 
 
-def topic_of(form: str, forms: Mapping[str, str]) -> str:
-    """The lowercased topic id an explicit link to `form` opens.
+def standard_form(form: str, forms: Mapping[str, str]) -> str:
+    """The topic id, as its row writes it, that an explicit link to `form`
+    names.
 
     The lookup is exact and case-sensitive, and a form with no row names
-    itself (`Storage::topicStandardForm`), which links nothing unless a
-    topic has that id.
+    itself (`Storage::topicStandardForm`). Whether a topic answers to that
+    name is the engine's fold to decide (tools/tree/protect.py#explicit_topic).
     """
-    return forms.get(form, form).lower()
+    return forms.get(form, form)

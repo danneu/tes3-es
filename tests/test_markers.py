@@ -22,8 +22,20 @@ class HyperlinkTest(unittest.TestCase):
 
     def test_no_plain_match_runs_inside_or_across_a_marker(self) -> None:
         # Stripping the marks first would link "sanador" inside "sanadora".
-        self.assertEqual(self.topics("@sanadora# y mi amigo"), ["sanadora", "mi amigo"])
-        self.assertEqual(self.topics("mi @amigo#"), ["amigo"])
+        self.assertEqual(self.topics("@sanadora# y mi amigo"), ["mi amigo"])
+        self.assertEqual(self.topics("mi @amigo#"), [])
+
+    def test_a_marker_reaches_a_topic_only_as_the_engine_folds_it(self) -> None:
+        trie = protect.build_trie(["órdenes", "Argoniano"])
+        forms = {"Órdenes": "órdenes", "argoniana": "Argoniano", "Mandatos": "Órdenes"}
+
+        def topics(text: str) -> list[str]:
+            return [t for _b, _e, t in protect.hyperlinks(text, trie, forms)]
+
+        self.assertEqual(topics("@Órdenes# nuevas"), ["órdenes"])
+        self.assertEqual(topics("una @argoniana#"), ["argoniano"])
+        # The row's topic is spelled with a capital the engine does not fold.
+        self.assertEqual(topics("@Mandatos# nuevos"), [])
 
     def test_a_stretch_after_a_marker_starts_a_word(self) -> None:
         self.assertEqual(self.topics("@forastera#sanador"), ["forastero", "sanador"])

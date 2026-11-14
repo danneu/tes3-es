@@ -1628,3 +1628,11 @@ Rule: core's folder also holds `pegar-textos-y-fuente.cfg` (`tools/build/release
 Why: the owner found that the launcher installs a folder with two clicks, and ticking the errata ticks the plugins it masters in order (OpenMW 0.51, 2026-11-13). It cannot write a `fallback=` line, and without the font line "¿", "¡" and "Ñ" do not draw and accented capitals lose their accent (the owner's message box test).
 
 Rejected: one file for both routes (pasted after a launcher install it repeats each `content=` line, and OpenMW quits); dropping the paste step.
+
+## TOOL-0640. The link tools fold case as the engine does (2026-11-13, amends TOOL-0142)
+
+Rule: every decision on whether a text links a topic goes through tools/tree/protect.py#engine_fold, which lowers A to Z only, as `Misc::StringUtils::toLower` does (references/openmw, components/misc/strings/lower.hpp). tools/tree/protect.py#build_trie takes ids as written, and an explicit link opens a topic only where the two folds are equal (tools/tree/protect.py#explicit_topic); a mark that names no topic is no link. `str.lower` stays only as the tools' own key for an id. `phrase-forms` fails a row whose topic is not its id under that fold, and excuses a case form from `not-twin` (tools/links/phrase_forms.py#case_form, DEC-0639).
+
+Why: the matcher folded with `str.lower`, which lowers "Ó" too, so `linkmap` passed 172 declared links to "Órdenes" that the game never drew (0.0.9). With the engine's fold the same run failed each of them.
+
+Rejected: a separate check for ids with a capital outside A to Z (it would fail "Columbrete-Élfico", which every line writes that way, and it leaves the matcher wrong).
