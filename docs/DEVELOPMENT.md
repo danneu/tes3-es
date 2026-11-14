@@ -150,7 +150,10 @@ Only when the owner asks. Every layer shares core's version.
    reads and publishes it; that creates the `v<version>` tag.
 5. The owner uploads the `tes3-es` zip to its Nexus Mods page as the main
    file, with the Spanish notes as the changelog, and updates the page
-   from `layers/core/nexus/` when that changed. Each mod zip goes up as
+   from `layers/core/nexus/` when that changed. The Nexus Mods changelog
+   is plain text and shows Markdown as typed: hand the owner one line
+   per entry, each starting with its layer's name ("tes3-es: ..."), with
+   no heading, bullet or bold marks. Each mod zip goes up as
    an optional file. Its title is its plugin's name ("Patch for Purists
    (es)", "Expansion Delay (es)"), as the page description and core's
    `LEEME.txt` call it; Nexus Mods takes no "ñ" in a name. The bundle
