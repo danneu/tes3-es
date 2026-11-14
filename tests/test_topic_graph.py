@@ -161,6 +161,21 @@ class TopicGraphTest(unittest.TestCase):
                          [("missing", "gm"), ("stray", "gs")])
 
 
+class SideTest(unittest.TestCase):
+    def test_ids_that_differ_in_a_capital_outside_a_to_z_are_two_topics(self) -> None:
+        # The engine folds only A to Z, so each id keeps its own responses.
+        side = topic_graph.Side()
+        caius = topic_collisions.speaker({"speaker_id": "caius"})
+        for tid, who in (("Órdenes", caius),
+                         ("órdenes", topic_collisions.speaker({"speaker_id": "otro"})),
+                         ("Plan", caius)):
+            side.add_topic(tid)
+            side.add_response(tid, who)
+        self.assertEqual(side.link_sets("Órdenes nuevas.", caius)[1], {"Órdenes"})
+        self.assertEqual(side.link_sets("Tus órdenes.", caius)[1], set())
+        self.assertEqual(side.link_sets("Un PLAN.", caius)[1], {"plan"})
+
+
 class TopicPairingTest(unittest.TestCase):
     """`topic_collisions.english_ids` naming a renamed Spanish topic."""
 

@@ -116,6 +116,12 @@ earlier owner call go to the owner.
   carries the fix. Not checked: what a 0.0.9 save that already learned
   "Órdenes" does with the new id.
 
+- **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640). Keep files
+  (`tools/tree/keeps.py`), the mod store (`tools/mods/merge.py#fold`,
+  `tools/mods/renames.py#fold`) and `tools/tree/align.py`'s info
+  signatures fold "Ó" where the engine does not. Moving keep files
+  changes how every keep file matches: the owner's call.
+
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release: doors in visited
   places fail and the HUD freezes. The owner chose no note in `LEEME.txt`

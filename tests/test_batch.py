@@ -853,6 +853,20 @@ class TopicLinkCheckTests(unittest.TestCase):
         self.assertNotIn("entrega", output.split("topic links dropped: ")[1])
         self.assertEqual(path.read_bytes(), before)
 
+    def test_unprotect_names_the_topic_as_the_engine_folds_it(self) -> None:
+        # Only A to Z fold: "Órdenes" names another id than the topic "órdenes".
+        self.write_records("00_topics.json", [
+            {"type": "Dialogue", "id": "órdenes", "dialogue_type": "Topic"}])
+        self.write_records("10_quest.json", [
+            {"type": "Dialogue", "id": "MS_Lookout", "dialogue_type": "Journal"},
+            {"type": "DialogueInfo", "id": "entry", "text": "Cumplo tus órdenes.",
+             "data": {"dialogue_type": "Journal"}, "quest_state": "Finished"}])
+        result, output = self.apply_item(es_new="Cumplo tus mandatos.", unprotect=["Órdenes"])
+        self.assertEqual(result, 1, output)
+        self.assertIn("topic links dropped: órdenes", output)
+        result, output = self.apply_item(es_new="Cumplo tus mandatos.", unprotect=["óRDENES"])
+        self.assertEqual(result, 0, output)
+
     def test_an_unchanged_item_is_a_no_op_and_never_a_failure(self) -> None:
         text = "Espero la entrega de la calavera."
         path = self.journal(text, quest_state="Finished")

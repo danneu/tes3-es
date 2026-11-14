@@ -21,7 +21,8 @@ Bloodmoon). `kind` is the dialogue
 type. `topic_es` empty means the English topic has no Spanish record of its
 own; `topic_en` empty means the Spanish topic has no English original --
 either a Spanish-only addition or a pairing still unsettled. Both cases need
-a note. Ids are stored as the records write them and compared case-folded.
+a note. Ids are stored as the records write them and compared as the engine
+folds them (tools/tree/protect.py#engine_fold).
 
 Which kinds need rows
 ---------------------
@@ -74,6 +75,7 @@ from typing import TYPE_CHECKING
 from tools.checks import deviations
 from tools.tree import align  # noqa: E402
 from tools.tree.atomic import atomic_text  # noqa: E402
+from tools.tree.protect import engine_fold  # noqa: E402
 
 if TYPE_CHECKING:
     from tools.tree.provenance import SourceFile
@@ -121,9 +123,9 @@ class Row:
 
     @property
     def key(self) -> tuple[str, str, str, str]:
-        """What identifies a row: the ids case-folded."""
+        """What identifies a row: the ids as the engine folds them."""
         return (self.master, self.kind,
-                self.topic_en.lower(), self.topic_es.lower())
+                engine_fold(self.topic_en), engine_fold(self.topic_es))
 
 
 @dataclass(frozen=True)
@@ -164,10 +166,10 @@ class Registry:
         for row in self.rows:
             if row.topic_es:
                 self.by_es.setdefault(
-                    (row.master, row.kind, row.topic_es.lower()), []).append(row)
+                    (row.master, row.kind, engine_fold(row.topic_es)), []).append(row)
             if row.topic_en:
                 self.by_en.setdefault(
-                    (row.master, row.kind, row.topic_en.lower()), []).append(row)
+                    (row.master, row.kind, engine_fold(row.topic_en)), []).append(row)
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -272,13 +274,13 @@ def sides(layout: Tree, layer: str | None) -> tuple[list[SourceFile], list[Sourc
 def counted(records: Iterable[Record], live_only: bool
             ) -> collections.Counter[tuple[str, str, str]]:
     return collections.Counter(
-        (r.master, r.kind, r.topic.lower()) for r in records
+        (r.master, r.kind, engine_fold(r.topic)) for r in records
         if r.topic.strip() and (r.live or not live_only))
 
 
 def as_written(records: Iterable[Record]) -> dict[tuple[str, str, str], str]:
     """(master, kind, id) -> the id as the record spells it, for the report."""
-    return {(r.master, r.kind, r.topic.lower()): r.topic
+    return {(r.master, r.kind, engine_fold(r.topic)): r.topic
             for r in records if r.topic.strip()}
 
 
@@ -319,7 +321,7 @@ def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
                                           "reading both topics")))
             continue
         # Another kind: a row only where the Spanish id is in no English master.
-        if any((m, record.kind, record.topic.lower()) in en_ids
+        if any((m, record.kind, engine_fold(record.topic)) in en_ids
                for m in {key[0] for key in en_ids}):
             continue
         row = Row(record.master, record.kind, "", record.topic, "")
@@ -333,7 +335,7 @@ def seed_rows(en_files: list[SourceFile], es_files: list[SourceFile],
         if record.kind != TOPIC or not record.topic.strip() or j in claimed:
             continue
         elsewhere = sorted(m for m in {key[0] for key in es_ids} if m != record.master
-                           and (m, TOPIC, record.topic.lower()) in es_ids)
+                           and (m, TOPIC, engine_fold(record.topic)) in es_ids)
         row = Row(record.master, TOPIC, record.topic, "", "")
         rows.append(Row(row.master, row.kind, row.topic_en, row.topic_es,
                         note_for(row, "no Spanish record of its own"
@@ -375,10 +377,10 @@ class Problem:
 def resolve(ids: collections.Counter[tuple[str, str, str]], master: str,
             kind: str, topic: str) -> tuple[int, list[str]]:
     """(records with that id in that master, where else the id occurs)."""
-    low = topic.lower()
-    here = ids.get((master, kind, low), 0)
+    key = engine_fold(topic)
+    here = ids.get((master, kind, key), 0)
     elsewhere = sorted({f"{m} {k}" for (m, k, t), n in ids.items()
-                        if t == low and n and (m, k) != (master, kind)})
+                        if t == key and n and (m, k) != (master, kind)})
     return here, elsewhere
 
 
@@ -476,13 +478,13 @@ def heuristic_warnings(registry: Registry, en_topics: list[align.Topic],
     for n, record in enumerate(es_records):
         if not record.live or record.kind != TOPIC or not record.topic.strip():
             continue
-        rows = registry.by_es.get((record.master, TOPIC, record.topic.lower()), [])
+        rows = registry.by_es.get((record.master, TOPIC, engine_fold(record.topic)), [])
         if len(rows) != 1:
             continue
-        committed = rows[0].topic_en.lower()
+        committed = engine_fold(rows[0].topic_en)
         j = guessed.get(n)
         theirs = en_records[j].topic if j is not None else ""
-        if theirs.lower() == committed or not theirs.strip():
+        if engine_fold(theirs) == committed or not theirs.strip():
             continue
         out.append(f"topics: warning: {record.master} Topic "
                    f"{record.topic!r}: the registry says "
@@ -498,17 +500,17 @@ def fold_problems(registry: Registry, live: frozenset[str]) -> list[Problem]:
     groups: dict[str, list[Row]] = {}
     for row in registry.rows:
         if row.kind == TOPIC and row.topic_es and row.topic_en:
-            groups.setdefault(row.topic_es.lower(), []).append(row)
+            groups.setdefault(engine_fold(row.topic_es), []).append(row)
     out: list[Problem] = []
     for rows in groups.values():
-        english = {row.topic_en.lower() for row in rows}
+        english = {engine_fold(row.topic_en) for row in rows}
         for row in rows:
             if len(english) > 1:
                 why = deviations.note_problem(row.note, live, cite=True)
                 if why is None:
                     continue
                 others = sorted({f"{r.topic_en!r} ({r.master})" for r in rows
-                                 if r.topic_en.lower() != row.topic_en.lower()})
+                                 if engine_fold(r.topic_en) != engine_fold(row.topic_en)})
                 out.append(Problem(
                     "merged", row.master, row.kind, row.topic_en, row.topic_es,
                     f"the Spanish id also translates {', '.join(others)}, and the "

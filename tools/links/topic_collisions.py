@@ -82,6 +82,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.english import files as english_files  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
+from tools.tree.protect import engine_fold  # noqa: E402
 
 if TYPE_CHECKING:
     from tools.links.topics import Registry
@@ -195,7 +196,9 @@ def scan_src(dirs):
 def english_topic_index(en_topics: list[align.Topic],
                         in_topic: dict[tuple[int, str], dict[str, str]]
                         ) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
-    """(entry id (lower) -> English topic ids, English text -> topic ids).
+    """(entry id (lower) -> English topic ids, English text -> topic ids),
+    the topic ids keyed by `engine_fold`; an entry id keeps the
+    lowercase key of align.py's topic signatures.
 
     Both indexes are restricted to Topic dialogue and are used as votes, so
     each maps to the *set* of topics that hold the evidence: an entry id or
@@ -207,17 +210,18 @@ def english_topic_index(en_topics: list[align.Topic],
         if dtype != "Topic" or not tid.strip():
             continue
         for iid, _s, _sp, _st in infos:
-            by_entry.setdefault(iid, set()).add(tid.lower())
+            by_entry.setdefault(iid, set()).add(engine_fold(tid))
             text = (in_topic.get((i, iid)) or {}).get("text", "")
             if text.strip():
-                by_text.setdefault(align.esc(text), set()).add(tid.lower())
+                by_text.setdefault(align.esc(text), set()).add(engine_fold(tid))
     return by_entry, by_text
 
 
 def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
                by_entry: dict[str, set[str]], by_text: dict[str, set[str]]
                ) -> tuple[dict[str, str], dict[str, list[str]]]:
-    """({Spanish topic (lower): English topic (lower)}, {topic: tied names}).
+    """({Spanish topic: English topic}, {topic: tied names}), the topics
+    keyed by `engine_fold`.
 
     The vote that pairs a topic whose entry ids were all regenerated. Every
     aligned DialogueInfo row names its Spanish topic and carries the English
@@ -231,7 +235,7 @@ def vote_pairs(aligned: str | os.PathLike[str], wanted: set[str],
     for row in read_aligned(aligned, core_only=True):
         if row.get("type") != "DialogueInfo" or row.get("field") != "text":
             continue
-        topic = row.get("topic", "").lower()
+        topic = engine_fold(row.get("topic", ""))
         if topic not in wanted:
             continue
         cands = by_entry.get(row["id"].lower()) or by_text.get(row["en"]) or set()
@@ -258,7 +262,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
                 en_snapshot: tuple[list[align.Topic],
                                    dict[tuple[int, str], dict[str, str]]]
                 | None = None) -> dict[str, list[str]]:
-    """Spanish topic id (lower) -> all paired English topic names.
+    """Spanish topic id (`engine_fold`) -> all paired English topic names.
 
     align.py already pairs the two dialogue trees -- by shared entry id, by
     topic id, then by structural signature -- because the Spanish plugins
@@ -308,7 +312,7 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
     names: dict[str, str] = {}
     for tid, dtype, _infos in en_topics:
         if dtype == "Topic" and tid.strip():
-            names.setdefault(tid.lower(), tid)
+            names.setdefault(engine_fold(tid), tid)
 
     dropped = set(dead or ())
     live = [n for n in range(len(es_topics)) if n not in dropped]
@@ -319,28 +323,28 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         # be read without reparsing master metadata or guessing through the
         # merged three-master tree. Unioning rows with the same Spanish id is
         # intentional: the id can patch the same topic in several masters.
-        live_ids = {tid.lower() for tid, kind, _infos in subset
+        live_ids = {engine_fold(tid) for tid, kind, _infos in subset
                     if kind == "Topic" and tid.strip()}
         for row in registry.rows:
-            es_id = row.topic_es.lower()
+            es_id = engine_fold(row.topic_es)
             if (row.kind == "Topic" and es_id in live_ids
                     and row.topic_en):
                 origins.setdefault(es_id, {}).setdefault(
-                    row.topic_en.lower(), row.topic_en)
+                    engine_fold(row.topic_en), row.topic_en)
     else:
         for i, j in align.pair_topics(en_topics, subset, failures):
-            es_id, en_id = subset[i][0].lower(), en_topics[j][0]
+            es_id, en_id = engine_fold(subset[i][0]), en_topics[j][0]
             if es_id and en_id:
-                origins.setdefault(es_id, {}).setdefault(en_id.lower(), en_id)
+                origins.setdefault(es_id, {}).setdefault(engine_fold(en_id), en_id)
 
     settled_without_english: set[str] = set()
     if registry is not None:
-        paired_names = {row.topic_es.lower() for row in registry.rows
+        paired_names = {engine_fold(row.topic_es) for row in registry.rows
                         if row.kind == "Topic" and row.topic_es and row.topic_en}
         settled_without_english = {
-            row.topic_es.lower() for row in registry.rows
+            engine_fold(row.topic_es) for row in registry.rows
             if row.kind == "Topic" and row.topic_es and not row.topic_en
-            and row.topic_es.lower() not in paired_names
+            and engine_fold(row.topic_es) not in paired_names
         }
 
     # An English topic no Spanish topic claimed, all of whose entries live in
@@ -355,20 +359,20 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         if dtype != "Topic" or not tid.strip():
             continue
         for iid, _s, _sp, _st in infos:
-            owner.setdefault(iid, set()).add(tid.lower())
+            owner.setdefault(iid, set()).add(engine_fold(tid))
     claimed = {name for labels in origins.values() for name in labels}
     for tid, dtype, infos in en_topics:
-        if dtype != "Topic" or not infos or tid.lower() in claimed:
+        if dtype != "Topic" or not infos or engine_fold(tid) in claimed:
             continue
         owners = [owner.get(iid) for iid, _s, _sp, _st in infos]
         if all(o and o == owners[0] for o in owners) and len(owners[0]) == 1:
             es_id = next(iter(owners[0]))
             if es_id not in settled_without_english:
-                origins.setdefault(es_id, {})[tid.lower()] = tid
-    unpaired = {es_topics[n][0].lower() for n in live
+                origins.setdefault(es_id, {})[engine_fold(tid)] = tid
+    unpaired = {engine_fold(es_topics[n][0]) for n in live
                 if es_topics[n][1] == "Topic" and es_topics[n][0].strip()
-                and not origins.get(es_topics[n][0].lower())
-                and es_topics[n][0].lower() not in settled_without_english}
+                and not origins.get(engine_fold(es_topics[n][0]))
+                and engine_fold(es_topics[n][0]) not in settled_without_english}
     ties: dict[str, list[str]] = {}
     if aligned and unpaired and os.path.exists(aligned):
         by_entry, by_text = english_topic_index(en_topics, in_topic)
@@ -378,11 +382,11 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
             unpaired.discard(es_id)
 
     for n in live:  # a topic that kept its English id needs no pairing
-        tid = es_topics[n][0]
-        if (not origins.get(tid.lower()) and tid.lower() in names
-                and tid.lower() not in settled_without_english):
-            origins[tid.lower()] = {tid.lower(): names[tid.lower()]}
-            unpaired.discard(tid.lower())
+        key = engine_fold(es_topics[n][0])
+        if (not origins.get(key) and key in names
+                and key not in settled_without_english):
+            origins[key] = {key: names[key]}
+            unpaired.discard(key)
     if report:
         if ties:
             print(f"topic-pairing: {len(ties)} topics tied and stayed unpaired: "
@@ -399,8 +403,8 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
 
 def copy_owners(lines: Iterable[tuple[str, str, str]], copies: set[str]
                 ) -> dict[tuple[str, str], str]:
-    """(id lower, topic lower) -> the id whose links.tsv rows the line
-    shares, for each line aligned as a copy (TOOL-0276).
+    """(id, topic) -> the id whose links.tsv rows the line shares, for each
+    line aligned as a copy (TOOL-0276), the ids keyed by `engine_fold`.
 
     `lines` gives (id, topic, copy_of), copy_of being `align.sex_copy_of`
     the line before it. A copy can copy a copy: in a line split by speaker
@@ -412,7 +416,7 @@ def copy_owners(lines: Iterable[tuple[str, str, str]], copies: set[str]
     step: dict[tuple[str, str], str] = {}
     for iid, topic, copy_of in lines:
         if copy_of:
-            step.setdefault((iid.lower(), topic.lower()), copy_of)
+            step.setdefault((engine_fold(iid), engine_fold(topic)), copy_of)
     owners: dict[tuple[str, str], str] = {}
     for (iid, topic) in step:
         if iid not in copies:
@@ -420,9 +424,9 @@ def copy_owners(lines: Iterable[tuple[str, str, str]], copies: set[str]
         owner, current, seen = "", iid, {iid}
         while current in copies:
             nxt = step.get((current, topic), "")
-            if not nxt or nxt.lower() in seen:
+            if not nxt or engine_fold(nxt) in seen:
                 break
-            owner, current = nxt, nxt.lower()
+            owner, current = nxt, engine_fold(nxt)
             seen.add(current)
         if owner:
             owners[(iid, topic)] = owner
@@ -432,10 +436,11 @@ def copy_owners(lines: Iterable[tuple[str, str, str]], copies: set[str]
 def read_english(aligned: str | os.PathLike[str],
                  copies: set[str] | None = None
                  ) -> tuple[dict[tuple[str, str], str], dict[str, str]]:
-    """(id (lower), topic (lower)) -> English text, plus an id-only index.
+    """(id, topic) -> English text, plus an id-only index, the ids keyed by
+    `engine_fold`.
 
-    `copies`, when given, collects the lower ids aligned as speaker-sex
-    copies, the ones whose sibling's manifest rows apply (TOOL-0276)."""
+    `copies`, when given, collects the ids aligned as speaker-sex copies,
+    the ones whose sibling's manifest rows apply (TOOL-0276)."""
     by_key: dict[tuple[str, str], str] = {}
     by_id: dict[str, str] = {}
     rows = list(read_aligned(aligned, core_only=True))
@@ -443,8 +448,8 @@ def read_english(aligned: str | os.PathLike[str],
         if d.get("type") != "DialogueInfo" or d.get("field") != "text":
             continue
         if copies is not None and d.get("match") in align.COPY_MATCHES:
-            copies.add(d["id"].lower())
-        i, topic = d["id"].lower(), d.get("topic", "").lower()
+            copies.add(engine_fold(d["id"]))
+        i, topic = engine_fold(d["id"]), engine_fold(d.get("topic", ""))
         if (i, topic) in by_key and by_key[(i, topic)] != d["en"]:
             raise ValueError(f"topic-collisions: ambiguous English for {i} topic {topic}")
         by_key[(i, topic)] = d["en"]
@@ -470,9 +475,9 @@ def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
              word: str) -> bool:
     """Whether the manifest declares this match: a `link` row for the
     topic, or an `accident` row for the topic through this word."""
-    low = t_es.lower()
+    key = engine_fold(t_es)
     for row in manifest.for_line(iid, topic, sibling):
-        if row.topic.lower() != low:
+        if engine_fold(row.topic) != key:
             continue
         if row.kind == "link" or (row.kind == "accident"
                                   and row.word.lower() == word):
@@ -514,14 +519,14 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
 
     cands = {}
     for t in words:
-        origins = en_of.get(t.lower(), [])
+        origins = en_of.get(engine_fold(t), [])
         # The English side is a reporting filter, not the engine model: a
         # deliberate whole-word link in the English line means the Spanish
         # occurrence is a real, intended translation of it, so it is
         # narrowed with protect.whole_word_only rather than left as an
         # engine-true (prefix-permitting) match.
         origin_trie = protect.build_trie(origins) if origins else None
-        cands[t.lower()] = (t, "; ".join(origins), origin_trie, topics[t])
+        cands[engine_fold(t)] = (t, "; ".join(origins), origin_trie, topics[t])
     if not cands:
         return 0, 0
     topic_trie = protect.build_trie(cand[0] for cand in cands.values())
@@ -532,7 +537,8 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     owners = copy_owners(((iid, topic, copy_of) for iid, topic, _who, _es, copy_of in lines),
                          copies)
     for iid, topic, who, es, _copy_of in lines:
-        sibling = owners.get((iid.lower(), topic.lower()), "")
+        line_key = (engine_fold(iid), engine_fold(topic))
+        sibling = owners.get(line_key, "")
         # The engine model: a separator required before a match, nothing
         # required after it, longest match wins on overlap.
         matches = protect.hyperlinks(es, topic_trie)
@@ -545,15 +551,14 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             t_es, t_en, origin_trie, responses = hit
             if manifest is not None and declared(
                     manifest, iid, topic, sibling, t_es, word_at(es, beg, end)):
-                by_manifest.add((t_es.lower(), iid.lower(), topic.lower()))
+                by_manifest.add((key, *line_key))
                 continue
-            copy_key = (t_es.lower(), iid.lower(), topic.lower(), es,
-                        tuple(who[f] for f in SPEAKER_FIELDS))
+            copy_key = (key, *line_key, es, tuple(who[f] for f in SPEAKER_FIELDS))
             if copy_key in seen:
                 continue
-            en = en_by_key.get((iid.lower(), topic.lower()))
+            en = en_by_key.get(line_key)
             if en is None:
-                en = en_by_id.get(iid.lower(), "")
+                en = en_by_id.get(line_key[0], "")
             en = en.replace("\\n", " ")
             if origin_trie is not None:
                 en_matches = protect.resolve_overlaps(

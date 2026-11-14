@@ -186,6 +186,16 @@ class CheckTest(unittest.TestCase):
         self.assertIn("stale", found[0])
         self.assertEqual(kinds(registry, self.en, self.es), ["no-row", "stale"])
 
+    def test_a_row_names_its_ids_as_the_engine_folds_them(self) -> None:
+        # Only A to Z fold: "Nieve" is another id than the record's "nieve"
+        # once the capital is outside A to Z.
+        en = english(dialogue("snow", info("s1", "Snow.", speaker="npc")))
+        es = spanish(dialogue("órdenes", info("s1", "Órdenes.", speaker="npc")))
+        self.assertEqual(kinds(rows(("Bloodmoon", "Topic", "SNOW", "Órdenes", "")), en, es),
+                         ["no-row", "stale"])
+        self.assertEqual(problems(rows(("Bloodmoon", "Topic", "SNOW", "órdenes", "")), en, es),
+                         [])
+
     def test_a_row_in_the_wrong_master_is_stale_and_says_where(self) -> None:
         registry = rows(("Tribunal", "Topic", "snow", "nieve", ""))
         found = problems(registry, self.en, self.es)
@@ -270,6 +280,11 @@ class FoldTest(unittest.TestCase):
             self.problems(topics.Row("Morrowind", "Topic", "Advancement", "Ascenso", ""),
                           topics.Row("Bloodmoon", "Topic", "promotion", "ascenso", self.NOTE)),
             [("merged", "Morrowind", "Advancement")])
+        # A capital outside A to Z makes another id, which the engine keeps apart.
+        self.assertEqual(
+            self.problems(topics.Row("Morrowind", "Topic", "orders", "Órdenes", ""),
+                          topics.Row("Bloodmoon", "Topic", "commands", "órdenes", "")),
+            [])
 
     def test_a_declared_fold_passes_and_one_english_id_in_many_masters_is_no_fold(
             self) -> None:

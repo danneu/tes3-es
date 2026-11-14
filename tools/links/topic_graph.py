@@ -108,6 +108,7 @@ from typing import TYPE_CHECKING, Any
 from tools.tree import align  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.english import files as english_files  # noqa: E402
+from tools.tree.protect import engine_fold  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
@@ -153,8 +154,8 @@ class Side:
     """One language's topic ids, their responses' filters, and the trie."""
 
     def __init__(self) -> None:
-        self.names: dict[str, str] = {}            # lower -> as written
-        self.responses: dict[str, list[Speaker]] = {}  # lower -> filters
+        self.names: dict[str, str] = {}            # engine_fold -> as written
+        self.responses: dict[str, list[Speaker]] = {}  # engine_fold -> filters
         self._trie: protect.Trie | None = None
         self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
         # shown form -> topic id for the `@form#` explicit links
@@ -162,12 +163,13 @@ class Side:
         self.forms: dict[str, str] = {}
 
     def add_topic(self, tid: str) -> None:
-        self.names.setdefault(tid.lower(), tid)
-        self.responses.setdefault(tid.lower(), [])
+        key = engine_fold(tid)
+        self.names.setdefault(key, tid)
+        self.responses.setdefault(key, [])
         self._trie = None
 
     def add_response(self, tid: str, who: Speaker) -> None:
-        self.responses.setdefault(tid.lower(), []).append(who)
+        self.responses.setdefault(engine_fold(tid), []).append(who)
         self._compatible.clear()
 
     def trie(self) -> protect.Trie:
@@ -340,8 +342,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
 
 def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str],
                                              set[str]]:
-    """(id lower, topic lower) -> English text, an id-only index, and the
-    lower ids aligned as speaker-sex copies."""
+    """(id, topic) -> English text, an id-only index, and the ids aligned as
+    speaker-sex copies, every id keyed by `engine_fold`."""
     by_key: dict[tuple[str, str], str] = {}
     by_id: dict[str, str] = {}
     copies: set[str] = set()
@@ -349,7 +351,7 @@ def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[st
     for row in read_aligned(aligned, core_only=True):
         if row.get("type") != "DialogueInfo" or row.get("field") != "text":
             continue
-        i, topic = row["id"].lower(), row.get("topic", "").lower()
+        i, topic = engine_fold(row["id"]), engine_fold(row.get("topic", ""))
         if row.get("match") in align.COPY_MATCHES:
             copies.add(i)
         by_key.setdefault((i, topic), row["en"])
@@ -383,9 +385,10 @@ def unescape(text: str) -> str:
 def compare(line: Line, en_text: str, english: Side, spanish: Side,
             en_of: dict[str, list[str]], es_of: dict[str, list[str]]
             ) -> tuple[list[str], list[str]]:
-    """(missing English topic ids, stray Spanish topic ids), lowercased."""
-    own_es = line.topic.lower()
-    own_en = {n.lower() for n in en_of.get(own_es, [own_es])}
+    """(missing English topic ids, stray Spanish topic ids), as `engine_fold`
+    keys them."""
+    own_es = engine_fold(line.topic)
+    own_en = {engine_fold(n) for n in en_of.get(own_es, [own_es])}
     echo = line.dialogue_type == "Topic"
 
     en_ref, en_all = english.link_sets(en_text, line.who)
@@ -397,7 +400,7 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
         es_all.discard(own_es)
 
     def paired(topic: str) -> set[str]:
-        return {n.lower() for n in en_of.get(topic, [topic])}
+        return {engine_fold(n) for n in en_of.get(topic, [topic])}
 
     covered: set[str] = set()
     for topic in es_all:
@@ -424,16 +427,16 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
     es_of: dict[str, list[str]] = {}
     for es_id, en_ids in en_of.items():
         for en_id in en_ids:
-            es_of.setdefault(en_id.lower(), []).append(es_id)
+            es_of.setdefault(engine_fold(en_id), []).append(es_id)
 
     by_key, by_id, _copies = read_english_text(aligned)
 
     findings: list[Finding] = []
     seen: set[tuple[str, ...]] = set()
     for line in lines:
-        raw = by_key.get((line.id.lower(), line.topic.lower()))
+        raw = by_key.get((engine_fold(line.id), engine_fold(line.topic)))
         if raw is None:
-            raw = by_id.get(line.id.lower())
+            raw = by_id.get(engine_fold(line.id))
         if not raw or not line.text:
             continue
         en_text = unescape(raw)

@@ -47,6 +47,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
+from tools.tree.protect import engine_fold  # noqa: E402
 from tools.tree.english import files as english_files  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
@@ -116,10 +117,12 @@ class Row:
     line: int = 0
 
     def key(self) -> tuple[str, str, str, str, str]:
+        """What identifies a row: its ids as `engine_fold` keys them, and an
+        accident's word lowercased, as `word_at` gives it."""
         side = "en" if self.kind in EN_KINDS else "es"
         word = self.word.lower() if self.kind == ACCIDENT else ""
-        return (side, self.id.lower(), self.dialogue.lower(), self.topic.lower(),
-                word)
+        return (side, engine_fold(self.id), engine_fold(self.dialogue),
+                engine_fold(self.topic), word)
 
     def shown(self) -> str:
         where = self.id + ("@" + self.dialogue if self.dialogue else "")
@@ -207,12 +210,12 @@ class Manifest:
     def __init__(self, rows: list[Row]) -> None:
         self.rows = rows
         self.by_id: dict[str, list[Row]] = {}
-        self.en_rules: dict[str, Row] = {}   # English topic (lower) -> `*` row
+        self.en_rules: dict[str, Row] = {}   # English topic (engine_fold) -> `*` row
         for row in rows:
             if row.id == ANY:
-                self.en_rules[row.topic.lower()] = row
+                self.en_rules[engine_fold(row.topic)] = row
             else:
-                self.by_id.setdefault(row.id.lower(), []).append(row)
+                self.by_id.setdefault(engine_fold(row.id), []).append(row)
         self.used: set[int] = set()          # id() of the rows something used
 
     def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
@@ -220,11 +223,11 @@ class Manifest:
         is a speaker-sex copy (TOOL-0276). A row with a `dialogue` applies
         only to the line of that topic (a reused INFO id)."""
         out: list[Row] = []
-        for key in (iid.lower(), sibling.lower()):
+        for key in (engine_fold(iid), engine_fold(sibling)):
             if not key:
                 continue
             for row in self.by_id.get(key, ()):
-                if not row.dialogue or row.dialogue.lower() == topic.lower():
+                if not row.dialogue or engine_fold(row.dialogue) == engine_fold(topic):
                     out.append(row)
         return out
 
@@ -244,7 +247,7 @@ class View:
     dialogue: str                   # the line's topic, only for a reused id
     sibling: str                    # the Male original's id, for a sex copy
     en_text: str | None             # the aligned English, None if unaligned
-    es_links: dict[str, set[str]]   # Spanish topic (lower) -> matched words
+    es_links: dict[str, set[str]]   # Spanish topic (engine_fold) -> matched words
     en_ref: set[str] = field(default_factory=set)   # English whole-word links
     en_all: set[str] = field(default_factory=set)   # every English link
 
@@ -259,15 +262,15 @@ class Tree:
     spanish: topic_graph.Side
     lines: list[topic_graph.Line]
     views: list[View]
-    en_of: dict[str, list[str]]     # Spanish topic (lower) -> English names
-    es_of: dict[str, list[str]]     # English topic (lower) -> Spanish ids
+    en_of: dict[str, list[str]]     # Spanish topic (engine_fold) -> English names
+    es_of: dict[str, list[str]]     # English topic (engine_fold) -> Spanish ids
     en_topics: list[align.Topic]
     es_topics: list[align.Topic]
     dead: set[int]
 
     def paired(self, topic_es: str) -> set[str]:
-        """The English topics (lower) one Spanish topic translates."""
-        return {n.lower() for n in self.en_of.get(topic_es, [topic_es])}
+        """The English topics (engine_fold) one Spanish topic translates."""
+        return {engine_fold(n) for n in self.en_of.get(topic_es, [topic_es])}
 
 
 # The lowercased word a match sits in: the match, run on to the end of the
@@ -278,7 +281,7 @@ word_at = topic_collisions.word_at
 
 def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
                   ) -> dict[str, set[str]]:
-    """Spanish topic (lower) -> the words it links through, for one line.
+    """Spanish topic (engine_fold) -> the words it links through, for one line.
 
     The set of topics is `Side.link_sets` (keyword walk, longest match,
     speaker compatibility); the words come from the same resolved matches.
@@ -286,7 +289,7 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
     """
     _whole, linked = spanish.link_sets(line.text, line.who)
     if line.dialogue_type == "Topic":
-        linked.discard(line.topic.lower())
+        linked.discard(engine_fold(line.topic))
     out: dict[str, set[str]] = {}
     if not linked:
         return out
@@ -297,10 +300,10 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
 
 
 def reused_ids(lines: Iterable[topic_graph.Line]) -> set[str]:
-    """The lowercased INFO ids that sit under more than one topic."""
+    """The INFO ids (engine_fold) that sit under more than one topic."""
     topics_of: dict[str, set[str]] = {}
     for line in lines:
-        topics_of.setdefault(line.id.lower(), set()).add(line.topic.lower())
+        topics_of.setdefault(engine_fold(line.id), set()).add(engine_fold(line.topic))
     return {i for i, t in topics_of.items() if len(t) > 1}
 
 
@@ -318,14 +321,14 @@ def sibling_of(line: topic_graph.Line, owners: Owners) -> str:
     """The id whose rows a sex copy shares, when aligned.tsv pairs the line
     as a copy, followed down a chain of copies; empty otherwise (TOOL-0276;
     `topic_collisions.copy_owners`)."""
-    return owners.get((line.id.lower(), line.topic.lower()), "")
+    return owners.get((engine_fold(line.id), engine_fold(line.topic)), "")
 
 
 def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
                  reused: set[str], owners: Owners,
                  en_text: str | None = None) -> View:
     """The Spanish half of a View: the line's key and what links in it."""
-    return View(line, line.topic if line.id.lower() in reused else "",
+    return View(line, line.topic if engine_fold(line.id) in reused else "",
                 sibling_of(line, owners), en_text, spanish_links(line, spanish))
 
 
@@ -355,7 +358,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     es_of: dict[str, list[str]] = {}
     for es_id, en_ids in en_of.items():
         for en_id in en_ids:
-            es_of.setdefault(en_id.lower(), []).append(es_id)
+            es_of.setdefault(engine_fold(en_id), []).append(es_id)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
     owners = owners_of(lines, copies)
     reused = reused_ids(lines)
@@ -365,15 +368,15 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     for line in lines:
         if not line.text:
             continue
-        raw = by_key.get((line.id.lower(), line.topic.lower()))
+        raw = by_key.get((engine_fold(line.id), engine_fold(line.topic)))
         if raw is None:
-            raw = by_id.get(line.id.lower())
+            raw = by_id.get(engine_fold(line.id))
         en_text = topic_graph.unescape(raw) if raw else None
         view = spanish_view(line, spanish, reused, owners, en_text)
         if en_text:
             view.en_ref, view.en_all = english.link_sets(en_text, line.who)
             if line.dialogue_type == "Topic":
-                own = tree.paired(line.topic.lower())
+                own = tree.paired(engine_fold(line.topic))
                 view.en_ref -= own
                 view.en_all -= own
         tree.views.append(view)
@@ -424,7 +427,7 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
     line = view.line
     if topic not in spanish.names:
         return "not a live Spanish topic id"
-    if line.dialogue_type == "Topic" and topic == line.topic.lower():
+    if line.dialogue_type == "Topic" and topic == engine_fold(line.topic):
         return "the line is a response of this topic (self-echo)"
     explicit = [form for _b, _e, form in markers.explicit(line.text)]
     raw = [m for offset, plain in markers.segments(line.text)
@@ -459,11 +462,11 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         english_rows: dict[str, Row] = {}
         for row in rows:
             if row.kind == LINK:
-                intent.setdefault(row.topic.lower(), row)
+                intent.setdefault(engine_fold(row.topic), row)
             elif row.kind == ACCIDENT:
-                accidents.setdefault((row.topic.lower(), row.word.lower()), row)
+                accidents.setdefault((engine_fold(row.topic), row.word.lower()), row)
             else:
-                english_rows.setdefault(row.topic.lower(), row)
+                english_rows.setdefault(engine_fold(row.topic), row)
 
         # 1. every intentional link is reachable
         for topic, row in intent.items():
@@ -586,16 +589,16 @@ class Spoken:
                   if es_files is None or os.path.exists(aligned) else set())
         self.owners: Owners = owners_of(self.lines, copies)
         self.reused = reused_ids(self.lines)
-        # Spanish topic (lower) -> the English topics (lower) it translates,
+        # Spanish topic -> the English topics it translates, by engine_fold,
         # from topics.tsv; used only to retire an en-* row a new link carries.
         self.pairs = pairs or {}
         self.by_key: dict[tuple[str, str], list[topic_graph.Line]] = {}
         for line in self.lines:
-            self.by_key.setdefault((line.id.lower(), line.topic.lower()), []).append(line)
+            self.by_key.setdefault((engine_fold(line.id), engine_fold(line.topic)), []).append(line)
 
     def find(self, iid: str, topic: str) -> list[topic_graph.Line]:
         """Every plugin copy of the line (id, topic)."""
-        return self.by_key.get((iid.lower(), topic.lower()), [])
+        return self.by_key.get((engine_fold(iid), engine_fold(topic)), [])
 
     def rows(self, manifest: Manifest, iid: str, topic: str) -> list[Row]:
         """The rows that apply to the line, a sex copy's sibling rows included."""
@@ -614,11 +617,11 @@ def links_object(rows: list[Row]) -> dict[str, list[object]]:
 
 
 def registry_pairs(registry: "Registry | None") -> dict[str, set[str]]:
-    """Spanish topic (lower) -> English topics (lower), from topics.tsv."""
+    """Spanish topic -> English topics, keyed by `engine_fold`, from topics.tsv."""
     out: dict[str, set[str]] = {}
     for row in registry.rows if registry is not None else ():
         if row.kind == "Topic" and row.topic_es and row.topic_en:
-            out.setdefault(row.topic_es.lower(), set()).add(row.topic_en.lower())
+            out.setdefault(engine_fold(row.topic_es), set()).add(engine_fold(row.topic_en))
     return out
 
 
@@ -674,14 +677,14 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
             failures.append((rw.where, "no spoken line with this id and topic "
                                        "in the Spanish dialogue"))
             continue
-        texts[(rw.id.lower(), rw.topic.lower())] = rw.text
-        touched.add(rw.id.lower())
+        texts[(engine_fold(rw.id), engine_fold(rw.topic))] = rw.text
+        touched.add(engine_fold(rw.id))
         sibling = sibling_of(lines[0], spoken.owners)
         if sibling:
-            touched.add(sibling.lower())
+            touched.add(engine_fold(sibling))
 
     def scope(row: Row) -> bool:
-        return row.kind in (LINK, ACCIDENT) and row.id.lower() in touched
+        return row.kind in (LINK, ACCIDENT) and engine_fold(row.id) in touched
 
     local = [r for r in rows if scope(r)]
     before = Manifest(local)
@@ -689,40 +692,41 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     removed: list[Row] = []
     added: list[Row] = []
     for rw in rewrites:
-        if (rw.id.lower(), rw.topic.lower()) not in texts:
+        if (engine_fold(rw.id), engine_fold(rw.topic)) not in texts:
             continue
-        dialogue = rw.topic if rw.id.lower() in spoken.reused else ""
+        dialogue = rw.topic if engine_fold(rw.id) in spoken.reused else ""
 
         def own(row: Row) -> bool:
-            return (row.id.lower() == rw.id.lower()
-                    and (not row.dialogue or row.dialogue.lower() == rw.topic.lower()))
+            return (engine_fold(row.id) == engine_fold(rw.id)
+                    and (not row.dialogue
+                         or engine_fold(row.dialogue) == engine_fold(rw.topic)))
 
         visible = spoken.rows(before, rw.id, rw.topic)
         for name in rw.unprotect:
             mine = [r for r in visible if r.kind == LINK and own(r)
-                    and r.topic.lower() == name.lower()]
+                    and engine_fold(r.topic) == engine_fold(name)]
             theirs = [r for r in visible if r.kind == LINK and not own(r)
-                      and r.topic.lower() == name.lower()]
+                      and engine_fold(r.topic) == engine_fold(name)]
             if theirs and not mine:
                 failures.append((rw.where, f'unprotect "{name}": the link row '
                                  f"belongs to the sibling {theirs[0].id}; "
                                  "rewrite that line instead"))
             removed.extend(mine)
         for name, note in rw.link:
-            if name.lower() not in names:
+            if engine_fold(name) not in names:
                 failures.append((rw.where, f'links_new link "{name}": not a live '
                                  "Spanish topic id"))
                 continue
-            row = Row(LINK, rw.id, dialogue, names[name.lower()], "", note)
+            row = Row(LINK, rw.id, dialogue, names[engine_fold(name)], "", note)
             if row.key() not in have:
                 have.add(row.key())
                 added.append(row)
         for name, word, note in rw.accident:
-            if name.lower() not in names:
+            if engine_fold(name) not in names:
                 failures.append((rw.where, f'links_new accident "{name}": not a '
                                  "live Spanish topic id"))
                 continue
-            row = Row(ACCIDENT, rw.id, dialogue, names[name.lower()], word.lower(), note)
+            row = Row(ACCIDENT, rw.id, dialogue, names[engine_fold(name)], word.lower(), note)
             if row.key() not in have:
                 have.add(row.key())
                 added.append(row)
@@ -732,10 +736,10 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     manifest = Manifest(after)
     views: list[View] = []
     for line in spoken.lines:
-        sibling = sibling_of(line, spoken.owners).lower()
-        if line.id.lower() not in touched and sibling not in touched:
+        sibling = engine_fold(sibling_of(line, spoken.owners))
+        if engine_fold(line.id) not in touched and sibling not in touched:
             continue
-        text = texts.get((line.id.lower(), line.topic.lower()), line.text)
+        text = texts.get((engine_fold(line.id), engine_fold(line.topic)), line.text)
         if not text:
             continue
         if text != line.text:
@@ -764,11 +768,12 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
 
     # An en-* row of a line is stale once a `link` row of the same line and
     # dialogue carries its English topic.
-    carried = {(r.id.lower(), r.dialogue.lower(), en)
+    carried = {(engine_fold(r.id), engine_fold(r.dialogue), en)
                for r in added if r.kind == LINK
-               for en in spoken.pairs.get(r.topic.lower(), ())}
+               for en in spoken.pairs.get(engine_fold(r.topic), ())}
     dropped.extend(r for r in rows if r.kind in EN_KINDS
-                   and (r.id.lower(), r.dialogue.lower(), r.topic.lower()) in carried)
+                   and (engine_fold(r.id), engine_fold(r.dialogue), engine_fold(r.topic))
+                   in carried)
 
     out = {id(r) for r in dropped}
     kept = [r for r in rows if id(r) not in out]
@@ -820,27 +825,27 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
         if view.en_text is None:
             stats.unaligned_views += 1
         prior = old.for_line(line.id, line.topic, view.sibling)
-        prior_link = {r.topic.lower(): r for r in prior if r.kind == LINK}
-        prior_acc = {(r.topic.lower(), r.word.lower()): r for r in prior
+        prior_link = {engine_fold(r.topic): r for r in prior if r.kind == LINK}
+        prior_acc = {(engine_fold(r.topic), r.word.lower()): r for r in prior
                      if r.kind == ACCIDENT}
-        prior_en = {r.topic.lower(): r for r in prior if r.kind in EN_KINDS}
+        prior_en = {engine_fold(r.topic): r for r in prior if r.kind in EN_KINDS}
         # The sibling's rows that reach this line: unkeyed ones, or those of
         # its topic when the sibling's id is reused and the copy's is not.
         sibling_keys: set[tuple[str, str, str]] = set()
         if view.sibling:
             sibling_keys = {(k[0], k[3], k[4]) for k in out
-                            if k[1] == view.sibling.lower()
-                            and k[2] in ("", line.topic.lower())}
+                            if k[1] == engine_fold(view.sibling)
+                            and k[2] in ("", engine_fold(line.topic))}
 
         def emit(kind: str, topic: str, word: str, note: str) -> None:
             side = "en" if kind in EN_KINDS else "es"
-            if (side, topic.lower(), word.lower()) in sibling_keys:
+            if (side, engine_fold(topic), word.lower()) in sibling_keys:
                 return
             put(Row(kind, line.id, view.dialogue, topic, word, note))
 
         if view.es_links:
             stats.views_with_links += 1
-            lines_with_links.add((line.id.lower(), view.dialogue.lower()))
+            lines_with_links.add((engine_fold(line.id), engine_fold(view.dialogue)))
         intent: set[str] = set()
         for topic, words in view.es_links.items():
             shown = names_es.get(topic, topic)
@@ -906,8 +911,9 @@ def addtopic_args(script: str) -> list[str]:
 
 def dialogue_scripts(files: Iterable[list[Record]]) -> tuple[
         dict[tuple[str, str], list[str]], set[tuple[str, str]], set[str]]:
-    """({(topic, info id) lower: AddTopic args} of live infos, every (topic,
-    info id) the files carry deleted or not, the topics they delete)."""
+    """({(topic, info id): AddTopic args} of live infos, every (topic, info
+    id) the files carry deleted or not, the topics they delete), every id
+    keyed by `engine_fold`."""
     live: dict[tuple[str, str], list[str]] = {}
     carried: set[tuple[str, str]] = set()
     deleted: set[str] = set()
@@ -917,12 +923,12 @@ def dialogue_scripts(files: Iterable[list[Record]]) -> tuple[
         for rec in records:
             t = rec.get("type")
             if t == "Dialogue":
-                current = str(rec.get("id") or "").lower()
+                current = engine_fold(str(rec.get("id") or ""))
                 dead = align.deleted(rec)
                 if dead:
                     deleted.add(current)
             elif t == "DialogueInfo":
-                key = (current, str(rec.get("id") or "").lower())
+                key = (current, engine_fold(str(rec.get("id") or "")))
                 carried.add(key)
                 if dead or align.deleted(rec):
                     continue
@@ -933,12 +939,13 @@ def dialogue_scripts(files: Iterable[list[Record]]) -> tuple[
 
 
 def script_records(files: Iterable[list[Record]]) -> dict[str, list[str]]:
-    """{Script id (lower): AddTopic args} over the files' live Script records."""
+    """{Script id (engine_fold): AddTopic args} over the files' live Script
+    records."""
     out: dict[str, list[str]] = {}
     for records in files:
         for rec in records:
             if rec.get("type") == "Script" and not align.deleted(rec):
-                out[str(rec.get("id") or "").lower()] = addtopic_args(
+                out[engine_fold(str(rec.get("id") or ""))] = addtopic_args(
                     str(rec.get("text") or ""))
     return out
 
@@ -1017,14 +1024,14 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     for line in english_lines(en_files):
         _w, linked = english.link_sets(line.text, line.who)
         if line.dialogue_type == "Topic":
-            linked.discard(line.topic.lower())
+            linked.discard(engine_fold(line.topic))
         for topic in linked:
             en_lines[topic] = en_lines.get(topic, 0) + 1
 
     es_lines: dict[str, int] = {}
     es_declared: dict[str, int] = {}
     for view in tree.views:
-        declared = {r.topic.lower() for r in manifest.for_line(
+        declared = {engine_fold(r.topic) for r in manifest.for_line(
             view.line.id, view.line.topic, view.sibling) if r.kind == LINK}
         for topic in view.es_links:
             es_lines[topic] = es_lines.get(topic, 0) + 1
@@ -1039,7 +1046,7 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
 
     def count(into: dict[str, int], names: Iterable[str]) -> None:
         for name in names:
-            into[name.lower()] = into.get(name.lower(), 0) + 1
+            into[engine_fold(name)] = into.get(engine_fold(name), 0) + 1
 
     en_add: dict[str, int] = {}
     for args in en_info.values():
@@ -1068,7 +1075,7 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     dead: list[tuple[str, str]] = []
     for source, args in es_sources:
         count(es_add, args)
-        dead.extend((source, a) for a in args if a.lower() not in spanish.names)
+        dead.extend((source, a) for a in args if engine_fold(a) not in spanish.names)
 
     out: list[Learn] = []
     for en_topic, shown in sorted(english.names.items(), key=lambda kv: kv[0]):
@@ -1101,7 +1108,7 @@ SPEAKER = ("speaker_id", "speaker_race", "speaker_class", "speaker_faction", "sp
 
 def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
                ) -> dict[str, str]:
-    """Parent INFO id (lower) -> the id the mod moved its text to.
+    """Parent INFO id (engine_fold) -> the id the mod moved its text to.
 
     A row of the parent's manifest describes the text it was declared on,
     which the parent keys by INFO id. A mod that moves a text to another
@@ -1116,8 +1123,8 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
     `placed` the plugin's records, which give each line's speaker.
     """
     from tools.mods import store as mod_store  # noqa: E402
-    speakers = {str(r.get("id", "")).lower(): tuple(str(r.get(k) or "").lower()
-                                                     for k in SPEAKER)
+    speakers = {engine_fold(str(r.get("id", ""))): tuple(str(r.get(k) or "").lower()
+                                                          for k in SPEAKER)
                 for r in placed if r.get("type") == "DialogueInfo"}
     lost: dict[tuple[object, ...], list[str]] = {}
     gained: dict[tuple[object, ...], list[str]] = {}
@@ -1128,9 +1135,9 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
             continue
         rid = str(row.get("id", ""))
         if row.get("twin_of"):
-            twins[str(row["twin_of"]).lower()] = rid
+            twins[engine_fold(str(row["twin_of"]))] = rid
             continue
-        where = (str(row.get("topic", "")).lower(), speakers.get(rid.lower()))
+        where = (engine_fold(str(row.get("topic", ""))), speakers.get(engine_fold(rid)))
         new = tuple(mod_store.words(str(row.get("english") or "")))
         core = row.get("core_en")
         old = tuple(mod_store.words(str(core))) if core is not None else None
@@ -1143,10 +1150,10 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
     for key, ids in lost.items():
         to = gained.get(key, [])
         if len(ids) == 1 and len(to) == 1:
-            moves[ids[0].lower()] = to[0]
+            moves[engine_fold(ids[0])] = to[0]
     for old, new in list(moves.items()):
         if old in twins:
-            moves[twins[old].lower()] = twins.get(new.lower(), new)
+            moves[engine_fold(twins[old])] = twins.get(engine_fold(new), new)
     return moves
 
 
@@ -1167,11 +1174,11 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
     `link` rows the layer's drop rows name, and the layer's own rows (read
     with `read_map(..., layered=True)`). A drop row that names no parent
     `link` row raises ValueError, as a format error does."""
-    targets = {new.lower() for new in moves.values()}
+    targets = {engine_fold(new) for new in moves.values()}
     placed: list[Row] = []
     seen: set[tuple[str, str, str, str, str]] = set()
     for row in parent:
-        rid = row.id.lower()
+        rid = engine_fold(row.id)
         if rid in moves:
             row = Row(row.kind, moves[rid], row.dialogue, row.topic, row.word, row.note,
                       row.line)

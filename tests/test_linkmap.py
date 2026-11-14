@@ -289,6 +289,20 @@ class CheckTest(Fixture):
                       [L.Row("en-drop", "g1", "", "smuggling", "", "no Spanish form")])
         self.assertEqual(self.check(), [])
 
+    def test_a_row_names_its_topic_as_the_engine_folds_it(self) -> None:
+        # A capital outside A-Z makes another id ("Órdenes" opens no topic
+        # "órdenes"); an ASCII capital does not.
+        self.pair("orders", "órdenes", "o1", "Your orders.", "Tus órdenes.")
+        self.greeting("g1", "Your orders.", "Tus órdenes.")
+        self.greeting("g2", "Smuggling is everywhere.", "El contrabando abunda.",
+                      name="Greeting 2")
+        self.edit_map(lambda r: False, [L.Row("link", "g1", "", "Órdenes", "", ""),
+                                        L.Row("link", "g2", "", "CONTRABANDO", "", "")])
+        self.assertEqual(self.check(), [("unreachable", "g1", "Órdenes", ""),
+                                        ("undeclared", "g1", "órdenes", "órdenes"),
+                                        ("not-carried", "g1", "orders", "")])
+        self.assertIn("not a live Spanish topic id", self.messages()[0])
+
     def test_an_intentional_link_the_english_lacks_needs_a_note(self) -> None:
         self.seeded("Nothing here.", "Nada, ya vas a ver.")
         self.edit_map(lambda r: False, [L.Row("link", "g1", "", "Vas", "", "")])
@@ -531,6 +545,9 @@ class FormatTest(Fixture):
         self.write("link\tg1\t\tcontrabando\t\t", "link\tG1\t\tContrabando\t\tnote")
         with self.assertRaises(ValueError):
             L.read_map(self.map)
+        # Only A to Z fold: these name two topics, so they are two rows.
+        self.write("link\tg1\t\tórdenes\t\t", "link\tg1\t\tÓrdenes\t\t")
+        self.assertEqual(len(L.read_map(self.map)), 2)
 
 
 class LearnableTest(Fixture):
@@ -580,6 +597,19 @@ class LearnableTest(Fixture):
         result = self.learn()
         self.assertEqual((result["smuggling"], result["dead:smuggling"]),
                          ("ok", "dead-addtopic"))
+
+    def test_an_addtopic_names_its_topic_as_the_engine_folds_it(self) -> None:
+        # Intent: AddTopic finds a topic only where the engine's ASCII-only
+        # fold of its argument equals the id's.
+        # Why it exists: `AddTopic "Órdenes"` passed against the live id
+        # "órdenes" though the engine adds no such topic.
+        self.pair("orders", "órdenes", "o1", "Your orders.", "Tus órdenes.")
+        self.greeting("g1", "Nothing.", "Nada.")
+        self.spanish["Greeting 1"][1]["script_text"] = (  # type: ignore[index]
+            'AddTopic "Órdenes"\r\nAddTopic "CONTRABANDO"')
+        result = self.learn()
+        self.assertEqual(result.get("dead:Órdenes"), "dead-addtopic")
+        self.assertNotIn("dead:CONTRABANDO", result)
 
     def test_a_line_carried_under_its_topics_spanish_id_is_not_an_english_source(self) -> None:
         """No stub erases "smuggling" here, as in a mod layer's own topic:

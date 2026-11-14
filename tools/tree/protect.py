@@ -25,7 +25,6 @@ Used by batch.py (the topic-link check in `apply`, the `protect` list in
 
 from collections.abc import Iterable, Mapping
 import re
-import string
 
 from tools.checks import variety  # noqa: E402
 from tools.tree import markers
@@ -86,25 +85,28 @@ Trie = dict[str, list]          # {char: [subtrie, phrase | None]}
 Match = tuple[int, int, str]    # (begin, end, phrase)
 
 
-_ASCII_LOWER = str.maketrans(string.ascii_uppercase, string.ascii_lowercase)
-
-
 def engine_fold(text: str) -> str:
-    """`text` as the engine folds it to compare a topic id with a line.
+    """`text` as the engine folds it to compare a record id or match a topic.
 
     `Misc::StringUtils::toLower` (references/openmw,
     components/misc/strings/lower.hpp) lowers A to Z and leaves every other
-    character alone, so "Ó" and "ó" never match. Every link decision goes
-    through this fold; `str.lower` is only the tools' own key for an id.
+    character alone, so "Ó" and "ó" never match, and `StringRefId`
+    compares ids through it. It is the link tools' only key for a record
+    id, so no tool asks "is this the same id?" differently from the engine.
     """
-    return text.translate(_ASCII_LOWER)
+    # Hot: every link tool keys every id through here. On ASCII text
+    # str.lower is the same fold; bytes.lower lowers only A to Z, and UTF-8
+    # never encodes another character with a byte in that range.
+    if text.isascii():
+        return text.lower()
+    return text.encode("utf-8", "surrogatepass").lower().decode("utf-8", "surrogatepass")
 
 
 def build_trie(ids: Iterable[str]) -> Trie:
     """A char trie over topic ids as written: {char: [subtrie, phrase | None]}.
 
-    A path spells an id as the engine folds it (`engine_fold`); the phrase
-    at its end is the id lowercased, the key the link tools know it by.
+    A path spells an id as the engine folds it (`engine_fold`), and the
+    phrase at its end is that fold, the key the link tools know it by.
     """
     root: Trie = {}
     for name in ids:
@@ -114,7 +116,7 @@ def build_trie(ids: Iterable[str]) -> Trie:
             node = node.setdefault(ch, [{}, None])[0]
         if path:
             last = node.setdefault(path[-1], [{}, None])
-            last[1] = name.lower()
+            last[1] = path
     return root
 
 
@@ -244,8 +246,8 @@ class Vocabulary:
     """Topic ids and cell names, and what a text uses of them."""
 
     def __init__(self):
-        self.topics = {}   # lowercased -> as written
-        self.cells = {}
+        self.topics = {}   # engine_fold -> as written
+        self.cells = {}    # lowercased -> as written; a prose phrase, no link
         # The layer's phrase forms (shown form -> topic id) that `@form#`
         # markers resolve through; tools/links/phrase_forms.py#forms.
         self.forms: dict[str, str] = {}
@@ -262,7 +264,11 @@ class Vocabulary:
             # "Arena"). DEC-0078.
             if "DELETED" in str(rec.get("flags", "")):
                 return
-            self._put(self.topics, rec.get("id"))
+            name = rec.get("id")
+            if isinstance(name, str) and name.strip():
+                self.topics.setdefault(engine_fold(name), name)
+                self._rx = None
+                self._trie = None
 
     def add_all(self, records):
         for rec in records:
@@ -274,19 +280,23 @@ class Vocabulary:
         (`tools/tree/cell_names.py#shown`), never a Cell record's, whose
         name goes back to English at research/2 roadmap C1 (TOOL-0632)."""
         for name in names:
-            self._put(self.cells, name)
+            if isinstance(name, str) and name.strip():
+                self.cells.setdefault(name.lower(), name)
+                self._rx = None
         return self
 
-    def _put(self, into, name):
-        if isinstance(name, str) and name.strip():
-            into.setdefault(name.lower(), name)
-            self._rx = None
-            self._trie = None
-
     def terms(self):
-        """lowercased -> (as written, "topic" | "cell"); topics win a clash."""
+        """lowercased -> (as written, "topic" | "cell"); topics win a clash.
+
+        The prose guard's key, not an id's: `found` matches case-insensitively,
+        so two topic ids that differ only in a capital outside A to Z show as
+        one phrase here, the first one added.
+        """
         out = {k: (v, "cell") for k, v in self.cells.items()}
-        out.update({k: (v, "topic") for k, v in self.topics.items()})
+        topics: dict[str, tuple[str, str]] = {}
+        for name in self.topics.values():
+            topics.setdefault(name.lower(), (name, "topic"))
+        out.update(topics)
         return out
 
     def regex(self):
@@ -335,7 +345,8 @@ class Vocabulary:
         return self._trie
 
     def topics_in(self, text: str | None, whole_word: bool = False) -> set[str]:
-        """The lowercased topic ids the engine hyperlinks in `text`.
+        """The topic ids, as `engine_fold` keys them, the engine hyperlinks
+        in `text`.
 
         This is batch.py's link check, so it has to answer what the game
         does, not what a whole-word regex does: only topic ids are seeded

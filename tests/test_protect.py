@@ -133,11 +133,16 @@ class EngineMatchingTest(unittest.TestCase):
         self.assertEqual(low.topics_in("Discutamos tus órdenes."), {"órdenes"})
         self.assertEqual(low.topics_in("Órdenes nuevas."), set())
         cap = self.vocab("Órdenes")
-        self.assertEqual(cap.topics_in("Órdenes nuevas."), {"órdenes"})
+        self.assertEqual(cap.topics_in("Órdenes nuevas."), {"Órdenes"})
         self.assertEqual(cap.topics_in("Discutamos tus órdenes."), set())
         mixed = self.vocab("Columbrete-Élfico")
-        self.assertEqual(mixed.topics_in("Un COLUMBRETE-Élfico."), {"columbrete-élfico"})
+        self.assertEqual(mixed.topics_in("Un COLUMBRETE-Élfico."), {"columbrete-Élfico"})
         self.assertEqual(mixed.topics_in("Un columbrete-élfico."), set())
+        # The two spellings are two topics, as they are two ids to the engine.
+        both = self.vocab("Órdenes", "órdenes")
+        self.assertEqual(both.topics_in("Órdenes y más órdenes."), {"Órdenes", "órdenes"})
+        # An ASCII capital still folds, so these name one topic.
+        self.assertEqual(self.vocab("Plan", "plan").topics_in("PLAN y plan."), {"plan"})
 
     def test_an_empty_vocabulary_matches_nothing(self) -> None:
         self.assertEqual(self.vocab().topics_in("Cualquier cosa."), set())

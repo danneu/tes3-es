@@ -2,18 +2,20 @@
 """Rename a Dialogue topic id and every reference to it, across plugin trees.
 
 Morrowind links a topic into dialogue text by matching the topic id verbatim
-(case-insensitive) inside the text, so a topic whose id keeps an old
-misspelling stops linking once the text is corrected. Renaming the topic means
-touching every place the id is stored as an identifier:
+inside the text, folding only A to Z (tools/tree/protect.py#engine_fold), so
+a topic whose id keeps an old misspelling stops linking once the text is
+corrected. Renaming the topic means touching every place the id is stored as
+an identifier:
 
   * the Dialogue record itself (type Dialogue, dialogue_type Topic)
   * AddTopic in DialogueInfo result scripts (field "script_text")
   * AddTopic in Script records (field "text")
 
-AddTopic is matched case-insensitively, with or without quotes around the
-topic, and with either a comma or whitespace after the function name. An
-unquoted topic must run to the end of the line (or to a comment) so that a
-short id is not matched inside a longer one.
+AddTopic is matched with its name in any case and the topic as the engine
+folds it, with or without quotes around the topic, and with either a comma
+or whitespace after the function name. An unquoted topic must run to the end
+of the line (or to a comment) so that a short id is not matched inside a
+longer one.
 
 DialogueInfo filter ids (filters[].id) are *not* touched. A Morrowind
 dialogue filter cannot test a topic: every filter type that carries an id
@@ -45,7 +47,7 @@ DELETED Dialogue stub for the old id -- one record, in a file of its own,
 numbered after the last file of the NN_Dialogue directory of the Spanish
 plugin that translates that master -- unless a Spanish plugin already
 carries one. This matters most when the old id was already identical to
-the English one (case-insensitively): then no other check catches the
+the English one (as the engine folds ids): then no other check catches the
 survivor, because `tools/checks/dupes.py`'s renamed-topic check only looks at
 rows where the English and Spanish ids of the registry differ.
 
@@ -103,8 +105,11 @@ the shared id, which cannot say which topic a line links, so `linkmap check`
 tells which rows move.
 
 A case-only rename ("Huevo del Tiempo" -> "Huevo del tiempo") changes no id
-the engine sees, since topic ids compare without case: it never writes a
-stub (the stub would delete the renamed topic itself) and is never refused.
+the engine sees, since the engine folds A to Z when it compares ids: it
+never writes a stub (the stub would delete the renamed topic itself) and is
+never refused. A change of case outside A to Z ("Órdenes" -> "órdenes") is
+a real rename: the engine tells the two ids apart, so a live English topic
+of the old id gets its stub and the new id is checked like any other.
 Its file goes through a temporary name, and a file git tracks moves with
 `git mv`: with core.ignorecase, the macOS default, a plain rename leaves the
 index on the old spelling and the commit would keep it. The case-only test
@@ -126,10 +131,12 @@ from dataclasses import dataclass
 import json
 import os
 import re
+import string
 import subprocess
 import sys
 
 from tools.tree import align
+from tools.tree.protect import engine_fold
 from tools.layout import tree
 from tools.tree import split
 from tools.links import topics
@@ -208,28 +215,30 @@ def en_master_records(master: str) -> list[dict[str, object]]:
 _en_master_records_cache: dict[str, list[dict[str, object]]] = {}
 
 
-def live_english_topic(master: str, topic_id_low: str) -> bool:
-    """Whether `master`'s English tree still has a live Topic named this."""
+def live_english_topic(master: str, key: str) -> bool:
+    """Whether `master`'s English tree still has a live Topic whose id the
+    engine folds to `key` (`engine_fold`)."""
     for rec in en_master_records(master):
         if (rec.get("type") == "Dialogue"
                 and rec.get("dialogue_type") == "Topic"
                 and isinstance(rec.get("id"), str)
-                and rec["id"].lower() == topic_id_low
+                and engine_fold(rec["id"]) == key
                 and not align.deleted(rec)):
             return True
     return False
 
 
-def any_live_english_topic(topic_id_low: str) -> str | None:
-    """The first master (of all of them) whose English tree owns this id."""
+def any_live_english_topic(key: str) -> str | None:
+    """The first master (of all of them) whose English tree owns this id
+    (`engine_fold`)."""
     for master in tree().masters_everywhere():
-        if live_english_topic(master, topic_id_low):
+        if live_english_topic(master, key):
             return master
     return None
 
 
 def english_topics(master: str) -> dict[str, set[str]]:
-    """Each live English Topic of `master` (folded id) -> its info ids."""
+    """Each live English Topic of `master` (`engine_fold` id) -> its info ids."""
     out: dict[str, set[str]] = {}
     current: set[str] | None = None
     for rec in en_master_records(master):
@@ -237,21 +246,21 @@ def english_topics(master: str) -> dict[str, set[str]]:
             current = None
             if (rec.get("dialogue_type") == "Topic" and isinstance(rec.get("id"), str)
                     and not align.deleted(rec)):
-                current = out.setdefault(str(rec["id"]).lower(), set())
+                current = out.setdefault(engine_fold(str(rec["id"])), set())
         elif rec.get("type") == "DialogueInfo" and current is not None:
             current.add(str(rec.get("id")))
     return out
 
 
 def english_record(master: str, rtype: str, rid: str) -> dict[str, object] | None:
-    """The master's English record of this type and id (folded), if any."""
+    """The master's English record of this type and id (`engine_fold`), if any."""
     index = _en_index_cache.get(master)
     if index is None:
-        index = {(str(r.get("type")), str(r.get("id", "")).lower()): r
+        index = {(str(r.get("type")), engine_fold(str(r.get("id", "")))): r
                  for r in en_master_records(master)
                  if r.get("type") in ("DialogueInfo", "Script")}
         _en_index_cache[master] = index
-    return index.get((rtype, rid.lower()))
+    return index.get((rtype, engine_fold(rid)))
 
 
 _en_index_cache: dict[str, dict[tuple[str, str], dict[str, object]]] = {}
@@ -283,7 +292,7 @@ class Selection:
 def select(old: str, english: str, dirs: list[str]) -> Selection:
     """The live Topic records of `old` whose infos vote for `english` in the
     master their directory translates; exits when none does."""
-    low, want = old.lower(), english.lower()
+    key, want = engine_fold(old), engine_fold(english)
     chosen = Selection()
     for d in dirs:
         en = english_topics(master_of_dir(d))
@@ -297,7 +306,7 @@ def select(old: str, english: str, dirs: list[str]) -> Selection:
                 if rec.get("type") == "Dialogue":
                     block = None
                     if (rec.get("dialogue_type") == "Topic" and isinstance(rec.get("id"), str)
-                            and rec["id"].lower() == low and not align.deleted(rec)):
+                            and engine_fold(rec["id"]) == key and not align.deleted(rec)):
                         block = (n, [])
                         blocks.append(block)
                 elif rec.get("type") == "DialogueInfo" and block is not None:
@@ -318,14 +327,15 @@ def select(old: str, english: str, dirs: list[str]) -> Selection:
     return chosen
 
 
-def has_deleted_stub(dirs: list[str], topic_id_low: str) -> bool:
-    """Whether some file already carries a DELETED Dialogue for this id."""
+def has_deleted_stub(dirs: list[str], key: str) -> bool:
+    """Whether some file already carries a DELETED Dialogue for this id
+    (`engine_fold`)."""
     for d in dirs:
         for path in json_files(d):
             for rec in split.load(path) or []:
                 if (isinstance(rec, dict) and rec.get("type") == "Dialogue"
                         and isinstance(rec.get("id"), str)
-                        and rec["id"].lower() == topic_id_low
+                        and engine_fold(rec["id"]) == key
                         and align.deleted(rec)):
                     return True
     return False
@@ -361,17 +371,20 @@ def addtopic_patterns(old: str) -> list[re.Pattern[str]]:
     """Patterns matching an AddTopic call naming `old`.
 
     Group "head" is everything up to the topic text, group "topic" the id.
+    The function name matches in any case; the id only where the engine
+    folds it to `old`'s fold (`engine_fold`), so "Órdenes" is no call
+    naming "órdenes".
     """
-    esc = re.escape(old)
+    esc = "".join(f"[{c.upper()}{c.lower()}]" if c in string.ascii_letters
+                  else re.escape(c) for c in old)
     quoted = re.compile(
-        r'(?P<head>addtopic(?:[ \t]*,[ \t]*|[ \t]+)")(?P<topic>' + esc + r')(?=")',
-        re.IGNORECASE,
+        r'(?P<head>(?i:addtopic)(?:[ \t]*,[ \t]*|[ \t]+)")(?P<topic>' + esc + r')(?=")',
     )
     bare = re.compile(
-        r"(?P<head>addtopic(?:[ \t]*,[ \t]*|[ \t]+))(?P<topic>"
+        r"(?P<head>(?i:addtopic)(?:[ \t]*,[ \t]*|[ \t]+))(?P<topic>"
         + esc
         + r")(?=[ \t]*(?:;|\r|\n|$))",
-        re.IGNORECASE | re.MULTILINE,
+        re.MULTILINE,
     )
     return [quoted, bare]
 
@@ -406,7 +419,7 @@ def rename_in_dir(
     def adds(rtype: str, rec: dict[str, object]) -> bool:
         return not english or english_adds(master, rtype, str(rec.get("id", "")), english)
 
-    low = old.lower()
+    key = engine_fold(old)
     counts = {
         "dialogue": 0,
         "script_text": 0,
@@ -433,7 +446,7 @@ def rename_in_dir(
                 rtype == "Dialogue"
                 and rec.get("dialogue_type") == "Topic"
                 and isinstance(rec.get("id"), str)
-                and rec["id"].lower() == low
+                and engine_fold(rec["id"]) == key
                 and (chosen is None or chosen.chosen(path, n))
             ):
                 rec["id"] = new
@@ -453,7 +466,7 @@ def rename_in_dir(
                         changed = True
                 for flt in rec.get("filters") or []:
                     fid = flt.get("id")
-                    if isinstance(fid, str) and fid.lower() == low:
+                    if isinstance(fid, str) and engine_fold(fid) == key:
                         # Never a topic reference: see the module docstring.
                         counts["filter_skipped"] += 1
                         skipped_types.add(str(flt.get("filter_type")))
@@ -544,8 +557,8 @@ def update_registry(old: str, new: str, masters: set[str], path: str,
     changed = 0
     for row in registry.rows:
         if (row.kind == topics.TOPIC and row.master in masters
-                and row.topic_es.lower() == old.lower()
-                and (english is None or row.topic_en.lower() == english.lower())):
+                and engine_fold(row.topic_es) == engine_fold(old)
+                and (english is None or engine_fold(row.topic_en) == engine_fold(english))):
             row = topics.Row(row.master, row.kind, row.topic_en, new, row.note)
             changed += 1
         rows.append(row)
@@ -583,15 +596,15 @@ def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None,
     missing manifest gives no rows. A mod layer's manifest (`layered`)
     also holds `drop` rows, which name the parent's Spanish topic.
     """
-    low = old.lower()
+    key = engine_fold(old)
     kinds = SPANISH_KINDS + ((linkmap.DROP,) if layered else ())
     rows: list[linkmap.Row] = []
     changed = 0
     for row in linkmap.read_map(path, layered):
         topic, dialogue = row.topic, row.dialogue
-        if ids is None and row.kind in kinds and topic.lower() == low:
+        if ids is None and row.kind in kinds and engine_fold(topic) == key:
             topic = new
-        if dialogue.lower() == low and (ids is None or row.id in ids):
+        if engine_fold(dialogue) == key and (ids is None or row.id in ids):
             dialogue = new
         if (topic, dialogue) != (row.topic, row.dialogue):
             row = linkmap.Row(row.kind, row.id, dialogue, topic, row.word,
@@ -643,7 +656,8 @@ def renamed_keeps(layer: str, old: str, new: str, ids: set[str] | None,
                   english: str | None, dry_run: bool) -> int:
     """Rename the topic in the layer's keep rows that name it (KEEP_TOPICS,
     the errata log's rows too), or each would go stale and fail its check;
-    how many rows. Comments and
+    how many rows. A row matches as its check reads it: lowercased
+    (tools/tree/keeps.py), not by `engine_fold`. Comments and
     every other row stay as written."""
     layout = tree()
     total = 0
@@ -698,7 +712,8 @@ def renamed_store(layer: str, old: str, new: str, ids: set[str] | None,
     lines) under `new`, and rewrite each touched file in the store's
     canonical order; how many lines moved. With `ids` the old topic keeps
     its other lines and the new one gets a Dialogue record of its own; a
-    topic left with no lines drops out of the file (store.order)."""
+    topic left with no lines drops out of the file (store.order). Ids
+    match lowercased, as the store keys them (tools/mods/store.py)."""
     layout = tree()
     files = mod_store.by_file(mod_store.read(layout, layer))
     low = old.lower()
@@ -795,7 +810,7 @@ def rename_own_topic(layer: str, old: str, new: str, dry_run: bool) -> None:
     registry_path = REGISTRY or str(layout.place(layer, 'topics'))
     registry = topics.read_registry(registry_path)
     masters = {row.master for row in registry.rows
-               if row.kind == topics.TOPIC and row.topic_es.lower() == old.lower()}
+               if row.kind == topics.TOPIC and engine_fold(row.topic_es) == engine_fold(old)}
     if not masters:
         sys.exit(f"rename_topic: {layer}'s topics.tsv adds no topic {old!r}; a topic core "
                  f"names, rename it in core and the store follows")
@@ -833,12 +848,12 @@ def main(argv: list[str]) -> None:
     if not old or not new:
         sys.exit("rename_topic: old and new ids must be non-empty")
 
-    # A case-only rename neither moves into an English topic nor leaves one
-    # live. It can still change what links: the engine folds only A to Z
-    # (tools/tree/protect.py#engine_fold).
-    case_only = old != new and old.lower() == new.lower()
+    # A case-only rename keeps the id the engine sees, so it neither moves
+    # into an English topic nor leaves one live. Only A to Z fold
+    # (`engine_fold`): a change of case outside them is a real rename.
+    case_only = old != new and engine_fold(old) == engine_fold(new)
     if not force and not case_only:
-        owner = any_live_english_topic(new.lower())
+        owner = any_live_english_topic(engine_fold(new))
         if owner is not None:
             sys.exit(
                 f"rename_topic: new id {new!r} is already a live English "
@@ -859,11 +874,11 @@ def main(argv: list[str]) -> None:
     print(f"{old!r} -> {new!r}" + (f" (English {english!r} only)" if english else ""))
     if dry_run:
         print("dry run: nothing will be written")
-    low = old.lower()
+    key = engine_fold(old)
     # Taken before any file is touched: renaming a live topic also renames
     # the id of its own DELETED stub, if one already exists, so checking
     # afterwards would find no stub and write a second one.
-    already_stubbed = has_deleted_stub(dirs, low)
+    already_stubbed = has_deleted_stub(dirs, key)
     for d in dirs:
         if not os.path.isdir(d):
             sys.exit(f"rename_topic: not a directory: {d}")
@@ -922,7 +937,7 @@ def main(argv: list[str]) -> None:
                   f"{forms_rows}")
         else:
             left = sum(1 for row in manifest
-                       if row.kind in SPANISH_KINDS and row.topic.lower() == old.lower())
+                       if row.kind in SPANISH_KINDS and engine_fold(row.topic) == key)
             print(f"  links.tsv and phrase-forms.tsv rows naming {old!r} stay "
                   f"({left} links.tsv rows): run `linkmap check` to move the ones "
                   f"whose English links {english!r}")
@@ -949,7 +964,7 @@ def main(argv: list[str]) -> None:
         if case_only:
             # A stub for the old id would delete the renamed topic itself.
             break
-        if not live_english_topic(master, low):
+        if not live_english_topic(master, key):
             continue
         if already_stubbed:
             continue

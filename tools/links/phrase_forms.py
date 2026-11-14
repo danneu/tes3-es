@@ -152,7 +152,9 @@ def forms_for_dirs(src_dirs: Iterable[str]) -> dict[str, str]:
 
 def renamed(path: str, old: str, new: str, dry_run: bool = False) -> int:
     """Rename the topic `old` to `new` in the table's rows (rename_topic.py
-    keeps the table in step); how many rows changed. Comments stay as written."""
+    keeps the table in step); how many rows changed. A row names the topic
+    when the engine folds the two ids alike (tools/tree/protect.py#engine_fold).
+    Comments stay as written."""
     if not os.path.exists(path):
         return 0
     lines = Path(path).read_text(encoding="utf-8").split("\n")
@@ -161,7 +163,8 @@ def renamed(path: str, old: str, new: str, dry_run: bool = False) -> int:
         if not body.strip() or body.lstrip().startswith("#"):
             continue
         parts = body.split("\t")
-        if len(parts) == len(COLUMNS) and parts[1].strip().lower() == old.lower():
+        if (len(parts) == len(COLUMNS)
+                and protect.engine_fold(parts[1].strip()) == protect.engine_fold(old)):
             parts[1] = new
             lines[n] = "\t".join(parts)
             changed += 1
@@ -300,7 +303,7 @@ def live_topics(layer: str | None,
              for path in topic_graph.spanish_dialogue_files(dirs))
     side, _lines, _topics, _dead = topic_graph.scan_spanish_files(
         files, forms_for_dirs(dirs), structural=False)
-    return {protect.engine_fold(name) for name in side.names.values()}
+    return set(side.names)
 
 
 def layer_records(layer: str | None) -> dict[str, list[Record]]:

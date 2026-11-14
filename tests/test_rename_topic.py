@@ -472,6 +472,45 @@ class CaseOnlyTests(RenameTopicTest):
         self.assertIn('R', status.split('0002_plan.json')[0])
 
 
+class EngineFoldTests(RenameTopicTest):
+    """The engine folds only A to Z (tools/tree/protect.py#engine_fold), so
+    a capital outside A to Z makes another id."""
+
+    def records(self) -> list[Record]:
+        return [rec for name in self.tree.stub_files()
+                for rec in json.loads((self.tree.dialogue_dir / name).read_text(encoding='utf-8'))]
+
+    def test_only_the_id_the_engine_folds_alike_is_renamed(self) -> None:
+        self.tree.en_master('Morrowind', [])
+        self.tree.es_file('0002_Órdenes.json', [dial('Órdenes')])
+        self.tree.es_file('0003_órdenes.json', [dial('órdenes')])
+        linkmap.write_map(str(self.manifest), [row('link', '1', 'Órdenes'),
+                                               row('link', '2', 'órdenes'),
+                                               row('link', '3', 'ÓRDENES')])
+        forms = self.tree.root / 'phrase-forms.tsv'
+        forms.write_text('# phrase\ttopic\tnote\nmandos\tÓrdenes\tn\nórden\tórdenes\tn\n',
+                         encoding='utf-8')
+        with patch('tools.edit.rename_topic.PHRASE_FORMS', str(forms)):
+            code, out = self.run_main('Órdenes', 'Mandatos', str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertEqual(forms.read_text(encoding='utf-8'),
+                         '# phrase\ttopic\tnote\nmandos\tMandatos\tn\nórden\tórdenes\tn\n')
+        self.assertEqual(sorted(rec['id'] for rec in self.records()), ['Mandatos', 'órdenes'])
+        # "ÓRDENES" differs from "Órdenes" only in A to Z, so it is the same id.
+        self.assertEqual(sorted((r.id, r.topic) for r in linkmap.read_map(str(self.manifest))),
+                         [('1', 'Mandatos'), ('2', 'órdenes'), ('3', 'Mandatos')])
+
+    def test_a_case_change_outside_a_to_z_is_a_real_rename(self) -> None:
+        # Unlike "plan" -> "Plan", the old id stays another id to the engine,
+        # so a live English topic of that id needs its stub.
+        self.tree.en_master('Morrowind', [dial('Órdenes')])
+        self.tree.es_file('0002_Órdenes.json', [dial('Órdenes')])
+        code, out = self.run_main('Órdenes', 'órdenes', str(self.tree.dialogue_dir.parent))
+        self.assertIsNone(code, out)
+        self.assertEqual(sorted((rec['id'], rec['flags']) for rec in self.records()),
+                         [('Órdenes', 'DELETED'), ('órdenes', '')])
+
+
 AUDIENCE_HEADER = '# id\ttopic\tspanish\tnote\n'
 
 

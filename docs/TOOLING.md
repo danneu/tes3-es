@@ -1631,8 +1631,8 @@ Rejected: one file for both routes (pasted after a launcher install it repeats e
 
 ## TOOL-0640. The link tools fold case as the engine does (2026-11-13, amends TOOL-0142)
 
-Rule: every decision on whether a text links a topic goes through tools/tree/protect.py#engine_fold, which lowers A to Z only, as `Misc::StringUtils::toLower` does (references/openmw, components/misc/strings/lower.hpp). tools/tree/protect.py#build_trie takes ids as written, and an explicit link opens a topic only where the two folds are equal (tools/tree/protect.py#explicit_topic); a mark that names no topic is no link. `str.lower` stays only as the tools' own key for an id. `phrase-forms` fails a row whose topic is not its id under that fold, and excuses a case form from `not-twin` (tools/links/phrase_forms.py#case_form, DEC-0639).
+Rule: tools/tree/protect.py#engine_fold lowers A to Z only, as `Misc::StringUtils::toLower` does (references/openmw, components/misc/strings/lower.hpp). The link tools match a topic in a text and key every record id through it, so a row, an `AddTopic` or an `unprotect` in the other case of an accented letter names no topic. An explicit link opens a topic only where the folds agree (tools/tree/protect.py#explicit_topic). Still lowercased: keep files (tools/tree/keeps.py), the mod store (tools/mods/merge.py#fold) and tools/tree/align.py's info signatures. `phrase-forms` excuses a case form from `not-twin` (tools/links/phrase_forms.py#case_form, DEC-0639).
 
-Why: the matcher folded with `str.lower`, which lowers "Ó" too, so `linkmap` passed 172 declared links to "Órdenes" that the game never drew (0.0.9). With the engine's fold the same run failed each of them.
+Why: the tools folded with `str.lower`, which lowers "Ó" too, so `linkmap` passed 172 links to "Órdenes" that the game never drew (0.0.9).
 
-Rejected: a separate check for ids with a capital outside A to Z (it would fail "Columbrete-Élfico", which every line writes that way, and it leaves the matcher wrong).
+Rejected: a check for ids with a capital outside A to Z (it fails "Columbrete-Élfico" and leaves the matcher wrong).

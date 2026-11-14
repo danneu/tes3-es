@@ -1065,7 +1065,7 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     # that link away. `unprotect` names the ids that item is allowed to
     # lose, one per stray row; everything else stays protected. On a spoken
     # line `unprotect` instead removes the line's `link` row (`rewrite_of`).
-    allowed = {str(t[0] if isinstance(t, list) and t else t).lower()
+    allowed = {protect.engine_fold(str(t[0] if isinstance(t, list) and t else t))
                for t in (item.get("unprotect") or [])}
     lost_topics -= allowed
     if lost_topics:

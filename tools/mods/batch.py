@@ -70,6 +70,7 @@ from tools.layout import Tree, tree
 from tools.mods import generate, source as mod_source, store as mod_store, strings as mod_strings
 from tools.mods.renames import Maps
 from tools.tree import notes as tree_notes
+from tools.tree.protect import engine_fold
 
 Record = dict[str, Any]
 TWINS = 8    # core twins an item shows at most
@@ -343,7 +344,7 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
     result = linkmap.check_rewrites(game.spoken, game.parent_rows + game.own_rows, rewrites)
     failures = list(result.failures)
     parent = {row.key() for row in game.parent_rows}
-    notes = {(rw.id.lower(), name.lower()): note
+    notes = {(engine_fold(rw.id), engine_fold(name)): note
              for rw in rewrites for name, note in rw.unprotect_notes.items()}
     dropped: list[linkmap.Row] = []
     added: list[linkmap.Row] = []
@@ -351,7 +352,7 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
         if row.key() not in parent:
             dropped.append(row)
         elif row.kind == linkmap.LINK:
-            note = notes.get((row.id.lower(), row.topic.lower()), '')
+            note = notes.get((engine_fold(row.id), engine_fold(row.topic)), '')
             if not note:
                 failures.append((row.id, f'the link row {row.shown()} is the parent\'s; '
                                  'a mod layer drops it only with a note saying why the '

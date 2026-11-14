@@ -65,6 +65,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
+from tools.tree.protect import engine_fold  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 KEEP_COLUMNS = ("id", "topic", "note")
@@ -77,7 +78,7 @@ Finding = dict[str, str]
 
 
 def links(text: str, trie: protect.Trie, whole_word: bool = False) -> set[str]:
-    """The lowercased topic ids the engine links in `text`."""
+    """The topic ids, as `engine_fold` keys them, the engine links in `text`."""
     # An explicit link `@form#` needs no separator before it, so a mark
     # never hides one; the walk runs on the plain text between them.
     found = protect.hyperlinks(text, trie)
@@ -110,26 +111,30 @@ def read_keep(path: str) -> keeps.Keeps:
 
 
 def keep_row(keep: keeps.Keeps, rid: str, topic: str) -> keeps.Key | None:
-    """The row excusing `topic` in line `rid`, a female twin's own row first.
+    """The row excusing the topic id `topic` (as written) in line `rid`, a
+    female twin's own row first.
 
     A twin keeps its male line's wording around the topic, so the male
     line's row covers it, as `align.listed_key` does for the record lists.
+    The keep file lowercases its keys as every keep file does
+    (tools/tree/keeps.py), so the topic takes that key here, not
+    `engine_fold`.
     """
-    own = keep.match((rid.lower(), topic))
+    own = keep.match((rid.lower(), topic.lower()))
     suffix = align.TWIN_SUFFIX.lower()
     if own is None and rid.lower().endswith(suffix):
-        return keep.match((rid.lower()[:-len(suffix)], topic))
+        return keep.match((rid.lower()[:-len(suffix)], topic.lower()))
     return own
 
 
 def read_english(path: str) -> dict[str, str]:
-    """DialogueInfo id (lower) -> English text; ambiguous ids are dropped."""
+    """DialogueInfo id (engine_fold) -> English text; ambiguous ids are dropped."""
     by_id: dict[str, str] = {}
     clash: set[str] = set()
     for row in read_aligned(path, core_only=True):
         if row.get("type") != "DialogueInfo" or row.get("field") != "text":
             continue
-        i = row["id"].lower()
+        i = engine_fold(row["id"])
         if i in by_id and by_id[i] != row["en"]:
             clash.add(i)
         by_id.setdefault(i, row["en"])
@@ -154,7 +159,7 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
         own = ""
         for rec in recs:
             if rec.get("type") == "Dialogue":
-                own = str(rec.get("id", "")).lower()
+                own = engine_fold(str(rec.get("id", "")))
                 continue
             if rec.get("type") != "DialogueInfo" or align.deleted(rec):
                 continue
@@ -166,7 +171,7 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
             for topic in lost_links(text, trie):
                 if topic == own and dialogue_type == "Topic":
                     continue  # the player clicked this topic to hear the line
-                excuse = keep_row(keep, rid, topic)
+                excuse = keep_row(keep, rid, voc.topics[topic])
                 if excuse is not None:
                     used.add(excuse)
                     kept += 1
@@ -174,7 +179,7 @@ def check(src_dirs: list[str], aligned: str | None, out: str, keep_path: str
                 findings.append({
                     "type": "DialogueInfo", "id": rid, "topic": voc.topics[topic],
                     "dialogue_type": dialogue_type, "speaker": speaker(rec),
-                    "es": align.esc(text), "en": align.esc(english.get(rid.lower(), "")),
+                    "es": align.esc(text), "en": align.esc(english.get(engine_fold(rid), "")),
                 })
     findings.sort(key=lambda f: (f["topic"].lower(), f["id"]))
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
