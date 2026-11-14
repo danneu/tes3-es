@@ -65,6 +65,18 @@ class TableTests(unittest.TestCase):
         self.assertEqual(said.line_key('Hello', '12f', 'player-sex-copy'), ('hello', '12'))
 
 
+    def test_a_row_in_the_other_case_of_an_accent_names_no_line(self) -> None:
+        # The engine folds A to Z only (tools/tree/fold.py#engine_fold), so
+        # "Órdenes" is not the topic "órdenes"; "ÓRDENES" differs only in
+        # letters it does fold.
+        table, _ = said.parse(HEAD + 'Órdenes\t1\tOrders.\tpfp\t\n', 't')
+        self.assertNotIn(said.line_key('órdenes', '1', 'id'), table)
+        self.assertIn(said.line_key('ÓRDENES', '1', 'id'), table)
+        masters = said.infos(info('Órdenes', '1', 'Orders.'))
+        self.assertEqual(said.rewrites(masters, info('órdenes', '1', 'Other words.')), [])
+        self.assertEqual(len(said.rewrites(masters, info('ÓRDENES', '1', 'Other words.'))), 1)
+
+
 class RewriteTests(unittest.TestCase):
     def test_only_new_words_on_the_masters_recording_are_a_rewrite(self) -> None:
         masters = said.infos(info('Hello', '1', 'I hate this weather.')

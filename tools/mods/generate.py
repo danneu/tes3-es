@@ -104,6 +104,7 @@ from tools.mods import (merge, overlay, overrides, source as mod_source,
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
 from tools.tree import align, keeps, said as said_table
+from tools.tree.fold import engine_fold
 from tools.tree.literals import script_literals, sub_script_literals
 
 Record = dict[str, Any]
@@ -475,7 +476,7 @@ def moved_donors(maps: Maps, rec: Record, topic: str, rid: str) -> Inheritance |
         return None
     master = str(en_line.record.get('text') or '')
     # Keyed by the parent's own spelling of the id, as the said table is.
-    declared = maps.parent_said.get((topic.lower(), str(order[at].record.get('id'))))
+    declared = maps.parent_said.get((engine_fold(topic), str(order[at].record.get('id'))))
     core_en = declared.english if declared is not None and text != master else master
     if text == master or text == core_en or mod_store.format_only(core_en, text):
         return None
@@ -805,7 +806,7 @@ class Texts:
                        + (f' (English literal {own.english!r})'
                           if own.field.endswith(mod_store.LITERAL) else
                           f' (english {own.english})'))
-        shown = {mod_store.show_key(key).lower() for key in excused}
+        shown = {engine_fold(mod_store.show_key(key)) for key in excused}
         for row in self.reviewed.stale(self.used_reviews):
             if row.key[0] not in shown:
                 out.append(f'{row.where()}: names no format-only string of the source '
@@ -1645,7 +1646,7 @@ class Generator:
                 # topic and id, a twin by its line's (tools/tree/said.py).
                 # A mod that kept the master's text kept core's line, so a
                 # row the mod did not write (an `ear` row) still matches it.
-                declared = self.said.get((at.topic.lower(), at.twin_of or at.id))
+                declared = self.said.get((engine_fold(at.topic), at.twin_of or at.id))
                 english = str(en_line.record.get('text') or '')
                 if declared is not None and str(rec['text']) != english:
                     english = declared.english
@@ -2152,12 +2153,12 @@ def prune(layout: Tree, layer: str) -> Pruned:
         review.write(table, [row for row in found.rows if id(row) not in gone_rows])
     if gen.redundant_splits:
         out.splits = [row.record for row in gen.redundant_splits]
-        redundant = {(row.record.lower(), row.change) for row in gen.redundant_splits}
+        redundant = {(engine_fold(row.record), row.change) for row in gen.redundant_splits}
         path = layout.place(name, 'overrides')
         kept_rows = [line for line in path.read_text(encoding='utf-8').splitlines(keepends=True)
                      if (cells := line.split('\t') + [''])[1] not in (overrides.SPLIT,
                                                                      overrides.UNSPLIT)
-                     or (cells[0].lower(), cells[1]) not in redundant]
+                     or (engine_fold(cells[0]), cells[1]) not in redundant]
         path.write_text(''.join(kept_rows), encoding='utf-8')
     return out
 

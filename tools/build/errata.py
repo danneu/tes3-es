@@ -111,6 +111,7 @@ from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (
 from tools.layout import tree
 from tools.tree import align
 from tools.tree import english as english_dumps
+from tools.tree.fold import engine_fold
 from tools.tree.split import safe_name, strip_private
 
 Record = dict[str, Any]
@@ -246,7 +247,7 @@ def filter_key(item: Any) -> tuple[str, str, str]:
     if not isinstance(item, dict):
         return ('', '', '')
     return (str(item.get('filter_type') or ''), str(item.get('function') or ''),
-            str(item.get('id') or '').lower())
+            engine_fold(str(item.get('id') or '')))
 
 
 def empty_slot_problem(row: 'Row', records: list[Record]) -> str:
@@ -302,9 +303,9 @@ def names(text: str, name: str) -> bool:
 
 def journals(rec: Record) -> set[str]:
     """The journal ids a line tests in a filter or uses in its script, lower case."""
-    out = {str(f.get('id') or '').lower() for f in rec.get('filters') or []
+    out = {engine_fold(str(f.get('id') or '')) for f in rec.get('filters') or []
            if isinstance(f, dict) and f.get('filter_type') == 'Journal'}
-    out |= {(m.group(1) or m.group(2)).lower()
+    out |= {engine_fold(m.group(1) or m.group(2))
             for m in JOURNAL_USE.finditer(str(rec.get('script_text') or ''))}
     return out - {''}
 
@@ -335,7 +336,7 @@ class Ties:
                     name = ''
                     for rec in json.loads(path.read_text(encoding='utf-8')):
                         if rec.get('type') == 'Dialogue':
-                            name = str(rec.get('id') or '').lower()
+                            name = engine_fold(str(rec.get('id') or ''))
                         elif rec.get('type') == 'DialogueInfo':
                             lines = self._topics.setdefault(name, {})
                             lines.pop(str(rec.get('id')), None)
@@ -350,7 +351,7 @@ class Ties:
             self._speakers = {}
             for lines in self.topics().values():
                 for rec in lines.values():
-                    speaker = str(rec.get('speaker_id') or '').lower()
+                    speaker = engine_fold(str(rec.get('speaker_id') or ''))
                     if speaker:
                         self._speakers.setdefault(speaker, set()).update(journals(rec))
         return self._speakers
@@ -367,7 +368,7 @@ class Ties:
                     continue
                 for rec in english_dumps.load(dump):
                     if rec.get('type') == 'Npc' and rec.get('name'):
-                        npcs[str(rec.get('id')).lower()] = str(rec['name'])
+                        npcs[engine_fold(str(rec.get('id')))] = str(rec['name'])
                     elif rec.get('type') == 'DialogueInfo' and not align.deleted(rec):
                         texts[str(rec.get('id'))] = str(rec.get('text') or '')
             self._english = npcs, texts
@@ -396,9 +397,9 @@ SPEAKER_FIELDS: tuple[str, ...] = ('speaker_id', 'speaker_race', 'speaker_class'
 def tests_variable(rec: Record, variable: str) -> bool:
     """Whether the line tests `variable` (lower case) in any way: a filter
     on it, whatever its type, or a speaker field naming it."""
-    return (any(isinstance(f, dict) and str(f.get('id') or '').lower() == variable
+    return (any(isinstance(f, dict) and engine_fold(str(f.get('id') or '')) == variable
                 for f in rec.get('filters') or [])
-            or any(str(rec.get(k) or '').lower() == variable for k in SPEAKER_FIELDS))
+            or any(engine_fold(str(rec.get(k) or '')) == variable for k in SPEAKER_FIELDS))
 
 
 def tests_function(rec: Record, kind: str, function: str) -> bool:
@@ -411,23 +412,23 @@ def topic_tie(added: Record, own: set[str], topic: str, ties: Ties) -> bool:
     """Another live line of the topic tests what the `added` filter tests:
     its variable in any way (`tests_variable`), or, for a filter with no
     variable (a Function such as PcVampire), the same type and function."""
-    variable = str(added.get('id') or '').lower()
+    variable = engine_fold(str(added.get('id') or ''))
     kind, function = str(added.get('filter_type') or ''), str(added.get('function') or '')
     return any(tests_variable(rec, variable) if variable else tests_function(rec, kind, function)
-               for iid, rec in ties.topics().get(topic.lower(), {}).items() if iid not in own)
+               for iid, rec in ties.topics().get(engine_fold(topic), {}).items() if iid not in own)
 
 
 def quest_tie(kind: str, variable: str, record: Record, ties: Ties) -> bool:
     """For a journal: a line of the same speaker sets or tests it."""
-    speaker = str(record.get('speaker_id') or '').lower()
+    speaker = engine_fold(str(record.get('speaker_id') or ''))
     return (kind == 'Journal' and bool(speaker)
-            and variable.lower() in ties.speakers().get(speaker, set()))
+            and engine_fold(variable) in ties.speakers().get(speaker, set()))
 
 
 def name_tie(variable: str, iid: str, ties: Ties) -> bool:
     """For an Npc's id: the line's English text holds the Npc's English name."""
     npcs, texts = ties.masters_text()
-    name = npcs.get(variable.lower(), '')
+    name = npcs.get(engine_fold(variable), '')
     return bool(name) and names(texts.get(iid, ''), name)
 
 
@@ -901,7 +902,7 @@ class Plan:
         topics: dict[str, int] = {}
         groups: list[list[Record]] = []
         for item in ordered:
-            name = str(item.hit.topic.get('id') or '').lower()
+            name = engine_fold(str(item.hit.topic.get('id') or ''))
             if name not in topics:
                 topics[name] = len(groups)
                 groups.append([strip_private(item.hit.topic)])
@@ -936,7 +937,8 @@ def cell_records(refs: list[tuple['Key', Record, Record, tuple[int, int]]],
 def choose(row: Row, hits: list[Hit]) -> tuple[Hit | None, str]:
     """The row's core line: the last plugin's definition, or why there is none."""
     if row.topic:
-        hits = [h for h in hits if str(h.topic.get('id') or '').lower() == row.topic.lower()]
+        wanted = engine_fold(row.topic)
+        hits = [h for h in hits if engine_fold(str(h.topic.get('id') or '')) == wanted]
     if not hits:
         return None, 'no live line with this id' + (f' in {row.topic}' if row.topic else '') \
             + ' in core'
@@ -1096,7 +1098,7 @@ def plan(rows: list[Row], dirs: list[Path], dumps: list[Path] | None = None) -> 
         found = (choose(row, hits[row.id])[0] if row.type == DIALOGUE
                  else (things.get((row.type, row.id)) or [None])[-1])
         key = ((row.type, found.plugin, id(found.records), found.pos) if found is not None
-               else (row.type, row.id, row.topic.lower()), field_text(row.path))
+               else (row.type, row.id, engine_fold(row.topic)), field_text(row.path))
         if row.type == CELL:
             key = ((row.type, row.id), field_text(row.path))
         if key in seen:
@@ -1265,7 +1267,7 @@ Key = tuple[str, str, str]
 
 
 def key_of(kind: str, topic: str, iid: str) -> Key:
-    return (kind, topic.lower() if kind == DIALOGUE else '', iid.lower())
+    return (kind, engine_fold(topic) if kind == DIALOGUE else '', engine_fold(iid))
 
 
 def ref_key(cell: str, owner: str, index: int) -> Key:
@@ -1369,7 +1371,7 @@ def mod_dials(mods: ModPlugins) -> dict[str, Last]:
     for name, records in mods:
         for rec in records:
             if rec.get('type') == 'Dialogue':
-                out[str(rec.get('id')).lower()] = Last(name, rec)
+                out[engine_fold(str(rec.get('id')))] = Last(name, rec)
     return out
 
 
@@ -1384,7 +1386,7 @@ def core_dials(dirs: list[Path], layer: str, topics: set[str]) -> dict[str, Last
             if path.stem.partition('_')[2].lower() not in labels:
                 continue
             for rec in json.loads(path.read_text(encoding='utf-8')):
-                name = str(rec.get('id') or '').lower()
+                name = engine_fold(str(rec.get('id') or ''))
                 if rec.get('type') == 'Dialogue' and name in topics:
                     out[name] = Last(layer, strip_private(rec))
     return out
@@ -1398,7 +1400,7 @@ def slot_key(rec: Record, slot: int) -> tuple[Any, ...] | None:
         return None
     item = filters[slot]
     return (item.get('index'), item.get('filter_type'), item.get('function'),
-            str(item.get('id') or '').lower())
+            engine_fold(str(item.get('id') or '')))
 
 
 APPLIED, NOOP, YIELDED, FINISHED = 'applied', 'no-op', 'yielded', 'finished'
@@ -1660,15 +1662,15 @@ class Errata:
                         key=lambda f: (f.made.hit.plugin, str(f.made.source.get('type')),
                                        f.made.hit.pos))
         lines = sorted((f for f in carried if f.made.source.get('type') == DIALOGUE),
-                       key=lambda f: (f.topic().lower(), f.place()))
+                       key=lambda f: (engine_fold(f.topic()), f.place()))
         out: list[Record] = [strip_private(f.record) for f in things]
         out += cell_records([(f.made.key, self.cells[f.made.key[1]].record, f.record,
                               (f.made.hit.plugin, f.made.hit.pos))
                              for f in carried if f.made.key is not None], masters)
         current = None
         for item in lines:
-            if item.topic().lower() != current:
-                current = item.topic().lower()
+            if engine_fold(item.topic()) != current:
+                current = engine_fold(item.topic())
                 out.append(strip_private(self.dials[current].record))
             out.append(strip_private(item.record))
         return out
@@ -1739,7 +1741,7 @@ def where(rows: list[Row] | tuple[Row, ...]) -> str:
 
 
 def keep_key(kind: str, iid: str, topic: str) -> tuple[str, str, str]:
-    return (kind, iid, topic.lower())
+    return (kind, iid, engine_fold(topic))
 
 
 def read_keep(path: Path) -> dict[tuple[str, str, str], str]:
@@ -1874,7 +1876,8 @@ def add_dials(out: Errata, mods: ModPlugins, dirs: list[Path], layer: str) -> No
     """The DIAL of each topic `out` carries a line of, and the head of
     each cell it carries a reference of: the last of `mods` that defines
     it, else core's."""
-    topics = {f.topic().lower() for f in out.carried() if f.made.source.get('type') == DIALOGUE}
+    topics = {engine_fold(f.topic()) for f in out.carried()
+              if f.made.source.get('type') == DIALOGUE}
     out.dials = core_dials(dirs, layer, topics)
     out.dials.update({k: v for k, v in mod_dials(mods).items() if k in topics})
     # Each carried reference's cell: the last mod's head of it, else core's.

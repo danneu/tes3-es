@@ -29,8 +29,9 @@ from typing import Any
 
 from tools.layout import Tree
 from tools.mods import merge
+from tools.tree.fold import engine_fold
 
-Key = tuple[str, str]  # (topic lowercased, info id)
+Key = tuple[str, str]  # (topic by the engine's fold, info id)
 SOURCES: frozenset[str] = frozenset({'pfp', 'comment', 'ear'})
 COLUMNS: tuple[str, ...] = ('topic', 'id', 'english', 'source', 'note')
 KEEP_COLUMNS: tuple[str, ...] = ('topic', 'id', 'english', 'note')
@@ -48,7 +49,7 @@ class Said:
 
     @property
     def key(self) -> Key:
-        return (self.topic.lower(), self.id)
+        return (engine_fold(self.topic), self.id)
 
 
 def flat(text: str) -> str:
@@ -136,7 +137,7 @@ def line_key(topic: str, rid: str, match: str) -> Key:
     suffix is `F` or `f`: the aligned table keeps each plugin's spelling."""
     if match == 'player-sex-copy' and rid[-1:] in ('F', 'f'):
         rid = rid[:-1]
-    return (topic.lower(), rid)
+    return (engine_fold(topic), rid)
 
 
 def apply(rows: Iterable[dict[str, Any]], table: dict[Key, Said]) -> None:
@@ -161,7 +162,7 @@ class Rewrite:
 
     @property
     def key(self) -> Key:
-        return (self.topic.lower(), self.id)
+        return (engine_fold(self.topic), self.id)
 
 
 def infos(records: Iterable[dict[str, Any]]) -> dict[Key, dict[str, Any]]:
@@ -172,7 +173,7 @@ def infos(records: Iterable[dict[str, Any]]) -> dict[Key, dict[str, Any]]:
         if rec.get('type') == 'Dialogue':
             topic = str(rec.get('id') or '')
         elif rec.get('type') == 'DialogueInfo':
-            out[(topic.lower(), str(rec.get('id') or ''))] = rec
+            out[(engine_fold(topic), str(rec.get('id') or ''))] = rec
     return out
 
 
@@ -195,7 +196,7 @@ def rewrites(masters: dict[Key, dict[str, Any]],
         if rec.get('type') != 'DialogueInfo' or merge.deleted(rec):
             continue
         rid = str(rec.get('id') or '')
-        master = masters.get((topic.lower(), rid))
+        master = masters.get((engine_fold(topic), rid))
         if master is None or not sound(rec) or sound(rec) != sound(master):
             continue
         before, after = str(master.get('text') or ''), str(rec.get('text') or '')

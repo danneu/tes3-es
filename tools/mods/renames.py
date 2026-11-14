@@ -556,7 +556,7 @@ class Maps:
                 if not key:
                     continue
                 texts = {str(partner.english.get('text') or '')}
-                row = said.get((topic.lower(), partner.id))
+                row = said.get((fold(topic), partner.id))
                 if row is not None:
                     texts.add(row.english)
                 for text in sorted(texts - {''}):

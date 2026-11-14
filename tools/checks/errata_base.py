@@ -54,6 +54,7 @@ import sys
 from typing import Any
 
 from tools.build import errata as gen
+from tools.tree.fold import engine_fold
 from tools.layout import tree
 from tools.tree import align
 from tools.tree.split import strip_private
@@ -376,7 +377,7 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
     for rec in plugin:
         if rec.get('type') != 'Dialogue':
             continue
-        name = str(rec.get('id')).lower()
+        name = engine_fold(str(rec.get('id')))
         last = dials.get(name)
         if last is None:
             problems.append(Found('dial', f'Dialogue {rec.get("id")}', 'no plugin of the set '
@@ -429,7 +430,7 @@ def check_errata(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins, lay
                  wanted: set[gen.Key] | None = None) -> Result:
     """`check` on one errata, with the DIALs of core's plugins (`layer`
     is the root layer's id) its topics name."""
-    topics = {str(r.get('id')).lower() for r in plugin if r.get('type') == 'Dialogue'}
+    topics = {engine_fold(str(r.get('id'))) for r in plugin if r.get('type') == 'Dialogue'}
     dials = gen.core_dials(tree().plugin_dirs(layer), layer, topics)
     return check(plugin, made, mods, dials, layer, keep, wanted)
 

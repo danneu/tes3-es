@@ -136,10 +136,12 @@ earlier owner call go to the owner.
   chose a check over a full sweep: `id-case` fails on two record ids
   that differ so, in any layer. Not covered: a mention of an id in the
   other case, in a table row or a script. No layer file holds one today
-  (a scan of `layers/`, 2026-11-13). `tools/build/errata.py`,
-  `tools/mods/generate.py`, `tools/mods/renames.py` and
-  `tools/links/topics.py` join table rows to ids by `str.lower` and
-  write what the game loads: convert them next.
+  (a scan of `layers/`, 2026-11-13). The tools that join table rows to
+  ids and write what the game loads now key by the engine's fold: the
+  errata builder and its two checks, the `said` table
+  (`tools/tree/said.py`) and the mod generator. `tools/links/topics.py`
+  lowers only to sort. Left: the check-only modules, and cell names and
+  object ids everywhere, which no layer translates.
 
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release: doors in visited

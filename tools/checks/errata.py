@@ -79,6 +79,7 @@ from typing import Any
 from tools.build import errata as gen
 from tools.build import objects
 from tools.build.errata import Problem, Record, Row
+from tools.tree.fold import engine_fold
 from tools.checks.check_esm_reverts import CELL_FILTERS
 from tools.layout import tree
 from tools.tree import align, english
@@ -245,9 +246,11 @@ def english_of(row: Row, topic: str, found: dict[str, list[Record]],
         return found[row.id]
     out: list[Record] = []
     for pair in pairs:
-        if pair['id'] == row.id and (not topic or pair['topic'].lower() == topic.lower()):
+        if pair['id'] == row.id and (
+                not topic or engine_fold(pair['topic']) == engine_fold(topic)):
             out += [r for r in found.get(pair['en_id']) or []
-                    if str(r['_topic']).lower() == pair['en_topic'].lower() and r not in out]
+                    if engine_fold(str(r['_topic'])) == engine_fold(pair['en_topic'])
+                    and r not in out]
     return out
 
 
@@ -463,9 +466,9 @@ def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
     (tools/tree/align.py#is_split_male), not any line testing PcSex 0: a
     master's own PcSex 0 line has no twin to bring."""
     out: list[Problem] = []
-    by_key = {(str(o.hit.topic.get('id')).lower(), str(o.source.get('id'))): o
+    by_key = {(engine_fold(str(o.hit.topic.get('id'))), str(o.source.get('id'))): o
               for o in made.overrides if o.key is None}
-    topics = {str(o.hit.topic.get('id')).lower(): gen.strip_private(o.hit.topic)
+    topics = {engine_fold(str(o.hit.topic.get('id'))): gen.strip_private(o.hit.topic)
               for o in made.overrides if o.key is None}
     things = {(str(o.source.get('type')), str(o.source.get('id'))): o for o in made.overrides
               if o.source.get('type') in objects.TYPES}
@@ -484,7 +487,7 @@ def check_plugin(records: list[Record], made: gen.Plan) -> list[Problem]:
             out += [Problem('diff', where, why) for why in object_problems(rec, thing)]
             continue
         if rec.get('type') == 'Dialogue':
-            current = str(rec.get('id')).lower()
+            current = engine_fold(str(rec.get('id')))
             if rec != topics.get(current):
                 out.append(Problem('diff', where, "the DIAL differs from core's"))
             continue

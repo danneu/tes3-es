@@ -1657,6 +1657,19 @@ class ErrataAppendTest(ErrataFixture):
         self.assertEqual((records, result.yielded), ([], {2, 3, 4}))
 
 
+class FoldTest(unittest.TestCase):
+    def test_a_topic_in_the_other_case_of_an_accent_is_another_key(self) -> None:
+        # The engine folds A to Z only (tools/tree/fold.py#engine_fold).
+        self.assertEqual(gen.key_of(gen.DIALOGUE, 'ÓRDENES', 'Ab'),
+                         gen.key_of(gen.DIALOGUE, 'Órdenes', 'aB'))
+        self.assertNotEqual(gen.key_of(gen.DIALOGUE, 'Órdenes', '1'),
+                            gen.key_of(gen.DIALOGUE, 'órdenes', '1'))
+        self.assertEqual(gen.keep_key(gen.DIALOGUE, '1', 'ÓRDENES'),
+                         gen.keep_key(gen.DIALOGUE, '1', 'Órdenes'))
+        self.assertNotEqual(gen.keep_key(gen.DIALOGUE, '1', 'Órdenes'),
+                            gen.keep_key(gen.DIALOGUE, '1', 'órdenes'))
+
+
 class BitTest(unittest.TestCase):
     def test_with_bit_keeps_every_other_part_in_tes3convs_order(self) -> None:
         from tools.build import objects
