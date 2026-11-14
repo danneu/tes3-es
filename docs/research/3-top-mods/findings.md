@@ -249,3 +249,263 @@
   whole; only its message strings are shown text.
 - Next action: the rest of T7 (the errata over Rebirth's patch plugin,
   and how many of the new cells are renames).
+
+### F10 -- what each extra Rebirth file is for (T8)
+
+- Status: recorded.
+- Date and investigator: 2026-11-13, the session model.
+- Commit and worktree state: `15458cd4`.
+- Commands, inputs, or reproduction: `tes3conv` on each plugin of the
+  owner's Rebirth 7.2 copy (F7), on the three English masters, and on
+  `Patch for Purists.esm` from `~/Games/morrowind/mods/patch-for-purists`.
+  Records are keyed by `tools/mods/source.py#keyed`. A record is "new"
+  when its key is in no earlier file, has "other text" when its name or
+  text differs, and "other values" when only something else differs.
+- Observation, the add-ons (each compared with the masters plus the main
+  plugin):
+  - Game Settings: 75 game settings, values only. Skills: 19 skills,
+    values only. Neither adds or changes a string.
+  - Birthsigns: 9 birthsigns re-pointed, 9 new spells with names. Races:
+    10 races re-pointed, 31 new spells with names.
+  - Tools: 36 tool names reworded so they sort by kind
+    ("Apprentice's Alembic" becomes "Alembic: Apprentice's").
+  - Mercenaries: 10 new NPCs, 250 new dialogue lines under 14 new topics,
+    19 scripts, 4 spells; it also edits 11 cells.
+- Observation, the alternate main plugin: against the main plugin it has
+  no new record and no record with other text. 50 records differ in
+  values only: 23 land records, 21 NPCs, 4 magic effects, 2 creatures.
+- Observation, `Morrowind Patch Project v1.6.6 [For Rebirth].esm`:
+  - An ESM of 12,761 records whose header still reads "Morrowind Patch
+    v1.6.6 20140803". Its masters are the three English masters.
+  - It shares 6,019 record keys with Patch for Purists 5.0.7 (10,201).
+  - Its records that carry text, by where that text already exists:
+    5,905 equal a master; 1,901 equal Patch for Purists word for word;
+    696 are overridden by Rebirth's main plugin, which loads later; 533
+    differ from both the master and Patch for Purists; 696 change a
+    master's text where Patch for Purists leaves it alone (549 lines, 145
+    doors); 1,009 are dialogue lines in neither.
+- Observation, `Siege at Firemoth [For Rebirth].esp`: its header says
+  "[UMOPP Patched]". Against the official plugin it has 2 new records (an
+  NPC and a line), 1 script with other text and 35 records with other
+  values; 106 are identical.
+- Observation, the other "[For Rebirth]" files replace Project Cyrodiil,
+  Skyrim Home of the Nords, Uvirith's Legacy and Julan. They were not
+  dumped.
+- Inference:
+  - One Spanish layer can serve the main plugin and its alternate only if
+    it restates none of the 50 records that differ, or the alternate's
+    player loses that plugin's point (enchanting limits, merchant gold).
+  - The patch plugin is not a small add-on. About 2,240 of its texts (533,
+    696 and 1,009) exist nowhere in our tree and need translating or a
+    ruling; 1,901 can take our Patch for Purists layer's Spanish, and
+    5,905 take core's.
+  - The patch plugin is the 2014 Morrowind Patch Project, edited. Core's
+    errata and our Patch for Purists layer were judged against Patch for
+    Purists (DEC-0477), not against it, so neither carries over unread.
+  - Our Firemoth layer nearly fits Rebirth's Firemoth plugin; it differs
+    by a handful of records.
+  - A player can switch each add-on on or off, so each needs its own
+    Spanish plugin or the Spanish must not depend on it.
+- Uncertainty: a record whose "other values" include a text field that is
+  neither name nor text (a description) would be counted under values. A
+  second pass over every string field of the add-ons found only the name
+  and text changes above, but the patch plugin was not given that pass.
+  What the 1,009 lines in neither source are (new fixes, or lines the
+  patch splits) was not read.
+- Next action: roadmap A1, the plan.
+
+### F11 -- measurements made while drafting the Rebirth plan
+
+- Status: recorded from the planner's report; its scripts were not rerun.
+- Date and investigator: 2026-11-13, a planning subagent.
+- Commands, inputs, or reproduction: the plan's evidence section,
+  `docs/plans/wip/261113-1846-rebirth-layers.md`.
+- Observation:
+  - Of the 50 records in which the two main plugins differ (F10), the 21
+    NPCs differ only in a mesh value OpenMW reads alike. Six differ in
+    values and also carry Spanish text core writes: 4 magic effects
+    (enchanting flags, with descriptions) and 2 creatures (gold, with
+    names).
+  - None of Rebirth's 186 new interiors is a renamed master interior. Two
+    unnamed master exteriors gain names, and two regions are new.
+  - Counted by string, not by record, the patch plugin has 2,363 strings
+    found nowhere in our tree, 2,376 equal to Patch for Purists, and 220
+    that the main plugin always overrides.
+  - Every Rebirth plugin, add-ons included, masters only the English
+    masters.
+- Inference: D7 cannot hold as worded for the six records: our plugin
+  must restate them, so its values win for both variants. This supersedes
+  F10's count of about 2,240 and its open question on renamed cells.
+- Next action: the owner's call on the six records, in the plan.
+
+### F12 -- how the Korean project handles topics, and what stock OpenMW allows
+
+- Status: recorded.
+- Date and investigator: 2026-11-13, the session model.
+- Commands, inputs, or reproduction: read
+  `translations/openmw_kr_replacement.py` of
+  https://github.com/munument1/Morrowind-OpenMW-KR whole; read
+  `apps/openmw/mwgui/dialogue.cpp` and
+  `apps/openmw/mwdialogue/dialoguemanagerimp.cpp` of OpenMW's master
+  branch for every use of `topicKeyword`.
+- Observation, the Korean mod data:
+  - Its build refuses a row for a `DIAL`, `CELL` or `SCPT` record: topic
+    ids, cell ids and scripts stay English. Only names, dialogue text and
+    book text change.
+  - Spanish-style inflected or translated forms reach the English topic
+    through sidecar rows: `.top` and `.jrn` map a shown form to the English
+    topic id, `.mrk` maps the English topic id to one Korean search word.
+  - Its checks on those rows: no key twice, case folded; every target is
+    a real topic of the plugin; every `.mrk` pair has its `.top` and
+    `.jrn` pair. The clash with base-game links that its README mentions
+    is not in this tool; the clashing and too-short forms were left out of
+    the files by hand and listed in `sidecar_holds.json`.
+  - Its own README says the `.mrk` word does not change the title in the
+    topic list.
+- Observation, stock OpenMW: `DialogueWindow` adds each topic to the list
+  under the topic's own name and uses `topicKeyword` only to seed the
+  text search. `DialogueManager` does the same for learning topics.
+- Inference:
+  - The Korean project has no collision system. What protects it is that
+    it never renames a topic, so a mod's line, filter or `AddTopic` always
+    finds its topic. That is the rule DEC-0634 gave our cells.
+  - The price in stock OpenMW is an English title in the topic list for
+    every topic. The engine has no row that shows another name for a
+    topic, as a `.cel` row does for a cell.
+  - Our tree renames topics (DEC-0004). A mod we have no layer for still
+    writes under the English topic id, so its lines do not join the
+    Spanish topic. This is not measured; H6 states it.
+- Next action: T9.
+
+### F13 -- core with an English mod and no layer: the mod's topic lines are lost (T9)
+
+- Status: recorded from a replay of the merge; not seen in the game.
+- Date and investigator: 2026-11-13, the session model.
+- Commands, inputs, or reproduction: `tools/mods/merge.py#load` over
+  tes3conv dumps of the three English masters, the three core plugins of
+  the installed 0.0.9 release (`~/Games/morrowind/mods/tes3-es`) and
+  `Morrowind Rebirth [Main].ESP` (F7), in two orders: the mod after
+  core's plugins, and before them.
+- Measurements:
+  - Core removes the English id of 1,662 of the masters' 2,098 topics and
+    keeps 436 as they are.
+  - Rebirth's main plugin writes 773 topic lines: 634 under 144 master
+    topics core renames, 49 under master topics core keeps, 90 under 27
+    topics of its own. Three of its `AddTopic` calls name a renamed topic.
+  - Mod after core: 143 English topics stand again beside their Spanish
+    ones, holding only the mod's 634 lines.
+  - Mod before core: core's DELETED topic records erase all 144 with the
+    mod's lines; no English topic stands.
+  - In both orders the mod's 27 own topics are live and the merge reports
+    no problem.
+- Inference: H6 holds. Whatever the order, the 634 lines never join the
+  Spanish topic, so the player hears the unmodded Spanish line and any
+  result script on the mod's line never runs. After core, 143 stray
+  English topics exist too, reachable through the mod's own English text
+  and its three `AddTopic` calls. Nothing warns the player.
+- Competing interpretations: the replay is a model of the engine; the
+  `merge-order` check holds it equal to the engine's order for our own
+  builds, not for this content list.
+- Uncertainty: how many of the 634 lines carry a result script or differ
+  from the master's line in more than wording was not counted. No other
+  mod of D1 was replayed.
+- Next action: D10.
+
+### F14 -- the size of an engine row that sets a topic's shown title (D10)
+
+- Status: recorded from source and from upstream's tracker; no patch was
+  written or built.
+- Date and investigator: 2026-11-13, the session model and one subagent.
+- Commands, inputs, or reproduction: `rg` for `mStringId`, `topicKeyword`
+  and `translateCellName` over `references/openmw` at tag
+  `openmw-0.51.0` (commit f4bec41); `cmp` of
+  `components/translation/translation.cpp` and its header between that tag
+  and `master`; the GitLab API of OpenMW/openmw for issues and merge
+  requests; the commits of two forks on GitHub.
+- Observation, stock OpenMW:
+  - A topic's shown name is its id in four places:
+    `apps/openmw/mwgui/dialogue.cpp#DialogueWindow::updateTopicsPane` (the
+    list, fed by
+    `apps/openmw/mwdialogue/dialoguemanagerimp.cpp#DialogueManager::getAvailableTopics`),
+    `dialoguemanagerimp.cpp#DialogueManager::executeTopic` (the title above
+    a reply), `apps/openmw/mwdialogue/topic.cpp` (one name field feeds the
+    journal's topic list, index and headers) and
+    `apps/openmw/mwlua/dialoguebindings.cpp` (Lua's `name`).
+  - `components/widgets/list.hpp#MWList` keeps one string per item as both
+    label and key.
+  - Saves hold topics by id.
+  - `master` has the same translation files as the tag, byte for byte.
+  - A `.mrk` row maps a topic id to one search word, and a `.top` row maps
+    the text of an `@...#` link to a topic id
+    (`apps/openmw/mwdialogue/keywordsearch.cpp#KeywordSearch::parseHyperText`).
+- Observation, forks:
+  - The Runtime Localization Fork
+    (https://github.com/homoklikus/OpenMW-Runtime-Localization-Fork, commit
+    8acb1f6d of 2026-08-27) shows a translated topic title and sends the
+    original id. That part is some 70 to 80 lines: the list, the journal
+    view model, `MWList` with a label apart from its key, one line for the
+    reply title, and a lookup in the translation storage.
+  - The Korean engine fork does not do this. Its base game uses Korean
+    topic ids; only its mod data keeps English ids (F12).
+- Observation, upstream:
+  - No issue or merge request asks for a topic title apart from its id.
+  - Maintainers describe `.cel`, `.top` and `.mrk` as support for the
+    Russian release and copy its `Text.dll`
+    (https://gitlab.com/OpenMW/openmw/-/issues/7297, closed 2026-02-25 by
+    merge request 5146, which added `.mrk`). That release has no title row.
+  - Record localisation in general was put off:
+    https://gitlab.com/OpenMW/openmw/-/issues/6320 (open since 2021) and
+    merge request 1804 (closed 2022-07-09), with maintainers pointing at a
+    later data format or at Lua.
+- Inference:
+  - The engine change is small and breaks no save by itself. The fork is
+    proof it works.
+  - Whether upstream takes it is uncertain. It would be the first row type
+    the Russian release does not have, and a reviewer may point at issue
+    6320 instead. An issue asked before any code is the cheap test.
+  - With English topic ids our links are a remap in the build, not record
+    edits: today's Spanish id becomes the topic's `.mrk` word, and each
+    `.top` row targets the English id.
+  - A fork of ours as an optional download does not solve H6: data that
+    still works on stock OpenMW must keep Spanish ids, and then the fork
+    changes nothing.
+- Uncertainty: forum.openmw.org could not be opened (a bot check). The
+  line counts are the fork's, not a patch of ours against 0.51.0. Whether a
+  `.mrk` word that is a whole Spanish phrase matches as our Spanish id does
+  now was not tested.
+- Next action: D10; the owner decides whether to ask upstream.
+
+### F15 -- upstream's threads: no rejection of a title row, and `.mrk` cannot carry it (D10)
+
+- Status: recorded from the full threads of two issues; merge request
+  1804 is known only from the summary in F14.
+- Date and investigator: 2026-11-13, the session model.
+- Commands, inputs, or reproduction: GitLab's public GraphQL API for every
+  comment of https://gitlab.com/OpenMW/openmw/-/issues/6320 and
+  https://gitlab.com/OpenMW/openmw/-/issues/7297, read whole.
+- Observation, issue 6320:
+  - It proposed a shown name for Dialogue and interior Cell records in a
+    new `FNAM` subrecord. Nobody objected to that part by itself.
+  - The objections (akortunov, psi29a, 2021-11-03) were to the system as
+    a whole: the localised releases' ESM files differ from the English
+    ones, so it would split their mods from the rest; a modder who also
+    supports Morrowind.exe would not use it; so it belongs in a later
+    data format for new games.
+  - psi29a, same day: it could work for a new translation that starts
+    from the English game, and named Dutch as the example. That is our
+    case.
+  - akortunov, 2021-11-09: the Russian release keeps original cell names
+    and stores the shown ones in `.cel`.
+- Observation, issue 7297:
+  - The Russian release's topic ids are Russian. Its `.mrk` rows map a
+    Russian topic id to an English keyword, so that an English mod's text
+    links to the Russian topic. Its `.top` rows map the English id back.
+- Inference:
+  - A title row was never proposed alone, so never rejected alone.
+  - Showing a topic's `.mrk` value as its title would turn the Russian
+    release's topic list English. The title needs a file of its own.
+  - The objection most likely to come back is "an OpenMW-only feature
+    that Morrowind.exe mods cannot use".
+- Uncertainty: comments on merge requests 620, 1245 and 1804 were not
+  read here.
+- Next action: D10.

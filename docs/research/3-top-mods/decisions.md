@@ -63,3 +63,48 @@
   blindly; write a plan before any layer work.
 - Behavioral verification: set by the plan.
 
+
+### D6 -- Rebirth's bundled patch plugin gets a layer of its own
+
+- Status: selected by the owner on 2026-11-13.
+- Evidence used: F10.
+- Candidate solutions: a layer of its own that reuses core's and our
+  Patch for Purists layer's Spanish wherever the English is identical;
+  the same, a release later than the main plugin; a sample of its texts
+  before deciding.
+- Selected direction: a layer of its own, with reuse. The texts found
+  nowhere in our tree are translated and reviewed, not copied from
+  anywhere.
+- Tradeoffs and correctness risks: the plugin is the 2014 Morrowind Patch
+  Project, edited, so some of its changes may contradict a ruling made on
+  Patch for Purists (DEC-0477). The plan says how such a line is judged.
+
+### D7 -- one Spanish layer serves the main plugin and its alternate
+
+- Status: selected by the owner on 2026-11-13.
+- Evidence used: F10.
+- Selected direction: one layer. Our plugin restates none of the values
+  in which the two differ, and a check proves it against both files.
+- Tradeoffs and correctness risks: if one of the differing NPCs needs a
+  Spanish name, the plan must say how the name ships without the values.
+
+### D8 -- one Spanish plugin per add-on that has text
+
+- Status: selected by the owner on 2026-11-13.
+- Evidence used: F10.
+- Selected direction: Mercenaries, Tools, Races and Birthsigns each get a
+  Spanish plugin that loads only beside its English add-on, shipped
+  switched off as an `in_parent` layer is (TOOL-0620). Game Settings and
+  Skills have no text and get none.
+- Rejected: folding the add-ons' text into the main layer, which would
+  make each add-on a master of it.
+
+### D9 -- our other layers get Rebirth variants, held by a check
+
+- Status: selected by the owner on 2026-11-13.
+- Evidence used: F7, F10.
+- Selected direction: a Firemoth variant built for Rebirth's Firemoth
+  plugin; the notes tell a Rebirth player not to load our Patch for
+  Purists layer; a check fails when the notes or the paste block pair
+  files that do not belong together.
+- Rejected: notes alone.

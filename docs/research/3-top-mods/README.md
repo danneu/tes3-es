@@ -85,6 +85,15 @@ Support: the Korean project's field counts for Tamriel Data, Project
 Cyrodiil and Skyrim: Home of the Nords (F1). Those are another project's
 counts. Confirmed or rejected by our own count in T1.
 
+### H6 -- a mod with no layer of ours splits the topics it writes to
+
+Our plugins rename topics (DEC-0004), so an English mod's line under a
+master's topic id lands in an English topic beside our Spanish one: the
+player would see both in the list, and Spanish text would link only ours.
+Support: F12; research 2 found the same shape for cloned cells (`2/F10`).
+Competing: OpenMW may fold the mod's lines some other way, or the cases
+may be rare among the mods of D1. Confirmed or rejected by T9.
+
 ## Task ledger
 
 ### Phase 1 -- establish evidence
@@ -99,10 +108,12 @@ counts. Confirmed or rejected by our own count in T1.
   and text count of each mod D1 ranks in its first six places, from its
   files.
 - TODO T6: Read the Reddit threads where players recommend mods
-  (r/Morrowind, r/tes3mods, the last year) through the Chrome extension,
-  which was not connected on 2026-11-13, and note which mods of D1 they
+  (r/Morrowind, r/tes3mods, the last year), and note which mods of D1 they
   name, which they add, and how often Rebirth comes up against the MOMW
-  lists. Result in F8. Revises D1.
+  lists. Result in F8. Revises D1. Blocked for an agent on 2026-11-13:
+  `curl` gets a 403, the search tool refuses the domain, and the Chrome
+  extension, once connected, answers "This site is not allowed due to
+  safety restrictions". It needs the owner to paste the threads' text.
 - ACTIVE T7 (the counts are in F9, run 2026-11-13; left: the errata
   check, the renamed cells, and the plugins F9 did not count): Measure Rebirth against the masters and core: how many of its
   records are new, how many restate a master's record with other text, and
@@ -126,12 +137,27 @@ counts. Confirmed or rejected by our own count in T1.
   `translations/openmw_kr_replacement.py` for a check our gates lack; read
   the Runtime Localization Fork's wiki for its file format and whether it
   is offered upstream.
-- TODO T8: Read each extra Rebirth file before any plan (D5): the six
+- DONE T8 (F10, 2026-11-13; the Project Cyrodiil, Skyrim, Uvirith and
+  Julan replacement plugins were not dumped): Read each extra Rebirth file before any plan (D5): the six
   add-ons, the alternate main plugin, the bundled patch plugin and the
   "[For Rebirth]" replacement plugins. For each: what it is for, its
   masters, its records sorted as in F9, and what it means for our Patch
   for Purists, Firemoth and errata layers. Result in F10. Feeds roadmap
   A1.
+- DONE T9 (F13, 2026-11-13, by replaying the merge, not in the game, and
+  for Rebirth only; H6 holds): Load core with one English mod that adds a line under a
+  master's topic and has no layer of ours (Rebirth's main plugin serves),
+  under `just play`, and record what the topic list and the links show.
+  Count, for Rebirth and for each mod D1 ranks next, the lines written
+  under a master's topic id and the `AddTopic` calls and filters that name
+  one. Result in F13. Tests H6.
+- RESEARCH D10: whether topics keep their English ids as cells do, the
+  Spanish title coming from a sidecar row. Gate: F13 shows H6 holds, and
+  the topic-list title has an answer in stock OpenMW or upstream (F12).
+  F14 sizes the engine row: small, proven in a fork, not asked upstream
+  yet. Recommendation: keep Spanish ids, open an upstream issue, and pivot
+  only when a stock OpenMW release carries the row. A fork of ours is not
+  recommended (F14). Waits on the owner.
 - RESEARCH D1: how "top N" is ranked and what N is. The owner put
   Morrowind Rebirth first, then Tamriel_Data and Tamriel Rebuilt
   (2026-11-13). Gate for places 4 to 12: the owner reviews them with the
