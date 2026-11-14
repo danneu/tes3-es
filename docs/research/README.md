@@ -32,6 +32,7 @@ the new doc and the successor from the old doc. Do not reopen the old doc.
 | # | Doc | Owns | Next |
 | --- | --- | --- | --- |
 | 1 | [vanilla-engine](1-vanilla-engine/README.md) | Making every shipped plugin load in the Construction Set and run in the vanilla engine | Parked by the owner until the OpenMW translation has players; on resuming, the CS box count on the link-fixed build and the compile step (B2) |
+| 3 | [top-mods](3-top-mods/README.md) | Shipping Spanish for the top N mods: how they are ranked, what each kind of layer ships, and how a player switches them on | Read Rebirth's extra files (T8), then plan its layer (roadmap A1); Reddit's recommendations (T6) once Chrome is connected |
 
 ## Closed
 

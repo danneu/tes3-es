@@ -56,6 +56,14 @@ the owner (`research/1/D4`). Script recompiling goes through a
 command-line tool in `danmw` (`research/1/D3`, roadmap B).
 `docs/VANILLA.md` lists each vanilla change and how to reverse it.
 
+### Top mods
+
+Owned by `docs/research/3-top-mods/`, started 2026-11-13: what it takes
+to ship Spanish for the top N mods. The owner put Morrowind Rebirth
+first, then Tamriel_Data and Tamriel Rebuilt (`research/3/D1`). Next: read
+Rebirth's extra files, then plan its layer (`research/3/D5`); the doc's
+task ledger holds the rest.
+
 ## Open owner calls
 
 Blocked or deferred work. Each item names its entry and who can unblock
