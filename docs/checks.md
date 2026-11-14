@@ -130,6 +130,20 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: TOOL-0559, TOOL-0561, TOOL-0613.
 
+### `id-case`
+
+- Guards: no id of the layer's records matches another id, its own or of
+  a layer it loads on, under `str.lower` and not under the engine's fold
+  (`tools/tree/fold.py#engine_fold`): "Órdenes" beside "órdenes". While
+  it passes, a tool that joins one record's id to another's by
+  `str.lower` joins them as the engine does. It does not hold a mention
+  of an id in a table row, a script or a text.
+- Report: each pair names both ids and their files.
+- Fix: rename one of the two ids; for a topic,
+  `tools/edit/rename_topic.py`.
+- Keep: none.
+- Rule: TOOL-0642.
+
 ### `script-lines`
 
 - Guards: no Script or DialogueInfo script line is longer than the
@@ -687,9 +701,9 @@ and **Rule** (the log entry that holds the why).
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
-`glyphs`, `variety`, `notes`, `said`, `script-compile`, `merge-order` and
-`link-oracle` (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584, TOOL-0586,
-TOOL-0641). Their entries above
+`glyphs`, `variety`, `notes`, `said`, `script-compile`, `merge-order`,
+`link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584,
+TOOL-0586, TOOL-0641, TOOL-0642). Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are

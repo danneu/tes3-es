@@ -1644,3 +1644,11 @@ Rule: `link-oracle` (tools/checks/link_oracle.py) runs in every layer's check se
 Why: the copy's tests share its assumptions; 0.0.9 passed them with a topic the game never linked.
 
 Rejected: more unit tests of the copy; a skip without the reference tree; calling the engine's matcher from every tool (each would need a compiler).
+
+## TOOL-0642. `id-case` keeps the two case folds agreeing on every id (2026-11-13, extends TOOL-0640)
+
+Rule: `id-case` (tools/checks/id_case.py) runs in every layer's check set. It fails when an id of the layer's own records matches another id, its own or of a layer it loads on, under `str.lower` and not under tools/tree/fold.py#engine_fold. While it passes, a tool that joins one record's id to another's by `str.lower` joins them as the engine does. It does not hold a mention: a table row, a script or a text that names an id in the other case still needs `engine_fold` in the tool that reads it (TOOL-0640). Fix a pair by renaming one id; there is no keep.
+
+Why: many tools lower ids in maps of their own, and a new one could slip in. No layer holds such a pair.
+
+Rejected: converting every `str.lower` call first (slow; this holds the id joins meanwhile); a lint on `.lower()` (it cannot tell an id from a word).

@@ -167,6 +167,10 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # The link model links each spoken line of the build as OpenMW's
         # own matcher does (tools/checks/link_oracle.py).
         LINK_ORACLE: ['python3', '-m', 'tools.checks.link_oracle', '--layer', layer],
+        # No id of the layer's own records differs from another of its own,
+        # or of a layer it loads on, only in the case of a letter the
+        # engine does not fold (tools/checks/id_case.py).
+        ID_CASE: ['python3', '-m', 'tools.checks.id_case', '--layer', layer],
     }
     return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
 
@@ -208,6 +212,9 @@ AUDIENCE = 'audience'
 # (tools/checks/link_oracle.py, plan/261113-1855/D4). It reads the English
 # dumps and the built plugins, so it waits for `align` and the build.
 LINK_ORACLE = 'link-oracle'
+# The record ids against the two case folds (tools/checks/id_case.py). It
+# reads only the layers' record files.
+ID_CASE = 'id-case'
 # A mod layer's job that packs its records into its plugin file
 # (tools/mods/pack.py, plan/261105-0615/D1).
 PACK = 'pack'
@@ -300,6 +307,10 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # Each Spanish plugin masters the Spanish plugins loaded before it,
         # so the engine refuses a wrong order (tools/checks/headers.py).
         'headers': ['python3', '-m', 'tools.checks.headers', '--layer', layer],
+        # No two record ids differ only in the case of a letter the engine
+        # does not fold, so a tool that joins two records' ids by
+        # `str.lower` answers as the engine does (tools/checks/id_case.py).
+        ID_CASE: ['python3', '-m', 'tools.checks.id_case', '--layer', layer],
         # No script line is longer than the Construction Set compiles
         # (tools/checks/script_lines.py).
         'script-lines': ['python3', '-m', 'tools.checks.script_lines', '--layer', layer],
@@ -1069,6 +1080,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'videos': ('problems', r'^videos: (\d+) problems, \d+ lines$'),
         'characters': ('problems', r'^characters: (\d+) problems, \d+ characters$'),
         'cell-names': ('problems', r'^cell-names: (\d+) problems, \d+ rows$'),
+        ID_CASE: ('problems', r'^id-case: (\d+) problems, \d+ ids$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

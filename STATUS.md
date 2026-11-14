@@ -121,13 +121,25 @@ earlier owner call go to the owner.
   on any layer. Left: its Linux build is not shown, and FU1, a scripted
   OpenMW run that asserts Caius offers "órdenes".
 
-- **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640). Keep
+- **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640, TOOL-0642). Keep
   files, the mod store and `tools/tree/align.py`'s info signatures now
-  key by `tools/tree/fold.py#engine_fold`. Left: the id maps single
-  checks build for themselves (`twin_drift`, `audience`, `voice_text`,
-  `typography`, `script_compile`, `tools/mods/batch.py`,
-  `tools/mods/overrides.py`). Each lowers both sides of its own lookup,
-  so it errs only on two ids that differ in an accented capital.
+  key by `tools/tree/fold.py#engine_fold`, and so do `twin_drift`,
+  `audience`, `typography`, `tools/mods/batch.py` and
+  `tools/mods/overrides.py`. Kept on purpose: `script_compile`'s `Look`
+  folds wider to report two records that differ only in case, and
+  `voice_text` keys clip paths as the voice tools do. Left: many other
+  modules still lower ids in maps of their own (`rg -c '\.lower\(\)'
+  tools` lists them; `tools/tree/align.py#key`, `player_sex`,
+  `tools/edit/batch.py`, `tools/build/errata.py` and `check_esm_reverts`
+  hold the most). Each lowers both sides of its own lookup, so it errs
+  only where two spellings differ in an accented capital. The owner
+  chose a check over a full sweep: `id-case` fails on two record ids
+  that differ so, in any layer. Not covered: a mention of an id in the
+  other case, in a table row or a script. No layer file holds one today
+  (a scan of `layers/`, 2026-11-13). `tools/build/errata.py`,
+  `tools/mods/generate.py`, `tools/mods/renames.py` and
+  `tools/links/topics.py` join table rows to ids by `str.lower` and
+  write what the game loads: convert them next.
 
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
   from 0.0.7 or earlier break under the next release: doors in visited
