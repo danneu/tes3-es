@@ -164,6 +164,9 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # plan/261104-2045/D5), the errata's build too. It reads the built
         # plugins (`after_of`).
         MERGE_ORDER: ['python3', '-m', 'tools.checks.merge_order', '--layer', layer],
+        # The link model links each spoken line of the build as OpenMW's
+        # own matcher does (tools/checks/link_oracle.py).
+        LINK_ORACLE: ['python3', '-m', 'tools.checks.link_oracle', '--layer', layer],
     }
     return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
 
@@ -201,6 +204,10 @@ MERGE_ORDER = 'merge-order'
 # Who hears each line in each shipped build, which reads every build's
 # plugins, so it waits for the errata build too (tools/checks/audience.py).
 AUDIENCE = 'audience'
+# The link model against OpenMW's own matcher, built from its source
+# (tools/checks/link_oracle.py, plan/261113-1855/D4). It reads the English
+# dumps and the built plugins, so it waits for `align` and the build.
+LINK_ORACLE = 'link-oracle'
 # A mod layer's job that packs its records into its plugin file
 # (tools/mods/pack.py, plan/261105-0615/D1).
 PACK = 'pack'
@@ -217,14 +224,15 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     the layer's build and every mod layer's build and pack, and the
     `errata` check also for the errata build, and the errata base and
     audience checks for it alone; the script gate and `merge-order` for
-    `align`, the build and the errata build, and `speaker-sex` for `align`
-    and the build. A mod layer's `mod-source` waits for nothing; its build,
-    which makes its records, for `align` and `mod-source` (which writes the
-    dump); its pack for the parent's build (whose plugins' sizes the
+    `align`, the build and the errata build, and `speaker-sex` and
+    `link-oracle` for `align` and the build. A mod layer's `mod-source`
+    waits for nothing; its build, which makes its records, for `align` and
+    `mod-source` (which writes the dump); its pack for the parent's build (whose plugins' sizes the
     plugin's header lists) and its own build; every other check of it for
     `align` and its build (which seals the records' record when the run
     rebuilds them, `Rebuild`), a check in PLUGIN_READERS also for its
-    pack, and its `load-order` and `layer-clash` also for the builds of
+    pack, its `link-oracle` also for the parent's build, whose plugins it
+    reads, and its `load-order` and `layer-clash` also for the builds of
     the mod layers before it in tree order (tools/layout.py#Tree.mods),
     whose records they read, its `load-order` also for the errata build.
     Only the jobs of this run count."""
@@ -241,8 +249,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = (ERRATA_BUILD,)
     elif name in (SCRIPT_COMPILE, MERGE_ORDER):
         wanted = ('align', 'build', ERRATA_BUILD)
-    elif name == 'speaker-sex':
-        # It reads the locals of the built plugins (tools/checks/speaker_sex.py).
+    elif name in ('speaker-sex', LINK_ORACLE):
+        # Each reads the built plugins (tools/checks/speaker_sex.py,
+        # tools/checks/link_oracle.py).
         wanted = ('align', 'build')
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
@@ -256,6 +265,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = ('align', f'{layer}{SEP}build')
         if base in PLUGIN_READERS:
             wanted += (f'{layer}{SEP}{PACK}',)
+        if base == LINK_ORACLE:
+            wanted += ('build',)
         if base in ('load-order', 'layer-clash'):
             mods = [item.id for item in tree().mods()]
             earlier = mods[:mods.index(layer)] if layer in mods else []
@@ -301,6 +312,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # Our merged dialogue order is OpenMW's once the plugin loads
         # (tools/checks/merge_order.py).
         MERGE_ORDER: ['python3', '-m', 'tools.checks.merge_order', '--layer', layer],
+        # `tools/tree/protect.py`, the copy of OpenMW's topic matcher every
+        # link check asks, links each spoken line as the engine's own
+        # matcher does, built from `references/openmw`
+        # (tools/checks/link_oracle.py, plan/261113-1855).
+        LINK_ORACLE: ['python3', '-m', 'tools.checks.link_oracle', '--layer', layer],
         # Fails unless the current shell's hunspell and DICPATH are the
         # flake dev shell's (tools/checks/spell_env.py).
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
@@ -934,6 +950,14 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     if name == MERGE_ORDER:
         count = one_count(r'^merge-order: (\d+) differences, \d+ topics$', stdout + '\n' + stderr)
         return {'differences': count}, count == 0
+    if name == LINK_ORACLE:
+        found = re.findall(r'^link-oracle: (\d+) differences, (\d+) lines$',
+                           stdout + '\n' + stderr, re.MULTILINE)
+        if len(found) != 1:
+            raise ValueError('missing or ambiguous link-oracle summary')
+        count, lines = (int(n) for n in found[0])
+        # A run that compared nothing proved nothing (plan/261113-1855/PO6).
+        return {'differences': count, 'lines': lines}, count == 0 and lines > 0
     if name == 'script-lines':
         count = one_count(r'^script-lines: (\d+) problems, \d+ scripts$', stdout + '\n' + stderr)
         return {'problems': count}, count == 0

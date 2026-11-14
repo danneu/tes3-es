@@ -310,7 +310,7 @@ class ChecksTests(unittest.TestCase):
                 # It reads the built plugins and the errata, which masters every mod.
                 self.assertEqual(job.after, ('align', 'build', checks.ERRATA_BUILD))
                 continue
-            if job.name == 'speaker-sex':
+            if job.name in ('speaker-sex', checks.LINK_ORACLE):
                 # Each reads the built plugins.
                 self.assertEqual(job.after, ('align', 'build'))
                 continue

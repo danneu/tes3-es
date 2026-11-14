@@ -1,3 +1,6 @@
+import contextlib
+import io
+import json
 import shutil
 import tempfile
 import unittest
@@ -5,9 +8,13 @@ from collections.abc import Mapping
 from pathlib import Path
 from unittest import mock
 
+import mod_fixture as fx
+from fixture_layers import write
 from tools import layout
+from tools.checks import link_oracle as check
+from tools.checks import runner
 from tools.links import link_oracle
-from tools.tree import protect
+from tools.tree import protect, split
 
 ROOT = layout.tree().root
 HAVE_ENGINE = ((ROOT / link_oracle.REFERENCE / link_oracle.ENGINE_SOURCES[0]).is_file()
@@ -123,6 +130,13 @@ class CopyAgainstEngineTest(unittest.TestCase):
         with mock.patch.object(protect, 'resolve_overlaps', leftmost):
             self.planted()
 
+    def test_the_longest_overlap_is_measured_in_bytes(self) -> None:
+        # Why it exists: the copy measured an overlap in characters, the
+        # engine in UTF-8 bytes, where "ñ" counts two (plan/261113-1855/D7).
+        ids, texts = ['ññ b', 'b cde'], ['ññ b cde']
+        self.assertEqual(engine(ids, texts), [[(0, 4, 'ññ b')]])
+        self.assertEqual(copy(ids, texts), engine(ids, texts))
+
     def test_a_copy_that_misses_a_separator_differs(self) -> None:
         with mock.patch.object(protect, 'LINK_SEPARATORS', protect.LINK_SEPARATORS.replace('[', '')):
             self.planted()
@@ -141,6 +155,111 @@ class BuildTest(unittest.TestCase):
             link_oracle.parsed(b'1\nnot a match\n', [b'x'])
         with self.assertRaises(link_oracle.OracleError):
             link_oracle.parsed(b'0\n0\n', [b'x'])
+
+
+class StoreTest(unittest.TestCase):
+    """The ids the engine's Dialogue store holds after a load order
+    (plan/261113-1855/D6)."""
+
+    def test_a_deleted_record_erases_its_id_and_a_later_one_makes_it_again(self) -> None:
+        voice = {'type': 'Dialogue', 'id': 'Alarm', 'dialogue_type': 'Voice'}
+        master = [fx.topic('Rumors'), fx.topic('Orders'), voice, fx.info('a', '', 'Text.')]
+        plugin = [fx.topic('rumors', deleted=True), fx.topic('rumores'), fx.topic('ORDERS'),
+                  fx.topic('Órdenes'), fx.topic('órdenes')]
+        self.assertEqual(check.store([master]), {
+            'rumors': ('Rumors', 'Topic'), 'orders': ('Orders', 'Topic'), 'alarm': ('Alarm', 'Voice')})
+        # A record of a known id keeps the first spelling; two ids apart
+        # only by a capital outside A to Z are two records.
+        self.assertEqual(check.store([master, plugin]), {
+            'orders': ('Orders', 'Topic'), 'alarm': ('Alarm', 'Voice'),
+            'rumores': ('rumores', 'Topic'), 'Órdenes': ('Órdenes', 'Topic'),
+            'órdenes': ('órdenes', 'Topic')})
+        again = [fx.topic('RUMORS')]
+        self.assertEqual(check.store([master, plugin, again])['rumors'], ('RUMORS', 'Topic'))
+
+
+class DifferencesTest(unittest.TestCase):
+    def test_an_engine_answer_unlike_the_copys_is_a_difference(self) -> None:
+        # plan/261113-1855/PO6, with a stub for the engine.
+        lines = [('i1', 'Tus órdenes.'), ('i2', 'Órdenes nuevas.'), ('i3', 'Nada.')]
+        link = (4, 11, 'órdenes', False)
+        stray = (0, 7, 'órdenes', False)
+        self.assertEqual(check.differences(lines, [[link], [], []], [[link], [], []]), [])
+        self.assertEqual(check.differences(lines, [[link], [], []], [[], [stray], []]), [
+            "i1: OpenMW only 'órdenes' at 4 -> órdenes",
+            "i2: copy only 'Órdenes' at 0 -> órdenes"])
+
+    def test_the_runner_fails_a_difference_and_a_run_that_compared_nothing(self) -> None:
+        self.assertEqual(runner.metrics('link-oracle', 'link-oracle: 0 differences, 7 lines\n', ''),
+                         ({'differences': 0, 'lines': 7}, True))
+        self.assertFalse(runner.metrics('pfp:link-oracle',
+                                        'link-oracle: 1 differences, 7 lines\n', '')[1])
+        self.assertFalse(runner.metrics('link-oracle', 'link-oracle: 0 differences, 0 lines\n',
+                                        '')[1])
+
+
+@unittest.skipUnless(HAVE_ENGINE, NEEDS)
+class CheckTest(unittest.TestCase):
+    """The check over a layer's build: a master with the Voice id "Alarm"
+    and a plugin that renames the topic "orders" to "órdenes"."""
+
+    def make(self, *lines: str, topics: tuple[str, ...] = ()) -> layout.Tree:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        core = fx.core()
+        said = [fx.info(f'o{n}', f'o{n - 1}' if n else '', text) for n, text in enumerate(lines)]
+        core['04_Dialogue/0003_orders.json'] = [fx.topic('orders', deleted=True)]
+        core['04_Dialogue/0004_órdenes.json'] = [fx.topic('órdenes'), *said]
+        for n, name in enumerate(topics):
+            core[f'04_Dialogue/001{n}_{name}.json'] = [fx.topic(name)]
+        tree = fx.make(root, core_files=core)
+        override = layout.override(tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        english = fx.english() + [fx.topic('orders'), fx.info('o0', '', 'Your orders.'),
+                                  {'type': 'Dialogue', 'id': 'Alarm', 'dialogue_type': 'Voice'}]
+        write(tree.english(fx.MASTER), json.dumps(english))
+        # The engine reads the reference tree of the real checkout.
+        (root / link_oracle.REFERENCE).parent.mkdir(parents=True, exist_ok=True)
+        (root / link_oracle.REFERENCE).symlink_to(ROOT / link_oracle.REFERENCE)
+        # And reuses its built driver: a build per fixture costs seconds.
+        built = ROOT / layout.TMP / 'link-oracle'
+        built.mkdir(parents=True, exist_ok=True)
+        (root / layout.TMP).mkdir(exist_ok=True)
+        (root / layout.TMP / 'link-oracle').symlink_to(built)
+        split.join(str(tree.plugin_dirs('core')[0]), str(tree.tmp('core') / f'{fx.PLUGIN_DIR}.json'))
+        return tree
+
+    def test_a_build_the_copy_reads_as_the_engine_does_passes(self) -> None:
+        tree = self.make('Tus órdenes, y más rumores.', 'Suena la alarma.')
+        found, lines = check.check(tree, 'core')
+        self.assertEqual(found, [])
+        # The fixture's own lines and the two here.
+        self.assertGreaterEqual(lines, 2)
+
+    def test_a_copy_that_folds_every_capital_fails_naming_the_line(self) -> None:
+        tree = self.make('Tus órdenes.', 'Órdenes nuevas.')
+        self.assertEqual(check.check(tree, 'core')[0], [])
+        with mock.patch.object(protect, 'engine_fold', str.lower):
+            found, _lines = check.check(tree, 'core')
+        self.assertEqual(found, ["o1: copy only 'Órdenes' at 0 -> órdenes"])
+
+    def test_a_voice_id_of_the_master_takes_a_topics_span(self) -> None:
+        # The engine seeds every Dialogue id of the load order, the
+        # master's "Alarm" too; the link checks' side holds topics only
+        # and links "ala", which the game never does.
+        tree = self.make('Suena la alarma.', topics=('ala',))
+        found, _lines = check.check(tree, 'core')
+        self.assertEqual(found, ["o0: copy only 'ala' at 9 -> ala"])
+
+    def test_a_layer_with_no_spoken_line_fails(self) -> None:
+        self.make()
+        out = io.StringIO()
+        with mock.patch.object(check, 'check', return_value=([], 0)), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(check.main(['link_oracle', '--layer', 'core']), 1)
+        self.assertIn('link-oracle: 1 differences, 0 lines', out.getvalue())
 
 
 if __name__ == '__main__':

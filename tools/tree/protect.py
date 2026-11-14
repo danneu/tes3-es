@@ -172,14 +172,19 @@ def resolve_overlaps(matches: Iterable[Match]) -> list[Match]:
     tie), emits it and drops everything overlapping it, then starts over.
     So "gremio de luchadores" beats "maestro del gremio", and a topic is
     dropped only when nothing longer covers it.
+
+    The engine holds a text as UTF-8 and measures a match in bytes, so
+    "ñ" counts two: "ññ b" beats "b cde". A match's phrase spells the
+    text it covers (`trie_matches`), so its bytes are the match's length.
     """
     left = list(matches)
     out: list[Match] = []
     while left:
         best, best_size = 0, 0
-        for i, (beg, end, _) in enumerate(left):
-            if end - beg > best_size:
-                best, best_size = i, end - beg
+        for i, (beg, end, phrase) in enumerate(left):
+            size = end - beg if phrase.isascii() else len(phrase.encode("utf-8", "surrogatepass"))
+            if size > best_size:
+                best, best_size = i, size
             if i + 1 == len(left):
                 break
             if end <= left[i + 1][0]:

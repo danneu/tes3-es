@@ -139,7 +139,7 @@ Read on 2026-11-13 at references/openmw f4bec41:
 
 - [x] C1. The driver and its build step, with a test that runs it on a
   handful of texts. Covers PO1.
-- [ ] C2. The `link-oracle` check, its runner entry, its `docs/checks.md`
+- [x] C2. The `link-oracle` check, its runner entry, its `docs/checks.md`
   section, a TOOLING entry and its DIGEST line. Covers PO2 to PO4.
 
 ## Follow up
@@ -161,3 +161,23 @@ Read on 2026-11-13 at references/openmw f4bec41:
 - The driver's test showed D2's overlap case on a fixture: with the
   Voice id "Alarm" seeded, the engine links nothing for the topic "ala"
   in "alarma". Whether a real line does this is C2's question.
+- C2, PO3: `python3 -m tools.checks.link_oracle --layer <id>` reports no
+  difference on any of the eleven layers, over about 19,000 distinct
+  spoken texts each. In core the engine also matches the Voice ids
+  "Alarm" (four lines) and "Hit" (one); none takes a topic's span.
+- C2, PO4: a layer takes 5 to 16 seconds with the driver built; the
+  build adds about 2 seconds, once per change of the driver or the
+  reference tree.
+- C2, PO5: `Store<ESM::Dialogue>` iterates every record it holds. The
+  engine's store then has two topics the link checks' core side lacks,
+  "Gates of Symmachus" and "my tale": English topics with no line, which
+  `topics.tsv` already records. No Spanish line can match them.
+- C2, D7: the byte-length overlap was a real fault of the copy, shown on
+  a constructed text ("ññ b" against "b cde"). It is fixed in
+  `tools/tree/protect.py#resolve_overlaps`. No spoken line of any layer
+  links differently: the check passed on every layer before and after.
+- C2 compares each distinct text once: the lines the link checks judge,
+  and the spoken lines of the layer's built plugins.
+- C2 lets a passing run be reused: the compiler and the driver are
+  named in `tools/checks/cache.py#SPAWNS`. The files the engine sources
+  include are held only by the reference tree's commit.

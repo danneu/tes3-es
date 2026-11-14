@@ -104,6 +104,11 @@ SPAWNS: dict[str, frozenset[str]] = {
     'script-compile': frozenset({'danmw-inspect'}),
     'speaker-sex': frozenset({'danmw-inspect'}),
     'merge-order': frozenset({'danmw-inspect'}),
+    # The compiler and the driver it builds (tools/links/link_oracle.py).
+    # Python reads the driver's source and the engine files it names, so a
+    # trace holds them; the files those include are the pinned reference's,
+    # which the runner's fingerprint holds by its commit.
+    'link-oracle': frozenset({'clang++', 'c++', 'link-oracle'}),
 }
 # The checks that hand danmw-inspect plugin files, by the module whose
 # `load_orders` names them (tools/checks/inspector.py).
@@ -125,7 +130,8 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 # the nix store is its path; any other is keyed on its content.
 PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
                              'mkdir', 'dirname', 'paste', 'rsync', 'dream_archivetool', 'rm',
-                             'chmod', 'cp', 'mv', 'basename', 'tail', 'head', 'danmw-inspect')
+                             'chmod', 'cp', 'mv', 'basename', 'tail', 'head', 'danmw-inspect',
+                             'clang++', 'c++', 'link-oracle')
 STORE = '/nix/store/'
 ENV_SKIP: frozenset[str] = frozenset({TRACE})
 # Repository files every key holds: `just` and bash read the justfile.

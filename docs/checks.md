@@ -168,6 +168,24 @@ and **Rule** (the log entry that holds the why).
 - Keep: none.
 - Rule: TOOL-0586, TOOL-0617.
 
+### `link-oracle`
+
+- Guards: `tools/tree/protect.py`, the copy of OpenMW's topic matcher
+  that every link check asks, links each spoken line as the engine's own
+  matcher does. The engine's side is its source, built unmodified from
+  `references/openmw` and seeded with every Dialogue id of the layer's
+  load order (`tools/links/link_oracle.py`). It needs the reference tree
+  and a C++ compiler, and fails without them.
+- Report: each difference names the line and each match only one side
+  makes. The summary counts the lines compared; none is a failure.
+- Fix: a fault in the copy or in how a link check seeds it, with a test
+  in the same commit; never a keep row. A line that then links
+  differently goes to the owner. A copy that is right means a non-topic
+  id (a Voice or Journal id) takes a topic's span in that line: reword
+  the line or mark the link.
+- Keep: none.
+- Rule: TOOL-0641.
+
 ### `spell`
 
 - Guards: hunspell es_ES knows every word of the layer's Spanish. Cell
@@ -669,8 +687,9 @@ and **Rule** (the log entry that holds the why).
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
-`glyphs`, `variety`, `notes`, `said`, `script-compile` and `merge-order`
-(TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584, TOOL-0586). Their entries above
+`glyphs`, `variety`, `notes`, `said`, `script-compile`, `merge-order` and
+`link-oracle` (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584, TOOL-0586,
+TOOL-0641). Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are

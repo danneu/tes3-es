@@ -2006,8 +2006,11 @@ class RunnerTests(Fixture):
                 reads = runner.base_name(name) in runner.PLUGIN_READERS
                 # Each mod layer's load-order replays the erratas.
                 errata = runner.base_name(name) == 'load-order'
+                # link-oracle reads the parent's built plugins.
+                parent = runner.base_name(name) == runner.LINK_ORACLE
                 self.assertEqual(runner.after_of(name, active),
                                  ('align', 'ed:build', *(['ed:pack'] if reads else []),
+                                  *(['build'] if parent else []),
                                   *([runner.ERRATA_BUILD] if errata else [])), name)
 
     def test_every_mod_check_that_reads_the_plugin_file_waits_for_the_pack(self) -> None:

@@ -1636,3 +1636,11 @@ Rule: tools/tree/protect.py#engine_fold lowers A to Z only, as `Misc::StringUtil
 Why: the tools folded with `str.lower`, which lowers "Ó" too, so `linkmap` passed 172 links to "Órdenes" that the game never drew (0.0.9).
 
 Rejected: a check for ids with a capital outside A to Z (it fails "Columbrete-Élfico" and leaves the matcher wrong).
+
+## TOOL-0641. `link-oracle` holds the link model to OpenMW's own matcher (2026-11-13, plan/261113-1855, extends TOOL-0640)
+
+Rule: `link-oracle` (tools/checks/link_oracle.py) runs in every layer's check set. tools/links/link_oracle.py compiles the engine's `keywordsearch.cpp` and `translation.cpp`, unmodified, from `references/openmw`. The check seeds it with every Dialogue id the engine's store holds after the layer's load order, any type, and counts only a match naming a live Topic. It fails where tools/tree/protect.py#hyperlinks, seeded as the link checks seed it, links a spoken line differently, when no line was compared, or without the reference tree. A difference is fixed in the copy, never kept. tools/tree/protect.py#resolve_overlaps measures in UTF-8 bytes, as the engine does.
+
+Why: the copy's tests share its assumptions; 0.0.9 passed them with a topic the game never linked.
+
+Rejected: more unit tests of the copy; a skip without the reference tree; calling the engine's matcher from every tool (each would need a compiler).
