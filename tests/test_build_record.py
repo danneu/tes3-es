@@ -1365,8 +1365,9 @@ class ChainEntryTests(KidChain):
     the voice tools' rebuild, each of which builds a stale ed first."""
 
     def test_an_ancestor_edit_reaches_the_leaf_through_both_entries(self) -> None:
+        # A mod parent is built once, before kid's chains, never in them.
         self.assertEqual(self.by_hand(), ['build ed', 'align core', 'build core',
-                                          'align core', 'build ed'])
+                                          'align core'])
         self.assertEqual(self.n1(), 'Es: Something new.')
         for layer in ('ed', 'kid'):
             self.check(layer, record.PLUGIN)
@@ -1381,6 +1382,8 @@ class ChainEntryTests(KidChain):
         self.check('kid', record.PLUGIN)
         self.edit_ed('Es: Otra cosa.')
         with mock.patch.dict(os.environ, self.env, clear=True):
+            # A dry run names what the run then rebuilds, the parent too.
+            self.assertEqual(rebuild.stale(self.tree, ['kid']), ['ed', 'kid'])
             self.assertEqual(rebuild.rebuild(self.tree, ['kid']), ['ed', 'kid'])
         self.assertEqual(self.n1(), 'Es: Otra cosa.')
         self.check('kid')

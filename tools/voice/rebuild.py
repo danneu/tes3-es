@@ -82,10 +82,23 @@ def run_step(command: list[str], env: dict[str, str], cwd: Path) -> tuple[int, s
     return done.returncode, done.stdout
 
 
+def chained(layout: Tree, layers: Iterable[str]) -> list[str]:
+    """Each mod layer of `layers` with its mod ancestors, each ancestor
+    before its children and each layer once: the layers a `rebuild` of
+    `layers` checks (plan/261126-1044/D2)."""
+    out: list[str] = []
+    for layer in layers:
+        out += [item.id for item in layout.ancestry(layer)
+                if item.mod is not None and item.id not in out]
+    return out
+
+
 def stale(layout: Tree, layers: Iterable[str]) -> list[str]:
-    """The mod layers of `layers` whose records are stale or unverifiable
-    (tools/voice/lines.py#fresh), in the order given."""
-    return list(why_stale(layout, layers))
+    """The layers a `rebuild` of `layers` would rebuild now: those of
+    `chained` whose records are stale or unverifiable
+    (tools/voice/lines.py#fresh), so a dry run names a stale mod parent
+    too."""
+    return list(why_stale(layout, chained(layout, layers)))
 
 
 def why_stale(layout: Tree, layers: Iterable[str],
@@ -219,10 +232,7 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
     chain, and a layer is rebuilt only if still stale after the one
     before."""
     say = note or (lambda _text: None)
-    wanted: list[str] = []
-    for layer in layers:
-        wanted += [item.id for item in layout.ancestry(layer)
-                   if item.mod is not None and item.id not in wanted]
+    wanted = chained(layout, layers)
     depth = {layer: sum(item.mod is not None for item in layout.ancestry(layer))
              for layer in wanted}
     rebuilt: list[str] = []

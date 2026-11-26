@@ -103,7 +103,11 @@ build layer="": (bsa layer)
         if ! python3 -m tools.build.record check --layer "$L" --kind plugin; then
             mkdir -p "$trace/plugin"
             export TES3ES_BUILD_TRACE="$trace/plugin"
-            just build "$parent"
+            # A translation parent's build, traced into this chain; a mod
+            # parent was built above, outside it.
+            if [ -z "$({{layout}} mod "$parent")" ]; then
+                just build "$parent"
+            fi
             python3 -m tools.mods.pack --layer "$L"
             TES3ES_BUILD_TRACE= python3 -m tools.build.record seal --layer "$L" --kind plugin \
                 --trace "$trace/plugin"

@@ -235,6 +235,15 @@ class Chain(unittest.TestCase):
         self.assertEqual([r['id'] for r in maps.clip_owners['t/n1.mp3']], ['n1'])
         self.assertIn('n1', maps.parent_lines[merge.fold(NEWS)])
 
+    def test_a_mod_ancestors_renamed_english_topic_stays_dead(self) -> None:
+        # A mod ancestor loads as its shipped records, whose overlay deletes
+        # the English topic it renames; its built records hold only the
+        # Spanish id, so loading them would leave TD's English topic live.
+        self.build('td')
+        maps = Maps(self.tree, 'tr')
+        self.assertIn(merge.fold('td news'), maps.erased_topics)
+        self.assertNotIn(merge.fold('td news'), maps.parent_state.topics)
+
     def test_a_missing_parent_build_is_a_map_error_naming_it(self) -> None:
         with self.assertRaisesRegex(generate.GenerateError,
                                     'layer td: tmp/td/TD.json is missing; run the build first'):
