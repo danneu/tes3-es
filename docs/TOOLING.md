@@ -1246,11 +1246,11 @@ Rejected: running `rebuild.py` before the checks, which builds again unsealed af
 
 ## TOOL-0583. danmw-inspect comes from danmw pinned by commit (2026-11-04)
 
-Rule: the dev shell takes `danmw-inspect` from the private danmw repo over SSH, at the commit named in `flake.nix`'s URL, so `nix flake update` never moves it. The check cache keys it as a program (`tools/checks/cache.py#PROGRAMS`), so a bump reruns the checks it feeds; the build record leaves it out (`tools/build/record.py#NOT_CHAIN`), since no build step runs it. The shell drops x86_64-darwin, which danmw does not build.
+Rule: the dev shell takes `danmw-inspect` from the private danmw repo over SSH, at the commit named in `flake.nix`'s URL, so `nix flake update` never moves it. The check cache keys it as a program (`tools/checks/cache.py#PROGRAMS`), so a bump reruns the checks it feeds; the build record leaves it out (`tools/build/record.py#NOT_CHAIN`), since no build step runs it. The shell drops x86_64-darwin, which danmw does not build. Its stderr on a clean exit, the merge's warnings, goes to the check's stderr log (`tools/checks/inspector.py#run`) and fails nothing.
 
-Why: the script gate, the locals and the merge check ask OpenMW's rules through danmw (plan/261104-2045/D2).
+Why: the script gate, the locals and the merge check ask OpenMW's rules through danmw (plan/261104-2045/D2). From 369d0d65 it warns on stderr and exits 0, which no log showed (plan/261126-1044/FU11).
 
-Rejected: building from a local danmw checkout (unpinned); listing it in the build record, which made every pin bump rebuild every mod for nothing.
+Rejected: building from a local danmw checkout (unpinned); listing it in the build record, which made every pin bump rebuild every mod for nothing; gating a warning (owner, 2026-11-26).
 
 ## TOOL-0584. A translated script or result compiles where its English does (2026-11-05)
 

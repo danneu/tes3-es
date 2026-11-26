@@ -6,13 +6,16 @@ each script's declared locals (`speaker-sex`). This module knows the
 tool's name, how to start it, how it names a record and where a layer's
 load order's files are; a check that runs it declares its load orders to
 the cache (tools/checks/cache.py#declared), so its file reads, which no
-trace sees, are keyed.
+trace sees, are keyed. What the tool writes to stderr on a clean exit, such
+as the record merge's warnings, goes to the check's stderr log, and never
+fails it (`run`, TOOL-0583).
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 import subprocess
+import sys
 from typing import Any
 
 from tools.layout import Tree
@@ -107,12 +110,29 @@ def with_erratas(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
 
 def run(command: str, order: tuple[Path, ...]) -> list[dict[str, Any]]:
     """What `danmw-inspect <command>` prints over the load order, one
-    object a line."""
+    object a line. On a clean exit its stderr, the record merge's warnings,
+    is copied to ours under a line naming the run (`relay`)."""
     done = subprocess.run([PROGRAM, command, *map(str, order)], stdout=subprocess.PIPE,
                           stderr=subprocess.PIPE, text=True, encoding='utf-8')
     if done.returncode != 0:
         raise InspectError(f'{PROGRAM} exited {done.returncode}: {done.stderr.strip()}')
+    relay(command, order, done.stderr)
     return [json.loads(line) for line in done.stdout.splitlines()]
+
+
+def relay(command: str, order: tuple[Path, ...], stderr: str) -> None:
+    """Show what danmw-inspect wrote to stderr in the check's stderr log.
+    A check runs many load orders, so a heading names the command and the
+    order's last file. Each line is indented, so it never starts a line,
+    where every summary pattern of tools/checks/runner.py#metrics is
+    anchored, and so it counts nothing."""
+    lines = [line for line in stderr.splitlines() if line.strip()]
+    if not lines:
+        return
+    last = order[-1].name if order else 'no file'
+    print(f'{PROGRAM} {command} over {len(order)} files ending in {last}:', file=sys.stderr)
+    for line in lines:
+        print(f'  {line}', file=sys.stderr)
 
 
 def locals_of(order: tuple[Path, ...]) -> dict[str, set[str]]:

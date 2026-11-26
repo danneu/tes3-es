@@ -14,7 +14,9 @@ says where to go.
 - **Logs.** Each run writes `tmp/<layer>/checks/<run>/receipt.json` and,
   per check, `<name>.stdout.log` and `<name>.stderr.log` beside it. The
   console prints the two log paths under a failed check. The last lines
-  of a log are the summary counts the runner reads.
+  of a log are the summary counts the runner reads. A check that runs
+  `danmw-inspect` copies its warnings into its stderr log; they never fail
+  it (TOOL-0583).
 - **Pass rule.** A check passes on its exit code and its counts at the
   thresholds of `tools/checks/runner.py#metrics`: 0 for a gate. Some counts
   are not gates yet; `layers/core/keep/ratchet.tsv` pins them, and a run

@@ -434,9 +434,10 @@ release folder names may change before the first draft.
   without its ancestors' plugins (`tools/checks/audience.py#builds_of`,
   `tools/checks/audience.py#Hearing`). It predates C5; it matters from
   C7's drafts on.
-- FU11. `tools/checks/inspector.py#run` drops danmw-inspect's merge warnings
+- [x] FU11. `tools/checks/inspector.py#run` drops danmw-inspect's merge warnings
   on a clean exit, so no check log shows them; decide whether a check
-  should print or gate them.
+  should print or gate them. Done: the owner chose print, never gate
+  (2026-11-26); the door copies them to each check's stderr log (TOOL-0583).
 - FU12. `batch-apply` writes an object name as an own entry on its record
   (`tools/mods/batch.py`), so C14's names pass would give each record its
   own entry; it needs extract and apply to write one `names` row per

@@ -258,7 +258,7 @@ cites.
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label leaving the original's canvas; drawing refuses one. (TOOL-0540)
-- `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. (TOOL-0565, TOOL-0583)
+- `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. danmw-inspect's stderr warnings go to the check's log, never failing it. (TOOL-0565, TOOL-0583)
 - A variety lexicon row needs no code change; "achís" is on the vosotros stop list. (DEC-0194)
 - An Activator named as its cell's sign is exempt from sentence case; a shortened sign takes a `name` row in `case-exceptions.tsv`; lint fails a `name` row matching no Spanish name. (DEC-0333, TOOL-0181)
 - `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>", and refuses a pair left alike unless a note starts "unsplit:" or "identical:". (TOOL-0465, TOOL-0466)
