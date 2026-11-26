@@ -22,7 +22,7 @@ cites.
 - Nude-player greetings a race's disposition-0 nude line shadows stay unreachable. (DEC-0553)
 - Fixes go in a Spanish PfP layer. `pfp-leads.tsv` holds each lead's version, hash and verdict; `errata-build` checks each errata row's `pfp` column, its fate on PfP. (DEC-0473, DEC-0477, TOOL-0471, TOOL-0556)
 - `pfp-leads` fails a note quoting Spanish its line no longer holds, save the topic id. (TOOL-0551)
-- Each zip ships its layer's errata, `<name> - correcciones extra (es)`, built on each record's last definition in its chain; a mod's re-carries core's records its overlay defines. A record and its twin take the rest of their fix or all yield. (DEC-0534)
+- Each zip ships its errata, `<name> - correcciones extra (es)`, built on each record's last definition in its chain; a mod's re-carries core's records it defines. A record and its twin take the rest of their fix or all yield. (DEC-0534, TOOL-0645)
 - `errata-base` rejudges each errata: a carried record changes only its rows' parts and bits, each holding its fix; exactly DEC-0534(2)'s records and twins are carried; each DIAL and cell head is the last definition's. (TOOL-0535, TOOL-0627)
 - `errata.py` copies each logged line from core and changes no text, identity, order or `flags`, save a script delimiter fix. A null was adds a quest flag or a data-tied filter in a free slot; a null now drops a flag; PcSex takes the top slot. (DEC-0431, DEC-0434, DEC-0472, TOOL-0389, TOOL-0467, TOOL-0474)
 - Deliberate English (engine ids, in-world languages) stays, its reason in a permanent `spell-allow.txt` section; "untranslated" holds only pending work. (DEC-0012)

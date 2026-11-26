@@ -927,7 +927,8 @@ def errata_file(layout: Tree, layer: str) -> merge.File | None:
 
 def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
     """The erratas in their places (plan/261111-1730/PO1, PO5), for the mod
-    layer alone and, from the last mod layer, for the whole set
+    layer's English chain (its mod ancestors, then itself;
+    plan/261126-1044/D10) and, from the last mod layer, for the whole set
     (tools/layout.py#Tree.mods): each English mod anywhere after its
     masters and before its overlay, core's errata right after core's
     plugins and each mod layer's right after its overlay, must leave the
@@ -947,14 +948,22 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
     made = gen.plan(gen.read(layout.path(root, 'errata')), layout.plugin_dirs(root))
     keep = gen.read_keep(layout.place(root, 'errata-keep'))
     mods = layout.mods()
-    chains = [[layout.layer(layer)]]
-    if len(mods) > 1 and mods[-1].id == layout.layer(layer).id:
+    # The layer's own English chain: each mod ancestor, then the layer
+    # (plan/261126-1044/D10).
+    own = [item for item in layout.ancestry(layer) if item.mod is not None]
+    chains = [own]
+    if len(mods) > len(own) and mods[-1].id == layout.layer(layer).id:
         chains.append(mods)
     out: list[str] = []
     for chain in chains:
+        # Core's files alone: the maps also hold each mod ancestor's, which
+        # the chain places itself, core's errata between.
+        names = {merge.fold(name) for item in chain for name in (item.mod, item.overlay)}
+        base = [f for f in maps.english_files if merge.fold(f.name) not in names]
+        spanish = [f for f in maps.parent_files if merge.fold(f.name) not in names]
         english: list[merge.File] = []
         overlays: list[merge.File] = []
-        middle = maps.parent_files + [core]
+        middle = spanish + [core]
         erratas = [core]
         shipped: gen.ModPlugins = []
         for item in chain:
@@ -968,25 +977,30 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
                 middle.append(mine)
                 erratas.append(mine)
         judged = gen.errata(made, shipped, layout.plugin_dirs(root), root, keep)
-        behind = [f.name for f in maps.english_files + maps.parent_files + overlays]
+        behind = [f.name for f in base + spanish + overlays]
         whole = merge.File('the log judged on these plugins', behind, judged.records(behind))
-        declared = Placed('the log judged on these plugins', maps.english_files + english
-                          + maps.parent_files + overlays + [whole])
+        declared = Placed('the log judged on these plugins', base + english
+                          + spanish + overlays + [whole])
         # Every file this pass loads but the English ones is ours (D9).
         where = scope(erratas + [whole], declared.files + middle,
-                      maps.parent_files + overlays + erratas + [whole])
-        orders = every_place(maps.english_files, middle, [
+                      spanish + overlays + erratas + [whole])
+        orders = every_place(base, middle, [
             (mod, str(item.overlay)) for mod, item in zip(english, chain)], where)
         shown = ' + '.join([root] + [item.id for item in chain])
         out += [f'errata, {shown}: {line}' for line in replay([declared] + orders, where)]
         mine = errata_file(layout, chain[-1].id)
-        if len(chain) == 1 and mine is not None:
-            right = maps.english_files + english + maps.parent_files + [core, overlays[0], mine]
-            moved = maps.english_files + english + maps.parent_files + [overlays[0], core, mine]
+        if chain is own and mine is not None:
+            # Core's errata moved after the layer's overlay, the layer's
+            # errata still last. A mod ancestor's errata masters core's, so
+            # it moves with it.
+            before = middle[len(spanish) + 1:-1]
+            moving = [core] + [f for f in before if any(f is e for e in erratas)]
+            right = base + english + spanish + [core] + before + [mine]
+            moved = base + english + spanish + overlays + moving + [mine]
             out += [f'errata, {shown}: {line}' for line in replay(
                 [Placed('core\'s errata in its place', right),
-                 Placed(f'{core.name} after {overlays[0].name}', moved)],
-                scope([core], right, maps.parent_files + [core, overlays[0], mine]))]
+                 Placed(f'{core.name} after {overlays[-1].name}', moved)],
+                scope(moving, right, spanish + [core] + before + [mine]))]
     return out
 
 

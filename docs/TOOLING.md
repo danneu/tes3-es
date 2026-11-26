@@ -1668,3 +1668,11 @@ Rule: a mod layer's check set alone runs its translation layer's `align` and `bu
 Why: one start for parent and child makes the child's seal see its parent's records change; a check that reads only the parent misses Tamriel_Data under TR.
 
 Rejected: one start per depth (two parents finish at different times).
+
+## TOOL-0645. A mod layer's errata is judged on its English chain (2026-11-26, plan/261126-1044/D10)
+
+Rule: a mod layer's errata judges the log on core, then each mod ancestor's overlay and its own, each on its English mod (tools/build/errata.py#mod_errata). It carries only the groups its own overlay defines a half of that is judged against a record core's errata carries, a twin a mod splits against its male line; a half only an ancestor defines starts from the ancestor's record. Its header masters each English mod and overlay of the chain. `errata-base` checks the same scope and masters, and `load-order` replays each layer's chain with every errata in its place, a mod ancestor's errata moving with core's.
+
+Why: Tamriel Rebuilt's records sit on Tamriel_Data's, so a base from core alone would undo Tamriel_Data's changes.
+
+Rejected: judging on the layer's overlay alone (a twin Tamriel_Data defines would start from core's).

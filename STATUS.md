@@ -65,8 +65,9 @@ first, with Tamriel_Data, then Morrowind Rebirth (`research/3/D1`,
 Their layer plan is sliced and in implementation
 (`docs/plans/impl/261126-1044-tamriel-rebuilt-layers.md`, roadmap B2): a
 mod layer now builds, packs and is checked on a mod layer (TOOL-0643,
-TOOL-0644). Next: its `## Commit progress` from plan/261126-1044/C3, the errata on a
-layer's English chain; the doc's task ledger holds the rest.
+TOOL-0644), its errata judged on its English chain (TOOL-0645). Next:
+its `## Commit progress` from plan/261126-1044/C4, the split-topic
+destinations; the doc's task ledger holds the rest.
 
 ## Open owner calls
 

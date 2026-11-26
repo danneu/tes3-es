@@ -19,6 +19,7 @@ from tools.checks import errata as gate
 from tools.checks import errata_base as base
 from tools.checks import load_order
 from tools.mods import generate, merge
+from tools.mods.renames import Maps
 from tools.tree import align
 
 Record = dict[str, Any]
@@ -748,6 +749,13 @@ class LayerFixture(Fixture):
     def core(self) -> list[Record]:
         return [r for name in ('Morrowind (es)', 'Tribunal (es)') for r in self.spanish[name]]
 
+    def written(self) -> dict[str, list[Record]]:
+        """Each errata's JSON as the build writes it."""
+        out = {name: records for name, (records, _r) in self.erratas().items()}
+        for name, records in out.items():
+            write(gen.plugin_json(name), json.dumps(records))
+        return out
+
 
 class LayerErrataTest(LayerFixture):
     MODS = (PFP, ED)
@@ -889,13 +897,6 @@ class LayerErrataTest(LayerFixture):
         self.assertEqual([path.exists() for path in stale], [False, False])
         self.assertEqual(self.tree.errata_files('pfp'), [])
 
-    def written(self) -> dict[str, list[Record]]:
-        """Each errata's JSON as the build writes it."""
-        out = {name: records for name, (records, _r) in self.erratas().items()}
-        for name, records in out.items():
-            write(gen.plugin_json(name), json.dumps(records))
-        return out
-
     def base_kinds(self, pfp: list[Record] | None = None) -> list[str]:
         if pfp is not None:
             write(gen.plugin_json('pfp'), json.dumps(pfp))
@@ -973,6 +974,103 @@ class AddedLayerTest(LayerFixture):
             after = {name: json.dumps(records) for name, (records, _r) in self.erratas().items()}
         self.assertEqual(sorted(after), ['core', 'ed', 'pfp'])
         self.assertEqual({k: v for k, v in after.items() if k != 'ed'}, before)
+
+
+TD = Declared('td', parent='core', mod='TD.esm')
+TR = Declared('tr', parent='td', mod='TR.esm')
+
+
+class ChainErrataTest(LayerFixture):
+    """plan/261126-1044/D10: `tr`, a mod layer on the mod layer `td`, takes
+    its errata on its English chain, core then TD's records then its own."""
+
+    MODS = (TD, TR)
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.english_mod('tr', masters=('Morrowind', 'TD'))
+        self.overlay('tr')
+
+    def overlay(self, layer: str, *records: Record) -> None:
+        """A layer's overlay as it ships, `tr`'s mastering TD's English mod
+        and plugin too; its build's records alike, which `tr`'s maps read."""
+        tree = layout.tree()
+        on_td = layer == 'tr'
+        head = header('Morrowind', 'Tribunal', *(['TD'] if on_td else []))[0]
+        head['masters'] = [[m, 11 if m == 'TD.esm' else 7] for m, _size in head['masters']]
+        head['masters'] += [['Morrowind (es).esp', 0], ['Tribunal (es).esp', 0],
+                            *([[tree.layer('td').overlay, 0]] if on_td else []),
+                            [tree.layer(layer).mod, 11]]
+        for path in (generate.shipped_json(tree, layer), generate.built_json(tree, layer)):
+            write(path, json.dumps([head, *records]))
+
+    def twins(self, td_race: int) -> None:
+        """Core splits line 1; TD redefines only its twin, with `td_race`
+        and TD's own text, and TR only the male line."""
+        self.log(ROW)
+        self.overlay('td', topic(), info('1F', '1', [race(td_race), sex(1)], 'de td'))
+        self.overlay('tr', topic(), info('1', '0F', [race(2), sex(0)], 'argoniano')
+                     | {'speaker_race': 'Nord'})
+
+    def test_a_half_only_an_ancestor_defines_starts_from_its_record(self) -> None:
+        for td_race, fixed in ((2, True), (7, False)):
+            with self.subTest(fixed=fixed):
+                self.twins(td_race)
+                records, result = self.erratas()['tr']
+                lines = {r['id']: r for r in records[1:] if r['type'] == gen.DIALOGUE}
+                self.assertEqual(sorted(lines), ['1', '1F'])
+                self.assertEqual((lines['1']['speaker_race'], lines['1F']['text']),
+                                 ('Nord', 'de td'))
+                self.assertEqual([lines[i]['filters'][0]['value']['data'] for i in ('1', '1F')],
+                                 [1, 1] if fixed else [2, 7])
+                self.assertEqual(result.yielded, set() if fixed else {2})
+
+    def test_a_chain_errata_masters_each_ancestor_and_passes_the_checks(self) -> None:
+        self.twins(7)
+        out = self.written()
+        self.assertEqual(out['tr'][0]['masters'][4:],
+                         [['Morrowind - correcciones extra (es).esp', 0], ['TD.esm', 11],
+                          ['TD (es).esp', 0], ['TR.esm', 11], ['TR (es).esp', 0]])
+        self.assertEqual(base.run('core').problems, [])
+        # Core's errata, TD's and TR's in their places leave the chain's judgment.
+        self.assertEqual(load_order.errata_replays(self.tree, 'tr', Maps(self.tree, 'tr')), [])
+
+    def test_a_twin_an_ancestor_splits_off_is_fixed_where_the_layer_redefines_it(
+            self) -> None:
+        # Core keeps line 0 whole; TD splits it, and TR redefines only the
+        # twin, which is judged against core's line 0, a record core carries.
+        self.log(row('filters[0].value.data', 3, 1))
+        self.overlay('td', topic(), info('0', '', [race(3), sex(0)]),
+                     info('0F', '0', [race(3), sex(1)]))
+        self.overlay('tr', topic(), info('0F', '0', [race(3), sex(1)], 'de tr'))
+        out = self.written()
+        twin = next(r for r in out['tr'] if r.get('id') == '0F')
+        self.assertEqual((twin['text'], twin['filters'][0]['value']['data']), ('de tr', 1))
+        self.assertEqual(base.run('core').problems, [])
+        self.assertEqual(load_order.errata_replays(self.tree, 'tr', Maps(self.tree, 'tr')), [])
+
+    def test_an_ancestors_errata_moves_with_cores_after_the_layers_overlay(self) -> None:
+        # plan/261111-1730/I4 on a chain: TD's errata masters core's, so it
+        # moves with it behind TR's overlay; TR's errata, last, must still
+        # settle the twin TR fixed its own way. Without the twin it does not.
+        self.log(row('filters[0].value.data', 3, 1))
+        self.overlay('td', topic(), info('0', '', [race(3), sex(0)]),
+                     info('0F', '0', [race(3), sex(1)]))
+        self.overlay('tr', topic(), info('0F', '0', [race(1), sex(1)], 'de tr'))
+        out = self.written()
+        maps = Maps(self.tree, 'tr')
+        self.assertEqual(load_order.errata_replays(self.tree, 'tr', maps), [])
+        write(gen.plugin_json('tr'), json.dumps([r for r in out['tr'] if r.get('id') != '0F']))
+        found = load_order.errata_replays(self.tree, 'tr', maps)
+        self.assertEqual(len(found), 1, found)
+        self.assertIn('after TR (es).esp: DialogueInfo:hello:0f is live from TD - correcciones',
+                      found[0])
+
+    def test_a_record_only_an_ancestor_defines_is_in_its_errata_alone(self) -> None:
+        self.log(ROW_2)
+        self.overlay('td', topic(), line_2(speaker_race='Nord'))
+        self.assertEqual(sorted(self.written()), ['core', 'td'])
+        self.assertEqual(base.run('core').problems, [])
 
 
 class PfpColumnTest(LayerFixture):

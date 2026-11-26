@@ -525,8 +525,9 @@ and **Rule** (the log entry that holds the why).
 ### `errata-build`
 
 - Guards: each layer's errata is built after the mod layers' builds:
-  core's on core's plugins, a mod layer's on its chain, re-carrying each
-  record of core's that its overlay defines. Each record's rows are
+  core's on core's plugins, a mod layer's on its chain (core, then each
+  mod ancestor's overlay and its own), re-carrying each record of core's
+  that its own overlay defines. Each record's rows are
   judged together with its twin on its last definition in that chain:
   the record takes the rest of its fix, its rows already held
   are no-ops, or it yields whole (a mod changed part of the fix another
@@ -549,7 +550,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `errata-keep.tsv` (type, id, topic, note): a record the owner
   lets yield for want of filter slots; a row whose record has room
   fails the build. `rename_topic.py` moves its topic with the log's.
-- Rule: DEC-0534, TOOL-0556, TOOL-0617.
+- Rule: DEC-0534, TOOL-0556, TOOL-0617, TOOL-0645.
 
 ### `errata-base`
 
@@ -564,7 +565,7 @@ and **Rule** (the log entry that holds the why).
 - Report: none.
 - Fix: a build fault: see `tools/build/errata.py#errata`.
 - Keep: none.
-- Rule: DEC-0534, TOOL-0535, TOOL-0617, TOOL-0627.
+- Rule: DEC-0534, TOOL-0535, TOOL-0617, TOOL-0627, TOOL-0645.
 
 ### `errata`
 

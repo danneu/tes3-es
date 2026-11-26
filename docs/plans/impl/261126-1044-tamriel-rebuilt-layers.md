@@ -414,12 +414,17 @@ release folder names may change before the first draft.
   outside the chain (pfp on core before tr on td); C12's cross-parent
   order should settle it before C7's drafts come after pfp in tree order
   (`tools/checks/layer_clash.py#clashes`).
+- FU7. A mod ancestor's errata is no master of its child's errata, so a
+  player who loads TD's errata after TR's undoes what TR's re-carries;
+  only the paste block's order prevents it, and `load-order` places the
+  erratas but never moves an ancestor's after the child's
+  (`tools/checks/load_order.py#errata_replays`).
 
 ## Commit progress
 
 - [x] C1. feat(mods): build and pack a mod layer on a mod layer
 - [x] C2. feat(checks): check a mod-layer chain along its ancestry
-- [ ] C3. feat(errata): build a mod layer's errata on its English chain
+- [x] C3. feat(errata): build a mod layer's errata on its English chain
 - [ ] C4. feat(mods): record and enforce split-topic destinations
 - [ ] C5. feat(mods): keep the TR set out of the bundle's set and checks
 - [ ] C6. feat(release): a full release skips drafts and names them
@@ -497,3 +502,25 @@ release folder names may change before the first draft.
   (`tools/checks/inspector.py#with_mods`,
   `tools/checks/merge_order.py#with_mod_files`). `layer-clash` skips a
   layer's ancestors, whose plugin its English mod changes.
+- C3. A mod layer's errata judges the log on core and its English chain:
+  each mod ancestor's overlay on its English mod, then its own
+  (`tools/build/errata.py#mod_errata`). It carries only the groups its own
+  overlay defines a half of; a record only an ancestor defines stays in
+  the ancestor's errata. `errata-base` keys its scope on the layer's own
+  overlay (`tools/checks/errata_base.py#in_scope`), not on "not core's".
+  Both test scope by the core record a half is judged against, not the
+  half's own id: a twin TD splits off a line core keeps whole and TR
+  redefines alone is judged against core's male line, which core's errata
+  carries (found in review).
+- C3. The errata header masters each English mod and overlay of the chain,
+  not a mod ancestor's errata: that one exists only when the ancestor
+  carries a record, and `errata-base` derives masters from declarations
+  alone (plan/261111-1730/PO4). FU7 records what that leaves open.
+- C3. `load-order` replays a layer's whole mod chain, core's errata after
+  core's plugins and each ancestor's after its overlay. The moved-errata
+  replay of plan/261111-1730/I4 moves every earlier errata with core's,
+  since a mod ancestor's errata masters core's and the engine refuses it
+  before it.
+- C3. PO12 on the real tree, whose mod layers all sit on core: the four
+  erratas the build writes (core, pfp, ebqartifact, entertainers) are
+  byte-identical before and after (`python3 -m tools.build.errata build`).

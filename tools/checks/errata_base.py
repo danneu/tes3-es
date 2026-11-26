@@ -4,9 +4,10 @@ The build judges each record whole and carries it only with its whole
 fix (tools/build/errata.py#judge). This check proves what the build
 wrote, from the log, core's plugins, each mod layer's shipped overlay
 and each errata's JSON, without the build's judgment (TOOL-0535). Core's
-errata is judged on core alone; a mod layer's on core and its overlay
-on its English mod, as the build reads it
-(tools/build/errata.py#on_english, plan/261111-1730/D7). It splits each
+errata is judged on core alone; a mod layer's on core and its English
+chain, each mod ancestor's overlay and then its own on its English mod, as
+the build reads it (tools/build/errata.py#on_english, plan/261111-1730/D7,
+plan/261126-1044/D10). It splits each
 record's rows into parts as the build's units are defined (`parts`) and finds each part's state on each
 base itself (`state`). It reports, one line each:
 
@@ -55,7 +56,7 @@ from typing import Any
 
 from tools.build import errata as gen
 from tools.tree.fold import engine_fold
-from tools.layout import tree
+from tools.layout import Layer, tree
 from tools.tree import align
 from tools.tree.split import strip_private
 
@@ -295,11 +296,14 @@ def where_of(key: gen.Key, rec: Record) -> str:
 Group = list[tuple[gen.Key, gen.Override, gen.Last]]
 
 
-def in_scope(group: Group, layer: str, wanted: set[gen.Key]) -> bool:
+def in_scope(group: Group, own: str, wanted: set[gen.Key]) -> bool:
     """Whether a mod layer's errata carries the group (plan/261111-1730/D4):
-    a half whose base is the mod's, not core's (`layer`), is a record core's
-    errata carries (`wanted`)."""
-    return any(last.layer != layer and key in wanted for key, _o, last in group)
+    a half whose base is the layer's own overlay (`own`), not core's or a
+    mod ancestor's (plan/261126-1044/D10), is judged against a record
+    core's errata carries (`wanted`): a twin only a mod splits, against
+    its male line."""
+    return any(last.layer == own and gen.own_key(override) in wanted
+               for _key, override, last in group)
 
 
 def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
@@ -308,9 +312,11 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
           wanted: set[gen.Key] | None = None) -> Result:
     """The problems of an errata against the log and its bases. With
     `wanted`, the keys core's errata carries, it is a mod layer's errata on
-    `mods`, its overlay: it carries exactly the groups `in_scope`, each
-    half the build yields or already holds fixed as its base, unchanged."""
+    `mods`, its English chain, the layer's own overlay last: it carries
+    exactly the groups `in_scope`, each half the build yields or already
+    holds fixed as its base, unchanged."""
     theirs = gen.mod_records(mods)
+    own = mods[-1][0] if mods else layer
     keep = keep or {}
     carried: dict[gen.Key, Record] = {}
     problems: list[Found] = []
@@ -320,7 +326,7 @@ def check(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins,
         carried[key] = rec
     seen: set[gen.Key] = set()
     for group in halves(made, theirs, layer):
-        if wanted is not None and not in_scope(group, layer, wanted):
+        if wanted is not None and not in_scope(group, own, wanted):
             continue
         judged = []
         for key, override, last in group:
@@ -414,15 +420,21 @@ def masters(layer: str) -> list[str]:
     """The masters a layer's errata names, from the layers' declarations
     alone, not from the build's header code (plan/261111-1730/PO4): the
     root's English masters and plugins (plan/261111-1730/D2), then for a
-    mod layer core's errata, its English mod and its overlay
-    (plan/261111-1730/D3)."""
+    mod layer core's errata and each English mod and overlay of its chain,
+    a mod ancestor's first (plan/261111-1730/D3, plan/261126-1044/D10)."""
     layout = tree()
     root = layout.layer().id
     names = [f'{m}.esm' for m in layout.masters(root)] + layout.content(root)
-    item = layout.layer(layer)
-    if item.mod is not None:
-        names += [f'{layout.errata_plugin(root)}.esp', str(item.mod), str(item.overlay)]
+    if layout.layer(layer).mod is not None:
+        names.append(f'{layout.errata_plugin(root)}.esp')
+        for item in chain(layer):
+            names += [str(item.mod), str(item.overlay)]
     return names
+
+
+def chain(layer: str) -> list[Layer]:
+    """A mod layer's English chain: each mod ancestor, then the layer."""
+    return [item for item in tree().ancestry(layer) if item.mod is not None]
 
 
 def check_errata(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins, layer: str,
@@ -437,7 +449,8 @@ def check_errata(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins, lay
 
 def run(layer: str | None) -> Result:
     """Every errata of the layer's tree: core's on core alone, then each mod
-    layer's on its overlay (`check` with `wanted`), whether or not the build
+    layer's on its English chain, each mod ancestor's overlay then its own
+    (`check` with `wanted`), whether or not the build
     wrote one: a mod layer with groups in scope must have one."""
     layout = tree()
     if layout.errata_plugin(layer) is None:
@@ -457,17 +470,22 @@ def run(layer: str | None) -> Result:
     out = Result([], 0, 0)
     jobs: list[tuple[str, list[Record], gen.ModPlugins, set[gen.Key] | None]] = [
         (root, core, [], None)]
+    loaded: dict[str, list[Record]] = {}
     for item in layout.descendants(layer):
         if item.mod is None:
             continue
         try:
-            overlay = [(item.id, gen.on_english(item.id))]
+            loaded[item.id] = gen.on_english(item.id)
         except gen.ErrataError as error:
             out.problems.append(Found('read', item.id, str(error)))
             continue
+        # A mod ancestor comes first in tree order; one that could not be
+        # read is already a problem.
+        if any(a.id not in loaded for a in chain(item.id)):
+            continue
         mine = gen.plugin_json(item.id)
         plugin = json.loads(mine.read_text(encoding='utf-8')) if mine.is_file() else []
-        jobs.append((item.id, plugin, overlay, wanted))
+        jobs.append((item.id, plugin, [(a.id, loaded[a.id]) for a in chain(item.id)], wanted))
     for name, plugin, mods, scope in jobs:
         stem = layout.errata_plugin(name)
         found = check_errata(plugin, made, mods, root, keep, scope)

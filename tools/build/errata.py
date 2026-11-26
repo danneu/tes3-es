@@ -64,12 +64,14 @@ one by one (`judge`): the record takes its whole fix, or yields whole,
 listed, where a mod changed any part of it its own way. Filters are
 matched by what they test, never by list position. Each topic's DIAL is
 its own last definition. Core's errata judges every row on core's chain
-alone; a mod layer's on core and its own records on its English mod
-(`on_english`), re-carrying each record of core's errata they define
-(`mod_errata`), so the place of
+alone; a mod layer's on its English chain: core, then each mod ancestor's
+records and its own, each on its English mod (`on_english`,
+plan/261126-1044/D10), re-carrying each record of core's errata its own
+records define (`mod_errata`), so the place of
 core's errata never matters to the mod's records. Each header masters
-only its layer's chain (`errata_header`), so no install is refused for a
-mod the player does not use (plan/261111-1730/I3). The same judgment on
+only its layer's chain (`errata_header`), a mod ancestor's English mod
+and overlay included, so no install is refused for a mod the player does
+not use (plan/261111-1730/I3). The same judgment on
 the whole set (`errata` with every mod layer) is what the erratas must
 leave in game, which the `load-order` check replays
 (tools/checks/load_order.py#errata_replays).
@@ -2016,11 +2018,12 @@ class Refused(ErrataError):
 
 # --- an errata per layer, each on its own chain (plan/261111-1730) -------------------
 
-def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs: list[Path],
+def mod_errata(made: Plan, chain: ModPlugins, core: Errata, dirs: list[Path],
                layer: str, keep: dict[tuple[str, str, str], str]) -> Errata:
     """A mod layer's errata (plan/261111-1730/D4): the log judged on core
-    and the layer's `overlay` (its name and its records on its English
-    mod, `on_english`) alone,
+    and the layer's English chain alone, `chain` being each mod ancestor's
+    records and then the layer's own overlay, each on its English mod
+    (`on_english`, plan/261126-1044/D10),
     carrying each record `core`'s errata carries and the overlay defines,
     with the other half of its split line, whichever layer defines it. A
     group is judged whole as on the set (`judge`): it takes the fix, or
@@ -2037,8 +2040,10 @@ def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs
     core's order for the lines (a line placed before its `prev_id` lands
     elsewhere when core's errata moved that one,
     components/esm3/infoorder.hpp#InfoOrder::insertInfo)."""
-    name, records = overlay
-    defined = mod_records([overlay])
+    name, records = chain[-1]
+    # Each half's base is its last definition on the chain: a half only an
+    # ancestor defines starts from the ancestor's record, not core's.
+    defined = mod_records(chain)
     # Where the overlay defines each record: its last definition loads.
     order = {key: n for n, (key, _rec) in enumerate(keyed(records))}
     wanted = {f.key() for f in core.carried()}
@@ -2048,13 +2053,16 @@ def mod_errata(made: Plan, overlay: tuple[str, list[Record]], core: Errata, dirs
                 key_of(str(base.record.get('type')), str(half.hit.topic.get('id') or ''),
                        str(base.record.get('id'))) for half, base in group]
         mine = [k for k, (_half, base) in zip(keys, group) if base.layer == name]
-        if not any(k in wanted for k in mine):
+        # In scope by the core record each half is judged against: a twin
+        # an ancestor split off is judged against its male line, which is
+        # what core's errata carries.
+        if not any(own_key(half) in wanted for half, base in group if base.layer == name):
             continue
         start = len(out.fixed)
         judge(group, out, keep, out.kept)
         for half, fixed in enumerate(out.fixed[start:]):
             fixed.rank = (order.get(fixed.key(), min(order[k] for k in mine)), half)
-    add_dials(out, [overlay], dirs, layer)
+    add_dials(out, chain, dirs, layer)
     return out
 
 
@@ -2083,8 +2091,9 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     errata used: core's carries every row on core's chain
     (plan/261111-1730/D2); each mod layer below that defines a record
     core's carries has its own (plan/261111-1730/D3 and D4), which reads
-    its own overlay on its English mod (`on_english`) and no other mod's
-    (plan/261111-1730/I7). A log the plan refuses any row of is an error.
+    its own overlay on its English mod (`on_english`) after each mod
+    ancestor's, its English chain (plan/261126-1044/D10), and no other
+    mod's (plan/261111-1730/I7). A log the plan refuses any row of is an error.
     Core's result also holds the `pfp` column's judgment (`against_pfp`),
     on the records PfP's errata reads."""
     layout = tree()
@@ -2099,21 +2108,27 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     out = {root: (with_header(errata_header(layer, 0, []), core), core)}
     stem = layout.errata_plugin(layer)
     pfp = pfp_layer(layer)
+    loaded: dict[str, list[Record]] = {}
     for item in layout.descendants(layer):
         if item.mod is None:
             continue
-        records = on_english(item.id)
+        loaded[item.id] = records = on_english(item.id)
         if item.id == pfp:
             core.pfp = against_pfp(made, [(item.id, records)], dirs, root, keep, item.id)
-        result = mod_errata(made, (item.id, records), core, dirs, root, keep)
+        # The layer's English chain: each mod ancestor, then the layer
+        # (plan/261126-1044/D10); a mod parent comes first in tree order.
+        chain = [(a.id, loaded[a.id]) for a in layout.ancestry(item.id) if a.mod is not None]
+        result = mod_errata(made, chain, core, dirs, root, keep)
         if not result.fixed and not result.problems:
             continue  # plan/261111-1730/D1: nothing to carry, no errata
         result.rows = rows
-        # Its English mod with the size the overlay names it by.
-        english = next((m for m in records[0].get('masters') or []
-                        if str(m[0]).lower() == item.mod.lower()), [item.mod, 0])
-        after = [sized(layout.out(layer) / f'{stem}.esp'), list(english),
-                 sized(layout.out(item.id) / str(item.overlay))]
+        after = [sized(layout.out(layer) / f'{stem}.esp')]
+        for name, mine in chain:
+            # Each English mod with the size its overlay names it by.
+            mod = str(layout.layer(name).mod)
+            after += [list(next((m for m in mine[0].get('masters') or []
+                                 if str(m[0]).lower() == mod.lower()), [mod, 0])),
+                      sized(layout.out(name) / str(layout.layer(name).overlay))]
         out[item.id] = (with_header(errata_header(layer, 0, after, item.id), result), result)
     kept: set[tuple[str, str, str]] = set()
     for _records, result in out.values():
