@@ -57,26 +57,41 @@ def english_mod(layout: Tree, layer: str) -> Path:
     return layout.source(layer) / mod_source.pin_of(layout, layer).file
 
 
+def mod_line(layout: Tree, layer: str) -> list[str]:
+    """The mod layers of a layer's ancestry below its nearest translation
+    layer (tools/layout.py#Tree.translation), the layer last when it is
+    one: on a mod layer on a mod layer, each one's English mod and plugin
+    load in this order (plan/261126-1044/D2)."""
+    ids = [item.id for item in layout.ancestry(layer)]
+    return ids[ids.index(layout.translation(layer)) + 1:]
+
+
+def english_order(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
+    """The English files a layer's records come from, in load order: its
+    masters, then each English mod of its `mod_line`."""
+    return (*masters(layout, layer, data),
+            *(english_mod(layout, m) for m in mod_line(layout, layer)))
+
+
 def spanish_order(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
     """A layer's shipped build as the engine loads it: the English masters,
-    the translation layers' plugins and, for a mod layer, its plugin on
-    its English mod (`with_mods`)."""
-    item = layout.layer(layer)
-    if item.mod is None:
-        return (*masters(layout, item.id, data), *content(layout, item.id))
-    assert item.parent is not None
-    return with_mods(layout, item.parent, [item.id], data)
+    the translation layers' plugins and, for a mod layer, its plugin and
+    its mod ancestors' on their English mods (`with_mods`)."""
+    return with_mods(layout, layer, [], data)
 
 
 def with_mods(layout: Tree, layer: str, mods: list[str], data: str) -> tuple[Path, ...]:
-    """A translation layer's build with the mod layers `mods` on it, as the
-    engine loads it: the English masters, each English mod, the layer's
-    plugins, then each mod layer's plugin. A mod layer's plugin loads on its
+    """A layer's build with the mod layers `mods` on it, as the engine
+    loads it: the English masters, each English mod of the layer's
+    `mod_line` and of `mods`, the translation layers' plugins, then each
+    of those mod layers' plugins. A mod layer's plugin loads on its
     English mod wherever that sits after its masters
     (plan/261111-1152/D2); right after them is where a player who installed
     it first has it."""
-    return (*masters(layout, layer, data), *(english_mod(layout, m) for m in mods),
-            *content(layout, layer), *(mod_plugin(layout, m) for m in mods))
+    base = layout.translation(layer)
+    line = [*mod_line(layout, layer), *mods]
+    return (*masters(layout, base, data), *(english_mod(layout, m) for m in line),
+            *content(layout, base), *(mod_plugin(layout, m) for m in line))
 
 
 def with_erratas(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:

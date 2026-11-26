@@ -57,7 +57,7 @@ from typing import Any
 
 # PROGRAM and InspectError are this check's names too (tests, the cache).
 from tools.checks.inspector import (PROGRAM, InspectError, ascii_fold, content,  # noqa: F401
-                                    english_mod, masters, mod_plugin, run, spanish_order,
+                                    english_order, masters, mod_plugin, run, spanish_order,
                                     with_erratas)
 from tools.layout import Tree, tree
 
@@ -100,16 +100,6 @@ def fold(value: object) -> str:
 def shown(look: Look) -> str:
     """A look as a record name, folded (`Outcome.name` keeps the case)."""
     return f'Script {look[1]}' if look[0] == 'script' else f'DialogueInfo {look[1]}/{look[2]}'
-
-
-def english_order(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
-    """The English load order a layer's records come from: its masters, and
-    a mod layer's English mod after them."""
-    item = layout.layer(layer)
-    if item.mod is None:
-        return tuple(masters(layout, item.id, data))
-    assert item.parent is not None
-    return (*masters(layout, item.parent, data), english_mod(layout, item.id))
 
 
 def builds(layout: Tree, layer: str, data: str | None = None) -> list[Build]:

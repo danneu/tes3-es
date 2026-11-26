@@ -1660,3 +1660,11 @@ Rule: a mod layer's parent may be a mod layer whose English mod its own mod mast
 Why: Tamriel Rebuilt masters Tamriel_Data, so its Spanish builds on Tamriel_Data's; reading the parent's build leaves no copy to drift.
 
 Rejected: one layer for both (no Tamriel_Data alone); a sibling donor (an implicit dependency); the parent's steps in the child's chain (its seal sees the parent's records change mid-chain).
+
+## TOOL-0644. A mod layer's checks run along its chain (2026-11-26, plan/261126-1044/D2)
+
+Rule: a mod layer's check set alone runs its translation layer's `align` and `build` and each mod ancestor's source check, build and pack (tools/checks/runner.py#commands_for). A layer on a mod parent waits for the parent's build and pack; its records and its plugin file are chains of their own, with no parent step, each started as its first job starts (tools/checks/runner.py#Rebuild). Each mod check reads the whole ancestry: the load order lists every mod ancestor's English mod and plugin (tools/checks/inspector.py#with_mods), layer-clash skips ancestors, and the text checks read every ancestor's tables, keep rows, verdicts and built lines.
+
+Why: one start for parent and child makes the child's seal see its parent's records change; a check that reads only the parent misses Tamriel_Data under TR.
+
+Rejected: one start per depth (two parents finish at different times).

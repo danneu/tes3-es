@@ -552,17 +552,19 @@ def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
 
 def name_problems(layer: str, own: list[Text]) -> list[Problem]:
     """The name rules (`name_forms.problems`): a mod layer's own strings
-    against its parent's texts and its own."""
+    against every ancestor's texts and its own, a mod parent's and its own
+    parent's alike (plan/261126-1044/D2)."""
     layout = tree()
     item = layout.layer(layer)
     corpus = [name_forms.Text(t.record, t.field, t.es, t.en or '') for t in own]
+    ancestors = [a.id for a in layout.ancestry(item.id)[:-1]] if item.mod is not None else []
     skip: set[str] = set()
-    for one in (item.id, item.parent) if item.mod is not None else (item.id,):
-        if one and layout.has(one, 'spell-nofix'):
+    for one in (item.id, *ancestors):
+        if layout.has(one, 'spell-nofix'):
             skip |= spell.parse_skip(layout.path(one, 'spell-nofix').read_text(encoding='utf-8'))
-    if item.mod is not None and item.parent:
+    for one in ancestors:
         corpus += [name_forms.Text(t.record, t.field, t.es, own=False)
-                   for t in texts(item.parent, with_english=False)]
+                   for t in texts(one, with_english=False)]
     return [Problem(found.rule, found.record, found.field, found.snippet)
             for found in name_forms.problems(corpus, skip)]
 

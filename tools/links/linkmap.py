@@ -1203,8 +1203,24 @@ def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]]
     """`layer_rows` of a mod layer, from its parent's and its own links.tsv,
     and where its own file lives."""
     own = str(layout_tree().place(layer, "links"))
-    return layer_rows(read_map(default_map(parent)), read_map(own, layered=True),
+    return layer_rows(game_rows(parent), read_map(own, layered=True),
                       text_moves(strings, placed), own), own
+
+
+def game_rows(layer: str) -> list[Row]:
+    """The manifest rows a layer's game holds: a translation layer's own
+    file; a mod layer's parent rows as its build moves and drops them, and
+    its own (`layer_manifest`), so a layer on a mod layer reads its
+    parent's game as the parent's check does (plan/261126-1044/D2)."""
+    from tools.mods import generate  # noqa: E402
+    layout = layout_tree()
+    item = layout.layer(layer)
+    if item.mod is None or item.parent is None:
+        return read_map(default_map(layer))
+    rows, _own = layer_manifest(item.id, item.parent, generate.read_strings(layout, item.id),
+                                generate.read_placed(layout, item.id))
+    return rows.parent + rows.own
+
 
 @dataclass
 class ModGame:
@@ -1239,11 +1255,19 @@ def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Re
     return out
 
 
+def ancestry_registry(maps: "Maps") -> "Registry":
+    """The topic rows a mod layer's game holds: every ancestor's
+    `topics.tsv` (tools/mods/renames.py#Maps.registries), a mod parent's
+    new topics too (plan/261126-1044/D2), then the layer's own."""
+    from tools.links.topics import Registry  # noqa: E402
+    return Registry([row for found in maps.registries for row in found.rows]
+                    + list(maps.own_registry.rows), maps.registry.path)
+
+
 def mod_game(layer: str) -> ModGame:
     """The inputs of `learnable` for a mod layer (`ModGame`)."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.links.topics import Registry  # noqa: E402
     from tools.mods import generate, merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
@@ -1261,11 +1285,10 @@ def mod_game(layer: str) -> ModGame:
                                 for t in sorted(maps.erased_topics)])
     return ModGame([game_records(english)], [es],
                    [[r for r in es if r.get("type") == "Script"]],
-                   str(layout.aligned(parent)),
+                   str(layout.aligned(maps.translation)),
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
-                   Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
-                            maps.registry.path), Manifest(rows.parent + rows.own))
+                   ancestry_registry(maps), Manifest(rows.parent + rows.own))
 
 
 @dataclass
@@ -1293,7 +1316,6 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
     resolved strings are `strings` (`Resolved.row`, for `text_moves`);
     `maps` is that run's, shared to skip a second build of them."""
     from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.links.topics import Registry  # noqa: E402
     from tools.mods import merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
@@ -1304,11 +1326,10 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
                          + [plugin_file(name, placed)])
     es = game_records(spanish, [maps.english_state.topics[t].record
                                 for t in sorted(maps.erased_topics)])
-    registry = Registry(list(maps.registry.rows) + list(maps.own_registry.rows),
-                        maps.registry.path)
+    registry = ancestry_registry(maps)
     src = [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
     rows, own = layer_manifest(layer, parent, strings, placed)
-    return ModSpoken(Spoken(src, str(layout.aligned(parent)), registry_pairs(registry),
+    return ModSpoken(Spoken(src, str(layout.aligned(maps.translation)), registry_pairs(registry),
                             es_files=[es]), rows.parent, rows.own, own, rows.drops)
 
 

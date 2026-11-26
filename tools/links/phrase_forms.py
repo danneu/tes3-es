@@ -319,13 +319,17 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     """`check` over a mod layer's built plugin (tools/mods/generate.py):
     a twin that takes the parent's Spanish keeps its marker, which the
     parent's `.top` maps in game, so the rows are the ancestry's and the
-    live topics the parent's and the plugin's. Only the layer's own rows
-    can be stale."""
+    live topics the translation plugins' and those of each mod layer's
+    build along the ancestry, the plugin's own included
+    (plan/261126-1044/D2). Only the layer's own rows can be stale."""
     from tools.mods import generate  # noqa: E402
     layout = tree()
     built = generate.read_built(layout, layer)
+    mods = [item.id for item in layout.ancestry(layer)[:-1] if item.mod is not None]
     live = live_topics(layout.layer(layer).parent) | {
-        protect.engine_fold(str(rec.get("id") or "")) for rec in built
+        protect.engine_fold(str(rec.get("id") or ""))
+        for records in [*(generate.read_built(layout, m) for m in mods), built]
+        for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
     problems, stale = check(rows, built, live)
     own = str(layout.place(layer, "phrase-forms"))

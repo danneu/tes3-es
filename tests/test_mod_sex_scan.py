@@ -91,6 +91,7 @@ class ModTwinsTests(unittest.TestCase):
         override = layout.override(tree)
         override.__enter__()
         self.addCleanup(override.__exit__, None, None, None)
+        write(tree.place('core', 'twins-sex-words'), '# masculine\tfeminine\tnote\n')
         write(tree.aligned('core'), 'type\tid\tfield\ten\tes\tmatch\ttopic\n' + ''.join(
             f'DialogueInfo\t{iid}\ttext\t{en}\t{es}\tid\t{topic}\n' for iid, en, es, topic in (
                 ('k1', 'Kept one.', 'Uno.', 'kept'), ('k2', 'Kept two.', 'Dos.', 'kept'),

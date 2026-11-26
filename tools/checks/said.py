@@ -148,7 +148,10 @@ def run(layout: Tree, layer: str) -> tuple[list[str], list[str] | None, int, str
         return problems + [f'read {error}'], [], 0, 'rewrites'
     found = said.rewrites(masters_infos(layout, item.id), records)
     assert item.parent is not None
-    lines = set(line_english(list(read_aligned(layout.aligned(item.parent)))))
+    # The master lines are keyed by the translation layer's alignment, the
+    # parent itself or a mod parent's own (plan/261126-1044/D2).
+    lines = set(line_english(list(read_aligned(layout.aligned(
+        layout.translation(item.parent))))))
     more, opened, marks = verdicts(found, table, kept, item.id, lines)
     write_report(layout, item.id, found, marks)
     return problems + more, opened, len(found), 'rewrites'

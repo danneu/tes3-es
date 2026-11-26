@@ -806,7 +806,8 @@ has:
 - Guards: no two mod layers emit the same record unseen where both
   shipped plugins write it, and no keep row
   excuses a clash after either layer's change to the record changed.
-  Two layers that make the same change to a record do not clash.
+  Two layers that make the same change to a record do not clash, nor
+  does a layer with its mod ancestor, whose plugin is its base.
 - Report: each clash prints its pin; one a row no longer excuses names
   the row and its old pin.
 - Fix: leave the record to one layer.
@@ -821,7 +822,7 @@ has:
   so any other change leaves the row stale: re-read the records, and
   write the new pin only if the note still holds. An `also` name no layer
   and no parent holds fails; a split half stands for its line.
-- Rule: TOOL-0491, TOOL-0579, TOOL-0587, TOOL-0636.
+- Rule: TOOL-0491, TOOL-0579, TOOL-0587, TOOL-0636, TOOL-0644.
 
 ## Voice toolchain
 

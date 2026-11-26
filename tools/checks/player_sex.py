@@ -541,17 +541,26 @@ def index_dirs(dirs: Iterable[Path]) -> Index:
     return index
 
 
-def renamed_topics(registry: str | os.PathLike[str]) -> set[str]:
+def renamed_topics(*registries: str | os.PathLike[str]) -> set[str]:
     """The lowercased Spanish topic ids of the rename registry (topics.tsv,
     tools/links/topics.py) that are no English topic's id: no master holds
     them, so the engine reads every line of such a topic as new.
 
     The registry decides, not the masters: it already pairs every Spanish
-    topic with its English one."""
+    topic with its English one. Several registries (a layer's ancestry,
+    `ancestry_renamed`) are read as one."""
     from tools.links import topics  # noqa: E402
-    rows = topics.read_registry(registry).rows
+    rows = [row for registry in registries for row in topics.read_registry(registry).rows]
     english = {row.topic_en.lower() for row in rows if row.topic_en}
     return {row.topic_es.lower() for row in rows if row.topic_es} - english
+
+
+def ancestry_renamed(layer: str) -> set[str]:
+    """`renamed_topics` of every `topics.tsv` of a layer's ancestry: the
+    topics a translation layer renames and those a mod ancestor adds, alike
+    to a mod layer on it (plan/261126-1044/D2)."""
+    layout = tree()
+    return renamed_topics(*(layout.place(item.id, "topics") for item in layout.ancestry(layer)))
 
 
 def layer_index(layer: str | None) -> Index:
@@ -567,7 +576,7 @@ def layer_index(layer: str | None) -> Index:
         live = load_order.live_dialogue(layout, item.id)
         index = Index(plugins=[live.plugin])
         index_file(index, live.plugin, live.plugin, live.records, live.placed)
-        index.renamed = renamed_topics(layout.place(item.parent, "topics"))
+        index.renamed = ancestry_renamed(item.parent)
         return index
     index = index_dirs(layout.plugin_dirs(layer))
     index.renamed = renamed_topics(layout.place(layout.layer(layer).id, "topics"))
@@ -917,8 +926,10 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     live = load_order.live_dialogue(layout, name, maps)
     index = Index(plugins=[live.plugin])
     index_file(index, live.plugin, live.plugin, live.records, live.ours)
-    index.renamed = renamed_topics(layout.place(parent, "topics"))
-    pairs = read_table(str(layout.place(parent, "player-sex-pairs")))
+    index.renamed = ancestry_renamed(parent)
+    # The accepted pairs are the translation layer's, the parent's or a mod
+    # parent's own (plan/261126-1044/D2).
+    pairs = read_table(str(layout.place(maps.translation, "player-sex-pairs")))
     whole = maps.unsplit_lines()
     strings = generate.read_strings(layout, name)
     # A line that takes its donors' Spanish has their shape, not its

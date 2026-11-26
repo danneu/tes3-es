@@ -1307,13 +1307,10 @@ class EntryTests(Chain):
 KID = 'Kid.esp'
 
 
-@unittest.skipUnless(shutil.which('just'), 'just is required for the entry tests')
-class ChainEntryTests(Chain):
-    """plan/261126-1044/PO1: a mod layer `kid` on the mod layer `ed`,
-    built through both entries. Kid changes the logic alone of ed's own
-    line n1, so the line takes ed's own Spanish; an edit of ed's
-    translation reaches kid's records through `just build kid` and the
-    voice tools' rebuild, each of which builds a stale ed first."""
+class KidChain(Chain):
+    """A mod layer `kid` on the mod layer `ed` (plan/261126-1044/D2). Kid
+    changes the logic alone of ed's own line n1, so the line takes ed's
+    own Spanish."""
 
     def make(self, records: list[Record], core: dict[str, list[Record]],
              store: list[Record] | None = None, clips: tuple[str, ...] = ('a/m/X1.mp3',),
@@ -1359,6 +1356,13 @@ class ChainEntryTests(Chain):
                 edited += 1
         self.assertEqual(edited, 1)
         self.spanish = spanish
+
+
+@unittest.skipUnless(shutil.which('just'), 'just is required for the entry tests')
+class ChainEntryTests(KidChain):
+    """plan/261126-1044/PO1: kid built through both entries. An edit of
+    ed's translation reaches kid's records through `just build kid` and
+    the voice tools' rebuild, each of which builds a stale ed first."""
 
     def test_an_ancestor_edit_reaches_the_leaf_through_both_entries(self) -> None:
         self.assertEqual(self.by_hand(), ['build ed', 'align core', 'build core',

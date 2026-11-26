@@ -1025,8 +1025,9 @@ def records(found: list[Group]) -> int:
 def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[str, str, str]],
                                   RaceSlots]:
     """A mod layer's game as the twins check reads it (plan I5 of
-    docs/plans/20261023-pfp-replacement-layer.md): the parent's aligned
-    DialogueInfo text rows with each line the plugin writes put in its
+    docs/plans/20261023-pfp-replacement-layer.md): the translation layer's
+    aligned DialogueInfo text rows, and each mod ancestor's built lines over
+    them, with each line the plugin writes put in its
     place (the mod's English, the line's Spanish as the engine holds it,
     tools/checks/load_order.py#live_dialogue) and each line of a topic it
     writes that is no longer live left out; the files the speakers, factions
@@ -1058,9 +1059,42 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
             rid = engine_fold(str(line.record.get("id") or ""))
             english_text[(engine_fold(str(found.record.get("id") or "")), rid)] = text
             english_text.setdefault(("", rid), text)
-    parent_rows = list(read_aligned(layout.aligned(parent), core_only=True))
+    # The translation layer's alignment and topic renames, the parent's or
+    # a mod parent's own (plan/261126-1044/D2).
+    translation = layout.translation(parent)
+    parent_rows = list(read_aligned(layout.aligned(translation), core_only=True))
     rows = {(engine_fold(row["topic"]), engine_fold(row["id"])): row for row in parent_rows
             if row["type"] == "DialogueInfo" and row["field"] == "text"}
+    # A mod ancestor's lines, which no aligned row describes: each takes a
+    # row from the ancestor's built records, as the plugin's own lines do
+    # below, so a line of this layer is held against them too
+    # (plan/261126-1044/D2).
+    for item in layout.ancestry(parent):
+        if item.mod is None:
+            continue
+        before = None
+        for rec, dial in generate.with_dialogue(generate.read_built(layout, item.id)):
+            if rec.get("type") != "DialogueInfo" or dial is None:
+                before = None
+                continue
+            here, before = before, rec
+            if align.deleted(rec) or not isinstance(rec.get("text"), str):
+                continue
+            topic, iid = str(dial.get("id") or ""), str(rec.get("id") or "")
+            twin = here is not None and align.player_sex_copy_of(rec, here) is not None
+            back = maps.english_of(topic, str(here.get("id")) if twin and here else iid)
+            en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back
+                  else english_text.get(("", engine_fold(iid)), ""))
+            key = (engine_fold(topic), engine_fold(iid))
+            old = rows.get(key)
+            row: AlignedRow = dict(old) if old is not None else {  # type: ignore[assignment]
+                "type": "DialogueInfo", "id": iid, "field": "text", "layer": "core",
+                "scope": "core", "en_sources": [], "es_sources": []}
+            row.update(en=en, es=str(rec["text"]), topic=topic,
+                       match=align.MATCH_PLAYER_SEX_COPY if twin else
+                       old["match"] if old is not None else "")
+            row.pop("said", None)
+            rows[key] = row
     ours: set[str] = set()
     written: set[str] = set()
     alive: set[tuple[str, str]] = set()
@@ -1102,7 +1136,7 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
                if rec.get("type") in ("Script", "DialogueInfo")}
     english_by_line, _twins, _texts = aligned_lines(parent_rows)
     pairs = [pair for pair in literal_pairs([layout.english(m) for m in layout.masters(parent)],
-                                            layout.place(parent, "topics"),
+                                            layout.place(translation, "topics"),
                                             [item.records for item in maps.parent_files],
                                             english_by_line)
              if engine_fold(pair[2]) not in emitted]
@@ -1122,21 +1156,34 @@ def mine(found: list[Group], ours: set[str]) -> list[Group]:
 
 def mod_main(layer: str, args: argparse.Namespace) -> int:
     """`main` for a mod layer: the groups of `mod_rows` that hold one of its
-    lines or literals. The parent's keep rows and sex words excuse them too;
-    only the layer's own rows can be stale."""
+    lines or literals. Each ancestor's keep rows and the sex words excuse
+    them too; only the layer's own rows can be stale."""
     layout = tree()
     parent = layout.layer(layer).parent
     assert parent is not None
     table, files, ours, pairs, slots = mod_rows(layer)
-    parent_keep = read_keep(str(layout.place(parent, "twins-keep")))
+    # Every ancestor's rows, a mod parent's and its own parent's alike
+    # (plan/261126-1044/D2).
+    parent_keeps = [read_keep(str(layout.place(item.id, "twins-keep")))
+                    for item in layout.ancestry(parent)]
     keep = read_keep(args.keep or str(layout.place(layer, "twins-keep")))
-    words = read_sex_words(args.sex_words or str(layout.place(parent, "twins-sex-words")))
+    if args.sex_words is None:
+        # The parent's ancestry's one list, a mod parent's too (`main`).
+        lists = layout.chain(parent, "twins-sex-words")
+        if len(lists) > 1:
+            raise ValueError("one sex-word list per run: the stale rule cannot yet "
+                             "merge an ancestry's lists")
+        args.sex_words = str(lists[0])
+    words = read_sex_words(args.sex_words)
     who, voices, faction, sex = speakers(files), voice_topics(files), factions(files), sexes(files)
     unused: set[keeps.Key] = set()
     used: set[keeps.Key] = set()
 
     def left(found: list[Group], kind: str) -> tuple[list[Group], int]:
-        rest, kept = excuse(mine(found, ours), kind, parent_keep, unused)
+        rest, kept = mine(found, ours), 0
+        for parent_keep in parent_keeps:
+            rest, more = excuse(rest, kind, parent_keep, unused)
+            kept += more
         rest, more = excuse(rest, kind, keep, used)
         return rest, kept + more
     found, kept = left(groups(table, who, voices, faction, sex, words), "speaker")

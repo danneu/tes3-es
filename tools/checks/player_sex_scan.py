@@ -632,15 +632,28 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     assert parent is not None
     maps = Maps(layout, name)
     live = load_order.live_dialogue(layout, name, maps)
-    lists = {item: read_list(layout.place(parent, item)) for item in PROTECTED_LISTS
-             if layout.has(parent, item)}
+    # Every ancestor's lists and verdicts, a mod parent's and its own
+    # parent's alike (plan/261126-1044/D2). A mod ancestor's rows name its
+    # lines by its English mod's file, as this layer's own rows do
+    # (tools/checks/load_order.py#live_dialogue).
+    ancestors = layout.ancestry(parent)
+    lists = {item: set().union(*(read_list(layout.place(a.id, item)) for a in ancestors
+                                 if layout.has(a.id, item)))
+             for item in PROTECTED_LISTS if any(layout.has(a.id, item) for a in ancestors)}
     own = review.read(str(layout.place(name, 'player-sex-reviewed')))
-    core = review.read(str(layout.place(parent, 'player-sex-reviewed')))
-    core_plugins = [d.name for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    tables = [review.read(str(layout.place(a.id, 'player-sex-reviewed'))) for a in ancestors]
+    core = review.Reviewed(tables[-1].path, [row for table in tables for row in table.rows])
+    core_plugins = [part for a in ancestors
+                    for part in [d.name for d in layout.plugin_dirs(a.id)] + ([a.mod] if a.mod
+                                                                              else [])]
     dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
     npcs, female_npcs = read_npcs(dirs)
     from tools.mods import generate  # noqa: E402
-    for rec in generate.read_built(layout, name):
+    # The NPCs a mod ancestor's build holds, then the layer's own, each
+    # over the ones before.
+    built = [rec for a in [*ancestors, layout.layer(name)] if a.mod is not None
+             for rec in generate.read_built(layout, a.id)]
+    for rec in built:
         if rec.get('type') == 'Npc':
             iid = str(rec.get('id') or '').lower()
             npcs.add(iid)

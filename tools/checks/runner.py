@@ -71,19 +71,24 @@ SEP = ':'
 def commands_for(layer: str) -> dict[str, list[str]]:
     """The check set of one layer, in run order: a translation layer's own
     set, then the set of each mod layer below it (`mod_commands`); a mod
-    layer's set alone runs its parent's `align` and `build` first, which it
-    reads."""
+    layer's set alone runs first the `align` and `build` of the translation
+    layer it builds on (tools/layout.py#Tree.translation), and each mod
+    ancestor's source check, build and pack, all of which it reads
+    (plan/261126-1044/D2)."""
     layout = tree()
     item = layout.layer(layer)
     if item.mod is not None:
-        assert item.parent is not None
-        base = layer_commands(item.parent)
+        base = layer_commands(layout.translation(item.id))
+        ancestors = {name: command for other in layout.ancestry(item.id)[:-1]
+                     if other.mod is not None
+                     for name, command in mod_commands(other.id).items()
+                     if base_name(name) in CHAIN_JOBS}
         # The layers it loads after are built too: its combined replay and
         # its clash check read their plugins (`after_of`).
         earlier = {name: command for other in layout.loads_after(item.id)
                    for name, command in mod_commands(other.id).items()
                    if base_name(name) in ('mod-source', 'build')}
-        return {'align': base['align'], 'build': base['build'], **earlier,
+        return {'align': base['align'], 'build': base['build'], **ancestors, **earlier,
                 **mod_commands(item.id)}
     out = layer_commands(item.id)
     for child in layout.descendants(item.id):
@@ -180,6 +185,16 @@ def base_name(name: str) -> str:
     return name.rpartition(SEP)[2]
 
 
+def mod_parent(layout: Tree, layer: str) -> str | None:
+    """A mod layer's parent when that is a mod layer too, whose products
+    the layer's own read (plan/261126-1044/D2); None otherwise, and for a
+    name that is no layer (a test's stand-in)."""
+    if layer not in layout.layers:
+        return None
+    parent = layout.layer(layer).parent
+    return parent if parent is not None and layout.layer(parent).mod is not None else None
+
+
 def is_draft(layout: Tree, name: str) -> bool:
     """Whether a check belongs to a draft mod layer (tools/layout.py#Layer.draft),
     whose checks print their counts but gate nothing (plan D6 of
@@ -218,6 +233,10 @@ ID_CASE = 'id-case'
 # A mod layer's job that packs its records into its plugin file
 # (tools/mods/pack.py, plan/261105-0615/D1).
 PACK = 'pack'
+# A mod layer's jobs that make its two products, the steps of its
+# recorded rebuild (`Rebuild`): a mod layer's set alone runs them for each
+# mod ancestor too (`commands_for`).
+CHAIN_JOBS: tuple[str, ...] = ('mod-source', 'build', PACK)
 # The mod checks that read the layer's plugin file, not only its records,
 # through tools/checks/inspector.py#spanish_order: they wait for its pack
 # (`after_of`). tests/test_mod_layer.py pins the set against the modules'
@@ -242,8 +261,13 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     reads, and its `load-order` and `layer-clash` also for the builds of
     the mod layers before it in tree order (tools/layout.py#Tree.mods),
     whose records they read, its `load-order` also for the errata build.
+    On a mod parent, the layer's source check and build also wait for the
+    parent's build, whose records the build reads, and its pack for the
+    parent's pack, whose plugin's size it writes; so the layer's own
+    chain starts once its parent's chains have ended (`Rebuild`).
     Only the jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
+    parent = mod_parent(tree(), layer) if sep else None
     if name == ERRATA_BUILD:
         # Core's build first, which clears its out folder's plugins, then
         # every mod build and pack of the run, whose records and plugins
@@ -263,11 +287,12 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
     elif base == 'mod-source':
-        wanted = ()
+        wanted = (f'{parent}{SEP}build',) if parent else ()
     elif base == 'build':
-        wanted = ('align', f'{layer}{SEP}mod-source')
+        wanted = ('align', f'{layer}{SEP}mod-source',
+                  *((f'{parent}{SEP}build',) if parent else ()))
     elif base == PACK:
-        wanted = ('build', f'{layer}{SEP}build')
+        wanted = ('build', f'{layer}{SEP}build', *((f'{parent}{SEP}{PACK}',) if parent else ()))
     else:
         wanted = ('align', f'{layer}{SEP}build')
         if base in PLUGIN_READERS:
@@ -1322,6 +1347,8 @@ class Pool:
         self.outputs: dict[str, dict[str, str | None]] = {}
         # The jobs of a draft mod layer (`is_draft`), never run twice.
         self.drafts: frozenset[str] = frozenset()
+        # `prepare(job)` is the job as it starts (`Rebuild.prepare`).
+        self.prepare: Callable[[Job], Job] = lambda job: job
 
     def seconds(self, name: str) -> float | None:
         """An executed job's wall time, for the next run's order."""
@@ -1371,6 +1398,7 @@ class Pool:
         with self.lock:
             if self.stopping:
                 raise KeyboardInterrupt
+        job = self.prepare(job)
         if job.skip is not None:
             stdout_path, stderr_path = logs(self.out, job.name)
             stdout_path.write_text(f'{job.skip}\n')
@@ -1608,7 +1636,15 @@ class Rebuild:
     waits for `build`, one that reads the plugin file for `pack` too, and
     none runs after a failed one (`Pool.all`). Only a mod layer whose
     `build` job runs the chain's generation takes part, so a test's
-    stand-in command builds nothing here."""
+    stand-in command builds nothing here.
+
+    A layer on a mod parent (`mod_parent`) reads what its parent's chains
+    write, so its records and its plugin file are each a chain of their
+    own, with no parent step: their jobs wait for the parent's
+    (`after_of`), and each chain's start is taken as its first job starts
+    (`prepare`), after the parent's last write. One shared start would
+    make the child's seal see its parent's products change during its own
+    chain (plan/261126-1044/D2)."""
 
     def __init__(self, layout: Tree, active: dict[str, list[str]]) -> None:
         from tools.build import record
@@ -1625,6 +1661,14 @@ class Rebuild:
         self.failed = False
         self.began: int | None = None
         self.seconds: float | None = None
+        # Each chain job's chain, the folder it records into and the
+        # commands its `then` runs (a seal and its check); each chain's
+        # start once taken; the chain jobs whose start is taken at launch.
+        self.planned: dict[str, tuple[str, Path | None, list[list[str]]]] = {}
+        self.starts: dict[str, int] = {}
+        self.lazy: set[str] = set()
+        self.guard = threading.Lock()
+        self.deep: list[str] = []
         for name, command in active.items():
             layer, sep, base = name.rpartition(SEP)
             if (sep and base == 'build' and layer in layout.layers
@@ -1633,7 +1677,12 @@ class Rebuild:
                 self.layers.append(layer)
         if not self.layers:
             return
-        commands = [step[0] for step in rebuild.steps(layout, self.layers, Path(), self.layers)]
+        self.deep = [layer for layer in self.layers if mod_parent(layout, layer) is not None]
+        shallow = [layer for layer in self.layers if layer not in self.deep]
+        commands = [step[0] for step in rebuild.steps(layout, shallow, Path(), shallow)]
+        for layer in self.deep:
+            commands += [step[0] for step in rebuild.steps(layout, [layer], Path(), [layer],
+                                                           with_parents=False)]
         self.pending = {name for name, command in active.items() if command in commands}
         self.lock.enter_context(rebuild.one_at_a_time(layout, lambda text: print(text,
                                                                                flush=True)))
@@ -1645,6 +1694,39 @@ class Rebuild:
             self.lock.close()  # `execute` holds no Rebuild yet to let go of it
             raise
 
+    def plan(self, steps: list[tuple[list[str], list[str], Path | None]],
+             by_command: dict[str, str], chain: Callable[[str], str]) -> None:
+        """Note each step's job, its chain (`chain` of the job's name) and
+        its trace folder, and each seal as the `then` of the job before it."""
+        from tools.build import record
+        last: str | None = None
+        for command, _waiting, traced in steps:
+            if traced is not None:
+                traced.mkdir(parents=True, exist_ok=True)
+            name = by_command.get(json.dumps(command))
+            if name is not None:
+                self.planned[name] = (chain(name), traced, [])
+                last = name
+                continue
+            # A step no job of the run makes, a seal: the job of the
+            # step before it, the layer's generation or pack, runs it
+            # last, then checks the record it sealed.
+            if last is None or traced is not None:
+                raise ValueError(f'the rebuild step `{" ".join(command)}` is no job of '
+                                 'the run, nor a seal after one')
+            kind = record.PLUGIN if base_name(last) == PACK else record.RECORDS
+            self.planned[last][2].extend([command, record_check(last.rpartition(SEP)[0], kind)])
+
+    def filled(self, job: Job, started: int) -> Job:
+        """A chain job with its chain's start in its environment and its
+        `then` steps'."""
+        from tools.voice import rebuild
+        _chain, traced, seals = self.planned[job.name]
+        base = job.env or os.environ
+        after = rebuild.step_env(base, started, None)
+        return replace(job, env=rebuild.step_env(base, started, traced), chain=True,
+                       then=tuple((command, after) for command in seals))
+
     def jobs(self, jobs: list[Job]) -> list[Job]:
         """The run's jobs, those of the chains made their steps (class doc)."""
         if not self.layers:
@@ -1653,38 +1735,24 @@ class Rebuild:
         from tools.voice import rebuild
         current = {f'{layer}{SEP}build' for layer in self.layers if layer not in self.stale}
         packed = {f'{layer}{SEP}{PACK}' for layer in self.layers if layer not in self.unpacked}
-        envs: dict[str, dict[str, str]] = {}
-        then: dict[str, list[tuple[list[str], dict[str, str]]]] = {}
-        if self.unpacked:
-            todo = list(self.stale)
-            for layer, why in self.unpacked.items():
-                print(f'rebuilding {layer}: {why}', flush=True)
-            started = outputs.clock_ns(self.layout.tmp(next(iter(self.unpacked))))
-            traces = record.begin(self.layout, next(iter(self.unpacked)))
-            by_name = {job.name: job for job in jobs}
-            by_command = {json.dumps(job.command): job.name for job in jobs
-                          if job.name in self.pending}
-            last: str | None = None
-            for command, _waiting, traced in rebuild.steps(self.layout, todo, traces,
-                                                           list(self.unpacked)):
-                if traced is not None:
-                    traced.mkdir(parents=True, exist_ok=True)
-                name = by_command.get(json.dumps(command))
-                if name is not None:
-                    envs[name] = rebuild.step_env(by_name[name].env or os.environ, started,
-                                                  traced)
-                    last = name
-                    continue
-                # A step no job of the run makes, a seal: the job of the
-                # step before it, the layer's generation or pack, runs it
-                # last, then checks the record it sealed.
-                if last is None or traced is not None:
-                    raise ValueError(f'the rebuild step `{" ".join(command)}` is no job of '
-                                     'the run, nor a seal after one')
-                env = rebuild.step_env(by_name[last].env or os.environ, started, traced)
-                kind = record.PLUGIN if base_name(last) == PACK else record.RECORDS
-                then.setdefault(last, []).extend(
-                    [(command, env), (record_check(last.rpartition(SEP)[0], kind), env)])
+        by_command = {json.dumps(job.command): job.name for job in jobs
+                      if job.name in self.pending}
+        for layer, why in self.unpacked.items():
+            print(f'rebuilding {layer}: {why}', flush=True)
+        shallow = [layer for layer in self.unpacked if layer not in self.deep]
+        if shallow:
+            self.starts[''] = outputs.clock_ns(self.layout.tmp(shallow[0]))
+            traces = record.begin(self.layout, shallow[0])
+            self.plan(rebuild.steps(self.layout, [layer for layer in self.stale
+                                                  if layer in shallow], traces, shallow),
+                      by_command, lambda _name: '')
+        for layer in self.unpacked:
+            if layer in self.deep:
+                traces = record.begin(self.layout, layer)
+                self.plan(rebuild.steps(self.layout, [layer] if layer in self.stale else [],
+                                        traces, [layer], with_parents=False),
+                          by_command, lambda name: name if base_name(name) == PACK
+                          else f'{name.rpartition(SEP)[0]}{SEP}build')
         self.began = time.time_ns()
         out: list[Job] = []
         for job in jobs:
@@ -1693,11 +1761,30 @@ class Rebuild:
             elif job.name in packed:
                 job = replace(job, skip="its plugin file's record holds, so it is not packed "
                               'again')
-            elif job.name in envs:
-                job = replace(job, env=envs[job.name], chain=True,
-                              then=tuple(then.get(job.name, ())))
+            elif job.name in self.planned:
+                chain = self.planned[job.name][0]
+                if chain in self.starts:
+                    job = self.filled(job, self.starts[chain])
+                else:
+                    job = replace(job, chain=True)
+                    self.lazy.add(job.name)
             out.append(job)
         return out
+
+    def prepare(self, job: Job) -> Job:
+        """The job as it starts: a chain job whose chain starts at launch
+        (class doc) takes the chain's start, which the chain's first job
+        to start takes."""
+        if job.name not in self.lazy:
+            return job
+        from tools.build import outputs
+        chain = self.planned[job.name][0]
+        with self.guard:
+            if chain not in self.starts:
+                self.starts[chain] = outputs.clock_ns(
+                    self.layout.tmp(job.name.rpartition(SEP)[0]))
+            started = self.starts[chain]
+        return self.filled(job, started)
 
     def ended(self, name: str, passed: bool) -> None:
         """Note a job's end; once the chain's last job ends, say how long
@@ -1761,8 +1848,9 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
         return {str(layout.english(master)) for master in layout.masters(layer)}
     if check != 'build':
         return set()
-    item = layout.layer(layer)
-    built = item.parent if item.mod is not None and item.parent is not None else item.id
+    # A mod layer's set alone builds the translation layer it builds on
+    # (`commands_for`).
+    built = layout.translation(layer)
     out = layout.out(built)
     found = {str(p) for p in out.glob('*') if p.is_file()}
     install = os.environ.get('OPENMW_DATA')
@@ -1905,6 +1993,7 @@ def execute(layout: Tree, layer: str, out: Path,
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
         pool.drafts = frozenset(name for name in active if is_draft(layout, name))
+        pool.prepare = rebuilding.prepare
         pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name], job.command)
         pool.complete = lambda job: cache.completed(
             out / 'trace' / job.name, declared_outputs(layout, layer, job.name), hashes.file)

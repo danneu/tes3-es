@@ -411,10 +411,14 @@ def mod_findings(layer: str) -> list[Finding]:
     maps = renames.Maps(layout, layer)
     live = load_order.live_dialogue(layout, layer, maps)
     built = generate.read_built(layout, layer)
-    # The parent's files as `live` read them, not read again.
-    dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
-    others = [(d.name, [r for r in records if r.get("type") not in DIALOGUE])
-              for d, plugin in zip(dirs, maps.parent_plugins, strict=True)
+    # The parent's files as `live` read them, not read again: each
+    # translation plugin by its folder, a mod ancestor's by its plugin
+    # (tools/mods/renames.py#Maps.spanish, plan/261126-1044/D2).
+    names = [name for item in layout.ancestry(parent)
+             for name in [d.name for d in layout.plugin_dirs(item.id)]
+             + ([item.overlay] if item.overlay is not None else [])]
+    others = [(name, [r for r in records if r.get("type") not in DIALOGUE])
+              for name, plugin in zip(names, maps.parent_plugins, strict=True)
               for _path, records in renames.plugin_files(plugin)]
     before, _lines = world(others + [(str(parent), merged_dialogue(
         maps.parent_state.topics.items()))])
@@ -525,12 +529,16 @@ def judged(layout: Tree, layer: str, keep_path: str | None) -> tuple[list[Findin
     layer, and the keep rows that may go stale."""
     parent = layout.layer(layer).parent
     if layout.layer(layer).mod is not None and parent is not None:
-        # The parent's rows excuse its lines in the plugin too; only the
-        # layer's own rows can be stale here.
+        # Every ancestor's rows excuse its lines in the plugin too, a mod
+        # parent's and the translation layer's, which must have the file
+        # (plan/261126-1044/D2); only the layer's own rows can be stale here.
         found = mod_findings(layer)
-        excused = read_keep(str(layout.path(parent, "speaker-sex-keep")))
-        found = [item for item in found
-                 if excused.match(key_of(item, excused)) is None]
+        translation = layout.translation(parent)
+        for item in layout.ancestry(parent):
+            excused = read_keep(str(layout.path(item.id, "speaker-sex-keep")
+                                    if item.id == translation
+                                    else layout.place(item.id, "speaker-sex-keep")))
+            found = [one for one in found if excused.match(key_of(one, excused)) is None]
         keep = read_keep(keep_path or str(layout.place(layer, "speaker-sex-keep")))
     else:
         keep = read_keep(keep_path or str(layout.path(layer, "speaker-sex-keep")))

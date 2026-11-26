@@ -401,11 +401,24 @@ release folder names may change before the first draft.
 
 - FU1. Read TD's book art and identify images that contain English words.
 - FU2. Capture a TR Nexus screenshot once the layers ship.
+- FU3. `player-sex` on a chain counts only the translation layer's
+  accepted pairs and the layer's own splits: a line a mod ancestor splits
+  (its `overrides.tsv` `split` rows or donors) is no pair in the child
+  (`tools/checks/player_sex.py#mod_pairs`).
+- FU4. `player-sex-scan`'s donor verdicts match donors only against the
+  translation plugins' folders, so a donor in a mod ancestor's plugin gives
+  none (`tools/checks/player_sex_scan.py#donor_verdict`).
+- FU5. `twins` pairs literals from the English masters' scripts alone, not
+  a mod ancestor's (`tools/checks/twin_drift.py#literal_pairs`).
+- FU6. `layer-clash` still refuses an earlier mod layer of another parent
+  outside the chain (pfp on core before tr on td); C12's cross-parent
+  order should settle it before C7's drafts come after pfp in tree order
+  (`tools/checks/layer_clash.py#clashes`).
 
 ## Commit progress
 
 - [x] C1. feat(mods): build and pack a mod layer on a mod layer
-- [ ] C2. feat(checks): check a mod-layer chain along its ancestry
+- [x] C2. feat(checks): check a mod-layer chain along its ancestry
 - [ ] C3. feat(errata): build a mod layer's errata on its English chain
 - [ ] C4. feat(mods): record and enforce split-topic destinations
 - [ ] C5. feat(mods): keep the TR set out of the bundle's set and checks
@@ -467,3 +480,20 @@ release folder names may change before the first draft.
   C12 and C24: D2's rider on a mod parent, `after` across parents and a
   child loading after what an ancestor loads after; the layout still
   refuses the first two.
+- C2. In a check run, a layer on a mod parent gets chains of its own, one
+  for its records and one for its plugin file, with no parent step
+  (`tools/voice/rebuild.py#steps` without `with_parents`). Each chain
+  takes its start when its first job starts (`Rebuild.prepare` in
+  `tools/checks/runner.py`), and its jobs wait for the parent's build and
+  pack (`after_of`). The runner has one `align` job per run, so a child
+  chain cannot run it again as the voice rebuild does; the child's record
+  still holds core's alignment through its parent's
+  (`tools/build/record.py#check`). Rejected: one start per depth, since
+  two layers at one depth may sit on parents that finish at different
+  times.
+- C2. A mod layer's check order is the chain's: the masters, then each
+  English mod from the nearest translation layer down, then the
+  translation plugins, then each of those mod layers' Spanish plugins
+  (`tools/checks/inspector.py#with_mods`,
+  `tools/checks/merge_order.py#with_mod_files`). `layer-clash` skips a
+  layer's ancestors, whose plugin its English mod changes.

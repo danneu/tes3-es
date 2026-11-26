@@ -121,12 +121,15 @@ def child_env(started: int, traced: Path | None = None) -> dict[str, str]:
 
 
 def steps(layout: Tree, layers: list[str], traces: Path,
-          packed: Iterable[str] = ()) -> list[Step]:
+          packed: Iterable[str] = (), with_parents: bool = True) -> list[Step]:
     """The steps that rebuild the records of `layers` and the plugin files
     of `packed`, recording under `traces`: each parent's alignment once
     for the records and its plugin build once for the plugins, then each
     layer's source check, generation and seal, and its pack and seal
-    (module doc)."""
+    (module doc). Without `with_parents`, the chain has no parent step and
+    each seal reads the layer's own traces alone: the check runner's
+    chain of a layer on a mod parent, whose parent steps are jobs the
+    run ends first (tools/checks/runner.py#Rebuild)."""
     plugins = list(packed)
     found: list[Step] = []
     # The records align the translation layer their maps read, which is a
@@ -135,6 +138,8 @@ def steps(layout: Tree, layers: list[str], traces: Path,
     targets: dict[str, dict[str, str]] = {}
     for command, chosen, folder in ((['just', 'align'], layers, 'parent-{}'),
                                     (['just', 'build'], plugins, 'parent-{}-build')):
+        if not with_parents:
+            break
         parents: dict[str, list[str]] = {}
         for layer in chosen:
             parent = layout.layer(layer).parent

@@ -40,7 +40,8 @@ import sys
 
 from pathlib import Path
 
-from tools.checks.inspector import InspectError, ascii_fold, run, spanish_order, with_erratas
+from tools.checks.inspector import (InspectError, ascii_fold, mod_line, run, spanish_order,
+                                    with_erratas)
 from tools.layout import Tree, tree
 from tools.mods import merge
 
@@ -100,16 +101,19 @@ def errata_files(layout: Tree, layer: str) -> list[merge.File]:
 
 
 def with_mod_files(layout: Tree, layer: str, mods: list[str]) -> list[merge.File]:
-    """A translation layer's build with the mod layers `mods` on it, in
-    the order tools/checks/inspector.py#with_mods gives: each English mod
-    after the masters, and each mod layer's records as its plugin ships
-    them, on its English mod (tools/mods/generate.py#read_shipped)."""
+    """A layer's build with the mod layers `mods` on it, in the order
+    tools/checks/inspector.py#with_mods gives: the English mod of each mod
+    layer of the layer's ancestry (tools/checks/inspector.py#mod_line) and
+    of `mods` after the masters, and each one's records as its plugin
+    ships them, on its English mod (tools/mods/generate.py#read_shipped)."""
     from tools.mods import generate, overlay
-    base = files(layout, layer)
-    count = len(layout.masters(layer))
-    english = [overlay.english_file(layout, m)[0] for m in mods]
+    translation = layout.translation(layer)
+    base = files(layout, translation)
+    count = len(layout.masters(translation))
+    line = [*mod_line(layout, layer), *mods]
+    english = [overlay.english_file(layout, m)[0] for m in line]
     shipped = [content(str(layout.layer(m).overlay), generate.read_shipped(layout, m))
-               for m in mods]
+               for m in line]
     return base[:count] + english + base[count:] + shipped
 
 
@@ -119,8 +123,7 @@ def files(layout: Tree, layer: str) -> list[merge.File]:
     from tools.tree.english import load as load_english
     item = layout.layer(layer)
     if item.mod is not None:
-        assert item.parent is not None
-        return with_mod_files(layout, item.parent, [item.id])
+        return with_mod_files(layout, item.id, [])
     out = [content(f'{master}.esm', load_english(layout.english(master)))
            for master in layout.masters(layer)]
     for each in layout.ancestry(layer):

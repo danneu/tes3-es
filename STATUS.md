@@ -64,9 +64,9 @@ first, with Tamriel_Data, then Morrowind Rebirth (`research/3/D1`,
 2026-11-26). Both are sized (`research/3/F16`, F17 for TR 26.11.19).
 Their layer plan is sliced and in implementation
 (`docs/plans/impl/261126-1044-tamriel-rebuilt-layers.md`, roadmap B2): a
-mod layer now builds and packs on a mod layer (TOOL-0643). Next: its
-`## Commit progress` from C2, the checks along a chain; the doc's task
-ledger holds the rest.
+mod layer now builds, packs and is checked on a mod layer (TOOL-0643,
+TOOL-0644). Next: its `## Commit progress` from plan/261126-1044/C3, the errata on a
+layer's English chain; the doc's task ledger holds the rest.
 
 ## Open owner calls
 

@@ -18,7 +18,7 @@ from unittest import mock
 
 import mod_fixture as fx
 from fixture_layers import Declared, write
-from test_build_record import Chain
+from test_build_record import Chain, KidChain
 from tools import layout
 from tools.build import record
 from tools.checks import runner
@@ -280,6 +280,67 @@ class RecordedRebuildTests(Chain):
         self.assertEqual(self.stale(), {})
         self.assert_passed(self.run_checks())
         self.assertEqual(self.side_files(), sides)
+
+
+@unittest.skipUnless(shutil.which('just'), 'just is required for the runner tests')
+class ChainRunTests(KidChain):
+    """plan/261126-1044/D2: a run over `kid` on the mod layer `ed`
+    (tests/test_build_record.py#KidChain) rebuilds both, each in
+    chains of its own: kid's start once ed's last write is done, and no
+    parent step of kid's but the jobs the run already has."""
+
+    def commands(self) -> dict[str, list[str]]:
+        core = runner.layer_commands('core')
+        out = {'align': core['align'], 'build': core['build']}
+        for layer in ('ed', 'kid'):
+            mods = runner.mod_commands(layer)
+            out.update((f'{layer}:{name}', mods[f'{layer}:{name}']) for name in MOD_CHECKS)
+        return out
+
+    def run_checks(self) -> JsonObject:
+        out = self.root / 'receipts' / f'run-{len(list(self.root.glob("receipts/*")))}'
+        self.steps.write_text('')
+        with mock.patch.dict(os.environ, self.env, clear=True), \
+                mock.patch.object(runner, 'worktree_tree', lambda _root: 'fixture'), \
+                mock.patch.object(runner, 'fingerprint', lambda _layout: {}), \
+                contextlib.redirect_stdout(io.StringIO()) as printed:
+            receipt = runner.execute(self.tree, 'core', out, self.commands())
+        failed = {row['name']: row.get('error') for row in receipt['checks']
+                  if not row['passed']}
+        logs = ''.join(path.read_text() for name in failed for path in runner.logs(out, name)
+                       if path.exists())
+        self.assertEqual(failed, {}, printed.getvalue() + logs)
+        self.assertTrue(receipt['passed'], printed.getvalue())
+        return receipt
+
+    def parent_steps(self) -> list[str]:
+        return [line for line in self.steps.read_text().splitlines()
+                if not line.startswith('--')]
+
+    def test_a_run_rebuilds_a_chain_and_an_ancestor_edit_reaches_the_leaf(self) -> None:
+        first = self.run_checks()
+        self.assertEqual(list(first['rebuild']['stale']), ['ed', 'kid'])
+        self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
+        for layer in ('ed', 'kid'):
+            self.check(layer, record.PLUGIN)
+        self.edit_ed('Es: Algo nuevo.')
+        second = self.run_checks()
+        self.assertEqual(list(second['rebuild']['stale']), ['ed', 'kid'])
+        self.assertEqual(self.n1(), 'Es: Algo nuevo.')
+        self.check('kid', record.PLUGIN)
+        third = self.run_checks()
+        self.assertEqual(third['rebuild']['stale'], {})
+        rows = {row['name']: row for row in third['checks']}
+        for layer in ('ed', 'kid'):
+            self.assertIn('not built again', rows[f'{layer}:build']['current'])
+            self.assertIn('not packed again', rows[f'{layer}:pack']['current'])
+
+    def test_a_layer_on_a_mod_parent_waits_for_its_parents_products(self) -> None:
+        active = self.commands()
+        self.assertEqual(runner.after_of('kid:mod-source', active), ('ed:build',))
+        self.assertIn('ed:build', runner.after_of('kid:build', active))
+        self.assertIn('ed:pack', runner.after_of('kid:pack', active))
+        self.assertEqual(runner.after_of('ed:mod-source', active), ())
 
 
 if __name__ == '__main__':

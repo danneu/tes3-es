@@ -3,7 +3,8 @@
 Plan D7. Two mod layers that both replace one record of their parent (by
 mapped key, tools/mods/generate.py#mapped_key) cannot both win: the one
 that loads later silently drops the other's change. For a layer, every
-record it emits that an earlier mod layer (tree order) also emits is a
+record it emits that an earlier mod layer (tree order) not of its own
+ancestry also emits is a
 clash when both layers' shipped plugins write it (`shipped`; a key only
 the English mods write is their interplay, plan/261113-0850/D7), unless both make the same change to it (`change`: two official
 plugins that carry the same stray game settings, say) or a row of the layer's `clash-keep` file (layer, record, also,
@@ -272,7 +273,11 @@ def clashes(layout: Tree, layer: str,
     mine = sources(layout, name, maps)
     rows = judging(kept) if kept is not None else {}
     out: list[tuple[str, generate.Key, str]] = []
-    earlier = order[:order.index(name)]
+    # A mod ancestor's plugin is the base this layer's English mod changes,
+    # as that mod masters the ancestor's, so writing over it is the English
+    # order, no clash (plan/261126-1044/D2).
+    chain = {item.id for item in layout.ancestry(name)}
+    earlier = [other for other in order[:order.index(name)] if other not in chain]
     ours: set[generate.Key] = set()
     if earlier:
         # Loaded here, so the siblings share it: both layers' keys and the
