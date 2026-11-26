@@ -5,7 +5,7 @@ with the reel's settings and the reel staging script in lua/; start OpenMW
 with sound; record its window and sound (macos/record.swift) from the
 moment the window shows; cut the shot out between the script's start and
 end markers, and write tmp/nexus-reel/<shot>.mp4. `just nexus-clip` does
-this, building first unless told --no-build.
+this, on the last build (`just playtest-build`).
 
 --join records nothing: it joins every shot's clip, in reel.toml's order,
 into tmp/nexus-reel/reel.mp4, and fails if one is missing. `just

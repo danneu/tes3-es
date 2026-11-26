@@ -621,25 +621,20 @@ play *args: playtest-build
 # Stages each scene of scenes.toml in the core layer's nexus part in
 # OpenMW and writes the part's screenshots/<scene>.png (macOS; hands off
 # the mouse while it runs). Names pick scenes; with none, it takes them all.
-# --no-build skips the build when nothing changed since the last one.
+# It shoots the last build: run `just playtest-build` first when records or
+# assets changed since.
 # Take the Nexus screenshots
 [positional-arguments]
 nexus-shots *names:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ "${1:-}" = "--no-build" ]; then shift; else just playtest-build; fi
     python3 "$({{layout}} path core nexus)/shoot.py" "$@"
 
 # Records the named shots of reel.toml in the core layer's nexus part in
 # OpenMW, with their sound, and writes tmp/nexus-reel/<shot>.mp4 for each
-# (macOS; hands off the mouse while it runs). --no-build skips the build
-# when nothing changed since the last one.
+# (macOS; hands off the mouse while it runs). It records the last build:
+# run `just playtest-build` first when records or assets changed since.
 # Record Nexus video clips
 [positional-arguments]
 nexus-clip +names:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ "${1:-}" = "--no-build" ]; then shift; else just playtest-build; fi
     python3 "$({{layout}} path core nexus)/reel.py" "$@"
 
 # Joins every shot's clip, in reel.toml's order, into
