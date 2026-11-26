@@ -1652,3 +1652,11 @@ Rule: `id-case` (tools/checks/id_case.py) runs in every layer's check set. It fa
 Why: many tools lower ids in maps of their own, and a new one could slip in. No layer holds such a pair.
 
 Rejected: converting every `str.lower` call first (slow; this holds the id joins meanwhile); a lint on `.lower()` (it cannot tell an id from a word).
+
+## TOOL-0643. A mod layer may build on a mod layer (2026-11-26, plan/261126-1044/D1, D2)
+
+Rule: a mod layer's parent may be a mod layer whose English mod its own mod masters. Its maps read the parent's whole ancestry alike (tools/mods/renames.py#Maps): every English master and mod ancestor's English mod, every Spanish plugin and mod ancestor's shipped one, every `topics.tsv`, and the nearest translation layer's INFO pairs. The build refuses a header naming another English file or not mastering the parent's English mod, a draft's too. The header masters every mod ancestor's plugin. A product stays stale while its mod parent's is (tools/build/record.py#check); `just build` and the voice rebuild build that parent first, in its own chain.
+
+Why: Tamriel Rebuilt masters Tamriel_Data, so its Spanish builds on Tamriel_Data's; reading the parent's build leaves no copy to drift.
+
+Rejected: one layer for both (no Tamriel_Data alone); a sibling donor (an implicit dependency); the parent's steps in the child's chain (its seal sees the parent's records change mid-chain).

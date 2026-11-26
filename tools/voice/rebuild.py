@@ -4,7 +4,9 @@ rebuild at a time (plan/261104-1610/D1, D3, D6; plan/261105-0615/D3).
 A rebuild makes the records `just build <layer>` makes for each mod layer
 whose records are stale (tools/build/record.py), and not its plugin file:
 the voice tools never read it, so they never wait for the parent's plugin
-build. Each parent the layers share is aligned once, not once per layer.
+build. Each translation layer the layers' maps read (their parent, or a
+mod parent's own) is aligned once, not once per layer, and a stale mod
+parent is rebuilt first (`rebuild`).
 Every step runs with `OPENMW_DATA` cleared, so nothing is installed. Every
 step carries one chain start in `BUILD_STARTED_NS`, taken before the
 first parent step, and records what it reads: the parent's steps into a
@@ -127,17 +129,22 @@ def steps(layout: Tree, layers: list[str], traces: Path,
     (module doc)."""
     plugins = list(packed)
     found: list[Step] = []
+    # The records align the translation layer their maps read, which is a
+    # mod parent's own (tools/layout.py#Tree.translation); the plugins
+    # build the parent itself.
+    targets: dict[str, dict[str, str]] = {}
     for command, chosen, folder in ((['just', 'align'], layers, 'parent-{}'),
                                     (['just', 'build'], plugins, 'parent-{}-build')):
         parents: dict[str, list[str]] = {}
         for layer in chosen:
             parent = layout.layer(layer).parent
             if parent is not None:
-                parents.setdefault(parent, []).append(layer)
+                target = layout.translation(parent) if command[1] == 'align' else parent
+                targets.setdefault(folder, {})[layer] = target
+                parents.setdefault(target, []).append(layer)
         found += [([*command, parent], children, traces / folder.format(parent))
                   for parent, children in parents.items()]
     for layer in dict.fromkeys([*layers, *plugins]):
-        parent = layout.layer(layer).parent
         for chosen, folder, own, made, kind in (
                 (layers, 'parent-{}', layer, [
                     ['python3', '-m', 'tools.checks.mod_source', '--layer', layer],
@@ -147,7 +154,8 @@ def steps(layout: Tree, layers: list[str], traces: Path,
                     ['python3', '-m', 'tools.mods.pack', '--layer', layer]], record.PLUGIN)):
             if layer not in chosen:
                 continue
-            folders = ([traces / folder.format(parent)] if parent is not None else []) + [
+            target = targets.get(folder, {}).get(layer)
+            folders = ([traces / folder.format(target)] if target is not None else []) + [
                 traces / own]
             sealed = [part for f in folders for part in ('--trace', str(f))]
             kinds = [] if kind == record.RECORDS else ['--kind', kind]
@@ -198,44 +206,67 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
     `RebuildError` with the failed step's output, or `StillStale` naming
     a layer whose record does not vouch for its rebuild, and why. `note`
     hears progress lines, and `progress` each layer's steps before each
-    step and once they are all done."""
+    step and once they are all done.
+
+    A layer on a mod layer reads its parent's records, so a stale mod
+    ancestor is rebuilt first, in a chain of its own, as `just build`
+    builds it (plan/261126-1044/D2): each depth of mod ancestry is one
+    chain, and a layer is rebuilt only if still stale after the one
+    before."""
     say = note or (lambda _text: None)
+    wanted: list[str] = []
+    for layer in layers:
+        wanted += [item.id for item in layout.ancestry(layer)
+                   if item.mod is not None and item.id not in wanted]
+    depth = {layer: sum(item.mod is not None for item in layout.ancestry(layer))
+             for layer in wanted}
+    rebuilt: list[str] = []
+    with one_at_a_time(layout, say):
+        for level in sorted(set(depth.values())):
+            rebuilt += chain(layout, [layer for layer in wanted if depth[layer] == level],
+                             run, say, progress)
+    order = {layer: n for n, layer in enumerate(wanted)}
+    return sorted(rebuilt, key=order.__getitem__)
+
+
+def chain(layout: Tree, wanted: list[str], run: Runner | None,
+          say: Callable[[str], None], progress: Progress | None) -> list[str]:
+    """Rebuild the stale ones of `wanted`, none of them another's ancestor,
+    as one chain (`rebuild`), the rebuild lock held; return them."""
     tell = progress or (lambda _layer, _done, _total, _step: None)
     step = run or run_step
-    wanted = list(layers)
-    with one_at_a_time(layout, say):
-        todo = list(why_stale(layout, wanted))
-        if not todo:
-            return []
-        for layer in todo:
-            try:
-                renames.Maps(layout, layer)
-            except renames.MapError as error:
-                raise RebuildError(f'cannot rebuild {layer}: {error}', [layer]) from error
-        say(f"rebuilding {', '.join(todo)}: {'its' if len(todo) == 1 else 'their'} "
-            f"records are stale")
-        started = outputs.clock_ns(layout.tmp(todo[0]))
-        traces = record.begin(layout, todo[0])
-        planned = steps(layout, todo, traces)
-        total = {layer: sum(layer in waiting for _c, waiting, _t in planned) for layer in todo}
-        done = dict.fromkeys(todo, 0)
-        for command, waiting, traced in planned:
-            for layer in waiting:
-                tell(layer, done[layer], total[layer], step_label(command))
-            if traced is not None:
-                traced.mkdir(parents=True, exist_ok=True)
-            code, output = step(command, child_env(started, traced), layout.root)
-            if code != 0:
-                shown = '\n'.join(output.rstrip().splitlines()[-SHOWN_LINES:])
-                raise RebuildError(f"rebuilding {', '.join(waiting)}: `{' '.join(command)}` "
-                                   f"failed (exit {code}):\n{shown}", waiting, output)
-            for layer in waiting:
-                done[layer] += 1
-        for layer in todo:
-            tell(layer, done[layer], total[layer], 'done')
-        left = why_stale(layout, todo)
-        if left:
-            raise StillStale(f"{', '.join(left)} went stale again: "
-                             + '; '.join(left.values()) + '; run again', list(left))
-        say(f"rebuilt {', '.join(todo)}")
-        return todo
+    todo = list(why_stale(layout, wanted))
+    if not todo:
+        return []
+    for layer in todo:
+        try:
+            renames.Maps(layout, layer)
+        except renames.MapError as error:
+            raise RebuildError(f'cannot rebuild {layer}: {error}', [layer]) from error
+    say(f"rebuilding {', '.join(todo)}: {'its' if len(todo) == 1 else 'their'} "
+        f"records are stale")
+    started = outputs.clock_ns(layout.tmp(todo[0]))
+    traces = record.begin(layout, todo[0])
+    planned = steps(layout, todo, traces)
+    total = {layer: sum(layer in waiting for _c, waiting, _t in planned) for layer in todo}
+    done = dict.fromkeys(todo, 0)
+    for command, waiting, traced in planned:
+        for layer in waiting:
+            tell(layer, done[layer], total[layer], step_label(command))
+        if traced is not None:
+            traced.mkdir(parents=True, exist_ok=True)
+        code, output = step(command, child_env(started, traced), layout.root)
+        if code != 0:
+            shown = '\n'.join(output.rstrip().splitlines()[-SHOWN_LINES:])
+            raise RebuildError(f"rebuilding {', '.join(waiting)}: `{' '.join(command)}` "
+                               f"failed (exit {code}):\n{shown}", waiting, output)
+        for layer in waiting:
+            done[layer] += 1
+    for layer in todo:
+        tell(layer, done[layer], total[layer], 'done')
+    left = why_stale(layout, todo)
+    if left:
+        raise StillStale(f"{', '.join(left)} went stale again: "
+                         + '; '.join(left.values()) + '; run again', list(left))
+    say(f"rebuilt {', '.join(todo)}")
+    return todo

@@ -428,14 +428,6 @@ class ClipPartnerTests(Fixture):
               json.dumps(records))
         return self.run_build()
 
-    def test_a_mod_layer_cannot_be_a_parent(self) -> None:
-        # PO9, plan D10: no Maps view reads a mod parent's records.
-        self.tree = fx.make(self.root, draft=True, extra=[
-            Declared('ed2', parent='ed', mod='Other.ESP', draft=True)])
-        with self.assertRaises(generate.MapError) as raised:
-            Maps(self.tree, 'ed2')
-        self.assertIn('is a mod layer', str(raised.exception))
-
 
 class DonorSplitTests(Fixture):
     """Plan D4 of docs/plans/impl/261104-1048-pfp-clip-partners.md: a new

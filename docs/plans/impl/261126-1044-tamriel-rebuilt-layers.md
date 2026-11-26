@@ -404,7 +404,7 @@ release folder names may change before the first draft.
 
 ## Commit progress
 
-- [ ] C1. feat(mods): build and pack a mod layer on a mod layer
+- [x] C1. feat(mods): build and pack a mod layer on a mod layer
 - [ ] C2. feat(checks): check a mod-layer chain along its ancestry
 - [ ] C3. feat(errata): build a mod layer's errata on its English chain
 - [ ] C4. feat(mods): record and enforce split-topic destinations
@@ -437,3 +437,33 @@ release folder names may change before the first draft.
 - [ ] C23. feat(mods): warn in game on a wrong TR pin, partner or order
 - [ ] C24. feat(release): release folders for Tamriel_Data and Mainland
 - [ ] C25. feat(mods): the three TR layers leave draft
+
+## Implementation notes
+
+- C1. A mod ancestor gives the maps two views of its Spanish: its built
+  records, walked for its lines and their sex copies (`parent_plugins`),
+  and its shipped plugin, merged after the English files
+  (`parent_files`). The shipped plugin restates each line twice, which
+  breaks the walk's prev_id chains, so `Maps.clip_owners` now walks
+  `parent_plugins` too. The dialogue walk reads every file, not only a
+  plugin folder's `_Dialogue` files: core's other files hold 13,192
+  records, and the whole walk takes 0.19 s on expansion-delay.
+- C1. Freshness stays one chain per layer: `record.check` holds a product
+  stale while its mod parent's same product is, and `just build` and the
+  voice tools' rebuild build a stale mod parent first, in its own chain.
+  Folding the parent's steps into the child's chain was rejected: the
+  child's seal would see the parent's fresh records as changed during the
+  chain unless it also took the parent's traces.
+- C1. The header masters every mod ancestor's plugin, not only the
+  parent's (I1, "required Spanish ancestry"); core's plugins stay masters
+  only when a record comes from them. The English parent edge is checked
+  against the parent alone.
+- C1. PO9, warm caches, this machine (`python3 -m tools.mods.generate
+  build`): pfp 5.21 s before, 5.77 s and 4.17 s after; expansion-delay
+  2.76 s before, 2.84 s and 3.01 s after. The spread is run-to-run noise.
+- C1. Left to C2: the check runner plans one rebuild chain from
+  `tools/voice/rebuild.py#steps` (`tools/checks/runner.py#Rebuild`), which
+  would put a mod parent's records and its child's in one chain. Left to
+  C12 and C24: D2's rider on a mod parent, `after` across parents and a
+  child loading after what an ancestor loads after; the layout still
+  refuses the first two.

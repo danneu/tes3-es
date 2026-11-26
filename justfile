@@ -77,13 +77,23 @@ build layer="": (bsa layer)
     # record is sealed from them last (tools/build/record.py).
     if [ -n "$({{layout}} mod "$L")" ]; then
         parent=$({{layout}} ancestry "$L" | tail -n 2 | head -n 1)
+        # The translation layer whose alignment the records read: the
+        # parent, or a mod parent's own (tools/layout.py#Tree.translation).
+        aligned=$({{layout}} translation "$L")
         unset TES3ES_BUILD_TRACE
+        # A mod parent's records and plugin first, each its own chain and
+        # outside this layer's: the records read the parent's records, the
+        # pack its plugin's size, and both stay stale while the parent's
+        # are (tools/build/record.py#check, plan/261126-1044/D2).
+        if [ -n "$({{layout}} mod "$parent")" ]; then
+            just build "$parent"
+        fi
         export BUILD_STARTED_NS=$(python3 -m tools.build.outputs started --layer "$L")
         trace=$(python3 -m tools.build.record begin --layer "$L")
         if ! python3 -m tools.build.record check --layer "$L"; then
             mkdir -p "$trace/records"
             export TES3ES_BUILD_TRACE="$trace/records"
-            just align "$parent"
+            just align "$aligned"
             python3 -m tools.checks.mod_source --layer "$L"
             python3 -m tools.mods.generate build --layer "$L"
             TES3ES_BUILD_TRACE= python3 -m tools.build.record seal --layer "$L" \

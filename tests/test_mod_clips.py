@@ -366,14 +366,13 @@ class ModRebuildTests(ModLayer):
         self.assertEqual(rebuild.rebuild(self.tree, ['ed'], run=builds), [])
         self.assertEqual(builds.calls, [])
 
-    def test_a_mod_parent_is_refused_before_any_step(self) -> None:
-        # plan/261104-1610/OOS5: the refusal of tools/mods/renames.py#Maps.
+    def test_a_map_refusal_is_refused_before_any_step(self) -> None:
+        # plan/261104-1610/OOS5: a refusal of tools/mods/renames.py#Maps.
         self.age()
         builds = Builds(self.tree)
-        refused = renames.MapError('layer ed: its parent x is a mod layer, which a mod layer '
-                                   'cannot build on yet')
+        refused = renames.MapError('tmp/core/aligned.ids.tsv is missing; run `just align` first')
         with mock.patch.object(rebuild.renames, 'Maps', side_effect=refused), \
-                self.assertRaisesRegex(rebuild.RebuildError, 'cannot rebuild ed: .*mod layer'):
+                self.assertRaisesRegex(rebuild.RebuildError, 'cannot rebuild ed: .*just align'):
             rebuild.rebuild(self.tree, ['ed'], run=builds)
         self.assertEqual(builds.calls, [])
 
@@ -387,7 +386,10 @@ class ModRebuildTests(ModLayer):
         root = self.root / 'stub'
         stub = cast(Tree, SimpleNamespace(
             root=root, tmp=lambda name: root / 'tmp' / name,
-            layer=lambda name: SimpleNamespace(id=name, parent='core')))
+            layer=lambda name: SimpleNamespace(id=name, parent='core'),
+            translation=lambda name: name,
+            ancestry=lambda name: [SimpleNamespace(id='core', mod=None),
+                                   SimpleNamespace(id=name, mod='x')]))
         calls: list[tuple[list[str], dict[str, str]]] = []
 
         def played(command: list[str], env: dict[str, str], _cwd: Path) -> tuple[int, str]:
@@ -422,7 +424,8 @@ class ModRebuildTests(ModLayer):
         # plan/261105-0615/D3: the check runner's steps add the plugin
         # chain, recorded apart from the records' chain.
         stub = cast(Tree, SimpleNamespace(layer=lambda name: SimpleNamespace(id=name,
-                                                                             parent='core')))
+                                                                             parent='core'),
+                                          translation=lambda name: name))
         traces = Path('t')
         found = [(' '.join(command), str(traced)) for command, _waiting, traced
                  in rebuild.steps(stub, ['ed'], traces, ['pfp', 'ed'])]

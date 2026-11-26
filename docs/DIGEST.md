@@ -9,9 +9,8 @@
 <!-- /history-note -->
 
 The live rules of both logs by topic. Each line cites its
-entries by token; the logs hold the why. A new entry updates its
-line in its commit; one superseding another deletes it and its cite
-(DEC-0447). `just digest` checks the cites.
+entries by token; the logs hold the why. `just digest` checks the
+cites.
 
 ## Scope
 
@@ -227,7 +226,7 @@ line in its commit; one superseding another deletes it and its cite
 - An overridden record starts from the last master's and changes only translatable text, never bytecode; a script edit changes only `Script.text` literals and names, each line within 512 bytes. Only the Morrowind plugin overrides a base-game record; live journal and info ids never change. (DEC-0200, DEC-0202, DEC-0316, TOOL-0560)
 - `layers/core/plugins/` is the only source; git (fc08b69d) holds the upstream plugins; parity is with the GOG masters. (TOOL-0358)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids in a second topic. (DEC-0045)
-- Core's `layer.toml` lists its Spanish plugins; a child layer declares one parent; a changed field takes the child's term scope. (TOOL-0369)
+- Core's `layer.toml` lists its Spanish plugins; a child layer declares one parent, a mod layer's possibly a mod it masters; a changed field takes the child's term scope. (TOOL-0369, TOOL-0643)
 - Filenames keep Spanish letters; ini text is `Ini` records in `layers/core/ini/Morrowind.json`; build outputs land whole; a mod's records and plugin stay current until their reads change. (TOOL-0575, TOOL-0578, TOOL-0588, TOOL-0591, TOOL-0592)
 - `align.py` writes atomically; ctx drops a stale candidates sidecar; rerun a cut align. Spell asks `hunspell -l`, never `-a`.
 - One `voice-ui` for all layers voices by tone and direction and reviews clips; `voice-fill` and voice-ui's "Rebuild mods" rebuild stale mods; `voice-clone` clones a bank or tone; `v` lines borrow a race bank; `voice-stale` lists edits. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570, TOOL-0576, TOOL-0593, TOOL-0595)

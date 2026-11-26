@@ -62,9 +62,11 @@ Owned by `docs/research/3-top-mods/`, started 2026-11-13: what it takes
 to ship Spanish for the top N mods. The owner put Tamriel Rebuilt
 first, with Tamriel_Data, then Morrowind Rebirth (`research/3/D1`,
 2026-11-26). Both are sized (`research/3/F16`, F17 for TR 26.11.19).
-Their layer plan is drafted, reviewed and has the owner's answers
-(`plan/261126-1044`, roadmap B2). Next: slice it, then its tooling; the
-doc's task ledger holds the rest.
+Their layer plan is sliced and in implementation
+(`docs/plans/impl/261126-1044-tamriel-rebuilt-layers.md`, roadmap B2): a
+mod layer now builds and packs on a mod layer (TOOL-0643). Next: its
+`## Commit progress` from C2, the checks along a chain; the doc's task
+ledger holds the rest.
 
 ## Open owner calls
 

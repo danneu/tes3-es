@@ -795,8 +795,20 @@ def check(layout: Tree, layer: str, kind: str = RECORDS) -> Path:
     """The file the layer's `kind` record vouches for (`product`), raising
     StaleBuild unless that record vouches for it and still holds (module
     doc). The plugin file holds only while the records hold, and only if
-    it was packed from them."""
+    it was packed from them. A product of a layer on a mod layer holds
+    only while its parent's same product does, and so each mod ancestor's:
+    its build read the parent's records, or packed the parent plugin's
+    size, which a stale parent's next build changes (plan/261126-1044/D2).
+    """
     name = layout.layer(layer).id
+    parent = layout.layer(name).parent
+    if parent is not None and layout.layer(parent).mod is not None:
+        try:
+            check(layout, parent, kind)
+        except StaleBuild as error:
+            shown = product(layout, name, kind).relative_to(layout.root)
+            raise StaleBuild(f'{shown} is stale: its parent {parent} is ({error}); '
+                             f'run `just build {name}`') from error
     held = sealed(layout, name, RECORDS)
     if kind == RECORDS:
         return product(layout, name, RECORDS)

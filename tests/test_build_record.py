@@ -659,7 +659,8 @@ class Chain(ModLayer):
     under the fixture, and a stand-in `just` on PATH that plays the
     parent's recipes with their real Python steps (the alignment's dump of
     the English master and the plugin build) and logs each to `steps`.
-    With `REAL_ALIGN` set, the alignment also runs tools/tree/align.py, as
+    With `REAL_JUST` naming the real `just`, any other `build` runs its
+    real recipe, as a mod parent's does. With `REAL_ALIGN` set, the alignment also runs tools/tree/align.py, as
     the recipe does; `BEFORE_ALIGN` and `AFTER_ALIGN` are shell commands
     run before the recipe and once it ends, as another process would. With
     `ALIGN_CHECK_TRACE` set, tools/tree/align.py also runs under a check's
@@ -688,6 +689,9 @@ class Chain(ModLayer):
               '        python3 -m tools.tree.align "$out" --layer core\n'
               '    [ -z "$AFTER_ALIGN" ] || sh -c "$AFTER_ALIGN" ;;\n'
               '"build core") python3 -m tools.build.outputs plugins --layer core ;;\n'
+              # A mod parent's build is the real recipe's, given `REAL_JUST`.
+              '*) if [ -n "$REAL_JUST" ] && [ "$1" = build ]; then\n'
+              '    "$REAL_JUST" --no-deps build "$2" || exit 1; fi ;;\n'
               'esac\n'
               '[ -z "$PUBLISH" ] || touch "$PUBLISH"\n').chmod(0o755)
         self.converter = write(bin_dir / 'convert', '#!/bin/sh\nexec cp "$@"\n')
@@ -1297,6 +1301,85 @@ class EntryTests(Chain):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.tree.out('core') / f"{self.tree.layer('core').release}.bsa").is_file())
         self.assertEqual(list(folder.iterdir()), [])
+
+
+
+KID = 'Kid.esp'
+
+
+@unittest.skipUnless(shutil.which('just'), 'just is required for the entry tests')
+class ChainEntryTests(Chain):
+    """plan/261126-1044/PO1: a mod layer `kid` on the mod layer `ed`,
+    built through both entries. Kid changes the logic alone of ed's own
+    line n1, so the line takes ed's own Spanish; an edit of ed's
+    translation reaches kid's records through `just build kid` and the
+    voice tools' rebuild, each of which builds a stale ed first."""
+
+    def make(self, records: list[Record], core: dict[str, list[Record]],
+             store: list[Record] | None = None, clips: tuple[str, ...] = ('a/m/X1.mp3',),
+             extra: list[Declared] | None = None) -> Any:
+        tree = super().make(records, core, store, clips,
+                            [*(extra or []), Declared('kid', parent='ed', mod=KID)])
+        n1 = next(r for r in records if r.get('id') == 'n1')
+        fx.write_source(tree, 'kid', [
+            fx.header([[f'{fx.MASTER}.esm', 100], [fx.MOD, 10]], author='Kid'),
+            fx.topic('kept'), dict(n1, speaker_class='Scout')])
+        fx.write_store(tree, 'kid', [])
+        return tree
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.env['REAL_JUST'] = str(shutil.which('just'))
+        self.spanish = 'Es: Something new.'
+
+    def by_hand(self) -> list[str]:
+        """Run `just build kid` as the owner would; return the recipes the
+        stand-in played."""
+        self.steps.write_text('')
+        result = subprocess.run([str(shutil.which('just')), '--no-deps', 'build', 'kid'],
+                                cwd=self.root, capture_output=True, text=True, env=self.env)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return self.steps.read_text().splitlines()
+
+    def check(self, layer: str, kind: str = record.RECORDS) -> Path:
+        with mock.patch.dict(os.environ, self.env, clear=True):
+            return record.check(self.tree, layer, kind)
+
+    def n1(self) -> str:
+        return next(str(r['text']) for r in generate.read_built(self.tree, 'kid')
+                    if r.get('id') == 'n1')
+
+    def edit_ed(self, spanish: str) -> None:
+        """Give ed's own line n1 new Spanish, in ed's store."""
+        edited = 0
+        for path in mod_store.home(self.tree, 'ed').glob('*.json'):
+            text = path.read_text(encoding='utf-8')
+            if self.spanish in text:
+                path.write_text(text.replace(self.spanish, spanish), encoding='utf-8')
+                edited += 1
+        self.assertEqual(edited, 1)
+        self.spanish = spanish
+
+    def test_an_ancestor_edit_reaches_the_leaf_through_both_entries(self) -> None:
+        self.assertEqual(self.by_hand(), ['build ed', 'align core', 'build core',
+                                          'align core', 'build ed'])
+        self.assertEqual(self.n1(), 'Es: Something new.')
+        for layer in ('ed', 'kid'):
+            self.check(layer, record.PLUGIN)
+        # A hand build of a current chain only checks its parent.
+        self.assertEqual(self.by_hand(), ['build ed'])
+        self.edit_ed('Es: Algo nuevo.')
+        for kind in record.KINDS:
+            with self.assertRaisesRegex(record.StaleBuild, 'is stale: its parent ed is'):
+                self.check('kid', kind)
+        self.by_hand()
+        self.assertEqual(self.n1(), 'Es: Algo nuevo.')
+        self.check('kid', record.PLUGIN)
+        self.edit_ed('Es: Otra cosa.')
+        with mock.patch.dict(os.environ, self.env, clear=True):
+            self.assertEqual(rebuild.rebuild(self.tree, ['kid']), ['ed', 'kid'])
+        self.assertEqual(self.n1(), 'Es: Otra cosa.')
+        self.check('kid')
 
 
 if __name__ == '__main__':

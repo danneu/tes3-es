@@ -21,6 +21,12 @@ It also holds the parent's merged state (`merge.load` over the English
 masters and the parent's content), which says which record of the parent
 is live, in which file, and in what order a topic's lines are. Every part
 loads on first use: `layer-clash` needs only the light maps.
+
+The parent is core or a mod layer (plan/261126-1044/D2). Every map reads
+the parent's whole ancestry, each ancestor alike: its English files, its
+Spanish content, its `topics.tsv` rows and its `said` rows; the INFO pairs
+are the translation layer's (tools/layout.py#Tree.translation). So a mod
+layer on a mod layer sees the parent mod's records as its parent's.
 """
 from __future__ import annotations
 
@@ -29,14 +35,13 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import cached_property
 import os
-from pathlib import Path
 from typing import Any
 
 from tools.checks.check_esm_reverts import Layer, header_masters, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
-from tools.mods import merge, overrides as overrides_module
-from tools.mods.source import record_key
+from tools.mods import merge, overlay, overrides as overrides_module
+from tools.mods.source import SourceError, record_key
 from tools.tree import align, said as said_table
 from tools.tree.english import load as load_english
 from tools.tree.literals import script_literals
@@ -75,20 +80,21 @@ class Maps:
         if self.layer.parent is None:
             raise MapError(f'layer {self.layer.id} has no parent')
         self.parent = self.layer.parent
-        if layout.layer(self.parent).mod is not None:
-            # A mod layer declares no plugin and no master, so every view
-            # here (`parent_plugins`, `english_files`) would miss its records
-            # (plan D10 of docs/plans/impl/261104-1048-pfp-clip-partners.md).
-            raise MapError(f'layer {self.layer.id}: its parent {self.parent} is a mod layer, '
-                           'which a mod layer cannot build on yet')
+        # The parent may be a mod layer (plan/261126-1044/D2): every view
+        # here reads the parent's whole ancestry, each ancestor giving the
+        # same things whatever its kind (`english_files`, `spanish`,
+        # `registries`), so no reader asks which kind of parent it has.
         self.masters: list[str] = layout.masters(self.parent)
+        # The translation layer whose alignment pairs the INFOs.
+        self.translation: str = layout.translation(self.parent)
         self._orders: dict[str, tuple[list[merge.Line], dict[str, int]]] = {}
 
     # The caches that read only the parent, which `sibling` shares.
     PARENT_ONLY: tuple[str, ...] = (
-        'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back', 'parent_dialogue',
-        'english_files', 'parent_plugins', 'parent_files', 'english_state', 'parent_state', 'erased_topics',
-        'spanish_clips', 'clip_owners', 'clip_partners', 'parent_said')
+        'registries', 'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back',
+        'parent_dialogue', 'english_files', 'spanish', 'parent_plugins', 'parent_files',
+        'english_state', 'parent_state', 'erased_topics', 'spanish_clips', 'clip_owners',
+        'clip_partners', 'parent_said')
 
     def sibling(self, layer: str) -> Maps:
         """The maps of another layer of the same parent, sharing every cache
@@ -106,8 +112,19 @@ class Maps:
     # --- light maps ---------------------------------------------------------
 
     @cached_property
+    def registries(self) -> list[topic_registry.Registry]:
+        """The `topics.tsv` of each layer of the parent's ancestry, root
+        first: a translation layer's renames and a mod layer's new topics
+        are alike the parent's Spanish ids to this layer."""
+        return [topic_registry.read_registry(self.layout.place(item.id, 'topics'))
+                for item in self.layout.ancestry(self.parent)]
+
+    @cached_property
     def registry(self) -> topic_registry.Registry:
-        return topic_registry.read_registry(self.layout.place(self.parent, 'topics'))
+        """The translation layer's `topics.tsv` (`translation`), whose
+        rows the link tools read beside its aligned table."""
+        return self.registries[[item.id for item in self.layout.ancestry(self.parent)]
+                               .index(self.translation)]
 
     @cached_property
     def own_registry(self) -> topic_registry.Registry:
@@ -117,17 +134,19 @@ class Maps:
         return topic_registry.read_registry(self.layout.place(self.layer.id, 'topics'))
 
     @staticmethod
-    def rows_of(registry: topic_registry.Registry) -> dict[str, set[str]]:
+    def rows_of(*registries: topic_registry.Registry) -> dict[str, set[str]]:
         out: dict[str, set[str]] = defaultdict(set)
-        for row in registry.rows:
-            if row.kind == 'Topic' and row.topic_en and row.topic_es:
-                out[fold(row.topic_en)].add(row.topic_es)
+        for registry in registries:
+            for row in registry.rows:
+                if row.kind == 'Topic' and row.topic_en and row.topic_es:
+                    out[fold(row.topic_en)].add(row.topic_es)
         return out
 
     @cached_property
     def topic_rows(self) -> dict[str, set[str]]:
-        """English Topic id (folded) -> the Spanish ids topics.tsv gives it."""
-        return self.rows_of(self.registry)
+        """English Topic id (folded) -> the Spanish ids the parent's
+        ancestry's topics.tsv files give it (`registries`)."""
+        return self.rows_of(*self.registries)
 
     @cached_property
     def own_rows(self) -> dict[str, set[str]]:
@@ -138,10 +157,10 @@ class Maps:
     @cached_property
     def es_to_en(self) -> dict[str, set[str]]:
         """Spanish topic id (folded) -> its English ids (folded), as
-        `check_esm_reverts.registry_map` reads topics.tsv: the parent's rows
-        and the layer's own."""
+        `check_esm_reverts.registry_map` reads topics.tsv: the rows of the
+        parent's ancestry and the layer's own."""
         out: dict[str, set[str]] = defaultdict(set)
-        for registry in (self.registry, self.own_registry):
+        for registry in (*self.registries, self.own_registry):
             for row in registry.rows:
                 if row.topic_es and row.topic_en:
                     out[fold(row.topic_es)].add(fold(row.topic_en))
@@ -236,7 +255,9 @@ class Maps:
 
     @cached_property
     def id_pairs(self) -> list[align.IdPair]:
-        path = align.id_pairs_path(str(self.layout.aligned(self.parent)))
+        """The translation layer's id pairs (`translation`): a mod layer
+        keeps each INFO id it does not pair, so a mod ancestor adds none."""
+        path = align.id_pairs_path(str(self.layout.aligned(self.translation)))
         try:
             return align.read_id_pairs(path)
         except OSError as error:
@@ -295,9 +316,11 @@ class Maps:
         chains: dict[tuple[str, str], list[tuple[Record, str]]] = {}
         heads: dict[tuple[str, str], Record] = {}
         for plugin in self.parent_plugins:
-            for path, records in plugin_files(plugin):
-                if not Path(path).parent.name.endswith('_Dialogue'):
-                    continue
+            for _path, records in plugin_files(plugin):
+                # Every file is walked, not only a plugin folder's dialogue
+                # files: a mod ancestor's records are one list, its topics
+                # among its other records, and only a topic and its lines
+                # change what the walk keeps.
                 current = ''
                 infos: list[Record] = []
                 # The line the copies run after, and the chain so far.
@@ -358,34 +381,75 @@ class Maps:
 
     @cached_property
     def english_files(self) -> list[merge.File]:
+        """The English files of the parent's ancestry, in load order
+        (tools/layout.py#Tree.english_names): each layer's masters' dumps,
+        and a mod ancestor's pinned English mod after them."""
         out: list[merge.File] = []
-        for master in self.masters:
-            path = self.layout.english(master)
-            if not path.is_file():
-                raise MapError(f'{path.relative_to(self.layout.root)} is missing; '
-                               'run `just align` first')
-            data = load_english(path)
-            records = data if isinstance(data, list) else [data]
-            out.append(merge.File(f'{master}.esm', header_masters(records),
-                                  [r for r in records if r.get('type') not in ('Header', 'TES3')]))
+        for item in self.layout.ancestry(self.parent):
+            for master in item.masters:
+                path = self.layout.english(master)
+                if not path.is_file():
+                    raise MapError(f'{path.relative_to(self.layout.root)} is missing; '
+                                   'run `just align` first')
+                data = load_english(path)
+                records = data if isinstance(data, list) else [data]
+                out.append(merge.File(f'{master}.esm', header_masters(records),
+                                      [r for r in records
+                                       if r.get('type') not in ('Header', 'TES3')]))
+            if item.mod is not None:
+                try:
+                    out.append(overlay.english_file(self.layout, item.id)[0])
+                except (overlay.OverlayError, SourceError) as error:
+                    raise MapError(f'layer {item.id}: {error}') from error
+        return out
+
+    @cached_property
+    def spanish(self) -> list[tuple[Layer, merge.File]]:
+        """The Spanish content of the parent's ancestry, in load order: a
+        translation layer's plugins, and a mod ancestor's shipped plugin,
+        each as the file it walks (`parent_plugins`) and as the engine
+        reads it (`parent_files`). A translation plugin is both alike. A mod
+        ancestor walks as its built records, its lines in their place with
+        their sex copies after them, and loads as its shipped records, the
+        overlay on its English mod (tools/mods/overlay.py), which restates
+        each line twice; its build must be current, which `just build` and
+        the rebuild see to (tools/build/record.py#check)."""
+        out: list[tuple[Layer, merge.File]] = []
+        for item in self.layout.ancestry(self.parent):
+            for directory in self.layout.plugin_dirs(item.id):
+                plugin = load_plugin(str(directory))
+                out.append((plugin, merge.File(plugin.name, plugin.masters, plugin.records)))
+            if item.overlay is not None:
+                from tools.mods import generate  # it imports this module
+                try:
+                    built = generate.read_built(self.layout, item.id)
+                    shipped = generate.read_shipped(self.layout, item.id)
+                except generate.GenerateError as error:
+                    raise MapError(f'layer {item.id}: {error}') from error
+                where = str(generate.built_json(self.layout, item.id))
+                body = [r for r in built if r.get('type') not in ('Header', 'TES3')]
+                out.append((Layer(item.overlay, header_masters(built), body, [where] * len(body)),
+                            merge.File(item.overlay, header_masters(shipped),
+                                       [r for r in shipped
+                                        if r.get('type') not in ('Header', 'TES3')])))
         return out
 
     @cached_property
     def parent_plugins(self) -> list[Layer]:
         """The parent's plugins in load order, each record with the file it
-        comes from: the one read of the parent's content. Every view of it
-        (`parent_files`, `parent_dialogue`, a check's walk file by file,
-        `plugin_files`) shares these records, so none reads the files again:
-        a forked check gets the loader's parse only once
+        comes from (`spanish`): the one read of the parent's content. Every
+        view of it (`parent_files`, `parent_dialogue`, a check's walk file
+        by file, `plugin_files`) shares these records, so none reads the
+        files again: a forked check gets the loader's parse only once
         (tools/tree/shared.py)."""
-        return [load_plugin(str(directory)) for item in self.layout.ancestry(self.parent)
-                for directory in self.layout.plugin_dirs(item.id)]
+        return [plugin for plugin, _file in self.spanish]
 
     @cached_property
     def parent_files(self) -> list[merge.File]:
-        """The parent's content, in load order, as the engine reads it."""
-        return [merge.File(plugin.name, plugin.masters, plugin.records)
-                for plugin in self.parent_plugins]
+        """The parent's content, in load order, as the engine reads it
+        (`spanish`): after `english_files`, the parent as the game loads
+        it."""
+        return [loaded for _plugin, loaded in self.spanish]
 
     @cached_property
     def english_state(self) -> merge.State:
@@ -491,7 +555,9 @@ class Maps:
         plays its male line's clip, which owns none (DEC-0415)."""
         out: dict[str, list[Record]] = defaultdict(list)
         clips = self.spanish_clips
-        for content in self.parent_files:
+        # The walked files, not the loaded ones: a mod ancestor's shipped
+        # plugin restates each line twice (`spanish`).
+        for content in self.parent_plugins:
             before: Record | None = None
             for rec in content.records:
                 prev, before = before, (rec if rec.get('type') == 'DialogueInfo' else None)

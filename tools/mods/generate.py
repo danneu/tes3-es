@@ -43,8 +43,11 @@ the mod. The rules, per record class:
               (`merge.flat_key`) with no visible text: the mod's record,
               unchanged (plan G1 of docs/plans/20261023-pfp-replacement-layer.md).
   Header      the mod's, with the author and the description ours, and the
-              masters: the mod's, then each parent plugin a record comes
-              from, in load order, so the engine refuses a wrong order.
+              masters: the mod's, which are English files of the parent's
+              ancestry and name a mod parent's English mod, then each parent
+              plugin a record comes from and every mod ancestor's plugin,
+              in load order, so the engine refuses a wrong order
+              (plan/261126-1044/D1).
               A parent plugin's size is 0: no reader of the records may
               depend on the parent's build (plan/261105-0615/I3), and the
               pack writes it into the plugin file (tools/mods/pack.py).
@@ -1822,13 +1825,22 @@ class Generator:
         the header cannot hold is the mod's author or empty, each refused
         there."""
         masters: list[list[Any]] = [list(m) for m in rec.get('masters') or []]
-        known = {f'{m}.esm'.lower() for m in self.maps.masters}
-        strange = [m[0] for m in masters if str(m[0]).lower() not in known]
+        english = self.layout.english_names(self.maps.parent)
+        known = {fold(name) for name in english}
+        strange = [m[0] for m in masters if fold(m[0]) not in known]
         if strange:
-            raise MapError(f'masters {strange} are not the parent\'s English masters')
+            raise MapError(f'masters {strange} are not the English files of the parent\'s '
+                           f'ancestry ({", ".join(english)})')
+        parent = self.layout.layer(self.maps.parent)
+        if parent.mod is not None and fold(parent.mod) not in {fold(m[0]) for m in masters}:
+            # The English edge the layers mirror (plan/261126-1044/D1, D2).
+            raise MapError(f'the mod does not master {parent.mod}, the English mod of its '
+                           f'parent layer {parent.id}')
         for item in self.layout.ancestry(self.maps.parent):
             for name in self.layout.content(item.id):
-                if name in self.sources:
+                # A mod ancestor's plugin always: the engine then refuses
+                # this one without it or before it (plan/261126-1044/D1).
+                if name in self.sources or item.mod is not None:
                     masters.append([name, 0])  # the pack's to write (module doc)
         author = self.layer.author or str(rec.get('author') or '') + AUTHOR_SUFFIX
         english = str(rec.get('description') or '')

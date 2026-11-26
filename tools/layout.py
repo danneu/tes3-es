@@ -499,6 +499,25 @@ class Tree:
             out.extend(m for m in layer.masters if m not in out)
         return out
 
+    def translation(self, name: str | None = None) -> str:
+        """The nearest translation layer of a layer's ancestry, the layer
+        itself for one: the layer whose alignment a mod layer's maps read
+        (tools/mods/renames.py#Maps.id_pairs), on a mod-layer parent too
+        (plan/261126-1044/D2)."""
+        return next(layer.id for layer in reversed(self.ancestry(name)) if layer.mod is None)
+
+    def english_names(self, name: str | None = None) -> list[str]:
+        """The English files a layer's ancestry loads, in load order: each
+        layer's masters, then a mod layer's English mod, so a mod layer on
+        a mod layer sees its parent's English mod as its parent's other
+        files (plan/261126-1044/D2)."""
+        out: list[str] = []
+        for layer in self.ancestry(name):
+            out.extend(f'{m}.esm' for m in layer.masters if f'{m}.esm' not in out)
+            if layer.mod is not None:
+                out.append(layer.mod)
+        return out
+
     # --- parts -------------------------------------------------------------
 
     def place(self, name: str | None, part: str) -> Path:
@@ -839,7 +858,8 @@ def main(argv: list[str] | None = None) -> int:
                     'paths print relative to the repository root, one per line.')
     parser.add_argument('query', choices=[
         'layer', 'layers', 'ancestry', 'version', 'release', 'masters', 'english',
-        'plugins', 'content', 'path', 'place', 'chain', 'tmp', 'out', 'aligned', 'doc', 'mod'])
+        'plugins', 'content', 'path', 'place', 'chain', 'tmp', 'out', 'aligned', 'doc', 'mod',
+        'translation'])
     parser.add_argument('layer', nargs='?', default='',
                         help='layer id (default: the root layer); the doc name for `doc`')
     parser.add_argument('part', nargs='?', help='the part, for `path`, `place` and `chain`')
@@ -874,6 +894,7 @@ def main(argv: list[str] | None = None) -> int:
                 'out': lambda: [_relative(layout.out(layer.id), root)],
                 # A mod layer's English mod; nothing for any other layer.
                 'mod': lambda: [layer.mod] if layer.mod else [],
+                'translation': lambda: [layout.translation(layer.id)],
             }[args.query]()
     except LayoutError as error:
         print(f'layout: {error}', file=sys.stderr)
