@@ -24,6 +24,10 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
   proves each row against the English masters and core. A row whose was
   is null adds a filter in an empty slot, such as a cap on a ladder's mild
   rung (`tools/build/errata.py#empty_slot_problem`).
+- `split-topics.tsv` -- a mod layer's destination for each use of a topic
+  its parent renames per master, with the English evidence; read by
+  `tools/mods/split_topics.py` (TOOL-0646). `rename_topic.py` moves its
+  rows.
 - `releases.tsv` -- every clean release of every layer: layer, version,
   the content hash of its assembled folder and the commit it was built from;
   core keeps it for the whole tree. Written only by `just release`

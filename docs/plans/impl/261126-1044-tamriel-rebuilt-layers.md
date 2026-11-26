@@ -425,7 +425,7 @@ release folder names may change before the first draft.
 - [x] C1. feat(mods): build and pack a mod layer on a mod layer
 - [x] C2. feat(checks): check a mod-layer chain along its ancestry
 - [x] C3. feat(errata): build a mod layer's errata on its English chain
-- [ ] C4. feat(mods): record and enforce split-topic destinations
+- [x] C4. feat(mods): record and enforce split-topic destinations
 - [ ] C5. feat(mods): keep the TR set out of the bundle's set and checks
 - [ ] C6. feat(release): a full release skips drafts and names them
 - [ ] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
@@ -434,6 +434,10 @@ release folder names may change before the first draft.
 - [ ] C10. feat(checks): lint mod layers against the ancestor glossary
 - [ ] C11. feat(links): check the set's spoken links against English
 - [ ] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
+  - Also runs C4's DEC-0176 gate (`tools/mods/split_topics.py#answer_problems`)
+    over the whole TR set with PfP and Expansion Delay (D3): C4 reads one
+    layer's chain, so PfP and Mainland could together let one NPC answer
+    both halves of a split while each passes alone.
 - [ ] C13. feat(mods): re-pin against the outgoing English
 - [ ] C14. Names, terms and topic registries settled from TD to Factions
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
@@ -524,3 +528,32 @@ release folder names may change before the first draft.
 - C3. PO12 on the real tree, whose mod layers all sit on core: the four
   erratas the build writes (core, pfp, ebqartifact, entertainers) are
   byte-identical before and after (`python3 -m tools.build.errata build`).
+- C4. The destinations are rows of a new `split-topics` table
+  (`tools/mods/split_topics.py`): topic, record (`*` or a source pin key),
+  Spanish id and the English evidence as the note. A record row covers both
+  a line's place and the AddTopic calls in its result. Rejected: rows in
+  the layer's `topics.tsv`, which has no record column and names only new
+  topics (`Maps.own_problems`); `overrides.tsv`, whose rows change logic and
+  each name a DEV entry, where a destination is a translation choice.
+- C4. "A record no use needs" comes from a static scan of the source
+  (`split_topics.uses`), not from marking rows as lookups use them. So a
+  record refused before its lookup, such as a script whose literals do not
+  pair, does not make its row look stale. Faults in the table stop even a
+  draft, as an override no record takes does.
+- C4. A line the parent holds under one Spanish id keeps it even when the
+  `*` row names the other; one held under both is refused. No new check
+  reads the built plugin: `mod-coverage` regenerates it, so a line or an
+  AddTopic left on the wrong but live half fails as a stale record
+  (`current`) or a missing key (`records`).
+- C4. The DEC-0176 gate (`answer_problems`) runs in every mod build, over
+  every topic the parent splits, on the parent's merged state with the
+  layer's lines and NPCs. It tests speaker id, sex, race, class, faction
+  and rank and the Not- filters of those, and treats cell, Local and
+  function filters as passing, so it errs toward a collision. On core with
+  the real masters no NPC answers both halves of either split ("negocio" 122
+  answerers, "asuntos" 1; "contratar guardias" 2, "reclutar guardias" 20),
+  and the test costs 0.03 s once core's merged state is loaded. It reads
+  one layer's chain; the whole set is C12's (see its entry).
+- C4. PO12 on the real tree, which has no `split-topics` row: `just
+  precommit` rebuilt every mod layer, and each one's built, shipped and
+  strings files are byte-identical to the build before the change.

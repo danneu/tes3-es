@@ -707,7 +707,12 @@ A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 TOOL-0586, TOOL-0641, TOOL-0642). Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
-refusals in `tmp/<layer>/<plugin>.refused.tsv`. The run's build jobs are
+refusals in `tmp/<layer>/<plugin>.refused.tsv`. A new line or an AddTopic
+of a topic the parent renames per master takes the row of the layer's
+`split-topics` table (topic, record or `*`, spanish, note with the
+English evidence); the build stops on a use no row
+covers, a row no use needs, and an NPC who answers two Spanish ids of one
+split (tools/mods/split_topics.py, TOOL-0646). The run's build jobs are
 the layer's recorded rebuild: `build` runs only when the records are
 stale (TOOL-0578), then seals their record, and passes unrun when they are
 current; `pack` does the same for the plugin file (TOOL-0588), and

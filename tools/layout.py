@@ -177,6 +177,9 @@ PARTS: dict[str, Part] = {
     # A mod layer's declared changes to the mod's logic, each naming its
     # DEV entry (tools/mods/overrides.py).
     'overrides': Part('overrides.tsv'),
+    # A mod layer's destination for each use of a topic its parent renames
+    # per master, with the English evidence (tools/mods/split_topics.py).
+    'split-topics': Part('tables/split-topics.tsv'),
 }
 # The folder of a layer's keep files: findings a check accepts, each row
 # with its reason (tools/tree/reasons.py#KEEPS).

@@ -639,7 +639,9 @@ class KeepTopic:
 # Each keep file's columns that name a Spanish topic id (the headers of
 # the files say what each column holds). The errata log is no keep file,
 # but its keep rows name a record as the log does (tools/build/errata.py),
-# so the two move together or the build fails both.
+# so the two move together or the build fails both. Nor is a mod layer's
+# split-topics table, whose destinations the build refuses once stale
+# (tools/mods/split_topics.py).
 KEEP_TOPICS: tuple[KeepTopic, ...] = (
     KeepTopic('twins-keep', 1, kind='topic'),
     KeepTopic('link-keep', 1),
@@ -649,6 +651,7 @@ KEEP_TOPICS: tuple[KeepTopic, ...] = (
     KeepTopic('dupes-keep', 2, kind='topic', english_column=1),
     KeepTopic('errata', 2, kind='DialogueInfo', id_column=1),
     KeepTopic('errata-keep', 2, kind='DialogueInfo', id_column=1),
+    KeepTopic('split-topics', 2, english_column=0),
 )
 
 

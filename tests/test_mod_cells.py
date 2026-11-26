@@ -81,7 +81,7 @@ class MergeCellTests(unittest.TestCase):
 class FakeMaps:
     """The rename hidden_ids asks for: one topic."""
 
-    def topic(self, value: str) -> str:
+    def addtopic(self, value: str, record: str) -> str:
         return {'Ghostgate': 'Puerta Espiritual'}.get(value, value)
 
 
@@ -90,7 +90,7 @@ class HiddenIdTests(unittest.TestCase):
     their English names."""
 
     def hidden(self, text: str) -> str:
-        return generate.hidden_ids(FakeMaps(), text)  # type: ignore[arg-type]
+        return generate.hidden_ids(FakeMaps(), text, 'Script:s')  # type: ignore[arg-type]
 
     def test_a_bare_topic_id_is_written_quoted(self) -> None:
         self.assertEqual(self.hidden('AddTopic Ghostgate ; Ghostgate'),

@@ -9,11 +9,14 @@ they cannot disagree, and nothing copies a map into the layer:
   topics    an English topic id -> the parent's Spanish id (topics.tsv),
             one Spanish id across the masters or an error; a topic the
             parent renames per master has one Spanish id per master
-            (`topics_of`), and a topic the parent lacks takes the layer's
-            own `topics.tsv` row (`own_rows`, plan G5);
+            (`topics_of`), and an AddTopic of it takes the layer's recorded
+            destination (`addtopic`, tools/mods/split_topics.py); a topic
+            the parent lacks takes the layer's own `topics.tsv` row
+            (`own_rows`, plan G5);
   infos     an English INFO -> the parent's paired id (align's id pairs,
             `tools/tree/align.py#id_pairs_path`, else the same id under the
-            one Spanish topic that holds it) and back;
+            one Spanish topic that holds it, else the layer's recorded
+            destination) and back;
   literals  a script's English visible literal -> the parent's Spanish one,
             paired by position (plan E7).
 
@@ -40,7 +43,7 @@ from typing import Any
 from tools.checks.check_esm_reverts import Layer, header_masters, load_plugin
 from tools.layout import Tree
 from tools.links import topics as topic_registry
-from tools.mods import merge, overlay, overrides as overrides_module
+from tools.mods import merge, overlay, overrides as overrides_module, split_topics
 from tools.mods.source import SourceError, record_key
 from tools.tree import align, said as said_table
 from tools.tree.english import load as load_english
@@ -173,6 +176,45 @@ class Maps:
         blame for."""
         return overrides_module.read(self.layout, self.layer.id)
 
+    @cached_property
+    def split_topics(self) -> split_topics.Table:
+        """The layer's destinations for the topics the parent renames per
+        master (tools/mods/split_topics.py); a file it cannot read is a
+        MapError no record is to blame for."""
+        try:
+            return split_topics.read(self.layout, self.layer.id)
+        except split_topics.SplitTopicError as error:
+            raise MapError(str(error)) from error
+
+    def destination(self, english: str, record: str) -> str:
+        """The Spanish id a use of the English topic `english`, which the
+        parent renames per master, takes in the source record of pin key
+        `record`: the row the layer records for it (`split_topics`), never
+        a registry row of the parent's. A use no row covers is refused, and
+        so is a row that names none of the topic's Spanish ids."""
+        halves = self.topics_of(english)
+        row = self.split_topics.row(english, record)
+        if row is None:
+            raise MapError(f'the parent renames {english!r} per master '
+                           f'({", ".join(halves)}) and the layer records no destination for '
+                           f'it: a `{split_topics.ALL}` row of the topic or a row of the record '
+                           f'in {self.layout.place(self.layer.id, "split-topics").name}, '
+                           'with the English evidence', split_topics.UNRECORDED)
+        found = [name for name in halves if fold(name) == fold(row.spanish)]
+        if not found:
+            raise MapError(f'{row.where}: {row.spanish!r} is not one of the parent\'s ids of '
+                           f'{english!r} ({", ".join(halves)})', split_topics.NOT_A_HALF)
+        return found[0]
+
+    def addtopic(self, english: str, record: str) -> str:
+        """The parent's id an AddTopic of the English topic `english` names
+        in the source record of pin key `record`: the topic's one Spanish id
+        (`topic`), or of a topic the parent renames per master, the layer's
+        recorded destination (`destination`)."""
+        if len(self.topics_of(english)) > 1:
+            return self.destination(english, record)
+        return self.topic(english)
+
     def unsplit(self, topic: str, rec: Record) -> overrides_module.Override | None:
         """The row that keeps the mod's INFO `rec` of the English `topic`
         whole though the parent splits it by player sex, if any."""
@@ -282,9 +324,10 @@ class Maps:
     def info(self, topic: str, rid: str, kind: str = 'Topic') -> tuple[str, str]:
         """(Spanish topic, parent id) of an English INFO: align's pair when
         it regenerated the id, else the same id under the mapped topic. Of
-        a topic the parent renames per master, the line goes to the one
-        Spanish topic whose parent order holds its id (G4); a line none of
-        them holds has no master to follow."""
+        a topic the parent renames per master, the line keeps its pair: the
+        one Spanish topic whose parent lines hold its id (G4); a line none
+        of them holds takes the layer's recorded destination
+        (`destination`, plan/261126-1044/D3)."""
         found = self.info_pairs.get((fold(topic), fold(rid)), [])
         if len(found) > 1:
             raise MapError(f'INFO {topic}/{rid}: align pairs it with '
@@ -294,14 +337,26 @@ class Maps:
         topics = self.topics_of(topic, kind)
         if len(topics) < 2:
             return self.topic(topic, kind), rid
-        holders = [name for name in topics if fold(rid) in self.parent_lines.get(fold(name), ())]
-        if len(holders) != 1:
-            raise MapError(f'INFO {topic}/{rid}: core renames {topic!r} per master '
-                           f'({", ".join(topics)}) and '
-                           + (f'{len(holders)} of them hold it' if holders else
-                              'none holds it, so the line has no master to follow'),
-                           'new INFO under a topic core renames per master')
-        return holders[0], rid
+        holders = self.holders(topics, rid)
+        if len(holders) > 1:
+            raise MapError(f'INFO {topic}/{rid}: the parent renames {topic!r} per master '
+                           f'({", ".join(topics)}) and {len(holders)} of them hold it',
+                           'INFO held under two Spanish ids of its topic')
+        if holders:
+            return holders[0], rid
+        return self.destination(topic, record_key({'type': 'DialogueInfo', 'id': rid}, topic)), rid
+
+    def holders(self, topics: list[str], rid: str) -> list[str]:
+        """The Spanish ids of `topics` whose parent lines hold the id `rid`."""
+        return [name for name in topics if fold(rid) in self.parent_lines.get(fold(name), ())]
+
+    def needs_destination(self, topic: str, rid: str, kind: str = 'Topic') -> bool:
+        """Whether `info` places the English INFO `rid` of `topic` by the
+        layer's recorded destination: a line of a topic the parent renames
+        per master that align does not pair and no Spanish id holds."""
+        topics = self.topics_of(topic, kind)
+        return (len(topics) > 1 and not self.info_pairs.get((fold(topic), fold(rid)))
+                and not self.holders(topics, rid))
 
     @cached_property
     def parent_dialogue(self) -> tuple[dict[str, set[str]],

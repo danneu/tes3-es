@@ -8,8 +8,8 @@
 > DEC-0447 spell these `## 417.`, `DECISIONS 417` and `A385`.
 <!-- /history-note -->
 
-The live rules of both logs by topic. Each line cites its
-entries by token; the logs hold the why. `just digest` checks the
+The live rules of both logs by topic, each line citing its
+entries; the logs hold the why. `just digest` checks the
 cites.
 
 ## Scope
@@ -42,7 +42,7 @@ cites.
 
 ## Process
 
-- Git is the archive: the tree holds only what is in force; delete anything superseded, resolved, orphaned or done. One token per entry or run (`DEC-0447`, `RUN-A392`, sub-item `DEC-0399(3)`); a reason is written once, at its widest scope; an entry is Rule, Why, Rejected. (DEC-0447)
+- Git is the archive: the tree holds only what is in force; delete what is superseded, resolved, orphaned or done. One token per entry or run (`DEC-0447`, `RUN-A392`, sub-item `DEC-0399(3)`); a reason is written once, at its widest scope; an entry is Rule, Why, Rejected. (DEC-0447)
 - Log headings read `## DEC-NNNN.` and `## TOOL-NNNN.`; live files cite entries and runs only by token. `just cites` fails a malformed or dead token, and a retired spelling outside a history-note block; `just digest` fails a log with no entry. (TOOL-0448)
 - Moving or deleting an entry, plan, brief or evidence file rewrites its cites and deletes what it orphans (`just orphans`); `just sizes` caps STATUS, DIGEST and entries. (TOOL-0448)
 - Keys starting with "_" are editor-only, stripped at build. A choice local to one record goes in its `"_note"` (only what the English and rules do not show) on the chain's original line; an item's `rationale` writes it; `just notes` checks them. (DEC-0006)
@@ -138,7 +138,7 @@ cites.
 
 - Rename a topic id only through `rename_topic.py`; filters naming a class, race or faction stay. One DELETED Dialogue record deletes the English original once all its infos sit under the Spanish topic. (DEC-0004)
 - Spanish dialogue links exactly the topics its English links. `links.tsv` is the link manifest and the one list of per-line link exceptions, hand-edited from `check` output, never reseeded. (DEC-0173, TOOL-0301)
-- Every topic the English makes learnable stays learnable through the line the English uses, never by an AddTopic or keep row; every AddTopic names a live topic. A topic with no English counterpart and no DEC-0348 exception is removed. (DEC-0300, DEC-0348, TOOL-0629)
+- Every topic the English makes learnable stays learnable through the line the English uses, never by an AddTopic or keep row; each AddTopic names a live topic. A topic with no English counterpart and no DEC-0348 exception is removed. (DEC-0300, DEC-0348, TOOL-0629)
 - OpenMW links a topic id wherever it starts a word, whatever follows, only for an NPC answering it; painting teaches it. So an id in a longer word links half; a prefix id loses its link in a longer id. It folds only A-Z: an id takes its lines' case or `@Form#`. (DEC-0064, DEC-0075, DEC-0235, DEC-0639)
 - An ordinary-word or misspelled id is renamed: a place or item to a qualified id, a verb or fragment to a noun phrase its responders say. An id linking its own concept or inflections stays, as does "salud" in "Saludos". (DEC-0054, DEC-0064)
 - Every line the English links says a renamed id, the teaching line first; a journal uses it only where it says the same thing. An id the English over-links alike stays; a clash with an unrelated verb is fixed in the line; the id fixes the term over a better word. (DEC-0064, DEC-0075)
@@ -148,7 +148,7 @@ cites.
 - A topic that reached prose under another name takes the prose's settled form. (DEC-0224)
 - Fix a topic an inverted mark blocks by rewording, never punctuation tricks; a homonym the English does not link gets a `link-keep.tsv` row; `just links` only diagnoses. (DEC-0150)
 - Topic ids take sentence case after the English id's own first capital, title ids included. (DEC-0185, DEC-0356)
-- One Spanish topic per English topic across masters; a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only if each topic is reachable and no NPC answers both. (DEC-0176)
+- One Spanish topic per English topic across masters; a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only if each is reachable and no NPC answers both; a mod's new line or AddTopic of one takes its `split-topics` row. (DEC-0176, TOOL-0646)
 - Books, quest names, DELETED topics and Voice lines carry no links; only Topic, Greeting and Persuasion lines do. (DEC-0042, DEC-0078, DEC-0133)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
@@ -227,7 +227,7 @@ cites.
 - `layers/core/plugins/` is the only source; git (fc08b69d) holds the upstream plugins; parity is with the GOG masters. (TOOL-0358)
 - DialogueInfo identity is (type, id, topic); vanilla reuses some ids in a second topic. (DEC-0045)
 - Core's `layer.toml` lists its Spanish plugins; a child layer declares one parent; a mod layer may sit on its English mod's master's layer; a changed field takes the child's term scope. (TOOL-0369, TOOL-0643)
-- Filenames keep Spanish letters; ini text is `Ini` records in `layers/core/ini/Morrowind.json`; build outputs land whole; a mod's records and plugin stay current until their reads change. (TOOL-0575, TOOL-0578, TOOL-0588, TOOL-0591, TOOL-0592)
+- Filenames keep Spanish letters; ini text is core's `Ini` records; build outputs land whole; a mod's records and plugin stay current while their reads hold. (TOOL-0575, TOOL-0578, TOOL-0588, TOOL-0591, TOOL-0592)
 - `align.py` writes atomically; ctx drops a stale candidates sidecar; rerun a cut align. Spell asks `hunspell -l`, never `-a`.
 - One `voice-ui` for all layers voices by tone and direction and reviews clips; `voice-fill` and voice-ui's "Rebuild mods" rebuild stale mods; `voice-clone` clones a bank or tone; `v` lines borrow a race bank; `voice-stale` lists edits. (TOOL-0509, TOOL-0512, TOOL-0513, TOOL-0514, TOOL-0518, TOOL-0519, TOOL-0527, TOOL-0528, TOOL-0537, TOOL-0568, TOOL-0570, TOOL-0576, TOOL-0593, TOOL-0595)
 - Characters own the voices: a group names a default character, a `voice-tones` or `videos.tsv` row may pick another, and a character may borrow another's voice IDs, one hop. (TOOL-0611)
@@ -237,7 +237,7 @@ cites.
 - A video's spoken lines live in core's `video` part (`videos.tsv`), never as `Sound/Vo` clips, and nothing game-derived is committed; `videos` checks the rows. (TOOL-0599)
 - voice-ui lists each video line in a `Video/<stem>` bank, its English cut from the video, and promotes its clip into the video part, refusing a take past its slot. (TOOL-0600)
 - A character's `effect` (Azura's echoes, EQ and lower layer) shapes every take it makes; `voice-effect` remakes older takes from their raw files. (TOOL-0602)
-- A voice's `effect` may add `tails`: delayed, quieter copies of the voice through one fixed reverb burst, a washed-out echo (the Glenmoril raven). (TOOL-0607)
+- A voice's `effect` may add `tails`: delayed, quieter copies through one fixed reverb burst, a washed-out echo (the Glenmoril raven). (TOOL-0607)
 - A subtitle that is wholly `Name: '…'` speaks only the quoted words: takes leave the label out, and clip comparisons ignore it. (TOOL-0608)
 - `just build` makes a video once every line has a clip, deriving its stems with Demucs, the Spanish speech as loud in the mix as the English, and skips work while its inputs hold; an overrunning clip fails it; every release ships it loose. (TOOL-0601)
 - voice-ui caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
@@ -270,7 +270,7 @@ cites.
 - `typography` gates marks, spaces, quotes, capitals, numbers, placeholders, book tags; its name rules count apart, core ratcheted. `topic-graph`, `topic-collisions` and `links` are diagnostics. (TOOL-0301, TOOL-0464, TOOL-0500)
 - `keeps.py` reads every TSV exception file; a stale row fails, save in `variety-keep.txt` and `spell-nofix.txt`; `reasons` fails a keep, errata or lead row with no reason; a row marks a no-fault finding, never unfinished work. (TOOL-0181, TOOL-0555)
 - A keep row pins exactly what it judged (`Keeps.key`), any change stales it: `audience-keep` and `speaker-sex-keep` pin the Spanish, `twins-keep` the sorted variants, `clash-keep` both mods' changes to its record and its `also` records. (TOOL-0550, TOOL-0579, TOOL-0587)
-- No git hook: for a change a check reads (not plain docs) the committer runs `just precommit`, `just check-quick` then `just changed [ref]`, listing each player-visible text changed from HEAD in any layer; unit tests run git with no `GIT_*` set. (TOOL-0526, TOOL-0549)
+- No git hook: for a change a check reads (not plain docs) the committer runs `just precommit`, `just check-quick` then `just changed [ref]`, listing each visible text any layer changed from HEAD; unit tests run git with no `GIT_*` set. (TOOL-0526, TOOL-0549)
 - `docs/checks.md` gives each check its guard, report, fix, keep and entry; a unit test holds it to `commands_for`; a new check, tool or keep file updates it. (TOOL-0529)
 - `just check` runs `align`, unit tests and `BESIDE_ALIGN` checks first, then the rest, longest first, capped by cores, memory; it rebuilds and seals stale mods, a mod parent's chain first; a job behind a failed one is not run. (TOOL-0582, TOOL-0644)
 - An interrupt ends every live check; a failed one prints logs. Unit tests run a module per worker (a slow one split), passing only if all load and pass; a test writes only its temp dir, reads no real table, needs no other test. (TOOL-0523, TOOL-0622)

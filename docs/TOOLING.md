@@ -1676,3 +1676,11 @@ Rule: a mod layer's errata judges the log on core, then each mod ancestor's over
 Why: Tamriel Rebuilt's records sit on Tamriel_Data's, so a base from core alone would undo Tamriel_Data's changes.
 
 Rejected: judging on the layer's overlay alone (a twin Tamriel_Data defines would start from core's).
+
+## TOOL-0646. A mod layer records where each use of a split topic goes (2026-11-26, plan/261126-1044/D3)
+
+Rule: of a topic the parent renames per master (core's "business": "negocio", "asuntos"), a mod line the parent holds under one id keeps it; a new line, and an AddTopic of the topic, take the layer's `split-topics` row: the record's own, else the topic's `*` row (tools/mods/split_topics.py). The build refuses a use no row covers and, even in a draft, a row no use needs, naming no id of the topic, given twice or repeating the `*` row. It fails an NPC answering two ids of one split, judged by speaker, sex, race, class, faction and rank and their Not- filters alone (DEC-0176).
+
+Why: Mainland writes 267 new "business" lines and 16 AddTopic calls; the first registry row would be an unrecorded guess.
+
+Rejected: choosing at each use from context (nobody can check it); an AddTopic of every id (DEC-0176 reaches each by its own lines).

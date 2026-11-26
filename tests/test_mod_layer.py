@@ -702,9 +702,6 @@ class DialogueOrderTests(Fixture):
         self.assertEqual((line['prev_id'], line['text'], line['speaker_class']),
                          ('', 'Dos.', 'Scout'))
         self.assertEqual(self.order(built, 'conservado'), ['k2'])
-        # A new line has no master to follow.
-        fx.write_source(self.tree, 'ed', records + [fx.info('k3', 'k2', 'Kept three.')])
-        self.assertIn('none holds it, so the line has no master to follow', self.error())
 
     def test_two_english_topics_core_merges_keep_both_mods_changes(self) -> None:
         core = fx.core()

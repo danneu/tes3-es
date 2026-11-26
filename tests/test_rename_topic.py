@@ -530,6 +530,8 @@ class KeepRowsTests(RenameTopicTest):
                   'DialogueInfo\t9\t\tfilters[0]\tnull\t{}\tw\te\t\n',
         'errata-keep': 'DialogueInfo\t7\tplan\tn\nDialogueInfo\t8\tplan\tn\n',
         'dupes-keep': 'line\tplan\t8\tn\ntopic\tscheme\tplan\tn\ntopic\tplan\tplan\tn\n',
+        # A mod layer's destination of an English topic split per master.
+        'split-topics': 'scheme\t*\tplan\tn\nbusiness\tScript:s\tplan\tn\n',
     }
 
     def setUp(self) -> None:
@@ -561,7 +563,9 @@ class KeepRowsTests(RenameTopicTest):
         self.assertEqual(self.keep('errata'), self.KEEPS['errata'].replace('\tplan\t', '\tmi plan\t'))
         self.assertEqual(self.keep('errata-keep'),
                          'DialogueInfo\t7\tmi plan\tn\nDialogueInfo\t8\tmi plan\tn\n')
-        self.assertIn('keep rows updated: 13', out)
+        self.assertEqual(self.keep('split-topics'),
+                         'scheme\t*\tmi plan\tn\nbusiness\tScript:s\tmi plan\tn\n')
+        self.assertIn('keep rows updated: 15', out)
 
     def test_the_audience_check_still_matches_its_moved_row(self) -> None:
         """Regression: audience-keep was missing from KEEP_TOPICS, so a
@@ -590,6 +594,9 @@ class KeepRowsTests(RenameTopicTest):
                          'topic\tscheme\tmi plan\tn\ntopic\tplan\tplan\tn\n')
         self.assertEqual(self.keep('errata-keep'),
                          'DialogueInfo\t7\tplan\tn\nDialogueInfo\t8\tmi plan\tn\n')
+        # A destination moves with the English topic it is for.
+        self.assertEqual(self.keep('split-topics'),
+                         'scheme\t*\tmi plan\tn\nbusiness\tScript:s\tplan\tn\n')
 
 
 def store_topic(topic: str) -> Record:

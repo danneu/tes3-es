@@ -10,7 +10,8 @@ reaches the plugin on the next build, and no non-text field can drift from
 the mod. The rules, per record class:
 
   INFO        under the parent's topic (`Maps.topic`; of a topic the parent
-              renames per master, the one that holds the line, G4), with
+              renames per master, the one that holds the line, G4, else
+              the layer's recorded destination, tools/mods/split_topics.py), with
               the parent's paired id (`Maps.info`), or the mod's id for a
               line the parent lacks; prev_id and next_id are the lines
               around it in the mod's merged English order mapped onto the
@@ -30,7 +31,8 @@ the mod. The rules, per record class:
               takes the id the layer's own topics.tsv gives it (G5), and
               without a row it is an error.
   Script      the mod's text, each visible literal ours or the parent's,
-              each hidden topic id through the renames, and each
+              each hidden topic id through the renames (a topic the parent
+              renames per master to its recorded destination), and each
               Say's sound file the layer's declared changes give it
               (tools/mods/overrides.py `say-sound`); the engine compiles
               the text, so header and bytecode stay the mod's.
@@ -102,7 +104,7 @@ from typing import Any
 
 from tools.checks.check_esm_reverts import ADDTOPIC, ARG_RE, code_part, line_ids
 from tools.layout import Tree, tree
-from tools.mods import (merge, overlay, overrides, source as mod_source,
+from tools.mods import (merge, overlay, overrides, source as mod_source, split_topics,
                         store as mod_store, topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
@@ -868,11 +870,13 @@ def literal_pairs(english: str, spanish: str) -> dict[str, str]:
 
 # --- scripts -----------------------------------------------------------------------
 
-def hidden_ids(maps: Maps, text: str) -> str:
+def hidden_ids(maps: Maps, text: str, record: str) -> str:
     """A script with each hidden topic id through the renames (TOOL-0478's
-    classes): an AddTopic id to the parent's topic. A cell argument keeps
-    its English name (DEC-0634). A bare value that changes is written
-    quoted; one written twice bare on its line is an error."""
+    classes): an AddTopic id to the parent's topic, or of a topic the parent
+    renames per master, to the destination the layer records for the source
+    record of pin key `record` (`Maps.addtopic`). A cell argument keeps its
+    English name (DEC-0634). A bare value that changes is written quoted;
+    one written twice bare on its line is an error."""
     lines = text.split('\n')
     for number, line in enumerate(lines):
         if '"' not in line and not ADDTOPIC.search(line):
@@ -881,7 +885,7 @@ def hidden_ids(maps: Maps, text: str) -> str:
         changes: dict[str, str] = {}
         for role, value in line_ids(code):
             if role == 'topic':
-                changes[value] = maps.topic(value)
+                changes[value] = maps.addtopic(value, record)
         for old, new in changes.items():
             if new == old:
                 continue
@@ -912,7 +916,7 @@ def script_text(texts: Texts, maps: Maps, at: Where, field_name: str, text: str,
         return pending.take(lambda: texts.spanish(at, field_name + mod_store.LITERAL, english,
                                                   core if partner is not None else None),
                             english)
-    return hidden_ids(maps, sub_script_literals(text, literal))
+    return hidden_ids(maps, sub_script_literals(text, literal), at.record)
 
 
 def parent_literal(found: dict[str, str], english: str) -> tuple[str, str]:
@@ -1168,11 +1172,14 @@ class Generator:
                         pass
                 if kind == 'Dialogue':
                     lost = key
-        errors: list[str] = []
+        # The layer's split-topic rows describe the source, so a fault in
+        # them is an error even in a draft (tools/mods/split_topics.py).
+        errors: list[str] = split_topics.problems(self.maps, self.source.records)
         problems = self.maps.own_problems()
         problems += self.place([item for item in body if isinstance(item, Segment)])
         records = [rec for item in body
                    for rec in (item.records(False) if isinstance(item, Segment) else [item])]
+        problems += split_topics.answer_problems(self.maps, records)
         placed = [rec for item in body
                   for rec in (item.records(True) if isinstance(item, Segment) else [item])]
         try:
@@ -1477,7 +1484,7 @@ class Generator:
                 if rec.get('text'):
                     gone['text'] = str(parent.get('text') or '')
                 if rec.get('script_text'):
-                    gone['script_text'] = hidden_ids(maps, str(rec['script_text']))
+                    gone['script_text'] = hidden_ids(maps, str(rec['script_text']), key)
                 out.append(Line(rec, topic, gone, True, of))
             return out
         english = maps.english_of(topic, rid) if line is not None else None
