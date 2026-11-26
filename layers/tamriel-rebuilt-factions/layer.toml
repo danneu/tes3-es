@@ -1,0 +1,23 @@
+# Tamriel Rebuilt's Faction Integration (es): a mod layer for TR_Factions
+# (plan/261126-1044). It ships a Spanish overlay that loads on top of the
+# English TR_Factions (DEC-0612), generated at build time from the pinned
+# English mod and its ancestry's Spanish (tools/mods/generate.py).
+# tools/layout.py reads this file and owns every path.
+#
+# parent   tamriel-rebuilt: TR_Factions masters TR_Mainland
+#          (plan/261126-1044/D1).
+# release  a folder of its own while it is a draft; plan/261126-1044/D13
+#          ships it in Mainland's folder, switched off, once a rider may sit
+#          on a mod-layer parent (plan/261126-1044/D2).
+# [mod]    plugin: the English mod's file. draft: as tamriel-data's.
+
+id = "tamriel-rebuilt-factions"
+parent = "tamriel-rebuilt"
+release = "tamriel-rebuilt-factions-es"
+masters = []
+plugins = []
+deviations = "TRF"
+
+[mod]
+plugin = "TR_Factions.esp"
+draft = true

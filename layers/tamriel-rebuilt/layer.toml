@@ -1,0 +1,22 @@
+# Tamriel Rebuilt (es): a mod layer for TR_Mainland (plan/261126-1044). It
+# ships a Spanish overlay that loads on top of the English TR_Mainland
+# (DEC-0612), generated at build time from the pinned English mod and its
+# ancestry's Spanish (tools/mods/generate.py). tools/layout.py reads this
+# file and owns every path.
+#
+# parent   tamriel-data: TR_Mainland masters Tamriel_Data, and the layers
+#          mirror the English master graph (plan/261126-1044/D1, D2).
+# release  the name of the release folder and zip.
+# [mod]    plugin: the English mod's file. draft: as tamriel-data's
+#          (plan/261126-1044/D13). It sits in the TR set by ancestry.
+
+id = "tamriel-rebuilt"
+parent = "tamriel-data"
+release = "tamriel-rebuilt-es"
+masters = []
+plugins = []
+deviations = "TR"
+
+[mod]
+plugin = "TR_Mainland.esm"
+draft = true

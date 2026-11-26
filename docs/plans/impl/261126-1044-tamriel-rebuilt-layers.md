@@ -434,6 +434,9 @@ release folder names may change before the first draft.
   without its ancestors' plugins (`tools/checks/audience.py#builds_of`,
   `tools/checks/audience.py#Hearing`). It predates C5; it matters from
   C7's drafts on.
+- FU11. `tools/checks/inspector.py#run` drops danmw-inspect's merge warnings
+  on a clean exit, so no check log shows them; decide whether a check
+  should print or gate them.
 
 ## Commit progress
 
@@ -443,7 +446,7 @@ release folder names may change before the first draft.
 - [x] C4. feat(mods): record and enforce split-topic destinations
 - [x] C5. feat(mods): keep the TR set out of the bundle's set and checks
 - [x] C6. feat(release): a full release skips drafts and names them
-- [ ] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
+- [x] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
 - [ ] C8. feat(mods): translate a repeated name once per name and type
 - [ ] C9. feat(cells): gate shared cell parts across a layer chain
 - [ ] C10. feat(checks): lint mod layers against the ancestor glossary
@@ -614,3 +617,40 @@ release folder names may change before the first draft.
 - C6. The `skipped` lines name every draft of the tree and every layer on
   one, an `in_parent` draft included, which `Tree.riders` already left out
   without a word.
+- C7. A source sits at `references/mods/<layer id>/`
+  (`tools/layout.py#Tree.source`); `just mod-fetch <layer> <download>`
+  finds the plugin in the download and places its data folder there
+  (`tools/mods/source.py#fetch_download`), and TR's download serves Mainland
+  and Factions. The downloads here were already unpacked in place, so this
+  checkout fetched each plugin by its path, which places the plugin alone.
+- C7. The commit before C7 ("build(nix): move danmw to a rev that reads a
+  SOUN with no FNAM") moves the danmw pin to a rev that reads one, as
+  OpenMW does (`components/esm3/loadsoun.cpp#Sound::load`): the old one
+  refused Tamriel_Data's `T_SndObj_Silence`, so `speaker-sex` crashed on all
+  three layers. The new rev also prints the record merge's warnings to
+  stderr; `tools/checks/inspector.py#run` reads stderr only on a failed
+  exit, so they reach no check. Over each TR layer's whole load order
+  `danmw-inspect locals` prints none.
+- C7. PO8 first inventory (`tmp/<layer>/<plugin>.refused.tsv`), refusals by
+  reason, store problems apart:
+  - TD, 24,294 of 58,871: own Spanish needed, no core partner 23,833; new
+    topic 456; format-only, unreviewed 2; split topic with no destination 1
+    (`T_ScTest_TopicsTR3`); English differs from core's 1; header author
+    does not fit 1. No store problem.
+  - Mainland, 94,328 of 115,864: no core partner 54,284; new topic 39,736;
+    split topic with no destination 276; the parent's lines on its clip do
+    not fit its audience 27; English differs 3; the parent's lines on its
+    Spanish clip say different things 1; header author does not fit 1. 97
+    store problems, all "no order of the plugin's lines leaves the topic in
+    the mod's English order mapped to the parent".
+  - Factions, 196 of 246: no core partner 138; new topic 33; English
+    differs 24; header author does not fit 1. 1 store problem, the same
+    kind (`recados`).
+  - Each header's author is over 32 bytes (48, 42, 42), so each layer needs
+    a `[mod] author`, as pfp's has.
+- C7. PO9, this machine: `just build tamriel-rebuilt-factions` from clean
+  TR inputs takes 134 s (TD alone 23 s). `just check tamriel-data` takes
+  437 s with core's results warm, 937 s after the danmw bump left every
+  danmw check cold. `just precommit` took 128 s at the commit before and
+  131 s with the drafts in the tree, before the bump, so the drafts do not
+  slow core's checks; 203 s after it, with every danmw result cold.

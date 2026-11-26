@@ -69,9 +69,16 @@ TOOL-0644), its errata judged on its English chain (TOOL-0645), and each
 use of a topic core splits by master goes where its `split-topics` row
 says (TOOL-0646). A `bundle = false` layer heads a set the bundle and
 core's checks leave out (TOOL-0647), and a full release skips each draft
-and names it (TOOL-0648). Next: its `## Commit progress` from
-plan/261126-1044/C7, the Tamriel_Data, Mainland and Factions drafts; the
-doc's task ledger holds the rest.
+and names it (TOOL-0648). The Tamriel_Data, Mainland and Factions
+drafts are in (`layers/tamriel-data/`, `layers/tamriel-rebuilt/`,
+`layers/tamriel-rebuilt-factions/`): each builds on real data, and
+`just check tamriel-data` checks the set. `just build <layer>` writes
+each refusal to `tmp/<layer>/<plugin>.refused.tsv`. A fresh clone needs,
+for each layer, `just mod-fetch <layer> <download>`; TR's download serves
+both tamriel-rebuilt and tamriel-rebuilt-factions. Each header's author
+is over the header's 32 bytes, so each layer needs a `[mod] author` as
+pfp's has. Next: plan/261126-1044/C8; the doc's task
+ledger holds the rest.
 
 ## Open owner calls
 
