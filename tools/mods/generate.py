@@ -56,7 +56,10 @@ the mod. The rules, per record class:
 
 A visible string takes our own Spanish, else the parent partner's while the
 partner's English equals the mod's, or differs only in format and the
-layer's format-reviewed file clears it (`Texts`, plan D3). A script
+layer's format-reviewed file clears it (`Texts`, plan D3); an object's
+name with neither takes its name's shared Spanish: the layer's `names`
+row, a mod ancestor's, or core's one rendering (tools/mods/names.py,
+plan/261126-1044/D6). A script
 literal's partner is the parent's same literal, else its one literal of the
 same words (`parent_literal`). A line that plays the clip of parent lines
 with its English takes their Spanish instead, its donors' (`clip_donors`):
@@ -104,8 +107,8 @@ from typing import Any
 
 from tools.checks.check_esm_reverts import ADDTOPIC, ARG_RE, code_part, line_ids
 from tools.layout import Tree, tree
-from tools.mods import (merge, overlay, overrides, source as mod_source, split_topics,
-                        store as mod_store, topic_order)
+from tools.mods import (merge, names as mod_names, overlay, overrides, source as mod_source,
+                        split_topics, store as mod_store, topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
 from tools.tree import align, keeps, said as said_table
@@ -150,7 +153,8 @@ UNSUPPORTED = 'kind not supported'
 # every string that needs our Spanish is listed (`Texts.strings`).
 STRING_REASONS: frozenset[str] = frozenset({NEW_STRING, CHANGED_STRING, FORMAT_ONLY, STALE_OWN,
                                             HALF_OWNED, UNSPLIT_STRING, VOICE_OWNERS,
-                                            CLIP_PARTNERS, CLIP_AUDIENCE, CLIP_SPEAKER_SEX})
+                                            CLIP_PARTNERS, CLIP_AUDIENCE, CLIP_SPEAKER_SEX,
+                                            mod_names.RENDERINGS})
 # The refusals of a line the parent splits by sex (`Generator.split`).
 SPLIT_FULL = 'no filter slot for the sex split'
 SPLIT_CLASH = 'the mod sets the sex the parent splits the line by'
@@ -175,7 +179,11 @@ VOICED = 'core, voiced'
 # or with English its partner's is not: their Spanish (`clip_donors`,
 # `moved_donors`), whatever the layer's store holds.
 INHERITED = 'core, same clip'
-RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED})
+# An object name its partner leaves to the shared sources of
+# plan/261126-1044/D6 (tools/mods/names.py): the layer's row, an
+# ancestor's, core's one rendering.
+NAMED: frozenset[str] = frozenset({mod_names.ROW, mod_names.ANCESTOR_ROW, mod_names.CORE_NAME})
+RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED}) | NAMED
 
 
 @dataclass(frozen=True)
@@ -675,12 +683,16 @@ class Texts:
     text the line got is harmless, and one that says other words is unused.
     A string with donors (`inherit`, `clip_donors`) takes theirs before all
     of that (INHERITED), and any own entry on it is unused, even one that
-    says the same: `prune` deletes it. Every string is recorded in
-    `strings`."""
+    says the same: `prune` deletes it. An object's name (`named`) that
+    would be refused takes the shared Spanish of its name instead
+    (`names`, tools/mods/names.py), and an own entry on one is noted
+    there for its rule. Every string is recorded in `strings`."""
 
-    def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps) -> None:
+    def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps,
+                 names: mod_names.Names | None = None) -> None:
         self.store = store
         self.reviewed = reviewed
+        self.names = names
         self.used: set[tuple[Key, str, str]] = set()
         self.used_reviews: set[keeps.Key] = set()
         self.strings: list[Resolved] = []
@@ -695,7 +707,8 @@ class Texts:
 
     def spanish(self, at: Where, name: str, english: str, partner: Partner | None,
                 voice: Callable[[], str] | None = None,
-                inherit: Callable[[], Inheritance] | None = None) -> str:
+                inherit: Callable[[], Inheritance] | None = None,
+                named: mod_names.Key | None = None) -> str:
         literal = name.endswith(mod_store.LITERAL)
         own = (self.store.literal(at.key, name.removesuffix(mod_store.LITERAL), english)
                if literal else self.store.field(at.key, name))
@@ -742,12 +755,31 @@ class Texts:
         if own is not None:
             self.used.add((at.key, name, own.english))
             if literal or own.english == digest:
+                if named is not None and self.names is not None:
+                    # What the record would take with no entry: its
+                    # partner's Spanish while their English is the same.
+                    self.names.entry(named, own.spanish, at.key in self.store.notes, own.where,
+                                     core_es if core_en == english else None)
                 return done(OWN, own.spanish)
             raise refuse(f'stale own string ({own.where}): its English {own.english}, the '
                          f"mod's {digest} {english!r}", STALE_OWN)
         if failed is not None and failed.reason != NEW_STRING:
             raise failed
         missing = f'no Spanish of ours for {english!r} (english {digest})'
+
+        def shared(message: str, reason: str) -> str:
+            """The name's shared Spanish where its partner gives none,
+            else the refusal the partner's case gives."""
+            if named is None or self.names is None:
+                raise refuse(message, reason)
+            try:
+                found = self.names.lookup(named)
+            except MapError as error:
+                raise refuse(str(error), error.reason) from error
+            if found is None:
+                raise refuse(f'{message}; no row of the layer or an ancestor and no core '
+                             'record names it', reason)
+            return done(found.status, found.spanish)
         if at.unsplit and voice is not None:
             # A line the layer keeps whole needs our own Spanish, which a
             # Spanish clip never takes: it says the clip's text.
@@ -758,7 +790,7 @@ class Texts:
         if core_en is None or core_es is None:
             if voice is not None:
                 return voiced()
-            raise refuse(f'{missing} and the parent has no partner', NEW_STRING)
+            return shared(f'{missing} and the parent has no partner', NEW_STRING)
         if core_en == english:
             return done(CORE, core_es)
         if mod_store.format_only(core_en, english):
@@ -771,13 +803,13 @@ class Texts:
             if found is not None:
                 self.used_reviews.add(found)
                 return done(REVIEWED, core_es)
-            raise refuse(f"{missing}; it differs from the parent partner's {core_en!r} only "
-                         'in format, and the format-reviewed file does not list it',
-                         FORMAT_ONLY)
+            return shared(f"{missing}; it differs from the parent partner's {core_en!r} only "
+                          'in format, and the format-reviewed file does not list it',
+                          FORMAT_ONLY)
         if voice is not None:
             return voiced()
-        raise refuse(f"{missing}, and the parent partner's English is {core_en!r}",
-                     CHANGED_STRING)
+        return shared(f"{missing}, and the parent partner's English is {core_en!r}",
+                      CHANGED_STRING)
 
     def unused(self, excused: set[Key]) -> list[str]:
         """The store's entries and review rows that name no string the build
@@ -1079,8 +1111,12 @@ class Generator:
         self.layer = layout.layer(layer)
         self.maps = maps or Maps(layout, self.layer.id)
         self.source = source or mod_source.load(layout, self.layer.id)
+        try:
+            names = mod_names.Names(layout, self.layer.id, lambda: self.maps.core_names)
+        except mod_names.NamesError as error:
+            raise GenerateError(str(error)) from error
         self.texts = Texts(store if store is not None else mod_store.read(layout, self.layer.id),
-                           mod_store.reviewed(layout, self.layer.id))
+                           mod_store.reviewed(layout, self.layer.id), names)
         self.sources: set[str] = set()
         # The layer's `split` rows on lines its donors split already
         # (`donor_split`), and its `unsplit` rows on lines its donors keep
@@ -1175,7 +1211,11 @@ class Generator:
         # The layer's split-topic rows describe the source, so a fault in
         # them is an error even in a draft (tools/mods/split_topics.py).
         errors: list[str] = split_topics.problems(self.maps, self.source.records)
-        problems = self.maps.own_problems()
+        # So are faults of its name rows (tools/mods/names.py).
+        names = self.texts.names
+        assert names is not None
+        errors += names.table_problems()
+        problems = self.maps.own_problems() + names.entry_problems()
         problems += self.place([item for item in body if isinstance(item, Segment)])
         records = [rec for item in body
                    for rec in (item.records(False) if isinstance(item, Segment) else [item])]
@@ -1802,7 +1842,8 @@ class Generator:
     def object(self, rec: Record, key: str) -> Record:
         """The mod's object with each text field ours or the parent
         partner's; an object the masters lack has no partner, so its text
-        needs our own Spanish."""
+        needs our own Spanish, save a name, which may take its shared
+        Spanish (tools/mods/names.py)."""
         flat = merge.flat_key(rec)
         assert flat is not None
         carried = self.maps.parent_state.flat.get(flat)
@@ -1820,9 +1861,11 @@ class Generator:
                 def partner(name: str = name) -> tuple[str, str]:
                     assert english is not None and carried is not None
                     return get_field(english[0], name), get_field(carried[0], name)
+            kind = mod_names.kind_of(rec) if name == mod_names.FIELD else None
+            named = (kind, text) if kind is not None else None
             set_field(out, name, pending.take(
-                lambda name=name, text=text, partner=partner: self.texts.spanish(
-                    at, name, text, partner), text))
+                lambda name=name, text=text, partner=partner, named=named: self.texts.spanish(
+                    at, name, text, partner, named=named), text))
         pending.done()
         return out
 

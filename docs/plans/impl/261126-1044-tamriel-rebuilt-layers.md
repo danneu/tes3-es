@@ -437,6 +437,18 @@ release folder names may change before the first draft.
 - FU11. `tools/checks/inspector.py#run` drops danmw-inspect's merge warnings
   on a clean exit, so no check log shows them; decide whether a check
   should print or gate them.
+- FU12. `batch-apply` writes an object name as an own entry on its record
+  (`tools/mods/batch.py`), so C14's names pass would give each record its
+  own entry; it needs extract and apply to write one `names` row per
+  English name and kind.
+- FU13. `prune` leaves an own entry on a name that says what its shared
+  source says (pfp has 178, firemoth 8): D6 translates a name once, so it
+  could delete them (`tools/mods/generate.py#prune`).
+- FU14. A row counts as taken only when a build lookup reaches it, so in a
+  draft a record stopped earlier by another refusal (a partner lookup that
+  fails for a reason other than a missing partner) leaves its row looking
+  unused, which stops the draft (`tools/mods/names.py#Names.table_problems`).
+  A static scan of the source, as C4's `split_topics.uses`, would not.
 
 ## Commit progress
 
@@ -447,7 +459,7 @@ release folder names may change before the first draft.
 - [x] C5. feat(mods): keep the TR set out of the bundle's set and checks
 - [x] C6. feat(release): a full release skips drafts and names them
 - [x] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
-- [ ] C8. feat(mods): translate a repeated name once per name and type
+- [x] C8. feat(mods): translate a repeated name once per name and type
 - [ ] C9. feat(cells): gate shared cell parts across a layer chain
 - [ ] C10. feat(checks): lint mod layers against the ancestor glossary
 - [ ] C11. feat(links): check the set's spoken links against English
@@ -654,3 +666,43 @@ release folder names may change before the first draft.
   danmw check cold. `just precommit` took 128 s at the commit before and
   131 s with the drafts in the tree, before the bump, so the drafts do not
   slow core's checks; 203 s after it, with every danmw result cold.
+- C8. The rows are the layer's `names` table (`tools/mods/names.py`):
+  type, English name, Spanish and an optional note. The partner by id
+  comes before every row, after the own entry: D6 lists no partner, and
+  putting the shared sources first would rename records the parent
+  already names. Patch for Purists takes 6 names from partners whose
+  English core renders two ways, so the strict order would refuse them
+  and stop its build (I7).
+- C8. The kind is the record type, and of an Npc its sex
+  (`Npc:female`, `Npc:male`). By type alone core renders 13 names two
+  ways; 7 are NPC names split by sex ("Vampire": "Vampiro", "Vampiresa"),
+  which one row per English name could not serve (GUIDELINES.md#names).
+  By kind, 6 remain, all real splits ("Silver Staff").
+- C8. "Its record's reviewed entry, which needs a note" is read as: an
+  own entry on a name needs a `_note` only where it departs from the
+  shared source, and two unnoted entries on one name must agree. 496 of
+  the shipped layers' 505 own name entries have no note, so the strict
+  reading would stop every shipped layer. A row likewise needs a note
+  only to depart from an ancestor's row or core; one that repeats them,
+  or that no record takes, is a fault even in a draft, as C4's rows are.
+  A row counts as taken when a build lookup reaches it; an object reaches
+  its name lookup unless it is DELETED, which shows no name. An unnoted
+  entry is held to what its record would take without it: its partner's
+  Spanish where their English is the same, else the shared source (found
+  in review).
+- C8. Core's renderings count the translation layer's records alone
+  (`Maps.translation_states`): on Mainland, a TD own entry on a core
+  record is no second core rendering. The text gates read each row once
+  (`tools/mods/store.py#own_texts`, location `names:<kind>:<English>`).
+- C8. PO12 on the real tree: the ten shipped mod layers generate the same
+  built records, shipped records and strings report as before, with the
+  entry rule muted for pfp. The entry rule found two pfp entries,
+  `crate_01_empty_Float` and `crate_01_float_ebon`, saying "Caja flotante"
+  where core's "Floating Crate" and pfp's other two said "Caja flotando".
+  The owner ruled (2026-11-26) "flotante" everywhere, so this commit
+  renames core's and pfp's floating crates and barrels to "Caja flotante"
+  and "Barril flotante".
+- C8. TD's refusals fall from 24,294 to 17,697: 6,654 names take core's
+  one rendering, and 33 wait for a row because core renders the name two
+  ways. PO9, this machine, warm: `Maps.core_names` takes 0.02 s on a layer
+  whose parent is core and 0.21 s on Mainland, against runs of 5 to 33 s.

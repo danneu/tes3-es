@@ -715,9 +715,15 @@ of a topic the parent renames per master takes the row of the layer's
 `split-topics` table (topic, record or `*`, spanish, note with the
 English evidence); the build stops on a use no row
 covers, a row no use needs, and an NPC who answers two Spanish ids of one
-split (tools/mods/split_topics.py, TOOL-0646). The run's build jobs are
-the layer's recorded rebuild: `build` runs only when the records are
-stale (TOOL-0578), then seals their record, and passes unrun when they are
+split (tools/mods/split_topics.py, TOOL-0646). An object's name with no
+own entry and no partner takes the layer's `names` row (type, english,
+spanish, note), a mod ancestor's, or core's one rendering; the build stops
+on a row no record takes, a row that repeats or departs without a note
+from what an ancestor or core gives, and an own entry on a name with no
+`_note` that says other than its record would without it (its partner's
+Spanish, else the shared source; tools/mods/names.py, TOOL-0649). The
+run's build jobs are the layer's recorded rebuild: `build` runs only when
+the records are stale (TOOL-0578), then seals their record, and passes unrun when they are
 current; `pack` does the same for the plugin file (TOOL-0588), and
 writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin file, so
@@ -768,9 +774,10 @@ has:
 - Report: the refusal and strings reports beside the built JSON in
   `tmp/<layer>/`.
 - Fix: write the layer's own Spanish through `just batch-extract` and
-  `just batch-apply` with `--layer`, which write `layers/<layer>/plugins/`.
-  A line on the clip of core's lines with its English, new or moved off
-  its partner's English, takes their Spanish
+  `just batch-apply` with `--layer`, which write `layers/<layer>/plugins/`;
+  an object name, once for every record of its kind, as a row of the
+  layer's `names` table (TOOL-0649). A line on the clip of
+  core's lines with its English, new or moved off its partner's English, takes their Spanish
   (`tools/mods/generate.py#clip_donors`) and follows their split by
   player sex, so an own entry or a `split` or `unsplit` row repeating that
   split is unused: `python3 -m tools.mods.generate prune --layer ID`
@@ -780,7 +787,7 @@ has:
   fingerprint, note). Own Spanish for a line with donors is an `own-text`
   row of `layers/<layer>/overrides.tsv`, which changes what the build
   emits.
-- Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636.
+- Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649.
 
 ### `load-order`
 

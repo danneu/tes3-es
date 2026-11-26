@@ -97,7 +97,7 @@ class Maps:
         'registries', 'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back',
         'parent_dialogue', 'english_files', 'spanish', 'parent_plugins', 'parent_files',
         'english_state', 'parent_state', 'erased_topics', 'spanish_clips', 'clip_owners',
-        'clip_partners', 'parent_said')
+        'clip_partners', 'parent_said', 'translation_states', 'core_names')
 
     def sibling(self, layer: str) -> Maps:
         """The maps of another layer of the same parent, sharing every cache
@@ -513,6 +513,39 @@ class Maps:
     @cached_property
     def parent_state(self) -> merge.State:
         return merge.load(self.english_files + self.parent_files)
+
+    @cached_property
+    def translation_states(self) -> tuple[merge.State, merge.State]:
+        """The translation layer's English and Spanish merged states
+        (`translation`): the parent's own when the parent is it, else the
+        load-order prefix of the parent's files that ends with it, so no
+        mod ancestor's records count."""
+        if self.parent == self.translation:
+            return self.english_state, self.parent_state
+        english = spanish = 0
+        for item in self.layout.ancestry(self.translation):
+            english += len(item.masters) + (item.mod is not None)
+            spanish += len(self.layout.plugin_dirs(item.id)) + (item.overlay is not None)
+        files = self.english_files[:english]
+        return merge.load(files), merge.load(files + self.parent_files[:spanish])
+
+    @cached_property
+    def core_names(self) -> dict[tuple[str, str], frozenset[str]]:
+        """(name kind, English name) -> every Spanish name the translation
+        layer's live records of that kind and English name show
+        (tools/mods/names.py, plan/261126-1044/D6)."""
+        from tools.mods import names  # it imports this module
+        english, spanish = self.translation_states
+        found: dict[tuple[str, str], set[str]] = defaultdict(set)
+        for flat, (rec, _file) in english.flat.items():
+            shown = spanish.flat.get(flat)
+            kind = names.kind_of(rec)
+            if shown is None or kind is None:
+                continue
+            name, spanish_name = str(rec.get('name') or ''), str(shown[0].get('name') or '')
+            if name and spanish_name:
+                found[(kind, name)].add(spanish_name)
+        return {key: frozenset(value) for key, value in found.items()}
 
     def parent_order(self, topic: str) -> tuple[list[merge.Line], dict[str, int]]:
         """A topic's live lines in the parent's merged order and each one's

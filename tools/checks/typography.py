@@ -480,6 +480,7 @@ def mod_texts(layer: str) -> Iterator[Text]:
         english[(engine_fold(row['key']), f'{name}\t{mark}')] = row['english']
     for item in own:
         yield Text(item.location, item.field, item.spanish,
+                   item.english_text if item.english_text is not None else
                    english.get((engine_fold(store.show_key(item.key)),
                                 f'{item.field}\t{item.english}')))
 

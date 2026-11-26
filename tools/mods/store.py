@@ -457,19 +457,37 @@ class OwnText:
     field: str       # `name`, `rank_names[2]`, `text:literal`
     spanish: str
     english: str     # the fingerprint, or the English literal
+    # The English itself, where no strings-report row holds it: a row of
+    # the layer's `names` table (tools/mods/names.py).
+    english_text: str | None = None
+
+
+# The location of a `names` row's text: `names:<kind>:<English name>`.
+NAMES_LOCATION = 'names'
 
 
 def own_texts(layout: Tree, layer: str) -> list[OwnText]:
-    """Every string the layer's store owns (plan I5: core's text gates read
-    them as they read core's records)."""
+    """Every string the layer's store owns, and each row of its `names`
+    table once (plan I5: core's text gates read them as they read core's
+    records)."""
+    from tools.mods import names  # it imports the generator's maps
     found = read(layout, layer)
     shown: dict[Key, str] = {}
     for _path, topic, rec in found.records:
         if rec.get('type') != 'Dialogue':
             rid = rec.get('id') or rec.get('effect_id') or rec.get('skill_id') or ''
             shown[store_key(rec, topic)] = f'{rec["type"]}:{rid}' if rid else str(rec['type'])
-    return [OwnText(shown[own.key], own.key, own.field, own.spanish, own.english)
-            for own in found.owned()]
+    out = [OwnText(shown[own.key], own.key, own.field, own.spanish, own.english)
+           for own in found.owned()]
+    try:
+        rows = names.read(layout, layer).rows
+    except names.NamesError as error:
+        raise StoreError(str(error)) from error
+    for row in rows:
+        out.append(OwnText(f'{NAMES_LOCATION}:{row.kind}:{row.english}',
+                           (NAMES_LOCATION, row.kind, row.english), names.FIELD, row.spanish,
+                           fingerprint(row.english), row.english))
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1700,3 +1700,11 @@ Rule: no release ships a draft mod layer or a layer that loads on one (`tools/bu
 Why: the Tamriel Rebuilt drafts stay on master for months while they are translated, and refusing every full release meanwhile would freeze the shipped set (plan/261126-1044/Q9). A layer on a draft masters the draft's plugin, so its zip would not load alone.
 
 Rejected: no full release until the drafts leave draft; the drafts on a long-lived branch, which drifts from master's tools and core text (plan/261126-1044/Q9); running a draft head's checks, which judge nothing that ships and could stop the release.
+
+## TOOL-0649. A mod layer names a repeated object once per English name and kind (2026-11-26, plan/261126-1044/D6)
+
+Rule: an object's `name` that neither its own entry nor its parent partner gives takes the layer's `names` row, else the nearest mod ancestor's, else core's one rendering of that kind (an Npc's by sex); two renderings wait for a row (tools/mods/names.py). Even a draft refuses a row no record takes, given twice, of no kind, or repeating or departing unnoted from the next source. An unnoted own entry gives what its record would take without it; two with nothing to match agree.
+
+Why: Tamriel_Data gives thousands of containers a few hundred names, and per-record entries drift (plan/261126-1044/RI6), as pfp's "Floating Crate" already has. Spanish genders NPC names.
+
+Rejected: the shared sources before the partner (renames records the parent names); a note on every own entry (shipped entries lack one); rows departing from core unnoted.
