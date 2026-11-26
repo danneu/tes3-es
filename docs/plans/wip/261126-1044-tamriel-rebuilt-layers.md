@@ -1,0 +1,380 @@
+# Spanish for Tamriel_Data and Tamriel Rebuilt
+
+Draft, 2026-11-26. This plan covers research/3 roadmap B2. The owner put
+Tamriel Rebuilt first and cleared the permission question (research/3/D1).
+
+## Outcome and evidence
+
+A player can use Tamriel_Data in Spanish on core, then add TR_Mainland
+and optionally TR_Factions. Each English plugin stays installed. The
+Spanish files preserve the quests, dialogue choices and world of that
+English installation. All player-facing plugin text and supported
+OpenMW Lua text have Spanish coverage, including books and place names.
+
+The counts below come from the dumps in `tmp/t10/` (research/3/F16)
+unless an entry says otherwise.
+
+- E1. The headers give the chain. TD masters the three game masters.
+  Mainland adds TD. Factions and the Firemoth remover each add Mainland.
+  The plan targets TR 26.11.19 (readme title "BUILD 26.11.19 (Poison
+  Song Patch 3)", metadata 26.11.19, Mainland header "26.11a"). Its
+  records match 26.11.01's, on which F16 counted, except the header text
+  (research/3/F17). The TD header says 26.08 and its metadata 12. Pin
+  the exact bytes and cite the readme title in player notes. The live
+  English sources sit at `references/mods/<layer id>/`
+  (`tools/layout.py#Tree.source`); an older release kept for a re-pin
+  diff sits beside it as `<layer id>@<version>/`.
+- E2. F16 counts 0.74 million new words in TD and 1.94 million in
+  Mainland, about 2.8 times the base game. Its size script counts
+  distinct strings. Translation work also includes repeated strings whose
+  speakers or senses differ.
+- E3. F16 estimates script text from source patterns. Use the draft
+  string and refusal reports for plugin work. Inventory the active Lua
+  contexts and displayed literals separately.
+- E4. Mainland writes 13,757 lines under 416 master topics core renames
+  and 167 lines under TD topics. TD writes 953 lines under renamed
+  topics and Factions 128. In the F16 replay with English TD and TR
+  after core, 433 renamed English topics stand. With both before core,
+  none stands. Neither order supplies the missing Spanish lines.
+- E5. A mod layer declares no plugin directories. The maps reject a mod
+  parent and read the parent's alignment and English master dumps.
+  Headers admit only known English masters and add a parent's Spanish
+  file only when a record takes text from it. A rider needs a
+  translation-layer parent, and `after` names only a mod layer of the
+  same parent. See `tools/layout.py#Tree`, `tools/mods/renames.py#Maps`,
+  `tools/mods/generate.py#Generator.header` and `tools/mods/pack.py#fill`.
+- E6. The one-level generator pairs an INFO or places it under its
+  mapped topic. A new INFO on a topic with several Spanish IDs needs a
+  unique holder, and a script argument needs a single target. Core
+  splits two topics by master: "business" ("negocio", "asuntos") and
+  "hire guards". Mainland writes 267 lines under "business", all new,
+  and 16 result scripts call AddTopic "business". The build refuses each
+  today. No file writes a line under "hire guards". One TD test script,
+  `T_ScTest_TopicsTR3`, calls AddTopic for both. Mainland's lines belong
+  to Hlaalu quest givers, as Morrowind's "negocio" lines do. Tribunal's
+  "asuntos" belongs to Dovor Oren. DEC-0176 lets a split stand only
+  while each topic is reachable and no speaker answers both.
+  See `layers/core/topics.tsv`, `tools/mods/renames.py#Maps.info`,
+  `tools/mods/renames.py#Maps.topic` and `tools/mods/generate.py#hidden_ids`.
+  The overlay deletes an English dialogue ID when its own English source
+  writes that dialogue and its generated body omits it. So every English
+  file that writes dialogue needs its own overlay. See
+  `tools/mods/overlay.py#records`, `tests/test_overlay.py#RecordsTests`
+  and `tests/test_mod_layer.py#DialogueOrderTests`.
+- E7. A file name does not identify a TR version. The source pin checks
+  bytes at build time. An installed overlay can outlive its English pin.
+  See `tools/mods/source.py#located`.
+- E8. The remover holds land, 13 cells, and one start script that shows
+  nothing. It writes no dialogue. Its two named cells, Firemoth Legion
+  Fort and Sulfurwatch Keep, carry names Mainland gives its exteriors.
+  A `.cel` row maps a name, whatever record holds it (TOOL-0635). The
+  remover asks to load after Siege at Firemoth. TR's Lua warning names
+  an English Firemoth plugin it finds loaded without the remover.
+- E9. The draft survey found 72 interior name parts shared with core.
+  Apply the owner's cross-layer cell rule before translating cells.
+- E10. The term store resolves ancestry. The mod check set already checks
+  learnable topics. It lacks core's full glossary and link checks. See
+  `tools/terms/term_store.py#Store` and `tools/checks/runner.py#mod_commands`.
+- E11. Mod string units group by count. The store keys text by record
+  and field. TD's 6,744 containers use 529 distinct names. See
+  `tools/mods/strings.py#units` and `tools/mods/store.py#store_key`.
+- E12. Mod assembly copies plugins, companions and audio, and no Lua
+  asset. Bundle assembly includes every shipped standalone mod layer
+  and copies core's riders. No shipped folder holds a Lua script today.
+  See `tools/mods/release.py#assemble` and
+  `tools/build/release.py#assemble_bundle`.
+- E13. Pins and own entries hold fingerprints. A fingerprint cannot
+  supply the old words for a re-read. See `tools/mods/source.py#repin`
+  and `tools/mods/store.py`.
+- E14. The draft traced 824 TD book IDs directly from Mainland. Indirect
+  placements can increase that count. Use this only to order the work.
+- E15. The TR files and our other mods change the same records in
+  different ways (keys by `tools/mods/source.py#keyed`, 2026-11-26).
+  Expansion Delay and TD each add other filters to 4 "solstheim" lines.
+  Patch for Purists and TD differ on 3 factions and 12 lines. Patch for
+  Purists and Factions differ on 2 factions, 4 books, a cell and 10
+  lines. Our overlays restate every such record, so the overlay order
+  alone decides the winner. The launcher loads an `.esm` before every
+  `.esp`, so in English Expansion Delay wins over TD, and Factions over
+  Patch for Purists. All our overlays are `.esp` files. A TR block
+  pasted after the bundle's block puts TD's overlay after Expansion
+  Delay's, which reverses the English winner on those 4 lines.
+- E16. TD's own download ships Polish and French catalogs beside its
+  English one, in the folder D11 targets. TD and TR each ship a Lua
+  menu script that warns from the loaded content list.
+
+## Decisions
+
+- D1. Use tamriel-data on core for `Tamriel_Data.esm`, tamriel-rebuilt
+  on tamriel-data for `TR_Mainland.esm`, and tamriel-rebuilt-factions on
+  tamriel-rebuilt for `TR_Factions.esp`. The layers mirror the English
+  master graph (E1). A Spanish plugin whose parent is a mod layer
+  masters that parent's plugin even when it takes no text from it, so
+  the engine refuses it alone or out of order. Keep PfP and Expansion
+  Delay optional.
+- D2. A mod layer may build on a mod layer whose English mod its own
+  English mod masters. This lifts plan/261104-1048/D10. Derive each
+  child's inputs from one ordered ancestry. Each ancestor, core or mod,
+  gives the same things: its English files, its winning Spanish records
+  with their English partners, INFO identities, splits and order, and
+  its registries, terms, cell names and placed references. No reader
+  asks which kind of parent it has. Checks and build freshness use the
+  same ancestry. Validate the English parent edge against the child's
+  actual header. A child loads after every layer an ancestor loads
+  after. Keep that order separate from masters.
+- D3. Keep Spanish topic IDs (Q6). Reuse one-level INFO placement,
+  script rewriting and source-local English ID deletion (E6). Carry
+  those rules through D2. For a topic core splits, a paired line keeps
+  its pair. The layer records one destination for each split topic it
+  writes under, with the English evidence. A line or call may record
+  another. The build refuses a use with no record and a record no use
+  needs. It never chooses the first registry row. The split must still
+  satisfy DEC-0176 on the whole set. Journal, Greeting, Persuasion and
+  Voice keep their engine IDs.
+- D4. The remover gets no layer. It writes no dialogue, and Mainland's
+  cell companion covers both of its names (E8). PO6 proves it. If PO6
+  fails, the remover gets a rider layer and RI4 falls. Support official
+  Firemoth with the remover and its Spanish rider. Leave the official
+  plugin and rider off in the normal TR install.
+- D5. Check TR with core alone and with the recommended PfP and Expansion
+  Delay layers. Keep Rebirth outside this set. This slice needs no
+  general install-set manager.
+- D6. Translate a repeated object name once per English name and record
+  type. A name takes, in order: its record's reviewed entry, which needs
+  a note; its layer's row; an ancestor mod layer's row; the one Spanish
+  every core record of that type and English name shows. A name with
+  none of these, or with two core renderings, needs a row. Keep lines
+  and book bodies per record.
+- D7. Settle names, terms, cells and topic IDs across the chain before
+  writing prose that uses them. Check shared cell parts before the first
+  cell pass. Record justified differences in kind (DEC-0631).
+- D8. Use reviewed batch runs as in docs/DEVELOPMENT.md#a-batch-run.
+  Opus writes and verifies prose. Keep each quest's journal, name and
+  related lines together. Assign shared lines once. Group remaining
+  dialogue by topic and preserve whole books. Prove extraction and apply
+  cover each selected field once, including shared quest lines. Sweep
+  each prose run for player-sex agreement.
+- D9. Review changed master text against its previous English and
+  Spanish. Share the word diff with plan/261113-1846/D7 if available.
+- D10. Judge errata on the winning English chain for each layer. Carry
+  or yield each affected record by the existing errata rules.
+- D11. Ship Spanish for the TamrielData and TamrielRebuilt Lua contexts
+  in their respective folders. Check keys and substitutions against the
+  English assets from the pinned downloads. The pin covers only the
+  plugin today (`tools/mods/source.py#load` hashes that one file), so
+  every English file a layer translates beyond it, such as an
+  `l10n/*/en.yaml`, joins the pin, and a mismatch fails the build as a
+  plugin mismatch does. TR 26.11.19 changed only such files (F17), so a
+  plugin-only pin would have missed the whole release. Prove locale lookup in
+  OpenMW (research/3 H2 and T2). Account for displayed text outside
+  those catalogs before declaring coverage.
+- D12. Before replacing a pin, compare against the outgoing English.
+  Report added, changed and removed strings. Show old English, Spanish
+  and new English for changes. Carry a moved entry only after reviewing
+  its identity and context. A shared string alone cannot identify a move.
+- D13. Start all three layers as drafts. Release TD and Mainland together
+  when complete and the owner asks. Give each a separate optional Nexus
+  file. Ship Factions in Mainland's folder, switched off. Exclude all
+  three from the bundle and its configuration. Ship the Lua version
+  warning with Mainland and enable it through the documented install.
+- D14. The overlays load in the order of their English files: PfP, TD,
+  Mainland, Factions, then Expansion Delay (E15). The layers declare
+  that order. `layer-clash` judges every record two layers of the set
+  write. Each release folder's notes and paste block give that order.
+  Q7 decides how a player with Expansion Delay gets it.
+
+## Invariants
+
+- I1. Each shipped overlay names its English plugin and required Spanish
+  ancestry as masters. Each size matches the file the player installs.
+  No optional sibling becomes a required master.
+- I2. The English chain owns game logic and world records. Translation
+  preserves winning values, deletions and order, apart from documented
+  project transformations and approved deviations (DEC-0612).
+- I3. Every surviving English INFO has its intended Spanish counterpart
+  under the right topic, including approved splits. Deleted lines stay
+  deleted. No obsolete English topic survives the supported load orders.
+- I4. Each rewritten topic argument selects the intended live topic.
+- I5. Repeated names follow D6.
+- I6. A shared English cell part has a consistent Spanish rendering
+  across the chain, except for declared differences in kind.
+- I7. Existing installations without TR keep their previous outputs.
+- I8. Where two layers of the TR set write one record, the documented
+  order leaves the record the English order leaves (D14).
+
+## Proof obligations
+
+- PO1. Build and pack a three-level mod chain from clean inputs. Include
+  an ancestor-only name, new topic, paired INFO, placed reference and a
+  child that inherits no text. Inspect packed masters and sizes. Refuse
+  a missing English parent edge. Edit an ancestor translation and rebuild
+  the leaf through its normal entry point. Its output must reflect the
+  edit. Exercise a TD-only installation as well. (I1)
+- PO2. Replay the supported overlay order with English files anywhere
+  after their masters and before their overlays. Include Mainland before
+  and after core, and between TD's English and Spanish files. Compare
+  the resulting winning records, dialogue order and deletions with the
+  intended chain. Reuse the master filter in
+  `tools/checks/load_order.py#places`. The combined check currently
+  collects siblings through `tools/checks/load_order.py#combined`.
+  (I2, I3)
+- PO3. Exercise a repeated name, each source of D6's order, a justified
+  exception, two core renderings of one name and an unused row. Check
+  the names in generated records. (I5)
+- PO4. Extend the existing erased-topic and learnability checks. Exercise
+  a core rename, a TD rename and a Mainland-only rename in the Factions
+  chain. Keep an unrelated live topic and its lines intact. Catch an INFO
+  lost or moved to the wrong live topic. Cover AddTopic of a plain and
+  of a split topic in both Script and INFO results, with the E6 records.
+  A wrong but live destination must fail. So must a split-topic use with
+  no recorded destination, a stale record, and a speaker who answers
+  both halves of a split. (I3, I4)
+- PO5. Reject an inconsistent cell part across two layers. Accept a
+  justified difference. Verify the effective name on the shipped chain.
+  (I6)
+- PO6. Replay TR alone, then TR with Siege, its Spanish rider and the
+  remover in the documented order. Check both cell names in the game
+  and confirm the remover's world and script changes still win.
+- PO7. Require passing layer checks and the release checks for the TR set,
+  including load-order, layer-clash, merge-order and errata. Require
+  zero findings under live-layer rules. A draft status cannot prove this
+  (see `tools/checks/runner.py#is_draft`). Verify the
+  two release folders, their config blocks and the Factions switch.
+  Check bundle files and config with the completed layers present.
+  Exclude English plugins from all Spanish packages.
+- PO8. On each draft inventory refusals by kind and reason and record
+  errata outcomes. Read every yielded record. Reconcile names, cells,
+  topics, lines, scripts, books and remaining shown fields against their
+  respective sources. Require zero unexplained omissions at completion.
+- PO9. Measure the same build and check commands on the same inputs
+  before and after tooling changes. Record machine, cache state and
+  elapsed time. Measure draft TR cost separately. A draft that slows
+  the checks of the other layers does not land until that is fixed.
+- PO10. Load the packaged files in OpenMW in both orders of PO2, with
+  and without Factions. Compare the surviving dialogue against its
+  English source and expected Spanish mapping. Exercise both Lua
+  contexts with Spanish preferred, including substitutions. Trigger
+  the version guard with a mismatched marker and verify the warning
+  names the pin. Use a marker the shipped overlay cannot mask. Matching
+  markers must leave play uninterrupted.
+- PO11. In game, verify a town and interior, a renamed master topic and
+  the topic its TR line teaches, a quest name and journal, a TD item,
+  spell effect and book, and a Factions quest line. Record the cells
+  and actions that reproduce each observation.
+- PO12. Compare existing generated records, packed plugins, errata and
+  release-folder contents on the same pins across each tooling change.
+  (I7)
+- PO13. Exercise re-pinning with a changed literal, an addition, a
+  removal, a unique move and two identical strings on different records.
+  Keep the old evidence available through review. No ambiguous move
+  may automatically acquire another record's Spanish.
+- PO14. Compare spoken links against English for every line the set
+  ships, including links a new Spanish ID creates in existing core
+  lines. Reject dead targets, conflicting IDs, unsafe prefixes and
+  links with no intended responding speaker, at batch apply and in the
+  built set (TODO.md, DEC-0173, DEC-0075, DEC-0076).
+- PO15. Replay the set with PfP and Expansion Delay in the order of D14
+  and in the order a paste after the bundle gives. The E15 records must
+  end as the English order leaves them in the first, and the second
+  must fail or be ruled out by Q7's answer. Every record two layers of
+  the set write has a `layer-clash` verdict. (I8)
+
+## Delivery order
+
+1. Record the PO9 baseline. Prove the ancestry and split-topic cases on
+   small fixtures. Build the three pinned drafts and inventory their
+   refusals (PO8).
+2. Put the term, topic, link and cell checks in the batch path before
+   their first runs. Complete names and topic registries from TD through
+   Factions. Verify that the glossary sees ancestor terms in child text.
+3. Review changed master records. Translate quests, remaining dialogue,
+   script literals and books in reviewed units. Check each pass on its
+   own fields. Run full mod coverage after the books and remaining fields.
+4. Prove both Lua contexts and the version warning from the installed
+   folders. Verify release contents, replay and in-game behavior before
+   retiring the drafts. Prepare the Nexus TR section and versioned notes.
+
+## Owner decisions
+
+- Q1. Selected (owner, 2026-11-26): B, the Lua version check.
+- Q2. Selected (owner, 2026-11-26): the TR layers stay out of the bundle.
+- Q3. Selected (owner, 2026-11-26): build the cell-part gate before the cell pass.
+- Q4. Selected (owner, 2026-11-26): release both layers together, each complete.
+- Q5. Selected (owner, 2026-11-26): optional files on the tes3-es page.
+- Q6. Selected (owner, 2026-11-26): proceed with Spanish topic ids; TR does not wait on D10.
+- Q7. How a player with Expansion Delay gets D14's order. Q2 has
+  each TR block pasted after the bundle's block, which loads TD's
+  overlay after Expansion Delay's (E15). Recommendation: TD's notes
+  tell that player to move the Expansion Delay line below the TR lines,
+  and the Lua check of Q1 warns while the order is wrong. Worst case: a
+  player who skips both gets TD's filters on 4 Solstheim rumor lines.
+  Rejected: an accepted risk with no warning, which leaves a silent
+  logic change; commented TR lines inside the bundle's block, which
+  ties each bundle release to the TR zips and has the player paste it
+  again.
+  Selected (owner, 2026-11-26): the note and the Lua warning.
+- Q8. What else the Lua check of Q1 covers. Q1 names the TR
+  version alone. Recommendation: the check ships in TD's folder, guards
+  TD's pin as it does Mainland's, and warns when an English file of the
+  set loads without its Spanish plugin. That turns AR2 and AR5 from a
+  note into a warning. Worst case: a false warning on a renamed file,
+  which the player can dismiss. Rejected: notes alone for TD's version
+  and for a missing partner, which leaves both failures silent.
+  Selected (owner, 2026-11-26): widen the check as recommended.
+
+## Out of scope
+
+- OOS1. Spanish voice recording. Keep English mod audio with Spanish text.
+- OOS2. Other projects that consume TD.
+- OOS3. Vanilla engine and MWSE localization.
+- OOS4. TR development plugins and TRMusic.
+- OOS5. Translating text embedded in book art. FU1 inventories it.
+- OOS6. Writing the player's load order. Document the tested order.
+
+## Accepted risks
+
+- AR1. A hotfix that leaves the guard's markers intact can pass silently.
+  The exact supported pin belongs in the notes and paste block.
+- AR2. Loading English TR with TD Spanish alone can lose renamed-topic
+  lines. The notes require Mainland Spanish whenever English TR is active.
+- AR3. Exact matches with core cover little of the prose (research/3/F16).
+- AR4. F16 estimates workload. Draft reports and installed coverage
+  determine completion.
+- AR5. English Factions with its Spanish rider left off brings back 11
+  English topics with 128 lines (E4). The notes say to switch the rider
+  on with the English file, as core's riders do.
+
+## Rejected ideas
+
+- RI1. A single TD and TR layer would prevent standalone TD use.
+- RI2. A sibling donor would leave the Spanish parent dependency implicit.
+- RI3. Waiting for research/3/D10 would delay this work despite Q6.
+- RI4. A remover layer would duplicate the names PO6 checks.
+- RI5. Folding Factions into Mainland would require the optional add-on.
+- RI6. Independent entries for every repeated name allow accidental drift.
+- RI7. Choosing a split topic's destination at each use from context
+  alone leaves 283 unrecorded judgments nobody can check (E6, D3).
+- RI8. Rewriting AddTopic of a split topic to add every Spanish ID.
+  DEC-0176 already makes each half reachable by its own lines.
+
+## Not established
+
+- The TR version label. E1's three labels disagree.
+- E9 and E14. Their scratch scripts were not kept, and nobody reran them.
+- The Spanish destination of each split-topic use. E6 gives the
+  evidence for "negocio". The names pass records the rows.
+- The locale OpenMW picks for a mod's Lua context (research/3 T2).
+- Whether a `.cel` row shows on the remover's two cells in game (PO6).
+- Which marker of a TR version the overlay cannot mask (PO10).
+
+## Implementation discretion
+
+How a layer declares the chain, the name rows and a split topic's
+destination. Where each new check lives. The unit sizes of D8. Where
+D12 keeps the outgoing English. The guard's markers. Layer IDs and
+release folder names may change before the first draft.
+
+## Follow-ups
+
+- FU1. Read TD's book art and identify images that contain English words.
+- FU2. Capture a TR Nexus screenshot once the layers ship.
