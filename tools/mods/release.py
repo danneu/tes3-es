@@ -16,8 +16,8 @@ lines play, so none shadows one of core's (tools/checks/voice_text.py).
 It ships no ini text, font or other assets: those are core's. A plugin
 that would do nothing ships nowhere (`shipped`, plan/261113-0850/D13).
 `just release` checks, assembles, records and zips it
-(tools/build/release.py); a draft layer is refused there (plan D6 of
-docs/plans/20261023-pfp-replacement-layer.md).
+(tools/build/release.py); a draft layer, and one on a draft, ships in no
+release there (tools/build/release.py#unreleased).
 """
 from __future__ import annotations
 

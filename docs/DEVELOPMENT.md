@@ -140,7 +140,8 @@ Only when the owner asks. Every layer shares core's version.
    not `just precommit`; commit.
 2. `just release`, which runs the full set again and reuses nothing:
    every layer and the `tes3-es-completo` bundle must
-   come out `clean`. It stops if the Nexus description's example load
+   come out `clean`. A draft mod layer, and one on a draft, is
+   `skipped` and named instead (TOOL-0648). It stops if the Nexus description's example load
    order is not the bundle's block (TOOL-0616). Commit the `releases.tsv` rows it writes, and push.
 3. Write the notes from `git log v<previous>..`: what a player would
    notice, a section per layer, Spanish first and the English under a

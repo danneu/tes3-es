@@ -677,6 +677,12 @@ class Tree:
         """The layers with a release folder of their own, in tree order."""
         return [layer for layer in self.ordered() if not layer.in_parent]
 
+    def draft_of(self, name: str | None = None) -> Layer | None:
+        """The first draft of the layer's ancestry, root first, the layer
+        itself included, or None. A layer on a draft ships nothing either:
+        its plugin masters the draft's (plan/261126-1044/D15)."""
+        return next((layer for layer in self.ancestry(name) if layer.draft), None)
+
     def loads_after(self, name: str | None = None) -> list[Layer]:
         """The mod layers a mod layer loads after: those its `after` names
         and theirs, in tree order (plan D7); none for any other layer."""

@@ -592,7 +592,7 @@ Rejected: a receipt per layer, which the gate would pass with core's alone; skip
 
 ## TOOL-0481. Draft mod layers and implicit core text (2026-10-23)
 
-Rule: a mod layer's `[mod] draft = true` makes its build emit every record it can and write the rest, each with a named reason, to `tmp/<layer>/<plugin>.refused.tsv`; without it any refusal fails the build. A draft's `<layer>:<check>` rows print their counts as `draft` and gate nothing, but a crash or a failed build still fails the run; `just release` refuses a draft. A visible string with no text row takes the parent partner's Spanish while their English is equal. The pin keys exterior cells and path grids by grid. Amends TOOL-0480.
+Rule: a mod layer's `[mod] draft = true` makes its build emit every record it can and write the rest, each with a named reason, to `tmp/<layer>/<plugin>.refused.tsv`; without it any refusal fails the build. A draft's `<layer>:<check>` rows print their counts as `draft` and gate nothing, but a crash or a failed build still fails the run; no release ships a draft (TOOL-0648). A visible string with no text row takes the parent partner's Spanish while their English is equal. The pin keys exterior cells and path grids by grid. Amends TOOL-0480.
 
 Why: Patch for Purists is built in phases (`docs/plans/20261023-pfp-replacement-layer.md`), and a partial plugin must not hide what it leaves out; a row per string core already translates is noise.
 
@@ -1692,3 +1692,11 @@ Rule: a mod layer declaring `[mod] bundle = false` heads a set, and every layer 
 Why: the owner keeps the Tamriel Rebuilt layers out of the bundle (plan/261126-1044/Q2); their drafts would ship in it and slow every commit's checks (plan/261126-1044/PO9).
 
 Rejected: listing the bundle's layers in core's `layer.toml` (a second edit per mod layer); a general install-set manager (plan/261126-1044/D5).
+
+## TOOL-0648. A full release skips each draft and names it (2026-11-26, plan/261126-1044/D15)
+
+Rule: no release ships a draft mod layer or a layer that loads on one (`tools/build/release.py#unreleased`, `tools/layout.py#Tree.draft_of`). The bare `just release` ships the rest and the bundle, prints a `skipped` line for each, leaves each out of the bundle and of `just publish`'s zips, and runs no check of a draft head's set. A release that names one refuses it before any check. Amends TOOL-0481.
+
+Why: the Tamriel Rebuilt drafts stay on master for months while they are translated, and refusing every full release meanwhile would freeze the shipped set (plan/261126-1044/Q9). A layer on a draft masters the draft's plugin, so its zip would not load alone.
+
+Rejected: no full release until the drafts leave draft; the drafts on a long-lived branch, which drifts from master's tools and core text (plan/261126-1044/Q9); running a draft head's checks, which judge nothing that ships and could stop the release.

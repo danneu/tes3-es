@@ -68,8 +68,9 @@ mod layer now builds, packs and is checked on a mod layer (TOOL-0643,
 TOOL-0644), its errata judged on its English chain (TOOL-0645), and each
 use of a topic core splits by master goes where its `split-topics` row
 says (TOOL-0646). A `bundle = false` layer heads a set the bundle and
-core's checks leave out (TOOL-0647). Next: its `## Commit progress` from
-plan/261126-1044/C6, a full release that skips drafts and names them; the
+core's checks leave out (TOOL-0647), and a full release skips each draft
+and names it (TOOL-0648). Next: its `## Commit progress` from
+plan/261126-1044/C7, the Tamriel_Data, Mainland and Factions drafts; the
 doc's task ledger holds the rest.
 
 ## Open owner calls

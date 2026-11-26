@@ -38,6 +38,12 @@ Every layer is decided before anything is written: one refusal writes no
 zip and no row, and one dirty layer makes a clean one dirty too, since
 the layers share one version. Only the exact zip being written is replaced. The last
 lines name each layer's outcome.
+
+A draft mod layer, and a layer that loads on one, ships in no release
+(`unreleased`, plan/261126-1044/D15): the bare form skips each, names it on
+a `skipped` line and leaves it out of the bundle, and runs no check of a
+draft head's set, which ships nothing. A release that names one refuses it
+before any check.
 """
 from __future__ import annotations
 
@@ -54,7 +60,7 @@ import sys
 import zipfile
 
 from tools.build import companions, fallback
-from tools.layout import Tree, tree
+from tools.layout import Layer, Tree, tree
 from tools.mods import release as mod_release
 from tools.tree import cel_files, cell_table, keeps
 from tools.video import build as video_build
@@ -74,6 +80,7 @@ CLEAN = 'clean'
 UNCHANGED = 'unchanged'
 DIRTY = 'dirty'
 REFUSED = 'refused'
+SKIPPED = 'skipped'
 
 
 @dataclass(frozen=True)
@@ -315,7 +322,8 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     every zip's content of the bundle's set and nothing more
     (plan/261111-1730/D5, plan/261126-1044/D13): the root layer's folder,
     each mod layer of its set's plugin, errata and clips
-    (tools/layout.py#Tree.below, tools/mods/release.py#copy_audio), with
+    (tools/layout.py#Tree.below, tools/mods/release.py#copy_audio) but a
+    draft's and those on one (`unreleased`), with
     the bundle's own LEEME.txt and
     a paste block whose content= lines keep the zips' blocks' order. The
     root's riders (`copy_riders`) come last, commented out, so one a player
@@ -329,7 +337,8 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     copy_translation(layout, root.id, folder)
     content = layout.shipped(root.id)
     for item in layout.below(root.id):
-        plugins = [] if item.in_parent else mod_release.shipped(layout, item.id)
+        plugins = [] if item.in_parent or unreleased(layout, item.id) \
+            else mod_release.shipped(layout, item.id)
         if not plugins:
             continue
         for plugin in plugins:
@@ -454,6 +463,9 @@ def stage(layout: Tree, layer: str) -> Staged:
     if item.in_parent:
         raise ValueError(f'layer {item.id} ships inside the folder of {item.parent}; '
                          f'release {item.parent}')
+    why = unreleased(layout, item.id)
+    if why is not None:
+        raise ValueError(f'layer {item.id} ships in no release: {why}')
     folder = layout.tmp(item.id) / 'release' / item.release
     shutil.rmtree(folder, ignore_errors=True)
     if item.mod is not None:
@@ -486,10 +498,27 @@ def stage_bundle(layout: Tree, name: str) -> Staged:
     return Staged(name, name, root.version, folder, content_hash(folder))
 
 
+def unreleased(layout: Tree, layer: str) -> str | None:
+    """Why no release ships the layer, or None when one may: it is a draft,
+    or loads on one (tools/layout.py#Tree.draft_of, plan/261126-1044/D15)."""
+    draft = layout.draft_of(layer)
+    if draft is None:
+        return None
+    if draft.id == layout.layer(layer).id:
+        return 'a draft ([mod] draft = true in its layer.toml)'
+    return f'it loads on the draft {draft.id}'
+
+
+def releasable(layout: Tree) -> list[Layer]:
+    """The layers a bare `just release` zips: those with a folder of their
+    own (tools/layout.py#Tree.released) that `unreleased` passes."""
+    return [item for item in layout.released() if unreleased(layout, item.id) is None]
+
+
 def units(layout: Tree) -> list[tuple[str, str]]:
     """What a bare `just release` ships, as (row key, zip name): every
-    layer with a folder of its own, then the bundle when the tree has one."""
-    found = [(item.id, item.release) for item in layout.released()]
+    `releasable` layer, then the bundle when the tree has one."""
+    found = [(item.id, item.release) for item in releasable(layout)]
     bundle = layout.bundle()
     return found + ([(bundle, bundle)] if bundle else [])
 
@@ -532,23 +561,31 @@ def main(argv: list[str] | None = None,
     args = parse(argv)
     layout = tree()
     try:
-        selected = [layout.layer(args.layer)] if args.layer else layout.released()
-        for item in selected:
+        # Each refusal comes before the checks, which take minutes.
+        if args.layer:
+            item = layout.layer(args.layer)
             if item.in_parent:
-                # Before the checks, which take minutes.
                 raise ValueError(f'layer {item.id} ships inside the folder of {item.parent}; '
                                  f'release {item.parent}')
-        drafts = [item for item in selected if item.draft]
-        for item in drafts:
-            print(f'release: {item.id} {item.version} {REFUSED}: a draft ([mod] draft = true '
-                  'in its layer.toml); finish it and remove the flag first')
-        if drafts:
-            print('release: a layer was refused, so no zip and no record was written')
-            return 1
+            why = unreleased(layout, item.id)
+            if why is not None:
+                print(f'release: {item.id} {item.version} {REFUSED}: {why}, which no release '
+                      'ships (plan/261126-1044/D15)')
+                print('release: a layer was refused, so no zip and no record was written')
+                return 1
+            selected = [item]
+        else:
+            selected = releasable(layout)
+        skipped: list[tuple[Layer, str]] = [] if args.layer else [
+            (item, why) for item in layout.ordered()
+            if (why := unreleased(layout, item.id)) is not None]
         # Core's run checks the bundle's set alone, so a full release also
-        # runs the set of each layer that heads another (plan/261126-1044/D13).
+        # runs the set of each layer that heads another (plan/261126-1044/D13)
+        # but a draft's, which ships nothing.
         heads = [selected[0].id] if args.layer else [
-            layout.root_id, *(item.id for item in layout.mods() if layout.head(item.id) == item.id)]
+            layout.root_id, *(item.id for item in layout.mods()
+                              if layout.head(item.id) == item.id
+                              and unreleased(layout, item.id) is None)]
         if any(checks(head) != 0 for head in heads):
             print('release: the check set failed, so nothing was released', file=sys.stderr)
             return 1
@@ -556,6 +593,8 @@ def main(argv: list[str] | None = None,
         bundle = layout.bundle()
         if bundle and not args.layer:
             staged.append(stage_bundle(layout, bundle))
+        for item, why in skipped:
+            print(f'release: {item.id} {item.version} {SKIPPED}: {why}')
         table = layout.path(layout.root_id, 'releases')
         return publish(layout, staged, tree_is_clean(layout.root, table), args.dirty,
                        head(layout.root))

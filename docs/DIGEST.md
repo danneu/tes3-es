@@ -293,6 +293,7 @@ cites.
 - The default font is `TES3ES_Cards.*` (last pasted `fallback=`) and its vanilla bitmap `*_Vanilla.*`, rebuilt by `just font`; `just glyphs` needs each text character outside Daedric spans in cmap and Codes. Never drop "¿" or "¡". (TOOL-0374, TOOL-0563)
 - Every layer takes the version in core's `layer.toml`; a release starts with a bump, writing `release/<release>-<version>.zip`, folder unversioned. (TOOL-0369)
 - Bare `just release` releases every layer and the bundle; an `in_parent` mod layer ships switched off in its parent's. A version's first clean release writes its zip and `releases.tsv` row; a matching row is `unchanged`; other content or a dirty tree is refused, or `--dirty` zips it as `-dirty`. A refusal writes nothing; a dirty layer dirties all. (TOOL-0532, TOOL-0620)
+- No release ships a draft mod layer or a layer on one: bare `just release` skips and names each, a named one is refused. (TOOL-0648)
 - Release notes cover commits since the last `v*` tag, Spanish first. `just publish` drafts the clean zips on GitHub only when rows, zip hashes, the commit on `origin/master` and tags agree; the owner publishes. (TOOL-0533)
 - `just bsa` packs asset overrides for the custom engine.
 - A Spanish plugin, its directory and companions take the English plugin's name plus " (es)"; `content=` lines unquoted. Each is a master file listing every plugin before it at built size. (TOOL-0370, TOOL-0559, TOOL-0561)

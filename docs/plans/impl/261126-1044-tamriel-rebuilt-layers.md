@@ -442,7 +442,7 @@ release folder names may change before the first draft.
 - [x] C3. feat(errata): build a mod layer's errata on its English chain
 - [x] C4. feat(mods): record and enforce split-topic destinations
 - [x] C5. feat(mods): keep the TR set out of the bundle's set and checks
-- [ ] C6. feat(release): a full release skips drafts and names them
+- [x] C6. feat(release): a full release skips drafts and names them
 - [ ] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
 - [ ] C8. feat(mods): translate a repeated name once per name and type
 - [ ] C9. feat(cells): gate shared cell parts across a layer chain
@@ -602,3 +602,15 @@ release folder names may change before the first draft.
 - C5. PO12 on the real tree, which declares no `bundle = false`: `below`
   and `installed` of every layer are then every mod layer, so each check
   set, basis, errata, audience view and the bundle are what they were.
+- C6. A layer on a draft is skipped too, not only a draft
+  (`tools/layout.py#Tree.draft_of`): its plugin masters the draft's (C1),
+  so its zip would not load alone. A release that names one refuses, as it
+  does a draft. D15 names drafts alone; Mainland on a draft TD is the case.
+- C6. A full release runs no check of a draft head's set, since nothing in
+  it ships; a head that is no draft still runs its set, whose drafts gate
+  nothing (TOOL-0481). The skip is one rule (`tools/build/release.py#unreleased`)
+  that the bare form's layers, `units` (so `just publish` asks no row of a
+  draft), the bundle and `stage` all read.
+- C6. The `skipped` lines name every draft of the tree and every layer on
+  one, an `in_parent` draft included, which `Tree.riders` already left out
+  without a word.

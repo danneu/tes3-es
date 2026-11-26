@@ -253,12 +253,45 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(command[1:], ['-m', 'tools.checks.runner', '--layer', 'core'])
         self.assertNotIn('--reuse', command)
 
-    def test_a_draft_is_refused_before_any_check(self) -> None:
+    def test_a_full_release_skips_each_draft_and_names_it(self) -> None:
+        # plan/261126-1044/D15: the drafts stay on master, so a full release
+        # ships the rest; a layer on a draft masters its plugin, so it waits too.
         tree = build(self.root / 'draft', Declared('core'),
-                     Declared('wip', parent='core', mod='W.esp', draft=True))
-        with layout.override(tree), contextlib.redirect_stdout(io.StringIO()) as shown:
-            self.assertEqual(release.main([], checks=lambda _layer: self.fail('checked')), 1)
-        self.assertIn('wip 0.0.0 refused', shown.getvalue())
+                     Declared('mod', parent='core', mod='Mod.esp'),
+                     Declared('wip', parent='core', mod='W.esp', draft=True),
+                     Declared('td', parent='core', mod='T.esm', bundle=False, draft=True),
+                     Declared('tr', parent='td', mod='R.esm'))
+        write(tree.place('core', 'releases'), HEADER)
+        self.assertEqual([key for key, _ in release.units(tree)], ['core', 'mod'])
+        calls: list[str] = []
+
+        def checks(layer: str) -> int:
+            calls.append(layer)
+            return 0
+
+        with layout.override(tree), \
+                patch.object(release, 'stage', side_effect=lambda _tree, name: name), \
+                patch.object(release, 'publish', return_value=0) as publish, \
+                patch.object(release, 'tree_is_clean', return_value=True), \
+                patch.object(release, 'head', return_value='abc'), \
+                contextlib.redirect_stdout(io.StringIO()) as shown:
+            self.assertEqual(release.main([], checks=checks), 0)
+        # A draft head's set ships nothing, so its checks do not run.
+        self.assertEqual(calls, ['core'])
+        self.assertEqual(publish.call_args.args[1], ['core', 'mod'])
+        self.assertEqual([line for line in shown.getvalue().splitlines() if 'skipped' in line],
+                         ['release: td 0.0.0 skipped: a draft ([mod] draft = true in its '
+                          'layer.toml)',
+                          'release: tr 0.0.0 skipped: it loads on the draft td',
+                          'release: wip 0.0.0 skipped: a draft ([mod] draft = true in its '
+                          'layer.toml)'])
+        for named in ('wip', 'td', 'tr'):
+            with self.subTest(named=named), layout.override(tree), \
+                    contextlib.redirect_stdout(io.StringIO()) as shown:
+                self.assertEqual(release.main([named], checks=lambda _l: self.fail('checked')), 1)
+                self.assertIn(f'{named} 0.0.0 refused', shown.getvalue())
+            with self.subTest(staged=named), self.assertRaisesRegex(ValueError, 'draft'):
+                release.stage(tree, named)
 
 
 # The fixture's erratas (plan/261111-1730/D8): its root's first master is M.
@@ -428,6 +461,20 @@ class BundleTests(unittest.TestCase):
                 self.assertIn('Video/mw_intro.bik', files)
                 self.assertEqual((item.folder / 'Video' / 'mw_intro.bik').read_text(), 'video')
                 self.assertEqual([f for f in files if f.endswith(('.json', '.mp3', '.wav'))], [])
+
+    def test_the_bundle_leaves_out_a_draft_and_a_layer_on_one(self) -> None:
+        # plan/261126-1044/D15: a full release ships the bundle beside a draft.
+        layout.write_layer(self.root, 'wip', 'core', [], [], mod='W.esp', draft=True)
+        layout.write_layer(self.root, 'onwip', 'wip', [], [], mod='O.esp')
+        tree = layout.Tree(self.root)
+        write(tree.out('wip') / 'W (es).esp', 'w')
+        write(tree.out('onwip') / 'O (es).esp', 'o')
+        item = release.stage_bundle(tree, 'core-completo')
+        self.assertFalse({'W (es).esp', 'O (es).esp'} & {p.name for p in item.folder.iterdir()})
+        block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+        self.assertEqual([line for line in block if line.startswith('content=')],
+                         ['content=M (es).esp', f'content={CORE_ERRATA}', 'content=P (es).esp',
+                          f'content={PFP_ERRATA}', 'content=E (es).esp'])
 
     def test_each_zip_ships_its_layers_errata_after_its_plugins(self) -> None:
         # plan/261111-1730/D2, D3; Expansion Delay carries none (D1).
