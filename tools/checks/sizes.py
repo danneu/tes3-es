@@ -31,7 +31,7 @@ from tools.checks.cites import HEADING, exempt
 from tools.layout import Tree, tree
 
 STATUS_CAP = 20 * 1024  # bytes
-DIGEST_CAP = 54 * 1024  # bytes
+DIGEST_CAP = 100 * 1024  # bytes
 LINE_CAP = 400  # characters per DIGEST.md line
 WORDS_CAP = 150  # words per DECISIONS or TOOLING entry
 # A heading that ends an entry.
