@@ -673,3 +673,35 @@
   OpenMW Lua scripts outside `l10n/` were not searched for literal
   strings.
 - Next action: roadmap B2, and D10 with the 13,757 lines in hand.
+
+### F17 -- Tamriel Rebuilt 26.11.19 against 26.11.01: the records are the same (T10)
+
+- Status: recorded.
+- Date and investigator: 2026-11-26, the session model.
+- Commands, inputs, or reproduction: the owner downloaded TR 26.11.19
+  (readme "BUILD 26.11.19 (Poison Song Patch 3)", metadata 26.11.19,
+  still `Tamriel_Data >=12`). `tes3conv` on its three plugins into
+  `tmp/t10/`, the 26.11.01 dumps moved to `tmp/t10/old/`; `diff` of the
+  dumps; `python3 tmp/t10/size.py all` rerun; `diff -rq` of the two
+  `00 Core` folders.
+- Measurements:
+  - TR_Mainland.esm: sha256 `8ddb2c8c...` (was `d8c55de1...`). The dumps
+    differ in one line, the header description "Main File v. 26.11a"
+    (was "26.11"). TR_Factions.esp likewise differs only in its header
+    description. The size report is identical, line for line.
+  - The package drops the `Data Files` level: each plugin sits in its
+    folder directly. It adds `03 Distant Land MGE XE` (no text), and
+    `00 Core` now carries Tamriel_Data's OpenMW Lua
+    (`Tamriel_Data.omwscripts`, `scripts/TamrielData/`, including
+    `menu_version_warning.lua`, and `l10n/TamrielData/`) and a newer
+    MWSE `TamrielData` module with a French `i18n/fra.lua`.
+- Observation: 26.11.19 changes no record text of TR; its changes are
+  Lua, MWSE and docs.
+- Inference: F16's counts hold for 26.11.19 unchanged. The TD Lua and
+  l10n TR now ships may be newer than Tamriel_Data 12's own, so the l10n
+  work (plan/261126-1044 D11) should read TR's copy as well as TD's.
+- Uncertainty: whether a newer Tamriel_Data release exists was not
+  checked. The Lua differences were not read.
+- Next action: the plan pins 26.11.19; the sources moved to
+  `references/mods/tamriel-data/` and `references/mods/tamriel-rebuilt/`,
+  with 26.11.01 kept as `tamriel-rebuilt@26.11.01/`.

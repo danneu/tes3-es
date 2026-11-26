@@ -157,7 +157,8 @@ may be rare among the mods of D1. Confirmed or rejected by T9.
   new against those restating a master, and, as T9 asks, the lines under
   a master's topic id and the `AddTopic` calls and filters that name one.
   Also list both mods' l10n YAML files. The English files sit in
-  `references/mods/tamrieldata/` and `references/mods/tamrielrebuilt/`
+  `references/mods/tamriel-data/` and `references/mods/tamriel-rebuilt/`
+  (since F17; F16 ran on 26.11.01, now `tamriel-rebuilt@26.11.01/`)
   (core and its two add-ons), git-ignored. Result in F16. Feeds roadmap B1.
 - RESEARCH D10: whether topics keep their English ids as cells do, the
   Spanish title coming from a sidecar row. Gate: F13 shows H6 holds, and
