@@ -121,7 +121,10 @@ unless an entry says otherwise.
   asks which kind of parent it has. Checks and build freshness use the
   same ancestry. Validate the English parent edge against the child's
   actual header. A child loads after every layer an ancestor loads
-  after. Keep that order separate from masters.
+  after. Keep that order separate from masters. The chain work also
+  lets an `in_parent` rider sit on a mod-layer parent (D13) and lets
+  `after` name a mod layer of another parent (D14); the layout refuses
+  both today (`tools/layout.py#Tree`).
 - D3. Keep Spanish topic IDs (Q6). Reuse one-level INFO placement,
   script rewriting and source-local English ID deletion (E6). Carry
   those rules through D2. For a topic core splits, a paired line keeps
@@ -175,13 +178,16 @@ unless an entry says otherwise.
 - D13. Start all three layers as drafts. Release TD and Mainland together
   when complete and the owner asks. Give each a separate optional Nexus
   file. Ship Factions in Mainland's folder, switched off. Exclude all
-  three from the bundle and its configuration. Ship the Lua version
-  warning with Mainland and enable it through the documented install.
+  three from the bundle and its configuration. Ship the Lua check in
+  TD's folder (Q8) and enable it through the documented install.
 - D14. The overlays load in the order of their English files: PfP, TD,
   Mainland, Factions, then Expansion Delay (E15). The layers declare
   that order. `layer-clash` judges every record two layers of the set
   write. Each release folder's notes and paste block give that order.
   Q7 decides how a player with Expansion Delay gets it.
+- D15. A full release ships every non-draft layer and the bundle, and
+  names each draft it skipped. A release that names a draft refuses
+  (Q9). The TR drafts stay on master while they are translated.
 
 ## Invariants
 
@@ -278,12 +284,19 @@ unless an entry says otherwise.
   end as the English order leaves them in the first, and the second
   must fail or be ruled out by Q7's answer. Every record two layers of
   the set write has a `layer-clash` verdict. (I8)
+- PO16. A full release with a draft in the tree ships the other layers
+  and the bundle and names the skipped draft. A release that names the
+  draft refuses. (D15)
 
 ## Delivery order
 
 1. Record the PO9 baseline. Prove the ancestry and split-topic cases on
    small fixtures. Build the three pinned drafts and inventory their
-   refusals (PO8).
+   refusals (PO8). The split between the bundle's set and the TR set
+   (D5, D13) and the release rule of D15 land with or before the
+   drafts: core's own gates and a full release read every mod layer,
+   drafts included (`tools/layout.py#Tree.mods`,
+   `tools/layout.py#Tree.released`).
 2. Put the term, topic, link and cell checks in the batch path before
    their first runs. Complete names and topic registries from TD through
    Factions. Verify that the glossary sees ancestor terms in child text.
@@ -321,6 +334,16 @@ unless an entry says otherwise.
   which the player can dismiss. Rejected: notes alone for TD's version
   and for a missing partner, which leaves both failures silent.
   Selected (owner, 2026-11-26): widen the check as recommended.
+- Q9. How releases work while the TR layers are drafts. A full release
+  refuses when any layer is a draft, and only a full release stages the
+  bundle (`tools/build/release.py#main`). Recommendation: a full
+  release ships every non-draft layer and the bundle and lists the
+  drafts it skipped; a release that names a draft still refuses. Worst
+  case: a player misses that TR is not yet released, which the skipped
+  list states. Rejected: no full or bundle release until TR leaves
+  draft, which freezes the shipped set for months; TR on a long-lived
+  branch, which drifts from master's tools and core text.
+  Selected (owner, 2026-11-26): skip drafts, list them.
 
 ## Out of scope
 
@@ -378,3 +401,39 @@ release folder names may change before the first draft.
 
 - FU1. Read TD's book art and identify images that contain English words.
 - FU2. Capture a TR Nexus screenshot once the layers ship.
+
+## Commit progress
+
+- [ ] C1. feat(mods): build and pack a mod layer on a mod layer
+- [ ] C2. feat(checks): check a mod-layer chain along its ancestry
+- [ ] C3. feat(errata): build a mod layer's errata on its English chain
+- [ ] C4. feat(mods): record and enforce split-topic destinations
+- [ ] C5. feat(mods): keep the TR set out of the bundle's set and checks
+- [ ] C6. feat(release): a full release skips drafts and names them
+- [ ] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
+- [ ] C8. feat(mods): translate a repeated name once per name and type
+- [ ] C9. feat(cells): gate shared cell parts across a layer chain
+- [ ] C10. feat(checks): lint mod layers against the ancestor glossary
+- [ ] C11. feat(links): check the set's spoken links against English
+- [ ] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
+- [ ] C13. feat(mods): re-pin against the outgoing English
+- [ ] C14. Names, terms and topic registries settled from TD to Factions
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C15. Cell names settled across the chain
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C16. Changed master records reviewed
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C17. Quests translated with their journals, names and lines
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C18. Remaining dialogue translated by topic
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C19. Script literals translated
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C20. Books translated whole
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C21. Remaining fields translated; full mod coverage passes
+  - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
+- [ ] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
+- [ ] C23. feat(mods): warn in game on a wrong TR pin, partner or order
+- [ ] C24. feat(release): release folders for Tamriel_Data and Mainland
+- [ ] C25. feat(mods): the three TR layers leave draft
