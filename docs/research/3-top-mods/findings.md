@@ -509,3 +509,167 @@
 - Uncertainty: comments on merge requests 620, 1245 and 1804 were not
   read here.
 - Next action: D10.
+
+### F16 -- Tamriel_Data 12 and Tamriel Rebuilt 26.08 against the English masters (T10)
+
+- Status: recorded; the topic counts come from a replay of the merge, not
+  from the game. Correction (2026-11-26): the TR copy is not plain 26.08.
+  Its metadata says 26.08, but the TR_Mainland header says "Main File v.
+  26.11" and the readme title "BUILD 26.11.01 - Poison Song Hotfix 2"
+  (plan/261126-1044 E1). The counts stand; only the label is wrong.
+- Date and investigator: 2026-11-26, a subagent.
+- Commit and worktree state: `1b0e52de`, with unrelated edits in the
+  worktree.
+- Commands, inputs, or reproduction:
+  - Inputs: `references/mods/tamrieldata/00 Data Files/Tamriel_Data.esm`
+    (sha256 `e94ca3a5...`; `Tamriel_Data-metadata.toml` says version 12,
+    the header says "Version 26.08");
+    `references/mods/tamrielrebuilt/00 Core/Data Files/TR_Mainland.esm`
+    (`d8c55de1...`; masters the three English masters and
+    Tamriel_Data); `01 Faction Integration/Data Files/TR_Factions.esp`
+    (`c261070b...`) and
+    `02 Firemoth Remover/Data Files/TR_Firemoth_remover.esp`
+    (`85ca4287...`), both mastering TR_Mainland; the three English
+    masters from `$MW_DATA`; core's three Spanish plugins as `just build`
+    left them in `out/core/` on 2026-11-16.
+  - Each file dumped into `tmp/t10/` with `tes3conv` inside
+    `nix develop`, then `python3 tmp/t10/size.py all` (scratch, not
+    kept). It keys records by `tools/mods/source.py#keyed`, folded, and
+    looks each up in the masters, last master winning; for TR the masters
+    are the three and Tamriel_Data. It replays F13's two orders with
+    `tools/mods/merge.py#load`.
+  - "Text" is F9's: a record's name and text field, plus a description,
+    faction rank names, a string game setting and a topic's id. A
+    script's source is counted apart. "Shown script strings" are the
+    quoted arguments of `MessageBox`, `Say` (after the sound path) and
+    `Choice`, in scripts and in dialogue result scripts, comments
+    removed. A word is a run of non-space characters.
+- Measurements, the yardstick (Morrowind, Tribunal and Bloodmoon merged
+  by key, each live record once):
+  - 61,866 records; 47,211 strings, 6,452,996 characters, 1,132,871
+    words; 35,864 distinct strings, 5,441,528 characters, 957,572 words.
+  - 17,015 topic lines (2,991,911 characters), 4,105 greetings
+    (488,827), 4,036 journal entries (551,572) with 679 quest names,
+    6,180 voice and 486 persuasion lines; 635 books (1,946,829); 3,041
+    NPCs; 1,328 interiors, 126 named exteriors, 16 regions; 2,098 topics
+    (27,760); 1,207 scripts (942,627 of source). Shown script strings:
+    120,893 characters, 23,145 words.
+- Measurements, `Tamriel_Data.esm` (58,870 records) against the masters:
+  - New: 58,663 records, 26,019 with text, 5,463,408 characters, 911,174
+    words. Among them 1,886 books (4,729,873 characters, 786,797 words),
+    1,592 topic lines (301,700), 3,803 voice lines (120,310), 442
+    persuasion lines, 246 greetings, 6 journal entries, 31 topics, 101
+    NPCs with 20 distinct names, 15 interiors, 78 regions, 21 races, 36
+    classes, 799 scripts (1,381,627 of source; shown strings 58,200), and
+    about 17,700 named items, containers, spells, creatures and
+    activators (6,744 containers, 1,879 misc items, 1,528 weapons, 1,492
+    armor pieces).
+  - A master's record with other text: 3 (a faction, 2 greetings). The
+    same text: 205 (130 topics, 19 factions, some lines).
+  - Distinct strings in new or changed records: 12,800 (4,580,455
+    characters). 2,325 of them (140,561) exist word for word in the
+    masters; 10,475 (4,439,894 characters, 741,325 words) do not, and
+    books hold 4,201,424 of those characters.
+- Measurements, `TR_Mainland.esm` (115,864 records) against the masters
+  and Tamriel_Data:
+  - New: 114,527 records, 97,715 with text, 11,820,089 characters,
+    2,126,178 words. Among them 49,341 topic lines (8,086,082 characters,
+    1,480,746 words), 13,236 greetings (1,349,211), 9,988 journal entries
+    (1,202,566) under 1,427 quests with 1,397 quest names, 384 persuasion
+    and 259 voice lines, 1,589 books (787,905), 9,643 NPCs (9,001
+    distinct names), 3,726 interiors (96,053; 1,296 distinct parts before
+    the first comma), 268 named exteriors (234 distinct names), 2,746
+    topics (39,734), 835 creatures, 3,789 scripts (3,656,154 of source),
+    and about 5,700 named items, spells, containers, doors and
+    activators. No new region: TR's regions are Tamriel_Data's.
+  - Shown script strings in new records: 507,268 characters, 95,444
+    words: Choice and MessageBox text in 5,675 topic lines and 839
+    greetings, and 86,001 characters in 615 scripts.
+  - A master's record with other text: 29 (23 Morrowind exteriors given
+    a name, 3 journal entries, a script, a Tamriel_Data line). The same
+    text: 1,309, of which 556 restate a topic record of the masters or
+    Tamriel_Data; the rest are land, path grids and cells.
+  - Distinct strings in new or changed records: 88,476 (11,009,845
+    characters, 1,981,721 words). 1,484 (228,990) exist in the masters,
+    490 (19,908) only in Tamriel_Data, and 86,502 (10,760,947
+    characters, 1,940,062 words) in neither.
+- Measurements, the add-ons:
+  - `TR_Factions.esp`: 171 new records (27,965 characters: 122 topic
+    lines, 33 journal entries); 31 with other text, 26 of them
+    Morrowind's (4 books of 16,680 characters, 19 topic lines, 3
+    scripts); 44 the same.
+  - `TR_Firemoth_remover.esp`: 2 new interiors (36 characters) and a
+    start script; the rest is land and cells with no text.
+- Measurements, topics (T9's count; core removes the English id of
+  1,662 master topics and keeps 436, as in F13):
+  - TR_Mainland's topic lines: 13,757 under 416 master topics core
+    renames (3,859 with a result script), 981 under 115 master topics
+    core keeps, 167 under 14 Tamriel_Data topics, 34,437 under 2,744 of
+    its own. Its greetings, persuasion and voice lines sit under ids core
+    keeps.
+  - Tamriel_Data's topic lines: 953 under 98 renamed master topics (231
+    with a result script), 271 under 31 kept ones, 380 under 31 of its
+    own.
+  - TR_Factions: 128 lines under 11 renamed topics (26 restate a master
+    line id), 3 under a kept one, 20 under its own.
+  - `AddTopic` naming a renamed topic: TR_Mainland 858 in result scripts
+    (173 topics) and 22 in scripts (5 topics); Tamriel_Data 17 and 24
+    (25 topics), plus 1,662 in its test scripts `T_ScTest_TopicsTR2` to
+    `T_ScTest_TopicsTR4`, which name every renamed topic; TR_Factions 5.
+    No `Journal` filter and no journal function names a renamed id: core
+    keeps journal ids.
+  - Replay, Tamriel_Data and TR_Mainland loaded after core: 433 English
+    topics stand again beside their Spanish ones, holding 14,709 of the
+    mods' lines. Loaded before core: core's DELETED topics erase all of
+    them with those lines. The merge reports no problem in either order.
+- Measurements, l10n and other string files:
+  - `Tamriel_Data/l10n/TamrielData/en.yaml`: 158 keys, 18,956 characters,
+    3,217 words: settings, and the names and descriptions of the spell
+    effects its Lua adds. `pl.yaml` has 148 keys. `fr.yaml` has 158 keys
+    by line count, but PyYAML refuses it (line 106: a comma after the
+    closing quote).
+  - `TR_Mainland/l10n/TamrielRebuilt/en.yaml`: 8 keys, 741 characters
+    (settings and the Firemoth warning).
+  - For MWSE only: `MWSE/mods/TamrielData/i18n/eng.lua` in Tamriel_Data
+    (245 strings, 22,548 characters), and a newer copy of it in TR's
+    `00 Core/Data Files/MWSE` (252 strings, 22,887).
+- Observation:
+  - TR_Mainland restates almost nothing: 98.8% of its records are new,
+    and 97.8% of its distinct strings exist in no master and not in
+    Tamriel_Data.
+  - Tamriel_Data's new text is mostly books: 4.2 million of its 4.4
+    million distinct characters.
+  - TR_Mainland restates the topic records of the master topics it writes
+    under. That is what brings the English topics back after core.
+- Inference:
+  - Against the base game's 5.44 million distinct characters (958,000
+    words), TR_Mainland's new text is about 2.0 times as large (10.76
+    million, 1.94 million words) and Tamriel_Data's about 0.8 times
+    (4.44 million, 741,000 words). Together about 2.8 base games. H5
+    holds for TR and understates it; Tamriel_Data is a book pass more
+    than a dialogue pass.
+  - By kind, against the base game: TR has 2.5 times its dialogue (10.7
+    million characters of lines against 4.25 million), 3.2 times its
+    greetings, 2.2 times its journal text, 3.2 times its NPCs, 2.8 times
+    its interiors and 1.3 times its topics. TR's books are 0.4 times the
+    base game's; Tamriel_Data's are 2.4 times.
+  - Exact-string reuse of core's Spanish is small: about 230,000
+    characters of TR and 140,000 of Tamriel_Data. A lean layer saves
+    little here, unlike Rebirth (F9).
+  - H6 hits TR hard: 13,757 lines (28% of its topic lines) and 880
+    `AddTopic` calls depend on 416 topics core renames. Loaded before
+    core's plugins, as an ESM usually is, those lines are erased; loaded
+    after, 433 English topics show. A TR layer must restate those lines
+    under core's Spanish ids, result scripts included, or D10 must change
+    how topics are named.
+- Competing interpretations: a TR line under a renamed topic may repeat a
+  master line for another speaker; the counts are of records, not of new
+  prose. Some quest names and topic ids are never shown to a player.
+- Uncertainty: the shown-string count is a regex, not the script
+  compiler: it misses text built from variables and may catch a variable
+  named `say`. TR's 3,789 scripts were not read for text shown by other
+  means. Which Tamriel_Data records only another province mod places was
+  not measured, so how much of its text a TR player meets is open.
+  OpenMW Lua scripts outside `l10n/` were not searched for literal
+  strings.
+- Next action: roadmap B2, and D10 with the 13,757 lines in hand.

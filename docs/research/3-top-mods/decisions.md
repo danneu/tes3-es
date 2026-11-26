@@ -2,8 +2,9 @@
 
 ### D1 -- which mods, in what order
 
-- Status: first place selected by the owner; the rest is a recommendation
-  awaiting the owner's review and the Reddit pass (T6).
+- Status: the first three places selected by the owner (reordered
+  2026-11-26); places 4 to 12 are a recommendation awaiting the owner's
+  review and the Reddit pass (T6).
 - Evidence used: F3, F7.
 - Candidate solutions:
   - A. Rank by all-time Nexus Mods endorsements alone.
@@ -42,10 +43,13 @@
     still use them.
 - Direction review: the owner put Morrowind Rebirth first on 2026-11-13
   and asked for the rest as a provisional list.
-- Selected direction: Morrowind Rebirth first, then Tamriel_Data and
-  Tamriel Rebuilt (owner, 2026-11-13, over the recommendation to put the
-  small mods before Tamriel Rebuilt). Places 4 to 12 are provisional
-  until the Reddit pass (T6).
+  On 2026-11-26 the owner moved Tamriel Rebuilt to first place.
+- Selected direction: Tamriel Rebuilt first, with Tamriel_Data, its
+  master; then Morrowind Rebirth (owner, 2026-11-26). This supersedes the
+  owner's order of 2026-11-13, which put Rebirth first. The owner also
+  ruled that Tamriel Rebuilt and Tamriel_Data need no permission check
+  before work starts. Places 4 to 12 are provisional until the Reddit
+  pass (T6).
 - Decision and rationale: reach decides the first three places. Rebirth
   and the lists' mods serve two groups of players who do not mix (F3, F7),
   so Tamriel Rebuilt's place does not depend on Rebirth's.

@@ -23,8 +23,18 @@ How to use this file:
   justifies it. A slice whose decision is still open says so
   (`Gated on D4.`) and is not planned until the decision is selected.
 
-Ordering principle: the mod the owner put first goes first; the rest wait
-for D1's order.
+Ordering principle: D1's order. Tamriel Rebuilt and Tamriel_Data go
+first (owner, 2026-11-26), then Morrowind Rebirth; the rest wait for D1.
+
+## B. Tamriel_Data and Tamriel Rebuilt (D1)
+
+- [x] B1. Size both from their files, as F9 does for Rebirth (T10)
+  (F16).
+  Observable: a finding with the counts.
+- [ ] B2. A plan for the Tamriel_Data and Tamriel Rebuilt layers: which
+  layers, their masters, the add-ons, the tools TODO.md names as needed
+  first, and the done test. Observable: a plan under `docs/plans/`.
+  Waits on B1.
 
 ## A. Morrowind Rebirth (D1, D5, F7, F9)
 
@@ -36,11 +46,6 @@ for D1's order.
 - [ ] A2. The layer the plan describes. Observable: with the English
   Rebirth 7.2 loaded as its readme says and our files on top, a
   Rebirth-only NPC, book, cell and dialogue line show Spanish in game.
-
-## B. Tamriel_Data and Tamriel Rebuilt (D1)
-
-- [ ] B1. Size both from their files, as F9 does for Rebirth. Observable:
-  a finding with the counts.
 
 ## Unscoped
 

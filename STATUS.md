@@ -59,10 +59,10 @@ command-line tool in `danmw` (`research/1/D3`, roadmap B).
 ### Top mods
 
 Owned by `docs/research/3-top-mods/`, started 2026-11-13: what it takes
-to ship Spanish for the top N mods. The owner put Morrowind Rebirth
-first, then Tamriel_Data and Tamriel Rebuilt (`research/3/D1`). Next: read
-Rebirth's extra files, then plan its layer (`research/3/D5`); the doc's
-task ledger holds the rest.
+to ship Spanish for the top N mods. The owner put Tamriel Rebuilt
+first, with Tamriel_Data, then Morrowind Rebirth (`research/3/D1`,
+2026-11-26). Both are sized (`research/3/F16`). Next: plan their layers
+(roadmap B2); the doc's task ledger holds the rest.
 
 ## Open owner calls
 

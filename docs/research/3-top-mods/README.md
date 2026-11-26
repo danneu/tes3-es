@@ -151,16 +151,26 @@ may be rare among the mods of D1. Confirmed or rejected by T9.
   Count, for Rebirth and for each mod D1 ranks next, the lines written
   under a master's topic id and the `AddTopic` calls and filters that name
   one. Result in F13. Tests H6.
+- DONE T10 (F16, 2026-11-26, from `references/mods/`; topic loss by
+  replaying the merge, not in the game): Size Tamriel_Data 12 and Tamriel Rebuilt 26.08 from their
+  files, as F9 does for Rebirth: records by type, words of text, records
+  new against those restating a master, and, as T9 asks, the lines under
+  a master's topic id and the `AddTopic` calls and filters that name one.
+  Also list both mods' l10n YAML files. The English files sit in
+  `references/mods/tamrieldata/` and `references/mods/tamrielrebuilt/`
+  (core and its two add-ons), git-ignored. Result in F16. Feeds roadmap B1.
 - RESEARCH D10: whether topics keep their English ids as cells do, the
   Spanish title coming from a sidecar row. Gate: F13 shows H6 holds, and
   the topic-list title has an answer in stock OpenMW or upstream (F12).
   F14 sizes the engine row: small, proven in a fork, not asked upstream
   yet. Recommendation: keep Spanish ids, open an upstream issue, and pivot
   only when a stock OpenMW release carries the row. A fork of ours is not
-  recommended (F14). Waits on the owner.
+  recommended (F14). Waits on the owner. Tamriel Rebuilt does not wait
+  on it: the owner chose Spanish topic ids for TR (plan/261126-1044 Q6,
+  2026-11-26).
 - RESEARCH D1: how "top N" is ranked and what N is. The owner put
-  Morrowind Rebirth first, then Tamriel_Data and Tamriel Rebuilt
-  (2026-11-13). Gate for places 4 to 12: the owner reviews them with the
+  Tamriel Rebuilt first, with Tamriel_Data, then Morrowind Rebirth
+  (2026-11-26, reordering 2026-11-13). Gate for places 4 to 12: the owner reviews them with the
   Reddit pass (T6) in hand.
 - RESEARCH D2: what a layer for a Lua mod ships, and when the file goes to
   the mod's author instead. Gate: F4 shows H2 holds or names what breaks.
@@ -214,7 +224,9 @@ Reopen only if its author asks to work together.
   the player's `preferred locales` setting are both in play is not known;
   T2 records it.
 - A mod's license may forbid shipping a translated copy of its text even
-  as an overlay. T1 records each candidate's permissions line.
+  as an overlay. T1 records each candidate's permissions line. The owner
+  ruled that Tamriel Rebuilt and Tamriel_Data need no such check (D1,
+  2026-11-26).
 
 ## Outcome
 
