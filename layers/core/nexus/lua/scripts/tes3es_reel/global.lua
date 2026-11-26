@@ -7,9 +7,14 @@ local world = require('openmw.world')
 
 local CELL_SIZE = 8192
 
+-- Outdoors a position names its own cell; indoors it is a spot in the
+-- interior the object is already in.
 local function moveTo(object, p, yaw)
     local pos = util.vector3(p[1], p[2], p[3])
-    local cell = world.getExteriorCell(math.floor(pos.x / CELL_SIZE), math.floor(pos.y / CELL_SIZE))
+    local cell = object.cell
+    if cell.isExterior then
+        cell = world.getExteriorCell(math.floor(pos.x / CELL_SIZE), math.floor(pos.y / CELL_SIZE))
+    end
     local options = { onGround = true }
     if yaw then options.rotation = util.transform.rotateZ(yaw) end
     object:teleport(cell, pos, options)

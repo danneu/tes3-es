@@ -9,7 +9,9 @@
 # start     the cell OpenMW starts in; without it OpenMW starts a new game,
 #           character creation and all
 # position  where the player stands when the shot starts (with `yaw`, which
-#           way they face); without it they stay where the game put them
+#           way they face); without it they stay where the game put them.
+#           When `start` is an interior, every position of the shot is a
+#           spot inside it
 # actors    the NPCs the shot uses, by record id. Each stands still (no AI
 #           packages); `position` and `yaw` move it, and `script` sets its
 #           local script variables, to keep the game's own script from
@@ -88,6 +90,28 @@ steps = [
     { say = 'vo\Misc\CharGenBoat1.wav', by = "chargen boat guard 1", async = true },
     { walk = [[-8813, -73156]] },
     { say = 'Vo\Misc\CharGenDock1.wav', by = "chargen dock guard" },
+    { wait = 1.0 },
+]
+
+[census]
+# Inside the Census and Excise Office, the player comes in from the dock
+# and walks up to Socucius Ergalla, who greets them from beside his desk.
+# The shot starts where the dock door leaves the player, facing him, and
+# the walk stops just outside the distance at which the game makes him
+# speak. He stays where the game puts him.
+#
+# CharGenClassNPC has no branch for state 5, so he neither says the line
+# himself nor opens the class menu after it. The door guard in the hall
+# only talks to a player much nearer than this walk comes.
+brighten = true
+start = "Seyda Neen, Census and Excise Office"
+position = [-48, -135, 270]
+yaw = 1.571
+actors = [{ id = "chargen class", script = { state = 5 } }]  # Socucius Ergalla
+steps = [
+    { wait = 1.0 },
+    { walk = [[150, -115]] },
+    { say = 'vo\Misc\CharGen Class1.wav', by = "chargen class" },
     { wait = 1.0 },
 ]
 

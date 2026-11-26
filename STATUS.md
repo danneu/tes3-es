@@ -240,8 +240,8 @@ earlier owner call go to the owner.
 - **Nexus video** (owner). A tour of well-known places, each with one
   voiced line and its subtitle (`layers/core/nexus/reel.toml`,
   `just nexus-clip <shot>`, joined by `just nexus-reel`). Recorded: the
-  boat opening with Jiub, the walk down to the Seyda Neen dock, and the
-  Balmora canal bank; Vivec, Ghostgate / Red Mountain and Mournhold /
+  boat opening with Jiub, the walk down to the Seyda Neen dock, Socucius
+  Ergalla's greeting in the Census office, and the Balmora canal bank; Vivec, Ghostgate / Red Mountain and Mournhold /
   Solstheim are next.
 
 ## Conventions worth remembering
