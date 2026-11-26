@@ -120,7 +120,7 @@ def builds(layout: Tree, layer: str, data: str | None = None) -> list[Build]:
         own += [layout.out(item.id) / name for name in layout.errata_files(item.id)]
     out = [Build(item.id, (*english, *own), frozenset(map(str, own)), (item.id,))]
     if layout.errata_plugin(item.id) and item.parent is None:
-        mods = [m.id for m in layout.mods()]
+        mods = [m.id for m in layout.below(item.id)]
         erratas = {str(layout.out(name) / plugin) for name in mods
                    for plugin in layout.errata_files(name)}
         out.append(Build('errata', with_erratas(layout, item.id, data),

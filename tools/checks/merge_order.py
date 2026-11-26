@@ -85,7 +85,7 @@ def errata_files(layout: Tree, layer: str) -> list[merge.File]:
     tools/checks/inspector.py#with_erratas: each errata's JSON
     (tools/build/errata.py#plugin_json) right after its layer's plugins."""
     from tools.build import errata as gen
-    mods = [m.id for m in layout.mods()]
+    mods = [m.id for m in layout.below(layer)]
     plain = with_mod_files(layout, layer, mods)
     count = len(plain) - len(mods)
     out = plain[:count]

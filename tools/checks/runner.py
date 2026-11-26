@@ -56,7 +56,7 @@ from tools.build import companions
 from tools.checks import cache, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import LAYERS_DIR, Tree, tree
+from tools.layout import LAYERS_DIR, Layer, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -70,31 +70,42 @@ SEP = ':'
 
 def commands_for(layer: str) -> dict[str, list[str]]:
     """The check set of one layer, in run order: a translation layer's own
-    set, then the set of each mod layer below it (`mod_commands`); a mod
-    layer's set alone runs first the `align` and `build` of the translation
+    set, then the set of each mod layer of its set below it
+    (tools/layout.py#Tree.below, `mod_commands`), so core's run holds the
+    bundle's set and no layer outside it (plan/261126-1044/D13); a mod
+    layer's set runs first the `align` and `build` of the translation
     layer it builds on (tools/layout.py#Tree.translation), and each mod
     ancestor's source check, build and pack, all of which it reads
-    (plan/261126-1044/D2)."""
+    (plan/261126-1044/D2), then the set of each mod layer below it."""
     layout = tree()
     item = layout.layer(layer)
     if item.mod is not None:
-        base = layer_commands(layout.translation(item.id))
-        ancestors = {name: command for other in layout.ancestry(item.id)[:-1]
-                     if other.mod is not None
-                     for name, command in mod_commands(other.id).items()
-                     if base_name(name) in CHAIN_JOBS}
-        # The layers it loads after are built too: its combined replay and
-        # its clash check read their plugins (`after_of`).
-        earlier = {name: command for other in layout.loads_after(item.id)
-                   for name, command in mod_commands(other.id).items()
-                   if base_name(name) in ('mod-source', 'build')}
-        return {'align': base['align'], 'build': base['build'], **ancestors, **earlier,
-                **mod_commands(item.id)}
+        out: dict[str, list[str]] = {}
+        for each in [item, *layout.below(item.id)]:
+            out.update({name: command for name, command in alone(layout, each).items()
+                        if name not in out})
+        return out
     out = layer_commands(item.id)
-    for child in layout.descendants(item.id):
-        if child.mod is not None:
-            out.update(mod_commands(child.id))
+    for child in layout.below(item.id):
+        out.update(mod_commands(child.id))
     return out
+
+
+def alone(layout: Tree, item: Layer) -> dict[str, list[str]]:
+    """One mod layer's set with the jobs of the layers it reads
+    (`commands_for`)."""
+    base = layer_commands(layout.translation(item.id))
+    ancestors = {name: command for other in layout.ancestry(item.id)[:-1]
+                 if other.mod is not None
+                 for name, command in mod_commands(other.id).items()
+                 if base_name(name) in CHAIN_JOBS}
+    # The layers it loads after are built too: its combined replay and
+    # its clash check read their plugins (`after_of`).
+    earlier = {name: command for other in layout.loads_after(item.id)
+               for name, command in mod_commands(other.id).items()
+               if base_name(name) in ('mod-source', 'build')}
+    return {'align': base['align'], 'build': base['build'], **ancestors, **earlier,
+            **mod_commands(item.id)}
 
 
 def mod_commands(layer: str) -> dict[str, list[str]]:
@@ -259,8 +270,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     rebuilds them, `Rebuild`), a check in PLUGIN_READERS also for its
     pack, its `link-oracle` also for the parent's build, whose plugins it
     reads, and its `load-order` and `layer-clash` also for the builds of
-    the mod layers before it in tree order (tools/layout.py#Tree.mods),
-    whose records they read, its `load-order` also for the errata build.
+    the mod layers before it in its installed order
+    (tools/layout.py#Tree.installed), whose records they read, its
+    `load-order` also for the errata build.
     On a mod parent, the layer's source check and build also wait for the
     parent's build, whose records the build reads, and its pack for the
     parent's pack, whose plugin's size it writes; so the layer's own
@@ -300,7 +312,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         if base == LINK_ORACLE:
             wanted += ('build',)
         if base in ('load-order', 'layer-clash'):
-            mods = [item.id for item in tree().mods()]
+            layout = tree()
+            mods = [item.id for item in layout.installed(layer)] if layer in layout.layers else []
             earlier = mods[:mods.index(layer)] if layer in mods else []
             wanted += tuple(f'{other}{SEP}build' for other in earlier)
             if base == 'load-order':
@@ -602,9 +615,22 @@ def file_sha(path: Path) -> str:
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
-def fingerprint(layout: Tree) -> JsonObject:
-    """What a run reads from outside the repository: the English masters
-    under MW_DATA, each mod layer's English source, the executables the
+def run_mods(layout: Tree, layer: str) -> list[Layer]:
+    """The mod layers whose English sources a run of `layer`'s set reads,
+    in tree order: the layer and those below it (tools/layout.py#Tree.below),
+    each with its mod ancestors and the layers it loads after
+    (`commands_for`)."""
+    wanted: set[str] = set()
+    for item in [layout.layer(layer), *layout.below(layer)]:
+        wanted |= {a.id for a in layout.ancestry(item.id) if a.mod is not None}
+        wanted |= {a.id for a in layout.loads_after(item.id)}
+    return [item for item in layout.mods() if item.id in wanted]
+
+
+def fingerprint(layout: Tree, layer: str) -> JsonObject:
+    """What a run of `layer`'s set reads from outside the repository: the
+    English masters under MW_DATA, the English source of each mod layer
+    the run reads (`run_mods`), the executables the
     commands resolve, the Python and just versions and the pinned OpenMW
     reference checkout. A cache entry (tools/checks/cache.py) holds only
     while this is unchanged."""
@@ -625,7 +651,7 @@ def fingerprint(layout: Tree) -> JsonObject:
     openmw = layout.root / 'references' / 'openmw'
     # Each mod layer's English source, which sits outside git (plan D3, I5).
     sources: dict[str, str | None] = {}
-    for item in layout.mods():
+    for item in run_mods(layout, layer):
         try:
             pin = mod_source.pin_of(layout, item.id)
             path = layout.source(item.id) / pin.file
@@ -701,8 +727,10 @@ def scan(layout: Tree, layer: str, before: Scan | None = None) -> Scan:
     write changes the status, so only a file that did not change is
     skipped. `inspect` never takes this path: it reads every file."""
     root = layout.root
-    # The layer's inputs and its mod descendants' (their checks run in this
-    # one's set), each layer's own files listed once (tools/layout.py#Tree.inputs).
+    # The layer's inputs and its mod descendants', each layer's own files
+    # listed once (tools/layout.py#Tree.inputs): those outside its set too,
+    # since the root's tree-wide checks (`deviations`, `reasons`, `cites`)
+    # read every layer.
     layers = {a.id for a in layout.ancestry(layer)}
     for child in layout.descendants(layer):
         if child.mod is not None:
@@ -1842,7 +1870,7 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
         return set()
     if check == ERRATA_BUILD:
         return {str(layout.out(item.id) / f'{stem}.esp')
-                for item in [layout.layer(layer), *layout.descendants(layer)]
+                for item in [layout.layer(layer), *layout.below(layer)]
                 if (stem := layout.errata_plugin(item.id)) is not None}
     if check == 'align':
         return {str(layout.english(master)) for master in layout.masters(layer)}
@@ -1898,7 +1926,7 @@ def execute(layout: Tree, layer: str, out: Path,
     rebuilding: Rebuild | None = None
     try:
         tree_before = worktree_tree(root)
-        receipt['fingerprint'] = fingerprint(layout)
+        receipt['fingerprint'] = fingerprint(layout, layer)
         rows: dict[str, JsonObject] = {}
         for name, command in active.items():
             rows[name] = {'name': name, 'command': command, 'status': 'pending',
@@ -2020,7 +2048,7 @@ def execute(layout: Tree, layer: str, out: Path,
         if tree_before is not None and worktree_tree(root) == tree_before:
             receipt['tree'] = tree_before
         if (receipt['tree'] is not None and not receipt['changed_inputs']
-                and fingerprint(layout) == receipt['fingerprint']):
+                and fingerprint(layout, layer) == receipt['fingerprint']):
             remember(layout, layer, out, receipt, rows, pool, jobs, envs, after)
         receipt['status'] = 'passed' if receipt['passed'] else 'failed'
     except BaseException:

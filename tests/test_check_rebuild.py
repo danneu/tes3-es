@@ -82,7 +82,7 @@ class RecordedRebuildTests(Chain):
         out = self.root / 'receipts' / f'run-{self.runs}'
         with mock.patch.dict(os.environ, self.env, clear=True), \
                 mock.patch.object(runner, 'worktree_tree', lambda _root: 'fixture'), \
-                mock.patch.object(runner, 'fingerprint', lambda _layout: {}), \
+                mock.patch.object(runner, 'fingerprint', lambda _layout, _layer: {}), \
                 contextlib.redirect_stdout(io.StringIO()) as printed:
             receipt = runner.execute(self.tree, 'core', out, self.commands(), reuse=reuse,
                                      fork=True)
@@ -302,7 +302,7 @@ class ChainRunTests(KidChain):
         self.steps.write_text('')
         with mock.patch.dict(os.environ, self.env, clear=True), \
                 mock.patch.object(runner, 'worktree_tree', lambda _root: 'fixture'), \
-                mock.patch.object(runner, 'fingerprint', lambda _layout: {}), \
+                mock.patch.object(runner, 'fingerprint', lambda _layout, _layer: {}), \
                 contextlib.redirect_stdout(io.StringIO()) as printed:
             receipt = runner.execute(self.tree, 'core', out, self.commands())
         failed = {row['name']: row.get('error') for row in receipt['checks']

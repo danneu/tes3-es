@@ -448,10 +448,10 @@ def check_errata(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins, lay
 
 
 def run(layer: str | None) -> Result:
-    """Every errata of the layer's tree: core's on core alone, then each mod
-    layer's on its English chain, each mod ancestor's overlay then its own
-    (`check` with `wanted`), whether or not the build
-    wrote one: a mod layer with groups in scope must have one."""
+    """Every errata of the layer's set (tools/layout.py#Tree.below): core's
+    on core alone, then each mod layer's on its English chain, each mod
+    ancestor's overlay then its own (`check` with `wanted`), whether or not
+    the build wrote one: a mod layer with groups in scope must have one."""
     layout = tree()
     if layout.errata_plugin(layer) is None:
         return Result([], 0, 0)
@@ -471,7 +471,7 @@ def run(layer: str | None) -> Result:
     jobs: list[tuple[str, list[Record], gen.ModPlugins, set[gen.Key] | None]] = [
         (root, core, [], None)]
     loaded: dict[str, list[Record]] = {}
-    for item in layout.descendants(layer):
+    for item in layout.below(layer):
         if item.mod is None:
             continue
         try:

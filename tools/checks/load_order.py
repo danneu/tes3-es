@@ -947,7 +947,10 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
         return [f'{gen.plugin_json(root).relative_to(layout.root)} is missing; build the errata']
     made = gen.plan(gen.read(layout.path(root, 'errata')), layout.plugin_dirs(root))
     keep = gen.read_keep(layout.place(root, 'errata-keep'))
-    mods = layout.mods()
+    # What the layer may load with (tools/layout.py#Tree.installed): the
+    # last layer of the bundle's set replays that set, and no layer
+    # outside it (plan/261126-1044/D13).
+    mods = layout.installed(layer)
     # The layer's own English chain: each mod ancestor, then the layer
     # (plan/261126-1044/D10).
     own = [item for item in layout.ancestry(layer) if item.mod is not None]

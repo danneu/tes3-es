@@ -419,6 +419,21 @@ release folder names may change before the first draft.
   only the paste block's order prevents it, and `load-order` places the
   erratas but never moves an ancestor's after the child's
   (`tools/checks/load_order.py#errata_replays`).
+- FU8. `just precommit` runs core's set alone, so since C5 a core change
+  that breaks a TR draft's build or check shows only in `just check
+  tamriel-data`. Decide, once C7's drafts land, whether precommit also runs
+  each head's set, weighed against PO9 (`tools/checks/runner.py#commands_for`).
+- FU9. Nothing builds or judges the errata of a set outside the bundle's:
+  `errata-build`, `errata-base`, `audience` and the erratas' builds in
+  `script-compile` and `merge-order` run only in core's run, which now reads
+  the bundle's set (`tools/build/errata.py#build`,
+  `tools/checks/runner.py#layer_commands`). The head's run needs them for
+  TR before C24's release folders; C24 owns it (its sub-bullet).
+- FU10. `audience` builds a mod layer's install as the layers it loads
+  after plus itself, so a layer on a mod parent (Mainland on TD) is heard
+  without its ancestors' plugins (`tools/checks/audience.py#builds_of`,
+  `tools/checks/audience.py#Hearing`). It predates C5; it matters from
+  C7's drafts on.
 
 ## Commit progress
 
@@ -426,7 +441,7 @@ release folder names may change before the first draft.
 - [x] C2. feat(checks): check a mod-layer chain along its ancestry
 - [x] C3. feat(errata): build a mod layer's errata on its English chain
 - [x] C4. feat(mods): record and enforce split-topic destinations
-- [ ] C5. feat(mods): keep the TR set out of the bundle's set and checks
+- [x] C5. feat(mods): keep the TR set out of the bundle's set and checks
 - [ ] C6. feat(release): a full release skips drafts and names them
 - [ ] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
 - [ ] C8. feat(mods): translate a repeated name once per name and type
@@ -458,6 +473,9 @@ release folder names may change before the first draft.
 - [ ] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
 - [ ] C23. feat(mods): warn in game on a wrong TR pin, partner or order
 - [ ] C24. feat(release): release folders for Tamriel_Data and Mainland
+  - Also gives the TR head's run the errata build and the checks that
+    judge it (FU9): since C5 core's run builds and judges the bundle's set's
+    erratas alone, so a TR zip would ship none.
 - [ ] C25. feat(mods): the three TR layers leave draft
 
 ## Implementation notes
@@ -557,3 +575,30 @@ release folder names may change before the first draft.
 - C4. PO12 on the real tree, which has no `split-topics` row: `just
   precommit` rebuilt every mod layer, and each one's built, shipped and
   strings files are byte-identical to the build before the change.
+- C5. The head of a set declares `[mod] bundle = false`; every layer below
+  it joins its set by ancestry (`tools/layout.py#Tree.head`, `members`,
+  `below`). Rejected: a list of the bundle's layers in core's `layer.toml`,
+  which each new mod layer would need a second edit for; a named `set` key,
+  since the ancestry already says which set a layer is in.
+- C5. A run holds its layer's set below it, a mod layer's as a
+  translation layer's always did, so `just check tamriel-data` will check
+  Mainland and Factions too; a full release runs core's set and each
+  head's (`tools/build/release.py#main`). No layer of the real tree has a
+  mod child in the bundle's set, so no run there changes.
+- C5. The run's fingerprint names only the English sources its set reads
+  (`tools/checks/runner.py#run_mods`), so re-pinning TR leaves core's stored
+  results reusable. Kept tree-wide on purpose: topic renames, `just play`,
+  voice-ui, the English-plugin-name guard, `@MOD_VERSION:<layer>@`, the
+  Nexus example's English names, and core's receipt basis, since its
+  `deviations`, `reasons`, `cites` and `doc-paths` read every layer (found
+  in review).
+- C5. Another set installs on the bundle's: a TR layer's `layer-clash`
+  order, its whole-set replay and its audience view hold the bundle's
+  layers and its own set (`tools/layout.py#Tree.installed`), as they held
+  every mod layer before; the bundle's layers never see a TR one. Rejected:
+  judging each set alone, which left TD's clashes with PfP and Expansion
+  Delay judged nowhere, and `just ctx` showing no audience on a TR line
+  (found in review). C12 still settles the order across sets (FU6).
+- C5. PO12 on the real tree, which declares no `bundle = false`: `below`
+  and `installed` of every layer are then every mod layer, so each check
+  set, basis, errata, audience view and the bundle are what they were.

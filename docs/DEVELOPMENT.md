@@ -211,7 +211,10 @@ own plugins (`tools/layout.py#Tree.shipped`, DEC-0534). The bundle,
 `LEEME.txt` (`layers/core/dist/LEEME-completo.txt`) and one paste block
 that loads them in the same order. It ships no English mod's files:
 the player keeps each English download, its `data=` line before the
-bundle's and its `content=` line (DEC-0612).
+bundle's and its `content=` line (DEC-0612). A mod layer whose
+`layer.toml` says `[mod] bundle = false` heads a set of its own with the
+layers below it: they get their zips but no place in the bundle, and
+`just check <head>` checks them, not core's run (TOOL-0647).
 
 ## tes3conv round trips
 

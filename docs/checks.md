@@ -37,6 +37,9 @@ says where to go.
   fix and keep paths are those of the entry with the same name, in the mod
   layer's own folder. A mod layer has no ratchet, so every count gates at 0.
   The checks only a mod layer has are under "Mod-layer checks".
+  Core's run holds the bundle's set alone: a layer outside it (`[mod]
+  bundle = false` and the layers below) is checked by `just check <head>`
+  (TOOL-0647).
 - **Unit tests** run first in every `just check`
   (`tools/checks/unit_tests.py`); they are not a check name.
 

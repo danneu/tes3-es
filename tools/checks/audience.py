@@ -296,15 +296,18 @@ def assemble(name: str, dirs: list[Path], mods: list[tuple[str, list[Record]]],
     return out, keys
 
 
-def builds_of(layer: str, wanted: set[LineKey] | None = None
+def builds_of(layer: str, wanted: set[LineKey] | None = None, seen_from: str | None = None
               ) -> tuple[list[Build], set[LineKey]]:
     """Every shipped build of `layer`, the layer alone first, and the keys
     of the lines the check compares (`assemble`). With `wanted`, the
     layer's own plugins are read only for those lines, and the keys are
-    `wanted`: the cheap path `Hearing` takes for a few lines."""
+    `wanted`: the cheap path `Hearing` takes for a few lines. The mod
+    layers are those of the layer's set (tools/layout.py#Tree.below) or,
+    with `seen_from`, those that mod layer may load with
+    (tools/layout.py#Tree.installed); the bundle's build holds its set alone."""
     layout = tree()
     root = layout.layer(layer).id
-    mods = gen.mod_plugins(layer)
+    mods = gen.mod_plugins(layer, seen_from)
     # Each layer's errata by its plugin's stem, which no mod layer's store
     # names, so a build that loads it says the same layer's text.
     erratas: dict[str, tuple[str, list[Record]]] = {}
@@ -324,8 +327,8 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None
             out += [name] + ([erratas[name][0]] if name in erratas else [])
         return out
 
-    chains = [(item.id, [other.id for other in layout.loads_after(item.id)] + [item.id])
-              for item in layout.descendants(layer) if item.mod is not None]
+    chains = [(name, [other.id for other in layout.loads_after(name)] + [name])
+              for name, _r in mods]
     if root in erratas:
         # With the erratas (plan/261111-1730/D2, D3): core's, each mod
         # layer's, and the bundle's whole set; the builds above are the
@@ -335,23 +338,23 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None
             (f'{name}+errata', core + fixed(chain)) for name, chain in chains]
         bundle = layout.bundle()
         if bundle is not None:
-            chains.append((bundle, core + fixed([n for n, _r in mods])))
+            chains.append((bundle, core + fixed([n for n, _r in mods
+                                                 if layout.head(n) == root])))
     return assemble(root, layout.plugin_dirs(layer),
                     mods + list(erratas.values()), chains, wanted)
 
 
-def owned_lines(layer: str) -> dict[str, set[LineKey]]:
-    """Each mod layer below `layer` and the lines whose text its store
-    owns (tools/mods/store.py): a build with that layer says its own
+def owned_lines(layer: str, seen_from: str | None = None) -> dict[str, set[LineKey]]:
+    """Each mod layer of `builds_of`'s builds and the lines whose text its
+    store owns (tools/mods/store.py): a build with that layer says its own
     text there, not the layer's."""
     from tools.mods import store  # the check itself never reads a store
     layout = tree()
     out: dict[str, set[LineKey]] = {}
-    for item in layout.descendants(layer):
-        if item.mod is not None:
-            found = store.read(layout, item.id)
-            out[item.id] = {(key[1], key[2]) for key, name in found.fields
-                            if key[0] == 'DialogueInfo' and name == 'text'}
+    for item in layout.installed(seen_from) if seen_from else layout.below(layer):
+        found = store.read(layout, item.id)
+        out[item.id] = {(key[1], key[2]) for key, name in found.fields
+                        if key[0] == 'DialogueInfo' and name == 'text'}
     return out
 
 
@@ -431,12 +434,16 @@ class Hearing:
         self.view: tuple[str, ...] = ()
         try:
             layout = tree()
+            seen_from: str | None = None
             if layout.layer(layer).mod is not None:
+                seen_from = layout.layer(layer).id
                 self.view = tuple(other.id for other in layout.loads_after(layer)) \
-                    + (layout.layer(layer).id,)
+                    + (seen_from,)
                 layer = [item for item in layout.ancestry(layer) if item.mod is None][-1].id
-            self.builds, _keys = builds_of(layer, keys)
-            self.owned = owned_lines(layer)
+            # A layer outside the bundle's set is seen among the builds it may
+            # load with (plan/261126-1044/D13).
+            self.builds, _keys = builds_of(layer, keys, seen_from)
+            self.owned = owned_lines(layer, seen_from)
         except (gen.ErrataError, ValueError) as error:
             self.error = str(error)
 

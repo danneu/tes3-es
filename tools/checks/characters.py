@@ -70,7 +70,9 @@ def main(argv: list[str] | None = None) -> int:
         table.characters.update(own.characters)
         table.groups.update(own.groups)
     found += characters.problems(table)
-    for item in [layout.layer(layer), *layout.descendants(layer)]:
+    # The layer's set alone (plan/261126-1044/D13).
+    for item in [layout.layer(layer), *(child for child in layout.descendants(layer)
+                                        if layout.head(child.id) == layout.head(layer))]:
         found += row_problems(tones.read_rows(layout.place(item.id, "voice-tones")), table)
     for line in found:
         print(line)

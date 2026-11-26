@@ -1318,16 +1318,19 @@ def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
 ModPlugins = list[tuple[str, list[Record]]]
 
 
-def mod_plugins(layer: str | None) -> ModPlugins:
-    """The generated plugin of each mod layer below `layer`, in load order
-    (tools/layout.py#Tree.mods), as its build last wrote it. A missing
+def mod_plugins(layer: str | None, seen_from: str | None = None) -> ModPlugins:
+    """The generated plugin of each mod layer of `layer`'s set below it, in
+    load order (tools/layout.py#Tree.below), as its build last wrote it: a
+    layer outside the bundle's set is no input of core's errata
+    (plan/261126-1044/D13). With `seen_from`, a mod layer, those it may
+    load with (tools/layout.py#Tree.installed) instead. A missing
     plugin is an error: without it, a row would start from an earlier
     plugin's record and undo the mod's (DEC-0534(1))."""
     # Here, not at the top: the `errata` check imports this module and
     # never reads a mod plugin, and the import costs a tenth of a second.
     from tools.mods.generate import built_json
     layout = tree()
-    mods = [item for item in layout.descendants(layer) if item.mod is not None]
+    mods = layout.installed(seen_from) if seen_from else layout.below(layer)
     missing = [(item.id, built_json(layout, item.id)) for item in mods
                if not built_json(layout, item.id).is_file()]
     if missing:
@@ -1893,7 +1896,7 @@ def add_dials(out: Errata, mods: ModPlugins, dirs: list[Path], layer: str) -> No
 def pfp_layer(layer: str | None) -> str | None:
     """The mod layer below `layer` that ships Patch for Purists (its
     plugin is PFP_PLUGIN), or None."""
-    for item in tree().descendants(layer):
+    for item in tree().below(layer):
         if item.mod is not None and str(item.mod).lower() == PFP_PLUGIN:
             return item.id
     return None
@@ -2089,7 +2092,8 @@ def on_english(name: str) -> list[Record]:
 def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], list[Problem]]:
     """Each layer's errata, header first, by layer, and the keep rows no
     errata used: core's carries every row on core's chain
-    (plan/261111-1730/D2); each mod layer below that defines a record
+    (plan/261111-1730/D2); each mod layer of its set below
+    (tools/layout.py#Tree.below) that defines a record
     core's carries has its own (plan/261111-1730/D3 and D4), which reads
     its own overlay on its English mod (`on_english`) after each mod
     ancestor's, its English chain (plan/261126-1044/D10), and no other
@@ -2109,7 +2113,7 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
     stem = layout.errata_plugin(layer)
     pfp = pfp_layer(layer)
     loaded: dict[str, list[Record]] = {}
-    for item in layout.descendants(layer):
+    for item in layout.below(layer):
         if item.mod is None:
             continue
         loaded[item.id] = records = on_english(item.id)
@@ -2179,11 +2183,12 @@ def mod_report(name: str, result: Errata) -> list[str]:
 
 
 def build(layer: str | None) -> int:
-    """Write each layer's errata (`erratas`) to that layer's out folder with
-    tes3conv, core's first. It is built whenever the layer keeps a log;
+    """Write the errata of each layer of `layer`'s set (`erratas`,
+    tools/layout.py#Tree.below) to that layer's out folder with tes3conv,
+    core's first. It is built whenever the layer keeps a log;
     each layer's zip ships its own (plan/261111-1730/D5)."""
     layout = tree()
-    names = [layout.layer(layer).id] + [item.id for item in layout.descendants(layer)
+    names = [layout.layer(layer).id] + [item.id for item in layout.below(layer)
                                         if item.mod is not None]
     # No plugin of an earlier build outlives a failed one, nor its JSON,
     # which the checks read; nor the errata of a layer that now carries

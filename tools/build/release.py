@@ -312,9 +312,11 @@ def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[
 
 def assemble_bundle(layout: Tree, folder: Path) -> None:
     """Write the bundle's player folder at `folder`, which must not exist:
-    every zip's content and nothing more (plan/261111-1730/D5): the root
-    layer's folder, each mod layer's plugin, errata and clips
-    (tools/mods/release.py#copy_audio), with the bundle's own LEEME.txt and
+    every zip's content of the bundle's set and nothing more
+    (plan/261111-1730/D5, plan/261126-1044/D13): the root layer's folder,
+    each mod layer of its set's plugin, errata and clips
+    (tools/layout.py#Tree.below, tools/mods/release.py#copy_audio), with
+    the bundle's own LEEME.txt and
     a paste block whose content= lines keep the zips' blocks' order. The
     root's riders (`copy_riders`) come last, commented out, so one a player
     enables loads after every mod layer it is declared `after`. A mod layer
@@ -326,7 +328,7 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
         raise ValueError(f'layer {root.id} keeps no errata log, so there is no bundle')
     copy_translation(layout, root.id, folder)
     content = layout.shipped(root.id)
-    for item in layout.mods():
+    for item in layout.below(root.id):
         plugins = [] if item.in_parent else mod_release.shipped(layout, item.id)
         if not plugins:
             continue
@@ -543,7 +545,11 @@ def main(argv: list[str] | None = None,
         if drafts:
             print('release: a layer was refused, so no zip and no record was written')
             return 1
-        if checks(selected[0].id if args.layer else layout.root_id) != 0:
+        # Core's run checks the bundle's set alone, so a full release also
+        # runs the set of each layer that heads another (plan/261126-1044/D13).
+        heads = [selected[0].id] if args.layer else [
+            layout.root_id, *(item.id for item in layout.mods() if layout.head(item.id) == item.id)]
+        if any(checks(head) != 0 for head in heads):
             print('release: the check set failed, so nothing was released', file=sys.stderr)
             return 1
         staged = [stage(layout, item.id) for item in selected]

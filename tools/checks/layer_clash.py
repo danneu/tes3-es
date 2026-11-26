@@ -265,9 +265,10 @@ def judging(kept: keeps.Keeps) -> dict[keeps.Key, keeps.Row]:
 def clashes(layout: Tree, layer: str,
             kept: keeps.Keeps | None = None) -> list[tuple[str, generate.Key, str]]:
     """(earlier layer, key, pin) for each record `layer` and an earlier mod
-    layer both emit and both ship. A clash a row of `kept` judges is pinned
-    with the records the row's `also` names."""
-    order = [item.id for item in layout.mods()]
+    layer it may load with (tools/layout.py#Tree.installed) both emit and
+    both ship. A clash a row of `kept` judges is pinned with the records the
+    row's `also` names."""
+    order = [item.id for item in layout.installed(layer)]
     name = layout.layer(layer).id
     maps = Maps(layout, name)
     mine = sources(layout, name, maps)

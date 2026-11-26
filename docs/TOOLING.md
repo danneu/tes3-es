@@ -1684,3 +1684,11 @@ Rule: of a topic the parent renames per master (core's "business": "negocio", "a
 Why: Mainland writes 267 new "business" lines and 16 AddTopic calls; the first registry row would be an unrecorded guess.
 
 Rejected: choosing at each use from context (nobody can check it); an AddTopic of every id (DEC-0176 reaches each by its own lines).
+
+## TOOL-0647. A mod layer outside the bundle heads a set of its own (2026-11-26, plan/261126-1044/D13)
+
+Rule: a mod layer declaring `[mod] bundle = false` heads a set, and every layer below it joins that set (`tools/layout.py#Tree.head`). Core's check run, the errata build and the whole-set checks hold the bundle's set alone (`tools/layout.py#Tree.below`), and the bundle ships only it. Another set installs on the bundle's: its clash, replay and audience views add the bundle's layers (`tools/layout.py#Tree.installed`); the bundle's never see it. `just check <head>` runs the head's set, and a full release runs core's and each head's. No layer of the bundle's set loads after one outside it; a set is declared once, at its head, and never by an `in_parent` layer.
+
+Why: the owner keeps the Tamriel Rebuilt layers out of the bundle (plan/261126-1044/Q2); their drafts would ship in it and slow every commit's checks (plan/261126-1044/PO9).
+
+Rejected: listing the bundle's layers in core's `layer.toml` (a second edit per mod layer); a general install-set manager (plan/261126-1044/D5).

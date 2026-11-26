@@ -298,6 +298,10 @@ class Layer:
     # (tools/build/release.py#write_notes). `Tree` sets its `release` to
     # the parent's.
     in_parent: bool = False
+    # False when a mod layer declares `[mod] bundle = false`: it heads a set
+    # of its own, out of the bundle's set, and every layer below it joins
+    # that set (`Tree.head`, plan/261126-1044/D13).
+    bundle: bool = True
 
     @property
     def overlay(self) -> str | None:
@@ -348,16 +352,26 @@ def parse(path: Path) -> Layer:
     draft = False
     after: list[str] = []
     author: str | None = None
+    bundle = True
     if 'mod' in data:
         if not isinstance(table, dict) \
-                or set(table) - {'draft', 'after', 'author', 'in_parent'} != {'plugin'} \
+                or set(table) - {'draft', 'after', 'author', 'in_parent', 'bundle'} \
+                != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft, after, author and in_parent')
+                              'draft, after, author, in_parent and bundle')
         mod = table['plugin']
         draft = table.get('draft', False)
         if not isinstance(draft, bool):
             raise LayoutError(f'{path}: [mod] draft must be true or false')
+        # Only `false` is written: the bundle's set is every layer's default.
+        if 'bundle' in table:
+            if table['bundle'] is not False:
+                raise LayoutError(f'{path}: [mod] bundle can only be false')
+            if in_parent:
+                raise LayoutError(f'{path}: [mod] bundle = false cannot ship in its parent\'s '
+                                  'folder, which the bundle holds')
+            bundle = False
         if 'after' in table:
             after = _strings(table['after'], f'{path}: [mod] after')
         if 'author' in table:
@@ -396,7 +410,7 @@ def parse(path: Path) -> Layer:
     return Layer(id=name, parent=data['parent'] or None, version=data.get('version', ''),
                  release=data.get('release', ''), masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
-                 after=tuple(after), author=author, in_parent=in_parent)
+                 after=tuple(after), author=author, in_parent=in_parent, bundle=bundle)
 
 
 class Tree:
@@ -454,6 +468,17 @@ class Tree:
 
         for name in sorted(self.layers):
             visit(name)
+        for name in self.order:
+            layer = self.layers[name]
+            if not layer.bundle and layer.parent and self.head(layer.parent) != self.root_id:
+                raise LayoutError(f'layer {name}: bundle = false is declared once, by the head '
+                                  f'of its set, and its parent {layer.parent} already sits '
+                                  'outside the bundle\'s')
+            if self.head(name) == self.root_id:
+                outside = [other for other in layer.after if self.head(other) != self.root_id]
+                if outside:
+                    raise LayoutError(f'layer {name}: the bundle\'s set cannot load after '
+                                      f'{", ".join(outside)}, which it does not ship')
         owners: dict[str, str] = {}
         for name in self.order:
             layer = self.layers[name]
@@ -581,9 +606,9 @@ class Tree:
         return [f'{stem}.esp']
 
     def bundle(self) -> str | None:
-        """The name of the bundle that ships every layer, each with its
-        errata (plan/261111-1730/D5), or None when the root layer keeps no
-        errata log."""
+        """The name of the bundle that ships every layer of the root's set
+        (`members`), each with its errata (plan/261111-1730/D5), or None
+        when the root layer keeps no errata log."""
         root = self.layer()
         return f'{root.release}{BUNDLE_SUFFIX}' if self.errata_plugin(root.id) else None
 
@@ -605,6 +630,40 @@ class Tree:
         """Every mod layer, in tree order (parents first, a layer after those
         its `after` names, then by id)."""
         return [layer for layer in self.ordered() if layer.mod is not None]
+
+    def head(self, name: str | None = None) -> str:
+        """The layer that heads `name`'s set: the top-most layer of its
+        ancestry that declares `bundle = false`, else the root layer, whose
+        set the bundle ships and core's checks judge (plan/261126-1044/D5,
+        D13)."""
+        return next((layer.id for layer in self.ancestry(name) if not layer.bundle),
+                    self.root_id)
+
+    def members(self, name: str | None = None) -> list[Layer]:
+        """The mod layers of `name`'s set (`head`), in tree order: for the
+        root layer, those the bundle ships."""
+        top = self.head(name)
+        return [layer for layer in self.mods() if self.head(layer.id) == top]
+
+    def installed(self, name: str | None = None) -> list[Layer]:
+        """The mod layers a player of `name`'s set may load with it, in load
+        order: the bundle's set, then `name`'s own when that is another, which
+        installs on the bundle's whatever the layers' ids, as its paste block
+        follows the bundle's (plan/261126-1044/D5, Q7). Its clash and replay
+        checks judge this order, and its audience is shown among these builds;
+        no layer of the bundle's set sees one outside it."""
+        out = self.members(self.root_id)
+        if self.head(name) != self.root_id:
+            out += self.members(name)
+        return out
+
+    def below(self, name: str | None = None) -> list[Layer]:
+        """The mod layers of `name`'s set below it, in tree order: those a
+        run of its checks and its errata build hold besides itself. For the
+        root layer, the bundle's set (`members`)."""
+        top = self.head(name)
+        return [layer for layer in self.descendants(name)
+                if layer.mod is not None and self.head(layer.id) == top]
 
     def riders(self, name: str | None = None) -> list[Layer]:
         """The mod layers that ship inside the layer's release folder
@@ -807,12 +866,13 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 release: str | None = None, mod: str | None = None,
                 draft: bool = False, deviations: str | None = None,
                 after: list[str] | None = None, author: str | None = None,
-                in_parent: bool = False) -> Path:
+                in_parent: bool = False, bundle: bool = True) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
     layer generating that plugin, a draft one with `draft`, with its own header
-    `author`, one that ships in its parent's folder with `in_parent`;
+    `author`, one that ships in its parent's folder with `in_parent`, one that
+    heads a set outside the bundle's with `bundle=False`;
     `deviations` declares
     the layer's DEV tag; `version` is written for a root layer alone, since
     a child takes the root's. Nothing else is created:
@@ -844,6 +904,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append(f'author = {json.dumps(author, ensure_ascii=False)}')
         if in_parent:
             lines.append('in_parent = true')
+        if not bundle:
+            lines.append('bundle = false')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

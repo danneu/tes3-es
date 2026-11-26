@@ -23,11 +23,11 @@ import mod_fixture as fx
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import inspector
-from tools.checks import (check_esm_reverts, layer_clash, load_order, mod_coverage, mod_source,
-                          player_sex, player_sex_review as review, player_sex_scan as scan,
-                          runner, speaker_sex)
+from tools.checks import (audience, check_esm_reverts, layer_clash, load_order, mod_coverage,
+                          mod_source, player_sex, player_sex_review as review,
+                          player_sex_scan as scan, runner, script_compile, speaker_sex)
 from tools.links import linkmap, phrase_forms
-from tools.build import release
+from tools.build import errata, release
 from tools.mods import (generate, merge, overrides, pack, source as mod_source_lib,
                         store as mod_store)
 from tools.mods.renames import Maps
@@ -1990,6 +1990,56 @@ class RunnerTests(Fixture):
         self.assertEqual(runner.base_name(mods[0]), 'mod-source')
         self.assertEqual(list(runner.commands_for('ed')), ['align', 'build', *mods])
 
+    def test_the_root_run_holds_the_bundles_set_and_a_head_run_its_own(self) -> None:
+        # plan/261126-1044/D5, D13: the TR layers are checked as a set of
+        # their own, never in core's run, nor read by core's errata.
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        self.assertEqual(list(runner.commands_for('core')),
+                         [*runner.layer_commands('core'), *runner.mod_commands('ed')])
+        head = runner.commands_for('td')
+        self.assertLessEqual({*runner.mod_commands('td'), *runner.mod_commands('tr')}, set(head))
+        self.assertFalse([name for name in head if name.startswith('ed' + runner.SEP)])
+        # A layer's own run still holds only its set below it.
+        self.assertFalse([name for name in runner.commands_for('tr')
+                          if name.startswith('td' + runner.SEP)
+                          and runner.base_name(name) not in runner.CHAIN_JOBS])
+        # Core's basis keeps every layer's files: its tree-wide checks
+        # (`deviations`, `reasons`, `cites`) read them all.
+        declared = {(self.tree.layer(name).home / layout.DECLARATION)
+                    .relative_to(self.tree.root).as_posix() for name in ('td', 'tr')}
+        self.assertLessEqual(declared, set(runner.basis(self.tree, 'core')))
+        self.assertLessEqual(declared, set(runner.basis(self.tree, 'td')))
+        self.assertEqual(set(runner.fingerprint(self.tree, 'core')['sources']), {'ed'})
+        self.assertEqual(set(runner.fingerprint(self.tree, 'td')['sources']), {'td', 'tr'})
+        # Core's errata and its whole-set builds read `ed` and no layer of
+        # the TR set.
+        write(generate.built_json(self.tree, 'ed'), '[]')
+        self.assertEqual([name for name, _records in errata.mod_plugins('core')], ['ed'])
+        write(self.tree.place('core', 'errata'), '')
+        outside = {str(self.tree.out(name)) for name in ('td', 'tr')}
+        self.assertEqual({str(Path(p).parent) for p in runner.declared_outputs(
+            self.tree, 'core', runner.ERRATA_BUILD)} & outside, set())
+        self.assertEqual({str(p.parent) for p in inspector.with_erratas(
+            self.tree, 'core', str(self.root))} & outside, set())
+        self.assertEqual([build.origins for build in script_compile.builds(
+            self.tree, 'core', str(self.root))], [('core',), ('core', 'ed')])
+
+    def test_a_line_outside_the_bundles_set_is_heard_among_its_own_builds(self) -> None:
+        # plan/261126-1044/D13: `just ctx` and a batch item still show who
+        # hears a TR line; a bundle layer's lines never see a TR build.
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        write(generate.built_json(self.tree, 'ed'), '[]')
+        write(generate.built_json(self.tree, 'tr'), '[]')
+        write(generate.built_json(self.tree, 'td'), json.dumps(
+            [fx.topic('kept'), fx.info('k2', 'k1', 'Dos, de td.')]))
+        key = {('kept', 'k2')}
+        heard = audience.Hearing('td', key)
+        self.assertEqual(heard.error, '')
+        self.assertIn('td', heard.line('kept', 'k2') or '')
+        self.assertNotIn('td', [build.name for build in audience.Hearing('ed', key).builds])
+
     def test_mod_jobs_wait_for_their_inputs(self) -> None:
         self.make()
         active = runner.commands_for('core')
@@ -2055,13 +2105,13 @@ class RunnerTests(Fixture):
 
     def test_the_fingerprint_names_the_mod_source(self) -> None:
         self.make()
-        before = runner.fingerprint(self.tree)['sources']
+        before = runner.fingerprint(self.tree, 'core')['sources']
         self.assertEqual(set(before), {'ed'})
         self.assertIsNotNone(before['ed'])
         (self.tree.source('ed') / fx.MOD).write_bytes(b'changed')
-        self.assertNotEqual(runner.fingerprint(self.tree)['sources'], before)
+        self.assertNotEqual(runner.fingerprint(self.tree, 'core')['sources'], before)
         (self.tree.source('ed') / fx.MOD).unlink()
-        self.assertEqual(runner.fingerprint(self.tree)['sources'], {'ed': None})
+        self.assertEqual(runner.fingerprint(self.tree, 'core')['sources'], {'ed': None})
 
 
 class ClashTests(Fixture):

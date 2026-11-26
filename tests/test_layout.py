@@ -101,6 +101,46 @@ class LayoutTest(unittest.TestCase):
                     self.assertRaisesRegex(layout.LayoutError, message):
                 self.tree(*declared)
 
+    def test_a_layer_out_of_the_bundle_heads_a_set_its_children_join(self) -> None:
+        # plan/261126-1044/D5, D13: the TR layers form a set of their own.
+        tree = self.tree(Declared('core'), Declared('pfp', 'core', mod='P.esp'),
+                         Declared('td', 'core', mod='T.esm', bundle=False, after=['pfp']),
+                         Declared('tr', 'td', mod='R.esm'), Declared('fac', 'tr', mod='F.esp'))
+        self.assertEqual({n: tree.head(n) for n in ('core', 'pfp', 'td', 'tr', 'fac')},
+                         {'core': 'core', 'pfp': 'core', 'td': 'td', 'tr': 'td', 'fac': 'td'})
+        self.assertEqual([item.id for item in tree.members('core')], ['pfp'])
+        self.assertEqual([item.id for item in tree.members('pfp')], ['pfp'])
+        self.assertEqual([item.id for item in tree.members('fac')], ['td', 'tr', 'fac'])
+        self.assertEqual([item.id for item in tree.below('core')], ['pfp'])
+        self.assertEqual([item.id for item in tree.below('tr')], ['fac'])
+        # A set installs on the bundle's, never the bundle's on it, whatever
+        # the tree order (`zz` sorts after the TR layers).
+        tree = self.tree(Declared('core'), Declared('pfp', 'core', mod='P.esp'),
+                         Declared('td', 'core', mod='T.esm', bundle=False),
+                         Declared('zz', 'core', mod='Z.esp'))
+        self.assertEqual([item.id for item in tree.installed('td')], ['pfp', 'zz', 'td'])
+        self.assertEqual([item.id for item in tree.installed('zz')], ['pfp', 'zz'])
+
+    def test_a_set_is_declared_once_and_the_bundle_loads_after_none_of_it(self) -> None:
+        core = Declared('core')
+        td = Declared('td', 'core', mod='T.esm', bundle=False)
+        cases = [
+            ([core, td, Declared('tr', 'td', mod='R.esm', bundle=False)], 'declared once'),
+            ([core, Declared('r', 'core', mod='R.esp', in_parent=True, bundle=False)],
+             "cannot ship in its parent's folder"),
+            ([core, td, Declared('ed', 'core', mod='E.esp', after=['td'])],
+             'cannot load after td'),
+        ]
+        for declared, message in cases:
+            with self.subTest(message=message), \
+                    self.assertRaisesRegex(layout.LayoutError, message):
+                self.tree(*declared)
+        tree = self.tree(core, Declared('pfp', 'core', mod='P.esp'))
+        path = tree.layer('pfp').home / 'layer.toml'
+        path.write_text(path.read_text() + 'bundle = true\n')
+        with self.assertRaisesRegex(layout.LayoutError, 'bundle can only be false'):
+            layout.Tree(tree.root)
+
     def test_no_declaration_and_unknown_names_are_errors(self) -> None:
         with self.assertRaisesRegex(layout.LayoutError, 'no layer declaration'):
             layout.Tree(self.root / 'empty')

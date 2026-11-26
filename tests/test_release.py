@@ -224,6 +224,25 @@ class ReleaseTests(unittest.TestCase):
         stage.assert_not_called()
         self.assertEqual(calls, ['core', 'mod'])
 
+    def test_a_full_release_checks_the_set_of_each_head(self) -> None:
+        # plan/261126-1044/D13: core's run leaves the TR set out, so the
+        # release runs that set's own.
+        tree = build(self.root / 'sets', Declared('core'),
+                     Declared('mod', parent='core', mod='Mod.esp'),
+                     Declared('td', parent='core', mod='T.esm', bundle=False),
+                     Declared('tr', parent='td', mod='R.esm'))
+        calls: list[str] = []
+
+        def checks(layer: str) -> int:
+            calls.append(layer)
+            return 0 if layer == 'core' else 1
+
+        with layout.override(tree), patch.object(release, 'stage') as stage, \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(release.main([], checks=checks), 1)
+        stage.assert_not_called()
+        self.assertEqual(calls, ['core', 'td'])
+
     def test_the_release_runs_every_check_and_reuses_none(self) -> None:
         # A commit's `just precommit` may reuse stored results; the release's
         # run is the full one that bounds a stale reused pass (TOOL-0440).
@@ -311,6 +330,19 @@ class BundleTests(unittest.TestCase):
                           f'content={PFP_ERRATA}', 'content=E (es).esp'])
         self.assertIn('data="/ruta/completa/a/core-completo"', block)
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
+
+    def test_a_layer_outside_the_bundles_set_has_its_zip_and_no_place_in_the_bundle(self) -> None:
+        # plan/261126-1044/D13 (Q2): the TR layers stay out of the bundle.
+        layout.write_layer(self.root, 'td', 'core', [], [], mod='T.esm', bundle=False)
+        tree = layout.Tree(self.root)
+        write(tree.out('td') / 'T (es).esp', 'T (es).esp')
+        self.assertEqual([key for key, _ in release.units(tree)],
+                         ['core', 'pfp', 'ed', 'td', 'core-completo'])
+        with layout.override(tree):
+            folder = release.stage_bundle(tree, 'core-completo').folder
+        block = (folder / 'pegar-en-openmw.cfg').read_text()
+        self.assertNotIn('T (es)', block)
+        self.assertFalse((folder / 'T (es).esp').exists())
 
     def test_the_notes_name_the_english_version_each_mod_layer_pins(self) -> None:
         # plan/261111-1152/AR7: an overlay is built for one English version.
