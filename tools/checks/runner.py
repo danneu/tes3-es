@@ -123,7 +123,8 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'esm-reverts': ['python3', '-m', 'tools.checks.check_esm_reverts', '--layer', layer,
                         '--json'],
         # The layer's own cell-names table keys only the cells and regions
-        # its mod adds, and shows no name twice (tools/tree/cell_names.py#mod_lasting).
+        # its mod adds, and shows no name twice (tools/tree/cell_names.py#mod_lasting);
+        # its cells show each name part as their chain does (tools/tree/cell_parts.py).
         'cell-names': ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', layer],
         'load-order': ['python3', '-m', 'tools.checks.load_order', '--layer', layer],
         # The plugin as it ships masters the parent's plugins and then the
@@ -337,8 +338,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         'lint': ['just', '_lint', layer, '--json'],
         # The cell-names table keys every row on a master's spelling of a
         # cell, region or default name, and holds values the engine can
-        # show and no two alike (tools/tree/cell_names.py). It reads the
-        # English dumps.
+        # show and no two alike (tools/tree/cell_names.py), and each name
+        # part shows one Spanish part (tools/tree/cell_parts.py). It reads
+        # the English dumps.
         'cell-names': ['python3', '-m', 'tools.tree.cell_names', 'check', '--layer', layer],
         'typecheck': ['just', '_typecheck', layer],
         'build': ['just', 'build', layer],

@@ -24,7 +24,8 @@ nothing but the table, so tools/tree/cel_files.py and the checks beside
 (plan/261112-1826/D5, plan/261112-1915/D1).
 
 `check` is the gate, on the root layer or a mod layer (`mod_main`, which
-reads the layer's pinned English mod; a mod layer with no table passes).
+reads the layer's pinned English mod; a mod layer with no table has only
+its cells' parts judged).
 One line per problem, the root layer's rules first:
 
   format      the file is not UTF-8, starts with a BOM, has a CR LF line
@@ -38,7 +39,14 @@ One line per problem, the root layer's rules first:
   value       a value is the key itself, holds a CR, has a space at an end,
               or has a character Windows-1252 cannot encode (I3);
   order       a row sorts before the row above it (I4);
-  shown       two cells or regions would show the same name, case folded (I5).
+  shown       two cells or regions would show the same name, case folded (I5);
+  part        an English part of the layer's cell names shows two Spanish
+              parts, or one its ancestors do not show while they show the
+              part (tools/tree/cell_parts.py);
+  stale       a `cell-parts-keep` row excuses no part.
+
+A cell whose shown name splits into another number of parts than its
+English is not judged by `part`; a line counts those.
 
 A mod layer's table keeps `format`, `repeat`, `value` and `order`; its
 `key` is a name the mod's last record gives an interior, a named exterior
@@ -60,7 +68,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from tools.layout import Tree, tree
-from tools.tree import cell_table
+from tools.tree import cell_parts, cell_table
 from tools.tree import english as english_dumps
 # The table's rows and reader live in a module that reads nothing else, so
 # the build and the checks beside `align` can use them (plan/261112-1915/D1).
@@ -317,31 +325,34 @@ def check(data: bytes, name: str, english: Sequence[Record]) -> tuple[list[Row],
 
 
 def mod_main(layout: Tree, layer: str) -> int:
-    """The gate on a mod layer's own table (`mod_lasting`); a layer with no
-    table passes with no rows and reads nothing else."""
-    if not layout.has(layer, PART):
-        print("cell-names: 0 problems, 0 rows")
-        return 0
+    """The gate on a mod layer: its own table (`mod_lasting`), when it has
+    one, and the part rule on the cells its English mod adds
+    (tools/tree/cell_parts.py), which judges a cell with no row by its
+    English name. A layer with no table, no keep row of parts and a mod
+    that adds no cell passes without reading the masters."""
     from tools.mods import source as mod_source
-    path = layout.path(layer, PART)
-    rows, problems = parse(path.read_bytes(), path.name)
+    mod = mod_source.load(layout, layer).records
+    has_table = layout.has(layer, PART)
+    if not (has_table or layout.has(layer, cell_parts.PART) or mod_names(mod)):
+        return report([], [], cell_parts.Judgment())
+    rows: list[Row] = []
+    problems: list[Problem] = []
     english = [rec for master in layout.masters(layer)
                for rec in english_dumps.load(layout.english(master))]
-    mod = mod_source.load(layout, layer).records
-    held: dict[str, str] = {}
-    for item in layout.ordered():
-        if item.id != layer and layout.has(item.id, PART):
-            other = layout.path(item.id, PART)
-            held.update((row.english.lower(), item.id)
-                        for row in parse(other.read_bytes(), other.name)[0])
-    parent = layout.layer(layer).parent
-    masters = {**unnamed_names(english), **cells(english).named()}
-    problems += mod_lasting(rows, english, mod, held,
-                            cell_table.shown_names(parent, masters.values()))
-    for problem in problems:
-        print(problem.line())
-    print(f"cell-names: {len(problems)} problems, {len(rows)} rows")
-    return 0 if not problems else 1
+    if has_table:
+        path = layout.path(layer, PART)
+        rows, problems = parse(path.read_bytes(), path.name)
+        held: dict[str, str] = {}
+        for item in layout.ordered():
+            if item.id != layer and layout.has(item.id, PART):
+                other = layout.path(item.id, PART)
+                held.update((row.english.lower(), item.id)
+                            for row in parse(other.read_bytes(), other.name)[0])
+        parent = layout.layer(layer).parent
+        masters = {**unnamed_names(english), **cells(english).named()}
+        problems += mod_lasting(rows, english, mod, held,
+                                cell_table.shown_names(parent, masters.values()))
+    return report(problems, rows, cell_parts.check(layout, layer, english, mod))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -361,8 +372,16 @@ def main(argv: list[str] | None = None) -> int:
     english = [rec for master in layout.masters(layer)
                for rec in english_dumps.load(layout.english(master))]
     rows, problems = check(path.read_bytes(), path.name, english)
+    return report(problems, rows, cell_parts.check(layout, layer, english))
+
+
+def report(problems: list[Problem], rows: Sequence[Row], parted: cell_parts.Judgment) -> int:
+    """Print every problem, the part rule's last, then the summary."""
+    problems = [*problems, *parted.problems]
     for problem in problems:
         print(problem.line())
+    print(f"cell-names: {len(parted.unpaired)} cells split otherwise in Spanish, "
+          "their parts not judged")
     print(f"cell-names: {len(problems)} problems, {len(rows)} rows")
     return 0 if not problems else 1
 

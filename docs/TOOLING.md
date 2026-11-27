@@ -1708,3 +1708,11 @@ Rule: an object's `name` that neither its own entry nor its parent partner gives
 Why: Tamriel_Data gives thousands of containers a few hundred names, and per-record entries drift (plan/261126-1044/RI6), as pfp's "Floating Crate" already has. Spanish genders NPC names.
 
 Rejected: the shared sources before the partner (renames records the parent names); a note on every own entry (shipped entries lack one); rows departing from core unnoted.
+
+## TOOL-0650. One English cell part shows one Spanish part along a chain (2026-11-26, plan/261126-1044/I6, D7)
+
+Rule: `cell-names` also judges a layer's own cells, those its English files name first in its chain, by their parts split at ", ", paired by position with the name the chain's tables show; a cell with no row shows its English (tools/tree/cell_parts.py). It fails a part the layer shows two ways, or one way no ancestor shows while one shows the part. A cell split otherwise in Spanish is counted, not judged. A difference in kind is a `cell-parts-keep` row (cell, part, the exact Spanish part, note); a child showing a kept form needs its own; where rows keep every form, `tools/tree/cell_parts.py#settle` picks which needs none.
+
+Why: Mainland shows 68 of the 69 parts it shares with core otherwise, in English for now (plan/261126-1044/E9); nothing compared parts across tables (research/3/F2).
+
+Rejected: a parts table building names; judging words in a part; blaming a child for an ancestor's split.

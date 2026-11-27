@@ -21,6 +21,7 @@ columns and the column a `*` may stand in:
     audience-keep             id, topic, spanish, note    (pinned spanish)
     speaker-sex-keep          id, topic, spanish, note    (pinned spanish)
     clash-keep                layer, record, also, pin, note  (pinned pin)
+    cell-parts-keep           cell, part, spanish, note   (pinned spanish)
 
 Each checker names its own columns in its `keeps.read` call, which is the
 authority; other TSV files of the tree (the ratchet, read by

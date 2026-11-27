@@ -109,6 +109,9 @@ PARTS: dict[str, Part] = {
     # judged to read right to every player who hears it
     # (tools/checks/audience.py).
     'audience-keep': Part('keep/audience-keep.tsv'),
+    # Cell name parts that show another Spanish part than the rest of the
+    # chain's, each a difference in kind (tools/tree/cell_parts.py, DEC-0631).
+    'cell-parts-keep': Part('keep/cell-parts-keep.tsv'),
     'ratchet': Part('keep/ratchet.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),

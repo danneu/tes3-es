@@ -221,6 +221,7 @@ cites.
 - A sign or banner names its cell verbatim, capitals too; a Vivec canton sign takes natural order; enchanter banners say "Encantador", a woman's the feminine; banners naming the place otherwise keep their form. (DEC-0014, DEC-0333)
 - A cell keeps its master's name in every record and cell value, a mod's own cell its mod's; its Spanish name is its layer's `cell-names.tsv` row the `.cel` shows. No clone, DELETED cell or stub. (DEC-0634, TOOL-0635)
 - Cell forms are fixed in their entries and rows; a cell word must not paint a wrong topic. (DEC-0129, DEC-0333, DEC-0335, DEC-0631)
+- A layer's cells show each English name part (split at ", ") as their chain does, a cell with no row its English; a difference in kind is a `cell-parts-keep` row; a cell split otherwise is not judged. (TOOL-0650)
 ## Build and tooling
 
 - An overridden record starts from the last master's and changes only translatable text, never bytecode; a script edit changes only `Script.text` literals and names, each line within 512 bytes. Only the Morrowind plugin overrides a base-game record; live journal and info ids never change. (DEC-0200, DEC-0202, DEC-0316, TOOL-0560)

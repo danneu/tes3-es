@@ -450,6 +450,15 @@ release folder names may change before the first draft.
   fails for a reason other than a missing partner) leaves its row looking
   unused, which stops the draft (`tools/mods/names.py#Names.table_problems`).
   A static scan of the source, as C4's `split_topics.uses`, would not.
+- FU15. `cell-names`' `key` rule on a mod on a mod reads the masters alone,
+  so a Mainland row could key a name TD's English gives, which then shows
+  only with Mainland loaded; the three today are "Shipal-Shin Region",
+  `T_ScriptHolder` and `T_Test_TR` (`tools/tree/cell_names.py#mod_main`).
+  The part rule already gives those cells to TD.
+- FU16. The part rule skips a cell whose Spanish splits into another number
+  of parts (core has 124, DEC-0236's "<Nombre>, Ruinas"), so a C15 row that
+  restructures a name so escapes it; the gate's log counts them
+  (`tools/tree/cell_parts.py#judge`).
 
 ## Commit progress
 
@@ -461,7 +470,7 @@ release folder names may change before the first draft.
 - [x] C6. feat(release): a full release skips drafts and names them
 - [x] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
 - [x] C8. feat(mods): translate a repeated name once per name and type
-- [ ] C9. feat(cells): gate shared cell parts across a layer chain
+- [x] C9. feat(cells): gate shared cell parts across a layer chain
 - [ ] C10. feat(checks): lint mod layers against the ancestor glossary
 - [ ] C11. feat(links): check the set's spoken links against English
 - [ ] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
@@ -707,3 +716,40 @@ release folder names may change before the first draft.
   one rendering, and 33 wait for a row because core renders the name two
   ways. PO9, this machine, warm: `Maps.core_names` takes 0.02 s on a layer
   whose parent is core and 0.21 s on Mainland, against runs of 5 to 33 s.
+- C9. A part is a ", "-separated piece of a cell name, paired by position
+  with the name the layer's whole chain shows for the cell: the nearest
+  table's row, else the English (`tools/tree/cell_table.py#shown_names`), so
+  a cell with no row is judged by its English (PO5's effective name). A cell
+  whose Spanish splits into another number of parts is counted, not judged:
+  core has 124 (DEC-0236 restructures). Rejected: judging words inside a
+  part, which would pair "Nivel" with "Lower".
+- C9. A cell belongs to the first layer of the chain whose English files
+  name it, and a layer is judged on its own cells: a part they show two
+  ways, or a way no ancestor shows while an ancestor shows that part. An
+  ancestor's own split stays the ancestor's finding, so a child that
+  follows either form passes. A difference in kind is a `cell-parts-keep`
+  row (cell, part, pinned spanish, note). A kept form does not count for a
+  child, which declares its own, and a row is stale unless its form
+  differs from what the part shows unkept. Where a layer's rows keep every
+  form, one needs no row: of the forms its ancestors show, the one most of
+  its cells show; none if the ancestors show the part but none of its
+  forms; else its own commonest (`tools/tree/cell_parts.py#settle`). Each ancestor's forms are worked out by that same rule, so a
+  child is held to what the ancestors' own gates leave (all found in
+  review). The
+  rule runs inside `cell-names`, as kinds `part` and `stale`, so a draft
+  gates nothing, and a mod layer with no table is now judged too.
+- C9. On the real tree: core, every shipped mod layer, TD and Factions show
+  no part problem (Firemoth and areaeffectarrows already take core's
+  parts). Mainland shows 68 of the 69 parts it shares with core otherwise,
+  all because it has no rows yet: "Lower Level" in 56 cells, "Cabin" 37,
+  "Guard Tower" 23, "Inner Shrine" 14, "Dome" 10. E9 counted 72. Some will
+  want a keep row, such as Mainland's "Arena" against core's "Coliseo".
+- C9. PO9, this machine, warm caches, the faster of two fresh processes
+  of `python3 -m tools.tree.cell_names check`, HEAD's module before and
+  C9's after, on the same tree: core 0.82 s and 0.86 s; firemoth 0.75 and
+  0.72; areaeffectarrows 0.71 and 0.71; pfp 0.06 and 0.91 (its mod edits
+  master cells, so it now loads the masters); expansion-delay 0.06 and
+  0.13; TD 0.08 and 1.59; Mainland 0.06 and 15.10; Factions 0.06 and
+  13.72, most of it loading Mainland's source. The check cache reuses each
+  result while its inputs hold, so the cost falls on a cold run alone;
+  accepted against runs of minutes.

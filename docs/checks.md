@@ -91,13 +91,25 @@ and **Rule** (the log entry that holds the why).
   exterior or a region that no master spells (core's `.cel` loads first
   and wins its key) and no other layer's table keys; no value that a
   master's cell, an unrenamed name of the mod, another row or a key of
-  the layer already shows (`tools/tree/cell_names.py#mod_lasting`). A mod
-  layer with no table passes.
-- Report: none.
+  the layer already shows (`tools/tree/cell_names.py#mod_lasting`). On
+  every layer, each part of its own cells' names (split at ", ") shows
+  one Spanish part along its chain, as the chain's tables show the cell
+  (a cell with no row shows its English): a part the layer shows two
+  ways, or one way no ancestor shows while one shows the part, fails; a
+  cell split otherwise in Spanish is counted, not judged
+  (`tools/tree/cell_parts.py`). A mod layer with no table has only its
+  parts judged.
+- Report: the log counts the cells split otherwise.
 - Fix: edit the row; a rename is a row edit, never a record edit
-  (DEC-0634).
-- Keep: none.
-- Rule: TOOL-0630, TOOL-0635.
+  (DEC-0634). A `part` finding takes the part the chain shows.
+- Keep: `cell-parts-keep.tsv` (cell, part, spanish, note): a cell's part
+  that differs in kind (DEC-0631); spanish is the exact part judged, so
+  an edit leaves the row stale. A child showing a kept form needs its own
+  row. Where the layer's rows keep every form, one needs none: of the
+  forms the ancestors show, the one most of the layer's cells show; if
+  they show the part but none of those forms, every row is needed; if
+  they do not show it, the layer's commonest (`cell_parts.py#settle`).
+- Rule: TOOL-0630, TOOL-0635, TOOL-0650.
 
 ### `typecheck`
 

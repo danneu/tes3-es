@@ -79,8 +79,10 @@ each refusal to `tmp/<layer>/<plugin>.refused.tsv`. A fresh clone needs,
 for each layer, `just mod-fetch <layer> <download>`; TR's download serves
 both tamriel-rebuilt and tamriel-rebuilt-factions. Each header's author
 is over the header's 32 bytes, so each layer needs a `[mod] author` as
-pfp's has. Next: plan/261126-1044/C9; the doc's task
-ledger holds the rest.
+pfp's has. `cell-names` holds each cell name part to its chain's Spanish
+(TOOL-0650); Mainland's 68 shared parts wait for
+plan/261126-1044/C15's rows. Next:
+plan/261126-1044/C10; the doc's task ledger holds the rest.
 
 ## Open owner calls
 
