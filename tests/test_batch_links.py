@@ -389,6 +389,60 @@ class ApplyTest(BatchFixture):
         self.spanish["Greeting 1"][1]["text"] = "El contrabando está por todas partes."
         self.assertEqual(self.check(), [])
 
+    def test_an_item_that_keeps_its_text_can_declare_an_en_row(self) -> None:
+        """Why it exists: a writer who finds that the Spanish cannot carry an
+        English link had no batch field for the en-drop row, so a script
+        had to write it after the run (plan/261126-1044/C11)."""
+        self.seeded("Smuggling is everywhere.", "Está por todas partes.")
+        self.edit_map(lambda r: r.kind != "en-drop", [])
+        with open(self.topics, "w", encoding="utf-8") as f:
+            f.write("Morrowind\tTopic\tsmuggling\tcontrabando\t\n")
+        self.assertEqual([p[0] for p in self.check()], ["not-carried"])
+        en = [["smuggling", "en-drop", "the line has no room for it"]]
+        result, output = self.apply([self.item("g1", "Está por todas partes.",
+                                               links_new={"en": en})])
+        self.assertEqual(result, 0, output)
+        self.assertIn("links.tsv: + en-drop g1 smuggling -- the line has no room", output)
+        self.assertEqual(self.manifest_rows(), {
+            ("en-drop", "g1", "smuggling", "", "the line has no room for it")})
+        self.assertEqual(self.check(), [])
+        # Restating it as an accident replaces the row.
+        result, output = self.apply([self.item("g1", "Está por todas partes.", links_new={
+            "en": [["smuggling", "en-accident", "keeps: English accident, the trade"]]})])
+        self.assertEqual(result, 0, output)
+        self.assertEqual(self.manifest_rows(), {
+            ("en-accident", "g1", "smuggling", "", "keeps: English accident, the trade")})
+
+    def test_an_en_row_the_line_carries_or_on_an_unknown_topic_is_refused(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está aquí.")
+        with open(self.topics, "w", encoding="utf-8") as f:
+            f.write("Morrowind\tTopic\tsmuggling\tcontrabando\t\n")
+        before = self.snapshot()
+        cases = {"smuggling": "carries it", "gossip": "not an English topic"}
+        for name, message in cases.items():
+            with self.subTest(name=name):
+                result, output = self.apply([self.item(
+                    "g1", "El contrabando está aquí.",
+                    links_new={"en": [[name, "en-drop", "a reason"]]})])
+                self.assertEqual(result, 1, output)
+                self.assertIn(message, output)
+                self.assertEqual(self.snapshot(), before)
+        for entry in (["smuggling", "drop", "a reason"], ["smuggling", "en-drop"]):
+            result, output = self.apply([self.item("g1", "El contrabando está aquí.",
+                                                   links_new={"en": [entry]})])
+            self.assertEqual(result, 1, output)
+            self.assertIn("links_new must be", output)
+
+    def test_links_new_gives_a_note_to_a_link_the_line_keeps(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El contrabando está aquí.")
+        result, output = self.apply([self.item(
+            "g1", "El contrabando está aquí.",
+            links_new={"link": [["contrabando", "the trade is the subject"]]})])
+        self.assertEqual(result, 0, output)
+        self.assertIn("links.tsv: - link g1 contrabando", output)
+        self.assertEqual(self.manifest_rows(),
+                         {("link", "g1", "contrabando", "", "the trade is the subject")})
+
     def test_a_dry_run_reports_the_row_changes_and_writes_nothing(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando, ya vas viendo.")
         before = self.snapshot()

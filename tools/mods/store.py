@@ -447,6 +447,22 @@ def review_key(key: Key, name: str, english: str) -> keeps.Key:
     return (fold(show_key(key)), fold(name), fold(fingerprint(english)))
 
 
+def drop_reviews(layout: Tree, layer: str, keys: set[keeps.Key],
+                 dry_run: bool = False) -> list[keeps.Row]:
+    """Delete the format-reviewed rows of `keys` (`review_key`, exact rows
+    only): a batch gave those strings own Spanish, so the rows clear
+    nothing and the build would refuse them as stale. Returns the rows."""
+    found = reviewed(layout, layer)
+    gone = [found.rows[key] for key in sorted(keys) if key in found.rows]
+    if gone and not dry_run:
+        path = Path(found.path)
+        lines = path.read_text(encoding='utf-8').split('\n')
+        drop = {row.line for row in gone}
+        path.write_text('\n'.join(line for n, line in enumerate(lines, 1) if n not in drop),
+                        encoding='utf-8')
+    return gone
+
+
 # --- own texts, for the text gates -----------------------------------------------
 
 @dataclass(frozen=True)

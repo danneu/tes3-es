@@ -43,6 +43,16 @@ does not make needs the note. `accident` entries are [topic, word] or
 it sits in. To remove a `link` on purpose (the line should not teach that
 topic), name it in `"unprotect": ["topic"]`, and say why in the note.
 
+When the Spanish cannot carry an English link, or the English link is an
+accident, declare the en-* row instead, with or without a new text:
+
+    "links_new": {"en": [["smuggling", "en-drop", "<why>"]]}
+
+The kind is `en-drop` or `en-accident`, the topic the English one, and the
+note required; apply refuses an English topic topics.tsv does not pair and
+one a `link` of the line already carries. A `link` entry [topic, note] on
+a link the line keeps gives that row its note (TOOL-0653).
+
 Copy `links_new` and `unprotect` into the output item next to `es_new`;
 `batch.py apply` reads them there, refuses the whole batch when a `link`
 no longer links, when a new link is undeclared or when a declared row is

@@ -48,8 +48,14 @@ apply    writes each item's `es_new` into the layer's store
          the layer's placed plugin, and the rows they add go into the
          layer's own links.tsv; a parent `link` row the mod's English no
          longer makes is unprotected with a note into a `drop` row there
-         (`links_of`). The dry run prints the diffs and the
-         summary line `just run finish` reads.
+         (`links_of`). An item whose text the build already ships (core's,
+         a reviewed one) and whose note stays is a no-op; only the store
+         files that hold a changed record are rewritten; a reviewed string
+         given own Spanish loses its format-reviewed row (`spent_reviews`,
+         TOOL-0654). A file whose items carry verifiers' player-sex
+         verdicts is refused outside `just run finish`, as core's is
+         (tools/edit/batch.py#refuses_verdicts). The dry run prints the diffs, the review rows it would
+         delete and the summary line `just run finish` reads.
 """
 from __future__ import annotations
 
@@ -340,19 +346,25 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
     batch unprotects becomes the layer's `drop` row, whose note the
     `unprotect` entry [topic, note] gives (the mod's English no longer makes
     the link); a `links_new` link that a drop row hides takes the drop row
-    out instead. A parent `accident` or en-* row no line uses any more is
-    left to the parent. Only the layer's own file changes."""
+    out instead. A parent row the batch restates (a note on a link the line
+    keeps, an en-* row of the same English topic) becomes the layer's own
+    row, which replaces it (`linkmap.layer_rows`). A parent `accident` or
+    en-* row no line uses any more is left to the parent. Only the layer's
+    own file changes."""
     game = linkmap.mod_spoken(layer, made.placed, spoken_strings(made), maps)
     result = linkmap.check_rewrites(game.spoken, game.parent_rows + game.own_rows, rewrites)
     failures = list(result.failures)
     parent = {row.key() for row in game.parent_rows}
     notes = {(engine_fold(rw.id), engine_fold(name)): note
              for rw in rewrites for name, note in rw.unprotect_notes.items()}
+    restated = {row.key() for row in result.added}
     dropped: list[linkmap.Row] = []
     added: list[linkmap.Row] = []
     for row in result.dropped:
         if row.key() not in parent:
             dropped.append(row)
+        elif row.key() in restated:
+            continue
         elif row.kind == linkmap.LINK:
             note = notes.get((engine_fold(row.id), engine_fold(row.topic)), '')
             if not note:
@@ -452,9 +464,33 @@ def write(layout: Tree, layer: str, store: mod_store.Store,
     if 'Dialogue.json' in files:
         used = {mod_store.fold(t) for t, _r in files['Dialogue.json']}
         files['Dialogue.json'] += [(t, topics[t]) for t in sorted(used) if t in topics]
+    # Only a file that holds a changed record is rewritten (in canonical
+    # order); the others stay byte for byte as they are.
+    dirty = {mod_store.file_for(str(records[key][1]['type'])) for key in changed}
     for name, part in files.items():
-        mod_store.write_file(store.home / name, part)
+        if name in dirty:
+            mod_store.write_file(store.home / name, part)
     return len(changed)
+
+
+def spent_reviews(made: generate.Generated,
+                  plan: list[tuple[dict[str, Any], generate.Resolved, Record | None]]
+                  ) -> set[tuple[str, ...]]:
+    """The format-reviewed rows the plan's strings stop using: each written
+    REVIEWED string's own row, unless a reviewed twin the plan leaves is
+    cleared through it (tools/mods/generate.py#Texts reads a twin's review
+    from its male line's row)."""
+    written = {(found.where.key, found.field, found.english) for _i, found, _r in plan}
+    keys = {mod_store.review_key(found.where.key, found.field, found.english)
+            for _i, found, _r in plan if found.status == generate.REVIEWED}
+    for other in made.strings:
+        if (other.status != generate.REVIEWED or not other.where.twin_of
+                or (other.where.key, other.field, other.english) in written):
+            continue
+        key = other.where.key
+        keys.discard(mod_store.review_key((key[0], key[1], mod_store.fold(other.where.twin_of)),
+                                          other.field, other.english))
+    return keys
 
 
 def current_text(found: generate.Resolved, store: mod_store.Store) -> str:
@@ -507,7 +543,10 @@ def apply(args: argparse.Namespace) -> int:
         before = current_text(found, store)
         note_same = ('rationale' not in item
                      or (item['rationale'] or None) == store.notes.get(found.where.key))
-        if before == item['es_new'] and note_same:
+        # The text the build already ships (core's, a reviewed one) is no
+        # change either: an own copy of it would only shadow core's.
+        ships = not found.refused and item['es_new'] == found.spanish
+        if (before == item['es_new'] or ships) and note_same:
             noops += 1
             continue
         plan.append((item, found, source.get(found.where.record)))
@@ -530,11 +569,15 @@ def apply(args: argparse.Namespace) -> int:
         for row in rows:
             print(f'links.tsv: {sign} {row.shown()}' + (f' -- {row.note}' if row.note else ''))
     counts = f'links.tsv -{len(dropped)} +{len(added)} rows'
+    reviews = mod_store.drop_reviews(layout, layer, spent_reviews(made, plan), dry_run=True)
+    for row in reviews:
+        print(f'format-reviewed: - {row.shown()} (now own Spanish)')
     if args.dry_run:
         print(f'batch apply: {len(plan)} items would change, {noops} no-ops, {failed} '
               f'warnings, {counts} (dry run)')
         return 0
     changed = write(layout, layer, store, plan)
+    mod_store.drop_reviews(layout, layer, spent_reviews(made, plan))
     if links and (added or dropped):
         linkmap.write_map(links.path, links.rows, layered=True)
     print(f'batch apply: {changed} records in the store of {layer}, {noops} no-ops, '

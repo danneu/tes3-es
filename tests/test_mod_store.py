@@ -225,6 +225,99 @@ class BatchTests(Fixture):
         self.assertIn('links.tsv: - drop k2 rumores', out)
         self.assertEqual(linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True), [])
 
+    def test_a_mod_line_notes_a_parent_link_and_declares_an_en_row(self) -> None:
+        """Why it exists: a mod's English can stop making a link the parent's
+        line made while the Spanish keeps it on purpose, or link a topic the
+        Spanish cannot carry; a batch had no way to write either row
+        (plan/261126-1044/C11)."""
+        self.make(self.records())
+        manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+        core_links = self.tree.place('core', 'links')
+        write(core_links, manifest + 'link\tk2\t\trumores\t\t\n')
+        items = {i['id']: i for i in self.extract('line')}
+        why = 'the line still talks of the rumors'
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+                                                 links_new={'link': [['rumores', why]]})])
+        self.assertEqual(code, 0, err)
+        own = linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True)
+        self.assertEqual([(r.kind, r.topic, r.note) for r in own], [('link', 'rumores', why)])
+        self.assertEqual(core_links.read_text(), manifest + 'link\tk2\t\trumores\t\t\n')
+        items = {i['id']: i for i in self.extract('line', 'own')}
+        self.assertEqual(items['k2']['links']['link'], ['rumores'])
+        # The same answer again changes no row.
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+                                                 links_new={'link': [['rumores', why]]})],
+                                    dry=True)
+        self.assertEqual(code, 0, err)
+        self.assertIn('links.tsv -0 +0 rows', out)
+        # An en row: on a known English topic, and only one the line does not carry.
+        en = {'en': [['rumors', 'en-drop', 'no room for the rumors']]}
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+                                                  links_new=en)], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn('carries it', err)
+        code, _out, err = self.apply([self.answer(
+            items['k2'], 'Dos, arreglado.', unprotect=[['rumores', 'gone']],
+            links_new={'en': [['gossip', 'en-drop', 'no such topic']]})], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn('not an English topic', err)
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, arreglado.',
+                                                 unprotect=[['rumores', 'gone']],
+                                                 links_new=en)])
+        self.assertEqual(code, 0, err)
+        self.assertIn('links.tsv: + en-drop k2 rumors -- no room for the rumors', out)
+        own = linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True)
+        self.assertIn(('en-drop', 'rumors', 'no room for the rumors'),
+                      {(r.kind, r.topic, r.note) for r in own})
+
+    def test_a_reviewed_string_keeps_core_unless_reworded_and_then_loses_its_review(self) -> None:
+        """Why it exists: C11's batch wrote own copies of reviewed strings it
+        kept, and left the review rows of the ones it reworded, which the
+        next build refused as stale (plan/261126-1044/C11)."""
+        records = fx.source()
+        records[6]['text'] = 'Rumor  B'
+        self.make(records)
+        reviews = self.tree.place('ed', 'format-reviewed')
+        write(reviews, '# record\tfield\tenglish\tnote\n'
+              f'DialogueInfo:rumores:b\ttext\t{mod_store.fingerprint("Rumor  B")}\tformat\n')
+        item, = [i for i in self.extract('line', 'reviewed') if i['id'] == 'b']
+        # A store file the batch does not touch keeps its bytes, order included.
+        npcs = mod_store.home(self.tree, 'ed') / 'Npc.json'
+        npcs.write_text(json.dumps([
+            fx.own('Npc', 'zed', {'name': 'Zed'}, name='Zeta'),
+            fx.own('Npc', 'ann', {'name': 'Ann'}, name='Ana')], ensure_ascii=False))
+        before = npcs.read_bytes()
+        code, out, err = self.apply([self.answer(item, 'Rumor B es.')])
+        self.assertEqual(code, 0, err)
+        self.assertIn('0 records in the store of ed, 1 no-ops', out)
+        self.assertIn('DialogueInfo:rumores:b', reviews.read_text())
+        code, out, err = self.apply([self.answer(item, 'Rumor B, otro.')], dry=True)
+        self.assertEqual(code, 0, err)
+        self.assertIn('format-reviewed: - DialogueInfo:rumores:b text', out)
+        self.assertIn('DialogueInfo:rumores:b', reviews.read_text())
+        code, out, err = self.apply([self.answer(item, 'Rumor B, otro.')])
+        self.assertEqual(code, 0, err)
+        self.assertNotIn('DialogueInfo:rumores:b', reviews.read_text())
+        self.assertEqual(npcs.read_bytes(), before)
+        found = {(r.where.id, r.field): r for r in mod_strings.resolve(self.tree, 'ed')}
+        self.assertEqual((found[('b', 'text')].status, found[('b', 'text')].spanish),
+                         (generate.OWN, 'Rumor B, otro.'))
+
+    def test_a_mod_layers_apply_refuses_a_file_with_verdicts_unless_finish_runs_it(self) -> None:
+        """Why it exists: core's apply refused such a file, but a mod layer's
+        went through and dropped C11's verdicts (plan/261126-1044/C11)."""
+        self.make(self.records())
+        item = next(i for i in self.extract('line') if i['id'] == 'k2')
+        answer = self.answer(item, 'Dos, arreglado.', player_sex={'verdict': 'none'})
+        code, _out, err = self.apply([answer])
+        self.assertEqual(code, 1)
+        self.assertIn('carry a player-sex verdict', err)
+        self.assertEqual(self.apply([answer], dry=True)[0], 0)
+        path = self.root / 'batch.out.json'
+        code, _out, err = self.run_quiet(core_batch.main, [
+            'apply', str(path), '--layer', 'ed', '--from-finish'])
+        self.assertEqual(code, 0, err)
+
     def test_a_drop_row_that_names_no_parent_row_is_an_error(self) -> None:
         rows = [linkmap.Row('link', 'k2', '', 'rumores', '', '')]
         drop = linkmap.Row('drop', 'k1', '', 'rumores', '', 'gone')

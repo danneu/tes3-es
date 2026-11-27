@@ -21,7 +21,7 @@ in an extracted batch and holds `apply` to them (TOOL-0325).
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand. After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -111,7 +111,9 @@ no longer makes the link. A note is required. A batch writes it when an
 item unprotects a parent row with a note, and a drop row that names no
 parent row is an error. Where the mod moves a text to another INFO id, the
 parent's rows follow the text (tools/links/linkmap.py#text_moves,
-#layer_rows); a drop row names the id the text has now.
+#layer_rows); a drop row names the id the text has now. An own row of the
+same key as a parent's row replaces it, which is how the layer gives a
+parent's link its own note or restates an en-* row (TOOL-0653).
 
 An English link the Spanish carries needs no row, because the English side
 is computed from the English text. So is the English side of a `link` row.

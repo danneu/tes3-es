@@ -634,6 +634,7 @@ class Rewrite:
     link: list[tuple[str, str]] = field(default_factory=list)          # (topic, note)
     accident: list[tuple[str, str, str]] = field(default_factory=list)  # (topic, word, note)
     unprotect: list[str] = field(default_factory=list)                 # link rows to remove
+    en: list[tuple[str, str, str]] = field(default_factory=list)       # (English topic, kind, note)
     # topic -> why, from an `unprotect` entry [topic, note]; a mod layer's
     # drop row of a parent row needs it (tools/mods/batch.py#links_of).
     unprotect_notes: dict[str, str] = field(default_factory=dict)
@@ -664,8 +665,12 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     `new-accident`) and a declared row the new text does not use are
     failures. An `accident` row no line uses any more is dropped, and so
     is an en-* row of the line whose English topic a new `link` row now
-    carries (through topics.tsv). Rule 5 needs the English masters and is
-    left to `check`.
+    carries (through topics.tsv). A `links_new` link the line already has
+    with another note replaces that row (the note is what changes). A
+    `links_new` en-* row is added, or replaces the line's en-* row of that
+    English topic; its English topic must be one topics.tsv pairs, and no
+    `link` row of the line after the batch may carry it. Rule 5 needs the
+    English masters and is left to `check`.
     """
     failures: list[tuple[str, str]] = []
     names = spoken.spanish.names
@@ -721,6 +726,11 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
             if row.key() not in have:
                 have.add(row.key())
                 added.append(row)
+            elif note:
+                old = [r for r in local if r.key() == row.key() and r.kind == LINK
+                       and r.note != note]
+                removed.extend(old)
+                added.extend([row] if old else [])
         for name, word, note in rw.accident:
             if engine_fold(name) not in names:
                 failures.append((rw.where, f'links_new accident "{name}": not a '
@@ -734,6 +744,35 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     gone = {id(r) for r in removed}
     after = [r for r in local if id(r) not in gone] + added
     manifest = Manifest(after)
+
+    # The en-* rows the batch declares: a known English topic, and one no
+    # `link` row of the line carries after the batch.
+    english = {en for ens in spoken.pairs.values() for en in ens}
+    en_old: list[Row] = []
+    en_new: list[Row] = []
+    for rw in rewrites:
+        if (engine_fold(rw.id), engine_fold(rw.topic)) not in texts:
+            continue
+        dialogue = rw.topic if engine_fold(rw.id) in spoken.reused else ""
+        carriers = [r for r in spoken.rows(manifest, rw.id, rw.topic) if r.kind == LINK]
+        for name, kind, note in rw.en:
+            fold = engine_fold(name)
+            if fold not in english:
+                failures.append((rw.where, f'links_new en "{name}": not an English topic '
+                                 "topics.tsv pairs with a Spanish one"))
+                continue
+            carrier = next((r for r in carriers if fold in spoken.pairs.get(
+                engine_fold(r.topic), ())), None)
+            if carrier is not None:
+                failures.append((rw.where, f'links_new en "{name}": the line\'s row '
+                                 f"{carrier.shown()} carries it"))
+                continue
+            row = Row(kind, rw.id, dialogue, name, "", note)
+            same = [r for r in rows if r.kind in EN_KINDS and r.key() == row.key()]
+            if any(r.kind == kind and r.note == note for r in same):
+                continue
+            en_old.extend(same)
+            en_new.append(row)
     views: list[View] = []
     for line in spoken.lines:
         sibling = engine_fold(sibling_of(line, spoken.owners))
@@ -775,6 +814,8 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                    and (engine_fold(r.id), engine_fold(r.dialogue), engine_fold(r.topic))
                    in carried)
 
+    dropped.extend(en_old)
+    added.extend(en_new)
     out = {id(r) for r in dropped}
     kept = [r for r in rows if id(r) not in out]
     final = kept + [r for r in added if id(r) not in out]
@@ -1160,8 +1201,8 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
 @dataclass
 class Layered:
     """A mod layer's manifest as its build reads it (`layer_rows`): the
-    parent's rows, moved with their texts and less the layer's drops; the
-    layer's own rows; its drop rows."""
+    parent's rows, moved with their texts and less the layer's drops and
+    the rows its own rows replace; the layer's own rows; its drop rows."""
     parent: list[Row]
     own: list[Row]
     drops: list[Row]
@@ -1172,8 +1213,11 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
     """The parent's rows with each moved text's rows on the id it moved to
     (`text_moves`; a target's own rows go with its old text), less the
     `link` rows the layer's drop rows name, and the layer's own rows (read
-    with `read_map(..., layered=True)`). A drop row that names no parent
-    `link` row raises ValueError, as a format error does."""
+    with `read_map(..., layered=True)`). An own row replaces the parent's
+    row of its key (`Row.key`): the layer gives a parent's link its own
+    note, or restates an en-* row, without a drop row, which would share
+    the key. A drop row that names no parent `link` row raises ValueError,
+    as a format error does."""
     targets = {engine_fold(new) for new in moves.values()}
     placed: list[Row] = []
     seen: set[tuple[str, str, str, str, str]] = set()
@@ -1194,7 +1238,8 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
         if key not in found:
             raise ValueError(f"{path}:{row.line}: {row.shown()} names no `link` row "
                              "of the parent's manifest on that id")
-    return Layered([row for row in placed if row.key() not in found],
+    mine = {row.key() for row in own if row.kind != DROP}
+    return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
                    [row for row in own if row.kind != DROP], drops)
 
 

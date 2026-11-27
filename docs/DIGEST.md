@@ -255,6 +255,8 @@ cites.
 - A batch script item is never link-checked; its "en" is the English script, its `pair.other_es` the other half's.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips an accepted female twin only scan rows name; `spell-batch` checks a Choice item's shown strings; `just run finish` fails, applying nothing, if it cannot run.
 - Tools match ids as OpenMW (`link-oracle`, `id-case`); a reference text counts only whole-word links. (TOOL-0142, TOOL-0640, TOOL-0641, TOOL-0642)
+- A batch item's `links_new` also declares en-* rows and notes on links it keeps, judged with the batch in place; a mod layer's own row replaces the parent's row of its key. (TOOL-0653)
+- A mod layer's batch apply writes only what changes: text the build already ships is a no-op, only files with a changed record are rewritten, and a reviewed string given own Spanish loses its format-reviewed row; like core's, it refuses a file with verdicts outside `just run finish`. (TOOL-0654)
 - `just voice-unit` makes a voice run's chunks: a bank's lines and those that must read alike, each set whole in one chunk; no cries. A Script with a voiced Say is a line, its item the whole script; `scripts` takes them alone. (TOOL-0545, TOOL-0603)
 - A run is `just run prepare`, the workflow, `finish`, then `finish --apply`, refused while a chunk is blocked, a dispute open or verdicts unwritable. `finish`, the only apply for a file with verdicts, accepts draft pairs and pairs it edited on both halves, and drafts the subject. (TOOL-0345, TOOL-0429, TOOL-0452, TOOL-0457)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)

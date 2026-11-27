@@ -178,9 +178,13 @@ Usage:
             every link the new text makes is a `link` topic or an accident
             through a declared word. The item declares what is new in
             "links_new", {"link": [topic | [topic, note]], "accident":
-            [[topic, word] | [topic, word, note]]}, and each declared row
-            must be one the new text makes. "unprotect" names the line's
-            own `link` rows the item removes;
+            [[topic, word] | [topic, word, note]], "en": [[English topic,
+            "en-drop" | "en-accident", note]]}, and each declared row
+            must be one the new text makes. A `link` the line already has,
+            given a note, takes the note; an `en` row needs an English
+            topic topics.tsv pairs and no `link` of the line that carries
+            it. An item that keeps the text may still declare rows.
+            "unprotect" names the line's own `link` rows the item removes;
           * for any other hyperlinked text (a journal entry body), every
             Dialogue topic id that occurs in es whole-word still occurs in
             es_new -- except the ids the item's "unprotect" list names;
@@ -222,6 +226,8 @@ Usage:
         diff per item without writing. Files are rewritten in split.py's
         format, so an untouched record produces no diff.
 """
+
+from __future__ import annotations
 
 import argparse
 import collections
@@ -1106,7 +1112,7 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     return fails, warns, False
 
 
-LINKS_NEW_KEYS = ("link", "accident")
+LINKS_NEW_KEYS = ("link", "accident", "en")
 
 
 def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
@@ -1116,7 +1122,10 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     `links_new` is the item's declaration of links the new text makes that
     links.tsv does not yet hold, in the shape of the `links` object extract
     writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
-    [topic, word, note]]}. `unprotect` names `link` rows the item removes
+    [topic, word, note]], "en": [[English topic, kind, note]]}: a `link`
+    the line already has, given a note, takes that note, and an `en` entry
+    is an en-drop or en-accident row (linkmap.py#check_rewrites judges
+    both). `unprotect` names `link` rows the item removes
     (TOOL-0325), each a topic or [topic, note]; a mod layer's apply needs
     the note to drop a parent's row (tools/mods/batch.py#links_of). Both
     apply only to a spoken line; elsewhere `unprotect` keeps its old meaning
@@ -1146,7 +1155,8 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     if declared is None:
         return rw, ""
     shape = ('links_new must be {"link": [topic or [topic, note]], '
-             '"accident": [[topic, word] or [topic, word, note]]}')
+             '"accident": [[topic, word] or [topic, word, note]], '
+             '"en": [[English topic, "en-drop" or "en-accident", note]]}')
     if not isinstance(declared, dict) or set(declared) - set(LINKS_NEW_KEYS):
         return None, shape
     for entry in declared.get("link") or []:
@@ -1162,6 +1172,12 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
             return None, shape
         rw.accident.append((entry[0].strip(), entry[1].strip(),
                             entry[2].strip() if len(entry) > 2 else ""))
+    for entry in declared.get("en") or []:
+        if (not isinstance(entry, list) or len(entry) != 3
+                or not all(isinstance(e, str) and e.strip() for e in entry)
+                or entry[1].strip() not in linkmap.EN_KINDS):
+            return None, shape
+        rw.en.append((entry[0].strip(), entry[1].strip(), entry[2].strip()))
     return rw, ""
 
 
@@ -1368,17 +1384,28 @@ def verdict_count(items: Sequence[Any]) -> int:
     return sum(1 for i in items if isinstance(i, dict) and "player_sex" in i)
 
 
+def refuses_verdicts(args: argparse.Namespace) -> bool:
+    """Whether a real apply of the batch would drop its verifiers' player-sex
+    verdicts (core's apply and a mod layer's alike); says so if it would."""
+    if args.dry_run or args.from_finish:
+        return False
+    with open(args.batch, encoding="utf-8") as f:
+        items = json.load(f)
+    judged = verdict_count(items if isinstance(items, list) else [])
+    if judged:
+        print(f"batch: {args.batch}: {judged} items carry a player-sex verdict, which "
+              f"apply would drop; apply it with `just run finish "
+              f"{args.batch.replace('.verified.json', '.json')} --apply` (or its run's "
+              f"args file), which writes the verdicts", file=sys.stderr)
+    return bool(judged)
+
+
 def apply(args: argparse.Namespace) -> int:
     with open(args.batch, encoding="utf-8") as f:
         items = json.load(f)
     if not isinstance(items, list):
         sys.exit("batch: apply expects a JSON list of items")
-    judged = verdict_count(items)
-    if judged and not args.dry_run and not args.from_finish:
-        print(f"batch: {args.batch}: {judged} items carry a player-sex verdict, which "
-              f"apply would drop; apply it with `just run finish "
-              f"{args.batch.replace('.verified.json', '.json')} --apply` (or its run's "
-              f"args file), which writes the verdicts", file=sys.stderr)
+    if refuses_verdicts(args):
         return 1
     lexicon = variety.read_lexicon(args.lexicon)
 
@@ -1480,7 +1507,9 @@ def apply(args: argparse.Namespace) -> int:
             item_fails.extend(twin_identical_fails(item, index, batch_texts, batch_notes,
                                                    excused))
         line = is_line(rtype, field, rec)
-        if not noop:
+        # An item that keeps the text may still declare rows (a note on a
+        # link it keeps, an en-* row): they are judged with the text as is.
+        if not noop or item.get("links_new"):
             rewrite, why = rewrite_of(item, rec, line, topic_as_written[
                 next(key for key in index if index[key] is copies)])
             if why:
@@ -1673,7 +1702,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         if layout.layer(args.layer).mod is not None:
             # A mod layer's own Spanish is its store (tools/mods/batch.py).
             from tools.mods import batch as mod_batch
-            return mod_batch.extract(args) if args.mode == "extract" else mod_batch.apply(args)
+            if args.mode == "extract":
+                return mod_batch.extract(args)
+            return 1 if refuses_verdicts(args) else mod_batch.apply(args)
         if not args.src_dirs:
             args.src_dirs = [str(d) for d in layout.plugin_dirs(args.layer)] + (
                 [str(layout.path(args.layer, "ini"))] if layout.has(args.layer, "ini") else [])

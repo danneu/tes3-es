@@ -1724,3 +1724,19 @@ Rule: a mod layer's run has `lint` (`python3 -m tools.terms.glossary check --lay
 Why: no term held a mod's own text (plan/261126-1044/E10).
 
 Rejected: linting the built plugin, judging core's text twice; copying core's excuses to each mod; an override term for one name.
+
+## TOOL-0653. A batch item declares en-* rows and notes on kept links (2026-11-26, plan/261126-1044/C11)
+
+Rule: `links_new` also takes `"en": [[English topic, "en-drop" | "en-accident", note]]`, and a `link` entry [topic, note] on a link the line keeps sets that row's note; an item that keeps its text may declare either. Apply judges an en-* row with the batch in place: its English topic must be one topics.tsv pairs, and no `link` of the line may carry it (tools/links/linkmap.py#check_rewrites); rule 5 stays with `check`. In a mod layer an own row replaces the parent's row of its key (tools/links/linkmap.py#layer_rows).
+
+Why: C11's wording calls end in such rows, and only a script after the run could write them.
+
+Rejected: a separate `link_row` field, which the verifier would not keep; a drop row beside the own row, which shares its key.
+
+## TOOL-0654. A mod layer's batch writes only what changes (2026-11-26, plan/261126-1044/C11)
+
+Rule: a mod layer's apply (tools/mods/batch.py#apply) counts as a no-op an item whose text the build already ships and whose note stays; rewrites only store files holding a changed record; drops the format-reviewed row of a reviewed string it gives own Spanish, unless a reviewed twin reads it (#spent_reviews); and, as core's does, refuses a file with verifiers' player-sex verdicts outside `just run finish` (tools/edit/batch.py#refuses_verdicts). The workflow dry-runs inside `nix develop`.
+
+Why: C11's link batches mostly kept their texts. Apply wrote own copies of reviewed strings, left review rows stale for the next chunk, reordered whole store files and dropped the verdicts. A verifier outside the shell ran an older Python, which failed on an annotation.
+
+Rejected: deleting stale review rows by hand after each run.
