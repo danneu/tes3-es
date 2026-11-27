@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 from typing import Any
 import unittest
+from unittest.mock import patch
 
 from tools import layout
 from tools.checks.name_width import MAGIC_SELECTION, FontWidths, NameWidths
@@ -747,6 +748,150 @@ class TermsCheckerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing exact Spanish source"):
             self.fix()
         self.assertEqual(path.read_bytes(), original)
+
+
+    def chain(self, core_terms: list[Term], td_terms: list[Term]) -> Store:
+        """A mod chain (plan/261126-1044/C10): core, a mod on core (`td`)
+        and a mod on that mod (`tr`)."""
+        self.collection("core", core_terms)
+        for layer, parent, terms in (("td", "core", td_terms), ("tr", "td", [])):
+            layout.write_layer(self.root, layer, parent, [], [], mod=f"{layer}.esm",
+                               deviations=layer.upper())
+            # One live entry each, DEV-TD-1 and DEV-TR-1.
+            deviations = self.tree().place(layer, "deviations")
+            deviations.parent.mkdir(parents=True, exist_ok=True)
+            deviations.write_text(f"## DEV-{layer.upper()}-1. A fixture (2026-11-26)\n"
+                                  "Source: x.\nOurs: y.\nRecords: z.\nWhy: w.\n",
+                                  encoding="utf-8")
+            path = self.tree().place(layer, "terms")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"version": 1, "terms": terms, "legacy_notes": []}),
+                            encoding="utf-8")
+        return Store.load(self.tree())
+
+    @staticmethod
+    def mod_row(english: str, spanish: str, layer: str = "tr",
+                identifier: str = "same") -> AlignedRow:
+        return {"type": "DialogueInfo", "id": identifier, "field": "text", "en": english,
+                "es": spanish, "match": "own", "topic": "one", "layer": layer, "scope": layer,
+                "en_sources": [], "es_sources": []}
+
+    def test_each_ancestor_s_terms_hold_and_each_run_judges_its_own_exceptions(self) -> None:
+        ring = term()
+        kept: ExceptionRule = {"term_id": "ring", "direction": "forward", "status": "accepted",
+                               "scope": "tr", "type": "DialogueInfo", "id": "kept",
+                               "field": "text", "topic": "one", "reason": "A fixture excuse."}
+        gone: ExceptionRule = {**kept, "id": "gone", "reason": "It excuses nothing."}
+        ring["exceptions"] = [kept, gone]
+        # A core rule no tr row uses is core's run's to call stale.
+        ring["matching"]["excluded_english"] = [{"pattern": r"\bRing Road\b", "reason": "A place."}]
+        store = self.chain([ring], [term("bell", "Bell", "Campana")])
+        report = glossary.analyze(store, [
+            self.mod_row("a Ring", "un aro"), self.mod_row("a Bell", "x", identifier="bell"),
+            self.mod_row("a Ring", "un aro", identifier="kept")], judged={"tr"})
+        self.assertEqual(sorted((hit.term_id, hit.row["id"], hit.status) for hit in report.findings),
+                         [("bell", "bell", "divergence"), ("ring", "kept", "allowed"),
+                          ("ring", "same", "divergence")])
+        self.assertEqual(report.stale_exceptions, [gone])
+        self.assertEqual(report.stale_rules, [])
+        # Core's run holds no tr row, and tr's exceptions are not its own;
+        # core's unused rule is.
+        core_run = glossary.analyze(store, [self.row(spanish="Anillo")])
+        self.assertEqual(core_run.stale_exceptions, [])
+        self.assertEqual([rule["layer"] for rule in core_run.stale_rules], ["core"])
+
+    def test_an_exception_beneath_covers_a_mod_s_text_of_the_same_record(self) -> None:
+        """Why it exists: a mod's own string revises the text of a record a
+        layer beneath it excuses (pfp's typo fixes of core's books), and the
+        excuse is written once, where the record's first text is."""
+        ring = term()
+        core_excuse: ExceptionRule = {"term_id": "ring", "direction": "forward",
+                                      "status": "accepted", "scope": "core",
+                                      "type": "DialogueInfo", "id": "book", "field": "text",
+                                      "topic": "one", "reason": "Core's excuse."}
+        td_excuse: ExceptionRule = {**core_excuse, "scope": "td", "id": "line",
+                                    "reason": "td's excuse."}
+        # The nearest layer's excuse wins, and the mod's own before any beneath.
+        under_line: ExceptionRule = {**core_excuse, "id": "line", "reason": "Core's, farther."}
+        own: ExceptionRule = {**core_excuse, "scope": "tr", "id": "mine", "reason": "tr's own."}
+        under_own: ExceptionRule = {**core_excuse, "id": "mine", "reason": "Core's, under tr's."}
+        ring["exceptions"] = [core_excuse, td_excuse, under_line, own, under_own]
+        store = self.chain([ring], [])
+        rows = [self.mod_row("a Ring", "un aro", identifier=name)
+                for name in ("book", "line", "mine", "other")]
+        report = glossary.analyze(store, rows, judged={"tr"})
+        self.assertEqual(sorted((hit.row["id"], hit.status, hit.explanation)
+                                for hit in report.findings),
+                         [("book", "allowed", "Core's excuse."), ("line", "allowed", "td's excuse."),
+                          ("mine", "allowed", "tr's own."), ("other", "divergence", "")])
+        self.assertEqual((report.used_exceptions, report.stale_exceptions), (3, []))
+        # The excuses beneath are still core's run's to judge: no core row uses them.
+        self.assertEqual(glossary.analyze(store, [self.row(spanish="Anillo")]).stale_exceptions,
+                         [core_excuse, under_line, under_own])
+
+    def test_only_a_mod_layer_excuses_a_name_and_only_by_one_of_its_dev_ids(self) -> None:
+        """Why it exists: a mod layer's name may depart from its English by a
+        documented deviation (pfp's DEV-PFP-12), while core's names always
+        follow their terms."""
+        def name_excuse(scope: str, reason: str, identifier: str = "named") -> ExceptionRule:
+            return {"term_id": "ring", "direction": "forward", "status": "accepted",
+                    "scope": scope, "type": "Clothing", "id": identifier, "field": "name",
+                    "topic": "", "reason": reason}
+        refused = {"core": name_excuse("core", "DEV-TR-1: core's names follow their terms."),
+                   "dead": name_excuse("tr", "DEV-TR-9: no such entry."),
+                   "bare": name_excuse("tr", "A reason with no DEV id."),
+                   "other": name_excuse("tr", "DEV-TD-1: td's entry, not tr's.")}
+        for case, exception in refused.items():
+            ring = term()
+            ring["exceptions"] = [exception]
+            message = "cannot exempt names" if case == "core" else "name exception needs"
+            with self.subTest(case=case), self.assertRaisesRegex(ValueError, message):
+                self.chain([ring], [])
+        ring = term()
+        own = name_excuse("tr", "DEV-TR-1: tr's name departs on purpose.")
+        under = name_excuse("td", "DEV-TD-1: td's.", "under")
+        ring["exceptions"] = [own, under]
+        store = self.chain([ring], [])
+
+        def name_row(identifier: str) -> AlignedRow:
+            row = self.mod_row("Ring", "Aro", identifier=identifier)
+            row.update(type="Clothing", field="name", topic="")
+            return row
+        report = glossary.analyze(store, [name_row("named"), name_row("under")], judged={"tr"})
+        # td's name excuse is td's deviation: it carries to no child.
+        self.assertEqual(sorted((hit.row["id"], hit.status) for hit in report.findings),
+                         [("named", "allowed"), ("under", "divergence")])
+
+    def test_a_run_lists_absent_only_the_forms_its_layer_defines(self) -> None:
+        store = self.chain([term()], [term("bell", "Bell", "Campana")])
+        absent = glossary.analyze(store, [], masters=[], judged={"td"}).absent
+        self.assertEqual([(item["layer"], item["form"]) for item in absent], [("td", "Bell")])
+        absent = glossary.analyze(store, [], masters=[]).absent
+        self.assertEqual([(item["layer"], item["form"]) for item in absent], [("core", "Ring")])
+
+    def test_a_mod_row_takes_its_own_layer_as_scope(self) -> None:
+        store = self.chain([term()], [])
+        row = self.mod_row("a Ring", "un anillo")
+        row["scope"] = "td"
+        with self.assertRaisesRegex(ValueError, "not its own layer"):
+            glossary.analyze(store, [row], judged={"tr"})
+
+    def test_the_rows_are_the_store_s_strings_but_literals_and_each_names_row(self) -> None:
+        from tools.mods import store as mod_store
+        self.chain([term()], [])
+        own = [(mod_store.OwnText("DialogueInfo:i1", ("DialogueInfo", "uno", "i1"), "text",
+                                  "Un anillo.", "f"), "A ring."),
+               (mod_store.OwnText("Script:s", ("Script", "s"), "text:literal", "Hola.", "Hi."),
+                "Hi."),
+               (mod_store.OwnText("Npc:gone", ("Npc", "gone"), "name", "Ana", "f"), None),
+               (mod_store.OwnText("names:Weapon:Club", ("names", "Weapon", "Club"),
+                                  "name", "Garrote", "f", "Club"), "Club")]
+        with patch.object(mod_store, "own_english", lambda *_args: own):
+            rows = glossary.mod_rows(self.tree(), "tr")
+        self.assertEqual([(row["type"], row["id"], row["field"], row["topic"], row["scope"])
+                          for row in rows],
+                         [("DialogueInfo", "i1", "text", "uno", "tr"),
+                          ("Weapon", "names:Weapon:Club", "name", "", "tr")])
 
 
 class FoldAndMatchTest(unittest.TestCase):

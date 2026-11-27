@@ -1716,3 +1716,11 @@ Rule: `cell-names` also judges a layer's own cells, those its English files name
 Why: Mainland shows 68 of the 69 parts it shares with core otherwise, in English for now (plan/261126-1044/E9); nothing compared parts across tables (research/3/F2).
 
 Rejected: a parts table building names; judging words in a part; blaming a child for an ancestor's split.
+
+## TOOL-0651. A mod layer's own Spanish holds to its ancestry's terms (2026-11-26, plan/261126-1044/D7)
+
+Rule: a mod layer's run has `lint` (`python3 -m tools.terms.glossary check --layer <mod>`): its store's strings but script literals, and each `names` row once, in the layer's scope, which resolves its ancestors' terms and its own. An ancestor's string is the ancestor's run's. A finding's exception takes the mod layer as scope, in the term's collection; a layer beneath's on the same record, field, topic, term and direction covers it too. Only a mod layer's own exception excuses a name, its reason `<DEV id>: <why>` with a live id of that layer. Each run judges stale or absent only its own layers' exceptions, rules and forms. No pixel budgets. Batch term reasons share the scope.
+
+Why: no term held a mod's own text (plan/261126-1044/E10).
+
+Rejected: linting the built plugin, judging core's text twice; copying core's excuses to each mod; an override term for one name.

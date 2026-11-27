@@ -21613,7 +21613,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "wild-fortify-enchant-skill.spell",
+          "direction": "forward",
+          "scope": "pfp",
+          "type": "Spell",
+          "id": "wild fortify mercantile skill",
+          "field": "name",
+          "topic": "",
+          "reason": "DEV-PFP-12: PfP's name copies the enchant spell's; the name follows its Mercantile effect (owner, 2026-11-26)",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -24993,7 +25005,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "egg-miner.npc",
+          "direction": "forward",
+          "scope": "pfp",
+          "type": "DialogueInfo",
+          "id": "2406622006460811801",
+          "field": "text",
+          "topic": "mi oficio",
+          "reason": "prose paraphrase of the line core has; the line already says 'mineros de huevos'; the term is the class label (owner, 2026-11-26)",
+          "status": "accepted"
+        },
+        {
+          "term_id": "egg-miner.npc",
+          "direction": "forward",
+          "scope": "pfp",
+          "type": "DialogueInfo",
+          "id": "4034304896561476047",
+          "field": "text",
+          "topic": "mi oficio",
+          "reason": "prose paraphrase of the line core has; the line already says 'mineros de huevos'; the term is the class label (owner, 2026-11-26)",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -41555,7 +41590,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "legions-of-the-dead.book",
+          "direction": "forward",
+          "scope": "firemoth",
+          "type": "DialogueInfo",
+          "id": "147086705101748041",
+          "field": "text",
+          "topic": "firemoth",
+          "reason": "prose about Grurn's skeleton army on the walls, not the book title (owner, 2026-11-26)",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -44539,7 +44586,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "resist-magicka.spell",
+          "direction": "forward",
+          "scope": "pfp",
+          "type": "DialogueInfo",
+          "id": "2245020451144257416",
+          "field": "text",
+          "topic": "ic7_netch",
+          "reason": "names the potion the script gives (p_magicka_resistance_q, 'Poción de resistencia magicka'), not the spell (owner, 2026-11-26)",
+          "status": "accepted"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -45702,7 +45761,9 @@
         "inflections": [
           "recadera",
           "recaderos",
-          "recaderas"
+          "recaderas",
+          "recaderito",
+          "recaderitos"
         ],
         "alternatives": [],
         "unclassified": []
@@ -45717,10 +45778,12 @@
           "recadero",
           "recadera",
           "recaderos",
-          "recaderas"
+          "recaderas",
+          "recaderito",
+          "recaderitos"
         ]
       },
-      "rationale": "The slur calls someone an errand boy, so \"recadero\" carries both the sense and the contempt; the inherited \"entrometido\" is a meddler and translates the wrong insult. Gender and number follow the person insulted. \"guar fetcher\" stays \"pastor de guars\" (DEC-0192). 'recadero' is kept although a Mexican reader may not know it, an accepted weakness: the alternatives are regional too, and the word is transparent in context.",
+      "rationale": "The slur calls someone an errand boy, so \"recadero\" carries both the sense and the contempt; the inherited \"entrometido\" is a meddler and translates the wrong insult. Gender and number follow the person insulted. \"guar fetcher\" stays \"pastor de guars\" (DEC-0192). 'recadero' is kept although a Mexican reader may not know it, an accepted weakness: the alternatives are regional too, and the word is transparent in context. The diminutive \"recaderito\" is the same slur (owner, 2026-11-26).",
       "provenance": "documented",
       "rejected": [
         {

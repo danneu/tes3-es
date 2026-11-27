@@ -168,6 +168,9 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'voice-text': ['python3', '-m', 'tools.checks.voice_text', '--layer', layer],
         # The layer's own Spanish (tools/mods/store.py), as core's text is
         # checked (plan I5 of docs/plans/20261023-pfp-replacement-layer.md).
+        # `lint` holds it to every ancestor's terms and the layer's own
+        # (tools/terms/glossary.py#mod_rows, plan/261126-1044/D7).
+        'lint': ['python3', '-m', 'tools.terms.glossary', 'check', '--layer', layer, '--json'],
         'spell': ['python3', '-m', 'tools.checks.spell_env', layer],
         'typography': ['python3', '-m', 'tools.checks.typography', '--layer', layer],
         'glyphs': ['python3', '-m', 'tools.checks.glyphs', '--layer', layer],

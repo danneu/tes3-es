@@ -65,15 +65,27 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: names and prose against the term store: each English form takes
   its settled Spanish form; also a lowered person's name and a name over
-  its list's pixel budget.
-- Report: `just lint <layer> --explain` prints why each finding fires.
+  its list's pixel budget. On a mod layer, its own Spanish (its store's
+  strings but script literals, and each `names` row once) against every
+  ancestor's terms and its own, with no pixel budget; a string it takes
+  from an ancestor is judged in that ancestor's run.
+- Report: `just lint <layer> --explain` prints why each finding fires; on a
+  mod layer, `python3 -m tools.terms.glossary check --layer <layer> --explain`.
 - Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
-  fields to the glossary form. Read `just term <form>` first.
+  fields to the glossary form. Read `just term <form>` first. A mod layer's
+  text is fixed through `just batch-apply --layer`, a name in its `names`
+  table.
 - Keep: an entry in the term's `exceptions` array in
   `layers/<layer>/terms/collection.json` (term, direction, record, field,
   topic), or a sense rule (`matching.excluded_english`) for a whole class;
-  a lowered name takes a `layers/<layer>/tables/proper-nouns.tsv` row.
-- Rule: TOOL-0080, TOOL-0459.
+  a lowered name takes a `layers/<layer>/tables/proper-nouns.tsv` row. A
+  mod layer's exception takes the mod layer as `scope`, in the collection
+  of the layer whose term it excuses; only the mod layer's run judges it.
+  A layer beneath's exception on the same record, field, topic, term and
+  direction covers the mod's own text of it too, and stays that layer's to
+  judge. A name takes no exception, save a mod layer's own whose reason is
+  `<DEV id>: <why>`, the id a live entry of that layer's `DEVIATIONS.md`.
+- Rule: TOOL-0080, TOOL-0459, TOOL-0651.
 
 ### `cell-names`
 
@@ -718,10 +730,10 @@ and **Rule** (the log entry that holds the why).
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
-`phrase-forms`, `player-sex-scan`, `twins`, `spell`, `typography`,
+`phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`, `typography`,
 `glyphs`, `variety`, `notes`, `said`, `script-compile`, `merge-order`,
 `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584,
-TOOL-0586, TOOL-0641, TOOL-0642). Their entries above
+TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651). Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. A new line or an AddTopic

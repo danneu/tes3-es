@@ -7,7 +7,9 @@ enables it. Definitions returned to callers are copies, not mutable store state.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 import copy
+import functools
 import json
 import os
 import re
@@ -16,6 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, NotRequired, TypedDict, cast
 
+from tools.checks import deviations
 from tools.layout import LayoutError, Tree, tree as layout_tree
 
 
@@ -208,7 +211,12 @@ def _qualified(value: Any, where: str) -> None:
             _string(obj[key], f"{where}.{key}")
 
 
-def _term(value: Any, where: str, decisions: set[str]) -> Term:
+def _term(value: Any, where: str, decisions: set[str],
+          name_devs: Callable[[str], frozenset[str] | None] = lambda _scope: None) -> Term:
+    """One validated term. `name_devs` gives a scope's live DEV ids when the
+    scope is a mod layer, else None: only such a layer's exception may
+    excuse a name, and only when its reason reads `<DEV id>: <why>` with one
+    of those ids (plan/261126-1044/C10). Core's names are never excused."""
     obj = _object(value, set(Term.__annotations__) - {"override"}, {"override"}, where)
     term_id = _string(obj["id"], f"{where}.id")
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", term_id):
@@ -307,7 +315,13 @@ def _term(value: Any, where: str, decisions: set[str]) -> Term:
         if exception["status"] not in ("accepted", "deferred"):
             raise ValueError(f"{where}: invalid exception status")
         if exception["field"] == "name" or exception["field"].startswith("rank_names"):
-            raise ValueError(f"{where}: prose exceptions cannot exempt names")
+            live = name_devs(exception["scope"])
+            if live is None:
+                raise ValueError(f"{where}: prose exceptions cannot exempt names")
+            problem = deviations.note_problem(exception["reason"], live)
+            if problem is not None:
+                raise ValueError(f"{where}: a mod layer's name exception needs its "
+                                 f"reason as `<DEV id>: <why>`: {problem}")
         if (exception["type"] == "DialogueInfo") != bool(exception["topic"]):
             raise ValueError(f"{where}: DialogueInfo exceptions require a topic; others use an empty topic")
         identity = tuple(exception[k].lower() for k in
@@ -385,6 +399,13 @@ class Store:
         owner_of = {layout.place(layer.id, "terms").resolve(): layer.id
                     for layer in layout.ordered()}
         parents = {layer.id: layer.parent for layer in layout.ordered()}
+
+        @functools.cache
+        def name_devs(scope: str) -> frozenset[str] | None:
+            """A mod layer's live DEV ids, read once and only if asked."""
+            if scope not in layout.layers or layout.layer(scope).mod is None:
+                return None
+            return deviations.live_ids(layout, scope)
         collections: dict[str, Collection] = {}
         for path, document in sorted(documents.items()):
             path = path.resolve()
@@ -397,7 +418,7 @@ class Store:
                 if type(obj["version"]) is not int or obj["version"] != 1:
                     raise ValueError("expected collection version 1")
                 _strings(obj["legacy_notes"], str(path))
-                obj["terms"] = [_term(t, str(path), set(titles))
+                obj["terms"] = [_term(t, str(path), set(titles), name_devs)
                                 for t in _list(obj["terms"], str(path))]
                 collections[name] = cast(Collection, obj)
             except (ValueError, OSError, LayoutError) as exc:

@@ -464,25 +464,14 @@ def mod_texts(layer: str) -> Iterator[Text]:
     strings (tools/mods/store.py), each string with the English of its
     source string from the build's strings report; a string taken from core
     is checked there."""
-    from tools.mods import generate, store
+    from tools.mods import store
     layout = tree()
     # The layer's own Spanish cell names, which its `.cel` shows (TOOL-0635);
     # no aligned pair holds their English.
     for record, name in cell_table.texts(layer):
         yield Text(record, 'name', name, None)
-    own = store.own_texts(layout, layer)
-    if not own:
-        return
-    english: dict[tuple[str, str], str] = {}
-    for row in generate.read_strings(layout, layer):
-        name = row['field']
-        mark = row['english'] if name.endswith(store.LITERAL) else store.fingerprint(row['english'])
-        english[(engine_fold(row['key']), f'{name}\t{mark}')] = row['english']
-    for item in own:
-        yield Text(item.location, item.field, item.spanish,
-                   item.english_text if item.english_text is not None else
-                   english.get((engine_fold(store.show_key(item.key)),
-                                f'{item.field}\t{item.english}')))
+    for item, english in store.own_english(layout, layer):
+        yield Text(item.location, item.field, item.spanish, english)
 
 
 def texts(layer: str, with_english: bool = True) -> Iterator[Text]:

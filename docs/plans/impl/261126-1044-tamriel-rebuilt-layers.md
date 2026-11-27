@@ -459,6 +459,20 @@ release folder names may change before the first draft.
   of parts (core has 124, DEC-0236's "<Nombre>, Ruinas"), so a C15 row that
   restructures a name so escapes it; the gate's log counts them
   (`tools/tree/cell_parts.py#judge`).
+- FU17. A mod layer's `lint` holds no name to its list's pixel budget: the
+  budgets need the chain's English item and enchantment records, and
+  Mainland's source dump is 635 MB (`tools/terms/glossary.py#check`). A
+  cheaper source of those records (the pin's fingerprints, or a slim dump
+  of the list types) would let it.
+- FU18. A mod layer's `lint` reads no l10n catalog: `tools/terms/glossary.py#l10n_rows`
+  pairs a key with OpenMW's English, not the mod's `en.yaml`. C22's TD and
+  TR catalogs need their own English there.
+- FU19. Once a TR layer defines its first own term (C14),
+  `tools/terms/glossary.py#mod_masters` reads its whole English dump for
+  absent forms on every cold `lint`: 8.05 s on Mainland's 635 MB dump
+  (`master_texts`, 12,585 texts, this machine, 2026-11-26). C14 should
+  measure that against PO9 and, if it matters, keep the dump's cell names,
+  topic ids and scripts beside the pin.
 
 ## Commit progress
 
@@ -471,7 +485,7 @@ release folder names may change before the first draft.
 - [x] C7. feat(mods): add the Tamriel_Data, Mainland and Factions drafts
 - [x] C8. feat(mods): translate a repeated name once per name and type
 - [x] C9. feat(cells): gate shared cell parts across a layer chain
-- [ ] C10. feat(checks): lint mod layers against the ancestor glossary
+- [x] C10. feat(checks): lint mod layers against the ancestor glossary
 - [ ] C11. feat(links): check the set's spoken links against English
 - [ ] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
   - Also runs C4's DEC-0176 gate (`tools/mods/split_topics.py#answer_problems`)
@@ -753,3 +767,44 @@ release folder names may change before the first draft.
   13.72, most of it loading Mainland's source. The check cache reuses each
   result while its inputs hold, so the cost falls on a cold run alone;
   accepted against runs of minutes.
+- C10. A mod layer's `lint` reads its own Spanish (`tools/terms/glossary.py#mod_rows`):
+  each store string with the English the last build's strings report gives
+  it (`tools/mods/store.py#own_english`, which `typography` now reads too),
+  script literals apart as core's aligned table leaves them, and each
+  `names` row once. The row's scope is the layer, whose resolved terms are
+  every ancestor's and its own (`tools/terms/term_store.py#Store`). A string
+  the plugin takes from core or a mod ancestor keeps that layer's Spanish
+  and English, so that layer's run lints it. Rejected: linting every string
+  of the built plugin, which judges core's text a second time and needs
+  core's exceptions copied to each mod.
+- C10. Each run judges only its own layers for staleness and absence
+  (`tools/terms/glossary.py#analyze`, `judged`): the aligned run every translation
+  layer, as before, a mod run its own layer. Without it a mod run calls
+  every core exception and rule stale and every core form absent, and core's
+  run calls a mod-scoped exception stale. A mod's exception sits in the
+  collection whose term it excuses, with the mod layer as scope; the store
+  already allowed that.
+- C10. A layer beneath's exception on the same record, field, topic, term
+  and direction also covers a mod layer's own text of that record, which
+  revises that layer's; only the excusing layer's run calls it stale
+  (owner, 2026-11-26). On the real tree it clears 45 pfp findings, books
+  whose pfp Spanish is at least 96.5% core's. Rejected: 45 copied rows
+  scoped to pfp, which write each reason twice (DEC-0447).
+- C10. A name takes no term exception, save a mod layer's own whose reason
+  is `<DEV id>: <why>` with a live id of that layer
+  (`tools/terms/term_store.py#_term`, owner, 2026-11-26): pfp's
+  `Spell:wild fortify mercantile skill` keeps core's name by DEV-PFP-12.
+  Such an excuse carries to no child, whose deviations are its own.
+  Rejected: an override of the spell's term in pfp, which would say its
+  English means "mercantil" for the whole layer. The owner's rulings on the
+  other 8 first-run findings (2026-11-26) gave two text fixes, four
+  exceptions and the "recaderito" forms of `fetcher.slur`.
+- C10. `batch-extract` on a mod layer gives term reasons in the layer's own
+  scope, not its parent's, so a layer's own terms reach the writers.
+- C10. PO9, this machine, warm caches, `nix develop -c /usr/bin/time -p
+  python3 -m tools.terms.glossary check ...`: core's aligned run 5.34 s
+  before and 5.50 s after, its JSON report byte-identical (PO12); the new
+  mod runs: pfp 1.64 s, tamriel-data, tamriel-rebuilt and
+  tamriel-rebuilt-factions 0.35 s each (no own text yet, so no strings
+  report is read). A layer that defines no term reads no English for
+  absent forms.

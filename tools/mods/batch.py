@@ -183,7 +183,7 @@ def pair_of(found: generate.Resolved, current: dict[tuple[str, str, str], genera
 
 
 def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store,
-            twins: Twins, layer: str, parent: str,
+            twins: Twins, layer: str,
             terms: bool, pair: dict[str, str] | None = None) -> dict[str, Any]:
     where = found.where
     reason = mod_strings.REASONS.get(found.status, found.status)
@@ -209,7 +209,9 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
         item['record_note'] = {'owner': where.shown, 'note': note}
     if terms and not found.field.endswith(mod_store.LITERAL):
         from tools.terms import glossary
-        reasons = glossary.term_reasons(found.english, base, parent)
+        # The layer's scope resolves every ancestor's terms and its own, the
+        # ones its `lint` holds the string to (tools/terms/glossary.py#mod_rows).
+        reasons = glossary.term_reasons(found.english, base, layer)
         if reasons:
             item['term_reasons'] = reasons
     return item
@@ -257,7 +259,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
             continue
         if types and found.where.type.lower() not in types:
             continue
-        item = item_of(found, source.get(found.where.record), store, twins, name, parent,
+        item = item_of(found, source.get(found.where.record), store, twins, name,
                        context, pair_of(found, current, halves))
         if is_spoken(found):
             if spoken is None:

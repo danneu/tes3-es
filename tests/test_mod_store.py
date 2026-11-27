@@ -20,6 +20,8 @@ from tools.edit import batch as core_batch, ctx as core_ctx
 from tools.links import linkmap
 from tools.mods import batch as mod_batch, generate, store as mod_store, strings as mod_strings
 from tools.runs import run_loop, spell_batch
+from tools.terms import glossary
+from test_terms_checker import term
 
 Record = dict[str, Any]
 
@@ -115,7 +117,12 @@ class BatchTests(Fixture):
 
     def test_an_item_carries_the_mods_english_and_cores_spanish(self) -> None:
         self.make(self.records())
-        items = {(i['id'], i['field']): i for i in self.extract('name,line,literal')}
+        scopes: list[str] = []
+        with patch('tools.terms.glossary.term_reasons',
+                   lambda _english, _field, scope: scopes.append(scope) or []):
+            items = {(i['id'], i['field']): i for i in self.extract('name,line,literal')}
+        # The reasons are the terms the layer's `lint` holds the string to.
+        self.assertEqual(set(scopes), {'ed'})
         ann, line = items[('ann', 'name')], items[('k2', 'text')]
         self.assertEqual((ann['en'], ann['es'], ann['flags']), ('Ann', '', ['new']))
         self.assertEqual(ann['context']['source']['race'], 'Breton')
@@ -473,10 +480,30 @@ class GateTests(Fixture):
         code, out, _err = self.run_quiet(variety.main, [str(report), '--layer', 'ed'])
         self.assertIn('Npc\tbob\tname\tvosotros', report.read_text())
 
+    def test_lint_holds_the_own_strings_to_the_ancestry_s_terms(self) -> None:
+        """Why it exists: a mod layer's own Spanish was held to no term
+        (plan/261126-1044/E10); its run's `lint` gates it as core's does."""
+        self.make()
+        fx.write_store(self.tree, 'ed', [fx.header_own(fx.source()),
+                                         fx.own('Npc', 'bob', {'name': 'Bob'}, name='Bobby')])
+        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(
+            generate.Generator(self.tree, 'ed').run().strings))
+        write(self.tree.doc('decisions'), '# Decisions\n\n## DEC-0018. A fixture decision\n')
+        write(self.tree.place('core', 'terms'), json.dumps(
+            {'version': 1, 'terms': [term('bob', 'Bob', 'Roberto')], 'legacy_notes': []}))
+        code, out, err = self.run_quiet(glossary.main, ['glossary.py', 'check', '--layer', 'ed',
+                                                        '--json'])
+        self.assertEqual(code, 0)
+        found = [(item['row']['type'], item['row']['id'], item['term_id'], item['status'])
+                 for item in json.loads(out)['findings']]
+        self.assertEqual(found, [('Npc', 'bob', 'bob', 'divergence')])
+        self.assertEqual(runner.metrics('ed:lint', out, err),
+                         ({'name_issues': 1, 'prose_issues': 0, 'stale': 0, 'absent': 0}, False))
+
     def test_the_mod_set_runs_the_text_gates(self) -> None:
         self.make()
         names = {runner.base_name(n) for n in runner.mod_commands('ed')}
-        self.assertTrue({'spell', 'typography', 'glyphs', 'variety', 'notes'} <= names)
+        self.assertTrue({'lint', 'spell', 'typography', 'glyphs', 'variety', 'notes'} <= names)
 
 
 if __name__ == '__main__':

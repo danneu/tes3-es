@@ -490,6 +490,25 @@ def own_texts(layout: Tree, layer: str) -> list[OwnText]:
     return out
 
 
+def own_english(layout: Tree, layer: str) -> list[tuple[OwnText, str | None]]:
+    """Each of `own_texts` with the English it translates: a `names` row's
+    own, else its source string's from the last build's strings report
+    (None where the report holds no such string, which the build reports).
+    The text gates that judge Spanish against English read this one join."""
+    from tools.mods import generate  # it imports this module
+    own = own_texts(layout, layer)
+    if not own:
+        return []
+    english: dict[tuple[str, str], str] = {}
+    for row in generate.read_strings(layout, layer):
+        name = row['field']
+        mark = row['english'] if name.endswith(LITERAL) else fingerprint(row['english'])
+        english[(fold(row['key']), f'{name}\t{mark}')] = row['english']
+    return [(item, item.english_text if item.english_text is not None else
+             english.get((fold(show_key(item.key)), f'{item.field}\t{item.english}')))
+            for item in own]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('command', choices=('normalize',))

@@ -2,6 +2,7 @@
 """Check and safely fix names using the resolved structured terminology store.
 
 Usage: glossary.py check <aligned.tsv> [--explain] [--json]
+       glossary.py check --layer <layer> [--explain] [--json]
        glossary.py fix <aligned.tsv> [<src-dir>...] [--dry-run]
        glossary.py candidates <aligned.tsv> [min-count]
 
@@ -23,6 +24,18 @@ an excluded sense cannot authorize a reserved Spanish form either. They
 follow the exception stale policy: a rule that excuses no finding is
 printed and fails the check. When a rule and an exception cover one row,
 the rule takes the credit and the exception goes stale.
+
+A mod layer has no aligned table. `check --layer <mod>` lints its own
+Spanish (`mod_rows`) in its own scope, so every ancestor's terms hold
+there. An exception for one of its records takes the mod layer as its
+scope, in the collection of the layer whose term it excuses, and only the
+mod layer's run judges it stale; that run judges no other layer's rows,
+rules or forms (`analyze`'s `judged`). A layer beneath's exception on the
+same record, field, topic, term and direction also covers the mod's own
+text of it, which revises that layer's; it stays that layer's to judge.
+A name takes no exception, save a mod layer's own whose reason cites one
+of the layer's live DEV ids (`tools/terms/term_store.py#_term`), as a documented
+deviation of its plugin; no such excuse carries to a child.
 
 Every English form a term matches on (`forward_english_forms` and each
 reservation's `required_english_forms`) must occur in the English, under
@@ -49,7 +62,7 @@ Rejected designs:
 
 import argparse
 import collections
-from collections.abc import Callable, Iterable, Iterator
+from collections.abc import Callable, Collection, Iterable, Iterator
 import functools
 from dataclasses import asdict, dataclass, field
 import json
@@ -256,13 +269,20 @@ def validate_provenance(store: Store, row: AlignedRow,
                         resolve: Callable[[str | Path], Path] | None = None) -> None:
     """Validate ownership and lineage before trusting a field's scope.
 
-    `resolve` resolves a path (default `Path.resolve`, uncached)."""
+    `resolve` resolves a path (default `Path.resolve`, uncached). A mod
+    layer's row is its own Spanish (`mod_rows`), read from the layer's
+    store, not from an aligned table's files: its scope must be the layer."""
     resolve = resolve or (lambda path: Path(path).resolve())
     lineage = store.lineage(row["layer"])
     if row["scope"] not in lineage:
         raise ValueError(f"scope {row['scope']!r} is not an ancestor of layer {row['layer']!r}")
     if row["type"] == "DialogueInfo" and not row["topic"]:
         raise ValueError(f"missing topic for DialogueInfo:{row['id']}")
+    if store.layout.layer(row["layer"]).mod is not None:
+        if row["scope"] != row["layer"]:
+            raise ValueError(f"a mod layer's row has scope {row['scope']!r}, "
+                             f"not its own layer {row['layer']!r}")
+        return
     if len(store.collections) > 1 and (not row["es_sources"] or not row["en_sources"]):
         raise ValueError(f"missing source provenance for mixed-layer input ({row['layer']!r})")
     layout = store.layout
@@ -548,10 +568,12 @@ def master_texts(paths: Iterable[str | Path]) -> list[tuple[str, str]]:
 
 
 def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
-                 masters: Iterable[tuple[str, str]]) -> list[dict[str, str]]:
+                 masters: Iterable[tuple[str, str]],
+                 judged: Collection[str] | None = None) -> list[dict[str, str]]:
     """The forms of every compiled term that neither `seen` (the aligned
     rows' matches) nor any of the `masters` texts matches, one entry per
-    defining layer, term and form."""
+    defining layer, term and form; with `judged`, only the forms of terms a
+    judged layer defines (`analyze`)."""
     seen = set(seen)
     texts = [(field_name, unescape(text)) for field_name, text in masters]
     for scope in compiled.values():
@@ -573,6 +595,8 @@ def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
     absent: dict[SeenForm, dict[str, str]] = {}
     for scope in compiled.values():
         for term in scope.terms:
+            if judged is not None and term.resolved.ancestry[-1].layer not in judged:
+                continue
             wanted = [("forward", form) for form in
                       term.resolved.definition["matching"]["forward_english_forms"]]
             wanted += [("required", form) for reservation in term.resolved.definition["reservations"]
@@ -627,15 +651,24 @@ def absent_line(store: Store, item: dict[str, str]) -> str:
 
 def analyze(store: Store, rows: Iterable[AlignedRow],
             widths: NameWidths | None = None,
-            masters: Iterable[tuple[str, str]] | None = None) -> CheckReport:
+            masters: Iterable[tuple[str, str]] | None = None,
+            judged: Collection[str] | None = None) -> CheckReport:
     """Pure check result, including allowances and unresolved enforcement.
 
     `widths` measures the names that reach a clipping list (`load_widths`);
     without it every name is held to its character limit. With `masters`,
     the English texts outside the rows (`master_texts`), the report also
     lists the term forms no English matches (`absent_forms`).
+
+    `judged` names the layers whose exceptions (by scope), sense rules and
+    term forms (by defining layer) this run answers for, stale or absent:
+    by default every translation layer, whose text an aligned table holds.
+    A mod layer's text is its own run's (`mod_rows`), so each is judged
+    once, by the run that reads the text it excuses.
     """
     rows = list(rows)
+    if judged is None:
+        judged = {layer.id for layer in store.layout.ordered() if layer.mod is None}
     resolve = resolver()
     checked_provenance: set[tuple[str, str, bool, bool, tuple[str, ...], tuple[str, ...]]] = set()
     for row in rows:
@@ -646,23 +679,43 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
         if provenance not in checked_provenance:
             validate_provenance(store, row, resolve)
             checked_provenance.add(provenance)
-    scopes = {row["scope"] for row in rows} | {"core"}
+    # A judged layer's terms are compiled even with no row of its own, so
+    # its forms no English matches are still listed absent.
+    scopes = {row["scope"] for row in rows} | {"core"} | set(judged)
     compiled = {scope: compile_scope(store, scope) for scope in sorted(scopes)}
     ambiguities = {scope: store.ambiguities(scope) for scope in scopes}
-    allowed: dict[ExceptionKey, ExceptionRule] = {}
+    # Every layer's exceptions, each under its own scope.
+    every: dict[ExceptionKey, ExceptionRule] = {
+        key_for_exception(exception): exception
+        for scope in store.collections for resolved in store.resolve(scope).values()
+        for exception in resolved.definition["exceptions"] if exception["scope"] == scope}
     # Include exceptions whose scope is absent from this input, so they remain
-    # visibly stale, but never leak an inherited core exception into a child.
-    for scope in store.collections:
-        for resolved in store.resolve(scope).values():
-            for exception in resolved.definition["exceptions"]:
-                if exception["scope"] == scope:
-                    allowed[key_for_exception(exception)] = exception
+    # visibly stale, but never leak an inherited core exception into a child
+    # translation layer.
+    allowed = {key: exception for key, exception in every.items() if key[2] in judged}
     used: set[ExceptionKey] = set()
-    # Every layer's own rules, so a rule of a layer absent from the input is
-    # still visibly stale, as an exception is.
+    # A mod layer's own text of a record a layer beneath it excuses (same
+    # term, direction, record, field and topic) takes that excuse: the mod's
+    # string is a revision of that layer's (plan/261126-1044/C10). Only the
+    # excusing layer's run judges it stale, so it counts here apart.
+    carried: set[ExceptionKey] = set()
+
+    def mod_row(row: AlignedRow) -> bool:
+        return store.layout.layer(row["layer"]).mod is not None
+
+    def beneath(key: ExceptionKey, row: AlignedRow) -> ExceptionKey | None:
+        if not mod_row(row):
+            return None
+        for scope in reversed(store.lineage(row["scope"])[:-1]):
+            below = (*key[:2], scope, *key[3:])
+            if below in every:
+                return below
+        return None
+    # Every judged layer's own rules, so a rule of a layer absent from the
+    # input is still visibly stale, as an exception is.
     rules: dict[RuleKey, dict[str, str]] = {
         rule_key(rule): rule
-        for layer, collection in store.collections.items()
+        for layer, collection in store.collections.items() if layer in judged
         for definition in collection["terms"] for rule in sense_rules(layer, definition)}
     used_rules: set[RuleKey] = set()
     # The term forms some row's English matches, for `absent_forms`.
@@ -685,11 +738,18 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
         elif ambiguous:
             status = "non-enforcement"
             explanation = "overlapping senses; legacy-v1 cannot select a concept"
-        elif key in allowed and not is_name(row["field"]):
+        elif key in allowed and (not is_name(row["field"]) or mod_row(row)):
+            # The store admits a name exception only for a mod layer, with a
+            # reason citing one of its live DEV ids (tools/terms/term_store.py#_term).
             status = "allowed"
             explanation = allowed[key]["reason"]
             applied_exception = allowed[key]
             used.add(key)
+        elif not is_name(row["field"]) and (below := beneath(key, row)) is not None:
+            status = "allowed"
+            explanation = every[below]["reason"]
+            applied_exception = every[below]
+            carried.add(below)
         report.findings.append(Diagnostic(
             status, direction, definition["id"], trigger, expected, row,
             term.resolved.origin, definition["rationale"], definition["decision_refs"],
@@ -792,12 +852,12 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
             report.findings.append(Diagnostic(
                 "divergence", "shape", ONE_LETTER_ID, abbreviation, "the full word",
                 row, "", "A name never shortens a word to one letter.", [25]))
-    report.used_exceptions = len(used)
+    report.used_exceptions = len(used) + len(carried)
     report.stale_exceptions = [allowed[key] for key in sorted(allowed.keys() - used)]
     report.stale_rules = [rules[key] for key in sorted(rules.keys() - used_rules)]
     report.stale_case_rows = stale_case_rows(store.layout, rows)
     if masters is not None:
-        report.absent = absent_forms(compiled, seen, masters)
+        report.absent = absent_forms(compiled, seen, masters, judged)
     return report
 
 
@@ -817,14 +877,63 @@ def stale_case_rows(layout: Tree, rows: Iterable[AlignedRow]) -> list[sentence_c
             if entry.value not in names[layer]]
 
 
-def check(aligned: str, explain: bool = False,
-          machine: bool = False) -> CheckReport:
+def mod_rows(layout: Tree, layer: str) -> list[AlignedRow]:
+    """A mod layer's own Spanish as rows of its own scope, which resolves
+    the terms of every ancestor, core's and a mod parent's alike, with the
+    layer's own (`Store.resolve`): each store string with its English
+    (tools/mods/store.py#own_english) but a script's literal, which core's
+    table leaves out too, and each `names` row once, as `names:<kind>:<English>`.
+    A string the plugin takes from an ancestor keeps that ancestor's
+    Spanish and English, so the ancestor's own run judges it."""
+    from tools.mods import store as mod_store
+    rows: list[AlignedRow] = []
+    for own, english in mod_store.own_english(layout, layer):
+        # An entry no source string has is the build's refusal, not a term's.
+        if own.field.endswith(mod_store.LITERAL) or english is None:
+            continue
+        if own.key[0] == mod_store.NAMES_LOCATION:
+            kind, record_id = own.key[1].partition(":")[0], own.location
+        else:
+            kind, _, record_id = own.location.partition(":")
+        rows.append({"type": kind, "id": record_id, "field": own.field, "en": english,
+                     "es": own.spanish, "match": "own",
+                     "topic": own.key[1] if kind == "DialogueInfo" else "",
+                     "layer": layer, "scope": layer, "en_sources": [], "es_sources": []})
+    return rows
+
+
+def mod_masters(store: Store, layer: str) -> list[tuple[str, str]]:
+    """The English a mod layer's own terms must occur in (`absent_forms`):
+    every string of its last build's strings report and the cell names,
+    topic ids and scripts of its English dump. None is read when the layer
+    defines no term, since only its own terms are its run's to judge."""
+    if not store.collections[layer]["terms"]:
+        return []
+    from tools.mods import generate, source as mod_source
+    layout = store.layout
+    texts = [(str(row["field"]).removesuffix(":literal"), str(row["english"]))
+             for row in generate.read_strings(layout, layer)]
+    dump = mod_source.dump_path(layout, layer, mod_source.pin_of(layout, layer).sha256)
+    return texts + master_texts([dump])
+
+
+def check(aligned: str | None = None, explain: bool = False,
+          machine: bool = False, layer: str | None = None) -> CheckReport:
+    """Lint one layer: a translation layer's aligned table (the file
+    `aligned`, else the layer's), or with `layer` a mod layer's own Spanish
+    (`mod_rows`), judged against its whole ancestry's terms."""
     store = Store.load()
-    rows = list(read_aligned(aligned))
-    masters = master_texts(source for row in rows for source in row["en_sources"])
-    widths = load_widths(store.layout, rows)
-    rows += l10n_rows(store.layout, {row["layer"] for row in rows})
-    report = analyze(store, rows, widths, masters)
+    if layer is not None and store.layout.layer(layer).mod is not None:
+        rows = mod_rows(store.layout, layer)
+        # Pixel budgets need the chain's English records, which a mod on a
+        # mod reads only at great cost; a mod name keeps its character limit.
+        report = analyze(store, rows, None, mod_masters(store, layer), {layer})
+    else:
+        rows = list(read_aligned(aligned or store.layout.aligned(layer)))
+        masters = master_texts(source for row in rows for source in row["en_sources"])
+        widths = load_widths(store.layout, rows)
+        rows += l10n_rows(store.layout, {row["layer"] for row in rows})
+        report = analyze(store, rows, widths, masters)
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
     else:
@@ -1037,8 +1146,11 @@ def main(argv: list[str]) -> int:
     candidate.add_argument("min_count", type=int, nargs="?", default=2)
     checker = commands.add_parser("check")
     fixer = commands.add_parser("fix")
-    for command in (checker, fixer):
-        command.add_argument("aligned")
+    fixer.add_argument("aligned")
+    checker.add_argument("aligned", nargs="?",
+                         help="an aligned table (default: the --layer's own)")
+    checker.add_argument("--layer", help="the layer to lint; a mod layer's own Spanish "
+                         "takes no table")
     checker.add_argument("--explain", action="store_true")
     checker.add_argument("--json", action="store_true", dest="machine")
     fixer.add_argument("src_dirs", nargs="*",
@@ -1049,7 +1161,9 @@ def main(argv: list[str]) -> int:
         if args.command == "candidates":
             candidates(args.aligned, args.min_count)
         elif args.command == "check":
-            report = check(args.aligned, args.explain, args.machine)
+            if (args.aligned is None) == (args.layer is None):
+                parser.error("check takes exactly one of an aligned table and --layer")
+            report = check(args.aligned, args.explain, args.machine, args.layer)
             if report.stale() or report.absent:
                 return 1
         else:
