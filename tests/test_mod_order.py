@@ -76,6 +76,16 @@ class OrderTests(Fixture):
                          ['ed:mod-source', 'ed:build'])
 
 
+    def test_a_layer_s_run_builds_every_layer_before_it_its_clash_check_reads(self) -> None:
+        # plan/261126-1044/D14: `ed2` loads after nothing, but `ed` comes
+        # before it in the installed order, so its clash check reads `ed`.
+        self.make(after=[])
+        self.assertEqual([name for name in runner.commands_for('ed2') if name.startswith('ed:')],
+                         ['ed:mod-source', 'ed:build'])
+        self.assertEqual([name for name in runner.commands_for('ed') if name.startswith('ed2:')],
+                         [])
+
+
 class CombinedTests(Fixture):
     def test_the_later_layer_wins_the_record_both_emit(self) -> None:
         self.make(after=['ed'])

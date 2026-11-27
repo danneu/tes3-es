@@ -99,13 +99,26 @@ def alone(layout: Tree, item: Layer) -> dict[str, list[str]]:
                  if other.mod is not None
                  for name, command in mod_commands(other.id).items()
                  if base_name(name) in CHAIN_JOBS}
-    # The layers it loads after are built too: its combined replay and
-    # its clash check read their plugins (`after_of`).
-    earlier = {name: command for other in layout.loads_after(item.id)
+    # The layers its replays and its clash check read are built too, each
+    # on its own mod ancestors (`installed_reads`, `after_of`).
+    earlier = {name: command for read in installed_reads(layout, item.id)
+               for other in layout.ancestry(read) if other.mod is not None
                for name, command in mod_commands(other.id).items()
                if base_name(name) in ('mod-source', 'build')}
     return {'align': base['align'], 'build': base['build'], **ancestors, **earlier,
             **mod_commands(item.id)}
+
+
+def installed_reads(layout: Tree, layer: str) -> list[str]:
+    """The mod layers whose builds a mod layer's `load-order` and
+    `layer-clash` read beside its own chain, in its installed order
+    (tools/layout.py#Tree.installed): those before it, among them every
+    layer it loads after, and the bundle's layers after its set, which
+    never see it, so its run judges them (plan/261126-1044/D14)."""
+    mods = [item.id for item in layout.installed(layer)]
+    at = mods.index(layer) if layer in mods else len(mods)
+    return mods[:at] + [other for other in mods[at + 1:]
+                        if layout.head(other) != layout.head(layer)]
 
 
 def mod_commands(layer: str) -> dict[str, list[str]]:
@@ -278,7 +291,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     pack, its `link-oracle` also for the parent's build, whose plugins it
     reads, and its `load-order` and `layer-clash` also for the builds of
     the mod layers before it in its installed order
-    (tools/layout.py#Tree.installed), whose records they read, its
+    (tools/layout.py#Tree.installed) and of the bundle's layers after its
+    set, whose records they read, its
     `load-order` also for the errata build.
     On a mod parent, the layer's source check and build also wait for the
     parent's build, whose records the build reads, and its pack for the
@@ -320,9 +334,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             wanted += ('build',)
         if base in ('load-order', 'layer-clash'):
             layout = tree()
-            mods = [item.id for item in layout.installed(layer)] if layer in layout.layers else []
-            earlier = mods[:mods.index(layer)] if layer in mods else []
-            wanted += tuple(f'{other}{SEP}build' for other in earlier)
+            others = installed_reads(layout, layer) if layer in layout.layers else []
+            wanted += tuple(f'{other}{SEP}build' for other in others)
             if base == 'load-order':
                 # It replays the erratas in their places
                 # (tools/checks/load_order.py#errata_replays).
@@ -626,12 +639,12 @@ def file_sha(path: Path) -> str:
 def run_mods(layout: Tree, layer: str) -> list[Layer]:
     """The mod layers whose English sources a run of `layer`'s set reads,
     in tree order: the layer and those below it (tools/layout.py#Tree.below),
-    each with its mod ancestors and the layers it loads after
-    (`commands_for`)."""
+    each with its mod ancestors and the layers its replays and clash check
+    read (`installed_reads`, `commands_for`)."""
     wanted: set[str] = set()
     for item in [layout.layer(layer), *layout.below(layer)]:
-        wanted |= {a.id for a in layout.ancestry(item.id) if a.mod is not None}
-        wanted |= {a.id for a in layout.loads_after(item.id)}
+        for read in [item.id, *(installed_reads(layout, item.id) if item.mod else [])]:
+            wanted |= {a.id for a in layout.ancestry(read) if a.mod is not None}
     return [item for item in layout.mods() if item.id in wanted]
 
 

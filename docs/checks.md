@@ -836,16 +836,20 @@ has:
   the same order (`tools/checks/load_order.py#heard`). With the
   erratas, each mod layer alone and the full set end as the log judged on
   those plugins leaves them, and core's errata placed after each overlay
-  changes none of that mod's records.
+  changes none of that mod's records. A layer on a mod parent is replayed
+  with its ancestors' plugins in their places among the layers it loads
+  after. From each set's last layer, no NPC of the whole set's merged
+  state answers two Spanish ids of one English topic (DEC-0176).
 - Report: none.
 - Fix: the problem names the record; a layer that must load after another
-  names it in `[mod] after` in its `layer.toml`. A problem that names an
+  names it in `[mod] after` in its `layer.toml`, and a set's head names
+  the bundle's layers that load after its set in `[mod] before`. A problem that names an
   order (`Patch for Purists.esm after Tribunal (es).esp: ...`) is a record
   a file of ours writes that ends otherwise there, often one the overlay
   fails to restate (tools/mods/overlay.py).
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
-  TOOL-0625, TOOL-0636.
+  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656.
 
 ### `layer-clash`
 
@@ -853,11 +857,13 @@ has:
   shipped plugins write it, and no keep row
   excuses a clash after either layer's change to the record changed.
   Two layers that make the same change to a record do not clash, nor
-  does a layer with its mod ancestor, whose plugin is its base.
+  does a layer with its mod ancestor, whose plugin is its base. A layer
+  is judged against each layer before it in its installed order, of any
+  parent, and each bundle layer after its set, which never sees it.
 - Report: each clash prints its pin; one a row no longer excuses names
   the row and its old pin.
 - Fix: leave the record to one layer.
-- Keep: `layers/<layer>/keep/clash-keep.tsv` (earlier layer, record, also,
+- Keep: `layers/<layer>/keep/clash-keep.tsv` (other layer, record, also,
   pin, note). `also` names the other records the note rests on, as keys
   the check shows (`Script:h11_Beauchamp`) joined by `+`, or `-` for none:
   a script the record runs, a master's record neither layer touches. Copy
@@ -868,7 +874,7 @@ has:
   so any other change leaves the row stale: re-read the records, and
   write the new pin only if the note still holds. An `also` name no layer
   and no parent holds fails; a split half stands for its line.
-- Rule: TOOL-0491, TOOL-0579, TOOL-0587, TOOL-0636, TOOL-0644.
+- Rule: TOOL-0491, TOOL-0579, TOOL-0587, TOOL-0636, TOOL-0644, TOOL-0655.
 
 ## Voice toolchain
 

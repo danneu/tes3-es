@@ -27,7 +27,7 @@ records load: no NPC answers two of a topic's Spanish ids.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -205,21 +205,56 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
     sex, race, class, faction and rank and its Not- filters of those
     (tools/checks/speaker_sex.py#passes); a cell, a Local or any other
     filter never rules one out."""
-    from tools.checks.speaker_sex import Npc, passes  # it imports the mod tools
-    splits = {english: maps.topics_of(english) for english in maps.topic_rows
-              if len(maps.topics_of(english)) > 1}
+    splits = split_ids(maps)
     if not splits:
         return []
     halves = {fold(name) for names in splits.values() for name in names}
     mine: dict[str, dict[str, Record]] = defaultdict(dict)
-    people: dict[str, Record] = {nid: rec for (kind, nid), (rec, _file)
-                                 in maps.parent_state.flat.items() if kind == 'Npc'}
+    people = npc_records(maps.parent_state)
     for rec, dial in with_dialogue(records):
         if rec.get('type') == 'Npc':
             people[fold(rec.get('id'))] = rec
         elif rec.get('type') == 'DialogueInfo' and dial is not None and \
                 fold(dial.get('id')) in halves:
             mine[fold(dial.get('id'))][fold(rec.get('id'))] = rec
+
+    def lines_of(name: str) -> dict[str, Record]:
+        lines = {fold(line.record.get('id')): line.record
+                 for line in maps.parent_state.order(name)}
+        lines.update(mine.get(fold(name), {}))
+        return lines
+
+    return collisions(splits, people, lines_of)
+
+
+def set_answer_problems(maps: Maps, state: merge.State) -> list[str]:
+    """`answer_problems` on a whole set's merged `state` (plan/261126-1044/D3,
+    tools/checks/load_order.py#set_answers): layers that each pass alone
+    may together let one NPC answer two Spanish ids of a split topic. The
+    splits are those `maps`' ancestry renames per master."""
+    splits = split_ids(maps)
+    if not splits:
+        return []
+    return collisions(splits, npc_records(state), lambda name: {
+        fold(line.record.get('id')): line.record for line in state.order(name)})
+
+
+def split_ids(maps: Maps) -> dict[str, list[str]]:
+    """Each English topic the parent renames per master, with its Spanish ids."""
+    return {english: maps.topics_of(english) for english in maps.topic_rows
+            if len(maps.topics_of(english)) > 1}
+
+
+def npc_records(state: merge.State) -> dict[str, Record]:
+    """Each live or deleted NPC of a merged state, by folded id."""
+    return {nid: rec for (kind, nid), (rec, _file) in state.flat.items() if kind == 'Npc'}
+
+
+def collisions(splits: dict[str, list[str]], people: dict[str, Record],
+               lines_of: Callable[[str], dict[str, Record]]) -> list[str]:
+    """The DEC-0176 test of `answer_problems`: `people` by folded id, and
+    each Spanish id's lines (`lines_of`) by folded id, DELETED ones too."""
+    from tools.checks.speaker_sex import Npc, passes  # it imports the mod tools
     npcs: dict[str, Npc] = {}
     by_faction: dict[str, list[str]] = defaultdict(list)
     for nid, rec in people.items():
@@ -233,11 +268,8 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
 
     def answerers(name: str) -> dict[str, str]:
         """NPC id -> the id of the first live line of `name` it answers."""
-        lines = {fold(line.record.get('id')): line.record
-                 for line in maps.parent_state.order(name)}
-        lines.update(mine.get(fold(name), {}))
         out: dict[str, str] = {}
-        for rec in lines.values():
+        for rec in lines_of(name).values():
             if merge.deleted(rec):
                 continue
             speaker = fold(rec.get('speaker_id') or '')

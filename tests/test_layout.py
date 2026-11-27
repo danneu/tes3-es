@@ -121,6 +121,54 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual([item.id for item in tree.installed('td')], ['pfp', 'zz', 'td'])
         self.assertEqual([item.id for item in tree.installed('zz')], ['pfp', 'zz'])
 
+    def test_a_set_loads_before_the_bundle_layers_its_head_names(self) -> None:
+        # plan/261126-1044/D14: PfP, the TR set, then Expansion Delay, and a
+        # bundle layer that loads after Expansion Delay or sits on it comes
+        # after it too.
+        tree = self.tree(Declared('core'), Declared('pfp', 'core', mod='P.esm'),
+                         Declared('ed', 'core', mod='E.esp', after=['pfp']),
+                         Declared('ee', 'core', mod='EE.esp', after=['ed']),
+                         Declared('eon', 'ed', mod='EO.esp'),
+                         Declared('zz', 'core', mod='Z.esp'),
+                         Declared('td', 'core', mod='T.esm', bundle=False, after=['pfp'],
+                                  before=['ed']),
+                         Declared('tr', 'td', mod='R.esm'), Declared('fac', 'tr', mod='F.esp'))
+        for name in ('td', 'tr', 'fac'):
+            self.assertEqual([item.id for item in tree.installed(name)],
+                             ['pfp', 'zz', 'td', 'tr', 'fac', 'ed', 'ee', 'eon'])
+        self.assertEqual([item.id for item in tree.late('fac')], ['ed', 'ee', 'eon'])
+        # The bundle's set never sees the TR set, nor moves for it.
+        self.assertEqual([item.id for item in tree.installed('ed')],
+                         ['pfp', 'ed', 'ee', 'eon', 'zz'])
+        self.assertEqual(tree.late('ed'), [])
+        # D2: a layer loads after what an ancestor loads after.
+        self.assertEqual([item.id for item in tree.loads_after('fac')], ['pfp'])
+        self.assertEqual([item.id for item in tree.loads_after('ee')], ['pfp', 'ed'])
+
+    def test_before_is_a_heads_and_names_a_bundle_layer_that_does_not_come_first(self) -> None:
+        core, pfp = Declared('core'), Declared('pfp', 'core', mod='P.esm')
+        ed = Declared('ed', 'core', mod='E.esp', after=['pfp'])
+        cases = [
+            ([core, pfp, Declared('td', 'core', mod='T.esm', before=['pfp'])],
+             'only a head with bundle = false'),
+            ([core, pfp, Declared('td', 'core', mod='T.esm', bundle=False, before=['tr']),
+              Declared('tr', 'td', mod='R.esm')], "before names 'tr', no mod layer of the bundle"),
+            ([core, pfp, Declared('td', 'core', mod='T.esm', bundle=False, before=['core'])],
+             "before names 'core'"),
+            # Loading after a layer that loads after the set is a cycle, an
+            # ancestor's `after` and a later layer's own included.
+            ([core, pfp, ed, Declared('td', 'core', mod='T.esm', bundle=False, after=['ed'],
+                                      before=['pfp'])], 'loads after pfp, ed, which its set loads before'),
+            ([core, pfp, ed, Declared('td', 'core', mod='T.esm', bundle=False, after=['pfp'],
+                                      before=['pfp'])], 'loads after pfp, which its set loads before'),
+            ([core, pfp, Declared('td', 'pfp', mod='T.esm', bundle=False, before=['pfp'])],
+             'loads after pfp, which its set loads before'),
+        ]
+        for declared, message in cases:
+            with self.subTest(message=message), \
+                    self.assertRaisesRegex(layout.LayoutError, message):
+                self.tree(*declared)
+
     def test_a_set_is_declared_once_and_the_bundle_loads_after_none_of_it(self) -> None:
         core = Declared('core')
         td = Declared('td', 'core', mod='T.esm', bundle=False)

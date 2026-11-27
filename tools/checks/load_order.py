@@ -29,7 +29,9 @@ parent's content, then the layer's plugin as it ships, on the English mod
 A mod layer that loads after others (tools/layout.py#Tree.loads_after,
 plan D7 and I6) is replayed a second time after them, each English mod
 after the masters and each plugin as it ships (a draft's from its placed
-records, as below), in tree order (`combined`): no refused file, no topic the parent
+records, as below), with its mod ancestors' plugins in their places among
+theirs (plan/261126-1044/D2), in installed order (`combined`): no refused
+file, no topic the parent
 erases live again, every record of each layer live from the last layer
 that emits it, or its English mod as above (or gone, where that one
 deletes it), and every touched topic
@@ -57,7 +59,9 @@ Last, the erratas are replayed in their places (`errata_replays`,
 plan/261111-1730/PO1, PO5): each per-layer errata, with the English mods
 anywhere, must leave what the log judged on the same plugins leaves, and
 a core errata moved after the overlay must change nothing the layer's
-errata settles.
+errata settles. From the last layer of a set, the whole set is merged once
+more and no NPC may answer two Spanish ids of one English topic
+(`set_answers`, DEC-0176).
 
 A draft is replayed with its placed plugin (tools/mods/generate.py#read_placed),
 which holds the INFOs refused only for a string too, so their place is
@@ -79,7 +83,7 @@ from typing import Any, Callable
 
 from tools.checks.check_esm_reverts import header_masters
 from tools.layout import Tree, tree
-from tools.mods import generate, merge, overlay, source as mod_source, topic_order
+from tools.mods import generate, merge, overlay, source as mod_source, split_topics, topic_order
 from tools.mods.renames import MapError, Maps
 
 Record = dict[str, Any]
@@ -837,11 +841,23 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     loads after (see the module docstring), each prefixed with the order;
     none for a layer that loads after none. Every layer's build must be
     current: the check set runs it first (tools/checks/runner.py#after_of)."""
-    chain = layout.loads_after(layer) + [layout.layer(layer)]
-    if len(chain) < 2:
+    name = layout.layer(layer).id
+    earlier = {item.id for item in layout.loads_after(name)}
+    if not earlier:
         return []
-    maps = maps or Maps(layout, layer)
-    shown = ' + '.join([str(maps.parent)] + [item.id for item in chain])
+    # The layers it loads after and its mod ancestors, in the order the
+    # player loads them, then itself: an ancestor's plugin sits between
+    # them as its place says (plan/261126-1044/D2).
+    wanted = earlier | {item.id for item in layout.ancestry(name) if item.mod is not None}
+    chain = [item for item in layout.installed(name) if item.id in wanted and item.id != name]
+    chain.append(layout.layer(name))
+    maps = maps or Maps(layout, name)
+    root = layout.layer().id
+    shown = ' + '.join([root] + [item.id for item in chain])
+    # The files of the chain are placed below; the maps' hold the ancestors'.
+    names = {merge.fold(str(n)) for item in chain for n in (item.mod, item.overlay)}
+    base = [f for f in maps.english_files if merge.fold(f.name) not in names]
+    spanish = [f for f in maps.parent_files if merge.fold(f.name) not in names]
     english: list[merge.File] = []
     plugins: list[merge.File] = []
     # Each key: the overlay that writes it last, its English mod, and
@@ -852,16 +868,23 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     # The lines each layer's plugin writes, by folded topic.
     wrote: list[dict[str, set[str]]] = []
     out: list[str] = []
-    core = overlay.core_keys(maps.parent_files)
+    # One loaded maps per parent, as tools/checks/layer_clash.py#clashes keeps.
+    kin: dict[str | None, Maps] = {maps.parent: maps}
     for item in chain:
         assert item.overlay is not None
         wrote.append({})
-        mine = maps if item.id == layout.layer(layer).id else maps.sibling(item.id)
+        if item.id == name:
+            mine = maps
+        else:
+            mine = kin[item.parent].sibling(item.id) if item.parent in kin \
+                else Maps(layout, item.id)
+            kin.setdefault(item.parent, mine)
         source = mod_source.load(layout, item.id)
         mod, size = overlay.english_file(layout, item.id, source)
         english.append(mod)
         placed = generate.read_placed(layout, item.id)
-        plugins.append(plugin_file(item.overlay, overlay.records(placed, mod, size, core)))
+        plugins.append(plugin_file(item.overlay, overlay.records(
+            placed, mod, size, overlay.core_keys(mine.parent_files))))
         held = {generate.emitted_key(rec, dial): rec
                 for rec, dial in generate.with_dialogue(placed)}
         for rec, dial in generate.emitted_source(layout, item.id, source.records):
@@ -878,7 +901,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                                       generate.read_refused(layout, item.id))
         out += missed
         targets.append(found)
-    state = merge.load(maps.english_files + english + maps.parent_files + plugins)
+    state = merge.load(base + english + spanish + plugins)
     out += list(state.problems)
     for topic in sorted(maps.erased_topics & set(state.topics)):
         out.append(f'the topic {state.topics[topic].record.get("id")!r}, which the parent '
@@ -907,10 +930,9 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                          if rid != other][:3]
                 out.append(f'the topic {topic!r} does not hold {item.id}\'s target order among '
                            'its lines: ' + ', '.join(moved))
-    orders = every_place(maps.english_files, maps.parent_files + plugins,
+    orders = every_place(base, spanish + plugins,
                          [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
-    out += replay(orders, scope(english, maps.english_files + english + maps.parent_files
-                                + plugins, maps.parent_files + plugins))
+    out += replay(orders, scope(english, base + english + spanish + plugins, spanish + plugins))
     return [f'{shown}: {line}' for line in out]
 
 
@@ -928,8 +950,9 @@ def errata_file(layout: Tree, layer: str) -> merge.File | None:
 def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
     """The erratas in their places (plan/261111-1730/PO1, PO5), for the mod
     layer's English chain (its mod ancestors, then itself;
-    plan/261126-1044/D10) and, from the last mod layer, for the whole set
-    (tools/layout.py#Tree.mods): each English mod anywhere after its
+    plan/261126-1044/D10) and, from the last layer of its set
+    (`last_of_set`), for the whole installed order
+    (tools/layout.py#Tree.installed): each English mod anywhere after its
     masters and before its overlay, core's errata right after core's
     plugins and each mod layer's right after its overlay, must leave the
     end state that the log judged on exactly those plugins
@@ -948,14 +971,14 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
     made = gen.plan(gen.read(layout.path(root, 'errata')), layout.plugin_dirs(root))
     keep = gen.read_keep(layout.place(root, 'errata-keep'))
     # What the layer may load with (tools/layout.py#Tree.installed): the
-    # last layer of the bundle's set replays that set, and no layer
-    # outside it (plan/261126-1044/D13).
+    # last layer of each set replays it whole, the bundle's layers that load
+    # after it included (plan/261126-1044/D13, D14).
     mods = layout.installed(layer)
     # The layer's own English chain: each mod ancestor, then the layer
     # (plan/261126-1044/D10).
     own = [item for item in layout.ancestry(layer) if item.mod is not None]
     chains = [own]
-    if len(mods) > len(own) and mods[-1].id == layout.layer(layer).id:
+    if len(mods) > len(own) and last_of_set(layout, layer):
         chains.append(mods)
     out: list[str] = []
     for chain in chains:
@@ -1007,6 +1030,45 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
     return out
 
 
+def last_of_set(layout: Tree, layer: str) -> bool:
+    """Whether the mod layer is the last of its set (tools/layout.py#Tree.members),
+    whose run judges the set whole (`errata_replays`, `set_answers`)."""
+    return layout.members(layer)[-1].id == layout.layer(layer).id
+
+
+def set_answers(layout: Tree, layer: str, maps: Maps) -> list[str]:
+    """DEC-0176 on the whole set (plan/261126-1044/D3), from its last layer:
+    every layer it may load with, in load order (tools/layout.py#Tree.installed),
+    each English mod after the masters and each plugin as it ships (a
+    draft's from its placed records), and no NPC of the merged state
+    answers two Spanish ids of one English topic the chain renames per
+    master (tools/mods/split_topics.py#set_answer_problems). Each build
+    holds its own chain to it; layers that each pass alone may not."""
+    mods = layout.installed(layer)
+    own = [item for item in layout.ancestry(layer) if item.mod is not None]
+    if len(mods) <= len(own) or not last_of_set(layout, layer):
+        return []
+    names = {merge.fold(str(n)) for item in mods for n in (item.mod, item.overlay)}
+    base = [f for f in maps.english_files if merge.fold(f.name) not in names]
+    spanish = [f for f in maps.parent_files if merge.fold(f.name) not in names]
+    english: list[merge.File] = []
+    plugins: list[merge.File] = []
+    core = overlay.core_keys(spanish)
+    for item in mods:
+        assert item.overlay is not None
+        mod, size = overlay.english_file(layout, item.id)
+        english.append(mod)
+        # Its parent's files are core's and each mod ancestor's plugin,
+        # which load before it here.
+        ancestors = {a.overlay for a in layout.ancestry(item.id)[:-1] if a.overlay}
+        keys = core | overlay.core_keys([p for p in plugins if p.name in ancestors])
+        plugins.append(plugin_file(item.overlay, overlay.records(
+            generate.read_placed(layout, item.id), mod, size, keys)))
+    state = merge.load(base + english + spanish + plugins)
+    shown = ' + '.join([layout.layer().id] + [item.id for item in mods])
+    return [f'set, {shown}: {line}' for line in split_topics.set_answer_problems(maps, state)]
+
+
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     maps = Maps(layout, layer)
     name = layout.layer(layer).overlay
@@ -1029,7 +1091,8 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
                           targets, frozenset({merge.fold(mod.name)}))
             + replay(orders, scope([mod], files, maps.parent_files + [plugin]))
             + combined(layout, layer, maps)
-            + errata_replays(layout, layer, maps), len(files))
+            + errata_replays(layout, layer, maps)
+            + set_answers(layout, layer, maps), len(files))
 
 
 def main(argv: list[str] | None = None) -> int:

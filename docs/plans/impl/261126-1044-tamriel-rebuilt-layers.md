@@ -410,10 +410,11 @@ release folder names may change before the first draft.
   none (`tools/checks/player_sex_scan.py#donor_verdict`).
 - FU5. `twins` pairs literals from the English masters' scripts alone, not
   a mod ancestor's (`tools/checks/twin_drift.py#literal_pairs`).
-- FU6. `layer-clash` still refuses an earlier mod layer of another parent
+- [x] FU6. `layer-clash` still refuses an earlier mod layer of another parent
   outside the chain (pfp on core before tr on td); C12's cross-parent
   order should settle it before C7's drafts come after pfp in tree order
-  (`tools/checks/layer_clash.py#clashes`).
+  (`tools/checks/layer_clash.py#clashes`). Done in C12: each other layer
+  gets maps of its own parent, shared among the layers of that parent.
 - FU7. A mod ancestor's errata is no master of its child's errata, so a
   player who loads TD's errata after TR's undoes what TR's re-carries;
   only the paste block's order prevents it, and `load-order` places the
@@ -433,7 +434,9 @@ release folder names may change before the first draft.
   after plus itself, so a layer on a mod parent (Mainland on TD) is heard
   without its ancestors' plugins (`tools/checks/audience.py#builds_of`,
   `tools/checks/audience.py#Hearing`). It predates C5; it matters from
-  C7's drafts on.
+  C7's drafts on. Since C12 the chain is what the layer loads after, then
+  the layer (Mainland's is PfP, Mainland), still without its ancestors;
+  `tools/checks/load_order.py#combined` shows how to place them.
 - [x] FU11. `tools/checks/inspector.py#run` drops danmw-inspect's merge warnings
   on a clean exit, so no check log shows them; decide whether a check
   should print or gate them. Done: the owner chose print, never gate
@@ -488,6 +491,17 @@ release folder names may change before the first draft.
   such line and topic, so a writer moves the name or the layer keeps an
   en-* row knowingly; `check` reports these only as not-carried or
   unreachable, without the cause.
+- FU22. PO15's `layer-clash` verdicts: the TR set's 20 clashes (C12's
+  note) have no `clash-keep` row. Write them once the drafts ship every
+  record E15 counts, before C25 takes the layers out of draft.
+- FU23. Moving the late layers after the set reorders them against the
+  bundle layers after them in tree order: in a TR install Expansion Delay
+  loads after firemoth, lefemmarmor and masterindex, which the bundle's
+  `layer-clash` judges the other way, and no run judges those pairs
+  (`tools/layout.py#Tree.installed`). They share no record today. Either
+  the set sits at Expansion Delay's place in tree order (the late layers a
+  tree-order suffix), which rewords Q7's note, or the head's run judges
+  those pairs.
 
 ## Commit progress
 
@@ -502,7 +516,7 @@ release folder names may change before the first draft.
 - [x] C9. feat(cells): gate shared cell parts across a layer chain
 - [x] C10. feat(checks): lint mod layers against the ancestor glossary
 - [x] C11. feat(links): check the set's spoken links against English
-- [ ] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
+- [x] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
   - Also runs C4's DEC-0176 gate (`tools/mods/split_topics.py#answer_problems`)
     over the whole TR set with PfP and Expansion Delay (D3): C4 reads one
     layer's chain, so PfP and Mainland could together let one NPC answer
@@ -893,3 +907,53 @@ release folder names may change before the first draft.
   three apply faults, fixed as TOOL-0654: a kept reviewed string became an
   own copy, a reworded one left its format-reviewed row stale for the next
   chunk, and every store file was rewritten in canonical order.
+- C12. A set's head declares `[mod] before`, the bundle's layers that load
+  after its set (`tools/layout.py#Tree.late`). The set's installed order is
+  the bundle's other layers, the set, then those: the order Q7's note
+  leaves, the bundle's block, the TR block, then Expansion Delay's line
+  moved below. Tamriel_Data declares `after = ["pfp"]` and
+  `before = ["expansion-delay"]`. Rejected: the set right after PfP, as
+  its .esm files load in English, since the riders' lines sit in the
+  bundle's block above the TR block; Expansion Delay's `after` naming TR
+  layers, which C5 refuses so that the bundle's checks never read the TR
+  set.
+- C12. D2's "a child loads after every layer an ancestor loads after" is
+  `Tree.loads_after`, which reads each mod ancestor's `after`. `combined`
+  replays a layer's mod ancestors with the layers it loads after, in
+  installed order, so TD's plugin sits between PfP's and Mainland's. With
+  that, no layer needs an `after` that names another parent's layer, so the
+  layout still refuses one; D2's rider on a mod parent stays C24's (D13).
+- C12. `layer-clash` judges the bundle's layers after the set from each
+  TR layer's run, since theirs never sees TR; the pin reads the two in load
+  order. A run now builds every layer its replays and clash check read
+  (`tools/checks/runner.py#installed_reads`), as it built the layers it
+  loads after; before, a TR run read the bundle layers' last builds unseen.
+  Its fingerprint names their sources too. A bundle layer's own run builds
+  the layers before it as well (`just check firemoth` now holds 8 builds,
+  2 before), so its stored results go cold once. Core's run holds the same
+  jobs; its last layer's `load-order` also runs `set_answers`.
+- C12. PO15: the order of the five layers D14 names is the English one by
+  construction. The other bundle overlays, the riders, load before TD's,
+  while in English their .esp files load after TD.esm and TR_Mainland.esm;
+  each record such a pair writes is a `layer-clash` finding, and the real
+  tree has none today. The verdicts wait (FU22). No whole-set
+  replay proves each record live from its last writer: the bundle has none
+  either, and `errata_replays` already replays the whole set from the
+  set's last layer. The second order of PO15 is Q7's, left to C23's warning.
+- C12. On the real tree, drafts gating nothing: `layer-clash` finds 16 on
+  TD (PfP 10 lines and 2 factions, Expansion Delay 4 Solstheim lines), 0
+  on Mainland (before, FU6's refusal) and 4 on Factions (PfP 2 lines and 2
+  factions; before, the refusal). The 4 Solstheim pins equal Expansion
+  Delay's rows for PfP, so TD's lines there are PfP's. `load-order`: TD 26
+  to 36, Mainland 287 to 936, Factions 12,506 to 12,373. The new ones are
+  the combined replay's: lines a draft refuses for a string sit in its
+  placed plugin with no key, so they read as live from the later layer,
+  and topic orders the drafts miss, in each place. The whole-set errata
+  replay with Expansion Delay last finds 1,135 fewer. DEC-0176 on the
+  whole set: none on the TR set, none on the bundle's.
+- C12. PO9, this machine, warm caches, one `python3 -m tools.checks.<check>`
+  each: `layer-clash` TD 3.0 s (last run's receipt) and 4.6 s, Mainland
+  25.1 and 17.4, Factions 8.0 and 29.7; `load-order` TD 19.5 and 17.9,
+  Mainland 107.9 and 192.4, Factions 330.9 and 497.0, all from the combined
+  replay of the ancestors. Core's set: `set_answers` adds 1.25 s to
+  masterindex's `load-order` (37.0 s, 30.6 to 36.3 in recent runs).

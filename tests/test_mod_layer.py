@@ -2160,7 +2160,10 @@ class RunnerTests(Fixture):
                          [*runner.layer_commands('core'), *runner.mod_commands('ed')])
         head = runner.commands_for('td')
         self.assertLessEqual({*runner.mod_commands('td'), *runner.mod_commands('tr')}, set(head))
-        self.assertFalse([name for name in head if name.startswith('ed' + runner.SEP)])
+        # It builds the bundle's layers its clash check reads, and checks none
+        # (plan/261126-1044/D14).
+        self.assertEqual([name for name in head if name.startswith('ed' + runner.SEP)],
+                         ['ed:mod-source', 'ed:build'])
         # A layer's own run still holds only its set below it.
         self.assertFalse([name for name in runner.commands_for('tr')
                           if name.startswith('td' + runner.SEP)
@@ -2172,7 +2175,7 @@ class RunnerTests(Fixture):
         self.assertLessEqual(declared, set(runner.basis(self.tree, 'core')))
         self.assertLessEqual(declared, set(runner.basis(self.tree, 'td')))
         self.assertEqual(set(runner.fingerprint(self.tree, 'core')['sources']), {'ed'})
-        self.assertEqual(set(runner.fingerprint(self.tree, 'td')['sources']), {'td', 'tr'})
+        self.assertEqual(set(runner.fingerprint(self.tree, 'td')['sources']), {'ed', 'td', 'tr'})
         # Core's errata and its whole-set builds read `ed` and no layer of
         # the TR set.
         write(generate.built_json(self.tree, 'ed'), '[]')

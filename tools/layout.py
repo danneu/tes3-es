@@ -292,7 +292,11 @@ class Layer:
     # The mod layers of the same parent this mod layer loads after (plan D7
     # of docs/plans/20261023-pfp-replacement-layer.md): the tree orders
     # them first, so `mods`, the check sets and the release blocks follow.
+    # A layer below it loads after them too (`Tree.loads_after`).
     after: tuple[str, ...] = ()
+    # The layers of the bundle's set that load after this head's set
+    # (`Tree.installed`, plan/261126-1044/D14); only a head declares it.
+    before: tuple[str, ...] = ()
     # A mod layer's header author, written whole in place of the mod's
     # author plus our credit when that does not fit
     # (tools/mods/generate.py#Generator.header); None keeps the default.
@@ -357,15 +361,16 @@ def parse(path: Path) -> Layer:
     mod: str | None = None
     draft = False
     after: list[str] = []
+    before: list[str] = []
     author: str | None = None
     bundle = True
     if 'mod' in data:
         if not isinstance(table, dict) \
-                or set(table) - {'draft', 'after', 'author', 'in_parent', 'bundle'} \
+                or set(table) - {'draft', 'after', 'before', 'author', 'in_parent', 'bundle'} \
                 != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft, after, author, in_parent and bundle')
+                              'draft, after, before, author, in_parent and bundle')
         mod = table['plugin']
         draft = table.get('draft', False)
         if not isinstance(draft, bool):
@@ -380,6 +385,11 @@ def parse(path: Path) -> Layer:
             bundle = False
         if 'after' in table:
             after = _strings(table['after'], f'{path}: [mod] after')
+        if 'before' in table:
+            before = _strings(table['before'], f'{path}: [mod] before')
+            if bundle:
+                raise LayoutError(f'{path}: [mod] before places a set among the bundle\'s '
+                                  'layers, so only a head with bundle = false declares it')
         if 'author' in table:
             author = table['author']
             if not isinstance(author, str) or not author:
@@ -416,7 +426,8 @@ def parse(path: Path) -> Layer:
     return Layer(id=name, parent=data['parent'] or None, version=data.get('version', ''),
                  release=data.get('release', ''), masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
-                 after=tuple(after), author=author, in_parent=in_parent, bundle=bundle)
+                 after=tuple(after), before=tuple(before), author=author, in_parent=in_parent,
+                 bundle=bundle)
 
 
 class Tree:
@@ -485,6 +496,18 @@ class Tree:
                 if outside:
                     raise LayoutError(f'layer {name}: the bundle\'s set cannot load after '
                                       f'{", ".join(outside)}, which it does not ship')
+            for other in layer.before:
+                found = self.layers.get(other)
+                if found is None or found.mod is None or self.head(other) != self.root_id:
+                    raise LayoutError(f'layer {name}: before names {other!r}, no mod layer of '
+                                      'the bundle\'s set')
+        for name in self.order:
+            late = {item.id for item in self.late(name)}
+            looped = [item.id for item in self.loads_after(name) + self.ancestry(name)
+                      if item.id in late]
+            if looped:
+                raise LayoutError(f'layer {name}: it loads after {", ".join(looped)}, which '
+                                  f'its set loads before ({self.head(name)}\'s before)')
         owners: dict[str, str] = {}
         for name in self.order:
             layer = self.layers[name]
@@ -655,13 +678,33 @@ class Tree:
         """The mod layers a player of `name`'s set may load with it, in load
         order: the bundle's set, then `name`'s own when that is another, which
         installs on the bundle's whatever the layers' ids, as its paste block
-        follows the bundle's (plan/261126-1044/D5, Q7). Its clash and replay
+        follows the bundle's (plan/261126-1044/D5, Q7), and then the bundle's
+        layers that load after it (`late`), which its notes tell the player
+        to move below it (plan/261126-1044/D14, Q7). Its clash and replay
         checks judge this order, and its audience is shown among these builds;
         no layer of the bundle's set sees one outside it."""
-        out = self.members(self.root_id)
-        if self.head(name) != self.root_id:
-            out += self.members(name)
-        return out
+        bundle = self.members(self.root_id)
+        if self.head(name) == self.root_id:
+            return bundle
+        late = {item.id for item in self.late(name)}
+        return ([item for item in bundle if item.id not in late] + self.members(name)
+                + [item for item in bundle if item.id in late])
+
+    def late(self, name: str | None = None) -> list[Layer]:
+        """The layers of the bundle's set that load after `name`'s set, in
+        tree order: those its head's `before` names and every one that
+        loads after one of them or sits on one. None for the bundle's set
+        itself."""
+        top = self.head(name)
+        if top == self.root_id:
+            return []
+        wanted = set(self.layers[top].before)
+        bundle = self.members(self.root_id)
+        for item in bundle:  # tree order puts a parent and what a layer loads after first
+            if any(other.id in wanted
+                   for other in self.loads_after(item.id) + self.ancestry(item.id)[:-1]):
+                wanted.add(item.id)
+        return [item for item in bundle if item.id in wanted]
 
     def below(self, name: str | None = None) -> list[Layer]:
         """The mod layers of `name`'s set below it, in tree order: those a
@@ -690,10 +733,13 @@ class Tree:
         return next((layer for layer in self.ancestry(name) if layer.draft), None)
 
     def loads_after(self, name: str | None = None) -> list[Layer]:
-        """The mod layers a mod layer loads after: those its `after` names
-        and theirs, in tree order (plan D7); none for any other layer."""
+        """The mod layers a mod layer loads after, in tree order (plan D7):
+        those its `after` or a mod ancestor's names, and theirs, since a
+        layer loads after its ancestors (plan/261126-1044/D2); none for any
+        other layer. An ancestor is never one: it is the layer's chain."""
+        chain = self.ancestry(name)
         wanted: set[str] = set()
-        todo = list(self.layer(name).after)
+        todo = [other for item in chain for other in item.after]
         while todo:
             item = todo.pop()
             if item not in wanted:
@@ -878,14 +924,15 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 release: str | None = None, mod: str | None = None,
                 draft: bool = False, deviations: str | None = None,
                 after: list[str] | None = None, author: str | None = None,
-                in_parent: bool = False, bundle: bool = True) -> Path:
+                in_parent: bool = False, bundle: bool = True,
+                before: list[str] | None = None) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
     layer generating that plugin, a draft one with `draft`, with its own header
     `author`, one that ships in its parent's folder with `in_parent`, one that
-    heads a set outside the bundle's with `bundle=False`;
-    `deviations` declares
+    heads a set outside the bundle's with `bundle=False`, and the bundle's
+    layers that set loads before with `before`; `deviations` declares
     the layer's DEV tag; `version` is written for a root layer alone, since
     a child takes the root's. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
@@ -918,6 +965,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append('in_parent = true')
         if not bundle:
             lines.append('bundle = false')
+        if before:
+            lines.append(f'before = {json.dumps(before)}')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
     return path
 

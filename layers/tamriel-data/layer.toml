@@ -20,6 +20,14 @@
 #          core's checks leave out; Mainland and Factions join it by
 #          ancestry (plan/261126-1044/D5, D13). `just check tamriel-data`
 #          checks the set.
+#          after: Patch for Purists.esm loads before Tamriel_Data.esm in
+#          English, so its plugin loads before ours; Mainland and Factions
+#          load after it too, as their ancestor does (plan/261126-1044/D2,
+#          D14).
+#          before: the bundle's layers this set loads before: Expansion
+#          Delay.ESP, an .esp, loads after every .esm in English, and
+#          after TR_Factions.esp in the order D14 sets (plan/261126-1044/E15,
+#          Q7).
 
 id = "tamriel-data"
 parent = "core"
@@ -32,3 +40,5 @@ deviations = "TD"
 plugin = "Tamriel_Data.esm"
 draft = true
 bundle = false
+after = ["pfp"]
+before = ["expansion-delay"]

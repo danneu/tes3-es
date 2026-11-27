@@ -1748,3 +1748,19 @@ Rule: a mod layer's apply (tools/mods/batch.py#apply) counts as a no-op an item 
 Why: C11's link batches mostly kept their texts. Apply wrote own copies of reviewed strings, left review rows stale for the next chunk, reordered whole store files and dropped the verdicts. A verifier outside the shell ran an older Python, which failed on an annotation.
 
 Rejected: deleting stale review rows by hand after each run.
+
+## TOOL-0655. A set loads between the bundle's layers its head names (2026-11-26, plan/261126-1044/D14, D2)
+
+Rule: a set's head may declare `[mod] before`: bundle layers that load after its set. Its installed order is the bundle's other layers, the set, then those and every bundle layer loading after or sitting on one (`tools/layout.py#Tree.installed`, `tools/layout.py#Tree.late`). A layer loads after what its mod ancestors' `after` names (`tools/layout.py#Tree.loads_after`); the combined replay places its ancestors' plugins among those. `layer-clash` judges a layer against each installed layer before it outside its chain, of any parent, and each bundle layer after its set. Each mod layer's run builds what those checks read (`tools/checks/runner.py#installed_reads`). Tamriel_Data loads after PfP, before Expansion Delay.
+
+Why: in English PfP.esm loads before TD.esm, and Expansion Delay.ESP after TR (plan/261126-1044/E15); the bundle's layers never see the TR set (TOOL-0647).
+
+Rejected: Expansion Delay naming TR layers in `after`, which puts them in the bundle's checks; the set right after PfP, which Q7's paste does not give.
+
+## TOOL-0656. DEC-0176 holds on a whole set (2026-11-26, plan/261126-1044/D3)
+
+Rule: the `load-order` of each set's last layer (`tools/layout.py#Tree.members`) runs the builds' split-topic speaker test (TOOL-0646) on the merged state of its whole installed order: the English files, then core's plugins and each layer's plugin rebuilt from its placed records, as it ships (`tools/checks/load_order.py#set_answers`). No NPC may answer two Spanish ids of one English topic. That run also replays the whole set's erratas, the bundle's layers after the set included.
+
+Why: a build tests its own chain, so PfP and Mainland could together let one NPC answer both halves of a split while each passes alone.
+
+Rejected: the test in a build, which may read another layer's stale records; a check job of its own, which would load the last layer's maps in another process.
