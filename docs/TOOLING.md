@@ -1725,9 +1725,17 @@ Why: no term held a mod's own text (plan/261126-1044/E10).
 
 Rejected: linting the built plugin, judging core's text twice; copying core's excuses to each mod; an override term for one name.
 
+## TOOL-0652. A mod layer's spoken links are checked on its whole game (2026-11-26, plan/261126-1044/PO14)
+
+Rule: a mod layer's run has `linkmap` (`python3 -m tools.links.linkmap check --layer <mod>`): `check`'s rules over every spoken line of the Spanish game with the plugin, the parent's included, each line's English the English game's with the mod, by its aligned partner or INFO id; a sex copy, and a twin a mod splits (`twin_of`), shares its male line's English and rows (tools/links/linkmap.py#mod_check). Its rows are the parent's as the layer reads them and its own, which also declare what a new id, responder or English edit makes of a parent's line. Only its own rows go stale. A mod whose pin holds no Dialogue record leaves the parent's game, so the check walks none.
+
+Why: batch apply judged only the rewritten lines, without the English (TOOL-0325); nothing judged a mod's whole game (plan/261126-1044/E10).
+
+Rejected: judging only the layer's own lines; a parent's unused row stale in its child.
+
 ## TOOL-0653. A batch item declares en-* rows and notes on kept links (2026-11-26, plan/261126-1044/C11)
 
-Rule: `links_new` also takes `"en": [[English topic, "en-drop" | "en-accident", note]]`, and a `link` entry [topic, note] on a link the line keeps sets that row's note; an item that keeps its text may declare either. Apply judges an en-* row with the batch in place: its English topic must be one topics.tsv pairs, and no `link` of the line may carry it (tools/links/linkmap.py#check_rewrites); rule 5 stays with `check`. In a mod layer an own row replaces the parent's row of its key (tools/links/linkmap.py#layer_rows).
+Rule: `links_new` also takes `"en": [[English topic, "en-drop" | "en-accident", note]]`, and a `link` entry [topic, note] on a link the line keeps sets that row's note; an item that keeps its text may declare either. Apply judges an en-* row with the batch in place: its English topic must be one topics.tsv pairs, and no `link` of the line may carry it (tools/links/linkmap.py#check_rewrites); rule 5 stays with `check`. In a mod layer an own row replaces the parent's row of its key, and one that only repeats it is stale (tools/links/linkmap.py#layer_rows).
 
 Why: C11's wording calls end in such rows, and only a script after the run could write them.
 

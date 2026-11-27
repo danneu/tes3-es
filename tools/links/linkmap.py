@@ -22,7 +22,9 @@ batch round trip (TOOL-0325). In short:
     deliberately does not carry as `en-accident` or `en-drop`.
   * `check` walks every spoken Spanish line with the engine model of
     tools/links/topic_graph.py (imported, not re-implemented) and reports
-    unreachable, undeclared, new-accident, not-carried, unnoted and stale.
+    unreachable, undeclared, new-accident, not-carried, unnoted and stale;
+    on a mod layer, over its whole game against the English game with the
+    mod (`mod_check`).
   * `learnable` asks, per English topic the English makes learnable (a
     linking line or an AddTopic), whether the Spanish still makes one of its
     Spanish topics learnable.
@@ -317,6 +319,27 @@ def owners_of(lines: Iterable[topic_graph.Line], copies: set[str]) -> Owners:
         ((line.id, line.topic, line.copy_of) for line in lines), copies)
 
 
+def twin_owners(strings: Iterable[dict[str, object]]) -> dict[str, str]:
+    """Female twin id (engine_fold) -> the line it copies, from a mod
+    build's resolved strings (`twin_of`, tools/mods/generate.py#Resolved.row).
+    The merged game's twin may no longer read as a copy of its line (the
+    mod changes the pair's filters), but it still shares its rows."""
+    return {engine_fold(str(row.get("id", ""))): str(row["twin_of"]) for row in strings
+            if row.get("type") == "DialogueInfo" and row.get("twin_of")}
+
+
+def with_twins(owners: Owners, lines: Iterable[topic_graph.Line],
+               twins: dict[str, str]) -> Owners:
+    """`owners` with each line `twins` names that it does not already hold,
+    owned as its male line is (TOOL-0276)."""
+    for line in lines:
+        key = (engine_fold(line.id), engine_fold(line.topic))
+        male = twins.get(key[0])
+        if male and key not in owners:
+            owners[key] = owners.get((engine_fold(male), key[1]), male)
+    return owners
+
+
 def sibling_of(line: topic_graph.Line, owners: Owners) -> str:
     """The id whose rows a sex copy shares, when aligned.tsv pairs the line
     as a copy, followed down a chain of copies; empty otherwise (TOOL-0276;
@@ -341,13 +364,68 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                            registry)
 
 
+class GameEnglish:
+    """The English of each spoken line of a merged English game, by INFO id:
+    the English side of a mod layer's check (`mod_check`), whose lines,
+    the parent's included, read as the English game with the mod has them,
+    not as the parent's aligned table does. `pairs` are the translation's
+    INFO pairs, (Spanish topic, Spanish id) -> (English topic, English id),
+    for the lines align matched to an English line of another id
+    (tools/mods/renames.py#Maps.info_back)."""
+
+    def __init__(self, files: Iterable[list[Record]],
+                 pairs: dict[tuple[str, str], tuple[str, str]] | None = None) -> None:
+        self.by_key: dict[tuple[str, str], str] = {}   # (id, English topic)
+        self.by_id: dict[str, str] = {}                # an id with one text
+        self.pairs = pairs or {}
+        clash: set[str] = set()
+        for records in files:
+            topic = ""
+            for rec in records:
+                kind = rec.get("type")
+                if kind == "Dialogue":
+                    topic = engine_fold(str(rec.get("id") or ""))
+                elif kind == "DialogueInfo" and rec.get("text"):
+                    iid, text = engine_fold(str(rec.get("id") or "")), str(rec["text"])
+                    self.by_key.setdefault((iid, topic), text)
+                    if self.by_id.setdefault(iid, text) != text:
+                        clash.add(iid)
+        for iid in clash:
+            self.by_id.pop(iid, None)
+
+    def text(self, iid: str, topic: str, topics: set[str], sibling: str) -> str | None:
+        """The English of the line `iid` of the Spanish `topic`: its paired
+        English line's, else the same id's under one of the English `topics`
+        (engine_fold), else the id's alone; a speaker-sex copy, which no
+        English line has, says its `sibling`'s."""
+        for key in (engine_fold(iid), engine_fold(sibling)):
+            if not key:
+                continue
+            pair = self.pairs.get((engine_fold(topic), key))
+            if pair is not None:
+                found = self.by_key.get((engine_fold(pair[1]), engine_fold(pair[0])))
+                if found is not None:
+                    return found
+            for en_topic in sorted(topics):
+                found = self.by_key.get((key, en_topic))
+                if found is not None:
+                    return found
+            if key in self.by_id:
+                return self.by_id[key]
+        return None
+
+
 def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
-                    registry: "Registry | None") -> Tree:
+                    registry: "Registry | None", game: GameEnglish | None = None,
+                    twins: dict[str, str] | None = None) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
-    phrase forms it reads)."""
+    phrase forms it reads). Each line's English is the aligned table's, or
+    `game`'s when given (a mod layer's game); `aligned` still names the
+    speaker-sex copies, and `twins` the female twins a mod layer splits
+    (`twin_owners`)."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
@@ -360,7 +438,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         for en_id in en_ids:
             es_of.setdefault(engine_fold(en_id), []).append(es_id)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
-    owners = owners_of(lines, copies)
+    owners = with_twins(owners_of(lines, copies), lines, twins or {})
     reused = reused_ids(lines)
 
     tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
@@ -368,10 +446,14 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     for line in lines:
         if not line.text:
             continue
-        raw = by_key.get((engine_fold(line.id), engine_fold(line.topic)))
-        if raw is None:
-            raw = by_id.get(engine_fold(line.id))
-        en_text = topic_graph.unescape(raw) if raw else None
+        if game is not None:
+            en_text = game.text(line.id, line.topic, tree.paired(engine_fold(line.topic)),
+                                sibling_of(line, owners)) or None
+        else:
+            raw = by_key.get((engine_fold(line.id), engine_fold(line.topic)))
+            if raw is None:
+                raw = by_id.get(engine_fold(line.id))
+            en_text = topic_graph.unescape(raw) if raw else None
         view = spanish_view(line, spanish, reused, owners, en_text)
         if en_text:
             view.en_ref, view.en_all = english.link_sets(en_text, line.who)
@@ -536,7 +618,11 @@ def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
               ) -> tuple[list[Problem], Tree, Manifest]:
     manifest = Manifest(read_map(map_path))
     tree = load_tree(aligned, src_dirs, en_paths, registry)
-    found = check_views(tree, manifest)
+    return report(check_views(tree, manifest), out), tree, manifest
+
+
+def report(found: list[Problem], out: str) -> list[Problem]:
+    """`check`'s problems once each, sorted, written to the report `out`."""
     unique: list[Problem] = []
     seen: set[str] = set()
     for p in found:
@@ -552,7 +638,7 @@ def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
         f.write("\t".join(REPORT_COLUMNS) + "\n")
         for p in unique:
             f.write("\t".join(p.fields()) + "\n")
-    return unique, tree, manifest
+    return unique
 
 
 # --- batches: what a rewrite may do to a line's links --------------------------
@@ -1202,10 +1288,13 @@ def text_moves(strings: Iterable[dict[str, object]], placed: Iterable[Record]
 class Layered:
     """A mod layer's manifest as its build reads it (`layer_rows`): the
     parent's rows, moved with their texts and less the layer's drops and
-    the rows its own rows replace; the layer's own rows; its drop rows."""
+    the rows its own rows replace; the layer's own rows; its drop rows; and
+    the own rows that only repeat the parent's row they replace (same kind,
+    word and note), which `mod_check` reports stale."""
     parent: list[Row]
     own: list[Row]
     drops: list[Row]
+    repeats: list[Row] = field(default_factory=list)
 
 
 def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
@@ -1238,9 +1327,13 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
         if key not in found:
             raise ValueError(f"{path}:{row.line}: {row.shown()} names no `link` row "
                              "of the parent's manifest on that id")
-    mine = {row.key() for row in own if row.kind != DROP}
+    mine = {row.key(): row for row in own if row.kind != DROP}
+    repeats = [mine[row.key()] for row in placed if row.key() in mine
+               and (row.kind, row.word, row.note) == (mine[row.key()].kind,
+                                                       mine[row.key()].word,
+                                                       mine[row.key()].note)]
     return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
-                   [row for row in own if row.kind != DROP], drops)
+                   [row for row in own if row.kind != DROP], drops, repeats)
 
 
 def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]],
@@ -1269,14 +1362,14 @@ def game_rows(layer: str) -> list[Row]:
 
 @dataclass
 class ModGame:
-    """A mod layer's game for `learnable` (plan G5 of
+    """A mod layer's game for `learnable` and `check` (plan G5 of
     docs/plans/20261023-pfp-replacement-layer.md): the English side is the
     masters with the English mod loaded after them, the Spanish side the
     masters, the parent's plugins and the layer's generated plugin, each
     as the engine merges it (tools/mods/merge.py), one record list per side.
     The parent's aligned table, plugin directories (phrase forms) and
     manifest serve, with the layer's own topics.tsv and links.tsv rows
-    added to the parent's."""
+    added to the parent's; `own` are the layer's own rows, drops apart."""
     en_files: list[list[Record]]
     es_files: list[list[Record]]
     es_scripts: list[list[Record]]
@@ -1285,6 +1378,10 @@ class ModGame:
     en_paths: list[str]
     registry: "Registry"
     manifest: Manifest
+    own: list[Row]
+    twins: dict[str, str]                                # `twin_owners` of the chain
+    pairs: dict[tuple[str, str], tuple[str, str]]        # `GameEnglish.pairs`
+    repeats: list[Row] = field(default_factory=list)     # `Layered.repeats`
 
 
 def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Record]:
@@ -1310,7 +1407,7 @@ def ancestry_registry(maps: "Maps") -> "Registry":
 
 
 def mod_game(layer: str) -> ModGame:
-    """The inputs of `learnable` for a mod layer (`ModGame`)."""
+    """The inputs of `learnable` and `check` for a mod layer (`ModGame`)."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import generate, merge, source as mod_source  # noqa: E402
@@ -1324,8 +1421,13 @@ def mod_game(layer: str) -> ModGame:
     english = merge.load(maps.english_files + [mod])
     spanish = merge.load(maps.english_files + maps.parent_files
                          + [plugin_file(name, generate.read_built(layout, layer))])
-    rows, _own = layer_manifest(layer, parent, generate.read_strings(layout, layer),
-                                generate.read_placed(layout, layer))
+    strings = generate.read_strings(layout, layer)
+    rows, _own = layer_manifest(layer, parent, strings, generate.read_placed(layout, layer))
+    twins: dict[str, str] = {}
+    for item in layout.ancestry(layer):
+        if item.mod is not None:
+            twins.update(twin_owners(strings if item.id == layer
+                                     else generate.read_strings(layout, item.id)))
     es = game_records(spanish, [maps.english_state.topics[t].record
                                 for t in sorted(maps.erased_topics)])
     return ModGame([game_records(english)], [es],
@@ -1333,7 +1435,8 @@ def mod_game(layer: str) -> ModGame:
                    str(layout.aligned(maps.translation)),
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
-                   ancestry_registry(maps), Manifest(rows.parent + rows.own))
+                   ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
+                   twins, maps.info_back, rows.repeats)
 
 
 @dataclass
@@ -1361,7 +1464,7 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
     resolved strings are `strings` (`Resolved.row`, for `text_moves`);
     `maps` is that run's, shared to skip a second build of them."""
     from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.mods import merge  # noqa: E402
+    from tools.mods import generate, merge  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
     maps = maps or Maps(layout, layer)
@@ -1373,9 +1476,55 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
                                 for t in sorted(maps.erased_topics)])
     registry = ancestry_registry(maps)
     src = [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
+    strings = list(strings)
     rows, own = layer_manifest(layer, parent, strings, placed)
-    return ModSpoken(Spoken(src, str(layout.aligned(maps.translation)), registry_pairs(registry),
-                            es_files=[es]), rows.parent, rows.own, own, rows.drops)
+    spoken = Spoken(src, str(layout.aligned(maps.translation)), registry_pairs(registry),
+                    es_files=[es])
+    twins: dict[str, str] = {}
+    for item in layout.ancestry(parent):
+        if item.mod is not None:
+            twins.update(twin_owners(generate.read_strings(layout, item.id)))
+    twins.update(twin_owners(strings))
+    with_twins(spoken.owners, spoken.lines, twins)
+    return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops)
+
+
+def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
+    """`check` over a mod layer's game (`mod_game`, plan/261126-1044/PO14),
+    and the rows of the layer's own file: every spoken line of the Spanish
+    game, the parent's included, so a new Spanish id that links in a
+    parent's line is a finding, and each line's English as the English
+    game with the mod has it (`GameEnglish`), so a new English topic in a
+    parent's line is one too. Only the layer's own rows can be stale: a
+    parent's row the game leaves unused is the parent's run's to judge.
+    A mod whose pin holds no Dialogue record leaves the parent's game,
+    which the parent's run judges, so every own row is stale and no game
+    is loaded."""
+    from tools.mods import source as mod_source  # noqa: E402
+    layout = layout_tree()
+    if not any(key.split(":", 1)[0] in ("Dialogue", "DialogueInfo")
+               for key in mod_source.pin_of(layout, layer).records):
+        rows = read_map(str(layout.place(layer, "links")), layered=True)
+        return report([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
+                      out), len(rows)
+    game = mod_game(layer)
+    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
+                           game.es_files, game.registry,
+                           GameEnglish(game.en_files, game.pairs), game.twins)
+    missing = [view.where for view in tree.views if view.en_text is None]
+    if missing:
+        # Each line of the game is the English game's or a copy of one, so
+        # a miss is a fault in the lookup, which would mute rule 5 unseen.
+        raise ValueError(f"linkmap: {len(missing)} spoken lines of {layer}'s game have no "
+                         "English (GameEnglish finds no partner): " + ", ".join(missing[:10]))
+    own = {id(row) for row in game.own}
+    repeats = {id(row) for row in game.repeats}
+    found = [p for p in check_views(tree, game.manifest)
+             if p.problem != "stale" or id(p.row) in own and id(p.row) not in repeats]
+    # An own row that only repeats the parent's row it replaces adds nothing.
+    found += [Problem("stale", None, row.topic, row.word, "repeats the parent's row", row)
+              for row in game.repeats]
+    return report(found, out), len(game.own)
 
 
 def mod_learnable(layer: str) -> list[Learn]:
@@ -1408,9 +1557,11 @@ def main(argv: list[str]) -> int:
                        for d in layout.plugin_dirs(item.id)]
     reports = str(layout.tmp(layer) / "linkmap")
     registry = align.read_topics(layout.place(layer, "topics"))
-    if layout.layer(layer).mod is not None and args.command != "learnable":
-        print(f"linkmap: {layer} is a mod layer, which has only `learnable` (its lines "
-              "have no aligned table or manifest of their own)", file=sys.stderr)
+    is_mod = layout.layer(layer).mod is not None
+    if is_mod and args.command == "seed":
+        print(f"linkmap: {layer} is a mod layer, which has no `seed`: a batch writes its "
+              "rows (tools/mods/batch.py#links_of), and `check` says which it lacks",
+              file=sys.stderr)
         return 2
 
     if args.command == "seed":
@@ -1428,17 +1579,21 @@ def main(argv: list[str]) -> int:
 
     if args.command == "check":
         out = args.out or os.path.join(reports, "check.tsv")
-        problems, _tree, manifest = run_check(args.aligned, src, args.en,
-                                              args.map, out, registry)
+        if is_mod:
+            problems, rows = mod_check(layer, out)
+        else:
+            problems, _tree, manifest = run_check(args.aligned, src, args.en,
+                                                  args.map, out, registry)
+            rows = len(manifest.rows)
         for prob in problems:
             print(prob.message())
         counts = {k: sum(1 for x in problems if x.problem == k) for k in PROBLEMS}
         print("linkmap: " + ", ".join(f"{n} {k}" for k, n in counts.items())
-              + f" ({len(manifest.rows)} rows) -> {out}", file=sys.stderr)
+              + f" ({rows} rows) -> {out}", file=sys.stderr)
         return 1 if problems else 0
 
     out = args.out or os.path.join(reports, "learnable.tsv")
-    if layout.layer(layer).mod is not None:
+    if is_mod:
         result = mod_learnable(layer)
     else:
         manifest = Manifest(read_map(args.map))

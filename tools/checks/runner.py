@@ -132,11 +132,14 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # (tools/checks/headers.py#mod_problems).
         'headers': ['python3', '-m', 'tools.checks.headers', '--layer', layer],
         'layer-clash': ['python3', '-m', 'tools.checks.layer_clash', '--layer', layer],
-        # Every topic the English game with the mod makes learnable is still
-        # learnable in the Spanish game with the plugin (a new topic whose
-        # Spanish name no line carries is `lost`). `linkmap check` does not
-        # apply: the plugin's lines have no aligned table or manifest of
-        # their own (tools/links/linkmap.py#mod_game).
+        # Every link of every spoken line of the Spanish game with the
+        # plugin, the parent's lines included, is declared in the chain's
+        # links.tsv files and matches the English game with the mod
+        # (tools/links/linkmap.py#mod_check, plan/261126-1044/PO14); every
+        # topic that English game makes learnable is still learnable in
+        # the Spanish one (a new topic whose Spanish name no line carries
+        # is `lost`, tools/links/linkmap.py#mod_game).
+        'linkmap': ['python3', '-m', 'tools.links.linkmap', 'check', '--layer', layer],
         'linkmap-learnable': ['python3', '-m', 'tools.links.linkmap', 'learnable',
                               '--layer', layer],
         # The lines the parent splits by player or speaker sex, as the

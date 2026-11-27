@@ -107,13 +107,29 @@ The four kinds:
 A mod layer's file (`layers/<mod layer>/links.tsv`) adds rows to its
 parent's and holds one more kind, **drop**: the parent's `link` row of that
 id and topic does not hold in the layer's build, because the mod's English
-no longer makes the link. A note is required. A batch writes it when an
+no longer makes the link, or a speaker or responder it changes stops it. A
+note is required. A batch writes it when an
 item unprotects a parent row with a note, and a drop row that names no
 parent row is an error. Where the mod moves a text to another INFO id, the
 parent's rows follow the text (tools/links/linkmap.py#text_moves,
 #layer_rows); a drop row names the id the text has now. An own row of the
 same key as a parent's row replaces it, which is how the layer gives a
-parent's link its own note or restates an en-* row (TOOL-0653).
+parent's link its own note or restates an en-* row; an own row that only
+repeats the parent's is stale (TOOL-0653).
+
+`check --layer <mod layer>` (TOOL-0652, tools/links/linkmap.py#mod_check)
+walks every spoken line of the game with the plugin, the parent's lines
+included, each with the English the English game with the mod gives its
+INFO id. So the layer's file also holds the rows of a parent's line that
+the mod changes: a link a new Spanish id makes in it, an English link a
+new English topic makes, a link a responder the mod adds turns on, a
+parent's link one it removes turns off (a `drop` row), an English fix the
+Spanish does not follow. A line finds its English by the id align paired
+it with, else its own id; a sex copy or a twin the mod splits takes its
+male line's English and rows. A line that finds none stops the check. Only
+the layer's own rows go stale; a parent's row the game leaves unused is the
+parent's run's. A mod whose pin holds no Dialogue record is not walked. A
+mod layer has no `seed`.
 
 An English link the Spanish carries needs no row, because the English side
 is computed from the English text. So is the English side of a `link` row.

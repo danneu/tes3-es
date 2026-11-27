@@ -473,6 +473,21 @@ release folder names may change before the first draft.
   (`master_texts`, 12,585 texts, this machine, 2026-11-26). C14 should
   measure that against PO9 and, if it matters, keep the dump's cell names,
   topic ids and scripts beside the pin.
+- FU20. A mod layer's `linkmap-learnable` and `link-oracle` each load the same
+  game `linkmap check` loads (`tools/links/linkmap.py#mod_game`), about 6 s
+  on a mod with dialogue and 40 s on Mainland; neither skips a mod whose pin
+  holds no Dialogue record, as `mod_check` now does.
+- FU21. A check that no topic stands right after "¿" or "¡", in any layer.
+  OpenMW starts a link only after one of
+  `tools/tree/protect.py#LINK_SEPARATORS`, and neither mark is one, so a
+  name the Spanish opens a question or an exclamation with never links.
+  C11 met it in masterindex: core's lines 147528851240478515 and
+  2350313426131210090 ("pequeño secreto") open "¿Falasmaryon, la vieja
+  fortaleza dunmer...?", and the topic master_index.esp adds cannot link
+  there, so the layer holds two `en-drop` rows. The check should name each
+  such line and topic, so a writer moves the name or the layer keeps an
+  en-* row knowingly; `check` reports these only as not-carried or
+  unreachable, without the cause.
 
 ## Commit progress
 
@@ -486,7 +501,7 @@ release folder names may change before the first draft.
 - [x] C8. feat(mods): translate a repeated name once per name and type
 - [x] C9. feat(cells): gate shared cell parts across a layer chain
 - [x] C10. feat(checks): lint mod layers against the ancestor glossary
-- [ ] C11. feat(links): check the set's spoken links against English
+- [x] C11. feat(links): check the set's spoken links against English
 - [ ] C12. feat(mods): load the TR overlays between PfP and Expansion Delay
   - Also runs C4's DEC-0176 gate (`tools/mods/split_topics.py#answer_problems`)
     over the whole TR set with PfP and Expansion Delay (D3): C4 reads one
@@ -808,3 +823,73 @@ release folder names may change before the first draft.
   tamriel-rebuilt-factions 0.35 s each (no own text yet, so no strings
   report is read). A layer that defines no term reads no English for
   absent forms.
+- C11. A mod layer's `check` (`tools/links/linkmap.py#mod_check`) walks the
+  game `learnable` reads (`mod_game`): every spoken line of the Spanish game,
+  core's and each ancestor's included, with the English the English game
+  with the mod gives the line's English partner (`GameEnglish`): the id align
+  paired it with (`Maps.info_back`, 3,070 core lines), else its own id; a sex
+  copy, and a female twin a mod layer of the chain splits (its strings'
+  `twin_of`, `twin_owners`), takes its male line's English and rows, in the
+  batch path's `mod_spoken` too (found in review). Every line of the game
+  then has English, so a line that gets none stops the check instead of
+  muting rule 5 for it (found in review). The rows are the parent's as the layer reads them plus its own,
+  so a parent's line the mod changes takes its rows in the mod's file. Only
+  the layer's own rows can be stale. Rejected: walking only the layer's own
+  lines, which misses PO14's "links a new Spanish ID creates in existing core
+  lines"; judging a parent's unused rows in the child, which it cannot edit.
+- C11. PO14's four rejects are the existing classes on that game: a dead
+  target and a speaker who does not answer are `unreachable` reasons, a
+  conflicting (longer) id is `unreachable` "overshadowed", an unsafe prefix
+  is an `undeclared` accident word. Batch apply keeps rules 1 to 4 on the
+  rewritten lines (`mod_spoken`), and `just run finish` ends in the layer's
+  `just check`, which now holds `linkmap`.
+- C11. A mod whose pin names no Dialogue or DialogueInfo record leaves the
+  parent's game, which the parent's run judges, so its check loads nothing
+  and calls each own row stale. A mod layer has no `seed`.
+- C11. PO9, this machine, warm caches, `nix develop -c /usr/bin/time -p
+  python3 -m tools.links.linkmap check --layer <id>`: core 4.42 s before and
+  3.98 s after (report unchanged, 0 problems). New, per mod layer: pfp
+  6.26 s, expansion-delay 5.74, firemoth 5.94, ebqartifact 6.04, entertainers
+  6.06, masterindex 6.56; the four with no dialogue 0.08 to 0.10 (6 to 12 s
+  before the skip); tamriel-data 7.94, tamriel-rebuilt 44.26 (36.3 user),
+  tamriel-rebuilt-factions 44.23. For scale, `learnable` on HEAD: pfp 6.58 s,
+  tamriel-data 8.71, tamriel-rebuilt 40.23.
+- C11. On the real tree the check fails six shipped layers, 627 findings,
+  each sorted by its mechanism against core's game: pfp 143, masterindex
+  278, entertainers 163, firemoth 31, ebqartifact 11, expansion-delay 1. 521
+  need only rows: 439 lines both languages link with no row (a mod's new
+  line, or a parent line a responder the mod adds now links), 44 parent rows
+  a speaker or responder the mod changes no longer holds (a `drop`), 31
+  Spanish-only links (an `accident`), 7 stale pfp rows that repeat core's.
+  106 are wording calls: the English links a topic the Spanish does not, or
+  a link row the English line no longer makes: 79 in mods' new lines, 5 in
+  lines whose mod text and English both changed, 4 in core lines a
+  responder change reaches in one language only, and 18 in pfp lines whose English
+  pfp fixed ("Druegh-jigger's" to "Dreugh-jigger's", "Argonians
+  abolitionists" to "Argonian abolitionists") while the Spanish kept core's.
+  Drafts gate nothing: tamriel-data 580, tamriel-rebuilt 4,777,
+  tamriel-rebuilt-factions 22,423, whose game holds its ancestors'
+  untranslated English lines.
+- C11. Owner rulings on those findings (2026-11-26): `linkmap` gates every
+  mod layer, shipped ones included; a script wrote the row-only fixes with
+  seed's rules; the wording calls go through one reviewed batch per layer
+  (docs/briefs/20261126-c11-link-calls-brief.md). The rows: pfp +25 `link`
+  and +31 `drop`, less the 7 that repeated core's, and an `en-accident` for
+  Lorbumol's "Orders" (pfp's own `accident` row already judged the word);
+  new files for masterindex (131 `link`, 3 `accident`, 2 `drop`, 2 `en-drop`
+  for the "¿Falasmaryon" lines, FU21), entertainers (40, 23, 4), firemoth
+  (11 `link`, 1 `accident`), ebqartifact (4 `link`) and expansion-delay (1
+  `drop`). That leaves 105 findings on 102 lines: pfp 37, masterindex 9,
+  entertainers 56, firemoth 2, ebqartifact 1. Two Falasmaryon lines left
+  the 106 for rows, and pfp's female copy 1475766503070330006F, which says
+  "infectada" under its male line's "infectado" row, joined them. The
+  batch's answers that are rows need TOOL-0653: an item writes en-* rows
+  and notes on kept links through `links_new`, and a mod layer's own row
+  replaces the parent's of its key, since a drop row beside it would share
+  the key.
+- C11. The five batches (docs/briefs/20261126-c11-link-calls-brief.md)
+  came back with 105 items accepted, none corrected or disputed: 7 lines
+  reworded (pfp 6, ebqartifact 1), 98 settled by a row. Applying them met
+  three apply faults, fixed as TOOL-0654: a kept reviewed string became an
+  own copy, a reworded one left its format-reviewed row stale for the next
+  chunk, and every store file was rewritten in canonical order.

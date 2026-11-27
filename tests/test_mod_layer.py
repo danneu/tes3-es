@@ -1406,9 +1406,170 @@ class LearnableTests(Fixture):
         self.assertEqual({item.topic_en: item.status
                           for item in linkmap.mod_learnable('ed')}['cursed'], 'accident-only')
 
-    def test_the_run_holds_the_layer_s_learnable_check(self) -> None:
-        self.assertEqual(runner.mod_commands('ed')['ed' + runner.SEP + 'linkmap-learnable'],
-                         ['python3', '-m', 'tools.links.linkmap', 'learnable', '--layer', 'ed'])
+    def test_the_run_holds_the_layer_s_link_checks(self) -> None:
+        for command in ('check', 'learnable'):
+            name = 'linkmap' + ('-learnable' if command == 'learnable' else '')
+            self.assertEqual(runner.mod_commands('ed')['ed' + runner.SEP + name],
+                             ['python3', '-m', 'tools.links.linkmap', command, '--layer', 'ed'])
+
+
+class LinkCheckTests(Fixture):
+    """`linkmap check` over a mod layer's game (tools/links/linkmap.py#mod_check,
+    plan/261126-1044/PO14): every spoken line of the game, the parent's
+    included, against the English game's text and topics. The mod adds the
+    topic "cursed" ("maldito") and rewrites k2's English to name it."""
+
+    HEADER = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
+
+    def messages(self, en_k1: str = 'Kept one.', es_k1: str = 'Uno.',
+                 es_k2: str = 'Dos, del maldito.', core_rows: str = '',
+                 own_rows: str = 'link\tk2\t\tmaldito\t\t\n',
+                 en_a: str = 'Rumor A.') -> list[str]:
+        records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
+        records[8]['text'] = 'Kept two, about the cursed.'
+        records[5]['text'] = en_a
+        core_files = fx.core()
+        core_files['04_Dialogue/0002_kept.json'][1]['text'] = es_k1
+        self.make(records=records, core_files=core_files, store=[
+            fx.header_own(records),
+            fx.own('DialogueInfo', 'k2', {'text': 'Kept two, about the cursed.'},
+                   text=es_k2, _topic='kept'),
+            fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'}, text='Los malditos.',
+                   _topic='maldito')])
+        english = fx.english()
+        english[10]['text'] = en_k1
+        english[6]['text'] = en_a
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              'Mod\tTopic\tcursed\tmaldito\t\n')
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        write(self.tree.place('core', 'links'), self.HEADER + core_rows)
+        write(self.tree.place('ed', 'links'), self.HEADER + own_rows)
+        self.write_built(self.generate())
+        problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
+        return [problem.message() for problem in problems]
+
+    def test_a_declared_mod_line_that_carries_the_english_passes(self) -> None:
+        self.assertEqual(self.messages(), [])
+
+    def test_a_mod_line_is_held_to_the_mod_s_english(self) -> None:
+        self.assertEqual(self.messages(es_k2='Dos, de los condenados.', own_rows=''), [
+            'linkmap: not-carried k2 cursed -- English link; Spanish maldito: '
+            'the Spanish does not link it'])
+
+    def test_a_new_spanish_id_in_a_parent_line_must_be_declared(self) -> None:
+        """The parent's own check cannot see it: "maldito" is no topic there."""
+        self.assertEqual(self.messages(es_k1='Uno, maldito.'), [
+            'linkmap: undeclared k1 maldito "maldito" -- declare it as a link or an accident'])
+        self.assertEqual(self.messages(es_k1='Uno, maldito.', own_rows=(
+            'link\tk2\t\tmaldito\t\t\naccident\tk1\t\tmaldito\tmaldito\t\n')), [])
+
+    def test_a_new_english_topic_in_a_parent_line_must_be_carried(self) -> None:
+        self.assertEqual(self.messages(en_k1='Kept one, cursed.'), [
+            'linkmap: not-carried k1 cursed -- English link; Spanish maldito: '
+            'the Spanish does not link it'])
+        self.assertEqual(self.messages(en_k1='Kept one, cursed.', own_rows=(
+            'link\tk2\t\tmaldito\t\t\nen-drop\tk1\t\tcursed\t\tthe line says it otherwise\n')),
+            [])
+
+    def test_a_parent_line_align_paired_by_another_id_takes_that_line_s_english(self) -> None:
+        """Core's A2 translates the master's `a` (aligned.ids.tsv); no English
+        line has A2's id."""
+        self.assertEqual(self.messages(en_a='Rumor A, cursed.'), [
+            'linkmap: not-carried A2 cursed -- English link; Spanish maldito: '
+            'the Spanish does not link it'])
+
+    def test_a_twin_the_mod_rewrites_shares_its_male_line_s_rows(self) -> None:
+        """The twin no longer reads as a copy in the merged game; the
+        build's `twin_of` still names its line (TOOL-0276)."""
+        self.make_twins()
+        problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
+        self.assertEqual([problem.message() for problem in problems], [])
+
+    def make_twins(self) -> None:
+        """Core splits k2 by player sex, both halves linking "rumores" by
+        k2's row; the mod rewrites k2's logic, so it writes both halves."""
+        english = fx.english()
+        english[11]['text'] = 'Kept two, rumors.'
+        records = fx.source()
+        records[8]['text'] = 'Kept two, rumors.'
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
+            fx.info('k2', 'k1', 'Dos, rumores.', 'k2F', filters=[fx.pc_sex(0)]),
+            fx.info('k2F', 'k2', 'Dos, rumores, ella.', filters=[fx.pc_sex(1)])]
+        self.make(records=records, core_files=core)
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        write(self.tree.place('core', 'links'), self.HEADER + 'link\tk2\t\trumores\t\t\n')
+        self.write_built(self.generate())
+
+    def test_the_english_of_an_id_two_topics_reuse_follows_the_topic(self) -> None:
+        game = linkmap.GameEnglish([[fx.topic('one'), fx.info('x', '', 'First.'),
+                                     fx.topic('two'), fx.info('x', '', 'Second.')]])
+        self.assertEqual([game.text('x', 'dos', {'two'}, ''), game.text('x', 'uno', {'one'}, ''),
+                          game.text('x', 'otro', {'other'}, '')], ['Second.', 'First.', None])
+        self.assertEqual(game.text('xF', 'dos', {'two'}, 'x'), 'Second.')
+        # A copy of a line align paired with another English id.
+        paired = linkmap.GameEnglish([[fx.topic('one'), fx.info('a', '', 'First.')]],
+                                     {('uno', 'a2'): ('one', 'a')})
+        self.assertEqual(paired.text('A2F', 'uno', {'one'}, 'A2'), 'First.')
+
+    def test_a_line_with_no_english_stops_the_check(self) -> None:
+        """Rule 5 would skip it unseen; in a mod game every line has English."""
+        with patch.object(linkmap.GameEnglish, 'text', return_value=None):
+            with self.assertRaisesRegex(ValueError, 'have no English'):
+                self.messages()
+
+    def test_the_batch_path_shares_a_twin_s_rows_too(self) -> None:
+        """tools/links/linkmap.py#mod_spoken: a batch judges a twin the mod
+        splits with its male line's rows, as `check` does."""
+        self.make_twins()
+        made = generate.Generator(self.tree, 'ed').run()
+        game = linkmap.mod_spoken('ed', made.placed, [s.row() for s in made.strings])
+        self.assertEqual(game.spoken.rows(game.manifest(), 'k2F', 'kept'),
+                         game.spoken.rows(game.manifest(), 'k2', 'kept'))
+        self.assertEqual([r.topic for r in game.spoken.rows(game.manifest(), 'k2F', 'kept')],
+                         ['rumores'])
+
+    def test_only_the_layer_s_own_rows_can_be_stale(self) -> None:
+        """A parent's row the game no longer uses is the parent's run's to judge."""
+        self.assertEqual(self.messages(
+            core_rows='accident\tk1\t\trumores\trumorcito\t\n',
+            own_rows='link\tk2\t\tmaldito\t\t\naccident\tk1\t\trumores\trumorazo\t\n'), [
+            'linkmap: stale links.tsv:3 accident k1 rumores "rumorazo"'])
+
+    def test_an_own_row_replaces_the_parents_and_a_mere_repeat_is_stale(self) -> None:
+        """A layer notes a parent's row with its own row of the same key (a
+        drop row would share the key); one that changes nothing is stale."""
+        rows = 'link\tk2\t\tmaldito\t\t\n'
+        parent = 'accident\tk1\t\tmaldito\tmaldito\t\n'
+        self.assertEqual(self.messages(es_k1='Uno, maldito.', core_rows=parent,
+                                       own_rows=rows + parent), [
+            'linkmap: stale links.tsv:3 accident k1 maldito "maldito"'])
+        self.assertEqual(self.messages(
+            es_k1='Uno, maldito.', core_rows=parent,
+            own_rows=rows + 'accident\tk1\t\tmaldito\tmaldito\tthe adjective\n'), [])
+        found = linkmap.layer_rows(
+            [linkmap.Row('link', 'k2', '', 'rumores', '', '')],
+            [linkmap.Row('link', 'k2', '', 'rumores', '', 'kept on purpose')], {})
+        self.assertEqual((found.parent, [r.note for r in found.own], found.repeats),
+                         ([], ['kept on purpose'], []))
+
+    def test_a_mod_that_writes_no_dialogue_has_only_stale_rows(self) -> None:
+        """Its game's links are the parent's, which the parent's run judges."""
+        self.make(records=fx.source()[:4])
+        out = str(self.root / 'check.tsv')
+        self.assertEqual(linkmap.mod_check('ed', out), ([], 0))
+        write(self.tree.place('ed', 'links'),
+              self.HEADER + 'accident\tk1\t\trumores\trumorcito\t\n')
+        problems, rows = linkmap.mod_check('ed', out)
+        self.assertEqual(([p.message() for p in problems], rows), (
+            ['linkmap: stale links.tsv:2 accident k1 rumores "rumorcito"'], 1))
 
 
 class EsmRevertsTests(Fixture):

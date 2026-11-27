@@ -82,8 +82,9 @@ is over the header's 32 bytes, so each layer needs a `[mod] author` as
 pfp's has. `cell-names` holds each cell name part to its chain's Spanish
 (TOOL-0650); Mainland's 68 shared parts wait for
 plan/261126-1044/C15's rows. A mod layer's `lint` holds its own Spanish
-to every ancestor's terms (TOOL-0651). Next: plan/261126-1044/C11; the
-doc's task ledger holds the rest.
+to every ancestor's terms (TOOL-0651). A mod layer's run checks its whole
+game's spoken links against the English (TOOL-0652). Next:
+plan/261126-1044/C12; the doc's task ledger holds the rest.
 
 ## Open owner calls
 

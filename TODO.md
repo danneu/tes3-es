@@ -10,8 +10,10 @@ names the pain point it removes.
       whose topics overlap Morrowind's ids; it can wait until TR's topic
       list is in hand. Status: partly. For a spoken line, `batch-apply`
       refuses a batch whose links disagree with `layers/core/links.tsv`,
-      judged by the engine model `linkmap check` uses (TOOL-0325). What TR
-      needs beyond that is not assessed.
+      judged by the engine model `linkmap check` uses (TOOL-0325), and a
+      mod layer's run checks every spoken line of its game against the
+      English game with the mod (TOOL-0652). What TR needs beyond that is
+      not assessed.
 - [ ] **Ship all the errata ourselves, without Patch for Purists.**
       Removes the bundle's dependency on PfP: we may not redistribute its
       meshes and textures, so a `tes3-es-completo` player must download

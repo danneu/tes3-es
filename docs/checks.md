@@ -303,14 +303,18 @@ and **Rule** (the log entry that holds the why).
 ### `linkmap`
 
 - Guards: every link of every spoken line is declared in `links.tsv`, and
-  every declared row is still made.
+  every declared row is still made. On a mod layer it walks the whole game
+  with the plugin, the parent's lines included, against the English game
+  with the mod; the layer's own file declares what the mod makes of a
+  parent's line, and only its own rows go stale
+  (`tools/links/linkmap.py#mod_check`).
 - Report: `tmp/<layer>/linkmap/`.
 - Fix: follow the note at the top of `docs/links.md`: reword, or edit the
   rows of `layers/<layer>/links.tsv` by hand; never reseed. A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows.
 - Keep: a `links.tsv` row: `link`, `accident` (with its word), or
   `en-accident`/`en-drop` (note required).
-- Rule: TOOL-0301, TOOL-0325.
+- Rule: TOOL-0301, TOOL-0325, TOOL-0652.
 
 ### `linkmap-learnable`
 
@@ -729,11 +733,11 @@ and **Rule** (the log entry that holds the why).
 ## Mod-layer checks
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
-`cell-names`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
+`cell-names`, `linkmap`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
 `phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`, `typography`,
 `glyphs`, `variety`, `notes`, `said`, `script-compile`, `merge-order`,
 `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584,
-TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651). Their entries above
+TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652). Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. A new line or an AddTopic
