@@ -182,7 +182,8 @@ INHERITED = 'core, same clip'
 # An object name its partner leaves to the shared sources of
 # plan/261126-1044/D6 (tools/mods/names.py): the layer's row, an
 # ancestor's, core's one rendering.
-NAMED: frozenset[str] = frozenset({mod_names.ROW, mod_names.ANCESTOR_ROW, mod_names.CORE_NAME})
+NAMED: frozenset[str] = frozenset({mod_names.ROW, mod_names.ANCESTOR_ROW,
+                                   mod_names.UNSEEN_ROW, mod_names.CORE_NAME})
 RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED}) | NAMED
 
 
@@ -1219,6 +1220,18 @@ class Generator:
         names = self.texts.names
         assert names is not None
         errors += names.table_problems()
+        shown = {item.where.id.lower(): item.spanish for item in self.texts.strings
+                 if item.field == mod_names.FIELD and not item.refused}
+
+        def english() -> list[tuple[Record, Record | None]]:
+            shipped = self.maps.parent_state.flat
+            return [(rec, (shipped.get(key) or ({}, ''))[0])
+                    for key, (rec, _file) in self.maps.english_state.flat.items()]
+
+        def cells() -> list[Record]:
+            return [rec for loaded in self.maps.english_files for rec in loaded.records
+                    if rec.get('type') == 'Cell']
+        errors += names.unseen_problems(self.source.records, shown, english, cells)
         problems = self.maps.own_problems() + names.entry_problems()
         problems += self.place([item for item in body if isinstance(item, Segment)])
         records = [rec for item in body

@@ -30,6 +30,23 @@ A row of the `names` part is:
     note     why, when that is not plain; required where the row departs
              from what an ancestor's row or core gives.
 
+A row whose note starts with `UNSEEN` (`unseen:`, lower case) keeps a
+developer's name in English (a template, a placeholder, a deprecated
+record): no player sees it, so its Spanish is its English, the rest of the
+note says how that was shown, and no default batch sends it to a writer.
+`unseen_problems` holds such a row, the layer's or an ancestor's, to the
+layer's source: no record that shows the name in English may stand in a
+cell outside the test cells (`TEST_CELLS`), alone or in what such a placed
+record holds (an inventory, a leveled list, an NPC's class or faction, at
+any depth), nor may a line's result script of the source name one, nor
+may a class the player can pick keep one. A region's sleep list and a soul
+gem's soul are not followed. The
+cells walked are the source's and its ancestry's English, so a child that
+puts a kept record into a container an ancestor places is caught. A script
+record is not followed: TD's news scripts name unused slots in branches no
+value they are given reaches, and telling a live branch from a dead one
+needs the values the scripts set.
+
 `batch apply` writes the rows (`update`), one per grouped item of
 tools/mods/batch.py. The English keeps any space at its ends, as the
 record spells it; the other columns are stripped. `table_problems`
@@ -43,10 +60,11 @@ the shared source), and two such entries with neither must agree.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
+import re
 from typing import Any
 
 from tools.layout import Tree
@@ -63,9 +81,23 @@ FIELD = 'name'
 ROW = 'name row'
 ANCESTOR_ROW = "an ancestor's name row"
 CORE_NAME = 'core, same name'
+# A name an `UNSEEN` row of the layer or an ancestor keeps in English.
+UNSEEN_ROW = 'an unseen name row'
 # The refusal of a name core renders more than one way, which only a row settles.
 RENDERINGS = 'name row needed: core gives the name more than one Spanish'
 CORE = 'core'
+# The note prefix of a row that keeps a name no player sees in English.
+UNSEEN = 'unseen:'
+# How the console-only test cells of Tamriel_Data and its children begin
+# (T_Test_HF, T_Test_PC, ...), folded; no door leads into them.
+TEST_CELLS = 't_test'
+# A word or quoted id of a result script, which may name a record.
+RESULT_TOKEN = re.compile(r'"([^"]+)"|([\w.\'-]+)')
+# The records whose inventory holds objects, and how a leveled list names its own.
+HOLDERS: frozenset[str] = frozenset({'Npc', 'Creature', 'Container'})
+LISTS: dict[str, Callable[[Record], list[list[Any]]]] = {
+    'LeveledItem': lambda rec: rec.get('items') or [],
+    'LeveledCreature': lambda rec: rec.get('creatures') or []}
 
 
 class NamesError(ValueError):
@@ -99,6 +131,11 @@ class Row:
     @property
     def key(self) -> Key:
         return (self.kind, self.english)
+
+    @property
+    def unseen(self) -> bool:
+        """A developer's name no player sees, kept in English (module doc)."""
+        return self.note.startswith(UNSEEN)
 
 
 @dataclass(frozen=True)
@@ -222,7 +259,7 @@ class Names:
         for table in self.ancestors:
             row = table.by_key.get(key)
             if row is not None:
-                return Found(row.spanish, ANCESTOR_ROW, row.where)
+                return Found(row.spanish, UNSEEN_ROW if row.unseen else ANCESTOR_ROW, row.where)
         found = self.core.get(key)
         if not found:
             return None
@@ -242,7 +279,7 @@ class Names:
         if row is not None:
             if use:
                 self.used.add(key)
-            return Found(row.spanish, ROW, row.where)
+            return Found(row.spanish, UNSEEN_ROW if row.unseen else ROW, row.where)
         return self.below(key)
 
     def entry(self, key: Key, spanish: str, noted: bool, where: str,
@@ -257,6 +294,9 @@ class Names:
             if row.kind not in KINDS or self.own.by_key.get(row.key) is not row:
                 continue
             shown = f'{row.where}: {row.kind} {row.english!r}'
+            if row.unseen and row.spanish != row.english.strip():
+                out.append(f'{shown}: an {UNSEEN!r} row keeps the English, so its spanish is '
+                           f'{row.english.strip()!r}, not {row.spanish!r}')
             try:
                 found = self.below(row.key)
             except MapError:
@@ -304,3 +344,99 @@ class Names:
                            f'make them one, in a row of {self.own.path.name}, or say why in '
                            'each `_note`')
         return out
+
+    def unseen_problems(self, source: list[Record], shown: dict[str, str],
+                        english: Callable[[], Iterable[tuple[Record, Record | None]]],
+                        cells: Callable[[], Iterable[Record]] = lambda: ()) -> list[str]:
+        """Each `UNSEEN` row, the layer's or an ancestor's, whose name a
+        record shows in English that the layer's `source` places in a cell
+        outside the test cells, alone or inside a placed holder (module
+        doc). A source record shows the name its build resolved, `shown`
+        by folded id; an ancestor's record the source does not restate
+        shows what the parent ships for it, which `english` pairs with each
+        record of the ancestry's English, read only when a row is unseen,
+        as are the ancestry's `cells`, which may place a holder the source
+        restates. An NPC holds its class and faction, which a player sees
+        through it. A line's result script that names a kept record or
+        holder counts as well."""
+        rows: dict[Key, tuple[Row, Table]] = {}
+        for table in (self.own, *self.ancestors):
+            for row in table.rows:
+                if row.unseen and row.kind in KINDS:
+                    rows.setdefault(row.key, (row, table))
+        if not rows:
+            return []
+        mine = {str(rec.get('id', '')).lower() for rec in source if 'id' in rec}
+        held: dict[str, Key] = {}
+        holders: dict[str, set[str]] = defaultdict(set)
+        playable: list[tuple[str, str]] = []
+        for rec, shipped in [*((rec, None) for rec in source), *english()]:
+            rid = str(rec.get('id', '')).lower()
+            if shipped is not None and rid in mine:
+                continue  # the source restates it: its own record decides
+            kind = kind_of(rec)
+            name = str(rec.get(FIELD))
+            seen = shown.get(rid) if shipped is None else shipped.get(FIELD)
+            if kind is not None and (kind, name) in rows and seen == name.strip():
+                held[rid] = (kind, name)
+                if kind == 'Class' and 'PLAYABLE' in str((rec.get('data') or {}).get('flags')):
+                    playable.append((rid, f'{rec.get("id")} is a class the player can pick'))
+            for target in holdings(rec):
+                holders[target].add(rid)
+        if not held:
+            return []
+        # Each record that is or holds, at any depth, a record of a kept name.
+        carries: dict[str, str] = {rid: rid for rid in held}
+        todo = list(held)
+        while todo:
+            item = todo.pop()
+            for holder in holders.get(item, ()):
+                if holder not in carries:
+                    carries[holder] = carries[item]
+                    todo.append(holder)
+        found: dict[Key, list[str]] = defaultdict(list)
+        for rid, how in playable:
+            found[held[rid]].append(how)
+
+        def use(rid: str, how: str) -> None:
+            item = carries[rid]
+            found[held[item]].append(how + (f', which holds {item}' if item != rid else ''))
+        for rec in (*source, *cells()):
+            if rec.get('type') == 'DialogueInfo':
+                for token in RESULT_TOKEN.findall(str(rec.get('script_text') or '')):
+                    rid = (token[0] or token[1]).lower()
+                    if rid in carries:
+                        use(rid, f'line {rec.get("id")} names {token[0] or token[1]}')
+            if rec.get('type') != 'Cell':
+                continue
+            cell = str(rec.get('name') or '')
+            if cell.lower().startswith(TEST_CELLS):
+                continue
+            where = cell or 'exterior ' + ','.join(
+                str(n) for n in (rec.get('data') or {}).get('grid', ()))
+            for ref in rec.get('references') or ():
+                rid = str(ref.get('id', '')).lower()
+                if rid in carries:
+                    use(rid, f'{where} places {ref.get("id")}')
+        out: list[str] = []
+        for key, places in found.items():
+            row, table = rows[key]
+            out.append(f'{table.path.parent.parent.name}/{row.where}: the {row.kind} name '
+                       f'{row.english!r} is kept English as unseen, but {places[0]}'
+                       + (f' (and {len(places) - 1} more)' if len(places) > 1 else '')
+                       + ': delete the row, so a batch translates the name, or give the '
+                       'record its own Spanish')
+        return out
+
+
+def holdings(rec: Record) -> list[str]:
+    """The folded ids a record holds: an inventory's, a leveled list's
+    entries, and an NPC's class and faction."""
+    kind = rec.get('type')
+    out: list[str] = []
+    if kind in HOLDERS:
+        out += [str(entry[1]).lower() for entry in rec.get('inventory') or ()]
+    out += [str(entry[0]).lower() for entry in LISTS.get(str(kind), lambda _rec: [])(rec)]
+    if kind == 'Npc':
+        out += [str(rec[field]).lower() for field in ('class', 'faction') if rec.get(field)]
+    return out

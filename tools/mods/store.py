@@ -484,8 +484,8 @@ NAMES_LOCATION = 'names'
 
 def own_texts(layout: Tree, layer: str) -> list[OwnText]:
     """Every string the layer's store owns, and each row of its `names`
-    table once (plan I5: core's text gates read them as they read core's
-    records)."""
+    table once but one that keeps a name no player sees in English (plan
+    I5: core's text gates read them as they read core's records)."""
     from tools.mods import names  # it imports the generator's maps
     found = read(layout, layer)
     shown: dict[Key, str] = {}
@@ -500,6 +500,8 @@ def own_texts(layout: Tree, layer: str) -> list[OwnText]:
     except names.NamesError as error:
         raise StoreError(str(error)) from error
     for row in rows:
+        if row.unseen:
+            continue  # it keeps the English: no Spanish of ours to judge
         out.append(OwnText(f'{NAMES_LOCATION}:{row.kind}:{row.english}',
                            (NAMES_LOCATION, row.kind, row.english), names.FIELD, row.spanish,
                            fingerprint(row.english), row.english))

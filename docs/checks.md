@@ -753,7 +753,11 @@ from what an ancestor or core gives, and an own entry on a name with no
 `_note` that says other than its record would without it (its partner's
 Spanish, else the shared source; tools/mods/names.py, TOOL-0649). A batch
 writes such a name as the row, from one item per name and kind, and a
-record that must differ as an own entry with its reason (TOOL-0659). The
+record that must differ as an own entry with its reason (TOOL-0659). A
+row whose note starts `unseen:` keeps a developer's name no player sees in
+English: no text gate reads it, and the build stops when a record that
+shows it, or a holder of one, stands in the layer's or an ancestor's cells
+outside the test cells, or a line's result names one (TOOL-0661). The
 run's build jobs are the layer's recorded rebuild: `build` runs only when
 the records are stale (TOOL-0578), then seals their record, and passes unrun when they are
 current; `pack` does the same for the plugin file (TOOL-0588), and
@@ -819,10 +823,11 @@ has:
   deletes those entries, rows and the lines' verdict rows.
 - Keep: a format-only string that may take core's Spanish is a
   `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
-  fingerprint, note). Own Spanish for a line with donors is an `own-text`
-  row of `layers/<layer>/overrides.tsv`, which changes what the build
-  emits.
-- Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649.
+  fingerprint, note). A developer's name no player sees is a `names`
+  row that repeats its English, its note `unseen: <the evidence>`. Own
+  Spanish for a line with donors is an `own-text` row of
+  `layers/<layer>/overrides.tsv`, which changes what the build emits.
+- Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649, TOOL-0661.
 
 ### `load-order`
 

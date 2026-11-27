@@ -205,6 +205,105 @@ class NameTests(NameFixture):
                    'crates are drawers in its English descriptions\n')
         self.assertEqual(self.by_id(self.passes())['mod_crate']['name'], 'Cajón')
 
+    def test_an_unseen_row_keeps_the_english_name_and_no_batch_selects_it(self) -> None:
+        unseen = 'Container\tBarrel\tBarrel\tunseen: placed only in the test cell\n'
+        self.names(barrels() + [fx.interior('T_Test_Cell', ['mod_barrel_1'])], unseen)
+        built = self.by_id(self.passes())
+        self.assertEqual(built['mod_barrel_2']['name'], 'Barrel')
+        made = generate.Generator(self.tree, 'ed').run()
+        kept = [item for item in made.strings if item.field == 'name'
+                and item.where.id.startswith('mod_barrel')]
+        self.assertEqual({(item.status, item.spanish) for item in kept},
+                         {(names.UNSEEN_ROW, 'Barrel')})
+        for reasons in (strings.NEEDED, ('name-row', 'ancestor-name-row')):
+            selection = strings.Selection(frozenset({'name'}), frozenset(), frozenset(reasons))
+            self.assertEqual([item for item in kept if selection.keeps(item)], [])
+        # The text gates judge no Spanish of ours in it.
+        self.assertEqual([own for own in mod_store.own_texts(self.tree, 'ed')
+                          if own.location.startswith('names:')], [])
+        # An unseen row that says other than its English is a fault.
+        self.names(barrels(), 'Container\tBarrel\tBarril\tunseen: never placed\n', draft=True)
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'ed').run()
+        self.assertIn("Container 'Barrel': an 'unseen:' row keeps the English, so its spanish "
+                      "is 'Barrel', not 'Barril'", str(raised.exception))
+
+    def test_an_unseen_name_placed_outside_the_test_cells_stops_the_build(self) -> None:
+        unseen = 'Container\tBarrel\tBarrel\tunseen: never placed\n'
+        held = [thing('mod_chest', 'Chest', inventory=[[1, 'mod_list']]),
+                {'type': 'LeveledItem', 'flags': '', 'id': 'mod_list',
+                 'items': [['mod_barrel_2', 1]]}]
+        outside = fx.exterior('', (2, 3))
+        outside['references'] = [{'id': 'MOD_BARREL_1', 'refr_index': 1,
+                                  'translation': [0.0, 0.0, 0.0]}]
+        for case, cells, problem in (
+                ('in an exterior', [outside], 'exterior 2,3 places MOD_BARREL_1:'),
+                ('named by a line', [fx.topic('Odds'), fx.info(
+                    'mod_line', '', 'Take it.', script_text='Player->AddItem "Mod_Chest" 1')],
+                 'line mod_line names Mod_Chest, which holds mod_barrel_2:'),
+                ('placed', [fx.interior('Vivec', ['mod_barrel_1'])],
+                 'Vivec places mod_barrel_1:'),
+                ('in a placed holder', [fx.interior('Balmora', ['MOD_CHEST'])],
+                 'Balmora places MOD_CHEST, which holds mod_barrel_2:'),
+                ('twice', [fx.interior('Vivec', ['mod_barrel_1', 'mod_barrel_2'])],
+                 'Vivec places mod_barrel_1 (and 1 more):')):
+            with self.subTest(case):
+                self.names(barrels() + held + cells, unseen, draft=True)
+                with self.assertRaises(generate.GenerateError) as raised:
+                    generate.Generator(self.tree, 'ed').run()
+                self.assertIn("ed/names.tsv:2: the Container name 'Barrel' is kept English as "
+                              f"unseen, but {problem} delete the row", str(raised.exception))
+        # The test cells and an unplaced holder are no use a player sees.
+        self.names(barrels() + held + [fx.interior('T_Test_PC', ['mod_barrel_1', 'mod_chest'])],
+                   unseen, draft=True)
+        generate.Generator(self.tree, 'ed').run()
+        # A record with its own Spanish shows no English name, placed or not.
+        own = fx.own('Container', 'mod_barrel_1', {'name': 'Barrel'}, name='Tonel',
+                     note='The cellar barrel is a tun in its English book.')
+        self.names(barrels() + [fx.interior('Vivec', ['mod_barrel_1'])], unseen, [own],
+                   draft=True)
+        generate.Generator(self.tree, 'ed').run()
+
+    def test_a_placed_npc_shows_its_class_and_faction(self) -> None:
+        for kind, field, rid in (('Class', 'class', 'mod_class'),
+                                 ('Faction', 'faction', 'mod_faction')):
+            with self.subTest(kind):
+                extra = [{'type': kind, 'flags': '', 'id': rid, 'name': '<Deprecated>'},
+                         vampire('mod_npc', 'Vampire', True) | {field: rid},
+                         fx.interior('Vivec', ['mod_npc'])]
+                self.names(extra, f'{kind}\t<Deprecated>\t<Deprecated>\tunseen: no NPC\n',
+                           draft=True)
+                with self.assertRaises(generate.GenerateError) as raised:
+                    generate.Generator(self.tree, 'ed').run()
+                self.assertIn(f"the {kind} name '<Deprecated>' is kept English as unseen, but "
+                              f'Vivec places mod_npc, which holds {rid}:', str(raised.exception))
+
+    def test_a_playable_class_shows_its_name(self) -> None:
+        extra = [{'type': 'Class', 'flags': '', 'id': 'mod_class', 'name': '<Deprecated>',
+                  'data': {'flags': 'PLAYABLE'}}]
+        self.names(extra, 'Class\t<Deprecated>\t<Deprecated>\tunseen: no NPC\n', draft=True)
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'ed').run()
+        self.assertIn("the Class name '<Deprecated>' is kept English as unseen, but mod_class "
+                      'is a class the player can pick', str(raised.exception))
+
+    def test_a_placed_leveled_creature_shows_its_creatures(self) -> None:
+        extra = [thing('mod_dremora', '<Template>', 'Creature'),
+                 {'type': 'LeveledCreature', 'flags': '', 'id': 'mod_spawn',
+                  'creatures': [['mod_dremora', 1]]},
+                 fx.interior('Vivec', ['mod_spawn'])]
+        self.names(extra, 'Creature\t<Template>\t<Template>\tunseen: never placed\n', draft=True)
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'ed').run()
+        self.assertIn('Vivec places mod_spawn, which holds mod_dremora:', str(raised.exception))
+
+    def test_an_unseen_npc_name_is_kept_by_sex(self) -> None:
+        self.names([vampire('mod_t_m', '<Template>', False), vampire('mod_t_f', '<Template>', True)],
+                   'Npc:male\t<Template>\t<Template>\tunseen: never placed\n', draft=True)
+        found = self.statuses()
+        self.assertEqual(found['mod_t_m'], (names.UNSEEN_ROW, '<Template>'))
+        self.assertEqual(found['mod_t_f'][0], generate.NEW_STRING)
+
     def test_the_text_gates_read_each_row_once(self) -> None:
         self.names(barrels(), 'Container\tBarrel\tBarril\t\n')
         rows = [own for own in mod_store.own_texts(self.tree, 'ed')
@@ -504,6 +603,76 @@ class ChainTests(test_mod_chain.Chain):
         self.tr('Container\tBarrel\tTonel\tTR\'s barrels are tuns in its English books\n')
         self.build('tr')
         self.assertEqual(self.built('tr')['tr_barrel']['name'], 'Tonel')
+
+    def test_a_child_that_places_an_ancestor_s_unseen_name_stops(self) -> None:
+        write(self.tree.place('td', 'names'),
+              HEADER + 'Container\tBarrel\tBarrel\tunseen: TD places none\n')
+        self.build('td')
+        self.assertEqual(self.built('td')['td_barrel']['name'], 'Barrel')
+        # A child's own record of the name takes the ancestor's unseen row.
+        self.put('tr', test_mod_chain.tr_source() + [thing('tr_barrel', 'Barrel')], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        self.tree.place('tr', 'names').unlink(missing_ok=True)
+        statuses = {item.where.id: (item.status, item.spanish)
+                    for item in generate.Generator(self.tree, 'tr').run().strings}
+        self.assertEqual(statuses['tr_barrel'], (names.UNSEEN_ROW, 'Barrel'))
+        self.put('tr', test_mod_chain.tr_source() + [fx.interior('T_Test_TR', ['td_barrel'])], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        self.build('tr')
+        self.put('tr', test_mod_chain.tr_source() + [fx.interior('Ebonheart', ['td_barrel'])], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'tr').run()
+        self.assertIn("td/names.tsv:2: the Container name 'Barrel' is kept English as unseen, "
+                      'but Ebonheart places td_barrel', str(raised.exception))
+        # A child's own row, and its own record under a real name, keep its
+        # records off the ancestor's unseen row.
+        self.put('tr', test_mod_chain.tr_source() + [
+            thing('tr_barrel', 'Barrel'), thing('td_barrel', 'Cask'),
+            fx.interior('Ebonheart', ['tr_barrel', 'td_barrel'])], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        write(self.tree.place('tr', 'names'), HEADER + 'Container\tBarrel\tBarril\tTR shows '
+              'its barrels\nContainer\tCask\tTonel\t\n')
+        generate.Generator(self.tree, 'tr').run()
+        # A child that fills a holder its ancestor places is caught too.
+        self.put('td', test_mod_chain.td_source() + [
+            thing('td_barrel', 'Barrel'), thing('crate_a', 'Crate'), thing('td_box', 'Box'),
+            fx.interior('Seyda Neen', ['td_box'])], [
+            fx.own('Npc', 'td_guard', {'name': 'Guard'}, name='Guardia'),
+            fx.own('DialogueInfo', 'n1', {'text': 'News.'}, text='Noticias.',
+                   _topic=test_mod_chain.NEWS),
+            fx.own('Container', 'crate_a', {'name': 'Crate'}, name='Cajón',
+                   note='The crate in the TD quest is a drawer.'),
+            fx.own('Container', 'td_box', {'name': 'Box'}, name='Caja de madera')])
+        self.build('td')
+        self.put('tr', test_mod_chain.tr_source() + [
+            thing('td_box', 'Box', inventory=[[1, 'td_barrel']])], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        self.tree.place('tr', 'names').unlink(missing_ok=True)
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'tr').run()
+        self.assertIn('Seyda Neen places td_box, which holds td_barrel', str(raised.exception))
+        # But TD's record still shows the English when the child restates
+        # it as it is, or places it unrestated under a row of its own.
+        news = fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                      _topic=test_mod_chain.NEWS)
+        for case, records in (
+                ('restated', [thing('td_barrel', 'Barrel'), fx.interior('Ebonheart', ['td_barrel'])]),
+                ('under its own row', [thing('tr_barrel', 'Barrel'),
+                                       fx.interior('Ebonheart', ['td_barrel'])])):
+            with self.subTest(case):
+                self.put('tr', test_mod_chain.tr_source() + records, [news])
+                write(self.tree.place('tr', 'names'), HEADER + 'Container\tBarrel\tBarril\t'
+                      'TR shows its barrels\n' if case != 'restated' else HEADER)
+                with self.assertRaises(generate.GenerateError) as raised:
+                    generate.Generator(self.tree, 'tr').run()
+                self.assertIn("td/names.tsv:2: the Container name 'Barrel' is kept English as "
+                              'unseen, but Ebonheart places td_barrel', str(raised.exception))
 
     def test_a_batch_answer_that_an_ancestor_s_row_gives_writes_nothing(self) -> None:
         self.tr()

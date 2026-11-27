@@ -22,8 +22,10 @@ the strings, so a list is never older than the store:
            of such a line, partners (they disagree), audience (they fit no
            audience of it) and speaker-sex (one is split by speaker sex);
            an object name's shared Spanish (tools/mods/names.py): name-row
-           (the layer's row), ancestor-name-row, core-name (core's one
-           rendering), and renderings (core's two, which need a row).
+           (the layer's row), ancestor-name-row, unseen (a row of the
+           layer or an ancestor that keeps a name no player sees in English),
+           core-name (core's one rendering), and renderings (core's two,
+           which need a row).
   review   the format-only strings no review has cleared, as JSON with
            core's English, the mod's English and core's Spanish: the input
            of the Opus review of plan D3. A cleared string becomes a row of
@@ -72,7 +74,7 @@ REASONS: dict[str, str] = {
     generate.CLIP_PARTNERS: 'partners', generate.CLIP_AUDIENCE: 'audience',
     generate.CLIP_SPEAKER_SEX: 'speaker-sex', mod_names.ROW: 'name-row',
     mod_names.ANCESTOR_ROW: 'ancestor-name-row', mod_names.CORE_NAME: 'core-name',
-    mod_names.RENDERINGS: 'renderings'}
+    mod_names.RENDERINGS: 'renderings', mod_names.UNSEEN_ROW: 'unseen'}
 # The reasons a list selects by default: the strings that need our Spanish.
 NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit', 'voice', 'renderings')
 COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',

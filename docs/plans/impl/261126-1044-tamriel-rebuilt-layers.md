@@ -1078,3 +1078,34 @@ release folder names may change before the first draft.
   `just play` loads the TR install's order (`tools/build/playtest.py#order`).
   Rejected: the zip order as a third install its runs judge, which needs
   verdicts for an order the notes left open; a follow-up that left it.
+- C14. The owner ruled (2026-11-27) that TD's developer names no player
+  sees stay English. They are `unseen:` rows of TD's `names` table, one per
+  name and kind, each note naming its evidence (TOOL-0661). A scan of TD
+  12, Mainland and Factions 26.11.19 found none of those records placed
+  outside `T_Test_*` cells, held by anything placed, named by a live
+  script or line, or used by an NPC (a faction or class). TD's news
+  scripts name the `<Placeholder>` slots Bellman 44 to 48 and Echo 38 to
+  48 in branches nothing reaches: no script, line or tracker start value
+  of TD, Mainland or Factions gives Bellman a number above 43 or Echo one
+  above 37. "Dummy Decapitation" (`T_Glb_Var_DecapitationHelm`) is no row:
+  Mainland's corpse `TR_m4_Borgas Too-Sure` in Romavel Ancestral Tomb
+  carries it, so a player loots it. On real data TD's names extract went
+  from 8,219 items in 210 chunks to 8,202 in 207, and its draft from
+  17,697 refused records to 17,274: 588 names now resolve, and a record
+  still refused has another string to translate (a book's text, a
+  faction's ranks). Keyed by record id instead, the rows would be 588 and
+  go stale with each pin.
+- C14. The guard judges the name a player would see, not how it resolved:
+  a record of an unseen row's name and kind counts while it shows its
+  English, the layer's own as its build resolved it, an ancestor's the
+  layer does not restate as the parent ships it. So a child's own row or
+  own entry clears the child's records but not TD's, and a child that
+  restates TD's record under the same name is held to the row. It follows
+  an NPC's class and faction and holds a playable class, the UI uses the
+  ruling names; it walks the
+  ancestry's cells as well as the layer's, so a child that puts a kept
+  record into a container TD places is caught, and reads the layer's line
+  results. It does not follow script records. On real data it takes
+  0.18 s in TD's build and 0.61 s in Mainland's, and finds nothing. A
+  row's English loses any space at its ends in the Spanish, as every
+  row's Spanish does.

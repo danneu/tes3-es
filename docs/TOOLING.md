@@ -1796,3 +1796,11 @@ Rule: a mod layer's batch chunk holds at most its item count and at most `tools/
 Why: a `names` item carries every record of its name with context, so 40 of them reached 268 KB in Tamriel_Data. The budget is about the 95th percentile of the chunks writers took in past runs (146 KB).
 
 Rejected: counting records, a proxy for bytes; showing only some records' context, since a writer must see every use of a name; the budget on core, whose chunks writers handle as they are.
+
+## TOOL-0661. A mod layer keeps a developer's name no player sees in English (2026-11-27, plan/261126-1044/C14)
+
+Rule: a `names` row whose note starts `unseen:` gives the name its own English, and the note gives the evidence. Its names resolve as `unseen`, which `mod-coverage` takes and no default batch selects; a child inherits it; no text gate reads it. The build stops when a record that shows it in English, or a holder of one at any depth (inventory, leveled list, an NPC's class or faction), stands in the layer's or its ancestry's cells outside the test cells, a line's result script names one, or a playable class keeps it (`tools/mods/names.py#Names.unseen_problems`).
+
+Why: the owner ruled that Tamriel_Data's developer names no player sees stay English (2026-11-27). The dev name marks the record; a live slot gets a real one.
+
+Rejected: a keep file by record id, stale with each pin; following script records, which needs the values they set: TD's news scripts name unused slots in dead branches.
