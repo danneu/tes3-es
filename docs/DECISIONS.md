@@ -1715,3 +1715,11 @@ Rule: (1) A topic id takes the case its lines write for a letter outside A to Z:
 Why: OpenMW lowers only A to Z to match a topic (tools/tree/fold.py#engine_fold). 0.0.9 had the id "Órdenes" while Caius's greeting said "órdenes": he never offered the topic and the main quest stopped.
 
 Rejected: leaving the capitalised mentions unlinked (the English links them); "órdenes" after a full stop (DEC-0054).
+
+## DEC-0662. A developer's name no player sees stays English (2026-11-27)
+
+Rule: A mod layer keeps in English a developer's name that no player sees: a template, placeholder or deprecated record that no real cell places, nothing placed holds, no live script or line adds, and no reachable NPC uses as class or faction. Each such name is one `unseen:` row of the layer's `names` table, with its evidence. A record a player can reach is translated, even under such a name.
+
+Why: The owner's ruling of 2026-11-27. Translating text nobody sees spends writer time for nothing.
+
+Rejected: translating them for completeness; skipping them by record id.
