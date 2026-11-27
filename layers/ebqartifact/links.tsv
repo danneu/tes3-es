@@ -1,0 +1,24 @@
+# The hyperlink manifest (docs/links.md). One row per declared link of a
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+#   link         the Spanish links `topic` on purpose; any wording that links
+#                it will do, so `word` is empty
+#   accident     the Spanish links `topic` by accident through `word` (the
+#                lowercased word the engine's match sits in)
+#   en-accident  the English links `topic` (an English id) by accident; the
+#                Spanish need not carry it. Note required
+#   en-drop      the English links `topic` on purpose and the Spanish cannot
+#                carry it (gender, number...). Note required
+# `dialogue` names the line's own topic only for an INFO id Bethesda reused in
+# two topics; it is empty otherwise. `*` as the id of an en-* row covers every
+# line. `#` starts a comment line only; the note is free prose.
+# A mod layer's file also holds
+#   drop         the parent's `link` row of this id and topic does not hold
+#                here: the mod's English no longer makes the link. Note required
+# A parent's rows follow a text the mod moves to another INFO id
+# (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# kind	id	dialogue	topic	word	note
+link	3205113087239926396		explorar estas ruinas		
+link	7271278952064618695		explorar estas ruinas		
+link	25679227561317327199		honor familiar		
+link	292195281322747724		honor familiar		
+link	2699818230245425154		ruinas de Vas		

@@ -8539,7 +8539,7 @@
   {
     "type": "DialogueInfo",
     "id": "1475766503070330006F",
-    "text": "Hace demasiado tiempo que estás infectada, y percibo en ti la sombra de la bestia. Aquí no eres bienvenida.",
+    "text": "Te has infectado y ha pasado demasiado tiempo: percibo en ti la sombra de la bestia. Aquí no eres bienvenida.",
     "_english": {
       "text": "55af5ddcdc02124a"
     }
@@ -8748,6 +8748,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "19405232222540710188",
+    "text": "Oh... ah... %PCName. Otra vez por aquí... para otra... eh... estupenda... quiero decir, interesante... bueno, quizá... agradable... conversación, ¿mmm? Tú... ya sabes... todavía necesito a alguien... a cualquiera, en realidad... que me ayude a averiguar dónde... es decir, qué le pasó a mi... mi barco volador... y a conseguir ese... ese amuleto que necesito. Sigo temiendo que, bueno... que mi tripulación me ha fallado.",
+    "_english": {
+      "text": "1150f5c3f8179b93"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "1950232247104372727",
     "text": "Espera, mi amigo. No puedo seguir adelante. Esta prueba solo puede tener un vencedor, y tienes que ser tú. Quizá, si logras escapar, yo encuentre la salida a tiempo. Por ahora, montaré guardia en esta puerta y me aseguraré de que ninguna bestia te siga. Ten cuidado si te topas con los demás. Karstaag es una criatura salvaje y sin duda intentará matarte. Corazón-Colmillo me preocupa... hay algo salvaje en su mirada que no me inspira confianza. Buena suerte, %PCName.",
     "_english": {
@@ -8821,7 +8829,7 @@
   {
     "type": "DialogueInfo",
     "id": "22619176112669910646",
-    "text": "¡Saludos, %PCClass! ¿Dices que has matado al Udyrfrykte? Quiero creerte, pero ¿qué has tomado como trofeo de batalla? Necesito ver alguna parte de la bestia como prueba de tu victoria. ¡Tráeme el corazón! Sí, el corazón de esa bestia repugnante demostrará a todo Solstheim que ese mal ancestral ya no vive ni respira.",
+    "text": "¡Saludos, %PCClass! ¿Dices que has acabado con el Udyrfrykte? Quiero creerte, pero ¿qué has tomado como trofeo de batalla? Necesito ver alguna parte de la bestia como prueba de tu victoria. ¡Tráeme el corazón! Sí, el corazón de esa bestia repugnante demostrará a todo Solstheim que ese mal ancestral ya no vive ni respira.",
     "_english": {
       "text": "0c9afef85b351f91"
     }
@@ -8989,6 +8997,10 @@
   {
     "type": "DialogueInfo",
     "id": "267223209468811046",
+    "text": "¡%PCName! Tú... estás aquí... y... bueno... quiero decir... ¡has vuelto! ¿Has... es decir... sabes... qué le pasó a mi... mi barco volador?",
+    "_english": {
+      "text": "3f344b17540e751a"
+    },
     "literals": {
       "script_text": {
         "I found the wreckage of the airship, crashed into the mountains on Solstheim. Sadly, there were no survivors. I have recovered the captain's journal for you. It explains everything.": "He encontrado los restos de la aeronave, estrellada contra las montañas de Solstheim. Desgraciadamente, no hay sobrevivientes. He recuperado el diario del capitán para ti. Ahí se explica todo."
@@ -13733,6 +13745,14 @@
     "text": "Soy asesino. Matar es mi profesión. Soy discreto, eficiente y de fiar. En Morrowind, el oficio de asesino es una profesión antigua y honorable, sujeta a un código de conducta rígido y que opera estrictamente dentro de la ley. Como soy discreto, prefiero las espadas cortas para un trabajo rápido, de cerca y en persona, mientras que las armas de tirador, como la estrella arrojadiza y el cuchillo arrojadizo, sirven mejor para el sigilo y la sorpresa. Cobro precios justos por entrenar aprendices en las habilidades del asesino.",
     "_english": {
       "text": "c433ab05fefdf4ac"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2390217901252541",
+    "text": "Soy agente. Trabajo para una Casa, para una compañía o para el estado, y hago lo que haga falta. Casi siempre me ocupo de cuestiones de negocios o de diplomacia, cosas que piden habilidades mercantiles o el arte de dialogar. Comercio con el conocimiento: hechos concretos y rumores. \"El conocimiento es poder\", como dicen. Y a veces hago cosas de otra clase. Cosas de las que no puedo hablar.",
+    "_english": {
+      "text": "b71bf7cec3442643"
     }
   },
   {
@@ -18619,7 +18639,7 @@
   {
     "type": "DialogueInfo",
     "id": "208682063216401535",
-    "text": "Hay tensiones con el Imperio y conflictos entre las Grandes Casas. En tiempos como estos, el Templo necesita protección, y los ordenanzas se la dan, aunque en ocasiones han fallado.",
+    "text": "Hay tensiones con el Imperio y conflictos entre las Grandes Casas. En tiempos como estos, el Templo necesita protección, y los ordenanzas se la dan, aunque en ocasiones los ordenanzas han fallado.",
     "_english": {
       "text": "160414424bf49c5b"
     }
