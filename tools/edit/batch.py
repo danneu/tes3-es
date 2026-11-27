@@ -126,7 +126,8 @@ Usage:
         --types keeps only those record types, --ids only the "Type:id" (or
         "DialogueInfo:<id>@<topic>") lines of a file, --limit caps the number
         of groups, and --chunk N also writes out.000.json, out.001.json ... of
-        N groups each.
+        N groups each (on a mod layer, at most N items each, and a chunk also
+        stops at a size budget: tools/mods/batch.py#packed).
 
     python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
              [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]

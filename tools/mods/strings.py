@@ -30,9 +30,13 @@ the strings, so a list is never older than the store:
            the layer's format-reviewed keep file (record, field, english,
            note); one whose punctuation changes the meaning becomes own
            Spanish through a batch instead.
-  units    the strings `list` selects, extracted as batch chunks of 40 for
+  units    the strings `list` selects, extracted as batch chunks for
            `just run prepare` (tools/runs/run_loop.py), chunks first..last
-           (1-based) of the selection; prints the chunk paths last. The
+           (1-based) of the selection; prints the chunk paths last. A
+           chunk holds at most CHUNK items and stops at a size budget
+           (tools/mods/batch.py#packed), so the whole selection is
+           extracted before the chunks are cut; a chunk's number holds
+           only for one store state, so prepare each run fresh. The
            names a `names` row decides count once per name and kind, as
            `batch extract` gives them one item (tools/mods/batch.py).
 
@@ -204,15 +208,17 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     items = once_per_name(selected(layout, args.layer, selection_of(args)))
     report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
     report.parent.mkdir(parents=True, exist_ok=True)
-    pieces = [items[n:n + CHUNK] for n in range(0, len(items), CHUNK)]
-    chosen = [item for piece in pieces[args.first - 1:args.last] for item in piece]
-    report.write_text(tsv(chosen), encoding='utf-8')
+    report.write_text(tsv(items), encoding='utf-8')
+    # Where a chunk ends depends on its items' size, so every selected
+    # string is extracted before chunks first..last are cut (plan/261126-1044/FU27).
+    pieces = mod_batch.packed(mod_batch.items_for(layout, args.layer, read_tsv(report)), CHUNK)
+    chosen = pieces[args.first - 1:args.last]
     out = layout.root / 'tmp' / 'batches' / f'{args.prefix}.json'
     for old in out.parent.glob(f'{args.prefix}.[0-9][0-9][0-9].json'):
         old.unlink()
-    chunks = mod_batch.extract_items(layout, args.layer, read_tsv(report), out, CHUNK,
-                                     context=True)
-    print(f'strings: {len(items)} selected, {len(chosen)} in chunks {args.first}..{args.last}')
+    chunks = mod_batch.write_pieces(out, [item for piece in chosen for item in piece], chosen)
+    print(f'strings: {len(items)} selected in {len(pieces)} chunks, '
+          f'{sum(map(len, chosen))} items in chunks {args.first}..{args.last} -> {out}')
     if not chunks:
         print('no chunks: nothing selected')
         return 0

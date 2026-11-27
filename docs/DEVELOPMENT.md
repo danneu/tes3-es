@@ -120,7 +120,9 @@ A pass that edits many records against a written spec runs on
 1. Write the pass's brief in `docs/briefs/` and commit it. Model it on
    `docs/briefs/20260904-variety-brief.md`, with the "Topic links" section
    of `docs/briefs/20261016-links-brief-paragraph.md`.
-2. `just run prepare` extracts the batches.
+2. `just run prepare` extracts the batches. On a mod layer a chunk also
+   stops at a size budget, and an item larger than it is a chunk of its
+   own (TOOL-0660).
 3. The workflow sends each chunk to a writer, then to an Opus verifier,
    which fixes clear defects and reports disputes. Where a script already
    wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass

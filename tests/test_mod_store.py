@@ -526,6 +526,58 @@ class RunTests(Fixture):
         items = json.loads((self.root / 'tmp/batches/p1.000.json').read_text())
         self.assertEqual(sorted(i['field'] for i in items), ['name', 'text:literal'])
 
+    def test_units_cuts_chunks_first_to_last_by_size(self) -> None:
+        """Why it exists: a chunk of 40 `names` items, each with every record
+        of its name, could outgrow a writer's context (plan/261126-1044/FU27);
+        chunks first..last must be the size-cut ones."""
+        self.make(self.records())
+        batches = self.root / 'tmp/batches'
+        runs: list[tuple[str, str, list[Any]]] = []
+        for first, last in ((1, 2), (2, 2)):
+            with patch.object(self.tree, 'root', self.root), \
+                    patch.object(mod_batch, 'CHUNK_BYTES', 1):
+                code, out, err = self.run_quiet(mod_strings.main, [
+                    'units', '--layer', 'ed', '--prefix', 'p1', '--kinds', 'name,literal',
+                    '--first', str(first), '--last', str(last)])
+            self.assertEqual(code, 0)
+            runs.append((out, err, [json.loads(p.read_text())
+                                    for p in sorted(batches.glob('p1.[0-9][0-9][0-9].json'))]))
+        (out, err, both), (_out, _err, second) = runs
+        self.assertIn('2 selected in 2 chunks', out)
+        self.assertEqual([len(c) for c in both], [1, 1])
+        self.assertEqual(second, both[1:])
+        self.assertIn('p1.000.json holds ', err)
+
+    def test_packed_keeps_count_chunks_of_small_items(self) -> None:
+        items = [{'type': 'Npc', 'id': f'n{i}', 'en': 'Guard'} for i in range(85)]
+        self.assertEqual([len(p) for p in mod_batch.packed(items, 40)], [40, 40, 5])
+
+    def test_packed_stops_a_chunk_at_the_byte_budget(self) -> None:
+        """A chunk file holds at most CHUNK_BYTES, unless one item alone is
+        larger: that item is a chunk of its own, whole."""
+        sizes = [250, 250, 250, 2000, 100, 100]
+        items = [{'type': 'names', 'id': f'Book:b{i}', 'en': 'x' * n}
+                 for i, n in enumerate(sizes)]
+        err = io.StringIO()
+        with patch.object(mod_batch, 'CHUNK_BYTES', 1000), contextlib.redirect_stderr(err):
+            pieces = mod_batch.packed(items, 40)
+            paths = mod_batch.write_pieces(self.root / 'b.json', items, pieces)
+        self.assertEqual(err.getvalue().splitlines(),
+                         ['batch extract: b.001.json holds names:Book:b3 alone, 2 kB, '
+                          'over the 1 kB budget'])
+        self.assertEqual([[i['id'][5:] for i in p] for p in pieces],
+                         [['b0', 'b1', 'b2'], ['b3'], ['b4', 'b5']])
+        for part, path in zip(pieces, paths):
+            size = path.stat().st_size
+            self.assertEqual(size, mod_batch.FRAME_BYTES + sum(map(mod_batch.item_bytes, part)))
+            self.assertTrue(size <= 1000 or len(part) == 1)
+        self.assertEqual(json.loads(paths[1].read_text()), [items[3]])
+        # The budget alone closes a chunk of small items.
+        small = [{'type': 'names', 'id': f'Book:b{i}', 'en': 'x' * 400} for i in range(3)]
+        with patch.object(mod_batch, 'CHUNK_BYTES', 1000):
+            self.assertEqual([[i['id'][5:] for i in p] for p in mod_batch.packed(small, 40)],
+                             [['b0', 'b1'], ['b2']])
+
     def test_spell_batch_tells_two_literals_of_one_script_apart(self) -> None:
         items = [{'type': 'Script', 'id': 's', 'field': 'text:literal', 'es_new': es,
                   'meta': {'english': en}} for en, es in (('A.', 'Uno.'), ('B.', 'Dos.'))]

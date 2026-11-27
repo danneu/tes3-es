@@ -97,7 +97,9 @@ factions. Write their `clash-keep` rows once the drafts ship every
 record E15 counts (plan/261126-1044/FU22). A new TR version is pinned
 with `just mod-pin` while the outgoing file is still in place: it
 reports each string the version changes, adds or removes with the
-outgoing Spanish, and batch items carry that evidence (TOOL-0657). Next:
+outgoing Spanish, and batch items carry that evidence (TOOL-0657). A mod
+layer's batch chunk stops at a size budget, so a large shared name, such
+as TD's `Book:<Placeholder>`, is a chunk of its own (TOOL-0660). Next:
 plan/261126-1044/C14, a batch run that needs the owner's go-ahead; the
 doc's task ledger holds the rest.
 

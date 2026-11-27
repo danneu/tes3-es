@@ -308,6 +308,7 @@ cites.
 - A mod plugin with no record, no `.cel` rows and no errata ships nowhere. (TOOL-0637)
 - A mod object's name neither its own entry nor its partner gives takes its `names` row, a mod ancestor's, or core's one rendering of that kind (an Npc's by sex); a row departing from those says why; an unnoted entry gives what its record would take without it. (TOOL-0649)
 - A mod layer's batch gives a shared name one `names` item per English name and kind, with all its records; apply writes it as the layer's row, nothing when it equals what the name shows without one, and a record that must differ as an `own` entry with its reason. (TOOL-0659)
+- A mod layer's batch chunk stops at its item count or `CHUNK_BYTES` of file, whichever comes first; a larger item is a chunk alone, whole, and extract names it. `units` extracts the whole selection before it cuts chunks first..last. (TOOL-0660)
 - `load-order` replays each English mod anywhere before its overlay, alone and as a set (together if sharing a record): each ends as the declared one where our files write, bar order across named speakers. Overlay lines keep prev_id order. Each layer and the set, with every errata, end as the log judged. (TOOL-0614, TOOL-0617, TOOL-0621, TOOL-0625)
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks README and Nexus; `just release` checks Nexus's example load order. (TOOL-0615, TOOL-0616)
 - A mod's Say plays another file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file its Say N plays. (TOOL-0610)

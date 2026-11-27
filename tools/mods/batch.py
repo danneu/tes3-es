@@ -49,7 +49,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          (plan/261126-1044/D6): type `names`, id `<kind>:<English>`, its
          `records` each with its context, the `others` of that name the row
          does not decide, `shared` (what the name takes with no row of the
-         layer) and the layer's `row` (`name_item`).
+         layer) and the layer's `row` (`name_item`). With `--chunk N` the
+         items also go into chunks of at most N items whose file stays
+         within CHUNK_BYTES; an item larger than that is a chunk of its
+         own, never cut (`packed`).
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -106,6 +109,11 @@ TWINS = 8    # core twins an item shows at most
 # layer's `names` table; its id is `<kind>:<English>`, so `Type:id` is the
 # row's location in the text gates (tools/mods/store.py#own_texts).
 NAMES_TYPE = mod_store.NAMES_LOCATION
+# The most bytes a chunk file holds, unless one item alone is larger: about
+# the 95th percentile of the chunks writers took in past runs, so the cap
+# binds only on chunks of large items, such as a `names` item with many
+# records (plan/261126-1044/FU27, TOOL-0660).
+CHUNK_BYTES = 150_000
 
 
 # --- extract ------------------------------------------------------------------------
@@ -344,25 +352,83 @@ def shared_names(strings: list[generate.Resolved], source: dict[str, Record]
     return members, others
 
 
-def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None) -> list[Path]:
-    """The batch file, and with `chunk` its chunks `<stem>.NNN.json`."""
+def dumped_items(part: list[dict[str, Any]]) -> str:
+    """A batch file's text."""
+    return json.dumps(part, indent=1, ensure_ascii=False) + '\n'
+
+
+# A file `dumped_items` writes is FRAME_BYTES plus each item's `item_bytes`:
+# the brackets and line breaks around the list, less the one separator its
+# last item lacks.
+FRAME_BYTES = 2 * len(dumped_items([{}])) - len(dumped_items([{}, {}]))
+
+
+def item_bytes(item: dict[str, Any]) -> int:
+    """The bytes an item adds to a file `dumped_items` writes: its text
+    inside the list and the separator after it."""
+    return len(dumped_items([item]).encode('utf-8')) - FRAME_BYTES
+
+
+def packed(items: list[dict[str, Any]], count: int) -> list[list[dict[str, Any]]]:
+    """The items in order, cut into chunks of at most `count` items whose
+    file holds at most CHUNK_BYTES; an item larger than that is a chunk of
+    its own, whole (plan/261126-1044/FU27)."""
+    pieces: list[list[dict[str, Any]]] = []
+    part: list[dict[str, Any]] = []
+    size = FRAME_BYTES
+    for item in items:
+        weight = item_bytes(item)
+        if part and (len(part) >= count or size + weight > CHUNK_BYTES):
+            pieces.append(part)
+            part, size = [], FRAME_BYTES
+        part.append(item)
+        size += weight
+    if part:
+        pieces.append(part)
+    return pieces
+
+
+def write_pieces(out: Path, items: list[dict[str, Any]],
+                 pieces: list[list[dict[str, Any]]]) -> list[Path]:
+    """The batch file, and each piece as a chunk `<stem>.NNN.json`; names
+    a chunk whose one item alone outgrows the budget."""
     def dump(path: Path, part: list[dict[str, Any]]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(part, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        path.write_text(dumped_items(part), encoding='utf-8')
     dump(out, items)
     chunks: list[Path] = []
-    if chunk:
-        for number, start in enumerate(range(0, len(items), chunk)):
-            path = out.with_name(f'{out.stem}.{number:03d}.json')
-            dump(path, items[start:start + chunk])
-            chunks.append(path)
+    for number, part in enumerate(pieces):
+        path = out.with_name(f'{out.stem}.{number:03d}.json')
+        dump(path, part)
+        chunks.append(path)
+        size = path.stat().st_size
+        if len(part) == 1 and size > CHUNK_BYTES:
+            print(f'batch extract: {path.name} holds {part[0]["type"]}:{part[0]["id"]} alone, '
+                  f'{size // 1000} kB, over the {CHUNK_BYTES // 1000} kB budget', file=sys.stderr)
     return chunks
+
+
+def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None) -> list[Path]:
+    """The batch file, and with `chunk` its chunks `<stem>.NNN.json`, each of
+    at most `chunk` items and CHUNK_BYTES (`packed`)."""
+    return write_pieces(out, items, packed(items, chunk) if chunk else [])
 
 
 def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Path,
                   chunk: int | None, context: bool = True, types: set[str] | None = None,
                   limit: int | None = None) -> list[Path]:
-    """Items for the strings the rows name, fresh; returns the chunk paths."""
+    """Items for the strings the rows name, fresh, written to `out` and with
+    `chunk` its chunks (`write_items`); returns the chunk paths."""
+    items = items_for(layout, layer, rows, context, types, limit)
+    chunks = write_items(out, items, chunk)
+    print(f'batch extract: {len(items)} items -> {out}'
+          + (f', {len(chunks)} chunks' if chunk else ''))
+    return chunks
+
+
+def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: bool = True,
+              types: set[str] | None = None, limit: int | None = None) -> list[dict[str, Any]]:
+    """Items for the strings the rows name, fresh, in the rows' order."""
     name = layout.layer(layer).id
     parent = layout.layer(name).parent or ''
     maps = Maps(layout, name)
@@ -420,12 +486,11 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
             break
     if context:
         add_audience(name, items)
-    chunks = write_items(out, items, chunk)
-    print(f'batch extract: {len(items)} items -> {out}' + (f', {len(chunks)} chunks' if chunk
-                                                          else '')
-          + (f', {len(grouped)} of them shared names' if grouped else '')
-          + (f'; {missing} rows name no string' if missing else ''))
-    return chunks
+    if grouped or missing:
+        print('batch extract: ' + ', '.join(
+            ([f'{len(grouped)} items are shared names'] if grouped else [])
+            + ([f'{missing} rows name no string'] if missing else [])))
+    return items
 
 
 def add_audience(layer: str, items: list[dict[str, Any]]) -> None:

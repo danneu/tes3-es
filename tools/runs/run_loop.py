@@ -15,7 +15,8 @@ never cites a file that is gone (plan/261020-0900/I6). It runs
 make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
 workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `tools.mods.strings units` instead: the strings `--kinds`, `--types` and
-`--reasons` select, chunks first..last (1-based, 40 strings each), named
+`--reasons` select, chunks first..last (1-based, cut by item count and
+size, tools/mods/batch.py#packed), named
 after the prefix; the run's units are its chunks. That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 

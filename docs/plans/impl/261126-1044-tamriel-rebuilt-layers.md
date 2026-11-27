@@ -542,12 +542,16 @@ release folder names may change before the first draft.
   lines, while the TR install the checks judge loads them before TD's
   (`tools/layout.py#Tree.installed`). TD's notes (C24) must say the riders
   stay above the TR block and Expansion Delay's line moves below it.
-- FU27. `units` counts a `names` item as one of its 40 per chunk, however
+- [x] FU27. `units` counts a `names` item as one of its 40 per chunk, however
   many records it holds, so a chunk with a few large names can outgrow a
   writer's context: TD's `Book:<Placeholder>` alone holds 394 records in
   138 KB (FU12's note). Weigh chunks by records, or show the context of
   only some records of a large name, before C14's run
-  (`tools/mods/strings.py#units`).
+  (`tools/mods/strings.py#units`). Done (TOOL-0660): a mod layer's chunk
+  stops at a byte budget as well as its item count, and an item over it
+  is a chunk alone, whole. TD's names went from 206 chunks (largest
+  268 KB) to 210 (largest 181 KB, `<Placeholder>` alone), Mainland's from
+  361 (256 KB) to 362 (145 KB).
 
 ## Commit progress
 

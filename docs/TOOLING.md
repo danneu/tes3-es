@@ -1788,3 +1788,11 @@ Rule: on a mod layer, `batch extract` gives an object name the shared sources de
 Why: apply gave each record its own entry, so C14's names pass would have filled no row (plan/261126-1044/RI6).
 
 Rejected: one item per record writing the row, which lets records of one name disagree in a batch.
+
+## TOOL-0660. A mod layer's chunk stops at a size budget (2026-11-27, plan/261126-1044/FU27)
+
+Rule: a mod layer's batch chunk holds at most its item count and at most `tools/mods/batch.py#CHUNK_BYTES` of file; an item larger than that is a chunk of its own, never cut, and extract names it (`tools/mods/batch.py#packed`). `units` extracts the whole selection before it cuts chunks first..last. Core's `extract --chunk` is unchanged.
+
+Why: a `names` item carries every record of its name with context, so 40 of them reached 268 KB in Tamriel_Data. The budget is about the 95th percentile of the chunks writers took in past runs (146 KB).
+
+Rejected: counting records, a proxy for bytes; showing only some records' context, since a writer must see every use of a name; the budget on core, whose chunks writers handle as they are.
