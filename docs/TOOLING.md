@@ -1764,3 +1764,11 @@ Rule: the `load-order` of each set's last layer (`tools/layout.py#Tree.members`)
 Why: a build tests its own chain, so PfP and Mainland could together let one NPC answer both halves of a split while each passes alone.
 
 Rejected: the test in a build, which may read another layer's stale records; a check job of its own, which would load the last layer's maps in another process.
+
+## TOOL-0657. A re-pin is judged against the outgoing English (2026-11-26, plan/261126-1044/D12)
+
+Rule: on a layer with a pin, `just mod-pin` first compares the new file with the outgoing one, still in place (tools/mods/repin.py#compare). It lists each string changed, added or removed; a change shows its outgoing English, the Spanish a fresh build of the outgoing pin gives it, and its new English. English one record leaves and another now says, of one type and field, is a move candidate, `unique` when one record of each file says it. Reports stay in `tmp/<layer>/repin/`; `--dry-run` only prints. `batch extract` puts a string's evidence on its item as `repin` until own Spanish translates it, a unique move with its source's Spanish and record. Nothing is carried.
+
+Why: a fingerprint cannot give back the words a stale string translated (plan/261126-1044/E13).
+
+Rejected: carrying a unique move automatically; a committed report, which would commit the mod's English.

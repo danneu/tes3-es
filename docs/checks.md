@@ -774,10 +774,13 @@ has:
   wherever they name the mod with one.
 - Report: none.
 - Fix: place it with `just mod-fetch <layer> <file>`; a new version is
-  pinned with `just mod-pin <layer> <file>`. A text that names another
-  version: type the pin's.
+  pinned with `just mod-pin <layer> <file>` while the outgoing file is
+  still in place, and only then fetched. The pin prints each string the
+  version changes, adds or removes, with the outgoing English and Spanish,
+  and keeps that report in `tmp/<layer>/repin/` for the review; `--dry-run`
+  only prints. A text that names another version: type the pin's.
 - Keep: none.
-- Rule: TOOL-0480, TOOL-0616.
+- Rule: TOOL-0480, TOOL-0616, TOOL-0657.
 
 ### `pack`
 

@@ -10,7 +10,7 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          string in the core items' shape:
 
            {"type", "id", "field", "en", "es", "flags", "protect", "twins",
-            "meta", "context", "record_note"?, "term_reasons"?}
+            "meta", "context", "record_note"?, "term_reasons"?, "repin"?}
 
          `type` and `id` name the record the plugin emits (core's id; the
          mod's own for a record core lacks); `field` is the text field, or
@@ -27,8 +27,16 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          twin whose English differs in format shows it as `en`. `meta` identifies the string for apply
          (`key`, `english`, `topic` of an INFO) and carries `record` (the
          mod's pin key), `reason`, `core_en` and `core_es`; the workflow
-         copies it into its output. `context.source` is the mod's record
-         without its text fields (a Script's whole English text instead), so
+         copies it into its output. A string a re-pin changed, or an own
+         string it left stale, carries `repin` (tools/mods/repin.py#Evidence)
+         until own Spanish translates it again: the outgoing version,
+         English, Spanish and how the build gave it (`from`, `en_old`,
+         `es_old`, `status_old`); a string a move may have brought carries
+         `moved_from`: the candidate records, `unique`, and only for a
+         unique move the source's Spanish, reason and outgoing record
+         (`es`, `status`, `context`). Nothing is carried: the writer
+         reuses that Spanish only after reading both records' context.
+         `context.source` is the mod's record without its text fields (a Script's whole English text instead), so
          the writer sees what the string belongs to; a spoken line's
          `context.audience` says who hears it in each shipped build
          (`add_audience`). A Topic, Greeting or
@@ -73,7 +81,8 @@ from tools.checks import typography
 from tools.edit import batch as edit_batch
 from tools.links import linkmap
 from tools.layout import Tree, tree
-from tools.mods import generate, source as mod_source, store as mod_store, strings as mod_strings
+from tools.mods import (generate, repin as mod_repin, source as mod_source, store as mod_store,
+                        strings as mod_strings)
 from tools.mods.renames import Maps
 from tools.tree import notes as tree_notes
 from tools.tree.protect import engine_fold
@@ -190,7 +199,8 @@ def pair_of(found: generate.Resolved, current: dict[tuple[str, str, str], genera
 
 def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store,
             twins: Twins, layer: str,
-            terms: bool, pair: dict[str, str] | None = None) -> dict[str, Any]:
+            terms: bool, pair: dict[str, str] | None = None,
+            evidence: mod_repin.Evidence | None = None) -> dict[str, Any]:
     where = found.where
     reason = mod_strings.REASONS.get(found.status, found.status)
     es = shown_es(found)
@@ -210,6 +220,15 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
         item['twin_of'] = where.twin_of
     if pair is not None:
         item['pair'] = pair
+    if evidence is not None:
+        literal = found.field.endswith(mod_store.LITERAL)
+        own = None if literal else store.field(where.key, found.field)
+        reviewed = (store.literal(where.key, found.field.removesuffix(mod_store.LITERAL),
+                                  found.english) is not None if literal
+                    else own is not None and own.english == mod_store.fingerprint(found.english))
+        repinned = evidence.item(where.record, found.field, found.english, own, reviewed)
+        if repinned is not None:
+            item['repin'] = repinned
     note = store.notes.get(where.key)
     if note:
         item['record_note'] = {'owner': where.shown, 'note': note}
@@ -250,7 +269,9 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     current = {(engine_fold(mod_store.show_key(s.where.key)), s.field, s.english): s
                for s in resolved}
     halves = halves_of(resolved)
-    source = {key: rec for key, rec in mod_source.keyed(mod_source.load(layout, name).records)}
+    pinned = mod_source.load(layout, name)
+    source = {key: rec for key, rec in mod_source.keyed(pinned.records)}
+    evidence = mod_repin.evidence(layout, name, pinned.pin)
     store = mod_store.read(layout, name)
     twins = core_twins(layout, parent)
     spoken: Any = None
@@ -266,7 +287,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
         if types and found.where.type.lower() not in types:
             continue
         item = item_of(found, source.get(found.where.record), store, twins, name,
-                       context, pair_of(found, current, halves))
+                       context, pair_of(found, current, halves), evidence)
         if is_spoken(found):
             if spoken is None:
                 spoken = linkmap.mod_spoken(name, made.placed, spoken_strings(made), maps)

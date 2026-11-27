@@ -80,6 +80,7 @@ as `--layer <id>`; the default is `core`.
     just nexus-clip <shot> [...]    # a Nexus video shot, recorded in OpenMW (macOS)
     just nexus-reel                 # the Nexus video, joined from every shot's clip
     just mod-fetch <layer> <file>   # place a mod layer's pinned English mod
+    just mod-pin <layer> <file>     # pin its new version, against the outgoing one (TOOL-0657)
     just check [layer]              # the full check set: a release, a ratchet change
     just check-quick [layer]        # the set, reusing results whose inputs are unchanged
     just precommit                  # check-quick, then just changed: run before a commit

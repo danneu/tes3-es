@@ -521,7 +521,7 @@ release folder names may change before the first draft.
     over the whole TR set with PfP and Expansion Delay (D3): C4 reads one
     layer's chain, so PfP and Mainland could together let one NPC answer
     both halves of a split while each passes alone.
-- [ ] C13. feat(mods): re-pin against the outgoing English
+- [x] C13. feat(mods): re-pin against the outgoing English
 - [ ] C14. Names, terms and topic registries settled from TD to Factions
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [ ] C15. Cell names settled across the chain
@@ -957,3 +957,38 @@ release folder names may change before the first draft.
   Mainland 107.9 and 192.4, Factions 330.9 and 497.0, all from the combined
   replay of the ancestors. Core's set: `set_answers` adds 1.25 s to
   masterindex's `load-order` (37.0 s, 30.6 to 36.3 in recent runs).
+- C13. The outgoing English is the pinned file still in place, read before
+  the new pin is written; its Spanish is a fresh generator run on it
+  (`tools/mods/source.py#outgoing_changes`), so a re-pin needs the outgoing
+  build to work and costs one generator run. The order is pin, then fetch;
+  `fetch` already refuses a file the pin does not name. Rejected: the last
+  build's strings report, which may be older than the store; the kept
+  `<layer>@<version>/` folder of E1, which nothing guarantees exists.
+- C13. D12's "where it keeps the outgoing English" is one report per
+  re-pin under `tmp/<layer>/repin/`, named by both sha256s, never deleted
+  by a tool, an empty one included. It cannot go into git: it holds the
+  mod's English. `batch extract` walks the chain of reports back from the
+  current pin, so a string keeps the evidence of the re-pin that last
+  changed it across later re-pins, until own Spanish translates it again.
+  A stale own field takes the English its Spanish translates by its
+  fingerprint, from any report; a string changed twice before anyone
+  translated it takes the last outgoing Spanish it had (both found in
+  review). A dry run writes no report, so no pin never made joins a chain.
+- C13. A move candidate is English a removed or changed record leaves and
+  an added or changed record now says, in one field of one record type;
+  it is unique only when one record of each file says it, unchanged ones
+  counted. The batch item shows a unique one's Spanish and its outgoing
+  record without its text, which no later tool can read, and only the
+  records of an ambiguous one; nothing writes the store, so a move is
+  carried only by a reviewed batch (D12, all found in review). A
+  script's literals pair as a change only one for one; otherwise each is
+  added or removed, since pairing by order offered one literal's Spanish
+  for another (found in review). A literal that
+  moves within its script is no change.
+- C13. On real data, a dry run from each pinned 26.11.19 file back to
+  `references/mods/tamriel-rebuilt@26.11.01/` finds one string each, the
+  header description ("Main File v. 26.11a" against 26.11.01's "v. 26.11",
+  Factions' "Faction File v26.11a"), as F17 found; neither draft has its
+  Spanish yet. PO9, this machine: Factions 36 s, Mainland 72 s, the
+  26.11.01 dump (tes3conv) and the outgoing generator run included. No
+  check reads a report, and `batch extract` reads only the layer's own.

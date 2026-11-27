@@ -90,8 +90,12 @@ on the whole set (TOOL-0656). Its `layer-clash` finds 20 clashes, none
 with a verdict yet: TD with PfP on 10 lines and 2 factions, TD with
 Expansion Delay on 4 Solstheim lines, Factions with PfP on 2 lines and 2
 factions. Write their `clash-keep` rows once the drafts ship every
-record E15 counts (plan/261126-1044/FU22). Next: plan/261126-1044/C13;
-the doc's task ledger holds the rest.
+record E15 counts (plan/261126-1044/FU22). A new TR version is pinned
+with `just mod-pin` while the outgoing file is still in place: it
+reports each string the version changes, adds or removes with the
+outgoing Spanish, and batch items carry that evidence (TOOL-0657). Next:
+plan/261126-1044/C14, a batch run that needs the owner's go-ahead; the
+doc's task ledger holds the rest.
 
 ## Open owner calls
 

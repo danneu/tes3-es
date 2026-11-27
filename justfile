@@ -661,6 +661,7 @@ nexus-reel:
 mod-fetch layer file readme="":
     python3 -m tools.mods.source fetch --layer {{layer}} "{{file}}" {{ if readme == "" { "" } else { quote(readme) } }}
 
-# Pin a placed source: its hash, size and record fingerprints
+# Pin a mod's new version: its hash, size and record fingerprints, after
+# comparing its strings with the outgoing file still in place (TOOL-0657)
 mod-pin layer file *args:
     python3 -m tools.mods.source pin --layer {{layer}} "{{file}}" {{args}}

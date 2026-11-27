@@ -11,14 +11,19 @@ what those bytes convert to.
 
 Usage:
     python3 -m tools.mods.source fetch --layer ID <plugin or download> [<readme>]
-    python3 -m tools.mods.source pin --layer ID <file> [--page URL] [--version V]
+    python3 -m tools.mods.source pin --layer ID <file> [--page URL] [--version V] [--dry-run]
 
 `fetch` checks a file the person downloaded against the pin, puts it (and
 the readme, when given) in place and dumps it; on a mismatch it names the
 records added, removed or changed. Given the whole download instead (an
 archive or its unpacked folder), it finds the plugin and readme in it and
 also places every file beside the plugin, the mod's meshes and textures. `pin` rewrites the pin from a file, for
-a new mod version; `mod-coverage` then names the own strings it made stale.
+a new mod version. With a pin already there, it first compares the file
+against the outgoing English, which must still be in place, and reports
+each string it changes, adds or removes with the outgoing Spanish
+(tools/mods/repin.py); `--dry-run` only prints that. `mod-coverage` then
+names the own strings the new pin made stale, and `batch extract` shows
+each one's outgoing English and Spanish.
 """
 from __future__ import annotations
 
@@ -394,10 +399,19 @@ def fetch(layout: Tree, layer: str, path: Path, readme: Path | None) -> int:
 
 
 def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str | None,
-          readme: str | None) -> int:
+          readme: str | None, dry_run: bool = False) -> int:
+    """Pin `path`. A layer with a pin is first compared against the
+    outgoing English, its pinned file in place (tools/mods/repin.py): the
+    strings it changes, adds and removes, with the Spanish the outgoing
+    build gives them, are printed and, unless `dry_run`, written to the
+    re-pin report before the pin is replaced. A dry run writes no pin or
+    report."""
+    from tools.mods import repin as mod_repin
     place = layout.place(layer, 'mod-source')
     old = read_pin(place) if place.is_file() else None
-    sha, found = candidate(layout, layer, path)
+    sha = file_sha(path)
+    records = dumped(layout, layer, path, sha)
+    found = fingerprints(records)
     new = Pin(file=path.name, page=page or (old.page if old else ''),
               version=version or (old.version if old else ''), sha256=sha,
               size=path.stat().st_size,
@@ -406,12 +420,40 @@ def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str |
     if not new.page or not new.version:
         print('pin: give --page and --version for a new pin', file=sys.stderr)
         return 1
-    write_pin(place, new)
+    entries: list[Any] = []
     if old is not None:
-        for line in changes(old.records, found).lines():
+        if old.sha256 == sha:
+            print(f'pin: {path.name} is the pinned file; nothing to compare')
+        else:
+            entries = outgoing_changes(layout, layer, records)
+    if not dry_run:
+        if old is not None and old.sha256 != sha:
+            # Even an empty report links the chain `repin.evidence` walks.
+            report = mod_repin.report_path(layout, layer, old, new)
+            mod_repin.write_report(report, layer, old, new, entries)
+            print(f'pin: wrote {report.relative_to(layout.root)}')
+        write_pin(place, new)
+    if old is not None:
+        for line in changes(old.records, found).lines() + mod_repin.lines(entries):
             print(f'pin: {line}')
-    print(f'pin: {place.relative_to(layout.root)} pins {new.file} ({len(found)} records)')
+        print(f'pin: strings from {old.version} to {new.version}: {mod_repin.counts(entries)}')
+    verb = 'would pin' if dry_run else 'pins'
+    print(f'pin: {place.relative_to(layout.root)} {verb} {new.file} ({len(found)} records)')
     return 0
+
+
+def outgoing_changes(layout: Tree, layer: str, records: list[Record]) -> list[Any]:
+    """The re-pin's strings against the outgoing pin's file in place
+    (`load`, so a missing or other file is the SourceError that says how to
+    fetch it) and the Spanish a fresh generator run gives it."""
+    from tools.mods import generate, repin as mod_repin, strings as mod_strings
+    outgoing = load(layout, layer)
+    try:
+        resolved = mod_strings.resolve(layout, layer)
+    except generate.GenerateError as error:
+        raise SourceError(f'the outgoing build fails, so its Spanish cannot be shown: {error}') \
+            from error
+    return mod_repin.compare(outgoing.records, records, mod_repin.outgoing_spanish(resolved))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -427,13 +469,16 @@ def main(argv: list[str] | None = None) -> int:
     put.add_argument('--page')
     put.add_argument('--version')
     put.add_argument('--readme')
+    put.add_argument('--dry-run', action='store_true',
+                     help='compare against the outgoing English; write nothing')
     args = parser.parse_args(argv)
     layout = tree()
     try:
         layer = layout.layer(args.layer).id
         if args.command == 'fetch':
             return fetch(layout, layer, args.file, args.readme)
-        return repin(layout, layer, args.file, args.page, args.version, args.readme)
+        return repin(layout, layer, args.file, args.page, args.version, args.readme,
+                     args.dry_run)
     except (SourceError, ValueError, OSError) as error:
         print(f'{args.command}: {error}', file=sys.stderr)
         return 1
