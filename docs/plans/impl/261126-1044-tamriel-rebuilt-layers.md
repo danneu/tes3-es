@@ -441,10 +441,32 @@ release folder names may change before the first draft.
   on a clean exit, so no check log shows them; decide whether a check
   should print or gate them. Done: the owner chose print, never gate
   (2026-11-26); the door copies them to each check's stderr log (TOOL-0583).
-- FU12. `batch-apply` writes an object name as an own entry on its record
+- [x] FU12. `batch-apply` writes an object name as an own entry on its record
   (`tools/mods/batch.py`), so C14's names pass would give each record its
   own entry; it needs extract and apply to write one `names` row per
-  English name and kind.
+  English name and kind. Done (TOOL-0659): a name the shared sources decide
+  is one `names` item with all its records, and apply writes the row.
+  - The item holds the records that reach the lookup now
+    (`Resolved.shared`). So the row it writes always has a taker, and
+    FU14's case cannot arise from it: a record that a refusal stopped
+    before its name lookup is not among them, and is not counted. Apply
+    refuses an answer whose `own` entries cover every record, since that
+    row would have no taker. A record with a stale own entry stays an item
+    of its own: its entry comes before the row. FU13's prune could delete
+    such an entry once its row exists. FU15 and FU16 concern cells, not
+    object names. A record whose partner lookup fails for another reason
+    (`tools/mods/generate.py#Texts.spanish`, `raise failed`) is in neither
+    `records` nor `others`. It takes the row unseen once that refusal is
+    fixed. A batch can add or restate an own entry through `own`, but not
+    remove one: a noted entry stays among `others`, and `prune` keeps it.
+    Only a store edit returns that record to the row.
+  - On real data, `tamriel-data`'s 13,156 name strings that need Spanish
+    became 8,219 items (containers 2,026 to 478). Its 4,718 container
+    names that take core's rendering became 51 items. The largest item
+    is `Book:<Placeholder>`, with 394 records in 138 KB. A dry run of
+    hand-written answers gave two rows, one own entry and one no-op
+    (`Crate`, core's "Caja"). An unnoted departure from core's "Cofre"
+    failed, and so did an own entry on every record.
 - FU13. `prune` leaves an own entry on a name that says what its shared
   source says (pfp has 178, firemoth 8): D6 translates a name once, so it
   could delete them (`tools/mods/generate.py#prune`).
@@ -520,6 +542,12 @@ release folder names may change before the first draft.
   lines, while the TR install the checks judge loads them before TD's
   (`tools/layout.py#Tree.installed`). TD's notes (C24) must say the riders
   stay above the TR block and Expansion Delay's line moves below it.
+- FU27. `units` counts a `names` item as one of its 40 per chunk, however
+  many records it holds, so a chunk with a few large names can outgrow a
+  writer's context: TD's `Book:<Placeholder>` alone holds 394 records in
+  138 KB (FU12's note). Weigh chunks by records, or show the context of
+  only some records of a large name, before C14's run
+  (`tools/mods/strings.py#units`).
 
 ## Commit progress
 

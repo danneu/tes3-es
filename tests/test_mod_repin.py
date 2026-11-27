@@ -253,11 +253,13 @@ class EvidenceTests(Fixture):
                           evidence['es'], evidence['status']),
                          ('1.0', ['DialogueInfo:kept:k2'], True, 'Dos, del mod.', 'own'))
         self.assertEqual(evidence['context']['source']['id'], 'k2')
-        for ghost in ('cid', 'dan'):
-            item = items[f'Npc:{ghost} name Ghost']
-            self.assertEqual(item['repin'], {'from': '1.0', 'moved_from': {
+        # The two ghosts share one item of their name (FU12), each with its evidence.
+        item = items['names:Npc:male:Ghost name Ghost']
+        self.assertEqual(item['es'], '')    # no ghost acquires Ann's Spanish
+        self.assertEqual([r['id'] for r in item['records']], ['cid', 'dan'])
+        for record in item['records']:
+            self.assertEqual(record['repin'], {'from': '1.0', 'moved_from': {
                 'records': ['Npc:ann'], 'unique': False}})
-            self.assertEqual(item['es'], '')    # no ghost acquires Ann's Spanish
 
     def test_a_string_its_own_spanish_translates_again_has_no_evidence(self) -> None:
         self.repinned()

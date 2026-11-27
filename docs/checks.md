@@ -751,7 +751,9 @@ spanish, note), a mod ancestor's, or core's one rendering; the build stops
 on a row no record takes, a row that repeats or departs without a note
 from what an ancestor or core gives, and an own entry on a name with no
 `_note` that says other than its record would without it (its partner's
-Spanish, else the shared source; tools/mods/names.py, TOOL-0649). The
+Spanish, else the shared source; tools/mods/names.py, TOOL-0649). A batch
+writes such a name as the row, from one item per name and kind, and a
+record that must differ as an own entry with its reason (TOOL-0659). The
 run's build jobs are the layer's recorded rebuild: `build` runs only when
 the records are stale (TOOL-0578), then seals their record, and passes unrun when they are
 current; `pack` does the same for the plugin file (TOOL-0588), and

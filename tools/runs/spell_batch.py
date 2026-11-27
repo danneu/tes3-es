@@ -77,6 +77,22 @@ def target(item: Any) -> dict[str, str]:
     return ref
 
 
+def own_targets(item: JsonObject) -> list[tuple[dict[str, str], tuple[str, ...], str]]:
+    """The own entries a mod layer's `names` item writes, each at its record
+    (`own[].key`, `Type:id`), with its Spanish."""
+    out: list[tuple[dict[str, str], tuple[str, ...], str]] = []
+    for own in item.get('own') or []:
+        if not isinstance(own, dict) or not isinstance(own.get('es_new'), str):
+            raise ValueError('an own entry requires es_new text')
+        rtype, _sep, rid = str(own.get('key', '')).partition(':')
+        if not rtype or not rid:
+            raise ValueError(f"an own entry's key must be Type:id: {own.get('key')!r}")
+        ref = dict(scope='core', type=rtype, id=rid, field=str(item.get('field')))
+        out.append((ref, ('core', rtype.lower(), rid.lower(), ref['field'].lower(), ''),
+                    own['es_new']))
+    return out
+
+
 def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) -> JsonObject:
     """Check complete proposals with the corpus rules (the word lists and the
     deliberate misspellings), then recheck input bytes."""
@@ -112,19 +128,22 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
             if key in seen:
                 raise ValueError(f'duplicate batch target: {ref}')
             seen.add(key)
-            # Located as `spell` locates the record: `Type:id`, or a bare
-            # `Header` (tools/mods/store.py#own_texts).
-            loc = f"{ref['type']}:{ref['id']}" if ref['id'] else ref['type']
-            if spell.align.listed_key(loc.lower(), skip) is not None:
-                skipped.append(ref)
-                continue
-            for word in (w for piece in shown(ref, item['es_new']) for w in spell.tokens(piece)):
-                if spell.fold(word) in allow:
+            # A mod layer's `names` item also writes an own entry for each
+            # record of its `own` (tools/mods/batch.py#name_answer).
+            for at, where, text in [(ref, key, item['es_new'])] + own_targets(item):
+                # Located as `spell` locates the record: `Type:id`, or a bare
+                # `Header` (tools/mods/store.py#own_texts).
+                loc = f"{at['type']}:{at['id']}" if at['id'] else at['type']
+                if spell.align.listed_key(loc.lower(), skip) is not None:
+                    skipped.append(at)
                     continue
-                counts[word] += 1
-                entry: JsonObject = locations.setdefault(word, {}).setdefault(
-                    key, dict(target=ref, occurrences=0))
-                entry['occurrences'] += 1
+                for word in (w for piece in shown(at, text) for w in spell.tokens(piece)):
+                    if spell.fold(word) in allow:
+                        continue
+                    counts[word] += 1
+                    entry: JsonObject = locations.setdefault(word, {}).setdefault(
+                        where, dict(target=at, occurrences=0))
+                    entry['occurrences'] += 1
     bad: dict[str, list[str]] = spell.hunspell(sorted(counts))
     rows: list[JsonObject] = [dict(word=word, occurrences=counts[word],
                                  kind=spell.kind(word, suggestions), suggestions=suggestions,

@@ -30,9 +30,11 @@ A row of the `names` part is:
     note     why, when that is not plain; required where the row departs
              from what an ancestor's row or core gives.
 
-`table_problems` holds the layer's rows to the source, a fault even in a
-draft: a kind that names no object, a key twice, a row no record takes,
-one that repeats what the next source gives, and one that departs from it
+`batch apply` writes the rows (`update`), one per grouped item of
+tools/mods/batch.py. The English keeps any space at its ends, as the
+record spells it; the other columns are stripped. `table_problems`
+holds the layer's rows to the source, a fault even in a draft: a kind
+that names no object, a key twice, a row no record takes, one that repeats what the next source gives, and one that departs from it
 with no note. `entry_problems` holds the layer's own entries on names to
 the rule: an entry with no `_note` must say what its record would take
 without it (its partner's Spanish while their English is the same, else
@@ -139,8 +141,9 @@ def read(layout: Tree, layer: str) -> Table:
         where = f'{path.name}:{number}'
         if len(parts) != len(COLUMNS):
             raise NamesError(f'{where}: need ' + '<TAB>'.join(COLUMNS))
-        kind, english, spanish, note = (part.strip() for part in parts)
-        if not kind or not english or not spanish:
+        kind, spanish, note = (part.strip() for part in (parts[0], parts[2], parts[3]))
+        english = parts[1]
+        if not kind or not english.strip() or not spanish:
             raise NamesError(f'{where}: type, english and spanish are required')
         row = Row(kind, english, spanish, note, where)
         table.rows.append(row)
@@ -153,6 +156,29 @@ def read(layout: Tree, layer: str) -> Table:
             table.faults.append(f'{where}: {kind} {english!r}: a second row '
                                 f'(the first is {first.where})')
     return table
+
+
+def update(layout: Tree, layer: str, edits: dict[Key, tuple[str, str] | None]) -> None:
+    """Set each key's row to (spanish, note), or delete it for None: a row
+    of the key changes in place, a new one goes at the end, and every other
+    line stays as it is. A missing file starts with the header."""
+    path = layout.place(layer, 'names')
+    header = '# ' + '\t'.join(COLUMNS)
+    lines = (path.read_text(encoding='utf-8').splitlines() if path.is_file() else []) or [header]
+    left = dict(edits)
+    out = lines[:1]
+    for line in lines[1:]:
+        parts = line.split('\t')
+        key = (parts[0].strip(), parts[1]) if len(parts) == len(COLUMNS) else None
+        if key is None or key not in left or line.lstrip().startswith('#'):
+            out.append(line)
+            continue
+        edit = left.pop(key)
+        if edit is not None:
+            out.append('\t'.join((*key, *edit)))
+    out += ['\t'.join((*key, *edit)) for key, edit in left.items() if edit is not None]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text('\n'.join(out) + '\n', encoding='utf-8')
 
 
 @dataclass(frozen=True)

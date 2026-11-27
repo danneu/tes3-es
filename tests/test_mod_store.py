@@ -123,9 +123,12 @@ class BatchTests(Fixture):
             items = {(i['id'], i['field']): i for i in self.extract('name,line,literal')}
         # The reasons are the terms the layer's `lint` holds the string to.
         self.assertEqual(set(scopes), {'ed'})
-        ann, line = items[('ann', 'name')], items[('k2', 'text')]
-        self.assertEqual((ann['en'], ann['es'], ann['flags']), ('Ann', '', ['new']))
-        self.assertEqual(ann['context']['source']['race'], 'Breton')
+        # A name no partner gives is one item of its name and kind (FU12).
+        ann, line = items[('Npc:male:Ann', 'name')], items[('k2', 'text')]
+        self.assertEqual((ann['type'], ann['en'], ann['es'], ann['flags']),
+                         ('names', 'Ann', '', ['new']))
+        self.assertEqual([(r['id'], r['context']['source']['race']) for r in ann['records']],
+                         [('ann', 'Breton')])
         self.assertEqual((line['en'], line['es'], line['meta']['core_en'], line['meta']['topic']),
                          ('Kept two, fixed.', 'Dos.', 'Kept two.', 'kept'))
         literal = items[('scr', 'text:literal')]
@@ -136,22 +139,25 @@ class BatchTests(Fixture):
         self.make(self.records())
         items = self.extract('name,line,literal')
         answers = [self.answer(i, {'name': 'Ana', 'text': 'Dos, arreglado.'}.get(
-            i['field'], '¡Despierta!'), rationale='Ann is Ana in core.' if i['id'] == 'ann'
+            i['field'], '¡Despierta!'), rationale='Ann is Ana in core.' if i['field'] == 'name'
             else None) for i in items]
         for item in answers:
             if item['rationale'] is None:
                 del item['rationale']
         code, out, _err = self.apply(answers, dry=True)
         self.assertEqual(code, 0)
+        self.assertIn('names.tsv: + Npc:male\tAnn\tAna\tAnn is Ana in core.', out)
         self.assertIn('batch apply: 3 items would change, 0 no-ops, 0 warnings, '
                       'links.tsv -0 +0 rows (dry run)', out)
         self.assertEqual(list(mod_store.read(self.tree, 'ed').owned())[1:], [])
+        self.assertFalse(self.tree.place('ed', 'names').exists())
         self.assertEqual(self.apply(answers)[0], 0)
+        # The name is a row of the layer's `names` table, not an own entry.
         store = mod_store.read(self.tree, 'ed')
-        own = store.field(('Npc', 'ann'), 'name')
-        assert own is not None
-        self.assertEqual((own.spanish, own.english), ('Ana', mod_store.fingerprint('Ann')))
-        self.assertEqual(store.notes[('Npc', 'ann')], 'Ann is Ana in core.')
+        self.assertIsNone(store.field(('Npc', 'ann'), 'name'))
+        self.assertNotIn(('Npc', 'ann'), store.notes)
+        self.assertEqual(self.tree.place('ed', 'names').read_text(),
+                         '# type\tenglish\tspanish\tnote\nNpc:male\tAnn\tAna\tAnn is Ana in core.\n')
         made = {str(r.get('id')): r for r in generate.Generator(self.tree, 'ed').run().records}
         self.assertEqual(made['ann']['name'], 'Ana')
         self.assertEqual(made['k2']['text'], 'Dos, arreglado.')
@@ -393,13 +399,15 @@ class BatchTests(Fixture):
         cases = [(self.answer(items['text:literal'], 'Di "hola"'), 'no double quote'),
                  (self.answer(items['name'], 'Ana ă'), 'Windows-1252'),
                  (self.answer(items['name'], 'Ana “la”'), 'typography: quotes'),
-                 (self.answer(stale, 'Ana'), 'names no visible string')]
+                 (self.answer(stale, 'Ana'), "no record of the source takes the shared "
+                                             "Npc:male name 'Anne' now")]
         for item, message in cases:
             with self.subTest(message=message):
                 code, _out, err = self.apply([item])
                 self.assertEqual(code, 1)
                 self.assertIn(message, err)
         self.assertEqual(len(list(mod_store.read(self.tree, 'ed').owned())), 1)
+        self.assertFalse(self.tree.place('ed', 'names').exists())
 
     def aligned(self) -> None:
         """Core's aligned table: two names whose English differs from the
@@ -416,7 +424,7 @@ class BatchTests(Fixture):
         that differed by a double space (BM_WolfGiver) was no twin."""
         self.make(self.records())
         self.aligned()
-        ann = {i['id']: i for i in self.extract('name')}['ann']
+        ann = {i['id']: i for i in self.extract('name')}['Npc:male:Ann']
         self.assertEqual(ann['twins'], [
             {'type': 'Npc', 'id': 'ann1', 'topic': '', 'es': 'Ana A'},
             {'type': 'Npc', 'id': 'ann2', 'topic': '', 'en': 'Ann ', 'es': 'Ana B'},
@@ -525,6 +533,18 @@ class RunTests(Fixture):
         path.write_text(json.dumps(items))
         with patch.object(spell_batch.spell, 'hunspell', lambda words: {}):
             self.assertEqual(spell_batch.inspect([], [], [path])['items'], 2)
+
+    def test_spell_batch_reads_a_names_items_own_entries_at_their_records(self) -> None:
+        items = [{'type': 'names', 'id': 'Container:Barrel', 'field': 'name', 'es_new': 'Barril',
+                  'own': [{'key': 'Container:b2', 'es_new': 'Tonnel', 'rationale': 'r'}]}]
+        path = self.root / 'b.json'
+        path.write_text(json.dumps(items))
+        with patch.object(spell_batch.spell, 'hunspell',
+                          lambda words: {w: [] for w in words if w == 'Tonnel'}):
+            found = spell_batch.inspect([], [], [path])
+        [row] = found['unknown']
+        self.assertEqual((row['word'], [t['target']['id'] for t in row['targets']]),
+                         ('Tonnel', ['b2']))
 
     def test_spell_batch_reads_a_dialogue_lines_literal_whole(self) -> None:
         """Why it exists: a mod layer's Choice literal of a result script

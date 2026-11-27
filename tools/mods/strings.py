@@ -32,7 +32,9 @@ the strings, so a list is never older than the store:
            Spanish through a batch instead.
   units    the strings `list` selects, extracted as batch chunks of 40 for
            `just run prepare` (tools/runs/run_loop.py), chunks first..last
-           (1-based) of the selection; prints the chunk paths last.
+           (1-based) of the selection; prints the chunk paths last. The
+           names a `names` row decides count once per name and kind, as
+           `batch extract` gives them one item (tools/mods/batch.py).
 
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
@@ -181,11 +183,25 @@ def selection_of(args: argparse.Namespace) -> Selection:
     return Selection(split(args.kinds), split(args.types), reasons)
 
 
+def once_per_name(items: list[generate.Resolved]) -> list[generate.Resolved]:
+    """The strings, a name the shared sources decide (`Resolved.shared`)
+    by its first record alone: its item carries every record."""
+    seen: set[mod_names.Key] = set()
+    out: list[generate.Resolved] = []
+    for item in items:
+        if item.shared is not None:
+            if item.shared in seen:
+                continue
+            seen.add(item.shared)
+        out.append(item)
+    return out
+
+
 def units(layout: Tree, args: argparse.Namespace) -> int:
     """Extract chunks first..last of the selection as batches named
     `<prefix>`, and print their paths as tools/runs/make_units.sh does."""
     from tools.mods import batch as mod_batch
-    items = selected(layout, args.layer, selection_of(args))
+    items = once_per_name(selected(layout, args.layer, selection_of(args)))
     report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
     report.parent.mkdir(parents=True, exist_ok=True)
     pieces = [items[n:n + CHUNK] for n in range(0, len(items), CHUNK)]

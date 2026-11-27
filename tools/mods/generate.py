@@ -652,6 +652,10 @@ class Resolved:
     # Of an INHERITED string, its donors and their files (`Inheritance`).
     donors: tuple[tuple[str, str], ...] = ()
     donor_files: tuple[str, ...] = ()
+    # Of an object name its partner leaves to the shared sources
+    # (tools/mods/names.py), the name's key: the string took a row or core's
+    # rendering, or was refused for want of one, so a `names` row decides it.
+    shared: mod_names.Key | None = None
 
     @property
     def refused(self) -> bool:
@@ -716,15 +720,15 @@ class Texts:
         core_es: str | None = None
 
         def done(status: str, spanish: str = '', donors: tuple[tuple[str, str], ...] = (),
-                 files: tuple[str, ...] = ()) -> str:
+                 files: tuple[str, ...] = (), shared: mod_names.Key | None = None) -> str:
             self.strings.append(Resolved(at, name, english, status, spanish, core_en, core_es,
-                                         donors, files))
+                                         donors, files, shared))
             if voice is not None and status in RESOLVED:
                 self.voiced[(at.key, name)] = spanish
             return spanish
 
-        def refuse(message: str, reason: str) -> MapError:
-            done(reason)
+        def refuse(message: str, reason: str, shared: mod_names.Key | None = None) -> MapError:
+            done(reason, shared=shared)
             return MapError(f'{name}: {message}', reason)
 
         if inherit is not None:
@@ -775,11 +779,11 @@ class Texts:
             try:
                 found = self.names.lookup(named)
             except MapError as error:
-                raise refuse(str(error), error.reason) from error
+                raise refuse(str(error), error.reason, named) from error
             if found is None:
                 raise refuse(f'{message}; no row of the layer or an ancestor and no core '
-                             'record names it', reason)
-            return done(found.status, found.spanish)
+                             'record names it', reason, named)
+            return done(found.status, found.spanish, shared=named)
         if at.unsplit and voice is not None:
             # A line the layer keeps whole needs our own Spanish, which a
             # Spanish clip never takes: it says the clip's text.

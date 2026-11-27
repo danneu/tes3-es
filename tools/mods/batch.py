@@ -43,6 +43,13 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          Persuasion line's text carries `links`, its declared rows in the
          parent's manifest and the layer's own links.tsv
          (tools/links/linkmap.py#mod_spoken), as core's items do.
+         An object name the shared sources decide (`Resolved.shared`: no own
+         entry and no partner's Spanish, tools/mods/names.py) is one item
+         per English name and kind, whichever of its records the rows name
+         (plan/261126-1044/D6): type `names`, id `<kind>:<English>`, its
+         `records` each with its context, the `others` of that name the row
+         does not decide, `shared` (what the name takes with no row of the
+         layer) and the layer's `row` (`name_item`).
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -56,7 +63,13 @@ apply    writes each item's `es_new` into the layer's store
          the layer's placed plugin, and the rows they add go into the
          layer's own links.tsv; a parent `link` row the mod's English no
          longer makes is unprotected with a note into a `drop` row there
-         (`links_of`). An item whose text the build already ships (core's,
+         (`links_of`). A `names` item writes its answer as the layer's
+         row, and an `own` entry for each record that must differ, with its
+         reason; one that says what the name takes with no row writes
+         nothing (`name_answer`). A record's own item on such a name needs a
+         rationale. --force writes neither a failing `names` item nor such
+         an own item without one: the build would refuse what they wrote.
+         An item whose text the build already ships (core's,
          a reviewed one) and whose note stays is a no-op; only the store
          files that hold a changed record are rewritten; a reviewed string
          given own Spanish loses its format-reviewed row (`spent_reviews`,
@@ -81,14 +94,18 @@ from tools.checks import typography
 from tools.edit import batch as edit_batch
 from tools.links import linkmap
 from tools.layout import Tree, tree
-from tools.mods import (generate, repin as mod_repin, source as mod_source, store as mod_store,
-                        strings as mod_strings)
-from tools.mods.renames import Maps
+from tools.mods import (generate, names as mod_names, repin as mod_repin, source as mod_source,
+                        store as mod_store, strings as mod_strings)
+from tools.mods.renames import MapError, Maps
 from tools.tree import notes as tree_notes
 from tools.tree.protect import engine_fold
 
 Record = dict[str, Any]
 TWINS = 8    # core twins an item shows at most
+# The type of an item that answers one shared object name, a row of the
+# layer's `names` table; its id is `<kind>:<English>`, so `Type:id` is the
+# row's location in the text gates (tools/mods/store.py#own_texts).
+NAMES_TYPE = mod_store.NAMES_LOCATION
 
 
 # --- extract ------------------------------------------------------------------------
@@ -242,6 +259,91 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
     return item
 
 
+def name_item(key: mod_names.Key, members: list[generate.Resolved],
+              others: list[generate.Resolved], names: mod_names.Names,
+              source: dict[str, Record], store: mod_store.Store, twins: Twins, layer: str,
+              context: bool, evidence: mod_repin.Evidence | None = None) -> dict[str, Any]:
+    """One item for a name the shared sources decide (`Resolved.shared`):
+    every record that takes it, with its context, and the records of that
+    name and kind it does not decide (`others`: an own entry, a partner's
+    Spanish, a refusal of another kind), with the Spanish they show. `es` is
+    what the lookup gives now; `shared` what it gives with no row of the
+    layer (an ancestor's row, core's one rendering, or core's renderings);
+    `row` the layer's row, if any. A record a re-pin changed carries its
+    `repin` evidence, as `item_of` gives it."""
+    kind, english = key
+    try:
+        now = names.lookup(key, use=False)
+    except MapError:
+        now = None
+    item: dict[str, Any] = {
+        'type': NAMES_TYPE, 'id': f'{kind}:{english}', 'field': mod_names.FIELD, 'en': english,
+        'es': now.spanish if now is not None else '',
+        'flags': sorted({mod_strings.REASONS.get(m.status, m.status) for m in members}),
+        'protect': [], 'twins': twins_of(twins, mod_names.FIELD, english),
+        'meta': {'layer': layer, 'key': f'{NAMES_TYPE}:{kind}:{english}', 'english': english,
+                 'names': kind}}
+    try:
+        below = names.below(key)
+        if below is not None:
+            item['shared'] = {'es': below.spanish, 'from': below.where}
+    except MapError:
+        item['shared'] = {'renderings': sorted(names.core.get(key, ()))}
+    row = names.own.by_key.get(key)
+    if row is not None:
+        item['row'] = {'es': row.spanish, 'note': row.note, 'where': row.where}
+
+    def shown(found: generate.Resolved, full: bool) -> dict[str, Any]:
+        out: dict[str, Any] = {'type': found.where.type, 'id': found.where.id,
+                               'key': found.where.shown,
+                               'reason': mod_strings.REASONS.get(found.status, found.status)}
+        if not full:
+            out['es'] = shown_es(found)
+            return out
+        if found.core_en is not None:
+            out.update(core_en=found.core_en, core_es=found.core_es)
+        note = store.notes.get(found.where.key)
+        if note:
+            out['record_note'] = {'owner': found.where.shown, 'note': note}
+        if evidence is not None:
+            repinned = evidence.item(found.where.record, found.field, found.english,
+                                     store.field(found.where.key, found.field), False)
+            if repinned is not None:
+                out['repin'] = repinned
+        if context:
+            out['context'] = context_of(source.get(found.where.record))
+        return out
+    item['records'] = [shown(m, True) for m in members]
+    if others:
+        item['others'] = [shown(o, False) for o in others]
+    if context:
+        from tools.terms import glossary
+        reasons = glossary.term_reasons(english, mod_names.FIELD, layer)
+        if reasons:
+            item['term_reasons'] = reasons
+    return item
+
+
+def shared_names(strings: list[generate.Resolved], source: dict[str, Record]
+                 ) -> tuple[dict[mod_names.Key, list[generate.Resolved]],
+                            dict[mod_names.Key, list[generate.Resolved]]]:
+    """The build's object names by key: those the shared sources decide,
+    and those of a key among them that something else decides."""
+    members: dict[mod_names.Key, list[generate.Resolved]] = {}
+    for found in strings:
+        if found.shared is not None:
+            members.setdefault(found.shared, []).append(found)
+    others: dict[mod_names.Key, list[generate.Resolved]] = {}
+    for found in strings:
+        if found.shared is not None or found.field != mod_names.FIELD:
+            continue
+        rec = source.get(found.where.record)
+        kind = mod_names.kind_of(rec) if rec is not None else None
+        if kind is not None and (kind, found.english) in members:
+            others.setdefault((kind, found.english), []).append(found)
+    return members, others
+
+
 def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None) -> list[Path]:
     """The batch file, and with `chunk` its chunks `<stem>.NNN.json`."""
     def dump(path: Path, part: list[dict[str, Any]]) -> None:
@@ -277,6 +379,11 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     spoken: Any = None
     items: list[dict[str, Any]] = []
     missing = 0
+    # A name the shared sources decide is one item per key, whichever of
+    # its records the rows name (plan/261126-1044/D6, FU12).
+    members, others = shared_names(resolved, source)
+    names: mod_names.Names | None = None
+    grouped: set[mod_names.Key] = set()
     for row in rows:
         found = current.get((engine_fold(row['key']), row['field'], row['english']))
         if found is None:
@@ -285,6 +392,18 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
                   file=sys.stderr)
             continue
         if types and found.where.type.lower() not in types:
+            continue
+        if found.shared is not None:
+            if found.shared in grouped:
+                continue
+            grouped.add(found.shared)
+            if names is None:
+                names = mod_names.Names(layout, name, lambda: maps.core_names)
+            items.append(name_item(found.shared, members[found.shared],
+                                   others.get(found.shared, []), names, source, store, twins,
+                                   name, context, evidence))
+            if limit is not None and len(items) >= limit:
+                break
             continue
         item = item_of(found, source.get(found.where.record), store, twins, name,
                        context, pair_of(found, current, halves), evidence)
@@ -304,6 +423,7 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     chunks = write_items(out, items, chunk)
     print(f'batch extract: {len(items)} items -> {out}' + (f', {len(chunks)} chunks' if chunk
                                                           else '')
+          + (f', {len(grouped)} of them shared names' if grouped else '')
           + (f'; {missing} rows name no string' if missing else ''))
     return chunks
 
@@ -407,6 +527,31 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
     return Links(failures, added, dropped, rows, game.own_path)
 
 
+def encoded(es: str) -> tuple[list[str], int]:
+    """A Spanish text's size in the plugin's bytes, or why it has none."""
+    try:
+        return [], len(es.encode(generate.ENCODING))
+    except UnicodeEncodeError as error:
+        return [f'a character Windows-1252 lacks: {error}'], 0
+
+
+def typography_problems(location: str, name: str, es: str, english: str) -> list[str]:
+    return [problem.line() for problem in typography.problems_of(
+        typography.Text(location, name, es, english))]
+
+
+def text_problems(location: str, name: str, es: str, english: str) -> list[str]:
+    """What the plugin's encoding and `typography` say of a Spanish text."""
+    return encoded(es)[0] + typography_problems(location, name, es, english)
+
+
+def rationale_problems(rationale: Any) -> list[str]:
+    if rationale is not None and (not isinstance(rationale, str)
+                                  or len(rationale) > tree_notes.LIMIT):
+        return [f'rationale must be text of at most {tree_notes.LIMIT} characters']
+    return []
+
+
 def problems_of(item: dict[str, Any], found: generate.Resolved | None) -> list[str]:
     """Why an item cannot be written."""
     es = item.get('es_new')
@@ -415,24 +560,127 @@ def problems_of(item: dict[str, Any], found: generate.Resolved | None) -> list[s
                 'meta.english must be the extracted ones; copy the input meta)']
     if not isinstance(es, str) or not es.strip():
         return ['es_new is empty']
-    out: list[str] = []
-    try:
-        size = len(es.encode(generate.ENCODING))
-    except UnicodeEncodeError as error:
-        out.append(f'a character Windows-1252 lacks: {error}')
-        size = 0
+    out, size = encoded(es)
     if found.field.endswith(mod_store.LITERAL) and ('"' in es or '\n' in es or '\r' in es):
         out.append('a script literal holds no double quote and no line break')
     if found.where.type == 'Header' and size > generate.DESCRIPTION_BYTES:
         out.append(f'{size} bytes; the header holds {generate.DESCRIPTION_BYTES}')
-    for problem in typography.problems_of(typography.Text(
-            f'{found.where.type}:{found.where.id}', found.field, es, found.english)):
-        out.append(problem.line())
+    out += typography_problems(f'{found.where.type}:{found.where.id}', found.field, es,
+                               found.english)
+    return out + rationale_problems(item.get('rationale'))
+
+
+Plan = list[tuple[dict[str, Any], generate.Resolved, Record | None]]
+# A `names` row to set (spanish, note) or delete (None).
+RowEdit = tuple[str, str] | None
+
+
+@dataclass
+class NameAnswer:
+    """What one grouped name item does: the row edit (absent when the
+    table already says it), and the own entries of its records that must
+    differ from the row."""
+    problems: list[str]
+    key: mod_names.Key | None = None
+    edit: RowEdit = None
+    changes_row: bool = False
+    own: Plan | None = None
+
+
+def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate.Resolved]],
+                others: dict[mod_names.Key, list[generate.Resolved]], names: mod_names.Names,
+                source: dict[str, Record], store: mod_store.Store) -> NameAnswer:
+    """Judge one grouped name item (`name_item`): `es_new` becomes the
+    layer's row for the name, with `rationale` as its note ("" drops it,
+    absent keeps the row's). An answer that says what the lookup gives
+    with no row of the layer (an ancestor's row, core's one rendering) is
+    no row: it writes nothing, or deletes the layer's row that departs. One
+    that departs from that needs a note (tools/mods/names.py#Names.table_problems).
+    A record whose name must differ from the row is an entry of `own`,
+    {key, es_new, rationale}: an own entry with its reason as the record's
+    `_note`, as plan/261126-1044/D6 asks; a row every record departs from
+    would be a row no record takes. A record that has its own entry
+    already (one of `others`) may be restated, so a batch applies twice."""
+    meta = item.get('meta')
+    kind = str(meta.get('names', '')) if isinstance(meta, dict) else ''
+    english = str(meta.get('english', '')) if isinstance(meta, dict) else ''
+    key = (kind, english)
+    takers = members.get(key)
+    if not takers:
+        return NameAnswer([f'no record of the source takes the shared {kind} name {english!r} '
+                           'now (meta.names and meta.english must be the extracted ones; copy '
+                           'the input meta)'])
+    es = item.get('es_new')
+    if not isinstance(es, str) or not es.strip():
+        return NameAnswer(['es_new is empty'])
+    problems = text_problems(f'{NAMES_TYPE}:{kind}:{english}', mod_names.FIELD, es, english)
     rationale = item.get('rationale')
-    if rationale is not None and (not isinstance(rationale, str)
-                                  or len(rationale) > tree_notes.LIMIT):
-        out.append(f'rationale must be text of at most {tree_notes.LIMIT} characters')
-    return out
+    problems += rationale_problems(rationale)
+    if any(c in text for text in (es, rationale or '') if isinstance(text, str)
+           for c in '\t\r\n'):
+        problems.append('a `names` row holds no tab and no line break')
+    owned = [o for o in others.get(key, []) if o.status == generate.OWN]
+    by_key = {engine_fold(m.where.shown): m for m in takers + owned}
+    own: Plan = []
+    seen: set[str] = set()
+    entries = item.get('own') or []
+    if not isinstance(entries, list):
+        problems.append('own must be a list of {key, es_new, rationale}')
+        entries = []
+    for entry in entries:
+        shown_key = str(entry.get('key', '')) if isinstance(entry, dict) else ''
+        found = by_key.get(engine_fold(shown_key))
+        where = f'own {shown_key or entry!r}'
+        if found is None:
+            problems.append(f'{where}: no record of the item has that key (records[].key)')
+            continue
+        if engine_fold(shown_key) in seen:
+            problems.append(f'{where}: given twice')
+            continue
+        seen.add(engine_fold(shown_key))
+        own_es, why = entry.get('es_new'), entry.get('rationale')
+        if not isinstance(own_es, str) or not own_es.strip():
+            problems.append(f'{where}: es_new is empty')
+            continue
+        if not isinstance(why, str) or not why.strip():
+            problems.append(f'{where}: an own entry departs from the row only with a rationale '
+                            "saying why (the record's `_note`)")
+        if own_es == es:
+            problems.append(f'{where}: says what the row says; drop the entry')
+        problems += [f'{where}: {p}' for p in text_problems(
+            f'{found.where.type}:{found.where.id}', mod_names.FIELD, own_es, english)]
+        problems += [f'{where}: {p}' for p in rationale_problems(why)]
+        if (found.status == generate.OWN and found.spanish == own_es
+                and store.notes.get(found.where.key) == why):
+            continue    # the entry says it already
+        own.append(({'es_new': own_es, 'rationale': why}, found,
+                    source.get(found.where.record)))
+    if all(engine_fold(m.where.shown) in seen for m in takers):
+        problems.append('every record departs from the shared name in an own entry; '
+                        'answer the name they share and keep only the records that differ')
+    if problems:
+        return NameAnswer(problems)
+    try:
+        below = names.below(key)
+    except MapError:
+        below = None   # core's renderings: only a row settles them
+    row = names.own.by_key.get(key)
+    if (row is not None and row.note and row.spanish != es and not isinstance(rationale, str)
+            and (below is None or below.spanish != es)):
+        return NameAnswer([f"the row's note ({row.note!r}) explains {row.spanish!r}: a rationale "
+                           'keeps or rewrites it, or "" drops it'])
+    note = (rationale if isinstance(rationale, str) else row.note if row is not None
+            else '').strip()
+    answer = NameAnswer([], key, None, False, own)
+    if below is not None and below.spanish == es:
+        answer.changes_row = row is not None
+        return answer
+    if below is not None and not note:
+        return NameAnswer([f"{es!r} departs from {below.where}'s {below.spanish!r}: a rationale "
+                           "says why (the row's note), or answer theirs"])
+    answer.edit = (es, note)
+    answer.changes_row = row is None or (row.spanish, row.note) != answer.edit
+    return answer
 
 
 def identity(found: generate.Resolved, like: Record | None) -> Record:
@@ -447,8 +695,7 @@ def identity(found: generate.Resolved, like: Record | None) -> Record:
     return rec
 
 
-def write(layout: Tree, layer: str, store: mod_store.Store,
-          plan: list[tuple[dict[str, Any], generate.Resolved, Record | None]]) -> int:
+def write(layout: Tree, layer: str, store: mod_store.Store, plan: Plan) -> int:
     """Write the planned items into the store; returns the records changed."""
     records: dict[mod_store.Key, tuple[str, Record]] = {}
     topics: dict[str, Record] = {}
@@ -494,9 +741,7 @@ def write(layout: Tree, layer: str, store: mod_store.Store,
     return len(changed)
 
 
-def spent_reviews(made: generate.Generated,
-                  plan: list[tuple[dict[str, Any], generate.Resolved, Record | None]]
-                  ) -> set[tuple[str, ...]]:
+def spent_reviews(made: generate.Generated, plan: Plan) -> set[tuple[str, ...]]:
     """The format-reviewed rows the plan's strings stop using: each written
     REVIEWED string's own row, unless a reviewed twin the plan leaves is
     cleared through it (tools/mods/generate.py#Texts reads a twin's review
@@ -535,11 +780,41 @@ def apply(args: argparse.Namespace) -> int:
                for s in made.strings}
     source = dict(mod_source.keyed(mod_source.load(layout, layer).records))
     store = mod_store.read(layout, layer)
-    plan: list[tuple[dict[str, Any], generate.Resolved, Record | None]] = []
+    plan: Plan = []
     rewrites: list[linkmap.Rewrite] = []
     noops = 0
     failed = 0
+    members, others = shared_names(made.strings, source)
+    names = mod_names.Names(layout, layer, lambda: maps.core_names)
+    edits: dict[mod_names.Key, RowEdit] = {}
+    named_keys: set[mod_names.Key] = set()
+    changing = 0   # the items that change something
     for item in items:
+        if isinstance(item, dict) and item.get('type') == NAMES_TYPE:
+            answer = name_answer(item, members, others, names, source, store)
+            where = f"{NAMES_TYPE}:{item.get('id')}"
+            if answer.key is not None and answer.key in named_keys:
+                answer.problems.append('a second item of the name')
+            if answer.key is not None:
+                named_keys.add(answer.key)
+            if answer.problems:
+                failed += 1
+                for problem in answer.problems:
+                    print(f'batch: FAIL {where}: {problem}', file=sys.stderr)
+                continue
+            assert answer.key is not None and answer.own is not None
+            if answer.changes_row:
+                edits[answer.key] = answer.edit
+            plan += answer.own
+            if not answer.changes_row and not answer.own:
+                noops += 1
+                continue
+            changing += 1
+            if args.dry_run:
+                for own, found, _rec in answer.own:
+                    print(f'--- {found.where.shown} name (the row)')
+                    print(f"+++ {found.where.shown} name (own entry): {own['es_new']}")
+            continue
         meta = item.get('meta') if isinstance(item, dict) else None
         found = None
         if isinstance(meta, dict):
@@ -570,7 +845,18 @@ def apply(args: argparse.Namespace) -> int:
         if (before == item['es_new'] or ships) and note_same:
             noops += 1
             continue
+        rationale = item.get('rationale')
+        if (found.shared is not None and not problems
+                and not (isinstance(rationale, str) and rationale.strip())):
+            # The layer's `names` row decides this name (FU12): an own entry
+            # on it is the exception, which says why.
+            failed += 1
+            print(f'batch: FAIL {where}: a shared name is a row of the `names` table: answer '
+                  'its grouped item (extract it again), or give a rationale for an own entry',
+                  file=sys.stderr)
+            continue
         plan.append((item, found, source.get(found.where.record)))
+        changing += 1
         if args.dry_run:
             print(f'--- {where} (current)')
             print(f'+++ {where} (es_new)')
@@ -590,17 +876,36 @@ def apply(args: argparse.Namespace) -> int:
         for row in rows:
             print(f'links.tsv: {sign} {row.shown()}' + (f' -- {row.note}' if row.note else ''))
     counts = f'links.tsv -{len(dropped)} +{len(added)} rows'
+    row_counts = name_rows(names, edits)
     reviews = mod_store.drop_reviews(layout, layer, spent_reviews(made, plan), dry_run=True)
     for row in reviews:
         print(f'format-reviewed: - {row.shown()} (now own Spanish)')
     if args.dry_run:
-        print(f'batch apply: {len(plan)} items would change, {noops} no-ops, {failed} '
+        # tools/runs/run_loop.py#DRY_LINE reads this line's shape.
+        print(f'batch apply: {changing} items would change, {noops} no-ops, {failed} '
               f'warnings, {counts} (dry run)')
         return 0
     changed = write(layout, layer, store, plan)
     mod_store.drop_reviews(layout, layer, spent_reviews(made, plan))
+    if edits:
+        mod_names.update(layout, layer, edits)
     if links and (added or dropped):
         linkmap.write_map(links.path, links.rows, layered=True)
     print(f'batch apply: {changed} records in the store of {layer}, {noops} no-ops, '
-          f'{failed} warnings, {counts}')
+          f'{failed} warnings, {counts}, {row_counts}')
     return 0
+
+
+def name_rows(names: mod_names.Names, edits: dict[mod_names.Key, RowEdit]) -> str:
+    """Print the `names` rows the batch deletes and sets; their counts."""
+    gone = added = 0
+    file = names.own.path.name
+    for key, edit in edits.items():
+        row = names.own.by_key.get(key)
+        if row is not None:
+            gone += 1
+            print(f'{file}: - ' + '\t'.join((row.kind, row.english, row.spanish, row.note)))
+        if edit is not None:
+            added += 1
+            print(f'{file}: + ' + '\t'.join((*key, *edit)))
+    return f'{file} -{gone} +{added} rows'

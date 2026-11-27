@@ -31,6 +31,7 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
 - `names.tsv` -- a mod layer's Spanish for an object name, once per
   English name and kind (an Npc's by sex), for the names its own entries
   and parent partners leave; read by `tools/mods/names.py` (TOOL-0649).
+  `batch apply` writes its rows from `names` items (TOOL-0659).
 - `releases.tsv` -- every clean release of every layer: layer, version,
   the content hash of its assembled folder and the commit it was built from;
   core keeps it for the whole tree. Written only by `just release`

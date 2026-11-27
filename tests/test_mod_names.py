@@ -7,15 +7,20 @@ records of those names, and barrels no core record names.
 """
 from __future__ import annotations
 
+import argparse
+import contextlib
+import io
 import json
 from typing import Any
+from unittest.mock import patch
 
 import mod_fixture as fx
 import test_mod_chain
 from fixture_layers import write
 from test_mod_layer import Fixture
 from tools import layout
-from tools.mods import generate, names, store as mod_store
+from tools.edit import batch as core_batch
+from tools.mods import batch as mod_batch, generate, names, store as mod_store, strings
 
 Record = dict[str, Any]
 
@@ -58,7 +63,7 @@ def barrels() -> list[Record]:
     return [thing('mod_barrel_1', 'Barrel'), thing('mod_barrel_2', 'Barrel')]
 
 
-class NameTests(Fixture):
+class NameFixture(Fixture):
 
     def names(self, extra: list[Record], rows: str = '', store: list[Record] | None = None,
               draft: bool = False) -> list[Record]:
@@ -75,6 +80,9 @@ class NameTests(Fixture):
         made = generate.Generator(self.tree, 'ed').run()
         return {item.where.id: (item.status, item.spanish) for item in made.strings
                 if item.field == 'name'}
+
+
+class NameTests(NameFixture):
 
     def test_a_repeated_name_takes_its_row_once(self) -> None:
         self.names(barrels(), 'Container\tBarrel\tBarril\t\n')
@@ -205,6 +213,256 @@ class NameTests(Fixture):
                          [('names:Container:Barrel', 'Barril', 'Barrel')])
 
 
+class BatchTests(NameFixture):
+    """A batch translates a shared name once: one item per English name and
+    kind, written as the layer's row (plan/261126-1044/FU12;
+    tools/mods/batch.py#name_item, #name_answer)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        # The fixture has no term store; extract asks it for reasons.
+        patcher = patch('tools.terms.glossary.term_reasons', lambda *_a: [])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def quiet(self, call: Any, *args: Any) -> tuple[int, str, str]:
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = call(*args)
+        return code, out.getvalue(), err.getvalue()
+
+    def extract(self, reasons: str = 'new,changed,format,renderings,core-name,name-row'
+                ) -> dict[str, Record]:
+        selection = strings.selection_of(argparse.Namespace(kinds='name', types=None,
+                                                            reasons=reasons))
+        report = self.root / 'strings.tsv'
+        report.write_text(strings.tsv(strings.selected(self.tree, 'ed', selection)))
+        out = self.root / 'batch.json'
+        code, _out, _err = self.quiet(core_batch.main, [
+            'extract', str(report), str(out), '--layer', 'ed'])
+        self.assertEqual(code, 0)
+        return {i['id']: i for i in json.loads(out.read_text())}
+
+    def apply(self, answers: list[Record], dry: bool = False) -> tuple[int, str, str]:
+        path = self.root / 'batch.out.json'
+        path.write_text(json.dumps(answers, ensure_ascii=False))
+        return self.quiet(core_batch.main, ['apply', str(path), '--layer', 'ed']
+                          + (['--dry-run'] if dry else []))
+
+    def answer(self, item: Record, es: str, **extra: Any) -> Record:
+        return {'type': item['type'], 'id': item['id'], 'field': item['field'],
+                'es_new': es, 'note': '', 'meta': item['meta'], **extra}
+
+    def built(self) -> dict[str, Record]:
+        """The draft's records by id, once nothing is refused and the
+        store and its rows break no rule."""
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual((made.refused, made.problems), ([], []))
+        return self.by_id(made.records)
+
+    def rows(self) -> str:
+        path = self.tree.place('ed', 'names')
+        return path.read_text() if path.exists() else ''
+
+    def test_one_item_per_name_and_kind_carries_every_record(self) -> None:
+        # chest_b keeps its partner's name; the female vampire is another kind.
+        self.names(barrels() + [thing('chest_b', 'Chest', lock=50), thing('mod_chest', 'Chest'),
+                                vampire('mod_vamp_m', 'Vampire', False),
+                                vampire('mod_vamp_f', 'Vampire', True)], draft=True)
+        items = self.extract('new,changed,format,renderings,core-name,core')
+        self.assertEqual(sorted(items), ['Container:Barrel', 'Container:Chest', 'Npc:female:Vampire',
+                                         'Npc:male:Vampire', 'bob', 'chest_b'])
+        barrel = items['Container:Barrel']
+        self.assertEqual((barrel['type'], barrel['en'], barrel['es'], barrel['flags']),
+                         ('names', 'Barrel', '', ['new']))
+        self.assertEqual([(r['id'], r['key'], r['context']['source']['id'])
+                          for r in barrel['records']],
+                         [('mod_barrel_1', 'Container:mod_barrel_1', 'mod_barrel_1'),
+                          ('mod_barrel_2', 'Container:mod_barrel_2', 'mod_barrel_2')])
+        self.assertNotIn('shared', barrel)
+        chest = items['Container:Chest']
+        self.assertEqual(chest['shared'], {'renderings': ['Baúl', 'Cofre']})
+        self.assertEqual([r['id'] for r in chest['records']], ['mod_chest'])
+        # The record whose partner names it is shown, and keeps its own item.
+        self.assertEqual(chest['others'], [{'type': 'Container', 'id': 'chest_b',
+                                            'key': 'Container:chest_b', 'reason': 'core',
+                                            'es': 'Baúl'}])
+        self.assertEqual(items['Npc:female:Vampire']['shared'],
+                         {'es': 'Vampiresa', 'from': 'core'})
+        # A run's chunks count the name once.
+        selected = strings.selected(self.tree, 'ed', strings.selection_of(argparse.Namespace(
+            kinds='name', types=None, reasons='new')))
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(len(strings.once_per_name(selected)), 1)
+
+    def test_apply_writes_one_row_the_build_takes_for_every_record(self) -> None:
+        self.names(barrels(), draft=True)
+        barrel = self.extract()['Container:Barrel']
+        code, out, err = self.apply([self.answer(barrel, 'Barril')], dry=True)
+        self.assertEqual((code, err), (0, ''))
+        self.assertIn('names.tsv: + Container\tBarrel\tBarril\t\n', out)
+        self.assertIn('batch apply: 1 items would change, 0 no-ops', out)
+        self.assertEqual(self.rows(), '')
+        code, out, _err = self.apply([self.answer(barrel, 'Barril')])
+        self.assertEqual(code, 0)
+        self.assertIn('0 records in the store of ed', out)
+        self.assertIn('names.tsv -0 +1 rows', out)
+        self.assertEqual(self.rows(), HEADER + 'Container\tBarrel\tBarril\t\n')
+        self.assertEqual(list(mod_store.read(self.tree, 'ed').owned())[1:], [])
+        self.assertEqual({rid: found for rid, found in self.statuses().items()
+                          if rid.startswith('mod_barrel')},
+                         {'mod_barrel_1': (names.ROW, 'Barril'),
+                          'mod_barrel_2': (names.ROW, 'Barril')})
+        # Again, it is a no-op; a new answer changes the row in place.
+        barrel = self.extract()['Container:Barrel']
+        self.assertEqual((barrel['es'], barrel['row']['es']), ('Barril', 'Barril'))
+        self.assertIn('0 items would change, 1 no-ops', self.apply(
+            [self.answer(barrel, 'Barril')], dry=True)[1])
+        self.assertEqual(self.apply([self.answer(barrel, 'Tonel', rationale='tuns')])[0], 0)
+        self.assertEqual(self.rows(), HEADER + 'Container\tBarrel\tTonel\ttuns\n')
+
+    def test_an_answer_the_lookup_gives_without_a_row_writes_nothing(self) -> None:
+        self.names([thing('mod_crate', 'Crate')], draft=True)
+        crate = self.extract()['Container:Crate']
+        self.assertEqual((crate['es'], crate['shared'], crate['flags']),
+                         ('Caja', {'es': 'Caja', 'from': 'core'}, ['core-name']))
+        code, out, _err = self.apply([self.answer(crate, 'Caja')])
+        self.assertEqual(code, 0)
+        self.assertIn('1 no-ops', out)
+        self.assertEqual(self.rows(), '')
+        # One that departs from core says why, as the row must.
+        code, _out, err = self.apply([self.answer(crate, 'Cajón')])
+        self.assertEqual(code, 1)
+        self.assertIn("'Cajón' departs from core's 'Caja': a rationale says why", err)
+        self.assertEqual(self.apply([self.answer(crate, 'Cajón', rationale='drawers')])[0], 0)
+        self.assertEqual(self.rows(), HEADER + 'Container\tCrate\tCajón\tdrawers\n')
+        # Answering core's again deletes the row that departed.
+        crate = self.extract()['Container:Crate']
+        code, out, _err = self.apply([self.answer(crate, 'Caja')])
+        self.assertEqual(code, 0)
+        self.assertIn('names.tsv -1 +0 rows', out)
+        self.assertEqual(self.rows(), HEADER)
+        self.assertEqual(self.statuses()['mod_crate'], (names.CORE_NAME, 'Caja'))
+
+    def test_two_core_renderings_take_a_row_with_no_note(self) -> None:
+        self.names([thing('mod_chest', 'Chest')], draft=True)
+        chest = self.extract()['Container:Chest']
+        self.assertEqual(chest['flags'], ['renderings'])
+        self.assertEqual(self.apply([self.answer(chest, 'Cofre')])[0], 0)
+        self.assertEqual(self.rows(), HEADER + 'Container\tChest\tCofre\t\n')
+        self.assertEqual(self.built()['mod_chest']['name'], 'Cofre')
+
+    def test_a_record_that_must_differ_declares_an_own_entry_with_its_reason(self) -> None:
+        self.names(barrels(), draft=True)
+        barrel = self.extract()['Container:Barrel']
+        tun = {'key': 'Container:mod_barrel_2', 'es_new': 'Tonel',
+               'rationale': 'The cellar barrel is a tun in the English book that names it.'}
+        code, out, err = self.apply([self.answer(barrel, 'Barril', own=[tun])], dry=True)
+        self.assertEqual((code, err), (0, ''))
+        self.assertIn('+++ Container:mod_barrel_2 name (own entry): Tonel', out)
+        self.assertIn('batch apply: 1 items would change', out)
+        self.assertEqual(self.apply([self.answer(barrel, 'Barril', own=[tun])])[0], 0)
+        store = mod_store.read(self.tree, 'ed')
+        own = store.field(('Container', 'mod_barrel_2'), 'name')
+        assert own is not None
+        self.assertEqual((own.spanish, store.notes[('Container', 'mod_barrel_2')]),
+                         ('Tonel', tun['rationale']))
+        self.assertEqual(self.rows(), HEADER + 'Container\tBarrel\tBarril\t\n')
+        built = self.built()
+        self.assertEqual((built['mod_barrel_1']['name'], built['mod_barrel_2']['name']),
+                         ('Barril', 'Tonel'))
+        # The tun is now one of the name's others; the same answer again is a no-op.
+        barrel = self.extract()['Container:Barrel']
+        self.assertEqual(([r['id'] for r in barrel['records']], barrel['others'][0]['es']),
+                         (['mod_barrel_1'], 'Tonel'))
+        self.assertIn('0 items would change, 1 no-ops', self.apply(
+            [self.answer(barrel, 'Barril', own=[tun])], dry=True)[1])
+
+    def test_an_own_entry_needs_a_reason_and_a_record_that_takes_the_row(self) -> None:
+        self.names(barrels(), draft=True)
+        barrel = self.extract()['Container:Barrel']
+        both = [{'key': f'Container:mod_barrel_{n}', 'es_new': 'Tonel', 'rationale': 'tuns'}
+                for n in (1, 2)]
+        for case, own, problem in (
+                ('no reason', [{'key': 'Container:mod_barrel_2', 'es_new': 'Tonel'}],
+                 'an own entry departs from the row only with a rationale'),
+                ('no such record', [dict(both[0], key='Container:chest_a')],
+                 'no record of the item has that key'),
+                ('the row\'s words', [dict(both[0], es_new='Barril')],
+                 'says what the row says'),
+                ('every record', both, 'every record departs from the shared name')):
+            with self.subTest(case):
+                code, _out, err = self.apply([self.answer(barrel, 'Barril', own=own)])
+                self.assertEqual(code, 1)
+                self.assertIn(problem, err)
+        self.assertEqual(self.rows(), '')
+        self.assertEqual(list(mod_store.read(self.tree, 'ed').owned())[1:], [])
+
+    def test_a_name_with_a_space_at_its_end_keeps_it_in_its_row(self) -> None:
+        """Why it exists: the table stripped the English, so a row for TD's
+        'Copper Vase ' named no record and a second apply wrote it again."""
+        self.names([thing('mod_vase_1', 'Vase '), thing('mod_vase_2', 'Vase ')], draft=True)
+        vase = self.extract()['Container:Vase ']
+        self.assertEqual(self.apply([self.answer(vase, 'Jarrón')])[0], 0)
+        self.assertEqual(self.rows(), HEADER + 'Container\tVase \tJarrón\t\n')
+        self.assertEqual(self.built()['mod_vase_2']['name'], 'Jarrón')
+        vase = self.extract()['Container:Vase ']
+        self.assertIn('1 no-ops', self.apply([self.answer(vase, 'Jarrón')])[1])
+        self.assertEqual(self.rows(), HEADER + 'Container\tVase \tJarrón\t\n')
+
+    def test_rows_change_in_place_and_other_lines_stay(self) -> None:
+        self.names(barrels() + [thing('mod_crate', 'Crate'), thing('mod_chest', 'Chest')],
+                   '# kept comment\nContainer\tBarrel\tBarril\t\n\n'
+                   'Container\tCrate\tCajón\tdrawers\nContainer\tChest\tArca\t\n',
+                   draft=True)
+        names.update(self.tree, 'ed', {('Container', 'Crate'): None,
+                                       ('Container', 'Chest'): ('Cofre', ''),
+                                       ('Container', 'Keg'): ('Barrica', 'n')})
+        self.assertEqual(self.rows(), HEADER + '# kept comment\nContainer\tBarrel\tBarril\t\n\n'
+                         'Container\tChest\tCofre\t\nContainer\tKeg\tBarrica\tn\n')
+        # An empty file gets its header.
+        self.tree.place('ed', 'names').write_text('')
+        names.update(self.tree, 'ed', {('Container', 'Barrel'): ('Barril', '')})
+        self.assertEqual(self.rows(), HEADER + 'Container\tBarrel\tBarril\t\n')
+
+    def test_a_new_answer_to_a_noted_row_keeps_or_rewrites_its_note(self) -> None:
+        self.names([thing('mod_crate', 'Crate')], 'Container\tCrate\tCajón\tdrawers\n',
+                   draft=True)
+        crate = self.extract()['Container:Crate']
+        code, _out, err = self.apply([self.answer(crate, 'Arcón')])
+        self.assertEqual(code, 1)
+        self.assertIn("the row's note ('drawers') explains 'Cajón'", err)
+        self.assertEqual(self.apply([self.answer(crate, 'Arcón', rationale='chests')])[0], 0)
+        self.assertEqual(self.rows(), HEADER + 'Container\tCrate\tArcón\tchests\n')
+
+    def test_force_writes_no_failing_name_item_and_a_name_twice_fails(self) -> None:
+        self.names([thing('mod_crate', 'Crate')], draft=True)
+        crate = self.extract()['Container:Crate']
+        path = self.root / 'batch.out.json'
+        path.write_text(json.dumps([self.answer(crate, 'Cajón')], ensure_ascii=False))
+        code, _out, _err = self.quiet(core_batch.main, ['apply', str(path), '--layer', 'ed',
+                                                        '--force'])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.rows(), '')
+        # Two items of one name fail, though the first changes nothing.
+        code, _out, err = self.apply([self.answer(crate, 'Caja'), self.answer(crate, 'Caja')])
+        self.assertEqual(code, 1)
+        self.assertIn('a second item of the name', err)
+
+    def test_a_records_own_item_on_a_shared_name_needs_a_reason(self) -> None:
+        """An item of one record (an older extract) would write an own entry
+        where the row decides the name; only a stated exception may."""
+        self.names(barrels(), draft=True)
+        barrel = self.extract()['Container:Barrel']
+        record = barrel['records'][0]
+        item = {'type': 'Container', 'id': 'mod_barrel_1', 'field': 'name', 'es_new': 'Barril',
+                'meta': {'key': record['key'], 'english': 'Barrel'}}
+        code, _out, err = self.apply([item])
+        self.assertEqual(code, 1)
+        self.assertIn('a shared name is a row of the `names` table', err)
+        self.assertEqual(self.apply([dict(item, rationale='a reason')])[0], 0)
+
+
 class ChainTests(test_mod_chain.Chain):
     """TD's row names TR's record of the name; TR's own row comes first and
     says why it departs; core's renderings count core's records alone."""
@@ -246,6 +504,27 @@ class ChainTests(test_mod_chain.Chain):
         self.tr('Container\tBarrel\tTonel\tTR\'s barrels are tuns in its English books\n')
         self.build('tr')
         self.assertEqual(self.built('tr')['tr_barrel']['name'], 'Tonel')
+
+    def test_a_batch_answer_that_an_ancestor_s_row_gives_writes_nothing(self) -> None:
+        self.tr()
+        self.build('td')
+        rows = [{'key': 'Container:tr_barrel', 'field': 'name', 'english': 'Barrel'}]
+        out = self.root / 'batch.json'
+        with patch('tools.terms.glossary.term_reasons', lambda *_a: []), \
+                contextlib.redirect_stdout(io.StringIO()):
+            mod_batch.extract_items(self.tree, 'tr', rows, out, None)
+        [item] = json.loads(out.read_text())
+        self.assertEqual((item['es'], item['shared']), ('Barril', {'es': 'Barril',
+                                                                   'from': 'names.tsv:2'}))
+        answer = self.root / 'batch.out.json'
+        answer.write_text(json.dumps([{**{k: item[k] for k in ('type', 'id', 'field', 'meta')},
+                                       'es_new': 'Barril'}]))
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            code = core_batch.main(['apply', str(answer), '--layer', 'tr'])
+        self.assertEqual(code, 0)
+        self.assertIn('1 no-ops', stdout.getvalue())
+        self.assertFalse(self.tree.place('tr', 'names').exists())
 
 
 # Chain's own tests run in tests/test_mod_chain.py, not again here.

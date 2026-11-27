@@ -69,7 +69,8 @@ TOOL-0644), its errata judged on its English chain (TOOL-0645), and each
 use of a topic core splits by master goes where its `split-topics` row
 says (TOOL-0646). An object name neither a layer's own entry nor its
 partner gives takes the layer's `names` row, a mod ancestor's, or core's
-one rendering of that name and kind (TOOL-0649). A `bundle = false`
+one rendering of that name and kind (TOOL-0649); a batch translates such
+a name once and writes it as that row (TOOL-0659). A `bundle = false`
 layer heads a set the bundle and core's checks leave out (TOOL-0647), and
 a full release skips each draft and names it (TOOL-0648). The Tamriel_Data, Mainland and Factions
 drafts are in (`layers/tamriel-data/`, `layers/tamriel-rebuilt/`,

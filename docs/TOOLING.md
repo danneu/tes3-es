@@ -1780,3 +1780,11 @@ Rule: `tools/layout.py#Tree.installed` is an install's one load order: the bundl
 Why: tree order put Expansion Delay among the riders, while the bundle's block loads it before all eight and a TR install after them; zip notes moved riders below PfP alone.
 
 Rejected: changing Q7's order; judging only FU23's three pairs; judging the zip order as a third install.
+
+## TOOL-0659. A mod layer's batch translates a shared name once, as its row (2026-11-27, plan/261126-1044/FU12, D6)
+
+Rule: on a mod layer, `batch extract` gives an object name the shared sources decide (`tools/mods/generate.py#Resolved` `shared`) one `names` item per English name and kind, with every record that takes it and its context; `units` counts it once. Apply writes its answer as the layer's `names` row, the `rationale` its note (`tools/mods/batch.py#name_answer`); an answer equal to what the name shows without the row writes none, and a row that departs says why. A record that must differ is an `own` entry with its reason as `_note`, which `spell-batch` reads too; a record's own item on such a name needs one.
+
+Why: apply gave each record its own entry, so C14's names pass would have filled no row (plan/261126-1044/RI6).
+
+Rejected: one item per record writing the row, which lets records of one name disagree in a batch.
