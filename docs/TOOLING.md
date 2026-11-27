@@ -1772,3 +1772,11 @@ Rule: on a layer with a pin, `just mod-pin` first compares the new file with the
 Why: a fingerprint cannot give back the words a stale string translated (plan/261126-1044/E13).
 
 Rejected: carrying a unique move automatically; a committed report, which would commit the mod's English.
+
+## TOOL-0658. Each install is judged in the order its player loads it (2026-11-26, plan/261126-1044/FU23, amends TOOL-0655)
+
+Rule: `tools/layout.py#Tree.installed` is an install's one load order: the bundle's set in tree order, riders last, and no earlier layer loads after a rider; another set's is that order, then the set, its head's late layers below it. The bundle's block, its Nexus example, `just play`, `tools/layout.py#Tree.below`, `tools/layout.py#Tree.riders` and every order-dependent check read it. Core's zip notes and block name the zips its riders go below (`tools/build/release.py#riders_below`, `@BELOW@`). A set's head's `layer-clash` judges each two bundle layers its install loads the other way (`tools/checks/layer_clash.py#reversed_pairs`), its row's layer `<earlier>><later>`.
+
+Why: tree order put Expansion Delay among the riders, while the bundle's block loads it before all eight and a TR install after them; zip notes moved riders below PfP alone.
+
+Rejected: changing Q7's order; judging only FU23's three pairs; judging the zip order as a third install.

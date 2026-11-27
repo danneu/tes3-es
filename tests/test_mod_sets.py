@@ -26,7 +26,7 @@ from tools.mods.renames import Maps
 from tools.tree import keeps
 
 Record = dict[str, Any]
-PP, ED = 'PP.esm', 'ED.esp'
+PP, ED, AD = 'PP.esm', 'ED.esp', 'AD.esp'
 
 
 def pp_source() -> list[Record]:
@@ -40,6 +40,11 @@ def ed_source() -> list[Record]:
     return [fx.header([[f'{fx.MASTER}.esm', 100]], author='Ed'),
             fx.topic('rumors'), fx.info('a', '', 'Rumor A.', 'b', speaker_race='Nord'),
             fx.info('b', 'a', 'Rumor B.', 'c', speaker_race='Nord')]
+
+
+def ad_source() -> list[Record]:
+    return [fx.header([[f'{fx.MASTER}.esm', 100]], author='Ad'),
+            fx.topic('rumors'), fx.info('a', '', 'Rumor A.', 'b', speaker_race='Breton')]
 
 
 class SetTests(test_mod_chain.Chain):
@@ -143,6 +148,68 @@ class SetTests(test_mod_chain.Chain):
         self.assertFalse([name for name in runner.commands_for('ed') if name.startswith('t')])
         self.assertEqual([item.id for item in runner.run_mods(self.tree, 'td')],
                          ['pp', 'ed', 'td', 'tr', 'fa'])
+
+    def add_rider(self) -> None:
+        """A rider `ad` of core's folder, after PfP, that changes line a its
+        own way: the bundle loads it after ED, the TR install before."""
+        layout.write_layer(self.root, 'ad', 'core', [], [], mod=AD, after=['pp'], in_parent=True)
+        self.tree = layout.Tree(self.root)
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        self.put('ad', ad_source(), [])
+        self.build('pp', 'ed', 'ad', 'td', 'tr', 'fa')
+
+    def test_a_pair_the_set_reverses_is_judged_once_in_each_order(self) -> None:
+        self.add_rider()
+        self.assertEqual([item.id for item in self.tree.installed('ed')], ['pp', 'ed', 'ad'])
+        self.assertEqual([item.id for item in self.tree.installed('td')],
+                         ['pp', 'ad', 'td', 'tr', 'fa', 'ed'])
+        line = 'DialogueInfo:rumores:a2'
+        # The bundle: AD loads after ED, so AD's run judges the pair.
+        self.assertIn(('ed', line), self.clashes('ad'))
+        self.assertNotIn('ad', [other for other, _ in self.clashes('ed')])
+        # The TR install loads ED after AD: the head's run judges that order,
+        # once; a pair both installs load alike (pp, ed) stays the bundle's.
+        pair = f'ad{layer_clash.PAIR}ed'
+        self.assertEqual([other for other, _ in self.clashes('td')
+                          if layer_clash.PAIR in other], [pair])
+        self.assertIn((pair, line), self.clashes('td'))
+        for name in ('tr', 'fa'):
+            self.assertNotIn(pair, [other for other, _ in self.clashes(name)])
+        # Each pin reads the two in the order that install loads them, so
+        # each names its own winner: AD in the bundle, ED in the TR install.
+        key = next(key for other, key, _pin in layer_clash.clashes(self.tree, 'ad')
+                   if other == 'ed')
+        ad, ed = Maps(self.tree, 'ad'), Maps(self.tree, 'ed')
+        ad_src, ed_src = layer_clash.sources(self.tree, 'ad', ad), \
+            layer_clash.sources(self.tree, 'ed', ed)
+        bundle = layer_clash.pin(key, (ed, ed_src), (ad, ad_src), judge=ad)
+        tr = layer_clash.pin(key, (ad, ad_src), (ed, ed_src), judge=ed)
+        self.assertNotEqual(bundle, tr)
+        self.assertIn(('ed', key, bundle), layer_clash.clashes(self.tree, 'ad'))
+        self.assertIn((pair, key, tr), layer_clash.clashes(self.tree, 'td'))
+        # A row in the head's file judges the TR order alone.
+        head = '# ' + '\t'.join(layer_clash.KEEP_COLUMNS) + '\n'
+        write(self.tree.place('td', 'clash-keep'),
+              head + f'{pair}\t{line}\t-\t{tr}\tED loads after AD in the TR install, as in English\n')
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            layer_clash.main(['--layer', 'td'])
+        lines = out.getvalue().splitlines()
+        self.assertFalse([text for text in lines if pair in text or 'ad before ed' in text], lines)
+        self.assertTrue(lines[-1].endswith('0 stale (1 kept)'), lines)
+        # With no row, the line names the install and the order.
+        write(self.tree.place('td', 'clash-keep'), head)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(layer_clash.main(['--layer', 'td']), 1)
+        self.assertIn(f'layer-clash: in the install of td, ad before ed: both emit {line} '
+                      f'(pin {tr})', out.getvalue().splitlines())
+        # The head's run builds both layers of the pair first.
+        active = runner.commands_for('td')
+        for name in ('ad:build', 'ed:build'):
+            self.assertIn(name, runner.after_of('td:layer-clash', active))
 
     def test_no_npc_answers_both_halves_of_a_split_in_the_whole_set(self) -> None:
         # DEC-0176 on the set: PfP's k1 drops its race filter, so every

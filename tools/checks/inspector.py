@@ -100,8 +100,8 @@ def with_mods(layout: Tree, layer: str, mods: list[str], data: str) -> tuple[Pat
 def with_erratas(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
     """The whole set as its notes load it (plan/261111-1730/D2, D3): the
     English masters, each English mod, the layer's plugins and its errata,
-    then each mod layer of its set's plugin and its errata, in tree order
-    (tools/layout.py#Tree.shipped, tools/layout.py#Tree.below)."""
+    then each mod layer of its set's plugin and its errata, in its install's
+    order (tools/layout.py#Tree.shipped, tools/layout.py#Tree.below)."""
     mods = [m.id for m in layout.below(layer)]
     return (*masters(layout, layer, data), *(english_mod(layout, m) for m in mods),
             *(layout.out(item) / name for item in [layout.layer(layer).id, *mods]

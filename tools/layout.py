@@ -502,6 +502,18 @@ class Tree:
                     raise LayoutError(f'layer {name}: before names {other!r}, no mod layer of '
                                       'the bundle\'s set')
         for name in self.order:
+            layer = self.layers[name]
+            if layer.mod is None or layer.in_parent or self.head(name) != self.root_id:
+                continue
+            # The bundle's block lists the riders last (`installed`), so a
+            # layer it lists earlier cannot need one before it.
+            riders = [item.id for item in self.loads_after(name) + self.ancestry(name)[:-1]
+                      if item.in_parent]
+            if riders:
+                raise LayoutError(f'layer {name}: it loads after {", ".join(riders)}, which '
+                                  'ships inside its parent\'s folder, and the bundle\'s block '
+                                  'lists those after every other layer')
+        for name in self.order:
             late = {item.id for item in self.late(name)}
             looped = [item.id for item in self.loads_after(name) + self.ancestry(name)
                       if item.id in late]
@@ -675,15 +687,20 @@ class Tree:
         return [layer for layer in self.mods() if self.head(layer.id) == top]
 
     def installed(self, name: str | None = None) -> list[Layer]:
-        """The mod layers a player of `name`'s set may load with it, in load
-        order: the bundle's set, then `name`'s own when that is another, which
-        installs on the bundle's whatever the layers' ids, as its paste block
-        follows the bundle's (plan/261126-1044/D5, Q7), and then the bundle's
-        layers that load after it (`late`), which its notes tell the player
-        to move below it (plan/261126-1044/D14, Q7). Its clash and replay
-        checks judge this order, and its audience is shown among these builds;
-        no layer of the bundle's set sees one outside it."""
-        bundle = self.members(self.root_id)
+        """The mod layers of the install `name`'s set makes, in the order its
+        player loads them: the one order the release blocks are written in
+        and every order-dependent check judges. The bundle's: its set in
+        tree order, the layers that ship inside their parent's folder
+        (`Layer.in_parent`) last, as its paste block lists their lines after
+        the others' (tools/build/release.py#assemble_bundle). Another set's:
+        the bundle's, then that set in tree order, as its paste block follows
+        the bundle's (plan/261126-1044/D5, Q7), with the bundle's layers that
+        load after it (`late`) moved below it, as its notes tell the player
+        (plan/261126-1044/D14, Q7). No layer of the bundle's set sees one
+        outside it."""
+        members = self.members(self.root_id)
+        bundle = [item for item in members if not item.in_parent] \
+            + [item for item in members if item.in_parent]
         if self.head(name) == self.root_id:
             return bundle
         late = {item.id for item in self.late(name)}
@@ -692,34 +709,35 @@ class Tree:
 
     def late(self, name: str | None = None) -> list[Layer]:
         """The layers of the bundle's set that load after `name`'s set, in
-        tree order: those its head's `before` names and every one that
-        loads after one of them or sits on one. None for the bundle's set
-        itself."""
+        the bundle's order (`installed`): those its head's `before` names and
+        every one that loads after one of them or sits on one. None for the
+        bundle's set itself."""
         top = self.head(name)
         if top == self.root_id:
             return []
         wanted = set(self.layers[top].before)
-        bundle = self.members(self.root_id)
-        for item in bundle:  # tree order puts a parent and what a layer loads after first
+        bundle = self.installed(self.root_id)
+        for item in bundle:  # that order puts a parent and what a layer loads after first
             if any(other.id in wanted
                    for other in self.loads_after(item.id) + self.ancestry(item.id)[:-1]):
                 wanted.add(item.id)
         return [item for item in bundle if item.id in wanted]
 
     def below(self, name: str | None = None) -> list[Layer]:
-        """The mod layers of `name`'s set below it, in tree order: those a
-        run of its checks and its errata build hold besides itself. For the
-        root layer, the bundle's set (`members`)."""
+        """The mod layers of `name`'s set below it, in its install's order
+        (`installed`): those a run of its checks and its errata build hold
+        besides itself. For the root layer, the bundle's set."""
         top = self.head(name)
-        return [layer for layer in self.descendants(name)
-                if layer.mod is not None and self.head(layer.id) == top]
+        under = {layer.id for layer in self.descendants(name)}
+        return [layer for layer in self.installed(name)
+                if layer.id in under and self.head(layer.id) == top]
 
     def riders(self, name: str | None = None) -> list[Layer]:
         """The mod layers that ship inside the layer's release folder
-        (`Layer.in_parent`), in tree order. A draft one ships nothing, so it
-        is left out (plan/261112-1236/D6)."""
+        (`Layer.in_parent`), in its install's order (`installed`). A draft
+        one ships nothing, so it is left out (plan/261112-1236/D6)."""
         top = self.layer(name).id
-        return [layer for layer in self.mods()
+        return [layer for layer in self.installed(top)
                 if layer.in_parent and layer.parent == top and not layer.draft]
 
     def released(self) -> list[Layer]:

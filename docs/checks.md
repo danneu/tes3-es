@@ -852,7 +852,7 @@ has:
   fails to restate (tools/mods/overlay.py).
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
-  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656.
+  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656, TOOL-0658.
 
 ### `layer-clash`
 
@@ -862,12 +862,17 @@ has:
   Two layers that make the same change to a record do not clash, nor
   does a layer with its mod ancestor, whose plugin is its base. A layer
   is judged against each layer before it in its installed order, of any
-  parent, and each bundle layer after its set, which never sees it.
+  parent, and each bundle layer after its set, which never sees it. The
+  installed order is the player's (`tools/layout.py#Tree.installed`): the
+  bundle loads its riders last. A set's head also judges each two bundle
+  layers its install loads the other way round, once.
 - Report: each clash prints its pin; one a row no longer excuses names
   the row and its old pin.
 - Fix: leave the record to one layer.
 - Keep: `layers/<layer>/keep/clash-keep.tsv` (other layer, record, also,
-  pin, note). `also` names the other records the note rests on, as keys
+  pin, note). A head's row on a pair its install reverses names both
+  layers, earlier first, as `<earlier>><later>`, where the other layer
+  goes. `also` names the other records the note rests on, as keys
   the check shows (`Script:h11_Beauchamp`) joined by `+`, or `-` for none:
   a script the record runs, a master's record neither layer touches. Copy
   the pin from the check's line, after writing `also`. It binds both
@@ -877,7 +882,7 @@ has:
   so any other change leaves the row stale: re-read the records, and
   write the new pin only if the note still holds. An `also` name no layer
   and no parent holds fails; a split half stands for its line.
-- Rule: TOOL-0491, TOOL-0579, TOOL-0587, TOOL-0636, TOOL-0644, TOOL-0655.
+- Rule: TOOL-0491, TOOL-0579, TOOL-0587, TOOL-0636, TOOL-0644, TOOL-0655, TOOL-0658.
 
 ## Voice toolchain
 

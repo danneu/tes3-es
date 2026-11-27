@@ -22,8 +22,8 @@ unless an entry says otherwise.
   (research/3/F17). The TD header says 26.08 and its metadata 12. Pin
   the exact bytes and cite the readme title in player notes. The live
   English sources sit at `references/mods/<layer id>/`
-  (`tools/layout.py#Tree.source`); an older release kept for a re-pin
-  diff sits beside it as `<layer id>@<version>/`.
+  (`tools/layout.py#Tree.source`); an older release kept for a manual or
+  dry-run diff sits beside it as `<layer id>@<version>/`.
 - E2. F16 counts 0.74 million new words in TD and 1.94 million in
   Mainland, about 2.8 times the base game. Its size script counts
   distinct strings. Translation work also includes repeated strings whose
@@ -494,14 +494,32 @@ release folder names may change before the first draft.
 - FU22. PO15's `layer-clash` verdicts: the TR set's 20 clashes (C12's
   note) have no `clash-keep` row. Write them once the drafts ship every
   record E15 counts, before C25 takes the layers out of draft.
-- FU23. Moving the late layers after the set reorders them against the
+- [x] FU23. Moving the late layers after the set reorders them against the
   bundle layers after them in tree order: in a TR install Expansion Delay
   loads after firemoth, lefemmarmor and masterindex, which the bundle's
   `layer-clash` judges the other way, and no run judges those pairs
   (`tools/layout.py#Tree.installed`). They share no record today. Either
   the set sits at Expansion Delay's place in tree order (the late layers a
   tree-order suffix), which rewords Q7's note, or the head's run judges
-  those pairs.
+  those pairs. Resolved by C26: the bundle's own order was wrong too, and
+  the head's run judges every pair the TR install reverses.
+- FU24. `tools/layout.py#Tree.loads_after` returns tree order, and the
+  audience check builds each layer's chain and view from it
+  (`tools/checks/audience.py#builds_of`), while
+  `tools/checks/load_order.py#combined` sorts the same layers by
+  `Tree.installed`. The two differ only for a rider that loads after a
+  rider and a layer that sorts after it; none exists today. Sort
+  `loads_after` by the install's order, or have audience sort as
+  `combined` does.
+- FU25. No test replays a whole install with two layers that write one
+  record differently and shows the record ends as the later layer's in
+  each install (`load-order`'s `errata_replays` or `set_answers` on
+  `tests/test_mod_sets.py`'s rider `ad` and `ed`); C26's tests prove it
+  through `layer-clash`'s pins alone.
+- FU26. C26 tells a zip player to put the riders below Expansion Delay's
+  lines, while the TR install the checks judge loads them before TD's
+  (`tools/layout.py#Tree.installed`). TD's notes (C24) must say the riders
+  stay above the TR block and Expansion Delay's line moves below it.
 
 ## Commit progress
 
@@ -545,6 +563,7 @@ release folder names may change before the first draft.
     judge it (FU9): since C5 core's run builds and judges the bundle's set's
     erratas alone, so a TR zip would ship none.
 - [ ] C25. feat(mods): the three TR layers leave draft
+- [x] C26. fix(layout): judge each install in the order its player loads it
 
 ## Implementation notes
 
@@ -992,3 +1011,38 @@ release folder names may change before the first draft.
   Spanish yet. PO9, this machine: Factions 36 s, Mainland 72 s, the
   26.11.01 dump (tes3conv) and the outgoing generator run included. No
   check reads a report, and `batch extract` reads only the layer's own.
+- C26. FU23 widened: the bundle's own checks read tree order, which put
+  Expansion Delay after five riders and before three, while the bundle's
+  paste block and the Nexus example load it before all eight
+  (`tools/build/release.py#assemble_bundle`); the bug predates C12.
+  `tools/layout.py#Tree.installed` is now the player's order: the bundle's
+  riders last, the TR install that order with Expansion Delay below the
+  set, so all eight rider pairs reverse. `Tree.below` and `Tree.riders`
+  follow it, so the block, the erratas' load orders and the audience's
+  bundle build do too. TD's run judges the eight reversed pairs once
+  (`tools/checks/layer_clash.py#reversed_pairs`); the pairs both installs
+  load alike keep the bundle's verdicts. Rejected: changing Q7's order,
+  which rewords the note the owner chose; judging only FU23's three pairs,
+  which leaves the bundle's five wrong. On the real tree no pair clashes:
+  every `layer-clash` and `load-order` log of pfp, expansion-delay,
+  masterindex, tamriel-data and tamriel-rebuilt is byte-identical before
+  and after, and each rider's run is 0. PO9, this machine, warm caches,
+  one process each, before and after: `layer-clash` pfp 1.9 s and 1.8,
+  expansion-delay 3.3 and 3.6, masterindex 1.6 and 1.5, TD 4.1 and 4.1,
+  Mainland 15.8 and 16.5; `load-order` pfp 8.9 and 8.9, expansion-delay
+  9.0 and 8.4, masterindex 32.8 and 34.8, TD 16.5 and 18.0, Mainland 175.0
+  and 190.2. The four erratas `python3 -m tools.build.errata build` writes
+  are byte-identical before and after.
+- C26. A player who installs zip by zip loaded a third order: core's notes
+  moved the riders below PfP alone, so Expansion Delay's block, pasted
+  after core's, landed below them. The owner chose (2026-11-26) to tell
+  that player to put the riders below Expansion Delay too, so the bundle,
+  the zips and the Nexus page give one order. Core's notes and block name
+  those zips from the install's order (`tools/build/release.py#riders_below`,
+  the `@BELOW@` line, which core's notes must hold), and Expansion Delay's
+  notes now say to move the riders' lines below its block, as PfP's say.
+  So does the Nexus page's prose, in three lines a real-tree test holds to
+  the same names.
+  `just play` loads the TR install's order (`tools/build/playtest.py#order`).
+  Rejected: the zip order as a third install its runs judge, which needs
+  verdicts for an order the notes left open; a follow-up that left it.

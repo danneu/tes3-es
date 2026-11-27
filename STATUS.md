@@ -86,8 +86,11 @@ to every ancestor's terms (TOOL-0651). A mod layer's run checks its whole
 game's spoken links against the English (TOOL-0652). The TR set loads
 after PfP and before Expansion Delay (`[mod] before`, TOOL-0655), and
 its run judges each record it writes with any bundle layer, and DEC-0176
-on the whole set (TOOL-0656). Its `layer-clash` finds 20 clashes, none
-with a verdict yet: TD with PfP on 10 lines and 2 factions, TD with
+on the whole set (TOOL-0656). Each install's checks judge the order its
+player loads: the bundle loads its riders after Expansion Delay, core's
+zip notes tell a zip player the same, and the TR head's run judges each
+bundle pair the TR install reverses (TOOL-0658). The TR set's
+`layer-clash` finds 20 clashes, none with a verdict yet: TD with PfP on 10 lines and 2 factions, TD with
 Expansion Delay on 4 Solstheim lines, Factions with PfP on 2 lines and 2
 factions. Write their `clash-keep` rows once the drafts ship every
 record E15 counts (plan/261126-1044/FU22). A new TR version is pinned

@@ -10,8 +10,8 @@ install it: each mod layer's English source folder
 tes3-es data, so core's art wins over the mod's, and its English plugin
 right after the player's own content lines, as for a player who installed
 the mod first; core's assets and out folder with its content and fallback
-lines; then each mod layer's out folder and plugin, in
-`tools/layout.py#Tree.mods` order, which loads on the English plugin
+lines; then each mod layer's out folder and plugin, in the order a player
+of every set loads them (`order`), which loads on the English plugin
 (plan/261111-1152/D1). Each layer's errata loads right after its plugins,
 as its zip's block loads it (tools/layout.py#Tree.shipped,
 plan/261111-1730/D2, D3). Saves go to the
@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from tools.build import fallback
-from tools.layout import Tree, tree
+from tools.layout import Layer, Tree, tree
 
 USER_CONFIG = Path.home() / 'Library/Preferences/openmw'
 COPIED = ('settings.cfg', 'input_v3.xml')
@@ -66,9 +66,21 @@ def quoted(path: Path) -> str:
     return f'"{path}"'
 
 
+def order(layout: Tree) -> list[Layer]:
+    """Every mod layer in the order its player loads it
+    (tools/layout.py#Tree.installed): the install of the first set outside
+    the bundle's, which holds the bundle's, else the bundle's; the layers of
+    any further set after it, in tree order."""
+    heads = [name for name in dict.fromkeys(layout.head(item.id) for item in layout.mods())
+             if name != layout.root_id]
+    found = layout.installed(heads[0] if heads else layout.root_id)
+    held = {item.id for item in found}
+    return found + [item for item in layout.mods() if item.id not in held]
+
+
 def profile(layout: Tree, user_cfg: str, out: Path) -> str:
     core = layout.ordered()[0]
-    mods = layout.mods()
+    mods = order(layout)
     loaded = {name.lower() for layer in layout.ordered() for name in layout.shipped(layer.id)}
     loaded |= {f'{stem}.esp'.lower() for layer in layout.ordered()
                if (stem := layout.errata_plugin(layer.id)) is not None}

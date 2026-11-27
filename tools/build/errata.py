@@ -2120,7 +2120,7 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
         if item.id == pfp:
             core.pfp = against_pfp(made, [(item.id, records)], dirs, root, keep, item.id)
         # The layer's English chain: each mod ancestor, then the layer
-        # (plan/261126-1044/D10); a mod parent comes first in tree order.
+        # (plan/261126-1044/D10); a mod parent comes first in that order.
         chain = [(a.id, loaded[a.id]) for a in layout.ancestry(item.id) if a.mod is not None]
         result = mod_errata(made, chain, core, dirs, root, keep)
         if not result.fixed and not result.problems:

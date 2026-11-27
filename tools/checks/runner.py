@@ -114,7 +114,9 @@ def installed_reads(layout: Tree, layer: str) -> list[str]:
     `layer-clash` read beside its own chain, in its installed order
     (tools/layout.py#Tree.installed): those before it, among them every
     layer it loads after, and the bundle's layers after its set, which
-    never see it, so its run judges them (plan/261126-1044/D14)."""
+    never see it, so its run judges them (plan/261126-1044/D14). So a set
+    head's reads hold both layers of each pair its install reverses
+    (tools/checks/layer_clash.py#reversed_pairs)."""
     mods = [item.id for item in layout.installed(layer)]
     at = mods.index(layer) if layer in mods else len(mods)
     return mods[:at] + [other for other in mods[at + 1:]

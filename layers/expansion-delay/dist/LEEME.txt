@@ -35,12 +35,16 @@ INSTALACIÓN
 5. ¿Usas también Patch for Purists en español? "Expansion Delay (es).esp"
    tiene que quedar debajo de sus archivos. Si no, arrástralo.
 
-6. Inicia OpenMW.
+6. ¿Tienes marcados plugins oficiales en español, como
+   "adamantiumarmor (es).esp"? Arrástralos debajo de
+   "Expansion Delay (es).esp". Si quedan encima, pueden perder objetos.
+
+7. Inicia OpenMW.
 
 INSTALACIÓN MANUAL (AVANZADO)
 
 Si prefieres editar openmw.cfg a mano, haz esto en vez de los pasos 3 a
-5. Usa una sola de las dos formas: si un archivo queda dos veces, OpenMW
+6. Usa una sola de las dos formas: si un archivo queda dos veces, OpenMW
 no arranca.
 
 1. Abre pegar-en-openmw.cfg (está dentro de la carpeta expansion-delay-es),
@@ -53,7 +57,10 @@ no arranca.
    Si usas también Patch for Purists en español (patch-for-purists-es),
    este bloque va después del de patch-for-purists-es.
 
-3. Guarda openmw.cfg. Si falta el mod en inglés, o si el bloque de
+3. Si tienes líneas de plugins oficiales en español, muévelas debajo de
+   las de este bloque. Si quedan encima, pueden perder objetos.
+
+4. Guarda openmw.cfg. Si falta el mod en inglés, o si el bloque de
    expansion-delay-es queda antes de las líneas de tes3-es o antes de la
    línea content=Expansion Delay.ESP, OpenMW se niega a arrancar y dice
    qué archivo falta o está fuera de orden.

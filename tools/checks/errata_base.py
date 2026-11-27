@@ -479,7 +479,7 @@ def run(layer: str | None) -> Result:
         except gen.ErrataError as error:
             out.problems.append(Found('read', item.id, str(error)))
             continue
-        # A mod ancestor comes first in tree order; one that could not be
+        # A mod ancestor comes first in that order; one that could not be
         # read is already a problem.
         if any(a.id not in loaded for a in chain(item.id)):
             continue

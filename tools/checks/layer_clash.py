@@ -7,7 +7,11 @@ emits that another mod layer it may load with (tools/layout.py#Tree.installed)
 also emits is a clash: one before it that is not of its own ancestry,
 whatever its parent, and one of the bundle's set after its own set
 (plan/261126-1044/D14), which never sees this one, so this layer's run
-judges it. The pair is a
+judges it. A set's head also judges each two layers of the bundle's set
+that its install loads in the other order than the bundle's
+(`reversed_pairs`), once, with the pin in that order; its row's layer
+names both, `<earlier>><later>` (`pair_name`). A pair both installs load
+alike keeps the bundle's verdict. The pair is a
 clash when both layers' shipped plugins write it (`shipped`; a key only
 the English mods write is their interplay, plan/261113-0850/D7), unless both make the same change to it (`change`: two official
 plugins that carry the same stray game settings, say) or a row of the layer's `clash-keep` file (layer, record, also,
@@ -51,6 +55,9 @@ KEEP_COLUMNS: tuple[str, ...] = ('layer', 'record', 'also', 'pin', 'note')
 # the records of one that rests on more (a topic id may hold a comma).
 NO_OTHERS = '-'
 JOIN = '+'
+# What joins the two layers of a pair a set's install reverses, in a row's
+# layer column and a clash's other (`pair_name`).
+PAIR = '>'
 # The fields of a source record that are its place among its neighbours,
 # not its change: another line's insertion moves them.
 LINKS = ('prev_id', 'next_id')
@@ -269,13 +276,37 @@ def judging(kept: keeps.Keeps) -> dict[keeps.Key, keeps.Row]:
     return out
 
 
+def reversed_pairs(layout: Tree, layer: str) -> list[tuple[str, str]]:
+    """(earlier, later) for each two layers of the bundle's set that the
+    install of `layer`'s set loads in the other order than the bundle's
+    (tools/layout.py#Tree.installed), judged once, in the run of that set's
+    head; none for any other layer. A pair both installs load alike keeps
+    the bundle's verdict."""
+    name = layout.layer(layer).id
+    root = layout.root_id
+    if layout.head(name) != name or name == root:
+        return []
+    bundle = {item.id: at for at, item in enumerate(layout.installed(root))}
+    here = [item.id for item in layout.installed(name) if item.id in bundle]
+    return [(first, last) for at, first in enumerate(here) for last in here[at + 1:]
+            if bundle[first] > bundle[last]]
+
+
+def pair_name(first: str, last: str) -> str:
+    """How a row and a clash name a pair `reversed_pairs` gives: both
+    layers in load order, joined by `PAIR`."""
+    return f'{first}{PAIR}{last}'
+
+
 def clashes(layout: Tree, layer: str,
             kept: keeps.Keeps | None = None) -> list[tuple[str, generate.Key, str]]:
     """(other layer, key, pin) for each record `layer` and another mod
     layer it may load with (tools/layout.py#Tree.installed, the module
     docstring) both emit and both ship; the pin reads the two in load
-    order. A clash a row of `kept` judges is pinned with the records the
-    row's `also` names."""
+    order. A head's run also gives each such record of a pair its set's
+    install reverses (`reversed_pairs`), its other named by `pair_name`. A
+    clash a row of `kept` judges is pinned with the records the row's
+    `also` names."""
     order = [item.id for item in layout.installed(layer)]
     name = layout.layer(layer).id
     maps = Maps(layout, name)
@@ -292,8 +323,9 @@ def clashes(layout: Tree, layer: str,
     # so this layer's run judges their clashes too (plan/261126-1044/D14).
     later = [other for other in order[at + 1:]
              if layout.head(other) != layout.head(name)]
+    pairs = reversed_pairs(layout, name)
     ours: set[generate.Key] = set()
-    if earlier or later:
+    if earlier or later or pairs:
         # Loaded here, so the siblings share it: both layers' keys and the
         # pins' halves read it.
         maps.parent_dialogue  # noqa: B018
@@ -301,21 +333,40 @@ def clashes(layout: Tree, layer: str,
     # One loaded maps per parent: each other layer's share its parent's
     # caches, loaded once (FU6: a layer of another parent gets its own).
     kin: dict[str | None, Maps] = {maps.parent: maps}
+    # Each other layer's maps, source records and shipped keys, read once.
+    loaded: dict[str, tuple[Maps, dict[generate.Key, list[Source]], set[generate.Key]]] = {}
+
+    def of(other: str) -> tuple[Maps, dict[generate.Key, list[Source]], set[generate.Key]]:
+        if other not in loaded:
+            parent = layout.layer(other).parent
+            found = kin[parent].sibling(other) if parent in kin else Maps(layout, other)
+            kin.setdefault(parent, found)
+            loaded[other] = (found, sources(layout, other, found), shipped(layout, other))
+        return loaded[other]
+
+    def judge(shown: str, key: generate.Key, first: tuple[Maps, dict[generate.Key, list[Source]]],
+              last: tuple[Maps, dict[generate.Key, list[Source]]], judging: Maps) -> None:
+        if change(first[0], first[1][key]) == change(last[0], last[1][key]):
+            return  # both make one change, so neither drops the other's
+        row = rows.get((fold(shown), fold(generate.show_key(key))))
+        emitted = {generate.show_key(k).lower(): k for k in set(first[1]) | set(last[1])}
+        also = rests_on(row, key, judging, emitted) if row is not None else []
+        out.append((shown, key, pin(key, first, last, also, judging)))
+
     for other in earlier + later:
-        parent = layout.layer(other).parent
-        theirs_maps = kin[parent].sibling(other) if parent in kin else Maps(layout, other)
-        kin.setdefault(parent, theirs_maps)
-        theirs = sources(layout, other, theirs_maps)
-        emitted = {generate.show_key(key).lower(): key for key in set(mine) | set(theirs)}
+        theirs_maps, theirs, theirs_shipped = of(other)
         first, last = ((theirs_maps, theirs), (maps, mine)) if other in earlier \
             else ((maps, mine), (theirs_maps, theirs))
-        for key in sorted(ours & set(theirs) & shipped(layout, other)):
-            if change(theirs_maps, theirs[key]) == change(maps, mine[key]):
-                # Both make one change, so neither drops the other's.
-                continue
-            row = rows.get((fold(other), fold(generate.show_key(key))))
-            also = rests_on(row, key, maps, emitted) if row is not None else []
-            out.append((other, key, pin(key, first, last, also, maps)))
+        for key in sorted(ours & set(theirs) & theirs_shipped):
+            judge(other, key, first, last, maps)
+    for one, two in pairs:
+        if one in {item.id for item in layout.ancestry(two)}:
+            continue  # a mod ancestor's plugin is the base, as above
+        one_maps, one_src, one_shipped = of(one)
+        two_maps, two_src, two_shipped = of(two)
+        for key in sorted(set(one_src) & one_shipped & set(two_src) & two_shipped):
+            # Judged as the later layer's own run judges a layer before it.
+            judge(pair_name(one, two), key, (one_maps, one_src), (two_maps, two_src), two_maps)
     return out
 
 
@@ -346,11 +397,14 @@ def main(argv: list[str] | None = None) -> int:
             used.add(row.key)
             continue
         left += 1
+        first, _, last = other.partition(PAIR)
+        who = f'in the install of {name}, {first} before {last}: both' if last \
+            else f'{name} and {other} both'
         if row is None:
-            print(f'layer-clash: {name} and {other} both emit {shown} (pin {now})')
+            print(f'layer-clash: {who} emit {shown} (pin {now})')
         else:
             outgrown.add(row.key)
-            print(f'layer-clash: {name} and {other} both emit {shown}, changed since '
+            print(f'layer-clash: {who} emit {shown}, changed since '
                   f'{row.where()} judged it at pin {row.values[held]}: re-judge the clash, '
                   f'and write pin {now} if the note still holds')
     stale = kept.stale(used)

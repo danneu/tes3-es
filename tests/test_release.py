@@ -297,6 +297,12 @@ class ReleaseTests(unittest.TestCase):
 # The fixture's erratas (plan/261111-1730/D8): its root's first master is M.
 CORE_ERRATA = 'M - correcciones extra (es).esp'
 PFP_ERRATA = 'P - correcciones extra (es).esp'
+# What core's zip tells a player who installs zip by zip about its riders:
+# below the zips of P and E, which the bundle loads before them.
+MOVED = ('- ¿Usas P o E en español? Estos archivos van debajo de los suyos:\n'
+         '  arrástralos en el lanzador, o mueve sus líneas en tu openmw.cfg. Si\n'
+         '  quedan encima, pueden perder objetos.\n')
+ZIP_MOVED = '# Si usas P o E en español, mueve estas líneas debajo de las suyas.'
 
 
 class BundleTests(unittest.TestCase):
@@ -316,6 +322,8 @@ class BundleTests(unittest.TestCase):
         write(self.tree.place('core', 'errata'), '')
         for layer in ('core', 'pfp', 'ed'):
             write(self.tree.place(layer, 'leeme'), f'{layer} @VERSION@\n')
+        # Core's notes tell a zip player where its riders go (`riders_below`).
+        write(self.tree.place('core', 'leeme'), 'core @VERSION@\n@BELOW@\n')
         write(self.tree.place('core', 'leeme-bundle'), 'completo @VERSION@\n')
         for layer, plugin, version in (('pfp', 'P.esm', '5.0'), ('ed', 'E.ESP', '1.3')):
             mod_source.write_pin(self.tree.place(layer, 'mod-source'), mod_source.Pin(
@@ -363,6 +371,39 @@ class BundleTests(unittest.TestCase):
                           f'content={PFP_ERRATA}', 'content=E (es).esp'])
         self.assertIn('data="/ruta/completa/a/core-completo"', block)
         self.assertEqual(block[0], '# --- core-completo: inicio ---')
+
+    def test_each_install_loads_the_layers_in_the_order_its_checks_judge(self) -> None:
+        # The block the bundle writes is the order the bundle's checks judge
+        # (tools/layout.py#Tree.installed), though the rider `ab` sorts
+        # before `ed`; the TR install is that block, the set's, then the line
+        # of each layer its head names `before` moved below (plan/261126-1044/Q7).
+        layout.write_layer(self.root, 'ab', 'core', [], [], mod='A.esp', after=['pfp'],
+                           in_parent=True)
+        layout.write_layer(self.root, 'td', 'core', [], [], mod='T.esm', bundle=False,
+                           after=['pfp'], before=['ed'])
+        tree = layout.Tree(self.root)
+        write(tree.out('ab') / 'A (es).esp', 'a')
+        with layout.override(tree):
+            folder = release.stage_bundle(tree, 'core-completo').folder
+        owner = {str(item.overlay): item.id for item in tree.mods()}
+        pasted = [owner[line.split('=', 1)[1]]
+                  for line in (folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+                  if line.lstrip('#').startswith('content=') and line.split('=', 1)[1] in owner]
+        self.assertEqual(pasted, ['pfp', 'ed', 'ab'])
+        self.assertEqual([item.id for item in tree.installed('core')], pasted)
+        late = {item.id for item in tree.late('td')}
+        self.assertEqual([item.id for item in tree.installed('td')],
+                         [n for n in pasted if n not in late] + ['td']
+                         + [n for n in pasted if n in late])
+
+    def test_core_s_notes_must_say_where_a_zip_player_puts_its_riders(self) -> None:
+        layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
+                           in_parent=True)
+        tree = layout.Tree(self.root)
+        write(tree.out('off') / 'O (es).esp', 'o')
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        with self.assertRaisesRegex(ValueError, 'need a line @BELOW@.*below P, E'):
+            release.stage(tree, 'core')
 
     def test_a_layer_outside_the_bundles_set_has_its_zip_and_no_place_in_the_bundle(self) -> None:
         # plan/261126-1044/D13 (Q2): the TR layers stay out of the bundle.
@@ -498,7 +539,7 @@ class BundleTests(unittest.TestCase):
         tree = layout.Tree(self.root)
         write(tree.out('off') / 'O (es).esp', 'o')
         write(tree.out('wip') / 'W (es).esp', 'w')
-        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n@BELOW@\n')
         self.assertEqual(tree.layer('off').release, 'core')
         self.assertEqual([key for key, _ in release.units(tree)],
                          ['core', 'pfp', 'ed', 'core-completo'])
@@ -514,10 +555,11 @@ class BundleTests(unittest.TestCase):
                 self.assertGreater(block.index(named[0]),
                                    max(i for i, line in enumerate(block)
                                        if line.startswith('content=')))
-                self.assertEqual(block[block.index(named[0]) - 1],
-                                 release.mod_release.OPTIONAL_NOTE)
+                self.assertEqual(block[block.index(release.mod_release.OPTIONAL_NOTE) + 1:
+                                       block.index(named[0])],
+                                 [ZIP_MOVED] if item.name == 'core' else [])
         self.assertEqual((release.stage(tree, 'core').folder / 'LEEME.txt').read_text(),
-                         'usa:\n  O.esp: content=O (es).esp\n')
+                         'usa:\n  O.esp: content=O (es).esp\n' + MOVED)
         with self.assertRaisesRegex(ValueError, 'ships inside the folder of core'):
             release.stage(tree, 'off')
         with layout.override(tree), contextlib.redirect_stderr(io.StringIO()):
@@ -538,17 +580,19 @@ class BundleTests(unittest.TestCase):
         errata = 'O - correcciones extra (es).esp'
         write(tree.out('off') / 'O (es).esp', 'o')
         write(tree.out('off') / errata, 'e')
-        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n@BELOW@\n')
         for item in (release.stage(tree, 'core'), release.stage_bundle(tree, 'core-completo')):
             with self.subTest(folder=item.name):
                 self.assertTrue((item.folder / errata).is_file())
                 block = (item.folder / 'pegar-en-openmw.cfg').read_text().splitlines()
-                at = block.index(release.mod_release.OPTIONAL_NOTE)
+                at = block.index(release.mod_release.OPTIONAL_NOTE) \
+                    + (item.name == 'core')
                 self.assertEqual(block[at + 1:at + 3],
                                  ['#content=O (es).esp', f'#content={errata}'])
                 self.assertNotIn(f'content={errata}', block)
         self.assertEqual((release.stage(tree, 'core').folder / 'LEEME.txt').read_text(),
-                         f'usa:\n  O.esp: content=O (es).esp\n         content={errata}\n')
+                         f'usa:\n  O.esp: content=O (es).esp\n         content={errata}\n'
+                         + MOVED)
 
     def test_a_block_with_no_such_layer_has_no_commented_line(self) -> None:
         block = (release.stage(self.tree, 'core').folder / 'pegar-en-openmw.cfg').read_text()
@@ -599,7 +643,7 @@ class BundleTests(unittest.TestCase):
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
                            in_parent=True)
         tree = layout.Tree(self.root)
-        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
+        write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n@BELOW@\n')
         write(tree.place('off', 'audio') / 'a/m/O1.mp3', 'clip')
         subprocess.run(['git', 'add', '.'], cwd=self.root, check=True, capture_output=True)
         plugin = tree.out('off') / 'O (es).esp'
@@ -697,6 +741,44 @@ class BundleTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as shown:
             self.assertEqual(release.publish(self.tree, [item], True, False, 'abc'), 1)
         self.assertIn('core-completo 1.0.0 refused', shown.getvalue())
+
+
+class RealOrderTests(unittest.TestCase):
+    """The shipped notes and page against the order the real tree's checks
+    judge (tools/layout.py#Tree.installed)."""
+
+    def test_the_nexus_example_loads_the_bundle_s_layers_in_its_install_s_order(self) -> None:
+        tree = layout.checkout()
+        page = tree.place(tree.root_id, 'nexus') / 'description.bbcode'
+        owner = {str(item.overlay): item.id for item in tree.mods()}
+        listed = [line[len('content='):].removesuffix('[/code]').strip()
+                  for line in page.read_text(encoding='utf-8').splitlines()
+                  if line.startswith('content=')]
+        self.assertEqual([owner[name] for name in listed if name in owner],
+                         [item.id for item in tree.installed(tree.root_id)
+                          if not release.unreleased(tree, item.id)])
+
+    def test_each_zip_the_riders_go_below_tells_its_player_so(self) -> None:
+        # Core's notes name them through @BELOW@; each one's own notes say to
+        # move the riders' lines below its block (plan/261126-1044/C26).
+        tree = layout.checkout()
+        self.assertIn('@BELOW@\n', tree.path(tree.root_id, 'leeme').read_text(encoding='utf-8'))
+        below = release.riders_below(tree, tree.root_id)
+        self.assertEqual(below, ['Patch for Purists', 'Expansion Delay'])
+        # The Nexus page's prose names each of them wherever it says where
+        # the riders go.
+        page = tree.place(tree.root_id, 'nexus') / 'description.bbcode'
+        told = [line for line in page.read_text(encoding='utf-8').splitlines()
+                if 'debajo de los' in line]
+        self.assertEqual(len(told), 3)
+        for line in told:
+            self.assertEqual([name for name in below if name not in line], [], line)
+        for item in tree.mods():
+            if Path(str(item.mod)).stem in below:
+                with self.subTest(layer=item.id):
+                    notes = tree.path(item.id, 'leeme').read_text(encoding='utf-8')
+                    self.assertIn('Si tienes líneas de plugins oficiales en español, muévelas '
+                                  'debajo de\n   las de este bloque.', notes)
 
 
 class CleanTreeTests(unittest.TestCase):

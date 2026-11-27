@@ -25,6 +25,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import textwrap
 
 from tools.layout import Tree
 from tools.mods import source as mod_source
@@ -58,12 +59,36 @@ OPTIONAL_NOTE = ('# Plugins oficiales: si tienes uno activado en inglés, quita 
                  'línea.')
 
 
-def commented(riders: list[tuple[str, list[str]]]) -> list[str]:
+def commented(riders: list[tuple[str, list[str]]], below: list[str] | None = None) -> list[str]:
     """The paste block's lines for the plugins that ship inside a folder
     switched off (tools/build/release.py#copy_riders): a comment, then each
-    file's content= line commented out. None for no such plugin."""
+    file's content= line commented out. None for no such plugin. `below`
+    names the English mods whose zips' lines those plugins load below
+    (tools/build/release.py#riders_below), which a second comment says."""
     lines = [f'#content={plugin}' for _, plugins in riders for plugin in plugins]
-    return [OPTIONAL_NOTE, *lines] if lines else []
+    if not lines:
+        return []
+    moved = [f'# Si usas {either(below)} en español, mueve estas líneas debajo de las suyas.'] \
+        if below else []
+    return [OPTIONAL_NOTE, *moved, *lines]
+
+
+def either(names: list[str]) -> str:
+    """`names` as a Spanish list of alternatives: "A", "A o B", "A, B o C"."""
+    return names[0] if len(names) == 1 else f'{", ".join(names[:-1])} o {names[-1]}'
+
+
+def below_note(below: list[str]) -> list[str]:
+    """The notes' bullet that tells a player who installs zip by zip to put
+    the folder's switched-off plugins below the zips of `below`
+    (tools/build/release.py#riders_below), wrapped as the notes are. None
+    for no such zip."""
+    if not below:
+        return []
+    text = (f'¿Usas {either(below)} en español? Estos archivos van debajo de los suyos: '
+            'arrástralos en el lanzador, o mueve sus líneas en tu openmw.cfg. Si quedan '
+            'encima, pueden perder objetos.')
+    return textwrap.wrap(text, width=72, initial_indent='- ', subsequent_indent='  ')
 
 
 def optional(riders: list[tuple[str, list[str]]]) -> list[str]:
@@ -80,11 +105,12 @@ def optional(riders: list[tuple[str, list[str]]]) -> list[str]:
 
 
 def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
-         riders: list[str] | None = None) -> str:
+         riders: list[str] | None = None, below: list[str] | None = None) -> str:
     """Player notes with `@VERSION@` set to `version`, each
     `@MOD_VERSION:<layer>@` to the version of the English mod that mod layer
     pins, `@OPTIONAL@` to `riders` (`optional`) and `@LINES@` to `lines`
-    (`pasted`), each indented. The plugin is built
+    (`pasted`), each indented, and the line `@BELOW@` to `below`'s bullet
+    (`below_note`), or to nothing when it has none. The plugin is built
     for that exact version, so the notes name it (plan/261111-1152/AR7),
     from the pin rather than typed twice. A placeholder left over is a
     ValueError."""
@@ -93,6 +119,9 @@ def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
         notes = notes.replace('@LINES@', '\n'.join(f'  {line}' for line in lines))
     if riders is not None:
         notes = notes.replace('@OPTIONAL@', '\n'.join(f'  {line}' for line in riders))
+    if below is not None:
+        bullet = below_note(below)
+        notes = notes.replace('@BELOW@\n', ''.join(f'{line}\n' for line in bullet))
 
     def mod_version(match: re.Match[str]) -> str:
         layer = match.group(1)

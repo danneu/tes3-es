@@ -1031,9 +1031,12 @@ def errata_replays(layout: Tree, layer: str, maps: Maps) -> list[str]:
 
 
 def last_of_set(layout: Tree, layer: str) -> bool:
-    """Whether the mod layer is the last of its set (tools/layout.py#Tree.members),
-    whose run judges the set whole (`errata_replays`, `set_answers`)."""
-    return layout.members(layer)[-1].id == layout.layer(layer).id
+    """Whether the mod layer is the last of its set its install loads
+    (tools/layout.py#Tree.installed), whose run judges the set whole
+    (`errata_replays`, `set_answers`)."""
+    name = layout.layer(layer).id
+    top = layout.head(name)
+    return [item.id for item in layout.installed(name) if layout.head(item.id) == top][-1] == name
 
 
 def set_answers(layout: Tree, layer: str, maps: Maps) -> list[str]:

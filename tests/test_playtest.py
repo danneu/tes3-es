@@ -55,7 +55,11 @@ class ProfileTests(unittest.TestCase):
         data = [line for line in text.splitlines() if line.startswith('data=')]
         content = [line for line in text.splitlines() if line.startswith('content=')]
         core = layout.ordered()[0]
-        mods = layout.mods()
+        mods = playtest.order(layout)
+        # The player's order, not the tree's: the TR install's, with
+        # Expansion Delay moved below the set (plan/261126-1044/Q7).
+        self.assertEqual([m.id for m in mods], [m.id for m in layout.installed('tamriel-data')])
+        self.assertEqual(mods[-1].id, 'expansion-delay')
         self.assertEqual(data, ['data="/games/Data Files"']
                          + [f'data="{layout.source(m.id)}"' for m in mods]
                          + [f'data="{layout.path(core.id, "assets")}"',
