@@ -1,0 +1,533 @@
+{
+  "version": 1,
+  "legacy_notes": [],
+  "terms": [
+    {
+      "id": "palmwood.material",
+      "english": {
+        "canonical": "Palmwood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The wood of the Cathnoquey palm tableware (T_Qy_Palmwood*) and candlesticks."
+      },
+      "spanish": {
+        "preferred": "palmera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Palmwood"
+        ],
+        "forward_spanish_forms": [
+          "palmera"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 pilot dispute): \"Candelabro de palmera\", and the whole family \"de palmera\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de palma",
+          "reason": "reads as woven palm leaf in Mexico"
+        },
+        {
+          "form": "de madera de palma",
+          "reason": "long"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "aspis.creature",
+      "english": {
+        "canonical": "Aspis",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's snake: the creature Diamond Aspis, the spell Aspis Venom and the ingredient Aspis Venom Gland."
+      },
+      "spanish": {
+        "preferred": "áspid",
+        "inflections": [
+          "áspides"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Aspis"
+        ],
+        "forward_spanish_forms": [
+          "áspid",
+          "áspides"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 pilot dispute): \"Glándula venenosa de áspid\"; \"áspid\" is the real Spanish word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "aspis",
+          "reason": "reads as a misspelling of the real word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "chopstick.item",
+      "english": {
+        "canonical": "Chopstick",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ynesai eating sticks (T_Yne_*Chopstick*)."
+      },
+      "spanish": {
+        "preferred": "palillo ynesai",
+        "inflections": [
+          "palillos ynesai"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Chopstick"
+        ],
+        "forward_spanish_forms": [
+          "palillo ynesai",
+          "palillos ynesai"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 pilot dispute): \"Palillo ynesai de madera / de arcilla / de gres\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "palillo",
+          "reason": "alone reads as a toothpick in Mexico"
+        },
+        {
+          "form": "palillo para comer",
+          "reason": "too technical"
+        },
+        {
+          "form": "palillo chino",
+          "reason": "no China in Tamriel"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ynesai.people",
+      "english": {
+        "canonical": "Ynesai",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The people of the Yneslea archipelago (race T_Yne_Ynesai), and their adjective."
+      },
+      "spanish": {
+        "preferred": "ynesai",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ynesai"
+        ],
+        "forward_spanish_forms": [
+          "ynesai"
+        ]
+      },
+      "rationale": "An opaque in-world form, invariable as \"dwemer\" and \"ayleid\": the race record \"Ynesai\", \"los ynesai\", \"Daga de hierro ynesai\"; lower case as a demonym (DEC-0030).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ayleid.people",
+      "english": {
+        "canonical": "Ayleid",
+        "aliases": [],
+        "inflections": [
+          "Ayleids"
+        ],
+        "sense": "The extinct Wild Elves of Cyrodiil, and their adjective."
+      },
+      "spanish": {
+        "preferred": "ayleid",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ayleid",
+          "Ayleids"
+        ],
+        "forward_spanish_forms": [
+          "ayleid"
+        ]
+      },
+      "rationale": "Invariable and lower case, as core prose writes it (\"las tribus ayleid\", \"los ayleid\"): \"Flecha ayleid\", \"Rey hechicero ayleid\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "welkynd.lore",
+      "english": {
+        "canonical": "Welkynd",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ayleid word in Welkynd Stone, Welkynd Spirit and welkynd-magic."
+      },
+      "spanish": {
+        "preferred": "welkynd",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Welkynd"
+        ],
+        "forward_spanish_forms": [
+          "welkynd"
+        ]
+      },
+      "rationale": "An opaque Ayleid word, kept invariable and lower case: \"Espíritu welkynd\", \"los welkynd\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "boneware.material",
+      "english": {
+        "canonical": "Boneware",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Wood Elf bone tableware (T_We_Boneware*)."
+      },
+      "spanish": {
+        "preferred": "de hueso",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Boneware"
+        ],
+        "forward_spanish_forms": [
+          "de hueso"
+        ]
+      },
+      "rationale": "The material, as core drops \"-ware\" (Silverware \"de plata\", Limeware \"de barro\", Redware \"de barro rojo\"): \"Cuenco de hueso\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "stoneware.material",
+      "english": {
+        "canonical": "Stoneware",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Stoneware ceramic tableware and candlesticks."
+      },
+      "spanish": {
+        "preferred": "gres",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Stoneware"
+        ],
+        "forward_spanish_forms": [
+          "gres"
+        ]
+      },
+      "rationale": "The exact ceramic word; TD keeps Clay (\"arcilla\"), Ceramic (\"cerámica\") and Porcelain (\"porcelana\") apart, and \"de piedra\" would say stone.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blood-glass.material",
+      "english": {
+        "canonical": "Blood Glass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Wood Elf blood-red glass tableware (T_We_*)."
+      },
+      "spanish": {
+        "preferred": "vidrio sangre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blood Glass"
+        ],
+        "forward_spanish_forms": [
+          "vidrio sangre"
+        ]
+      },
+      "rationale": "A colour noun in apposition, as core's Peach Glass \"vidrio durazno\"; kept apart from Red Glass \"vidrio rojo\", and \"de sangre\" would say made of blood.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "butterfly.creature",
+      "english": {
+        "canonical": "Butterfly",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's butterflies and their wing ingredients."
+      },
+      "spanish": {
+        "preferred": "mariposa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Butterfly"
+        ],
+        "forward_spanish_forms": [
+          "mariposa"
+        ]
+      },
+      "rationale": "The kind follows in apposition, as Spanish names run (\"mariposa tigre\"): \"Mariposa abanico rojo\", \"Ala de mariposa abanico rojo\"; Drakewing is \"Mariposa dragón\" (owner, 2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "navy.faction",
+      "english": {
+        "canonical": "Navy",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Empire's navies: the factions West, East and North Navy and the Imperial Navy."
+      },
+      "spanish": {
+        "preferred": "Armada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Navy"
+        ],
+        "forward_spanish_forms": [
+          "Armada"
+        ]
+      },
+      "rationale": "Core prose says \"la armada imperial\"; \"Armada del Oeste\", \"Armada Imperial\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "barrister.class",
+      "english": {
+        "canonical": "Barrister",
+        "aliases": [],
+        "inflections": [
+          "Barristers"
+        ],
+        "sense": "The class and the Barristers Guild."
+      },
+      "spanish": {
+        "preferred": "Abogado",
+        "inflections": [
+          "Abogados"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Barrister",
+          "Barristers"
+        ],
+        "forward_spanish_forms": [
+          "Abogado",
+          "Abogados"
+        ]
+      },
+      "rationale": "\"Letrado\" is core's House rank Lawman: \"Abogado\", \"Gremio de Abogados\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "courtesan.class",
+      "english": {
+        "canonical": "Courtesan",
+        "aliases": [],
+        "inflections": [
+          "Courtesans"
+        ],
+        "sense": "The class (T_Glb_Courtesan, \"a fancy word for prostitute\") and the Courtesans Guild."
+      },
+      "spanish": {
+        "preferred": "Cortesana",
+        "inflections": [
+          "Cortesanas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Courtesan",
+          "Courtesans"
+        ],
+        "forward_spanish_forms": [
+          "Cortesana",
+          "Cortesanas"
+        ]
+      },
+      "rationale": "Feminine even for its male holders: masculine \"cortesano\" is a courtier, as in core prose; \"prostituta\" is TD's separate Prostitutes guild.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ratcatcher.class",
+      "english": {
+        "canonical": "Ratcatcher",
+        "aliases": [],
+        "inflections": [
+          "Ratcatchers"
+        ],
+        "sense": "The class and the Ratcatchers Guild."
+      },
+      "spanish": {
+        "preferred": "Cazarratas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ratcatcher",
+          "Ratcatchers"
+        ],
+        "forward_spanish_forms": [
+          "Cazarratas"
+        ]
+      },
+      "rationale": "A verb+noun coinage, invariable in the plural, as core's \"Rompehechizos\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    }
+  ]
+}

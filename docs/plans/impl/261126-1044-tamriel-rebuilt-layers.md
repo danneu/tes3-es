@@ -1115,3 +1115,7 @@ release folder names may change before the first draft.
   item is a `names` item, and all but the `renderings` ones are `new`:
   no `shared` Spanish. TD's 31 topics core has no row for are not in the
   extract: a layer's `topics.tsv` rows are the owner's.
+- C14. FU19 measured (2026-11-29, this machine, warm): with TD's first own
+  terms, TD's `lint` (`python3 -m tools.terms.glossary check --layer
+  tamriel-data`) went from 1.0 s to 4.6 s, as it now reads TD's English
+  dump for absent forms; Mainland's stays 0.85 s while it defines none.

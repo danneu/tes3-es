@@ -108,12 +108,13 @@ templates, rank names) stays English too, and TD's news scripts that name
 unused slots are pinned in its `unseen-keep` file; re-read them at each
 pin of the set (TOOL-0663). TD's armor "Dummy Decapitation"
 stays in the pass: Mainland's dead Borgas Too-Sure carries it. Next:
-plan/261126-1044/C14. The owner approved a pilot of five TD names
-chunks before the rest. Its brief is
+plan/261126-1044/C14. The pilot of five TD names chunks is applied:
+161 `names` rows, TD's first terms and 15 more `unseen:` rows for test
+NPCs and catalog chests. Its brief is
 `docs/briefs/20261129-c14-names-brief.md`; its "The run's order" lists
-the steps before the remaining chunks (unseen rows for test NPCs, the
-pilot's coinages as TD terms, TD's topic rows, rank names, signs after
-C15). The Reach is "el Confín" (core terms `western-reach.place`,
+the steps left before the remaining chunks (TD's topic rows, rank
+names, signs after C15). Open for the owner: Milk Glass, "vidrio
+opalino" or "vidrio lechoso"; its 11 pilot names wait for that call. The Reach is "el Confín" (core terms `western-reach.place`,
 `reachman.people`). The doc's task ledger holds the rest.
 
 ## Open owner calls

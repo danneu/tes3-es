@@ -141,6 +141,31 @@ reason below, is not done.
 - In-world words stay lower case with no quotes or italics (DEC-0192). An
   English word left in Spanish is translated, save DEC-0013's loans.
 
+### Settled in the pilot
+
+TD's own terms (`layers/<layer>/terms/collection.json` of `tamriel-data`;
+`just term <word>` shows each with its reason) hold what the pilot
+settled, and items show them in `term_reasons`. The owner's rulings
+(2026-11-29):
+
+- Palmwood is "de palmera" ("Candelabro de palmera", the whole
+  `T_Qy_Palmwood*` family); never "de palma" or "de madera de palma".
+- Aspis is "áspid" ("Glándula venenosa de áspid", the creature "Diamond
+  Aspis", the spell "Aspis Venom"); never "aspis".
+- Chopstick is "Palillo ynesai de ..." ("Palillo ynesai de madera");
+  never a bare "palillo", "para comer" or "chino". Ynesai is lower case
+  and invariable as a demonym ("Daga de hierro ynesai", "los ynesai").
+- Broker is "Corredor de bolsa": TD has a stock exchange.
+- Drakewing Butterfly is "Mariposa dragón", its wing "Ala de mariposa
+  dragón".
+
+The pilot also settled, as terms: Boneware "de hueso", Stoneware "gres",
+Blood Glass "vidrio sangre", Ayleid and Welkynd lower case and
+invariable, Butterfly "mariposa" with the kind in apposition, Navy
+"Armada", Barrister "Abogado", Courtesan "Cortesana" (even for a man),
+Ratcatcher "Cazarratas". Milk Glass waits for the owner; until then a
+Milk Glass name is held out of the run.
+
 ### Names that look like a developer's
 
 A name like "Wander 64", "John Conjuration" or "Not-So-Golden Saint" may
