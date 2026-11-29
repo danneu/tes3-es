@@ -3735,6 +3735,231 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "cabinet.object",
+      "english": {
+        "canonical": "Cabinet",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cupboard for bowls and cups (Cabinet Door, Container:Cabinet)."
+      },
+      "spanish": {
+        "preferred": "alacena",
+        "inflections": [
+          "alacenas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cabinet"
+        ],
+        "forward_spanish_forms": [
+          "alacena",
+          "alacenas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: Cabinet is \"alacena\". Core gives \"Armario\" to Closet (55 names), and TD has 176 Closets beside its Cabinets; Cupboard is \"Aparador\", wardrobe \"Ropero\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "armario",
+          "reason": "core's Closet"
+        },
+        {
+          "form": "mueble",
+          "reason": "too vague in \"Puerta de mueble\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "haste.magic",
+      "english": {
+        "canonical": "Haste",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Speed as a spell or item name (Haste, Ring of Haste)."
+      },
+      "spanish": {
+        "preferred": "presteza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Haste"
+        ],
+        "forward_spanish_forms": [
+          "presteza"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: Haste is \"presteza\". Core gives \"celeridad\" to Celerity (Scroll of Celerity), \"rapidez\" to Quick and \"velocidad\" to Speed.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "celeridad",
+          "reason": "core's Celerity"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "julianite.lore",
+      "english": {
+        "canonical": "Julianite",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of the god Julianos (Julianite Recitation, Julianite Number-Spells)."
+      },
+      "spanish": {
+        "preferred": "de Julianos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Julianite"
+        ],
+        "forward_spanish_forms": [
+          "de Julianos"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: Julianite is \"de Julianos\", as Sithian is \"de Sithis\". \"Julianita\" reads as a diminutive of Juliana.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "julianita",
+          "reason": "reads as a diminutive of Juliana"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scrip.money",
+      "english": {
+        "canonical": "Scrip",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Hlaalu Company's clay tokens paid to miners (Hlaalu Company Scrip)."
+      },
+      "spanish": {
+        "preferred": "vale",
+        "inflections": [
+          "vales"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scrip"
+        ],
+        "forward_spanish_forms": [
+          "vale",
+          "vales"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: Scrip is \"vale\", which keeps it apart from Token \"ficha\"; a vale can be of clay (\"vales de barro\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "ficha",
+          "reason": "Token's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bone.weapon",
+      "english": {
+        "canonical": "Bone Arrow",
+        "aliases": [
+          "Bone Long Bow",
+          "Bone Short Bow",
+          "Bone Knife",
+          "Bone Throwing Star"
+        ],
+        "inflections": [],
+        "sense": "A weapon of plain bone (T_We_Bone_*, the Ynesai bone knife and throwing star): \"Flecha ósea\", \"Arco largo óseo\", \"Cuchillo óseo ynesai\"."
+      },
+      "spanish": {
+        "preferred": "óseo",
+        "inflections": [
+          "ósea",
+          "óseos",
+          "óseas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bone Arrow",
+          "Bone Long Bow",
+          "Bone Short Bow",
+          "Bone Knife",
+          "Bone Throwing Star"
+        ],
+        "forward_spanish_forms": [
+          "óseo",
+          "ósea",
+          "óseos",
+          "óseas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: plain Bone on a weapon is \"óseo/a\", as core's \"Guardián óseo\". Core renders Bonemold \"de hueso\" in every name, so \"Flecha de hueso\" would name two arrows. Bonemold stays \"de hueso\"; other plain Bone names keep \"hueso\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de hueso",
+          "reason": "core's Bonemold"
+        },
+        {
+          "form": "de hueso tallado",
+          "reason": "adds a word the English lacks and overruns the 31-character limit"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

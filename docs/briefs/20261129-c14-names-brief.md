@@ -183,11 +183,17 @@ carries them. The owner's rulings on it (2026-11-29):
 - St. Cirrha is "Santa Cirrha": the shrine activator must match.
 - Nine-holes is "nueve hoyos", as core's books; never "tres en raya".
 
-Still open: Cabinet, Haste, Incarnadine, Julianite, Scrip, and plain
-Bone on weapons (core's Bonemold is "de hueso", so "Flecha de hueso"
-would name two arrows). Answer an
-item with one of them as usual, and start `note` with "owner?:" so the
-orchestrator holds it until the owner rules.
+- Cabinet is "alacena" (core's Closet is "Armario"). Haste is
+  "presteza" (core's Celerity is "celeridad"). Julianite is "de
+  Julianos", as Sithian is "de Sithis". Scrip is "vale"; Token stays
+  "ficha".
+- Incarnadine is still open: "carmesí" is core's Crimson and
+  "Encarnado" core's Incarnate. Answer it as usual and start `note` with
+  "owner?:".
+- Plain Bone on a weapon is "óseo/a": "Flecha ósea", "Arco largo óseo",
+  "Arco corto óseo", "Cuchillo óseo ynesai", "Estrella arrojadiza ósea
+  ynesai", and "Cuchillo óseo de hierro ynesai" for the Iron Bone Knife.
+  Bonemold stays "de hueso" everywhere, as core has it.
 
 ### Names that look like a developer's
 

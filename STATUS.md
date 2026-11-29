@@ -115,10 +115,11 @@ NPCs and catalog chests. Its brief is
 the steps left before the remaining chunks (TD's topic rows, rank
 names, signs after C15). The rest of TD's names runs in waves of
 about 40 chunks, each wave's terms settled before the next. Wave 1
-(chunks `c14-td-w.000`-`039`, RUN-A426) is applied with its terms;
-six names wait in `tmp/batches/c14-td-w1held.verified.json` for the
-owner's call on Cabinet, Haste, Incarnadine, Julianite and Scrip.
-Wave 2 is chunks 040-079. The Reach is "el Confín" (core terms `western-reach.place`,
+(chunks `c14-td-w.000`-`039`, RUN-A426) is applied with its terms,
+and so are its held names, except the spell Incarnadine, which waits in
+`tmp/batches/c14-td-w1incarnadine.verified.json` for the owner's word.
+Wave 2 is `tmp/batches/c14-td-w2.000`-`039` (weapons, then
+containers); `c14-td-w2.040`-`044` move to wave 3. The Reach is "el Confín" (core terms `western-reach.place`,
 `reachman.people`). The doc's task ledger holds the rest.
 
 ## Open owner calls
