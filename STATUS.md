@@ -113,8 +113,8 @@ plan/261126-1044/C14. The pilot of five TD names chunks is applied:
 NPCs and catalog chests. Its brief is
 `docs/briefs/20261129-c14-names-brief.md`; its "The run's order" lists
 the steps left before the remaining chunks (TD's topic rows, rank
-names, signs after C15). Open for the owner: Milk Glass, "vidrio
-opalino" or "vidrio lechoso"; its 11 pilot names wait for that call. The Reach is "el Confín" (core terms `western-reach.place`,
+names, signs after C15). The rest of TD's names runs in waves of
+about 40 chunks, each wave's terms settled before the next. The Reach is "el Confín" (core terms `western-reach.place`,
 `reachman.people`). The doc's task ledger holds the rest.
 
 ## Open owner calls

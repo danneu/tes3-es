@@ -163,8 +163,10 @@ The pilot also settled, as terms: Boneware "de hueso", Stoneware "gres",
 Blood Glass "vidrio sangre", Ayleid and Welkynd lower case and
 invariable, Butterfly "mariposa" with the kind in apposition, Navy
 "Armada", Barrister "Abogado", Courtesan "Cortesana" (even for a man),
-Ratcatcher "Cazarratas". Milk Glass waits for the owner; until then a
-Milk Glass name is held out of the run.
+Ratcatcher "Cazarratas". The owner ruled Milk Glass "vidrio lechoso"
+(2026-11-29), beside "vidrio sangre" and "de hueso"; never "vidrio
+opalino", which is close to TD's opal gems. "Armada Imperial" keeps both
+capitals, as "Legión Imperial" does.
 
 ### Names that look like a developer's
 
@@ -250,9 +252,10 @@ The owner answered this brief's two questions (places, the Reach) on
 follows these steps, which the owner kept as the plan (2026-11-29); they
 are the orchestrator's, not the writers':
 
-1. A pilot of five chunks comes first: classes and factions, NPCs of
-   both sexes with armor and lights, creatures with containers,
-   ingredients with tools, and misc items with weapons.
+1. A pilot of five chunks came first (RUN-A425). The rest runs in waves
+   of about 40 chunks, and each wave's new terms are settled, with a
+   second opinion and the owner's call on a real disagreement, before
+   the next wave starts.
 2. Before the remaining chunks, the orchestrator checks the test-looking
    NPCs (`T_Aid_*`, `t_test_*`) against TD, Mainland and Factions and
    writes `unseen:` rows where nothing places them (DEC-0662).
