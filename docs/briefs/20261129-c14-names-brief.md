@@ -116,8 +116,19 @@ reason below, is not done.
   "Elsweyr".
 - A place name core translates takes core's form: "Roca Alta", "Pantano
   Negro", "Bosque de Valen", "Isla Summerset", "Mar Abeceano", "Bahía
-  Iliac", "Costa Amarga", "Ciudad Imperial". A place TD adds is an open
-  question below.
+  Iliac", "Costa Amarga", "Ciudad Imperial".
+- A place TD adds follows core's pattern (owner, 2026-11-29): a one-word
+  name stays English; a descriptive name translates its common nouns and
+  keeps its proper element ("Kingdom of Anvil" is "Reino de Anvil", "Gold
+  Coast" "Costa Dorada").
+- The Reach is "el Confín" (owner, 2026-11-29; terms
+  `western-reach.place` and `reachman.people`): "Western Reach" is
+  "Confín Occidental", "Kingdom of the Reach" "Reino del Confín". Its
+  people and their things take the demonym "confineño/a/os/as", lower
+  case (DEC-0030): the race "Reachman" is "Confineño", native Reachmen
+  gear "Alabarda confineña". The Nord kingdom's own gear names the
+  kingdom: "... de la Guardia Real del Confín". Never "Frontera",
+  "Límite" or "Marca" for it.
 - Coined names follow GUIDELINES.md "Names" and DEC-0031: a real English
   word gets the real Spanish word; a transparent coinage a Spanish one on
   a native pattern (verb+noun, a plant suffix like -era); "X de Y" last;
@@ -207,25 +218,26 @@ python3 (json.dump, ensure_ascii=False). Then run
 - The dry run passes: `nix develop -c just batch-apply-dry tamriel-data
   <file>`.
 
-## Open questions for the owner
+## The run's order
 
-The pilot waits for the owner's answers; each answer replaces its
-question here before the run.
+The owner answered this brief's two questions (places, the Reach) on
+2026-11-29; the rules above hold the answers. The rest of the pass
+follows these steps, which the owner kept as the plan (2026-11-29); they
+are the orchestrator's, not the writers':
 
-1. Places TD adds. Core keeps a one-word city or land name in English and
-   translates the common nouns of a descriptive place name, keeping its
-   proper element: "Costa Amarga", "Islas Ascadian", "Bahía Iliac", "Mar
-   Abeceano", "Fuerte Pelagiad". Recommendation: TD's new places follow
-   the same pattern ("Kingdom of Anvil" is "Reino de Anvil", "Gold
-   Coast" "Costa Dorada"). Rejected: keeping every new TD place in
-   English, which puts "Gold Coast" beside core's "Costa Amarga".
-2. The Reach. Core renders "Western Reach" two ways, "Frontera Oeste"
-   (`bk_arcturianheresy`, `bookskill_acrobatics4`) and "Límite Oeste"
-   (`bk_provinces_of_tamriel` and five lines that quote it), and
-   "Reachmen" as "hombres de la Frontera" (`bk_arcturianheresy`). No
-   term settles it. TD has the faction "Kingdom of the Reach", the race
-   "Reachman" and items such as "Reachmen Halberd". Recommendation: "la
-   Frontera" ("Reino de la Frontera"), with a core term and a later core
-   fix of "Límite Oeste". Rejected: "Límite",
-   which is a line, not a land; keeping "Reach" in English, which core
-   already translates.
+1. A pilot of five chunks comes first: classes and factions, NPCs of
+   both sexes with armor and lights, creatures with containers,
+   ingredients with tools, and misc items with weapons.
+2. Before the remaining chunks, the orchestrator checks the test-looking
+   NPCs (`T_Aid_*`, `t_test_*`) against TD, Mainland and Factions and
+   writes `unseen:` rows where nothing places them (DEC-0662).
+3. The pilot's "coins:" notes become TD's first terms before the
+   remaining chunks, so they reach `term_reasons`.
+4. TD's topics core has no row for are drafted from the names this pass
+   gives, the "topic:" notes and the lines that link them, and the owner
+   approves the list.
+5. Faction rank names run in this pass right after the faction names,
+   with a short addendum.
+6. Activator chunks, which hold the shop banners and waymarker signs,
+   run after C15's cell rows, since a sign names its cell verbatim
+   (DEC-0333).
