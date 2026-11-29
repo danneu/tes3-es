@@ -187,9 +187,10 @@ carries them. The owner's rulings on it (2026-11-29):
   "presteza" (core's Celerity is "celeridad"). Julianite is "de
   Julianos", as Sithian is "de Sithis". Scrip is "vale"; Token stays
   "ficha".
-- Incarnadine is still open: "carmesí" is core's Crimson and
-  "Encarnado" core's Incarnate. Answer it as usual and start `note` with
-  "owner?:".
+- Incarnadine, the Red Dome Templars' sacred wine, is "encarnadina", a
+  feminine noun: the spell and the drink "Encarnadina", the pool
+  "Estanque de encarnadina". A plain colour ("incarnadine dunes") does
+  not take it.
 - Plain Bone on a weapon is "óseo/a": "Flecha ósea", "Arco largo óseo",
   "Arco corto óseo", "Cuchillo óseo ynesai", "Estrella arrojadiza ósea
   ynesai", and "Cuchillo óseo de hierro ynesai" for the Iron Bone Knife.

@@ -3960,6 +3960,53 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "incarnadine.substance",
+      "english": {
+        "canonical": "Incarnadine",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Red Dome Templars' sacred wine, Tiber's \"blood\" (the drink T_Imp_Subst_Incarnadine_01, the spell T_Imp_Res_BlessingIncarnadine, the pool \"Estanque de encarnadina\", TR's topic)."
+      },
+      "spanish": {
+        "preferred": "encarnadina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Incarnadine"
+        ],
+        "forward_spanish_forms": [
+          "encarnadina"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: Incarnadine is \"encarnadina\", a feminine noun for the wine (\"una bebida llamada encarnadina\", \"La encarnadina es su sangre\"). The English echoes \"incarnate\" on purpose, so the echo of core's \"Encarnado\" is wanted; \"-ina\" reads as a substance, as \"granadina\" does. The RAE has \"encarnadino, na\" for a deep flesh-red. A plain colour does not take the term: TR_m1_FW_DustmothNote02's \"incarnadine dunes\" are \"dunas bermejas\" or similar.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "carmesí",
+          "reason": "core's Crimson"
+        },
+        {
+          "form": "Encarnado",
+          "reason": "core's Incarnate of the Nerevarine prophecy"
+        },
+        {
+          "form": "encarnadino",
+          "reason": "the masculine could read as \"of the Incarnate\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

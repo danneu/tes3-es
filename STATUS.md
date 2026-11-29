@@ -116,8 +116,7 @@ the steps left before the remaining chunks (TD's topic rows, rank
 names, signs after C15). The rest of TD's names runs in waves of
 about 40 chunks, each wave's terms settled before the next. Wave 1
 (chunks `c14-td-w.000`-`039`, RUN-A426) is applied with its terms,
-and so are its held names, except the spell Incarnadine, which waits in
-`tmp/batches/c14-td-w1incarnadine.verified.json` for the owner's word.
+and so are its held names.
 Wave 2 is `tmp/batches/c14-td-w2.000`-`039` (weapons, then
 containers); `c14-td-w2.040`-`044` move to wave 3. The Reach is "el Confín" (core terms `western-reach.place`,
 `reachman.people`). The doc's task ledger holds the rest.
