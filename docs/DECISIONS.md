@@ -1723,3 +1723,11 @@ Rule: A mod layer keeps in English a developer's name that no player sees: a tem
 Why: The owner's ruling of 2026-11-27. Translating text nobody sees spends writer time for nothing.
 
 Rejected: translating them for completeness; skipping them by record id.
+
+## DEC-0664. A class keeps one name for both sexes, even a feminine one (2026-11-29)
+
+Rule: A Class record keeps one Spanish name for all its holders. Core's are masculine and women wear them ("Cazador de brujas"); a class whose English means a woman's trade keeps its feminine word when men also hold it. Tamriel_Data's Courtesan is "Cortesana", and its five TR men say "Soy Adril, Cortesana." through the lines that print `%class`.
+
+Why: The owner's ruling of 2026-11-29, after a Fable second opinion. "Cortesana" alone keeps the sense: core already uses "cortesanos" for courtiers. Five men in one region do not justify weakening the class and guild name for everyone, and core ships the mirror case.
+
+Rejected: "Cortesano" (reads as courtier); "Acompañante" (loses the register, clashes with the guild rank "Companion" and core's plain "acompañante"); "Cortesano/a" (reads as a form); a sex split of the `%class` lines (needs a class filter, a change to the mod's logic).

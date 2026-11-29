@@ -127,6 +127,7 @@ cites.
 - A name cited in prose follows its record's current name field, even against the table, an English misspelling or an editor id; a name misspelled once in a series takes the series form. (DEC-0052, DEC-0058, DEC-0073, DEC-0299, DEC-0304)
 - Kept in English, unglossed: Juicedaw, Straw, Darkmoor, Berry, the Barenziah 4 pun names; a pun that cannot carry over is lost, not replaced. "Miner" Arobar is a given name. (DEC-0133, DEC-0303, DEC-0313)
 - "wise woman" follows the English case line by line; Class names stay "Mujer sabia". (DEC-0186)
+- A class keeps one name for all its holders: core's masculine ones for women, a feminine one for men ("Cortesana" for TD's male courtesans). (DEC-0664)
 - The seven graces are proper names, both content words capitalized ("la Gracia del Valor"); praise of the quality in the player stays lower case. (DEC-0318)
 - `proper-nouns.tsv` holds protected phrases ("El Lord Loco", ...); "Viejo aleta azul" follows its record; "Club del Shalk Negro" may stay lower case in prose. (DEC-0133, DEC-0342)
 - "tsaesci" the people is lower case, the land capitalized; "'Diez-Lenguas' Weerhat" keeps its quotes where the English has them; spoken lines write the topic id. (DEC-0030, DEC-0356)
