@@ -168,6 +168,27 @@ Ratcatcher "Cazarratas". The owner ruled Milk Glass "vidrio lechoso"
 opalino", which is close to TD's opal gems. "Armada Imperial" keeps both
 capitals, as "Legión Imperial" does.
 
+Wave 1 (RUN-A426) added TD terms for its recurring words; `term_reasons`
+carries them. The owner's rulings on it (2026-11-29):
+
+- Ward is "amparo" in every name ("Amparo de Tsun", core's "Amparo de
+  Eleidon"); Warding stays "protección". Shroud is "sudario" ("Sudario
+  de Namira"). Mending (healing) is "sanación".
+- Brass is "latón", in core too ("Candelabro de latón"); Bronze stays
+  "bronce".
+- Dish is "platón", Tray "charola", Chalice "copa" (Goblet stays
+  "cáliz"). Pie is "empanada", Tart "tarta", Cake "pastel".
+- Fork as a prong is "horca" ("Horcas hielahuesos"); tableware Fork
+  stays "tenedor". Gate Door is "Portón". Full Key is "Llave maciza".
+- St. Cirrha is "Santa Cirrha": the shrine activator must match.
+- Nine-holes is "nueve hoyos", as core's books; never "tres en raya".
+
+Still open: Cabinet, Haste, Incarnadine, Julianite, Scrip, and plain
+Bone on weapons (core's Bonemold is "de hueso", so "Flecha de hueso"
+would name two arrows). Answer an
+item with one of them as usual, and start `note` with "owner?:" so the
+orchestrator holds it until the owner rules.
+
 ### Names that look like a developer's
 
 A name like "Wander 64", "John Conjuration" or "Not-So-Golden Saint" may

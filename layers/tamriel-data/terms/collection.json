@@ -520,10 +520,12 @@
           "Cortesanas"
         ]
       },
-      "rationale": "Feminine even for its male holders: masculine \"cortesano\" is a courtier, as in core prose; \"prostituta\" is TD's separate Prostitutes guild.",
+      "rationale": "Feminine even for its male holders (DEC-0664): masculine \"cortesano\" is a courtier, as in core prose. \"Prostituta\" would lose the register: TR's courtesan line 21162721637382538 calls her \"a member of the Prostitutes' Guild\", so the two are one trade, but \"courtesan\" names its educated, high-status rank.",
       "provenance": "documented",
       "rejected": [],
-      "decision_refs": [],
+      "decision_refs": [
+        "DEC-0664"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
@@ -558,6 +560,3172 @@
         ]
       },
       "rationale": "A verb+noun coinage, invariable in the plural, as core's \"Rompehechizos\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ward.magic",
+      "english": {
+        "canonical": "Ward",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A magic protection in a spell or item name (Tsun's Ward, Saint's Ward, Husk of the Fiery Ward)."
+      },
+      "spanish": {
+        "preferred": "amparo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ward"
+        ],
+        "forward_spanish_forms": [
+          "amparo"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Ward is \"amparo\" in every TD name, as core's scrolls \"amparo ígneo de Selis\" and \"amparo de tormenta\" and core's \"Amparo de Eleidon\". Warding stays \"protección\" (core's Meris' Warding).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "protección",
+          "reason": "Warding's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shroud.magic",
+      "english": {
+        "canonical": "Shroud",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A concealing veil in a spell or item name (Mist Shroud, Stalker's Shroud, Namira's Shroud)."
+      },
+      "spanish": {
+        "preferred": "sudario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shroud"
+        ],
+        "forward_spanish_forms": [
+          "sudario"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Shroud is \"sudario\", the literary \"sudario de niebla\". \"Manto\" is core's Mantle (\"Manto de la tragedia\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "manto",
+          "reason": "core's Mantle"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mending.healing",
+      "english": {
+        "canonical": "Mending",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Healing in a spell or item name (Hellite's Mending; Mending Charm, which casts Restore Health)."
+      },
+      "spanish": {
+        "preferred": "sanación",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mending"
+        ],
+        "forward_spanish_forms": [
+          "sanación"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Mending (healing) is \"sanación\". \"Remiendo\" is a patch on cloth. Scroll of Qorwynn's Mending fortifies Armorer, the repair sense, and is not settled by this row.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "remiendo",
+          "reason": "a cloth patch; a shabby register"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dish.tableware",
+      "english": {
+        "canonical": "Dish",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A serving dish (Silver Dish, Gold Dish, Silverware Dish)."
+      },
+      "spanish": {
+        "preferred": "platón",
+        "inflections": [
+          "platones"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dish"
+        ],
+        "forward_spanish_forms": [
+          "platón",
+          "platones"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Dish is \"platón\": Plate is \"plato\" and Platter \"bandeja\" in core. \"Fuente\" reads first as a fountain.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "fuente",
+          "reason": "reads as a fountain"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "chalice.tableware",
+      "english": {
+        "canonical": "Chalice",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A drinking vessel named Chalice (Ancient Bronze Chalice, Copper Chalice)."
+      },
+      "spanish": {
+        "preferred": "copa",
+        "inflections": [
+          "copas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Chalice"
+        ],
+        "forward_spanish_forms": [
+          "copa",
+          "copas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Chalice is \"copa\", which keeps Ancient Bronze Chalice apart from Ancient Bronze Goblet (\"Cáliz antiguo de bronce\"); Goblet stays \"Cáliz\" by core's term.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cáliz",
+          "reason": "Goblet's word; it merged the two barrow vessels"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pie.food",
+      "english": {
+        "canonical": "Pie",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A savory or fruit pie (Unbaked Scrib Pie, Scrib Pie, Meat Pie, Fruit Pie)."
+      },
+      "spanish": {
+        "preferred": "empanada",
+        "inflections": [
+          "empanadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pie"
+        ],
+        "forward_spanish_forms": [
+          "empanada",
+          "empanadas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Pie is \"empanada\", Tart \"tarta\" and Cake \"pastel\". \"Pastel\" reads as a cake in Mexico.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "pastel",
+          "reason": "Cake's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tart.food",
+      "english": {
+        "canonical": "Tart",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A tart (Tart, Mango Tart, Raspberry Tart, Custard Tart)."
+      },
+      "spanish": {
+        "preferred": "tarta",
+        "inflections": [
+          "tartas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tart"
+        ],
+        "forward_spanish_forms": [
+          "tarta",
+          "tartas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Tart is \"tarta\", beside Pie \"empanada\" and Cake \"pastel\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cake.food",
+      "english": {
+        "canonical": "Cake",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cake (Cake, Sugar Cake, Rice Cake, the Altmer tea cakes)."
+      },
+      "spanish": {
+        "preferred": "pastel",
+        "inflections": [
+          "pasteles"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cake"
+        ],
+        "forward_spanish_forms": [
+          "pastel",
+          "pasteles"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Cake is \"pastel\", beside Pie \"empanada\" and Tart \"tarta\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tray.tableware",
+      "english": {
+        "canonical": "Tray",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A tray (Tray, Silver Tray, Direnni Tray)."
+      },
+      "spanish": {
+        "preferred": "charola",
+        "inflections": [
+          "charolas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tray"
+        ],
+        "forward_spanish_forms": [
+          "charola",
+          "charolas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Tray stays \"charola\": core gives Platter \"bandeja\", and \"Bandeja de plata\" would name Silver Platter.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "bandeja",
+          "reason": "core's Platter"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "riverfolk.people",
+      "english": {
+        "canonical": "Riverfolk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Bjoulsae river clans (race T_Hr_Riverfolk)."
+      },
+      "spanish": {
+        "preferred": "ribereño",
+        "inflections": [
+          "ribereña",
+          "ribereños",
+          "ribereñas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Riverfolk"
+        ],
+        "forward_spanish_forms": [
+          "ribereño",
+          "ribereña",
+          "ribereños",
+          "ribereñas"
+        ]
+      },
+      "rationale": "The real Spanish word for river-dwellers. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "gente del río",
+          "reason": "an X de Y where a real word exists"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sea-elf.race",
+      "english": {
+        "canonical": "Sea Elf",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Maormer race."
+      },
+      "spanish": {
+        "preferred": "elfo marino",
+        "inflections": [
+          "elfos marinos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sea Elf"
+        ],
+        "forward_spanish_forms": [
+          "elfo marino",
+          "elfos marinos"
+        ]
+      },
+      "rationale": "On core's \"Elfo oscuro\" pattern. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hill-giant.race",
+      "english": {
+        "canonical": "Hill Giant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Atmoran giant race (T_Sky_Hill_Giant)."
+      },
+      "spanish": {
+        "preferred": "gigante de las colinas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hill Giant"
+        ],
+        "forward_spanish_forms": [
+          "gigante de las colinas"
+        ]
+      },
+      "rationale": "The plain descriptive name. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "atmoran.people",
+      "english": {
+        "canonical": "Atmoran",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of Atmora."
+      },
+      "spanish": {
+        "preferred": "atmorano",
+        "inflections": [
+          "atmorana",
+          "atmoranos",
+          "atmoranas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Atmoran"
+        ],
+        "forward_spanish_forms": [
+          "atmorano",
+          "atmorana",
+          "atmoranos",
+          "atmoranas"
+        ]
+      },
+      "rationale": "A lower-case demonym; core's books already write \"mercenarios atmoranos\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cathay.people",
+      "english": {
+        "canonical": "Cathay",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Khajiit breeds."
+      },
+      "spanish": {
+        "preferred": "cathay",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cathay"
+        ],
+        "forward_spanish_forms": [
+          "cathay"
+        ]
+      },
+      "rationale": "Lower case and invariable in a phrase (\"de los cathay\"), as core's prose writes \"los suthay-raht\" (DEC-0030). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "suthay.people",
+      "english": {
+        "canonical": "Suthay",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Khajiit breeds."
+      },
+      "spanish": {
+        "preferred": "suthay",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Suthay"
+        ],
+        "forward_spanish_forms": [
+          "suthay"
+        ]
+      },
+      "rationale": "Lower case and invariable in a phrase (\"de los cathay\"), as core's prose writes \"los suthay-raht\" (DEC-0030). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "keptu.people",
+      "english": {
+        "canonical": "Keptu",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Keptu and Quey peoples (Keptu-Quey, Chimeri-Quey)."
+      },
+      "spanish": {
+        "preferred": "keptu",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Keptu"
+        ],
+        "forward_spanish_forms": [
+          "keptu"
+        ]
+      },
+      "rationale": "Lower case and invariable, like ynesai (\"Dados quey\", \"una fortaleza keptu\"). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "quey.people",
+      "english": {
+        "canonical": "Quey",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Keptu and Quey peoples (Keptu-Quey, Chimeri-Quey)."
+      },
+      "spanish": {
+        "preferred": "quey",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Quey"
+        ],
+        "forward_spanish_forms": [
+          "quey"
+        ]
+      },
+      "rationale": "Lower case and invariable, like ynesai (\"Dados quey\", \"una fortaleza keptu\"). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nedic.people",
+      "english": {
+        "canonical": "Nedic",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of the Nedes."
+      },
+      "spanish": {
+        "preferred": "nédico",
+        "inflections": [
+          "nédica",
+          "nédicos",
+          "nédicas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nedic"
+        ],
+        "forward_spanish_forms": [
+          "nédico",
+          "nédica",
+          "nédicos",
+          "nédicas"
+        ]
+      },
+      "rationale": "Core's books say \"pueblos nédicos\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "malahk.lore",
+      "english": {
+        "canonical": "Malahk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Malahk Orcs' god (\"Orco de Malahk\")."
+      },
+      "spanish": {
+        "preferred": "Malahk",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Malahk"
+        ],
+        "forward_spanish_forms": [
+          "Malahk"
+        ]
+      },
+      "rationale": "A proper name, so it keeps its capital after \"de\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "imperator.title",
+      "english": {
+        "canonical": "Imperator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Latin title TD uses for Tiber Septim and the cult of the emperor-saints (Rites of the Imperator, Deck of Imperator Cards)."
+      },
+      "spanish": {
+        "preferred": "Imperator",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Imperator"
+        ],
+        "forward_spanish_forms": [
+          "Imperator"
+        ]
+      },
+      "rationale": "Kept as a title with its capital. Rites of the Imperator is the blessing of the emperor-saint shrines (T_ScObj_ShrineSaintEmpPC), not Tiber's title alone. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "companions.faction",
+      "english": {
+        "canonical": "Companions",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Skyrim warrior order."
+      },
+      "spanish": {
+        "preferred": "Compañeros",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Companions"
+        ],
+        "forward_spanish_forms": [
+          "Compañeros"
+        ]
+      },
+      "rationale": "Core dialogue already has \"Quinientos Compañeros\" for Ysgramor's Five Hundred Companions. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "crowns.faction",
+      "english": {
+        "canonical": "Crowns",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Redguard party."
+      },
+      "spanish": {
+        "preferred": "Coronas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Crowns"
+        ],
+        "forward_spanish_forms": [
+          "Coronas"
+        ]
+      },
+      "rationale": "Plural as core's \"Espadas\" for the Blades. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bear-clan.faction",
+      "english": {
+        "canonical": "Bear Clan",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A Nord clan."
+      },
+      "spanish": {
+        "preferred": "Clan del Oso",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bear Clan"
+        ],
+        "forward_spanish_forms": [
+          "Clan del Oso"
+        ]
+      },
+      "rationale": "Nord clans are \"Clan\" + the byname, as core's \"Clan Aundae\"; Bear is \"Oso\" as core's \"Coraza de oso\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dragonborn.title",
+      "english": {
+        "canonical": "Dragonborn",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Talos's and Alessia's title."
+      },
+      "spanish": {
+        "preferred": "Nacido de Dragón",
+        "inflections": [
+          "Nacida de Dragón"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dragonborn"
+        ],
+        "forward_spanish_forms": [
+          "Nacido de Dragón",
+          "Nacida de Dragón"
+        ]
+      },
+      "rationale": "Gender follows the referent: core's \"el Nacido de Dragón\" for Talos, \"la Nacida de Dragón\" for Alessia. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sithian.lore",
+      "english": {
+        "canonical": "Sithian",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of Sithis (Sithian Web)."
+      },
+      "spanish": {
+        "preferred": "de Sithis",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sithian"
+        ],
+        "forward_spanish_forms": [
+          "de Sithis"
+        ]
+      },
+      "rationale": "Core has no Spanish adjective for Sithis. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "varla.lore",
+      "english": {
+        "canonical": "Varla",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Ayleid stones (Varla Stone, Loria Stone)."
+      },
+      "spanish": {
+        "preferred": "varla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Varla"
+        ],
+        "forward_spanish_forms": [
+          "varla"
+        ]
+      },
+      "rationale": "Opaque Ayleid words, lower case and invariable as welkynd. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "loria.lore",
+      "english": {
+        "canonical": "Loria",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Ayleid stones (Varla Stone, Loria Stone)."
+      },
+      "spanish": {
+        "preferred": "loria",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Loria"
+        ],
+        "forward_spanish_forms": [
+          "loria"
+        ]
+      },
+      "rationale": "Opaque Ayleid words, lower case and invariable as welkynd. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "punavit.substance",
+      "english": {
+        "canonical": "Punavit",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's opaque substances and plants."
+      },
+      "spanish": {
+        "preferred": "punavit",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Punavit"
+        ],
+        "forward_spanish_forms": [
+          "punavit"
+        ]
+      },
+      "rationale": "Kept, lower case and invariable; \"de punavit\" names the set or the content. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "siyat.substance",
+      "english": {
+        "canonical": "Siyat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's opaque substances and plants."
+      },
+      "spanish": {
+        "preferred": "siyat",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Siyat"
+        ],
+        "forward_spanish_forms": [
+          "siyat"
+        ]
+      },
+      "rationale": "Kept, lower case and invariable; \"de punavit\" names the set or the content. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "indulcet.substance",
+      "english": {
+        "canonical": "Indulcet",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's opaque substances and plants."
+      },
+      "spanish": {
+        "preferred": "indulcet",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Indulcet"
+        ],
+        "forward_spanish_forms": [
+          "indulcet"
+        ]
+      },
+      "rationale": "Kept, lower case and invariable; \"de punavit\" names the set or the content. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "skyrender.creature",
+      "english": {
+        "canonical": "Skyrender",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The creature and its Pupa, Larva, Queen and Nest."
+      },
+      "spanish": {
+        "preferred": "rasgacielos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Skyrender"
+        ],
+        "forward_spanish_forms": [
+          "rasgacielos"
+        ]
+      },
+      "rationale": "A verb+noun coinage on \"rascacielos\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "thresher.creature",
+      "english": {
+        "canonical": "Thresher",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Canyon Thresher."
+      },
+      "spanish": {
+        "preferred": "trillador",
+        "inflections": [
+          "trilladores"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thresher"
+        ],
+        "forward_spanish_forms": [
+          "trillador",
+          "trilladores"
+        ]
+      },
+      "rationale": "The literal word for one who threshes. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "seadrake.creature",
+      "english": {
+        "canonical": "Seadrake",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The tiny plesiosaur (Tiny Seadrake, Seadrake Egg)."
+      },
+      "spanish": {
+        "preferred": "dragón marino",
+        "inflections": [
+          "dragones marinos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Seadrake"
+        ],
+        "forward_spanish_forms": [
+          "dragón marino",
+          "dragones marinos"
+        ]
+      },
+      "rationale": "Drake follows the pilot's \"Mariposa dragón\"; \"draque\" is a coinage. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "danswyrm.creature",
+      "english": {
+        "canonical": "Danswyrm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Opaque creature names."
+      },
+      "spanish": {
+        "preferred": "danswyrm",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Danswyrm"
+        ],
+        "forward_spanish_forms": [
+          "danswyrm"
+        ]
+      },
+      "rationale": "Kept, lower case in a phrase. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "parastylus.creature",
+      "english": {
+        "canonical": "Parastylus",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Opaque creature names."
+      },
+      "spanish": {
+        "preferred": "parastylus",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Parastylus"
+        ],
+        "forward_spanish_forms": [
+          "parastylus"
+        ]
+      },
+      "rationale": "Kept, lower case in a phrase. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hagraven.creature",
+      "english": {
+        "canonical": "Hagraven",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hag with raven traits."
+      },
+      "spanish": {
+        "preferred": "bruja cuervo",
+        "inflections": [
+          "brujas cuervo"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hagraven"
+        ],
+        "forward_spanish_forms": [
+          "bruja cuervo",
+          "brujas cuervo"
+        ]
+      },
+      "rationale": "Head first, as \"hombre lobo\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wereboar.creature",
+      "english": {
+        "canonical": "Wereboar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The were-creature."
+      },
+      "spanish": {
+        "preferred": "hombre jabalí",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wereboar"
+        ],
+        "forward_spanish_forms": [
+          "hombre jabalí"
+        ]
+      },
+      "rationale": "On core's \"Resistencias de hombre lobo\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ogre.creature",
+      "english": {
+        "canonical": "Ogre",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The race and creature."
+      },
+      "spanish": {
+        "preferred": "ogro",
+        "inflections": [
+          "ogros"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ogre"
+        ],
+        "forward_spanish_forms": [
+          "ogro",
+          "ogros"
+        ]
+      },
+      "rationale": "The plain word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pewter.material",
+      "english": {
+        "canonical": "Pewter",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Pewter tableware."
+      },
+      "spanish": {
+        "preferred": "peltre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pewter"
+        ],
+        "forward_spanish_forms": [
+          "peltre"
+        ]
+      },
+      "rationale": "As core's \"Candelabro de peltre\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "manufactured.material",
+      "english": {
+        "canonical": "Manufactured",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Mass-made Breton iron tableware and candlesticks."
+      },
+      "spanish": {
+        "preferred": "de fábrica",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Manufactured"
+        ],
+        "forward_spanish_forms": [
+          "de fábrica"
+        ]
+      },
+      "rationale": "\"Manufacturado\" reads as a calque. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "manufacturado",
+          "reason": "a calque"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fine-glass.material",
+      "english": {
+        "canonical": "Fine Glass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The purple-glass and fine wood tableware sets."
+      },
+      "spanish": {
+        "preferred": "vidrio fino",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fine Glass"
+        ],
+        "forward_spanish_forms": [
+          "vidrio fino"
+        ]
+      },
+      "rationale": "The natural collocations; \"fino\" as core's \"Dardo negro fino\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fine-wood.material",
+      "english": {
+        "canonical": "Fine Wood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The purple-glass and fine wood tableware sets."
+      },
+      "spanish": {
+        "preferred": "madera fina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fine Wood"
+        ],
+        "forward_spanish_forms": [
+          "madera fina"
+        ]
+      },
+      "rationale": "The natural collocations; \"fino\" as core's \"Dardo negro fino\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "celadon.material",
+      "english": {
+        "canonical": "Celadon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Glazed celadon ware."
+      },
+      "spanish": {
+        "preferred": "celadón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Celadon"
+        ],
+        "forward_spanish_forms": [
+          "celadón"
+        ]
+      },
+      "rationale": "The Spanish name of the ceramic; the colour follows (\"de celadón azul\"). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blueware.material",
+      "english": {
+        "canonical": "Blueware",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Summerset and Nord blue tableware."
+      },
+      "spanish": {
+        "preferred": "barro azul",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blueware"
+        ],
+        "forward_spanish_forms": [
+          "barro azul"
+        ]
+      },
+      "rationale": "On core's Redware \"de barro rojo\" and Limeware \"de barro\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ebonware.material",
+      "english": {
+        "canonical": "Ebonware",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Tableware named -ware."
+      },
+      "spanish": {
+        "preferred": "ébano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ebonware"
+        ],
+        "forward_spanish_forms": [
+          "ébano"
+        ]
+      },
+      "rationale": "Core drops -ware for the material (Silverware \"de plata\"), and the pilot gave Boneware \"de hueso\", so Ebony and Ebonware, Shell and Shellware share a name. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shellware.material",
+      "english": {
+        "canonical": "Shellware",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Tableware named -ware."
+      },
+      "spanish": {
+        "preferred": "concha",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shellware"
+        ],
+        "forward_spanish_forms": [
+          "concha"
+        ]
+      },
+      "rationale": "Core drops -ware for the material (Silverware \"de plata\"), and the pilot gave Boneware \"de hueso\", so Ebony and Ebonware, Shell and Shellware share a name. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "carved-wood.material",
+      "english": {
+        "canonical": "Carved Wood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial carved tableware."
+      },
+      "spanish": {
+        "preferred": "madera tallada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Carved Wood"
+        ],
+        "forward_spanish_forms": [
+          "madera tallada"
+        ]
+      },
+      "rationale": "As core's \"dardo de ébano tallado\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wicker.material",
+      "english": {
+        "canonical": "Wicker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Wicker goods."
+      },
+      "spanish": {
+        "preferred": "mimbre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wicker"
+        ],
+        "forward_spanish_forms": [
+          "mimbre"
+        ]
+      },
+      "rationale": "The plain word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "amber.material",
+      "english": {
+        "canonical": "Amber",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Nord amber set."
+      },
+      "spanish": {
+        "preferred": "ámbar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Amber"
+        ],
+        "forward_spanish_forms": [
+          "ámbar"
+        ]
+      },
+      "rationale": "The plain word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nacre.material",
+      "english": {
+        "canonical": "Nacre",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Mother-of-pearl tableware; Nacre Glass is \"vidrio nacarado\"."
+      },
+      "spanish": {
+        "preferred": "nácar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nacre"
+        ],
+        "forward_spanish_forms": [
+          "nácar"
+        ]
+      },
+      "rationale": "Nacre Bowl (mother-of-pearl) and Nacre Glass Bowl differ, so the glass takes the adjective. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ironwood.material",
+      "english": {
+        "canonical": "Ironwood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hard Nord wood."
+      },
+      "spanish": {
+        "preferred": "madera de hierro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ironwood"
+        ],
+        "forward_spanish_forms": [
+          "madera de hierro"
+        ]
+      },
+      "rationale": "As core's book renders Skyrim's ironwood trees. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "moth-silk.material",
+      "english": {
+        "canonical": "Moth-Silk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Silk spun by moths."
+      },
+      "spanish": {
+        "preferred": "seda de polilla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Moth-Silk"
+        ],
+        "forward_spanish_forms": [
+          "seda de polilla"
+        ]
+      },
+      "rationale": "TD's books describe it so. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mithril.material",
+      "english": {
+        "canonical": "Mithril",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The metal."
+      },
+      "spanish": {
+        "preferred": "mithril",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mithril"
+        ],
+        "forward_spanish_forms": [
+          "mithril"
+        ]
+      },
+      "rationale": "Kept, lower case, as the Spanish Tolkien editions keep it. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "mitril",
+          "reason": "rarer form"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "purple.color",
+      "english": {
+        "canonical": "Purple",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The colour."
+      },
+      "spanish": {
+        "preferred": "morado",
+        "inflections": [
+          "morada"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Purple"
+        ],
+        "forward_spanish_forms": [
+          "morado",
+          "morada"
+        ]
+      },
+      "rationale": "The word every dialect knows. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "púrpura",
+          "reason": "reads as literary"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tent.object",
+      "english": {
+        "canonical": "Tent",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A tent in a name (Tent Door)."
+      },
+      "spanish": {
+        "preferred": "carpa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tent"
+        ],
+        "forward_spanish_forms": [
+          "carpa"
+        ]
+      },
+      "rationale": "\"Puerta de tienda\" reads as a shop door; core prose keeps \"tienda\" for Ashlander tents, and names take \"carpa\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cairn.place",
+      "english": {
+        "canonical": "Cairn",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A Nedic burial cairn (Cairn Door)."
+      },
+      "spanish": {
+        "preferred": "túmulo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cairn"
+        ],
+        "forward_spanish_forms": [
+          "túmulo"
+        ]
+      },
+      "rationale": "Core already renders cairn \"túmulo\" (\"Túmulo de Klythic\"). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "jar.object",
+      "english": {
+        "canonical": "Jar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A jar."
+      },
+      "spanish": {
+        "preferred": "tarro",
+        "inflections": [
+          "tarros"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Jar"
+        ],
+        "forward_spanish_forms": [
+          "tarro",
+          "tarros"
+        ]
+      },
+      "rationale": "As core's \"Tarro de grasa\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "kettle.object",
+      "english": {
+        "canonical": "Kettle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A kettle."
+      },
+      "spanish": {
+        "preferred": "hervidor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Kettle"
+        ],
+        "forward_spanish_forms": [
+          "hervidor"
+        ]
+      },
+      "rationale": "Teapot is \"tetera\" and Cauldron \"caldero\", so the kettle takes its own word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "doily.object",
+      "english": {
+        "canonical": "Doily",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Household objects."
+      },
+      "spanish": {
+        "preferred": "mantelito",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Doily"
+        ],
+        "forward_spanish_forms": [
+          "mantelito"
+        ]
+      },
+      "rationale": "\"Tapete\" is a rug in Mexico; \"sujetalibros\" is the real word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bookend.object",
+      "english": {
+        "canonical": "Bookend",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Household objects."
+      },
+      "spanish": {
+        "preferred": "sujetalibros",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bookend"
+        ],
+        "forward_spanish_forms": [
+          "sujetalibros"
+        ]
+      },
+      "rationale": "\"Tapete\" is a rug in Mexico; \"sujetalibros\" is the real word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ingot.object",
+      "english": {
+        "canonical": "Ingot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A metal ingot."
+      },
+      "spanish": {
+        "preferred": "lingote",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ingot"
+        ],
+        "forward_spanish_forms": [
+          "lingote"
+        ]
+      },
+      "rationale": "The plain word; Blank is \"pieza en bruto\", not \"lingote\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "coffer.object",
+      "english": {
+        "canonical": "Coffer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A small box (King Orgnum's Coffer, Wooden Coffer)."
+      },
+      "spanish": {
+        "preferred": "cofrecillo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Coffer"
+        ],
+        "forward_spanish_forms": [
+          "cofrecillo"
+        ]
+      },
+      "rationale": "Chest is \"cofre\" (DEC-0016). Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "oyster.creature",
+      "english": {
+        "canonical": "Oyster",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The oyster (Oyster Shell, Oyster Meat)."
+      },
+      "spanish": {
+        "preferred": "ostión",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Oyster"
+        ],
+        "forward_spanish_forms": [
+          "ostión"
+        ]
+      },
+      "rationale": "Core gives \"ostra\" to Kollop, so the oyster takes the general American word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "clam.creature",
+      "english": {
+        "canonical": "Clam",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Shellfish and the sand dollar."
+      },
+      "spanish": {
+        "preferred": "almeja",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Clam"
+        ],
+        "forward_spanish_forms": [
+          "almeja"
+        ]
+      },
+      "rationale": "The common names. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cockle.creature",
+      "english": {
+        "canonical": "Cockle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Shellfish and the sand dollar."
+      },
+      "spanish": {
+        "preferred": "berberecho",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cockle"
+        ],
+        "forward_spanish_forms": [
+          "berberecho"
+        ]
+      },
+      "rationale": "The common names. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sea-biscuit.creature",
+      "english": {
+        "canonical": "Sea Biscuit",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Shellfish and the sand dollar."
+      },
+      "spanish": {
+        "preferred": "galleta de mar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sea Biscuit"
+        ],
+        "forward_spanish_forms": [
+          "galleta de mar"
+        ]
+      },
+      "rationale": "The common names. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "landscape.painting",
+      "english": {
+        "canonical": "Landscape",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A painting (\"Paisaje de X\")."
+      },
+      "spanish": {
+        "preferred": "paisaje",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Landscape"
+        ],
+        "forward_spanish_forms": [
+          "paisaje"
+        ]
+      },
+      "rationale": "Place names in it stay proper nouns. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scroll-case.object",
+      "english": {
+        "canonical": "Scroll Case",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A scroll case."
+      },
+      "spanish": {
+        "preferred": "portapergaminos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scroll Case"
+        ],
+        "forward_spanish_forms": [
+          "portapergaminos"
+        ]
+      },
+      "rationale": "The native porta- pattern; core's Scroll is \"pergamino\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "paintbrush.object",
+      "english": {
+        "canonical": "Paintbrush",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Household objects."
+      },
+      "spanish": {
+        "preferred": "pincel",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Paintbrush"
+        ],
+        "forward_spanish_forms": [
+          "pincel"
+        ]
+      },
+      "rationale": "\"Azulejo azul\" stumbles, so Tile is \"baldosa\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tile.object",
+      "english": {
+        "canonical": "Tile",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Household objects."
+      },
+      "spanish": {
+        "preferred": "baldosa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tile"
+        ],
+        "forward_spanish_forms": [
+          "baldosa"
+        ]
+      },
+      "rationale": "\"Azulejo azul\" stumbles, so Tile is \"baldosa\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "reliquary.object",
+      "english": {
+        "canonical": "Reliquary",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Objects."
+      },
+      "spanish": {
+        "preferred": "relicario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Reliquary"
+        ],
+        "forward_spanish_forms": [
+          "relicario"
+        ]
+      },
+      "rationale": "The plain words; Relic is \"reliquia\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lyre.object",
+      "english": {
+        "canonical": "Lyre",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Objects."
+      },
+      "spanish": {
+        "preferred": "lira",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lyre"
+        ],
+        "forward_spanish_forms": [
+          "lira"
+        ]
+      },
+      "rationale": "The plain words; Relic is \"reliquia\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gourd.object",
+      "english": {
+        "canonical": "Gourd",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A gourd (Gourd Bowl, Poppad Gourd)."
+      },
+      "spanish": {
+        "preferred": "calabaza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gourd"
+        ],
+        "forward_spanish_forms": [
+          "calabaza"
+        ]
+      },
+      "rationale": "\"Jícara\" is Mexican only. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tongs.object",
+      "english": {
+        "canonical": "Tongs",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hookah's coal tongs and hose."
+      },
+      "spanish": {
+        "preferred": "pinzas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tongs"
+        ],
+        "forward_spanish_forms": [
+          "pinzas"
+        ]
+      },
+      "rationale": "A smith's tongs may want \"tenazas\"; Tube stays \"tubo\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tubing.object",
+      "english": {
+        "canonical": "Tubing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hookah's coal tongs and hose."
+      },
+      "spanish": {
+        "preferred": "manguera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tubing"
+        ],
+        "forward_spanish_forms": [
+          "manguera"
+        ]
+      },
+      "rationale": "A smith's tongs may want \"tenazas\"; Tube stays \"tubo\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "antler.object",
+      "english": {
+        "canonical": "Antler",
+        "aliases": [],
+        "inflections": [],
+        "sense": "One antler."
+      },
+      "spanish": {
+        "preferred": "asta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Antler"
+        ],
+        "forward_spanish_forms": [
+          "asta"
+        ]
+      },
+      "rationale": "\"Cornamenta\" names the whole rack. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grinder.object",
+      "english": {
+        "canonical": "Grinder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Objects."
+      },
+      "spanish": {
+        "preferred": "molinillo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grinder"
+        ],
+        "forward_spanish_forms": [
+          "molinillo"
+        ]
+      },
+      "rationale": "The plain words. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hand-mirror.object",
+      "english": {
+        "canonical": "Hand Mirror",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Objects."
+      },
+      "spanish": {
+        "preferred": "espejo de mano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hand Mirror"
+        ],
+        "forward_spanish_forms": [
+          "espejo de mano"
+        ]
+      },
+      "rationale": "The plain words. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "memory-stone.object",
+      "english": {
+        "canonical": "Memory Stone",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Objects."
+      },
+      "spanish": {
+        "preferred": "piedra de memoria",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Memory Stone"
+        ],
+        "forward_spanish_forms": [
+          "piedra de memoria"
+        ]
+      },
+      "rationale": "The plain words. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cigar.object",
+      "english": {
+        "canonical": "Cigar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cigar."
+      },
+      "spanish": {
+        "preferred": "puro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cigar"
+        ],
+        "forward_spanish_forms": [
+          "puro"
+        ]
+      },
+      "rationale": "\"Cigarro\" is a cigarette in Mexico. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "murti.object",
+      "english": {
+        "canonical": "Murti",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A Nord sacred image."
+      },
+      "spanish": {
+        "preferred": "murti",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Murti"
+        ],
+        "forward_spanish_forms": [
+          "murti"
+        ]
+      },
+      "rationale": "The Sanskrit loan Spanish also uses. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "morningstar.weapon",
+      "english": {
+        "canonical": "Morningstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spiked mace."
+      },
+      "spanish": {
+        "preferred": "lucero del alba",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Morningstar"
+        ],
+        "forward_spanish_forms": [
+          "lucero del alba"
+        ]
+      },
+      "rationale": "Lower case, as core's skill text \"el lucero del alba y el martillo de guerra\"; the month and Clavicus keep \"Lucero del Alba\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rapier.weapon",
+      "english": {
+        "canonical": "Rapier",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The rapier."
+      },
+      "spanish": {
+        "preferred": "estoque",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rapier"
+        ],
+        "forward_spanish_forms": [
+          "estoque"
+        ]
+      },
+      "rationale": "\"Ropero\" is core's Clothier. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "ropera",
+          "reason": "rare outside Spain"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "artisan.quality",
+      "english": {
+        "canonical": "Artisan",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Breton artisan weapons."
+      },
+      "spanish": {
+        "preferred": "artesanal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Artisan"
+        ],
+        "forward_spanish_forms": [
+          "artesanal"
+        ]
+      },
+      "rationale": "An adjective after the head noun. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ravager.magic",
+      "english": {
+        "canonical": "Ravager",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Attribute ravager traps."
+      },
+      "spanish": {
+        "preferred": "devastador",
+        "inflections": [
+          "devastadora"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ravager"
+        ],
+        "forward_spanish_forms": [
+          "devastador",
+          "devastadora"
+        ]
+      },
+      "rationale": "The plain word. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nine-holes.game",
+      "english": {
+        "canonical": "Nine-holes",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The board game."
+      },
+      "spanish": {
+        "preferred": "nueve hoyos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nine-holes"
+        ],
+        "forward_spanish_forms": [
+          "nueve hoyos"
+        ]
+      },
+      "rationale": "Core's bk_arrilles_tradehouse says \"a los nueve hoyos\"; \"tres en raya\" is tic-tac-toe. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "tres en raya",
+          "reason": "tic-tac-toe, a peninsular name"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sieve.object",
+      "english": {
+        "canonical": "Sieve",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A dry sieve is \"tamiz\" (Salt Sieve); a liquor strainer is \"colador\" (Punavit Sieve)."
+      },
+      "spanish": {
+        "preferred": "tamiz",
+        "inflections": [
+          "colador"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sieve"
+        ],
+        "forward_spanish_forms": [
+          "tamiz",
+          "colador"
+        ]
+      },
+      "rationale": "Spanish has no one word for both, and TD has no Strainer or Colander to clash with. Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "token.object",
+      "english": {
+        "canonical": "Token",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A chapel token is \"ficha\" (Brass Token); St. Olms's rite token, embossed with his symbol, is \"medalla\" (Gold Token, Silver Token)."
+      },
+      "spanish": {
+        "preferred": "ficha",
+        "inflections": [
+          "medalla"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Token"
+        ],
+        "forward_spanish_forms": [
+          "ficha",
+          "medalla"
+        ]
+      },
+      "rationale": "A devotional piece embossed with a saint's symbol is a medalla; TD has no Medal or Medallion. Core's Maiden's Token is \"prenda\". Fable second opinion agreed (2026-11-29).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "broker.trade",
+      "english": {
+        "canonical": "Broker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Hortator card tier is \"intermediario\" (Dres Broker: Nomarch); the Class Broker, who trades stock, is \"Corredor de bolsa\" (owner, pilot)."
+      },
+      "spanish": {
+        "preferred": "intermediario",
+        "inflections": [
+          "corredor de bolsa"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Broker"
+        ],
+        "forward_spanish_forms": [
+          "intermediario",
+          "corredor de bolsa"
+        ]
+      },
+      "rationale": "The tier's cards are power brokers (Wizard, Elder, Judge), not stock traders. Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [],
