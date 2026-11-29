@@ -1804,3 +1804,11 @@ Rule: a `names` row whose note starts `unseen:` gives the name its own English, 
 Why: the owner ruled that Tamriel_Data's developer names no player sees stay English (2026-11-27). The dev name marks the record; a live slot gets a real one.
 
 Rejected: a keep file by record id, stale with each pin; following script records, which needs the values they set: TD's news scripts name unused slots in dead branches.
+
+## TOOL-0663. An unseen record keeps all its text in English, and a script that names one is pinned (2026-11-29, plan/261126-1044/C14)
+
+Rule: a record whose name resolves through an `unseen:` row keeps its other strings in English where they would be refused (`unseen`): `mod-coverage` takes them; no default batch or text gate does. A source script whose code names a kept record, or its holder, is an `unseen-keep` row pinning its code's fingerprint; the build stops on a script no row pins, changed code, and a row whose script names none (`tools/mods/names.py#script_problems`).
+
+Why: the owner's follow-up to DEC-0662 (2026-11-29). A TD update that touches a news script sends a person back to it, even for a changed branch condition.
+
+Rejected: listing the record ids, stale at each pin; a row per line, hundreds in TD's news scripts. Limit: another script that starts to reach a pinned branch changes no pinned code, and TD's news numbers are set in Mainland, so docs/DEVELOPMENT.md#commands says to re-read them at each pin of the set.

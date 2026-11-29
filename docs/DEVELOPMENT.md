@@ -97,6 +97,14 @@ editing its row in its layer's `layers/<layer>/tables/cell-names.tsv`
 (core's for the masters' cells), never a record (DEC-0634). No script edits a record in
 `spell-nofix.txt` or `variety-keep.txt`.
 
+Pin a mod layer's new English version with `just mod-pin` while the
+outgoing file is still in place, then place it with `just mod-fetch`
+(docs/checks.md#mod-source). At each pin of Tamriel_Data, Mainland or
+Factions, also re-read TD's news scripts (`T_ScNews_*`) and every script
+and line that sets their `number`, most of them Mainland's: the build
+holds each pinned news script's code, but not another script that starts
+to reach a dead branch (TOOL-0663).
+
 ## Checks
 
 `just check` runs the whole set (`tools/checks/runner.py#commands_for`).

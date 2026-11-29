@@ -103,7 +103,10 @@ as TD's `Book:<Placeholder>`, is a chunk of its own (TOOL-0660). TD's
 developer names no player sees (`<Placeholder>`, `<Template>`,
 `<Deprecated>` and a few more) are `unseen:` rows of its `names` table,
 kept in English, and its build stops if its cells or a child's place one
-outside the test cells (TOOL-0661). TD's armor "Dummy Decapitation"
+outside the test cells (TOOL-0661). Their records' other text (book
+templates, rank names) stays English too, and TD's news scripts that name
+unused slots are pinned in its `unseen-keep` file; re-read them at each
+pin of the set (TOOL-0663). TD's armor "Dummy Decapitation"
 stays in the pass: Mainland's dead Borgas Too-Sure carries it. Next:
 plan/261126-1044/C14, a batch run that needs the owner's go-ahead; the
 doc's task ledger holds the rest.

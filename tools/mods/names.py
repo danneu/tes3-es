@@ -42,10 +42,26 @@ any depth), nor may a line's result script of the source name one, nor
 may a class the player can pick keep one. A region's sleep list and a soul
 gem's soul are not followed. The
 cells walked are the source's and its ancestry's English, so a child that
-puts a kept record into a container an ancestor places is caught. A script
-record is not followed: TD's news scripts name unused slots in branches no
-value they are given reaches, and telling a live branch from a dead one
-needs the values the scripts set.
+puts a kept record into a container an ancestor places is caught.
+
+A record whose name resolves through such a row keeps the rest of its
+text in English too (`UNSEEN_TEXT`, tools/mods/generate.py#Texts): a book's
+template text, a faction's rank names. The record is what the row keeps,
+so this goes by the record whose name is kept, never by the text.
+
+A script record is not followed: TD's news scripts name unused slots in
+branches no value they are given reaches, and telling a live branch from a
+dead one needs the values the scripts set. So a source script whose code
+names a kept record or holder (`naming`, `script_ids`) is a row of the
+layer's `unseen-keep` file (`KEEP_COLUMNS`): the script, the `fingerprint`
+of its whole code (`code_lines`: comments and blanks dropped), and why no
+value reaches those uses. The whole code, so a changed branch condition
+counts too; one row per script, as TD's news scripts name kept records in
+hundreds of lines. A script no row pins stops the build, as one whose code
+changed does, and so does a row of a script that names no kept record any
+more. Another script that starts to reach a pinned branch changes no
+pinned code, and in TD the values come from Mainland's scripts and lines,
+so a person re-reads them at each pin of the set (docs/DEVELOPMENT.md#commands).
 
 `batch apply` writes the rows (`update`), one per grouped item of
 tools/mods/batch.py. The English keeps any space at its ends, as the
@@ -67,9 +83,11 @@ from pathlib import Path
 import re
 from typing import Any
 
+from tools.checks.check_esm_reverts import code_part
 from tools.layout import Tree
 from tools.mods.renames import MapError
-from tools.tree import align
+from tools.mods.source import fingerprint
+from tools.tree import align, keeps
 
 Record = dict[str, Any]
 # (kind, English name), the English exactly as the record spells it.
@@ -83,6 +101,12 @@ ANCESTOR_ROW = "an ancestor's name row"
 CORE_NAME = 'core, same name'
 # A name an `UNSEEN` row of the layer or an ancestor keeps in English.
 UNSEEN_ROW = 'an unseen name row'
+# Any other text of a record whose name resolved as UNSEEN_ROW, kept in English.
+UNSEEN_TEXT = "an unseen record's text"
+# The columns of the `unseen-keep` file (tools/tree/keeps.py): a script that
+# names a kept record and the `fingerprint` of its code (`code_lines`).
+KEEP_COLUMNS: tuple[str, ...] = ('script', 'code', 'note')
+KEEP_PINNED: tuple[str, ...] = ('code',)
 # The refusal of a name core renders more than one way, which only a row settles.
 RENDERINGS = 'name row needed: core gives the name more than one Spanish'
 CORE = 'core'
@@ -93,6 +117,10 @@ UNSEEN = 'unseen:'
 TEST_CELLS = 't_test'
 # A word or quoted id of a result script, which may name a record.
 RESULT_TOKEN = re.compile(r'"([^"]+)"|([\w.\'-]+)')
+# An unquoted word of a script: a cheap first look for a named record.
+WORD = re.compile(r'[\w.\'-]+')
+# A function called on a record (`id->AddItem`): the id stands before it.
+ARROW = re.compile(r'->')
 # The records whose inventory holds objects, and how a leveled list names its own.
 HOLDERS: frozenset[str] = frozenset({'Npc', 'Creature', 'Container'})
 LISTS: dict[str, Callable[[Record], list[list[Any]]]] = {
@@ -195,6 +223,16 @@ def read(layout: Tree, layer: str) -> Table:
     return table
 
 
+def kept_lines(layout: Tree, layer: str) -> keeps.Keeps:
+    """The layer's `unseen-keep` rows: the script lines that name a record
+    kept English as unseen, pinned (module doc). A missing file pins none."""
+    try:
+        return keeps.read(str(layout.place(layer, 'unseen-keep')), KEEP_COLUMNS,
+                          pinned=KEEP_PINNED)
+    except ValueError as error:
+        raise NamesError(str(error)) from error
+
+
 def update(layout: Tree, layer: str, edits: dict[Key, tuple[str, str] | None]) -> None:
     """Set each key's row to (spanish, note), or delete it for None: a row
     of the key changes in place, a new one goes at the end, and every other
@@ -245,12 +283,18 @@ class Names:
             read(layout, other.id) for other in reversed(layout.ancestry(item.parent))
             if other.mod is not None] if item.parent else []
         self._core = core
+        self.kept = kept_lines(layout, item.id)
         self.used: set[Key] = set()
         self.entries: list[Entry] = []
 
     @cached_property
     def core(self) -> dict[Key, frozenset[str]]:
         return self._core()
+
+    def unseen(self, key: Key) -> bool:
+        """Whether an `UNSEEN` row of the layer or an ancestor keeps the name."""
+        return any(row is not None and row.unseen
+                   for row in (table.by_key.get(key) for table in (self.own, *self.ancestors)))
 
     def below(self, key: Key) -> Found | None:
         """The Spanish the sources after the layer's own row give: an
@@ -358,14 +402,17 @@ class Names:
         as are the ancestry's `cells`, which may place a holder the source
         restates. An NPC holds its class and faction, which a player sees
         through it. A line's result script that names a kept record or
-        holder counts as well."""
+        holder counts as well. So does a source script's line, unless a row
+        of the layer's `unseen-keep` file (`kept`) pins it, and a row that
+        pins no such line is stale (module doc)."""
+        kept = self.kept
         rows: dict[Key, tuple[Row, Table]] = {}
         for table in (self.own, *self.ancestors):
             for row in table.rows:
                 if row.unseen and row.kind in KINDS:
                     rows.setdefault(row.key, (row, table))
         if not rows:
-            return []
+            return script_problems(source, {}, kept)
         mine = {str(rec.get('id', '')).lower() for rec in source if 'id' in rec}
         held: dict[str, Key] = {}
         holders: dict[str, set[str]] = defaultdict(set)
@@ -384,7 +431,7 @@ class Names:
             for target in holdings(rec):
                 holders[target].add(rid)
         if not held:
-            return []
+            return script_problems(source, {}, kept)
         # Each record that is or holds, at any depth, a record of a kept name.
         carries: dict[str, str] = {rid: rid for rid in held}
         todo = list(held)
@@ -403,10 +450,10 @@ class Names:
             found[held[item]].append(how + (f', which holds {item}' if item != rid else ''))
         for rec in (*source, *cells()):
             if rec.get('type') == 'DialogueInfo':
-                for token in RESULT_TOKEN.findall(str(rec.get('script_text') or '')):
-                    rid = (token[0] or token[1]).lower()
+                for said in script_ids(str(rec.get('script_text') or '')):
+                    rid = said.lower()
                     if rid in carries:
-                        use(rid, f'line {rec.get("id")} names {token[0] or token[1]}')
+                        use(rid, f'line {rec.get("id")} names {said}')
             if rec.get('type') != 'Cell':
                 continue
             cell = str(rec.get('name') or '')
@@ -426,7 +473,86 @@ class Names:
                        + (f' (and {len(places) - 1} more)' if len(places) > 1 else '')
                        + ': delete the row, so a batch translates the name, or give the '
                        'record its own Spanish')
-        return out
+        return out + script_problems(source, carries, kept)
+
+
+def script_problems(source: list[Record], carries: dict[str, str],
+                    kept: keeps.Keeps) -> list[str]:
+    """Each source script whose code names a record of `carries` (a kept
+    record or a holder of one, folded id -> the kept record) and whose code
+    (`code_lines`) no row of `kept` pins, then each row of `kept` that pins
+    no such script (module doc). A script is read line by line only when a
+    word of it may name such a record, which few do."""
+    out: list[str] = []
+    used: set[keeps.Key] = set()
+    words = frozenset(carries)
+    # The ids no WORD spells whole, such as one with a space: looked for as text.
+    odd = [rid for rid in carries if not WORD.fullmatch(rid)]
+    pinned = {key[0]: key for key in kept.rows}
+    for rec in source:
+        if rec.get('type') != 'Script' or not words:
+            continue
+        text = str(rec.get('text') or '')
+        low = text.lower()
+        found = WORD.findall(low)
+        if (words.isdisjoint(found)
+                and words.isdisjoint(word.rsplit('.', 1)[0] for word in found if '.' in word)
+                and not any(rid in low for rid in odd)):
+            continue
+        named = naming(text, carries)
+        if not named:
+            continue
+        sid = str(rec.get('id', ''))
+        digest = fingerprint(code_lines(text))
+        key = kept.key(sid, digest)
+        if key in kept:
+            used.add(key)
+            continue
+        before = pinned.get(key[0])
+        if before is not None:
+            used.add(before)
+        shown = ', '.join(named) + ''.join(
+            f' (held: {carries[rid]})' for rid in named[:1] if carries[rid] != rid)
+        out.append(f'script {sid} names records kept English as unseen ({shown})'
+                   + (f', and its code is not what {kept.rows[before].where()} pinned'
+                      if before is not None else '')
+                   + ': if no value the scripts set reaches those uses, pin the script with a '
+                   f'row of the layer\'s unseen-keep file, {sid}<TAB>{digest}<TAB><why>; else '
+                   'delete the name\'s unseen row')
+    for row in kept.stale(used):
+        out.append(f'{row.where()}: script {row.values[0]} names no record kept English as '
+                   'unseen: delete the row')
+    return out
+
+
+def script_ids(code: str) -> list[str]:
+    """Each word or quoted id of script code that may name a record, as
+    the code spells it: `id->Func` names `id`, and `id.var` names `id` as
+    well as itself."""
+    out: list[str] = []
+    for token in RESULT_TOKEN.findall(ARROW.sub(' ', code)):
+        said = token[0] or token[1]
+        out.append(said)
+        if not token[0] and '.' in said:
+            out.append(said.rsplit('.', 1)[0])
+    return out
+
+
+def code_lines(text: str) -> list[str]:
+    """A script's code: each line with its comment and outer blanks
+    dropped, blank lines left out."""
+    return [code for code in (code_part(line).strip() for line in text.splitlines()) if code]
+
+
+def naming(text: str, carries: dict[str, str]) -> list[str]:
+    """The ids of `carries` a script's code names, folded, in the order
+    it first names them."""
+    out: dict[str, None] = {}
+    for code in code_lines(text):
+        for said in script_ids(code):
+            if said.lower() in carries:
+                out.setdefault(said.lower())
+    return list(out)
 
 
 def holdings(rec: Record) -> list[str]:

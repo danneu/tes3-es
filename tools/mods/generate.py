@@ -184,7 +184,9 @@ INHERITED = 'core, same clip'
 # ancestor's, core's one rendering.
 NAMED: frozenset[str] = frozenset({mod_names.ROW, mod_names.ANCESTOR_ROW,
                                    mod_names.UNSEEN_ROW, mod_names.CORE_NAME})
-RESOLVED: frozenset[str] = frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED}) | NAMED
+# The other text of a record whose name an unseen row keeps: its English.
+RESOLVED: frozenset[str] = (frozenset({OWN, CORE, REVIEWED, VOICED, INHERITED,
+                                       mod_names.UNSEEN_TEXT}) | NAMED)
 
 
 @dataclass(frozen=True)
@@ -691,7 +693,10 @@ class Texts:
     says the same: `prune` deletes it. An object's name (`named`) that
     would be refused takes the shared Spanish of its name instead
     (`names`, tools/mods/names.py), and an own entry on one is noted
-    there for its rule. Every string is recorded in `strings`."""
+    there for its rule. Any other string of a record whose name took an
+    unseen row keeps its English where it would be refused (UNSEEN_TEXT),
+    so the record's name must resolve first. Every string is recorded in
+    `strings`."""
 
     def __init__(self, store: mod_store.Store, reviewed: keeps.Keeps,
                  names: mod_names.Names | None = None) -> None:
@@ -709,6 +714,9 @@ class Texts:
         self.inherited: dict[tuple[Key, str], Inheritance | None] = {}
         # The own entries on inherited strings, which `unused` lists.
         self.redundant: list[mod_store.Own] = []
+        # The records that show a name an unseen row keeps in English
+        # (tools/mods/names.py#Names.unseen_problems judges them the same).
+        self.unseen: set[Key] = set()
 
     def spanish(self, at: Where, name: str, english: str, partner: Partner | None,
                 voice: Callable[[], str] | None = None,
@@ -724,6 +732,10 @@ class Texts:
                  files: tuple[str, ...] = (), shared: mod_names.Key | None = None) -> str:
             self.strings.append(Resolved(at, name, english, status, spanish, core_en, core_es,
                                          donors, files, shared))
+            if (named is not None and self.names is not None and status in RESOLVED
+                    and spanish == english.strip() and self.names.unseen(named)):
+                # It shows a kept name in English, as the build guard judges it.
+                self.unseen.add(at.key)
             if voice is not None and status in RESOLVED:
                 self.voiced[(at.key, name)] = spanish
             return spanish
@@ -775,6 +787,8 @@ class Texts:
         def shared(message: str, reason: str) -> str:
             """The name's shared Spanish where its partner gives none,
             else the refusal the partner's case gives."""
+            if named is None and at.key in self.unseen:
+                return done(mod_names.UNSEEN_TEXT, english)
             if named is None or self.names is None:
                 raise refuse(message, reason)
             try:
@@ -1870,7 +1884,9 @@ class Generator:
         out = copy.deepcopy(rec)
         at = self.where(rec, key, flat)
         pending = Pending()
-        for name, text in align.texts(rec):
+        # The name first, which align.FIELDS lists first anyway: an unseen
+        # one keeps the rest in English (`Texts`).
+        for name, text in sorted(align.texts(rec), key=lambda item: item[0] != mod_names.FIELD):
             if not text:
                 continue
             partner: Partner | None = None

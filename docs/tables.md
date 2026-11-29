@@ -33,7 +33,9 @@ throwaway notes only). The tables live in a layer's `tables/` folder,
   and parent partners leave; read by `tools/mods/names.py` (TOOL-0649).
   `batch apply` writes its rows from `names` items (TOOL-0659). A row whose
   note starts `unseen:` keeps a developer's name no player sees in English
-  (TOOL-0661).
+  (TOOL-0661), and the rest of its records' text with it; a script that
+  names such a record is pinned in
+  `layers/<layer>/keep/unseen-keep.tsv` (TOOL-0663).
 - `releases.tsv` -- every clean release of every layer: layer, version,
   the content hash of its assembled folder and the commit it was built from;
   core keeps it for the whole tree. Written only by `just release`

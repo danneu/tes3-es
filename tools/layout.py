@@ -186,6 +186,10 @@ PARTS: dict[str, Part] = {
     # A mod layer's Spanish for an object name, once per English name and
     # kind (tools/mods/names.py).
     'names': Part('tables/names.tsv'),
+    # A mod layer's script lines that name a record its `names` table keeps
+    # English as unseen, each pinned with why no value reaches it
+    # (tools/mods/names.py#script_problems).
+    'unseen-keep': Part('keep/unseen-keep.tsv'),
 }
 # The folder of a layer's keep files: findings a check accepts, each row
 # with its reason (tools/tree/reasons.py#KEEPS).

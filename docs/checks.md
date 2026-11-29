@@ -757,7 +757,10 @@ record that must differ as an own entry with its reason (TOOL-0659). A
 row whose note starts `unseen:` keeps a developer's name no player sees in
 English: no text gate reads it, and the build stops when a record that
 shows it, or a holder of one, stands in the layer's or an ancestor's cells
-outside the test cells, or a line's result names one (TOOL-0661). The
+outside the test cells, or a line's result names one (TOOL-0661). Such a
+record keeps its other text in English too, and a source script that
+names one stops the build unless a row of the layer's
+`layers/<layer>/keep/unseen-keep.tsv` pins its code (TOOL-0663). The
 run's build jobs are the layer's recorded rebuild: `build` runs only when
 the records are stale (TOOL-0578), then seals their record, and passes unrun when they are
 current; `pack` does the same for the plugin file (TOOL-0588), and
@@ -824,10 +827,16 @@ has:
 - Keep: a format-only string that may take core's Spanish is a
   `layers/<layer>/keep/format-reviewed.tsv` row (record, field, english
   fingerprint, note). A developer's name no player sees is a `names`
-  row that repeats its English, its note `unseen: <the evidence>`. Own
+  row that repeats its English, its note `unseen: <the evidence>`; the
+  rest of its records' text then needs nothing. A script that names
+  such a record only in branches no value reaches is a
+  `layers/<layer>/keep/unseen-keep.tsv` row (script, the fingerprint of
+  its code the build prints, note); re-read the script and what sets its
+  values before you re-pin a row. Own
   Spanish for a line with donors is an `own-text` row of
   `layers/<layer>/overrides.tsv`, which changes what the build emits.
-- Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649, TOOL-0661.
+- Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649, TOOL-0661,
+  TOOL-0663.
 
 ### `load-order`
 

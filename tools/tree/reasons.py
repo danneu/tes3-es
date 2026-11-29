@@ -75,6 +75,7 @@ KEEPS: dict[str, KeepShape | None] = {
     'typography-keep': KeepShape((1,)),
     'format-reviewed': KeepShape((0,)),
     'clash-keep': KeepShape((1,)),
+    'unseen-keep': KeepShape((0,), rtype='Script'),
     # `who` is a speaker id or a Spanish topic id: the row shows on that
     # Npc or Dialogue record, not on each line of the group.
     'twins-keep': KeepShape((1,)),

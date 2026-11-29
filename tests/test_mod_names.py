@@ -20,7 +20,8 @@ from fixture_layers import write
 from test_mod_layer import Fixture
 from tools import layout
 from tools.edit import batch as core_batch
-from tools.mods import batch as mod_batch, generate, names, store as mod_store, strings
+from tools.mods import (batch as mod_batch, generate, names, source as mod_source,
+                        store as mod_store, strings)
 
 Record = dict[str, Any]
 
@@ -303,6 +304,104 @@ class NameTests(NameFixture):
         found = self.statuses()
         self.assertEqual(found['mod_t_m'], (names.UNSEEN_ROW, '<Template>'))
         self.assertEqual(found['mod_t_f'][0], generate.NEW_STRING)
+
+    def test_an_unseen_record_keeps_its_other_text_in_english(self) -> None:
+        rows = ('Book\t<Placeholder>\t<Placeholder>\tunseen: never placed\n'
+                'Faction\t<Deprecated>\t<Deprecated>\tunseen: no NPC\n')
+        book = thing('mod_slot', '<Placeholder>', 'Book', text='TITLE GOES HERE')
+        faction = thing('mod_old', '<Deprecated>', 'Faction', rank_names=['Novice', 'Master'])
+        # The same text under a name no row keeps still needs our Spanish.
+        live = thing('mod_live', 'News', 'Book', text='TITLE GOES HERE')
+        self.names([book, faction, live], rows, draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        found = {(item.where.id, item.field): (item.status, item.spanish)
+                 for item in made.strings}
+        self.assertEqual(found[('mod_slot', 'text')], (names.UNSEEN_TEXT, 'TITLE GOES HERE'))
+        self.assertEqual(found[('mod_old', 'rank_names[1]')], (names.UNSEEN_TEXT, 'Master'))
+        self.assertEqual(found[('mod_live', 'text')][0], generate.NEW_STRING)
+        self.assertEqual([item.record for item in made.refused], ['Book:mod_live'])
+        kept = [item for item in made.strings if item.status == names.UNSEEN_TEXT]
+        self.assertEqual(len(kept), 3)
+        selection = strings.Selection(frozenset(), frozenset(), frozenset(strings.NEEDED))
+        self.assertEqual([item for item in kept if selection.keeps(item)], [])
+        self.assertEqual({strings.REASONS[item.status] for item in kept}, {'unseen'})
+        # No text gate judges it: it is no Spanish of ours.
+        self.assertEqual([own for own in mod_store.own_texts(self.tree, 'ed')
+                          if own.spanish in ('TITLE GOES HERE', 'Master')], [])
+        # The build still stops on a placed one, and a record whose name
+        # takes its own Spanish takes its own text too.
+        self.names([book, faction, fx.interior('Vivec', ['mod_slot'])], rows, draft=True)
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'ed').run()
+        self.assertIn('Vivec places mod_slot:', str(raised.exception))
+        own = fx.own('Book', 'mod_slot', {'name': '<Placeholder>', 'text': 'TITLE GOES HERE'},
+                     name='Gaceta', text='TÍTULO', note='The slot is live in its English.')
+        self.names([book, faction], rows.split('\n', 1)[1], [own])
+        built = self.by_id(self.passes())
+        self.assertEqual((built['mod_slot']['name'], built['mod_slot']['text']),
+                         ('Gaceta', 'TÍTULO'))
+        self.assertEqual(built['mod_old']['rank_names'], ['Novice', 'Master'])
+
+    def test_a_script_that_names_an_unseen_record_is_pinned(self) -> None:
+        unseen = 'Container\tBarrel\tBarrel\tunseen: never placed\n'
+        chest = thing('mod_chest', 'Chest', inventory=[[1, 'mod_barrel_2']])
+        keep = '# ' + '\t'.join(names.KEEP_COLUMNS) + '\n'
+
+        def run(lines: tuple[str, ...], rows: str = unseen, kept: str = '') -> str:
+            self.names(barrels() + [chest, fx.script('mod_news', *lines)], rows, draft=True)
+            if kept:
+                write(self.tree.place('ed', 'unseen-keep'), keep + kept)
+            try:
+                generate.Generator(self.tree, 'ed').run()
+            except generate.GenerateError as error:
+                return str(error)
+            return ''
+
+        def digest(lines: tuple[str, ...]) -> str:
+            return mod_source.fingerprint(names.code_lines(fx.script('mod_news', *lines)['text']))
+        lines = ('if ( x == 9 )', '\tPlayer->AddItem "Mod_Barrel_1" 1 ; slot nine',
+                 '\tAddItem MOD_CHEST 1', 'endif', '; AddItem mod_barrel_2 1')
+        # The ids it names, a holder too; a comment names nothing.
+        carries = {'mod_barrel_1': 'mod_barrel_1', 'mod_chest': 'mod_barrel_2',
+                   'mod odd': 'mod odd'}
+        self.assertEqual(names.naming('\n'.join(lines), carries), ['mod_barrel_1', 'mod_chest'])
+        # A function called on an id and a variable of one name the id.
+        for code in ('mod_chest->AddItem gold_001 1', 'if ( MOD_CHEST.state == 1 )',
+                     'AddItem "Mod Odd" 1'):
+            with self.subTest(code):
+                self.assertNotEqual(names.naming(code, carries), [])
+        self.assertEqual(names.code_lines(' a ; b\n\n; c\n d '), ['a', 'd'])
+        error = run(lines)
+        self.assertIn("script mod_news names records kept English as unseen (mod_barrel_1, "
+                      "mod_chest): if no value the scripts set reaches those uses, pin the "
+                      "script with a row of the layer's unseen-keep file, "
+                      f"mod_news<TAB>{digest(lines)}<TAB><why>", error)
+        pin = f'MOD_NEWS\t{digest(lines)}\tx is never 9\n'
+        self.assertEqual(run(lines, kept=pin), '')
+        # A changed condition, with the naming lines as they were, stops the
+        # build until a person re-pins.
+        changed = ('if ( x == 1 )', *lines[1:])
+        error = run(changed, kept=pin)
+        self.assertIn("script mod_news names records kept English as unseen (mod_barrel_1, "
+                      "mod_chest), and its code is not what unseen-keep.tsv:2 pinned", error)
+        self.assertNotIn('delete the row', error)
+        # A second row of the script is stale beside the one that pins it.
+        other = f'mod_news\t{digest(changed)}\tx was 1\n'
+        self.assertIn('unseen-keep.tsv:3: script mod_news names no record',
+                      run(lines, kept=pin + other))
+        # A row whose script names no kept record is stale, with a row or
+        # with none that keeps a name.
+        for case, rows in (('the name is translated', 'Container\tBarrel\tBarril\t\n'),
+                           ('no unseen row', '')):
+            with self.subTest(case):
+                self.assertIn('unseen-keep.tsv:2: script MOD_NEWS names no record kept English '
+                              'as unseen: delete the row', run(lines, rows, pin))
+        # A keep file that cannot be read stops the build.
+        self.names(barrels(), unseen, draft=True)
+        write(self.tree.place('ed', 'unseen-keep'), keep + 'mod_news\tabc\n')
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'ed').run()
+        self.assertIn('unseen-keep.tsv:2: need script<TAB>code<TAB>note', str(raised.exception))
 
     def test_the_text_gates_read_each_row_once(self) -> None:
         self.names(barrels(), 'Container\tBarrel\tBarril\t\n')
@@ -603,6 +702,41 @@ class ChainTests(test_mod_chain.Chain):
         self.tr('Container\tBarrel\tTonel\tTR\'s barrels are tuns in its English books\n')
         self.build('tr')
         self.assertEqual(self.built('tr')['tr_barrel']['name'], 'Tonel')
+
+    def test_a_child_keeps_an_ancestor_s_unseen_record_and_pins_its_own_scripts(self) -> None:
+        write(self.tree.place('td', 'names'),
+              HEADER + 'Container\tBarrel\tBarril\t\n'
+              'Book\t<Placeholder>\t<Placeholder>\tunseen: TD places none\n')
+        slot = thing('td_slot', '<Placeholder>', 'Book', text='TITLE GOES HERE')
+        self.put('td', test_mod_chain.td_source() + [thing('td_barrel', 'Barrel'),
+                                                     thing('crate_a', 'Crate'), slot], [
+            fx.own('Npc', 'td_guard', {'name': 'Guard'}, name='Guardia'),
+            fx.own('DialogueInfo', 'n1', {'text': 'News.'}, text='Noticias.',
+                   _topic=test_mod_chain.NEWS),
+            fx.own('Container', 'crate_a', {'name': 'Crate'}, name='Cajón',
+                   note='The crate in the TD quest is a drawer.')])
+        self.build('td')
+        news = fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                      _topic=test_mod_chain.NEWS)
+        # A child that restates the record with new text: its name takes
+        # the parent's English, so the record still shows the kept name.
+        script = fx.script('tr_news', 'if ( x == 9 )', 'AddItem td_slot 1', 'endif')
+        self.put('tr', test_mod_chain.tr_source() + [
+            dict(slot, text='HEADLINE GOES HERE'), script], [news])
+        self.tree.place('tr', 'names').unlink(missing_ok=True)
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'tr').run()
+        # The child's script needs the child's own pin; TD's file has none.
+        self.assertIn('script tr_news names records kept English as unseen (td_slot)',
+                      str(raised.exception))
+        code = mod_source.fingerprint(names.code_lines(script['text']))
+        write(self.tree.place('tr', 'unseen-keep'),
+              '# ' + '\t'.join(names.KEEP_COLUMNS) + f'\ntr_news\t{code}\tx is never 9\n')
+        found = {(item.where.id, item.field): (item.status, item.spanish)
+                 for item in generate.Generator(self.tree, 'tr').run().strings}
+        self.assertEqual(found[('td_slot', 'name')][1], '<Placeholder>')
+        self.assertEqual(found[('td_slot', 'text')],
+                         (names.UNSEEN_TEXT, 'HEADLINE GOES HERE'))
 
     def test_a_child_that_places_an_ancestor_s_unseen_name_stops(self) -> None:
         write(self.tree.place('td', 'names'),
