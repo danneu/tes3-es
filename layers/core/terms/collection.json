@@ -4756,10 +4756,10 @@
         "canonical": "Eleidon's Ward",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. Clearer than \"Custodia\" for a warding shield."
+        "sense": "The unique Breton tower shield (towershield_eleidon_unique) and its Tribunal museum topic."
       },
       "spanish": {
-        "preferred": "Protección de Eleidon",
+        "preferred": "Amparo de Eleidon",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -4770,12 +4770,21 @@
           "Eleidon's Ward"
         ],
         "forward_spanish_forms": [
-          "Protección de Eleidon"
+          "Amparo de Eleidon"
         ]
       },
-      "rationale": "Clearer than \"Custodia\" for a warding shield.",
+      "rationale": "Owner, 2026-11-29: Ward is \"amparo\" in every magic name, as core's scrolls \"amparo ígneo de Selis\" and \"amparo de tormenta\" and Tamriel_Data's Ward spells; \"protección\" stays for Warding (Meris' Warding).",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Protección de Eleidon",
+          "reason": "Protección is Warding's word; Ward is amparo"
+        },
+        {
+          "form": "Custodia de Eleidon",
+          "reason": "reads as custody, not a shield's protection"
+        }
+      ],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],
