@@ -49741,6 +49741,57 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "brass.material",
+      "english": {
+        "canonical": "Brass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The copper-zinc alloy, as a material modifier in item names (Brass Candlestick)."
+      },
+      "spanish": {
+        "preferred": "latón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Brass"
+        ],
+        "forward_spanish_forms": [
+          "latón"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: Brass is \"latón\", the accurate word, which core's books already use (bookskill_athletics5 among them). \"Bronce\" is Bronze's word, so it merged Tamriel_Data's Brass Key with its Bronze Key.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "bronce",
+          "reason": "Bronze's word; it gives two different alloys one name"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "brass.material",
+          "direction": "forward",
+          "scope": "core",
+          "type": "DialogueInfo",
+          "id": "12980912943811677",
+          "field": "text",
+          "topic": "últimos rumores",
+          "reason": "\"The Legion brass\" means its officers, said as \"los mandos de la Legión\"; no metal is meant.",
+          "status": "accepted"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
