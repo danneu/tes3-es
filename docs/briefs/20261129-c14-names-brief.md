@@ -1,0 +1,231 @@
+# Tamriel_Data object names: brief (2026-11-29)
+
+plan/261126-1044/C14, the names pass, starting with the `tamriel-data`
+layer. Each item is one English object name of Tamriel_Data (TD) and
+kind, with every record that shows it. The answer becomes one row of
+TD's `names` table, which every one of those records takes (TOOL-0649,
+TOOL-0659). Mainland and Factions inherit the row, so a name is
+translated once for the whole Tamriel Rebuilt set.
+
+Read `docs/GUIDELINES.md` first: "No calques", "Variety" and "Names"
+above all. Then read the "Names" and "Terms" sections of
+`docs/DIGEST.md`. This brief says what this pass translates; the
+guidelines say what every name must respect.
+
+## The input
+
+A chunk is a JSON list of items of type `names`:
+
+- `id` is `<kind>:<English>`. The kind is the record type, and for an
+  NPC also its sex (`Npc:female`, `Npc:male`).
+- `en` is the English name exactly as TD spells it, a space at either end
+  included.
+- `records` lists every record that shows the name. Each has its `key`
+  and `context.source`: the record without its text (mesh, script,
+  effects, race, class, faction, inventory, rank names). Read them all
+  before you choose: one name can cover a candlestick and a lantern, or
+  thirty plant containers.
+- `twins` lists core's records with the same English words, with their
+  Spanish.
+- `term_reasons` lists the settled terms the English matches, with their
+  reasons.
+- `shared`, when present, is what the name shows with no TD row: an
+  ancestor's row, or core's one rendering, or `renderings` when core
+  gives two.
+- `row` is TD's current row, if any. `others` are records of the same
+  name that the row does not decide.
+
+Run `just ctx <type> <record id> --layer tamriel-data` for a record's full
+context, and `just term <English or Spanish>` for a settled rendering.
+`rg` on `tmp/core/aligned.tsv` shows how core renders a word in names
+and prose.
+
+## Out of scope
+
+- Names a `names` row keeps in English as `unseen:` (DEC-0662,
+  TOOL-0661, TOOL-0663). They never reach a chunk.
+- Names that already resolve: an own entry, a parent partner, or core's
+  one rendering of the same English and kind (TOOL-0649). They never
+  reach a chunk either.
+- Topic ids, faction rank names, book text, descriptions, script
+  literals and cell names. Other passes own them.
+
+## What to write
+
+Translate every item. An item returned empty, or left in English with no
+reason below, is not done.
+
+### Reuse core first
+
+1. Run `just term` on the whole name and on each content word. A settled
+   term is the rendering. A term reason in `term_reasons` binds too.
+2. A name core already has for the same English, in `twins` or in
+   `tmp/core/aligned.tsv`, is copied letter for letter. Differ only for a
+   reason the records show, and say it in `rationale`.
+3. An English head noun takes the one Spanish word its family has in core
+   (DEC-0016): Bowl "Cuenco", Cup "Taza", Mug "Jarra", Pitcher "Jarro",
+   Helm "Casco", Ornate "Decorado". A new modifier joins the family the
+   same way: the Spanish word core gives its English everywhere.
+4. Spell, effect and enchanted item names are faithful first, one Spanish
+   word per English family word (DEC-0152, DEC-0154, DEC-0156). A potion
+   is "Poción de" and its effect's GameSetting name, its grade feminine
+   (DEC-0015). A "-lord" is "Señor" before the species (DEC-0155).
+
+### Form
+
+- Sentence case: only the first word and proper nouns take a capital
+  (DEC-0026, DEC-0030). Faction names keep their capitals: they are the
+  names of organizations, as core's "Gremio de Magos" and "Legión
+  Imperial" are (GUIDELINES.md "Names"). A name in all capitals keeps
+  them, as core's "¡¡¡AVISO!!!" for "WARNING!!!" does.
+- Demonyms and race adjectives are lower case: "espada dwemer", "casco
+  imperial de plata", "Casco de piel coloviana" (DEC-0030). A race
+  record's own name is a noun in sentence case, as core's "Elfo oscuro",
+  "Alto elfo" and "Guardia rojo" are.
+- Gender and number:
+  - An adjective agrees with the Spanish head noun, not with the English
+    word order: "Puerta dwemer pesada".
+  - An `Npc:female` name takes the feminine where Spanish has one
+    ("Vampiresa", "Devota"); an `Npc:male` name the masculine. Never write
+    "Roamer" as one form for both items: each kind is its own row.
+  - A class name is masculine singular, the generic of core's classes
+    ("Cazador", "Mago", "Matón"), unless its English is itself feminine
+    ("Witch" is "Bruja"; DEC-0186 for "Mujer sabia").
+  - A creature name is its species in the singular. Prose later names the
+    creature as its record does (DEC-0066, DEC-0157), so pick a name that
+    reads in a sentence too.
+  - Keep the English number: "Feathers" is plural, "Wing" singular.
+- Ranks, offices and titles are lower case inside a name, save a leading
+  title of an NPC label, which keeps its capital ("Duque Vedam Dren";
+  DEC-0046). "Lord X" and "Lady X" keep the English
+  title (DEC-0317).
+- A hyphenated byname capitalizes each content word ("Fanar
+  Barba-Partida"; DEC-0155). A personal epithet keeps its capital and
+  article ("Bronrod el Rugiente").
+- Width: no longer than core's names of the same kind, unless the
+  English is (DEC-0025). TD's `lint` holds no pixel budget yet
+  (plan/261126-1044/FU17), so this rests on you.
+- The plugin is Windows-1252: no character outside it, no tab and no
+  line break.
+
+### Proper nouns and coined names
+
+- A person's name stays as in English ("Ioannes Vampirum"). A one-word
+  city or land name core keeps stays English: core keeps "Solitude",
+  "Sentinel", "Wayrest", "Daggerfall", "Skyrim", "Cyrodiil", "Hammerfell",
+  "Elsweyr".
+- A place name core translates takes core's form: "Roca Alta", "Pantano
+  Negro", "Bosque de Valen", "Isla Summerset", "Mar Abeceano", "Bahía
+  Iliac", "Costa Amarga", "Ciudad Imperial". A place TD adds is an open
+  question below.
+- Coined names follow GUIDELINES.md "Names" and DEC-0031: a real English
+  word gets the real Spanish word; a transparent coinage a Spanish one on
+  a native pattern (verb+noun, a plant suffix like -era); "X de Y" last;
+  an opaque coinage or a proper name stays ("Kwama", "Stalhrim",
+  "Ayleid", "Tsaesci"). Prefer the word every dialect knows (DEC-0028).
+- A plant's container and its ingredient share the plant word, as core's
+  do: read the ingredient's name before naming the container, and the
+  other way round. A creature and the ingredient it gives share the
+  creature word ("Red Fan Butterfly", "Red Fan Butterfly Wing").
+- In-world words stay lower case with no quotes or italics (DEC-0192). An
+  English word left in Spanish is translated, save DEC-0013's loans.
+
+### Names that look like a developer's
+
+A name like "Wander 64", "John Conjuration" or "Not-So-Golden Saint" may
+be a test or helper record no player sees. DEC-0662 keeps such a name in
+English only through an `unseen:` row with evidence, which the
+orchestrator writes after checking every cell, holder, script and line of
+TD, Mainland and Factions. So translate the name anyway, and start `note`
+with "unseen?:" and the evidence you saw (an id prefix such as `T_Aid_`
+or `t_test_`, a test-cell mesh, no script). Never answer with the
+English to keep it.
+
+### One row, or own entries
+
+- `es_new` is the one Spanish name every record of the item shows.
+- A record that must differ goes in `own`: [{"key": <its records[].key>,
+  "es_new": ..., "rationale": why}]. Use it only when the records show a
+  real difference (another object behind one English name). Never put
+  every record there: answer the name they share.
+- `rationale` becomes the row's note, at most 300 characters: the
+  record's own evidence for a departure from the literal, a choice
+  between senses, or a departure from `shared`. An answer that departs
+  from `shared` needs one; with `renderings` or no `shared` it does not.
+  Never restate a rule or a term reason.
+
+### Notes for the orchestrator
+
+`note` is for this run only and is never stored. Besides the workflow's
+"keeps" and "tooling:" notes, start a note with:
+
+- "coins: <English word> = <Spanish>" when the item settles a word that
+  will recur across TD (a material, a culture, a creature, a plant). The
+  orchestrator turns these into TD terms, so later chunks see them in
+  `term_reasons`.
+- "topic: <English topic>" when the name is also one of TD's topics
+  (a faction such as "Kingdom of Anvil", a race such as "Duadri"). The
+  topic's Spanish id must match the name, and the owner names each
+  topic.
+- "unseen?:" as above.
+
+## Topic links
+
+No item in this pass is a dialogue line, so no item carries `links` and
+no link rule applies.
+
+## Output
+
+One entry per input item, in order: {"type", "id", "field", "es_new",
+"note"}, plus "rationale" and "own" where called for. Copy the input's
+`meta` into every entry: apply finds the row by it. Write the file with
+python3 (json.dump, ensure_ascii=False). Then run
+`nix develop -c just batch-apply-dry tamriel-data <file>`; it must pass.
+
+## What the verifier checks
+
+- Every item has a Spanish name, and none is left in English without a
+  reason this brief gives.
+- Each name follows its settled term, its core twin and its family's head
+  word, or says why in `rationale`.
+- Sentence case, demonyms and race adjectives lower case, faction names
+  capitalized, accents on capitals.
+- Gender and number: agreement with the head noun, the feminine on an
+  `Npc:female` item, a class in the masculine generic.
+- No calque: Spanish word order, no English compounding ("de" chains
+  where a native pattern reads better), no literal idiom.
+- A name read against every record of the item: the same Spanish fits
+  all of them, or an `own` entry with a rationale covers the one that
+  differs.
+- Consistency inside the chunk: one English word, one Spanish word. A
+  plant container and its ingredient, and a creature and its parts,
+  share their word.
+- No proper noun translated that core keeps, and no place core
+  translates left in English.
+- A rationale that restates a rule is removed; one the item needs is
+  kept or written.
+- The dry run passes: `nix develop -c just batch-apply-dry tamriel-data
+  <file>`.
+
+## Open questions for the owner
+
+The pilot waits for the owner's answers; each answer replaces its
+question here before the run.
+
+1. Places TD adds. Core keeps a one-word city or land name in English and
+   translates the common nouns of a descriptive place name, keeping its
+   proper element: "Costa Amarga", "Islas Ascadian", "Bahía Iliac", "Mar
+   Abeceano", "Fuerte Pelagiad". Recommendation: TD's new places follow
+   the same pattern ("Kingdom of Anvil" is "Reino de Anvil", "Gold
+   Coast" "Costa Dorada"). Rejected: keeping every new TD place in
+   English, which puts "Gold Coast" beside core's "Costa Amarga".
+2. The Reach. Core renders "Western Reach" two ways, "Frontera Oeste"
+   (`bk_arcturianheresy`, `bookskill_acrobatics4`) and "Límite Oeste"
+   (`bk_provinces_of_tamriel` and five lines that quote it), and
+   "Reachmen" as "hombres de la Frontera" (`bk_arcturianheresy`). No
+   term settles it. TD has the faction "Kingdom of the Reach", the race
+   "Reachman" and items such as "Reachmen Halberd". Recommendation: "la
+   Frontera" ("Reino de la Frontera"), with a core term and a later core
+   fix of "Límite Oeste". Rejected: "Límite",
+   which is a line, not a land; keeping "Reach" in English, which core
+   already translates.

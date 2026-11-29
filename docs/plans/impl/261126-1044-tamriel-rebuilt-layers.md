@@ -1109,3 +1109,9 @@ release folder names may change before the first draft.
   0.18 s in TD's build and 0.61 s in Mainland's, and finds nothing. A
   row's English loses any space at its ends in the Spanish, as every
   row's Spanish does.
+- C14. The names pass's brief is `docs/briefs/20261129-c14-names-brief.md`.
+  On real data (2026-11-29) TD's `strings units --kinds name` gives 8,202
+  items in 207 chunks, 11.5 MB in all (mean 55 KB, largest 150 KB). Every
+  item is a `names` item, and all but the `renderings` ones are `new`:
+  no `shared` Spanish. TD's 31 topics core has no row for are not in the
+  extract: a layer's `topics.tsv` rows are the owner's.

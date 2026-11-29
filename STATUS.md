@@ -108,8 +108,11 @@ templates, rank names) stays English too, and TD's news scripts that name
 unused slots are pinned in its `unseen-keep` file; re-read them at each
 pin of the set (TOOL-0663). TD's armor "Dummy Decapitation"
 stays in the pass: Mainland's dead Borgas Too-Sure carries it. Next:
-plan/261126-1044/C14, a batch run that needs the owner's go-ahead; the
-doc's task ledger holds the rest.
+plan/261126-1044/C14. The owner approved a pilot of four TD names
+chunks before the rest. Its brief is
+`docs/briefs/20261129-c14-names-brief.md`, whose two open questions
+(places TD adds, the Reach) the owner answers before the pilot runs.
+The doc's task ledger holds the rest.
 
 ## Open owner calls
 
