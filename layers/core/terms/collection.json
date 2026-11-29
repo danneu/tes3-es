@@ -48274,6 +48274,98 @@
       "limitations": []
     },
     {
+      "id": "western-reach.place",
+      "english": {
+        "canonical": "Western Reach",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Reach, the highland region of western Skyrim and eastern High Rock."
+      },
+      "spanish": {
+        "preferred": "Confín Occidental",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Western Reach"
+        ],
+        "forward_spanish_forms": [
+          "Confín Occidental"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: the Reach is \"el Confín\" (\"Reino del Confín\"), its people \"confineños\". \"Frontera\" clashes with the common noun \"frontera\" in the same books, \"Marca\" is the Mark spell and \"Tierras Altas\" is taken.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Frontera Oeste",
+          "reason": "clashes with the common noun \"frontera\""
+        },
+        {
+          "form": "Límite Oeste",
+          "reason": "a límite is a line, not a land"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "reachman.people",
+      "english": {
+        "canonical": "Reachman",
+        "aliases": [],
+        "inflections": [
+          "Reachmen"
+        ],
+        "sense": "A native of the Reach, and the adjective of their people."
+      },
+      "spanish": {
+        "preferred": "confineño",
+        "inflections": [
+          "confineña",
+          "confineños",
+          "confineñas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Reachman",
+          "Reachmen"
+        ],
+        "forward_spanish_forms": [
+          "confineño",
+          "confineña",
+          "confineños",
+          "confineñas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29: the Reach is \"el Confín\" (\"Reino del Confín\"), its people \"confineños\". \"Frontera\" clashes with the common noun \"frontera\" in the same books, \"Marca\" is the Mark spell and \"Tierras Altas\" is taken. The demonym is lower case (DEC-0030): \"la línea confineña\", \"brujas confineñas\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "hombres de la Frontera",
+          "reason": "clashes with the common noun \"frontera\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "raven-rock.place",
       "english": {
         "canonical": "Raven Rock",
