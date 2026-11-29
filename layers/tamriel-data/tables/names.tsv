@@ -19,6 +19,7 @@ Creature	Perthan <Template>	Perthan <Template>	unseen: creature template; TD, Ma
 Creature	Xivilai <Template>	Xivilai <Template>	unseen: creature template; TD, Mainland and Factions place none, no leveled list holds it and no script or line names it (TD 12 with TR 26.11.19, 2026-11-27).
 Creature	[Alfiq Template]	[Alfiq Template]	unseen: creature template; TD, Mainland and Factions place none, no leveled list holds it and no script or line names it (TD 12 with TR 26.11.19, 2026-11-27).
 Faction	<Deprecated>	<Deprecated>	unseen: retired factions; no NPC of TD, Mainland or Factions belongs to one and no script or line names one, so no player joins one (TD 12 with TR 26.11.19, 2026-11-27).
+MiscItem	Testing Skull	Testing Skull	unseen: test skull T_TestSkull (script T_ScTest_SkullTR); no cell of TD, Mainland or Factions places it and no inventory, list, script or line names it (TD 12 with TR 26.11.19, 2026-11-29).
 Npc:female	<Template>	<Template>	unseen: NPC templates; TD, Mainland and Factions place none, no leveled list holds one and no script or line names one (TD 12 with TR 26.11.19, 2026-11-27).
 Npc:female	Not-So-Golden Saint	Not-So-Golden Saint	unseen: test NPC t_test_endo in golden-saint armor; placed only in TD's test cell T_Test_TR, and no Mainland or Factions cell, list, script or line names it (TD 12 with TR 26.11.19, 2026-11-29).
 Npc:male	<Template>	<Template>	unseen: NPC templates; TD, Mainland and Factions place none, no leveled list holds one and no script or line names one (TD 12 with TR 26.11.19, 2026-11-27).
@@ -31,6 +32,9 @@ Npc:male	Wander 128	Wander 128	unseen: AI test NPC T_Aid_Wander_128, its Wander 
 Npc:male	Wander 256	Wander 256	unseen: AI test NPC T_Aid_Wander_256, its Wander distance in its name; no cell of TD, Mainland or Factions places it and no list, inventory, script or line names it (TD 12 with TR 26.11.19, 2026-11-29).
 Npc:male	Wander 512	Wander 512	unseen: AI test NPC T_Aid_Wander_512, its Wander distance in its name; no cell of TD, Mainland or Factions places it and no list, inventory, script or line names it (TD 12 with TR 26.11.19, 2026-11-29).
 Npc:male	Wander 64	Wander 64	unseen: AI test NPC T_Aid_Wander_64, its Wander distance in its name; no cell of TD, Mainland or Factions places it and no list, inventory, script or line names it (TD 12 with TR 26.11.19, 2026-11-29).
+Spell	Acrobatics Package	Acrobatics Package	unseen: test ability T_Test_AcrobaticsPackage; only T_ScTest_ManageCharTR adds it, which only T_ScTest_SkullTR starts, on the unplaced Testing Skull (TD 12 with TR 26.11.19, 2026-11-29).
+Spell	Bright Light	Bright Light	unseen: test ability T_Test_BrightLight; only T_ScTest_ManageCharTR adds it, which only T_ScTest_SkullTR starts, on the unplaced Testing Skull (TD 12 with TR 26.11.19, 2026-11-29).
+Spell	Flight	Flight	unseen: test ability T_Test_Flight; only T_ScTest_ManageCharTR adds it, which only T_ScTest_SkullTR starts, on the unplaced Testing Skull (TD 12 with TR 26.11.19, 2026-11-29).
 Class	Artist	Artista	
 Class	Astrologer	Astrólogo	
 Class	Baker	Panadero	
