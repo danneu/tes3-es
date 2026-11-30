@@ -74,6 +74,8 @@ reason below, is not done.
    word per English family word (DEC-0152, DEC-0154, DEC-0156). A potion
    is "Poción de" and its effect's GameSetting name, its grade feminine
    (DEC-0015). A "-lord" is "Señor" before the species (DEC-0155).
+5. "Tale" in a title is "cuento" or "relato" by what the text is: read
+   the book, then follow core's term `tale.concept` (`just term tale`).
 
 ### Form
 

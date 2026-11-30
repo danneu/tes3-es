@@ -49856,6 +49856,54 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "tale.concept",
+      "english": {
+        "canonical": "Tale",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The word \"Tale\" in a title, such as a book name or the title line inside its text. Two Spanish words, by what the text is: the writer picks by reading the text, not the title."
+      },
+      "spanish": {
+        "preferred": "cuento",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "relato",
+            "reason": "the text gives events as having happened: a first-person account, memoir, epic or legend, such as \"El relato del maestro Zoaraym\" (bookskill_hand to hand5, the master's own memory of a Temple contest) and \"El relato de los hijos del rey Vrage\""
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tale"
+        ],
+        "forward_spanish_forms": [
+          "cuento",
+          "relato"
+        ],
+        "names_only": {
+          "reason": "prose uses \"tale\" as a common noun, which takes \"historia\" or another word as the sentence needs; the rule governs titles only."
+        }
+      },
+      "rationale": "Owner ruling, 2026-11-30, after a Fable second opinion: \"cuento\" when the text is a story told to amuse or teach (folk tale, fable, bedtime or fireside story, tavern yarn); \"relato\" when the text gives events as having happened (first-person account, memoir, epic, legend). So \"El cuento de Hallgerd\", TD's \"El cuento de Dro'Zira\" and the Kieran, Woven City and Sload \"cuento\" names stay; \"Relato dudoso de la Torre de Cristal\", \"Relato del sanador\" and \"El relato de los hijos del rey Vrage\" stay; \"Master Zoaraym's Tale\" became \"El relato del maestro Zoaraym\". Rejected: always \"relato\", which flattens the real fables; and no rule, which would bring the Vrage question back with every new title.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "El cuento del maestro Zoaraym",
+          "reason": "kept \"cuento\" on the model of Chaucer's \"El cuento del caballero\"; but the book is Gi'Nanth's account of what Zoaraym told him had happened, so it takes \"relato\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
