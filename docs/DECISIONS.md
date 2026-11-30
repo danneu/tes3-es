@@ -1739,3 +1739,11 @@ Rule: In a weapon name "X of <abstract noun>", a staff or a unique takes the art
 Why: The owner's ruling, after a Fable second opinion. The article makes a title for one thing; bare "de" names a class. Core's other weapons were split, as were TD's wave 2 writers; one rule by kind ends that, and the bare form is shorter where budgets are tightest.
 
 Rejected: the article everywhere (more names over budget); bare everywhere (breaks core's staves and uniques); following each core twin (core was split).
+
+## DEC-0673. A pet named with an English word takes a Spanish nickname; a given name stays (2026-11-30)
+
+Rule: An animal's name that is a plain English word becomes a natural Spanish nickname for it ("Aunty" is "Tiíta", "Goldy" "Orito", core's "Corky" "Corchito"); a given, lore or opaque name stays as written ("Winnie", "Dro'Zel", "Digby"). A trailing "the Guar" stays an apposition in lower case ("Conchita el guar"), as core's "Rollie el guar".
+
+Why: The owner's ruling of 2026-11-30, after a Fable second opinion. DEC-0031 turns a real word into the real word; an English word left as a name says nothing to a Spanish player, and Corky's owner explains his name by the corkbulb he eats.
+
+Rejected: keeping every pet name in English, as core first did with Corky; translating given names ("Pipino", "Wini").

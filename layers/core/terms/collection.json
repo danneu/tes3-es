@@ -3248,10 +3248,10 @@
         "canonical": "Corky",
         "aliases": [],
         "inflections": [],
-        "sense": "Legacy entry; scope and qualifications are recorded in the original note. The guar's pet name (Creature:guar_llovyn_unique), not the adjective \"corky\"; kept as in English, like other named animals."
+        "sense": "The guar's pet name (Creature:guar_llovyn_unique, topic \"Corchito\"), not the adjective \"corky\"."
       },
       "spanish": {
-        "preferred": "Corky",
+        "preferred": "Corchito",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -3262,14 +3262,20 @@
           "Corky"
         ],
         "forward_spanish_forms": [
-          "Corky"
+          "Corchito"
         ]
       },
-      "rationale": "The guar's pet name (Creature:guar_llovyn_unique), not the adjective \"corky\"; kept as in English, like other named animals.",
+      "rationale": "A pet named with a plain English word takes a Spanish nickname (DEC-0673): Llovyn Andus says he named him for the corkbulb he eats (\"bulbo de corcho\", line 187951460920413072).",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "Corky",
+          "reason": "an English word left as a name says nothing to a Spanish player (DEC-0673)"
+        }
+      ],
       "decision_refs": [
-        "DEC-0028"
+        "DEC-0028",
+        "DEC-0673"
       ],
       "reservations": [],
       "replacements": [],

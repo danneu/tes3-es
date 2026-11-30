@@ -494,6 +494,8 @@ What differs from TD:
   is "Miembro". Both factions' ranks are applied.
 - An arena is "Coliseo" (DEC-0296; term `arena.place`): "Coliseo de
   Narsis", never "Arena", which reads as sand.
+- A pet named with a plain English word takes a Spanish nickname; a given
+  or opaque pet name stays (DEC-0673).
 
 ## Faction ranks (step 5)
 

@@ -120,9 +120,8 @@ chunks that wait on C15. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form.
 Mainland's names (2026-11-30; no Activator, no cell):
 `c14-tr-names.000`-`115` (4,530 items; waves `tmp/runs/c14-tr-w1`,
-`-w2`, `-w3.args.json`). Wave 1 is applied (RUN-A431) save 9 pet names
-held in `tmp/batches/c14-tr-w1.held.verified.json` for the owner's pet
-ruling. Its rulings bind later passes: an arena is "Coliseo" (term
+`-w2`, `-w3.args.json`). Wave 1 is applied (RUN-A431), its 9 pet names
+by DEC-0673. Its rulings bind later passes: an arena is "Coliseo" (term
 `arena.place`), so TR's topic "Arena" and C15's cells "Narsis, Arena*"
 too; C15's cell "Raathim Ancestral Tomb, Lichgate" says "Puerta de los
 muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest

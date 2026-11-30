@@ -127,6 +127,7 @@ cites.
 - Capitals kept: the proper-noun rows, "Casas", "Grandes Casas", "Tribunal", "Nueve Divinos", "el Gremio" for a named guild, "el Aquelarre" for the Coven, "las Siete Visiones". (DEC-0030, DEC-0066, DEC-0156, DEC-0264, DEC-0296)
 - Bynames and epithets go by sense, Nord and Argonian ones as hyphenated compounds; a gang nickname follows the given name; a personal epithet keeps capitals and the article ("Bronrod el Rugiente"); Breech-Star stays. (DEC-0155, DEC-0335)
 - A name cited in prose follows its record's current name field, even against the table, an English misspelling or an editor id; a name misspelled once in a series takes the series form. (DEC-0052, DEC-0058, DEC-0073, DEC-0299, DEC-0304)
+- A pet named with a plain English word takes a Spanish nickname ("Tiíta", "Corchito"); a given or opaque pet name stays; "the Guar" is a lower-case apposition ("Conchita el guar"). (DEC-0673)
 - Kept in English, unglossed: Juicedaw, Straw, Darkmoor, Berry, the Barenziah 4 pun names; a pun that cannot carry over is lost, not replaced. "Miner" Arobar is a given name. (DEC-0133, DEC-0303, DEC-0313)
 - "wise woman" follows the English case line by line; Class names stay "Mujer sabia". (DEC-0186)
 - A class keeps one name for all its holders: core's masculine ones for women, a feminine one for men ("Cortesana" for TD's male courtesans). (DEC-0664)
