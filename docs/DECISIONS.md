@@ -1731,3 +1731,11 @@ Rule: A Class record keeps one Spanish name for all its holders. Core's are masc
 Why: The owner's ruling of 2026-11-29, after a Fable second opinion. "Cortesana" alone keeps the sense: core already uses "cortesanos" for courtiers. Five men in one region do not justify weakening the class and guild name for everyone, and core ships the mirror case.
 
 Rejected: "Cortesano" (reads as courtier); "Acompañante" (loses the register, clashes with the guild rank "Companion" and core's plain "acompañante"); "Cortesano/a" (reads as a form); a sex split of the `%class` lines (needs a class filter, a change to the mod's logic).
+
+## DEC-0665. "Of <abstract noun>" on a weapon: staves and uniques take the article, other weapons go bare (2026-11-29)
+
+Rule: In a weapon name "X of <abstract noun>", a staff or a unique takes the article ("Bastón dreugh del castigo"); other weapons go bare ("Daga de acero de desarme"). An English "the" keeps its article ("Espada ancha de las punzadas"). This holds in every layer; an over-budget name may drop the article by DEC-0025's rungs.
+
+Why: The owner's ruling, after a Fable second opinion. The article makes a title for one thing; bare "de" names a class. Core's other weapons were split, as were TD's wave 2 writers; one rule by kind ends that, and the bare form is shorter where budgets are tightest.
+
+Rejected: the article everywhere (more names over budget); bare everywhere (breaks core's staves and uniques); following each core twin (core was split).

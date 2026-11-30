@@ -28668,7 +28668,7 @@
         "sense": "Weapon name."
       },
       "spanish": {
-        "preferred": "Astil gris del agarre",
+        "preferred": "Astil gris de agarre",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -28679,7 +28679,7 @@
           "Grey Shaft of Holding"
         ],
         "forward_spanish_forms": [
-          "Astil gris del agarre"
+          "Astil gris de agarre"
         ]
       },
       "rationale": "The enchantment is paralysis_en: the arrow holds the target fast. 'Aguante' is endurance, the opposite sense. The siblings already read off their effect (nonsense/silence = desproposito, unraveling/dispel = desenredo).",
@@ -28688,10 +28688,15 @@
         {
           "form": "Astil gris del aguante",
           "reason": "The enchantment is paralysis_en: the arrow holds the target fast. 'Aguante' is endurance, the opposite sense. The siblings already read off their effect (nonsense/silence = desproposito, unraveling/dispel = desenredo)."
+        },
+        {
+          "form": "Astil gris del agarre",
+          "reason": "DEC-0665: a weapon that is neither a staff nor a unique goes bare before \"of <abstract noun>\"."
         }
       ],
       "decision_refs": [
-        "DEC-0156"
+        "DEC-0156",
+        "DEC-0665"
       ],
       "reservations": [],
       "replacements": [],
@@ -29571,7 +29576,7 @@
         "sense": "Weapon name."
       },
       "spanish": {
-        "preferred": "Espada de la blanca aflicción",
+        "preferred": "Espada de blanca aflicción",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -29582,7 +29587,7 @@
           "Sword of White Woe"
         ],
         "forward_spanish_forms": [
-          "Espada de la blanca aflicción"
+          "Espada de blanca aflicción"
         ]
       },
       "rationale": "'claro' renders white as pale/clear light; the name is white woe. 'aflicción' is the word the Woe Charm already uses, and the enchant is wound_en (drain health). No prose quotes.",
@@ -29591,10 +29596,15 @@
         {
           "form": "Espada del claro dolor",
           "reason": "'claro' renders white as pale/clear light; the name is white woe. 'aflicción' is the word the Woe Charm already uses, and the enchant is wound_en (drain health). No prose quotes."
+        },
+        {
+          "form": "Espada de la blanca aflicción",
+          "reason": "DEC-0665: a weapon that is neither a staff nor a unique goes bare before \"of <abstract noun>\"."
         }
       ],
       "decision_refs": [
-        "DEC-0156"
+        "DEC-0156",
+        "DEC-0665"
       ],
       "reservations": [],
       "replacements": [],

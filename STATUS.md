@@ -131,7 +131,7 @@ about 40 chunks, each wave's terms settled before the next. Wave 1
 and so are its held names. Wave 2 (weapons and containers,
 `c14-td-w2.000`-`039`, RUN-A427) is applied with its terms and the
 owner's rulings; the brief records them, the "of <abstract noun>"
-article rule among them (its DECISIONS entry waits for the owner).
+article rule among them (DEC-0665, applied to core's weapons too).
 Wave 2's held names and the owner's follow-up rulings are applied
 (Mace Shrub "Arbusto de maza", with Mace "maza", Fruit "fruta" and
 Biting Pains "las punzadas" as TD terms). Wave 3 waits on two
