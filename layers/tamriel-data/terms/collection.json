@@ -574,9 +574,11 @@
       "id": "ward.magic",
       "english": {
         "canonical": "Ward",
-        "aliases": [],
+        "aliases": [
+          "Glyphward"
+        ],
         "inflections": [],
-        "sense": "A magic protection in a spell or item name (Tsun's Ward, Saint's Ward, Husk of the Fiery Ward)."
+        "sense": "A magic protection in a spell or item name (Tsun's Ward, Saint's Ward, Husk of the Fiery Ward). Glyphward too (Shield of Iron Glyphward)."
       },
       "spanish": {
         "preferred": "amparo",
@@ -587,13 +589,14 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Ward"
+          "Ward",
+          "Glyphward"
         ],
         "forward_spanish_forms": [
           "amparo"
         ]
       },
-      "rationale": "Owner, 2026-11-29: Ward is \"amparo\" in every TD name, as core's scrolls \"amparo ígneo de Selis\" and \"amparo de tormenta\" and core's \"Amparo de Eleidon\". Warding stays \"protección\" (core's Meris' Warding).",
+      "rationale": "Owner, 2026-11-29: Ward is \"amparo\" in every TD name, as core's scrolls \"amparo ígneo de Selis\" and \"amparo de tormenta\" and core's \"Amparo de Eleidon\". Warding stays \"protección\" (core's Meris' Warding). C14 wave 3: Glyphward is \"amparo\", since Sigil took \"glifo\".",
       "provenance": "documented",
       "rejected": [
         {
@@ -1370,9 +1373,12 @@
       "id": "crowns.faction",
       "english": {
         "canonical": "Crowns",
-        "aliases": [],
+        "aliases": [
+          "Crown Chain",
+          "Ring of Banking (Crown)"
+        ],
         "inflections": [],
-        "sense": "The Redguard party."
+        "sense": "The Redguard party. The Crowns' guard armor (Crown Chain, T_Rga_CrownGuard1_*) and bank ring too."
       },
       "spanish": {
         "preferred": "Coronas",
@@ -1383,13 +1389,15 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Crowns"
+          "Crowns",
+          "Crown Chain",
+          "Ring of Banking (Crown)"
         ],
         "forward_spanish_forms": [
           "Coronas"
         ]
       },
-      "rationale": "Plural as core's \"Espadas\" for the Blades. Fable second opinion agreed (2026-11-29).",
+      "rationale": "Plural as core's \"Espadas\" for the Blades. Fable second opinion agreed (2026-11-29). C14 wave 3: the Crown Chain armor and the Ring of Banking (Crown) name the Crowns, not a royal crown.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [],
@@ -10450,9 +10458,11 @@
       "id": "poppy.plant",
       "english": {
         "canonical": "Poppy",
-        "aliases": [],
+        "aliases": [
+          "Whitepoppy"
+        ],
         "inflections": [],
-        "sense": "The red poppy."
+        "sense": "The red poppy. The white poppy too (Whitepoppy)."
       },
       "spanish": {
         "preferred": "amapola",
@@ -10463,13 +10473,14 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Poppy"
+          "Poppy",
+          "Whitepoppy"
         ],
         "forward_spanish_forms": [
           "amapola"
         ]
       },
-      "rationale": "C14 wave 2: \"amapola\".",
+      "rationale": "C14 wave 2: \"amapola\". C14 wave 3: Whitepoppy is \"amapola blanca\" (\"Vaina seca de amapola blanca\").",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [],
@@ -11114,6 +11125,3678 @@
       "decision_refs": [
         "DEC-0665"
       ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cap.fungus",
+      "english": {
+        "canonical": "Bluetooth Cap",
+        "aliases": [
+          "Bog Beacon Cap",
+          "Cairn Bolete Cap",
+          "Clouded Funnel Cap",
+          "Dryad's Saddle Polypore Cap",
+          "Elf Cup Cap",
+          "Emetic Russula Cap",
+          "Marsh Stalk Cap",
+          "Monk's Tonsure Cap",
+          "Steel Blue Entoloma Cap",
+          "Stinkhorn Cap",
+          "Summer Bolete Cap",
+          "Tinder Polypore Cap"
+        ],
+        "inflections": [],
+        "sense": "The cap of a fungus, as an ingredient (T_IngFlor_*: Bluetooth Cap, Stinkhorn Cap). Not a hat, and not a species whose own name holds Cap (Wine Cap Stropharia, the Tawny Funnel Cap and Black Spore Cap plants), which these forms leave out."
+      },
+      "spanish": {
+        "preferred": "sombrerillo",
+        "inflections": [
+          "sombrerillos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bluetooth Cap",
+          "Bog Beacon Cap",
+          "Cairn Bolete Cap",
+          "Clouded Funnel Cap",
+          "Dryad's Saddle Polypore Cap",
+          "Elf Cup Cap",
+          "Emetic Russula Cap",
+          "Marsh Stalk Cap",
+          "Monk's Tonsure Cap",
+          "Steel Blue Entoloma Cap",
+          "Stinkhorn Cap",
+          "Summer Bolete Cap",
+          "Tinder Polypore Cap"
+        ],
+        "forward_spanish_forms": [
+          "sombrerillo",
+          "sombrerillos"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: the part word, \"Sombrerillo de <hongo>\" (\"Sombrerillo de diente azul\"), since a hat is \"sombrero\" and the chain drops Cap on the plant (\"Políporo cinabrio rojo\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "sombrero",
+          "reason": "the hat word (cap.headwear, hat.headwear)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cap.headwear",
+      "english": {
+        "canonical": "Common Cloth Cap",
+        "aliases": [
+          "Expensive Imperial Cap",
+          "Imperial Silver Cap",
+          "Imperious Cap",
+          "Cap of Foresight",
+          "Reachmen Cap of Witchery"
+        ],
+        "inflections": [],
+        "sense": "A cap worn on the head (Common Cloth Cap, Imperial Silver Cap, Cap of Foresight)."
+      },
+      "spanish": {
+        "preferred": "gorro",
+        "inflections": [
+          "gorros"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Common Cloth Cap",
+          "Expensive Imperial Cap",
+          "Imperial Silver Cap",
+          "Imperious Cap",
+          "Cap of Foresight",
+          "Reachmen Cap of Witchery"
+        ],
+        "forward_spanish_forms": [
+          "gorro",
+          "gorros"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: headwear Cap is \"gorro\", apart from a fungus cap (\"sombrerillo\") and a hat (\"sombrero\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "sombrerillo",
+          "reason": "the fungus part (cap.fungus)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cave.creature",
+      "english": {
+        "canonical": "Cave Bear",
+        "aliases": [
+          "Cave Troll"
+        ],
+        "inflections": [],
+        "sense": "The cave-dwelling bear and troll (T_Sky_Fau_BearGr_01, T_Glb_Cre_TrollCave_*) and their parts (Cave Troll Ear)."
+      },
+      "spanish": {
+        "preferred": "de las cavernas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cave Bear",
+          "Cave Troll"
+        ],
+        "forward_spanish_forms": [
+          "de las cavernas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Oso de las cavernas\", the real animal's name, and \"Troll de las cavernas\", \"Oreja de troll de las cavernas\". Core's \"Rata de gruta\" keeps its word (cave-rat.creature).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de gruta",
+          "reason": "core's rat; too little reason to rename a different species"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cave-rat.creature",
+      "english": {
+        "canonical": "Cave Rat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The cave rat, core's rat_cave_* and TD's T_Glb_Fau_RatCv*."
+      },
+      "spanish": {
+        "preferred": "Rata de gruta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cave Rat"
+        ],
+        "forward_spanish_forms": [
+          "Rata de gruta"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: core's \"Rata de gruta\" stays, and TD's Diseased Cave Rat is \"Rata de gruta enferma\", as core's Diseased Rat is \"Rata enferma\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "saber-cat.creature",
+      "english": {
+        "canonical": "Saber Cat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The saber cat (T_Sky_Fau_SabCat_*), its tooth and the helmets made of it."
+      },
+      "spanish": {
+        "preferred": "tigre dientes de sable",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Saber Cat"
+        ],
+        "forward_spanish_forms": [
+          "tigre dientes de sable"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Tigre dientes de sable\", \"Tigre dientes de sable de las nieves\", \"Colmillo de tigre dientes de sable\", \"Casco de tigre dientes de sable\". The Snow Saber Cat Helmet is \"Casco de tigre dientes de sable nival\", to fit its 277 px list (267 px).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "dientes de sable",
+          "reason": "\"Colmillo de dientes de sable\" reads as a fang taken from teeth"
+        },
+        {
+          "form": "gato sable",
+          "reason": "an English compound, and \"sable\" alone is the sabre"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ebonweave.material",
+      "english": {
+        "canonical": "Ebonweave",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Ebonweave armor (T_Imp_Ebonweave_*)."
+      },
+      "spanish": {
+        "preferred": "de ébano tejido",
+        "inflections": [
+          "ébano tejido"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ebonweave"
+        ],
+        "forward_spanish_forms": [
+          "de ébano tejido",
+          "ébano tejido"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Coraza de ébano tejido\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de malla de ébano",
+          "reason": "Mail is \"malla\" (Chain, Ringmail) and Ebony Mail is \"Cota de malla de ébano\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "watchman.redoran",
+      "english": {
+        "canonical": "Redoran Watchman",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Redoran's watchman armor: the Watchman's set (T_De_RedoranWatchman_*, core's chitin_watchman_helm) and the chitin Watchman set (T_De_RedWatchChitin_*)."
+      },
+      "spanish": {
+        "preferred": "de vigía Redoran",
+        "inflections": [
+          "vigía Redoran"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Redoran Watchman"
+        ],
+        "forward_spanish_forms": [
+          "de vigía Redoran",
+          "vigía Redoran"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: core's \"Casco de vigía Redoran\": the Watchman's set is \"<pieza> de vigía Redoran\" (\"Botas de vigía Redoran\"); the chitin set names its material too (watchman.chitin).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "watchman.chitin",
+      "english": {
+        "canonical": "Redoran Watchman Boots",
+        "aliases": [
+          "Redoran Watchman Cuirass",
+          "Redoran Watchman Greaves",
+          "Redoran Watchman L Gauntlet",
+          "Redoran Watchman L Pauldron",
+          "Redoran Watchman R Gauntlet",
+          "Redoran Watchman R Pauldron"
+        ],
+        "inflections": [],
+        "sense": "The chitin Redoran Watchman set (T_De_RedWatchChitin_*), which differs from the Watchman's set only by the English \"'s\"."
+      },
+      "spanish": {
+        "preferred": "de quitina de vigía Redoran",
+        "inflections": [
+          "quitina"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Redoran Watchman Boots",
+          "Redoran Watchman Cuirass",
+          "Redoran Watchman Greaves",
+          "Redoran Watchman L Gauntlet",
+          "Redoran Watchman L Pauldron",
+          "Redoran Watchman R Gauntlet",
+          "Redoran Watchman R Pauldron"
+        ],
+        "forward_spanish_forms": [
+          "de quitina de vigía Redoran",
+          "quitina"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: the chitin set names its material, \"Botas de quitina de vigía Redoran\", so the two sets do not show one name. Where a list is narrow, a DEC-0025 rung drops a \"de\": \"Hombrera der. quitina vigía Redoran\" (270 px).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0025"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "old-ebonheart.place",
+      "english": {
+        "canonical": "Old Ebonheart",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The city of Old Ebonheart (Region \"Old Ebonheart Region\", its books, sign and tourney shield)."
+      },
+      "spanish": {
+        "preferred": "Vieja Ebonheart",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Old Ebonheart"
+        ],
+        "forward_spanish_forms": [
+          "Vieja Ebonheart"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: the place rule translates the common word of a descriptive name and keeps core's \"Ebonheart\": \"Vieja Ebonheart\". C15's cell rows take the same form.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Antigua Ebonheart",
+          "reason": "Old is core's \"viejo/a\" elsewhere"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "red-dome.order",
+      "english": {
+        "canonical": "Red Dome Templar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Red Dome templars' armor (T_Imp_RdDmTmp_*), the order whose wine is incarnadine."
+      },
+      "spanish": {
+        "preferred": "templar de la Cúpula Roja",
+        "inflections": [
+          "Cúpula Roja"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Red Dome Templar"
+        ],
+        "forward_spanish_forms": [
+          "templar de la Cúpula Roja",
+          "Cúpula Roja"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Coraza templar de la Cúpula Roja\"; \"templar\" is core's adjective (\"Casco templar imperial\"). A narrow list may take a DEC-0025 rung (\"Hombrera der. templaria Cúpula Roja\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Domo Rojo",
+          "reason": "reads as a stadium roof"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0025"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "protection.potion",
+      "english": {
+        "canonical": "Potion of Protection",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's Potion of Protection (T_Com_Potion_Shield_*, Shield effect) and its spoiled copies."
+      },
+      "spanish": {
+        "preferred": "Poción de protección",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Potion of Protection"
+        ],
+        "forward_spanish_forms": [
+          "Poción de protección"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Poción de protección <grado>\", TD's own word rather than the effect's \"escudo\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Poción de escudo",
+          "reason": "TD chose Protection, not Shield"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "casting.potion",
+      "english": {
+        "canonical": "Fortify Casting",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Fortify Casting potions (T_Com_Potion_FortifyCasting_*), which fortify every magic school."
+      },
+      "spanish": {
+        "preferred": "Poción de fortalecer hechicería",
+        "inflections": [
+          "fortalecer hechicería"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fortify Casting"
+        ],
+        "forward_spanish_forms": [
+          "Poción de fortalecer hechicería",
+          "fortalecer hechicería"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Poción de fortalecer hechicería <grado>\": \"hechicería\" covers casting in every school and collides with no core name.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "fortalecer lanzamiento",
+          "reason": "leaves out what is cast"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wormmouth.creature",
+      "english": {
+        "canonical": "Wormmouth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The wormmouth (T_Ham_Fau_Wormmth_01), its hide and the Reachmen armor made of it."
+      },
+      "spanish": {
+        "preferred": "bocagusano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wormmouth"
+        ],
+        "forward_spanish_forms": [
+          "bocagusano"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: a transparent coinage takes a Spanish compound (DEC-0031): \"Bocagusano\", \"Coraza de bocagusano\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "boca de gusano",
+          "reason": "chains two \"de\" in \"Coraza de boca de gusano\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spikeworm.creature",
+      "english": {
+        "canonical": "Spikeworm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spikeworm (T_Ham_Fau_Spkworm_01), its carapace and the roasted one."
+      },
+      "spanish": {
+        "preferred": "gusano de púas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spikeworm"
+        ],
+        "forward_spanish_forms": [
+          "gusano de púas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Gusano de púas\", \"Caparazón de gusano de púas\": no one-word compound reads.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "gusano espinoso",
+          "reason": "the runner-up"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rockburst.plant",
+      "english": {
+        "canonical": "Rockburst",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The rockburst plant (T_Mw_FloraOW_Rockbrst*) and its claw and pod."
+      },
+      "spanish": {
+        "preferred": "rompepiedras",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rockburst"
+        ],
+        "forward_spanish_forms": [
+          "rompepiedras"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: a verb+noun compound (DEC-0031), also a real plant name: \"Rompepiedras\", \"Vaina de rompepiedras\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "revientarrocas",
+          "reason": "the runner-up"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "saltstrap.plant",
+      "english": {
+        "canonical": "Saltstrap",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The saltstrap plant (T_Mw_FloraDP_SStrap*), its leaf and pollen."
+      },
+      "spanish": {
+        "preferred": "cinta salada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Saltstrap"
+        ],
+        "forward_spanish_forms": [
+          "cinta salada"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: \"Cinta salada\" for the long, flat leaf: \"Hoja de cinta salada\", \"Polen de cinta salada\"; core's Saltrice is \"Arroz salado\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "correa salada",
+          "reason": "a strap of leather"
+        },
+        {
+          "form": "tira salada",
+          "reason": "a cut piece"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trollbone.material",
+      "english": {
+        "canonical": "Trollbone",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Nordic Trollbone armor and weapons (T_Nor_Trollbone_*)."
+      },
+      "spanish": {
+        "preferred": "de hueso de troll",
+        "inflections": [
+          "hueso de troll"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trollbone"
+        ],
+        "forward_spanish_forms": [
+          "de hueso de troll",
+          "hueso de troll"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the owner's wave 2 ruling (\"Garrote nórdico de hueso de troll\"), which no term held: Trollbone names whose bone, unlike the plain bone of \"óseo/a\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "óseo",
+          "reason": "plain Bone and Wenbone (bone.weapon, wenbone.material)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trollroot.plant",
+      "english": {
+        "canonical": "Trollroot",
+        "aliases": [
+          "Troll Root"
+        ],
+        "inflections": [],
+        "sense": "The troll root plant (T_Sky_Flora_Trollroot*) and its fiber (T_IngFlor_Trollroot_01)."
+      },
+      "spanish": {
+        "preferred": "raíz de troll",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trollroot",
+          "Troll Root"
+        ],
+        "forward_spanish_forms": [
+          "raíz de troll"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): one plant word for both spellings: \"Raíz de troll\", \"Fibra de raíz de troll\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "feather.enchantment",
+      "english": {
+        "canonical": "Feather Boots",
+        "aliases": [
+          "Feather Helm"
+        ],
+        "inflections": [],
+        "sense": "Armor enchanted with the Feather effect (T_De_Molecrab_Boots_Feather, T_De_Guarskin_Helm_Feather)."
+      },
+      "spanish": {
+        "preferred": "levedad",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Feather Boots",
+          "Feather Helm"
+        ],
+        "forward_spanish_forms": [
+          "levedad"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the effect, as core's feather.effect (\"Levedad\"; core's \"Feather Belt\" form already reaches the Lasting Feather Belt). A real feather (Roc Feather, Hagraven Feathers) stays \"pluma\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "beastfinder.enchantment",
+      "english": {
+        "canonical": "Beastfinder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Items that detect animals (T_De_RedoranWatchman_Helm_Det, T_De_Et_Ring_DetectAnimal)."
+      },
+      "spanish": {
+        "preferred": "buscabestias",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Beastfinder"
+        ],
+        "forward_spanish_forms": [
+          "buscabestias"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's scroll \"buscabestias\". Core's finder.legacy is the Blades rank, not this.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "keyfinder.enchantment",
+      "english": {
+        "canonical": "Keyfinder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Items and spells that detect keys (T_De_NetchRogue_Helm_Key, T_De_Et_Ring_DetectKey)."
+      },
+      "spanish": {
+        "preferred": "buscallaves",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Keyfinder"
+        ],
+        "forward_spanish_forms": [
+          "buscallaves"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"Buscallaves de Fuchon Cire\". Core's finder.legacy is the Blades rank, not this.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "flame-finder.enchantment",
+      "english": {
+        "canonical": "Flame Finder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Flame Finder Belt (T_De_Et_Belt_FlameAtronach), which summons a flame atronach."
+      },
+      "spanish": {
+        "preferred": "buscallamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Flame Finder"
+        ],
+        "forward_spanish_forms": [
+          "buscallamas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the \"busca-\" coinage of buscabestias and buscallaves: \"Cinturón buscallamas\". Core's finder.legacy (the Blades rank) matches the English word but not this sense.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "poisonguard.enchantment",
+      "english": {
+        "canonical": "Poisonguard",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Items that resist poison (T_De_Ex_Amulet_ResistPoison)."
+      },
+      "spanish": {
+        "preferred": "guardaveneno",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Poisonguard"
+        ],
+        "forward_spanish_forms": [
+          "guardaveneno"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's \"Túnica guardaveneno\": \"Amuleto guardaveneno\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nightstalker.title",
+      "english": {
+        "canonical": "Nightstalker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Nightstalker Talisman (T_Rea_UNI_NightstalkerTalisman)."
+      },
+      "spanish": {
+        "preferred": "acechador nocturno",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nightstalker"
+        ],
+        "forward_spanish_forms": [
+          "acechador nocturno"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's Stalker \"acechador\": \"Talismán del acechador nocturno\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "moth.creature",
+      "english": {
+        "canonical": "Moth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's moths, their wings, and moth-silk."
+      },
+      "spanish": {
+        "preferred": "polilla",
+        "inflections": [
+          "polillas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Moth"
+        ],
+        "forward_spanish_forms": [
+          "polilla",
+          "polillas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the kind in apposition, as butterfly.creature: \"Polilla ancestral\", \"Ala de polilla ancestral\"; a moth and its wing share the kind word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lamellar.armor",
+      "english": {
+        "canonical": "Lamellar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Lamellar armor (Colovian, Iron and Redguard Lamellar sets)."
+      },
+      "spanish": {
+        "preferred": "lamelar",
+        "inflections": [
+          "lamelares"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lamellar"
+        ],
+        "forward_spanish_forms": [
+          "lamelar",
+          "lamelares"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the Spanish name of the armor type: \"Botas lamelares colovianas\", \"Coraza lamelar de hierro\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "laminar",
+          "reason": "plate or laminar armor"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wine.drink",
+      "english": {
+        "canonical": "Wine",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A wine to drink (T_*_Drink_Wine*). The fungus Wine Cap Stropharia keeps its own name, \"Estrofaria vinosa\", which the form \"vinosa\" admits."
+      },
+      "spanish": {
+        "preferred": "vino",
+        "inflections": [
+          "vinos",
+          "vinosa"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wine"
+        ],
+        "forward_spanish_forms": [
+          "vino",
+          "vinos",
+          "vinosa"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Vino de Wayrest especiado\", \"Vino dulce\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hat.headwear",
+      "english": {
+        "canonical": "Hat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A hat (Common Hat, Straw Hat, Telvanni hats)."
+      },
+      "spanish": {
+        "preferred": "sombrero",
+        "inflections": [
+          "sombreros",
+          "gorro"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hat"
+        ],
+        "forward_spanish_forms": [
+          "sombrero",
+          "sombreros",
+          "gorro"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"sombrero\"; a chef's or a fool's hat may be the \"gorro\" it is called in Spanish. A Cap is \"gorro\" (cap.headwear), a fungus cap \"sombrerillo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "open-helm.armor",
+      "english": {
+        "canonical": "Open Helm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An open-faced helm (T_*_HelmOpen_*), the pair of core's Closed Helm."
+      },
+      "spanish": {
+        "preferred": "Casco abierto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Open Helm"
+        ],
+        "forward_spanish_forms": [
+          "Casco abierto"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the other half of core's \"Casco integral\": \"Casco abierto de hueso\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "toad.creature",
+      "english": {
+        "canonical": "Toad",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A toad (Iron Toad, Stamp of the Toad)."
+      },
+      "spanish": {
+        "preferred": "sapo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Toad"
+        ],
+        "forward_spanish_forms": [
+          "sapo"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's byname \"Lengua-de-Sapo\". Toadscale is \"de escama de sapo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "plaguebearer.creature",
+      "english": {
+        "canonical": "Plaguebearer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An undead that carries a plague (T_*_Und_*Pl_*)."
+      },
+      "spanish": {
+        "preferred": "apestado",
+        "inflections": [
+          "apestada",
+          "apestados"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Plaguebearer"
+        ],
+        "forward_spanish_forms": [
+          "apestado",
+          "apestada",
+          "apestados"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's own word for a plague carrier (\"Oso apestado\"): \"Esqueleto apestado\", \"Momia apestada\". Apart from Diseased \"enfermo\" and Blighted \"infestado\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "portador de plaga",
+          "reason": "long for ten creature names"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tourney.shield",
+      "english": {
+        "canonical": "Tourney Shield",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The tourney heater shields (T_Bre_TourneyHeater_Shield_*)."
+      },
+      "spanish": {
+        "preferred": "Escudo de torneo",
+        "inflections": [
+          "torneo"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tourney Shield"
+        ],
+        "forward_spanish_forms": [
+          "Escudo de torneo",
+          "torneo"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Escudo de torneo <X>\": \"Escudo de torneo Redoran\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "goldmail.armor",
+      "english": {
+        "canonical": "Goldmail",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Dwemer Goldmail set (T_Dwe_Gold_*)."
+      },
+      "spanish": {
+        "preferred": "de malla de oro",
+        "inflections": [
+          "malla de oro"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Goldmail"
+        ],
+        "forward_spanish_forms": [
+          "de malla de oro",
+          "malla de oro"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): Mail is core's \"malla\" and Gold \"de oro\", not Golden \"dorado\": \"Coraza dwemer de malla de oro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hearthguard.armor",
+      "english": {
+        "canonical": "Hearthguard",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Hearthguard bonemold set (T_De_BonemoldHearthguard*) and skirt."
+      },
+      "spanish": {
+        "preferred": "de guardia del hogar",
+        "inflections": [
+          "guardia del hogar"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hearthguard"
+        ],
+        "forward_spanish_forms": [
+          "de guardia del hogar",
+          "guardia del hogar"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's Hearth \"hogar\" (Amigo del hogar) and Guard \"guardia\": \"Coraza de guardia del hogar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "saliache.people",
+      "english": {
+        "canonical": "Saliache",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ayleids' name for themselves, on their armor (T_Ayl_Saliache_*)."
+      },
+      "spanish": {
+        "preferred": "saliache",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Saliache"
+        ],
+        "forward_spanish_forms": [
+          "saliache"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque word that stays, lower case and invariable as ayleid: \"Coraza saliache\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cataphract.armor",
+      "english": {
+        "canonical": "Cataphract",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial town guard set T_Imp_GuardTown1_*."
+      },
+      "spanish": {
+        "preferred": "catafracto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cataphract"
+        ],
+        "forward_spanish_forms": [
+          "catafracto"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real Spanish word: \"Coraza de malla de catafracto\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "domina.armor",
+      "english": {
+        "canonical": "Domina",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Domina set (T_Imp_Domina_*)."
+      },
+      "spanish": {
+        "preferred": "domina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Domina"
+        ],
+        "forward_spanish_forms": [
+          "domina"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): a Latin title TD leaves opaque, kept lower case: \"Coraza de domina\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "kalantar.armor",
+      "english": {
+        "canonical": "Kalantar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial town guard set T_Imp_GuardTown2_*."
+      },
+      "spanish": {
+        "preferred": "kalantar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Kalantar"
+        ],
+        "forward_spanish_forms": [
+          "kalantar"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque armor word, kept lower case.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "klibanion.armor",
+      "english": {
+        "canonical": "Klibanion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial town guard set T_Imp_GuardTown3_*."
+      },
+      "spanish": {
+        "preferred": "klibanion",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Klibanion"
+        ],
+        "forward_spanish_forms": [
+          "klibanion"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the Byzantine armor word, which Spanish leaves as is, lower case.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mananaut.armor",
+      "english": {
+        "canonical": "Mananaut",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Mananaut set and uniform (T_Imp_Mananaut_*)."
+      },
+      "spanish": {
+        "preferred": "mananauta",
+        "inflections": [
+          "mananautas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mananaut"
+        ],
+        "forward_spanish_forms": [
+          "mananauta",
+          "mananautas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): built as \"astronauta\": \"Casco de mananauta\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "manatee.creature",
+      "english": {
+        "canonical": "Manatee",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Manatee leather armor (T_QyK_Manatee_*)."
+      },
+      "spanish": {
+        "preferred": "manatí",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Manatee"
+        ],
+        "forward_spanish_forms": [
+          "manatí"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word: \"Coraza de cuero de manatí\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "militia.armor",
+      "english": {
+        "canonical": "Militia",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Militia set (T_Imp_Militia_*)."
+      },
+      "spanish": {
+        "preferred": "milicia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Militia"
+        ],
+        "forward_spanish_forms": [
+          "milicia"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word: \"Coraza de milicia\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "musk.substance",
+      "english": {
+        "canonical": "Musk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Raw musk (T_IngCrea_FlyMusk_01)."
+      },
+      "spanish": {
+        "preferred": "almizcle",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Musk"
+        ],
+        "forward_spanish_forms": [
+          "almizcle"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's \"Almizcle de insectos Telvanni\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "muskrat.creature",
+      "english": {
+        "canonical": "Muskrat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The muskrat (T_Cyr_Fau_Muskrat*) and its fur."
+      },
+      "spanish": {
+        "preferred": "rata almizclera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Muskrat"
+        ],
+        "forward_spanish_forms": [
+          "rata almizclera"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real animal's Spanish name: \"Rata almizclera\", \"Pelaje de rata almizclera\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "muskfly.creature",
+      "english": {
+        "canonical": "Muskfly",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The muskfly (T_Mw_Fau_Muskf*)."
+      },
+      "spanish": {
+        "preferred": "mosca almizclera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Muskfly"
+        ],
+        "forward_spanish_forms": [
+          "mosca almizclera"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): as muskrat.creature: \"Mosca almizclera\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scrap.armor",
+      "english": {
+        "canonical": "Dwemer Scrap",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Dwemer Scrap set (T_Dwe_Scrap_*). Not Scrap Wood (\"Madera de desecho\")."
+      },
+      "spanish": {
+        "preferred": "de chatarra",
+        "inflections": [
+          "chatarra"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dwemer Scrap"
+        ],
+        "forward_spanish_forms": [
+          "de chatarra",
+          "chatarra"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's \"Chatarra metálica\": \"Coraza dwemer de chatarra\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "talisman.amulet",
+      "english": {
+        "canonical": "Talisman",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A talisman amulet."
+      },
+      "spanish": {
+        "preferred": "talismán",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Talisman"
+        ],
+        "forward_spanish_forms": [
+          "talismán"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "agate.mineral",
+      "english": {
+        "canonical": "Agate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Agate gems and the Nightsky Agate Polypore."
+      },
+      "spanish": {
+        "preferred": "ágata",
+        "inflections": [
+          "ágatas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Agate"
+        ],
+        "forward_spanish_forms": [
+          "ágata",
+          "ágatas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cacophony.potion",
+      "english": {
+        "canonical": "Potion of Cacophony",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Cacophony poisons (T_Com_Poison_Sound_*, Sound effect)."
+      },
+      "spanish": {
+        "preferred": "Poción de cacofonía",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Potion of Cacophony"
+        ],
+        "forward_spanish_forms": [
+          "Poción de cacofonía"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): TD's own word, as protection.potion keeps \"protección\": \"Poción de cacofonía <grado>\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "canyon.place",
+      "english": {
+        "canonical": "Canyon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A canyon (Canyon Thresher, The Canyon Echo, Canyon Hopping Boots)."
+      },
+      "spanish": {
+        "preferred": "cañón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Canyon"
+        ],
+        "forward_spanish_forms": [
+          "cañón"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word, as the chain's \"Aliento del cañón\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dye.substance",
+      "english": {
+        "canonical": "Dye",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The dye ingredients (T_IngDye_*)."
+      },
+      "spanish": {
+        "preferred": "tinte",
+        "inflections": [
+          "tintes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dye"
+        ],
+        "forward_spanish_forms": [
+          "tinte",
+          "tintes"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word: \"Tinte bermellón\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "floater.creature",
+      "english": {
+        "canonical": "Floater",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The floater (T_Hr_Fau_Floater_01) and its sac."
+      },
+      "spanish": {
+        "preferred": "flotador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Floater"
+        ],
+        "forward_spanish_forms": [
+          "flotador"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word: \"Flotador\", \"Saco de flotador\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "garden.place",
+      "english": {
+        "canonical": "Garden",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A garden, in book titles."
+      },
+      "spanish": {
+        "preferred": "jardín",
+        "inflections": [
+          "jardines"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Garden"
+        ],
+        "forward_spanish_forms": [
+          "jardín",
+          "jardines"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ginger.plant",
+      "english": {
+        "canonical": "Ginger",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Ginger and bitter ginger (T_Pi_FloraYN_Ginger_*, T_IngFlor_Ginger*)."
+      },
+      "spanish": {
+        "preferred": "jengibre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ginger"
+        ],
+        "forward_spanish_forms": [
+          "jengibre"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word: \"Jengibre amargo\", \"Raíz de jengibre\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hopper.creature",
+      "english": {
+        "canonical": "Hopper",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sharai hopper (T_Mw_Fau_SharaiHop*), its antler and meat."
+      },
+      "spanish": {
+        "preferred": "saltador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hopper"
+        ],
+        "forward_spanish_forms": [
+          "saltador"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Saltador sharai\", sharai kept lower case.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "legend.title",
+      "english": {
+        "canonical": "Legend",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A legend, in book titles."
+      },
+      "spanish": {
+        "preferred": "leyenda",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Legend"
+        ],
+        "forward_spanish_forms": [
+          "leyenda"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word. The two Lover's Lament books are one book and must match.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "manual.title",
+      "english": {
+        "canonical": "Manual",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A manual, in book titles."
+      },
+      "spanish": {
+        "preferred": "manual",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Manual"
+        ],
+        "forward_spanish_forms": [
+          "manual"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "paste.substance",
+      "english": {
+        "canonical": "Paste",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A paste (Embalming Paste, Wasabi Paste)."
+      },
+      "spanish": {
+        "preferred": "pasta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Paste"
+        ],
+        "forward_spanish_forms": [
+          "pasta"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "raki.creature",
+      "english": {
+        "canonical": "Raki",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The raki (T_Sky_Fau_Raki*)."
+      },
+      "spanish": {
+        "preferred": "raki",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Raki"
+        ],
+        "forward_spanish_forms": [
+          "raki"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque creature name, kept lower case.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rhc.company",
+      "english": {
+        "canonical": "RHC",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ra-Habi Company (T_BKGenHF_RHC*: \"by-laws of the Ra-Habi Company\")."
+      },
+      "spanish": {
+        "preferred": "CRH",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "RHC"
+        ],
+        "forward_spanish_forms": [
+          "CRH"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): abbreviated in Spanish order, as core's EEC \"CIE\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sand.substance",
+      "english": {
+        "canonical": "Sand",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Sand (Sand Kwoom, Books of Sand, Rain of Sand)."
+      },
+      "spanish": {
+        "preferred": "arena",
+        "inflections": [
+          "arenas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sand"
+        ],
+        "forward_spanish_forms": [
+          "arena",
+          "arenas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sprig.plant",
+      "english": {
+        "canonical": "Sprig",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A sprig of a plant (Cornflower Sprig)."
+      },
+      "spanish": {
+        "preferred": "ramita",
+        "inflections": [
+          "ramitas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sprig"
+        ],
+        "forward_spanish_forms": [
+          "ramita",
+          "ramitas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "study.title",
+      "english": {
+        "canonical": "Study",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A study, in book titles."
+      },
+      "spanish": {
+        "preferred": "estudio",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Study"
+        ],
+        "forward_spanish_forms": [
+          "estudio"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sturgeon.creature",
+      "english": {
+        "canonical": "Sturgeon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sturgeon, its meat and roe."
+      },
+      "spanish": {
+        "preferred": "esturión",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sturgeon"
+        ],
+        "forward_spanish_forms": [
+          "esturión"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sulphur.mineral",
+      "english": {
+        "canonical": "Sulphur",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Sulphur and things named for it. \"azufrada\" is the adjective the chain gives its Sulphur Firedot (\"Chispa azufrada\")."
+      },
+      "spanish": {
+        "preferred": "azufre",
+        "inflections": [
+          "azufrada",
+          "azufrado"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sulphur"
+        ],
+        "forward_spanish_forms": [
+          "azufre",
+          "azufrada",
+          "azufrado"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tully.creature",
+      "english": {
+        "canonical": "Tully",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The tully (T_Mw_Fau_Tull*)."
+      },
+      "spanish": {
+        "preferred": "tully",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tully"
+        ],
+        "forward_spanish_forms": [
+          "tully"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque creature name, kept lower case.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "uprising.title",
+      "english": {
+        "canonical": "Uprising",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An uprising, in book titles."
+      },
+      "spanish": {
+        "preferred": "levantamiento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Uprising"
+        ],
+        "forward_spanish_forms": [
+          "levantamiento"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core prose has it, and Revolt is \"rebelión\", so the two stay apart.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "velk.creature",
+      "english": {
+        "canonical": "Velk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The velk (T_Mw_Fau_Velk*) and its nectar sac."
+      },
+      "spanish": {
+        "preferred": "velk",
+        "inflections": [
+          "velks"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Velk"
+        ],
+        "forward_spanish_forms": [
+          "velk",
+          "velks"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"pastor de velks\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vicar.plant",
+      "english": {
+        "canonical": "Vicar Herb",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The vicar herb (T_Sky_Flora_VicHerb*) and its leaves."
+      },
+      "spanish": {
+        "preferred": "hierba del vicario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vicar Herb"
+        ],
+        "forward_spanish_forms": [
+          "hierba del vicario"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Hierba del vicario\", \"Hojas de hierba del vicario\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "venomous.adjective",
+      "english": {
+        "canonical": "Venomous",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Venomous creatures and scrolls."
+      },
+      "spanish": {
+        "preferred": "venenoso",
+        "inflections": [
+          "venenosa"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Venomous"
+        ],
+        "forward_spanish_forms": [
+          "venenoso",
+          "venenosa"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): Poison is core's \"veneno\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wormwood.plant",
+      "english": {
+        "canonical": "Wormwood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Wormwood (T_Sky_Flora_Wormwood*) and its leaves."
+      },
+      "spanish": {
+        "preferred": "ajenjo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wormwood"
+        ],
+        "forward_spanish_forms": [
+          "ajenjo"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real plant.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trout.creature",
+      "english": {
+        "canonical": "Trout",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The trout and its meat."
+      },
+      "spanish": {
+        "preferred": "trucha",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trout"
+        ],
+        "forward_spanish_forms": [
+          "trucha"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "squirrel.creature",
+      "english": {
+        "canonical": "Squirrel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The squirrel, its meat and charm."
+      },
+      "spanish": {
+        "preferred": "ardilla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Squirrel"
+        ],
+        "forward_spanish_forms": [
+          "ardilla"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pomegranate.plant",
+      "english": {
+        "canonical": "Pomegranate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The pomegranate and its tree."
+      },
+      "spanish": {
+        "preferred": "granada",
+        "inflections": [
+          "granado"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pomegranate"
+        ],
+        "forward_spanish_forms": [
+          "granada",
+          "granado"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the fruit \"granada\", the tree \"Granado\", as the chain's Apple Tree \"Manzano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "proverbs.title",
+      "english": {
+        "canonical": "Proverbs",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Proverbs, in book titles."
+      },
+      "spanish": {
+        "preferred": "proverbios",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Proverbs"
+        ],
+        "forward_spanish_forms": [
+          "proverbios"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "perfection.enchantment",
+      "english": {
+        "canonical": "Perfection",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Perfection, in item and book names."
+      },
+      "spanish": {
+        "preferred": "perfección",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Perfection"
+        ],
+        "forward_spanish_forms": [
+          "perfección"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "padomaic.people",
+      "english": {
+        "canonical": "Padomaic",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of Padomay (Padomaic Ocean, Padomaic Sage)."
+      },
+      "spanish": {
+        "preferred": "padomaico",
+        "inflections": [
+          "padomaica"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Padomaic"
+        ],
+        "forward_spanish_forms": [
+          "padomaico",
+          "padomaica"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core prose's \"padomaico\", lower case as an adjective.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "matriarch.title",
+      "english": {
+        "canonical": "Matriarch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A creature matriarch (Dridrea Matriarch, Crowned Kagouti Matriarch)."
+      },
+      "spanish": {
+        "preferred": "matriarca",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Matriarch"
+        ],
+        "forward_spanish_forms": [
+          "matriarca"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"Toque de la matriarca\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lasting.adjective",
+      "english": {
+        "canonical": "Lasting",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Lasting, of an enchantment (Lasting Feather Belt, Scroll of Lasting Light)."
+      },
+      "spanish": {
+        "preferred": "duradero",
+        "inflections": [
+          "duradera"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lasting"
+        ],
+        "forward_spanish_forms": [
+          "duradero",
+          "duradera"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lamia.creature",
+      "english": {
+        "canonical": "Lamia",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The lamia (T_Glb_Cre_Lami*) and its hair."
+      },
+      "spanish": {
+        "preferred": "lamia",
+        "inflections": [
+          "lamias"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lamia"
+        ],
+        "forward_spanish_forms": [
+          "lamia",
+          "lamias"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "kogling.creature",
+      "english": {
+        "canonical": "Kogling",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The kogling (T_Sky_Kogling*)."
+      },
+      "spanish": {
+        "preferred": "kogling",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Kogling"
+        ],
+        "forward_spanish_forms": [
+          "kogling"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque creature name, kept lower case: \"Brote de kogling\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "horse.creature",
+      "english": {
+        "canonical": "Horse",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The horse and its meat."
+      },
+      "spanish": {
+        "preferred": "caballo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Horse"
+        ],
+        "forward_spanish_forms": [
+          "caballo"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "drumpear.plant",
+      "english": {
+        "canonical": "Drumpear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The drumpear (T_Mw_FloraSH_Drumpear*), its seeds and ground seeds."
+      },
+      "spanish": {
+        "preferred": "pera tambor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Drumpear"
+        ],
+        "forward_spanish_forms": [
+          "pera tambor"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"pera\" with the kind in apposition, as \"Pera pólipo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dress.clothing",
+      "english": {
+        "canonical": "Dress",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A dress (Common Dress)."
+      },
+      "spanish": {
+        "preferred": "vestido",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dress"
+        ],
+        "forward_spanish_forms": [
+          "vestido"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dridrea.creature",
+      "english": {
+        "canonical": "Dridrea",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The dridrea Daedra (T_Dae_Cre_Drid*)."
+      },
+      "spanish": {
+        "preferred": "dridrea",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dridrea"
+        ],
+        "forward_spanish_forms": [
+          "dridrea"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque name, kept lower case.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "editorial.title",
+      "english": {
+        "canonical": "EDITORIAL",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The EDITORIAL headlines of TD's newspapers."
+      },
+      "spanish": {
+        "preferred": "EDITORIAL",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "EDITORIAL"
+        ],
+        "forward_spanish_forms": [
+          "EDITORIAL"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the same word; headlines keep their capitals.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cod.creature",
+      "english": {
+        "canonical": "Cod",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The cod, dried and salted cod."
+      },
+      "spanish": {
+        "preferred": "bacalao",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cod"
+        ],
+        "forward_spanish_forms": [
+          "bacalao"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "canned.food",
+      "english": {
+        "canonical": "Canned",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The canned foods (T_IngFood_CanBreton*)."
+      },
+      "spanish": {
+        "preferred": "enlatado",
+        "inflections": [
+          "enlatada",
+          "enlatados",
+          "enlatadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Canned"
+        ],
+        "forward_spanish_forms": [
+          "enlatado",
+          "enlatada",
+          "enlatados",
+          "enlatadas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Pescado enlatado\", \"Fruta enlatada\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blank.object",
+      "english": {
+        "canonical": "Blank Ledger",
+        "aliases": [
+          "Blank Scroll",
+          "Blank EEC"
+        ],
+        "inflections": [],
+        "sense": "An unwritten ledger, scroll or certificate. Not the chain's Iron Blank (\"Pieza de hierro en bruto\")."
+      },
+      "spanish": {
+        "preferred": "en blanco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blank Ledger",
+          "Blank Scroll",
+          "Blank EEC"
+        ],
+        "forward_spanish_forms": [
+          "en blanco"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Libro de cuentas en blanco\", \"Pergamino en blanco\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "berry.plant",
+      "english": {
+        "canonical": "Berry",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A berry (Arthorn Berry, Snow Berry)."
+      },
+      "spanish": {
+        "preferred": "baya",
+        "inflections": [
+          "bayas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Berry"
+        ],
+        "forward_spanish_forms": [
+          "baya",
+          "bayas"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bearclaw.plant",
+      "english": {
+        "canonical": "Bearclaw",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bearclaw plant and flower, and the Nordic bearclaw bracers."
+      },
+      "spanish": {
+        "preferred": "garra de oso",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bearclaw"
+        ],
+        "forward_spanish_forms": [
+          "garra de oso"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's byname \"Garra-de-Oso\" has the same words: \"Flor de garra de oso\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "aspyr.plant",
+      "english": {
+        "canonical": "Aspyr",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Aspyr tea (T_Sky_Flora_AspyrTea*)."
+      },
+      "spanish": {
+        "preferred": "aspyr",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Aspyr"
+        ],
+        "forward_spanish_forms": [
+          "aspyr"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): an opaque plant name, kept lower case: \"Té de aspyr\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "armored.creature",
+      "english": {
+        "canonical": "Armored",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The armored trolls (T_Glb_Cre_TrollArmor_*)."
+      },
+      "spanish": {
+        "preferred": "acorazado",
+        "inflections": [
+          "acorazada"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Armored"
+        ],
+        "forward_spanish_forms": [
+          "acorazado",
+          "acorazada"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Troll acorazado bruto\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "apple.plant",
+      "english": {
+        "canonical": "Apple",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An apple, and the apple tree (\"Manzano\")."
+      },
+      "spanish": {
+        "preferred": "manzana",
+        "inflections": [
+          "manzano"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Apple"
+        ],
+        "forward_spanish_forms": [
+          "manzana",
+          "manzano"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"Manzano\" for the tree.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "badge.amulet",
+      "english": {
+        "canonical": "Badge",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The House client badges (T_De_Cm_HouseBadge_*)."
+      },
+      "spanish": {
+        "preferred": "insignia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Badge"
+        ],
+        "forward_spanish_forms": [
+          "insignia"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Insignia de cliente Dres\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "banking.ring",
+      "english": {
+        "canonical": "Ring of Banking",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The banks' rings (T_ScBank_Ring*), one per bank."
+      },
+      "spanish": {
+        "preferred": "Anillo bancario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ring of Banking"
+        ],
+        "forward_spanish_forms": [
+          "Anillo bancario"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Anillo bancario (<banco>)\"; \"(Crown)\" is the Crowns, \"Coronas\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "necklace.clothing",
+      "english": {
+        "canonical": "Necklace",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A necklace."
+      },
+      "spanish": {
+        "preferred": "collar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Necklace"
+        ],
+        "forward_spanish_forms": [
+          "collar"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nectar.substance",
+      "english": {
+        "canonical": "Nectar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A nectar ingredient."
+      },
+      "spanish": {
+        "preferred": "néctar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nectar"
+        ],
+        "forward_spanish_forms": [
+          "néctar"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "roc.creature",
+      "english": {
+        "canonical": "Roc",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The roc (T_Pi_Fau_Roc_01), its egg and feather."
+      },
+      "spanish": {
+        "preferred": "roc",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Roc"
+        ],
+        "forward_spanish_forms": [
+          "roc"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word for the bird: \"Pluma de roc\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sage.plant",
+      "english": {
+        "canonical": "Dark Sage",
+        "aliases": [
+          "Padomaic Sage"
+        ],
+        "inflections": [],
+        "sense": "The sage plants. Not the book \"The Sage\", a wise man."
+      },
+      "spanish": {
+        "preferred": "salvia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dark Sage",
+          "Padomaic Sage"
+        ],
+        "forward_spanish_forms": [
+          "salvia"
+        ]
+      },
+      "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real plant word: \"Salvia oscura\", \"Salvia padomaica\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

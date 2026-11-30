@@ -143,7 +143,9 @@ re-extracted with prefix
 `c14-td-w3` so it carries wave 2's terms: the remaining kinds but
 Activator (signs wait for C15), and the containers of
 `c14-td-w2.040`-`044`. The Reach is "el Confín" (core terms `western-reach.place`,
-`reachman.people`). The doc's task ledger holds the rest.
+`reachman.people`). Old Ebonheart is "Vieja Ebonheart" (TD term
+`old-ebonheart.place`): C15's cell rows must use the same form. The
+doc's task ledger holds the rest.
 
 ## Open owner calls
 

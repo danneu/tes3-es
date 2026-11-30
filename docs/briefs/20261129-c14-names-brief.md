@@ -231,6 +231,35 @@ owner's rulings on it (2026-11-29):
 - Sanguine's Rose is "Rosa de Sanguine" on every record, the "Sanguine
   Rose" ones too.
 
+Wave 3 starts from its family shortlist; its terms carry the triage's
+words. The owner's rulings on its open families (2026-11-29, each after a
+second opinion):
+
+- A fungus Cap is "sombrerillo de <hongo>" ("Sombrerillo de diente
+  azul"); headwear Cap is "gorro", a Hat "sombrero".
+- Cave on a creature is "de las cavernas": "Oso de las cavernas", "Troll
+  de las cavernas", "Oreja de troll de las cavernas". Core's "Rata de
+  gruta" stays, and Diseased Cave Rat is "Rata de gruta enferma".
+- Saber Cat is "tigre dientes de sable": "Tigre dientes de sable de las
+  nieves", "Colmillo de tigre dientes de sable", "Casco de tigre dientes
+  de sable". The Snow Saber Cat Helmet is "Casco de tigre dientes de
+  sable nival", to fit its list.
+- Ebonweave is "de ébano tejido" ("Coraza de ébano tejido").
+- The chitin Redoran Watchman set (`T_De_RedWatchChitin_*`) names its
+  material: "Botas de quitina de vigía Redoran". The Watchman's set keeps
+  core's "de vigía Redoran" ("Botas de vigía Redoran").
+- Old Ebonheart is "Vieja Ebonheart"; C15's cell rows take the same
+  form.
+- Red Dome Templar is "templar de la Cúpula Roja" ("Coraza templar de
+  la Cúpula Roja").
+- Potion of Protection is "Poción de protección <grado>"; Fortify
+  Casting is "Poción de fortalecer hechicería <grado>".
+- Wormmouth is "bocagusano", Spikeworm "gusano de púas", Rockburst
+  "rompepiedras", Saltstrap "cinta salada" ("Hoja de cinta salada",
+  "Polen de cinta salada").
+- Each book series' volumes go in one chunk, so one writer titles them
+  all.
+
 ### Names that look like a developer's
 
 A name like "Wander 64", "John Conjuration" or "Not-So-Golden Saint" may
