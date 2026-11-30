@@ -484,11 +484,11 @@ release folder names may change before the first draft.
   of parts (core has 124, DEC-0236's "<Nombre>, Ruinas"), so a C15 row that
   restructures a name so escapes it; the gate's log counts them
   (`tools/tree/cell_parts.py#judge`).
-- FU17. A mod layer's `lint` holds no name to its list's pixel budget: the
-  budgets need the chain's English item and enchantment records, and
-  Mainland's source dump is 635 MB (`tools/terms/glossary.py#check`). A
-  cheaper source of those records (the pin's fingerprints, or a slim dump
-  of the list types) would let it.
+- FU17. Done (TOOL-0666): a mod layer's `lint` and batch dry run hold its
+  names to their lists' pixels (`tools/mods/widths.py`). The lint reads the
+  chain's dumps only when a list shows one of the layer's own names, so
+  Mainland's 635 MB dump costs its `lint` once Mainland has names of its
+  own; FU19's slim extract beside the pin would serve both.
 - FU18. A mod layer's `lint` reads no l10n catalog: `tools/terms/glossary.py#l10n_rows`
   pairs a key with OpenMW's English, not the mod's `en.yaml`. C22's TD and
   TR catalogs need their own English there.

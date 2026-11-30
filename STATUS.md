@@ -51,11 +51,9 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
   there: it re-sorted Firemoth's `Dialogue.json` and replaced its
   `topics.tsv` header with core's. Its store path must keep record order
   and the layer's own header.
-- TD's `lint` holds no name to a pixel budget (plan/261126-1044/FU17),
-  so C14's overlong names were caught only by hand: wave 2's verified
-  files still held eight names over their list. The owner approved the
-  check, reused by the batch dry run, and a pre-wave family-word
-  shortlist; both come before wave 3.
+- A pre-wave family-word shortlist, approved by the owner, comes before
+  C14's wave 3: wave 2 split recurring modifiers ("of Respite", Purge,
+  Leech-) between chunks.
 
 ### Vanilla engine support
 
@@ -134,11 +132,12 @@ owner's rulings; the brief records them, the "of <abstract noun>"
 article rule among them (DEC-0665, applied to core's weapons too).
 Wave 2's held names and the owner's follow-up rulings are applied
 (Mace Shrub "Arbusto de maza", with Mace "maza", Fruit "fruta" and
-Biting Pains "las punzadas" as TD terms). Wave 3 waits on two
-tooling items the owner approved: a pixel-width check in TD's `lint`,
-reused by the batch dry run, which closes FU17; and a pre-wave
-shortlist of family words. Structured "coins:" notes wait until a wave
-has run with that shortlist. Then wave 3, re-extracted with prefix
+Biting Pains "las punzadas" as TD terms). A mod layer's `lint` and
+batch dry run hold each name to its list's pixels (TOOL-0666, closing
+FU17); waves 1 and 2's applied names all fit. Wave 3 waits on a
+pre-wave shortlist of family words, which the owner approved.
+Structured "coins:" notes wait until a wave has run with that
+shortlist. Then wave 3, re-extracted with prefix
 `c14-td-w3` so it carries wave 2's terms: the remaining kinds but
 Activator (signs wait for C15), and the containers of
 `c14-td-w2.040`-`044`. The Reach is "el Confín" (core terms `western-reach.place`,

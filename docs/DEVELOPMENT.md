@@ -132,7 +132,9 @@ A pass that edits many records against a written spec runs on
    stops at a size budget, and an item larger than it is a chunk of its
    own (TOOL-0660).
 3. The workflow sends each chunk to a writer, then to an Opus verifier,
-   which fixes clear defects and reports disputes. Where a script already
+   which fixes clear defects and reports disputes. Both run the batch dry
+   run, which on a mod layer also fails a name wider than its list
+   (TOOL-0666). Where a script already
    wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass
    `prewritten: true` and only the verifiers run. A workflow edited in
    this session runs from its file (`scriptPath`): a launch by name runs

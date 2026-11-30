@@ -168,8 +168,12 @@ def name_overflow(row: AlignedRow, name: str,
         pixels = widths.font.width(name)
         if pixels <= budget.pixels:
             return None
+        # A name several records share is held to the narrowest list among
+        # them; the record that has that list is named (tools/mods/widths.py).
+        holder = widths.holder(row["type"], row["id"])
+        shown = f"{budget.label}, {holder}" if holder else budget.label
         return Overflow(
-            NAME_WIDTH_ID, f"{pixels} px", f"<= {budget.pixels} px",
+            NAME_WIDTH_ID, f"{pixels} px", f"<= {budget.pixels} px ({shown})",
             f"The {budget.label} list gives a name {budget.pixels} px in the "
             "release font and clips a wider one; it is shortened by the rungs "
             "of DEC-0025.")
@@ -924,10 +928,10 @@ def check(aligned: str | None = None, explain: bool = False,
     (`mod_rows`), judged against its whole ancestry's terms."""
     store = Store.load()
     if layer is not None and store.layout.layer(layer).mod is not None:
+        from tools.mods import widths as mod_widths
         rows = mod_rows(store.layout, layer)
-        # Pixel budgets need the chain's English records, which a mod on a
-        # mod reads only at great cost; a mod name keeps its character limit.
-        report = analyze(store, rows, None, mod_masters(store, layer), {layer})
+        report = analyze(store, rows, mod_widths.lint_widths(store.layout, layer),
+                         mod_masters(store, layer), {layer})
     else:
         rows = list(read_aligned(aligned or store.layout.aligned(layer)))
         masters = master_texts(source for row in rows for source in row["en_sources"])

@@ -1812,3 +1812,11 @@ Rule: a record whose name resolves through an `unseen:` row keeps its other stri
 Why: the owner's follow-up to DEC-0662 (2026-11-29). A TD update that touches a news script sends a person back to it, even for a changed branch condition.
 
 Rejected: listing the record ids, stale at each pin; a row per line, hundreds in TD's news scripts. Limit: another script that starts to reach a pinned branch changes no pinned code, and TD's news numbers are set in Mainland, so docs/DEVELOPMENT.md#commands says to re-read them at each pin of the set.
+
+## TOOL-0666. A mod layer's names fit their lists' pixels, in its lint and its batch dry run (2026-11-29, plan/261126-1044/FU17)
+
+Rule: a mod layer's `names` row fits the narrowest clipping list among the records the build gives it, and an own entry its own record's, in the release font (DEC-0025). Its `lint`, batch apply and dry run measure alike (`tools/mods/widths.py`) and name the pixels, the list and the record that sets it. An enchantment's type is its last definition in the chain, masters included.
+
+Why: C14's wave 2 passed its verifiers with eight names over their list; only a scratch script caught them. Writers and verifiers run the dry run.
+
+Rejected: holding a row to every record of its English, own entries included: a row whose narrow record has a fitting own entry would fail. Character caps (DEC-0025). Limit: the lint reads the chain's dumps only once a list shows a name of the layer's own, so Mainland's names will pay for its 635 MB dump (FU19).

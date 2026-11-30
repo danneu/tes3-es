@@ -72,6 +72,9 @@ apply    writes each item's `es_new` into the layer's store
          nothing (`name_answer`). A record's own item on such a name needs a
          rationale. --force writes neither a failing `names` item nor such
          an own item without one: the build would refuse what they wrote.
+         A name wider than the narrowest clipping list of the records it
+         reaches fails, as the layer's `lint` measures it
+         (tools/mods/widths.py).
          An item whose text the build already ships (core's,
          a reviewed one) and whose note stays is a no-op; only the store
          files that hold a changed record are rewritten; a reviewed string
@@ -98,7 +101,7 @@ from tools.edit import batch as edit_batch
 from tools.links import linkmap
 from tools.layout import Tree, tree
 from tools.mods import (generate, names as mod_names, repin as mod_repin, source as mod_source,
-                        store as mod_store, strings as mod_strings)
+                        store as mod_store, strings as mod_strings, widths as mod_widths)
 from tools.mods.renames import MapError, Maps
 from tools.tree import notes as tree_notes
 from tools.tree.protect import engine_fold
@@ -617,8 +620,19 @@ def rationale_problems(rationale: Any) -> list[str]:
     return []
 
 
-def problems_of(item: dict[str, Any], found: generate.Resolved | None) -> list[str]:
-    """Why an item cannot be written."""
+def width_problems(budgets: mod_widths.Budgets | None, es: str,
+                   records: list[tuple[str, Record | None]]) -> list[str]:
+    """A name wider than the narrowest list of the records that show it
+    (tools/mods/widths.py), with that record, its list and both widths."""
+    over = budgets.over(es, records) if budgets is not None else None
+    return [f'{es!r} is {over.line()}; shorten it by the rungs of DEC-0025'] if over else []
+
+
+def problems_of(item: dict[str, Any], found: generate.Resolved | None,
+                budgets: mod_widths.Budgets | None = None,
+                rec: Record | None = None) -> list[str]:
+    """Why an item cannot be written; with `budgets`, a name is measured
+    against its record `rec`."""
     es = item.get('es_new')
     if found is None:
         return ['names no visible string of the source now (meta.key, field and '
@@ -632,6 +646,8 @@ def problems_of(item: dict[str, Any], found: generate.Resolved | None) -> list[s
         out.append(f'{size} bytes; the header holds {generate.DESCRIPTION_BYTES}')
     out += typography_problems(f'{found.where.type}:{found.where.id}', found.field, es,
                                found.english)
+    if found.field == mod_names.FIELD:
+        out += width_problems(budgets, es, [(found.where.shown, rec)])
     return out + rationale_problems(item.get('rationale'))
 
 
@@ -654,7 +670,8 @@ class NameAnswer:
 
 def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate.Resolved]],
                 others: dict[mod_names.Key, list[generate.Resolved]], names: mod_names.Names,
-                source: dict[str, Record], store: mod_store.Store) -> NameAnswer:
+                source: dict[str, Record], store: mod_store.Store,
+                budgets: mod_widths.Budgets | None = None) -> NameAnswer:
     """Judge one grouped name item (`name_item`): `es_new` becomes the
     layer's row for the name, with `rationale` as its note ("" drops it,
     absent keeps the row's). An answer that says what the lookup gives
@@ -665,7 +682,9 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
     {key, es_new, rationale}: an own entry with its reason as the record's
     `_note`, as plan/261126-1044/D6 asks; a row every record departs from
     would be a row no record takes. A record that has its own entry
-    already (one of `others`) may be restated, so a batch applies twice."""
+    already (one of `others`) may be restated, so a batch applies twice.
+    With `budgets`, the row fits the narrowest list among the records that
+    take it, and each own entry its own record's (tools/mods/widths.py)."""
     meta = item.get('meta')
     kind = str(meta.get('names', '')) if isinstance(meta, dict) else ''
     english = str(meta.get('english', '')) if isinstance(meta, dict) else ''
@@ -715,6 +734,8 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
         problems += [f'{where}: {p}' for p in text_problems(
             f'{found.where.type}:{found.where.id}', mod_names.FIELD, own_es, english)]
         problems += [f'{where}: {p}' for p in rationale_problems(why)]
+        problems += [f'{where}: {p}' for p in width_problems(
+            budgets, own_es, [(found.where.shown, source.get(found.where.record))])]
         if (found.status == generate.OWN and found.spanish == own_es
                 and store.notes.get(found.where.key) == why):
             continue    # the entry says it already
@@ -723,6 +744,10 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
     if all(engine_fold(m.where.shown) in seen for m in takers):
         problems.append('every record departs from the shared name in an own entry; '
                         'answer the name they share and keep only the records that differ')
+    else:
+        problems += width_problems(budgets, es, [
+            (m.where.shown, source.get(m.where.record)) for m in takers
+            if engine_fold(m.where.shown) not in seen])
     if problems:
         return NameAnswer(problems)
     try:
@@ -845,6 +870,8 @@ def apply(args: argparse.Namespace) -> int:
                for s in made.strings}
     source = dict(mod_source.keyed(mod_source.load(layout, layer).records))
     store = mod_store.read(layout, layer)
+    budgets = mod_widths.budgets(layout, layer, [
+        *(rec for english in maps.english_files for rec in english.records), *source.values()])
     plan: Plan = []
     rewrites: list[linkmap.Rewrite] = []
     noops = 0
@@ -856,7 +883,7 @@ def apply(args: argparse.Namespace) -> int:
     changing = 0   # the items that change something
     for item in items:
         if isinstance(item, dict) and item.get('type') == NAMES_TYPE:
-            answer = name_answer(item, members, others, names, source, store)
+            answer = name_answer(item, members, others, names, source, store, budgets)
             where = f"{NAMES_TYPE}:{item.get('id')}"
             if answer.key is not None and answer.key in named_keys:
                 answer.problems.append('a second item of the name')
@@ -886,7 +913,8 @@ def apply(args: argparse.Namespace) -> int:
             found = current.get((engine_fold(str(meta.get('key', ''))), str(item.get('field')),
                                  str(meta.get('english', ''))))
         where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
-        problems = problems_of(item, found)
+        problems = problems_of(item, found, budgets,
+                               source.get(found.where.record) if found else None)
         if found is not None and isinstance(item.get('es_new'), str):
             rewrite, message = edit_batch.rewrite_of(
                 item, {'id': found.where.id}, is_spoken(found), found.where.topic)

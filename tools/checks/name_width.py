@@ -44,7 +44,7 @@ import hashlib
 import math
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -165,27 +165,49 @@ def dict_records(data: Any) -> list[dict[str, Any]]:
             if isinstance(record, dict)]
 
 
+def enchant_types(records: Iterable[dict[str, Any]]) -> dict[str, str]:
+    """Each enchantment's type by folded id; a later record replaces an earlier one."""
+    return {str(record.get('id', '')).lower(): (record.get('data') or {}).get('enchant_type', '')
+            for record in records if record.get('type') == 'Enchanting'}
+
+
+def release_font(layout: Tree, layer: str | None) -> tuple[FontWidths, list[str]] | None:
+    """The font the layer ships or inherits, and `read_widths`' problems;
+    None when no layer of the ancestry ships one, as in a fixture tree."""
+    home = next((item.id for item in reversed(layout.ancestry(layer))
+                 if layout.has(item.id, 'font')), None)
+    if home is None:
+        return None
+    return read_widths(layout.path(home, 'font-widths'), layout.path(home, 'font'))
+
+
 @dataclass
 class NameWidths:
-    """The font and the narrowest list of every record a check may meet."""
+    """The font and the narrowest list of every record a check may meet.
+
+    `holders` names, for a budget a name shares with other records (a mod
+    layer's `names` row), the record whose list sets it."""
     font: FontWidths
     budgets: dict[tuple[str, str], NameList]
     problems: list[str]
+    holders: dict[tuple[str, str], str] = field(default_factory=dict)
 
     def budget(self, kind: str, identifier: str) -> NameList | None:
         return self.budgets.get((kind, identifier.lower()))
+
+    def holder(self, kind: str, identifier: str) -> str | None:
+        return self.holders.get((kind, identifier.lower()))
 
     @classmethod
     def from_records(cls, font: FontWidths, records: Iterable[dict[str, Any]],
                      problems: list[str] | None = None) -> NameWidths:
         """Budgets from records in load order: a later record replaces an earlier one."""
+        records = list(records)
+        enchantments = enchant_types(records)
         latest: dict[tuple[str, str], dict[str, Any]] = {}
-        enchantments: dict[str, str] = {}
         for record in records:
             kind, identifier = record.get('type', ''), str(record.get('id', '')).lower()
-            if kind == 'Enchanting':
-                enchantments[identifier] = (record.get('data') or {}).get('enchant_type', '')
-            elif kind in LIST_TYPES:
+            if kind in LIST_TYPES:
                 latest[(kind, identifier)] = record
         budgets: dict[tuple[str, str], NameList] = {}
         for key, record in latest.items():
@@ -197,16 +219,12 @@ class NameWidths:
     @classmethod
     def load(cls, layout: Tree, english: Iterable[Path], spanish: Iterable[Path],
              layer: str | None = None) -> NameWidths | None:
-        """The layer's font and the records of the given dumps and plugin files.
-
-        None when no layer of the ancestry ships a font, as in a fixture tree.
-        """
-        home = next((item.id for item in reversed(layout.ancestry(layer))
-                     if layout.has(item.id, 'font')), None)
-        if home is None:
+        """The layer's font (`release_font`) and the records of the given
+        dumps and plugin files."""
+        found = release_font(layout, layer)
+        if found is None:
             return None
-        font, problems = read_widths(layout.path(home, 'font-widths'),
-                                     layout.path(home, 'font'))
+        font, problems = found
         records: list[dict[str, Any]] = []
         for path in english:
             records.extend(dict_records(load_english(path)))

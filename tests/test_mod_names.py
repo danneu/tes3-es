@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import io
 import json
 from typing import Any
@@ -19,9 +20,10 @@ import test_mod_chain
 from fixture_layers import write
 from test_mod_layer import Fixture
 from tools import layout
+from tools.checks import name_width
 from tools.edit import batch as core_batch
 from tools.mods import (batch as mod_batch, generate, names, source as mod_source,
-                        store as mod_store, strings)
+                        store as mod_store, strings, widths as mod_widths)
 
 Record = dict[str, Any]
 
@@ -58,6 +60,21 @@ def put_core(tree: layout.Tree) -> None:
     write(tree.english(fx.MASTER), json.dumps(core_english()))
     for inside, recs in core_files().items():
         write(tree.plugin_dirs('core')[0] / inside, json.dumps(recs, ensure_ascii=False))
+
+
+def weapon(rid: str, name: str, enchanting: str = '') -> Record:
+    return thing(rid, name, 'Weapon', enchanting=enchanting,
+                 data={'weapon_type': 'LongBladeOneHand'})
+
+
+def put_font(tree: layout.Tree) -> None:
+    """A release font for core in which every character is 25 px wide."""
+    ttf = b'fixture font'
+    write(tree.place('core', 'font'), '<Property key="SubstituteCode" value="95"/>\n')
+    write(tree.place('core', 'font').parent / 'fixture.ttf', ttf.decode())
+    write(tree.place('core', 'font-widths'),
+          f'# font: fixture.ttf sha256 {hashlib.sha256(ttf).hexdigest()}\n'
+          '# height: 16\n# size: 16 px\n005F\t1600\n')
 
 
 def barrels() -> list[Record]:
@@ -659,6 +676,39 @@ class BatchTests(NameFixture):
         self.assertEqual(code, 1)
         self.assertIn('a shared name is a row of the `names` table', err)
         self.assertEqual(self.apply([dict(item, rationale='a reason')])[0], 0)
+
+    def test_a_shared_name_fits_the_narrowest_list_of_the_records_that_take_it(self) -> None:
+        """Intent: a `names` row fits the narrowest clipping list among the
+        records that take it, and an own entry fits its own record's list,
+        in the dry run and in `lint` alike (tools/mods/widths.py).
+        Why it exists: wave 2 of C14 applied eight TD names wider than their
+        list; nothing measured a mod layer's names (plan/261126-1044/FU17).
+        Scenario: two "Sword" weapons, the second enchanted to cast when
+        used, so the quick-key list (273 px) shows it besides repair
+        (277 px); every letter is 25 px, so 11 letters are 275 px."""
+        self.names([weapon('mod_sword_1', 'Sword'), weapon('mod_sword_2', 'Sword', 'mod_spark'),
+                    {'type': 'Enchanting', 'flags': '', 'id': 'mod_spark',
+                     'data': {'enchant_type': 'CastWhenUsed'}}], draft=True)
+        put_font(self.tree)
+        sword = self.extract()['Weapon:Sword']
+        code, _out, err = self.apply([self.answer(sword, 'Espada mala')], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn("'Espada mala' is 275 px, wider than the 273 px the quick-key magic "
+                      'selection list gives Weapon:mod_sword_2; shorten it', err)
+        short = {'key': 'Weapon:mod_sword_2', 'es_new': 'Espada', 'rationale': 'It casts.'}
+        code, _out, err = self.apply([self.answer(sword, 'Espada mala', own=[
+            dict(short, es_new='Espada rota')])], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn("own 'Weapon:mod_sword_2': 'Espada rota' is 275 px", err)
+        code, _out, err = self.apply([self.answer(sword, 'Espada mala', own=[short])])
+        self.assertEqual((code, err), (0, ''))
+        self.write_built(self.generate())
+        found = mod_widths.lint_widths(self.tree, 'ed')
+        assert found is not None
+        row = ('Weapon', 'names:Weapon:Sword')
+        self.assertEqual((found.budget(*row), found.holder(*row)),
+                         (name_width.REPAIR, 'Weapon:mod_sword_1'))
+        self.assertEqual(found.budget('Weapon', 'mod_sword_2'), name_width.MAGIC_SELECTION)
 
 
 class ChainTests(test_mod_chain.Chain):

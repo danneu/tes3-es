@@ -67,8 +67,10 @@ and **Rule** (the log entry that holds the why).
   its settled Spanish form; also a lowered person's name and a name over
   its list's pixel budget. On a mod layer, its own Spanish (its store's
   strings but script literals, and each `names` row once) against every
-  ancestor's terms and its own, with no pixel budget; a string it takes
-  from an ancestor is judged in that ancestor's run.
+  ancestor's terms and its own; a `names` row fits the narrowest list
+  among the records the last build gave it, and an own entry its own
+  record's (`tools/mods/widths.py`); a string it takes from an ancestor
+  is judged in that ancestor's run.
 - Report: `just lint <layer> --explain` prints why each finding fires; on a
   mod layer, `python3 -m tools.terms.glossary check --layer <layer> --explain`.
 - Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
@@ -85,7 +87,7 @@ and **Rule** (the log entry that holds the why).
   direction covers the mod's own text of it too, and stays that layer's to
   judge. A name takes no exception, save a mod layer's own whose reason is
   `<DEV id>: <why>`, the id a live entry of that layer's `DEVIATIONS.md`.
-- Rule: TOOL-0080, TOOL-0459, TOOL-0651.
+- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666.
 
 ### `cell-names`
 
@@ -1009,7 +1011,9 @@ tools write the data files; edit them by hand only where noted.
   case, keeping `proper-nouns.tsv` and `case-exceptions.tsv`.
 - `just batch-extract <report> <out>` and `just batch-apply <batch>
   [--dry-run]`: the reviewed-batch round trip; a pass runs through
-  `just run prepare|finish` (TOOL-0345).
+  `just run prepare|finish` (TOOL-0345). On a mod layer, apply and its dry
+  run fail a name wider than its list, as the layer's `lint` measures it
+  (TOOL-0666).
 - `python3 -m tools.checks.player_sex split|sync|unsplit|reslot`: make,
   accept, undo or reslot a player-sex pair.
 - `just ratchet [--layer <id>]`: write the last run's counts back into the

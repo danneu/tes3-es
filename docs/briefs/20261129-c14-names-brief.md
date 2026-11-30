@@ -102,9 +102,15 @@ reason below, is not done.
 - A hyphenated byname capitalizes each content word ("Fanar
   Barba-Partida"; DEC-0155). A personal epithet keeps its capital and
   article ("Bronrod el Rugiente").
-- Width: no longer than core's names of the same kind, unless the
-  English is (DEC-0025). TD's `lint` holds no pixel budget yet
-  (plan/261126-1044/FU17), so this rests on you.
+- Width: a name a clipping list shows fits the narrowest list among its
+  records, in pixels of the shipped font (DEC-0025): 273 px for a spell or
+  power and an item cast when used or once, 277 px for armor, a weapon
+  with a condition and an item cast on strike. A long English grants no
+  exception, and an item name has no character limit (31 characters
+  binds faction ranks only). The dry run measures each name and names
+  the record, list and pixels of a failure (TOOL-0666): shorten by
+  DEC-0025's rungs, or, where only one record's list is narrower, give
+  that record an `own` entry that fits.
 - The plugin is Windows-1252: no character outside it, no tab and no
   line break.
 
@@ -300,7 +306,7 @@ python3 (json.dump, ensure_ascii=False). Then run
 - A rationale that restates a rule is removed; one the item needs is
   kept or written.
 - The dry run passes: `nix develop -c just batch-apply-dry tamriel-data
-  <file>`.
+  <file>`. It fails a name wider than its list.
 
 ## The run's order
 
