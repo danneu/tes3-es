@@ -266,6 +266,12 @@ second opinion):
 
 ### Settled in earlier waves (wave 4)
 
+Potions (DEC-0015): a potion names its effect in the GMST's verb form, so
+"Drain X" is "Poción de drenar X <grado>" (never "drenaje de"), "Damage X"
+is "Poción de dañar X <grado>", "Fortify Attack" is "Poción de fortalecer
+ataque <grado>", and "Blindness" is "Poción de ceguera <grado>". Attribute
+words follow core's Fortify potions. A potion has no width budget.
+
 Waves 1 to 3 applied their names as rows of
 `layers/tamriel-data/tables/names.tsv`. An item carries the terms its
 English matches, but not those rows. Wave 4 (`c14-td-w4.*`) holds the
