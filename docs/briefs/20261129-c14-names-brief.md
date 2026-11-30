@@ -473,11 +473,25 @@ What differs from TD:
   cell. The orchestrator proposes they run after C15's Mainland cell rows
   and take the cell's words, as prose and signs do (DEC-0014, DEC-0333);
   the owner decides.
-- The position-marker books (mesh `tr\tr_editormarker_*.nif`, most
-  `TR_*_MARK_*`) are in no chunk: no player sees them, but their cells
-  place them, so DEC-0662's guard needs the owner first.
-- Mainland's own two factions are in the names chunks; their five ranks
-  run later under the rank addendum below.
+- The editor-marker books and pinned developer notes are `unseen:` rows
+  (DEC-0662) and in no chunk.
+- Mainland's terms (`layers/tamriel-rebuilt/terms/collection.json`) hold
+  the owner's rulings of 2026-11-30: Measurehall, Vault, Estate, Farm,
+  Farmhouse, Residence, Trickster, Blunted and Baalvayn. Follow
+  `term_reasons`. Hetman is "Cacique", Speaker "portavoz" and Plantation
+  "plantación", as core's names in `applied_names` show.
+- "Fair Copy of <book>" is "Copia en limpio de <core's Spanish title>",
+  the title always in full, never initials (DEC-0025): "Copia en limpio
+  de La comunidad del Templo", "... de El libro del amanecer y el
+  anochecer", "Copia en limpio de Manual para el devoto", and the sermons
+  "Copia en limpio del sermón 10".
+- "Mudrab of Unusual Size" is "Cangrejo de fango de tamaño inusual" (the
+  English typo is not copied).
+- The Narsis Arena's ranks are weighing-scale trophies (mesh
+  `tr_misc_de_scales_04`): "Balanza de hierro", "de plata", "de oro",
+  "de ébano", never "Escama". So the trophies `TR_m7_Ns_Arena*Scale` are
+  "Balanza de hierro de la Arena" and so on. Syvvit Tong's rank "Member"
+  is "Miembro". Both factions' ranks are applied.
 
 ## Faction ranks (step 5)
 

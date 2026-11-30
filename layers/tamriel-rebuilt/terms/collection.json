@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "legacy_notes": [],
+  "terms": [
+    {
+      "id": "measurehall.place",
+      "english": {
+        "canonical": "Measurehall",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The seat of government of Narsis (courtroom, archive, offices, Upper, Lower and Petitioner's Hall), and its keys and ledgers."
+      },
+      "spanish": {
+        "preferred": "Casa de la Medida",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Measurehall"
+        ],
+        "forward_spanish_forms": [
+          "Casa de la Medida"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"Casa de la Medida\". Its sub-cells are halls of their own, so the whole building is a house.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Salón de Medidas",
+          "reason": "its sub-cells are the Upper, Lower and Petitioner's Halls"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vault.place",
+      "english": {
+        "canonical": "Vault",
+        "aliases": [],
+        "inflections": [
+          "Vaults"
+        ],
+        "sense": "A strongroom or vault in a name (Vault Door, Vault Key, Measurehall Vaults Ledger)."
+      },
+      "spanish": {
+        "preferred": "bóveda",
+        "inflections": [
+          "bóvedas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vault",
+          "Vaults"
+        ],
+        "forward_spanish_forms": [
+          "bóveda",
+          "bóvedas"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"bóveda\" by default, as TD's \"Vault Door\" (\"Puerta de bóveda\") binds. A name whose cell core or C15 names otherwise says why.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cámara",
+          "reason": "TD's Vault Door row already says \"bóveda\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "estate.place",
+      "english": {
+        "canonical": "Estate",
+        "aliases": [],
+        "inflections": [
+          "Estates"
+        ],
+        "sense": "A noble house and its grounds in a name (Andas Estate and its keys)."
+      },
+      "spanish": {
+        "preferred": "finca",
+        "inflections": [
+          "fincas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Estate",
+          "Estates"
+        ],
+        "forward_spanish_forms": [
+          "finca",
+          "fincas"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"finca\", as core's Factor's Estate (\"Finca del Factor\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "hacienda",
+          "reason": "core names the Factor's Estate \"Finca del Factor\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "farm.place",
+      "english": {
+        "canonical": "Farm",
+        "aliases": [],
+        "inflections": [
+          "Farms"
+        ],
+        "sense": "A farm in a name (Arthalen Farm Key)."
+      },
+      "spanish": {
+        "preferred": "granja",
+        "inflections": [
+          "granjas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Farm",
+          "Farms"
+        ],
+        "forward_spanish_forms": [
+          "granja",
+          "granjas"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"granja\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "finca",
+          "reason": "is Estate's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "farmhouse.place",
+      "english": {
+        "canonical": "Farmhouse",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A farmhouse in a name (Rathryon Farmhouse Key)."
+      },
+      "spanish": {
+        "preferred": "granja",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "casa",
+            "reason": "the farmhouse as a sub-cell of a farm the name already gives"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Farmhouse"
+        ],
+        "forward_spanish_forms": [
+          "granja",
+          "casa"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"granja\" alone; \"casa\" where the farmhouse is a sub-cell of a farm, whose cell already says \"granja\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "casa de campo",
+          "reason": "a country house, not a working farm"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "residence.place",
+      "english": {
+        "canonical": "Residence",
+        "aliases": [],
+        "inflections": [
+          "Residences"
+        ],
+        "sense": "A residence in a name (Girelith Residence Key)."
+      },
+      "spanish": {
+        "preferred": "residencia",
+        "inflections": [
+          "residencias"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Residence",
+          "Residences"
+        ],
+        "forward_spanish_forms": [
+          "residencia",
+          "residencias"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"residencia\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "casa",
+          "reason": "is the Spanish of House and of a farm's sub-cell"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trickster.set",
+      "english": {
+        "canonical": "Trickster",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Trickster set TR_m3_Tou_P_Trick_* (\"Axe of the Trickster\" and the rest), beside TD's Shield of the Trickster."
+      },
+      "spanish": {
+        "preferred": "embaucador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trickster"
+        ],
+        "forward_spanish_forms": [
+          "embaucador"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"del embaucador\", as TD's \"Escudo del embaucador\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "tramposo",
+          "reason": "TD's Shield of the Trickster is already \"Escudo del embaucador\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blunted.quality",
+      "english": {
+        "canonical": "Blunted",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The blunted Nordic weapons of the Narsis theater (TR_m7_Narsis_theater_*), stage props of damage 1 to 5."
+      },
+      "spanish": {
+        "preferred": "sin filo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blunted"
+        ],
+        "forward_spanish_forms": [
+          "sin filo"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"sin filo\", after the noun (\"Daga nórdica sin filo\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "romo/a",
+          "reason": "reads as a dull wit, not a dulled edge"
+        },
+        {
+          "form": "de utilería",
+          "reason": "names the prop, which the item does not claim"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "baalvayn.lore",
+      "english": {
+        "canonical": "Baalvayn",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The ancient Baalvayn armor (TR_m4_Bal_Vunal*), a proper name in apposition."
+      },
+      "spanish": {
+        "preferred": "Baalvayn",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Baalvayn"
+        ],
+        "forward_spanish_forms": [
+          "Baalvayn"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: capitalized and invariable, in apposition after the noun: \"Coraza Baalvayn antigua\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "baalvayn",
+          "reason": "lower case reads as an adjective of a people; it is a proper name"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    }
+  ]
+}
