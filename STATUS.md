@@ -126,16 +126,16 @@ families`, TOOL-0667) and settles its terms before the next. Waves 1
 to 3 (RUN-A426, RUN-A427, RUN-A428) are applied with their terms and
 the owner's rulings, which the brief records; their names fit their
 lists (TOOL-0666). Wave 3's other "coins:" notes are not yet terms.
-Next: wave 4 is ready to launch: `tmp/runs/c14-td-w4.args.json`, the
-2,459 names wave 3 left, re-extracted with wave 3's terms as
-`c14-td-w4.000`-`061` (no Activator), each book series in one chunk
-(TOOL-0668). `families-check` against
-`tmp/batches/c14-td-w4.families-approved.tsv` finds 34 misses, all
-other senses or covered by a sibling term, save joined forms no term
-lists: Pearlwine, Heartwine, Battlewine (wine.drink), Sweetginger
-(ginger.plant), Gorapple (apple.plant), Horsehair (horse.creature).
-The brief's "Settled in earlier waves" lists each chunk's applied
-names, which items do not carry. Old Ebonheart is "Vieja Ebonheart" (TD term
+Wave 4 (`c14-td-w4.000`-`061`, RUN-A429) is applied save 20 held
+names: its 18 open disputes and the Haafinheim Royal Guard R Glove and
+Pants, which must match the disputed Coat and L Glove. Next: the owner
+rules on the 18 disputes (`tmp/runs/c14-td-w4.disputes.json`); then
+set each ruling's `es_new` (and its `rationale`) in
+`tmp/batches/c14-td-w4.held.verified.json` and apply it with `just
+batch-apply tmp/batches/c14-td-w4.held.verified.json --layer
+tamriel-data`, then `just precommit`. That closes the C14 TD names
+pass, save the steps the brief's "The run's order" still lists.
+Wave 4's "coins:" notes are not yet terms. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
 
