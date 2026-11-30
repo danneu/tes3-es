@@ -1014,6 +1014,10 @@ tools write the data files; edit them by hand only where noted.
   `just run prepare|finish` (TOOL-0345). On a mod layer, apply and its dry
   run fail a name wider than its list, as the layer's `lint` measures it
   (TOOL-0666).
+- `just families <layer> <strings.tsv> <out.tsv>` and `just families-check
+  <layer> <families.tsv> <chunk or strings file>...`: a coming wave's
+  recurring name families for review before extraction, and each item of
+  an approved family that lacks its term (TOOL-0667).
 - `python3 -m tools.checks.player_sex split|sync|unsplit|reslot`: make,
   accept, undo or reslot a player-sex pair.
 - `just ratchet [--layer <id>]`: write the last run's counts back into the

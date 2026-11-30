@@ -1820,3 +1820,11 @@ Rule: a mod layer's `names` row fits the narrowest clipping list among the recor
 Why: C14's wave 2 passed its verifiers with eight names over their list; only a scratch script caught them. Writers and verifiers run the dry run.
 
 Rejected: holding a row to every record of its English, own entries included: a row whose narrow record has a fitting own entry would fail. Character caps (DEC-0025). Limit: the lint reads the chain's dumps only once a list shows a name of the layer's own, so Mainland's names will pay for its 635 MB dump (FU19).
+
+## TOOL-0667. A wave of a mod layer's names starts from a reviewed shortlist of its families (2026-11-29, plan/261126-1044/C14)
+
+Rule: before a wave is extracted, `just families` groups its distinct English names by family (a stem alone, joined to a known word or hyphenated, and multi-word "of" tails) and ranks the families by the names no term of theirs reaches, with core's and the chain's renderings (`tools/mods/families.py`). A family's terms are those whose id names it. Review approves a term per family; `just families-check` fails each extracted item of an approved family that lacks it.
+
+Why: wave 2 rendered Purge, "of Respite" and the Leech- weapons differently from chunk to chunk; extraction embeds terms, so only a term settled first reaches every chunk.
+
+Rejected: making frequent words terms automatically, since frequency earns a review, not a term; finding a family's terms by their forms, which gave "bone" Wenbone; structured "coins:" notes, deferred.

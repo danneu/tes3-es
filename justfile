@@ -560,6 +560,17 @@ batch-apply batch *args:
 batch-apply-dry layer batch:
     python3 -m tools.edit.batch apply "{{batch}}" --layer "{{layer}}" --dry-run
 
+# A mod layer's coming wave of names: its recurring family words for review,
+# before the wave is extracted (TOOL-0667). `strings` is the wave's
+# `strings list` TSV; `just families-check` checks the reviewed list.
+families layer strings out *args:
+    python3 -m tools.mods.families scan --layer "{{layer}}" --strings "{{strings}}" --out "{{out}}" {{args}}
+
+# Fail each item of an approved family (a `term` in the reviewed list) that
+# lacks its term: chunk files as extracted, or the wave's strings TSV.
+families-check layer families +files:
+    python3 -m tools.mods.families check --layer "{{layer}}" --families "{{families}}" {{files}}
+
 # Apply whole-word replacements from a TSV (from<TAB>to) to a layer's Spanish
 # text; the layer's spell-nofix list is never edited. Takes --layer.
 replace fixes *args:

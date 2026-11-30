@@ -318,7 +318,10 @@ are the orchestrator's, not the writers':
 1. A pilot of five chunks came first (RUN-A425). The rest runs in waves
    of about 40 chunks, and each wave's new terms are settled, with a
    second opinion and the owner's call on a real disagreement, before
-   the next wave starts.
+   the next wave starts. Before a wave is extracted, `just families`
+   lists its recurring family words (TOOL-0667); the approved ones become
+   TD terms first, so every chunk's `term_reasons` carries them, and
+   `just families-check` on the chunks confirms it.
 2. Before the remaining chunks, the orchestrator checks the test-looking
    NPCs (`T_Aid_*`, `t_test_*`) against TD, Mainland and Factions and
    writes `unseen:` rows where nothing places them (DEC-0662).
