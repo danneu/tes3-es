@@ -133,11 +133,14 @@ Biting Pains "las punzadas" as TD terms). A mod layer's `lint` and
 batch dry run hold each name to its list's pixels (TOOL-0666, closing
 FU17); waves 1 and 2's applied names all fit. Each wave now starts
 from a shortlist of its family words (`just families`, TOOL-0667).
-Wave 3's shortlist (`tmp/batches/c14-td-w3.families.tsv`, from its
-`strings list --kinds name`) is reviewed, and its families are TD
-terms. Structured "coins:" notes wait until a wave has run with that
-shortlist. The Reach is "el Confín" (core terms `western-reach.place`,
-`reachman.people`). Old Ebonheart is "Vieja Ebonheart" (TD term
+Wave 3 is extracted, ready to launch: `c14-td-w3.000`-`101` (4,032
+names; no Activator), each book series in one chunk (TOOL-0668,
+`067`-`094`). `families-check` against
+`tmp/batches/c14-td-w3.families-approved.tsv`: 197 misses, all other
+senses, false joins or covered by a sibling term. Launch `000`-`039`
+with `tmp/runs/c14-td-w3.args.json`. Structured "coins:" notes wait
+until a wave has run with that shortlist. The Reach is "el Confín"
+(core terms `western-reach.place`, `reachman.people`). Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
 
