@@ -430,6 +430,42 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertEqual(report.count("divergence"), 1)
         self.assertEqual(len(report.stale_rules), 1)
 
+    def test_a_narrowing_term_claims_its_spans_in_names_too(self) -> None:
+        """A child's "Death Bell" is a flower: core's "Bell" does not match
+        inside it, in a name either, but still matches outside it."""
+        self.collection("core", [term("bell", "Bell", "Campana")])
+        flower = term("flower", "Death Bell", "campanilla")
+        flower["matching"]["narrows"] = [{"term_id": "bell", "reason": "A flower."}]
+        self.collection("child", [flower], parent="core")
+        for english, spanish, field, expected in (
+                ("Death Bell", "Campanilla de la muerte", "name", []),
+                ("Death Bell", "Campana de la muerte", "name", [("flower", "divergence")]),
+                ("A Death Bell by the Bell", "Una campanilla junto al gong", "text",
+                 [("bell", "divergence")]),
+                ("A Death Bell by the Bell", "Una campanilla junto a la campana", "text", [])):
+            with self.subTest(english=english, spanish=spanish):
+                report = self.report([self.row(english, spanish, layer="child", field=field)])
+                self.assertEqual([(hit.term_id, hit.status) for hit in report.findings], expected)
+        # The child's narrowing is not in core's scope.
+        report = self.report([self.row("Death Bell", "Campanilla", field="name")])
+        self.assertEqual([(hit.term_id, hit.status) for hit in report.findings],
+                         [("bell", "divergence")])
+
+    def test_an_invalid_narrowing_is_refused_at_load(self) -> None:
+        for narrows, message in (
+                ([], "nonempty"),
+                ([{"term_id": "gone", "reason": "x"}], "unknown term"),
+                ([{"term_id": "ring", "reason": "x"}], "itself"),
+                ([{"term_id": "hide", "reason": "x"}], "claims nothing"),
+                ([{"term_id": "bell", "reason": "x"}, {"term_id": "bell", "reason": "y"}], "twice"),
+                ([{"term_id": "bell"}], "missing")):
+            ring = term("ring", "Bell Ring", "Anillo")
+            ring["matching"]["narrows"] = narrows  # type: ignore[typeddict-item]
+            self.collection("core", [ring, term("bell", "Bell", "Campana"),
+                                     term("hide", "Hide", "Piel")])
+            with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                Store.load(self.tree())
+
     def test_a_stale_sense_rule_is_reported_and_fails_the_check(self) -> None:
         """A rule that excuses nothing is stale, exactly as an exception is."""
         ring = term()

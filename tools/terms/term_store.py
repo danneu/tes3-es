@@ -57,12 +57,28 @@ class NamesOnly(TypedDict):
     reason: str
 
 
+class Narrowing(TypedDict):
+    """Another term whose form sits inside this term's forms in another sense.
+
+    Wherever one of this term's forms matches, in every field and names too,
+    `term_id` does not match inside that span: "Death Bell" is a flower,
+    so bell.legacy's "Bell" does not match inside it. The term must be in
+    scope, and one of this term's forms must hold one of its forms as a
+    whole word (`Store._resolve`). It is not a sense rule: it excuses no
+    finding, so it is never stale, and the forms that claim the span are
+    themselves enforced and judged absent like any form.
+    """
+    term_id: str
+    reason: str
+
+
 class Matching(TypedDict):
     policy: Literal["legacy-v1"]
     forward_english_forms: list[str]
     forward_spanish_forms: list[str]
     excluded_english: NotRequired[list[EnglishExclusion]]
     names_only: NotRequired[NamesOnly]
+    narrows: NotRequired[list[Narrowing]]
 
 
 class Reservation(TypedDict):
@@ -144,6 +160,21 @@ class ResolvedTerm:
                           "definition": copy.deepcopy(item.definition)}
                          for item in self.ancestry],
         }
+
+
+def _check_narrowing(layer: str, term: Term, target: ResolvedTerm | None) -> None:
+    """A narrowing (`Narrowing`) names a term in scope, and one of the
+    narrowing term's forms holds one of the target's as a whole word, so
+    it claims a span the target would match."""
+    where = f"layer {layer} term {term['id']}"
+    if target is None:
+        raise ValueError(f"{where}: narrows an unknown term")
+    inner = [re.compile(r"(?<!\w)" + re.escape(normalize(form)) + r"(?!\w)")
+             for form in target.definition["matching"]["forward_english_forms"]]
+    if not any(pattern.search(normalize(form)) for form in term["matching"]["forward_english_forms"]
+               for pattern in inner):
+        raise ValueError(f"{where}: no form holds a form of {target.definition['id']}, "
+                         "so narrows claims nothing")
 
 
 def normalize(text: str) -> str:
@@ -234,7 +265,7 @@ def _term(value: Any, where: str, decisions: set[str],
     _qualified(spanish["alternatives"], f"{where}.spanish.alternatives")
     # `from __future__ import annotations` hides NotRequired from TypedDict,
     # so the optional keys are named here, as `override` is for Term.
-    optional_matching = {"excluded_english", "names_only"}
+    optional_matching = {"excluded_english", "names_only", "narrows"}
     matching = _object(obj["matching"], set(Matching.__annotations__) - optional_matching,
                        optional_matching, where)
     if matching["policy"] != "legacy-v1":
@@ -258,6 +289,18 @@ def _term(value: Any, where: str, decisions: set[str],
     if "names_only" in matching:
         names_only = _object(matching["names_only"], set(NamesOnly.__required_keys__), set(), where)
         _string(names_only["reason"], f"{where}.names_only.reason")
+    if "narrows" in matching:
+        narrowings = _list(matching["narrows"], f"{where}.narrows")
+        if not narrowings:
+            raise ValueError(f"{where}: narrows must be nonempty when present")
+        targets: set[str] = set()
+        for narrowing in narrowings:
+            narrowing = _object(narrowing, set(Narrowing.__required_keys__), set(), where)
+            target = _string(narrowing["term_id"], f"{where}.narrows.term_id")
+            _string(narrowing["reason"], f"{where}.narrows.reason")
+            if target == term_id or target in targets:
+                raise ValueError(f"{where}: narrows {target!r} twice or itself")
+            targets.add(target)
     forward_en = _strings(matching["forward_english_forms"], where, nonempty=True)
     forward_es = _strings(matching["forward_spanish_forms"], where, nonempty=True)
     known_en = {normalize(s) for s in [english["canonical"], *english["aliases"],
@@ -460,6 +503,9 @@ class Store:
                 raise ValueError(f"layer {layer}: addition {key} requires rationale")
             ancestry = inherited[key].ancestry if key in inherited else ()
             result[key] = ResolvedTerm(term, layer, layer, (*ancestry, TermVersion(layer, term)))
+        for term in collection["terms"]:
+            for narrowing in term["matching"].get("narrows", []):
+                _check_narrowing(layer, term, result.get(narrowing["term_id"]))
         visiting.remove(layer)
         self._resolved[layer] = result
         return result

@@ -25,6 +25,11 @@ follow the exception stale policy: a rule that excuses no finding is
 printed and fails the check. When a rule and an exception cover one row,
 the rule takes the credit and the exception goes stale.
 
+A term's `matching.narrows` is not a sense rule (TOOL-0669): it names a
+shorter term its forms hold in another sense, and inside the spans its
+forms match that term does not match, in names too
+(`CompiledTerm.unclaimed`). It excuses nothing, so it is never stale.
+
 A mod layer has no aligned table. `check --layer <mod>` lints its own
 Spanish (`mod_rows`) in its own scope, so every ancestor's terms hold
 there. An exception for one of its records takes the mod layer as its
@@ -387,29 +392,44 @@ class CompiledTerm:
     reservations: list[tuple[list[re.Pattern[str]], list[re.Pattern[str]]]]
     exclusions: list[tuple[re.Pattern[str], dict[str, str]]] = field(default_factory=list)
     names_only: dict[str, str] | None = None
+    # The forms of the terms that narrow this one (`matching.narrows`), as
+    # folded whole-word patterns: their spans are another sense's.
+    claimed: list[re.Pattern[str]] = field(default_factory=list)
+
+    def narrowing(self) -> bool:
+        """Whether `narrowed` can change what this term matches."""
+        return bool(self.exclusions or self.names_only is not None or self.claimed)
+
+    def unclaimed(self, folded: str) -> str:
+        """The folded text with the spans other terms claim blanked."""
+        for pattern in self.claimed:
+            folded = pattern.sub(" ", folded)
+        return folded
 
     def narrowed(self, english: str, field_name: str) -> tuple[str, list[dict[str, str]]]:
         """The folded English this term is matched against, and the rules that narrowed it.
 
-        `english` is the unescaped, unfolded text. A names-only term is
-        matched against nothing outside a name field; otherwise each
-        exclusion's spans are blanked. A rule is credited when it alone
-        removes at least one of the term's occurrences. Name fields are
-        never narrowed.
+        `english` is the unescaped, unfolded text. The spans of a term that
+        narrows this one are blanked in every field, names too: they are
+        that term's form, not this one's. A names-only term is matched
+        against nothing outside a name field; otherwise each exclusion's
+        spans are blanked. A rule is credited when it alone removes at
+        least one of the term's occurrences. Sense rules never narrow a
+        name field.
         """
         if is_name(field_name) or (not self.exclusions and self.names_only is None):
-            return fold(english), []
+            return self.unclaimed(fold(english)), []
         if self.names_only is not None:
             return "", [self.names_only]
-        before = self.occurrences(fold(english))
+        before = self.occurrences(self.unclaimed(fold(english)))
         blanked, credited, touched = english, [], []
         for pattern, rule in self.exclusions:
             if pattern.search(english):
                 touched.append(rule)
-                if self.occurrences(fold(pattern.sub(" ", english))) < before:
+                if self.occurrences(self.unclaimed(fold(pattern.sub(" ", english)))) < before:
                     credited.append(rule)
             blanked = pattern.sub(" ", blanked)
-        folded = fold(blanked)
+        folded = self.unclaimed(fold(blanked))
         # Rules that only remove occurrences together share the credit.
         if not credited and self.occurrences(folded) < before:
             credited = touched
@@ -450,8 +470,17 @@ def first_word(folded_form: str) -> str:
 
 
 def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
+    resolved_scope = store.resolve(scope)
+    # Each narrowed term's claimed spans: every form of a term naming it in
+    # `matching.narrows` (tools/terms/term_store.py#Narrowing).
+    claims: dict[str, list[re.Pattern[str]]] = collections.defaultdict(list)
+    for resolved in resolved_scope.values():
+        matching = resolved.definition["matching"]
+        for narrowing in matching.get("narrows", []):
+            claims[narrowing["term_id"]].extend(
+                word_re(form) for form in matching["forward_english_forms"])
     compiled = []
-    for resolved in store.resolve(scope).values():
+    for resolved in resolved_scope.values():
         rules = sense_rules(resolved.ancestry[-1].layer, resolved.definition)
         compiled.append(CompiledTerm(
             resolved,
@@ -463,7 +492,8 @@ def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
              for reservation in resolved.definition["reservations"]],
             [(re.compile(rule["pattern"]), rule) for rule in rules
              if rule["rule"] == "excluded_english"],
-            next((rule for rule in rules if rule["rule"] == "names_only"), None)))
+            next((rule for rule in rules if rule["rule"] == "names_only"), None),
+            claims.get(resolved.definition["id"], [])))
     return compiled
 
 
@@ -519,7 +549,7 @@ def term_reasons(english: str, field_name: str, scope: str) -> list[dict[str, An
     out: list[dict[str, Any]] = []
     for position in sorted(english_matches(compiled, fold(english))):
         term = compiled.terms[position]
-        if term.exclusions or term.names_only is not None:
+        if term.narrowing():
             narrowed, _credited = term.narrowed(english, field_name)
             if not term.occurrences(narrowed):
                 continue
@@ -543,10 +573,10 @@ def seen_forms(term: CompiledTerm, hits: set[str], original: str, field_name: st
     its sense rules have narrowed it, with the narrowed text it sees and
     the rules that narrowed it (`CompiledTerm.narrowed`)."""
     matched = [form for form, _ in term.english if form in hits]
-    if not (term.exclusions or term.names_only is not None):
+    if not term.narrowing():
         return matched, folded, []
     narrowed, credited = term.narrowed(original, field_name)
-    if credited:
+    if credited or term.claimed:
         matched = [form for form, pattern in term.english
                    if form in hits and pattern.search(narrowed)]
     return matched, narrowed, credited
@@ -781,12 +811,12 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
             hits = matches.get(position, set())
             matched = [form for form, _ in term.english if form in hits]
             term_english, credited = english, []
-            if term.exclusions or term.names_only is not None:
+            if term.narrowing():
                 term_english, credited = term.narrowed(original, row["field"])
-            if credited:
+            if credited or term.claimed:
                 narrowed = [form for form, pattern in term.english
                             if form in hits and pattern.search(term_english)]
-                if matched and not narrowed:
+                if credited and matched and not narrowed:
                     # The rule removed every occurrence: report it as an
                     # allowance only where the term would have fired.
                     if (all(form in ambiguous_forms for form in matched)

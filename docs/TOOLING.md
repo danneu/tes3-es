@@ -1836,3 +1836,11 @@ Rule: `batch extract --layer <mod> --together <tsv>` reads (group, English) rows
 Why: the owner ruled that one writer titles every volume of a book series, so a series' volumes must share a chunk; extraction cut chunks by count and size alone.
 
 Rejected: pre-sorting the strings list, which makes volumes adjacent but cannot stop a boundary from cutting a series; detecting series from the titles, since TD's volume words vary ("v I", "Vol. 1", "Book One", "Part I", "Act I") and some series have no number ("The First Ami-El", "Hagiographa: ...").
+
+## TOOL-0669. A term may claim its spans from a shorter term in another sense (2026-11-29, plan/261126-1044/C14)
+
+Rule: a term's `matching.narrows` names another term in scope, with a reason. Inside the spans the narrowing term's forms match, names too, the named term does not match; outside them it holds. One narrowing form must hold a named form as a whole word, or the store refuses it (`tools/terms/term_store.py#Narrowing`). It excuses nothing, so it is never stale.
+
+Why: core's bell.legacy ("Campana") matched TD's flowers "Death Bell" and "Bleak Bell", ruled "campanilla" (2026-11-29). Names take no exception, sense rules skip names (TOOL-0080), and a core rule would be stale in core.
+
+Rejected: sense rules on names (still stale in core); phrase forms for bell.legacy, which drop the activators named "Bell"; longest match across all terms, which stops "Imperial" inside "Imperial Silver Cap".

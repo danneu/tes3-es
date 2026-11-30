@@ -14803,6 +14803,65 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "bell.plant",
+      "english": {
+        "canonical": "Death Bell",
+        "aliases": [
+          "Bleak Bell",
+          "Cow Bell",
+          "Bleakbell",
+          "Cowbell",
+          "Duskbell"
+        ],
+        "inflections": [],
+        "sense": "The bell flowers, plant and ingredient alike: Death Bell, Bleak Bell and Bleakbell Hay, Cow Bell and Cowbell Flower, Duskbell. Not a real bell (bell.legacy)."
+      },
+      "spanish": {
+        "preferred": "campanilla",
+        "inflections": [
+          "campanillas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Death Bell",
+          "Bleak Bell",
+          "Cow Bell",
+          "Bleakbell",
+          "Cowbell",
+          "Duskbell"
+        ],
+        "forward_spanish_forms": [
+          "campanilla",
+          "campanillas"
+        ],
+        "narrows": [
+          {
+            "term_id": "bell.legacy",
+            "reason": "the Bell of a flower's name is the flower, campanilla, not core's real bell, Campana."
+          }
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3): a flower Bell is \"campanilla\", the Spanish name of bell-shaped flowers: \"Campanilla de la muerte\", \"Campanilla sombría\". The ingredient and its plant share the word. Morning Glory's bare \"Campanilla\" (morning-glory.plant) keeps these apart by their qualifier.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "campana",
+          "reason": "a real bell (bell.legacy)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

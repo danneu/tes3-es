@@ -80,6 +80,8 @@ and **Rule** (the log entry that holds the why).
 - Keep: an entry in the term's `exceptions` array in
   `layers/<layer>/terms/collection.json` (term, direction, record, field,
   topic), or a sense rule (`matching.excluded_english`) for a whole class;
+  a name a shorter term's form matches in another sense takes a term of
+  that sense whose `matching.narrows` names it (TOOL-0669);
   a lowered name takes a `layers/<layer>/tables/proper-nouns.tsv` row. A
   mod layer's exception takes the mod layer as `scope`, in the collection
   of the layer whose term it excuses; only the mod layer's run judges it.
@@ -87,7 +89,7 @@ and **Rule** (the log entry that holds the why).
   direction covers the mod's own text of it too, and stays that layer's to
   judge. A name takes no exception, save a mod layer's own whose reason is
   `<DEV id>: <why>`, the id a live entry of that layer's `DEVIATIONS.md`.
-- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666.
+- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669.
 
 ### `cell-names`
 

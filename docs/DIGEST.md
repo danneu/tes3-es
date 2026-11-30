@@ -62,6 +62,7 @@ cites.
 - Every name change gets a term saying why, the old form in `rejected`; quoting lines are swept and a topic named after it renamed. A common word lint would match inside other names gets no term. (DEC-0159)
 - A prose divergence from a term closes by taking the term, a scoped exception or the plural; an exception whose reason does not fit its line may hide a second rendering. (DEC-0214)
 - A term's `matching` may carry `excluded_english` or `names_only`, each with a reason. Rules skip name fields, act both ways, beat an overlapping exception and fail stale when they excuse nothing; never widen a pattern for one record; forms must not match a kept name. (TOOL-0080, DEC-0159)
+- A term's `matching.narrows` names a shorter term its forms hold in another sense ("Death Bell" and bell.legacy's "Bell"): inside its spans that term does not match, names too. It excuses nothing, so it is never stale. (TOOL-0669)
 - An English word left in Spanish prose is translated, save DEC-0013's loans (Lord, Lady, ...) and "gólem". (DEC-0013)
 - Prefixes join as the RAE writes them ("vicemariscal"); a typo copied from the English is fixed. (DEC-0331)
 - An English item head takes one Spanish word in every family (Bonemold "de hueso", in prose "pasta de hueso"); a distinct English word keeps its own. (DEC-0016)
