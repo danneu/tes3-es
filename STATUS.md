@@ -130,12 +130,25 @@ set each ruling's `es_new` (and its `rationale`) in
 batch-apply tmp/batches/c14-td-w4.held.verified.json --layer
 tamriel-data`, then `just precommit`. That closes the C14 TD names
 pass, save the steps the brief's "The run's order" still lists.
-Step 4's list waits on the owner: `tmp/runs/c14-td-topics-draft.tsv`
-gives TD's 31 new topics a Spanish id each, 12 of them marked open.
-Step 5's rank names (the brief's "Faction ranks") are extracted:
-`tmp/runs/c14-td-ranks.args.json`, 482 items in 15 chunks, one ladder
-group each. Their open rank words become TD terms first; then
-re-extract, since an item's `term_reasons` is fixed at extraction.
+Step 4 is done: TD's 31 new topics have their owner-approved ids in
+`layers/tamriel-data/topics.tsv`, with two AddTopic ids no topic has
+("Kingdom o the Reach", "local priests") kept as they are; core's
+"nueve hoyos" and "grandes credos" lines follow. Those links resolve
+only once TD's own lines of the topics are translated. Still refused: the
+test script T_ScTest_TopicsTR4's AddTopic "pilgrimage", which core folds
+into "peregrinaje" (DEV-CORE-6) but leaves without a Spanish id in
+`layers/core/topics.tsv`; no script starts it. For TR: its line
+6398485168604393 ("access your accounts") must use the singular id "tu
+cuenta bancaria" or take a `links.tsv` exception when translated.
+Step 5's rank words are TD terms (`*.rank` in TD's terms, owner approved
+Fable's triage 2026-11-30); the 11 class C words (the Reach's Servant,
+Reeve, Herald, Delegate, Advocate, Lawyer, Enforcer, Baron-Reverate,
+Battle-Remnant, Campraiser, Kin Sister and Kin Daughter) wait on the owner.
+Next: re-extract the rank chunks (`tmp/runs/c14-td-ranks.args.json`, 482
+items in 15 chunks), since an item's `term_reasons` is fixed at
+extraction; the split script is the session scratchpad's
+`rank_groups.py`. "Knight of ___" keeps its blank: run TD's `lint` on it
+first, as the brief's addendum says.
 Wave 4's "coins:" notes are not yet terms. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
