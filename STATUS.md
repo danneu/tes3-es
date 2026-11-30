@@ -121,31 +121,21 @@ NPCs and catalog chests. Its brief is
 `docs/briefs/20261129-c14-names-brief.md`; its "The run's order" lists
 the steps left before the remaining chunks (TD's topic rows, rank
 names, signs after C15). The rest of TD's names runs in waves of
-about 40 chunks, each wave's terms settled before the next. Wave 1
-(chunks `c14-td-w.000`-`039`, RUN-A426) is applied with its terms,
-and so are its held names. Wave 2 (weapons and containers,
-`c14-td-w2.000`-`039`, RUN-A427) is applied with its terms and the
-owner's rulings; the brief records them, the "of <abstract noun>"
-article rule among them (DEC-0665, applied to core's weapons too).
-Wave 2's held names and the owner's follow-up rulings are applied
-(Mace Shrub "Arbusto de maza", with Mace "maza", Fruit "fruta" and
-Biting Pains "las punzadas" as TD terms). A mod layer's `lint` and
-batch dry run hold each name to its list's pixels (TOOL-0666, closing
-FU17); waves 1 and 2's applied names all fit. Each wave now starts
-from a shortlist of its family words (`just families`, TOOL-0667).
-Wave 3 (`c14-td-w3.000`-`039`: containers, creatures and armor,
-RUN-A428) is applied with the owner's rulings on its 7 disputes; the
-brief records the vein-number rule, and TD terms carry the words later
-chunks share (Hunting Hound, Devourer, Kvetchi, Mountain Damask,
-Moosebite, Moonglow, Bloatroot, Vile Morchella, Turquoise; Flutterling
-and Scrapling join butterfly.creature). Its other "coins:" notes are
-not yet terms. Next: wave 4 is `c14-td-w3.040`-`101` of the same
-extract (no Activator), each book series in one chunk (TOOL-0668,
-`067`-`094`); `families-check` against
-`tmp/batches/c14-td-w3.families-approved.tsv` found 197 misses, all
-other senses, false joins or covered by a sibling term. Launch it as
-its own run with those chunks and the same brief. The Reach is "el Confín"
-(core terms `western-reach.place`, `reachman.people`). Old Ebonheart is "Vieja Ebonheart" (TD term
+about 40 chunks; each starts from its family shortlist (`just
+families`, TOOL-0667) and settles its terms before the next. Waves 1
+to 3 (RUN-A426, RUN-A427, RUN-A428) are applied with their terms and
+the owner's rulings, which the brief records; their names fit their
+lists (TOOL-0666). Wave 3's other "coins:" notes are not yet terms.
+Next: wave 4 is ready to launch: `tmp/runs/c14-td-w4.args.json`, the
+2,459 names wave 3 left, re-extracted with wave 3's terms as
+`c14-td-w4.000`-`061` (no Activator), each book series in one chunk
+(TOOL-0668). `families-check` against
+`tmp/batches/c14-td-w4.families-approved.tsv` finds 34 misses, all
+other senses or covered by a sibling term, save joined forms no term
+lists: Pearlwine, Heartwine, Battlewine (wine.drink), Sweetginger
+(ginger.plant), Gorapple (apple.plant), Horsehair (horse.creature).
+The brief's "Settled in earlier waves" lists each chunk's applied
+names, which items do not carry. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
 
