@@ -12314,12 +12314,17 @@
         "canonical": "Toad",
         "aliases": [],
         "inflections": [],
-        "sense": "A toad (Iron Toad, Stamp of the Toad)."
+        "sense": "A toad (Iron Toad, Stamp of the Toad). The Thieves Guild rank \"Toad\" is \"Ratero\" (an alternative)."
       },
       "spanish": {
         "preferred": "sapo",
         "inflections": [],
-        "alternatives": [],
+        "alternatives": [
+          {
+            "form": "Ratero",
+            "reason": "rank 0 of the Thieves Guild ladders (core's \"Toad\" is \"Ratero\"), another sense of the English word; owner approved Fable's rank triage, 2026-11-30."
+          }
+        ],
         "unclassified": []
       },
       "matching": {
@@ -12328,7 +12333,8 @@
           "Toad"
         ],
         "forward_spanish_forms": [
-          "sapo"
+          "sapo",
+          "Ratero"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's byname \"Lengua-de-Sapo\". Toadscale is \"de escama de sapo\".",
@@ -15223,6 +15229,4289 @@
           "reason": "owner, 2026-11-29: turquoise is a massive stone, so the vein takes the singular"
         }
       ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "king.rank",
+      "english": {
+        "canonical": "King",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"King\" (Kingdom of Kvatch)."
+      },
+      "spanish": {
+        "preferred": "Rey",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "King"
+        ],
+        "forward_spanish_forms": [
+          "Rey"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's Class King is \"Rey\"; masculine by the English.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scribe.rank",
+      "english": {
+        "canonical": "Scribe",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Scribe\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Escriba",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scribe"
+        ],
+        "forward_spanish_forms": [
+          "Escriba"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): TD's applied Class row Scribe \"Escriba\"; core's Clerk is \"Escribiente\", so no clash.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Escribano",
+          "reason": "the term clerk.legacy rejects it: a notary"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "huscarl.rank",
+      "english": {
+        "canonical": "Huscarl",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Huscarl\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Huscarle",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Huscarl"
+        ],
+        "forward_spanish_forms": [
+          "Huscarle"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): TD's applied Creature row Draugr Housecarl \"Huscarle draugr\"; a spelling variant of the same Nord office (T_Bk_PoliticalHierarchySkySHOTN).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Huscarl",
+          "reason": "no English survives where Spanish has the adapted form"
+        },
+        {
+          "form": "Edecán",
+          "reason": "an aide-de-camp, another office"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "overseer.rank",
+      "english": {
+        "canonical": "Overseer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Overseer\" (Great House Dres)."
+      },
+      "spanish": {
+        "preferred": "Capataz",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Overseer"
+        ],
+        "forward_spanish_forms": [
+          "Capataz"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): TD's applied MiscItem row Dres Warrior: Overseer \"Guerrero Dres: capataz\"; the same Dres office.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Supervisor",
+          "reason": "bland; breaks the applied card"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "councilor.rank",
+      "english": {
+        "canonical": "Councilor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Councilor\" (Great House Indoril)."
+      },
+      "spanish": {
+        "preferred": "Consejero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Councilor"
+        ],
+        "forward_spanish_forms": [
+          "Consejero"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Indoril's rank 8 is core's Councilman rank under the spelling core's prose uses for it (\"Councilors of House Telvanni\"; core's yellow book \"Consejeros de la Casa Hlaalu\"); term councilman.legacy says rank and prose alike. One office, one word, so DEC-0072 is not broken.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Concejal",
+          "reason": "the term dropped it"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "high-councilor.rank",
+      "english": {
+        "canonical": "High Councilor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"High Councilor\" (Great House Indoril)."
+      },
+      "spanish": {
+        "preferred": "Alto consejero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "High Councilor"
+        ],
+        "forward_spanish_forms": [
+          "Alto consejero"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's books render \"High Councilor and Lord of Morrowind\" as \"alto consejero y señor de Morrowind\" (bk_redbook426, bk_yellowbook426).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Consejero supremo",
+          "reason": "core kept \"supremo\" for the \"Lord High Councilor\" of the Grand Council"
+        },
+        {
+          "form": "Gran consejero",
+          "reason": "\"Gran\" is Grand"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bailiff.rank",
+      "english": {
+        "canonical": "Bailiff",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Bailiff\" (Kingdom of Anvil, Kingdom of Kvatch, Kingdom of Sutch)."
+      },
+      "spanish": {
+        "preferred": "Alguacil",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bailiff"
+        ],
+        "forward_spanish_forms": [
+          "Alguacil"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's prose renders bailiff as \"alguacil\" (bk_arrilles_tradehouse; DialogueInfo 856214413164273087 \"alguaciles\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Bailío",
+          "reason": "a knightly dignity, not a law officer"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "witness.rank",
+      "english": {
+        "canonical": "Witness",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Witness\" (Companions)."
+      },
+      "spanish": {
+        "preferred": "Testigo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Witness"
+        ],
+        "forward_spanish_forms": [
+          "Testigo"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): The plain word; TD's applied Book row Sacred Witness \"Testigo sagrado\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grand-marshal.rank",
+      "english": {
+        "canonical": "Grand Marshal",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Grand Marshal\" (Kingdom of Sutch)."
+      },
+      "spanish": {
+        "preferred": "Gran mariscal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grand Marshal"
+        ],
+        "forward_spanish_forms": [
+          "Gran mariscal"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): The brief's rule: \"Grand X\" is \"Gran x\" on core's Mariscal.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "prefect.rank",
+      "english": {
+        "canonical": "Prefect",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Prefect\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Prefecto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Prefect"
+        ],
+        "forward_spanish_forms": [
+          "Prefecto"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's prose: \"Prefect of Hospitality\" is \"prefecto de hospitalidad\" (DialogueInfo 10555270992657418).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "consul.rank",
+      "english": {
+        "canonical": "Consul",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Consul\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Cónsul",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Consul"
+        ],
+        "forward_spanish_forms": [
+          "Cónsul"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's prose: \"the consul, Im-Kilaya\" is \"el cónsul Im-Kilaya\" (DialogueInfo 1775516931337716711).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "curator.rank",
+      "english": {
+        "canonical": "Curator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Curator\" (Imperial Archaeological Society)."
+      },
+      "spanish": {
+        "preferred": "Conservador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Curator"
+        ],
+        "forward_spanish_forms": [
+          "Conservador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's prose: Torasa Aram, \"Curator of the Mournhold Museum\", is \"conservadora del Museo\" (DialogueInfo 14013195752834829293). No clash with Keeper \"Custodio\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Curador",
+          "reason": "in Latin America a legal guardian or a healer"
+        },
+        {
+          "form": "Custodio",
+          "reason": "Keeper's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lieutenant.rank",
+      "english": {
+        "canonical": "Lieutenant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Lieutenant\" (West Navy, East Navy, North Navy)."
+      },
+      "spanish": {
+        "preferred": "Teniente",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lieutenant"
+        ],
+        "forward_spanish_forms": [
+          "Teniente"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's prose: \"Lieutenant Ascutus\" is \"el teniente Ascutus\" (bookskill_light armor2).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Lugarteniente",
+          "reason": "core uses it for a second-in-command, not the grade"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "employee.rank",
+      "english": {
+        "canonical": "Employee",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Employee\" (Abecean Trading Company, So-Mitana Company, Royal Haafingar Company)."
+      },
+      "spanish": {
+        "preferred": "Empleado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Employee"
+        ],
+        "forward_spanish_forms": [
+          "Empleado"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; no rank or class has it.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "representative.rank",
+      "english": {
+        "canonical": "Representative",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Representative\" (Abecean Trading Company, So-Mitana Company, Royal Haafingar Company)."
+      },
+      "spanish": {
+        "preferred": "Representante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Representative"
+        ],
+        "forward_spanish_forms": [
+          "Representante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; no rank or class has it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Delegado",
+          "reason": "Deputy's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "deckhand.rank",
+      "english": {
+        "canonical": "Deckhand",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Deckhand\" (West Navy, East Navy, North Navy)."
+      },
+      "spanish": {
+        "preferred": "Grumete",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Deckhand"
+        ],
+        "forward_spanish_forms": [
+          "Grumete"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The lowest hand on deck, one word, and it cannot be mistaken for Mariner.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Marinero de cubierta",
+          "reason": "too close to Mariner, and \"Marinero\" is TD's Class Sailor"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mariner.rank",
+      "english": {
+        "canonical": "Mariner",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Mariner\" (West Navy, East Navy, North Navy)."
+      },
+      "spanish": {
+        "preferred": "Marino",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mariner"
+        ],
+        "forward_spanish_forms": [
+          "Marino"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The word for a man of the navy; leaves \"Marinero\" to TD's Class Sailor.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Marinero",
+          "reason": "Class Sailor's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "midshipman.rank",
+      "english": {
+        "canonical": "Midshipman",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Midshipman\" (West Navy, East Navy, North Navy)."
+      },
+      "spanish": {
+        "preferred": "Guardiamarina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Midshipman"
+        ],
+        "forward_spanish_forms": [
+          "Guardiamarina"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real naval grade.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ensign.rank",
+      "english": {
+        "canonical": "Ensign",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Ensign\" (West Navy, East Navy, North Navy)."
+      },
+      "spanish": {
+        "preferred": "Alférez",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ensign"
+        ],
+        "forward_spanish_forms": [
+          "Alférez"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real naval grade.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Abanderado",
+          "reason": "a flag bearer, not the grade"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "commodore.rank",
+      "english": {
+        "canonical": "Commodore",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Commodore\" (West Navy, East Navy, North Navy)."
+      },
+      "spanish": {
+        "preferred": "Comodoro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Commodore"
+        ],
+        "forward_spanish_forms": [
+          "Comodoro"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real naval grade.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "auxiliary.rank",
+      "english": {
+        "canonical": "Auxiliary",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Auxiliary\" (Kingdom of Anvil, Kingdom of Kvatch, Kingdom of Sutch)."
+      },
+      "spanish": {
+        "preferred": "Auxiliar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Auxiliary"
+        ],
+        "forward_spanish_forms": [
+          "Auxiliar"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word, as a noun.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "intendant.rank",
+      "english": {
+        "canonical": "Intendant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Intendant\" (Kingdom of Anvil, Kingdom of Kvatch, Kingdom of Sutch)."
+      },
+      "spanish": {
+        "preferred": "Intendente",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Intendant"
+        ],
+        "forward_spanish_forms": [
+          "Intendente"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real office and cognate.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "queen-regent.rank",
+      "english": {
+        "canonical": "Queen Regent",
+        "aliases": [
+          "Queen-Regent"
+        ],
+        "inflections": [],
+        "sense": "The faction rank \"Queen Regent\" and \"Queen-Regent\" (Kingdom of Anvil, Crowns)."
+      },
+      "spanish": {
+        "preferred": "Reina regente",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Queen Regent",
+          "Queen-Regent"
+        ],
+        "forward_spanish_forms": [
+          "Reina regente"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Plain rendering; feminine by the English. Crowns' \"Queen-Regent\" takes the same words, with no hyphen.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "prince.rank",
+      "english": {
+        "canonical": "Prince",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Prince\" (Crowns)."
+      },
+      "spanish": {
+        "preferred": "Príncipe",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Prince"
+        ],
+        "forward_spanish_forms": [
+          "Príncipe"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Plain rendering; masculine by the English.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "marchman.rank",
+      "english": {
+        "canonical": "Marchman",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Marchman\" (Crowns)."
+      },
+      "spanish": {
+        "preferred": "Fronterizo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Marchman"
+        ],
+        "forward_spanish_forms": [
+          "Fronterizo"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A marchman is a man of the marches, a borderer (dictionary sense; TD has no line on the Crowns' ranks). \"Marca\" and \"Confín\" are left alone.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Marchador",
+          "reason": "reads \"march\" as walking"
+        },
+        {
+          "form": "Hombre de la marca",
+          "reason": "a calque"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dragoman.rank",
+      "english": {
+        "canonical": "Dragoman",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Dragoman\" (Crowns)."
+      },
+      "spanish": {
+        "preferred": "Dragomán",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dragoman"
+        ],
+        "forward_spanish_forms": [
+          "Dragomán"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A real Spanish word for the court interpreter.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Trujamán",
+          "reason": "same origin, rarer"
+        },
+        {
+          "form": "Intérprete",
+          "reason": "loses the Eastern title"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shieldbearer.rank",
+      "english": {
+        "canonical": "Shieldbearer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Shieldbearer\" (Crowns)."
+      },
+      "spanish": {
+        "preferred": "Portaescudos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shieldbearer"
+        ],
+        "forward_spanish_forms": [
+          "Portaescudos"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A transparent compound, so a verb+noun coinage (GUIDELINES \"Names\"); differs from Squire \"Escudero\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Escudero",
+          "reason": "Squire's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ansei.rank",
+      "english": {
+        "canonical": "Ansei",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Ansei\" (Crowns)."
+      },
+      "spanish": {
+        "preferred": "Ansei",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ansei"
+        ],
+        "forward_spanish_forms": [
+          "Ansei"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A native Redguard title (the sword-saints of T_Bk_DivadTheSingerTR), kept as core keeps Ashkhan.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "saharkhan.rank",
+      "english": {
+        "canonical": "Saharkhan",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Saharkhan\" (Shinathi)."
+      },
+      "spanish": {
+        "preferred": "Saharkhan",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Saharkhan"
+        ],
+        "forward_spanish_forms": [
+          "Saharkhan"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A native Shinathi title (\"The saharkhan is the leader of a Shinathi clan\", TR), kept as core keeps Ashkhan and Gulakhan.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "thane.rank",
+      "english": {
+        "canonical": "Thane",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Thane\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Thane",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thane"
+        ],
+        "forward_spanish_forms": [
+          "Thane"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A native Nord title; core already keeps it (\"Thane Minglumire\", bookskill_armorer1) and Spanish has no word for it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Barón",
+          "reason": "another title, used by the Hierophants"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "jarl.rank",
+      "english": {
+        "canonical": "Jarl",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Jarl\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Jarl",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Jarl"
+        ],
+        "forward_spanish_forms": [
+          "Jarl"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A native Nord title, the word Spanish history books use too; \"similar to Cyrodiil's own Counts\" but not one (T_Bk_PoliticalHierarchySkySHOTN).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Conde",
+          "reason": "the Hierophants' Count"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "magnate.rank",
+      "english": {
+        "canonical": "Magnate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Magnate\" (Great House Dres)."
+      },
+      "spanish": {
+        "preferred": "Magnate",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Magnate"
+        ],
+        "forward_spanish_forms": [
+          "Magnate"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word and cognate.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grand-magnate.rank",
+      "english": {
+        "canonical": "Grand Magnate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Grand Magnate\" (Great House Dres)."
+      },
+      "spanish": {
+        "preferred": "Gran magnate",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grand Magnate"
+        ],
+        "forward_spanish_forms": [
+          "Gran magnate"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): \"Grand X\" is \"Gran x\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "abolitionist.rank",
+      "english": {
+        "canonical": "Abolitionist",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Abolitionist\" (Twin Lamps)."
+      },
+      "spanish": {
+        "preferred": "Abolicionista",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Abolitionist"
+        ],
+        "forward_spanish_forms": [
+          "Abolicionista"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; replaces core's one Twin Lamps rank \"Lámpara gemela\" only where TD renames it.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "apostle.rank",
+      "english": {
+        "canonical": "Apostle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Apostle\" (Ordinators)."
+      },
+      "spanish": {
+        "preferred": "Apóstol",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Apostle"
+        ],
+        "forward_spanish_forms": [
+          "Apóstol"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grand-apostle.rank",
+      "english": {
+        "canonical": "Grand Apostle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Grand Apostle\" (Ordinators)."
+      },
+      "spanish": {
+        "preferred": "Gran apóstol",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grand Apostle"
+        ],
+        "forward_spanish_forms": [
+          "Gran apóstol"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): \"Grand X\" is \"Gran x\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "prosecutor.rank",
+      "english": {
+        "canonical": "Prosecutor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Prosecutor\" (Ordinators)."
+      },
+      "spanish": {
+        "preferred": "Fiscal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Prosecutor"
+        ],
+        "forward_spanish_forms": [
+          "Fiscal"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The office that prosecutes, and the Inquisition's own word for it; fits priest-soldiers who enforce Temple law.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Acusador",
+          "reason": "anyone who accuses"
+        },
+        {
+          "form": "Perseguidor",
+          "reason": "a pursuer"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gyrovague.rank",
+      "english": {
+        "canonical": "Gyrovague",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Gyrovague\" (Order of Itinerant Priests)."
+      },
+      "spanish": {
+        "preferred": "Giróvago",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gyrovague"
+        ],
+        "forward_spanish_forms": [
+          "Giróvago"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A real Spanish word: the wandering monk.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "robe-bearer.rank",
+      "english": {
+        "canonical": "Robe-Bearer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Robe-Bearer\" (Order of Itinerant Priests)."
+      },
+      "spanish": {
+        "preferred": "Portahábito",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Robe-Bearer"
+        ],
+        "forward_spanish_forms": [
+          "Portahábito"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A transparent compound, so verb+noun; \"hábito\" is the robe a religious takes. Singular, as \"portaestandarte\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Portatúnica",
+          "reason": "reads as a clothes hanger"
+        },
+        {
+          "form": "Togado",
+          "reason": "a judge"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "seeker.rank",
+      "english": {
+        "canonical": "Seeker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Seeker\" (Order of Itinerant Priests)."
+      },
+      "spanish": {
+        "preferred": "Buscador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Seeker"
+        ],
+        "forward_spanish_forms": [
+          "Buscador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The plain word; term finder.legacy keeps \"buscador\" for one who seeks, and Finder is \"Rastreador\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Rastreador",
+          "reason": "Finder's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mendicant.rank",
+      "english": {
+        "canonical": "Mendicant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Mendicant\" (Order of Itinerant Priests)."
+      },
+      "spanish": {
+        "preferred": "Mendicante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mendicant"
+        ],
+        "forward_spanish_forms": [
+          "Mendicante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real religious word (órdenes mendicantes); core's Class Pauper is \"Mendigo\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Mendigo",
+          "reason": "Class Pauper's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "marabout.rank",
+      "english": {
+        "canonical": "Marabout",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Marabout\" (Order of Itinerant Priests)."
+      },
+      "spanish": {
+        "preferred": "Morabito",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Marabout"
+        ],
+        "forward_spanish_forms": [
+          "Morabito"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real Spanish word for a marabout, a holy hermit.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Marabú",
+          "reason": "a bird"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wayfarer.rank",
+      "english": {
+        "canonical": "Wayfarer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Wayfarer\" (Order of Itinerant Priests)."
+      },
+      "spanish": {
+        "preferred": "Caminante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wayfarer"
+        ],
+        "forward_spanish_forms": [
+          "Caminante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word for one who goes on foot; differs from Traveller \"Viajero\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Viajero",
+          "reason": "Traveller's word"
+        },
+        {
+          "form": "Peregrino",
+          "reason": "Class Pilgrim's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spear-carrier.rank",
+      "english": {
+        "canonical": "Spear-Carrier",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Spear-Carrier\" (Companions)."
+      },
+      "spanish": {
+        "preferred": "Portalanzas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spear-Carrier"
+        ],
+        "forward_spanish_forms": [
+          "Portalanzas"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Verb+noun coinage; differs from Spearman \"Lancero\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Lancero",
+          "reason": "Spearman's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "axe-bearer.rank",
+      "english": {
+        "canonical": "Axe-Bearer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Axe-Bearer\" (Companions)."
+      },
+      "spanish": {
+        "preferred": "Portahachas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Axe-Bearer"
+        ],
+        "forward_spanish_forms": [
+          "Portahachas"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Verb+noun coinage, parallel to Portalanzas.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Hachero",
+          "reason": "a woodcutter"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shield-biter.rank",
+      "english": {
+        "canonical": "Shield-Biter",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Shield-Biter\" (Companions)."
+      },
+      "spanish": {
+        "preferred": "Muerdescudos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shield-Biter"
+        ],
+        "forward_spanish_forms": [
+          "Muerdescudos"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Verb+noun coinage; the berserker who bites his shield.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Mordedor de escudos",
+          "reason": "\"X de Y\" comes last"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hero.rank",
+      "english": {
+        "canonical": "Hero",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Hero\" (Companions)."
+      },
+      "spanish": {
+        "preferred": "Héroe",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hero"
+        ],
+        "forward_spanish_forms": [
+          "Héroe"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "harbinger.rank",
+      "english": {
+        "canonical": "Harbinger",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Harbinger\" (Companions)."
+      },
+      "spanish": {
+        "preferred": "Heraldo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Harbinger"
+        ],
+        "forward_spanish_forms": [
+          "Heraldo"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's applied Book row Great Harbingers \"Grandes heraldos\", and core's prose (\"blessed harbinger of this holy war\" is \"bendito heraldo\", bk_fivesongsofkingwulfharth). The Crowns' Herald, which wants the same word, waits on the owner.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Precursor",
+          "reason": "fits \"those who lead us through the darkness\", T_Bk_GreatHarbingersSHOTN, but renames the applied book \"Grandes heraldos\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "collaborator.rank",
+      "english": {
+        "canonical": "Collaborator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Collaborator\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Colaborador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Collaborator"
+        ],
+        "forward_spanish_forms": [
+          "Colaborador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "familiar.rank",
+      "english": {
+        "canonical": "Familiar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Familiar\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Familiar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Familiar"
+        ],
+        "forward_spanish_forms": [
+          "Familiar"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The same noun in Spanish, in both senses a Hierophant could mean: a mage's attendant spirit and a lay officer of a tribunal.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "river-guard.rank",
+      "english": {
+        "canonical": "River-Guard",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"River-Guard\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Guardarríos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "River-Guard"
+        ],
+        "forward_spanish_forms": [
+          "Guardarríos"
+        ],
+        "narrows": [
+          {
+            "term_id": "river.legacy",
+            "reason": "the River of the rank River-Guard is part of the coinage Guardarríos, not the Río of a place name."
+          }
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Verb+noun coinage, as \"guardabosques\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Guardia del río",
+          "reason": "\"X de Y\" comes last"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "symposiarch.rank",
+      "english": {
+        "canonical": "Symposiarch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Symposiarch\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Simposiarca",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Symposiarch"
+        ],
+        "forward_spanish_forms": [
+          "Simposiarca"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real Spanish form of the Greek title.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "count-convocator.rank",
+      "english": {
+        "canonical": "Count-Convocator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Count-Convocator\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Conde-convocador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Count-Convocator"
+        ],
+        "forward_spanish_forms": [
+          "Conde-convocador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A double title on the pattern of \"conde-duque\"; \"convocador\" is the real word for one who convokes. Lower case after the hyphen (DEC-0298).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Conde convocador",
+          "reason": "drops the double title"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hierophant-of-the-nibenay.rank",
+      "english": {
+        "canonical": "Hierophant of the Nibenay",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Hierophant of the Nibenay\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Hierofante del Nibenay",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hierophant of the Nibenay"
+        ],
+        "forward_spanish_forms": [
+          "Hierofante del Nibenay"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's applied rows: Faction \"Hierofantes del Niben\", MiscItem \"Dragones sobre el Nibenay\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "duke-of-the-nibenay.rank",
+      "english": {
+        "canonical": "Duke of the Nibenay",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Duke of the Nibenay\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Duque del Nibenay",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Duke of the Nibenay"
+        ],
+        "forward_spanish_forms": [
+          "Duque del Nibenay"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's applied rows: Faction \"Hierofantes del Niben\", MiscItem \"Dragones sobre el Nibenay\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "secutor.rank",
+      "english": {
+        "canonical": "Secutor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Secutor\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Secutor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Secutor"
+        ],
+        "forward_spanish_forms": [
+          "Secutor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A Latin title; Spanish uses the same form (the gladiator \"secutor\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Seguidor",
+          "reason": "loses the Latin of the whole ladder"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "inductor.rank",
+      "english": {
+        "canonical": "Inductor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Inductor\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Inductor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Inductor"
+        ],
+        "forward_spanish_forms": [
+          "Inductor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A Latin title; the same word exists in Spanish.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "registrar.rank",
+      "english": {
+        "canonical": "Registrar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Registrar\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Registrador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Registrar"
+        ],
+        "forward_spanish_forms": [
+          "Registrador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real office.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "auditor.rank",
+      "english": {
+        "canonical": "Auditor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Auditor\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Auditor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Auditor"
+        ],
+        "forward_spanish_forms": [
+          "Auditor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real office (a court's auditor).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "precantor.rank",
+      "english": {
+        "canonical": "Precantor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Precantor\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Precantor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Precantor"
+        ],
+        "forward_spanish_forms": [
+          "Precantor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's Latin coinage (praecantor); the Spanish form is the same.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Chantre",
+          "reason": "that is a precentor, a real choir office"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "praetor.rank",
+      "english": {
+        "canonical": "Praetor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Praetor\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Pretor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Praetor"
+        ],
+        "forward_spanish_forms": [
+          "Pretor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real Spanish form.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "exarch.rank",
+      "english": {
+        "canonical": "Exarch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Exarch\" (Imperial Curia)."
+      },
+      "spanish": {
+        "preferred": "Exarca",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Exarch"
+        ],
+        "forward_spanish_forms": [
+          "Exarca"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real Spanish form.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lookout.rank",
+      "english": {
+        "canonical": "Lookout",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Lookout\" (Sogat Dur-Gada)."
+      },
+      "spanish": {
+        "preferred": "Vigía",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lookout"
+        ],
+        "forward_spanish_forms": [
+          "Vigía"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's prose renders it so (\"I was posted on lookout\" is \"Estuve de vigía\", bk_mixedunittactics). \"Vigía\" also renders Watchman in TD's armor names, but Watchman is no rank, so DEC-0072 holds.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Atalaya",
+          "reason": "reads as the tower"
+        },
+        {
+          "form": "Centinela",
+          "reason": "Warder's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "troublemaker.rank",
+      "english": {
+        "canonical": "Troublemaker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Troublemaker\" (Sogat Dur-Gada)."
+      },
+      "spanish": {
+        "preferred": "Alborotador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Troublemaker"
+        ],
+        "forward_spanish_forms": [
+          "Alborotador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Bravucón",
+          "reason": "Bully's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "arsonist.rank",
+      "english": {
+        "canonical": "Arsonist",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Arsonist\" (Sogat Dur-Gada)."
+      },
+      "spanish": {
+        "preferred": "Incendiario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Arsonist"
+        ],
+        "forward_spanish_forms": [
+          "Incendiario"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Pirómano",
+          "reason": "a compulsion, not a rebel's job"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rebel.rank",
+      "english": {
+        "canonical": "Rebel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Rebel\" (Sogat Dur-Gada)."
+      },
+      "spanish": {
+        "preferred": "Rebelde",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rebel"
+        ],
+        "forward_spanish_forms": [
+          "Rebelde"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "saboteur.rank",
+      "english": {
+        "canonical": "Saboteur",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Saboteur\" (Sogat Dur-Gada)."
+      },
+      "spanish": {
+        "preferred": "Saboteador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Saboteur"
+        ],
+        "forward_spanish_forms": [
+          "Saboteador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grub.rank",
+      "english": {
+        "canonical": "Grub",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Grub\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Larva",
+        "inflections": [
+          "larvas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grub"
+        ],
+        "forward_spanish_forms": [
+          "Larva",
+          "larvas"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The Syndicate renames the recruit: \"here in the Syndicate, your name is %PCRank\" (TD join the Ja-Natta Syndicate). A grub is a larva; \"gusano\" is Worm's word in TD's creature names. TD's applied \"Farol de larvas\" (Grub Lantern) already writes the word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Gusano",
+          "reason": "Worm's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "peon.rank",
+      "english": {
+        "canonical": "Peon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Peon\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Bracero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Peon"
+        ],
+        "forward_spanish_forms": [
+          "Bracero"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): An unskilled hired hand; a word every dialect knows. Differs from Underling \"Peón\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Peón",
+          "reason": "Underling's word"
+        },
+        {
+          "form": "Jornalero",
+          "reason": "TD's card Laborer"
+        },
+        {
+          "form": "Gañán",
+          "reason": "looks too much like Ganapán"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "drudge.rank",
+      "english": {
+        "canonical": "Drudge",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Drudge\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Ganapán",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Drudge"
+        ],
+        "forward_spanish_forms": [
+          "Ganapán"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word for one who lives off rough errands and loads.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Esclavo",
+          "reason": "Thrall and the Class Slave"
+        },
+        {
+          "form": "Burro de carga",
+          "reason": "a phrase, not a badge"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cutthroat.rank",
+      "english": {
+        "canonical": "Cutthroat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Cutthroat\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Degollador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cutthroat"
+        ],
+        "forward_spanish_forms": [
+          "Degollador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The literal real word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Asesino",
+          "reason": "Assassin's word, though core's prose uses it loosely for cutthroats"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "driver.rank",
+      "english": {
+        "canonical": "Driver",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Driver\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Arriero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Driver"
+        ],
+        "forward_spanish_forms": [
+          "Arriero"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Inferred from the ladder, since no line describes the rank: with Peon, Drudge, Keeper and Taskmaster it is the one who drives the gang, and \"arriero\" is the driver every Mexican reader knows.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Conductor",
+          "reason": "a bus driver"
+        },
+        {
+          "form": "Negrero",
+          "reason": "a slaver, too strong"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "taskmaster.rank",
+      "english": {
+        "canonical": "Taskmaster",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Taskmaster\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Caporal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Taskmaster"
+        ],
+        "forward_spanish_forms": [
+          "Caporal"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The foreman of a gang, a word Mexico uses. \"Capataz\" goes to the Dres Overseer (applied card). Taskmasters promote and hear amends (TD Advancement, sr=7).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Capataz",
+          "reason": "Overseer's word; core's prose also calls Peryite \"el Capataz\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "underboss.rank",
+      "english": {
+        "canonical": "Underboss",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Underboss\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Subjefe",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Underboss"
+        ],
+        "forward_spanish_forms": [
+          "Subjefe"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word, on \"Jefe\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Lugarteniente",
+          "reason": "core's word for a chief lieutenant"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "boss.rank",
+      "english": {
+        "canonical": "Boss",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Boss\" (Ja-Natta Syndicate)."
+      },
+      "spanish": {
+        "preferred": "Jefe",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Boss"
+        ],
+        "forward_spanish_forms": [
+          "Jefe"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The lines say \"The Boss\" (\"everything you do, you do for The Boss\"); core's Kingpin is \"Patrón\" and Strongman \"Cacique\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Patrón",
+          "reason": "Kingpin's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hired-sword.rank",
+      "english": {
+        "canonical": "Hired Sword",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Hired Sword\" (Ra-Habi Company)."
+      },
+      "spanish": {
+        "preferred": "Espada a sueldo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hired Sword"
+        ],
+        "forward_spanish_forms": [
+          "Espada a sueldo"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): As core's Class \"Asesino a sueldo\"; differs from Hireling \"Secuaz\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Mercenario",
+          "reason": "the common word for Mercenary"
+        },
+        {
+          "form": "Secuaz",
+          "reason": "Hireling's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "caravan-guard.rank",
+      "english": {
+        "canonical": "Caravan Guard",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Caravan Guard\" (Ra-Habi Company)."
+      },
+      "spanish": {
+        "preferred": "Guardia de caravana",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Caravan Guard"
+        ],
+        "forward_spanish_forms": [
+          "Guardia de caravana"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Guard is \"guardia\" (DEC-0155).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "caravan-leader.rank",
+      "english": {
+        "canonical": "Caravan Leader",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Caravan Leader\" (Ra-Habi Company)."
+      },
+      "spanish": {
+        "preferred": "Jefe de caravana",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Caravan Leader"
+        ],
+        "forward_spanish_forms": [
+          "Jefe de caravana"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The set phrase.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Guía de caravana",
+          "reason": "Guide's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "free-merchant.rank",
+      "english": {
+        "canonical": "Free Merchant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Free Merchant\" (Ra-Habi Company)."
+      },
+      "spanish": {
+        "preferred": "Mercader libre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Free Merchant"
+        ],
+        "forward_spanish_forms": [
+          "Mercader libre"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's Class Merchant is \"Mercader\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Comerciante libre",
+          "reason": "Class Trader's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "merchant-captain.rank",
+      "english": {
+        "canonical": "Merchant Captain",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Merchant Captain\" (Ra-Habi Company)."
+      },
+      "spanish": {
+        "preferred": "Capitán mercader",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Merchant Captain"
+        ],
+        "forward_spanish_forms": [
+          "Capitán mercader"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A captain among the caravan's merchants; keeps \"Mercader\" from the rank below.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Capitán mercante",
+          "reason": "reads as a ship's captain"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "keyholder.rank",
+      "english": {
+        "canonical": "Keyholder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Keyholder\" (Ra-Habi Company)."
+      },
+      "spanish": {
+        "preferred": "Guardallaves",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Keyholder"
+        ],
+        "forward_spanish_forms": [
+          "Guardallaves"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A transparent compound, so verb+noun.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Llavero",
+          "reason": "a key ring"
+        },
+        {
+          "form": "Clavero",
+          "reason": "a real office, but obscure"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "digger.rank",
+      "english": {
+        "canonical": "Digger",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Digger\" (Imperial Archaeological Society)."
+      },
+      "spanish": {
+        "preferred": "Cavador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Digger"
+        ],
+        "forward_spanish_forms": [
+          "Cavador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "assistant.rank",
+      "english": {
+        "canonical": "Assistant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Assistant\" (Imperial Archaeological Society, Imperial Astrological Society, Imperial Geographical Society)."
+      },
+      "spanish": {
+        "preferred": "Ayudante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Assistant"
+        ],
+        "forward_spanish_forms": [
+          "Ayudante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The word every dialect knows; \"asistente\" is fine too but closer to the English.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Asistente",
+          "reason": "closer to the English than the pick"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "excavator.rank",
+      "english": {
+        "canonical": "Excavator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Excavator\" (Imperial Archaeological Society)."
+      },
+      "spanish": {
+        "preferred": "Excavador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Excavator"
+        ],
+        "forward_spanish_forms": [
+          "Excavador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "senior-excavator.rank",
+      "english": {
+        "canonical": "Senior Excavator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Senior Excavator\" (Imperial Archaeological Society)."
+      },
+      "spanish": {
+        "preferred": "Excavador principal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Senior Excavator"
+        ],
+        "forward_spanish_forms": [
+          "Excavador principal"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A senior post in a learned society.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Excavador sénior",
+          "reason": "an anglicism"
+        },
+        {
+          "form": "Excavador mayor",
+          "reason": "\"mayor\" is a spell grade"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "historian.rank",
+      "english": {
+        "canonical": "Historian",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Historian\" (Imperial Archaeological Society)."
+      },
+      "spanish": {
+        "preferred": "Historiador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Historian"
+        ],
+        "forward_spanish_forms": [
+          "Historiador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dean.rank",
+      "english": {
+        "canonical": "Dean",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Dean\" (Imperial Archaeological Society, Imperial Astrological Society, Imperial Geographical Society)."
+      },
+      "spanish": {
+        "preferred": "Decano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dean"
+        ],
+        "forward_spanish_forms": [
+          "Decano"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "custodian.rank",
+      "english": {
+        "canonical": "Custodian",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Custodian\" (Imperial Astrological Society)."
+      },
+      "spanish": {
+        "preferred": "Conserje",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Custodian"
+        ],
+        "forward_spanish_forms": [
+          "Conserje"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The entry job of the Astrological Society, as Digger and Porter are in the sister societies: the caretaker of the building. Differs from Keeper \"Custodio\" and from TD's \"Bastón del custodio\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Custodio",
+          "reason": "Keeper's word"
+        },
+        {
+          "form": "Cuidador",
+          "reason": "Class Caretaker's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "stargazer.rank",
+      "english": {
+        "canonical": "Stargazer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Stargazer\" (Imperial Astrological Society)."
+      },
+      "spanish": {
+        "preferred": "Miraestrellas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Stargazer"
+        ],
+        "forward_spanish_forms": [
+          "Miraestrellas"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A playful English word, so a verb+noun coinage.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Astrónomo",
+          "reason": "too plain"
+        },
+        {
+          "form": "Astrólogo",
+          "reason": "TD's Class Astrologer"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cosmologist.rank",
+      "english": {
+        "canonical": "Cosmologist",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Cosmologist\" (Imperial Astrological Society)."
+      },
+      "spanish": {
+        "preferred": "Cosmólogo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cosmologist"
+        ],
+        "forward_spanish_forms": [
+          "Cosmólogo"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "astromancer.rank",
+      "english": {
+        "canonical": "Astromancer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Astromancer\" (Imperial Astrological Society)."
+      },
+      "spanish": {
+        "preferred": "Astromante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Astromancer"
+        ],
+        "forward_spanish_forms": [
+          "Astromante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): \"-mancer\" is \"-mante\", as \"nigromante\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Astromántico",
+          "reason": "an adjective"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "surveyor.rank",
+      "english": {
+        "canonical": "Surveyor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Surveyor\" (Imperial Geographical Society)."
+      },
+      "spanish": {
+        "preferred": "Agrimensor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Surveyor"
+        ],
+        "forward_spanish_forms": [
+          "Agrimensor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word for a land surveyor.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Topógrafo",
+          "reason": "too modern"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cartographer.rank",
+      "english": {
+        "canonical": "Cartographer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Cartographer\" (Imperial Geographical Society)."
+      },
+      "spanish": {
+        "preferred": "Cartógrafo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cartographer"
+        ],
+        "forward_spanish_forms": [
+          "Cartógrafo"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "explorer.rank",
+      "english": {
+        "canonical": "Explorer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Explorer\" (Imperial Geographical Society)."
+      },
+      "spanish": {
+        "preferred": "Expedicionario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Explorer"
+        ],
+        "forward_spanish_forms": [
+          "Expedicionario"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's Class Scout is \"Explorador\", so the rank takes the word for a member of an expedition.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Explorador",
+          "reason": "Class Scout's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "navigator.rank",
+      "english": {
+        "canonical": "Navigator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Navigator\" (Imperial Geographical Society)."
+      },
+      "spanish": {
+        "preferred": "Navegante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Navigator"
+        ],
+        "forward_spanish_forms": [
+          "Navegante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Piloto",
+          "reason": "a ship's pilot"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "exterminator.rank",
+      "english": {
+        "canonical": "Exterminator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Exterminator\" (Ratcatchers Guild)."
+      },
+      "spanish": {
+        "preferred": "Desratizador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Exterminator"
+        ],
+        "forward_spanish_forms": [
+          "Desratizador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word for one who clears a place of rats; differs from Terminator \"Exterminador\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Exterminador",
+          "reason": "Terminator's word"
+        },
+        {
+          "form": "Fumigador",
+          "reason": "works with smoke"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "troubadour.rank",
+      "english": {
+        "canonical": "Troubadour",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Troubadour\" (Scenarists Guild)."
+      },
+      "spanish": {
+        "preferred": "Trovador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Troubadour"
+        ],
+        "forward_spanish_forms": [
+          "Trovador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; core's Class Bard is \"Bardo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "member.rank",
+      "english": {
+        "canonical": "Member",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Member\" (Bear Clan, Boar Snout Clan, Cold-Crow Clan, Dragon-Heart Clan, Fire-Hand Clan, Iron-Bone Clan, Silver-Blood Clan)."
+      },
+      "spanish": {
+        "preferred": "Miembro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Member"
+        ],
+        "forward_spanish_forms": [
+          "Miembro"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word. Core's Clanholder is \"Miembro del clan\", another string.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Socio",
+          "reason": "a club"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "applicant.rank",
+      "english": {
+        "canonical": "Applicant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Applicant\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Postulante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Applicant"
+        ],
+        "forward_spanish_forms": [
+          "Postulante"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's prose renders \"Applicants\" as \"quien se postule\" (DialogueInfo 11303305901732027041); differs from Aspirant \"Aspirante\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Aspirante",
+          "reason": "Aspirant's word"
+        },
+        {
+          "form": "Solicitante",
+          "reason": "paperwork"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rover.rank",
+      "english": {
+        "canonical": "Rover",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Rover\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Andariego",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rover"
+        ],
+        "forward_spanish_forms": [
+          "Andariego"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): One who is always on the move; TD's applied Npc row Roamer is \"Merodeador\", so Rover needs its own word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Merodeador",
+          "reason": "Roamer's word"
+        },
+        {
+          "form": "Vagabundo",
+          "reason": "a tramp"
+        },
+        {
+          "form": "Batidor",
+          "reason": "a scout"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lawkeeper.rank",
+      "english": {
+        "canonical": "Lawkeeper",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Lawkeeper\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Guardaleyes",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lawkeeper"
+        ],
+        "forward_spanish_forms": [
+          "Guardaleyes"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A transparent compound, so verb+noun, as \"guardabosques\"; differs from Lawman \"Letrado\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Guardián de la ley",
+          "reason": "\"X de Y\" comes last"
+        },
+        {
+          "form": "Letrado",
+          "reason": "Lawman's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lawspeaker.rank",
+      "english": {
+        "canonical": "Lawspeaker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Lawspeaker\" (Kingdom of the Reach)."
+      },
+      "spanish": {
+        "preferred": "Voz de la ley",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lawspeaker"
+        ],
+        "forward_spanish_forms": [
+          "Voz de la ley"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The Nord who recites the law (\"so esteemed a lawspeaker and rememberer\", T_Bk_RestlessNorthSHOTN_V1). No verb+noun form reads well, so \"X de Y\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Hablaleyes",
+          "reason": "do not read as Spanish"
+        },
+        {
+          "form": "Diceleyes",
+          "reason": "do not read as Spanish"
+        },
+        {
+          "form": "Vocal de la ley",
+          "reason": "Mouth's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "campfriend.rank",
+      "english": {
+        "canonical": "Campfriend",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Campfriend\" (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn)."
+      },
+      "spanish": {
+        "preferred": "Amigo del campamento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Campfriend"
+        ],
+        "forward_spanish_forms": [
+          "Amigo del campamento"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): On core's Clanfriend \"Amigo del clan\" and Hearthfriend \"Amigo del hogar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gatherer.rank",
+      "english": {
+        "canonical": "Gatherer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Gatherer\" (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn)."
+      },
+      "spanish": {
+        "preferred": "Recolector",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gatherer"
+        ],
+        "forward_spanish_forms": [
+          "Recolector"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "runner.rank",
+      "english": {
+        "canonical": "Runner",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Runner\" (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn)."
+      },
+      "spanish": {
+        "preferred": "Corredor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Runner"
+        ],
+        "forward_spanish_forms": [
+          "Corredor"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The plain word; TD's term for Broker is the whole phrase \"Corredor de bolsa\", and its note says a bare \"corredor\" reads as runner.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Mensajero",
+          "reason": "says more than the English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pathfinder.rank",
+      "english": {
+        "canonical": "Pathfinder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Pathfinder\" (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn)."
+      },
+      "spanish": {
+        "preferred": "Abrecaminos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pathfinder"
+        ],
+        "forward_spanish_forms": [
+          "Abrecaminos"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's prose renders \"pathfinder for expeditions\" as \"abro camino a las expediciones\" (DialogueInfo 1728370261377018807); verb+noun from it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Buscasendas",
+          "reason": "\"busca-\" already renders -seeker and -finder in TD's item names"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "knight-of-blank.rank",
+      "english": {
+        "canonical": "Knight of ___",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The blank rank 8 of the Cyrodiil Imperial Legion, \"Knight of ___\": the English shows the blank on purpose, so the Spanish keeps it."
+      },
+      "spanish": {
+        "preferred": "Caballero de ___",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Knight of ___"
+        ],
+        "forward_spanish_forms": [
+          "Caballero de ___"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's Cyrodiil Legion copies core's ladder but leaves rank 8 open, where core has \"Knight of the Garland\"; translate the frame and keep the three underscores, so the player sees what the English player sees. TD's Voice lines that greet a rank 8 player as \"Knight of the Garland\" take core's \"Caballero de la Guirnalda\" (TD 18659107242182429494, 2073827947556327800).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Caballero de la Guirnalda",
+          "reason": "the English shows a blank"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "porter.rank",
+      "english": {
+        "canonical": "Porter",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Porter\", in two senses: \"Portero\" in the kingdoms of Anvil, Kvatch and Sutch; \"Porteador\" in the Imperial Geographical Society. The rank string is the bare word in both, so no form tells them apart: the writer picks by faction."
+      },
+      "spanish": {
+        "preferred": "Portero",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "Porteador",
+            "reason": "the rank in the Imperial Geographical Society, another sense of the English word: the entry job of an expedition, beside Digger and Custodian in the sister societies; core's term pack-guar.creature already says \"porteador is a human porter\""
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Porter"
+        ],
+        "forward_spanish_forms": [
+          "Portero",
+          "Porteador"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): \"Portero\" in the kingdoms of Anvil, Kvatch and Sutch: inferred from the ladder, since no line describes the rank: it sits among court offices (Bailiff, Reeve, Intendant, Seneschal, Marshal) and above Auxiliary, so it is the keeper of the gate, a real court office in Spanish too (\"portero real\"). Same English, another sense than the explorers' Porter, as Novice has two. \"Porteador\" in the Imperial Geographical Society: the entry job of an expedition, beside Digger and Custodian in the sister societies; core's term pack-guar.creature already says \"porteador is a human porter\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Cargador",
+          "reason": "plainer, and a dock hand"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "companion.rank",
+      "english": {
+        "canonical": "Companion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Companion\", in two senses: \"Compañero\" in the Reachman clans (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn); \"Acompañante\" in the Courtesans Guild. The rank string is the bare word in both, so no form tells them apart: the writer picks by faction."
+      },
+      "spanish": {
+        "preferred": "Compañero",
+        "inflections": [
+          "Compañeros"
+        ],
+        "alternatives": [
+          {
+            "form": "Acompañante",
+            "reason": "the rank in the Courtesans Guild, another sense of the English word: the real word for a paid escort; the guild's Class is \"Cortesana\""
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Companion"
+        ],
+        "forward_spanish_forms": [
+          "Compañero",
+          "Acompañante",
+          "Compañeros"
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): \"Compañero\" in the Reachman clans (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn): the plain word, the rank above Campfriend. It shares the English of the faction \"Compañeros\", so it shares the Spanish. \"Acompañante\" in the Courtesans Guild: the real word for a paid escort; the guild's Class is \"Cortesana\". The Companions' armor names write the plural, as the faction does (\"Coraza de los Compañeros\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Camarada",
+          "reason": "a political ring"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "talhjolde-companion.book",
+      "english": {
+        "canonical": "Talhjolde Companion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The book The Talhjolde Companion: a companion as a guidebook."
+      },
+      "spanish": {
+        "preferred": "Guía",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Talhjolde Companion"
+        ],
+        "forward_spanish_forms": [
+          "Guía"
+        ],
+        "narrows": [
+          {
+            "term_id": "companion.rank",
+            "reason": "the Companion of this name is \"guía\", not the faction rank."
+          }
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5): TD's applied Book name \"Guía de los Talhjolde\": the book's Companion is a guidebook, not a fellow or the rank.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "yeth-grub.creature",
+      "english": {
+        "canonical": "Yeth-Grub",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Yeth-Grub creature."
+      },
+      "spanish": {
+        "preferred": "Gusano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Yeth-Grub"
+        ],
+        "forward_spanish_forms": [
+          "Gusano"
+        ],
+        "narrows": [
+          {
+            "term_id": "grub.rank",
+            "reason": "the Grub of this name is \"gusano\", not the faction rank."
+          }
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5): TD's applied Creature name \"Gusano yeth\": the creature is a worm, not the Ja-Natta recruit.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "staff-of-the-custodian.weapon",
+      "english": {
+        "canonical": "Staff of the Custodian",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The weapon Staff of the Custodian: a custodian as a guardian."
+      },
+      "spanish": {
+        "preferred": "custodio",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Staff of the Custodian"
+        ],
+        "forward_spanish_forms": [
+          "custodio"
+        ],
+        "narrows": [
+          {
+            "term_id": "custodian.rank",
+            "reason": "the Custodian of this name is \"custodio\", not the faction rank."
+          }
+        ]
+      },
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5): TD's applied Weapon name \"Bastón del custodio\": the staff's Custodian is a guardian, not the Astrological Society's caretaker (Fable's triage names the staff as the reason the rank takes another word).",
+      "provenance": "documented",
+      "rejected": [],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],
