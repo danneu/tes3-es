@@ -456,6 +456,29 @@ are the orchestrator's, not the writers':
    run after C15's cell rows, since a sign names its cell verbatim
    (DEC-0333).
 
+## Mainland
+
+The same pass for `tamriel-rebuilt` (TR_Mainland), prepared on
+2026-11-30. Each item's row goes to that layer's `names` table, and the
+dry run is `nix develop -c just batch-apply-dry tamriel-rebuilt <file>`.
+What differs from TD:
+
+- TD binds as core does: a TD row in `applied_names` or a TD term in
+  `term_reasons` is followed, as "Settled in earlier waves" says.
+- `c14-tr-people` holds the NPC names that are only a person's name
+  ("Mohryl Daranith"). A script prewrote each as its English, so only the
+  verifier runs: it translates what is not a bare name (a byname, a
+  title, a common word) and passes the rest.
+- `c14-tr-places` holds the keys and the names that name a Mainland
+  cell. The orchestrator proposes they run after C15's Mainland cell rows
+  and take the cell's words, as prose and signs do (DEC-0014, DEC-0333);
+  the owner decides.
+- The position-marker books (mesh `tr\tr_editormarker_*.nif`, most
+  `TR_*_MARK_*`) are in no chunk: no player sees them, but their cells
+  place them, so DEC-0662's guard needs the owner first.
+- Mainland's own two factions are in the names chunks; their five ranks
+  run later under the rank addendum below.
+
 ## Faction ranks (step 5)
 
 This is step 5's addendum. A `c14-td-ranks` chunk holds TD's faction rank

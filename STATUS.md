@@ -82,40 +82,20 @@ both tamriel-rebuilt and tamriel-rebuilt-factions. Each header's author
 is over the header's 32 bytes, so each layer needs a `[mod] author` as
 pfp's has. `cell-names` holds each cell name part to its chain's Spanish
 (TOOL-0650); Mainland's 68 shared parts wait for
-plan/261126-1044/C15's rows. A mod layer's `lint` holds its own Spanish
-to every ancestor's terms (TOOL-0651). A mod layer's run checks its whole
-game's spoken links against the English (TOOL-0652). The TR set loads
-after PfP and before Expansion Delay (`[mod] before`, TOOL-0655), and
-its run judges each record it writes with any bundle layer, and DEC-0176
-on the whole set (TOOL-0656). Each install's checks judge the order its
-player loads: the bundle loads its riders after Expansion Delay, core's
-zip notes tell a zip player the same, and the TR head's run judges each
-bundle pair the TR install reverses (TOOL-0658). The TR set's
+plan/261126-1044/C15's rows. The TR set loads after PfP and before
+Expansion Delay (TOOL-0655, TOOL-0658). The TR set's
 `layer-clash` finds 20 clashes, none with a verdict yet: TD with PfP on 10 lines and 2 factions, TD with
 Expansion Delay on 4 Solstheim lines, Factions with PfP on 2 lines and 2
 factions. Write their `clash-keep` rows once the drafts ship every
 record E15 counts (plan/261126-1044/FU22). A new TR version is pinned
-with `just mod-pin` while the outgoing file is still in place: it
-reports each string the version changes, adds or removes with the
-outgoing Spanish, and batch items carry that evidence (TOOL-0657). A mod
-layer's batch chunk stops at a size budget, so a large shared name, such
-as TD's `Book:<Placeholder>`, is a chunk of its own (TOOL-0660). TD's
-developer names no player sees (`<Placeholder>`, `<Template>`,
-`<Deprecated>` and a few more) are `unseen:` rows of its `names` table,
-kept in English, and its build stops if its cells or a child's place one
-outside the test cells (TOOL-0661). Their records' other text (book
-templates, rank names) stays English too, and TD's news scripts that name
-unused slots are pinned in its `unseen-keep` file; re-read them at each
-pin of the set (TOOL-0663). TD's armor "Dummy Decapitation"
-stays in the pass: Mainland's dead Borgas Too-Sure carries it. Next:
-plan/261126-1044/C14; its brief,
+with `just mod-pin` (TOOL-0657). TD's developer names no player sees
+are `unseen:` rows of its `names` table (TOOL-0661, TOOL-0663).
+Next: plan/261126-1044/C14; its brief,
 `docs/briefs/20261129-c14-names-brief.md`, lists the steps in "The
-run's order". TD's names ran as a pilot, then in waves of about 40
-chunks, each from its family shortlist (`just families`, TOOL-0667)
-with its terms settled before the next. Waves 1 to 4 (RUN-A426 to
-RUN-A429) are applied with their terms and the owner's rulings, which
-the brief records; their names fit their lists (TOOL-0666). Waves 3
-and 4's other "coins:" notes are not yet terms.
+run's order" and what Mainland changes ("Mainland"). TD's names ran
+as a pilot, then in waves of about 40 chunks (RUN-A425 to RUN-A429),
+each from its family shortlist (TOOL-0667); waves 3 and 4's other
+"coins:" notes are not yet terms.
 Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
 C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
 texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
@@ -135,12 +115,24 @@ takes a tool change that lets `topics` accept a declared same-master
 fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
-The C14 TD names are done, save the activator chunks that wait on C15.
-Step 5 is applied (`c14-td-ranks`, RUN-A430): 482 rank names on 63
-factions, from TD's `*.rank` terms (Fable's triage and the owner's
-rulings, 2026-11-30). Old Ebonheart is "Vieja Ebonheart" (TD term
-`old-ebonheart.place`): C15's cell rows must use the same form. The
-doc's task ledger holds the rest.
+The C14 TD names are done, ranks too (RUN-A430), save the activator
+chunks that wait on C15. Old Ebonheart is "Vieja Ebonheart" (TD term
+`old-ebonheart.place`): C15's cell rows must use the same form.
+Mainland's names are extracted, not launched (2026-11-30; no Activator,
+no cell): `c14-tr-names.000`-`115` (4,562 items; launch with
+`tmp/runs/c14-tr-w1`, `-w2`, `-w3.args.json`), `c14-tr-people.000`-`117`
+(7,550 bare personal names, prewritten as their English;
+`c14-tr-people1` to `3.args.json`, verifiers only) and `c14-tr-places.000`-`025`
+(1,040 keys and names of a Mainland cell; `c14-tr-places.args.json`).
+Shared English and named sets keep one chunk
+(`tmp/batches/c14-tr.together.tsv`). Before launch, the owner decides:
+the places after C15's cell rows or now; the 375 marker books
+(`c14-tr-markers.strings.tsv`, mesh `tr_editormarker_*`) as `unseen:`
+rows, which TOOL-0661's guard refuses while cells place them; and the
+Mainland terms that `tmp/batches/c14-tr-names.families.tsv` proposes.
+Mainland has no terms yet, so approved terms need a fresh extract.
+Factions adds four names (a door, three marker activators) and no rank;
+Mainland's own factions are two, with five ranks.
 
 ## Open owner calls
 
