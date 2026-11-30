@@ -107,6 +107,16 @@ class SpellBatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'duplicate'):
             sb.inspect(self.allow, self.skip, [self.batch, second])
 
+    def test_names_that_differ_only_in_case_are_two_targets(self) -> None:
+        def name(english: str) -> dict[str, Any]:
+            return dict(type='names', id=f'Armor:{english}', field='name',
+                        es_new='errata', meta=dict(english=english))
+        self.write([name('Iron Boots'), name('Iron boots')])
+        sb.inspect(self.allow, self.skip, [self.batch])
+        self.write([name('Iron Boots'), name('Iron Boots')])
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            sb.inspect(self.allow, self.skip, [self.batch])
+
     def test_malformed_and_unsupported_items(self) -> None:
         cases: list[Any] = [[], {}, [None], [dict(self.item(), es_new=None)],
                             [dict(self.item(), field='name')], [dict(self.item(), scope='other')],

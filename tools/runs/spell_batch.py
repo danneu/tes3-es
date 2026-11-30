@@ -38,6 +38,9 @@ SCRIPTS: tuple[tuple[str, str], ...] = (('DialogueInfo', 'script_text'), ('Scrip
 # script among them (tools/mods/batch.py, read whole); another type may bring
 # any field.
 LITERAL = ':literal'
+# A mod layer's `names` item: one row of the layer's names table
+# (tools/mods/batch.py).
+NAMES = 'names'
 DIALOGUE_FIELDS: tuple[str, ...] = ('text', 'script_text', 'text' + LITERAL,
                                     'script_text' + LITERAL)
 
@@ -125,6 +128,10 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
                 # A mod layer's literal items share a field; the English
                 # literal tells them apart (tools/mods/batch.py).
                 key += (str(item.get('meta', {}).get('english', '')),)
+            if ref['type'] == NAMES:
+                # A names item's id is an English name, not a record id: two
+                # names that differ only in case are two rows of the table.
+                key += (ref['id'],)
             if key in seen:
                 raise ValueError(f'duplicate batch target: {ref}')
             seen.add(key)
