@@ -1,0 +1,41 @@
+# family	spanish	english	note
+Container	caldero grande de hierro	Large Iron Cauldron | Large Iron Couldron	One object: TD's T_GlbCom_Cauldron_Human reuses core's mesh o\contain_couldron10.nif under the corrected spelling of core's "Couldron".
+Container	colmena	Bee Hive | Beehive	One thing spelled two ways: the High Rock hives (T_HrBre_Set_Beehive_01-04) and the Skyrim hives (T_SkyNor_Set_Beehive01-02).
+Container	veta de diamantes	Diamond | Raw Diamond	One thing: TD's T_Mw_Mine_OrePyDiamnd01-07 is a diamond rock holding core's random_diamond list, as core's rock_diamond_01-07 does; "Raw" only marks the rock. Owner's ruling 2026-11-30.
+Door	portón	Gate | Gate Door	T_Imp_Legion_GateDoor_01 is the swinging leaf of the Legion town gates (Firewatch, Helnim; no destination): a gate, which Spanish calls "portón" with or without "door". Owner's ruling 2026-11-30.
+Door	puerta del sótano	Basement Door | Cellar Door	Basement and cellar are both "sótano"; "bodega" would claim a wine store the records do not show. Owner's ruling 2026-11-30.
+Spell	beso de dibella	Dibella's Kiss | Kiss of Dibella	One phrase in two word orders; the English itself puts two spells under "Dibella's Kiss" (T_Imp_Res_BlessingWDib, T_Nor_Res_RilmsCure), so Spanish cannot tell them apart either.
+Spell	curación	Heal | Healing	"Healing" is a creature spell (T_Cr_Res_WelkyndSpHeal, Welkynd Spirit only) that no spell list shows the player. Owner's ruling 2026-11-30.
+Spell	protección de mauloch	Mauloch's Protection | Mouloch's Protection	A typo twin: T_Ogr_Pow_Ethereal "Mouloch's" and T_Ogr_Pow_Mauloch have the same effects (Resist Magicka 50, Sanctuary 50, 30 s).
+Spell	toque vampírico	Vampire Touch | Vampiric Touch	No TD or TR record gives or sells T_Com_Mys_VampiricTouch, so a player never holds both. Owner's ruling 2026-11-30.
+item	amuleto confineño	Reachman Amulet | Reachmen Amulet	Singular and plural of one name: T_Rea_Ep_AmuletBone_01-02 "Reachmen" and T_Rea_Ep_AmuletWood_01 "Reachman" are all Reach amulets.
+item	bandeja de concha	Shell Platter | Shellware Platter	Shell and Shellware are one material, as core's Silverware is "de plata"; the sets differ by culture (T_Arg_/T_He_ against T_QyC_), not by name.
+item	bandeja de ébano	Ebonware Platter | Ebony Platter	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	candelabro de ébano	Ebonware Candlestick | Ebony Candlestick	Ebony and Ebonware are one material: the Dunmer lit candlesticks (Light T_De_EbonyCandle*) and the Imperial misc one (T_Imp_EbonCandlestick_01).
+item	casco coloviano de acero	Colovian Steel Helm | Colovian Steel Helmet	Helm and Helmet are one word in Spanish: T_Imp_ColSteel_Helm_01/05 and T_Imp_ColSteel1_Helm_01-04 share meshes and icons.
+item	casco de acero	Steel Helm | Steel Helmet	Helm and Helmet are one word in Spanish: TD's Redguard T_Rga_Steel_Helm_01 beside core's steel_helm.
+item	casco de mananauta	Mananaut Helm | Mananaut Helmet	Helm and Helmet are one word in Spanish: T_Imp_Mananaut_Helm_01 and _02 are two variants of one helmet.
+item	casco de vidrio	Glass Helm | Glass Helmet	Helm and Helmet are one word in Spanish: TD's Altmer T_He_AltmerGlass_Helm_02-03 beside core's glass_helm.
+item	casco integral de vidrio	Glass Closed Helm | Glass Closed Helmet	Helm and Helmet are one word in Spanish: T_De_Glass_Helm_Closed_01 and T_He_AltmerGlass_Helm_01 have the same stats.
+item	casco nórdico antiguo	Ancient Nord Helm | Ancient Nord Helmet	Helm and Helmet are one word in Spanish: T_Nor_Ancient_Helm_01-03 are one set with the same stats.
+item	cinturón de pendenciero	Brawler Belt | Brawler's Belt	The same name with and without the genitive: TD's T_Imp_Et_BeltCol_Brawler beside core's brawlers_belt.
+item	cuchara de ébano	Ebonware Spoon | Ebony Spoon	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	cuchillo de ébano	Ebonware Knife | Ebony Knife	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	cuenco de concha	Shell Bowl | Shellware Bowl	Shell and Shellware are one material, as core's Silverware is "de plata"; the sets differ by culture (T_Arg_/T_He_ against T_QyC_), not by name.
+item	cuenco de plata	Silver Bowl | Silverware Bowl	Core already names Silverware "de plata" (misc_imp_silverware_bowl); TD's Silver Bowl is the same material.
+item	cuenco de vidrio azul	Blue Glass Bowel | Blue Glass Bowl	A typo twin: T_De_BlueGlassBowel_01 and T_De_BlueGlassBowl_01 share mesh, icon, weight and value.
+item	cuenco de ébano	Ebonware Bowl | Ebony Bowl	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	escudo nórdico antiguo	Ancient Nord Shield | Ancient Nordic Shield	Nord and Nordic are both "nórdico": T_Nor_Ancient_Shield and T_Nor_Ancient_Shield_01 are two shields of one name.
+item	guantelete der. coloviano de acero	Colovian Steel Right Bracer | Colovian Steel Right Gauntlet	T_Imp_ColSteel1_BracerR_02 is a gauntlet behind the English "Bracer" (see its _note): gauntlet mesh and icon, and its left pair is named "Left Gauntlet".
+item	jarro de plata	Silver Pitcher | Silverware Pitcher	Core already names Silverware "de plata" (misc_imp_silverware_pitcher); TD's Silver Pitcher is the same material.
+item	jarrón de plata	Silver Vase | Silverware Vase	Core names Silverware "de plata"; the Nord T_Nor_SilverVase_01-02 and the Imperial T_Imp_SilverWareVase_01 are the same material.
+item	plato de plata	Silver Plate | Silverware Plate	Core already names Silverware "de plata" (misc_imp_silverware_plate_01-03); TD's Silver Plate is the same material.
+item	plato de ébano	Ebonware Plate | Ebony Plate	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	platón de plata	Silver Dish | Silverware Dish	Core names Silverware "de plata"; the Breton T_Bre_SilverDish_01 and the Imperial T_Imp_SilverWareDish_01-02 are the same material.
+item	poción de levitación barata	Cheap Potion of Levitation | Cheap Rising Force Potion	One potion: T_Nor_Potion_Levitation_C has the effect and price of core's p_levitation_c (Levitate 8 for 15 s, value 15).
+item	rosa de sanguine	Sanguine Rose | Sanguine's Rose	One artifact in three records: the weapon T_Dae_UNI_SanguineRose and the clothing T_Dae_UNI_SanguineRose_01 share the enchantment T_Use_SanguineRose, and the misc T_Dae_UNI_SanguinesRose shares the clothing's mesh.
+item	sartén	Frypan | Pan	TD uses the two words for one utensil: "Iron Pan" has the id T_Com_FrypanIron_01. Owner's ruling 2026-11-30.
+item	sello del príncipe juilek	Prince Juilek's Seal | Prince Juliek's Seal	A typo twin: T_Imp_UNI_PrinceJuilekSeal and T_Imp_UNI_PrinceJuliekSeal share mesh, icon, weight and value.
+item	taza de ébano	Ebonware Cup | Ebony Cup	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	tenedor de ébano	Ebonware Fork | Ebony Fork	Ebony and Ebonware are one material, as core's Silverware is "de plata": the Dunmer set (T_De_Ebony_*) and the Imperial set (T_Imp_Ebon*).
+item	vasija de plata	Silver Pot | Silverware Pot	Core names Silverware "de plata"; the Breton T_Bre_SilverPot_01 and the Imperial T_Imp_SilverWarePot_01-02 are the same material.

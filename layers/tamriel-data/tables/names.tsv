@@ -317,7 +317,7 @@ Spell	Greater Summon Hunger	Invocar devorador mayor
 Spell	Greater Summon Skeleton	Invocar esqueleto mayor	
 Spell	Greater Summon Flame Atronach	Invocar atronach de fuego mayor	
 Spell	Greater Summon Frost Atronach	Invocar atronach de hielo mayor	
-Spell	Lesser Summon Bonewalker	Invocar andahuesos menor	
+Spell	Lesser Summon Bonewalker	Invocar andahuesos inferior	TD's T_Com_Cnj_SummonHellHound summons core's least bonewalker, whose own spell is "Invocar andahuesos menor"; two TR merchants sell TD's, so a player can own both, and a distinct name keeps the spell list readable at the cost of TD's menor/mayor pattern. Owner's ruling 2026-11-30.
 Spell	Greater Summon Scamp	Invocar bribón mayor	
 Spell	Lesser Summon Clannfear	Invocar clannfear menor	
 Spell	Lesser Summon Bonelord	Invocar señor de los huesos menor	
@@ -465,7 +465,7 @@ Spell	Energize	Energizar
 Spell	Ewer of Purity	Aguamanil de pureza	
 Spell	Feeble Blade	Espada endeble	
 Spell	Husk of the Fiery Ward	Cáscara del amparo ígneo	
-Spell	Frenzy	Frenesí	
+Spell	Frenzy	Furor	T_Com_Res_Frenzy fortifies Mercantile, not a rage; "Frenesí" is core's orc Berserk (orc_beserk), "Furia" Rage's and "Enfurecer" the effect's. Owner's ruling 2026-11-30.
 Spell	Shimmer of the Frosty Ward	Centelleo del amparo gélido	
 Spell	Whim of the Grand Warding	Capricho de la gran protección	
 Spell	Heal	Curación	
@@ -953,7 +953,7 @@ MiscItem	Manufactured Knife	Cuchillo de fábrica
 MiscItem	Manufactured Plate	Plato de fábrica	
 MiscItem	Manufactured Platter	Bandeja de fábrica	
 MiscItem	Manufactured Spoon	Cuchara de fábrica	
-MiscItem	Stein	Jarra de cerveza	
+MiscItem	Stein	Jarra de gres	T_Bre_Nrm_Stein_01 is a Nord stoneware stein, apart from the Beer Mug ("Jarra de cerveza", T_Com_Tankard_01); TD's Stoneware is "gres" ("Vasija de gres"). Owner's ruling 2026-11-30.
 MiscItem	A Crow Takes Flight	Un cuervo alza el vuelo	
 MiscItem	Father and Son	Padre e hijo	
 MiscItem	Lady Dorian Flyte	Lady Dorian Flyte	
@@ -1891,7 +1891,7 @@ Weapon	Hoe	Azadón
 Weapon	Pitch Fork	Horca	
 Weapon	Scythe	Guadaña	T_Com_Farm_Scythe_01 is a farm scythe (pc_scythe_01.nif); core's "segadora" names its -scythe dai-katanas (W_Daikatana.nif), not the tool.
 Weapon	Shovel	Pala	
-Weapon	Sledgehammer	Mazo	
+Weapon	Sledgehammer	Almádena	T_Com_Farm_Sledgehammer_01 is a two-handed weapon of weight 12, apart from the misc Mallet ("Mazo", weight 2); "almádena" is the Spanish sledgehammer. Owner's ruling 2026-11-30.
 Weapon	Trowel	Desplantador	T_Com_Farm_Trovel_01 sits with TD's farm tools, so the garden trowel (desplantador), not the mason's llana.
 Weapon	Gold Dagger	Daga de oro	
 Weapon	Lucky Gold Dagger	Daga de oro de la suerte	
@@ -3344,7 +3344,7 @@ Container	Sulphur Firedot	Chispa azufrada
 Container	Sweedledee	Sweedledee	
 Container	Trefoil	Trébol	
 Container	Verdigris Navel	Ombligo cardenillo	
-Container	Wood Blewit	Pie azul	
+Container	Wood Blewit	Pie violeta	The blewit (Lepista nuda), Spanish "pie violeta"; Bluefoot keeps "Pie azul", another mushroom (T_Mw_Flora_Bluefoot*). Owner's ruling 2026-11-30.
 Container	Worm Wheat	Trigo de gusano	
 Container	Wrothgarian Grape	Uva de Wrothgar	
 Container	Field Yellowgill	Lámina amarilla de campo	
@@ -5803,7 +5803,7 @@ Ingredient	Widow Kiss Powder	Polvo de beso de viuda
 Ingredient	Wine Cap Stropharia	Estrofaria vinosa	
 Ingredient	Wisp Stalks	Tallos de fuego fatuo	
 Ingredient	Woad Seeds	Semillas de glasto	
-Ingredient	Wood Blewit	Pie azul	
+Ingredient	Wood Blewit	Pie violeta	The blewit (Lepista nuda), Spanish "pie violeta"; T_IngFlor_WoodBlewit_01 differs from Bluefoot ("Pie azul", T_IngFlor_Bluefoot_01) in weight, value and effects. Owner's ruling 2026-11-30.
 Ingredient	Worm Wheat Tufts	Manojos de trigo de gusano	
 Ingredient	Worm Wheat Incense	Incienso de trigo de gusano	
 Ingredient	Wormwood Leaves	Hojas de ajenjo	
