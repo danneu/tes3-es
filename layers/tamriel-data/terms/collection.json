@@ -3909,7 +3909,7 @@
         "aliases": [
           "Bone Long Bow",
           "Bone Short Bow",
-          "Bone Knife",
+          "Ynesai Bone Knife",
           "Bone Throwing Star"
         ],
         "inflections": [],
@@ -3931,7 +3931,7 @@
           "Bone Arrow",
           "Bone Long Bow",
           "Bone Short Bow",
-          "Bone Knife",
+          "Ynesai Bone Knife",
           "Bone Throwing Star"
         ],
         "forward_spanish_forms": [
@@ -3941,7 +3941,7 @@
           "óseas"
         ]
       },
-      "rationale": "Owner, 2026-11-29, after a Fable second opinion: plain Bone on a weapon is \"óseo/a\", as core's \"Guardián óseo\". Core renders Bonemold \"de hueso\" in every name, so \"Flecha de hueso\" would name two arrows. Bonemold stays \"de hueso\"; other plain Bone names keep \"hueso\". Wenbone is \"óseo/a wen\" (wenbone.material). Trollbone names whose bone it is, so it stays \"de hueso de troll\", as core's Nordic Trollbone armor (\"Coraza nórdica de hueso de troll\"): \"Garrote nórdico de hueso de troll\".",
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: plain Bone on a weapon is \"óseo/a\", as core's \"Guardián óseo\". Core renders Bonemold \"de hueso\" in every name, so \"Flecha de hueso\" would name two arrows. Bonemold stays \"de hueso\"; other plain Bone names keep \"hueso\". Wenbone is \"óseo/a wen\" (wenbone.material). Trollbone names whose bone it is, so it stays \"de hueso de troll\", as core's Nordic Trollbone armor (\"Coraza nórdica de hueso de troll\"): \"Garrote nórdico de hueso de troll\". The Ynesai Iron Bone Knife names two materials, so each takes \"de\": \"Cuchillo de hierro y hueso ynesai\" (owner, 2026-11-29).",
       "provenance": "documented",
       "rejected": [
         {
@@ -3950,7 +3950,7 @@
         },
         {
           "form": "de hueso tallado",
-          "reason": "adds a word the English lacks and overruns the 31-character limit"
+          "reason": "adds a word the English lacks"
         }
       ],
       "decision_refs": [],
@@ -6068,11 +6068,9 @@
         "sense": "The Ruthless grade of weapons."
       },
       "spanish": {
-        "preferred": "despiadado",
+        "preferred": "cruel",
         "inflections": [
-          "despiadada",
-          "despiadados",
-          "despiadadas"
+          "crueles"
         ],
         "alternatives": [],
         "unclassified": []
@@ -6083,15 +6081,18 @@
           "Ruthless"
         ],
         "forward_spanish_forms": [
-          "despiadado",
-          "despiadada",
-          "despiadados",
-          "despiadadas"
+          "cruel",
+          "crueles"
         ]
       },
-      "rationale": "C14 wave 2: \"despiadado/a\" after the head.",
+      "rationale": "Owner, 2026-11-29 (C14 wave 2 follow-up): \"Bastón cruel de vidrio de la guerra\": \"despiadado\" put the Ruthless Glass Staff of War over its 277 px repair list.",
       "provenance": "documented",
-      "rejected": [],
+      "rejected": [
+        {
+          "form": "despiadado",
+          "reason": "over budget on the one TD name that has it"
+        }
+      ],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],
@@ -11010,6 +11011,129 @@
       "rationale": "C14 wave 2: \"Nidada\".",
       "provenance": "documented",
       "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mace.plant",
+      "english": {
+        "canonical": "Mace Shrub",
+        "aliases": [
+          "Mace Fruit"
+        ],
+        "inflections": [],
+        "sense": "The mace shrub of Hammerfell (T_Ham_Flora_MaceShrub*) and its fruit (T_IngFlor_MaceFruit_01)."
+      },
+      "spanish": {
+        "preferred": "de maza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mace Shrub",
+          "Mace Fruit"
+        ],
+        "forward_spanish_forms": [
+          "de maza"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2 follow-up): Mace is the weapon, \"Arbusto de maza\", \"Fruta de maza\": the fruit keeps a BluntWeapon skill field and its icon a spiked crown, and nutmeg is already \"Muscat\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "macis",
+          "reason": "the spice sense; TD names nutmeg Muscat (T_IngSpice_Muscat_01)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fruit.food",
+      "english": {
+        "canonical": "Fruit",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The \"<X> Fruit\" ingredients and foods (Mace Fruit, Tigara Fruit, Passion Fruit, Palm Fruit)."
+      },
+      "spanish": {
+        "preferred": "fruta",
+        "inflections": [
+          "frutas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fruit"
+        ],
+        "forward_spanish_forms": [
+          "fruta",
+          "frutas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2 follow-up): Fruit is \"fruta\", the everyday word for an edible fruit: \"Fruta de maza\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "fruto",
+          "reason": "the botanical or figurative word; a food item is \"fruta\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "biting-pains.enchantment",
+      "english": {
+        "canonical": "Biting Pains",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Biting Pains items (T_Imp_Legion_Broadsword_Biting, T_Com_Steel_Greaves_BitingPains)."
+      },
+      "spanish": {
+        "preferred": "las punzadas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Biting Pains"
+        ],
+        "forward_spanish_forms": [
+          "las punzadas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2 follow-up): \"Espada ancha de las punzadas\", \"Grebas de las punzadas\": the English \"the\" keeps its article (DEC-0665), and \"punzadas\" carries the biting pain in one word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "dolores punzantes",
+          "reason": "\"de los dolores punzantes\" is over the broadsword's 273 px list"
+        }
+      ],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],

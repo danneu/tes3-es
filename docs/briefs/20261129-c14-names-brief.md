@@ -193,7 +193,8 @@ carries them. The owner's rulings on it (2026-11-29):
   not take it.
 - Plain Bone on a weapon is "óseo/a": "Flecha ósea", "Arco largo óseo",
   "Arco corto óseo", "Cuchillo óseo ynesai", "Estrella arrojadiza ósea
-  ynesai", and "Cuchillo óseo de hierro ynesai" for the Iron Bone Knife.
+  ynesai", and "Cuchillo de hierro y hueso ynesai" for the Iron Bone Knife, whose two
+  materials both take "de".
   Bonemold stays "de hueso" everywhere, as core has it.
 
 Wave 2 (RUN-A427) added TD terms for its weapons, plants and fungi. The

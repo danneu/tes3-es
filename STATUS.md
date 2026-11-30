@@ -53,7 +53,9 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
   and the layer's own header.
 - TD's `lint` holds no name to a pixel budget (plan/261126-1044/FU17),
   so C14's overlong names were caught only by hand: wave 2's verified
-  files still held eight names over their list.
+  files still held eight names over their list. The owner approved the
+  check, reused by the batch dry run, and a pre-wave family-word
+  shortlist; both come before wave 3.
 
 ### Vanilla engine support
 
@@ -130,13 +132,13 @@ and so are its held names. Wave 2 (weapons and containers,
 `c14-td-w2.000`-`039`, RUN-A427) is applied with its terms and the
 owner's rulings; the brief records them, the "of <abstract noun>"
 article rule among them (its DECISIONS entry waits for the owner).
-Left from wave 2: core's Silver Staff of Reckoning becomes "Bastón de
-plata del ajuste de cuentas" in a core commit of its own, with the
-Reckoning term moved from TD to core; and two held names in
-`tmp/batches/c14-td-w2held.verified.json`: Mace Shrub (no record or
-text settles the weapon "maza" against the spice "macis") and "Sword of
-Sunken Gods' Awakening" (318 px against the 273 px quick-key list, with
-no rung that fits). Next: wave 3, re-extracted with prefix
+Wave 2's held names and the owner's follow-up rulings are applied
+(Mace Shrub "Arbusto de maza", with Mace "maza", Fruit "fruta" and
+Biting Pains "las punzadas" as TD terms). Wave 3 waits on two
+tooling items the owner approved: a pixel-width check in TD's `lint`,
+reused by the batch dry run, which closes FU17; and a pre-wave
+shortlist of family words. Structured "coins:" notes wait until a wave
+has run with that shortlist. Then wave 3, re-extracted with prefix
 `c14-td-w3` so it carries wave 2's terms: the remaining kinds but
 Activator (signs wait for C15), and the containers of
 `c14-td-w2.040`-`044`. The Reach is "el Confín" (core terms `western-reach.place`,
