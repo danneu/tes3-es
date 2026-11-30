@@ -448,3 +448,58 @@ are the orchestrator's, not the writers':
 6. Activator chunks, which hold the shop banners and waymarker signs,
    run after C15's cell rows, since a sign names its cell verbatim
    (DEC-0333).
+
+## Faction ranks (step 5)
+
+This is step 5's addendum. A `c14-td-ranks` chunk holds TD's faction rank
+names: 482 strings of 63 factions (2026-11-30). Each of those factions has
+its `names` row already. One is core's: TD renames the one rank of the
+Twin Lamps, "Twin Lamps", to "Abolitionist". Mainland's own rank names
+are not in this run.
+
+### The input
+
+A rank item is one rank of one faction, not a `names` item:
+
+- `type` is `Faction`, `id` the faction's record id and `field`
+  `rank_names[N]`; rank 0 is the lowest.
+- `en` is the rank. `twins` lists core's ranks with the same English, with
+  their Spanish and faction. `term_reasons` lists the settled terms it
+  matches.
+- `context.source` is the faction record with its whole English ladder.
+  The faction's name is not in it: `just ctx Faction <id> --layer
+  tamriel-data` shows it, and `rg` on
+  `layers/tamriel-data/tables/names.tsv` gives its Spanish.
+
+A chunk holds whole ladders, and ladders that share words go in one chunk.
+Answer each item with `es_new` and `note`, and a `rationale` where an
+answer departs from a twin. A rank item has no `own`.
+
+### Rules
+
+- Core first. A ladder that copies a core ladder takes core's ranks letter
+  for letter, and `twins` shows them: TD's Blades, Census and Excise, Dark
+  Brotherhood, Fighters, Mages and Thieves Guilds, Imperial Cult, vampire
+  clans and Imperial Legion. Where core gives one English rank two
+  Spanish ones, take the one of the ladder yours copies: Novice is
+  "Novicio" in a cult, "Novato" in the Blades and the Census.
+- A new rank follows DEC-0071 and DEC-0072. Two different English ranks
+  never share a Spanish one, in TD or in core: core's Underling is
+  "Peón", so the Ja-Natta Peon needs another word. No English word
+  survives, save a native title core would keep, as it keeps "Ashkhan".
+  "Master X" is "X maestro", and "Grand X" is "Gran x", as core's "Gran
+  inspector". The Great House words stay: Secuaz, Servidor, Juramentado,
+  Letrado, Pariente, Vocal.
+- Sentence case and the singular, as core's ranks are ("Hermano de la
+  Casa", "Caballero del Dragón Imperial").
+- Gender: a Faction record holds one name per rank, and %PCRank prints it
+  for a player of either sex. A rank takes core's masculine generic
+  ("Asesino", "Hermano oscuro"); DEC-0444 and DEC-0445 give the feminine
+  only in prose. A rank the English makes female or male keeps that sex:
+  "Kin Sister", "Kin Daughter", "Matriarch" and "Queen Regent" are
+  feminine, "King" and "Prince" masculine.
+- Length: a rank holds at most 31 characters, the file's fixed field
+  (DEC-0025). It has no pixel budget. The dry run does not count it, but
+  TD's `lint` does (`name-shape.length`), so count it yourself.
+- A rank word this pass had to choose is a TD term before the run, and
+  `term_reasons` carries it. Follow it as any term.

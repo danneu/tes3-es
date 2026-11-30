@@ -130,6 +130,12 @@ set each ruling's `es_new` (and its `rationale`) in
 batch-apply tmp/batches/c14-td-w4.held.verified.json --layer
 tamriel-data`, then `just precommit`. That closes the C14 TD names
 pass, save the steps the brief's "The run's order" still lists.
+Step 4's list waits on the owner: `tmp/runs/c14-td-topics-draft.tsv`
+gives TD's 31 new topics a Spanish id each, 12 of them marked open.
+Step 5's rank names (the brief's "Faction ranks") are extracted:
+`tmp/runs/c14-td-ranks.args.json`, 482 items in 15 chunks, one ladder
+group each. Their open rank words become TD terms first; then
+re-extract, since an item's `term_reasons` is fixed at extraction.
 Wave 4's "coins:" notes are not yet terms. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
