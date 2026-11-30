@@ -46518,9 +46518,18 @@
       "id": "straw.npc",
       "english": {
         "canonical": "Straw",
-        "aliases": [],
+        "aliases": [
+          "Straw said",
+          "Straw was",
+          "Straw had",
+          "Straw's",
+          "and Straw",
+          "called Straw",
+          "poor Straw",
+          "Straw fell"
+        ],
         "inflections": [],
-        "sense": "Barenziah's stable boy in bk_biographybarenziah1-2 and the five bk_realbarenziah volumes; a name, kept in English."
+        "sense": "Barenziah's stable boy in bk_biographybarenziah1-2 and the five bk_realbarenziah volumes; a name, kept in English. The forms are phrases of those books, each volume holding one: a bare \"Straw\" would match the material (\"Straw Hat\", \"Straw Bed\", \"fragrant straw\") and the idiom \"the last straw\", which are paja."
       },
       "spanish": {
         "preferred": "Straw",
@@ -46531,7 +46540,14 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Straw"
+          "Straw said",
+          "Straw was",
+          "Straw had",
+          "Straw's",
+          "and Straw",
+          "called Straw",
+          "poor Straw",
+          "Straw fell"
         ],
         "forward_spanish_forms": [
           "Straw"
@@ -46553,19 +46569,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "straw.npc",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_acrobatics3",
-          "field": "text",
-          "topic": "",
-          "reason": "lower-case \"the soft, fragrant straw\" Scotti climbs into, the material (paja), not the stable boy.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
