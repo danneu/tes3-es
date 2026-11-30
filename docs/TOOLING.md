@@ -1844,3 +1844,11 @@ Rule: a term's `matching.narrows` names another term in scope, with a reason. In
 Why: core's bell.legacy ("Campana") matched TD's flowers "Death Bell" and "Bleak Bell", ruled "campanilla" (2026-11-29). Names take no exception, sense rules skip names (TOOL-0080), and a core rule would be stale in core.
 
 Rejected: sense rules on names (still stale in core); phrase forms for bell.legacy, which drop the activators named "Bell"; longest match across all terms, which stops "Imperial" inside "Imperial Silver Cap".
+
+## TOOL-0670. A mod layer's name item shows the names its chain already applied (2026-11-30, plan/261126-1044/C14)
+
+Rule: with context, `batch extract` on a mod layer gives each item on a name `applied_names`: names the parent's content and the layer's build show in Spanish, unlike their English, that are a run of the item's words or share a word at most `RARE` of them hold, stop words aside; bases first, at most `MOST`, each with a record's type and id (`tools/mods/applied.py`). The item's own name and kind is left out.
+
+Why: C14's wave 4 needed wave 3's "Mariposa nube" for "Cloud Butterfly Wing"; items carried terms, not applied rows, so the brief listed them by hand. The parent's records are merged already: the step costs 0.1 s on TD's wave 4.
+
+Rejected: every name sharing any word ("Iron" holds hundreds); the `names` tables alone, with no record id, ancestor own entry or core name; stems or edit distance.

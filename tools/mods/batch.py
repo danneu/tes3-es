@@ -55,7 +55,11 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          own, never cut (`packed`). `--together TSV` (group, English rows)
          keeps each group's items next to each other, where its first item
          falls, and never cuts a group across chunks: one writer gets a
-         book series' every volume (`gathered`, TOOL-0668).
+         book series' every volume (`gathered`, TOOL-0668). With context,
+         an item on a name carries `applied_names`: the names the layer's
+         chain already shows in Spanish that it builds on or shares a rare
+         word with, each with one record's type and id
+         (tools/mods/applied.py, `add_applied`, TOOL-0670).
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -103,8 +107,9 @@ from tools.checks import typography
 from tools.edit import batch as edit_batch
 from tools.links import linkmap
 from tools.layout import Tree, tree
-from tools.mods import (generate, names as mod_names, repin as mod_repin, source as mod_source,
-                        store as mod_store, strings as mod_strings, widths as mod_widths)
+from tools.mods import (applied, generate, names as mod_names, repin as mod_repin,
+                        source as mod_source, store as mod_store, strings as mod_strings,
+                        widths as mod_widths)
 from tools.mods.renames import MapError, Maps
 from tools.tree import notes as tree_notes
 from tools.tree.protect import engine_fold
@@ -549,11 +554,36 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             break
     if context:
         add_audience(name, items)
+        add_applied(items, made, maps, source)
     if grouped or missing:
         print('batch extract: ' + ', '.join(
             ([f'{len(grouped)} items are shared names'] if grouped else [])
             + ([f'{missing} rows name no string'] if missing else [])))
     return items
+
+
+def add_applied(items: list[dict[str, Any]], made: generate.Generated, maps: Maps,
+                source: dict[str, Record]) -> None:
+    """Give each name item `applied_names`: the names the layer's chain
+    already shows in Spanish that it builds on or shares a rare word with
+    (tools/mods/applied.py, TOOL-0670). The generator has merged the
+    parent's records already, so this reads no file."""
+    index: applied.Index | None = None
+    for item in items:
+        if item['field'] != mod_names.FIELD:
+            continue
+        kind = item['meta'].get('names')
+        if kind is None:
+            rec = source.get(item['meta']['record'])
+            kind = mod_names.kind_of(rec) if rec is not None else None
+        if kind is None:
+            continue
+        if index is None:
+            index = applied.Index(applied.from_build(maps.english_state, maps.parent_state,
+                                                     made.strings, source))
+        found = index.related(kind, item['en'])
+        if found:
+            item['applied_names'] = [name.shown() for name in found]
 
 
 def add_audience(layer: str, items: list[dict[str, Any]]) -> None:

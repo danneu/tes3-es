@@ -879,6 +879,36 @@ class ChainTests(test_mod_chain.Chain):
         self.assertIn('1 no-ops', stdout.getvalue())
         self.assertFalse(self.tree.place('tr', 'names').exists())
 
+    def test_a_name_item_shows_the_names_its_chain_applied_that_it_builds_on(self) -> None:
+        """Why it exists: C14's wave 4 needed wave 3's "Mariposa nube" for
+        "Cloud Butterfly Wing", and its prep copied a list into the brief by
+        hand (TOOL-0670). TD's barrel row and core's crate reach TR's item;
+        TD's crate_a shows its own entry."""
+        layout.write_layer(self.root, 'tr', 'td', [], [], mod=test_mod_chain.TR, draft=True)
+        self.tree = layout.Tree(self.root)
+        self.put('tr', test_mod_chain.tr_source() + [
+            thing('tr_lid', 'Barrel Lid', 'MiscItem'), thing('tr_box', 'Crate of Barrel Lids')], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        self.build('td')
+        rows = [{'key': f'{kind}:{rid}', 'field': 'name', 'english': english}
+                for kind, rid, english in (('MiscItem', 'tr_lid', 'Barrel Lid'),
+                                           ('Container', 'tr_box', 'Crate of Barrel Lids'))]
+        out = self.root / 'batch.json'
+        with patch('tools.terms.glossary.term_reasons', lambda *_a: []), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            mod_batch.extract_items(self.tree, 'tr', rows, out, None)
+        lid, box = json.loads(out.read_text())
+        self.assertEqual(lid['applied_names'],
+                         [{'type': 'Container', 'id': 'td_barrel', 'en': 'Barrel', 'es': 'Barril'}])
+        self.assertEqual([(found['id'], found['es']) for found in box['applied_names']],
+                         [('crate_a', 'Cajón'), ('crate_b', 'Caja'), ('td_barrel', 'Barril')])
+        # Without context, as `units` extracts, an item carries none.
+        with patch('tools.terms.glossary.term_reasons', lambda *_a: []), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            mod_batch.extract_items(self.tree, 'tr', rows, out, None, context=False)
+        self.assertNotIn('applied_names', json.loads(out.read_text())[0])
+
 
 # Chain's own tests run in tests/test_mod_chain.py, not again here.
 for _name in [n for n in vars(test_mod_chain.Chain) if n.startswith('test_')]:

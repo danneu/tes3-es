@@ -29,6 +29,10 @@ A chunk is a JSON list of items of type `names`:
   Spanish.
 - `term_reasons` lists the settled terms the English matches, with their
   reasons.
+- `applied_names` lists names the chain already shows in Spanish (core,
+  an ancestor, this layer's earlier waves) that the name builds on or
+  shares a rare word with, each with one record's type and id
+  (TOOL-0670).
 - `shared`, when present, is what the name shows with no TD row: an
   ancestor's row, or core's one rendering, or `renderings` when core
   gives two.
@@ -273,8 +277,9 @@ ataque <grado>", and "Blindness" is "Poción de ceguera <grado>". Attribute
 words follow core's Fortify potions. A potion has no width budget.
 
 Waves 1 to 3 applied their names as rows of
-`layers/tamriel-data/tables/names.tsv`. An item carries the terms its
-English matches, but not those rows. Wave 4 (`c14-td-w4.*`) holds the
+`layers/tamriel-data/tables/names.tsv`. Until TOOL-0670 an item carried the
+terms its English matches, but not those rows; it now lists the related
+ones as `applied_names`. Wave 4 (`c14-td-w4.*`) holds the
 ingredients, set pieces and potions whose plant, creature or set an
 earlier wave named, so read the rows before you choose: `rg -i '<word>'
 layers/tamriel-data/tables/names.tsv`. An ingredient takes its plant's
