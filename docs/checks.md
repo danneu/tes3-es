@@ -766,7 +766,10 @@ record that must differ as an own entry with its reason (TOOL-0659). A
 row whose note starts `unseen:` keeps a developer's name no player sees in
 English: no text gate reads it, and the build stops when a record that
 shows it, or a holder of one, stands in the layer's or an ancestor's cells
-outside the test cells, or a line's result names one (TOOL-0661). Such a
+outside the test cells, or a line's result names one (TOOL-0661). A kept
+record whose mesh the game never draws may stand in a cell itself
+(`tools/mods/names.py#HIDDEN_MESHES`, which lists only meshes shown hidden;
+TOOL-0672). Such a
 record keeps its other text in English too, and a source script that
 names one stops the build unless a row of the layer's
 `layers/<layer>/keep/unseen-keep.tsv` pins its code (TOOL-0663). The
@@ -845,7 +848,7 @@ has:
   Spanish for a line with donors is an `own-text` row of
   `layers/<layer>/overrides.tsv`, which changes what the build emits.
 - Rule: TOOL-0482, TOOL-0495, TOOL-0613, TOOL-0636, TOOL-0649, TOOL-0661,
-  TOOL-0663.
+  TOOL-0663, TOOL-0672.
 
 ### `load-order`
 

@@ -1860,3 +1860,11 @@ Rule: a mod layer's `lint` finds each Spanish name its own name rows share with 
 Why: C14's wave 3 gave the Devourer "Devorador", already the Hunger's name; only a checker noticed.
 
 Rejected: a family per type, which misses a weapon and a misc item in one inventory; judging ancestors' groups, each their own run's; `twins-keep`, which judges lines said two ways.
+
+## TOOL-0672. A hidden marker a cell places stays unseen (2026-11-30, plan/261126-1044/C14, extends TOOL-0661)
+
+Rule: the unseen guard lets a kept record stand in a cell itself when its mesh is one the game never draws (`tools/mods/names.py#HIDDEN_MESHES`); a holder of it still counts. A mesh joins the list only once its file is shown hidden: a root node whose extra data is the string "MRK" and geometry all named "Tri EditorMarker...", which OpenMW leaves out of the scene and the collision (`references/openmw/components/nifosg/nifloader.cpp`, `references/openmw/components/nifbullet/bulletnifloader.cpp`). A line's result names a record only in its code, not its comments.
+
+Why: the owner widened DEC-0662 to Mainland's placed editor markers and pinned developer notes (2026-11-30). Their result scripts name the markers in comments beside PositionCell.
+
+Rejected: reading each mesh at build time, which ties the build to the mod's data files; excusing a hidden holder, which a script may still open.

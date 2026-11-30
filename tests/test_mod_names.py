@@ -282,6 +282,31 @@ class NameTests(NameFixture):
                    draft=True)
         generate.Generator(self.tree, 'ed').run()
 
+    def test_a_placed_record_of_a_hidden_marker_mesh_stays_unseen(self) -> None:
+        # DEC-0662: the game draws no editor-marker mesh, so a cell may place
+        # one; a holder of it, or another mesh, still shows the name.
+        unseen = 'Book\tplayer\tplayer\tunseen: an editor marker\n'
+        marker = thing('mod_mark', 'player', 'Book', mesh='TR/TR_EditorMarker_NPC.nif')
+        pin = thing('mod_pin', 'player', 'Book', mesh='tr\\tr_note_pin.nif')
+        # A line's result that names one only in a comment names none.
+        moved = fx.info('mod_line', '', 'Go.', script_text='PositionCell 0 0 0 0 "Vivec" ; MOD_MARK')
+        self.names([marker, pin, fx.interior('Vivec', ['MOD_MARK', 'mod_pin']),
+                    fx.topic('Odds'), moved], unseen, draft=True)
+        generate.Generator(self.tree, 'ed').run()
+        shelf = thing('mod_shelf', 'Shelf', inventory=[[1, 'mod_mark']])
+        for case, extra, problem in (
+                ('another mesh', [thing('mod_mark', 'player', 'Book', mesh='tr\\tr_book.nif'),
+                                  fx.interior('Vivec', ['mod_mark'])],
+                 'Vivec places mod_mark:'),
+                ('in a placed holder', [marker, shelf, fx.interior('Vivec', ['mod_shelf'])],
+                 'Vivec places mod_shelf, which holds mod_mark:')):
+            with self.subTest(case):
+                self.names(extra, unseen, draft=True)
+                with self.assertRaises(generate.GenerateError) as raised:
+                    generate.Generator(self.tree, 'ed').run()
+                self.assertIn(f"the Book name 'player' is kept English as unseen, but {problem}",
+                              str(raised.exception))
+
     def test_a_placed_npc_shows_its_class_and_faction(self) -> None:
         for kind, field, rid in (('Class', 'class', 'mod_class'),
                                  ('Faction', 'faction', 'mod_faction')):

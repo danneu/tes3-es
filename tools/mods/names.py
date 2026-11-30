@@ -36,9 +36,11 @@ record): no player sees it, so its Spanish is its English, the rest of the
 note says how that was shown, and no default batch sends it to a writer.
 `unseen_problems` holds such a row, the layer's or an ancestor's, to the
 layer's source: no record that shows the name in English may stand in a
-cell outside the test cells (`TEST_CELLS`), alone or in what such a placed
+cell outside the test cells (`TEST_CELLS`), alone (unless the game never
+draws its mesh, `HIDDEN_MESHES`) or in what such a placed
 record holds (an inventory, a leveled list, an NPC's class or faction, at
-any depth), nor may a line's result script of the source name one, nor
+any depth), nor may a line's result script of the source name one in its
+code (`code_lines`; a comment names nothing), nor
 may a class the player can pick keep one. A region's sleep list and a soul
 gem's soul are not followed. The
 cells walked are the source's and its ancestry's English, so a child that
@@ -115,6 +117,18 @@ UNSEEN = 'unseen:'
 # How the console-only test cells of Tamriel_Data and its children begin
 # (T_Test_HF, T_Test_PC, ...), folded; no door leads into them.
 TEST_CELLS = 't_test'
+# The meshes the game never draws, folded with `\` (`mesh_key`): a record of
+# one placed in a cell stays unseen (DEC-0662). Add one only once its file is
+# shown hidden: each of these, in Tamriel_Data's data files, has a root
+# node whose extra data is the string "MRK" and only geometry named "Tri
+# EditorMarker...", which OpenMW leaves out of both the scene and the
+# collision (references/openmw/components/nifosg/nifloader.cpp,
+# components/nifbullet/bulletnifloader.cpp), as Morrowind does.
+HIDDEN_MESHES: frozenset[str] = frozenset({
+    'tr\\tr_editormarker_npc.nif',       # TR's NPC position markers
+    'tr\\tr_editormarker_landmark.nif',  # TR's landmark markers
+    'tr\\tr_note_pin.nif',               # TR's pinned developer notes
+})
 # A word or quoted id of a result script, which may name a record.
 RESULT_TOKEN = re.compile(r'"([^"]+)"|([\w.\'-]+)')
 # An unquoted word of a script: a cheap first look for a named record.
@@ -415,6 +429,8 @@ class Names:
             return script_problems(source, {}, kept)
         mine = {str(rec.get('id', '')).lower() for rec in source if 'id' in rec}
         held: dict[str, Key] = {}
+        # The kept records whose mesh the game never draws (HIDDEN_MESHES).
+        hidden: set[str] = set()
         holders: dict[str, set[str]] = defaultdict(set)
         playable: list[tuple[str, str]] = []
         for rec, shipped in [*((rec, None) for rec in source), *english()]:
@@ -426,6 +442,8 @@ class Names:
             seen = shown.get(rid) if shipped is None else shipped.get(FIELD)
             if kind is not None and (kind, name) in rows and seen == name.strip():
                 held[rid] = (kind, name)
+                if mesh_key(rec.get('mesh')) in HIDDEN_MESHES:
+                    hidden.add(rid)
                 if kind == 'Class' and 'PLAYABLE' in str((rec.get('data') or {}).get('flags')):
                     playable.append((rid, f'{rec.get("id")} is a class the player can pick'))
             for target in holdings(rec):
@@ -450,7 +468,7 @@ class Names:
             found[held[item]].append(how + (f', which holds {item}' if item != rid else ''))
         for rec in (*source, *cells()):
             if rec.get('type') == 'DialogueInfo':
-                for said in script_ids(str(rec.get('script_text') or '')):
+                for said in script_ids('\n'.join(code_lines(str(rec.get('script_text') or '')))):
                     rid = said.lower()
                     if rid in carries:
                         use(rid, f'line {rec.get("id")} names {said}')
@@ -463,7 +481,7 @@ class Names:
                 str(n) for n in (rec.get('data') or {}).get('grid', ()))
             for ref in rec.get('references') or ():
                 rid = str(ref.get('id', '')).lower()
-                if rid in carries:
+                if rid in carries and rid not in hidden:
                     use(rid, f'{where} places {ref.get("id")}')
         out: list[str] = []
         for key, places in found.items():
@@ -474,6 +492,11 @@ class Names:
                        + ': delete the row, so a batch translates the name, or give the '
                        'record its own Spanish')
         return out + script_problems(source, carries, kept)
+
+
+def mesh_key(mesh: object) -> str:
+    """A record's mesh path as HIDDEN_MESHES spells it: folded, with `\\`."""
+    return str(mesh or '').replace('/', '\\').lower()
 
 
 def script_problems(source: list[Record], carries: dict[str, str],

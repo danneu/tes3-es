@@ -1718,11 +1718,11 @@ Rejected: leaving the capitalised mentions unlinked (the English links them); "Ã
 
 ## DEC-0662. A developer's name no player sees stays English (2026-11-27)
 
-Rule: A mod layer keeps in English a developer's name that no player sees: a template, placeholder or deprecated record that no real cell places, nothing placed holds, no live script or line adds, and no reachable NPC uses as class or faction. Each such name is one `unseen:` row of the layer's `names` table, with its evidence. A record a player can reach is translated, even under such a name. The rest of such a record's text stays English with its name. A script that names such a record only in branches no value reaches is pinned, with why, in the layer's `unseen-keep` file, and re-read at each new version of the mod set.
+Rule: A mod layer keeps in English a developer's name no player sees: a template, placeholder or deprecated record no real cell places, nothing placed holds, no live script or line adds and no reachable NPC uses as class or faction; or one a cell places whose mesh is shown never drawn (editor markers, pinned notes). Each such name is an `unseen:` row of the layer's `names` table with its evidence, and its record's other text stays English. A reachable record is translated. A script naming one only in dead branches is pinned, with why, in the layer's `unseen-keep` file and re-read at each pin of the set.
 
-Why: The owner's ruling of 2026-11-27. Translating text nobody sees spends writer time for nothing.
+Why: The owner's ruling of 2026-11-27, widened on 2026-11-30 after a Fable second opinion for TR's placed markers and notes. Translating text nobody sees wastes writer time.
 
-Rejected: translating them for completeness; skipping them by record id.
+Rejected: translating them for completeness; skipping them by record id; translating placed hidden markers.
 
 ## DEC-0664. A class keeps one name for both sexes, even a feminine one (2026-11-29)
 
