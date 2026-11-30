@@ -1,0 +1,40 @@
+# The Spanish id of each topic Tamriel_Data adds, which core does not
+# carry (plan/261126-1044/C14, step 4 of
+# docs/briefs/20261129-c14-names-brief.md#the-runs-order). Same columns as
+# core's topics.tsv; `master` is the mod. Read by
+# tools/mods/renames.py#Maps.own_rows; a topic core already renames takes
+# core's row, never one here. The owner names each topic.
+# master	kind	topic_en	topic_es	note
+Tamriel_Data	Topic	Ayleid	Ayleid	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Race row "Ayleid"; note c14-td-w.001 Race:Ayleid; term ayleid.people
+Tamriel_Data	Topic	deposit funds	depositar fondos	owner, 2026-11-30 (plan/261126-1044/C14 step 4): no applied name; "depositar" over Spain's "ingresar" (DEC-0028)
+Tamriel_Data	Topic	Duadri	Duadri	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Race row "Duadri"; note c14-td-w.001 Race:Duadri
+Tamriel_Data	Topic	Great Faiths	Grandes Credos	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Grandes Credos"; note c14-td-names.000 Faction:Great Faiths
+Tamriel_Data	Topic	Hlaalu Company scrip	vales de la Compañía Hlaalu	owner, 2026-11-30 (plan/261126-1044/C14 step 4): plural: the linking lines pay "con vales de la Compañía Hlaalu" (TR rumor 85361309958832715); the item keeps the singular "Vale de la Compañía Hlaalu"
+Tamriel_Data	Topic	Imga	Imga	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Race row "Imga"; note c14-td-w.001 Race:Imga
+Tamriel_Data	Topic	Itinerant Priests	Sacerdotes Itinerantes	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Orden de Sacerdotes Itinerantes"; note c14-td-names.000; core "Dissident Priests" "Sacerdotes Disidentes"
+Tamriel_Data	Topic	Ja-Natta Syndicate	Sindicato Ja-Natta	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Sindicato Ja-Natta"; note c14-td-w.000
+Tamriel_Data	Topic	join House Indoril	unirte a la Casa Indoril	owner, 2026-11-30 (plan/261126-1044/C14 step 4): core "join House Hlaalu" "unirte a la Casa Hlaalu"; core "House Indoril" "Casa Indoril"
+Tamriel_Data	Topic	join the Itinerant Priests	unirte a los Sacerdotes Itinerantes	owner, 2026-11-30 (plan/261126-1044/C14 step 4): row "Itinerant Priests" above; core "unirte a" rows
+Tamriel_Data	Topic	join the Ja-Natta Syndicate	unirte al Sindicato Ja-Natta	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Sindicato Ja-Natta"; core "unirte a" rows
+Tamriel_Data	Topic	join the Kingdom of Anvil	unirte al Reino de Anvil	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Reino de Anvil"; note c14-td-names.000
+Tamriel_Data	Topic	join the Kingdom of Sutch	unirte al Reino de Sutch	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Reino de Sutch"; note c14-td-names.000
+Tamriel_Data	Topic	join the Kingdom of the Reach	unirte al Reino del Confín	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Reino del Confín"; note c14-td-w.001 Faction:Kingdom of the Reach
+Tamriel_Data	Topic	join the Ordinators	unirte a los ordenanzas	owner, 2026-11-30 (plan/261126-1044/C14 step 4): core "Ordinators" "ordenanzas" (lower case); term ordinator.legacy; core lines say "a los ordenanzas"
+Tamriel_Data	Topic	King Orgnum	rey Orgnum	owner, 2026-11-30 (plan/261126-1044/C14 step 4): a leading title is lower case in a topic id, as core's "maestro Aryon" and "muerte del rey Llethan"
+Tamriel_Data	Topic	Kingdom o the Reach	Kingdom o the Reach	a typo no topic has, in TD's AddTopic of rules 1395378299184814; the English adds nothing, so the Spanish keeps the same id and adds nothing too. Fixing it would change the mod's logic (an overrides.tsv row and a DEVIATIONS entry)
+Tamriel_Data	Topic	Kingdom of Anvil	Reino de Anvil	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Reino de Anvil"; note c14-td-names.000
+Tamriel_Data	Topic	Kingdom of Sutch	Reino de Sutch	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Faction row "Reino de Sutch"; note c14-td-names.000
+Tamriel_Data	Topic	local priests	local priests	no topic has this id, in TD, Mainland or core; TD's join the Itinerant Priests 3201410363316631076 adds it, so the English adds nothing and the Spanish keeps the same id and adds nothing too
+Tamriel_Data	Topic	Malahk Orc	Orco de Malahk	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Race row "Orco de Malahk"; note c14-td-w.001 (coins: Malahk Orc = orco de Malahk)
+Tamriel_Data	Topic	Maormer	Maormer	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Weapon and Armor rows "Flecha maormer", "Coraza maormer de escamas"; core "Altmer" "Altmer"
+Tamriel_Data	Topic	missions	misiones	owner, 2026-11-30 (plan/261126-1044/C14 step 4): core lines render "missions" "misiones" (Greeting 5 15086275351777817753)
+Tamriel_Data	Topic	nine-holes	nueve hoyos	owner, 2026-11-30 (plan/261126-1044/C14 step 4): MiscItem rows "Tablero de nueve hoyos", "Clavija roja de nueve hoyos"; owner ruling of wave 1 (brief "Settled in the pilot")
+Tamriel_Data	Topic	Pyandonea	Pyandonea	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Book rows "Incursión en Pyandonea, libro uno" to "siete"; a one-word land stays English
+Tamriel_Data	Topic	repay a loan	pagar un préstamo	owner, 2026-11-30 (plan/261126-1044/C14 step 4): no applied name; core "join" rows' infinitive pattern
+Tamriel_Data	Topic	Sea Elves	Elfos marinos	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Race row "Elfo marino"; term sea-elf.race (plural "elfos marinos"); note c14-td-w.001 Race:Sea Elf; core "Argonians" "Argonianos"
+Tamriel_Data	Topic	supply chests	cofres de abastos	owner, 2026-11-30 (plan/261126-1044/C14 step 4): core Container "Mages' Guild Supply Chest" "Cofre de abastos del Gremio de Magos"
+Tamriel_Data	Topic	take out a loan	pedir un préstamo	owner, 2026-11-30 (plan/261126-1044/C14 step 4): no applied name
+Tamriel_Data	Topic	trade stocks	negociar acciones	owner, 2026-11-30 (plan/261126-1044/C14 step 4): Class row "Broker" "Corredor de bolsa"; core "stock certificate" "certificado de acciones"
+Tamriel_Data	Topic	withdraw funds	retirar fondos	owner, 2026-11-30 (plan/261126-1044/C14 step 4): no applied name; pairs with "deposit funds"
+Tamriel_Data	Topic	works	obras	owner, 2026-11-30 (plan/261126-1044/C14 step 4): core lines render "good works" "buenas obras"
+Tamriel_Data	Topic	your account	tu cuenta bancaria	owner, 2026-11-30 (plan/261126-1044/C14 step 4): no applied name
