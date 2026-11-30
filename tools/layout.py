@@ -190,6 +190,10 @@ PARTS: dict[str, Part] = {
     # English as unseen, each pinned with why no value reaches it
     # (tools/mods/names.py#script_problems).
     'unseen-keep': Part('keep/unseen-keep.tsv'),
+    # A mod layer's different English names that share one Spanish name on
+    # purpose, each row pinned to the names it judged
+    # (tools/terms/glossary.py#shared_spanish).
+    'shared-names-keep': Part('keep/shared-names-keep.tsv'),
 }
 # The folder of a layer's keep files: findings a check accepts, each row
 # with its reason (tools/tree/reasons.py#KEEPS).

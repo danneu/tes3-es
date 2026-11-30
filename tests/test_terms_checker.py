@@ -930,6 +930,82 @@ class TermsCheckerTest(unittest.TestCase):
                           ("Weapon", "names:Weapon:Club", "name", "", "tr")])
 
 
+def name_row(kind: str, english: str, spanish: str, identifier: str = "",
+             layer: str = "tr") -> AlignedRow:
+    return {"type": kind, "id": identifier or english.lower(), "field": "name", "en": english,
+            "es": spanish, "match": "own", "topic": "", "layer": layer, "scope": layer,
+            "en_sources": [], "es_sources": []}
+
+
+class SharedSpanishTest(unittest.TestCase):
+    """Two English names a list shows under one Spanish name (TOOL-0671).
+
+    Why it exists: C14's wave 3 gave the Devourer "Devorador", already the
+    Hunger's name in core; only a checker reading the whole table noticed."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.keep = Path(temporary.name) / "shared-names-keep.tsv"
+
+    def kept(self, rows: str = "") -> Any:
+        from tools.tree import keeps
+        if rows:
+            self.keep.write_text("# " + "\t".join(glossary.SHARED_KEEP_COLUMNS) + "\n" + rows,
+                                 encoding="utf-8")
+        return keeps.read(str(self.keep), glossary.SHARED_KEEP_COLUMNS,
+                          pinned=glossary.SHARED_KEEP_PINNED)
+
+    def found(self, own: list[AlignedRow], below: list[AlignedRow],
+              rows: str = "") -> tuple[list[tuple[str, str, str]], list[str]]:
+        findings, stale = glossary.shared_spanish(own, below, self.kept(rows))
+        return ([(hit.row["id"], hit.term, hit.expected) for hit in findings],
+                [row.shown() for row in stale])
+
+    def test_an_own_name_sharing_an_ancestor_s_spanish_in_its_family_is_found(self) -> None:
+        hunger = name_row("Creature", "Hunger", "Devorador", "hunger", "core")
+        devourer = name_row("Creature", "Devourer", "Devorador", "names:Creature:Devourer")
+        self.assertEqual(self.found([devourer], [hunger]),
+                         ([("names:Creature:Devourer", "Devorador",
+                            "Hunger (Creature:hunger, core)")], []))
+        # An NPC is in the creature's family, a spell in its own.
+        self.assertEqual(len(self.found([devourer], [{**hunger, "type": "Npc"}])[0]), 1)
+        self.assertEqual(self.found([devourer], [{**hunger, "type": "Spell"}]), ([], []))
+        # Items share one family: a weapon and a misc item show in one inventory.
+        self.assertEqual(len(self.found([name_row("Weapon", "Sledgehammer", "Mazo")],
+                                        [name_row("MiscItem", "Mallet", "mazo", layer="td")])[0]),
+                         1)
+
+    def test_twins_ancestors_alone_and_a_restated_record_are_not_found(self) -> None:
+        cases = {
+            "reordered": ([name_row("Armor", "Left Steel Gauntlet", "Guantelete izq.")],
+                          [name_row("Armor", "Steel Left Gauntlet", "Guantelete izq.",
+                                    layer="core")]),
+            "spaced": ([name_row("Creature", "Frost Atronach", "Atronach de hielo")],
+                       [name_row("Creature", "Frost  Atronach", "Atronach de hielo",
+                                 layer="core")]),
+            "ancestors": ([], [name_row("Spell", "Heal", "Curar", layer="core"),
+                               name_row("Spell", "Healing", "Curar", layer="td")]),
+            "restated": ([name_row("Weapon", "Dart of Judgement", "Dardo", "dart")],
+                         [name_row("Weapon", "Dart of Judgment", "Dardo", "DART", "core")]),
+        }
+        for case, (own, below) in cases.items():
+            with self.subTest(case):
+                self.assertEqual(self.found(own, below), ([], []))
+
+    def test_a_keep_row_pins_the_english_it_judged(self) -> None:
+        own = [name_row("Armor", "Steel Helmet", "Casco de acero")]
+        below = [name_row("Armor", "Steel Helm", "Casco de acero", layer="core")]
+        row = "item\tcasco de acero\tSteel Helm | Steel Helmet\tSpanish has one word.\n"
+        self.assertEqual(self.found(own, below, row), ([], []))
+        # A third English joins: the row no longer judges the group.
+        third = own + [name_row("Armor", "Steel Casque", "Casco de acero")]
+        hits, stale = self.found(third, below, row)
+        self.assertEqual((len(hits), len(stale)), (1, 1))
+        # A row with nothing to excuse is stale.
+        self.assertEqual(len(self.found([], below, row)[1]), 1)
+
+
 class FoldAndMatchTest(unittest.TestCase):
     """The fast fold and match keep the plain definitions' results."""
 

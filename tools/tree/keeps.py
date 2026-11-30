@@ -23,6 +23,7 @@ columns and the column a `*` may stand in:
     clash-keep                layer, record, also, pin, note  (pinned pin)
     cell-parts-keep           cell, part, spanish, note   (pinned spanish)
     unseen-keep               script, code, note          (pinned code)
+    shared-names-keep         family, spanish, english, note  (pinned english)
 
 Each checker names its own columns in its `keeps.read` call, which is the
 authority; other TSV files of the tree (the ratchet, read by

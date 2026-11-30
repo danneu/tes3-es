@@ -1852,3 +1852,11 @@ Rule: with context, `batch extract` on a mod layer gives each item on a name `ap
 Why: C14's wave 4 needed wave 3's "Mariposa nube" for "Cloud Butterfly Wing"; items carried terms, not applied rows, so the brief listed them by hand. The parent's records are merged already: the step costs 0.1 s on TD's wave 4.
 
 Rejected: every name sharing any word ("Iron" holds hundreds); the `names` tables alone, with no record id, ancestor own entry or core name; stems or edit distance.
+
+## TOOL-0671. A mod layer's lint finds two English names given one Spanish (2026-11-30, plan/261126-1044/C14)
+
+Rule: a mod layer's `lint` finds each Spanish name its own name rows share with a different English name of theirs or its ancestors' (core's aligned table, each mod ancestor's own) within a family: items, actors (Creature, Npc), else the type (`tools/terms/glossary.py#shared_spanish`). English names with the same words in any order are one. An ancestor's record the layer restates is the layer's. A finding counts as a name issue; a `shared-names-keep` row (family, spanish, english, note), pinned to the group's English, keeps an intended one.
+
+Why: C14's wave 3 gave the Devourer "Devorador", already the Hunger's name; only a checker noticed.
+
+Rejected: a family per type, which misses a weapon and a misc item in one inventory; judging ancestors' groups, each their own run's; `twins-keep`, which judges lines said two ways.

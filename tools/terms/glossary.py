@@ -40,7 +40,10 @@ same record, field, topic, term and direction also covers the mod's own
 text of it, which revises that layer's; it stays that layer's to judge.
 A name takes no exception, save a mod layer's own whose reason cites one
 of the layer's live DEV ids (`tools/terms/term_store.py#_term`), as a documented
-deviation of its plugin; no such excuse carries to a child.
+deviation of its plugin; no such excuse carries to a child. Its run also
+finds each Spanish name its own names share with a different English name
+of the layer or its ancestors in one family (`shared_spanish`, TOOL-0671);
+a row of its `shared-names-keep` file keeps an intended one.
 
 Every English form a term matches on (`forward_english_forms` and each
 reservation's `required_english_forms`) must occur in the English, under
@@ -80,7 +83,7 @@ import unicodedata
 from tools.checks.name_width import NameWidths
 from tools.edit import sentence_case
 from tools.layout import Tree
-from tools.tree import markers
+from tools.tree import keeps, markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique, said_english
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
 
@@ -112,6 +115,18 @@ ONE_LETTER_ID = "name-shape.one-letter"
 NAME_WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*")
 LOWERED_NAME_ID = "name-shape.lowered-name"
 UNESCAPE = re.compile(r"\\[nrt]")
+# Two English names a mod layer's chain shows under one Spanish name in a
+# family the player reads side by side (`shared_spanish`, TOOL-0671).
+SHARED_NAME_ID = "name-shape.shared-spanish"
+# The kinds one inventory or barter list shows together, and the actors
+# one fight or dialogue does; every other kind is a family of its own.
+ITEM_TYPES = frozenset({"Alchemy", "Apparatus", "Armor", "Book", "Clothing", "Ingredient",
+                        "Light", "Lockpick", "MiscItem", "Probe", "RepairItem", "Weapon"})
+ACTOR_TYPES = frozenset({"Creature", "Npc"})
+# A mod layer's `shared-names-keep` file: names that share their Spanish on
+# purpose, each row pinned to the English names it judged.
+SHARED_KEEP_COLUMNS = ("family", "spanish", "english", "note")
+SHARED_KEEP_PINNED = ("english",)
 ExceptionKey = tuple[str, str, str, str, str, str, str]
 # A sense rule: (defining layer, term id, rule kind, pattern or "").
 RuleKey = tuple[str, str, str, str]
@@ -375,9 +390,12 @@ class CheckReport:
     absent: list[dict[str, str]] = field(default_factory=list)
     # Case-exceptions `name` rows no Spanish name equals (`stale_case_rows`).
     stale_case_rows: list[sentence_case.NameRow] = field(default_factory=list)
+    # A mod layer's `shared-names-keep` rows that excuse nothing (`shared_spanish`).
+    stale_kept: list[keeps.Row] = field(default_factory=list)
 
     def stale(self) -> int:
-        return len(self.stale_exceptions) + len(self.stale_rules) + len(self.stale_case_rows)
+        return (len(self.stale_exceptions) + len(self.stale_rules) + len(self.stale_case_rows)
+                + len(self.stale_kept))
 
     def count(self, status: str, direction: str | None = None) -> int:
         return sum(item.status == status and (direction is None or item.direction == direction)
@@ -951,6 +969,85 @@ def mod_masters(store: Store, layer: str) -> list[tuple[str, str]]:
     return texts + master_texts([dump])
 
 
+def name_family(kind: str) -> str:
+    """The family a record type's names are told apart within: `item`,
+    `actor`, else the type itself."""
+    return "item" if kind in ITEM_TYPES else "actor" if kind in ACTOR_TYPES else kind
+
+
+def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.Keeps
+                   ) -> tuple[list[Diagnostic], list[keeps.Row]]:
+    """Each Spanish name a mod layer's own name rows (`own`) share, within a
+    family (`name_family`), with a different English name of theirs or of
+    the layer's ancestors (`below`, nearest layer first), and the rows of
+    `kept` that excused nothing.
+
+    English names are one when they have the same words in any order
+    (`store.words`): case, spaces, punctuation and a left/right word moved
+    are twins the game already pairs. An ancestor's record the layer, or a
+    nearer ancestor, restates is the layer's. A group of ancestors' names
+    alone is the ancestors' runs' to judge. A keep row names the family, the
+    Spanish and every English of the group, so a new English re-opens it."""
+    from tools.mods import store as mod_store
+    from tools.tree import align
+    named = {kind for kind, (_id, fields) in align.FIELDS.items() if "name" in fields}
+    seen: set[tuple[str, str]] = set()
+    groups: dict[tuple[str, str], dict[tuple[str, ...], list[AlignedRow]]] = \
+        collections.defaultdict(lambda: collections.defaultdict(list))
+    for row in [*own, *below]:
+        record = (row["type"], row["id"].casefold())
+        if row["field"] != "name" or row["type"] not in named or record in seen:
+            continue
+        if row["type"] not in ID_NAMED:
+            seen.add(record)
+        spanish = " ".join(unescape(row["es"]).split())
+        if not spanish:
+            continue
+        twins = tuple(sorted(mod_store.words(row["en"])))
+        groups[(name_family(row["type"]), spanish.casefold())][twins].append(row)
+    layer = own[0]["layer"] if own else ""
+    findings: list[Diagnostic] = []
+    used: set[keeps.Key] = set()
+    for (family, spanish), names in sorted(groups.items()):
+        mine = sorted((row for rows in names.values() for row in rows if row["layer"] == layer),
+                      key=lambda row: row["id"])
+        if len(names) < 2 or not mine:
+            continue
+        english = " | ".join(sorted({" ".join(row["en"].split()) for rows in names.values()
+                                     for row in rows}, key=str.casefold))
+        key = kept.match(kept.key(family, spanish, english))
+        if key is not None:
+            used.add(key)
+            continue
+        first = mine[0]
+        others = [rows[0] for twins, rows in names.items()
+                  if twins != tuple(sorted(mod_store.words(first["en"])))]
+        findings.append(Diagnostic(
+            "divergence", "shape", SHARED_NAME_ID, first["es"],
+            "; ".join(f"{row['en']} ({row['type']}:{row['id']}, {row['layer']})"
+                      for row in others), first, "",
+            "Two different English names the player reads side by side take two "
+            "Spanish names; a shared-names-keep row says why they are one thing.", []))
+    return findings, kept.stale(used)
+
+
+def names_below(layout: Tree, layer: str) -> list[AlignedRow]:
+    """The name rows of a mod layer's ancestors, nearest first: each mod
+    ancestor's own (`mod_rows`), then its translation layer's aligned table.
+    A tree not aligned yet has no such table; the check runner aligns before
+    any mod layer's lint (tools/checks/runner.py)."""
+    rows: list[AlignedRow] = []
+    for item in reversed(layout.ancestry(layout.layer(layer).parent)):
+        if item.mod is not None:
+            rows += [row for row in mod_rows(layout, item.id) if row["field"] == "name"]
+        else:
+            path = layout.aligned(item.id)
+            if path.is_file():
+                rows += [row for row in read_aligned(path) if row["field"] == "name"]
+            break
+    return rows
+
+
 def check(aligned: str | None = None, explain: bool = False,
           machine: bool = False, layer: str | None = None) -> CheckReport:
     """Lint one layer: a translation layer's aligned table (the file
@@ -962,6 +1059,11 @@ def check(aligned: str | None = None, explain: bool = False,
         rows = mod_rows(store.layout, layer)
         report = analyze(store, rows, mod_widths.lint_widths(store.layout, layer),
                          mod_masters(store, layer), {layer})
+        kept = keeps.read(str(store.layout.place(layer, "shared-names-keep")),
+                          SHARED_KEEP_COLUMNS, pinned=SHARED_KEEP_PINNED)
+        shared, report.stale_kept = shared_spanish(
+            [row for row in rows if row["field"] == "name"], names_below(store.layout, layer), kept)
+        report.findings += shared
     else:
         rows = list(read_aligned(aligned or store.layout.aligned(layer)))
         masters = master_texts(source for row in rows for source in row["en_sources"])
@@ -991,6 +1093,8 @@ def check(aligned: str | None = None, explain: bool = False,
         print(stale_rule_line(store, rule), file=sys.stderr)
     for item in report.absent:
         print(absent_line(store, item), file=sys.stderr)
+    for kept_row in report.stale_kept:
+        print(kept_row.stale_line("lint"), file=sys.stderr)
     for entry in report.stale_case_rows:
         print(f"lint: stale {entry.path}:{entry.line} name {entry.value}: "
               "no Spanish name equals it", file=sys.stderr)
@@ -1006,7 +1110,8 @@ def check(aligned: str | None = None, explain: bool = False,
           f"{shapes[NAME_LENGTH_ID]} over the length limit, "
           f"{shapes[NAME_WIDTH_ID]} wider than their list, "
           f"{shapes[ONE_LETTER_ID]} with a one-letter abbreviation, "
-          f"{shapes[LOWERED_NAME_ID]} with a person's name lowered", file=sys.stderr)
+          f"{shapes[LOWERED_NAME_ID]} with a person's name lowered, "
+          f"{shapes[SHARED_NAME_ID]} sharing another name's Spanish", file=sys.stderr)
     return report
 
 

@@ -89,6 +89,8 @@ KEEPS: dict[str, KeepShape | None] = {
     # A row names a cell by its English name, and the cell's Spanish is a
     # table row, never a record (DEC-0634).
     'cell-parts-keep': None,
+    # A row names a group of English names under one Spanish name.
+    'shared-names-keep': None,
 }
 # The column that holds a keep row's reason, by header name.
 NOTE = 'note'

@@ -70,7 +70,9 @@ and **Rule** (the log entry that holds the why).
   ancestor's terms and its own; a `names` row fits the narrowest list
   among the records the last build gave it, and an own entry its own
   record's (`tools/mods/widths.py`); a string it takes from an ancestor
-  is judged in that ancestor's run.
+  is judged in that ancestor's run. A mod layer's own name that shares its
+  Spanish with another English name of the layer or its ancestors, in one
+  family, is a name issue (`tools/terms/glossary.py#shared_spanish`).
 - Report: `just lint <layer> --explain` prints why each finding fires; on a
   mod layer, `python3 -m tools.terms.glossary check --layer <layer> --explain`.
 - Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
@@ -89,7 +91,10 @@ and **Rule** (the log entry that holds the why).
   direction covers the mod's own text of it too, and stays that layer's to
   judge. A name takes no exception, save a mod layer's own whose reason is
   `<DEV id>: <why>`, the id a live entry of that layer's `DEVIATIONS.md`.
-- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669.
+  Names that share their Spanish on purpose take a
+  `layers/<layer>/keep/shared-names-keep.tsv` row (family, spanish, the
+  group's English joined by ` | `, note), pinned to that English.
+- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671.
 
 ### `cell-names`
 
