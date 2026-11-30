@@ -132,20 +132,27 @@ Step 4 is done: TD's 31 new topics have their owner-approved ids in
 ("Kingdom o the Reach", "local priests") kept as they are; core's
 "nueve hoyos" and "grandes credos" lines follow. Those links resolve
 only once TD's own lines of the topics are translated. Still refused: the
-test script T_ScTest_TopicsTR4's AddTopic "pilgrimage", which core folds
-into "peregrinaje" (DEV-CORE-6) but leaves without a Spanish id in
-`layers/core/topics.tsv`; no script starts it. For TR: its line
+test script T_ScTest_TopicsTR4, which no script starts, adds both
+"pilgrimage" and Bethesda's typo "pligrimage". Core pairs only the typo
+with "peregrinaje" (DEV-CORE-6). A second core row for "pilgrimage"
+fails `topics` ("over-claimed": two rows on one Spanish record of one
+master; core's other folds span masters), and a TD row may not rename a
+parent's topic (tools/mods/renames.py#Maps.own_problems). Clearing it
+takes a tool change that lets `topics` accept a declared same-master
+fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
-Step 5's rank words are TD terms (`*.rank` in TD's terms, owner approved
-Fable's triage 2026-11-30); the 11 class C words (the Reach's Servant,
-Reeve, Herald, Delegate, Advocate, Lawyer, Enforcer, Baron-Reverate,
-Battle-Remnant, Campraiser, Kin Sister and Kin Daughter) wait on the owner.
-Next: re-extract the rank chunks (`tmp/runs/c14-td-ranks.args.json`, 482
-items in 15 chunks), since an item's `term_reasons` is fixed at
-extraction; the split script is the session scratchpad's
-`rank_groups.py`. "Knight of ___" keeps its blank: run TD's `lint` on it
-first, as the brief's addendum says.
+The C14 TD names are done, save the activator chunks that wait on C15.
+Step 5's rank words are all TD terms (`*.rank` in TD's terms): Fable's
+triage approved 2026-11-30, and the 11 class C words on the owner's
+rulings of the same day (Enforcer keeps core's enforcer.class "Matón";
+Servant is "Sirviente" in the Reach, "Fámulo" in the vampire clans).
+The rank run is ready, not launched: `tmp/runs/c14-td-ranks.args.json`,
+482 items in 15 chunks, re-extracted with every rank term; the split
+script is the session scratchpad's `rank_groups.py`. "Knight of ___"
+keeps its blank, "Caballero de ___" (term knight-of-blank.rank): TD's
+lint with it added reports nothing new, so it needs no keep row; give
+the item a `rationale` so the verifier keeps the blank.
 Wave 4's "coins:" notes are not yet terms. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
