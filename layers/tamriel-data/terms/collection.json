@@ -11060,7 +11060,7 @@
         "canonical": "Fruit",
         "aliases": [],
         "inflections": [],
-        "sense": "The \"<X> Fruit\" ingredients and foods (Mace Fruit, Tigara Fruit, Passion Fruit, Palm Fruit)."
+        "sense": "The \"<X> Fruit\" ingredients and foods (Mace Fruit, Tigara Fruit, Palm Fruit). Not Passion Fruit (passion-fruit.food)."
       },
       "spanish": {
         "preferred": "fruta",
@@ -19512,6 +19512,146 @@
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5): TD's applied Weapon name \"Bastón del custodio\": the staff's Custodian is a guardian, not the Astrological Society's caretaker (Fable's triage names the staff as the reason the rank takes another word).",
       "provenance": "documented",
       "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "passion-fruit.food",
+      "english": {
+        "canonical": "Passion Fruit",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The ingredient Passion Fruit, the real fruit (T_IngFood_PassionFruit_01)."
+      },
+      "spanish": {
+        "preferred": "Maracuyá",
+        "inflections": [
+          "maracuyás"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Passion Fruit"
+        ],
+        "forward_spanish_forms": [
+          "Maracuyá",
+          "maracuyás"
+        ],
+        "narrows": [
+          {
+            "term_id": "fruit.food",
+            "reason": "a species with its own Spanish name takes it, as Canna Lily is \"Achira\"; the Fruit of Passion Fruit is not \"fruta\"."
+          }
+        ]
+      },
+      "rationale": "Owner, 2026-11-30 (C14 wave 4), after a Fable second opinion: \"Maracuyá\", the fruit's everyday name in Mexico. A species takes its own Spanish name, as Canna Lily is \"Achira\" and Water Lilly \"Nenúfar\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Fruta de la pasión",
+          "reason": "correct, but the less used name in Mexico"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "injunction.book",
+      "english": {
+        "canonical": "Injunction",
+        "aliases": [
+          "Court Injunction"
+        ],
+        "inflections": [],
+        "sense": "The legal scrolls Injunction (the Indoril one, T_BkGen_IndLawInjunction) and Court Injunction (the generic one): \"Interdicto\" and \"Interdicto judicial\", the pair shape of Edict \"Edicto\" / Court Edict \"Edicto judicial\" and Deposition \"Testimonio\" / Court Deposition \"Testimonio judicial\"."
+      },
+      "spanish": {
+        "preferred": "interdicto",
+        "inflections": [
+          "interdictos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Injunction",
+          "Court Injunction"
+        ],
+        "forward_spanish_forms": [
+          "interdicto",
+          "interdictos"
+        ]
+      },
+      "rationale": "Owner, 2026-11-30 (C14 wave 4), after a Fable second opinion: the Roman interdictum is a magistrate's order to do or stop something, which the scroll records. The Court scroll adds \"judicial\" and the bare Indoril one does not, as the Edict and Deposition pairs do.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Orden judicial",
+          "reason": "gives both scrolls one name and breaks the pair; a bare \"Orden\" is TD's Order"
+        },
+        {
+          "form": "Mandamiento",
+          "reason": "too close to core's Writ \"mandato\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "brina-cross.place",
+      "english": {
+        "canonical": "Brina Cross",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The trade-town of Brina Cross on the Gold Road, in the Kingdom of Anvil (T_Sc_GuideToAnvilPC): a road junction."
+      },
+      "spanish": {
+        "preferred": "Cruce de Brina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Brina Cross"
+        ],
+        "forward_spanish_forms": [
+          "Cruce de Brina"
+        ]
+      },
+      "rationale": "Owner, 2026-11-30 (C14 wave 4), after a Fable second opinion: the place rule translates the common word of a descriptive name and keeps its proper element. The town sits where roads meet (\"the Kingdom's gateway to interior Colovia\"), so \"Cruce\". C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and T_Sc_GuideToAnvilPC take the same form.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Brina Cross",
+          "reason": "leaves a common noun in English against the place rule"
+        },
+        {
+          "form": "Cruz de Brina",
+          "reason": "a cross, not a crossroads"
+        }
+      ],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],

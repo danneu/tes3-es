@@ -119,17 +119,14 @@ families`, TOOL-0667) and settles its terms before the next. Waves 1
 to 3 (RUN-A426, RUN-A427, RUN-A428) are applied with their terms and
 the owner's rulings, which the brief records; their names fit their
 lists (TOOL-0666). Wave 3's other "coins:" notes are not yet terms.
-Wave 4 (`c14-td-w4.000`-`061`, RUN-A429) is applied save 19 held
-names: its 17 open disputes and the Haafinheim Royal Guard R Glove and
-Pants, which must match the disputed Coat and L Glove. The 18th dispute,
-the deprecated scroll "The Mistress", is now an `unseen:` row. Next: the
-owner rules on the 17 disputes (`tmp/runs/c14-td-w4.disputes.json`,
-which still lists "The Mistress"); then
-set each ruling's `es_new` (and its `rationale`) in
-`tmp/batches/c14-td-w4.held.verified.json` and apply it with `just
-batch-apply tmp/batches/c14-td-w4.held.verified.json --layer
-tamriel-data`, then `just precommit`. That closes the C14 TD names
-pass, save the steps the brief's "The run's order" still lists.
+Wave 4 (`c14-td-w4.000`-`061`, RUN-A429) is fully applied, its 19
+held names on the owner's rulings of 2026-11-30, with TD terms for
+Passion Fruit "Maracuyá", Injunction "interdicto" and Brina Cross
+"Cruce de Brina". The deprecated scroll "The Mistress" is an `unseen:`
+row. Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
+C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
+texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
+T_Sc_GuideToAnvilPC must use it.
 Step 4 is done: TD's 31 new topics have their owner-approved ids in
 `layers/tamriel-data/topics.tsv`, with two AddTopic ids no topic has
 ("Kingdom o the Reach", "local priests") kept as they are; core's
