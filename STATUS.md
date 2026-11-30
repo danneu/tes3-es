@@ -118,10 +118,18 @@ cuenta bancaria" or take a `links.tsv` exception when translated.
 The C14 TD names are done, ranks too (RUN-A430), save the activator
 chunks that wait on C15. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form.
-Mainland's names are extracted, not launched (2026-11-30; no Activator,
-no cell): `c14-tr-names.000`-`115` (4,530 items, re-extracted with
-Mainland's first terms; launch with `tmp/runs/c14-tr-w1`, `-w2`,
-`-w3.args.json`), `c14-tr-people.000`-`117` (7,550 bare personal names,
+Mainland's names (2026-11-30; no Activator, no cell):
+`c14-tr-names.000`-`115` (4,530 items; waves `tmp/runs/c14-tr-w1`,
+`-w2`, `-w3.args.json`). Wave 1 is applied (RUN-A431) save 9 pet names
+held in `tmp/batches/c14-tr-w1.held.verified.json` for the owner's pet
+ruling. Its rulings bind later passes: an arena is "Coliseo" (term
+`arena.place`), so TR's topic "Arena" and C15's cells "Narsis, Arena*"
+too; C15's cell "Raathim Ancestral Tomb, Lichgate" says "Puerta de los
+muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest
+pass titles journals TR_NecMQ_Destroyer and TR_NecMQ_Schemer "Anilla de
+la Destructora" and "Anilla de la Intrigante"; the topics "Springheel
+Boots" and "Ice Spike" are "Botas saltarinas" and "Púa de hielo".
+Also extracted: `c14-tr-people.000`-`117` (7,550 bare personal names,
 prewritten as their English; `c14-tr-people1` to `3.args.json`,
 verifiers only) and `c14-tr-places.000`-`025` (1,040 keys and names of
 a Mainland cell), held for C15's cell rows. The places predate the
@@ -217,12 +225,6 @@ earlier owner call go to the owner.
   or the release notes, since nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
-- **Lean mod patches** (owner, 2026-11-13; plan
-  `docs/plans/impl/261113-0850-lean-mod-patches.md`). Before 0.0.8, each
-  mod layer's plugin stops restating what its English mod writes
-  (TOOL-0636, TOOL-0637). Done: every commit is in, the scripted OpenMW
-  0.52 runs pass and the owner's in-game look was good on all five
-  points (the plan's C5 holds both). It ships with 0.0.8.
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
   verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched

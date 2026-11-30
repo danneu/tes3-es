@@ -490,8 +490,10 @@ What differs from TD:
 - The Narsis Arena's ranks are weighing-scale trophies (mesh
   `tr_misc_de_scales_04`): "Balanza de hierro", "de plata", "de oro",
   "de ébano", never "Escama". So the trophies `TR_m7_Ns_Arena*Scale` are
-  "Balanza de hierro de la Arena" and so on. Syvvit Tong's rank "Member"
+  "Balanza de hierro del Coliseo" and so on. Syvvit Tong's rank "Member"
   is "Miembro". Both factions' ranks are applied.
+- An arena is "Coliseo" (DEC-0296; term `arena.place`): "Coliseo de
+  Narsis", never "Arena", which reads as sand.
 
 ## Faction ranks (step 5)
 

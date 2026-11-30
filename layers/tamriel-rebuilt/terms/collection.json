@@ -386,6 +386,50 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "arena.place",
+      "english": {
+        "canonical": "Arena",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A fighting arena, such as the Narsis Arena (Faction \"Narsis Arena\", the trophies TR_m7_Ns_Arena*Scale)."
+      },
+      "spanish": {
+        "preferred": "Coliseo",
+        "inflections": [
+          "coliseo"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Arena"
+        ],
+        "forward_spanish_forms": [
+          "Coliseo",
+          "coliseo"
+        ]
+      },
+      "rationale": "The project's arena is \"Coliseo\" (DEC-0296), as Vivec's and TD's \"Coliseo de Narsis: ¡lucha por la gloria!\". Owner's ruling 2026-11-30: \"Coliseo de Narsis\", \"Balanza de hierro del Coliseo\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Arena",
+          "reason": "reads as sand (DEC-0296)"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0296"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
