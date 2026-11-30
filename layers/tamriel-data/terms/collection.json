@@ -3941,7 +3941,7 @@
           "óseas"
         ]
       },
-      "rationale": "Owner, 2026-11-29, after a Fable second opinion: plain Bone on a weapon is \"óseo/a\", as core's \"Guardián óseo\". Core renders Bonemold \"de hueso\" in every name, so \"Flecha de hueso\" would name two arrows. Bonemold stays \"de hueso\"; other plain Bone names keep \"hueso\".",
+      "rationale": "Owner, 2026-11-29, after a Fable second opinion: plain Bone on a weapon is \"óseo/a\", as core's \"Guardián óseo\". Core renders Bonemold \"de hueso\" in every name, so \"Flecha de hueso\" would name two arrows. Bonemold stays \"de hueso\"; other plain Bone names keep \"hueso\". Wenbone is \"óseo/a wen\" (wenbone.material). Trollbone names whose bone it is, so it stays \"de hueso de troll\", as core's Nordic Trollbone armor (\"Coraza nórdica de hueso de troll\"): \"Garrote nórdico de hueso de troll\".",
       "provenance": "documented",
       "rejected": [
         {
@@ -4000,6 +4000,7016 @@
           "reason": "the masculine could read as \"of the Incarnate\""
         }
       ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "armor-eater.modifier",
+      "english": {
+        "canonical": "Armor-Eater",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Weapon modifier: Disintegrate Armor on strike (T_Strike_ArmorEater, T_Strike_DisintegrateArmor)."
+      },
+      "spanish": {
+        "preferred": "comearmaduras",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Armor-Eater"
+        ],
+        "forward_spanish_forms": [
+          "comearmaduras"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): core's spell term armor-eater.spell gives \"Comearmaduras\"; on a weapon it follows the head: \"Pico de acero comearmaduras\", \"Falcata de plata comearmaduras\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "roearmaduras",
+          "reason": "a second word for one English modifier; core settled \"come-\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "purge.modifier",
+      "english": {
+        "canonical": "Purge Arrow",
+        "aliases": [
+          "Purge Bolt",
+          "Purge Dagger",
+          "Purge Longspear",
+          "Purge Naginata"
+        ],
+        "inflections": [],
+        "sense": "Weapon modifier: Dispel on strike (T_Strike_Dispel35, T_Strike_Dispel50)."
+      },
+      "spanish": {
+        "preferred": "purgador",
+        "inflections": [
+          "purgadora",
+          "purgadores",
+          "purgadoras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Purge Arrow",
+          "Purge Bolt",
+          "Purge Dagger",
+          "Purge Longspear",
+          "Purge Naginata"
+        ],
+        "forward_spanish_forms": [
+          "purgador",
+          "purgadora",
+          "purgadores",
+          "purgadoras"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): the agent adjective after the head, as core's Silver Flameblade \"Cuchilla de plata abrasadora\": \"Flecha imperial purgadora\", \"Virote imperial purgador\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de purga",
+          "reason": "reads as a laxative"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fell-lord.title",
+      "english": {
+        "canonical": "Fell-Lord",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Fell-Lord Claymore of Url Barrow (TR), beside the draugr lord TR_m1_Url_DraugrLord."
+      },
+      "spanish": {
+        "preferred": "señor cruel",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fell-Lord"
+        ],
+        "forward_spanish_forms": [
+          "señor cruel"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): Fell is the archaic adjective (fierce, cruel), not the hill of \"Lord Url Wind-Fell\": \"Mandoble del señor cruel\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wyrm.creature",
+      "english": {
+        "canonical": "Wyrm",
+        "aliases": [
+          "Wyrmslayer"
+        ],
+        "inflections": [],
+        "sense": "A wyrm, dragon or great serpent (Tongue of the Wyrm, Wyrm's Fang Spear, Wyrmslayer)."
+      },
+      "spanish": {
+        "preferred": "sierpe",
+        "inflections": [
+          "sierpes",
+          "Matasierpes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wyrm",
+          "Wyrmslayer"
+        ],
+        "forward_spanish_forms": [
+          "sierpe",
+          "sierpes",
+          "Matasierpes"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"sierpe\" keeps the archaic dragon-or-serpent sense TD uses for both (T_Bk_DanstrarSerpentSHOTN, T_Bk_ImperialHeraldryMwTR). The owner ruled \"Lanza de colmillo de sierpe\" for Wyrm's Fang Spear. Danswyrm, a proper name, stays.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wisp-stalk.plant",
+      "english": {
+        "canonical": "Wisp Stalk",
+        "aliases": [
+          "Wisp Stalks"
+        ],
+        "inflections": [],
+        "sense": "The plant T_*_Flora Wisp Stalk and its ingredient Wisp Stalks."
+      },
+      "spanish": {
+        "preferred": "tallo de fuego fatuo",
+        "inflections": [
+          "tallos de fuego fatuo"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wisp Stalk",
+          "Wisp Stalks"
+        ],
+        "forward_spanish_forms": [
+          "tallo de fuego fatuo",
+          "tallos de fuego fatuo"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Tallo de fuego fatuo\", its ingredient \"Tallos de fuego fatuo\": the wisp is the will-o'-the-wisp.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "tallo fatuo",
+          "reason": "\"fatuo\" alone reads as foolish"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bee-hole.container",
+      "english": {
+        "canonical": "Bee Hole",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A wild bee nest in a hollow (tr_cont_beehive_vm_*, Sky_Cont_Beehive_N_*) that gives honey."
+      },
+      "spanish": {
+        "preferred": "nido de abejas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bee Hole"
+        ],
+        "forward_spanish_forms": [
+          "nido de abejas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Nido de abejas\"; the built Beehive is \"Colmena\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "agujero de abejas",
+          "reason": "reads as an empty hole"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "respite.enchantment",
+      "english": {
+        "canonical": "Respite",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Restore Fatigue on the wielder (T_Strike_RestoreFatigueSelf15/30), and the Ring of Respite."
+      },
+      "spanish": {
+        "preferred": "respiro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Respite"
+        ],
+        "forward_spanish_forms": [
+          "respiro"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"de respiro\" everywhere, with no article on a weapon: \"Espada ancha imperial de respiro\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "del respiro",
+          "reason": "the article rule: only a staff takes it"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "accuracy.enchantment",
+      "english": {
+        "canonical": "Accuracy",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Fortify Marksman (T_Const_Accuracy), on the Dwemer crossbows."
+      },
+      "spanish": {
+        "preferred": "puntería",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Accuracy"
+        ],
+        "forward_spanish_forms": [
+          "puntería"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Ballesta de puntería\". It must differ from Precision, \"precisión\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "precisión",
+          "reason": "TD's Precision"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "precision.enchantment",
+      "english": {
+        "canonical": "Precision",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Precision enchantments (T_Use_LesserPrecision, the Amulet of Precision)."
+      },
+      "spanish": {
+        "preferred": "precisión",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Precision"
+        ],
+        "forward_spanish_forms": [
+          "precisión"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): Precision is \"precisión\"; Accuracy is \"puntería\", so the two stay apart.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "concussion.enchantment",
+      "english": {
+        "canonical": "Concussion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Sound strike (T_Strike_Sound20/40) on maces, clubs and warhammers."
+      },
+      "spanish": {
+        "preferred": "conmoción",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Concussion"
+        ],
+        "forward_spanish_forms": [
+          "conmoción"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"de conmoción\" everywhere: \"Maza de acero de conmoción\". Over budget, the head drops its modifier, as \"Martillo de acero de conmoción\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "aturdidor",
+          "reason": "TD's Stunning"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "prowess.enchantment",
+      "english": {
+        "canonical": "Prowess",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Fortify Short Blade on use (T_Use_FortifyShortBlade10-30)."
+      },
+      "spanish": {
+        "preferred": "pericia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Prowess"
+        ],
+        "forward_spanish_forms": [
+          "pericia"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Daga de plata de pericia\": skill at arms, not a feat.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "destreza",
+          "reason": "reads as Agility"
+        },
+        {
+          "form": "proeza",
+          "reason": "a feat, not a skill"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bolete.fungus",
+      "english": {
+        "canonical": "Bolete",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bolete mushrooms (Cairn, Summer and King Bolete) and their caps."
+      },
+      "spanish": {
+        "preferred": "boletus",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bolete"
+        ],
+        "forward_spanish_forms": [
+          "boletus"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"boletus\" everywhere, the genus name Spanish uses, as core keeps \"Russula\": \"Boletus de verano\", \"King Bolete\" follows.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "boleto",
+          "reason": "reads as a ticket in Mexico"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "frostburst.spell",
+      "english": {
+        "canonical": "Frostburst",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Frost damage in an area on strike (T_Strike_CruelFrostArea and its grades)."
+      },
+      "spanish": {
+        "preferred": "estallido de hielo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Frostburst"
+        ],
+        "forward_spanish_forms": [
+          "estallido de hielo"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"estallido de hielo\" everywhere, Frost as core's \"hielo\" (Bola de hielo, Brote de hielo).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "explosión de hielo",
+          "reason": "a second word for one English word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sundew.plant",
+      "english": {
+        "canonical": "Sundew",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sundew ingredient (T_IngFlor_Sundew_01) of the Drosera Paradoxa plant."
+      },
+      "spanish": {
+        "preferred": "rocío del sol",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sundew"
+        ],
+        "forward_spanish_forms": [
+          "rocío del sol"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Rocío del sol\", the common Spanish name of Drosera.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "rocío de sol",
+          "reason": "the owner chose the article"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "beast-deterrence.enchantment",
+      "english": {
+        "canonical": "Beast Deterrence",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Demoralize Creature in an area (T_Use_BeastDeterrence)."
+      },
+      "spanish": {
+        "preferred": "ahuyentabestias",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Beast Deterrence"
+        ],
+        "forward_spanish_forms": [
+          "ahuyentabestias"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): a verb+noun coinage (DEC-0031): \"Maza ahuyentabestias\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de disuasión de bestias",
+          "reason": "a \"de\" chain"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fly-amanita.fungus",
+      "english": {
+        "canonical": "Fly Amanita",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Amanita muscaria: the plant and its ingredient (T_IngFlor_FlyAmanita_01)."
+      },
+      "spanish": {
+        "preferred": "amanita matamoscas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fly Amanita"
+        ],
+        "forward_spanish_forms": [
+          "amanita matamoscas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Amanita matamoscas\", the Spanish common name.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "amanita muscaria",
+          "reason": "the Latin epithet, not the name a player knows"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "oathbound.adjective",
+      "english": {
+        "canonical": "Oathbound",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Oathbound, spectral Reman legionaries (creatures Oathbound Centurion, Legate, Legionaire, Akaviri Oathbound) and their gear."
+      },
+      "spanish": {
+        "preferred": "juramentado",
+        "inflections": [
+          "juramentada",
+          "juramentados",
+          "juramentadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Oathbound"
+        ],
+        "forward_spanish_forms": [
+          "juramentado",
+          "juramentada",
+          "juramentados",
+          "juramentadas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"juramentado/a\" after the head: \"Espada ancha juramentada\", \"Centurión juramentado\". It shares the word with core's Oathman rank \"Juramentado\" (oathman.legacy); the owner accepted that knowingly.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "jurado",
+          "reason": "reads as juror"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "reckoning.enchantment",
+      "english": {
+        "canonical": "Reckoning",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Staff of Reckoning family: Paralyze, Drain Speed, Absorb Willpower on strike."
+      },
+      "spanish": {
+        "preferred": "ajuste de cuentas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Reckoning"
+        ],
+        "forward_spanish_forms": [
+          "ajuste de cuentas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"del ajuste de cuentas\" on every staff, as core's prose gives \"day of reckoning\"; core's Silver Staff of Reckoning follows. Over budget the preposition before the material drops: \"Bastón madera del ajuste de cuentas\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de la estima",
+          "reason": "reads as esteem or dead reckoning"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "magebane.modifier",
+      "english": {
+        "canonical": "Imperial Magebane",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Magebane as a weapon modifier (silence_en on the Imperial Magebane Arrow, Bolt and War Axe)."
+      },
+      "spanish": {
+        "preferred": "matamagos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Imperial Magebane"
+        ],
+        "forward_spanish_forms": [
+          "matamagos"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"matamagos\" after the head, the -bane family of core (Matalobos, Matatrastos, Mataespectros). It leaves core's spell \"Azote del mago\", which names a spell, not a weapon kind; TD's spell Magebane keeps it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "antimagos",
+          "reason": "not the -bane family"
+        },
+        {
+          "form": "azote del mago",
+          "reason": "a standalone name, not a modifier"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cane.weapon",
+      "english": {
+        "canonical": "Cane",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A plain walking cane (tr_w_cane, pc_w_cane, sky_w_cane, yne_w_cane)."
+      },
+      "spanish": {
+        "preferred": "bastón de paseo",
+        "inflections": [
+          "bastones de paseo",
+          "Bastón del Astro Loco"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cane"
+        ],
+        "forward_spanish_forms": [
+          "bastón de paseo",
+          "bastones de paseo",
+          "Bastón del Astro Loco"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): a plain Cane is \"Bastón de paseo\", as core's Boethiah's Walking Stick \"Bastón de paseo de Boethiah\". The unique Cane of the Mad Star keeps \"Bastón del Astro Loco\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cayado",
+          "reason": "core's Herder's Crook \"Cayado de pastor\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sigil.mark",
+      "english": {
+        "canonical": "Sigil",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A magic mark: the Daedric Sigil ward and the \"<Letter> Sigil Amulet\" names."
+      },
+      "spanish": {
+        "preferred": "glifo",
+        "inflections": [
+          "glifos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sigil"
+        ],
+        "forward_spanish_forms": [
+          "glifo",
+          "glifos"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): Sigil is \"glifo\", for the ward mark (tr_l_dae_ward_o_01) and every \"<Letter> Sigil Amulet\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "sello",
+          "reason": "a seal or stamp"
+        },
+        {
+          "form": "sigilo",
+          "reason": "core's Sneak"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sanguine-rose.artifact",
+      "english": {
+        "canonical": "Sanguine Rose",
+        "aliases": [
+          "Sanguine's Rose"
+        ],
+        "inflections": [],
+        "sense": "Sanguine's artifact staff and its miscellaneous and clothing copies (T_Dae_UNI_SanguineRose, T_Dae_UNI_SanguinesRose, T_Dae_UNI_SanguineRose_01)."
+      },
+      "spanish": {
+        "preferred": "Rosa de Sanguine",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sanguine Rose",
+          "Sanguine's Rose"
+        ],
+        "forward_spanish_forms": [
+          "Rosa de Sanguine"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): one name for the artifact on every record: \"Rosa de Sanguine\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Rosa sanguínea",
+          "reason": "reads as a blood-red rose, not the Prince's"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wenbone.material",
+      "english": {
+        "canonical": "Wenbone",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Wood Elf wenbone gear (T_We_Wenbone_*)."
+      },
+      "spanish": {
+        "preferred": "óseo wen",
+        "inflections": [
+          "ósea wen",
+          "óseos wen",
+          "óseas wen"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wenbone"
+        ],
+        "forward_spanish_forms": [
+          "óseo wen",
+          "ósea wen",
+          "óseos wen",
+          "óseas wen"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): plain Bone's \"óseo/a\" with \"wen\" kept: \"Flecha ósea wen\", \"Arco óseo wen\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de hueso wen",
+          "reason": "\"de hueso\" is core's Bonemold"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "heavens-teeth.enchantment",
+      "english": {
+        "canonical": "Heaven's Teeth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Shock damage, the lightning as teeth (T_Strike_HeavenTeeth, T_Use_HeavenTeeth)."
+      },
+      "spanish": {
+        "preferred": "dientes del cielo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Heaven's Teeth"
+        ],
+        "forward_spanish_forms": [
+          "dientes del cielo"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): \"de dientes del cielo\" with no article on both weapons; Heaven as core's Steel Blade of Heaven \"del cielo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "green-stain.fungus",
+      "english": {
+        "canonical": "Green Stain",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Chlorociboria, the green stain fungus (cup and shelf forms, Green Stain Mushroom)."
+      },
+      "spanish": {
+        "preferred": "cardenillo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Green Stain"
+        ],
+        "forward_spanish_forms": [
+          "cardenillo"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"cardenillo\" is its Spanish name. It shares the word with Verdigris (verdigris.colour); both name the same green: \"Cardenillo de copa\", \"Ombligo cardenillo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "verdigris.colour",
+      "english": {
+        "canonical": "Verdigris",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Verdigris green: the navel fungus Arrhenia chlorocyanea and Verdigris Dye."
+      },
+      "spanish": {
+        "preferred": "cardenillo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Verdigris"
+        ],
+        "forward_spanish_forms": [
+          "cardenillo"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"cardenillo\" is verdigris, in colour apposition. It shares the word with Green Stain (green-stain.fungus), whose Spanish name is also \"cardenillo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cudgel.weapon",
+      "english": {
+        "canonical": "Cudgel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A short heavy stick (Aristocrat's and Champion's Cudgel)."
+      },
+      "spanish": {
+        "preferred": "cachiporra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cudgel"
+        ],
+        "forward_spanish_forms": [
+          "cachiporra"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Cachiporra del aristócrata\"; Club is core's \"Garrote\" (club.legacy).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "garrote",
+          "reason": "core's Club"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "retribution.enchantment",
+      "english": {
+        "canonical": "Retribution",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Retribution strike (T_Strike_Retribution, T_Strike_MinorRetribution)."
+      },
+      "spanish": {
+        "preferred": "represalia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Retribution"
+        ],
+        "forward_spanish_forms": [
+          "represalia"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Lanza de plata de represalia\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "exposure.enchantment",
+      "english": {
+        "canonical": "Exposure",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Exposure enchantments (T_Use_Exposure, T_Use_ExposureLongsword): weakness to the elements."
+      },
+      "spanish": {
+        "preferred": "intemperie",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Exposure"
+        ],
+        "forward_spanish_forms": [
+          "intemperie"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Arco corto de intemperie\": exposure to the weather.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "chill.enchantment",
+      "english": {
+        "canonical": "Chill",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Frost damage on the bows of Chill (T_Use_FrostBow) and the Ring of Chill."
+      },
+      "spanish": {
+        "preferred": "frío",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Chill"
+        ],
+        "forward_spanish_forms": [
+          "frío"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"de frío\": \"Arco largo de vidrio de frío\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lightning.enchantment",
+      "english": {
+        "canonical": "of Lightning",
+        "aliases": [
+          "Lightning Shield"
+        ],
+        "inflections": [],
+        "sense": "Lightning as a shock modifier: \"of Lightning\" gear and the Lightning Shield spells and potions."
+      },
+      "spanish": {
+        "preferred": "eléctrico",
+        "inflections": [
+          "eléctrica",
+          "eléctricos",
+          "eléctricas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "of Lightning",
+          "Lightning Shield"
+        ],
+        "forward_spanish_forms": [
+          "eléctrico",
+          "eléctrica",
+          "eléctricos",
+          "eléctricas"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: the adjective \"eléctrico/a\": \"Lucero del alba de plata eléctrico\", TD's \"Escudo eléctrico draugr\". The spell named plain \"Lightning\" keeps \"Rayo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "laceration.enchantment",
+      "english": {
+        "canonical": "Laceration",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bleeding strike (T_Strike_Bleeding)."
+      },
+      "spanish": {
+        "preferred": "laceración",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Laceration"
+        ],
+        "forward_spanish_forms": [
+          "laceración"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Daga de hierro de laceración\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "leech.weapon",
+      "english": {
+        "canonical": "Leechstaff",
+        "aliases": [
+          "Leechsword",
+          "Leechpick",
+          "Leechclaw",
+          "Leechslayer",
+          "Leechmace",
+          "Leechblade"
+        ],
+        "inflections": [],
+        "sense": "The Leech- weapons: Absorb Health and Fatigue on strike (T_Strike_AbsorbStaff*, T_Strike_VampyrumWeapon)."
+      },
+      "spanish": {
+        "preferred": "sanguijuela",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Leechstaff",
+          "Leechsword",
+          "Leechpick",
+          "Leechclaw",
+          "Leechslayer",
+          "Leechmace",
+          "Leechblade"
+        ],
+        "forward_spanish_forms": [
+          "sanguijuela"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"de sanguijuela\" in the slot after the material, as core's Energy Leech \"Sanguijuela de energía\": \"Bastón de acero de sanguijuela\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "chupasangre",
+          "reason": "a second word for one English prefix"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "crozier.weapon",
+      "english": {
+        "canonical": "Crozier",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A bishop's crook-headed staff (Crozier of the Sentinel)."
+      },
+      "spanish": {
+        "preferred": "báculo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Crozier"
+        ],
+        "forward_spanish_forms": [
+          "báculo"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Báculo\", as core's Crosier of St. Llothis \"Báculo de San Llothis\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "greatsword.weapon",
+      "english": {
+        "canonical": "Greatsword",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A two-handed great sword."
+      },
+      "spanish": {
+        "preferred": "espadón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Greatsword"
+        ],
+        "forward_spanish_forms": [
+          "espadón"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Espadón\", apart from core's Claymore \"Mandoble\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "mandoble",
+          "reason": "core's Claymore"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "glaive.weapon",
+      "english": {
+        "canonical": "Glaive",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A blade-headed polearm."
+      },
+      "spanish": {
+        "preferred": "guja",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Glaive"
+        ],
+        "forward_spanish_forms": [
+          "guja"
+        ]
+      },
+      "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Guja\", the Spanish name of the polearm: \"Guja de acero\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "truncheon.weapon",
+      "english": {
+        "canonical": "Truncheon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A short club."
+      },
+      "spanish": {
+        "preferred": "porra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Truncheon"
+        ],
+        "forward_spanish_forms": [
+          "porra"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Porra\", apart from core's Club \"Garrote\" and Cudgel \"cachiporra\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "longspear.weapon",
+      "english": {
+        "canonical": "Longspear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A long spear."
+      },
+      "spanish": {
+        "preferred": "lanza larga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Longspear"
+        ],
+        "forward_spanish_forms": [
+          "lanza larga"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Lanza larga\", as core's Longsword \"Espada larga\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "longhammer.weapon",
+      "english": {
+        "canonical": "Longhammer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A long-hafted hammer."
+      },
+      "spanish": {
+        "preferred": "martillo largo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Longhammer"
+        ],
+        "forward_spanish_forms": [
+          "martillo largo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Martillo largo\", as core's Longsword \"Espada larga\" and Long Bow \"Arco largo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "javelin.weapon",
+      "english": {
+        "canonical": "Javelin",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A thrown spear."
+      },
+      "spanish": {
+        "preferred": "jabalina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Javelin"
+        ],
+        "forward_spanish_forms": [
+          "jabalina"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Jabalina\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sickle.weapon",
+      "english": {
+        "canonical": "Sickle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A sickle."
+      },
+      "spanish": {
+        "preferred": "hoz",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sickle"
+        ],
+        "forward_spanish_forms": [
+          "hoz"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Hoz\": \"Hoz de quitina\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "witch-steel.material",
+      "english": {
+        "canonical": "Witch Steel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Witch Steel weapons."
+      },
+      "spanish": {
+        "preferred": "acero de bruja",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Witch Steel"
+        ],
+        "forward_spanish_forms": [
+          "acero de bruja"
+        ]
+      },
+      "rationale": "C14 wave 2: \"acero de bruja\", Witch as core's witch.legacy.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "firestorm.spell",
+      "english": {
+        "canonical": "Firestorm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Fire damage in an area on strike."
+      },
+      "spanish": {
+        "preferred": "tormenta de fuego",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Firestorm"
+        ],
+        "forward_spanish_forms": [
+          "tormenta de fuego"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de tormenta de fuego\", beside \"estallido de hielo\" and \"nube venenosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "poisoncloud.spell",
+      "english": {
+        "canonical": "Poisoncloud",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Poison damage in an area on strike."
+      },
+      "spanish": {
+        "preferred": "nube venenosa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Poisoncloud"
+        ],
+        "forward_spanish_forms": [
+          "nube venenosa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de nube venenosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shocksphere.spell",
+      "english": {
+        "canonical": "Shocksphere",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Shock damage in an area on strike."
+      },
+      "spanish": {
+        "preferred": "esfera eléctrica",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shocksphere"
+        ],
+        "forward_spanish_forms": [
+          "esfera eléctrica"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de esfera eléctrica\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dread.grade",
+      "english": {
+        "canonical": "Dread",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Dread grade of area arrows, and the Dread Curse."
+      },
+      "spanish": {
+        "preferred": "espantoso",
+        "inflections": [
+          "espantosa",
+          "espantosos",
+          "espantosas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dread"
+        ],
+        "forward_spanish_forms": [
+          "espantoso",
+          "espantosa",
+          "espantosos",
+          "espantosas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"espantoso/a\" after the head, from TD's \"Maldición espantosa del liche\": \"Flecha espantosa de estallido de hielo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "disorientation.enchantment",
+      "english": {
+        "canonical": "Disorientation",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Disorient strike (T_Strike_Disorient*)."
+      },
+      "spanish": {
+        "preferred": "desorientación",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Disorientation"
+        ],
+        "forward_spanish_forms": [
+          "desorientación"
+        ]
+      },
+      "rationale": "C14 wave 2: \"desorientación\"; a staff takes the article (brief).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "beatdown.enchantment",
+      "english": {
+        "canonical": "Beatdown",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Beatdown strike (T_Strike_Beatdown)."
+      },
+      "spanish": {
+        "preferred": "paliza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Beatdown"
+        ],
+        "forward_spanish_forms": [
+          "paliza"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de paliza\": \"Porra de acero de paliza\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "debilitation.enchantment",
+      "english": {
+        "canonical": "Debilitation",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Debilitate strike (T_Strike_Debilitate)."
+      },
+      "spanish": {
+        "preferred": "debilitamiento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Debilitation"
+        ],
+        "forward_spanish_forms": [
+          "debilitamiento"
+        ]
+      },
+      "rationale": "C14 wave 2: \"debilitamiento\"; a staff takes the article (brief).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "disarming.enchantment",
+      "english": {
+        "canonical": "Disarming",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Disarm strike (T_Strike_DisarmingWeapon)."
+      },
+      "spanish": {
+        "preferred": "desarme",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Disarming"
+        ],
+        "forward_spanish_forms": [
+          "desarme"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de desarme\", the fencing noun.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "holding.enchantment",
+      "english": {
+        "canonical": "Holding",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Paralysis on strike (paralysis_en)."
+      },
+      "spanish": {
+        "preferred": "agarre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Holding"
+        ],
+        "forward_spanish_forms": [
+          "agarre"
+        ]
+      },
+      "rationale": "C14 wave 2: \"agarre\", as core's Grey Shaft of Holding \"Astil gris del agarre\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "unraveling.enchantment",
+      "english": {
+        "canonical": "Unraveling",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Dispel on strike (T_Strike_Dispel*)."
+      },
+      "spanish": {
+        "preferred": "desenredo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Unraveling"
+        ],
+        "forward_spanish_forms": [
+          "desenredo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"desenredo\", as core's Grey Shaft of Unraveling \"Astil gris del desenredo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "duellist.enchantment",
+      "english": {
+        "canonical": "Duellist",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Duellist constant effects."
+      },
+      "spanish": {
+        "preferred": "duelista",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Duellist"
+        ],
+        "forward_spanish_forms": [
+          "duelista"
+        ]
+      },
+      "rationale": "C14 wave 2: \"del duelista\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "relentless.grade",
+      "english": {
+        "canonical": "Relentless",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Relentless grade of weapons."
+      },
+      "spanish": {
+        "preferred": "implacable",
+        "inflections": [
+          "implacables"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Relentless"
+        ],
+        "forward_spanish_forms": [
+          "implacable",
+          "implacables"
+        ]
+      },
+      "rationale": "C14 wave 2: \"implacable\" after the head.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ruthless.grade",
+      "english": {
+        "canonical": "Ruthless",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ruthless grade of weapons."
+      },
+      "spanish": {
+        "preferred": "despiadado",
+        "inflections": [
+          "despiadada",
+          "despiadados",
+          "despiadadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ruthless"
+        ],
+        "forward_spanish_forms": [
+          "despiadado",
+          "despiadada",
+          "despiadados",
+          "despiadadas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"despiadado/a\" after the head.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "freezing.grade",
+      "english": {
+        "canonical": "Freezing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Freezing Nordic weapons."
+      },
+      "spanish": {
+        "preferred": "gélido",
+        "inflections": [
+          "gélida",
+          "gélidos",
+          "gélidas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Freezing"
+        ],
+        "forward_spanish_forms": [
+          "gélido",
+          "gélida",
+          "gélidos",
+          "gélidas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"gélido/a\", as core's Freezing Touch.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "frostbitten.adjective",
+      "english": {
+        "canonical": "Frostbitten",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Frostbitten weapons."
+      },
+      "spanish": {
+        "preferred": "escarchado",
+        "inflections": [
+          "escarchada",
+          "escarchados",
+          "escarchadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Frostbitten"
+        ],
+        "forward_spanish_forms": [
+          "escarchado",
+          "escarchada",
+          "escarchados",
+          "escarchadas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"escarchado/a\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blinding.modifier",
+      "english": {
+        "canonical": "Blinding",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Blind on strike."
+      },
+      "spanish": {
+        "preferred": "cegador",
+        "inflections": [
+          "cegadora",
+          "cegadores",
+          "cegadoras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blinding"
+        ],
+        "forward_spanish_forms": [
+          "cegador",
+          "cegadora",
+          "cegadores",
+          "cegadoras"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cegador/a\": \"Daga de acero cegadora\", \"de golpe cegador\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "stunning.modifier",
+      "english": {
+        "canonical": "Stunning",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Stunning weapons."
+      },
+      "spanish": {
+        "preferred": "aturdidor",
+        "inflections": [
+          "aturdidora",
+          "aturdidores",
+          "aturdidoras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Stunning"
+        ],
+        "forward_spanish_forms": [
+          "aturdidor",
+          "aturdidora",
+          "aturdidores",
+          "aturdidoras"
+        ]
+      },
+      "rationale": "C14 wave 2: \"aturdidor/a\" after the head.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lucky.modifier",
+      "english": {
+        "canonical": "Lucky",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Fortify Luck gear (Lucky Gold Dagger, Lucky Buckler, Lucky Ring)."
+      },
+      "spanish": {
+        "preferred": "de la suerte",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lucky"
+        ],
+        "forward_spanish_forms": [
+          "de la suerte"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de la suerte\" after the material: \"Daga de oro de la suerte\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "disintegration.enchantment",
+      "english": {
+        "canonical": "Disintegration",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Orcish Disintegrate gear strikes."
+      },
+      "spanish": {
+        "preferred": "desintegración",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Disintegration"
+        ],
+        "forward_spanish_forms": [
+          "desintegración"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de desintegración\"; a staff takes the article (brief).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "auroran.people",
+      "english": {
+        "canonical": "Auroran",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Meridia's Aurorans and their gear."
+      },
+      "spanish": {
+        "preferred": "aurorano",
+        "inflections": [
+          "aurorana",
+          "auroranos",
+          "auroranas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Auroran"
+        ],
+        "forward_spanish_forms": [
+          "aurorano",
+          "aurorana",
+          "auroranos",
+          "auroranas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"aurorano/a\", lower case after the head: \"Hacha de batalla aurorana\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shellmold.material",
+      "english": {
+        "canonical": "Shellmold",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Shellmold gear, built like Bonemold."
+      },
+      "spanish": {
+        "preferred": "de concha",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shellmold"
+        ],
+        "forward_spanish_forms": [
+          "de concha"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de concha\", built like core's Bonemold \"de hueso\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nibenese.people",
+      "english": {
+        "canonical": "Nibenese",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of the Nibenay basin."
+      },
+      "spanish": {
+        "preferred": "nibenés",
+        "inflections": [
+          "nibenesa",
+          "nibeneses",
+          "nibenesas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nibenese"
+        ],
+        "forward_spanish_forms": [
+          "nibenés",
+          "nibenesa",
+          "nibeneses",
+          "nibenesas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"nibenés/nibenesa\", lower case (DEC-0030).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "alessian.people",
+      "english": {
+        "canonical": "Alessian",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Of Alessia and the Alessian Order."
+      },
+      "spanish": {
+        "preferred": "alessiano",
+        "inflections": [
+          "alessiana",
+          "alessianos",
+          "alessianas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Alessian"
+        ],
+        "forward_spanish_forms": [
+          "alessiano",
+          "alessiana",
+          "alessianos",
+          "alessianas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"alessiano/a\", lower case, as core's books.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "reman-legion.organization",
+      "english": {
+        "canonical": "Reman Legion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The legion of the Reman Empire."
+      },
+      "spanish": {
+        "preferred": "Legión de Reman",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Reman Legion"
+        ],
+        "forward_spanish_forms": [
+          "Legión de Reman"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Legión de Reman\", both capitals as \"Legión Imperial\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ghostlight.enchantment",
+      "english": {
+        "canonical": "Ghostlight",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Ghostlight crossbow and shoulders."
+      },
+      "spanish": {
+        "preferred": "luz fantasmal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ghostlight"
+        ],
+        "forward_spanish_forms": [
+          "luz fantasmal"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de luz fantasmal\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sea-urchin.creature",
+      "english": {
+        "canonical": "Sea Urchin",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sea urchin and its spine and meat."
+      },
+      "spanish": {
+        "preferred": "erizo de mar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sea Urchin"
+        ],
+        "forward_spanish_forms": [
+          "erizo de mar"
+        ]
+      },
+      "rationale": "C14 wave 2: \"erizo de mar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "advanced.grade",
+      "english": {
+        "canonical": "Advanced",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An advanced Dwemer or chitin make."
+      },
+      "spanish": {
+        "preferred": "avanzado",
+        "inflections": [
+          "avanzada",
+          "avanzados",
+          "avanzadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Advanced"
+        ],
+        "forward_spanish_forms": [
+          "avanzado",
+          "avanzada",
+          "avanzados",
+          "avanzadas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"avanzado/a\" last, as core's Advanced Steam Centurion \"Centurión de vapor avanzado\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scathing.enchantment",
+      "english": {
+        "canonical": "Scathing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Scathing gear."
+      },
+      "spanish": {
+        "preferred": "hiriente",
+        "inflections": [
+          "hirientes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scathing"
+        ],
+        "forward_spanish_forms": [
+          "hiriente",
+          "hirientes"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hiriente\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "disruption.enchantment",
+      "english": {
+        "canonical": "Disruption",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Disruption strike and ring."
+      },
+      "spanish": {
+        "preferred": "perturbación",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Disruption"
+        ],
+        "forward_spanish_forms": [
+          "perturbación"
+        ]
+      },
+      "rationale": "C14 wave 2: \"de perturbación\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trowel.tool",
+      "english": {
+        "canonical": "Trowel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The garden trowel."
+      },
+      "spanish": {
+        "preferred": "desplantador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trowel"
+        ],
+        "forward_spanish_forms": [
+          "desplantador"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Desplantador\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hoe.tool",
+      "english": {
+        "canonical": "Hoe",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The farm hoe."
+      },
+      "spanish": {
+        "preferred": "azadón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hoe"
+        ],
+        "forward_spanish_forms": [
+          "azadón"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Azadón\", the Mexican and Latin American word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hatchet.tool",
+      "english": {
+        "canonical": "Hatchet",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A small axe."
+      },
+      "spanish": {
+        "preferred": "hachuela",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hatchet"
+        ],
+        "forward_spanish_forms": [
+          "hachuela"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Hachuela\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "warscythe.weapon",
+      "english": {
+        "canonical": "Warscythe",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A war scythe."
+      },
+      "spanish": {
+        "preferred": "guadaña de guerra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Warscythe"
+        ],
+        "forward_spanish_forms": [
+          "guadaña de guerra"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Guadaña de guerra\", as War Axe \"Hacha de guerra\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cutlass.weapon",
+      "english": {
+        "canonical": "Cutlass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A cutlass."
+      },
+      "spanish": {
+        "preferred": "alfanje",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cutlass"
+        ],
+        "forward_spanish_forms": [
+          "alfanje"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Alfanje\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bluetooth.fungus",
+      "english": {
+        "canonical": "Bluetooth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Bluetooth fungus and its cap."
+      },
+      "spanish": {
+        "preferred": "diente azul",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bluetooth"
+        ],
+        "forward_spanish_forms": [
+          "diente azul"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Diente azul\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "chrysophant.plant",
+      "english": {
+        "canonical": "Chrysophant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The chrysophant plant."
+      },
+      "spanish": {
+        "preferred": "crisofante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Chrysophant"
+        ],
+        "forward_spanish_forms": [
+          "crisofante"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Crisofante\", the Greek-built word in Spanish spelling.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "leaper.creature",
+      "english": {
+        "canonical": "Leaper",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The fringed leaper fish and its tail."
+      },
+      "spanish": {
+        "preferred": "saltador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Leaper"
+        ],
+        "forward_spanish_forms": [
+          "saltador"
+        ]
+      },
+      "rationale": "C14 wave 2: \"saltador\": \"Saltador de flecos\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "longfin.creature",
+      "english": {
+        "canonical": "Longfin",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Abecean longfin fish and its filet."
+      },
+      "spanish": {
+        "preferred": "aletalarga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Longfin"
+        ],
+        "forward_spanish_forms": [
+          "aletalarga"
+        ]
+      },
+      "rationale": "C14 wave 2: \"aletalarga\", one word as core's compounds.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spearmouth.creature",
+      "english": {
+        "canonical": "Spearmouth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spearmouth fish."
+      },
+      "spanish": {
+        "preferred": "bocalanza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spearmouth"
+        ],
+        "forward_spanish_forms": [
+          "bocalanza"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Bocalanza\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "alkanet.plant",
+      "english": {
+        "canonical": "Alkanet",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Alkanna, and its flower."
+      },
+      "spanish": {
+        "preferred": "orcaneta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Alkanet"
+        ],
+        "forward_spanish_forms": [
+          "orcaneta"
+        ]
+      },
+      "rationale": "C14 wave 2: \"orcaneta\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "aquilegia.plant",
+      "english": {
+        "canonical": "Aquilegia",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Columbine, and its root pulp."
+      },
+      "spanish": {
+        "preferred": "aguileña",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Aquilegia"
+        ],
+        "forward_spanish_forms": [
+          "aguileña"
+        ]
+      },
+      "rationale": "C14 wave 2: \"aguileña\", its Spanish name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blood-lily.plant",
+      "english": {
+        "canonical": "Blood Lily",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The blood lily, its flower and pod."
+      },
+      "spanish": {
+        "preferred": "lirio de sangre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blood Lily"
+        ],
+        "forward_spanish_forms": [
+          "lirio de sangre"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lirio de sangre\", Lily as core's Horn Lily \"Lirio cornudo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bog-beacon.fungus",
+      "english": {
+        "canonical": "Bog Beacon",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bog beacon fungus and its cap."
+      },
+      "spanish": {
+        "preferred": "faro de pantano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bog Beacon"
+        ],
+        "forward_spanish_forms": [
+          "faro de pantano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"faro de pantano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "chokeberry.plant",
+      "english": {
+        "canonical": "Chokeberry",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Aronia."
+      },
+      "spanish": {
+        "preferred": "aronia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Chokeberry"
+        ],
+        "forward_spanish_forms": [
+          "aronia"
+        ]
+      },
+      "rationale": "C14 wave 2: \"aronia\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "polypore.fungus",
+      "english": {
+        "canonical": "Polypore",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The polypore bracket fungi and their caps."
+      },
+      "spanish": {
+        "preferred": "políporo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Polypore"
+        ],
+        "forward_spanish_forms": [
+          "políporo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"políporo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "clouded-funnel.fungus",
+      "english": {
+        "canonical": "Clouded Funnel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Clitocybe nebularis and its cap."
+      },
+      "spanish": {
+        "preferred": "pardilla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Clouded Funnel"
+        ],
+        "forward_spanish_forms": [
+          "pardilla"
+        ]
+      },
+      "rationale": "C14 wave 2: \"pardilla\", its Spanish common name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "elf-cup.fungus",
+      "english": {
+        "canonical": "Elf Cup",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The elf cup fungus."
+      },
+      "spanish": {
+        "preferred": "copa de elfo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Elf Cup"
+        ],
+        "forward_spanish_forms": [
+          "copa de elfo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"copa de elfo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "goldenrod.plant",
+      "english": {
+        "canonical": "Goldenrod",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Solidago, and its seed pod."
+      },
+      "spanish": {
+        "preferred": "vara de oro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Goldenrod"
+        ],
+        "forward_spanish_forms": [
+          "vara de oro"
+        ]
+      },
+      "rationale": "C14 wave 2: \"vara de oro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grapevine.plant",
+      "english": {
+        "canonical": "Grapevine",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The grapevine."
+      },
+      "spanish": {
+        "preferred": "vid",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grapevine"
+        ],
+        "forward_spanish_forms": [
+          "vid"
+        ]
+      },
+      "rationale": "C14 wave 2: \"vid\": \"Vid coloviana\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "inkwood.plant",
+      "english": {
+        "canonical": "Inkwood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The inkwood tree."
+      },
+      "spanish": {
+        "preferred": "palo de tinta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Inkwood"
+        ],
+        "forward_spanish_forms": [
+          "palo de tinta"
+        ]
+      },
+      "rationale": "C14 wave 2: \"palo de tinta\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ironrye.plant",
+      "english": {
+        "canonical": "Ironrye",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The ironrye grain."
+      },
+      "spanish": {
+        "preferred": "centeno de hierro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ironrye"
+        ],
+        "forward_spanish_forms": [
+          "centeno de hierro"
+        ]
+      },
+      "rationale": "C14 wave 2: \"centeno de hierro\", as core's Wickwheat \"Trigo de mecha\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ladys-smock.plant",
+      "english": {
+        "canonical": "Lady's Smock",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Cardamine pratensis and its leaves."
+      },
+      "spanish": {
+        "preferred": "berro de prado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lady's Smock"
+        ],
+        "forward_spanish_forms": [
+          "berro de prado"
+        ]
+      },
+      "rationale": "C14 wave 2: \"berro de prado\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ladys-mantle.plant",
+      "english": {
+        "canonical": "Lady's Mantle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Alchemilla and its leaves."
+      },
+      "spanish": {
+        "preferred": "alquimila",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lady's Mantle"
+        ],
+        "forward_spanish_forms": [
+          "alquimila"
+        ]
+      },
+      "rationale": "C14 wave 2: \"alquimila\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lotus.plant",
+      "english": {
+        "canonical": "Lotus",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The lotus plants and their seeds."
+      },
+      "spanish": {
+        "preferred": "loto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lotus"
+        ],
+        "forward_spanish_forms": [
+          "loto"
+        ]
+      },
+      "rationale": "C14 wave 2: \"loto\": \"Loto sagrado\", \"Loto de Perrif\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lycovine.plant",
+      "english": {
+        "canonical": "Lycovine",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The vine that gives lycoae."
+      },
+      "spanish": {
+        "preferred": "enredadera de lycoae",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lycovine"
+        ],
+        "forward_spanish_forms": [
+          "enredadera de lycoae"
+        ]
+      },
+      "rationale": "C14 wave 2: \"enredadera de lycoae\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mandrake.plant",
+      "english": {
+        "canonical": "Mandrake",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Mandrake and its root."
+      },
+      "spanish": {
+        "preferred": "mandrágora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mandrake"
+        ],
+        "forward_spanish_forms": [
+          "mandrágora"
+        ]
+      },
+      "rationale": "C14 wave 2: \"mandrágora\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "maras-beads.plant",
+      "english": {
+        "canonical": "Mara's Beads",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The plant Mara's Beads."
+      },
+      "spanish": {
+        "preferred": "cuentas de Mara",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mara's Beads"
+        ],
+        "forward_spanish_forms": [
+          "cuentas de Mara"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Cuentas de Mara\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "marsh-stalk.fungus",
+      "english": {
+        "canonical": "Marsh Stalk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The marsh stalk and its cap."
+      },
+      "spanish": {
+        "preferred": "tallo de pantano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Marsh Stalk"
+        ],
+        "forward_spanish_forms": [
+          "tallo de pantano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"tallo de pantano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "monkshood.plant",
+      "english": {
+        "canonical": "Monkshood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Aconitum and its root pulp."
+      },
+      "spanish": {
+        "preferred": "acónito",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Monkshood"
+        ],
+        "forward_spanish_forms": [
+          "acónito"
+        ]
+      },
+      "rationale": "C14 wave 2: \"acónito\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "morning-glory.plant",
+      "english": {
+        "canonical": "Morning Glory",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Morning glory and its flower."
+      },
+      "spanish": {
+        "preferred": "campanilla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Morning Glory"
+        ],
+        "forward_spanish_forms": [
+          "campanilla"
+        ]
+      },
+      "rationale": "C14 wave 2: \"campanilla\", the name every dialect knows.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "motherwort.plant",
+      "english": {
+        "canonical": "Motherwort",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Leonurus."
+      },
+      "spanish": {
+        "preferred": "agripalma",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Motherwort"
+        ],
+        "forward_spanish_forms": [
+          "agripalma"
+        ]
+      },
+      "rationale": "C14 wave 2: \"agripalma\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "peony.plant",
+      "english": {
+        "canonical": "Peony",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The peony and its seeds."
+      },
+      "spanish": {
+        "preferred": "peonía",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Peony"
+        ],
+        "forward_spanish_forms": [
+          "peonía"
+        ]
+      },
+      "rationale": "C14 wave 2: \"peonía\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "poison-lily.plant",
+      "english": {
+        "canonical": "Poison Lily",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The great white poison lily."
+      },
+      "spanish": {
+        "preferred": "lirio venenoso",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Poison Lily"
+        ],
+        "forward_spanish_forms": [
+          "lirio venenoso"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lirio venenoso\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "primrose.plant",
+      "english": {
+        "canonical": "Primrose",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The primrose and its leaves."
+      },
+      "spanish": {
+        "preferred": "prímula",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Primrose"
+        ],
+        "forward_spanish_forms": [
+          "prímula"
+        ]
+      },
+      "rationale": "C14 wave 2: \"prímula\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spike-rice.plant",
+      "english": {
+        "canonical": "Spike Rice",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spike rice plant."
+      },
+      "spanish": {
+        "preferred": "arroz de espiga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spike Rice"
+        ],
+        "forward_spanish_forms": [
+          "arroz de espiga"
+        ]
+      },
+      "rationale": "C14 wave 2: \"arroz de espiga\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "stinkhorn.fungus",
+      "english": {
+        "canonical": "Stinkhorn",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Phallus impudicus and its cap."
+      },
+      "spanish": {
+        "preferred": "falo hediondo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Stinkhorn"
+        ],
+        "forward_spanish_forms": [
+          "falo hediondo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"falo hediondo\", the Spanish common name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "st-jahns-wort.plant",
+      "english": {
+        "canonical": "St. Jahn's Wort",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's St. John's wort and its flowers."
+      },
+      "spanish": {
+        "preferred": "hierba de San Jahn",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "St. Jahn's Wort"
+        ],
+        "forward_spanish_forms": [
+          "hierba de San Jahn"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hierba de San Jahn\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "thungleweed.plant",
+      "english": {
+        "canonical": "Thungleweed",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The thungleweed and its flower."
+      },
+      "spanish": {
+        "preferred": "hierba thungle",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thungleweed"
+        ],
+        "forward_spanish_forms": [
+          "hierba thungle"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hierba thungle\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "thyrwort.plant",
+      "english": {
+        "canonical": "Thyrwort",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The thyrwort and its root."
+      },
+      "spanish": {
+        "preferred": "hierba thyr",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thyrwort"
+        ],
+        "forward_spanish_forms": [
+          "hierba thyr"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hierba thyr\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tiger-lily.plant",
+      "english": {
+        "canonical": "Tiger Lily",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The tiger lily and its nectar."
+      },
+      "spanish": {
+        "preferred": "lirio tigre",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tiger Lily"
+        ],
+        "forward_spanish_forms": [
+          "lirio tigre"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lirio tigre\", its Spanish name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trinity.plant",
+      "english": {
+        "canonical": "Trinity Plant",
+        "aliases": [
+          "Trinity Fruit"
+        ],
+        "inflections": [],
+        "sense": "The trinity plant and its fruit."
+      },
+      "spanish": {
+        "preferred": "trinidad",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trinity Plant",
+          "Trinity Fruit"
+        ],
+        "forward_spanish_forms": [
+          "trinidad"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Planta de trinidad\", \"Fruto de trinidad\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bugloss.plant",
+      "english": {
+        "canonical": "Bugloss",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Echium vulgare and its leaves."
+      },
+      "spanish": {
+        "preferred": "viborera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bugloss"
+        ],
+        "forward_spanish_forms": [
+          "viborera"
+        ]
+      },
+      "rationale": "C14 wave 2: \"viborera\", the Spanish name of Viper's Bugloss.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "plainwheat.plant",
+      "english": {
+        "canonical": "Plainwheat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Common wheat."
+      },
+      "spanish": {
+        "preferred": "trigo común",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Plainwheat"
+        ],
+        "forward_spanish_forms": [
+          "trigo común"
+        ]
+      },
+      "rationale": "C14 wave 2: \"trigo común\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "stropharia.fungus",
+      "english": {
+        "canonical": "Stropharia",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The wine cap stropharia."
+      },
+      "spanish": {
+        "preferred": "estrofaria",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Stropharia"
+        ],
+        "forward_spanish_forms": [
+          "estrofaria"
+        ]
+      },
+      "rationale": "C14 wave 2: \"estrofaria\": \"Estrofaria vinosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hibiscus.plant",
+      "english": {
+        "canonical": "Hibiscus",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hibiscus and its flower."
+      },
+      "spanish": {
+        "preferred": "hibisco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hibiscus"
+        ],
+        "forward_spanish_forms": [
+          "hibisco"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hibisco\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nightshade.plant",
+      "english": {
+        "canonical": "Nightshade",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Common nightshade."
+      },
+      "spanish": {
+        "preferred": "hierba mora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nightshade"
+        ],
+        "forward_spanish_forms": [
+          "hierba mora"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hierba mora\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nerium-rose.plant",
+      "english": {
+        "canonical": "Nerium Rose",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Nerium oleander and its flower."
+      },
+      "spanish": {
+        "preferred": "rosa laurel",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nerium Rose"
+        ],
+        "forward_spanish_forms": [
+          "rosa laurel"
+        ]
+      },
+      "rationale": "C14 wave 2: \"rosa laurel\", the Latin American name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sweetgrass.plant",
+      "english": {
+        "canonical": "Sweetgrass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "TD's in-world sugarcane and its stem."
+      },
+      "spanish": {
+        "preferred": "hierba dulce",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sweetgrass"
+        ],
+        "forward_spanish_forms": [
+          "hierba dulce"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hierba dulce\": TD names sugarcane so, and \"caña de azúcar\" would drop the coin.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "thorntail.plant",
+      "english": {
+        "canonical": "Thorntail",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The thorntail and its berry and flower."
+      },
+      "spanish": {
+        "preferred": "colaespina",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Thorntail"
+        ],
+        "forward_spanish_forms": [
+          "colaespina"
+        ]
+      },
+      "rationale": "C14 wave 2: \"colaespina\", one word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "parrotfish.creature",
+      "english": {
+        "canonical": "Parrotfish",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The parrotfish."
+      },
+      "spanish": {
+        "preferred": "pez loro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Parrotfish"
+        ],
+        "forward_spanish_forms": [
+          "pez loro"
+        ]
+      },
+      "rationale": "C14 wave 2: \"pez loro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "starfish.creature",
+      "english": {
+        "canonical": "Starfish",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The starfish and its leg."
+      },
+      "spanish": {
+        "preferred": "estrella de mar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Starfish"
+        ],
+        "forward_spanish_forms": [
+          "estrella de mar"
+        ]
+      },
+      "rationale": "C14 wave 2: \"estrella de mar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "blackberry.plant",
+      "english": {
+        "canonical": "Blackberry",
+        "aliases": [
+          "Blackberries"
+        ],
+        "inflections": [],
+        "sense": "The blackberry bush and its berries."
+      },
+      "spanish": {
+        "preferred": "zarzamora",
+        "inflections": [
+          "zarzamoras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Blackberry",
+          "Blackberries"
+        ],
+        "forward_spanish_forms": [
+          "zarzamora",
+          "zarzamoras"
+        ]
+      },
+      "rationale": "C14 wave 2: \"zarzamora\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cabbage.plant",
+      "english": {
+        "canonical": "Cabbage",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Cabbage, its head and leaf."
+      },
+      "spanish": {
+        "preferred": "col",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cabbage"
+        ],
+        "forward_spanish_forms": [
+          "col"
+        ]
+      },
+      "rationale": "C14 wave 2: \"col\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "carrot.plant",
+      "english": {
+        "canonical": "Carrot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The carrot."
+      },
+      "spanish": {
+        "preferred": "zanahoria",
+        "inflections": [
+          "zanahorias"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Carrot"
+        ],
+        "forward_spanish_forms": [
+          "zanahoria",
+          "zanahorias"
+        ]
+      },
+      "rationale": "C14 wave 2: \"zanahoria\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "coconut.plant",
+      "english": {
+        "canonical": "Coconut",
+        "aliases": [
+          "Coconuts"
+        ],
+        "inflections": [],
+        "sense": "The coconut and its meat."
+      },
+      "spanish": {
+        "preferred": "coco",
+        "inflections": [
+          "cocos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Coconut",
+          "Coconuts"
+        ],
+        "forward_spanish_forms": [
+          "coco",
+          "cocos"
+        ]
+      },
+      "rationale": "C14 wave 2: \"coco\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fennel.plant",
+      "english": {
+        "canonical": "Fennel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Fennel and its seeds."
+      },
+      "spanish": {
+        "preferred": "hinojo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fennel"
+        ],
+        "forward_spanish_forms": [
+          "hinojo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hinojo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "flax.plant",
+      "english": {
+        "canonical": "Flax",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Flax and its flowers."
+      },
+      "spanish": {
+        "preferred": "lino",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Flax"
+        ],
+        "forward_spanish_forms": [
+          "lino"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lino\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "foxglove.plant",
+      "english": {
+        "canonical": "Foxglove",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Digitalis and its nectar."
+      },
+      "spanish": {
+        "preferred": "dedalera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Foxglove"
+        ],
+        "forward_spanish_forms": [
+          "dedalera"
+        ]
+      },
+      "rationale": "C14 wave 2: \"dedalera\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "garlic.plant",
+      "english": {
+        "canonical": "Garlic",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Garlic and its bundles."
+      },
+      "spanish": {
+        "preferred": "ajo",
+        "inflections": [
+          "ajos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Garlic"
+        ],
+        "forward_spanish_forms": [
+          "ajo",
+          "ajos"
+        ]
+      },
+      "rationale": "C14 wave 2: \"ajo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gooseberry.plant",
+      "english": {
+        "canonical": "Gooseberry",
+        "aliases": [
+          "Gooseberries"
+        ],
+        "inflections": [],
+        "sense": "The gooseberry bush and its berries."
+      },
+      "spanish": {
+        "preferred": "grosella espinosa",
+        "inflections": [
+          "grosellas espinosas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gooseberry",
+          "Gooseberries"
+        ],
+        "forward_spanish_forms": [
+          "grosella espinosa",
+          "grosellas espinosas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"grosella espinosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hemlock.plant",
+      "english": {
+        "canonical": "Hemlock",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Hemlock and its seeds."
+      },
+      "spanish": {
+        "preferred": "cicuta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hemlock"
+        ],
+        "forward_spanish_forms": [
+          "cicuta"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cicuta\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lavender.plant",
+      "english": {
+        "canonical": "Lavender",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Lavender."
+      },
+      "spanish": {
+        "preferred": "lavanda",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lavender"
+        ],
+        "forward_spanish_forms": [
+          "lavanda"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lavanda\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "leek.plant",
+      "english": {
+        "canonical": "Leek",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The leek."
+      },
+      "spanish": {
+        "preferred": "puerro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Leek"
+        ],
+        "forward_spanish_forms": [
+          "puerro"
+        ]
+      },
+      "rationale": "C14 wave 2: \"puerro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "milk-thistle.plant",
+      "english": {
+        "canonical": "Milk Thistle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Silybum marianum and its flower."
+      },
+      "spanish": {
+        "preferred": "cardo mariano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Milk Thistle"
+        ],
+        "forward_spanish_forms": [
+          "cardo mariano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cardo mariano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nirnroot.plant",
+      "english": {
+        "canonical": "Nirnroot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Nirnroot."
+      },
+      "spanish": {
+        "preferred": "raíz de Nirn",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nirnroot"
+        ],
+        "forward_spanish_forms": [
+          "raíz de Nirn"
+        ]
+      },
+      "rationale": "C14 wave 2: \"raíz de Nirn\", Nirn capitalized as the world's name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "onion.plant",
+      "english": {
+        "canonical": "Onion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The onion and its bundles."
+      },
+      "spanish": {
+        "preferred": "cebolla",
+        "inflections": [
+          "cebollas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Onion"
+        ],
+        "forward_spanish_forms": [
+          "cebolla",
+          "cebollas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cebolla\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "potato.plant",
+      "english": {
+        "canonical": "Potato",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The potato."
+      },
+      "spanish": {
+        "preferred": "papa",
+        "inflections": [
+          "papas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Potato"
+        ],
+        "forward_spanish_forms": [
+          "papa",
+          "papas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"papa\", the Mexican word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "radish.plant",
+      "english": {
+        "canonical": "Radish",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The radish."
+      },
+      "spanish": {
+        "preferred": "rábano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Radish"
+        ],
+        "forward_spanish_forms": [
+          "rábano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"rábano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scallion.plant",
+      "english": {
+        "canonical": "Scallion",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The scallion."
+      },
+      "spanish": {
+        "preferred": "cebollín",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scallion"
+        ],
+        "forward_spanish_forms": [
+          "cebollín"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cebollín\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "strawberry.plant",
+      "english": {
+        "canonical": "Strawberry",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The strawberry."
+      },
+      "spanish": {
+        "preferred": "fresa",
+        "inflections": [
+          "fresas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Strawberry"
+        ],
+        "forward_spanish_forms": [
+          "fresa",
+          "fresas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"fresa\", the Mexican word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tobacco.plant",
+      "english": {
+        "canonical": "Tobacco",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Tobacco."
+      },
+      "spanish": {
+        "preferred": "tabaco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tobacco"
+        ],
+        "forward_spanish_forms": [
+          "tabaco"
+        ]
+      },
+      "rationale": "C14 wave 2: \"tabaco\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tomato.plant",
+      "english": {
+        "canonical": "Tomato",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The tomato."
+      },
+      "spanish": {
+        "preferred": "tomate",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tomato"
+        ],
+        "forward_spanish_forms": [
+          "tomate"
+        ]
+      },
+      "rationale": "C14 wave 2: \"tomate\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "water-hyacinth.plant",
+      "english": {
+        "canonical": "Water Hyacinth",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Water hyacinth and its nectar sacks."
+      },
+      "spanish": {
+        "preferred": "jacinto de agua",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Water Hyacinth"
+        ],
+        "forward_spanish_forms": [
+          "jacinto de agua"
+        ]
+      },
+      "rationale": "C14 wave 2: \"jacinto de agua\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "water-lily.plant",
+      "english": {
+        "canonical": "Water Lilly",
+        "aliases": [
+          "Water Lily"
+        ],
+        "inflections": [],
+        "sense": "The water lily (TD spells it \"Lilly\")."
+      },
+      "spanish": {
+        "preferred": "nenúfar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Water Lilly",
+          "Water Lily"
+        ],
+        "forward_spanish_forms": [
+          "nenúfar"
+        ]
+      },
+      "rationale": "C14 wave 2: \"nenúfar\", the real word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "red-coral.creature",
+      "english": {
+        "canonical": "Red Coral",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Red coral."
+      },
+      "spanish": {
+        "preferred": "coral rojo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Red Coral"
+        ],
+        "forward_spanish_forms": [
+          "coral rojo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"coral rojo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spellstone.mineral",
+      "english": {
+        "canonical": "Spellstone",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spellstone."
+      },
+      "spanish": {
+        "preferred": "piedra de hechizo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spellstone"
+        ],
+        "forward_spanish_forms": [
+          "piedra de hechizo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"piedra de hechizo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "termite.creature",
+      "english": {
+        "canonical": "Termite",
+        "aliases": [
+          "Termites"
+        ],
+        "inflections": [],
+        "sense": "Termites and their hill."
+      },
+      "spanish": {
+        "preferred": "termita",
+        "inflections": [
+          "termitas",
+          "termitero"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Termite",
+          "Termites"
+        ],
+        "forward_spanish_forms": [
+          "termita",
+          "termitas",
+          "termitero"
+        ]
+      },
+      "rationale": "C14 wave 2: \"termita\"; the hill is a \"termitero\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "canna-lily.plant",
+      "english": {
+        "canonical": "Canna Lily",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Canna."
+      },
+      "spanish": {
+        "preferred": "achira",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Canna Lily"
+        ],
+        "forward_spanish_forms": [
+          "achira"
+        ]
+      },
+      "rationale": "C14 wave 2: \"achira\", the RAE's name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dust-bush.plant",
+      "english": {
+        "canonical": "Dust Bush",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The dust bush."
+      },
+      "spanish": {
+        "preferred": "arbusto polvoriento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dust Bush"
+        ],
+        "forward_spanish_forms": [
+          "arbusto polvoriento"
+        ]
+      },
+      "rationale": "C14 wave 2: \"arbusto polvoriento\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "golden-watcher.plant",
+      "english": {
+        "canonical": "Golden Watcher",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The golden watcher and its seed."
+      },
+      "spanish": {
+        "preferred": "vigía dorado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Golden Watcher"
+        ],
+        "forward_spanish_forms": [
+          "vigía dorado"
+        ]
+      },
+      "rationale": "C14 wave 2: \"vigía dorado\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "horn-nut.plant",
+      "english": {
+        "canonical": "Horn Nut",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The horn nut tree and its nut."
+      },
+      "spanish": {
+        "preferred": "nuez cornuda",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Horn Nut"
+        ],
+        "forward_spanish_forms": [
+          "nuez cornuda"
+        ]
+      },
+      "rationale": "C14 wave 2: \"nuez cornuda\", Horn as core's Horn Lily \"Lirio cornudo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "opuntia.plant",
+      "english": {
+        "canonical": "Opuntia",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The prickly pear cactus."
+      },
+      "spanish": {
+        "preferred": "nopal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Opuntia"
+        ],
+        "forward_spanish_forms": [
+          "nopal"
+        ]
+      },
+      "rationale": "C14 wave 2: \"nopal\"; its fruit, Prickly Pear, is \"tuna\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "prickly-pear.plant",
+      "english": {
+        "canonical": "Prickly Pear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The opuntia's fruit."
+      },
+      "spanish": {
+        "preferred": "tuna",
+        "inflections": [
+          "tunas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Prickly Pear"
+        ],
+        "forward_spanish_forms": [
+          "tuna",
+          "tunas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"tuna\", the Mexican word for the fruit of the nopal.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pricklespice.plant",
+      "english": {
+        "canonical": "Pricklespice",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The pricklespice tree and its spice."
+      },
+      "spanish": {
+        "preferred": "especia espinosa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pricklespice"
+        ],
+        "forward_spanish_forms": [
+          "especia espinosa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"especia espinosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rustblossom.plant",
+      "english": {
+        "canonical": "Rustblossom",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The rustblossom aloe."
+      },
+      "spanish": {
+        "preferred": "flor herrumbrosa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rustblossom"
+        ],
+        "forward_spanish_forms": [
+          "flor herrumbrosa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"flor herrumbrosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sharp-tah.plant",
+      "english": {
+        "canonical": "Sharp Tah",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sharp tah, an opaque Hammerfell plant."
+      },
+      "spanish": {
+        "preferred": "tah punzante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sharp Tah"
+        ],
+        "forward_spanish_forms": [
+          "tah punzante"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 2): accepted as written: \"Tah punzante\", the opaque \"tah\" kept.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "silver-palm.plant",
+      "english": {
+        "canonical": "Silver Palm",
+        "aliases": [
+          "Palm Fruit"
+        ],
+        "inflections": [],
+        "sense": "The silver palm and its fruit."
+      },
+      "spanish": {
+        "preferred": "palmera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Silver Palm",
+          "Palm Fruit"
+        ],
+        "forward_spanish_forms": [
+          "palmera"
+        ]
+      },
+      "rationale": "C14 wave 2: \"palmera\", as TD's Palmwood \"de palmera\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spiketail.plant",
+      "english": {
+        "canonical": "Spiketail",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The spiketail."
+      },
+      "spanish": {
+        "preferred": "colapúa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spiketail"
+        ],
+        "forward_spanish_forms": [
+          "colapúa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"colapúa\", one word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "polyp-pear.plant",
+      "english": {
+        "canonical": "Polyp Pear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The polyp pear."
+      },
+      "spanish": {
+        "preferred": "pera pólipo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Polyp Pear"
+        ],
+        "forward_spanish_forms": [
+          "pera pólipo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"pera pólipo\", in apposition as \"pez ángel\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "draketail.plant",
+      "english": {
+        "canonical": "Draketail",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The draketail and its webbing."
+      },
+      "spanish": {
+        "preferred": "coladragón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Draketail"
+        ],
+        "forward_spanish_forms": [
+          "coladragón"
+        ]
+      },
+      "rationale": "C14 wave 2: \"coladragón\", one word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "beautyberry.plant",
+      "english": {
+        "canonical": "Beautyberry",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Callicarpa."
+      },
+      "spanish": {
+        "preferred": "calicarpa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Beautyberry"
+        ],
+        "forward_spanish_forms": [
+          "calicarpa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"calicarpa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cortinar.fungus",
+      "english": {
+        "canonical": "Cortinar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Cortinarius."
+      },
+      "spanish": {
+        "preferred": "cortinario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cortinar"
+        ],
+        "forward_spanish_forms": [
+          "cortinario"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cortinario\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bitterstar.plant",
+      "english": {
+        "canonical": "Bitterstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bitterstar and its seeds."
+      },
+      "spanish": {
+        "preferred": "estrellamarga",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bitterstar"
+        ],
+        "forward_spanish_forms": [
+          "estrellamarga"
+        ]
+      },
+      "rationale": "C14 wave 2: \"estrellamarga\", one word as core's Bittergreen \"verdeamarga\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bjoulsae-rose.plant",
+      "english": {
+        "canonical": "Bjoulsae Rose",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The rose of the Bjoulsae river."
+      },
+      "spanish": {
+        "preferred": "rosa del Bjoulsae",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bjoulsae Rose"
+        ],
+        "forward_spanish_forms": [
+          "rosa del Bjoulsae"
+        ]
+      },
+      "rationale": "C14 wave 2: \"rosa del Bjoulsae\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bleakstar.plant",
+      "english": {
+        "canonical": "Bleakstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bleakstar and its stalk."
+      },
+      "spanish": {
+        "preferred": "estrella sombría",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bleakstar"
+        ],
+        "forward_spanish_forms": [
+          "estrella sombría"
+        ]
+      },
+      "rationale": "C14 wave 2: \"estrella sombría\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bleeding-heart.plant",
+      "english": {
+        "canonical": "Bleeding Heart",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The bleeding heart flower."
+      },
+      "spanish": {
+        "preferred": "corazón sangrante",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bleeding Heart"
+        ],
+        "forward_spanish_forms": [
+          "corazón sangrante"
+        ]
+      },
+      "rationale": "C14 wave 2: \"corazón sangrante\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "waxbite.fungus",
+      "english": {
+        "canonical": "Waxbite",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The common waxbite."
+      },
+      "spanish": {
+        "preferred": "muerdecera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Waxbite"
+        ],
+        "forward_spanish_forms": [
+          "muerdecera"
+        ]
+      },
+      "rationale": "C14 wave 2: \"muerdecera\", verb+noun.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cornflower.plant",
+      "english": {
+        "canonical": "Cornflower",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The cornflower and its sprig."
+      },
+      "spanish": {
+        "preferred": "aciano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cornflower"
+        ],
+        "forward_spanish_forms": [
+          "aciano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"aciano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cramp-ball.fungus",
+      "english": {
+        "canonical": "Cramp Ball",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Daldinia concentrica."
+      },
+      "spanish": {
+        "preferred": "quitacalambres",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cramp Ball"
+        ],
+        "forward_spanish_forms": [
+          "quitacalambres"
+        ]
+      },
+      "rationale": "C14 wave 2: \"quitacalambres\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gloomtear.plant",
+      "english": {
+        "canonical": "Gloomtear",
+        "aliases": [
+          "Gloomtears"
+        ],
+        "inflections": [],
+        "sense": "The gloomtear and its tears."
+      },
+      "spanish": {
+        "preferred": "lágrima lúgubre",
+        "inflections": [
+          "lágrimas lúgubres"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gloomtear",
+          "Gloomtears"
+        ],
+        "forward_spanish_forms": [
+          "lágrima lúgubre",
+          "lágrimas lúgubres"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lágrima lúgubre\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hogweed.plant",
+      "english": {
+        "canonical": "Hogweed",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Heracleum sphondylium and its flowers."
+      },
+      "spanish": {
+        "preferred": "esfondilio",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hogweed"
+        ],
+        "forward_spanish_forms": [
+          "esfondilio"
+        ]
+      },
+      "rationale": "C14 wave 2: \"esfondilio\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "jelly-ear.fungus",
+      "english": {
+        "canonical": "Jelly Ear",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Auricularia."
+      },
+      "spanish": {
+        "preferred": "oreja gelatinosa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Jelly Ear"
+        ],
+        "forward_spanish_forms": [
+          "oreja gelatinosa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"oreja gelatinosa\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "juniper.plant",
+      "english": {
+        "canonical": "Juniper",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The juniper and its berries."
+      },
+      "spanish": {
+        "preferred": "enebro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Juniper"
+        ],
+        "forward_spanish_forms": [
+          "enebro"
+        ]
+      },
+      "rationale": "C14 wave 2: \"enebro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "maidenhair.plant",
+      "english": {
+        "canonical": "Maidenhair",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The maidenhair fern."
+      },
+      "spanish": {
+        "preferred": "culantrillo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Maidenhair"
+        ],
+        "forward_spanish_forms": [
+          "culantrillo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"culantrillo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "marrow-drop.plant",
+      "english": {
+        "canonical": "Marrow Drop",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The marrow drop."
+      },
+      "spanish": {
+        "preferred": "gota de tuétano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Marrow Drop"
+        ],
+        "forward_spanish_forms": [
+          "gota de tuétano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"gota de tuétano\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mindcap.fungus",
+      "english": {
+        "canonical": "Mindcap",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The mindcap."
+      },
+      "spanish": {
+        "preferred": "hongo de la mente",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mindcap"
+        ],
+        "forward_spanish_forms": [
+          "hongo de la mente"
+        ]
+      },
+      "rationale": "C14 wave 2: \"hongo de la mente\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mistletoe.plant",
+      "english": {
+        "canonical": "Mistletoe",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Mistletoe and its berries."
+      },
+      "spanish": {
+        "preferred": "muérdago",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mistletoe"
+        ],
+        "forward_spanish_forms": [
+          "muérdago"
+        ]
+      },
+      "rationale": "C14 wave 2: \"muérdago\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "monks-tonsure.fungus",
+      "english": {
+        "canonical": "Monk's Tonsure",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The monk's tonsure and its cap."
+      },
+      "spanish": {
+        "preferred": "tonsura de monje",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Monk's Tonsure"
+        ],
+        "forward_spanish_forms": [
+          "tonsura de monje"
+        ]
+      },
+      "rationale": "C14 wave 2: \"tonsura de monje\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "poppy.plant",
+      "english": {
+        "canonical": "Poppy",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The red poppy."
+      },
+      "spanish": {
+        "preferred": "amapola",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Poppy"
+        ],
+        "forward_spanish_forms": [
+          "amapola"
+        ]
+      },
+      "rationale": "C14 wave 2: \"amapola\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rosegill-grisette.fungus",
+      "english": {
+        "canonical": "Rosegill Grisette",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Volvopluteus gloiocephalus."
+      },
+      "spanish": {
+        "preferred": "volvaria de láminas rosas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rosegill Grisette"
+        ],
+        "forward_spanish_forms": [
+          "volvaria de láminas rosas"
+        ]
+      },
+      "rationale": "C14 wave 2: \"volvaria de láminas rosas\": not an Amanita.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "rust-belt.fungus",
+      "english": {
+        "canonical": "Rust Belt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The rust belt."
+      },
+      "spanish": {
+        "preferred": "cinturón de óxido",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rust Belt"
+        ],
+        "forward_spanish_forms": [
+          "cinturón de óxido"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cinturón de óxido\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shadowfly.plant",
+      "english": {
+        "canonical": "Shadowfly",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The shadowfly, its blossom and stalks."
+      },
+      "spanish": {
+        "preferred": "moscasombra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shadowfly"
+        ],
+        "forward_spanish_forms": [
+          "moscasombra"
+        ]
+      },
+      "rationale": "C14 wave 2: \"moscasombra\", one word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "snow-blossom.plant",
+      "english": {
+        "canonical": "Snow Blossom",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The snow blossom."
+      },
+      "spanish": {
+        "preferred": "flor de nieve",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Snow Blossom"
+        ],
+        "forward_spanish_forms": [
+          "flor de nieve"
+        ]
+      },
+      "rationale": "C14 wave 2: \"flor de nieve\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "firedot.fungus",
+      "english": {
+        "canonical": "Firedot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sulphur firedot."
+      },
+      "spanish": {
+        "preferred": "chispa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Firedot"
+        ],
+        "forward_spanish_forms": [
+          "chispa"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Chispa azufrada\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "trefoil.plant",
+      "english": {
+        "canonical": "Trefoil",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Trefoil and its flower."
+      },
+      "spanish": {
+        "preferred": "trébol",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Trefoil"
+        ],
+        "forward_spanish_forms": [
+          "trébol"
+        ]
+      },
+      "rationale": "C14 wave 2: \"trébol\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wood-blewit.fungus",
+      "english": {
+        "canonical": "Wood Blewit",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Lepista nuda."
+      },
+      "spanish": {
+        "preferred": "pie azul",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wood Blewit"
+        ],
+        "forward_spanish_forms": [
+          "pie azul"
+        ]
+      },
+      "rationale": "C14 wave 2: \"pie azul\", its Spanish name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "worm-wheat.plant",
+      "english": {
+        "canonical": "Worm Wheat",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Worm wheat, its tufts and incense."
+      },
+      "spanish": {
+        "preferred": "trigo de gusano",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Worm Wheat"
+        ],
+        "forward_spanish_forms": [
+          "trigo de gusano"
+        ]
+      },
+      "rationale": "C14 wave 2: \"trigo de gusano\", as core's Wickwheat \"Trigo de mecha\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wrothgarian-grape.plant",
+      "english": {
+        "canonical": "Wrothgarian Grape",
+        "aliases": [
+          "Wrothgarian Grapes"
+        ],
+        "inflections": [],
+        "sense": "The Wrothgar grape."
+      },
+      "spanish": {
+        "preferred": "uva de Wrothgar",
+        "inflections": [
+          "uvas de Wrothgar"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wrothgarian Grape",
+          "Wrothgarian Grapes"
+        ],
+        "forward_spanish_forms": [
+          "uva de Wrothgar",
+          "uvas de Wrothgar"
+        ]
+      },
+      "rationale": "C14 wave 2: \"uva de Wrothgar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "yellowgill.fungus",
+      "english": {
+        "canonical": "Yellowgill",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The field yellowgill."
+      },
+      "spanish": {
+        "preferred": "lámina amarilla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Yellowgill"
+        ],
+        "forward_spanish_forms": [
+          "lámina amarilla"
+        ]
+      },
+      "rationale": "C14 wave 2: \"lámina amarilla\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "eyestar.creature",
+      "english": {
+        "canonical": "Eyestar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The eyestar, a starfish."
+      },
+      "spanish": {
+        "preferred": "estrella ojo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Eyestar"
+        ],
+        "forward_spanish_forms": [
+          "estrella ojo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"estrella ojo\", in apposition as Spanish starfish names.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "meat-honey.substance",
+      "english": {
+        "canonical": "Meat Honey",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Meat honey."
+      },
+      "spanish": {
+        "preferred": "miel de carne",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Meat Honey"
+        ],
+        "forward_spanish_forms": [
+          "miel de carne"
+        ]
+      },
+      "rationale": "C14 wave 2: \"miel de carne\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mole-crab.creature",
+      "english": {
+        "canonical": "Mole Crab",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Emerita, the mole crab, its eggs and shell."
+      },
+      "spanish": {
+        "preferred": "cangrejo topo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mole Crab"
+        ],
+        "forward_spanish_forms": [
+          "cangrejo topo"
+        ]
+      },
+      "rationale": "C14 wave 2: \"cangrejo topo\", its Spanish name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "waterstrider.creature",
+      "english": {
+        "canonical": "Waterstrider",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The waterstrider and its eggs."
+      },
+      "spanish": {
+        "preferred": "zancador de agua",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Waterstrider"
+        ],
+        "forward_spanish_forms": [
+          "zancador de agua"
+        ]
+      },
+      "rationale": "C14 wave 2: \"zancador de agua\", as core's silt strider \"zancador de ciénagas\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "egg-clutch.container",
+      "english": {
+        "canonical": "Egg Clutch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A clutch of eggs."
+      },
+      "spanish": {
+        "preferred": "nidada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Egg Clutch"
+        ],
+        "forward_spanish_forms": [
+          "nidada"
+        ]
+      },
+      "rationale": "C14 wave 2: \"Nidada\".",
+      "provenance": "documented",
+      "rejected": [],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],

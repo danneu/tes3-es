@@ -196,6 +196,34 @@ carries them. The owner's rulings on it (2026-11-29):
   ynesai", and "Cuchillo óseo de hierro ynesai" for the Iron Bone Knife.
   Bonemold stays "de hueso" everywhere, as core has it.
 
+Wave 2 (RUN-A427) added TD terms for its weapons, plants and fungi. The
+owner's rulings on it (2026-11-29):
+
+- "Of <abstract noun>" on a weapon: a staff takes the article ("Bastón
+  dreugh del castigo", "Bastón de hierro de la desorientación"); every
+  other weapon goes bare ("Daga de acero de desarme", "Daga dreugh de
+  debilitamiento", "Espada ancha imperial de respiro"). An English "the"
+  keeps its article ("Daga del duelista"), and a unique artifact
+  (`T_*_UNI_*`) keeps the form of its own name ("Cuchilla de la
+  aflicción").
+- Reckoning is "del ajuste de cuentas" on every staff, core's too.
+  Magebane as a modifier is "matamagos" ("Hacha de guerra imperial
+  matamagos"); the spell keeps core's "Azote del mago". Purge is
+  "purgador/a" ("Flecha imperial purgadora"). Armor-Eater is
+  "comearmaduras" ("Pico de acero comearmaduras").
+- Accuracy is "puntería" and Precision "precisión". Concussion is "de
+  conmoción", Prowess "pericia", Respite "de respiro", Frostburst
+  "estallido de hielo", Beast Deterrence "ahuyentabestias".
+- Bolete is "boletus", Sundew "rocío del sol", Fly Amanita "amanita
+  matamoscas", Wisp Stalk "tallo de fuego fatuo", Bee Hole "nido de
+  abejas". Green Stain and Verdigris share "cardenillo".
+- Wenbone is "óseo/a wen" ("Flecha ósea wen"); Trollbone stays "de hueso
+  de troll", since it names whose bone. Oathbound is "juramentado/a",
+  the word of core's Oathman rank. Sigil is "glifo", the "<Letter> Sigil
+  Amulet" names too. A plain Cane is "Bastón de paseo".
+- Sanguine's Rose is "Rosa de Sanguine" on every record, the "Sanguine
+  Rose" ones too.
+
 ### Names that look like a developer's
 
 A name like "Wander 64", "John Conjuration" or "Not-So-Golden Saint" may

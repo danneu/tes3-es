@@ -45,6 +45,16 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 Every prose unit of `layers/core/tables/prose-plan.tsv` is done, books
 and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
+### Tooling follow-ups (2026-11-29)
+
+- `tools/edit/rename_topic.py` damages a mod layer when it renames
+  there: it re-sorted Firemoth's `Dialogue.json` and replaced its
+  `topics.tsv` header with core's. Its store path must keep record order
+  and the layer's own header.
+- TD's `lint` holds no name to a pixel budget (plan/261126-1044/FU17),
+  so C14's overlong names were caught only by hand: wave 2's verified
+  files still held eight names over their list.
+
 ### Vanilla engine support
 
 ROADMAP pass 8, owned by `docs/research/1-vanilla-engine/`. Parked by
@@ -116,9 +126,20 @@ the steps left before the remaining chunks (TD's topic rows, rank
 names, signs after C15). The rest of TD's names runs in waves of
 about 40 chunks, each wave's terms settled before the next. Wave 1
 (chunks `c14-td-w.000`-`039`, RUN-A426) is applied with its terms,
-and so are its held names.
-Wave 2 is `tmp/batches/c14-td-w2.000`-`039` (weapons, then
-containers); `c14-td-w2.040`-`044` move to wave 3. The Reach is "el Confín" (core terms `western-reach.place`,
+and so are its held names. Wave 2 (weapons and containers,
+`c14-td-w2.000`-`039`, RUN-A427) is applied with its terms and the
+owner's rulings; the brief records them, the "of <abstract noun>"
+article rule among them (its DECISIONS entry waits for the owner).
+Left from wave 2: core's Silver Staff of Reckoning becomes "Bastón de
+plata del ajuste de cuentas" in a core commit of its own, with the
+Reckoning term moved from TD to core; and two held names in
+`tmp/batches/c14-td-w2held.verified.json`: Mace Shrub (no record or
+text settles the weapon "maza" against the spice "macis") and "Sword of
+Sunken Gods' Awakening" (318 px against the 273 px quick-key list, with
+no rung that fits). Next: wave 3, re-extracted with prefix
+`c14-td-w3` so it carries wave 2's terms: the remaining kinds but
+Activator (signs wait for C15), and the containers of
+`c14-td-w2.040`-`044`. The Reach is "el Confín" (core terms `western-reach.place`,
 `reachman.people`). The doc's task ledger holds the rest.
 
 ## Open owner calls
