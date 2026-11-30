@@ -45,13 +45,6 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 Every prose unit of `layers/core/tables/prose-plan.tsv` is done, books
 and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
-### Tooling follow-ups (2026-11-29)
-
-- `tools/edit/rename_topic.py` damages a mod layer when it renames
-  there: it re-sorted Firemoth's `Dialogue.json` and replaced its
-  `topics.tsv` header with core's. Its store path must keep record order
-  and the layer's own header.
-
 ### Vanilla engine support
 
 ROADMAP pass 8, owned by `docs/research/1-vanilla-engine/`. Parked by

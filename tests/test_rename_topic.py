@@ -613,7 +613,9 @@ class ModLayerTests(RenameTopicTest):
     id, so a core rename carries into them; the store folder itself takes a
     rename of a topic the mod layer owns. Regression (618ceff6): renaming
     "Mina Vassir Didanat" left PfP's copies under the old id, edited by
-    hand."""
+    hand. Regression (f59308f5): renaming Firemoth's "Protección de
+    Akavir" re-sorted its Dialogue.json and swapped its topics.tsv header
+    for core's, so the rename keeps a file's order and header."""
 
     MOD = 'Patch for Purists.esm'
 
@@ -655,10 +657,10 @@ class ModLayerTests(RenameTopicTest):
         return [(r['type'], r['id']) for r in records]
 
     def assert_followed(self, out: str) -> None:
-        # The store stays in its canonical order: topics by id.
-        self.assertEqual(self.stored(), [('Dialogue', 'mi plan'), ('DialogueInfo', '7'),
-                                         ('DialogueInfo', '8'), ('Dialogue', 'otro'),
-                                         ('DialogueInfo', '9')])
+        # The store keeps its record order: the topic is renamed in place.
+        self.assertEqual(self.stored(), [('Dialogue', 'otro'), ('DialogueInfo', '9'),
+                                         ('Dialogue', 'mi plan'), ('DialogueInfo', '7'),
+                                         ('DialogueInfo', '8')])
         self.assertEqual([(r.kind, r.id, r.topic)
                           for r in linkmap.read_map(str(self.links), layered=True)],
                          [('link', '7', 'mi plan'), ('link', '9', 'otro'),
@@ -692,23 +694,28 @@ class ModLayerTests(RenameTopicTest):
         code, out = self.run_main('--english', 'scheme', 'plan', 'mi plan',
                                   str(self.tree.dialogue_dir.parent))
         self.assertIsNone(code, out)
-        self.assertEqual(self.stored(), [('Dialogue', 'mi plan'), ('DialogueInfo', '8'),
-                                         ('Dialogue', 'otro'), ('DialogueInfo', '9'),
-                                         ('Dialogue', 'plan'), ('DialogueInfo', '7')])
+        # The moved line follows its old topic's, under a record of its own.
+        self.assertEqual(self.stored(), [('Dialogue', 'otro'), ('DialogueInfo', '9'),
+                                         ('Dialogue', 'plan'), ('DialogueInfo', '7'),
+                                         ('Dialogue', 'mi plan'), ('DialogueInfo', '8')])
         self.assertIn('DialogueInfo:mi plan:8', self.format.read_text(encoding='utf-8'))
         self.assertIn(f'{self.MOD}\t7\tplan\t', self.reviewed.read_text(encoding='utf-8'))
 
     def test_the_store_takes_a_rename_of_a_topic_the_mod_owns(self) -> None:
         own = self.layout.place('pfp', 'topics')
-        own.write_text('# master\tkind\ttopic_en\ttopic_es\tnote\n'
+        own.write_text('# The layer\'s own header.\n# master\tkind\ttopic_en\ttopic_es\tnote\n'
+                       'Patch for Purists\tTopic\tZeta\tzeta\tn\n'
                        'Patch for Purists\tTopic\tPlan\tplan\tn\n', encoding='utf-8')
         with patch('tools.edit.rename_topic.update_registry', UPDATE_REGISTRY), \
                 patch('tools.edit.rename_topic.REGISTRY', None):
             code, out = self.run_main('plan', 'mi plan', str(self.store.parent))
         self.assertIsNone(code, out)
         self.assert_followed(out)
-        self.assertIn('Patch for Purists\tTopic\tPlan\tmi plan\tn',
-                      own.read_text(encoding='utf-8'))
+        # Only the row's Spanish id changes: header and row order stay.
+        self.assertEqual(own.read_text(encoding='utf-8'),
+                         '# The layer\'s own header.\n# master\tkind\ttopic_en\ttopic_es\tnote\n'
+                         'Patch for Purists\tTopic\tZeta\tzeta\tn\n'
+                         'Patch for Purists\tTopic\tPlan\tmi plan\tn\n')
         # Core is not the layer renamed: its record keeps the old id.
         core = json.loads((self.tree.dialogue_dir / '0002_plan.json').read_text(encoding='utf-8'))
         self.assertEqual(core[0]['id'], 'plan')
