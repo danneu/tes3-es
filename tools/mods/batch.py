@@ -52,7 +52,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          layer) and the layer's `row` (`name_item`). With `--chunk N` the
          items also go into chunks of at most N items whose file stays
          within CHUNK_BYTES; an item larger than that is a chunk of its
-         own, never cut (`packed`).
+         own, never cut (`packed`). `--together TSV` (group, English rows)
+         keeps each group's items next to each other, where its first item
+         falls, and never cuts a group across chunks: one writer gets a
+         book series' every volume (`gathered`, TOOL-0668).
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -372,23 +375,73 @@ def item_bytes(item: dict[str, Any]) -> int:
     return len(dumped_items([item]).encode('utf-8')) - FRAME_BYTES
 
 
-def packed(items: list[dict[str, Any]], count: int) -> list[list[dict[str, Any]]]:
+def packed(items: list[dict[str, Any]], count: int,
+           together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
     """The items in order, cut into chunks of at most `count` items whose
     file holds at most CHUNK_BYTES; an item larger than that is a chunk of
-    its own, whole (plan/261126-1044/FU27)."""
+    its own, whole (plan/261126-1044/FU27). A run of adjacent items of one
+    group of `together` (English -> group, `read_together`) is never cut: it
+    starts the next chunk when it does not fit, and a run larger than a
+    chunk is a chunk of its own, whole."""
+    def group(item: dict[str, Any]) -> str | None:
+        english = item.get('en')
+        return together.get(english.strip()) if together and isinstance(english, str) else None
+
     pieces: list[list[dict[str, Any]]] = []
     part: list[dict[str, Any]] = []
     size = FRAME_BYTES
-    for item in items:
-        weight = item_bytes(item)
-        if part and (len(part) >= count or size + weight > CHUNK_BYTES):
+    start = 0
+    while start < len(items):
+        end, key = start + 1, group(items[start])
+        while key is not None and end < len(items) and group(items[end]) == key:
+            end += 1
+        run = items[start:end]
+        weight = sum(map(item_bytes, run))
+        if part and (len(part) + len(run) > count or size + weight > CHUNK_BYTES):
             pieces.append(part)
             part, size = [], FRAME_BYTES
-        part.append(item)
+        part += run
         size += weight
+        start = end
     if part:
         pieces.append(part)
     return pieces
+
+
+def read_together(path: Path) -> dict[str, str]:
+    """English -> group, from a TSV of (group, English) rows; `#` lines are
+    comments. An English in two groups is an error."""
+    found: dict[str, str] = {}
+    for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) != 2 or not all(cell.strip() for cell in cells):
+            raise ValueError(f'{path}:{number}: want two columns, group and English')
+        group, english = cells[0].strip(), cells[1].strip()
+        if found.get(english, group) != group:
+            raise ValueError(f'{path}:{number}: {english!r} is in two groups')
+        found[english] = group
+    return found
+
+
+def gathered(items: list[dict[str, Any]], together: dict[str, str]) -> list[dict[str, Any]]:
+    """The items with each group's members (`read_together`) moved up to
+    follow its first one, so `packed` sees each group as one run; the rest
+    keep their order."""
+    slots: list[list[dict[str, Any]]] = []
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for item in items:
+        english = item.get('en')
+        key = together.get(english.strip()) if isinstance(english, str) else None
+        if key is None:
+            slots.append([item])
+        elif key in groups:
+            groups[key].append(item)
+        else:
+            groups[key] = [item]
+            slots.append(groups[key])
+    return [item for slot in slots for item in slot]
 
 
 def write_pieces(out: Path, items: list[dict[str, Any]],
@@ -411,19 +464,26 @@ def write_pieces(out: Path, items: list[dict[str, Any]],
     return chunks
 
 
-def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None) -> list[Path]:
+def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None,
+                together: dict[str, str] | None = None) -> list[Path]:
     """The batch file, and with `chunk` its chunks `<stem>.NNN.json`, each of
-    at most `chunk` items and CHUNK_BYTES (`packed`)."""
-    return write_pieces(out, items, packed(items, chunk) if chunk else [])
+    at most `chunk` items and CHUNK_BYTES (`packed`), never cutting a group
+    of `together`."""
+    return write_pieces(out, items, packed(items, chunk, together) if chunk else [])
 
 
 def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Path,
                   chunk: int | None, context: bool = True, types: set[str] | None = None,
-                  limit: int | None = None) -> list[Path]:
+                  limit: int | None = None,
+                  together: dict[str, str] | None = None) -> list[Path]:
     """Items for the strings the rows name, fresh, written to `out` and with
-    `chunk` its chunks (`write_items`); returns the chunk paths."""
+    `chunk` its chunks (`write_items`); returns the chunk paths. With
+    `together`, each group's items sit together (`gathered`) and no chunk
+    cuts a group."""
     items = items_for(layout, layer, rows, context, types, limit)
-    chunks = write_items(out, items, chunk)
+    if together:
+        items = gathered(items, together)
+    chunks = write_items(out, items, chunk, together)
     print(f'batch extract: {len(items)} items -> {out}'
           + (f', {len(chunks)} chunks' if chunk else ''))
     return chunks
@@ -516,8 +576,9 @@ def extract(args: argparse.Namespace) -> int:
     layout = tree()
     rows = mod_strings.read_tsv(Path(args.report))
     types = {t.strip().lower() for t in (args.types or '').split(',') if t.strip()}
+    together = read_together(Path(args.together)) if getattr(args, 'together', None) else None
     extract_items(layout, args.layer, rows, Path(args.out), args.chunk, args.context,
-                  types or None, args.limit)
+                  types or None, args.limit, together)
     return 0
 
 

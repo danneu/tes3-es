@@ -578,6 +578,45 @@ class RunTests(Fixture):
             self.assertEqual([[i['id'][5:] for i in p] for p in mod_batch.packed(small, 40)],
                              [['b0', 'b1'], ['b2']])
 
+    def test_packed_never_cuts_a_group(self) -> None:
+        """A run of one group starts the next chunk when it does not fit,
+        and one larger than a chunk is a chunk of its own, whole."""
+        items = [{'type': 'names', 'id': f'Book:{en}', 'en': en}
+                 for en in ['a', 'b', 'v1', 'v2', 'v3', 'c', 'w1 ', 'w2', 'w3', 'w4', 'd']]
+        together = {'v1': 'V', 'v2': 'V', 'v3': 'V', 'w1': 'W', 'w2': 'W', 'w3': 'W', 'w4': 'W'}
+
+        def ids(pieces: list[list[dict[str, Any]]]) -> list[list[str]]:
+            return [[i['en'].strip() for i in p] for p in pieces]
+        self.assertEqual(ids(mod_batch.packed(items, 4)),
+                         [['a', 'b', 'v1', 'v2'], ['v3', 'c', 'w1', 'w2'], ['w3', 'w4', 'd']])
+        self.assertEqual(ids(mod_batch.packed(items, 4, together)),
+                         [['a', 'b'], ['v1', 'v2', 'v3', 'c'], ['w1', 'w2', 'w3', 'w4'], ['d']])
+        self.assertEqual(ids(mod_batch.packed(items, 3, together)),
+                         [['a', 'b'], ['v1', 'v2', 'v3'], ['c'], ['w1', 'w2', 'w3', 'w4'], ['d']])
+        # The byte budget holds a group whole too.
+        with patch.object(mod_batch, 'CHUNK_BYTES', mod_batch.FRAME_BYTES + 3 * max(
+                map(mod_batch.item_bytes, items))):
+            self.assertEqual(ids(mod_batch.packed(items[:6], 40, together)),
+                             [['a', 'b'], ['v1', 'v2', 'v3'], ['c']])
+
+    def test_gathered_moves_a_group_to_its_first_item(self) -> None:
+        items = [{'en': en} for en in ['v2', 'a', 'w1', 'v1', 'b', 'w2']]
+        together = {'v1': 'V', 'v2': 'V', 'w1': 'W', 'w2': 'W'}
+        self.assertEqual([i['en'] for i in mod_batch.gathered(items, together)],
+                         ['v2', 'v1', 'a', 'w1', 'w2', 'b'])
+
+    def test_read_together_refuses_a_title_in_two_groups(self) -> None:
+        path = self.root / 'series.tsv'
+        path.write_text('# group\tenglish\nKing Edward\tKing Edward, Part I\n\n'
+                        'King Edward\tKing Edward, Part II \n')
+        self.assertEqual(mod_batch.read_together(path),
+                         {'King Edward, Part I': 'King Edward',
+                          'King Edward, Part II': 'King Edward'})
+        path.write_text('A\tx\nB\tx\n')
+        with self.assertRaises(ValueError) as raised:
+            mod_batch.read_together(path)
+        self.assertIn("series.tsv:2: 'x' is in two groups", str(raised.exception))
+
     def test_spell_batch_tells_two_literals_of_one_script_apart(self) -> None:
         items = [{'type': 'Script', 'id': 's', 'field': 'text:literal', 'es_new': es,
                   'meta': {'english': en}} for en, es in (('A.', 'Uno.'), ('B.', 'Dos.'))]

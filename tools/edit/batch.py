@@ -127,7 +127,9 @@ Usage:
         "DialogueInfo:<id>@<topic>") lines of a file, --limit caps the number
         of groups, and --chunk N also writes out.000.json, out.001.json ... of
         N groups each (on a mod layer, at most N items each, and a chunk also
-        stops at a size budget: tools/mods/batch.py#packed).
+        stops at a size budget: tools/mods/batch.py#packed). On a mod layer,
+        --together <tsv> of (group, English) rows keeps each group's items
+        together in one chunk (TOOL-0668).
 
     python3 -m tools.edit.batch apply <batch.json> [<src_dir>...] [--layer <id>]
              [--dry-run] [--force] [--map <tsv>] [--aligned <tsv>] [--topics <tsv>]
@@ -1652,6 +1654,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--types", help="comma separated record types to keep")
     e.add_argument("--limit", type=int, help="cap the number of groups")
     e.add_argument("--chunk", type=int, help="also write chunks of N groups")
+    e.add_argument("--together", metavar="TSV",
+                   help="a mod layer's (group, English) rows: keep each group in one chunk")
     e.add_argument("--no-context", dest="context", action="store_false",
                    help="leave out each DialogueInfo item's `context`")
     e.add_argument("--ids", help="file of Type:id lines to keep")
@@ -1706,6 +1710,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.mode == "extract":
                 return mod_batch.extract(args)
             return 1 if refuses_verdicts(args) else mod_batch.apply(args)
+        if getattr(args, "together", None):
+            print("batch extract: --together is for a mod layer's names", file=sys.stderr)
+            return 2
         if not args.src_dirs:
             args.src_dirs = [str(d) for d in layout.plugin_dirs(args.layer)] + (
                 [str(layout.path(args.layer, "ini"))] if layout.has(args.layer, "ini") else [])

@@ -1828,3 +1828,11 @@ Rule: before a wave is extracted, `just families` groups its distinct English na
 Why: wave 2 rendered Purge, "of Respite" and the Leech- weapons differently from chunk to chunk; extraction embeds terms, so only a term settled first reaches every chunk.
 
 Rejected: making frequent words terms automatically, since frequency earns a review, not a term; finding a family's terms by their forms, which gave "bone" Wenbone; structured "coins:" notes, deferred.
+
+## TOOL-0668. A mod layer's batch extract keeps a group of names in one chunk (2026-11-29, plan/261126-1044/C14)
+
+Rule: `batch extract --layer <mod> --together <tsv>` reads (group, English) rows. Each group's items move up to follow its first item, and no chunk boundary falls inside a group: a group that does not fit starts the next chunk, and one larger than a chunk is a chunk of its own, whole (`tools/mods/batch.py#packed`).
+
+Why: the owner ruled that one writer titles every volume of a book series, so a series' volumes must share a chunk; extraction cut chunks by count and size alone.
+
+Rejected: pre-sorting the strings list, which makes volumes adjacent but cannot stop a boundary from cutting a series; detecting series from the titles, since TD's volume words vary ("v I", "Vol. 1", "Book One", "Part I", "Act I") and some series have no number ("The First Ami-El", "Hagiographa: ...").

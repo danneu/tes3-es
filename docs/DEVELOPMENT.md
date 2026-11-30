@@ -134,7 +134,9 @@ A pass that edits many records against a written spec runs on
    (`python3 -m tools.mods.strings list --kinds name ...`) and runs `just
    families` on that list; the reviewed families become terms before the
    extract, and `just families-check` on the chunks shows each item of an
-   approved family got its term (TOOL-0667).
+   approved family got its term (TOOL-0667). `batch-extract ... --together
+   <tsv>` of (group, English) rows keeps each group, such as a book
+   series, in one chunk (TOOL-0668).
 3. The workflow sends each chunk to a writer, then to an Opus verifier,
    which fixes clear defects and reports disputes. Both run the batch dry
    run, which on a mod layer also fails a name wider than its list

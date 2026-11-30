@@ -1013,7 +1013,8 @@ tools write the data files; edit them by hand only where noted.
   [--dry-run]`: the reviewed-batch round trip; a pass runs through
   `just run prepare|finish` (TOOL-0345). On a mod layer, apply and its dry
   run fail a name wider than its list, as the layer's `lint` measures it
-  (TOOL-0666).
+  (TOOL-0666). On a mod layer, `--together <tsv>` keeps each group of
+  (group, English) rows in one chunk (TOOL-0668).
 - `just families <layer> <strings.tsv> <out.tsv>` and `just families-check
   <layer> <families.tsv> <chunk or strings file>...`: a coming wave's
   recurring name families for review before extraction, and each item of
