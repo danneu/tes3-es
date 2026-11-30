@@ -108,22 +108,15 @@ templates, rank names) stays English too, and TD's news scripts that name
 unused slots are pinned in its `unseen-keep` file; re-read them at each
 pin of the set (TOOL-0663). TD's armor "Dummy Decapitation"
 stays in the pass: Mainland's dead Borgas Too-Sure carries it. Next:
-plan/261126-1044/C14. The pilot of five TD names chunks is applied:
-161 `names` rows, TD's first terms and 15 more `unseen:` rows for test
-NPCs and catalog chests. Its brief is
-`docs/briefs/20261129-c14-names-brief.md`; its "The run's order" lists
-the steps left before the remaining chunks (TD's topic rows, rank
-names, signs after C15). The rest of TD's names runs in waves of
-about 40 chunks; each starts from its family shortlist (`just
-families`, TOOL-0667) and settles its terms before the next. Waves 1
-to 3 (RUN-A426, RUN-A427, RUN-A428) are applied with their terms and
-the owner's rulings, which the brief records; their names fit their
-lists (TOOL-0666). Wave 3's other "coins:" notes are not yet terms.
-Wave 4 (`c14-td-w4.000`-`061`, RUN-A429) is fully applied, its 19
-held names on the owner's rulings of 2026-11-30, with TD terms for
-Passion Fruit "Maracuyá", Injunction "interdicto" and Brina Cross
-"Cruce de Brina". The deprecated scroll "The Mistress" is an `unseen:`
-row. Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
+plan/261126-1044/C14; its brief,
+`docs/briefs/20261129-c14-names-brief.md`, lists the steps in "The
+run's order". TD's names ran as a pilot, then in waves of about 40
+chunks, each from its family shortlist (`just families`, TOOL-0667)
+with its terms settled before the next. Waves 1 to 4 (RUN-A426 to
+RUN-A429) are applied with their terms and the owner's rulings, which
+the brief records; their names fit their lists (TOOL-0666). Waves 3
+and 4's other "coins:" notes are not yet terms.
+Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
 C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
 texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
 T_Sc_GuideToAnvilPC must use it.
@@ -143,17 +136,9 @@ fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
 The C14 TD names are done, save the activator chunks that wait on C15.
-Step 5's rank words are all TD terms (`*.rank` in TD's terms): Fable's
-triage approved 2026-11-30, and the 11 class C words on the owner's
-rulings of the same day (Enforcer keeps core's enforcer.class "Matón";
-Servant is "Sirviente" in the Reach, "Fámulo" in the vampire clans).
-The rank run is ready, not launched: `tmp/runs/c14-td-ranks.args.json`,
-482 items in 15 chunks, re-extracted with every rank term; the split
-script is the session scratchpad's `rank_groups.py`. "Knight of ___"
-keeps its blank, "Caballero de ___" (term knight-of-blank.rank): TD's
-lint with it added reports nothing new, so it needs no keep row; give
-the item a `rationale` so the verifier keeps the blank.
-Wave 4's "coins:" notes are not yet terms. Old Ebonheart is "Vieja Ebonheart" (TD term
+Step 5 is applied (`c14-td-ranks`, RUN-A430): 482 rank names on 63
+factions, from TD's `*.rank` terms (Fable's triage and the owner's
+rulings, 2026-11-30). Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.
 
