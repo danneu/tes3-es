@@ -17023,7 +17023,7 @@
           "Heraldo"
         ]
       },
-      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's applied Book row Great Harbingers \"Grandes heraldos\", and core's prose (\"blessed harbinger of this holy war\" is \"bendito heraldo\", bk_fivesongsofkingwulfharth). The Crowns' Herald, which wants the same word, waits on the owner.",
+      "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): TD's applied Book row Great Harbingers \"Grandes heraldos\", and core's prose (\"blessed harbinger of this holy war\" is \"bendito heraldo\", bk_fivesongsofkingwulfharth). The Crowns' Herald is \"Faraute\" (herald.rank, owner's ruling 2026-11-30).",
       "provenance": "documented",
       "rejected": [
         {
@@ -19650,6 +19650,509 @@
         {
           "form": "Cruz de Brina",
           "reason": "a cross, not a crossroads"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "servant.rank",
+      "english": {
+        "canonical": "Servant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Servant\", in two senses: \"Sirviente\" in the Kingdom of the Reach, rank 1 of a Nord court; \"Fámulo\" in the vampire clans (The Order, Baluath Clan, Orlukh Clan, Khulari Clan), as core's clans Aundae, Berne and Quarra. The rank string is the bare word in both, so no form tells them apart: the writer picks by faction."
+      },
+      "spanish": {
+        "preferred": "Sirviente",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "Fámulo",
+            "reason": "the rank in the vampire clans (The Order, Baluath Clan, Orlukh Clan, Khulari Clan), core's rank of the same English in its clans Aundae, Berne and Quarra"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Servant"
+        ],
+        "forward_spanish_forms": [
+          "Sirviente",
+          "Fámulo"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): \"Sirviente\" in the Kingdom of the Reach: the plain word for a royal servant, free as a rank (\"Servidor\" is Retainer). Core's \"Fámulo\" stays for the vampire clans; Novice already shows one English rank with two Spanish words by sense. TD's Hort card names already write \"Sirviente\" (\"Sirviente Dres: chap-thil\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Fámulo",
+          "reason": "for the Reach: reads bookish and gothic in a Nord hall"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "reeve.rank",
+      "english": {
+        "canonical": "Reeve",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Reeve\" (Kingdom of Anvil, Kingdom of Kvatch, Kingdom of Sutch): the Crown's officer over a village, as \"Reeve Keitius Nobius\" of Marav (T_News_AbMonitor_38)."
+      },
+      "spanish": {
+        "preferred": "Corregidor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Reeve"
+        ],
+        "forward_spanish_forms": [
+          "Corregidor"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): the Crown's officer over a town, a word Latin America knows. It differs from Bailiff \"Alguacil\". Core's prose calls Caldera's \"town reeve\" \"administrador jefe\" (DialogueInfo 1202922409685028075), but Steward is the rank \"Administrador\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Merino",
+          "reason": "the exact medieval match, but today it reads as a sheep"
+        },
+        {
+          "form": "Alcalde",
+          "reason": "plain, but a mayor is elected"
+        },
+        {
+          "form": "Administrador jefe",
+          "reason": "Steward is \"Administrador\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "herald.rank",
+      "english": {
+        "canonical": "Herald",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Herald\" (Crowns), a mid-rank court office. Not the Companions' Harbinger \"Heraldo\" (harbinger.rank)."
+      },
+      "spanish": {
+        "preferred": "Faraute",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Herald"
+        ],
+        "forward_spanish_forms": [
+          "Faraute"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): RAE's \"faraute\" is a second-class king of arms, a court office that fits a mid-rank. Harbinger keeps \"Heraldo\" (harbinger.rank), so two English ranks never share one Spanish word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Heraldo",
+          "reason": "Harbinger's word, in TD's applied Book \"Grandes heraldos\" and core's prose"
+        },
+        {
+          "form": "Emisario",
+          "reason": "Emissary's word in core's prose and in TD's book \"HELSETH RECIBE AL EMISARIO ARGONIANO\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "delegate.rank",
+      "english": {
+        "canonical": "Delegate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Delegate\" (Niben Hierophants)."
+      },
+      "spanish": {
+        "preferred": "Diputado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Delegate"
+        ],
+        "forward_spanish_forms": [
+          "Diputado"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): one named by a body to speak for it, which is what a delegate is. Deputy is already \"Delegado\" in the East Empire Company.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Delegado",
+          "reason": "Deputy's word in the East Empire Company"
+        },
+        {
+          "form": "Comisionado",
+          "reason": "the word core dropped for Deputy"
+        },
+        {
+          "form": "Enviado",
+          "reason": "an envoy, a looser sense"
+        },
+        {
+          "form": "Legado",
+          "reason": "Legate's word in TD's \"Legado juramentado\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "advocate.rank",
+      "english": {
+        "canonical": "Advocate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Advocate\" (Ordinators, rank 0), in a ladder that mixes court and church: Advocate, Disciple, Prosecutor, Apostle."
+      },
+      "spanish": {
+        "preferred": "Intercesor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Advocate"
+        ],
+        "forward_spanish_forms": [
+          "Intercesor"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): the church's word for one who pleads, with no clash: \"Abogado\" is the Barrister class and \"Defensor\" is Defender.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Procurador",
+          "reason": "in Mexico it reads as a prosecutor, beside Prosecutor \"Fiscal\""
+        },
+        {
+          "form": "Abogado",
+          "reason": "the Barrister class"
+        },
+        {
+          "form": "Valedor",
+          "reason": "in Mexico it means a pal"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lawyer.rank",
+      "english": {
+        "canonical": "Lawyer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Lawyer\" (Barristers Guild, rank 1)."
+      },
+      "spanish": {
+        "preferred": "Jurista",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lawyer"
+        ],
+        "forward_spanish_forms": [
+          "Jurista"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): keeps one Spanish word per English word, since the guild is \"Gremio de Abogados\" and its class Barrister is \"Abogado\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Abogado",
+          "reason": "repeats the Barrister class word for another English word"
+        },
+        {
+          "form": "Licenciado",
+          "reason": "reads as a degree (knight-bachelor.legacy rejects it too)"
+        },
+        {
+          "form": "Letrado",
+          "reason": "Lawman's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "baron-reverate.rank",
+      "english": {
+        "canonical": "Baron-Reverate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Baron-Reverate\" (Niben Hierophants); \"Reverate\" is TD's coinage on \"revere\"."
+      },
+      "spanish": {
+        "preferred": "Barón-reverado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Baron-Reverate"
+        ],
+        "forward_spanish_forms": [
+          "Barón-reverado"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): \"-ate\" becomes \"-ado\", as prelate \"prelado\" and legate \"legado\"; a double title like \"conde-duque\", lower case after the hyphen as \"Conde-convocador\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Barón-reverendo",
+          "reason": "a real word, but it makes him a clergyman"
+        },
+        {
+          "form": "Barón-reverate",
+          "reason": "keeps an English word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "battle-remnant.rank",
+      "english": {
+        "canonical": "Battle-Remnant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Battle-Remnant\" (Companions, rank 5): the one left standing after the battle, above Shield-Biter."
+      },
+      "spanish": {
+        "preferred": "Reliquia de batalla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Battle-Remnant"
+        ],
+        "forward_spanish_forms": [
+          "Reliquia de batalla"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): \"reliquia\" is also what Spanish calls an old survivor.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Remanente de batalla",
+          "reason": "closest to the English, but dry"
+        },
+        {
+          "form": "Superviviente",
+          "reason": "plain, and it loses the image"
+        },
+        {
+          "form": "Resto de batalla",
+          "reason": "reads as debris"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "campraiser.rank",
+      "english": {
+        "canonical": "Campraiser",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Campraiser\" (the Reachman clans Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn; rank 4): one who pitches the camp."
+      },
+      "spanish": {
+        "preferred": "Plantacampamentos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Campraiser"
+        ],
+        "forward_spanish_forms": [
+          "Plantacampamentos"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): a verb+noun coinage, beside the clans' \"Amigo del campamento\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Armacampamentos",
+          "reason": "Mexico's \"armar\", the owner's second choice"
+        },
+        {
+          "form": "Fundador de campamento",
+          "reason": "reads the rank as one who founds a camp"
+        },
+        {
+          "form": "Levantacampamentos",
+          "reason": "\"levantar el campamento\" means to break camp"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "kin-sister.rank",
+      "english": {
+        "canonical": "Kin Sister",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Kin Sister\" (the Reachman clans Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn; rank 7), feminine by the English."
+      },
+      "spanish": {
+        "preferred": "Hermana de la estirpe",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Kin Sister"
+        ],
+        "forward_spanish_forms": [
+          "Hermana de la estirpe"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): kin as lineage. \"Del clan\" is taken by core's Clan- ranks and \"Pariente\" by Kinsman. Kin Daughter takes the same word (kin-daughter.rank).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Hermana de sangre",
+          "reason": "suggests a blood oath"
+        },
+        {
+          "form": "Hermana del clan",
+          "reason": "reuses core's Clan- word for Kin-"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "kin-daughter.rank",
+      "english": {
+        "canonical": "Kin Daughter",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The faction rank \"Kin Daughter\" (the Reachman clans Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn; rank 8), feminine by the English."
+      },
+      "spanish": {
+        "preferred": "Hija de la estirpe",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Kin Daughter"
+        ],
+        "forward_spanish_forms": [
+          "Hija de la estirpe"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): kin as lineage, as Kin Sister \"Hermana de la estirpe\" (kin-sister.rank).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Hija de sangre",
+          "reason": "suggests a blood oath"
+        },
+        {
+          "form": "Hija del clan",
+          "reason": "reuses core's Clan- word for Kin-"
         }
       ],
       "decision_refs": [],
