@@ -119,20 +119,18 @@ The C14 TD names are done, ranks too (RUN-A430), save the activator
 chunks that wait on C15. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form.
 Mainland's names are extracted, not launched (2026-11-30; no Activator,
-no cell): `c14-tr-names.000`-`115` (4,562 items; launch with
-`tmp/runs/c14-tr-w1`, `-w2`, `-w3.args.json`), `c14-tr-people.000`-`117`
-(7,550 bare personal names, prewritten as their English;
-`c14-tr-people1` to `3.args.json`, verifiers only) and `c14-tr-places.000`-`025`
-(1,040 keys and names of a Mainland cell; `c14-tr-places.args.json`).
-Shared English and named sets keep one chunk
-(`tmp/batches/c14-tr.together.tsv`). Before launch, the owner decides:
-the places after C15's cell rows or now; the 375 marker books
-(`c14-tr-markers.strings.tsv`, mesh `tr_editormarker_*`) as `unseen:`
-rows, which TOOL-0661's guard refuses while cells place them; and the
-Mainland terms that `tmp/batches/c14-tr-names.families.tsv` proposes.
-Mainland has no terms yet, so approved terms need a fresh extract.
-Factions adds four names (a door, three marker activators) and no rank;
-Mainland's own factions are two, with five ranks.
+no cell): `c14-tr-names.000`-`115` (4,530 items, re-extracted with
+Mainland's first terms; launch with `tmp/runs/c14-tr-w1`, `-w2`,
+`-w3.args.json`), `c14-tr-people.000`-`117` (7,550 bare personal names,
+prewritten as their English; `c14-tr-people1` to `3.args.json`,
+verifiers only) and `c14-tr-places.000`-`025` (1,040 keys and names of
+a Mainland cell), held for C15's cell rows. The places predate the
+terms, so re-extract them before launch. Shared English and named sets
+keep one chunk (`tmp/batches/c14-tr.together.tsv`). The editor markers
+and pinned developer notes are `unseen:` rows (TOOL-0672). The owner
+has not seen them hidden in game: the proof is the mesh files and
+OpenMW's loader. Mainland's two factions' ranks are applied.
+Factions adds four names (a door, three marker activators) and no rank.
 
 ## Open owner calls
 
