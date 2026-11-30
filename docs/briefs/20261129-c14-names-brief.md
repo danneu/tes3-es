@@ -257,6 +257,10 @@ second opinion):
 - Wormmouth is "bocagusano", Spikeworm "gusano de púas", Rockburst
   "rompepiedras", Saltstrap "cinta salada" ("Hoja de cinta salada",
   "Polen de cinta salada").
+- A vein name takes the plural for a gem found as separate crystals
+  ("Veta de rubíes", "Veta de topacios") and the singular for a metal or
+  a massive stone ("Veta de jade", "Veta de lapislázuli", "Veta de
+  turquesa").
 - Each book series' volumes go in one chunk, so one writer titles them
   all.
 

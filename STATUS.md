@@ -133,13 +133,18 @@ Biting Pains "las punzadas" as TD terms). A mod layer's `lint` and
 batch dry run hold each name to its list's pixels (TOOL-0666, closing
 FU17); waves 1 and 2's applied names all fit. Each wave now starts
 from a shortlist of its family words (`just families`, TOOL-0667).
-Wave 3 is extracted, ready to launch: `c14-td-w3.000`-`101` (4,032
-names; no Activator), each book series in one chunk (TOOL-0668,
-`067`-`094`). `families-check` against
-`tmp/batches/c14-td-w3.families-approved.tsv`: 197 misses, all other
-senses, false joins or covered by a sibling term. Launch `000`-`039`
-with `tmp/runs/c14-td-w3.args.json`. Structured "coins:" notes wait
-until a wave has run with that shortlist. The Reach is "el Confín"
+Wave 3 (`c14-td-w3.000`-`039`: containers, creatures and armor,
+RUN-A428) is applied with the owner's rulings on its 7 disputes; the
+brief records the vein-number rule, and TD terms carry the words later
+chunks share (Hunting Hound, Devourer, Kvetchi, Mountain Damask,
+Moosebite, Moonglow, Bloatroot, Vile Morchella, Turquoise; Flutterling
+and Scrapling join butterfly.creature). Its other "coins:" notes are
+not yet terms. Next: wave 4 is `c14-td-w3.040`-`101` of the same
+extract (no Activator), each book series in one chunk (TOOL-0668,
+`067`-`094`); `families-check` against
+`tmp/batches/c14-td-w3.families-approved.tsv` found 197 misses, all
+other senses, false joins or covered by a sibling term. Launch it as
+its own run with those chunks and the same brief. The Reach is "el Confín"
 (core terms `western-reach.place`, `reachman.people`). Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form. The
 doc's task ledger holds the rest.

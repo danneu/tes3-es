@@ -387,9 +387,12 @@
       "id": "butterfly.creature",
       "english": {
         "canonical": "Butterfly",
-        "aliases": [],
+        "aliases": [
+          "Flutterling",
+          "Scrapling"
+        ],
         "inflections": [],
-        "sense": "TD's butterflies and their wing ingredients."
+        "sense": "TD's butterflies and their wing ingredients, the Cloud Flutterling and the Scrapling among them."
       },
       "spanish": {
         "preferred": "mariposa",
@@ -400,13 +403,15 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Butterfly"
+          "Butterfly",
+          "Flutterling",
+          "Scrapling"
         ],
         "forward_spanish_forms": [
           "mariposa"
         ]
       },
-      "rationale": "The kind follows in apposition, as Spanish names run (\"mariposa tigre\"): \"Mariposa abanico rojo\", \"Ala de mariposa abanico rojo\"; Drakewing is \"Mariposa dragón\" (owner, 2026-11-29).",
+      "rationale": "The kind follows in apposition, as Spanish names run (\"mariposa tigre\"): \"Mariposa abanico rojo\", \"Ala de mariposa abanico rojo\"; Drakewing is \"Mariposa dragón\" (owner, 2026-11-29). Flutterling and Scrapling are butterflies too: \"Mariposa nube\", \"Ala de mariposa nube\", \"Mariposa retazo\" (owner, 2026-11-29).",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [],
@@ -14853,6 +14858,369 @@
         {
           "form": "campana",
           "reason": "a real bell (bell.legacy)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hunting-hound.creature",
+      "english": {
+        "canonical": "Hunting Hound",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hunting hound creatures (Wild and Redoran Hunting Hound) and the chitin they give."
+      },
+      "spanish": {
+        "preferred": "sabueso de caza",
+        "inflections": [
+          "sabuesos de caza"
+        ],
+        "alternatives": [],
+        "unclassified": [
+          "sabueso salvaje de caza"
+        ]
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hunting Hound"
+        ],
+        "forward_spanish_forms": [
+          "sabueso de caza",
+          "sabuesos de caza",
+          "sabueso salvaje de caza"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3): \"sabueso de caza\" is the family word, the usual Spanish for a hunting-dog breed: \"Sabueso de caza Redoran\", \"Quitina de sabueso de caza\"; the wild one is \"Sabueso salvaje de caza\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "sabueso cazador",
+          "reason": "owner, 2026-11-29: the family takes the breed word, \"de caza\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "devourer.creature",
+      "english": {
+        "canonical": "Devourer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Daedra named Devourer (mesh tr_cr_devourer_01) and names built on it."
+      },
+      "spanish": {
+        "preferred": "engullidor",
+        "inflections": [
+          "engullidores"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Devourer"
+        ],
+        "forward_spanish_forms": [
+          "engullidor",
+          "engullidores"
+        ]
+      },
+      "rationale": "C14 wave 3: core's and TD's Hunger is already \"Devorador\", so the Devourer, another Daedra, takes \"engullidor\" to stay distinct.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "devorador",
+          "reason": "core's name for the Hunger, a different Daedra"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "kvetchi.people",
+      "english": {
+        "canonical": "Kvetchi",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The people of Kvatch and what is theirs (Kvetchi armor, the Kvetchi Pass)."
+      },
+      "spanish": {
+        "preferred": "kvetchi",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Kvetchi"
+        ],
+        "forward_spanish_forms": [
+          "kvetchi"
+        ]
+      },
+      "rationale": "C14 wave 3: a demonym, lower case and invariable as \"ynesai\", placed as a demonym (\"Casco kvetchi de acero\"); TD's books speak of \"the Kvetchi\" as a people, not a place.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de Kvetchi",
+          "reason": "reads Kvetchi as a place; it is the people of Kvatch"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mountain-damask.plant",
+      "english": {
+        "canonical": "Mountain Damask",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Mountain Damask plant and its ingredient."
+      },
+      "spanish": {
+        "preferred": "rosa damascena de montaña",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mountain Damask"
+        ],
+        "forward_spanish_forms": [
+          "rosa damascena de montaña"
+        ]
+      },
+      "rationale": "C14 wave 3: the damask rose (a red, rose-shaped flower, mesh tr_f_vm_mountdamask_*); a bare \"damascena\" reads as a woman of Damascus. Plant and ingredient share \"Rosa damascena de montaña\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "damascena de montaña",
+          "reason": "a bare \"damascena\" is the demonym of Damascus"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "moosebite.fungus",
+      "english": {
+        "canonical": "Moosebite",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Moosebite Polypore fungus and its ingredient."
+      },
+      "spanish": {
+        "preferred": "mordisco de alce",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Moosebite"
+        ],
+        "forward_spanish_forms": [
+          "mordisco de alce"
+        ]
+      },
+      "rationale": "C14 wave 3: a moose's bite, as frostbite and snakebite, in apposition after the fungus as in \"hongo cola de pavo\": \"Políporo mordisco de alce\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "muerdealces",
+          "reason": "reads as a fungus that bites moose"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "moonglow.plant",
+      "english": {
+        "canonical": "Moonglow",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Moonglow Lichen and its ingredient."
+      },
+      "spanish": {
+        "preferred": "fulgor lunar",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Moonglow"
+        ],
+        "forward_spanish_forms": [
+          "fulgor lunar"
+        ]
+      },
+      "rationale": "C14 wave 3: core makes Moon compounds \"lunar\" (\"Azúcar lunar\") and Glow \"fulgor\": \"Liquen de fulgor lunar\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "luz de luna",
+          "reason": "reads Glow as light and makes a \"de\" chain"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bloatroot.plant",
+      "english": {
+        "canonical": "Bloatroot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The White Bloatroot plant and its ingredient."
+      },
+      "spanish": {
+        "preferred": "raíz hinchada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bloatroot"
+        ],
+        "forward_spanish_forms": [
+          "raíz hinchada"
+        ]
+      },
+      "rationale": "Core's book bookskill_restoration3 already names \"white bloatroot\" \"raíz hinchada blanca\": \"Raíz hinchada blanca\" for plant and ingredient.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "raíz de pulpa",
+          "reason": "not core's rendering, and \"blanca\" could attach to \"pulpa\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vile-morchella.fungus",
+      "english": {
+        "canonical": "Vile Morchella",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Vile Morchella fungus and its ingredient."
+      },
+      "spanish": {
+        "preferred": "morchella vil",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vile Morchella"
+        ],
+        "forward_spanish_forms": [
+          "morchella vil"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3): \"Morchella vil\", beside \"Morchella parda\", for plant and ingredient.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "morchella inmunda",
+          "reason": "owner, 2026-11-29: \"vil\" kept"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "turquoise.gem",
+      "english": {
+        "canonical": "Turquoise",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The turquoise stone, its vein and its ingredient."
+      },
+      "spanish": {
+        "preferred": "turquesa",
+        "inflections": [
+          "turquesas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Turquoise"
+        ],
+        "forward_spanish_forms": [
+          "turquesa",
+          "turquesas"
+        ]
+      },
+      "rationale": "Owner, 2026-11-29 (C14 wave 3): a massive stone takes the singular in a vein name, as jade and lapislázuli: \"Veta de turquesa\", the ingredient \"Turquesa\". A gem found as separate crystals takes the plural (\"Veta de rubíes\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Veta de turquesas",
+          "reason": "owner, 2026-11-29: turquoise is a massive stone, so the vein takes the singular"
         }
       ],
       "decision_refs": [],
