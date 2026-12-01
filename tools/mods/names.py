@@ -131,8 +131,8 @@ HOLD_NAMED: tuple[str, ...] = ('saylenusholdingcell',)
 NO_ROW_CELLS: tuple[str, ...] = (TEST_CELLS, HOLD_CELLS)
 # The meshes the game never draws, folded with `\` (`mesh_key`): a record of
 # one placed in a cell stays unseen (DEC-0662). Add one only once its file is
-# shown hidden: each of these, in Tamriel_Data's data files, has a root
-# node whose extra data is the string "MRK" and only geometry named "Tri
+# shown hidden: each of these, in Tamriel_Data's data files or the game's
+# (TOOL-0698), has a root node whose extra data is the string "MRK" and only geometry named "Tri
 # EditorMarker...", which OpenMW leaves out of both the scene and the
 # collision (references/openmw/components/nifosg/nifloader.cpp,
 # components/nifbullet/bulletnifloader.cpp), as Morrowind does.
@@ -140,6 +140,7 @@ HIDDEN_MESHES: frozenset[str] = frozenset({
     'tr\\tr_editormarker_npc.nif',       # TR's NPC position markers
     'tr\\tr_editormarker_landmark.nif',  # TR's landmark markers
     'tr\\tr_note_pin.nif',               # TR's pinned developer notes
+    'editormarker.nif',                  # the game's own marker
 })
 # A word or quoted id of a result script, which may name a record.
 RESULT_TOKEN = re.compile(r'"([^"]+)"|([\w.\'-]+)')

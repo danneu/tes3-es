@@ -288,15 +288,21 @@ class NameTests(NameFixture):
         unseen = 'Book\tplayer\tplayer\tunseen: an editor marker\n'
         marker = thing('mod_mark', 'player', 'Book', mesh='TR/TR_EditorMarker_NPC.nif')
         pin = thing('mod_pin', 'player', 'Book', mesh='tr\\tr_note_pin.nif')
+        # The game's own marker too (TOOL-0698); a mesh that only ends in its name does not count.
+        vanilla = thing('mod_vanilla', 'player', 'Book', mesh='EditorMarker.NIF')
+        other = thing('mod_mark', 'player', 'Book', mesh='x\\EditorMarker.nif')
         # A line's result that names one only in a comment names none.
         moved = fx.info('mod_line', '', 'Go.', script_text='PositionCell 0 0 0 0 "Vivec" ; MOD_MARK')
-        self.names([marker, pin, fx.interior('Vivec', ['MOD_MARK', 'mod_pin']),
+        self.names([marker, pin, vanilla,
+                    fx.interior('Vivec', ['MOD_MARK', 'mod_pin', 'mod_vanilla']),
                     fx.topic('Odds'), moved], unseen, draft=True)
         generate.Generator(self.tree, 'ed').run()
         shelf = thing('mod_shelf', 'Shelf', inventory=[[1, 'mod_mark']])
         for case, extra, problem in (
                 ('another mesh', [thing('mod_mark', 'player', 'Book', mesh='tr\\tr_book.nif'),
                                   fx.interior('Vivec', ['mod_mark'])],
+                 'Vivec places mod_mark:'),
+                ('a mesh in another folder', [other, fx.interior('Vivec', ['mod_mark'])],
                  'Vivec places mod_mark:'),
                 ('in a placed holder', [marker, shelf, fx.interior('Vivec', ['mod_shelf'])],
                  'Vivec places mod_shelf, which holds mod_mark:')):

@@ -2036,3 +2036,11 @@ Rule: With context, a mod layer's `batch extract` gives each name item `cell_row
 Why: In C14, keys, banners and notes had to follow their cells' Spanish names, and a scratch script added these rows by hand. On the places and Activators lists the rows match the script's on all 1,715 items; the step took 2.5 s of a 158 s places extract on a busy machine.
 
 Rejected: loading the cell batch's chain (`load_chain`), which reads the masters and the mod again; `applied_names`' word index, whose relations differ from the script's.
+
+## TOOL-0698. The game's own editor marker is a hidden mesh (2026-12-01, plan/261126-1044/C14, extends TOOL-0672)
+
+Rule: `tools/mods/names.py#HIDDEN_MESHES` lists the base game's `editormarker.nif`, so an `unseen:` record of it may stand in a cell. The path counts whole: a mesh of that name in another folder is not listed.
+
+Why: 74 Mainland activators (spawners, sound sources, triggers) use it. The file, the same bytes in Morrowind.bsa and loose, passes TOOL-0672's test: its root's extra data is "MRK" and its one shape is "Tri EditorMarker 0". Only OpenCS turns markers on (`references/openmw/apps/opencs/editor.cpp` calls `setShowMarkers`); the game never does.
+
+Rejected: translating script-only names no player can hover; matching any mesh whose name starts with "editormarker", which no file proof covers.
