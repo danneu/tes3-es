@@ -1004,6 +1004,29 @@ def _relative(path: Path, root: Path) -> str:
         return str(path)
 
 
+def build_facts(layout: Tree, name: str | None) -> list[tuple[str, str]]:
+    """What the `build` recipe asks of a layer, in one process: a Python
+    start and this import cost more than the answers, and the recipe runs
+    in every mod build. The layer's id `L` and English `mod` (empty for a
+    translation layer); for a mod layer its `parent`, the translation layer
+    whose alignment it reads (`aligned`) and the parent's mod
+    (`parent_mod`); for a translation layer its `out` and `tmp` folders and
+    its ini parts (`ini_source`, `ini_built`)."""
+    layer = layout.layer(name)
+    root = layout.root
+    facts = [('L', layer.id), ('mod', layer.mod or '')]
+    if layer.mod:
+        parent = layout.layer(layer.parent) if layer.parent else layer
+        facts += [('parent', parent.id), ('aligned', layout.translation(layer.id)),
+                  ('parent_mod', parent.mod or '')]
+    else:
+        facts += [('out', _relative(layout.out(layer.id), root)),
+                  ('tmp', _relative(layout.tmp(layer.id), root)),
+                  ('ini_source', _relative(layout.path(layer.id, 'ini-source'), root)),
+                  ('ini_built', _relative(layout.path(layer.id, 'ini-built'), root))]
+    return facts
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description='Answer a layout query for the justfile and the shell tools; '
@@ -1011,7 +1034,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('query', choices=[
         'layer', 'layers', 'ancestry', 'version', 'release', 'masters', 'english',
         'plugins', 'content', 'path', 'place', 'chain', 'tmp', 'out', 'aligned', 'doc', 'mod',
-        'translation'])
+        'translation', 'build'])
     parser.add_argument('layer', nargs='?', default='',
                         help='layer id (default: the root layer); the doc name for `doc`')
     parser.add_argument('part', nargs='?', help='the part, for `path`, `place` and `chain`')
@@ -1024,6 +1047,9 @@ def main(argv: list[str] | None = None) -> int:
             lines = [_relative(layout.doc(args.layer), root)]
         elif args.query == 'layers':
             lines = [layer.id for layer in layout.ordered()]
+        elif args.query == 'build':
+            # `name=value` lines the recipe reads into its variables.
+            lines = [f'{key}={value}' for key, value in build_facts(layout, args.layer)]
         else:
             layer = layout.layer(args.layer)
             if args.query in ('path', 'place', 'chain') and not args.part:

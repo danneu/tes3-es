@@ -1972,3 +1972,11 @@ Rule: The build stages its plugins in a new `tempfile.mkdtemp` folder and publis
 Why: `build` listed its fixed stage and out folders after writing them, so it stored nothing and ran every check run. Warm, it now reuses instead of running 19–21 s, with byte-identical outputs; `check-quick` wall moved only from 34.7–36.4 s to 34.6–34.8 s, as the unit tests (32 s) run beside it.
 
 Rejected: letting a job's own writes pass in a folder it listed (a listing seen before them is not the one the key holds); still deleting a plugin the layer no longer makes (nothing lists the out folder for plugins: the install and the release copy them by name).
+
+## TOOL-0688. The unit tests start fewer processes and idle less (2026-12-01, extends TOOL-0622)
+
+Rule: The `build` recipe asks the layout once (`tools/layout.py#build_facts`) and sets its variables with `declare`, which runs nothing. A test's HTTP server polls for shutdown every 10 ms. A fixture that every test of a class starts from is made once and copied (`tests/test_publish.py#make_base`). A test comparing two runs waits out any racy window that could set them apart; it never relies on the runs being slow.
+
+Why: The tests are CPU-bound, about 250 CPU-s on 9 workers, and the chain tests spend most of it starting Python. A mod build started six layout processes; each voice-ui server test idled half a second at shutdown. The unit job went from 32.2 s to 28.1–30.8 s.
+
+Rejected: more workers (10 and 12 ran in 27.4–29.1 s, no better); pytest-xdist (not in the shell); reusing the tests' result.

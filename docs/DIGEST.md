@@ -291,6 +291,7 @@ cites.
 - `docs/checks.md` gives each check its guard, report, fix, keep and entry; a unit test holds it to `commands_for`; a new check, tool or keep file updates it. (TOOL-0529)
 - `just check` runs `align`, unit tests and `BESIDE_ALIGN` checks first, then the rest, longest first, capped by cores, memory; it rebuilds and seals stale mods, a mod parent's chain first; a job behind a failed one is not run. (TOOL-0582, TOOL-0644)
 - An interrupt ends every live check; a failed one prints logs. Unit tests run a module per worker (a slow one split), passing only if all load and pass; a test writes only its temp dir, reads no real table, needs no other test. (TOOL-0523, TOOL-0622)
+- Unit tests stay cheap: `just build` asks the layout once and reads it with `declare`; servers poll shutdown every 10 ms; a shared class fixture is made once and copied; a two-run comparison waits out racy windows. (TOOL-0688)
 - Checks read dumps and plugins once, via `english.py#load`/`shared.py#parsed`, never `json.load`; parses are kept by content; speed-ups change no output; skips need exact tests; runner hashing is serial; the end rescan skips files whose lstat held. (TOOL-0405, TOOL-0494, TOOL-0521, TOOL-0524, TOOL-0525, TOOL-0590)
 - A commit passes on reuse (`just check-quick`); a release runs a full `just check`; `--ratchet` refuses a reused row. Reuse needs every input, traced or declared, unchanged since a pass. (TOOL-0440, TOOL-0522)
 - A draft layer's check that ends with a parsed summary is stored whatever its exit code, and a reuse reports that code. (TOOL-0676)

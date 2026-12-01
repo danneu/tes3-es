@@ -67,7 +67,11 @@ bsa layer="":
 build layer="": (bsa layer)
     #!/usr/bin/env bash
     set -euo pipefail
-    L=$({{layout}} layer "{{layer}}")
+    # The layer's id and what else this recipe asks of the layout, from one
+    # process (tools/layout.py#build_facts); `declare` sets each value as
+    # written, running nothing in it.
+    facts=$({{layout}} build "{{layer}}")
+    while IFS='=' read -r key value; do declare "$key=$value"; done <<< "$facts"
     # A mod layer's records are generated onto its parent's alignment
     # (tools/mods/generate.py), then packed onto its parent's build into
     # its plugin file (tools/mods/pack.py). Each chain runs only when its
@@ -75,17 +79,16 @@ build layer="": (bsa layer)
     # also needs current records. Every Python step of a chain records
     # what it reads, from one start (a caller's own start wins), and its
     # record is sealed from them last (tools/build/record.py).
-    if [ -n "$({{layout}} mod "$L")" ]; then
-        parent=$({{layout}} ancestry "$L" | tail -n 2 | head -n 1)
-        # The translation layer whose alignment the records read: the
-        # parent, or a mod parent's own (tools/layout.py#Tree.translation).
-        aligned=$({{layout}} translation "$L")
+    if [ -n "$mod" ]; then
+        # `aligned` is the translation layer whose alignment the records
+        # read: the parent, or a mod parent's own
+        # (tools/layout.py#Tree.translation).
         unset TES3ES_BUILD_TRACE
         # A mod parent's records and plugin first, each its own chain and
         # outside this layer's: the records read the parent's records, the
         # pack its plugin's size, and both stay stale while the parent's
         # are (tools/build/record.py#check, plan/261126-1044/D2).
-        if [ -n "$({{layout}} mod "$parent")" ]; then
+        if [ -n "$parent_mod" ]; then
             just build "$parent"
         fi
         export BUILD_STARTED_NS=$(python3 -m tools.build.outputs started --layer "$L")
@@ -105,7 +108,7 @@ build layer="": (bsa layer)
             export TES3ES_BUILD_TRACE="$trace/plugin"
             # A translation parent's build, traced into this chain; a mod
             # parent was built above, outside it.
-            if [ -z "$({{layout}} mod "$parent")" ]; then
+            if [ -z "$parent_mod" ]; then
                 just build "$parent"
             fi
             python3 -m tools.mods.pack --layer "$L"
@@ -114,11 +117,8 @@ build layer="": (bsa layer)
         fi
         exit 0
     fi
-    out=$({{layout}} out "$L")
-    tmp=$({{layout}} tmp "$L")
     mkdir -p "$tmp" "$out"
-    python3 -m tools.build.ini_text pack "$({{layout}} path "$L" ini-source)" \
-        "$({{layout}} path "$L" ini-built)"
+    python3 -m tools.build.ini_text pack "$ini_source" "$ini_built"
     # Every plugin is converted before any replaces the out folder's
     # (tools/build/outputs.py).
     python3 -m tools.build.outputs plugins --layer "$L"

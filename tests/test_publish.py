@@ -9,6 +9,7 @@ import contextlib
 from collections.abc import Sequence
 import io
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -37,52 +38,84 @@ class FakeGh:
                                            '' if code == 0 else text)
 
 
+def make_base(base: Path, env: dict[str, str]) -> tuple[str, str]:
+    """What every test starts from: a repository at `base/repo` whose three
+    commits are pushed to a bare `base/origin.git`, a releases table with
+    one zipped release per layer built from the middle commit, and release
+    notes. Returns the first commit and the middle one."""
+    root = base / 'repo'
+    root.mkdir(parents=True)
+    tree = build(root,
+                 Declared('core', masters=['M'], plugins=[('M (es)', 'M')], version='1.0.0'),
+                 Declared('mod', parent='core', mod='Mod.esp'))
+    table = write(tree.place('core', 'releases'), HEADER)
+
+    def sh(*args: str) -> str:
+        return subprocess.run(['git', *args], cwd=root, env=env, check=True,
+                              capture_output=True, text=True).stdout.strip()
+    sh('init', '-q', '-b', 'master')
+    subprocess.run(['git', 'init', '-q', '--bare', str(base / 'origin.git')],
+                   env=env, check=True, capture_output=True)
+    sh('remote', 'add', 'origin', str(base / 'origin.git'))
+    sh('add', '.')
+    sh('commit', '-q', '-m', 'start')
+    start = sh('rev-parse', 'HEAD')
+    sh('commit', '-q', '--allow-empty', '-m', 'fix')
+    commit = sh('rev-parse', 'HEAD')
+    sh('commit', '-q', '--allow-empty', '-m', 'after')
+    sh('push', '-q', 'origin', 'master')
+    write(base / 'notes.md', '## core 1.0.0\n\n- Arreglado el «diario».\n')
+    for item in tree.ordered():
+        # Zip a folder for the layer and record its row, as `just release` does.
+        folder = root / 'stage' / item.id / item.release
+        write(folder / 'a.txt', f'{item.id} files')
+        write(folder / 'sub' / 'b.txt', 'b')
+        release.write_zip(folder, tree.releases() / release.archive_name(item.release,
+                                                                        item.version))
+        with table.open('a', encoding='utf-8') as stream:
+            stream.write(f'{item.id}\t{item.version}\t{release.content_hash(folder)}\t'
+                         f'{release.BUILT_FROM}{commit[:12]}\n')
+    return start, commit
+
+
 class PublishTests(unittest.TestCase):
+    template: Path
+    start: str
+    commit: str
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        # Made once and copied for each test: making it runs git about ten
+        # times, which was most of a test's time.
+        temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(temp.cleanup)
+        cls.template = Path(temp.name) / 'base'
+        cls.start, cls.commit = make_base(cls.template, isolated_git_env())
+
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        base = Path(temp.name)
+        base = Path(temp.name) / 'base'
+        shutil.copytree(self.template, base, symlinks=True)
+        # The copy's origin is the copied bare repository.
+        config = base / 'repo' / '.git' / 'config'
+        text = config.read_text(encoding='utf-8')
+        self.assertIn(str(self.template / 'origin.git'), text)
+        config.write_text(text.replace(str(self.template / 'origin.git'),
+                                       str(base / 'origin.git')), encoding='utf-8')
         self.root = base / 'repo'
-        self.root.mkdir()
         self.env = isolated_git_env()
         self.git = publish.runner('git', self.root, self.env)
-        self.tree = build(self.root,
-                          Declared('core', masters=['M'], plugins=[('M (es)', 'M')],
-                                   version='1.0.0'),
-                          Declared('mod', parent='core', mod='Mod.esp'))
-        self.table = write(self.tree.place('core', 'releases'), HEADER)
-        self.sh('init', '-q', '-b', 'master')
-        subprocess.run(['git', 'init', '-q', '--bare', str(base / 'origin.git')],
-                       env=self.env, check=True, capture_output=True)
-        self.sh('remote', 'add', 'origin', str(base / 'origin.git'))
-        self.sh('add', '.')
-        self.sh('commit', '-q', '-m', 'start')
-        self.start = self.sh('rev-parse', 'HEAD')
-        self.sh('commit', '-q', '--allow-empty', '-m', 'fix')
-        self.commit = self.sh('rev-parse', 'HEAD')
-        self.sh('commit', '-q', '--allow-empty', '-m', 'after')
-        self.sh('push', '-q', 'origin', 'master')
-        self.notes = str(write(base / 'notes.md', '## core 1.0.0\n\n- Arreglado el «diario».\n'))
-        self.zips: dict[str, Path] = {}
-        for item in self.tree.ordered():
-            self.release(item.id, f'{item.id} files', self.commit)
+        self.tree = layout.Tree(self.root)
+        self.table = self.tree.place('core', 'releases')
+        self.notes = str(base / 'notes.md')
+        self.zips = {item.id: self.tree.releases() / release.archive_name(item.release,
+                                                                          item.version)
+                     for item in self.tree.ordered()}
 
     def sh(self, *args: str) -> str:
         return subprocess.run(['git', *args], cwd=self.root, env=self.env, check=True,
                               capture_output=True, text=True).stdout.strip()
-
-    def release(self, layer: str, text: str, commit: str) -> None:
-        """Zip a folder for the layer and record its row, as `just release` does."""
-        item = self.tree.layer(layer)
-        folder = self.root / 'stage' / layer / item.release
-        write(folder / 'a.txt', text)
-        write(folder / 'sub' / 'b.txt', 'b')
-        target = self.tree.releases() / release.archive_name(item.release, item.version)
-        release.write_zip(folder, target)
-        self.zips[layer] = target
-        with self.table.open('a', encoding='utf-8') as stream:
-            stream.write(f'{layer}\t{item.version}\t{release.content_hash(folder)}\t'
-                         f'{release.BUILT_FROM}{commit[:12]}\n')
 
     def rewrite_rows(self, old: str, new: str) -> None:
         self.table.write_text(self.table.read_text().replace(old, new))

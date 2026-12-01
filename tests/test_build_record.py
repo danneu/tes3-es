@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from typing import Any, Callable
 import unittest
 from unittest import mock
@@ -1110,8 +1111,17 @@ class EntryTests(Chain):
         # note only once the dump is older than its racy window, and each
         # note is named by the dump's stat (tools/build/outputs.py#convert),
         # so both runs convert, and its notes and the run's times are left out.
+        # The step looks up the master's real path only once the master
+        # itself is older than that window (tools/build/outputs.py#note_path),
+        # so both runs wait for it; else their probes differ by how fast the
+        # first build ran.
         self.env['REAL_ALIGN'] = '1'
         self.by_hand(steps=None)
+        deadline = time.monotonic() + 10
+        while outputs.steady(self.master, outputs.clock_ns(self.root / 'tmp' / 'en')) is None:
+            if time.monotonic() > deadline:
+                raise TimeoutError('the English master never left the racy window')
+            time.sleep(0.05)
         sealed: dict[bool, Record] = {}
         for reused in (True, False):
             self.stale_records()

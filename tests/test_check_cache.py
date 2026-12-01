@@ -427,7 +427,8 @@ class RecipeProgramTests(unittest.TestCase):
     WORDS = frozenset({'if', 'then', 'else', 'fi', 'while', 'do', 'done', 'for', 'in',
                        '!', '{', '}'})
     BUILTINS = frozenset({'set', 'read', 'echo', 'exit', '[', 'test', 'true', 'local',
-                          'export', 'shopt', 'printf', 'cd', 'command', 'unset'})
+                          'export', 'shopt', 'printf', 'cd', 'command', 'unset',
+                          'declare'})
 
     def programs(self, body: list[Any], variables: dict[str, str]) -> set[str]:
         text = ''

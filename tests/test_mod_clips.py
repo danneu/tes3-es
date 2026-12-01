@@ -914,7 +914,10 @@ class ModVoiceUiTests(ModLayer):
         self.enterContext(mock.patch.object(server.Handler, 'state', state, create=True))
         self.enterContext(mock.patch.object(server.Handler, 'log_message'))
         httpd = ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)
-        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        # `shutdown` waits up to one poll interval; the default half second
+        # idled each test's process.
+        threading.Thread(target=httpd.serve_forever, kwargs={'poll_interval': 0.01},
+                         daemon=True).start()
         self.addCleanup(httpd.server_close)
         self.addCleanup(httpd.shutdown)
         port = httpd.server_address[1]

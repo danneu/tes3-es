@@ -29,7 +29,9 @@ class StaticRouteTests(unittest.TestCase):
         cls.enterClassContext(mock.patch.object(server, "WEB_DIR", built))
         # The static route never reads the server state.
         httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
-        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        # `shutdown` waits up to one poll interval (half a second by default).
+        threading.Thread(target=httpd.serve_forever, kwargs={"poll_interval": 0.01},
+                         daemon=True).start()
         cls.addClassCleanup(httpd.server_close)
         cls.addClassCleanup(httpd.shutdown)
         cls.port = httpd.server_address[1]

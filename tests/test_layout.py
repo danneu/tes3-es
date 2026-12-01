@@ -261,6 +261,38 @@ class LayoutTest(unittest.TestCase):
             self.assertEqual(layout.main(['version', 'other']), 1)
         self.assertIn("unknown layer 'other'", errors.getvalue())
 
+    def test_the_build_facts_answer_what_the_single_queries_answer(self) -> None:
+        # The build recipe reads one `build` answer in place of a query per
+        # fact; each fact must read as the query it replaced does.
+        tree = self.tree(Declared('core', masters=['Base'], plugins=[('base-es', 'Base')]),
+                         Declared('ed', 'core', mod='Ed.esp'),
+                         Declared('kid', 'ed', mod='Kid Mod.esp'))
+        for part in ('ini-source', 'ini-built'):
+            write(tree.place('core', part), '')
+
+        def ask(*argv: str) -> list[str]:
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), layout.override(tree):
+                self.assertEqual(layout.main(list(argv)), 0)
+            return out.getvalue().splitlines()
+
+        def one(*argv: str) -> str:
+            return '\n'.join(ask(*argv))
+        for name in ('', 'core', 'ed', 'kid'):
+            with self.subTest(layer=name):
+                facts = dict(line.split('=', 1) for line in ask('build', name))
+                single = {'L': one('layer', name), 'mod': one('mod', name)}
+                if single['mod']:
+                    parent = ask('ancestry', name)[-2]
+                    single.update(parent=parent, aligned=one('translation', name),
+                                  parent_mod=one('mod', parent))
+                else:
+                    single.update(out=one('out', name), tmp=one('tmp', name),
+                                  ini_source=one('path', name, 'ini-source'),
+                                  ini_built=one('path', name, 'ini-built'))
+                self.assertEqual(facts, single)
+        self.assertEqual(ask('build', 'kid')[1], 'mod=Kid Mod.esp')
+
     def test_the_checkout_declares_one_root_layer_with_its_plugins(self) -> None:
         tree = layout.checkout()
         root = tree.layer()

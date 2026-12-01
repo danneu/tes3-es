@@ -50,7 +50,7 @@ PATTERN = 'test*.py'
 SPLIT = frozenset({
     'test_align_cache.py', 'test_batch_links.py', 'test_build_record.py',
     'test_check_rebuild.py', 'test_checks.py', 'test_mod_clips.py', 'test_mod_layer.py',
-    'test_publish.py', 'test_video_build.py',
+    'test_video_build.py',
 })
 # A split module's tests per part, and the most parts it takes.
 PER_PART = 4
