@@ -2,11 +2,14 @@
 tools/checks/player_sex.py#layer_index)."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 import mod_fixture as fx
 from fixture_layers import write
@@ -69,6 +72,83 @@ class ModScanTests(unittest.TestCase):
         self.assertEqual(index.plugins, [fx.MOD])
         self.assertEqual(len(index.find(fx.MOD, 'n1', 'kept')), 1)
         self.assertEqual(len(index.find(fx.MOD, 'k2', 'kept')), 1)
+
+
+class RunVerdictTests(unittest.TestCase):
+    """A run's verdicts on a mod layer's lines (`player_sex_review run`):
+    the batches are in the store, and the build is older than they are."""
+
+    LABELS = {'Yes, I am ready.': 'Sí, estoy en camino.', 'No.': 'No.'}
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.records = fx.source()
+        self.records.append(fx.info('n1', 'k2', 'A new line.', script_text='Choice '
+                                    + ' '.join(f'"{en}" {n}' for n, en in enumerate(self.LABELS))))
+        self.tree = fx.make(self.root, records=self.records, draft=True)
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        write(self.tree.place('core', 'player-sex-reviewed'), HEAD + ''.join(
+            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(said, [])}\tnone'
+            '\tsweep\t\t\t\n' for iid, topic, said in (
+                ('k2', 'kept', 'Dos.'), ('A2', 'rumores', 'Rumor A es.'),
+                ('b', 'rumores', 'Rumor B es.'))))
+        write(self.tree.place('ed', 'player-sex-reviewed'), HEAD)
+        self.rebuild(self.tree, ['ed'])
+
+    def rebuild(self, _tree: layout.Tree, layers: list[str], *_: Any, **__: Any) -> list[str]:
+        """What tools/voice/rebuild.py#rebuild leaves: the build of the store."""
+        made = generate.Generator(self.tree, 'ed').run()
+        write(generate.built_json(self.tree, 'ed'), json.dumps(made.records))
+        write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed))
+        write(generate.refusal_report(self.tree, 'ed'),
+              generate.report_text(fx.MOD, len(self.records) - 1, made.refused))
+        write(generate.strings_report(self.tree, 'ed'), generate.strings_text(made.strings))
+        return layers
+
+    def apply(self, labels: dict[str, str] | None = None) -> None:
+        """What `batch apply` writes of the run, with no rebuild."""
+        fx.write_store(self.tree, 'ed', [
+            fx.header_own(self.records),
+            fx.own('DialogueInfo', 'n1', {'text': 'A new line.'},
+                   text='Una línea nueva.', _topic='kept',
+                   literals={'script_text': labels or self.LABELS})])
+
+    def run_verdicts(self, *extra: str) -> int:
+        entry = dict(id='n1', topic='kept', edits={'text': 'Una línea nueva.'},
+                     player_sex={'verdict': 'none'})
+        write(self.root / 'run.json', json.dumps([entry]))
+        with mock.patch('tools.voice.rebuild.rebuild', side_effect=self.rebuild) as built, \
+                contextlib.redirect_stdout(io.StringIO()):
+            code = review.main(['run', '--file', str(self.root / 'run.json'), '--source', 'r',
+                                '--layer', 'ed', *extra])
+        self.built = built.call_count
+        return code
+
+    def unreviewed(self) -> list[str]:
+        return [str(u.rec['id']) for u in scan.scan('ed', set()).unreviewed]
+
+    def test_a_run_s_verdict_holds_once_its_labels_are_built(self) -> None:
+        # Regression: `run` hashed the labels of the build made before the
+        # apply, the English ones, so the next build left the row stale.
+        self.apply()
+        self.assertEqual(self.run_verdicts(), 0)
+        self.rebuild(self.tree, ['ed'])
+        self.assertEqual(self.unreviewed(), [])
+        rows = review.read(str(self.tree.place('ed', 'player-sex-reviewed'))).rows
+        self.assertEqual([(r.id, r.hash) for r in rows], [
+            ('n1', review.review_hash('Una línea nueva.', list(self.LABELS.values())))])
+
+    def test_a_line_the_build_gives_another_text_takes_no_verdict(self) -> None:
+        self.assertEqual(self.run_verdicts(), 0)    # nothing was applied
+        self.assertEqual(review.read(str(self.tree.place('ed', 'player-sex-reviewed'))).rows, [])
+
+    def test_a_dry_run_builds_nothing(self) -> None:
+        self.assertEqual(self.run_verdicts('--dry-run'), 0)
+        self.assertEqual(self.built, 0)
 
 
 if __name__ == '__main__':

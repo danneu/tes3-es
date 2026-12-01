@@ -44,7 +44,7 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   (tools/runs/tokens.py), written to tmp/runs/<name>.tokens.tsv
 - the DialogueInfo lines the verified files edit, with each one's
   player-sex verdict from the verifier (RUN-A390; a mod layer's go to its
-  own table, on the lines its plugin places), written to
+  own table, on the lines its build places, rebuilt after apply), written to
   tmp/runs/<name>.player-sex.json; `player_sex_review run --dry-run` then
   says which rows apply would write and which edited lines lack a verdict
 - one summary line: the dry-runs that passed and failed, the unknown

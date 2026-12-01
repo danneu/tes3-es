@@ -2100,3 +2100,11 @@ Rule: The verifier's dispute carries the item's `field`, its `topic` and a liter
 Why: A mod layer's literals share their line's id, and an INFO id can sit in two topics. A disputed "Yes." dropped its line's verdict and hid the line's own `keep:` note.
 
 Rejected: Literals ignored outright, which lets a verdict stand on a label it never judged; the new fields alone, since a stored journal has none.
+
+## TOOL-0706. A run's verdicts on a mod layer wait for its build (2026-12-01, extends TOOL-0429)
+
+Rule: `player_sex_review run` on a mod layer rebuilds its stale records first (`tools/voice/rebuild.py#rebuild`) and hashes each line as built, as it hashes core's after apply. A line the build gives another text than the run's takes no verdict and is named. The dry run rebuilds nothing, so its counts are an estimate.
+
+Why: The apply writes the store. The build still held the English Choice labels, so the hash of a line with a menu was stale at the next build, and the scan asked for its verdict again. The check set rebuilds the layer anyway, so the rebuild is not extra work.
+
+Rejected: laying the run's literals over the old script: a literal of an older Spanish, a twin or a partner's reads otherwise; a generator run whose build is thrown away.

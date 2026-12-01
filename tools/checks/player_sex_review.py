@@ -80,7 +80,8 @@ unreviewed, which the check set requires to be none.
 `run` records the verdicts a batch run's verifiers gave on the spoken
 lines the run edits (`.claude/workflows/translate-batches.js`), from the
 list `just run finish` writes (`read_run`). `finish` runs it with
-`--dry-run` before apply and for real after it:
+`--dry-run` before apply and for real after it, when a mod layer's stale
+records are rebuilt first (tools/voice/rebuild.py#rebuild):
 
     python3 -m tools.checks.player_sex_review run \
         --file tmp/runs/<run>.player-sex.json --source <run> [--dry-run] [--layer <id>]
@@ -846,13 +847,18 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     path = str(layout.place(layer, 'player-sex-reviewed'))
     try:
+        if args.command == 'run' and not args.dry_run and layout.layer(layer).mod is not None:
+            # The apply wrote the layer's store, not its build, and only the
+            # build says how the line and its Choice labels read in the game.
+            from tools.voice import rebuild
+            try:
+                rebuild.rebuild(layout, [layer], note=print)
+            except rebuild.RebuildError as error:
+                raise ValueError(str(error)) from error
         index = player_sex.layer_index(layer)
         if args.command == 'run':
             reviewed = read(path)
-            # A mod layer's plugin is rebuilt after the apply, so its lines
-            # still hold the old text: the run's edits are laid over them.
-            mod = layout.layer(layer).mod is not None
-            plan = run_plan(index, reviewed, read_run(args.file), not args.dry_run and not mod)
+            plan = run_plan(index, reviewed, read_run(args.file), not args.dry_run)
             rows, counts = merge(reviewed.rows, plan.lines, plan.twins, args.source,
                                  RUN_NOTE, reused_ids(index))
             what = f"{len(plan.lines)} lines of the run ({plan.current} keep a current row)"
