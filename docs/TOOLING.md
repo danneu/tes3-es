@@ -1855,7 +1855,7 @@ Rejected: every name sharing any word ("Iron" holds hundreds); the `names` table
 
 ## TOOL-0671. A mod layer's lint finds two English names given one Spanish (2026-11-30, plan/261126-1044/C14)
 
-Rule: a mod layer's `lint` finds each Spanish name its own name rows share with a different English name of theirs or its ancestors' (core's aligned table, each mod ancestor's own) within a family: items, actors (Creature, Npc), else the type (`tools/terms/glossary.py#shared_spanish`). English names with the same words in any order are one. An ancestor's record the layer restates is the layer's. A finding counts as a name issue; a `shared-names-keep` row (family, spanish, english, note), pinned to the group's English, keeps an intended one.
+Rule: a mod layer's `lint` finds each Spanish name its own name rows share with a different English name of theirs or its ancestors' (core's aligned table, each mod ancestor's own) within a family: items, actors (Creature, Npc), else the type (`tools/terms/glossary.py#shared_spanish`). English names with the same words in any order are one. An ancestor's record the layer restates is the layer's. A finding counts as a name issue; a `shared-names-keep` row (family, spanish, english, note), pinned to the group's English in folded order, then by spelling, keeps an intended one.
 
 Why: C14's wave 3 gave the Devourer "Devorador", already the Hunger's name; only a checker noticed.
 

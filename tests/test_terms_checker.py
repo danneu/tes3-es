@@ -1016,6 +1016,20 @@ class SharedSpanishTest(unittest.TestCase):
         # A row with nothing to excuse is stale.
         self.assertEqual(len(self.found([], below, row)[1]), 1)
 
+    def test_a_keep_row_pins_one_order_of_spellings_that_differ_in_case(self) -> None:
+        """Intent: the pinned English has one order, whatever the hash seed.
+        Why it exists: `Rusted Lever | Rusted lever` came out in either order,
+        so a row matched in some runs and was stale in others.
+        Scenario: several records spell one English name with other capitals."""
+        spellings = ["RUSTED LEVER", "RUSTED Lever", "Rusted LEVER", "Rusted Lever",
+                     "Rusted lever", "rusted lever"]
+        below = [name_row("Activator", english, "Palanca oxidada", f"lever{n}", "core")
+                 for n, english in enumerate(spellings)]
+        row = ("Activator\tpalanca oxidada\t" + " | ".join([*spellings, "Rusty Lever"])
+               + "\tSpanish has one word.\n")
+        self.assertEqual(self.found([name_row("Activator", "Rusty Lever", "Palanca oxidada")],
+                                    below, row), ([], []))
+
 
 class FoldAndMatchTest(unittest.TestCase):
     """The fast fold and match keep the plain definitions' results."""

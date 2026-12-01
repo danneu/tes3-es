@@ -118,7 +118,9 @@ chunks, which can run now that C15 is applied.
 Mainland's names are done: people, keys, signs and the rest
 (RUN-A431 to RUN-A434, RUN-A437). Mainland's topics that are names have their ids in
 `layers/tamriel-rebuilt/topics.tsv` (owner, 2026-12-01); its other
-topics wait. Later passes follow the people:
+topics wait. Its `lint` finds nothing (2026-12-01); TD's 44 names wait.
+Open: Narsis's Arch-Mage Ysadora is a woman; her two keys and cell say
+"archimago", TD's headline "archimaga". Later passes follow the people:
 topic "Cap'n Fentus" is "capitán Fentus", Nibbles (Wood Elves topic)
 "Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 2's held names are in: the quest pass gives TR's journal
 line 415931 "Gauntlet of Shieldbearing" the armor's "portaescudos", and

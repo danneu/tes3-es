@@ -1013,8 +1013,10 @@ def shared_spanish(own: list[AlignedRow], below: list[AlignedRow], kept: keeps.K
                       key=lambda row: row["id"])
         if len(names) < 2 or not mine:
             continue
+        # Spellings that differ in case alone tie on the fold, so the spelling
+        # breaks the tie: the pinned English must not follow the set's order.
         english = " | ".join(sorted({" ".join(row["en"].split()) for rows in names.values()
-                                     for row in rows}, key=str.casefold))
+                                     for row in rows}, key=lambda name: (name.casefold(), name)))
         key = kept.match(kept.key(family, spanish, english))
         if key is not None:
             used.add(key)

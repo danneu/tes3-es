@@ -37,7 +37,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "measurehall.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "MiscItem",
+          "id": "names:MiscItem:Measurehall Mint Vault Key",
+          "field": "name",
+          "topic": "",
+          "reason": "The Mint is only in the Measurehall, so the name leaves the house out: \"casa de moneda de la Casa de la Medida\" would say casa twice."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -393,7 +405,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "blunted.quality",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Weapon",
+          "id": "names:Weapon:Warhammer of Blunted Senses",
+          "field": "name",
+          "topic": "",
+          "reason": "Blunted is of the senses (Blind, Silence), \"embotados\", not of an edge."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -2388,6 +2412,639 @@
         ]
       },
       "rationale": "C14 places (RUN-A437): an in-world common noun, lower case (DEC-0192) as core's \"Índice propylon\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "staff-quarters.place",
+      "english": {
+        "canonical": "Staff Quarters",
+        "aliases": [
+          "Staff Key"
+        ],
+        "inflections": [],
+        "sense": "Staff as the people who work in a place, in the name of their quarters or key (Staff Quarters Key, Ember Keep Staff Key, ZBC Staff Key)."
+      },
+      "spanish": {
+        "preferred": "personal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Staff Quarters",
+          "Staff Key"
+        ],
+        "forward_spanish_forms": [
+          "personal"
+        ],
+        "narrows": [
+          {
+            "term_id": "staff.legacy",
+            "reason": "the Staff of these names is the people who work there, \"personal\", not the weapon Bastón."
+          }
+        ]
+      },
+      "rationale": "The English Staff is people here: servants of Ember Keep hold the Ember Keep key, and Nivis Serethran says Uls was taken to \"the staff quarters\". \"Personal\" is the plain Spanish word.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vaults-the-wall.npc",
+      "english": {
+        "canonical": "Vaults-The-Wall",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The potter Vaults-The-Wall of Narsis, his key and his two cells."
+      },
+      "spanish": {
+        "preferred": "Salta-el-Muro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vaults-The-Wall"
+        ],
+        "forward_spanish_forms": [
+          "Salta-el-Muro"
+        ],
+        "narrows": [
+          {
+            "term_id": "vault.place",
+            "reason": "the Vaults of this name is the verb \"salta\", not a strongroom."
+          }
+        ]
+      },
+      "rationale": "Vaults is the verb, to leap over: the name is a deed, as core's Argonian names are.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vault-stalker.armor",
+      "english": {
+        "canonical": "Vault-Stalker",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Advanced Vault-Stalker Helmet (TR_m4_AndothTGThreeEyedHelm)."
+      },
+      "spanish": {
+        "preferred": "acechabóvedas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vault-Stalker"
+        ],
+        "forward_spanish_forms": [
+          "acechabóvedas"
+        ],
+        "narrows": [
+          {
+            "term_id": "vault.place",
+            "reason": "the Vault of Vault-Stalker is part of the coinage \"acechabóvedas\"."
+          },
+          {
+            "term_id": "stalker.legacy",
+            "reason": "the Stalker of Vault-Stalker is part of the coinage \"acechabóvedas\", not the vampire rank Acechador."
+          }
+        ]
+      },
+      "rationale": "A verb+noun coinage (DEC-0031), as TD's Sinweaver \"Tejepecados\": \"Casco de acechador de bóvedas avanzado\" draws 297 px, over the 277 px repair list.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "canyon-hopper.weapon",
+      "english": {
+        "canonical": "Canyon-Hopper",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial Canyon-Hopper Nagitana."
+      },
+      "spanish": {
+        "preferred": "saltacañones",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Canyon-Hopper"
+        ],
+        "forward_spanish_forms": [
+          "saltacañones"
+        ],
+        "narrows": [
+          {
+            "term_id": "canyon.place",
+            "reason": "the Canyon of Canyon-Hopper is part of the coinage \"saltacañones\"."
+          },
+          {
+            "term_id": "hopper.creature",
+            "reason": "the Hopper of Canyon-Hopper is part of the coinage \"saltacañones\", not the sharai hopper."
+          }
+        ]
+      },
+      "rationale": "The verb+noun coinage of TD's Canyon Hopping Boots, \"Botas saltacañones\" (canyon-hopping.armor).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "oreyn-bearclaw.npc",
+      "english": {
+        "canonical": "Oreyn Bearclaw",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The hero Oreyn Bearclaw, his ashes and his urn."
+      },
+      "spanish": {
+        "preferred": "Oreyn Garra-de-Oso",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Oreyn Bearclaw"
+        ],
+        "forward_spanish_forms": [
+          "Oreyn Garra-de-Oso"
+        ],
+        "narrows": [
+          {
+            "term_id": "bearclaw.plant",
+            "reason": "the Bearclaw of Oreyn Bearclaw is the hero's byname, not the plant."
+          }
+        ]
+      },
+      "rationale": "Core's name for the hero: \"Casco de Oreyn Garra-de-Oso\", and every core line that names him.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lucky-byname.npc",
+      "english": {
+        "canonical": "Lucky Helga",
+        "aliases": [
+          "Lucky Shalaasa"
+        ],
+        "inflections": [],
+        "sense": "Lucky as a woman's byname, before her name (Lucky Helga's Legs, Lucky Shalaasa's Caravanserai)."
+      },
+      "spanish": {
+        "preferred": "la Afortunada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lucky Helga",
+          "Lucky Shalaasa"
+        ],
+        "forward_spanish_forms": [
+          "la Afortunada"
+        ],
+        "narrows": [
+          {
+            "term_id": "lucky.modifier",
+            "reason": "the Lucky of these names is a person's byname, \"la Afortunada\", not luck-giving gear."
+          }
+        ]
+      },
+      "rationale": "The applied names \"Piernas de Helga la Afortunada\" and \"Caravasar de Shalaasa la Afortunada\", the second as its cell.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "de la suerte",
+          "reason": "lucky.modifier's form: gear that gives luck"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lucky-stroke.spell",
+      "english": {
+        "canonical": "Lucky Break",
+        "aliases": [
+          "Lucky Blows"
+        ],
+        "inflections": [],
+        "sense": "A stroke of luck (Grurn's Lucky Break, Amulet of Lucky Blows)."
+      },
+      "spanish": {
+        "preferred": "golpe de suerte",
+        "inflections": [
+          "golpes de suerte"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lucky Break",
+          "Lucky Blows"
+        ],
+        "forward_spanish_forms": [
+          "golpe de suerte",
+          "golpes de suerte"
+        ],
+        "narrows": [
+          {
+            "term_id": "lucky.modifier",
+            "reason": "the Lucky of these names qualifies the break or the blow, \"golpe de suerte\", not the item."
+          }
+        ]
+      },
+      "rationale": "Core's word: Haakon's Lucky Break is \"Golpe de suerte de Haakon\", Knuckle Luck \"Golpe de suerte\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "holding-cell.place",
+      "english": {
+        "canonical": "Holding Cells",
+        "aliases": [],
+        "inflections": [
+          "Holding Cell"
+        ],
+        "sense": "A cell that holds prisoners or beasts until they are called (Narsis, Arena: Holding Cells; its key; the holding cell of Septim's Gate Pass)."
+      },
+      "spanish": {
+        "preferred": "celdas",
+        "inflections": [
+          "celda"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Holding Cells",
+          "Holding Cell"
+        ],
+        "forward_spanish_forms": [
+          "celdas",
+          "celda"
+        ],
+        "narrows": [
+          {
+            "term_id": "holding.enchantment",
+            "reason": "the Holding of a holding cell is custody, not the paralysis enchantment \"agarre\"."
+          }
+        ]
+      },
+      "rationale": "The applied cell \"Narsis, Coliseo: Celdas\" and its key \"Llave de las celdas del Coliseo\": a celda holds already.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "master-ledger.book",
+      "english": {
+        "canonical": "Master Ledger",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Zafirbel Bay Company's master ledger, as against its everyday business ledgers (TR_m2_He_TG2)."
+      },
+      "spanish": {
+        "preferred": "libro mayor",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Master Ledger"
+        ],
+        "forward_spanish_forms": [
+          "libro mayor"
+        ],
+        "narrows": [
+          {
+            "term_id": "master.legacy",
+            "reason": "the Master of a master ledger is the book all others feed, \"libro mayor\", not the title or a teacher."
+          }
+        ]
+      },
+      "rationale": "The accounting word for the ledger that sums up the others; the book records all of the company's transactions since its founding.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lightning-speed.armor",
+      "english": {
+        "canonical": "Boots of Lightning Speed",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Boots of Lightning Speed, also a topic."
+      },
+      "spanish": {
+        "preferred": "velocidad del rayo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Boots of Lightning Speed"
+        ],
+        "forward_spanish_forms": [
+          "velocidad del rayo"
+        ],
+        "narrows": [
+          {
+            "term_id": "lightning.enchantment",
+            "reason": "the Lightning of Lightning Speed is in the idiom \"velocidad del rayo\"; \"eléctrico\" would drop the speed."
+          }
+        ]
+      },
+      "rationale": "The English idiom is the Spanish idiom: the boots make the wearer fast and shock the wearer, so \"rayo\" keeps both. The topic has the same words (owner, 2026-12-01).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "red-drake.place",
+      "english": {
+        "canonical": "Red Drake",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The inn The Red Drake in Helnim."
+      },
+      "spanish": {
+        "preferred": "Dragón Rojo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Red Drake"
+        ],
+        "forward_spanish_forms": [
+          "Dragón Rojo"
+        ],
+        "narrows": [
+          {
+            "term_id": "drake.legacy",
+            "reason": "the Drake of the inn's name is a dragon, not the coin Draque."
+          }
+        ]
+      },
+      "rationale": "C15's cell \"Helnim, El Dragón Rojo\". The sign's own id is TR_m2_He_sign_inn_reddragon, so the Drake is a dragon.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pilgrim-s-respite.place",
+      "english": {
+        "canonical": "Pilgrim's Respite",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The tavern Pilgrim's Respite in Necrom."
+      },
+      "spanish": {
+        "preferred": "Reposo del Peregrino",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pilgrim's Respite"
+        ],
+        "forward_spanish_forms": [
+          "Reposo del Peregrino"
+        ],
+        "narrows": [
+          {
+            "term_id": "respite.enchantment",
+            "reason": "the Respite of the tavern's name is rest, \"reposo\", not the fatigue enchantment \"respiro\"."
+          }
+        ]
+      },
+      "rationale": "C15's cell \"Necrom, Reposo del Peregrino\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "jar-jo-zhid.npc",
+      "english": {
+        "canonical": "Jar'Jo-Zhid",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Khajiit Jar'Jo-Zhid."
+      },
+      "spanish": {
+        "preferred": "Jar'Jo-Zhid",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Jar'Jo-Zhid"
+        ],
+        "forward_spanish_forms": [
+          "Jar'Jo-Zhid"
+        ],
+        "narrows": [
+          {
+            "term_id": "jar.object",
+            "reason": "the Jar of this Khajiit name is a name element, not a vessel."
+          }
+        ]
+      },
+      "rationale": "A Khajiit personal name stays as it is.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "brave-pot.npc",
+      "english": {
+        "canonical": "Brave-Pot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Hanmar Brave-Pot, leader of the Potbreakers."
+      },
+      "spanish": {
+        "preferred": "Valiente-de-Jarra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Brave-Pot"
+        ],
+        "forward_spanish_forms": [
+          "Valiente-de-Jarra"
+        ],
+        "narrows": [
+          {
+            "term_id": "pot.legacy",
+            "reason": "the Pot of Brave-Pot is a drinking mug, \"jarra\", not the vessel Vasija."
+          }
+        ]
+      },
+      "rationale": "Pot is the drinking pot of \"pot-valiant\", courage from drink: Hanmar wants a mug of mazte before he talks (journal TR_m1_FW_IC5_Sword). So Jarra, core's Mug.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "small-runner.npc",
+      "english": {
+        "canonical": "Small-Runner",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Argonian woman Small-Runner at Heron Hall."
+      },
+      "spanish": {
+        "preferred": "Pequeña-Corredora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Small-Runner"
+        ],
+        "forward_spanish_forms": [
+          "Pequeña-Corredora"
+        ],
+        "narrows": [
+          {
+            "term_id": "runner.rank",
+            "reason": "the Runner of this name is part of a woman's name, not the faction rank."
+          }
+        ]
+      },
+      "rationale": "A female Argonian: the name agrees with her, as core's Argonian names do.",
       "provenance": "documented",
       "rejected": [],
       "decision_refs": [],

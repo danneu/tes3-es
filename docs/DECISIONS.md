@@ -1750,7 +1750,7 @@ Rejected: keeping every pet name in English, as core first did with Corky; trans
 
 ## DEC-0674. A ship's name of real words is translated; a personal or made-up one stays (2026-11-30)
 
-Rule: In every layer, a ship named with real English words takes Spanish words, capitalized as a proper name ("Glinting Moth" is "Polilla Centelleante", "Tremor March" "Marcha del Temblor"); a personal, lore or made-up name stays, a glued coinage included ("Grytewake", "Ghostrunner", "Chun-Ook", "Fortuna"). A prefix such as "TEM" stays. Its article is masculine, for the implied "el barco" ("del Polilla Centelleante", "el Fortuna").
+Rule: In every layer, a ship named with real English words takes Spanish words, capitalized as a proper name ("Glinting Moth" is "Polilla Centelleante", "Tremor March" "Marcha del Temblor"); a personal, lore or made-up name stays, a glued coinage included ("Grytewake", "Ghostrunner", "Chun-Ook", "Prince Helseth", "Fortuna"). A prefix such as "TEM" stays. Its article is masculine, for the implied "el barco" ("del Polilla Centelleante", "el Fortuna").
 
 Why: The owner's ruling of 2026-11-30, widening DEC-0335's ships to the mods. Core already translates its word-named ships (Flecha, Conato de Falvillo), and an English word left as a name says nothing to a Spanish player. Core's prose is always masculine ("al Columbrete-Élfico", "a bordo del Chun-Ook"). Glued coinages: owner, 2026-12-01.
 

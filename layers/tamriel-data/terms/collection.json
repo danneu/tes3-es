@@ -3315,7 +3315,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "grinder.object",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Weapon",
+          "id": "names:Weapon:Gurd's Mineral Grinder",
+          "field": "name",
+          "topic": "",
+          "reason": "A prototype mining tool (topic \"seize the Fortuna\"), \"trituradora de minerales\", not the kitchen molinillo."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -3681,14 +3693,19 @@
         "canonical": "Token",
         "aliases": [],
         "inflections": [],
-        "sense": "A chapel token is \"ficha\" (Brass Token); St. Olms's rite token, embossed with his symbol, is \"medalla\" (Gold Token, Silver Token)."
+        "sense": "A chapel token is \"ficha\" (Brass Token); St. Olms's rite token, embossed with his symbol, is \"medalla\" (Gold Token, Silver Token). A worn amulet given as a keepsake is \"prenda\" (Token of the Matron)."
       },
       "spanish": {
         "preferred": "ficha",
         "inflections": [
           "medalla"
         ],
-        "alternatives": [],
+        "alternatives": [
+          {
+            "form": "prenda",
+            "reason": "an amulet worn as a keepsake or pledge (TD's Token of the Matron and of the Ice-Wind, Mainland's Token of the Theater), as core's Maiden's Token"
+          }
+        ],
         "unclassified": []
       },
       "matching": {
@@ -3698,7 +3715,8 @@
         ],
         "forward_spanish_forms": [
           "ficha",
-          "medalla"
+          "medalla",
+          "prenda"
         ]
       },
       "rationale": "A devotional piece embossed with a saint's symbol is a medalla; TD has no Medal or Medallion. Core's Maiden's Token is \"prenda\". Fable second opinion agreed (2026-11-29).",
@@ -6087,7 +6105,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "ruthless.grade",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Npc",
+          "id": "names:Npc:female:Borwen the Ruthless",
+          "field": "name",
+          "topic": "",
+          "reason": "A person's epithet, \"la Despiadada\"; \"atroz\" is the weapon grade."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -13032,7 +13062,9 @@
       },
       "spanish": {
         "preferred": "cañón",
-        "inflections": [],
+        "inflections": [
+          "cañones"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -13042,7 +13074,8 @@
           "Canyon"
         ],
         "forward_spanish_forms": [
-          "cañón"
+          "cañón",
+          "cañones"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word, as the chain's \"Aliento del cañón\".",
@@ -13052,7 +13085,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "canyon.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Armor",
+          "id": "names:Armor:Shashammalmsi's Canyon Skipper",
+          "field": "name",
+          "topic": "",
+          "reason": "The Canyon is part of the coinage \"Brincacañones\", a verb+noun name (DEC-0031)."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -13872,7 +13917,8 @@
       "spanish": {
         "preferred": "granada",
         "inflections": [
-          "granado"
+          "granado",
+          "granadas"
         ],
         "alternatives": [],
         "unclassified": []
@@ -13884,7 +13930,8 @@
         ],
         "forward_spanish_forms": [
           "granada",
-          "granado"
+          "granado",
+          "granadas"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the fruit \"granada\", the tree \"Granado\", as the chain's Apple Tree \"Manzano\".",
@@ -16724,7 +16771,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "seeker.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Weapon",
+          "id": "names:Weapon:Sanctum Seeker ",
+          "field": "name",
+          "topic": "",
+          "reason": "A bow named by what it does, in the verb+noun coinage \"Buscasantuarios\" (DEC-0031), not the rank."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -17768,7 +17827,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "grub.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Creature",
+          "id": "names:Creature:Grub the Guar",
+          "field": "name",
+          "topic": "",
+          "reason": "A guar's pet name, \"Gusanito\" (DEC-0673), not the Ja-Natta rank."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -18114,7 +18185,9 @@
       },
       "spanish": {
         "preferred": "Guardia de caravana",
-        "inflections": [],
+        "inflections": [
+          "Guardias de caravana"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -18124,7 +18197,8 @@
           "Caravan Guard"
         ],
         "forward_spanish_forms": [
-          "Guardia de caravana"
+          "Guardia de caravana",
+          "Guardias de caravana"
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Guard is \"guardia\" (DEC-0155).",
@@ -18783,7 +18857,41 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "explorer.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Armor",
+          "id": "names:Armor:Boots of the Explorer",
+          "field": "name",
+          "topic": "",
+          "reason": "Boots a lover gives in thanks (Ilveroth Ulneth), with no tie to the Geographical Society: a plain explorer, \"explorador\", not the rank (owner, 2026-12-01)."
+        },
+        {
+          "term_id": "explorer.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Clothing",
+          "id": "names:Clothing:Explorer's Belt",
+          "field": "name",
+          "topic": "",
+          "reason": "A belt from a chest, with no tie to the Geographical Society: a plain explorer, \"explorador\", not the rank (owner, 2026-12-01)."
+        },
+        {
+          "term_id": "explorer.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Armor",
+          "id": "names:Armor:Explorer's Footpads",
+          "field": "name",
+          "topic": "",
+          "reason": "Boots in the shop of a trader (Shulun Harrinat), with no tie to the Geographical Society: a plain explorer, \"explorador\", not the rank (owner, 2026-12-01)."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -19670,7 +19778,9 @@
       },
       "spanish": {
         "preferred": "Sirviente",
-        "inflections": [],
+        "inflections": [
+          "Sirvientes"
+        ],
         "alternatives": [
           {
             "form": "Fámulo",
@@ -19686,7 +19796,8 @@
         ],
         "forward_spanish_forms": [
           "Sirviente",
-          "Fámulo"
+          "Fámulo",
+          "Sirvientes"
         ]
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): \"Sirviente\" in the Kingdom of the Reach: the plain word for a royal servant, free as a rank (\"Servidor\" is Retainer); \"Fámulo\" reads bookish and gothic in a Nord hall. Core's \"Fámulo\" stays for the vampire clans (The Order, Baluath, Orlukh, Khulari), as their core twins show; Novice already shows one English rank with two Spanish words by sense. TD's Hort card names already write \"Sirviente\" (\"Sirviente Dres: chap-thil\").",
@@ -19786,7 +19897,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "herald.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Scroll of Twilight's Herald",
+          "field": "name",
+          "topic": "",
+          "reason": "The herald is the winged twilight the scroll summons, not the Crowns rank."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -20241,6 +20364,48 @@
       "limitations": [
         "Only \"Rift Pass\" is matched. The bare hold is \"the Rift\" in prose, which English matching (no case) also finds in Mainland's common rifts, so its Spanish in those books is for the writer to keep."
       ]
+    },
+    {
+      "id": "canyon-hopping.armor",
+      "english": {
+        "canonical": "Canyon Hopping",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Canyon Hopping Boots of the Canyon Watch, which cast Jump (T_Use_Jump10)."
+      },
+      "spanish": {
+        "preferred": "saltacañones",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Canyon Hopping"
+        ],
+        "forward_spanish_forms": [
+          "saltacañones"
+        ],
+        "narrows": [
+          {
+            "term_id": "canyon.place",
+            "reason": "the Canyon of Canyon Hopping is part of the coinage \"saltacañones\", not the place word by itself."
+          }
+        ]
+      },
+      "rationale": "TD's applied Armor name \"Botas saltacañones\": a verb+noun coinage for boots that leap canyons (DEC-0031).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

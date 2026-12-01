@@ -446,7 +446,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "associate.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Letter to an Associate",
+          "field": "name",
+          "topic": "",
+          "reason": "A smuggling partner, \"socio\" (the letter is about routes, goods and payment), not the guild rank."
+        }
+      ],
       "legacy_notes": [
         "Mages Guild, Fighters Guild and Morag Tong rank 1, DECISIONS 72; replaces \"Afiliado\", which stays only as the plain verb/adjective."
       ],
@@ -1560,7 +1572,12 @@
       "spanish": {
         "preferred": "Brazal",
         "inflections": [],
-        "alternatives": [],
+        "alternatives": [
+          {
+            "form": "Esposas",
+            "reason": "the plural of Esposa, the slave's bracer (Mainland's Slave Bracer Key)"
+          }
+        ],
         "unclassified": [
           "Brazales",
           "Esposa"
@@ -1574,7 +1591,8 @@
         "forward_spanish_forms": [
           "Brazal",
           "Brazales",
-          "Esposa"
+          "Esposa",
+          "Esposas"
         ]
       },
       "rationale": "The armour piece (RAE: cubre el brazo), not the wristband Muñequera; Esposa is Slave's Bracer, a deliberate shackle pun.",
@@ -5171,7 +5189,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "finder.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "MiscItem",
+          "id": "names:MiscItem:Felms' Distance Finder",
+          "field": "name",
+          "topic": "",
+          "reason": "A device that measures a distance, a \"telémetro\" (its script reads the player's distance), not a seeker."
+        }
+      ],
       "legacy_notes": [
         "Blades rank 4, DECISIONS 72; \"inspector\" is the Census and Excise rank 9. The rank label only: a finder of things is a buscador (\"Busca-Bestias\", \"buen buscador\")."
       ],
@@ -7589,6 +7619,17 @@
           "topic": "",
           "reason": "\"gate-keeper\" is the porter, \"portero\", not the Keeper rank (books run 02)",
           "status": "accepted"
+        },
+        {
+          "term_id": "keeper.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Npc",
+          "id": "names:Npc:male:Dead Hound Keeper",
+          "field": "name",
+          "topic": "",
+          "reason": "One who tends hounds (class Herder), a \"cuidador\", not a guardian or a shopkeeper."
         }
       ],
       "legacy_notes": [
@@ -10912,7 +10953,9 @@
       },
       "spanish": {
         "preferred": "Asolador",
-        "inflections": [],
+        "inflections": [
+          "Asoladora"
+        ],
         "alternatives": [
           {
             "form": "Segador",
@@ -10932,7 +10975,8 @@
         "forward_spanish_forms": [
           "Asolador",
           "Asoladores",
-          "Segador"
+          "Segador",
+          "Asoladora"
         ],
         "excluded_english": [
           {
@@ -12942,6 +12986,17 @@
           "topic": "",
           "reason": "his lordship's steward and the Prince's steward, a household office: mayordomo, not the Administrador rank.",
           "status": "accepted"
+        },
+        {
+          "term_id": "steward.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Steward's Records",
+          "field": "name",
+          "topic": "",
+          "reason": "A household steward, \"mayordomo\": the book holds the manor's servant lists and daily management, not the House office."
         }
       ],
       "legacy_notes": [
@@ -18558,7 +18613,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "lady-s-favor.spell",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Clothing",
+          "id": "names:Clothing:Amulet of the Lady's Favor",
+          "field": "name",
+          "topic": "",
+          "reason": "The lady is Merxia Vendicci, who gives the amulet; the birthsign power names the Lady, \"la Doncella\"."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -24787,7 +24854,9 @@
       },
       "spanish": {
         "preferred": "Ordenanza muerto",
-        "inflections": [],
+        "inflections": [
+          "Ordenanza muerta"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -24797,7 +24866,8 @@
           "Dead Ordinator"
         ],
         "forward_spanish_forms": [
-          "Ordenanza muerto"
+          "Ordenanza muerto",
+          "Ordenanza muerta"
         ]
       },
       "rationale": "Sentence case.",
@@ -24814,7 +24884,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "dead-ordinator.npc",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Npc",
+          "id": "names:Npc:male:Dead Ordinator in Mourning",
+          "field": "name",
+          "topic": "",
+          "reason": "The dead man is an Ordinator in Mourning: \"de luto\" stands between the term's two words."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -25924,7 +26006,9 @@
       },
       "spanish": {
         "preferred": "Guardia francotirador Hlaalu",
-        "inflections": [],
+        "inflections": [
+          "Guardia francotiradora Hlaalu"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -25934,7 +26018,8 @@
           "Hlaalu Sharpshooter Guard"
         ],
         "forward_spanish_forms": [
-          "Guardia francotirador Hlaalu"
+          "Guardia francotirador Hlaalu",
+          "Guardia francotiradora Hlaalu"
         ]
       },
       "rationale": "one word for Sharpshooter across the three houses; 'Tirador de 1ª' is a grade, and 'tirador' alone is any shooter",
@@ -28622,7 +28707,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "gavel-of-the-ordinator.weapon",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Weapon",
+          "id": "names:Weapon:Indoril Gavel of the Ordinator",
+          "field": "name",
+          "topic": "",
+          "reason": "Another mace than core's (TR_m3_Ord_Watch2_Gavel): Indoril qualifies the Mazo, so it stands inside the term's words: \"Mazo Indoril del ordenanza\"."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -41403,7 +41500,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "hlaalu-vaults-ledger.book",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:High Hlaalu Vaults Ledger",
+          "field": "name",
+          "topic": "",
+          "reason": "The High Hlaalu's private vaults in his manor, not core's Hlaalu bank (\"Banco Hlaalu\")."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
