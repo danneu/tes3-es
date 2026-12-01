@@ -2063,9 +2063,9 @@ Rejected: a new cache or index, which the build's record already is; remembering
 
 ## TOOL-0701. A check holds a large mod's world once or not at all (2026-12-01, extends TOOL-0700, TOOL-0683)
 
-Rule: A mod's record lists parse a batch at a time from the file cache (`tools/mods/source.py#batches`). A check that never reads references, path grid points or land passes `world=False`: those fields are `Unread`, and using one raises. A check that does runs in a `held` block: one source load per layer, the build's equal world records shared. The runner also keeps running checks' `weight` within half the machine's memory.
+Rule: A mod's record lists parse a batch at a time from the file cache (`tools/mods/source.py#batches`). A check that never reads references, path grid points or land passes `world=False`: those fields are `Unread`, and using one raises. A check that does runs in a `held` block: one source load per layer, the build's equal world records shared. The runner keeps running checks' `weight` within half the machine's memory.
 
-Why: Mainland's dump is 666 MB; eight checks at once each parsed it one to four times. A full tamriel-data set peaked at 39.3 GiB on 32 GB; now 11.0 GiB, heaviest check 10.6 to 4.7 GiB, faster under a higher load (801 and 576 s, not a like-for-like pair), all 106 checks' logs and receipt rows identical.
+Why: Mainland's dump is 666 MB; eight checks at once each parsed it one to four times. A full tamriel-data set peaked at 39.3 GiB; now 11.0 GiB (one sampled run each), heaviest check 10.6 to 4.7 GiB. All 106 receipt rows and every log but the unit tests', not compared, were identical. No speed-up is claimed: loads differed.
 
 Rejected: parsing Mainland in the loader (the build rewrites it mid-run); a parsed cache on disk; weights alone, which slow the set.
 
