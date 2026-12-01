@@ -143,7 +143,7 @@ def run(layout: Tree, layer: str) -> tuple[list[str], list[str] | None, int, str
     kept, bad = said.keep_rows(layout.place(item.id, 'said-keep'))
     problems += [f'read {why}' for why in bad]
     try:
-        records = mod_source.load(layout, item.id).records
+        records = mod_source.load(layout, item.id, world=False).records
     except mod_source.SourceError as error:
         return problems + [f'read {error}'], [], 0, 'rewrites'
     found = said.rewrites(masters_infos(layout, item.id), records)

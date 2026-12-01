@@ -324,11 +324,11 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
     (plan/261126-1044/D2). Only the layer's own rows can be stale."""
     from tools.mods import generate  # noqa: E402
     layout = tree()
-    built = generate.read_built(layout, layer)
+    built = generate.read_built(layout, layer, world=False)
     mods = [item.id for item in layout.ancestry(layer)[:-1] if item.mod is not None]
     live = live_topics(layout.layer(layer).parent) | {
         protect.engine_fold(str(rec.get("id") or ""))
-        for records in [*(generate.read_built(layout, m) for m in mods), built]
+        for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
     problems, stale = check(rows, built, live)

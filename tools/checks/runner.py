@@ -549,25 +549,48 @@ BESIDE_ALIGN: frozenset[str] = frozenset({
 # and exits, and the collector re-walking it cost 15 to 40% of its CPU.
 # The unit tests keep the collector.
 NO_GC = 'TES3ES_NO_GC'
-# The heaviest single check process's peak memory, and the loader's
-# (tools/checks/zygote.py), which holds the parsed tree for the whole run:
-# the runner starts no more checks at once than half the machine's memory
-# holds beside the loader. Measured as the physical footprint (macOS
-# proc_pid_rusage), which charges a forked check only the pages it copies;
-# the heaviest is `align`, which runs as its own process.
+# A check process's peak memory, and the loader's (tools/checks/zygote.py),
+# which holds the parsed tree for the whole run: the runner starts no more
+# checks at once than half the machine's memory holds beside the loader.
+# Measured as the physical footprint (macOS proc_pid_rusage), which charges
+# a forked check only the pages it copies.
 PEAK_BYTES = 7 * 2**28  # 1.75 GiB
 LOADER_BYTES = 3 * 2**29  # 1.5 GiB
+# What a mod layer's check peaks at beyond PEAK_BYTES, per byte of its
+# chain's English plugins (`weight`): measured on the largest, Mainland and
+# the layer on it. A check not named stays within PEAK_BYTES there.
+CHAIN_PEAKS: dict[str, int] = {
+    'build': 20, 'load-order': 12, 'mod-coverage': 7, 'lint': 5, 'link-oracle': 3,
+    'speaker-sex': 2, 'esm-reverts': 2, 'twins': 2, 'layer-clash': 1}
+
+
+def budget() -> int | None:
+    """The memory the checks may hold at once, beside the loader; None on a
+    machine that does not say how much it has."""
+    try:
+        memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
+    except (OSError, ValueError):
+        return None
+    return memory // 2 - LOADER_BYTES
 
 
 def workers() -> int:
     """How many checks run at once: one per core, capped by memory, since
-    cores alone would let the heaviest checks outgrow it."""
+    cores alone would let the checks outgrow it."""
     cores = os.cpu_count() or 1
-    try:
-        memory = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
-    except (OSError, ValueError):
-        return max(1, min(cores, 2))
-    return max(1, min(cores, (memory // 2 - LOADER_BYTES) // PEAK_BYTES))
+    memory = budget()
+    return max(1, min(cores, 2 if memory is None else memory // PEAK_BYTES))
+
+
+def weight(layout: Tree, name: str) -> int:
+    """A check's peak memory (`CHAIN_PEAKS`)."""
+    layer, _sep, base = name.rpartition(SEP)
+    factor = CHAIN_PEAKS.get(base, 0)
+    if not factor or layer not in layout.layers:
+        return PEAK_BYTES
+    plugins = [layout.source(item.id) / item.mod for item in layout.ancestry(layer)
+               if item.mod is not None]
+    return PEAK_BYTES + factor * sum(p.stat().st_size for p in plugins if p.is_file())
 
 
 # The doc names (tools/layout.py) the digest gate reads.
@@ -1400,6 +1423,10 @@ class Pool:
         self.outputs: dict[str, dict[str, str | None]] = {}
         # The jobs of a draft mod layer (`is_draft`), never run twice.
         self.drafts: frozenset[str] = frozenset()
+        # `weight(job)` is its peak memory, and `budget` what the jobs
+        # running at once may reach, None for no bound.
+        self.weight: Callable[[Job], int] = lambda job: 0
+        self.budget: int | None = None
         # `prepare(job)` is the job as it starts (`Rebuild.prepare`).
         self.prepare: Callable[[Job], Job] = lambda job: job
 
@@ -1551,7 +1578,8 @@ class Pool:
 
     def all(self, jobs: list[Job], limit: int,
             done: Callable[[Job, int | None, str | None], bool]) -> None:
-        """Run every job, at most `limit` at once, each once the jobs it
+        """Run every job, at most `limit` at once and their `weight` within
+        `budget` (a job too heavy for it runs alone), each once the jobs it
         names in `after` have ended, in list order otherwise; `done(job,
         exit code, error)` runs in this thread as each one ends and says
         whether it passed. A job whose `after` names one that failed is
@@ -1572,6 +1600,9 @@ class Pool:
                                 break
                             if not all(name in ended for name in job.after):
                                 continue
+                            if self.budget is not None and running and self.weight(job) + sum(
+                                    map(self.weight, running.values())) > self.budget:
+                                continue  # a lighter one may fit
                             pending.remove(job)
                             broken = [name for name in job.after if name in failed]
                             if broken:
@@ -2069,6 +2100,8 @@ def execute(layout: Tree, layer: str, out: Path,
         forks = Forks(root, layer, checks_env or dict(os.environ), out) if fork else None
         pool = Pool(root, out, reused, forks)
         pool.drafts = frozenset(name for name in active if is_draft(layout, name))
+        weights = {job.name: weight(layout, job.name) for job in jobs}
+        pool.weight, pool.budget = lambda job: weights[job.name], budget()
         pool.prepare = rebuilding.prepare
         pool.sample = lambda job: cache.sampled(job.name, root, envs[job.name], job.command)
         pool.complete = lambda job: cache.completed(

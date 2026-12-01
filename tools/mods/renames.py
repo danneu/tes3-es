@@ -77,8 +77,11 @@ fold = merge.fold
 class Maps:
     """The parent's maps and merged state, seen from one mod layer."""
 
-    def __init__(self, layout: Tree, layer: str) -> None:
+    def __init__(self, layout: Tree, layer: str, world: bool = True) -> None:
+        """Without `world`, each mod ancestor's records are read without the
+        world's bulk (tools/mods/source.py#WORLD_FIELDS)."""
         self.layout = layout
+        self.world = world
         self.layer = layout.layer(layer)
         if self.layer.parent is None:
             raise MapError(f'layer {self.layer.id} has no parent')
@@ -103,7 +106,7 @@ class Maps:
         """The maps of another layer of the same parent, sharing every cache
         of the parent this one has filled, so a check that reads two mod
         layers loads the parent once."""
-        other = Maps(self.layout, layer)
+        other = Maps(self.layout, layer, self.world)
         if other.parent != self.parent:
             raise MapError(f'layer {layer} has another parent than {self.layer.id}')
         for name in self.PARENT_ONLY:
@@ -453,7 +456,7 @@ class Maps:
                                        if r.get('type') not in ('Header', 'TES3')]))
             if item.mod is not None:
                 try:
-                    out.append(overlay.english_file(self.layout, item.id)[0])
+                    out.append(overlay.english_file(self.layout, item.id, world=self.world)[0])
                 except (overlay.OverlayError, SourceError) as error:
                     raise MapError(f'layer {item.id}: {error}') from error
         return out
@@ -477,7 +480,7 @@ class Maps:
             if item.overlay is not None:
                 from tools.mods import generate  # it imports this module
                 try:
-                    built = generate.read_built(self.layout, item.id)
+                    built = generate.read_built(self.layout, item.id, self.world)
                     shipped = generate.read_shipped(self.layout, item.id)
                 except generate.GenerateError as error:
                     raise MapError(f'layer {item.id}: {error}') from error

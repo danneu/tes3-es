@@ -96,6 +96,7 @@ def current_problems(made: list[Record], built: list[Record]) -> list[str]:
             for n, (rec, now) in enumerate(zip(built, made)) if rec != now]
 
 
+@mod_source.held()
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     source = mod_source.load(layout, layer)
     store = mod_store.read(layout, layer)

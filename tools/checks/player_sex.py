@@ -922,7 +922,7 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     name = layout.layer(layer).id
     parent = layout.layer(name).parent
     assert parent is not None
-    maps = maps or Maps(layout, name)
+    maps = maps or Maps(layout, name, world=False)
     live = load_order.live_dialogue(layout, name, maps)
     index = Index(plugins=[live.plugin])
     index_file(index, live.plugin, live.plugin, live.records, live.ours)
@@ -1027,7 +1027,7 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
     from tools.mods.renames import Maps  # noqa: E402
     layout = tree()
     name = layout.layer(layer).id
-    maps = maps or Maps(layout, name)
+    maps = maps or Maps(layout, name, world=False)
     plugin = index.plugins[0]
     out: list[Problem] = []
     reviewed: review.Reviewed | None = None
@@ -1659,7 +1659,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"player-sex: {layer} is a mod layer; only check applies", file=sys.stderr)
             return 1
         from tools.mods.renames import Maps  # noqa: E402
-        maps = Maps(layout, layer)
+        maps = Maps(layout, layer, world=False)
         table, index = mod_pairs(layer, maps)
         extra: list[Problem] = mod_unsplit(layer, index, maps)
     else:

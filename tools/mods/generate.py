@@ -2004,14 +2004,23 @@ def built_json(layout: Tree, layer: str) -> Path:
     return layout.tmp(layer) / f'{Path(plugin).stem}.json'
 
 
-def read_built(layout: Tree, layer: str) -> list[Record]:
-    path = built_json(layout, layer)
+def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> list[Record]:
+    """The records of one of the layer's built lists."""
     if not path.is_file():
         raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
-    data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, list):
-        raise GenerateError(f'{path}: not a record list')
-    return data
+    try:
+        found = mod_source.read_batches(path, world=world)
+        return mod_source.share(layout, layer, found) if world else \
+            [rec for batch in found for rec in batch]
+    except mod_source.SourceError as error:
+        raise GenerateError(str(error)) from error
+
+
+def read_built(layout: Tree, layer: str, world: bool = True) -> list[Record]:
+    """The records of the last build; without `world`, without the world's
+    bulk (tools/mods/source.py#WORLD_FIELDS)."""
+    path = built_json(layout, layer)
+    return record_list(layout, layer, path, world)
 
 
 def shipped_json(layout: Tree, layer: str) -> Path:
@@ -2023,12 +2032,7 @@ def shipped_json(layout: Tree, layer: str) -> Path:
 
 def read_shipped(layout: Tree, layer: str) -> list[Record]:
     path = shipped_json(layout, layer)
-    if not path.is_file():
-        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
-    data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, list):
-        raise GenerateError(f'{path}: not a record list')
-    return data
+    return record_list(layout, layer, path)
 
 
 def placed_json(layout: Tree, layer: str) -> Path:
@@ -2037,18 +2041,13 @@ def placed_json(layout: Tree, layer: str) -> Path:
     return built_json(layout, layer).with_suffix('.placed.json')
 
 
-def read_placed(layout: Tree, layer: str) -> list[Record]:
+def read_placed(layout: Tree, layer: str, world: bool = True) -> list[Record]:
     """The records whose order the `load-order` check proves: a draft's
-    placed plugin, else the plugin."""
+    placed plugin, else the plugin; `world` as `read_built` takes it."""
     if not layout.layer(layer).draft:
-        return read_built(layout, layer)
+        return read_built(layout, layer, world)
     path = placed_json(layout, layer)
-    if not path.is_file():
-        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
-    data = json.loads(path.read_text(encoding='utf-8'))
-    if not isinstance(data, list):
-        raise GenerateError(f'{path}: not a record list')
-    return data
+    return record_list(layout, layer, path, world)
 
 
 # --- the refusal report ------------------------------------------------------------

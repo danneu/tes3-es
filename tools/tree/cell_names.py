@@ -145,7 +145,7 @@ def shown(layer: str | None, english: Sequence[str] | None = None) -> list[str]:
     item = layout.layer(layer)
     if english is None and item.mod is not None:
         from tools.mods import source as mod_source
-        records += mod_source.load(layout, item.id).records
+        records += mod_source.load(layout, item.id, world=False).records
     return cell_table.shown_names(layer, cells(records).named().values())
 
 

@@ -111,7 +111,7 @@ def with_mod_files(layout: Tree, layer: str, mods: list[str]) -> list[merge.File
     base = files(layout, translation)
     count = len(layout.masters(translation))
     line = [*mod_line(layout, layer), *mods]
-    english = [overlay.english_file(layout, m)[0] for m in line]
+    english = [overlay.english_file(layout, m, world=False)[0] for m in line]
     shipped = [content(str(layout.layer(m).overlay), generate.read_shipped(layout, m))
                for m in line]
     return base[:count] + english + base[count:] + shipped

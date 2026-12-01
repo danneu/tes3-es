@@ -1413,7 +1413,7 @@ def game_rows(layer: str) -> list[Row]:
     if item.mod is None or item.parent is None:
         return read_map(default_map(layer))
     rows, _own = layer_manifest(item.id, item.parent, generate.read_strings(layout, item.id),
-                                generate.read_placed(layout, item.id))
+                                generate.read_placed(layout, item.id, world=False))
     return rows.parent + rows.own
 
 
@@ -1470,16 +1470,17 @@ def mod_game(layer: str) -> ModGame:
     from tools.mods import generate, merge, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
-    maps = Maps(layout, layer)
+    maps = Maps(layout, layer, world=False)
     parent = maps.parent
-    source = mod_source.load(layout, layer)
+    source = mod_source.load(layout, layer, world=False)
     mod = plugin_file(source.pin.file, source.records)
     name = str(layout.layer(layer).mod)
     english = merge.load(maps.english_files + [mod])
     spanish = merge.load(maps.english_files + maps.parent_files
-                         + [plugin_file(name, generate.read_built(layout, layer))])
+                         + [plugin_file(name, generate.read_built(layout, layer, world=False))])
     strings = generate.read_strings(layout, layer)
-    rows, _own = layer_manifest(layer, parent, strings, generate.read_placed(layout, layer))
+    rows, _own = layer_manifest(layer, parent, strings,
+                                generate.read_placed(layout, layer, world=False))
     twins: dict[str, str] = {}
     for item in layout.ancestry(layer):
         if item.mod is not None:

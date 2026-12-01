@@ -74,8 +74,8 @@ def sources(layout: Tree, layer: str, maps: Maps | None = None) -> dict[generate
     once, by its own key: its halves come only with it
     (generate.mapped_keys), so a clash on a half is a clash on the line.
     `maps` is the layer's, when the caller has loaded them."""
-    maps = maps or Maps(layout, layer)
-    records = mod_source.load(layout, layer).records
+    maps = maps or Maps(layout, layer, world=False)
+    records = mod_source.load(layout, layer, world=False).records
     out: dict[generate.Key, list[Source]] = {}
     for rec, dial in generate.emitted_source(layout, layer, records):
         key = generate.mapped_key(maps, rec, dial)
@@ -309,7 +309,7 @@ def clashes(layout: Tree, layer: str,
     `also` names."""
     order = [item.id for item in layout.installed(layer)]
     name = layout.layer(layer).id
-    maps = Maps(layout, name)
+    maps = Maps(layout, name, world=False)
     mine = sources(layout, name, maps)
     rows = judging(kept) if kept is not None else {}
     out: list[tuple[str, generate.Key, str]] = []
@@ -339,7 +339,8 @@ def clashes(layout: Tree, layer: str,
     def of(other: str) -> tuple[Maps, dict[generate.Key, list[Source]], set[generate.Key]]:
         if other not in loaded:
             parent = layout.layer(other).parent
-            found = kin[parent].sibling(other) if parent in kin else Maps(layout, other)
+            found = kin[parent].sibling(other) if parent in kin \
+                else Maps(layout, other, world=False)
             kin.setdefault(parent, found)
             loaded[other] = (found, sources(layout, other, found), shipped(layout, other))
         return loaded[other]

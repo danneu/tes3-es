@@ -630,7 +630,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     name = layout.layer(layer).id
     parent = layout.layer(name).parent
     assert parent is not None
-    maps = Maps(layout, name)
+    maps = Maps(layout, name, world=False)
     live = load_order.live_dialogue(layout, name, maps)
     # Every ancestor's lists and verdicts, a mod parent's and its own
     # parent's alike (plan/261126-1044/D2). A mod ancestor's rows name its
@@ -652,7 +652,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     # The NPCs a mod ancestor's build holds, then the layer's own, each
     # over the ones before.
     built = [rec for a in [*ancestors, layout.layer(name)] if a.mod is not None
-             for rec in generate.read_built(layout, a.id)]
+             for rec in generate.read_built(layout, a.id, world=False)]
     for rec in built:
         if rec.get('type') == 'Npc':
             iid = str(rec.get('id') or '').lower()
@@ -660,7 +660,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
             female_npcs.discard(iid)
             if 'FEMALE' in str(rec.get('npc_flags') or ''):
                 female_npcs.add(iid)
-    source = mod_source.load(layout, name)
+    source = mod_source.load(layout, name, world=False)
     english = merge.load(maps.english_files + [merge.File(
         str(layout.layer(name).mod), [], [r for r in source.records
                                           if r.get('type') not in ('Header', 'TES3')])])

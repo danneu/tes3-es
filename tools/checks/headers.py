@@ -117,7 +117,7 @@ def mod_header(layout: Tree, layer: str) -> list[str]:
     """The problems of a mod layer's shipped header (`mod_problems`)."""
     from tools.checks.check_esm_reverts import header_masters
     from tools.mods import generate, source as mod_source
-    source = mod_source.load(layout, layer)
+    source = mod_source.load(layout, layer, world=False)
     head = generate.read_shipped(layout, layer)[0]
     parent = [name for other in layout.ancestry(layer)[:-1] for name in layout.content(other.id)]
     return mod_problems(head.get('masters') or [], header_masters(source.records), parent,

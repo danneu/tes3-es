@@ -198,7 +198,7 @@ def chain_names(layout: Tree, layer: str, english: Sequence[dict[str, object]],
         *cell_names.cells(english).named().values()])]
     for item in layout.ancestry(layer)[1:]:
         records = mod if item.id == layer and mod is not None else \
-            mod_source.load(layout, item.id).records
+            mod_source.load(layout, item.id, world=False).records
         owners.append((item.id, cell_names.mod_names(records).values()))
     seen: set[str] = set()
     found: list[tuple[str, str]] = []

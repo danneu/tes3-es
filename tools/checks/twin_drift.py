@@ -1044,9 +1044,9 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     name = layout.layer(layer).id
     parent = layout.layer(name).parent
     assert parent is not None
-    maps = Maps(layout, name)
+    maps = Maps(layout, name, world=False)
     live = load_order.live_dialogue(layout, name, maps)
-    source = mod_source.load(layout, name)
+    source = mod_source.load(layout, name, world=False)
     english = merge.load(maps.english_files + [merge.File(
         str(layout.layer(name).mod), [], [r for r in source.records
                                           if r.get("type") not in ("Header", "TES3")])])
@@ -1073,7 +1073,8 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
         if item.mod is None:
             continue
         before = None
-        for rec, dial in generate.with_dialogue(generate.read_built(layout, item.id)):
+        for rec, dial in generate.with_dialogue(
+                generate.read_built(layout, item.id, world=False)):
             if rec.get("type") != "DialogueInfo" or dial is None:
                 before = None
                 continue
@@ -1131,7 +1132,7 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
         rows[key] = row
     table = [row for key, row in rows.items() if key[0] not in written or key in alive]
     files: Files = [item.records for item in maps.parent_files] + [live.records]
-    built = generate.read_built(layout, name)
+    built = generate.read_built(layout, name, world=False)
     emitted = {engine_fold(f"{rec.get('type')}:{rec.get('id')}") for rec in built
                if rec.get("type") in ("Script", "DialogueInfo")}
     english_by_line, _twins, _texts = aligned_lines(parent_rows)

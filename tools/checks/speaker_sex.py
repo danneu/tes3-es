@@ -405,10 +405,14 @@ def mod_findings(layer: str) -> list[Finding]:
     load order, the English masters included; the parent's English masters
     place the rest."""
     from tools.checks import load_order  # noqa: E402
-    from tools.mods import generate, merge, renames  # noqa: E402
+    from tools.mods import generate, merge, renames, source as mod_source  # noqa: E402
     layout = tree()
     parent = layout.layer(layer).parent
     maps = renames.Maps(layout, layer)
+    with mod_source.held():
+        # Not this layer's build below: the check does not read its source.
+        maps.parent_plugins  # noqa: B018
+        maps.english_files  # noqa: B018
     live = load_order.live_dialogue(layout, layer, maps)
     built = generate.read_built(layout, layer)
     # The parent's files as `live` read them, not read again: each

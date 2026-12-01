@@ -806,12 +806,13 @@ def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
     order, so a line placed after one that waits for its Spanish sits where
     it will; only the lines the built plugin holds are `ours`. `maps` is
     the layer's, when the caller has loaded them."""
-    maps = maps or Maps(layout, layer)
+    maps = maps or Maps(layout, layer, world=False)
     name = layout.layer(layer).mod
     assert name is not None
     built = {generate.emitted_key(rec, dial)
-             for rec, dial in generate.with_dialogue(generate.read_built(layout, layer))}
-    placed = generate.read_placed(layout, layer)
+             for rec, dial in generate.with_dialogue(
+                 generate.read_built(layout, layer, world=False))}
+    placed = generate.read_placed(layout, layer, world=False)
     state = merge.load(maps.english_files + maps.parent_files + [plugin_file(name, placed)])
     out = Live(name, [], set(), state=state)
     seen: set[str] = set()
@@ -1072,6 +1073,7 @@ def set_answers(layout: Tree, layer: str, maps: Maps) -> list[str]:
     return [f'set, {shown}: {line}' for line in split_topics.set_answer_problems(maps, state)]
 
 
+@mod_source.held()
 def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     maps = Maps(layout, layer)
     name = layout.layer(layer).overlay

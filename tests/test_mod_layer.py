@@ -657,6 +657,42 @@ class LoadOrderTests(Fixture):
         self.assertEqual(self.check(self.built), [])
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
 
+    def test_a_world_record_the_build_changes_is_still_caught(self) -> None:
+        # Intent: the records a check shares with the English source
+        # (tools/mods/source.py#held) are only those the build holds alike.
+        # Scenario: the build moves a reference, drops a path grid and
+        # changes land; each check that reads the world names each one.
+        grid = dict(fx.path_grid('Hall', (0, 0)), points=[{'x': 1}], connections=[0])
+        records = fx.source() + [fx.interior('Hall', ['rock', 'tree']), grid, fx.land((0, 0))]
+        fx.write_source(self.tree, 'ed', records)
+        built = self.generate()
+        self.write_built(built)
+        self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])
+        self.assertEqual(mod_coverage.problems(self.tree, 'ed')[0], [])
+        with mod_source_lib.held():
+            source = mod_source_lib.load(self.tree, 'ed').records
+            again = generate.read_built(self.tree, 'ed')
+        self.assertEqual(again, built)
+        self.assertEqual([any(rec is theirs for theirs in source) for rec in again
+                          if rec['type'] in mod_source_lib.WORLD_FIELDS], [True] * 3)
+        moved = copy.deepcopy(built)
+        cell = next(r for r in moved if r['type'] == 'Cell')
+        cell['references'][1]['translation'][0] = 9.0
+        sunk = copy.deepcopy(built)
+        next(r for r in sunk if r['type'] == 'Landscape')['landscape_flags'] = 'HAS_WATER'
+        bare = [r for r in built if r['type'] != 'PathGrid']
+        for plugin, key in ((moved, 'Cell:int:hall'), (sunk, 'Landscape:0,0'),
+                            (bare, 'PathGrid:int:hall')):
+            write(generate.built_json(self.tree, 'ed'), json.dumps(plugin, indent=2))
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, key):
+                    load_order.problems(self.tree, 'ed')
+                self.assertTrue(any(key in line for line in
+                                    mod_coverage.problems(self.tree, 'ed')[0]))
+                with mod_source_lib.held():
+                    found = check_esm_reverts.mod_findings('ed')
+                self.assertEqual(bool(found), plugin is not bare)  # it reads what is there
+
     def test_the_english_plugin_after_core_resurrects_the_topic_and_its_english(self) -> None:
         found = self.check(fx.source())
         self.assertIn("the topic 'rumors', which the parent erases, is live again from Mod.ESP",
@@ -1814,6 +1850,41 @@ class SourceTests(Fixture):
                     path.write_text(text, encoding='utf-8')
                     self.assertEqual(mod_source_lib.read_kinds(path, {'Npc'}),
                                      [r for r in found if r['type'] == 'Npc'])
+
+    def test_a_list_read_without_the_world_holds_the_rest_and_refuses_its_fields(self) -> None:
+        # Intent: every record and every other field is there, and a field
+        # left out raises on any use, so no reader sees it as empty.
+        ground = dict(fx.land((2, 3)), vertex_heights={'offset': 1.0}, texture_indices=[1, 2])
+        grid = dict(fx.path_grid('Hall', (0, 0)), points=[{'x': 1}], connections=[0])
+        last = {'type': 'Cell', 'references': [{'id': 'a'}], 'name': 'x "references": [\n    "'}
+        records = [fx.interior('Hall', ['rock']), fx.npc('bob', 'Bob'), last, grid, ground]
+        path = self.root / 'list.json'
+        for indent in (2, None):
+            path.write_text(json.dumps(records, indent=indent), encoding='utf-8')
+            found = mod_source_lib.read_records(path, world=False)
+            self.assertEqual(mod_source_lib.read_records(path), records)
+            for rec, whole in zip(found, records, strict=True):
+                left = set(mod_source_lib.WORLD_FIELDS.get(whole['type'], ())) & set(whole)
+                self.assertEqual({k: v for k, v in rec.items() if k not in left},
+                                 {k: v for k, v in whole.items() if k not in left})
+                for name in left:
+                    for use in (bool, list, len, str, json.dumps, lambda v: v == []):
+                        with self.subTest(name=name, use=use), self.assertRaises(TypeError):
+                            use(rec[name])
+
+    def test_a_source_read_without_the_world_is_still_held_to_its_pin(self) -> None:
+        records = fx.source() + [fx.interior('Hall', ['rock'])]
+        self.make(records=records)
+        found = mod_source_lib.load(self.tree, 'ed', world=False).records
+        self.assertEqual(found[:-1], records[:-1])
+        with self.assertRaises(TypeError):
+            list(found[-1]['references'])
+        records[-1]['references'][0]['id'] = 'stone'
+        pin = mod_source_lib.pin_of(self.tree, 'ed')
+        mod_source_lib.dump_path(self.tree, 'ed', pin.sha256).write_text(
+            json.dumps(records), encoding='utf-8')
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'do not match the pin'):
+            mod_source_lib.load(self.tree, 'ed', world=False)
 
 
 class CoverageTests(Fixture):

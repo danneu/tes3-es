@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
@@ -372,6 +373,51 @@ class ChecksTests(unittest.TestCase):
                     patch.object(checks.os, 'cpu_count', lambda c=cores: c), \
                     patch.object(checks.os, 'sysconf', lambda key: values[key]):
                 self.assertEqual(checks.workers(), expected)
+
+    def test_jobs_at_once_stay_within_the_memory_budget(self) -> None:
+        # Intent: the weights of the jobs running at once never pass the
+        # budget, a job over it runs alone, and a lighter one that fits
+        # does not wait behind it.
+        weights = {'huge': 9, 'a': 3, 'b': 3, 'c': 1}
+        (self.root / 'pool').mkdir()
+        pool = checks.Pool(self.root, self.root / 'pool')
+        pool.weight, pool.budget = lambda job: weights[job.name], 4
+        lock, live, seen = threading.Lock(), [], []
+
+        def run(job: checks.Job) -> int:
+            with lock:
+                live.append(job.name)
+                seen.append(sorted(live))
+            # Until the next job that fits has started, or a hang guard.
+            if job.name == 'a':
+                together.wait(60)
+            if job.name == 'c':
+                together.set()
+            with lock:
+                live.remove(job.name)
+            return 0
+        together = threading.Event()
+        jobs = [checks.Job(name, [], None, ()) for name in ('a', 'b', 'huge', 'c')]
+        with patch.object(pool, 'run', run):
+            pool.all(jobs, 4, lambda job, code, error: True)
+        self.assertTrue(together.is_set())
+        self.assertIn(['a', 'c'], seen)
+        self.assertIn(['huge'], seen)
+        for names in seen:
+            self.assertTrue(len(names) == 1 or sum(weights[n] for n in names) <= 4, names)
+
+    def test_a_check_weighs_by_its_chain(self) -> None:
+        layout.write_layer(self.root, 'm', 'core', [], [], mod='M.esp')
+        tree = layout.Tree(self.root)
+        source = tree.source('m') / 'M.esp'
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b'x' * 1000)
+        self.assertEqual(checks.weight(tree, 'm:load-order'),
+                         checks.PEAK_BYTES + 1000 * checks.CHAIN_PEAKS['load-order'])
+        for name in ('m:typography', 'load-order', 'align', 'none:load-order'):
+            self.assertEqual(checks.weight(tree, name), checks.PEAK_BYTES, name)
+        known = {checks.base_name(n) for n in checks.commands_for('tamriel-rebuilt')}
+        self.assertLessEqual(set(checks.CHAIN_PEAKS), known)
 
     def test_missing_executable_retains_failure(self) -> None:
         commands = self.commands()

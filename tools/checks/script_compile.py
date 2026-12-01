@@ -49,7 +49,6 @@ import argparse
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
-import json
 import os
 from pathlib import Path
 import sys
@@ -239,9 +238,9 @@ def mod_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
     from tools.mods import generate, source as mod_source
     from tools.mods.renames import Maps
     from tools.tree.english import load as load_english
-    maps = Maps(layout, layer)
+    maps = Maps(layout, layer, world=False)
     sources: dict[Look, set[Look]] = defaultdict(set)
-    records = mod_source.load(layout, layer).records
+    records = mod_source.load(layout, layer, world=False).records
     for rec, dial in generate.emitted_source(layout, layer, records):
         kind = rec.get('type')
         if kind == 'Script':
@@ -261,11 +260,12 @@ def mod_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
 def built_looks(layout: Tree, layer: str) -> set[Look]:
     """The live Scripts and INFOs a mod layer's last build wrote."""
     from tools.mods.generate import built_json
+    from tools.mods.source import read_records
     path = built_json(layout, layer)
     if not path.is_file():
         raise InspectError(f'{path.relative_to(layout.root)} is missing; build {layer} first')
     out: dict[Look, str] = {}
-    defined(json.loads(path.read_text(encoding='utf-8')), out)
+    defined(read_records(path, world=False), out)
     return set(out)
 
 

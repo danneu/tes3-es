@@ -106,12 +106,12 @@ def same_world(built: merge.File, english: merge.File) -> None:
     """Refuse a world record the build writes otherwise than the English
     mod, or that only one of them writes: the shipped plugin leaves every
     one to the mod (module doc), so the build's would be lost."""
-    def written(item: merge.File) -> dict[Key, list[Any]]:
-        out: dict[Key, list[Any]] = {}
+    def written(item: merge.File) -> dict[Key, list[Record]]:
+        out: dict[Key, list[Record]] = {}
         for rec in item.records:
             key = world_key(rec)
             if key is not None:
-                out.setdefault(key, []).append(as_written(rec, item))
+                out.setdefault(key, []).append(rec)
         return out
 
     ours, theirs = written(built), written(english)
@@ -121,7 +121,8 @@ def same_world(built: merge.File, english: merge.File) -> None:
         if key not in theirs:
             raise OverlayError(f'the build writes {show(key)}, which the mod does not; no '
                                'layer adds a cell, path grid, land or region')
-        if ours[key] != theirs[key]:
+        if [as_written(rec, built) for rec in ours[key]] != [
+                as_written(rec, english) for rec in theirs[key]]:
             raise OverlayError(f'the build writes {show(key)} otherwise than the mod; no layer '
                                'changes a cell, path grid, land or region (DEC-0634)')
 
@@ -150,10 +151,12 @@ def restates(rec: Record, english: dict[Key, Record], core: frozenset[Key]) -> b
 
 
 def english_file(layout: Tree, layer: str,
-                 source: mod_source.Source | None = None) -> tuple[merge.File, int]:
-    """The layer's pinned English mod as a content file, and its size."""
+                 source: mod_source.Source | None = None,
+                 world: bool = True) -> tuple[merge.File, int]:
+    """The layer's pinned English mod as a content file, and its size;
+    `world` as tools/mods/source.py#load takes it."""
     item = layout.layer(layer)
-    source = source or mod_source.load(layout, item.id)
+    source = source or mod_source.load(layout, item.id, world)
     if merge.fold(source.pin.file) != merge.fold(item.mod):
         raise OverlayError(f'layer {item.id} names the mod {item.mod}, its pin {source.pin.file}')
     return merge.File(source.pin.file, header_masters(source.records),

@@ -1440,7 +1440,9 @@ def main(argv: list[str]) -> int:
     tally: collections.Counter[str] = collections.Counter()
     mod = layout.layer(layer).mod is not None
     if mod:
-        findings = mod_findings(layer, tally)
+        from tools.mods import source as mod_source  # noqa: E402
+        with mod_source.held():
+            findings = mod_findings(layer, tally)
         keep = args.keep or str(layout.place(layer, "esm-drift-keep"))
     else:
         dumps = [(m, str(layout.english(m))) for m in layout.masters(layer)]

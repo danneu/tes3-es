@@ -28,10 +28,12 @@ each one's outgoing English and Spanish.
 from __future__ import annotations
 
 import argparse
-from collections.abc import Collection, Iterator
+from collections.abc import Collection, Iterable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 import hashlib
 import json
+import mmap
 import os
 from pathlib import Path
 import re
@@ -120,18 +122,16 @@ def record_key(rec: Record, topic: str) -> str:
     return f'{kind}:{rid}'
 
 
-def keyed(records: list[Record]) -> list[tuple[str, Record]]:
+def keyed(records: Iterable[Record]) -> Iterator[tuple[str, Record]]:
     """Each record with its `record_key`, in file order."""
-    out: list[tuple[str, Record]] = []
     topic = ''
     for rec in records:
         if rec.get('type') == 'Dialogue':
             topic = str(rec.get('id'))
-        out.append((record_key(rec, topic), rec))
-    return out
+        yield record_key(rec, topic), rec
 
 
-def fingerprints(records: list[Record]) -> dict[str, str]:
+def fingerprints(records: Iterable[Record]) -> dict[str, str]:
     """`record_key` -> `fingerprint` of every record; a repeated key is an error."""
     out: dict[str, str] = {}
     for key, rec in keyed(records):
@@ -241,15 +241,35 @@ def dump_path(layout: Tree, layer: str, sha: str) -> Path:
     return layout.tmp(layer) / 'source' / f'{sha[:FINGERPRINT]}.json'
 
 
-def read_dump(path: Path) -> list[Record]:
-    """The records of a dump; in a build chain whose step wrote it, its
-    bytes must be the ones written (tools/build/products.py#bound)."""
-    raw = path.read_bytes()
-    products.bound(path, products.digest_of(raw))
-    data = json.loads(raw.decode('utf-8'))
-    if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
-        raise SourceError(f'{path}: not a tes3conv record list')
-    return data
+# The fields that hold nearly all of a large mod's text and that most
+# readers never look at, by record type.
+WORLD_FIELDS: dict[str, tuple[str, ...]] = {
+    'Cell': ('references',),
+    'PathGrid': ('points', 'connections'),
+    'Landscape': ('vertex_normals', 'vertex_heights', 'world_map_data', 'vertex_colors',
+                  'texture_indices')}
+
+
+class Unread:
+    """The value of a `WORLD_FIELDS` field a reader asked to leave out: any
+    use of it raises, so a reader that does need the field fails rather
+    than see it empty. Each record has its own, or comparing two records
+    would take them for equal."""
+
+    def refuse(self, *_args: object) -> Any:
+        raise TypeError('a field of a record read with world=False')
+
+    __bool__ = __len__ = __iter__ = __contains__ = __getitem__ = refuse
+    __eq__ = __ne__ = __str__ = __repr__ = refuse  # type: ignore[assignment]
+    __hash__ = None  # type: ignore[assignment]
+
+
+def without_world(rec: Record) -> Record:
+    """The record, its `WORLD_FIELDS` replaced by an `Unread` in place."""
+    for name in WORLD_FIELDS.get(str(rec.get('type')), ()):
+        if name in rec:
+            rec[name] = Unread()
+    return rec
 
 
 # A record's end and the next one's start in a list written two spaces
@@ -257,34 +277,102 @@ def read_dump(path: Path) -> list[Record]:
 # raw line break, so the text means nothing else in such a list.
 BOUNDARY = b'\n  },\n  {'
 KIND = re.compile(rb'  \{\n    "type": "(\w+)"')
+# The start of a field of a record, in the same form.
+FIELD = b'\n    "'
+# The text parsed at once: enough records that they share the strings of
+# their keys, few enough that the text stays small beside what it parses to.
+BATCH_BYTES = 2**23
 
 
-def pieces(raw: bytes) -> Iterator[bytes]:
-    """The text of each record of a list written two spaces deep."""
-    start, end = len(b'[\n'), len(raw.rstrip()) - len(b'\n]')
+@contextmanager
+def mapped(path: Path) -> Iterator[bytes | mmap.mmap]:
+    """The bytes of a file, left in the system's file cache rather than
+    copied; every record list is replaced whole, so they cannot change."""
+    with path.open('rb') as handle:
+        if os.fstat(handle.fileno()).st_size == 0:
+            yield b''
+            return
+        with mmap.mmap(handle.fileno(), 0, access=mmap.ACCESS_READ) as raw:
+            yield raw
+
+
+def spaced(raw: bytes | mmap.mmap) -> bool:
+    """Whether a list is written two spaces deep (`BOUNDARY`)."""
+    return raw[:6] == b'[\n  {\n' and raw[-16:].rstrip().endswith(b'\n  }\n]')
+
+
+def pieces(raw: bytes | mmap.mmap) -> Iterator[bytes]:
+    """The text of each record of a list written two spaces deep (`spaced`)."""
+    start = len(b'[\n')
+    end = raw.rfind(b'\n  }\n]') + len(b'\n  }')
     while (cut := raw.find(BOUNDARY, start, end)) >= 0:
         yield raw[start:cut + len(b'\n  }')]
         start = cut + len(b'\n  },\n')
     yield raw[start:end]
 
 
+def without_text(piece: bytes) -> bytes:
+    """A record's text, each of its `WORLD_FIELDS` set to null unparsed."""
+    kind = KIND.match(piece)
+    for name in WORLD_FIELDS.get(kind[1].decode(), ()) if kind is not None else ():
+        head = FIELD + name.encode() + b'": '
+        at = piece.find(head)
+        if at >= 0:
+            end = piece.find(FIELD, at + len(head))
+            end, comma = (end, b',') if end >= 0 else (piece.rfind(b'\n  }'), b'')
+            piece = piece[:at] + head + b'null' + comma + piece[end:]
+    return piece
+
+
+def batches(raw: bytes | mmap.mmap, path: Path, kinds: Collection[str] | None = None,
+            world: bool = True) -> Iterator[list[Record]]:
+    """The records of a JSON list, a part of the list at a time, so its
+    whole text is never held beside what it parses to: those whose type is
+    one of `kinds` when given, the text of any other skipped, and without
+    `world` each one's `WORLD_FIELDS` unread. A list not written two spaces
+    deep is parsed whole."""
+    def parsed(text: bytes) -> list[Record]:
+        data = json.loads(text.decode('utf-8'))
+        if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
+            raise SourceError(f'{path}: not a tes3conv record list')
+        return [rec if world else without_world(rec) for rec in data
+                if kinds is None or rec.get('type') in kinds]
+
+    if not spaced(raw):
+        yield parsed(raw[:])
+        return
+    held: list[bytes] = []
+    size = 0
+    for piece in pieces(raw):
+        kind = KIND.match(piece)
+        if kinds is not None and kind is not None and kind[1].decode() not in kinds:
+            continue
+        held.append(piece if world else without_text(piece))
+        size += len(held[-1])
+        if size >= BATCH_BYTES:
+            yield parsed(b'[' + b','.join(held) + b']')
+            held, size = [], 0
+    if held:
+        yield parsed(b'[' + b','.join(held) + b']')
+
+
+def read_batches(path: Path, kinds: Collection[str] | None = None,
+                 world: bool = True) -> Iterator[list[Record]]:
+    """The records of a tes3conv JSON list in file order (`batches`)."""
+    with mapped(path) as raw:
+        yield from batches(raw, path, kinds, world)
+
+
+def read_records(path: Path, kinds: Collection[str] | None = None,
+                 world: bool = True) -> list[Record]:
+    """`read_batches`, whole."""
+    return [rec for batch in read_batches(path, kinds, world) for rec in batch]
+
+
 def read_kinds(path: Path, kinds: Collection[str]) -> list[Record]:
-    """The records of a tes3conv JSON list whose type is one of `kinds`,
-    in file order. Every other record's text is skipped unparsed: a large
-    mod's cells and lands are nearly all of its list. A list written any
-    other way is parsed whole."""
-    raw = path.read_bytes()
-    data: Any = []
-    if raw.startswith(b'[\n  {\n') and raw.rstrip().endswith(b'\n  }\n]'):
-        for piece in pieces(raw):
-            kind = KIND.match(piece)
-            if kind is None or kind[1].decode() in kinds:
-                data.append(json.loads(piece.decode('utf-8')))
-    else:
-        data = json.loads(raw.decode('utf-8'))
-    if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
-        raise SourceError(f'{path}: not a tes3conv record list')
-    return [rec for rec in data if rec.get('type') in kinds]
+    """The records of a tes3conv JSON list whose type is one of `kinds`:
+    a large mod's cells and lands are nearly all of its list."""
+    return read_records(path, kinds)
 
 
 def dump_of(layout: Tree, layer: str, path: Path, sha: str) -> Path:
@@ -295,9 +383,15 @@ def dump_of(layout: Tree, layer: str, path: Path, sha: str) -> Path:
     return dump
 
 
-def dumped(layout: Tree, layer: str, path: Path, sha: str) -> list[Record]:
-    """The records of the file at `path` (sha256 `sha`), dumped once."""
-    return read_dump(dump_of(layout, layer, path, sha))
+def dumped(layout: Tree, layer: str, path: Path, sha: str) -> Iterator[Record]:
+    """The records of the file at `path` (sha256 `sha`), dumped once. In a
+    build chain whose step wrote the dump, its bytes must be the ones
+    written (tools/build/products.py#bound)."""
+    dump = dump_of(layout, layer, path, sha)
+    with mapped(dump) as raw:
+        products.bound(dump, products.digest_of(raw))
+        for batch in batches(raw, dump):
+            yield from batch
 
 
 def load_records(layout: Tree, layer: str, keys: Collection[str]) -> dict[str, Record]:
@@ -318,18 +412,69 @@ def load_records(layout: Tree, layer: str, keys: Collection[str]) -> dict[str, R
     return found
 
 
-def load(layout: Tree | None = None, layer: str | None = None) -> Source:
+def load(layout: Tree | None = None, layer: str | None = None, world: bool = True) -> Source:
     """The pinned source of a mod layer, its bytes checked against the pin;
     a record whose fingerprint the pin does not list is an error too, since
-    the pin then no longer describes the file."""
+    the pin then no longer describes the file. Without `world` each
+    record's `WORLD_FIELDS` are `Unread`, once its fingerprint is taken."""
     layout = layout or tree()
     name = layout.layer(layer).id
+    if HELD is not None and world:
+        if name not in HELD:
+            HELD[name] = read_source(layout, name)
+        return HELD[name]
+    return read_source(layout, name, world)
+
+
+def read_source(layout: Tree, name: str, world: bool = True) -> Source:
+    """`load` without `held`."""
     pin, path = located(layout, name)
-    records = dumped(layout, name, path, pin.sha256)
-    if fingerprints(records) != pin.records:
+    records: list[Record] = []
+
+    def kept() -> Iterator[Record]:
+        for rec in dumped(layout, name, path, pin.sha256):
+            yield rec
+            records.append(rec if world else without_world(rec))
+
+    if fingerprints(kept()) != pin.records:
         raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
                           'rewrite the pin with `python3 -m tools.mods.source pin`')
     return Source(pin, path, records)
+
+
+# The sources a `held` block has loaded, by layer.
+HELD: dict[str, Source] | None = None
+
+
+@contextmanager
+def held() -> Iterator[None]:
+    """Inside the block each whole source is loaded once, and a build's
+    world records (`WORLD_FIELDS`) that equal the source's are the source's
+    own objects (`share`): a check that reads both, and several layers'
+    chains, holds a large mod's world once rather than once per read. No
+    reader may change a record it is handed (tools/mods/generate.py#json_copy)."""
+    global HELD
+    before, HELD = HELD, {}
+    try:
+        yield
+    finally:
+        HELD = before
+
+
+def share(layout: Tree, layer: str, records: Iterable[list[Record]]) -> list[Record]:
+    """The records, in a `held` block each world record the layer's source
+    holds alike replaced by the source's; `records` come a batch at a time,
+    so the copies are never all live."""
+    if HELD is None:
+        return [rec for batch in records for rec in batch]
+    theirs = {record_key(rec, ''): rec for rec in load(layout, layer).records
+              if rec.get('type') in WORLD_FIELDS}
+
+    def own(rec: Record) -> Record:
+        there = theirs.get(record_key(rec, '')) if rec.get('type') in WORLD_FIELDS else None
+        return there if there is not None and there == rec else rec
+
+    return [own(rec) for batch in records for rec in batch]
 
 
 # --- comparing two versions -------------------------------------------------
@@ -470,7 +615,7 @@ def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str |
     place = layout.place(layer, 'mod-source')
     old = read_pin(place) if place.is_file() else None
     sha = file_sha(path)
-    records = dumped(layout, layer, path, sha)
+    records = list(dumped(layout, layer, path, sha))
     found = fingerprints(records)
     new = Pin(file=path.name, page=page or (old.page if old else ''),
               version=version or (old.version if old else ''), sha256=sha,

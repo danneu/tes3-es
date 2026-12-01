@@ -93,7 +93,7 @@ def built(layout: Tree, layer: str) -> list[RecordFile]:
     path = fresh(layout, layer)
     from tools.checks import load_order
     live = load_order.live_dialogue(layout, layer)
-    rest = [rec for rec in generate.read_built(layout, layer)
+    rest = [rec for rec in generate.read_built(layout, layer, world=False)
             if rec.get("type") not in ("Dialogue", "DialogueInfo")]
     return [RecordFile(path, live.records, frozenset(live.ours), writable=False),
             RecordFile(path, rest, writable=False)]

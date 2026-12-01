@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import mmap
 import os
 from pathlib import Path
 import sys
@@ -111,7 +112,7 @@ def noted(products: Path) -> set[str]:
     return found
 
 
-def digest_of(data: bytes) -> str:
+def digest_of(data: bytes | mmap.mmap) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
