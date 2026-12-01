@@ -643,13 +643,13 @@ Rejected:
 
 ## DEC-0159. Every name change is a term; common words are named here (2026-09-10)
 
-Rule: A renamed name gets a term whose rationale says why. Its retired form goes in `rejected`, prose quoting it is swept, and a topic named after it is renamed with `tools/edit/rename_topic.py`. A `.legacy` term changes like any other. Two terms never own one English form, and match forms never catch a kept name, since lint never excuses a name. So a common word lint would match inside other names gets no term and is listed here: Star and Herd (personal names kept in English), Reflect "Reflejo", Wither "Marchitez", Woe "Aflicción", Tower Key "Llave de la Torre", Duke's Guard "Guardia del duque".
+Rule: A renamed name gets a term whose rationale says why. Its retired form goes in `rejected`, prose quoting it is swept, and a topic named after it is renamed with `tools/edit/rename_topic.py`. A `.legacy` term changes like any other. Two terms never own one English form, and match forms never catch a kept name, since lint excuses no core name (TOOL-0693). So a common word lint would match inside other names gets no term and is listed here: Star and Herd (personal names kept in English), Reflect "Reflejo", Wither "Marchitez", Woe "Aflicción", Tower Key "Llave de la Torre", Duke's Guard "Guardia del duque".
 
 Why: lint matches a term's English as a whole word inside every name and line.
 
 Rejected: a second term beside a `.legacy` one (ambiguous matches).
 Rejected: retiring the `.legacy` ids (exceptions reference them).
-Rejected: name exceptions for common words (the store forbids them).
+Rejected: core name exceptions for common words (the store forbids them).
 
 ## DEC-0173. Spanish dialogue links exactly the topics its English links (2026-09-10)
 
