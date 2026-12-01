@@ -496,6 +496,8 @@ What differs from TD:
   Narsis", never "Arena", which reads as sand.
 - A pet named with a plain English word takes a Spanish nickname; a given
   or opaque pet name stays (DEC-0673).
+- An Argonian name of one unhyphenated word stays as written, even when it
+  looks like an English word ("Baleen", "Lung", "Keel").
 
 ## Faction ranks (step 5)
 
