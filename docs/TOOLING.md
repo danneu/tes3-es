@@ -1924,3 +1924,19 @@ Rule: `videos` may start ffprobe; its key holds the content of each video `video
 Why: an undeclared ffprobe stored nothing, so `videos` ran every time (2.4–3.8 s).
 
 Rejected: hashing the whole Video folder (an unnamed video would miss for nothing); keying videos by stat (only content tells).
+
+## TOOL-0682. A build keeps a plugin whose bytes are unchanged (2026-12-01, extends TOOL-0679)
+
+Rule: The build replaces a plugin in the out folder only when its bytes changed (`tools/build/outputs.py#publish`), so a check that stats it reuses.
+
+Why: The build renamed every plugin into place on each run, and errata, which reads their sizes by stat, missed every run (3.4 s).
+
+Rejected: copying the old times onto the new file (a new inode still misses, and forged times vouch for nothing); keying errata on plugin content (the stat rule is what keeps such checks correct).
+
+## TOOL-0683. A batch session's load runs with the cyclic collector paused (2026-12-01, extends TOOL-0675)
+
+Rule: `Session.state` pauses the cyclic collector while a load runs (`tools/mods/batch.py#Session.state`). The generator emits a Cell, PathGrid or flat record as the source's own object, which no reader of the plugin may change (`tools/mods/generate.py#json_copy`).
+
+Why: Full collector passes over the session's live records were half of a warm tamriel-rebuilt reload. Reload went from 9.3–12.8 s to 4.0–4.3 s with byte-identical output.
+
+Rejected: `gc.freeze` after the first load (slower on small layers); sharing the records without the pause (slower, 2.0 s on tamriel-data).
