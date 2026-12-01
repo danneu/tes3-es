@@ -2020,3 +2020,11 @@ Rule: A mod layer's own exception may excuse a name with a plain reason: one rec
 Why: The owner's ruling of 2026-12-01. Mainland's slave "Hall" (Npc TR_m3_Hall) is a personal name, yet `lint` judged it against `hall.place`. Sense rules skip names, and narrowing needs a longer form, so nothing could excuse it. It is no departure from the English mod, so a DEV entry would be untrue.
 
 Rejected: a DEV entry for the name, which would claim a departure the plugin does not make; a longer term narrowing `hall.place`, which needs a longer form.
+
+## TOOL-0694. A run's cell chunks are judged against each other before any write (2026-12-01, plan/261126-1044/C15, extends TOOL-0690, TOOL-0692)
+
+Rule: In `batch apply-each`, its dry run and a real one's judging before any write, each cell batch is judged against the rows the cell batches before it would leave, held in memory (`tools/mods/cells.py#judge`, `staged`). A real run writes no chunk if one fails; then it applies them one by one, in order, as before.
+
+Why: RUN-A436's first real apply wrote chunks 000-054 and stopped at 055: a Sanctuary split ("Refugio", "Santuario") across chunks passed every chunk's dry run, each judged against the table alone. On the 89 applied rest chunks the dry run took 24.1-24.9 s, against 26.2-28.3 s before.
+
+Rejected: judging all chunks as one set, which changes what `english_left` counts (TOOL-0692); writing and rolling back the table.

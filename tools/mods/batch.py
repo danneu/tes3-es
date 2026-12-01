@@ -1012,7 +1012,14 @@ class Session:
     judged, against the state before any write, and kept by its path with
     the lines it printed; `commit` then writes every batch no other one
     touches in one go (`partition`). A cell batch is never collected: its
-    rows are judged among each other (`shown`), so it runs alone."""
+    rows are judged among each other (`shown`), so it runs alone, after a
+    staged dry run.
+
+    While `staging` (`apply-each`: its dry run, and a real one's
+    collecting), each cell batch is judged against the rows the cell
+    batches before it would leave (tools/mods/cells.py#judge), so a
+    cross-chunk finding fails the dry run, and a real run writes nothing
+    when one would fail (TOOL-0694)."""
 
     def __init__(self, layout: Tree, layer: str) -> None:
         self.layout = layout
@@ -1022,6 +1029,13 @@ class Session:
         self.loaded: Loaded | None = None
         self.cells: cells.Chain | None = None
         self.collecting: dict[str, Judged | None] | None = None
+        self.staging = False
+
+    def stage(self, on: bool) -> None:
+        """Start or end staging cell batches, from the layer's files."""
+        self.staging = on
+        if self.cells is not None:
+            self.cells.staged = None
 
     def state(self) -> Loaded:
         if self.loaded is None:
@@ -1044,14 +1058,14 @@ class Session:
                   file=sys.stderr)
             return 1
         if kind:
-            if self.collecting is not None:
-                self.collecting[args.batch] = None    # it runs alone, after the others
-                return 0
             # A cell batch writes only the layer's table, which each judgment
             # reads again, so its chain loads once and no generator runs.
             if self.cells is None:
                 self.cells = cells.load_chain(self.layout, self.layer)
-            return cells.judge(items, self.cells, args)[0]
+            if self.collecting is not None:
+                self.collecting[args.batch] = None    # it runs alone, after the others
+                args = argparse.Namespace(**{**vars(args), 'dry_run': True})
+            return cells.judge(items, self.cells, args, staged=self.staging)[0]
         if self.collecting is not None:
             judged = assess(items, self.state(), args)
             self.collecting[args.batch] = judged

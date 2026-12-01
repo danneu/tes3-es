@@ -274,6 +274,7 @@ cites.
 - A `cells` answer fails with a note still "prewritten:", as English without a "kept:" or "held:" note, or keeping past its first part an English word the chain's parts always drop and Spanish lacks. (TOOL-0691)
 - A mod layer's real `apply-each` judges every chunk first and writes none if one fails, then writes the chunks sharing no record, string or table key at once and the rest in turn. (TOOL-0690)
 - A cell batch's chain reads its masters' and mod's cell names once; each chunk is still judged after the one before. (TOOL-0692)
+- `apply-each` judges a run's cell chunks in order against the rows the ones before would leave, in its dry run and before a real one writes; one failing chunk writes none. (TOOL-0694)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label leaving the original's canvas; drawing refuses one. (TOOL-0540)
 - `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. danmw-inspect's stderr warnings go to the check's log, never failing it. (TOOL-0565, TOOL-0583)

@@ -50,7 +50,10 @@ tools/tree/cell_names.py). This module gives those rows the batch path a
            A row has no note, so a `rationale` fails the item; the reason
            goes in a DECISIONS entry or the table's header comment. The dry
            run prints the row changes and the summary line `just run finish`
-           reads.
+           reads. In `apply-each` (its dry run, and a real one's judging
+           before any write) each batch is judged against the rows the ones
+           before it would leave, so a part split across chunks fails the
+           dry run and a real run writes none (TOOL-0694).
 
 Not here: the gate itself (tools/tree/cell_names.py) and the part rule
 (tools/tree/cell_parts.py), which this module calls.
@@ -282,6 +285,9 @@ class Chain:
     masters_shown: list[str]
     keys: cell_names.Keys                 # read once: each judgment holds rows to it
     _context: Context | None = None
+    # The table and kept rows (cell -> note) the staged batches judged so
+    # far would leave (`judge`'s `staged`); None until the first.
+    staged: tuple[list[Row], dict[str, str]] | None = None
 
     @property
     def path(self) -> Path:
@@ -829,25 +835,34 @@ def parts_judged(chain: Chain, rows: Sequence[Row], answered: Collection[str]) -
     return cell_parts.judge(cells, chain.layer, chain.kept, touched)
 
 
-def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int, bool]:
+def judge(items: list[Any], chain: Chain, args: argparse.Namespace,
+          staged: bool = False) -> tuple[int, bool]:
     """Judge a batch of `cells` items against the layer's table and, unless a
     dry run, write the table and the `cell-names-kept` file; the exit code
     and whether it wrote. An English answer keeps its cell in the kept file
     with its note, save one that waits (`HELD_NOTE`); a Spanish one, or a
-    held one, drops its cell's kept row."""
+    held one, drops its cell's kept row.
+
+    A `staged` dry run judges against the rows the staged batches before it
+    would leave (`Chain.staged`) and, when it passes, leaves its own there:
+    a run's batches are judged against each other, in order, as a real
+    apply of them one by one would judge them (TOOL-0694)."""
     name = chain.path.name
-    try:
-        before = chain.rows()
-        kept = chain.kept_cells()
-    except cell_table.Refused as refused:
-        for line in refused.lines:
-            print(f'batch: FAIL {line}', file=sys.stderr)
-        return 1, False
-    except ValueError as error:
-        print(f'batch: FAIL {error}', file=sys.stderr)
-        return 1, False
+    if staged and chain.staged is not None:
+        before, kept_now = chain.staged[0], dict(chain.staged[1])
+    else:
+        try:
+            before = chain.rows()
+            kept = chain.kept_cells()
+        except cell_table.Refused as refused:
+            for line in refused.lines:
+                print(f'batch: FAIL {line}', file=sys.stderr)
+            return 1, False
+        except ValueError as error:
+            print(f'batch: FAIL {error}', file=sys.stderr)
+            return 1, False
+        kept_now = {row.values[0]: row.note for row in kept.rows.values()}
     table = {row.english: row.spanish for row in before}
-    kept_now = {row.values[0]: row.note for row in kept.rows.values()}
     failed = 0
     answered: dict[str, Answer] = {}
     for item in items:
@@ -929,6 +944,8 @@ def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int
         print(f'batch apply: {failed} items fail; nothing written', file=sys.stderr)
         return 1, False
     if args.dry_run:
+        if staged:
+            chain.staged = (rows, kept_after)
         # tools/runs/run_loop.py#DRY_LINE reads this line's shape.
         print(f'batch apply: {len(changing)} items would change, {noops} no-ops, {failed} '
               f'warnings, {counts} (dry run)')

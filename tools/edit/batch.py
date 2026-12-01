@@ -244,8 +244,10 @@ Usage:
         write and writes none if one fails; else it writes the files that
         touch no other file's records, strings or table keys in one go,
         then applies the rest one by one, stopping at a failure
-        (`apply_all`, TOOL-0690). --force-file passes --force for that file
-        alone.
+        (`apply_all`, TOOL-0690). Its cell batches, in a dry run as in a
+        real one's judging, are each judged against the rows the ones
+        before would leave (TOOL-0694). --force-file passes --force for
+        that file alone.
 """
 
 from __future__ import annotations
@@ -1690,6 +1692,8 @@ def apply_each(args: argparse.Namespace) -> int:
 
     if session is not None and not args.dry_run:
         return apply_all(session, args.batches, argv)
+    if session is not None:
+        session.stage(True)    # cell batches are judged against each other
     failed = 0
     for path in args.batches:
         code, text = run_one(argv(path), session)
@@ -1728,7 +1732,8 @@ def section(path: str, text: str, code: int) -> None:
 def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
               argv: Callable[[str], list[str]]) -> int:
     """A mod layer's real `apply-each` (TOOL-0690): judge every file against
-    the state before any write; if one fails, write none and print the
+    the state before any write, each cell batch against the rows the ones
+    before would leave (TOOL-0694); if one fails, write none and print the
     failing ones' sections alone. Else write together the files no other
     one touches (tools/mods/batch.py#partition), then apply the rest one by
     one, in order, each judged against the files as the one before left
@@ -1736,6 +1741,7 @@ def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
     once it is written or has failed."""
     from tools.mods import batch as mod_batch
     session.collecting = {}
+    session.stage(True)
     said: dict[str, tuple[int, str]] = {}
     try:
         for path in paths:
@@ -1743,6 +1749,7 @@ def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
         judged = session.collecting
     finally:
         session.collecting = None
+        session.stage(False)
     failing = [path for path in paths if said[path][0]]
     for path in failing:
         section(path, said[path][1], said[path][0])

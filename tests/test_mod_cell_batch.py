@@ -203,11 +203,49 @@ class CellBatch(unittest.TestCase):
             code, said = self.quiet(edit_batch.main, ['apply-each', str(first), str(second),
                                                       '--layer', 'tr'])
         self.assertEqual(keys.call_count, 1)
-        # The second batch is judged against the row the first wrote.
+        # The second batch is judged against the row the first would write,
+        # and as it fails, neither writes (TOOL-0694).
         self.assertEqual(code, 1, said)
         self.assertIn("'Mina Halit' is also the value", said)
-        self.assertIn('Halit Mine\tMina Halit', self.table())
-        self.assertNotIn("Fevil's House", self.table())
+        self.assertFalse(self.tree.place('tr', 'cell-names').exists())
+
+    def split(self) -> tuple[Path, Path]:
+        """Two chunks that pass alone and show the part "Narsis" two ways."""
+        second = self.answered({'Narsis, Lower Level': 'Nársis, Nivel Inferior'}).rename(
+            self.dir / 'batches' / 'd.out.json')
+        return self.answered({'Narsis, Guild of Mages': 'Narsis, Gremio de Magos'}), second
+
+    def test_a_dry_run_judges_a_runs_cell_chunks_against_each_other(self) -> None:
+        first, second = self.split()
+        for path in (first, second):
+            self.assertEqual(self.apply(path, '--dry-run')[0], 0)
+        code, said = self.quiet(edit_batch.main, ['apply-each', str(first), str(second),
+                                                  '--layer', 'tr', '--dry-run'])
+        self.assertEqual(code, 1, said)
+        found = run_loop.sections(said)
+        self.assertEqual([found[str(p)].code for p in (first, second)], [0, 1], said)
+        self.assertIn("the part 'Narsis'", found[str(second)].out)
+        self.assertFalse(self.tree.place('tr', 'cell-names').exists())
+        # A dry run leaves nothing staged for the next call.
+        self.assertEqual(self.quiet(edit_batch.main, ['apply-each', str(second), '--layer',
+                                                      'tr', '--dry-run'])[0], 0)
+
+    def test_a_real_apply_each_writes_no_cell_chunk_if_one_fails(self) -> None:
+        first, second = self.split()
+        code, said = self.quiet(edit_batch.main, ['apply-each', str(first), str(second),
+                                                  '--layer', 'tr'])
+        self.assertEqual(code, 1, said)
+        self.assertEqual(list(run_loop.sections(said)), [str(second)], said)
+        self.assertFalse(self.tree.place('tr', 'cell-names').exists())
+        # Agreeing chunks still write in order, each after the one before.
+        agreeing = self.answered({'Narsis, Lower Level': 'Narsis, Nivel Inferior'}).rename(
+            self.dir / 'batches' / 'e.out.json')
+        first = self.answered({'Narsis, Guild of Mages': 'Narsis, Gremio de Magos'})
+        code, said = self.quiet(edit_batch.main, ['apply-each', str(first), str(agreeing),
+                                                  '--layer', 'tr'])
+        self.assertEqual(code, 0, said)
+        self.assertIn('Narsis, Lower Level\tNarsis, Nivel Inferior', self.table())
+        self.assertIn('Narsis, Guild of Mages\tNarsis, Gremio de Magos', self.table())
 
     def gate(self, *kinds: str) -> list[str]:
         """The gate's findings of `kinds` (`hold`, `stale`, `key`); the
