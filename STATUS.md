@@ -148,10 +148,8 @@ Blades "Cuchillas Vyper", Fighting Chance "Dar Pelea", Shrine of
 Hindsight "Santuario de la retrospección"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 
-C17's pilot tools are in (TOOL-0702 to TOOL-0704); the pilot has not
-started. It takes `--journal TR_m4_Arv_Metamorphosis`, its second journal
-`TR_m4_Arv_Metamorphosis_a` and `TR_m3_OE_AbductedAmbassador`, `--topic`
-"Atriban Deras", shalk, "S'Khar-ra" and Beds, and `--chunk` 20 or 40.
+C17's pilot has not started; its brief,
+`docs/briefs/20261201-c17-dialogue-pilot-brief.md`, holds the selection.
 First: the journal-less lines of its speakers (D8). Not
 built: D8's unit plan and coverage proof. Its `bebida` link rows are stale
 until a "drink" line ships. The topic pass declares what linkmap then
