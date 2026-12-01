@@ -114,6 +114,8 @@ SPAWNS: dict[str, frozenset[str]] = {
     'script-compile': frozenset({'danmw-inspect'}),
     'speaker-sex': frozenset({'danmw-inspect'}),
     'merge-order': frozenset({'danmw-inspect'}),
+    # ffprobe reads only the videos it is handed (`declared`).
+    'videos': frozenset({'ffprobe'}),
     # The compiler and the driver it builds (tools/links/link_oracle.py).
     # Python reads the driver's source and the engine files it names, so a
     # trace holds them; the files those include are the pinned reference's,
@@ -141,7 +143,7 @@ STARTUP: tuple[str, ...] = ('BASH_ENV', 'ENV')
 PROGRAMS: tuple[str, ...] = ('bash', 'sh', 'python3', 'just', 'tes3conv', 'hunspell', 'git',
                              'mkdir', 'dirname', 'paste', 'rsync', 'dream_archivetool', 'rm',
                              'chmod', 'cp', 'mv', 'basename', 'tail', 'head', 'danmw-inspect',
-                             'clang++', 'c++', 'link-oracle')
+                             'clang++', 'c++', 'link-oracle', 'ffprobe')
 STORE = '/nix/store/'
 ENV_SKIP: frozenset[str] = frozenset({TRACE})
 # Repository files every key holds: `just` and bash read the justfile.
@@ -384,6 +386,8 @@ def declared(name: str, root: Path, env: dict[str, str],
             return {'danmw-inspect': f'unreadable: {error}'}
         return {'danmw-inspect': [[[path, hashes.file(path)] for path in order]
                                   for order in orders]}
+    if name == 'videos':
+        return videos(root, env, command[-1] if command else None)
     if name == 'spell':
         # hunspell finds es_ES in the working directory, DICPATH, then its
         # defaults, and reads a personal dictionary from HOME. A store path
@@ -403,6 +407,24 @@ def declared(name: str, root: Path, env: dict[str, str],
             found[path] = hashes.file(path) if home else None
         return found
     return {}
+
+
+def videos(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]:
+    """Each video the layer's table names under `$MW_DATA/Video`, by
+    content: what ffprobe reads (tools/checks/videos.py#problems)."""
+    from tools.layout import Tree  # the layout imports much this module never needs
+    from tools.video import table
+    layout = Tree(root)
+    try:
+        lines = table.read_lines(layout.place(layout.layer(layer or None).id, 'video'))
+    except ValueError as error:
+        return {'videos': f'unreadable: {error}'}
+    data = env.get('MW_DATA', '')
+    if not data:
+        return {'videos': None}
+    hashes = Hashes(root)
+    named = sorted({line.video for line in lines if line.video})
+    return {'videos': {n: hashes.file(os.path.join(data, 'Video', n)) for n in named}}
 
 
 # The asset folders the `bsa` recipe lists (justfile#bsa).

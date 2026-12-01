@@ -327,6 +327,28 @@ class DeclaredInputTests(unittest.TestCase):
                                      str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})
             self.assertEqual(runner.declared_outputs(layout, 'core', 'typecheck'), set())
 
+    def test_videos_keys_on_the_videos_its_table_names(self) -> None:
+        # ffprobe reads each named video out of every trace's sight.
+        self.assertIn('ffprobe', cache.SPAWNS['videos'])
+        self.assertIn('ffprobe', cache.PROGRAMS)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            layout = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
+            row = 'a.bik\t1\t0\tHi\tHola\tsource\t25\t'
+            write(layout.place('core', 'video') / 'videos.tsv',
+                  '\t'.join(('video', 'line', 'start', 'english', 'spanish',
+                             'english_source', 'character', 'note')) + f'\n{row}\n')
+            data = root / 'data'
+            write(data / 'Video' / 'a.bik', 'a')
+            write(data / 'Video' / 'b.bik', 'b')
+            env = {'MW_DATA': str(data)}
+            command = ['python3', '-m', 'tools.checks.videos', '--layer', 'core']
+            before = cache.declared('videos', root, env, command)
+            write(data / 'Video' / 'b.bik', 'unnamed')
+            self.assertEqual(cache.declared('videos', root, env, command), before)
+            write(data / 'Video' / 'a.bik', 'changed')
+            self.assertNotEqual(cache.declared('videos', root, env, command), before)
+
     def test_spell_keys_on_dictionaries_outside_the_store(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
