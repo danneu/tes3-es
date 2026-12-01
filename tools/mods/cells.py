@@ -64,6 +64,7 @@ import argparse
 from collections import Counter
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+import functools
 import json
 from pathlib import Path
 import re
@@ -279,6 +280,7 @@ class Chain:
     kept: dict[str, keeps.Keeps]
     held: dict[str, str]                  # folded key -> the other layer whose table keys it
     masters_shown: list[str]
+    keys: cell_names.Keys                 # read once: each judgment holds rows to it
     _context: Context | None = None
 
     @property
@@ -318,13 +320,13 @@ def load_chain(layout: Tree, layer: str) -> Chain:
         if item.id != layer and layout.has(item.id, cell_table.PART):
             held.update((row.english.lower(), item.id)
                         for row in cell_table.read(layout.path(item.id, cell_table.PART)))
-    masters = {**cell_names.unnamed_names(english), **cell_names.cells(english).named()}
+    keys = cell_names.Keys.of(english, mod)
     parent = layout.layer(layer).parent
     return Chain(layout, layer, english, mod, ancestors, names,
                  {cell.english: cell for cell in own_cells(mod, taken)}, above,
                  {item.id: cell_parts.read_keeps(layout, item.id)
                   for item in layout.ancestry(layer)},
-                 held, cell_table.shown_names(parent, masters.values()))
+                 held, cell_table.shown_names(parent, keys.masters.values()), keys)
 
 
 def shown_rows(chain: Chain, rows: Iterable[Row]) -> dict[str, str]:
@@ -643,8 +645,11 @@ class Drafter:
 WORD = re.compile(r"[^\W\d_][\w'-]*")
 
 
+@functools.cache
 def whole(text: str) -> re.Pattern[str]:
-    """`text` as whole words: "Guard" is no match inside "Guardia"."""
+    """`text` as whole words: "Guard" is no match inside "Guardia". Kept
+    once per word: a judgment asks for tens of thousands, past `re`'s own
+    cache."""
     return re.compile(r'(?<![\w-])' + re.escape(text) + r'(?![\w-])')
 
 
@@ -810,8 +815,7 @@ def english_left(chain: Chain, rows: Sequence[Row],
 
 
 def lasting_lines(chain: Chain, rows: Sequence[Row]) -> list[Problem]:
-    return cell_names.mod_lasting(rows, chain.english, chain.mod, chain.held,
-                                  chain.masters_shown)
+    return cell_names.mod_lasting(rows, chain.keys, chain.held, chain.masters_shown)
 
 
 def parts_judged(chain: Chain, rows: Sequence[Row], answered: Collection[str]) -> cell_parts.Judgment:

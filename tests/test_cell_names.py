@@ -194,7 +194,7 @@ SHOWN = ["Región de la Costa Amarga", "Seyda Neén", "Seyda Neen, Casa de Arril
 
 def run_mod(table: str = MOD_TABLE, held: dict[str, str] | None = None) -> list[cn.Problem]:
     rows, problems = cn.parse(table.encode("utf-8"), "cell-names.tsv")
-    return problems + cn.mod_lasting(rows, ENGLISH, MOD, held or {}, SHOWN)
+    return problems + cn.mod_lasting(rows, cn.Keys.of(ENGLISH, MOD), held or {}, SHOWN)
 
 
 class ModLayerTest(unittest.TestCase):

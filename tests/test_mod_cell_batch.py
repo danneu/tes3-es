@@ -194,6 +194,21 @@ class CellBatch(unittest.TestCase):
         self.assertEqual(code, 0, said)
         self.assertNotIn('Halit Mine', self.table())
 
+    def test_apply_each_reads_the_keys_once_and_judges_each_batch_after_the_last(self) -> None:
+        # `answered` writes one path, so the second batch is moved aside.
+        second = self.answered({"Fevil's House": 'Mina Halit'}).rename(
+            self.dir / 'batches' / 'd.out.json')
+        first = self.answered({'Halit Mine': 'Mina Halit'})
+        with patch.object(cell_names.Keys, 'of', wraps=cell_names.Keys.of) as keys:
+            code, said = self.quiet(edit_batch.main, ['apply-each', str(first), str(second),
+                                                      '--layer', 'tr'])
+        self.assertEqual(keys.call_count, 1)
+        # The second batch is judged against the row the first wrote.
+        self.assertEqual(code, 1, said)
+        self.assertIn("'Mina Halit' is also the value", said)
+        self.assertIn('Halit Mine\tMina Halit', self.table())
+        self.assertNotIn("Fevil's House", self.table())
+
     def gate(self, *kinds: str) -> list[str]:
         """The gate's findings of `kinds` (`hold`, `stale`, `key`); the
         part rule fails every untranslated cell, so it is not read here."""

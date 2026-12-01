@@ -259,7 +259,23 @@ def mod_names(mod: Sequence[Record]) -> dict[str, str]:
     return out
 
 
-def mod_lasting(rows: Sequence[Row], english: Sequence[Record], mod: Sequence[Record],
+@dataclass(frozen=True)
+class Keys:
+    """What a mod layer's table keys are held to, read from the records
+    once: the masters' names (folded -> spelled) and the names the mod adds
+    that no master spells. A cell batch judges each chunk against the same
+    records (tools/mods/cells.py#Chain), so it reads them once."""
+    masters: dict[str, str]
+    named: dict[str, str]
+
+    @classmethod
+    def of(cls, english: Sequence[Record], mod: Sequence[Record]) -> Keys:
+        masters = {**unnamed_names(english), **cells(english).named()}
+        return cls(masters, {low: name for low, name in mod_names(mod).items()
+                             if low not in masters})
+
+
+def mod_lasting(rows: Sequence[Row], keys_of: Keys,
                 held: dict[str, str], masters_shown: Sequence[str]) -> list[Problem]:
     """A mod layer's table (plan/261113-0007/D3, D4): each key is exactly a
     name its English mod `mod` gives an interior, a named exterior or a
@@ -271,8 +287,7 @@ def mod_lasting(rows: Sequence[Row], english: Sequence[Record], mod: Sequence[Re
     mod no row renames, another row's value or a key of the layer. I2 to
     I4 are core's (`row_problems`)."""
     problems: list[Problem] = []
-    masters = {**unnamed_names(english), **cells(english).named()}
-    named = {low: name for low, name in mod_names(mod).items() if low not in masters}
+    masters, named = keys_of.masters, keys_of.named
     exact = set(named.values())
     from tools.mods.cells import no_row
     for row in rows:
@@ -372,9 +387,9 @@ def mod_main(layout: Tree, layer: str) -> int:
                 held_keys.update((row.english.lower(), item.id)
                                  for row in parse(other.read_bytes(), other.name)[0])
         parent = layout.layer(layer).parent
-        masters = {**unnamed_names(english), **cells(english).named()}
-        problems += mod_lasting(rows, english, mod, held_keys,
-                                cell_table.shown_names(parent, masters.values()))
+        keys_of = Keys.of(english, mod)
+        problems += mod_lasting(rows, keys_of, held_keys,
+                                cell_table.shown_names(parent, keys_of.masters.values()))
     names = cell_parts.chain_names(layout, layer, english, mod)
     problems += mod_cells.kept_problems(kept, [name for owner, name in names if owner == layer],
                                         [row.english for row in rows])

@@ -2004,3 +2004,11 @@ Rule: `cells` apply fails an entry whose note still starts "prewritten:", and an
 Why: The C15 pilot's untouched drafts passed the dry run, each English draft becoming a kept row; "Robed Warden, Lower Deck" passed half English; the notes told writers to keep ships DEC-0674 translates.
 
 Rejected: judging the first part, where kept names stand ("TEM General Symmachus"); a fixed list of cell words, which the rows already hold; checking words Spanish shares ("General").
+
+## TOOL-0692. A cell batch's chain reads its table keys once (2026-12-01, extends TOOL-0690)
+
+Rule: A cell batch's chain reads the masters' and the mod's cell names once (`tools/tree/cell_names.py#Keys`). Each chunk is still judged alone, against the rows the one before wrote.
+
+Why: On the C15 pilot's 16 chunks, judging took 9.3 s, mostly reading those names twice per chunk; now 0.8 s, with the same output and the same tables. The pilot's 587 s check set ran cold because a tools change went in just before it. Warm, the check set after a cell-only apply took 53 s, about its 55 s floor.
+
+Rejected: judging all cell chunks as one set. A chunk now costs 0.05 s, and one set would read the "past the first part" counts (`english_left`) from other rows than one by one.
