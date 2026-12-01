@@ -1980,3 +1980,11 @@ Rule: The `build` recipe asks the layout once (`tools/layout.py#build_facts`) an
 Why: The tests are CPU-bound, about 250 CPU-s on 9 workers, and the chain tests spend most of it starting Python. A mod build started six layout processes; each voice-ui server test idled half a second at shutdown. The unit job went from 32.2 s to 28.1–30.8 s.
 
 Rejected: more workers (10 and 12 ran in 27.4–29.1 s, no better); pytest-xdist (not in the shell); reusing the tests' result.
+
+## TOOL-0689. Holding cells take no row; kept cell names are recorded (2026-12-01, plan/261126-1044/C15, extends TOOL-0686)
+
+Rule: A `TR_HOLD_` cell, like a test cell, takes no `cell-names` row and is not listed (`tools/mods/names.py#NO_ROW_CELLS`). A mod layer's `cell-names` gate fails a door, travel line, AI package, cell filter, result script or script that reaches one, save a script its `hold-keep` file pins (`tools/mods/cells.py#hold_problems`). A `cells` batch's English answer writes its `cell-names-kept` row with its note ("held:" writes none); `list` reports the cell as `kept`; a row whose cell is gone or has a row is stale.
+
+Why: The owner's rulings of 2026-12-01 (Q45, Q48). Mainland has 116 holding cells, and one script places a creature in one; no record of the set leads a player in. A kept name had no record outside a run's notes.
+
+Rejected: a keep row per holding cell; holding cells in the cell batches; reusing `unseen-keep`, whose rows mean another thing.

@@ -37,7 +37,8 @@ def door(target: str) -> Record:
 class CellBatch(unittest.TestCase):
     """Core's masters name the cells of CORE_ROWS, which its table renders;
     `td` adds one cell, and `tr`, on `td`, adds MAINLAND, an exterior named
-    "Narsis" whose door leads into its guild, a region and a test cell."""
+    "Narsis" whose door leads into its guild, a region, a test cell and
+    two holding cells, one with a door into the other."""
 
     def setUp(self) -> None:
         temp = tempfile.TemporaryDirectory()
@@ -64,12 +65,17 @@ class CellBatch(unittest.TestCase):
         fx.write_source(self.tree, 'td', [head, fx.interior('TD Keep', [])])
         outside = dict(fx.exterior('Narsis', (1, 2)), region='TR Region',
                        references=[door('Narsis, Guild of Mages')])
-        fx.write_source(self.tree, 'tr', [
+        self.head = head
+        self.mainland = [
             head, {'type': 'Region', 'flags': '', 'id': 'tr_region', 'name': 'TR Region'},
             fx.npc('ann', 'Ann', npc_flags='FEMALE', **{'class': 'Mage'}),
             outside, fx.interior('Narsis, Guild of Mages', ['ann']),
             *(fx.interior(name, []) for name in MAINLAND[1:]),
-            fx.interior('TD Keep', []), fx.interior('T_Test_Room', [])])
+            fx.interior('TD Keep', []), fx.interior('T_Test_Room', []),
+            dict(fx.interior('TR_HOLD_Narsis, Lower Level', []),
+                 references=[door('TR_HOLD_Store')]),
+            fx.interior('TR_HOLD_Store', [])]
+        fx.write_source(self.tree, 'tr', self.mainland)
 
     def quiet(self, call: Any, *args: Any) -> tuple[Any, str]:
         out = io.StringIO()
@@ -86,7 +92,7 @@ class CellBatch(unittest.TestCase):
 
     def extracted(self, *extra: str) -> list[Record]:
         out = self.dir / 'batches' / 'c.json'
-        listed = self.listed('--reasons', 'new,own')
+        listed = self.listed('--reasons', 'new,own,kept')
         code, said = self.quiet(edit_batch.main, ['extract', str(listed), str(out),
                                                   '--layer', 'tr', *extra])
         self.assertEqual(code, 0, said)
@@ -178,9 +184,101 @@ class CellBatch(unittest.TestCase):
         self.assertIn('0 cells in the table of tr, 5 no-ops', said)
         # The whole chain now passes the gate the dry run stands for.
         self.assertEqual(self.quiet(cell_names.main, ['check', '--layer', 'tr'])[0], 0)
-        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'}))
+        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'},
+                                              note='kept: a name'))
         self.assertEqual(code, 0, said)
         self.assertNotIn('Halit Mine', self.table())
+
+    def gate(self, *kinds: str) -> list[str]:
+        """The gate's findings of `kinds` (`hold`, `stale`, `key`); the
+        part rule fails every untranslated cell, so it is not read here."""
+        said = self.quiet(cell_names.main, ['check', '--layer', 'tr'])[1]
+        return [line for line in said.splitlines()
+                if line.startswith('cell-names: ') and line.split(' ')[1] in kinds]
+
+    def kept(self) -> str:
+        path = self.tree.place('tr', cells.KEPT_PART)
+        return path.read_text(encoding='utf-8') if path.exists() else ''
+
+    def test_a_holding_cell_takes_no_row(self) -> None:
+        # The door between the two holding cells reaches no player.
+        self.assertEqual(self.gate('hold', 'key', 'stale'), [])
+        write(self.tree.place('tr', 'cell-names'), 'TR_HOLD_Store\tAlmacén\n')
+        found = self.gate('key')
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("cell-names.tsv:1 -- 'TR_HOLD_Store' is a test or holding cell", found[0])
+
+    def test_what_reaches_a_holding_cell_fails_the_gate_save_a_pinned_script(self) -> None:
+        moving = fx.script('mover', 'Player->PositionCell, 0, 0, 0, 0, "TR_HOLD_Store"',
+                           '; PositionCell, 0, 0, 0, 0, "TR_HOLD_Narsis, Lower Level"')
+        reaching: list[Record] = [
+            dict(fx.interior('Halit Shed', []), references=[door('TR_HOLD_Store')]),
+            fx.npc('guide', 'Guide', travel_destinations=[{'cell': 'TR_HOLD_Store'}],
+                   ai_packages=[{'type': 'Escort', 'cell': 'TR_Hold_Store'}]),
+            fx.info('1', '', 'Hi.', speaker_cell='TR_HOLD_Store',
+                    filters=[fx.not_cell('TR_HOLD_Store')],
+                    script_text='Player->PositionCell, 0, 0, 0, 0, "TR_HOLD_Store"'),
+            moving]
+        fx.write_source(self.tree, 'tr', [*self.mainland, *reaching])
+        hold = self.gate('hold')
+        said = '\n'.join(hold)
+        # The NotCell filter and the comment reach nothing.
+        self.assertEqual(len(hold), 6, said)
+        self.assertIn("hold 'Halit Shed' -- the door door leads into the holding cell "
+                      "'TR_HOLD_Store'", said)
+        self.assertIn('Npc:guide -- a travel line', said)
+        self.assertIn('Npc:guide -- its Escort package', said)
+        self.assertIn('line 1 -- its cell filter', said)
+        self.assertIn('line 1 -- its result script', said)
+        line = next(line for line in hold if 'script mover' in line)
+        digest = line.split('mover<TAB>')[1].split('<TAB>')[0]
+        # Only the script stays once its row pins its code; a comment counts for nothing.
+        fx.write_source(self.tree, 'tr', [*self.mainland, moving])
+        keep = '# script\tcode\tnote\n'
+        write(self.tree.place('tr', cells.HOLD_KEEP), keep + f'mover\t{digest}\tstores no one\n')
+        self.assertEqual(self.gate('hold', 'stale'), [])
+        # A changed script, or none, leaves the row stale.
+        fx.write_source(self.tree, 'tr', [*self.mainland, fx.script(
+            'mover', 'PlaceItemCell, "x", "TR_HOLD_Store", 0, 0, 0, 0')])
+        self.assertIn("its code is not what hold-keep.tsv:2 pinned", '\n'.join(self.gate('hold')))
+        fx.write_source(self.tree, 'tr', self.mainland)
+        self.assertEqual([line.split(' -- ')[1] for line in self.gate('hold', 'stale')],
+                         ['script mover names no holding cell with that code: delete the row'])
+
+    def test_an_english_answer_is_kept_with_its_note_and_listed_as_kept(self) -> None:
+        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'}))
+        self.assertEqual(code, 1)
+        self.assertIn('says why in `note`', said)
+        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'},
+                                              note='kept: a Dunmer name'))
+        self.assertEqual(code, 0, said)
+        self.assertIn('Halit Mine\ta Dunmer name\n', self.kept())
+        self.assertIn('# cell\tnote', self.kept())
+        self.assertFalse(self.tree.place('tr', 'cell-names').exists())
+        rows = {r['english']: r['reason'] for r in strings.read_tsv(
+            self.listed('--reasons', 'new,own,kept'))}
+        self.assertEqual(rows['Halit Mine'], cells.KEPT)
+        self.assertNotIn('Halit Mine', [r['english'] for r in strings.read_tsv(self.listed())])
+        self.assertEqual(self.gate('stale'), [])
+        # The same answer again changes nothing; a held one waits, writing neither.
+        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'},
+                                              note='kept: a Dunmer name'))
+        self.assertIn('0 cells in the table of tr, 1 no-ops', said)
+        self.assertEqual(self.apply(self.answered({'Halit Mine': 'Halit Mine'},
+                                                  note='held: ask the owner'))[0], 0)
+        self.assertEqual(self.kept(), '')
+        # A Spanish answer drops the kept row.
+        self.apply(self.answered({'Halit Mine': 'Halit Mine'}, note='kept: a name'))
+        self.assertEqual(self.apply(self.answered({'Halit Mine': 'Mina Halit'}))[0], 0)
+        self.assertEqual(self.kept(), '')
+
+    def test_a_kept_row_whose_cell_is_gone_or_has_a_row_is_stale(self) -> None:
+        write(self.tree.place('tr', cells.KEPT_PART),
+              '# cell\tnote\nHalit Mine\ta name\nGone Cell\tonce\n')
+        write(self.tree.place('tr', 'cell-names'), 'Halit Mine\tMina Halit\n')
+        said = '\n'.join(self.gate('stale'))
+        self.assertIn("stale cell-names-kept.tsv:2 -- 'Halit Mine' has a Spanish row", said)
+        self.assertIn("stale cell-names-kept.tsv:3 -- 'Gone Cell' names no cell", said)
 
     def test_a_batch_mixing_cells_and_records_is_refused(self) -> None:
         path = self.dir / 'mixed.json'

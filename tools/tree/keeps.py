@@ -22,7 +22,9 @@ columns and the column a `*` may stand in:
     speaker-sex-keep          id, topic, spanish, note    (pinned spanish)
     clash-keep                layer, record, also, pin, note  (pinned pin)
     cell-parts-keep           cell, part, spanish, note   (pinned spanish)
+    cell-names-kept           cell, note
     unseen-keep               script, code, note          (pinned code)
+    hold-keep                 script, code, note          (pinned code)
     shared-names-keep         family, spanish, english, note  (pinned english)
 
 Each checker names its own columns in its `keeps.read` call, which is the

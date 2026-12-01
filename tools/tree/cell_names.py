@@ -50,9 +50,16 @@ English is not judged by `part`; a line counts those.
 
 A mod layer's table keeps `format`, `repeat`, `value` and `order`; its
 `key` is a name the mod's last record gives an interior, a named exterior
-or a region that no master spells and no other layer's table keys; its
-`shown` is a value that a master's cell, an unrenamed name of the mod,
-another row or a key of the layer already shows (`mod_lasting`).
+or a region that no master spells and no other layer's table keys, and
+no test or holding cell; its `shown` is a value that a master's cell, an
+unrenamed name of the mod, another row or a key of the layer already
+shows (`mod_lasting`). A mod layer also fails on:
+
+  hold        a door, travel line, AI package, line or script of its
+              English mod reaches a holding cell (`TR_HOLD_`), save a
+              script its `hold-keep` file pins (tools/mods/cells.py#hold_problems);
+  stale       a `hold-keep` row pins no such script, or a `cell-names-kept`
+              row names a cell gone or one with a row (tools/mods/cells.py#kept_problems).
 
 Summary:
     cell-names: N problems, R rows
@@ -267,9 +274,14 @@ def mod_lasting(rows: Sequence[Row], english: Sequence[Record], mod: Sequence[Re
     masters = {**unnamed_names(english), **cells(english).named()}
     named = {low: name for low, name in mod_names(mod).items() if low not in masters}
     exact = set(named.values())
+    from tools.mods.cells import no_row
     for row in rows:
         low = row.english.lower()
-        if low in masters:
+        if no_row(low):
+            problems.append(Problem("key", row.where, (
+                f"{row.english!r} is a test or holding cell, which no player enters: it "
+                "takes no row (tools/mods/names.py#NO_ROW_CELLS)")))
+        elif low in masters:
             problems.append(Problem("key", row.where, (
                 f"{row.english!r} is the masters' {masters[low]!r}: core's .cel loads first "
                 "and wins its key, so the row never shows")))
@@ -326,33 +338,47 @@ def check(data: bytes, name: str, english: Sequence[Record]) -> tuple[list[Row],
 
 def mod_main(layout: Tree, layer: str) -> int:
     """The gate on a mod layer: its own table (`mod_lasting`), when it has
-    one, and the part rule on the cells its English mod adds
+    one, the part rule on the cells its English mod adds
     (tools/tree/cell_parts.py), which judges a cell with no row by its
-    English name. A layer with no table, no keep row of parts and a mod
-    that adds no cell passes without reading the masters."""
+    English name, the holding cells its records reach
+    (tools/mods/cells.py#hold_problems) and its `cell-names-kept` rows
+    (tools/mods/cells.py#kept_problems). A layer with no table, no keep
+    row of parts or kept cells and a mod that adds no cell is judged on
+    its holding cells alone, without reading the masters."""
+    from tools.mods import cells as mod_cells
     from tools.mods import source as mod_source
     mod = mod_source.load(layout, layer).records
+    try:
+        held = mod_cells.hold_problems(mod, mod_cells.read_hold_keeps(layout, layer))
+        kept = mod_cells.read_kept(layout, layer)
+    except ValueError as error:
+        print(f"cell-names: {error}")
+        return 1
     has_table = layout.has(layer, PART)
-    if not (has_table or layout.has(layer, cell_parts.PART) or mod_names(mod)):
-        return report([], [], cell_parts.Judgment())
+    if not (has_table or kept.rows or layout.has(layer, cell_parts.PART) or mod_names(mod)):
+        return report(held, [], cell_parts.Judgment())
     rows: list[Row] = []
-    problems: list[Problem] = []
+    problems: list[Problem] = list(held)
     english = [rec for master in layout.masters(layer)
                for rec in english_dumps.load(layout.english(master))]
     if has_table:
         path = layout.path(layer, PART)
-        rows, problems = parse(path.read_bytes(), path.name)
-        held: dict[str, str] = {}
+        rows, found = parse(path.read_bytes(), path.name)
+        problems += found
+        held_keys: dict[str, str] = {}
         for item in layout.ordered():
             if item.id != layer and layout.has(item.id, PART):
                 other = layout.path(item.id, PART)
-                held.update((row.english.lower(), item.id)
-                            for row in parse(other.read_bytes(), other.name)[0])
+                held_keys.update((row.english.lower(), item.id)
+                                 for row in parse(other.read_bytes(), other.name)[0])
         parent = layout.layer(layer).parent
         masters = {**unnamed_names(english), **cells(english).named()}
-        problems += mod_lasting(rows, english, mod, held,
+        problems += mod_lasting(rows, english, mod, held_keys,
                                 cell_table.shown_names(parent, masters.values()))
-    return report(problems, rows, cell_parts.check(layout, layer, english, mod))
+    names = cell_parts.chain_names(layout, layer, english, mod)
+    problems += mod_cells.kept_problems(kept, [name for owner, name in names if owner == layer],
+                                        [row.english for row in rows])
+    return report(problems, rows, cell_parts.check(layout, layer, english, mod, names))
 
 
 def main(argv: list[str] | None = None) -> int:

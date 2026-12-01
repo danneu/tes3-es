@@ -117,6 +117,12 @@ UNSEEN = 'unseen:'
 # How the console-only test cells of Tamriel_Data and its children begin
 # (T_Test_HF, T_Test_PC, ...), folded; no door leads into them.
 TEST_CELLS = 't_test'
+# How Mainland's developer holding cells begin (TR_HOLD_Akuband, ...), folded:
+# storage for cells not yet placed, which no door, travel line, AI package,
+# line filter or script reaches (TOOL-0689, tools/mods/cells.py#hold_problems).
+HOLD_CELLS = 'tr_hold_'
+# The cells that never take a `cell-names` row: no player stands in one.
+NO_ROW_CELLS: tuple[str, ...] = (TEST_CELLS, HOLD_CELLS)
 # The meshes the game never draws, folded with `\` (`mesh_key`): a record of
 # one placed in a cell stays unseen (DEC-0662). Add one only once its file is
 # shown hidden: each of these, in Tamriel_Data's data files, has a root

@@ -68,10 +68,9 @@ the lines and scripts that name the cell.
 - Tamriel_Data's regions and cells: they are TD's rows, a pass of their
   own. Factions adds no cell of its own.
 - The developer holding cells, `TR_HOLD_*` and `T_Test_Wolli`: no row
-  (owner, Q45; DEC-0662 widened to cells). `strings list` already leaves
-  out `T_Test_*` (`tools/mods/names.py#TEST_CELLS`); the `TR_HOLD_` prefix
-  rule beside it, which the build checks, is still to be built, so the
-  orchestrator keeps those cells out of the chunks until then.
+  (owner, Q45; DEC-0662 widened to cells). `strings list` leaves out
+  both (`tools/mods/names.py#NO_ROW_CELLS`), and the `cell-names` gate
+  fails anything that leads a player into a `TR_HOLD_` cell (TOOL-0689).
 - Keys, signs, prose, topics and books that name a cell: later passes copy
   this pass's words.
 
@@ -332,10 +331,11 @@ only. Start it with:
 
 - "kept: <reason>" for an answer equal to the English (rules 3 and 4,
   a kept ship). Such a cell is recorded in the keep file
-  `cell-names-kept` (cell, note) once its tooling is built (owner, Q48);
-  until then the note is the record.
+  `cell-names-kept` (cell, note), which apply writes from the note
+  (owner, Q48; TOOL-0689); `strings list` then reports the cell as
+  `kept`.
 - "held: <question>" for a cell that waits on an owner call; answer it
-  with its English, which writes no row.
+  with its English, which writes no row and no kept row.
 - "coins: <English word> = <Spanish>" for a new recurring cell word.
 - "follows: <record>" when the answer binds a key, sign, book or topic
   already in a `names` row or a later chunk (the places and Activator
@@ -383,11 +383,12 @@ docs/DEVELOPMENT.md#a-batch-run says, with `--layer tamriel-rebuilt
    Q42), and the copy of the new-words list to
    `tmp/batches/c15-tr-cells.new-words.tsv`. The ship's Weapon row "Sable
    del Estrecho" and its `proper-nouns.tsv` row are in, with Q30's commit.
-2. Before launch: the `TR_HOLD_` prefix rule (Q45: no row, the build fails
+2. Before launch: the `TR_HOLD_` prefix rule (Q45: no row, the gate fails
    if a door or a player-moving script reaches one, script
-   TR_m3_MaesabunMummySurprise pinned as an exception) and the
+   TR_m3_MaesabunMummySurprise pinned in `hold-keep`) and the
    `cell-names-kept` keep file (Q48: apply writes kept cells there, `list`
-   reports them as kept, the gate fails a stale row). Neither exists yet.
+   reports them as kept, the gate fails a stale row). Both are in
+   (TOOL-0689).
 3. A pilot of a few chunks (Narsis, Old Ebonheart, the ships and a camp)
    runs first; its "coins:" notes become Mainland terms before the rest.
 4. The rest runs in waves; each wave's new words are settled before the

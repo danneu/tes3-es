@@ -1,0 +1,4 @@
+# Mainland's scripts that name a developer's holding cell (TR_HOLD_) yet
+# move no player there, each pinned to its code (tools/mods/cells.py#hold_problems).
+# script	code	note
+TR_m3_MaesabunMummySurprise	ee7b6305d5d638fb	Its only use is PlaceItemCell of the creature TR_m3_MaesabunMummy_uni into "TR_HOLD_Maesabun, Elu Burial": it stores a creature there and moves no player; no door, travel line or script leads in.

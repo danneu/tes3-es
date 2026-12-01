@@ -10,9 +10,11 @@ tools/tree/cell_names.py). This module gives those rows the batch path a
            interior, named exterior and region the layer's English mod adds
            and no master or ancestor names (`own_cells`), as rows of the
            strings TSV: type `Cell` or `Region`, reason `new` with no row of
-           the layer, `own` with one. A console-only test cell
-           (tools/mods/names.py#TEST_CELLS) is left out: no door leads into
-           it (DEC-0662).
+           the layer, `own` with one, `kept` with a row of its
+           `cell-names-kept` file. A console-only test cell and a
+           developer's holding cell (tools/mods/names.py#NO_ROW_CELLS) are
+           left out and take no row: no door leads into them (DEC-0662),
+           which `hold_problems` holds the holding cells to.
   extract  `batch extract` (or `strings units`, which `just run prepare
            --kinds cell` runs) of such a list gives one item per cell
            (`items_for`): type `cells`, id the English name, `es` the name
@@ -31,7 +33,12 @@ tools/tree/cell_names.py). This module gives those rows the batch path a
   apply    `batch apply` of a file of `cells` items (`judge`): `es_new`
            becomes the cell's row, and an answer equal to the English
            deletes the row or writes none, as a cell that keeps its name has
-           no row. The edited table must pass the `cell-names` gate's rules
+           no row; it keeps the cell in the layer's `cell-names-kept` file
+           (cell, note) with its `note`, less a leading "kept:", which it
+           needs. One whose note starts "held:" waits on the owner and
+           writes neither; a Spanish answer drops the cell's kept row. The
+           gate fails a kept row whose cell is gone or has a row
+           (`kept_problems`). The edited table must pass the `cell-names` gate's rules
            on what the batch touches: format, key, value, order and shown on
            the whole table (findings the table had before excepted), and the
            part rule on the parts of the batch's cells, judged among the
@@ -74,6 +81,8 @@ CELLS_TYPE = 'cells'
 KIND = 'cell'
 FIELD = 'name'
 NEW, OWN = 'new', 'own'
+# The listing reason of a cell a `cell-names-kept` row keeps English.
+KEPT = 'kept'
 # A site's name ends at the first of these; each later one cuts a site
 # larger than a chunk.
 SITE = re.compile(r', |: ')
@@ -97,15 +106,144 @@ class OwnCell:
 def own_cells(mod: Sequence[Record], taken: Collection[str]) -> list[OwnCell]:
     """The names `mod` gives an interior, a named exterior or a region,
     each by its last record, less the folded names `taken` (the masters'
-    and the ancestors') and the test cells, sorted by the English."""
-    from tools.mods.names import TEST_CELLS
+    and the ancestors') and the test and holding cells, sorted by the
+    English."""
     names = cell_names.mod_names(mod)
     found = cell_names.cells(mod)
     kinds = {name.lower(): 'exterior' for name in found.exteriors.values() if name}
     kinds.update((low, 'interior') for low in found.interiors)
     return sorted((OwnCell(names[low], kinds.get(low, 'region')) for low in names
-                   if low not in taken and not low.startswith(TEST_CELLS)),
+                   if low not in taken and not no_row(low)),
                   key=lambda cell: cell.english)
+
+
+def no_row(name: object) -> bool:
+    """Whether a cell never takes a `cell-names` row: a console-only test
+    cell or a developer's holding cell (tools/mods/names.py#NO_ROW_CELLS)."""
+    from tools.mods.names import NO_ROW_CELLS
+    return str(name or '').lower().startswith(NO_ROW_CELLS)
+
+
+def held(name: object) -> bool:
+    """Whether a cell name is a developer's holding cell (`TR_HOLD_...`)."""
+    from tools.mods.names import HOLD_CELLS
+    return str(name or '').lower().startswith(HOLD_CELLS)
+
+
+# --- holding cells ---------------------------------------------------------------
+
+def hold_problems(source: Sequence[Record], kept: keeps.Keeps) -> list[Problem]:
+    """What in a layer's own English mod `source` reaches a holding cell
+    (`held`), which no player may enter (TOOL-0689): a door of a cell that
+    is no holding cell, an NPC's or creature's travel line or AI package
+    (AiEscortCell, AiFollowCell), a line's cell filter or result script,
+    and a script's code (comments left out), whatever its command
+    (PositionCell, PlaceItemCell, ...). A script that names one yet moves no player there, such as
+    one that places an item in it, is a row of the layer's `hold-keep` file
+    (`HOLD_COLUMNS`), pinned to the fingerprint of its code as `unseen-keep`
+    pins one (tools/mods/names.py#script_problems); a row that pins no such
+    script is stale. Each layer judges its own records, and the prefix
+    alone marks a holding cell, so the gates of a set's layers cover every
+    plugin it loads."""
+    from tools.mods.names import HOLD_CELLS, code_lines
+    from tools.mods.source import fingerprint
+    out: list[Problem] = []
+    used: set[keeps.Key] = set()
+    pinned = {key[0]: key for key in kept.rows}
+
+    def where_of(rec: Record) -> str:
+        return f'{rec.get("type")}:{rec.get("id")}'
+    for rec in source:
+        kind = rec.get('type')
+        if kind == 'Cell':
+            if held(rec.get('name')):
+                continue    # its doors lead between holding cells, or out
+            for ref in rec.get('references') or ():
+                dest = ref.get('destination')
+                if isinstance(dest, dict) and held(dest.get('cell')):
+                    out.append(Problem('hold', repr(Context.label(rec)),
+                                       f'the door {ref.get("id")} leads into the holding cell '
+                                       f'{dest["cell"]!r}'))
+        elif kind in ('Npc', 'Creature'):
+            for dest in rec.get('travel_destinations') or ():
+                if isinstance(dest, dict) and held(dest.get('cell')):
+                    out.append(Problem('hold', where_of(rec), 'a travel line leads into the '
+                                       f'holding cell {dest["cell"]!r}'))
+            for package in rec.get('ai_packages') or ():
+                if isinstance(package, dict) and held(package.get('cell')):
+                    out.append(Problem('hold', where_of(rec), f'its {package.get("type")} '
+                                       f'package names the holding cell {package["cell"]!r}'))
+        elif kind == 'DialogueInfo':
+            # A NotCell filter keeps a line out of a cell, which reaches none.
+            if held(rec.get('speaker_cell')):
+                out.append(Problem('hold', f'line {rec.get("id")}', 'its cell filter names the '
+                                   f'holding cell {rec["speaker_cell"]!r}'))
+            if any(HOLD_CELLS in line.lower()
+                   for line in code_lines(str(rec.get('script_text') or ''))):
+                out.append(Problem('hold', f'line {rec.get("id")}',
+                                   'its result script names a holding cell'))
+        elif kind == 'Script':
+            code = code_lines(str(rec.get('text') or ''))
+            if not any(HOLD_CELLS in line.lower() for line in code):
+                continue
+            sid = str(rec.get('id', ''))
+            digest = fingerprint(code)
+            key = kept.key(sid, digest)
+            if key in kept:
+                used.add(key)
+                continue
+            before = pinned.get(key[0])
+            if before is not None:
+                used.add(before)
+            out.append(Problem('hold', f'script {sid}', (
+                'names a holding cell' + (f', and its code is not what {kept.rows[before].where()} '
+                                          'pinned' if before is not None else '')
+                + ': if it moves no player there, pin it with a row of the layer\'s '
+                f'{HOLD_KEEP} file, {sid}<TAB>{digest}<TAB><why>')))
+    out += [Problem('stale', row.where(), f'script {row.values[0]} names no holding cell '
+                    'with that code: delete the row') for row in kept.stale(used)]
+    return out
+
+
+HOLD_KEEP = 'hold-keep'
+HOLD_COLUMNS: tuple[str, ...] = ('script', 'code', 'note')
+
+
+def read_hold_keeps(layout: Tree, layer: str) -> keeps.Keeps:
+    """The layer's `hold-keep` rows; a layer with none has none."""
+    return keeps.read(str(layout.place(layer, HOLD_KEEP)), HOLD_COLUMNS, pinned=('code',))
+
+
+# --- kept cells --------------------------------------------------------------------
+
+# The layer's cells that keep their English name, with why (owner, Q48).
+KEPT_PART = 'cell-names-kept'
+KEPT_COLUMNS: tuple[str, ...] = ('cell', 'note')
+# The note prefix of an English answer that waits on an owner call: no row.
+HELD_NOTE = 'held:'
+KEPT_NOTE = 'kept:'
+
+
+def read_kept(layout: Tree, layer: str) -> keeps.Keeps:
+    """The layer's `cell-names-kept` rows; a layer with none has none."""
+    return keeps.read(str(layout.place(layer, KEPT_PART)), KEPT_COLUMNS)
+
+
+def kept_problems(kept: keeps.Keeps, own: Collection[str], rows: Collection[str]) -> list[Problem]:
+    """A `cell-names-kept` row is stale when its cell is no longer one of
+    the layer's `own` cells (English names) or now has a row of the
+    layer's table (`rows`, English keys)."""
+    mine = {engine_fold(name) for name in own}
+    shown = {engine_fold(name) for name in rows}
+    out: list[Problem] = []
+    for key, row in kept.rows.items():
+        if key[0] not in mine:
+            out.append(Problem('stale', row.where(), f'{row.values[0]!r} names no cell the '
+                               "layer's English mod adds now: delete the row"))
+        elif key[0] in shown:
+            out.append(Problem('stale', row.where(), f'{row.values[0]!r} has a Spanish row: '
+                               'delete the kept row'))
+    return out
 
 
 @dataclass
@@ -134,6 +272,10 @@ class Chain:
     def rows(self) -> list[Row]:
         """The layer's own rows as the table holds them, or Refused."""
         return cell_table.read(self.path) if self.path.exists() else []
+
+    def kept_cells(self) -> keeps.Keeps:
+        """The layer's `cell-names-kept` rows as the file holds them now."""
+        return read_kept(self.layout, self.layer)
 
     def context(self) -> Context:
         if self._context is None:
@@ -183,10 +325,12 @@ def listing(chain: Chain, reasons: Collection[str], types: Collection[str]) -> l
     (tools/mods/strings.py#COLUMNS), those of `reasons` (new, own) and,
     when given, of `types` (cell, region; lower case)."""
     rows = {row.english: row for row in chain.rows()}
+    kept = chain.kept_cells()
     out: list[dict[str, str]] = []
     for cell in chain.own.values():
         kind = 'Region' if cell.kind == 'region' else 'Cell'
-        reason = OWN if cell.english in rows else NEW
+        reason = (OWN if cell.english in rows
+                  else KEPT if kept.key(cell.english) in kept else NEW)
         if reason not in reasons or (types and kind.lower() not in types):
             continue
         key = f'{kind}:{cell.english}'
@@ -290,6 +434,7 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
     from tools.mods import applied
     chain = chain or load_chain(layout, layer)
     table = {row.english: row for row in chain.rows()}
+    kept = chain.kept_cells()
     shown = shown_rows(chain, table.values())
     forms = part_forms(shown)
     index: applied.Index | None = None
@@ -304,14 +449,18 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
         if types and kind.lower() not in types:
             continue
         mine = table.get(cell.english)
+        keep = kept.rows.get(kept.key(cell.english))
         item: dict[str, Any] = {
             'type': CELLS_TYPE, 'id': cell.english, 'field': FIELD, 'en': cell.english,
-            'es': mine.spanish if mine else cell.english, 'flags': [OWN if mine else NEW],
+            'es': mine.spanish if mine else cell.english,
+            'flags': [OWN if mine else KEPT if keep else NEW],
             'protect': [], 'twins': [],
             'meta': {'layer': chain.layer, 'key': f'{CELLS_TYPE}:{cell.english}',
                      'english': cell.english, 'cell': cell.kind}}
         if mine is not None:
             item['row'] = {'es': mine.spanish, 'where': mine.where}
+        elif keep is not None:
+            item['kept'] = {'note': keep.note, 'where': keep.where()}
         if context:
             hints = [{'en': part, 'es': sorted(forms[engine_fold(part)])}
                      for part in parts(cell.english) if engine_fold(part) in forms
@@ -544,10 +693,13 @@ def prewrite(chain: Chain, chunks: Sequence[Path], force: bool = False) -> int:
 
 @dataclass
 class Answer:
-    """One item judged: the cell and its Spanish, or why neither."""
+    """One item judged: the cell and its Spanish, or why neither. An
+    answer equal to the English carries the `cell-names-kept` note it
+    writes, or None for one that waits on the owner (`HELD_NOTE`)."""
     problems: list[str] = field(default_factory=list)
     english: str = ''
     spanish: str = ''
+    kept: str | None = None
 
 
 def answer_of(item: Any, chain: Chain) -> Answer:
@@ -571,7 +723,17 @@ def answer_of(item: Any, chain: Chain) -> Answer:
     if item.get('rationale'):
         problems.append('a cell-names row has no note: put the reason in `note` for this run, '
                         'or drop `rationale`')
-    return Answer(problems, english, es)
+    kept: str | None = None
+    note = str(item.get('note') or '').strip()
+    if es == english and not note.lower().startswith(HELD_NOTE):
+        kept = (note[len(KEPT_NOTE):] if note.lower().startswith(KEPT_NOTE) else note).strip()
+        if not kept:
+            problems.append(f'an answer that keeps the English says why in `note` '
+                            f'("{KEPT_NOTE} <why>"), or "{HELD_NOTE} <question>" while it waits '
+                            'on the owner')
+        elif any(c in kept for c in '\t\r\n'):
+            problems.append('a kept note holds no tab and no line break')
+    return Answer(problems, english, es, kept)
 
 
 def lasting_lines(chain: Chain, rows: Sequence[Row]) -> list[Problem]:
@@ -592,17 +754,25 @@ def parts_judged(chain: Chain, rows: Sequence[Row], answered: Collection[str]) -
 
 def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int, bool]:
     """Judge a batch of `cells` items against the layer's table and, unless a
-    dry run, write the table; the exit code and whether it wrote."""
+    dry run, write the table and the `cell-names-kept` file; the exit code
+    and whether it wrote. An English answer keeps its cell in the kept file
+    with its note, save one that waits (`HELD_NOTE`); a Spanish one, or a
+    held one, drops its cell's kept row."""
     name = chain.path.name
     try:
         before = chain.rows()
+        kept = chain.kept_cells()
     except cell_table.Refused as refused:
         for line in refused.lines:
             print(f'batch: FAIL {line}', file=sys.stderr)
         return 1, False
+    except ValueError as error:
+        print(f'batch: FAIL {error}', file=sys.stderr)
+        return 1, False
     table = {row.english: row.spanish for row in before}
-    failed = noops = 0
-    answered: dict[str, str] = {}
+    kept_now = {row.values[0]: row.note for row in kept.rows.values()}
+    failed = 0
+    answered: dict[str, Answer] = {}
     for item in items:
         answer = answer_of(item, chain)
         where = f"{CELLS_TYPE}:{item.get('id') if isinstance(item, dict) else item!r}"
@@ -614,14 +784,20 @@ def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int
                 print(f'batch: FAIL {where}: {problem}', file=sys.stderr)
             if not args.force or not answer.spanish or not answer.english:
                 continue
-        answered[answer.english] = answer.spanish
+        answered[answer.english] = answer
     edits: dict[str, str | None] = {}
-    for english, spanish in answered.items():
-        target = None if spanish == english else spanish
-        if table.get(english) == target:
-            noops += 1
-        else:
+    kept_edits: dict[str, str | None] = {}
+    spelled = {engine_fold(cell): cell for cell in kept_now}
+    for english, answer in answered.items():
+        target = None if answer.spanish == english else answer.spanish
+        if table.get(english) != target:
             edits[english] = target
+        held_as = spelled.get(engine_fold(english))
+        keep = answer.kept if answer.spanish == english else None
+        if (kept_now[held_as] if held_as is not None else None) != keep:
+            kept_edits[english] = keep
+    changing = set(edits) | set(kept_edits)
+    noops = len(answered) - len(changing)
     after = dict(table)
     for english, spanish in edits.items():
         if spanish is None:
@@ -632,7 +808,7 @@ def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int
     labelled = [Row(row.english, row.spanish, f'{name}:{row.english}') for row in before]
     had = {problem.line() for problem in lasting_lines(chain, labelled)}
     found = [p for p in lasting_lines(chain, rows) if p.line() not in had]
-    judged = parts_judged(chain, rows, answered)
+    judged = parts_judged(chain, rows, {english: a.spanish for english, a in answered.items()})
     for problem in [*found, *judged.problems]:
         failed += 1
         print(f'batch: FAIL {problem.line()}', file=sys.stderr)
@@ -647,20 +823,34 @@ def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int
             print(f'{name}: - {english}\t{table[english]}')
         if spanish is not None:
             print(f'{name}: + {english}\t{spanish}')
+    kept_file = chain.layout.place(chain.layer, KEPT_PART).name
+    kept_after = dict(kept_now)
+    for english, note in kept_edits.items():
+        held_as = spelled.get(engine_fold(english))
+        if held_as is not None:
+            print(f'{kept_file}: - {held_as}\t{kept_after.pop(held_as)}')
+        if note is not None:
+            kept_after[english] = note
+            print(f'{kept_file}: + {english}\t{note}')
+    if kept_edits:
+        print(f'{kept_file} -{sum(1 for e in kept_edits if engine_fold(e) in spelled)} '
+              f'+{sum(1 for n in kept_edits.values() if n is not None)} rows')
     counts = f'{name} -{gone} +{added} rows'
     if failed and not args.force:
         print(f'batch apply: {failed} items fail; nothing written', file=sys.stderr)
         return 1, False
     if args.dry_run:
         # tools/runs/run_loop.py#DRY_LINE reads this line's shape.
-        print(f'batch apply: {len(edits)} items would change, {noops} no-ops, {failed} '
+        print(f'batch apply: {len(changing)} items would change, {noops} no-ops, {failed} '
               f'warnings, {counts} (dry run)')
         return 0, False
     if edits:
         write_table(chain, rows)
-    print(f'batch apply: {len(edits)} cells in the table of {chain.layer}, {noops} no-ops, '
+    if kept_edits:
+        write_kept(chain, kept_after)
+    print(f'batch apply: {len(changing)} cells in the table of {chain.layer}, {noops} no-ops, '
           f'{failed} warnings, {counts}')
-    return 0, bool(edits)
+    return 0, bool(changing)
 
 
 def header(chain: Chain) -> list[str]:
@@ -691,6 +881,29 @@ def write_table(chain: Chain, rows: Sequence[Row]) -> None:
         comments = header(chain)
         path.parent.mkdir(parents=True, exist_ok=True)
     body = [f'{row.english}\t{row.spanish}' for row in sorted(rows, key=lambda r: r.english)]
+    path.write_text(''.join(line + '\n' for line in [*comments, *body]), encoding='utf-8')
+
+
+def write_kept(chain: Chain, rows: Mapping[str, str]) -> None:
+    """The layer's `cell-names-kept` file with `rows` (cell -> note),
+    sorted by the cell, its leading comment kept (a new file's says what
+    it is and names the columns); with no row, no file."""
+    path = chain.layout.place(chain.layer, KEPT_PART)
+    if not rows:
+        path.unlink(missing_ok=True)
+        return
+    comments = ['# The cells of this layer that keep their English name, each with why',
+                '# (tools/mods/cells.py#kept_problems). `batch apply` of a `cells`',
+                "# batch writes it from each English answer's note.",
+                '# ' + '\t'.join(KEPT_COLUMNS)]
+    if path.exists():
+        lines = path.read_text(encoding='utf-8').splitlines()
+        lead = 0
+        while lead < len(lines) and lines[lead].lstrip().startswith('#'):
+            lead += 1
+        comments = lines[:lead] or comments
+    path.parent.mkdir(parents=True, exist_ok=True)
+    body = [f'{cell}\t{rows[cell]}' for cell in sorted(rows)]
     path.write_text(''.join(line + '\n' for line in [*comments, *body]), encoding='utf-8')
 
 

@@ -76,6 +76,7 @@ KEEPS: dict[str, KeepShape | None] = {
     'format-reviewed': KeepShape((0,)),
     'clash-keep': KeepShape((1,)),
     'unseen-keep': KeepShape((0,), rtype='Script'),
+    'hold-keep': KeepShape((0,), rtype='Script'),
     # `who` is a speaker id or a Spanish topic id: the row shows on that
     # Npc or Dialogue record, not on each line of the group.
     'twins-keep': KeepShape((1,)),
@@ -89,6 +90,7 @@ KEEPS: dict[str, KeepShape | None] = {
     # A row names a cell by its English name, and the cell's Spanish is a
     # table row, never a record (DEC-0634).
     'cell-parts-keep': None,
+    'cell-names-kept': None,
     # A row names a group of English names under one Spanish name.
     'shared-names-keep': None,
 }

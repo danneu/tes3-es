@@ -122,10 +122,16 @@ and **Rule** (the log entry that holds the why).
   parts judged. A mod layer's `cells` batch (`tools/mods/cells.py#judge`)
   holds the rows it would write to these rules in its dry run: the whole
   table's, save findings it had before, and the part rule on the parts of
-  its own cells, among the cells that have a row or an answer.
+  its own cells, among the cells that have a row or an answer. A test or
+  holding cell (`TR_HOLD_`) takes no row and is judged in no part; a
+  mod layer's door, travel line, AI package, line or script that reaches
+  a holding cell fails (`hold`, `tools/mods/cells.py#hold_problems`).
 - Report: the log counts the cells split otherwise.
 - Fix: edit the row; a rename is a row edit, never a record edit
-  (DEC-0634). A `part` finding takes the part the chain shows.
+  (DEC-0634). A `part` finding takes the part the chain shows. A cell
+  that keeps its English is an English answer in a `cells` batch, which
+  writes its `cell-names-kept` row (cell, note); the row goes stale once
+  the cell is gone or has a row.
 - Keep: `cell-parts-keep.tsv` (cell, part, spanish, note): a cell's part
   that differs in kind (DEC-0631); spanish is the exact part judged, so
   an edit leaves the row stale. A child showing a kept form needs its own
@@ -133,7 +139,10 @@ and **Rule** (the log entry that holds the why).
   forms the ancestors show, the one most of the layer's cells show; if
   they show the part but none of those forms, every row is needed; if
   they do not show it, the layer's commonest (`cell_parts.py#settle`).
-- Rule: TOOL-0630, TOOL-0635, TOOL-0650, TOOL-0686.
+  A script that names a holding cell yet moves no player there is a
+  `hold-keep.tsv` row (script, code, note), the code's fingerprint the
+  finding prints.
+- Rule: TOOL-0630, TOOL-0635, TOOL-0650, TOOL-0686, TOOL-0689.
 
 ### `typecheck`
 

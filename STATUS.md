@@ -144,8 +144,8 @@ OpenMW's loader. Mainland's two factions' ranks are applied.
 Factions adds four names (a door, three marker activators) and no rank.
 Next: plan/261126-1044/C15, Mainland's cell names; its brief,
 `docs/briefs/20261201-c15-cell-names-brief.md`, holds the owner's cell
-rulings and its steps ("The run's order"). Step 1 is in; step 2 (the
-`TR_HOLD_` rule, the `cell-names-kept` file) comes before launch.
+rulings and its steps ("The run's order"). Steps 1 and 2 are in
+(TOOL-0689); the pilot is next.
 
 ## Open owner calls
 

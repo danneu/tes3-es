@@ -112,6 +112,12 @@ PARTS: dict[str, Part] = {
     # Cell name parts that show another Spanish part than the rest of the
     # chain's, each a difference in kind (tools/tree/cell_parts.py, DEC-0631).
     'cell-parts-keep': Part('keep/cell-parts-keep.tsv'),
+    # A mod layer's own cells that keep their English name, each with why
+    # (tools/mods/cells.py#kept_problems).
+    'cell-names-kept': Part('keep/cell-names-kept.tsv'),
+    # A mod layer's scripts that name a holding cell yet move no player
+    # there, each pinned with why (tools/mods/cells.py#hold_problems).
+    'hold-keep': Part('keep/hold-keep.tsv'),
     'ratchet': Part('keep/ratchet.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),

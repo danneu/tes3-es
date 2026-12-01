@@ -170,11 +170,13 @@ def read_keeps(layout: Tree, layer: str) -> keeps.Keeps:
 
 
 def chain_cells(layout: Tree, layer: str, english: Sequence[dict[str, object]],
-                mod: Sequence[dict[str, object]] | None) -> list[Cell]:
+                mod: Sequence[dict[str, object]] | None,
+                names: Sequence[tuple[str, str]] | None = None) -> list[Cell]:
     """Every cell of the layer's chain with its owner and shown name
-    (`chain_names`), as the chain's tables show it."""
+    (`chain_names`, unless the caller has them), as the chain's tables
+    show it."""
     from tools.tree import cell_table
-    found = chain_names(layout, layer, english, mod)
+    found = names if names is not None else chain_names(layout, layer, english, mod)
     shown = cell_table.shown_names(layer, [name for _owner, name in found])
     return [Cell(owner, name, value) for (owner, name), value in zip(found, shown)]
 
@@ -184,8 +186,11 @@ def chain_names(layout: Tree, layer: str, english: Sequence[dict[str, object]],
     """(owner, English name) of every cell of the layer's chain: the
     masters' (`english`, in load order), then each mod ancestor's English
     mod's, then the layer's own English mod's (`mod`). Each name belongs to
-    the first that names it, folded. Apart from `chain_cells` so a batch
-    can show the names through rows it has not written yet."""
+    the first that names it, folded. A test or holding cell takes no row
+    (tools/mods/cells.py#no_row), so it is left out. Apart from
+    `chain_cells` so a batch can show the names through rows it has not
+    written yet."""
+    from tools.mods import cells as mod_cells
     from tools.mods import source as mod_source
     from tools.tree import cell_names
     owners: list[tuple[str, Iterable[str]]] = [(layout.root_id, [
@@ -199,6 +204,8 @@ def chain_names(layout: Tree, layer: str, english: Sequence[dict[str, object]],
     found: list[tuple[str, str]] = []
     for owner, names in owners:
         for name in names:
+            if mod_cells.no_row(name):
+                continue
             if name.lower() not in seen:
                 seen.add(name.lower())
                 found.append((owner, name))
@@ -206,10 +213,12 @@ def chain_names(layout: Tree, layer: str, english: Sequence[dict[str, object]],
 
 
 def check(layout: Tree, layer: str, english: Sequence[dict[str, object]],
-          mod: Sequence[dict[str, object]] | None = None) -> Judgment:
+          mod: Sequence[dict[str, object]] | None = None,
+          names: Sequence[tuple[str, str]] | None = None) -> Judgment:
     """The gate's part rules on the layer (`judge`), its chain read from
     the tree; `english` is the masters' records, `mod` the layer's own
-    English mod's when it is a mod layer."""
-    cells = chain_cells(layout, layer, english, mod)
+    English mod's when it is a mod layer, `names` its `chain_names` when
+    the caller has them."""
+    cells = chain_cells(layout, layer, english, mod, names)
     kept = {item.id: read_keeps(layout, item.id) for item in layout.ancestry(layer)}
     return judge(cells, layer, kept)

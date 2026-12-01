@@ -11,7 +11,8 @@ the strings, so a list is never older than the store:
            (`--layer <mod layer>`), or with --counts their counts. The kind
            `cell`, which lists alone, gives the interiors, named exteriors
            and regions the layer's English mod adds, reason `new` with no
-           row of the layer's cell-names table and `own` with one
+           row of the layer's cell-names table, `own` with one and `kept`
+           with a row of its cell-names-kept file
            (tools/mods/cells.py#listing); no generator runs. The
            reasons are short names: new (no core partner), changed (the
            English words differ from core's), format (format-only,
@@ -82,7 +83,7 @@ REASONS: dict[str, str] = {
     generate.CLIP_SPEAKER_SEX: 'speaker-sex', mod_names.ROW: 'name-row',
     mod_names.ANCESTOR_ROW: 'ancestor-name-row', mod_names.CORE_NAME: 'core-name',
     mod_names.RENDERINGS: 'renderings', mod_names.UNSEEN_ROW: 'unseen',
-    mod_names.UNSEEN_TEXT: 'unseen'}
+    mod_names.UNSEEN_TEXT: 'unseen', cells.KEPT: cells.KEPT}
 # The reasons a list selects by default: the strings that need our Spanish.
 NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit', 'voice', 'renderings')
 COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',
