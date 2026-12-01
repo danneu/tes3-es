@@ -145,7 +145,10 @@ Factions adds four names (a door, three marker activators) and no rank.
 Next: plan/261126-1044/C15, Mainland's cell names; its brief,
 `docs/briefs/20261201-c15-cell-names-brief.md`, holds the owner's cell
 rulings and its steps ("The run's order"). Steps 1 and 2 are in
-(TOOL-0689); the pilot is next.
+(TOOL-0689), and apply now fails an untouched prewrite note or a
+half-English answer (TOOL-0691); the pilot's 16 chunks
+(`tmp/batches/c15-tr-cells-pilot.*`) are cut and prewritten, its run is
+next.
 
 ## Open owner calls
 

@@ -23,10 +23,13 @@ from tools.tree import cell_names
 Record = dict[str, Any]
 CORE_ROWS = {'Balmora, Guild of Mages': 'Balmora, Gremio de Magos',
              'Ald Velothi, Lower Level': 'Ald Velothi, Nivel Inferior',
+             'Gnisis, Lower Level': 'Gnisis, Nivel Inferior',
              'Abaelun Mine': 'Mina Abaelun', 'Koal Mine': 'Mina Koal',
              "Aryni's House": 'Casa de Aryni', "Bero's House": 'Casa de Bero',
              'Abandoned Shipwreck': 'Naufragio Abandonado'}
 MAINLAND = ['Narsis, Guild of Mages', 'Narsis, Lower Level', 'Halit Mine', "Fevil's House"]
+# The words the stand-in Spanish dictionary knows.
+SPANISH = {'general', 'nivel', 'inferior'}
 
 
 def door(target: str) -> Record:
@@ -53,7 +56,9 @@ class CellBatch(unittest.TestCase):
         self.addCleanup(override.__exit__, None, None, None)
         # The fixture has no term store.
         for name, value in (('tools.terms.glossary.term_reasons', lambda *_a: []),
-                            ('tools.mods.cells.term_forms', lambda *_a: {})):
+                            ('tools.mods.cells.term_forms', lambda *_a: {}),
+                            ('tools.checks.spell.ask', lambda words: {
+                                w for w in words if w.lower() not in SPANISH})):
             patcher = patch(name, value)
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -246,9 +251,10 @@ class CellBatch(unittest.TestCase):
                          ['script mover names no holding cell with that code: delete the row'])
 
     def test_an_english_answer_is_kept_with_its_note_and_listed_as_kept(self) -> None:
-        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'}))
-        self.assertEqual(code, 1)
-        self.assertIn('says why in `note`', said)
+        for note in ('', 'a Dunmer name'):
+            code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'}, note=note))
+            self.assertEqual(code, 1)
+            self.assertIn('says why in a note starting "kept: <why>"', said)
         code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'},
                                               note='kept: a Dunmer name'))
         self.assertEqual(code, 0, said)
@@ -280,6 +286,40 @@ class CellBatch(unittest.TestCase):
         self.assertIn("stale cell-names-kept.tsv:2 -- 'Halit Mine' has a Spanish row", said)
         self.assertIn("stale cell-names-kept.tsv:3 -- 'Gone Cell' names no cell", said)
 
+    def test_an_english_word_left_past_the_first_part_fails(self) -> None:
+        fx.write_source(self.tree, 'tr', [*self.mainland, fx.interior('Narsis, Lower Deck', [])])
+        # The rows drop "Lower" twice and never keep it; no row has "Deck".
+        code, said = self.apply(self.answered({'Narsis, Lower Deck': 'Narsis, Cubierta Lower'}),
+                                '--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn("cells:'Narsis, Lower Deck': 'Lower' stays English past the first part", said)
+        code, said = self.apply(self.answered({'Narsis, Lower Deck': 'Narsis, Lower Deck'},
+                                              note='kept: a name'), '--dry-run')
+        self.assertIn("'Lower' stays English", said)
+        for answer in ('Narsis, Cubierta Inferior', 'Narsis, Cubierta Deck'):
+            code, said = self.apply(self.answered({'Narsis, Lower Deck': answer}), '--dry-run')
+            self.assertEqual(code, 0, said)
+        # A held answer waits; a word Spanish has too passes.
+        self.assertEqual(self.apply(self.answered({'Narsis, Lower Deck': 'Narsis, Lower Deck'},
+                                                  note='held: ask'), '--dry-run')[0], 0)
+        SPANISH.add('lower')
+        self.addCleanup(SPANISH.discard, 'lower')
+        code, said = self.apply(self.answered({'Narsis, Lower Deck': 'Narsis, Cubierta Lower'}),
+                                '--dry-run')
+        self.assertEqual(code, 0, said)
+
+    def test_a_named_holding_cell_takes_no_row_and_its_reach_is_gated(self) -> None:
+        mover = fx.script('saylenus', 'PositionCell 0 0 0 0 SaylenusHoldingCell')
+        fx.write_source(self.tree, 'tr', [*self.mainland, fx.interior('SaylenusHoldingCell', []),
+                                          mover])
+        self.assertNotIn('SaylenusHoldingCell',
+                         [r['english'] for r in strings.read_tsv(self.listed())])
+        self.assertTrue(cells.no_row('SaylenusHoldingCell'))
+        self.assertFalse(cells.held('SaylenusHoldingCell, Annex'))
+        hold = self.gate('hold')
+        self.assertEqual(len(hold), 1, hold)
+        self.assertIn('script saylenus -- names a holding cell', hold[0])
+
     def test_a_batch_mixing_cells_and_records_is_refused(self) -> None:
         path = self.dir / 'mixed.json'
         path.write_text(json.dumps([{'type': cells.CELLS_TYPE, 'id': 'Halit Mine'},
@@ -298,9 +338,20 @@ class CellBatch(unittest.TestCase):
         self.assertEqual(drafts['Narsis, Guild of Mages']['es_new'], 'Narsis, Gremio de Magos')
         self.assertEqual(drafts['Halit Mine']['es_new'], 'Mina Halit')
         self.assertEqual(drafts["Fevil's House"]['es_new'], 'Casa de Fevil')
-        self.assertIn('kept English as a name', drafts['Narsis']['note'])
+        self.assertIn("first part left English, a name if the brief keeps it, else to "
+                      "translate: 'Narsis'", drafts['Narsis']['note'])
         # A writer's file is never replaced unasked.
         self.assertEqual(self.quiet(cells.main, ['prewrite', '--layer', 'tr', str(chunk)])[0], 1)
+        # An untouched draft fails: someone must own each answer and its note.
+        out = chunk.with_name('c.000.out.json')
+        code, said = self.apply(out, '--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn("cells:'Halit Mine': the note is still the prewrite's", said)
+        self.assertIn("cells:'Narsis': an answer that keeps the English says why", said)
+        owned = [dict(e, note='kept: a Dunmer town' if e['es_new'] == e['id'] else '')
+                 for e in json.loads(out.read_text(encoding='utf-8'))]
+        out.write_text(json.dumps(owned), encoding='utf-8')
+        self.assertEqual(self.apply(out, '--dry-run')[0], 0)
 
     def test_a_pattern_takes_a_name_not_a_word_the_rows_translate(self) -> None:
         drafter = cells.Drafter(CORE_ROWS)

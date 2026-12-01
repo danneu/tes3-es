@@ -49,8 +49,11 @@ TOOL-0686). Every cell of one site (the name before its first ", " or
 
 When a run is prewritten (`python3 -m tools.mods.cells prewrite`), each
 entry already holds a draft from core's part forms and patterns, and its
-note says which parts it kept as a name, filled by a pattern, or left
-English "to translate or keep". Check every part the note names.
+note says which first part it left English (a name only if the rules
+below keep it: a ship of real words translates), which parts a pattern
+filled, and which it left English "to translate or keep". Check every
+part the note names, then replace the note: apply fails one that still
+starts "prewritten:" (TOOL-0691).
 
 For more, run `just ctx` on an NPC the item names, and `just term <English
 or Spanish>` for a settled rendering. `rg` on
@@ -330,7 +333,7 @@ A `cell-names` row has no note, and apply fails an entry that carries
 only. Start it with:
 
 - "kept: <reason>" for an answer equal to the English (rules 3 and 4,
-  a kept ship). Such a cell is recorded in the keep file
+  a kept ship). An English answer with any other note fails apply. Such a cell is recorded in the keep file
   `cell-names-kept` (cell, note), which apply writes from the note
   (owner, Q48; TOOL-0689); `strings list` then reports the cell as
   `kept`.
@@ -371,6 +374,10 @@ pass.
 - No calque: no English word order ("Hlaalu Tesorería"), no "de" chain
   where core puts the name after the head ("Mina Halit").
 - Consistency across the chunk: one English cell word, one Spanish word.
+- No note still starting "prewritten:"; no English word left after the
+  first part (the dry run fails one the chain's rows always translate,
+  such as "Lower" in "Robed Warden, Cubierta Lower", but not one no row
+  has, such as "Hold", nor a first part such as "Robed Warden").
 - No `rationale` field; the dry run passes.
 
 ## The run's order

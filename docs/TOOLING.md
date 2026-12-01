@@ -1983,9 +1983,9 @@ Rejected: more workers (10 and 12 ran in 27.4–29.1 s, no better); pytest-xdist
 
 ## TOOL-0689. Holding cells take no row; kept cell names are recorded (2026-12-01, plan/261126-1044/C15, extends TOOL-0686)
 
-Rule: A `TR_HOLD_` cell, like a test cell, takes no `cell-names` row and is not listed (`tools/mods/names.py#NO_ROW_CELLS`). A mod layer's `cell-names` gate fails a door, travel line, AI package, cell filter, result script or script that reaches one, save a script its `hold-keep` file pins (`tools/mods/cells.py#hold_problems`). A `cells` batch's English answer writes its `cell-names-kept` row with its note ("held:" writes none); `list` reports the cell as `kept`; a row whose cell is gone or has a row is stale.
+Rule: A `TR_HOLD_` cell, or one `tools/mods/names.py#HOLD_NAMED` names, like a test cell, takes no `cell-names` row and is not listed (`tools/mods/cells.py#no_row`). A mod layer's `cell-names` gate fails a door, travel line, AI package, cell filter, result script or script that reaches one, save a script its `hold-keep` file pins (`tools/mods/cells.py#hold_problems`). A `cells` batch's English answer writes its `cell-names-kept` row with its note ("held:" writes none); `list` reports the cell as `kept`; a row whose cell is gone or has a row is stale.
 
-Why: The owner's rulings of 2026-12-01 (Q45, Q48). Mainland has 116 holding cells, and one script places a creature in one; no record of the set leads a player in. A kept name had no record outside a run's notes.
+Why: The owner's rulings of 2026-12-01 (Q45, Q48). Mainland has 116 holding cells, and one script places a creature in one; no record of the set leads a player in. Unprefixed SaylenusHoldingCell holds only its NPC. A kept name had no record outside a run's notes.
 
 Rejected: a keep row per holding cell; holding cells in the cell batches; reusing `unseen-keep`, whose rows mean another thing.
 
@@ -1996,3 +1996,11 @@ Rule: On a mod layer, a real `batch apply-each` (which `just run finish --apply`
 Why: Each file that wrote loaded the layer again, one generator run per chunk. Re-applying Mainland's 118 people chunks took 701 s; now 28 s, with the same names table.
 
 Rejected: judging only the files' changed items for overlap, which misses a no-op that a write would turn; merging cell batches, whose rows are judged among each other.
+
+## TOOL-0691. A cell answer owns its note and its words (2026-12-01, plan/261126-1044/C15, extends TOOL-0689)
+
+Rule: `cells` apply fails an entry whose note still starts "prewritten:", and an English answer whose note starts neither "kept:" nor "held:". It fails an answer keeping, past its first part, a word of its English that the chain's parts always drop, unless hunspell's es_ES knows it (`tools/mods/cells.py#english_left`). A prewrite note calls a first part it leaves English a name only if the brief keeps it.
+
+Why: The C15 pilot's untouched drafts passed the dry run, each English draft becoming a kept row; "Robed Warden, Lower Deck" passed half English; the notes told writers to keep ships DEC-0674 translates.
+
+Rejected: judging the first part, where kept names stand ("TEM General Symmachus"); a fixed list of cell words, which the rows already hold; checking words Spanish shares ("General").

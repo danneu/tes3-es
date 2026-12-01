@@ -280,7 +280,7 @@ def mod_lasting(rows: Sequence[Row], english: Sequence[Record], mod: Sequence[Re
         if no_row(low):
             problems.append(Problem("key", row.where, (
                 f"{row.english!r} is a test or holding cell, which no player enters: it "
-                "takes no row (tools/mods/names.py#NO_ROW_CELLS)")))
+                "takes no row (tools/mods/cells.py#no_row)")))
         elif low in masters:
             problems.append(Problem("key", row.where, (
                 f"{row.english!r} is the masters' {masters[low]!r}: core's .cel loads first "

@@ -121,7 +121,13 @@ TEST_CELLS = 't_test'
 # storage for cells not yet placed, which no door, travel line, AI package,
 # line filter or script reaches (TOOL-0689, tools/mods/cells.py#hold_problems).
 HOLD_CELLS = 'tr_hold_'
-# The cells that never take a `cell-names` row: no player stands in one.
+# Holding cells named without that prefix, folded, each matched whole: the
+# same rules hold them (tools/mods/cells.py#held). SaylenusHoldingCell is
+# where TR_m4_NPC_Saylenus_Ramaril moves its own NPC under OpenMW; nothing
+# leads a player in.
+HOLD_NAMED: tuple[str, ...] = ('saylenusholdingcell',)
+# The prefixes of the cells that never take a `cell-names` row: no player
+# stands in one (tools/mods/cells.py#no_row adds HOLD_NAMED).
 NO_ROW_CELLS: tuple[str, ...] = (TEST_CELLS, HOLD_CELLS)
 # The meshes the game never draws, folded with `\` (`mesh_key`): a record of
 # one placed in a cell stays unseen (DEC-0662). Add one only once its file is

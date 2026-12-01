@@ -12,7 +12,7 @@ tools/tree/cell_names.py). This module gives those rows the batch path a
            strings TSV: type `Cell` or `Region`, reason `new` with no row of
            the layer, `own` with one, `kept` with a row of its
            `cell-names-kept` file. A console-only test cell and a
-           developer's holding cell (tools/mods/names.py#NO_ROW_CELLS) are
+           developer's holding cell (`no_row`) are
            left out and take no row: no door leads into them (DEC-0662),
            which `hold_problems` holds the holding cells to.
   extract  `batch extract` (or `strings units`, which `just run prepare
@@ -29,15 +29,18 @@ tools/tree/cell_names.py). This module gives those rows the batch path a
            for a run with `prewritten: true`: a part the rows show one way
            takes that form, a part of the shape of a row's part ("X Mine" as
            "Mina X") takes its pattern, and the rest stays English, named in
-           the entry's note for the verifier.
+           the entry's note for the verifier. The note starts
+           "prewritten:", which apply fails, so someone owns each answer.
   apply    `batch apply` of a file of `cells` items (`judge`): `es_new`
            becomes the cell's row, and an answer equal to the English
            deletes the row or writes none, as a cell that keeps its name has
            no row; it keeps the cell in the layer's `cell-names-kept` file
-           (cell, note) with its `note`, less a leading "kept:", which it
-           needs. One whose note starts "held:" waits on the owner and
-           writes neither; a Spanish answer drops the cell's kept row. The
-           gate fails a kept row whose cell is gone or has a row
+           (cell, note) with its `note`, less the leading "kept:" it needs.
+           One whose note starts "held:" waits on the owner and writes
+           neither; any other note fails. A Spanish answer drops the cell's
+           kept row. An answer fails that keeps, past its first part, an
+           English word the chain's rows always translate and Spanish lacks
+           (`english_left`). The gate fails a kept row whose cell is gone or has a row
            (`kept_problems`). The edited table must pass the `cell-names` gate's rules
            on what the batch touches: format, key, value, order and shown on
            the whole table (findings the table had before excepted), and the
@@ -64,6 +67,7 @@ from dataclasses import dataclass, field
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from typing import Any
 
@@ -121,13 +125,23 @@ def no_row(name: object) -> bool:
     """Whether a cell never takes a `cell-names` row: a console-only test
     cell or a developer's holding cell (tools/mods/names.py#NO_ROW_CELLS)."""
     from tools.mods.names import NO_ROW_CELLS
-    return str(name or '').lower().startswith(NO_ROW_CELLS)
+    return str(name or '').lower().startswith(NO_ROW_CELLS) or held(name)
 
 
 def held(name: object) -> bool:
-    """Whether a cell name is a developer's holding cell (`TR_HOLD_...`)."""
-    from tools.mods.names import HOLD_CELLS
-    return str(name or '').lower().startswith(HOLD_CELLS)
+    """Whether a cell name is a developer's holding cell: `TR_HOLD_...`, or
+    one of tools/mods/names.py#HOLD_NAMED."""
+    from tools.mods.names import HOLD_CELLS, HOLD_NAMED
+    low = str(name or '').lower()
+    return low.startswith(HOLD_CELLS) or low in HOLD_NAMED
+
+
+def names_held(line: str) -> bool:
+    """Whether a line of code names a holding cell (`held`)."""
+    from tools.mods.names import HOLD_CELLS, HOLD_NAMED
+    low = line.lower()
+    return HOLD_CELLS in low or any(re.search(r'(?<!\w)' + re.escape(name) + r'(?!\w)', low)
+                                    for name in HOLD_NAMED)
 
 
 # --- holding cells ---------------------------------------------------------------
@@ -142,10 +156,10 @@ def hold_problems(source: Sequence[Record], kept: keeps.Keeps) -> list[Problem]:
     one that places an item in it, is a row of the layer's `hold-keep` file
     (`HOLD_COLUMNS`), pinned to the fingerprint of its code as `unseen-keep`
     pins one (tools/mods/names.py#script_problems); a row that pins no such
-    script is stale. Each layer judges its own records, and the prefix
-    alone marks a holding cell, so the gates of a set's layers cover every
-    plugin it loads."""
-    from tools.mods.names import HOLD_CELLS, code_lines
+    script is stale. Each layer judges its own records, and the name alone
+    marks a holding cell, so the gates of a set's layers cover every plugin
+    it loads."""
+    from tools.mods.names import code_lines
     from tools.mods.source import fingerprint
     out: list[Problem] = []
     used: set[keeps.Key] = set()
@@ -178,13 +192,12 @@ def hold_problems(source: Sequence[Record], kept: keeps.Keeps) -> list[Problem]:
             if held(rec.get('speaker_cell')):
                 out.append(Problem('hold', f'line {rec.get("id")}', 'its cell filter names the '
                                    f'holding cell {rec["speaker_cell"]!r}'))
-            if any(HOLD_CELLS in line.lower()
-                   for line in code_lines(str(rec.get('script_text') or ''))):
+            if any(names_held(line) for line in code_lines(str(rec.get('script_text') or ''))):
                 out.append(Problem('hold', f'line {rec.get("id")}',
                                    'its result script names a holding cell'))
         elif kind == 'Script':
             code = code_lines(str(rec.get('text') or ''))
-            if not any(HOLD_CELLS in line.lower() for line in code):
+            if not any(names_held(line) for line in code):
                 continue
             sid = str(rec.get('id', ''))
             digest = fingerprint(code)
@@ -222,6 +235,9 @@ KEPT_COLUMNS: tuple[str, ...] = ('cell', 'note')
 # The note prefix of an English answer that waits on an owner call: no row.
 HELD_NOTE = 'held:'
 KEPT_NOTE = 'kept:'
+# The note prefix `prewrite` gives a draft; a writer or verifier who owns
+# the answer replaces the note, so apply fails one still carrying it.
+PREWRITTEN_NOTE = 'prewritten:'
 
 
 def read_kept(layout: Tree, layer: str) -> keeps.Keeps:
@@ -536,7 +552,9 @@ class Drafter:
         self.forms = part_forms(shown)
         found: dict[tuple[str, str], Counter[str]] = {}
         # Folded word -> how often a row keeps it, less how often it does not.
-        self.kept: Counter[str] = Counter()
+        keeps, drops = word_uses(shown)
+        self.kept: Counter[str] = Counter({word: keeps[word] - drops[word]
+                                           for word in {*keeps, *drops}})
         for english, spanish in shown.items():
             mine, theirs = parts(english), parts(spanish)
             if len(mine) != len(theirs):
@@ -546,8 +564,6 @@ class Drafter:
                 if len(pieces) > 1 and len(pieces) == len(theirs_pieces):
                     for piece, form in zip(pieces, theirs_pieces):
                         self.forms.setdefault(engine_fold(piece), Counter())[form] += 1
-                for word in set(WORD.findall(en)):
-                    self.kept[engine_fold(word)] += 1 if whole(word).search(es) else -1
                 for joint, head, tail in self.splits(en):
                     if len(whole(head).findall(es)) == 1:
                         found.setdefault((joint, engine_fold(tail)), Counter())[
@@ -632,6 +648,22 @@ def whole(text: str) -> re.Pattern[str]:
     return re.compile(r'(?<![\w-])' + re.escape(text) + r'(?![\w-])')
 
 
+def word_uses(shown: Mapping[str, str]) -> tuple[Counter[str], Counter[str]]:
+    """Folded English word -> how many of the rows `shown` keep it, and how
+    many drop it, counted per ", " part, from each row that splits into as
+    many parts in Spanish."""
+    keeps: Counter[str] = Counter()
+    drops: Counter[str] = Counter()
+    for english, spanish in shown.items():
+        mine, theirs = parts(english), parts(spanish)
+        if len(mine) != len(theirs):
+            continue
+        for en, es in zip(mine, theirs):
+            for word in set(WORD.findall(en)):
+                (keeps if whole(word).search(es) else drops)[engine_fold(word)] += 1
+    return keeps, drops
+
+
 def term_forms(layer: str) -> dict[str, str]:
     """Folded English form -> the preferred Spanish of each term of the
     layer's scope whose Spanish starts with a capital, as a cell's part
@@ -647,17 +679,20 @@ def term_forms(layer: str) -> dict[str, str]:
 
 
 def draft_note(draft: Draft) -> str:
-    """The note a prewritten entry carries for its verifier."""
+    """The note a prewritten entry carries for its verifier, who replaces
+    it (`PREWRITTEN_NOTE`). A first part left as it is may be real words,
+    a ship's name among them, so the note leaves keeping it to the brief."""
     if not draft.open and not draft.patterned and not draft.named:
-        return 'prewritten: every part as the chain\'s rows show it'
+        return PREWRITTEN_NOTE + ' every part as the chain\'s rows show it'
     said = []
     if draft.named:
-        said.append('kept English as a name: ' + '; '.join(map(repr, draft.named)))
+        said.append('first part left English, a name if the brief keeps it, else to '
+                    'translate: ' + '; '.join(map(repr, draft.named)))
     if draft.patterned:
         said.append('by a pattern of the rows: ' + '; '.join(map(repr, draft.patterned)))
     if draft.open:
         said.append('left English, to translate or keep: ' + '; '.join(map(repr, draft.open)))
-    return 'prewritten: ' + '. '.join(said)
+    return PREWRITTEN_NOTE + ' ' + '. '.join(said)
 
 
 def prewrite(chain: Chain, chunks: Sequence[Path], force: bool = False) -> int:
@@ -725,15 +760,53 @@ def answer_of(item: Any, chain: Chain) -> Answer:
                         'or drop `rationale`')
     kept: str | None = None
     note = str(item.get('note') or '').strip()
-    if es == english and not note.lower().startswith(HELD_NOTE):
-        kept = (note[len(KEPT_NOTE):] if note.lower().startswith(KEPT_NOTE) else note).strip()
+    low = note.lower()
+    if low.startswith(PREWRITTEN_NOTE):
+        problems.append(f'the note is still the prewrite\'s ("{PREWRITTEN_NOTE} ..."): check '
+                        'the draft and write your own note, or none')
+    if es == english and not low.startswith(HELD_NOTE):
+        kept = note[len(KEPT_NOTE):].strip() if low.startswith(KEPT_NOTE) else ''
         if not kept:
-            problems.append(f'an answer that keeps the English says why in `note` '
-                            f'("{KEPT_NOTE} <why>"), or "{HELD_NOTE} <question>" while it waits '
+            problems.append(f'an answer that keeps the English says why in a note starting '
+                            f'"{KEPT_NOTE} <why>", or "{HELD_NOTE} <question>" while it waits '
                             'on the owner')
         elif any(c in kept for c in '\t\r\n'):
             problems.append('a kept note holds no tab and no line break')
     return Answer(problems, english, es, kept)
+
+
+def english_left(chain: Chain, rows: Sequence[Row],
+                 answers: Mapping[str, Answer]) -> dict[str, list[str]]:
+    """English cell -> the English words its answer keeps past its first
+    part: a word of the cell's English that at least TEMPLATE_MIN of the
+    chain's parts (`rows` for the layer's) drop and none keeps, which the
+    Spanish dictionary does not know ("Lower" in "Robed Warden, Cubierta
+    Lower"; "General" is Spanish too). The first part is left out, as it
+    is where a kept name stands. A held answer waits, so it is not judged.
+    Raises ValueError when hunspell cannot answer."""
+    keeps, drops = word_uses(shown_rows(chain, rows))
+    translated = {word for word, count in drops.items() if count >= TEMPLATE_MIN
+                  and not keeps[word]}
+    found: dict[str, list[str]] = {}
+    for english, answer in answers.items():
+        if answer.spanish == english and answer.kept is None:
+            continue
+        tail = parts(answer.spanish)[1:]
+        words = [word for part in parts(english)[1:] for word in WORD.findall(part)
+                 if engine_fold(word) in translated
+                 and any(whole(word).search(piece) for piece in tail)]
+        if words:
+            found[english] = list(dict.fromkeys(words))
+    if not found:
+        return {}
+    from tools.checks import spell
+    try:
+        unknown = spell.ask(sorted({word for words in found.values() for word in words}))
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise ValueError(f'hunspell, which judges a kept English word, failed: {error} '
+                         '(run in the dev shell)') from error
+    return {english: kept for english, words in found.items()
+            if (kept := [word for word in words if word in unknown])}
 
 
 def lasting_lines(chain: Chain, rows: Sequence[Row]) -> list[Problem]:
@@ -785,6 +858,18 @@ def judge(items: list[Any], chain: Chain, args: argparse.Namespace) -> tuple[int
             if not args.force or not answer.spanish or not answer.english:
                 continue
         answered[answer.english] = answer
+    try:
+        left = english_left(chain, before, answered)
+    except ValueError as error:
+        print(f'batch: FAIL {error}', file=sys.stderr)
+        return 1, False
+    for english, words in left.items():
+        failed += 1
+        print(f'batch: FAIL {CELLS_TYPE}:{english!r}: {", ".join(map(repr, words))} stays English '
+              'past the first part, where the chain\'s rows always translate it',
+              file=sys.stderr)
+        if not args.force:
+            del answered[english]
     edits: dict[str, str | None] = {}
     kept_edits: dict[str, str | None] = {}
     spelled = {engine_fold(cell): cell for cell in kept_now}
