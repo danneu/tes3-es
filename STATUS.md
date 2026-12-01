@@ -17,8 +17,7 @@ Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
 Release 0.0.9 is the current one: on 2026-11-13 it went up on GitHub
-(tag `v0.0.9`), the same day as 0.0.8. It changes no game text: its
-notes lead with the OpenMW launcher (TOOL-0638). The owner uploads it
+(tag `v0.0.9`). The owner uploads it
 to Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core
 zip as the main file and the two mod zips as optional files, and pastes
 in the new description. Every layer shares one version (TOOL-0532).
@@ -105,9 +104,8 @@ fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
 TD's names are done, save its activator chunks, and so are Mainland's
-(RUN-A430 to RUN-A437). Mainland's topics that are names have their ids in
-`layers/tamriel-rebuilt/topics.tsv` (owner, 2026-12-01); its other
-topics wait. TD's 44 `lint` names wait.
+(RUN-A430 to RUN-A437). Mainland's topics with no row in
+`layers/tamriel-rebuilt/topics.tsv` wait. TD's 44 `lint` names wait.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
 headline; her lines follow. Almalexia's is a woman too: lines
 108225223843320129 and 8333139441512538 take "la archimaga"; the
@@ -128,7 +126,7 @@ Boots" and "Ice Spike" are "Botas saltarinas" and "Púa de hielo".
 The editor markers and pinned developer notes are `unseen:` rows
 (TOOL-0672, TOOL-0698), and so are unused Activators. The owner
 has not seen them hidden in game: the proof is the mesh files and
-OpenMW's loader. Mainland's two factions' ranks are applied.
+OpenMW's loader.
 C15, Mainland's cell names, is applied (RUN-A435, RUN-A436;
 `docs/briefs/20261201-c15-cell-names-brief.md`).
 C16's changed records are applied (RUN-A438). Held: Factions' line
@@ -153,9 +151,13 @@ Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 C17's pilot tools are in (TOOL-0702 to TOOL-0704); the pilot has not
 started. It takes `--journal TR_m4_Arv_Metamorphosis`, its second journal
 `TR_m4_Arv_Metamorphosis_a` and `TR_m3_OE_AbductedAmbassador`, `--topic`
-"Atriban Deras", shalk, "S'Khar-ra" and Beds, and `--chunk` 20 or 40. First:
-its topic ids, and the journal-less lines of its speakers (D8). Not built:
-D8's unit plan (the `group` and `block` columns) and coverage proof.
+"Atriban Deras", shalk, "S'Khar-ra" and Beds, and `--chunk` 20 or 40.
+First: the journal-less lines of its speakers (D8). Not
+built: D8's unit plan and coverage proof. Its `bebida` link rows are stale
+until a "drink" line ships. The topic pass declares what linkmap then
+lists: undeclared bebida, ciudad alta, Narsis, Cathay-raht and melena;
+not-carried, "good" first. "The city above" in 1113887382136313904 and
+3075012971680616575 is Old Ebonheart.
 
 ## Open owner calls
 
