@@ -2044,3 +2044,11 @@ Rule: `tools/mods/names.py#HIDDEN_MESHES` lists the base game's `editormarker.ni
 Why: 74 Mainland activators (spawners, sound sources, triggers) use it. The file, the same bytes in Morrowind.bsa and loose, passes TOOL-0672's test: its root's extra data is "MRK" and its one shape is "Tri EditorMarker 0". Only OpenCS turns markers on (`references/openmw/apps/opencs/editor.cpp` calls `setShowMarkers`); the game never does.
 
 Rejected: translating script-only names no player can hover; matching any mesh whose name starts with "editormarker", which no file proof covers.
+
+## TOOL-0699. A workflow's dry run has three ends and its own log (2026-12-01, extends TOOL-0345)
+
+Rule: In `.claude/workflows/translate-batches.js` a writer and a verifier wait for their dry run to exit before they answer, and log it beside their own chunk (`<chunk>.out-dry.log`, `<chunk>.verified-dry.log`). A verifier reports it `passed`, `failed` or `unfinished`; the totals list the failed and the unfinished apart.
+
+Why: In RUN-A437 a verifier answered while its dry run still ran, and the boolean it had to give counted the chunk as failed; the file passes. Agents shared one scratchpad log, and one overwrote another's.
+
+Rejected: rerunning an unfinished dry run in the workflow, which `just run finish` does anyway for every chunk.

@@ -136,7 +136,7 @@ class RunLoopTests(unittest.TestCase):
         return dict(verified=str(self.root / rel) if absolute else rel, accepted=3,
                     corrected=[dict(id='7', reason='r')],
                     disputed=[dict(id='7', es_writer='a', es_verifier='b', reason='taste')] * disputed,
-                    dryrun_ok=True)
+                    dryrun='passed')
 
     def finish(self, *extra: str) -> tuple[int, str, str]:
         out, err = io.StringIO(), io.StringIO()
