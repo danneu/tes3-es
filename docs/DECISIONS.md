@@ -165,7 +165,7 @@ Rejected:
 
 ## DEC-0031. Coined names use Spanish word formation and the English register (2026-09-04)
 
-Rule: A real English word becomes the real Spanish word. A transparent coinage becomes a Spanish coinage on a native pattern: verb+noun ("Matalobos", "Bebehechizos", "Trituraenemigos") or the -era plant suffix ("Pantanera"). "X de Y" is the last resort, and opaque coinages and proper names stay. Glued English compounds open into Spanish ("Colmillo de tormenta"). Match the English register, prefer words every dialect knows, and never swap in a real-world diagnosis.
+Rule: A real English word becomes the real Spanish word. A transparent coinage becomes a Spanish coinage on a native pattern: verb+noun ("Matalobos", "Bebehechizos", "Trituraenemigos") or the -era plant suffix ("Pantanera"). "X de Y" is the last resort, and opaque coinages and proper names stay. Glued English compounds in item names open into Spanish ("Colmillo de tormenta"); a glued place or ship name stays (DEC-0674). A coinage gets a term only when it recurs; a one-off keeps its reason in its row note. Match the English register, prefer words every dialect knows, and never swap in a real-world diagnosis.
 
 Why: the English gets one-word coinages, and a gloss or a wrong real word made the Spanish flatter or wrong.
 
@@ -1750,8 +1750,8 @@ Rejected: keeping every pet name in English, as core first did with Corky; trans
 
 ## DEC-0674. A ship's name of real words is translated; a personal or made-up one stays (2026-11-30)
 
-Rule: In every layer, a ship named with real English words takes Spanish words, capitalized as a proper name ("Fair Helas" is "Bella Helas", "Glinting Moth" "Polilla Centelleante", "Tremor March" "Marcha del Temblor"); a personal, lore or made-up name stays ("Grytewake", "Chun-Ook", "Prince Helseth", "Fortuna"). A prefix such as "TEM" stays. Its article is masculine, for the implied "el barco" ("del Polilla Centelleante", "el Fortuna").
+Rule: In every layer, a ship named with real English words takes Spanish words, capitalized as a proper name ("Glinting Moth" is "Polilla Centelleante", "Tremor March" "Marcha del Temblor"); a personal, lore or made-up name stays, a glued coinage included ("Grytewake", "Ghostrunner", "Chun-Ook", "Fortuna"). A prefix such as "TEM" stays. Its article is masculine, for the implied "el barco" ("del Polilla Centelleante", "el Fortuna").
 
-Why: The owner's ruling of 2026-11-30, after a Fable second opinion, widening DEC-0335's ships to the mods. Core already translates its word-named ships (Flecha, Conato de Falvillo), and an English word left as a name says nothing to a Spanish player. Core's prose is always masculine ("al Columbrete-Élfico", "a bordo del Chun-Ook").
+Why: The owner's ruling of 2026-11-30, widening DEC-0335's ships to the mods. Core already translates its word-named ships (Flecha, Conato de Falvillo), and an English word left as a name says nothing to a Spanish player. Core's prose is always masculine ("al Columbrete-Élfico", "a bordo del Chun-Ook"). Glued coinages: owner, 2026-12-01.
 
 Rejected: keeping every mod ship name in English; "Marca del Temblor" (no record reads "March" as a borderland); "Porrón Albeola" (technical); an article that follows the name's own noun ("de la Polilla Centelleante").

@@ -66,7 +66,7 @@ cites.
 - An English word left in Spanish prose is translated, save DEC-0013's loans (Lord, Lady, ...) and "gólem". (DEC-0013)
 - Prefixes join as the RAE writes them ("vicemariscal"); a typo copied from the English is fixed. (DEC-0331)
 - An English item head takes one Spanish word in every family (Bonemold "de hueso", in prose "pasta de hueso"); a distinct English word keeps its own. (DEC-0016)
-- Coined names: a real word becomes a real word, a transparent coinage a Spanish one on a native pattern, "X de Y" last; opaque coinages and proper names stay; match the register, prefer dialect-neutral words, never a real-world diagnosis. (DEC-0031)
+- Coined names: a real word becomes a real word, a transparent coinage a Spanish one on a native pattern, "X de Y" last; opaque coinages, proper names and glued place or ship names stay; a coinage gets a term only when it recurs; match the register, prefer dialect-neutral words, never a real-world diagnosis. (DEC-0031)
 - Spell, effect and item names are faithful first, one Spanish word per English family word; flame weapons say "de llamas" on every rung, Fire "de fuego". (DEC-0152, DEC-0154, DEC-0156)
 - Spell, creature, NPC, item and book-title forms are their type's terms; prose names a creature as its record; "-lord" is "Señor" before the species. (DEC-0066, DEC-0154, DEC-0155, DEC-0156, DEC-0157)
 - The iron/silver/steel "-slayer" family is `slayer-weapon-suffix.weapon` ("Mandoble"; "-cleaver" Partidora, "-mauler" Almaina).
@@ -128,7 +128,7 @@ cites.
 - Bynames and epithets go by sense, Nord and Argonian ones hyphenated only where the English hyphenates, and one real Spanish word wins over a compound; a gang nickname follows the given name; a personal epithet keeps capitals and the article ("Bronrod el Rugiente"); Breech-Star stays. (DEC-0155, DEC-0335)
 - A name cited in prose follows its record's current name field, even against the table, an English misspelling or an editor id; a name misspelled once in a series takes the series form. (DEC-0052, DEC-0058, DEC-0073, DEC-0299, DEC-0304)
 - A pet named with a plain English word takes a Spanish nickname ("Tiíta", "Corchito"); a given or opaque pet name stays; "the Guar" is a lower-case apposition ("Conchita el guar"). (DEC-0673)
-- A ship named with real English words takes Spanish words as a proper name ("Pato Monja", "Marcha del Temblor"); a personal, lore or made-up ship name stays, as does a prefix such as "TEM"; its article is masculine ("del Polilla Centelleante"). (DEC-0674)
+- A ship named with real English words takes Spanish words as a proper name ("Pato Monja", "Marcha del Temblor"); a personal, lore, made-up or glued ship name stays ("Ghostrunner"), as does a prefix such as "TEM"; its article is masculine ("del Polilla Centelleante"). (DEC-0674)
 - Kept in English, unglossed: Juicedaw, Straw, Darkmoor, Berry, the Barenziah 4 pun names; a pun that cannot carry over is lost, not replaced. "Miner" Arobar is a given name. (DEC-0133, DEC-0303, DEC-0313)
 - "wise woman" follows the English case line by line; Class names stay "Mujer sabia". (DEC-0186)
 - A class keeps one name for all its holders: core's masculine ones for women, a feminine one for men ("Cortesana" for TD's male courtesans). (DEC-0664)

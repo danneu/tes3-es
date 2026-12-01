@@ -267,6 +267,55 @@
       "limitations": []
     },
     {
+      "id": "apartment.place",
+      "english": {
+        "canonical": "Apartment",
+        "aliases": [],
+        "inflections": [
+          "Apartments"
+        ],
+        "sense": "A dwelling inside a larger building, in a cell name and its keys (Narsis, Ahdishni's Apartment; Brevur Heights: Lower Apartments)."
+      },
+      "spanish": {
+        "preferred": "apartamento",
+        "inflections": [
+          "apartamentos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Apartment",
+          "Apartments"
+        ],
+        "forward_spanish_forms": [
+          "apartamento",
+          "apartamentos"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01 (Q42): \"apartamento\", understood in every dialect, and it keeps Apartment apart from Quarters, which DEC-0631 makes \"Aposentos\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "departamento",
+          "reason": "regional (Mexico, Southern Cone), and \"apartamento\" is neutral (DEC-0039)"
+        },
+        {
+          "form": "aposentos",
+          "reason": "is Quarters' word; two English cell words would collapse into one (DEC-0631)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "trickster.set",
       "english": {
         "canonical": "Trickster",
