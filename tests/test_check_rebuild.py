@@ -227,6 +227,29 @@ class RecordedRebuildTests(Chain):
         before = self.built_times()
         self.assert_rebuilt_nothing(self.run_checks(reuse=True), before)
 
+    def test_a_run_without_a_layers_pack_rebuilds_only_its_records(self) -> None:
+        # A mod layer's run reads the records of a layer its `load-order`
+        # reads, never its plugin file, so it has no pack job for it
+        # (runner.py#alone). With that layer stale, the run once refused
+        # to plan: its pack was "no job of the run".
+        self.assertIn('ed2', self.stale(record.PLUGIN))
+        commands = {name: command for name, command in self.commands().items()
+                    if name != 'ed2:pack'}
+        with mock.patch.object(self, 'commands', lambda: commands):
+            receipt = self.run_checks()
+        self.assert_passed(receipt)
+        self.assertIn('ed2', receipt['rebuild']['stale'])
+        self.assertNotIn('ed2', receipt['rebuild']['unpacked'])
+        self.assertIn('record: ed2 is current',
+                      (self.root / 'receipts' / f'run-{self.runs}' / 'ed2:build.stdout.log')
+                      .read_text())
+        self.assertEqual(self.stale(), {})
+        # Its plugin file stays stale until a run that packs it.
+        self.assertEqual(list(self.stale(record.PLUGIN)), ['ed2'])
+        self.assertNotIn('ed2:pack', self.printed)
+        self.assertTrue(self.run_checks()['passed'])
+        self.assertEqual(self.stale(record.PLUGIN), {})
+
     def break_generation(self) -> str:
         """Make every generation fail; return the module's text."""
         path = self.root / 'tools/mods/generate.py'

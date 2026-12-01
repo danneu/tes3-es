@@ -1683,7 +1683,9 @@ class Rebuild:
 
     A product whose record holds is not built again: a layer's `build`
     passes unrun (`Job.skip`) while its records are current, and its
-    `pack` while its plugin file is. For the stale ones, the chain's jobs
+    `pack` while its plugin file is. A layer whose pack is no job of the
+    run has only its records rebuilt: no check of the run reads its plugin
+    file (`after_of`). For the stale ones, the chain's jobs
     are the rebuild's steps (`Job.chain`): they record what they read
     from one chain start, and each layer's `build` and `pack` then seal
     their records and check them (`record_check`). The records' chain
@@ -1743,9 +1745,14 @@ class Rebuild:
         self.lock.enter_context(rebuild.one_at_a_time(layout, lambda text: print(text,
                                                                                flush=True)))
         try:
+            # Only a layer whose pack is a job of the run has its plugin
+            # file made here: a run that reads only a layer's records (a
+            # mod layer's run over a layer its `load-order` reads,
+            # `alone`) leaves the plugin file to the runs that pack it.
+            packs = [layer for layer in self.layers if f'{layer}{SEP}{PACK}' in active]
             with record.one_load():
                 self.stale = rebuild.why_stale(layout, self.layers)
-                self.unpacked = rebuild.why_stale(layout, self.layers, record.PLUGIN)
+                self.unpacked = rebuild.why_stale(layout, packs, record.PLUGIN)
         except BaseException:
             self.lock.close()  # `execute` holds no Rebuild yet to let go of it
             raise
@@ -1783,6 +1790,11 @@ class Rebuild:
         return replace(job, env=rebuild.step_env(base, started, traced), chain=True,
                        then=tuple((command, after) for command in seals))
 
+    def rebuilt(self) -> list[str]:
+        """The layers the run rebuilds, in run order: those whose records
+        are stale, or whose plugin file is and is packed here."""
+        return [layer for layer in self.layers if layer in self.stale or layer in self.unpacked]
+
     def jobs(self, jobs: list[Job]) -> list[Job]:
         """The run's jobs, those of the chains made their steps (class doc)."""
         if not self.layers:
@@ -1793,20 +1805,23 @@ class Rebuild:
         packed = {f'{layer}{SEP}{PACK}' for layer in self.layers if layer not in self.unpacked}
         by_command = {json.dumps(job.command): job.name for job in jobs
                       if job.name in self.pending}
-        for layer, why in self.unpacked.items():
-            print(f'rebuilding {layer}: {why}', flush=True)
-        shallow = [layer for layer in self.unpacked if layer not in self.deep]
+        for layer in self.rebuilt():
+            print(f'rebuilding {layer}: {self.unpacked.get(layer) or self.stale[layer]}',
+                  flush=True)
+        shallow = [layer for layer in self.rebuilt() if layer not in self.deep]
         if shallow:
             self.starts[''] = outputs.clock_ns(self.layout.tmp(shallow[0]))
             traces = record.begin(self.layout, shallow[0])
-            self.plan(rebuild.steps(self.layout, [layer for layer in self.stale
-                                                  if layer in shallow], traces, shallow),
+            self.plan(rebuild.steps(self.layout, [layer for layer in shallow
+                                                  if layer in self.stale], traces,
+                                    [layer for layer in shallow if layer in self.unpacked]),
                       by_command, lambda _name: '')
-        for layer in self.unpacked:
+        for layer in self.rebuilt():
             if layer in self.deep:
                 traces = record.begin(self.layout, layer)
                 self.plan(rebuild.steps(self.layout, [layer] if layer in self.stale else [],
-                                        traces, [layer], with_parents=False),
+                                        traces, [layer] if layer in self.unpacked else [],
+                                        with_parents=False),
                           by_command, lambda name: name if base_name(name) == PACK
                           else f'{name.rpartition(SEP)[0]}{SEP}build')
         self.began = time.time_ns()
@@ -1851,9 +1866,9 @@ class Rebuild:
         self.failed = self.failed or not passed
         if self.pending:
             return
-        if self.unpacked and not self.failed and self.began is not None:
+        if self.rebuilt() and not self.failed and self.began is not None:
             self.seconds = round((time.time_ns() - self.began) / 1e9, 1)
-            print(f"rebuilt {', '.join(self.unpacked)} in {self.seconds}s", flush=True)
+            print(f"rebuilt {', '.join(self.rebuilt())} in {self.seconds}s", flush=True)
         self.lock.close()
 
     def receipt(self) -> JsonObject:
