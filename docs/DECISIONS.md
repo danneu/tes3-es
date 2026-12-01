@@ -1755,3 +1755,11 @@ Rule: In every layer, a ship named with real English words takes Spanish words, 
 Why: The owner's ruling of 2026-11-30, widening DEC-0335's ships to the mods. Core already translates its word-named ships (Flecha, Conato de Falvillo), and an English word left as a name says nothing to a Spanish player. Core's prose is always masculine ("al Columbrete-Élfico", "a bordo del Chun-Ook"). Glued coinages: owner, 2026-12-01.
 
 Rejected: keeping every mod ship name in English; "Marca del Temblor" (no record reads "March" as a borderland); "Porrón Albeola" (technical); an article that follows the name's own noun ("de la Polilla Centelleante").
+
+## DEC-0697. A place's article contracts inside another name (2026-12-01)
+
+Rule: In every layer, a name that cites a place called "El X" or "La X" lowers the article and contracts it ("Llave del Guar Sin Nombre", "Llave de la Emperatriz Katariah", "Libro de registro del Cangrejo de Fango Mágico"). The cell and its sign keep the capital article. A sign that no cell names takes sentence case ("Marcella: herrera experta"); a business with a proper name and no cell keeps its capitals by a `case-exceptions.tsv` row.
+
+Why: The owner's rulings of 2026-12-01, after a Fable second opinion. Core's prose contracts ("del Guar Alado") and ships take "del" (DEC-0674), so a key now matches the line that names its place. DEC-0333 gives capitals only to a sign that names its cell.
+
+Rejected: "Llave de El Guar Sin Nombre", the norm for an article that is part of a name; shop capitals on every banner.

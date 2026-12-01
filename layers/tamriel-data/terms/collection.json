@@ -20200,6 +20200,47 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "rift-hold.place",
+      "english": {
+        "canonical": "Rift Pass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Rift, Skyrim's eastern hold (Books T_BkFaction_ImperialLegionSHOTN, T_Bk_PoliticalHierarchySkySHOTN, T_Bk_TheGrandAllianceSHOTN_V1), and the pass into it (the signs T_Com_SetMw_SignWayRiftPass_02 and _01): \"la Grieta\", \"Paso de la Grieta\". Not a magical rift (\"Oblivion Rift\", Mainland's quest \"The Rift\") nor the Vvardenfell Rift."
+      },
+      "spanish": {
+        "preferred": "la Grieta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Rift Pass"
+        ],
+        "forward_spanish_forms": [
+          "la Grieta"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01, after a Fable second opinion: a one-word name that is a real English word takes the Spanish word, as the Reach is \"el Confín\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Paso de Rift",
+          "reason": "leaves the hold in English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Only \"Rift Pass\" is matched. The bare hold is \"the Rift\" in prose, which English matching (no case) also finds in Mainland's common rifts, so its Spanish in those books is for the writer to keep."
+      ]
     }
   ]
 }

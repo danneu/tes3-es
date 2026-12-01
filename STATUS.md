@@ -113,18 +113,14 @@ takes a tool change that lets `topics` accept a declared same-master
 fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
-The C14 TD names are done, ranks too (RUN-A430), save the activator
-chunks that wait on C15.
-Mainland's names (no Activator, no cell) and people are applied
-(RUN-A431 to RUN-A434). Mainland's topics that are names have their ids in
+The C14 TD names are done, ranks too (RUN-A430), save TD's activator
+chunks, which can run now that C15 is applied.
+Mainland's names are done: people, keys, signs and the rest
+(RUN-A431 to RUN-A434, RUN-A437). Mainland's topics that are names have their ids in
 `layers/tamriel-rebuilt/topics.tsv` (owner, 2026-12-01); its other
 topics wait. Later passes follow the people:
 topic "Cap'n Fentus" is "capitán Fentus", Nibbles (Wood Elves topic)
-"Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 3 moved three
-names a cell's words set to the places set (strings and together rows
-keep them on re-extract): Ruddy Eggs Export Ledger ("Libro de cuentas
-de" + C15's firm name, with its two keys) and the ships Brazen Maiden
-and Whispered Tenet (DEC-0674). Wave 2's held names are in: the quest pass gives TR's journal
+"Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 2's held names are in: the quest pass gives TR's journal
 line 415931 "Gauntlet of Shieldbearing" the armor's "portaescudos", and
 TD and TR prose take "Eldenroot" (TD term `elden-root.place`) and
 "cacica" for a hetwoman (`hetman.title`). Wave 1's rulings bind later passes: an arena is "Coliseo" (term
@@ -134,20 +130,19 @@ muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest
 pass titles journals TR_NecMQ_Destroyer and TR_NecMQ_Schemer "Anilla de
 la Destructora" and "Anilla de la Intrigante"; the topics "Springheel
 Boots" and "Ice Spike" are "Botas saltarinas" and "Púa de hielo".
-Also extracted: `c14-tr-places.000`-`025` (1,040 keys and names of
-a Mainland cell), held for C15's cell rows. Shared English and named sets
-keep one chunk (`tmp/batches/c14-tr.together.tsv`). The editor markers
-and pinned developer notes are `unseen:` rows (TOOL-0672). The owner
+The editor markers and pinned developer notes are `unseen:` rows
+(TOOL-0672, TOOL-0698), and so are unused Activators. The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader. Mainland's two factions' ranks are applied.
 Factions adds four names (a door, three marker activators) and no rank.
-C15, Mainland's cell names, is applied (RUN-A435, RUN-A436).
-Next: re-extract places and Activators
-(`docs/briefs/20261201-c15-cell-names-brief.md` step 5;
-banner TR_m3_DarvonisBanner_06 "Planta de Salmuera"); Brazen Maiden
-topic and book "Doncella Atrevida"; banner tr_m7_narsis_banner_17 and
-the Hackle-Lounge lines "el Salón Palma-lo"; the Mint key and other
-Bonesmith cells' keys.
+C15, Mainland's cell names, is applied (RUN-A435, RUN-A436;
+`docs/briefs/20261201-c15-cell-names-brief.md`).
+Next: TD's activator chunks (the two Rift Pass signs "Paso de la
+Grieta", term `rift-hold.place`) and Factions' four names. Later passes
+follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
+Blades "Cuchillas Vyper", Fighting Chance "Dar Pelea", Shrine of
+Hindsight "Santuario de la retrospección"; the Hackle-Lounge lines "el
+Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 
 ## Open owner calls
 

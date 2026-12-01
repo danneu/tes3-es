@@ -224,6 +224,7 @@ cites.
 - A cell whose English is a bare proper noun keeps it; a generic head noun is translated. Cell names are title case, "de(l) + title-holder" too. (DEC-0187)
 - A cell id covered by an English filter, GetPCCell or ShowMap prefix starts with that prefix's Spanish, then ", <Parte>". Dwemer ruins read "<Nombre>, Ruinas". (DEC-0236)
 - A sign or banner names its cell verbatim, capitals too; a Vivec canton sign takes natural order; enchanter banners say "Encantador", a woman's the feminine; banners naming the place otherwise keep their form. (DEC-0014, DEC-0333)
+- Inside another name a place's article lowers and contracts ("Llave del Guar Sin Nombre"); a sign no cell names is sentence case. (DEC-0697)
 - A cell keeps its master's name in every record and cell value, a mod's own cell its mod's; its Spanish name is its layer's `cell-names.tsv` row the `.cel` shows. No clone, DELETED cell or stub. (DEC-0634, TOOL-0635)
 - Cell forms are fixed in their entries and rows; a cell word must not paint a wrong topic. (DEC-0129, DEC-0333, DEC-0335, DEC-0631)
 - A layer's cells show each English name part (split at ", ") as their chain does, a cell with no row its English; a difference in kind is a `cell-parts-keep` row; a cell split otherwise is not judged. (TOOL-0650)

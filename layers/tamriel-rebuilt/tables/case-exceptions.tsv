@@ -1,0 +1,8 @@
+# Whole names of Tamriel Rebuilt's Spanish that sentence case does NOT touch.
+# Same columns and reader as layers/core/tables/case-exceptions.tsv
+# (tools/edit/sentence_case.py#read_exceptions), whose header explains them.
+# A sign no cell names takes sentence case; a business with a proper name and
+# no cell keeps its capitals by a row here (DEC-0697).
+kind	value	action	reason
+name	La Estela del Zancador	keep	The tavern in Ranyon-ruhn's silt strider tower (banner TR_m1_RR_StriderPub), a business with a proper name and no cell (DEC-0697).
+name	La Posta del Zancador de Ciénagas	keep	The shop in Ranyon-ruhn's silt strider tower (banner TR_m1_RR_StriderShop), a business with a proper name and no cell (DEC-0697).
