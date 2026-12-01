@@ -1747,3 +1747,11 @@ Rule: An animal's name that is a plain English word becomes a natural Spanish ni
 Why: The owner's ruling of 2026-11-30, after a Fable second opinion. DEC-0031 turns a real word into the real word; an English word left as a name says nothing to a Spanish player, and Corky's owner explains his name by the corkbulb he eats.
 
 Rejected: keeping every pet name in English, as core first did with Corky; translating given names ("Pipino", "Wini").
+
+## DEC-0674. A ship's name of real words is translated; a personal or made-up one stays (2026-11-30)
+
+Rule: In every layer, a ship named with real English words takes Spanish words, capitalized as a proper name ("Fair Helas" is "Bella Helas", "Glinting Moth" "Polilla Centelleante", "Tremor March" "Marcha del Temblor", "Bufflehead" "Pato Monja"); a personal, lore or made-up name stays ("Grytewake", "Chun-Ook", "Prince Helseth", "Fortuna"). A prefix such as "TEM" stays.
+
+Why: The owner's ruling of 2026-11-30, after a Fable second opinion, widening DEC-0335's ships to the mods. Core already translates its word-named ships (Flecha, Conato de Falvillo), and an English word left as a name says nothing to a Spanish player.
+
+Rejected: keeping every mod ship name in English; "Marca del Temblor" (no record reads "March" as a borderland); "Porrón Albeola" (technical).
