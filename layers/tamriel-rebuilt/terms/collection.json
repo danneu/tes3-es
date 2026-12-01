@@ -354,7 +354,7 @@
         "canonical": "Baalvayn",
         "aliases": [],
         "inflections": [],
-        "sense": "The ancient Baalvayn armor (TR_m4_Bal_Vunal*), a proper name in apposition."
+        "sense": "The ancient Baalvayn armor (TR_m4_Bal_Vunal*), a proper name in apposition. Its short form \"Baal\" (Coraza Baal de llamas domadas, the address \"Baal-Luaith\") follows the same rule."
       },
       "spanish": {
         "preferred": "Baalvayn",
@@ -424,6 +424,258 @@
       "decision_refs": [
         "DEC-0296"
       ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "keen-eye.byname",
+      "english": {
+        "canonical": "Keen-Eye",
+        "aliases": [],
+        "inflections": [
+          "Keen-Eyed"
+        ],
+        "sense": "A Nord byname of sharp sight (Advarr Keen-Eye, Olfynne Keen-Eyed)."
+      },
+      "spanish": {
+        "preferred": "Ojo-Agudo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Keen-Eye",
+          "Keen-Eyed"
+        ],
+        "forward_spanish_forms": [
+          "Ojo-Agudo"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: hyphenated as the English, the shape of core's \"Eydis Ojo-de-Fuego\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Ojo-Avizor",
+          "reason": "means watchful, not sharp-sighted"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "harvester.byname",
+      "english": {
+        "canonical": "the Harvester",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A byname (Margnir the Harvester, Skolstaag the Harvester): a reaper."
+      },
+      "spanish": {
+        "preferred": "el Segador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "the Harvester"
+        ],
+        "forward_spanish_forms": [
+          "el Segador"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: core's \"Bthuangth's Harvester\" is \"Segadora de Bthuangth\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hidden-paw.title",
+      "english": {
+        "canonical": "Hidden Paw",
+        "aliases": [
+          "Hidden-Paw"
+        ],
+        "inflections": [],
+        "sense": "An office of the Elsweyr Mission (Hidden-Paw Anjirra). Lower case as a rank in prose; it leads her name as a title."
+      },
+      "spanish": {
+        "preferred": "zarpa oculta",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "Zarpa-Oculta",
+            "reason": "the title leading her name (\"Zarpa-Oculta Anjirra\"), hyphenated as the English"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hidden Paw",
+          "Hidden-Paw"
+        ],
+        "forward_spanish_forms": [
+          "zarpa oculta",
+          "Zarpa-Oculta"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: \"zarpa\" as TD's \"Shadow Paw\" \"Zarpa de sombra\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "slayer.byname",
+      "english": {
+        "canonical": "Slayer",
+        "aliases": [
+          "Goblin Slayer",
+          "Crab Slayer"
+        ],
+        "inflections": [],
+        "sense": "A slayer of a kind of foe (Goblin Slayer, the Crab Slayer): \"mata\" + the foe in the plural, one word. Not the bare byname \"the Slayer\" (\"el Aniquilador\")."
+      },
+      "spanish": {
+        "preferred": "matagoblins",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "Matacangrejos",
+            "reason": "the Crab Slayer, Alnas Driln's byname: the same rule for another foe"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Goblin Slayer",
+          "Crab Slayer"
+        ],
+        "forward_spanish_forms": [
+          "matagoblins",
+          "Matacangrejos"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: the family of TD's \"matamagos\" and core's \"Matalobos\", \"Matatrastos\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ambidexterity.quality",
+      "english": {
+        "canonical": "Ambidexterity",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Use of both hands alike (Daedric Hand of Ambidexterity)."
+      },
+      "spanish": {
+        "preferred": "ambidestreza",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ambidexterity"
+        ],
+        "forward_spanish_forms": [
+          "ambidestreza"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: \"ambi-\" + \"destreza\" reads as a skill.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "ambidextrismo",
+          "reason": "sounds clinical"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "zealot.sect",
+      "english": {
+        "canonical": "Zealot",
+        "aliases": [
+          "Zealots of Sheogorath"
+        ],
+        "inflections": [
+          "Zealots"
+        ],
+        "sense": "A member of the Zealots of Sheogorath, a sect (book Zealotry, \"Zelotismo\"). Only the sect: the common noun zealot or zealotry stays \"fanático\", \"fanatismo\", as core has it, and the Fanatics of Vitharn are another group."
+      },
+      "spanish": {
+        "preferred": "zelote",
+        "inflections": [
+          "zelotes"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Zealots of Sheogorath"
+        ],
+        "forward_spanish_forms": [
+          "zelote",
+          "zelotes"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: keeps the sect apart from the Fanatics of Vitharn and from the spell \"Fanatismo\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "fanáticos",
+          "reason": "merges two groups and repeats the spell's name"
+        },
+        {
+          "form": "celo",
+          "reason": "reads as jealousy"
+        }
+      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

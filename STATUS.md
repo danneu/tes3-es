@@ -117,11 +117,11 @@ The C14 TD names are done, ranks too (RUN-A430), save the activator
 chunks that wait on C15. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form.
 Mainland's names (no Activator, no cell) and people are applied
-(RUN-A431 to RUN-A434), save four people held for the owner
-(`tmp/batches/c14-tr-people.held.verified.json`): Dalamus, Salms and
-Rila Uvulas (does core's "Arara Úvulas" accent spread?) and Yrgjol
-Steelfist ("Puño-de-Acero", or unhyphenated by DEC-0155); C15's cell
-"Yrgjol Steelfist's Shack" follows. Later passes follow the people:
+(RUN-A431 to RUN-A434); C15's cell "Yrgjol Steelfist's Shack" takes
+"Puño de Acero". Mainland's topics that are names have their ids in
+`layers/tamriel-rebuilt/topics.tsv` (owner, 2026-12-01); its other
+topics wait. A coinage gets a term only when it recurs (owner,
+2026-12-01). Later passes follow the people:
 topic "Cap'n Fentus" is "capitán Fentus", Nibbles (Wood Elves topic)
 "Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 3 moved three
 names a cell's words set to the places set (strings and together rows
@@ -129,9 +129,9 @@ keep them on re-extract): Ruddy Eggs Export Ledger ("Libro de cuentas
 de" + C15's firm name, with its two keys) and the ships Brazen Maiden
 and Whispered Tenet (DEC-0674). C15 follows
 DEC-0674: cells "TEM Tremor March: Cabin/Hold", topic "Tremor March"
-and key TR_m3_TEM_HoldKey_1 say "Marcha del Temblor"; the Weapon row
-"Sable del estrecho" and the ship's cell "Sable del Estrecho" need one
-case. Wave 2's held names are in: the quest pass gives TR's journal
+and key TR_m3_TEM_HoldKey_1 say "Marcha del Temblor"; cells "TEM
+Saber of the Straits: Cabin/Hold" say "TEM Sable del Estrecho:
+Camarote/Bodega". Wave 2's held names are in: the quest pass gives TR's journal
 line 415931 "Gauntlet of Shieldbearing" the armor's "portaescudos", and
 TD and TR prose take "Eldenroot" (TD term `elden-root.place`) and
 "cacica" for a hetwoman (`hetman.title`). Wave 1's rulings bind later passes: an arena is "Coliseo" (term

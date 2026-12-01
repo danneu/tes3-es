@@ -827,7 +827,7 @@ Spell	Magicka Purge	Purga de magicka
 Spell	Elemental Bolt	Rayo elemental	
 Spell	Mervis Llarel's Bastion	Bastión de Mervis Llarel	
 Spell	Blessing of the Shield	Bendición del escudo	
-Spell	Oh Canah	Oh, canah	
+Spell	Oh Canah	Oh canah	Owner, 2026-12-01: no comma, as the topic "Oh canah"; "oh" before a vocative takes none, and the refrain "Canah, oh canah" reads in one breath.
 Spell	We Still Walk Together	Seguimos caminando juntos	
 Spell	Templar's Frostfist	Puño de hielo templar	Cast by Antigone Calathes, a female Crusader; the adjective "templar" avoids a gendered "del templario".
 Spell	Talos' Blood	Sangre de Talos	
@@ -1122,7 +1122,7 @@ Weapon	Lish gro-Garrok's Axe	Hacha de Lish gro-Garrok
 Weapon	Dull Chitin Dagger	Daga de quitina desafilada	
 Weapon	Axe of Boethiah's Cleaving	Hacha del tajo de Boethiah	Cleaving is the axe's stroke (the axe sacred to Boethiah, quest TR_m1_GO_5); 'tajo' names the cut, as no Spanish noun for 'cleaving' reads in a name.
 Weapon	Woebringer	Siembrapenas	'Sembrar' renders 'bring', as in 'sembrar el dolor'; 'Traepenas' does not read as Spanish.
-Weapon	Saber of the Straits	Sable del estrecho	Named for the ship TEM Saber of the Straits, in whose cabin it lies; Spanish names a sea passage in the singular, 'estrecho'. The English 'the straits' is a common noun (the straits off Althoa and Bal Oyra), so sentence case.
+Weapon	Saber of the Straits	Sable del Estrecho	Named for the ship TEM Saber of the Straits, in whose cabin it lies; Spanish names a sea passage in the singular, 'estrecho'. Owner, 2026-12-01: one name and case for the ship, its topic, cells and this saber; a ship is a unique thing, as "Tormenta Carmesí" (proper-nouns.tsv).
 Weapon	Sparking Imperial Dai-katana	Dai-katana imperial chispeante	
 Weapon	Ravenclaw	Garra de cuervo	
 Weapon	Soulburn	Quemaalmas	
@@ -2685,7 +2685,7 @@ Npc:male	Zish-Kasan	Zish-Kasan
 Npc:male	Dead Burglar	Ladrón muerto	
 Npc:female	Dead Burglar	Ladrona muerta	
 Npc:male	Dead Orc	Orco muerto	
-Npc:male	Drowned Salvager	Buscador de pecios ahogado	A wreck salvager: TR_m3_d_drowned_looter lies in Looted Shipwreck, Lower Level. 'Saqueador' is Dead Looter's word, and 'rescatador' reads as a rescuer.
+Npc:male	Drowned Salvager	Buscador de naufragios ahogado	A wreck salvager: TR_m3_d_drowned_looter lies in Looted Shipwreck, Lower Level. 'Saqueador' is Dead Looter's word, and 'rescatador' reads as a rescuer. Owner, 2026-12-01: 'naufragio' as core's wreck cells, not the peninsular 'pecio'.
 Npc:male	Tortured Dead Vampire	Vampiro torturado y muerto	
 Npc:male	Imperial Battlemage	Mago de combate imperial	
 Npc:female	Imperial Battlemage	Maga de combate imperial	
@@ -12479,3 +12479,7 @@ Npc:male	Velyn Ores	Velyn Ores
 Npc:male	Maphix Ovimus	Maphix Ovimus	
 Npc:male	Nalmis Faveran	Nalmis Faveran	
 Npc:male	Uurathor	Uurathor	
+Npc:male	Dalamus Uvulas	Dalamus Uvulas	Owner, 2026-12-01: a Dunmer surname stays as in English; core's "Arara Uvulas" lost its spelling-pass accent the same day.
+Npc:male	Salms Uvulas	Salms Uvulas	Owner, 2026-12-01: a Dunmer surname stays as in English, as core's "Arara Uvulas".
+Npc:female	Rila Uvulas	Rila Uvulas	Owner, 2026-12-01: a Dunmer surname stays as in English, as core's "Arara Uvulas".
+Npc:male	Yrgjol Steelfist	Yrgjol Puño de Acero	Owner, 2026-12-01: the English byname is one word, so no hyphens (DEC-0155), spaced as "Corazón de Lobo"; Var Iron-Grip's hyphens follow his English.

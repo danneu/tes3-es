@@ -1,0 +1,6 @@
+# Proper nouns of Tamriel Rebuilt's Spanish that keep their capital when
+# names go to sentence case. Same columns and reader as
+# layers/core/tables/proper-nouns.tsv (tools/edit/sentence_case.py#read_proper),
+# which this layer inherits; a row here adds to core's.
+word	category	count	evidence	example	note
+Sable del Estrecho	other	0	phrase	Weapon:Saber of the Straits  Sable del Estrecho	the ship TEM Saber of the Straits and the saber named for it: a ship is one unique thing, so "Estrecho" keeps its capital, as "Tormenta Carmesí" (owner, 2026-12-01)

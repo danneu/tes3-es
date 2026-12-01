@@ -604,9 +604,9 @@ Rejected: "plagado" (not an adjective in this corpus).
 
 ## DEC-0155. NPC labels, bynames and epithets (2026-09-10)
 
-Rule: A generic NPC label is sentence case with the head noun first, and its gender follows the record's female flag ("Profeta soñadora", "Jefa de contrabandistas", "Inocente nórdica"). A Nord, Skaal or Argonian byname is translated by sense, hyphenated where the English hyphenates, each content word capitalized ("Nelix Aliento-de-Mosca", "Sold Cabello-Hermoso"). A gang byname or nickname follows the personal name ("Adren Dardo Negro"); a personal epithet keeps its capitals and takes a lower-case article ("Bronrod el Rugiente"). A given name that upstream misread or misspelt goes back to the English record's ("Broder Garil", "Mebestian Ence"). Each label is a `.npc` term, which holds its reason.
+Rule: A generic NPC label is sentence case with the head noun first, and its gender follows the record's female flag ("Profeta soñadora", "Jefa de contrabandistas"). A Nord, Skaal or Argonian byname is translated by sense, hyphenated where the English hyphenates, each content word capitalized ("Nelix Aliento-de-Mosca"); a one-word English byname takes none ("Yrgjol Puño de Acero"), and one real Spanish word wins over any compound ("Rompeolas", "Trotamundos"). A gang nickname follows the personal name ("Adren Dardo Negro"); a personal epithet keeps its capitals and a lower-case article ("Bronrod el Rugiente"). A given name upstream misspelt goes back to the English ("Broder Garil"). Each label is a `.npc` term.
 
-Why: the sentence-case pass had skipped Npc records, and upstream split bynames into the wrong words, read epithets in the wrong sense and kept English word order.
+Why: upstream split bynames wrongly, misread epithets and kept English word order; the sentence-case pass skipped Npc records. One-word clause: owner, 2026-12-01.
 
 Rejected: English word order ("Dardo Negro Adren"). A capital article ("Bronrod El Rugiente"). Abbreviating to fit ("Herm. Oscura").
 
