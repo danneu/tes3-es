@@ -3,8 +3,9 @@
 The invariant: a receipt row marked `reused_from` means that every file the
 check read (the source of every module it imported, its own entry module
 included), every directory it listed (the import system's included), every
-path it probed, every environment variable it or the runner names, the
-inputs declared below for the programs a trace cannot see (sampled while
+path it probed, the status of every regular file it stat'ed for more
+than its kind (trace.py#fields), every environment variable it or the
+runner names, the inputs declared below for the programs a trace cannot see (sampled while
 the check ran), the programs its commands may start (`programs`), and the
 runner's outside fingerprint are byte-identical to an earlier run in which
 the check executed and passed, or ended as a draft layer's check whose
@@ -47,8 +48,9 @@ declaring their programs' inputs and outputs is cheap); comparing outputs by mod
 time; only content tells). Known gaps, accepted because a release's full run
 bounds them (TOOL-0440): a key holds the runner's environment, not the one a recipe
 exports (sampling the exported one was rejected: the forked and the
-`just` paths export differently), and a declared input changed and
-restored while the check ran passes.
+`just` paths export differently), a declared input changed and
+restored while the check ran passes, and a directory's status counts only
+as its kind and listing (a check that reads a folder's times is unseen).
 """
 from __future__ import annotations
 
@@ -69,7 +71,7 @@ from tools.checks import trace
 JsonObject: TypeAlias = dict[str, Any]
 
 # The entry format; a new one misses every old entry.
-VERSION = 4
+VERSION = 5
 TRACE = 'TES3ES_TRACE'
 
 # Checks never reused, and why: none at present. A check whose programs'
@@ -428,6 +430,9 @@ class Manifest:
     files: set[str] = field(default_factory=set)
     dirs: set[str] = field(default_factory=set)
     probes: set[str] = field(default_factory=set)
+    # Each regular file stat'ed for more than its kind, with what the first
+    # such stat saw (tools/checks/trace.py#fields).
+    stats: dict[str, str] = field(default_factory=dict)
     outputs: set[str] = field(default_factory=set)
     env: set[str] = field(default_factory=set)
 
@@ -532,6 +537,9 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
         result.probes.update(record['probed'])
         for path, how in record['probed'].items():
             observed.setdefault(path, how)
+        for path, how in record.get('stated', {}).items():
+            if not path.startswith(traces):
+                result.stats.setdefault(path, how)
         result.env.update(record['env'])
         result.files.update(record['modules'])
         scratch.update(p + os.sep for p in record.get('scratch', {}))
@@ -540,6 +548,7 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
     if scratch:  # the job's own scratch is never an input
         result.dirs = {d for d in result.dirs if not own(d)}
         result.probes = {p for p in result.probes if not own(p)}
+        result.stats = {p: h for p, h in result.stats.items() if not own(p)}
     for path, stamp in reads.items():
         if scratch and own(path):
             continue
@@ -580,6 +589,13 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
     for probe in sorted(result.probes):
         if trace.probe_now(probe, observed[probe]) != observed[probe]:
             return f'{relative(root, probe)} changed after the check probed it'
+    # A file the job wrote is its own; any other must still have the status
+    # the check saw, as a probe must.
+    result.stats = {p: h for p, h in result.stats.items()
+                    if p not in writes and p not in result.outputs}
+    for path, how in sorted(result.stats.items()):
+        if trace.probe_now(path, how) != how:
+            return f'{relative(root, path)} changed after the check read its status'
     return result
 
 
@@ -610,6 +626,8 @@ def store(cache: Path, name: str, command: list[str], found: Manifest, fingerpri
     entry['files'] = {p: hashes.file(p) for p in rel}
     entry['dirs'] = {p: hashes.listing(p) for p in sorted(relative(root, d) for d in found.dirs)}
     entry['probes'] = {p: hashes.kind(p) for p in sorted(relative(root, d) for d in found.probes)}
+    entry['stats'] = {relative(root, p): trace.probe_now(hashes.full(relative(root, p)), how)
+                      for p, how in sorted(found.stats.items())}
     entry['outputs'] = {p: hashes.file(p) for p in sorted(relative(root, o) for o in found.outputs)}
     entry['receipt'] = receipt
     cache.mkdir(parents=True, exist_ok=True)
@@ -665,6 +683,9 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
         for path, value in entry.get(part, {}).items():
             if measure(path) != value:
                 return None, f'{part[:-1]} changed: {path}'
+    for path, value in entry['stats'].items():
+        if trace.probe_now(hashes.full(path), value) != value:
+            return None, f'status changed: {path}'
     now = sampled(name, root, env, command)
     if entry.get('declared') != now['declared']:
         return None, 'declared inputs changed'

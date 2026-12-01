@@ -60,6 +60,24 @@ class CacheTests(CacheFixture):
         self.assert_misses(lambda: write(self.root / 'rules' / 'optional-keep.tsv', 'x\n'),
                            'probe changed: rules/optional-keep.tsv')
 
+    def test_a_file_the_check_only_stated_misses_when_its_size_changes(self) -> None:
+        # The sizes check read STATUS.md's size by stat alone and was
+        # reused after the file grew: a stat's fields are an input.
+        script = CHECK + 'pathlib.Path("rules/sized.txt").stat().st_size\n'
+        write(self.root / 'rules' / 'sized.txt', 'x\n')
+        self.run_checks(script=script)
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+        write(self.root / 'rules' / 'sized.txt', 'longer\n')
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'],
+                         'status changed: rules/sized.txt')
+
+    def test_a_file_the_check_only_asked_exists_keeps_on_a_new_size(self) -> None:
+        script = CHECK + 'pathlib.Path("rules/flag.txt").exists()\n'
+        write(self.root / 'rules' / 'flag.txt', 'x\n')
+        self.run_checks(script=script)
+        write(self.root / 'rules' / 'flag.txt', 'longer\n')
+        self.assertEqual(self.row(self.run_checks(script=script))['cache'], 'hit')
+
     def test_an_environment_variable_the_check_read_misses(self) -> None:
         self.assert_misses(lambda: os.environ.update(FIXTURE_SETTING='b'),
                            'environment changed')

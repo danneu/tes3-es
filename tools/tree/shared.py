@@ -60,8 +60,11 @@ _PRUNED = False
 
 
 def signature(path: str) -> Signature | None:
+    """The status a stored value stands for. A check that takes the value
+    records a read of the file; one that does not reads the file itself, so
+    this stat is no input and no trace records it (`trace.STAT`)."""
     try:
-        st = os.stat(path)
+        st = trace.STAT(path)
     except OSError:
         return None
     return (st.st_size, st.st_ino, st.st_mtime_ns, st.st_ctime_ns)

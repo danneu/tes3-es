@@ -13,7 +13,14 @@ reading or writing, `os.open` included), every directory listed
 and `glob.glob`), every rename and removal, and every program started.
 There is no audit event for `stat`, so `install` wraps `os.stat` and
 `os.lstat`, which pathlib and `os.path` call: a path a check only probed
-("is there a keep file?") is recorded with whether it existed. Python's
+("is there a keep file?") is recorded with whether it existed. A stat of
+a regular file by anything but a kind query (`KIND_QUERIES`: `exists`,
+`isfile`, `realpath` and the like, which see only the kind) is recorded
+as 'stated' too, with the inode, size and times it saw (`fields`): a
+check that reads a file's size or time from its status depends on them,
+though it never opens it. A memo that only checks its own copy of a file
+is still current stats with `STAT`, which records nothing
+(tools/tree/shared.py). A directory's status counts as its kind. Python's
 own imports count like any other read: the source each import opens and
 each directory the import system lists, so a module a check imported is
 in its key even when it left `sys.modules` (as `runpy` restores
@@ -79,9 +86,22 @@ STORE_PART = '/nix/store/'
 # system listed (a build chain's record only); the cache reads neither.
 # 'scratch' holds the directories `tempfile.mkdtemp` made, each new by
 # construction, so what lies in one is the process's own
-# (tools/checks/cache.py#manifest).
+# (tools/checks/cache.py#manifest). 'stated' holds the regular files a
+# stat that was no kind query saw, with what it saw (`fields`).
 KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed', 'made',
-                          'imported', 'scratch')
+                          'imported', 'scratch', 'stated')
+# `os.stat` and `os.lstat` before any recorder wraps them: a stat no
+# record holds, for a memo that only checks whether its copy of a file is
+# current, and for the recorder's own checks.
+STAT = os.stat
+LSTAT = os.lstat
+# The functions that stat a path only to learn its kind, by their code: a
+# stat called from one records the kind alone. `realpath` (`Path.resolve`)
+# asks each part of a path whether it is a symbolic link.
+KIND_QUERIES: frozenset[Any] = frozenset(
+    getattr(function, '__code__', None)
+    for function in (os.path.exists, os.path.lexists, os.path.isfile, os.path.isdir,
+                     os.path.islink, os.path.realpath)) - {None}
 # The audit event a build step raises for a product it bound (module doc),
 # and the table a build chain's record keeps those paths in.
 BOUND = 'tes3es.bound'
@@ -112,14 +132,25 @@ def seen(mode: int | None, follows: bool) -> str:
     return ('stat:' if follows else 'lstat:') + kind
 
 
+def fields(found: os.stat_result, follows: bool) -> str:
+    """What a stat of a regular file saw, as 'stated' keeps it: `seen`,
+    then the inode, size, modification and change times, the fields a
+    caller or a memo of this repository reads from a status."""
+    return (f'{seen(found.st_mode, follows)}:{found.st_ino}:{found.st_size}:'
+            f'{found.st_mtime_ns}:{found.st_ctime_ns}')
+
+
 def probe_now(path: str, how: str) -> str:
-    """What the probe `how` (a `seen` value) would see at `path` now."""
+    """What the probe `how` (a `seen` or `fields` value) would see at
+    `path` now."""
     follows = how.startswith('stat:')
     try:
-        mode = (os.stat if follows else os.lstat)(path).st_mode
+        found = (STAT if follows else LSTAT)(path)
     except OSError:
         return seen(None, follows)
-    return seen(mode, follows)
+    if how.count(':') > 1 and stat.S_ISREG(found.st_mode):
+        return fields(found, follows)
+    return seen(found.st_mode, follows)
 
 
 def ignored(path: str) -> bool:
@@ -224,7 +255,7 @@ class Recorder:
 
     def tables(self) -> dict[str, dict[str, Any]]:
         """Each kind's absolute paths, with the time each was first seen
-        (for a probe, what it first saw)."""
+        (for a probe or a stat, what it first saw)."""
         found: dict[str, dict[str, Any]] = {
             k: {} for k in KINDS + ((BOUND_KIND,) if self.snap else ())}
         cwd = self.cwd
@@ -347,6 +378,9 @@ class Recorder:
                     recorder.events.append(('probed', path, seen(None, _follows)))
                     raise
                 recorder.events.append(('probed', path, seen(found.st_mode, _follows)))
+                if (stat.S_ISREG(found.st_mode)
+                        and sys._getframe(1).f_code not in KIND_QUERIES):
+                    recorder.events.append(('stated', path, fields(found, _follows)))
                 return found
             setattr(os, name, probe)
 
