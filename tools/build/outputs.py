@@ -47,6 +47,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import filecmp
 import glob
 import hashlib
 import json
@@ -115,11 +116,16 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
 def publish(stage: Path, out: Path) -> list[Path]:
     """Move each staged plugin into `out` by rename, then delete every
     other plugin there: one the layer no longer makes, or a numbered backup
-    tes3conv left (name.000.esp)."""
+    tes3conv left (name.000.esp). A plugin whose bytes `out` already holds
+    stays as it is, so a check that keys on its stat (TOOL-0679) reuses."""
     out.mkdir(parents=True, exist_ok=True)
     made = sorted(stage.glob('*.esp'))
     for path in made:
-        os.replace(path, out / path.name)
+        target = out / path.name
+        if target.is_file() and filecmp.cmp(path, target, shallow=False):
+            path.unlink()
+        else:
+            os.replace(path, target)
     names = {path.name for path in made}
     for path in out.glob('*.esp'):
         if path.name not in names:

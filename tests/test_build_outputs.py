@@ -75,6 +75,22 @@ class PluginTests(Temp):
         self.assertEqual(json.loads((self.out / 'Two.esp').read_text())[0]['masters'],
                          [['One.esp', one.stat().st_size]])
 
+    def test_a_plugin_whose_bytes_are_unchanged_keeps_its_file(self) -> None:
+        # A check that stats a plugin (errata, TOOL-0679) reuses only while
+        # its inode and times hold, so an unchanged plugin is not replaced.
+        self.convert('cp "$1" "$2"')
+        before = {p.name: p.stat() for p in self.out.iterdir()}
+        write(self.tree.plugin_dirs('core')[1] / '10_more.json',
+              json.dumps([{'type': 'Book', 'id': 'b'}]))
+        self.convert('cp "$1" "$2"')
+        after = {p.name: p.stat() for p in self.out.iterdir()}
+        self.assertEqual(sorted(after), ['One.esp', 'Two.esp'])
+        same = [(s.st_ino, s.st_mtime_ns) for s in (before['One.esp'], after['One.esp'])]
+        self.assertEqual(same[0], same[1])
+        self.assertNotEqual(before['Two.esp'].st_ino, after['Two.esp'].st_ino)
+        self.assertEqual(json.loads((self.out / 'Two.esp').read_text())[-1]['id'], 'b')
+        self.assertEqual(list(self.tree.tmp('core').joinpath(outputs.STAGE).iterdir()), [])
+
     def test_an_interrupted_publication_leaves_each_plugin_whole(self) -> None:
         real = os.replace
 
