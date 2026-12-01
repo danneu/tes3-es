@@ -1900,3 +1900,27 @@ Rule: Paths under a folder that the job's own process made with `tempfile.mkdtem
 Why: A `mkdtemp` folder is new by construction, so it holds only what the job put there. These were three of `build`'s four reasons to store nothing; the fourth (`build` lists out/core while other jobs write there) is open.
 
 Rejected: treating folders made by `os.mkdir` the same way, because such a folder may already have existed and held inputs.
+
+## TOOL-0679. A stat'ed file's status is an input (2026-12-01, extends TOOL-0440)
+
+Rule: The trace records each regular file a process stats for more than its kind with the inode, size and times it saw, and a reused result keys on them (`tools/checks/trace.py#fields`, `tools/checks/cache.py#holds`). `exists`, `isfile`, `isdir`, `islink`, `lexists` and `realpath` see only the kind. A memo whose hit is recorded as a read stats through `trace.STAT`, which records nothing.
+
+Why: `sizes` read STATUS.md's size by stat alone and was reused at 20408 bytes while the file held 20475; errata reads plugin sizes the same way.
+
+Rejected: reading the file in `sizes` (leaves errata and the next one); keying on size alone (a memo that hits on size and time vouches for changed bytes); keying kind queries too (one touched plugin would miss every forked check).
+
+## TOOL-0680. A traced process copies only the variables it reads (2026-12-01)
+
+Rule: Code a check runs reads named variables, never a copy of `os.environ`; `tools/build/record.py#programs_now` hands `cache.programs` only PATH.
+
+Why: the copy put 189 session variables (TMPDIR, CLAUDE_*, NIX_BUILD_TOP) in every mod voice-text key, so it never reused: ten core jobs of 2–7 s, and 28 s plus 63 s per tamriel-rebuilt run.
+
+Rejected: exempting environment copies in the recorder (a non-Python child's reads are out of sight); a skip list of session variables (never complete).
+
+## TOOL-0681. ffprobe's inputs are the videos the table names (2026-12-01, extends TOOL-0522)
+
+Rule: `videos` may start ffprobe; its key holds the content of each video `videos.tsv` names under `$MW_DATA/Video` (`tools/checks/cache.py#videos`), and ffprobe is a keyed program.
+
+Why: an undeclared ffprobe stored nothing, so `videos` ran every time (2.4–3.8 s).
+
+Rejected: hashing the whole Video folder (an unnamed video would miss for nothing); keying videos by stat (only content tells).
