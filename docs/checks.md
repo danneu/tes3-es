@@ -1016,9 +1016,10 @@ tools write the data files; edit them by hand only where noted.
 - `just changed [ref]`: every visible text the working tree changes against
   HEAD (or ref), old and new. `just precommit` runs `just check-quick` and
   then it, before a commit (TOOL-0549).
-- `just ctx [<type>] <id> [--full] [--layer <id>]`: all the context for one
-  record: note, terms, its errata, pfp-leads and keep rows with the entries
-  they cite, speaker, filters, audience, journal, twins, links.
+- `just ctx [<type>] <id> [<type> <id>]... [--full] [--layer <id>]`: all the
+  context for each record, read once for them all: note, terms, its
+  errata, pfp-leads and keep rows with the entries they cite, speaker,
+  filters, audience, journal, twins, links.
 - `just term <form|id> [--layer <id>] [--json]`: the settled rendering and
   its reason; run it before disputing one.
 - `just note pin|set|drop <type> <id> [text] [--topic T]`: write, re-pin or

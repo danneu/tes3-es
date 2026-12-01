@@ -115,6 +115,26 @@ class ConsumersTest(unittest.TestCase):
         self.assertLess(text.index("es: Uno"), text.index("en: Two"))
         self.assertIn("scope: core", text)
 
+    def test_ctx_prints_several_records_as_their_own_calls(self) -> None:
+        plugin = self.root / "plugin"
+        plugin.mkdir()
+        (plugin / "books.json").write_text(json.dumps(
+            [{"type": "Book", "id": one, "name": "Libro " + one} for one in ("a", "b")]))
+        self.table([])
+        english = self.root / "english.json"  # no master: the real dumps are never read
+        english.write_text("[]")
+
+        def shown(*what: str) -> tuple[int, str, str]:
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                code = ctx.main([*what, "--aligned", str(self.tsv), "--no-twins",
+                                 "--src", str(plugin), "--english", str(english)])
+            return code, out.getvalue(), err.getvalue()
+        a, b = shown("Book", "a")[1], shown("book", "B")[1]
+        self.assertEqual(shown("Book", "b", "Book", "a"), (0, b + a, ""))
+        self.assertEqual(shown("Book", "a", "Npc", "b", "Book", "b"),
+                         (1, a + b, "ctx: no record matching Npc b in the plugins\n"))
+
     def test_ctx_candidates_label_layers_and_english_sources(self) -> None:
         sidecar = self.root / "aligned.candidates.tsv"
         sidecar.write_text(
@@ -135,8 +155,9 @@ class ConsumersTest(unittest.TestCase):
         ctx.TWIN_CACHE = str(self.root / "twins.json")
         self.addCleanup(setattr, ctx, "TWIN_CACHE", previous)
         with contextlib.redirect_stdout(output):
-            ctx.show_twins("same", "English", "Spanish", ctx.read_aligned(self.tsv),
-                           None, str(self.tsv), "first")
+            ctx.show_twins("same", "English", "Spanish",
+                           ctx.twin_index(str(self.tsv), ctx.read_aligned(self.tsv)),
+                           "first")
         self.assertIn("same topic: second", output.getvalue())
         self.assertNotIn("topic: first", output.getvalue())
 
@@ -150,8 +171,9 @@ class ConsumersTest(unittest.TestCase):
         ctx.TWIN_CACHE = str(self.root / "twins.json")
         self.addCleanup(setattr, ctx, "TWIN_CACHE", previous)
         with contextlib.redirect_stdout(output):
-            ctx.show_twins("same", "Hello, friend.", "Spanish", ctx.read_aligned(self.tsv),
-                           None, str(self.tsv), "first")
+            ctx.show_twins("same", "Hello, friend.", "Spanish",
+                           ctx.twin_index(str(self.tsv), ctx.read_aligned(self.tsv)),
+                           "first")
         text = output.getvalue()
         self.assertIn("twins: 1 other entries with the same English\n"
                       "  third topic: third layer: core scope: core  SAME\n", text)

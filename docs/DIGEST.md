@@ -321,6 +321,7 @@ cites.
 - `speaker-sex` gates at 0 a spoken line a woman can say and reach calling its speaker masculine, save `speaker-sex-keep.tsv` rows; it reads filters and locals as OpenMW does; on a mod layer, it also judges a parent line the mod newly lets her reach. (TOOL-0462, TOOL-0492, TOOL-0581, TOOL-0585)
 - `audience` gates at 0 a spoken line (one a mod or an errata defines, or whose speaker one re-sexes) that two shipped builds give one text but another player-sex audience, save `audience-keep.tsv` rows. (TOOL-0547)
 - `just ctx` and batch items show a record's errata, lead and keep rows and cites, and a spoken line's `audience` per shipped build; where they differ the Spanish names neither sex. (TOOL-0548, TOOL-0554)
+- `just ctx` takes several `<type> <id>` pairs and reads once for them; a mod layer's strings come from its last build's report while the build's record holds, else a fresh run. (TOOL-0700)
 
 ## Release
 

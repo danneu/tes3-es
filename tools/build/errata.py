@@ -1318,12 +1318,14 @@ def keyed(records: list[Record]) -> list[tuple[Key, Record]]:
 ModPlugins = list[tuple[str, list[Record]]]
 
 
-def mod_plugins(layer: str | None, seen_from: str | None = None) -> ModPlugins:
+def mod_plugins(layer: str | None, seen_from: str | None = None,
+                kinds: frozenset[str] | None = None) -> ModPlugins:
     """The generated plugin of each mod layer of `layer`'s set below it, in
     load order (tools/layout.py#Tree.below), as its build last wrote it: a
     layer outside the bundle's set is no input of core's errata
     (plan/261126-1044/D13). With `seen_from`, a mod layer, those it may
-    load with (tools/layout.py#Tree.installed) instead. A missing
+    load with (tools/layout.py#Tree.installed) instead; with `kinds`, only
+    the records of those types are read. A missing
     plugin is an error: without it, a row would start from an earlier
     plugin's record and undo the mod's (DEC-0534(1))."""
     # Here, not at the top: the `errata` check imports this module and
@@ -1337,6 +1339,9 @@ def mod_plugins(layer: str | None, seen_from: str | None = None) -> ModPlugins:
         raise ErrataError('; '.join(
             f'{path.relative_to(layout.root)} is missing: run `just build {name}` (a fresh '
             f'clone first needs `just mod-fetch {name} <download>`)' for name, path in missing))
+    if kinds is not None:
+        from tools.mods.source import read_kinds
+        return [(item.id, read_kinds(built_json(layout, item.id), kinds)) for item in mods]
     return [(item.id, json.loads(built_json(layout, item.id).read_text(encoding='utf-8')))
             for item in mods]
 

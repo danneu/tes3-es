@@ -2,13 +2,17 @@
 """Everything needed to judge one record's translation, in one place.
 
 Usage:
-    python3 -m tools.edit.ctx [<type>] <id> [--layer <id>] [--aligned <tsv>]
-                              [--full] [--no-twins] [--src <dir>...] [--map <tsv>]
-                              [--english <json>...]
+    python3 -m tools.edit.ctx [<type>] <id> [<type> <id>]... [--layer <id>]
+                              [--aligned <tsv>] [--full] [--no-twins]
+                              [--src <dir>...] [--map <tsv>] [--english <json>...]
 
 The aligned table, the plugin directories (the layer's ancestry's), the
 manifest and the English master dumps default to the layer's
 (tools/layout.py; default the root layer).
+
+Several `<type> <id>` pairs are shown one after the other, each as its own
+call would show it, and the layer is read once for them all. One that
+matches nothing is named on stderr, and the exit status is then 1.
 
 Prints plain text, one labelled section per kind of context. Sections that
 have nothing to say are left out.
@@ -105,6 +109,7 @@ import json
 import os
 import re
 import sys
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypedDict
 
 from tools.tree import align  # noqa: E402
@@ -136,6 +141,17 @@ ContextRow = tuple[str, str, str, str, str, str, str, str, str, list[str], list[
 # id, topic, layer, scope, sources, Spanish, English
 TwinEntry = tuple[str, str, str, str, list[str], str, str]
 SourceCopy = tuple[str, str | None, dict[str, Any]]
+# A record asked for: its type, or None for any, and its id; case aside.
+Want = tuple[str | None, str]
+
+
+def rec_id(rec: dict[str, Any]) -> str:
+    return str(rec.get("id") or rec.get("effect_id") or rec.get("skill_id") or "").lower()
+
+
+def wanted(rec: dict[str, Any], want: Want) -> bool:
+    return (rec_id(rec) == want[1].lower()
+            and (want[0] is None or str(rec.get("type")).lower() == want[0].lower()))
 
 
 class Candidate(NamedTuple):
@@ -268,21 +284,21 @@ class Src:
 
     `add` takes the records in align.py's reading order (`load_src`), so a
     caller that already walks the plugins (batch.py extract) feeds the same pass.
-    `want` is the (type, lowercased id) whose copies `hits` collects; None
-    collects nothing.
+    `wants` are the records whose copies `hits` collects.
     """
 
     def __init__(self, dirs: list[str] | None = None,
-                 want: tuple[str | None, str] | None = None) -> None:
+                 wants: Sequence[Want] = ()) -> None:
         self.vocab = protect.Vocabulary()
         self.infos: list[dict[str, Any]] = []     # compact dicts, in file order
         self.by_id: dict[str, list[int]] = {}     # entry id -> [index into infos]
         self.by_topic: dict[str, list[int]] = {}  # topic id (lower) -> [index]
-        self.hits: list[SourceCopy] = []          # (path, topic, record) for want
+        self.hits: list[SourceCopy] = []          # (path, topic, record) for wants
         # Folded English cell name -> shown name (cell_table.shown_by_key),
         # set by the caller that knows the layer.
         self.shown_cells: dict[str, str] = {}
-        self.want = want
+        self.wants = wants
+        self._want_ids = {rid.lower() for _type, rid in wants}
         self._path: str | None = None
         self._topic: str | None = None
         self._ttype: str | None = None
@@ -310,13 +326,8 @@ class Src:
             self.by_id.setdefault(rid.lower(), []).append(i)
             if self._topic:
                 self.by_topic.setdefault(self._topic.lower(), []).append(i)
-        if self.want is None:
-            return
-        want_type, want_id = self.want
-        rid = str(rec.get("id") or rec.get("effect_id")
-                  or rec.get("skill_id") or "")
-        if rid.lower() == want_id and (want_type is None
-                                       or str(rtype).lower() == want_type):
+        if (self._want_ids and rec_id(rec) in self._want_ids
+                and any(wanted(rec, want) for want in self.wants)):
             self.hits.append((p, self._topic, rec))
 
     def neighbours(self, i: int) -> list[dict[str, Any] | None]:
@@ -470,7 +481,8 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__.split("\n\n")[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join(__doc__.split("\n")[3:]))
-    p.add_argument("what", nargs="+", metavar="[TYPE] ID")
+    p.add_argument("what", nargs="+", metavar="[TYPE] ID",
+                   help="a record, or several as TYPE ID pairs")
     p.add_argument("--layer", help="the layer (default: the root layer)")
     p.add_argument("--aligned", help="the aligned table (default: the layer's)")
     p.add_argument("--full", action="store_true",
@@ -490,16 +502,17 @@ def main(argv: list[str] | None = None) -> int:
     args.map = args.map or linkmap.default_map(layer)
     args.layer = layer
 
+    wants: list[Want]
     if len(args.what) == 1:
-        want_type, want_id = None, args.what[0]
-    elif len(args.what) == 2:
-        want_type, want_id = args.what[0].lower(), args.what[1]
+        wants = [(None, args.what[0])]
+    elif len(args.what) % 2 == 0:
+        wants = list(zip(args.what[::2], args.what[1::2]))
     else:
-        p.error("give an id, optionally preceded by a record type")
+        p.error("give an id, optionally preceded by a record type, or several type id pairs")
     if layout.layer(layer).mod is not None:
         # A mod layer's records are the mod's, its strings ours or core's.
         from tools.mods import ctx as mod_ctx
-        return mod_ctx.show(layer, want_type, want_id, args.full)
+        return mod_ctx.show(layer, wants, args.full)
     dirs = args.src or [str(d) for item in layout.ancestry(layer)
                          for d in layout.plugin_dirs(item.id)]
     if not dirs:
@@ -510,29 +523,37 @@ def main(argv: list[str] | None = None) -> int:
     args.links = Links(args.map, dirs, args.aligned)
     # Every errata, pfp-leads and keep row of the tree, read once for all hits.
     args.reasons = reasons.Reasons(layout)
-    src = Src(dirs, (want_type, want_id.lower()))
+    args.twin_groups = None
+    src = Src(dirs, wants)
+    missing = [want for want in wants if not any(wanted(rec, want) for _p, _t, rec in src.hits)]
+    for want in missing:
+        print(f"ctx: no record matching {' '.join(filter(None, want))} in the plugins",
+              file=sys.stderr)
     if not src.hits:
-        sys.exit(f"ctx: no record matching {' '.join(args.what)} in the plugins")
+        return 1
     src.vocab.add_cells(cell_names.shown(layer, args.english))
     src.shown_cells = cell_table.shown_by_key(layer)
 
-    # A DialogueInfo id is unique only inside its topic: Bethesda reused a
-    # few INFO ids, so an id can name two records and both are reported.
-    by_key: dict[tuple[str, str | None], list[SourceCopy]] = {}
-    for path, topic, rec in src.hits:
-        rtype = str(rec.get("type"))
-        group = topic if rtype == "DialogueInfo" else None
-        by_key.setdefault((rtype, group), []).append((path, topic, rec))
     # Who hears each line in every shipped build, read once for them all.
     lines = {(str(t or "").lower(), str(r.get("id") or "").lower())
              for _p, t, r in src.hits if r.get("type") == "DialogueInfo" and t}
     from tools.checks.audience import Hearing
     args.hearing = Hearing(layer, lines) if lines else None
-    for (rtype, topic), copies in by_key.items():
-        # Each file can have its own English counterpart and field scopes.
-        for copy in copies:
-            report(rtype, topic, [copy], rows, src, args)
-    return 0
+    for want in wants:
+        # A DialogueInfo id is unique only inside its topic: Bethesda reused a
+        # few INFO ids, so an id can name two records and both are reported.
+        by_key: dict[tuple[str, str | None], list[SourceCopy]] = {}
+        for path, topic, rec in src.hits:
+            if not wanted(rec, want):
+                continue
+            rtype = str(rec.get("type"))
+            group = topic if rtype == "DialogueInfo" else None
+            by_key.setdefault((rtype, group), []).append((path, topic, rec))
+        for (rtype, topic), copies in by_key.items():
+            # Each file can have its own English counterpart and field scopes.
+            for copy in copies:
+                report(rtype, topic, [copy], rows, src, args)
+    return 1 if missing else 0
 
 
 def report(rtype: str, topic: str | None, copies: list[SourceCopy],
@@ -809,7 +830,9 @@ def dialogue_sections(rec: dict[str, Any], rid: str, topic: str | None, en_text:
     if args.twins:
         at = entry_index(src, rid, topic, source)
         mine = src.infos[at]["text"] if at is not None else ""
-        show_twins(rid, en_text, mine, rows, src, args.aligned, topic, source)
+        if args.twin_groups is None and en_text.strip():
+            args.twin_groups = twin_index(args.aligned, rows)  # one read for every record
+        show_twins(rid, en_text, mine, args.twin_groups or {}, topic, source)
 
 
 def show_dialogue(found: DialogueContext) -> None:
@@ -980,11 +1003,10 @@ def show_journal(found: Journal) -> None:
         print(f"    es: {entry['es']}")
 
 
-def show_twins(rid: str, en: str, mine: str, rows: list[ContextRow], src: Src | None,
-               tsv: str, topic: str | None = None, source: str | None = None) -> None:
+def show_twins(rid: str, en: str, mine: str, groups: dict[str, list[TwinEntry]],
+               topic: str | None = None, source: str | None = None) -> None:
     if not en or not en.strip():
         return
-    groups = twin_index(tsv, rows)
     ids = [entry for entry in groups.get(twin_key(en), [])
            if not (entry[0].lower() == rid.lower() and entry[1] == (topic or "")
                    and (not source or not entry[4] or any(os.path.realpath(p) ==

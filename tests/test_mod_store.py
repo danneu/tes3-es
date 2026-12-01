@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import gc
 import io
 import json
 from pathlib import Path
@@ -648,6 +649,32 @@ class CtxTests(Fixture):
         self.assertEqual(code, 0)
         self.assertIn('audience: ed: male; core: its own text', out)
         self.assertEqual(seen, [('ed', {('kept', 'k2')})])
+
+    def test_several_records_print_as_their_own_calls_from_one_run(self) -> None:
+        self.make(self.records())
+        pairs = [['DialogueInfo', 'k2'], ['Npc', 'ann'], ['script', 'SCR']]
+        alone = [self.run_quiet(core_ctx.main, pair + ['--layer', 'ed'])[1] for pair in pairs]
+        self.assertTrue(all(alone))
+        runs: list[bool] = []
+        real = generate.Generator.run
+
+        def run(generator: generate.Generator) -> generate.Generated:
+            runs.append(gc.isenabled())
+            return real(generator)
+        with patch.object(generate.Generator, 'run', run):
+            code, out, err = self.run_quiet(core_ctx.main, sum(pairs, []) + ['--layer', 'ed'])
+        self.assertEqual((code, out, err), (0, ''.join(alone), ''))
+        self.assertEqual(runs, [False])  # one load, the collector paused (TOOL-0685)
+        self.assertTrue(gc.isenabled())
+
+    def test_a_record_that_matches_nothing_is_named_and_the_rest_print(self) -> None:
+        self.make(self.records())
+        alone = self.run_quiet(core_ctx.main, ['Npc', 'ann', '--layer', 'ed'])[1]
+        code, out, err = self.run_quiet(
+            core_ctx.main, ['Npc', 'nobody', 'Npc', 'ann', 'Book', 'ann', '--layer', 'ed'])
+        self.assertEqual((code, out), (1, alone))
+        self.assertIn("matching 'nobody' in layer ed", err)
+        self.assertIn("matching 'ann' in layer ed", err)
 
 
 class RunTests(Fixture):

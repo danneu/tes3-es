@@ -60,17 +60,21 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 import json
 from pathlib import Path
 import sys
 from typing import Any
 
+from tools.build import record as build_record
 from tools.layout import Tree, tree
 from tools.mods import (cells, generate, names as mod_names, source as mod_source,
                         store as mod_store)
 from tools.mods.renames import MapError, Maps
 from tools.tree import align
+
+Row = dict[str, Any]
 
 # The short name of each status, for selection and counts.
 REASONS: dict[str, str] = {
@@ -124,6 +128,27 @@ def generated(layout: Tree, layer: str, maps: Maps | None = None,
 def resolve(layout: Tree, layer: str) -> list[generate.Resolved]:
     """Every visible string, fresh from the generator."""
     return generated(layout, layer).strings
+
+
+def current(layout: Tree, layer: str, keep: Callable[[Row], bool]
+            ) -> tuple[list[Row], dict[str, mod_source.Record]]:
+    """The visible strings `keep` takes, as `Resolved.row` gives them, and
+    the mod's records they belong to, by pin key. They are the last
+    build's while its record holds (tools/build/record.py#check): a fresh
+    run on the same inputs gives the same rows, but reads the whole layer
+    chain to do it. Otherwise they are a fresh run's."""
+    name = layout.layer(layer).id
+    try:
+        build_record.check(layout, name)
+    except build_record.StaleBuild:
+        made = generated(layout, name)
+        assert made.source is not None
+        found = [row for row in (item.row() for item in made.strings) if keep(row)]
+        records = dict(mod_source.keyed(made.source.records)) if found else {}
+        return found, {row['record']: records[row['record']] for row in found}
+    found = [row for row in generate.read_strings(layout, name) if keep(row)]
+    return found, (mod_source.load_records(layout, name, {row['record'] for row in found})
+                   if found else {})
 
 
 def selected(layout: Tree, layer: str, selection: Selection) -> list[generate.Resolved]:

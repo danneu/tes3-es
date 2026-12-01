@@ -5,7 +5,9 @@ D2).
 A mod build makes two products, each with its own record (`KINDS`):
 
 - the records: the built JSON and the files beside it, which the voice
-  tools, the text gates and `just ctx` read. Their chain is the parent's
+  tools, the text gates and `just ctx` read. The record also holds the
+  digest of the strings report (tools/mods/generate.py#strings_report),
+  which `just ctx` shows in place of a fresh run. Their chain is the parent's
   alignment, the source check and the generation. It reads no built
   plugin: the seal refuses a chain that read, listed or probed anything
   in a built plugin folder of the layer's ancestry (plan/261105-0615/I3).
@@ -88,7 +90,7 @@ from tools.layout import Tree, tree
 
 Record = dict[str, Any]
 
-VERSION = 2
+VERSION = 3
 # The two products of a mod build, each with its own record (module doc).
 RECORDS = 'records'
 PLUGIN = 'plugin'
@@ -632,6 +634,12 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     else:
         out['built'] = [digest(str(built)), signature(st)]
     if kind == RECORDS:
+        from tools.mods import generate
+        report = str(generate.strings_report(layout, name))
+        try:
+            out['report'] = [digest(report), signature(os.stat(report))]
+        except OSError:
+            out['report'] = [None, None]
         sealer.no_plugin_read()
     else:
         out['records'], out['plugins'] = sealer.packed()
@@ -840,6 +848,12 @@ def sealed(layout: Tree, name: str, kind: str) -> Record:
         raise StaleBuild(f'{shown} is unverified: {rec["problem"]}; {rebuild}')
     if rec.get('built') is None or file_differs(str(built), rec['built']):
         raise StaleBuild(f'{shown} is not the build its record vouches for; {rebuild}')
+    if kind == RECORDS:
+        from tools.mods import generate
+        report = generate.strings_report(layout, name)
+        if file_differs(str(report), rec['report']):
+            raise StaleBuild(f'{report.relative_to(layout.root)} is not the report its record '
+                             f'vouches for; {rebuild}')
     if rec.get('masters') and not os.environ.get('MW_DATA'):
         raise StaleBuild(f'{shown} cannot be checked: MW_DATA is not set, and its build '
                          'read the English masters there')

@@ -26,7 +26,8 @@ from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
 from tools.build import outputs, products, record
 from tools.checks import cache, trace
-from tools.mods import generate, overrides as mod_overrides, pack, store as mod_store
+from tools.mods import (generate, overrides as mod_overrides, pack, source as mod_source,
+                        store as mod_store, strings as mod_strings)
 from tools.repo import ROOT
 from tools.tree import align, align_cache
 from tools.voice import lines, rebuild
@@ -219,6 +220,31 @@ class RecordTests(ModLayer):
         self.assert_plugin_current()
         packed = json.loads(pack.packed_path(self.tree, 'ed').read_text())
         self.assertEqual(packed['records'], self.sealed()['built'][0])
+
+    def test_ctx_takes_the_report_only_while_its_record_holds(self) -> None:
+        # The report stands for a fresh run only when the two are equal: an
+        # edited store, and a report that is not the build's, run afresh.
+        def current() -> tuple[list[Record], dict[str, Record]]:
+            return mod_strings.current(self.tree, 'ed', lambda _row: True)
+        fresh = [item.row() for item in mod_strings.resolve(self.tree, 'ed')]
+        source = mod_source.load(self.tree, 'ed')
+        with mock.patch.object(generate, 'Generator', side_effect=AssertionError('ran')):
+            rows, records = current()
+            self.assertEqual(json.loads(json.dumps(fresh)), rows)
+            self.assertEqual(records, {key: rec for key, rec in mod_source.keyed(source.records)
+                                       if key in {row['record'] for row in rows}})
+            report = generate.strings_report(self.tree, 'ed')
+            before = report.read_bytes()
+            report.write_bytes(before.replace(b'Es: Something new.', b'Es: Something old.'))
+            self.assert_stale('is not the report its record vouches for')
+            with self.assertRaisesRegex(AssertionError, 'ran'):
+                current()
+            report.write_bytes(before)
+            self.assertEqual(current()[0], rows)
+        store = sorted(mod_store.home(self.tree, 'ed').glob('*.json'))[0]
+        store.write_text(store.read_text(encoding='utf-8').replace(
+            'Es: Something new.', 'Es: Algo nuevo.'), encoding='utf-8')
+        self.assertIn('Es: Algo nuevo.', [row['spanish'] for row in current()[0]])
 
     def test_the_pack_writes_the_layers_cel_and_a_table_edit_packs_again(self) -> None:
         # plan/261113-0007/D6, PO4: the pack writes the table's rows beside
@@ -1142,7 +1168,7 @@ class EntryTests(Chain):
             return {item for item in found if f'/{outputs.CONVERTED}/' not in item}
         self.assertEqual({part: sorted(paths(held) ^ paths(hit[part]))
                           for part, held in missed.items()
-                          if part not in ('built', 'started_ns')
+                          if part not in ('built', 'report', 'started_ns')
                           and paths(held) != paths(hit[part])}, {})
         self.assertEqual({p: v[0] for p, v in missed['files'].items()},
                          {p: v[0] for p, v in hit['files'].items()})

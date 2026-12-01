@@ -281,7 +281,8 @@ precommit:
     @python3 -m tools.edit.changed HEAD
     @echo "precommit: confirm each record listed above is in the owner's request."
 
-# Everything needed to judge one record: `just ctx [<type>] <id> [--full] [--layer <id>]`.
+# Everything needed to judge a record: `just ctx [<type>] <id> [--full] [--layer <id>]`,
+# or several `<type> <id>` pairs in one call, which read the layer once.
 # English, Spanish, the record's note and its terms' reasons, speaker, topic,
 # filters, audience, journal, neighbours, twins and the phrases a rewrite must keep. Builds the root layer's aligned table if it
 # is missing.

@@ -37,8 +37,9 @@ lives in `layers/core/nexus/`; docs/DEVELOPMENT.md lists its files.
   flag-driven passes (DEC-0051), and nothing inside the workflow writes
   `layers/core/plugins/`.
 - Before translating or reviewing a record whose context is not obvious, run
-  `just ctx <type> <id>`. A `just batch-extract` item already carries that
-  context, and its journals sit beside the batch (TOOL-0327).
+  `just ctx <type> <id>`, several pairs in one call. A `just batch-extract`
+  item already carries that context, and its journals sit beside the batch
+  (TOOL-0327).
 - For a title or disputed word sense, follow GUIDELINES.md "Context before
   interpretation": `just ctx` is a start, not proof of full context. Read the
   whole relevant quest or book before recommending a rendering, and include

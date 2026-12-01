@@ -1776,6 +1776,45 @@ class SourceTests(Fixture):
         with self.assertRaises(mod_source_lib.SourceError):
             mod_source_lib.load(self.tree, 'ed')
 
+    def test_the_records_asked_for_are_the_pinned_ones(self) -> None:
+        self.make()
+        keyed = dict(mod_source_lib.keyed(fx.source()))
+        keys = {'Script:scr', 'DialogueInfo:kept:k2'}
+        self.assertEqual(mod_source_lib.load_records(self.tree, 'ed', keys),
+                         {key: keyed[key] for key in keys})
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'Script:none of Mod.ESP'):
+            mod_source_lib.load_records(self.tree, 'ed', {'Script:none'})
+
+    def test_a_changed_source_or_dump_record_is_refused(self) -> None:
+        # Intent: the cheap read keeps the pin check for what it returns.
+        self.make()
+        records = fx.source()
+        records[1]['text'] += '\r\n'
+        pin = mod_source_lib.pin_of(self.tree, 'ed')
+        dump = mod_source_lib.dump_path(self.tree, 'ed', pin.sha256)
+        dump.write_text(json.dumps(records, indent=2), encoding='utf-8')
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'Script:scr of Mod.ESP'):
+            mod_source_lib.load_records(self.tree, 'ed', {'Script:scr'})
+        fx.write_source(self.tree, 'ed', records, pin=False)
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'has sha256'):
+            mod_source_lib.load_records(self.tree, 'ed', {'Script:new'})
+
+    def test_records_of_some_types_are_read_however_the_list_is_written(self) -> None:
+        # A string that spells a record's end, a nested "type", a record
+        # whose type is not its first key and an empty list.
+        records: list[Record] = [
+            {'type': 'Cell', 'name': 'a\n  },\n  {\n    "type": "Npc"', 'references': [{'type': 'Npc'}]},
+            fx.npc('bob', 'Bob'), {'id': 'late', 'type': 'Npc'}, fx.script('scr', 'x'),
+            {'type': 'Npc', 'id': 'añil', 'list': [], 'map': {}}]
+        path = self.root / 'list.json'
+        for found in (records, records[:1], records[1:2], []):
+            for text in (json.dumps(found, indent=2, ensure_ascii=False) + '\n',
+                         json.dumps(found, indent=2), json.dumps(found), json.dumps(found, indent=1)):
+                with self.subTest(text=text[:20], count=len(found)):
+                    path.write_text(text, encoding='utf-8')
+                    self.assertEqual(mod_source_lib.read_kinds(path, {'Npc'}),
+                                     [r for r in found if r['type'] == 'Npc'])
+
 
 class CoverageTests(Fixture):
     """PO5: every visible string has one row and the plugin is exactly the source's."""

@@ -28,11 +28,13 @@ each one's outgoing English and Spanish.
 from __future__ import annotations
 
 import argparse
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass, field
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -250,12 +252,70 @@ def read_dump(path: Path) -> list[Record]:
     return data
 
 
-def dumped(layout: Tree, layer: str, path: Path, sha: str) -> list[Record]:
-    """The records of the file at `path` (sha256 `sha`), dumped once."""
+# A record's end and the next one's start in a list written two spaces
+# deep, as tes3conv and the generator write theirs: a JSON string holds no
+# raw line break, so the text means nothing else in such a list.
+BOUNDARY = b'\n  },\n  {'
+KIND = re.compile(rb'  \{\n    "type": "(\w+)"')
+
+
+def pieces(raw: bytes) -> Iterator[bytes]:
+    """The text of each record of a list written two spaces deep."""
+    start, end = len(b'[\n'), len(raw.rstrip()) - len(b'\n]')
+    while (cut := raw.find(BOUNDARY, start, end)) >= 0:
+        yield raw[start:cut + len(b'\n  }')]
+        start = cut + len(b'\n  },\n')
+    yield raw[start:end]
+
+
+def read_kinds(path: Path, kinds: Collection[str]) -> list[Record]:
+    """The records of a tes3conv JSON list whose type is one of `kinds`,
+    in file order. Every other record's text is skipped unparsed: a large
+    mod's cells and lands are nearly all of its list. A list written any
+    other way is parsed whole."""
+    raw = path.read_bytes()
+    data: Any = []
+    if raw.startswith(b'[\n  {\n') and raw.rstrip().endswith(b'\n  }\n]'):
+        for piece in pieces(raw):
+            kind = KIND.match(piece)
+            if kind is None or kind[1].decode() in kinds:
+                data.append(json.loads(piece.decode('utf-8')))
+    else:
+        data = json.loads(raw.decode('utf-8'))
+    if not isinstance(data, list) or not all(isinstance(r, dict) for r in data):
+        raise SourceError(f'{path}: not a tes3conv record list')
+    return [rec for rec in data if rec.get('type') in kinds]
+
+
+def dump_of(layout: Tree, layer: str, path: Path, sha: str) -> Path:
+    """The dump of the file at `path` (sha256 `sha`), made once."""
     dump = dump_path(layout, layer, sha)
     if not dump.is_file():
         products.made(dump, tes3conv(path, dump))
-    return read_dump(dump)
+    return dump
+
+
+def dumped(layout: Tree, layer: str, path: Path, sha: str) -> list[Record]:
+    """The records of the file at `path` (sha256 `sha`), dumped once."""
+    return read_dump(dump_of(layout, layer, path, sha))
+
+
+def load_records(layout: Tree, layer: str, keys: Collection[str]) -> dict[str, Record]:
+    """The pinned source's records of these `record_key`s, by key. The file
+    is checked against the pin as `load` checks it, and each record given
+    against its own fingerprint, so what this returns is always the pinned
+    text; a record no key names is not checked."""
+    pin, path = located(layout, layer)
+    kinds = {key.partition(':')[0] for key in keys}
+    if 'DialogueInfo' in kinds:
+        kinds.add('Dialogue')  # an INFO's key names the topic before it
+    records = read_kinds(dump_of(layout, layer, path, pin.sha256), kinds)
+    found = {key: rec for key, rec in keyed(records) if key in keys}
+    for key in keys:
+        if key not in found or fingerprint(found[key]) != pin.records.get(key):
+            raise SourceError(f'{key} of {pin.file} does not match the pin\'s [records]; '
+                              'rewrite the pin with `python3 -m tools.mods.source pin`')
+    return found
 
 
 def load(layout: Tree | None = None, layer: str | None = None) -> Source:

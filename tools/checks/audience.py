@@ -58,6 +58,8 @@ Record = dict[str, Any]
 LineKey = tuple[str, str]
 MALE, FEMALE = 0, 1
 EVERYONE: frozenset[int] = frozenset({MALE, FEMALE})
+# The record types of a mod's plugin the builds are made of.
+READ_KINDS: frozenset[str] = frozenset({'Dialogue', 'DialogueInfo', 'Npc'})
 KEEP_COLUMNS: tuple[str, ...] = ('id', 'topic', 'spanish', 'note')
 COMPARE: dict[str, Callable[[float, float], bool]] = {
     'Equal': lambda a, b: a == b, 'NotEqual': lambda a, b: a != b,
@@ -151,11 +153,13 @@ def add_lines(records: list[Record], lines: dict[LineKey, Record],
             lines[(engine_fold(topic), engine_fold(str(rec.get('id') or '')))] = rec
 
 
-def overlay(name: str, base: Build, plugins: list[tuple[str, list[Record]]]) -> Build:
-    """`base` with each named plugin's lines and NPCs laid over it, in order."""
+def overlay(name: str, base: Build, plugins: list[tuple[str, list[Record]]],
+            only: set[str] | None = None) -> Build:
+    """`base` with each named plugin's lines (with `only`, just those
+    topics') and NPCs laid over it, in order."""
     lines, topics, npcs = dict(base.lines), dict(base.topics), base.npcs
     for _name, records in plugins:
-        add_lines(records, lines, topics)
+        add_lines(records, lines, topics, only)
         npcs = npcs.with_records(records)
     return Build(name, lines, topics, npcs, tuple(n for n, _r in plugins))
 
@@ -278,21 +282,22 @@ def assemble(name: str, dirs: list[Path], mods: list[tuple[str, list[Record]]],
     are the lines a plugin defines and those whose speaker a plugin's NPC
     record redefines (`Npcs.redefined`): an NPC that turns female flips
     the SameSex audience of lines no plugin touches."""
-    keys: set[LineKey] = set()
-    for _n, records in mods:
-        found: dict[LineKey, Record] = {}
-        add_lines(records, found, {})
-        keys |= set(found)
     npcs = core_npcs(dirs)
     if wanted is not None:
         keys = wanted
     else:
+        keys = set()
+        for _n, records in mods:
+            found: dict[LineKey, Record] = {}
+            add_lines(records, found, {})
+            keys |= set(found)
         keys |= spoken_by(dirs, npcs.redefined([r for _n, r in mods]))
     base = core_build(name, dirs, {t for t, _i in keys}, npcs)
     plugins = dict(mods)
     out = [base]
     for build, chain in chains:
-        out.append(overlay(build, base, [(n, plugins[n]) for n in chain]))
+        out.append(overlay(build, base, [(n, plugins[n]) for n in chain],
+                           None if wanted is None else {t for t, _i in wanted}))
     return out, keys
 
 
@@ -307,7 +312,7 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None, seen_from: str | N
     (tools/layout.py#Tree.installed); the bundle's build holds its set alone."""
     layout = tree()
     root = layout.layer(layer).id
-    mods = gen.mod_plugins(layer, seen_from)
+    mods = gen.mod_plugins(layer, seen_from, READ_KINDS)
     # Each layer's errata by its plugin's stem, which no mod layer's store
     # names, so a build that loads it says the same layer's text.
     erratas: dict[str, tuple[str, list[Record]]] = {}
