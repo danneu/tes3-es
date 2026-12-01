@@ -157,6 +157,48 @@ class LineBatchTests(Fixture):
         self.assertEqual(found['k3']['english'], [['rumors', ['rumores']]])
         self.assertEqual(found['k5']['english'], [])
 
+    def test_a_dry_run_fails_an_english_link_the_spanish_drops_undeclared(self) -> None:
+        """Regression: a line new in the mod has no row to break, so a batch
+        that lost its English link passed, and `linkmap` said so after apply."""
+        self.make(source())
+        item = {i['id']: i for i in self.extract('--topic', 'kept') if 'links' in i}['k3']
+
+        def dry(es: str, **extra: Any) -> tuple[int, str]:
+            batch = self.root / 'one.json'
+            batch.write_text(json.dumps([dict(
+                {k: item[k] for k in ('type', 'id', 'field', 'meta')}, es_new=es, **extra)]))
+            code, out, err = self.run_quiet(core_batch.main, [
+                'apply', str(batch), '--layer', 'ed', '--dry-run'])
+            return code, out + err
+
+        code, said = dry('Nada que ver.')
+        self.assertEqual(code, 1, said)
+        self.assertIn('batch: FAIL DialogueInfo:k3 links: not-carried k3 rumors -- English link; '
+                      'Spanish rumores: the Spanish does not link it', said)
+        # Linked through an accident row, it is not carried either.
+        code, said = dry('Los rumores.', links_new={'accident': [['rumores', 'rumores']]})
+        self.assertEqual(code, 1, said)
+        self.assertIn('not-carried k3 rumors -- English link; Spanish rumores: the Spanish links '
+                      'it but declares it an accident', said)
+        for extra in ({'es': 'Los rumores.', 'links_new': {'link': ['rumores']}},
+                      {'es': 'Nada.', 'links_new': {'en': [['rumors', 'en-drop', 'a reason']]}}):
+            code, said = dry(**extra)
+            self.assertEqual(code, 0, said)
+
+    def test_an_english_link_with_no_spanish_topic_yet_is_not_owed(self) -> None:
+        records = source()
+        records[11]['text'] = 'See the news of Kept.'
+        records += [fx.topic('news'), fx.info('n1', '', 'Some news.')]
+        self.make(records)
+        item = {i['id']: i for i in self.extract('--topic', 'kept') if 'links' in i}['k3']
+        self.assertEqual(item['links']['english'], [['news', []]])
+        batch = self.root / 'one.json'
+        batch.write_text(json.dumps([dict(
+            {k: item[k] for k in ('type', 'id', 'field', 'meta')}, es_new='Las noticias.')]))
+        code, _out, err = self.run_quiet(core_batch.main, [
+            'apply', str(batch), '--layer', 'ed', '--dry-run'])
+        self.assertEqual(code, 0, err)
+
     def test_a_drafts_line_says_who_hears_it(self) -> None:
         """Regression, C17's pilot: no item carried `audience`, since the
         draft's built plugin lacks every line still to translate."""

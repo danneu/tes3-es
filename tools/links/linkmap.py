@@ -749,6 +749,31 @@ class EnglishLinks:
             out["english_prefix"] = [self.side.names.get(t, t) for t in sorted(linked - whole)]
         return out
 
+    def not_carried(self, iid: str, topic: str, en_text: str, es_text: str,
+                    manifest: Manifest) -> list[str]:
+        """`check`'s rule 5 on one line a batch rewrites to `es_text`: its
+        not-carried problems against the rows the batch leaves. A topic with
+        no Spanish id yet can be neither linked nor declared, so it is not
+        owed."""
+        lines = self.spoken.find(iid, topic)
+        if not lines:
+            return []
+        line = copy.copy(lines[0])
+        line.text = es_text
+        view = spanish_view(line, self.spoken.spanish, self.spoken.reused, self.spoken.owners)
+        own = {engine_fold(name) for name in
+               self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
+        view.en_text = en_text
+        view.en_ref = {t for t in english_links(line, en_text, self.side, own)[0]
+                       if self.es_of.get(t)}
+        tree = Tree(self.side, self.spoken.spanish, [line], [view], self.en_of, self.es_of,
+                    [], [], set())
+        # Only the line's rows: `check_views` also lists every row unused.
+        mine = Manifest(self.spoken.rows(manifest, iid, topic)
+                        + list(manifest.en_rules.values()))
+        return [p.message().removeprefix("linkmap: ") for p in check_views(tree, mine)
+                if p.problem == "not-carried"]
+
 
 def links_object(rows: list[Row]) -> dict[str, list[object]]:
     """A line's rows as batch-extract shows them to a writer."""

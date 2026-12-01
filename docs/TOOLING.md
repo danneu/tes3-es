@@ -2132,3 +2132,11 @@ Rule: `finish` prints each `FAIL` line of a blocked chunk's dry run and its clos
 Why: Only the last three lines were shown. A mod chunk with nine failures named two, so each fix needed another dry run to see the rest.
 
 Rejected: the whole output: a batch's diffs bury the failures.
+
+## TOOL-0710. A mod layer's apply fails a link its Spanish drops (2026-12-01, extends TOOL-0325, TOOL-0704)
+
+Rule: A mod layer's `batch apply` and its dry run judge each spoken line by `linkmap check`'s rule 5, in its words (`tools/links/linkmap.py#EnglishLinks.not_carried`), against the rows the batch leaves. A topic with no Spanish id yet can be neither linked nor declared, so it is not owed.
+
+Why: A line new in the mod has no row to break, so a batch that lost its English link passed, and `linkmap` said so only after apply. On tamriel-rebuilt the English side costs about 3.5 s of CPU once per process, beside 20 s of loading; over the 5055 spoken lines of pfp, entertainers, firemoth and masterindex it finds 0, as their checks do.
+
+Rejected: reading the chunk's `links.english`, which goes stale as topics are named; a warning, which no one must answer.

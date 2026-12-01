@@ -84,7 +84,9 @@ apply    writes each item's `es_new` into the layer's store
          --force writes it anyway. The spoken lines' links are judged as
          core's apply judges them (`links_new`, `unprotect`; TOOL-0325) over
          the layer's placed plugin, and the rows they add go into the
-         layer's own links.tsv; a parent `link` row the mod's English no
+         layer's own links.tsv; a link of the mod's English that a line
+         neither carries nor declares fails as `linkmap` fails it
+         (TOOL-0710); a parent `link` row the mod's English no
          longer makes is unprotected with a note into a `drop` row there
          (`links_of`). A `names` item writes its answer as the layer's
          row, and an `own` entry for each record that must differ, with its
@@ -682,14 +684,9 @@ class Around:
 
     def __init__(self, layout: Tree, layer: str, maps: Maps, source: mod_source.Source,
                  spoken: linkmap.ModSpoken) -> None:
-        from tools.checks.load_order import plugin_file
-        english = merge.load(maps.english_files
-                             + [plugin_file(str(layout.layer(layer).mod), source.records)])
+        english = english_game(layout, layer, maps, source.records)
         self.lines = line_context.Lines(layer, maps, spoken.game, english)
-        self.links = linkmap.EnglishLinks(
-            spoken.spoken, linkmap.game_records(english),
-            [str(layout.english(m)) for m in maps.masters], str(layout.aligned(maps.translation)),
-            linkmap.ancestry_registry(maps))
+        self.links = english_links(layout, maps, english, spoken)
 
     def add(self, item: dict[str, Any], where: generate.Where, rec: Record | None) -> None:
         if rec is not None:
@@ -803,12 +800,15 @@ def is_spoken(found: generate.Resolved) -> bool:
 @dataclass
 class Links:
     """What a batch does to the layer's own manifest: the failures, and the
-    rows it adds and drops (`linkmap.check_rewrites` over `mod_spoken`)."""
+    rows it adds and drops (`linkmap.check_rewrites` over `mod_spoken`);
+    `after` are the rows its lines read then, the parent's among them."""
     failures: list[tuple[str, str]]
     added: list[linkmap.Row]
     dropped: list[linkmap.Row]
     rows: list[linkmap.Row]
     path: str
+    game: linkmap.ModSpoken
+    after: linkmap.Manifest
 
 
 def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrite],
@@ -856,7 +856,23 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
             added.append(row)
     gone = {row.key() for row in dropped}
     rows = [row for row in game.own_rows + game.drops if row.key() not in gone] + added
-    return Links(failures, added, dropped, rows, game.own_path)
+    return Links(failures, added, dropped, rows, game.own_path, game,
+                 linkmap.Manifest(result.rows))
+
+
+def english_game(layout: Tree, layer: str, maps: Maps, source: Sequence[Record]) -> merge.State:
+    """The English game with the mod's `source` loaded last."""
+    from tools.checks.load_order import plugin_file
+    return merge.load(maps.english_files
+                      + [plugin_file(str(layout.layer(layer).mod), list(source))])
+
+
+def english_links(layout: Tree, maps: Maps, english: merge.State,
+                  spoken: linkmap.ModSpoken) -> linkmap.EnglishLinks:
+    """The links the lines of `english` make (`english_game`)."""
+    return linkmap.EnglishLinks(
+        spoken.spoken, linkmap.game_records(english), [str(layout.english(m)) for m in maps.masters],
+        str(layout.aligned(maps.translation)), linkmap.ancestry_registry(maps))
 
 
 def encoded(es: str) -> tuple[list[str], int]:
@@ -1135,6 +1151,21 @@ class Loaded:
     budgets: mod_widths.Budgets | None
     members: dict[mod_names.Key, list[generate.Resolved]]
     others: dict[mod_names.Key, list[generate.Resolved]]
+    english_links: linkmap.EnglishLinks | None = None
+
+    def not_carried(self, links: Links, rewrites: list[linkmap.Rewrite],
+                    english: Mapping[tuple[str, str], str]) -> list[tuple[str, str]]:
+        """The English links the batch's lines neither carry nor declare
+        (linkmap.py#EnglishLinks.not_carried), (line, message); `english`
+        gives each line's by (id, topic)."""
+        if self.english_links is None:
+            assert self.made.source is not None
+            self.english_links = english_links(
+                self.layout, self.maps, english_game(self.layout, self.layer, self.maps,
+                                                     self.made.source.records), links.game)
+        return [(rw.id, message) for rw in rewrites
+                for message in self.english_links.not_carried(
+                    rw.id, rw.topic, english[(rw.id, rw.topic)], rw.text, links.after)]
 
 
 def load(layout: Tree, layer: str, maps: Maps,
@@ -1346,6 +1377,7 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
     members, others = state.members, state.others
     plan: Plan = []
     rewrites: list[linkmap.Rewrite] = []
+    spoken: dict[tuple[str, str], str] = {}
     noops = 0
     failed = 0
     names = mod_names.Names(layout, layer, lambda: maps.core_names)
@@ -1403,6 +1435,7 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
                 problems.append(message)
             elif rewrite is not None:
                 rewrites.append(rewrite)
+                spoken[(rewrite.id, rewrite.topic)] = found.english
         if problems:
             failed += 1
             for problem in problems:
@@ -1441,6 +1474,8 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
     for _item, found, _rec in plan:
         touched.records.add(found.where.key)
     links = links_of(layer, made, rewrites, maps) if rewrites else None
+    if links is not None:
+        links.failures += state.not_carried(links, rewrites, spoken)
     for line, message in links.failures if links else ():
         failed += 1
         print(f'batch: FAIL DialogueInfo:{line} links: {message}', file=sys.stderr)

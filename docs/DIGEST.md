@@ -43,6 +43,7 @@ cites.
 - A verdict on a mod layer's script literal is its line's: a twin on a label beats a none, two different twins set the line aside, and a run that edits labels alone edits the line. (TOOL-0707)
 - A noted dispute (`said:`, `keep:`) keeps its line's verdict while its text is the writer's `.out.json` text; a verifier who corrected the item writes `judged`. (TOOL-0708)
 - A chunk `finish` blocks shows every failure of its dry run, one per line; all its output when it names none. (TOOL-0709)
+- A mod layer's apply fails an English link a line neither carries nor declares, as `linkmap`'s not-carried does; a topic with no Spanish id yet is not owed. (TOOL-0710)
 - Every voiced line gets pass 6's review, in one run, with every line that must match it, before the rest of the banks are voiced; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process
