@@ -333,6 +333,62 @@ def with_meta(chunk: Path, verified: Path) -> list[JsonObject]:
         (i.get('type'), str(i.get('id')), i.get('field')), {})} for i in items]
 
 
+# One literal of a script in a mod layer's batch (tools/mods/batch.py).
+LITERAL = ':literal'
+# type, id, field, topic, and the English of a literal.
+ItemKey: TypeAlias = tuple[str, str, str, str, str]
+# (chunk, item) -> the writer's texts its disputes quote.
+Disputed: TypeAlias = dict[tuple[str, ItemKey], set[str]]
+
+
+def item_key(item: JsonObject) -> ItemKey:
+    """What tells an item from every other of its chunk, as apply finds it:
+    an id may sit in two topics, and a mod layer's literals share their
+    line's id and one field, so their English tells them apart. The id keeps
+    its case: the id of a name or a cell is an English name, and two that
+    differ only in case are two rows."""
+    meta: JsonObject = item.get('meta') or {}
+    field_name = str(item.get('field') or '')
+    return (str(item.get('type') or ''), str(item.get('id') or ''), field_name,
+            str(meta.get('topic') or '').lower(),
+            str(meta.get('english') or '') if field_name.endswith(LITERAL) else '')
+
+
+def disputed_items(root: Path, chunks: Sequence[Chunk],
+                   disputes: Sequence[JsonObject]) -> Disputed:
+    """The item each dispute is about. A dispute names it with `field`, and
+    with `topic` and `english` where they apply. One that names no item
+    (the journals before TOOL-0705 gave an id alone), or still fits
+    several, is about those whose writer's text, in the .out.json or the
+    verified file, is the `es_writer` it quotes; when it quotes none of them,
+    about every one, so no verdict on a disputed text passes."""
+    found: Disputed = {}
+    for c in chunks:
+        here = [d for d in disputes if d.get('chunk') == c.chunk]
+        source = root / c.chunk
+        if not here or not source.is_file():
+            continue
+        texts: dict[ItemKey, set[str]] = {}
+        for name in (c.verified, c.chunk.replace('.json', '.out.json')):
+            if (root / name).is_file():
+                for i in with_meta(source, root / name):
+                    texts.setdefault(item_key(i), set()).add(str(i.get('es_new') or ''))
+        for d in here:
+            quoted = str(d.get('es_writer') or '')
+            iid = str(d.get('id') or '')
+            same = ([k for k in texts if k[1] == iid]
+                    or [k for k in texts if k[1].lower() == iid.lower()])
+            named = [k for k in same
+                     if str(d.get('field') or k[2]) == k[2]
+                     and str(d.get('topic') or k[3]).lower() == k[3]
+                     and (not k[4] or str(d.get('english') or k[4]) == k[4])] or same
+            if len(named) > 1:
+                named = [k for k in named if quoted in texts[k]] or named
+            for key in named:
+                found.setdefault((c.chunk, key), set()).add(quoted)
+    return found
+
+
 class SpellBatchError(Exception):
     """spell-batch did not run, or gave no report: the run's spelling is unchecked."""
 
@@ -398,7 +454,7 @@ def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
 DISPUTE_NOTES = ('said:', 'keep:')
 
 
-def noted_disputes(root: Path, chunks: Sequence[Chunk], listed: set[str]) -> list[JsonObject]:
+def noted_disputes(root: Path, chunks: Sequence[Chunk], listed: Disputed) -> list[JsonObject]:
     """The verified items whose note opens a dispute (a prefix the voice brief
     defines, `docs/briefs/20261028-voice-prose-brief.md#output`) that no
     verifier listed as disputed. A verifier can write the note and still
@@ -408,11 +464,12 @@ def noted_disputes(root: Path, chunks: Sequence[Chunk], listed: set[str]) -> lis
         path = root / c.verified
         if not path.is_file():
             continue
-        items: list[JsonObject] = json.loads(path.read_text(encoding='utf-8'))
-        for i in items:
+        for i in with_meta(root / c.chunk, path):
             note = str(i.get('note') or '').lstrip()
-            if note.lower().startswith(DISPUTE_NOTES) and str(i.get('id')) not in listed:
-                out.append(dict(chunk=c.chunk, id=i.get('id'), es_verifier=i.get('es_new'),
+            key = item_key(i)
+            if note.lower().startswith(DISPUTE_NOTES) and (c.chunk, key) not in listed:
+                out.append(dict(chunk=c.chunk, id=i.get('id'), field=key[2], topic=key[3],
+                                english=key[4], es_verifier=i.get('es_new'),
                                 reason=note, source='note'))
     return out
 
@@ -468,49 +525,55 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
     why; `judged` itself stays out of the list, since `player_sex_review
     run` hashes the line as applied. `player_sex_review run` reads the list.
 
+    A dispute is about one item (`disputed_items`). The verdict judged the
+    whole line, so a disputed label of its script (a `script_text` item, a
+    mod layer's literal) decided another way sets it aside as well, unless
+    that item's own verdict names the decided text in `judged`.
+
     Two items of one line with different verdicts set it aside too. The
     match is exact, so a verdict is also set aside when the dispute quotes
     the writer's text inexactly; that line then needs a one-off ruling
     (`player_sex_review none` or `twin`)."""
-    writer_text: dict[str, set[str]] = {}
-    for d in disputes:
-        writer_text.setdefault(str(d.get('id') or '').lower(), set()).add(
-            str(d.get('es_writer') or ''))
+    disputed = disputed_items(root, chunks, disputes)
     lines: dict[tuple[str, str], JsonObject] = {}
+    undone: dict[tuple[str, str], str] = {}
     for c in chunks:
         path = root / c.verified
         if not path.is_file():
             continue
         for i in with_meta(root / c.chunk, path):
             field = str(i.get('field') or '')
-            if i.get('type') != 'DialogueInfo' or field not in PLAYER_SEX_FIELDS:
+            if i.get('type') != 'DialogueInfo':
                 continue
             iid = str(i.get('id') or '')
             topic = str((i.get('meta') or {}).get('topic') or '')
-            entry = lines.setdefault((iid.lower(), topic.lower()), dict(
-                id=iid, topic=topic, edits={}, player_sex=None))
-            entry['edits'][field] = str(i.get('es_new') or '')
-            verdict = i.get('player_sex')
+            es_new, verdict = str(i.get('es_new') or ''), i.get('player_sex')
+            judged = verdict.get('judged') if isinstance(verdict, dict) else None
+            quoted = disputed.get((c.chunk, item_key(i)))
+            where = (iid.lower(), topic.lower())
+            if judged is not None:
+                if str(judged) != es_new:
+                    undone[where] = 'its verdict judged another text than the decided es_new'
+            elif quoted is not None and es_new not in quoted:
+                undone[where] = ('disputed, and the decided es_new is not the text '
+                                 'the verifier judged')
+            if field not in PLAYER_SEX_FIELDS:
+                continue
+            entry = lines.setdefault(where, dict(id=iid, topic=topic, edits={}, player_sex=None))
+            entry['edits'][field] = es_new
             if not isinstance(verdict, dict):
                 continue
-            es_new = str(i.get('es_new') or '')
-            judged = verdict.get('judged')
             verdict = {k: v for k, v in verdict.items() if k != 'judged'}
-            if judged is not None and str(judged) != es_new:
-                entry['dropped'] = 'its verdict judged another text than the decided es_new'
-            elif judged is None and iid.lower() in writer_text \
-                    and es_new not in writer_text[iid.lower()]:
-                entry['dropped'] = ('disputed, and the decided es_new is not the text '
-                                    'the verifier judged')
-            elif entry['player_sex'] not in (None, verdict):
+            if entry['player_sex'] not in (None, verdict):
                 entry['dropped'] = 'its items carry two different verdicts'
             else:
                 entry['player_sex'] = verdict
-    out = list(lines.values())
-    for entry in out:
+    for where, entry in lines.items():
+        if where in undone and entry['player_sex'] is not None:
+            entry['dropped'] = undone[where]
         if entry.get('dropped'):
             entry['player_sex'] = None
-    return out
+    return list(lines.values())
 
 
 def check_cmd(layer: str, receipt: str) -> list[str]:
@@ -675,7 +738,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
 
     disputes = [dict(chunk=c.chunk, **d) for c in chunks if c.result
                 for d in c.result.get('disputed', [])]
-    disputes += noted_disputes(root, chunks, {str(d.get('id')) for d in disputes})
+    disputes += noted_disputes(root, chunks, disputed_items(root, chunks, disputes))
     out = root / 'tmp/runs' / f'{name}.disputes.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(disputes, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')

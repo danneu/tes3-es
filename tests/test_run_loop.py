@@ -592,6 +592,99 @@ class RunLoopTests(unittest.TestCase):
         self.assertIsNone(line['player_sex'])
         self.assertIn('judged another text', line['dropped'])
 
+    # --- finish: which item a dispute is about (TOOL-0705) -------------------
+
+    NONE = dict(verdict='none')
+    LABELS = ('Yes.', 'No.')
+
+    def literal_line(self, label: str = 'Sí.') -> list[dict[str, Any]]:
+        """Chunk 0 holds a mod layer's line 7 of Tema and two labels of its
+        Choice, which share its id; returns the items as verified."""
+        meta = dict(topic='Tema', key='DialogueInfo:Tema:7')
+        items = [dict(type='DialogueInfo', id='7', field='text', es_new='Hola.', note='',
+                      meta=dict(meta, english='Hello.'), player_sex=self.NONE)]
+        items += [dict(type='DialogueInfo', id='7', field='script_text:literal', es_new=es,
+                       note='', meta=dict(meta, english=en))
+                  for en, es in zip(self.LABELS, ('Sí.', 'No.'))]
+        self.ready()
+        self.write(self.chunks[0], [{k: i[k] for k in ('type', 'id', 'field', 'meta')}
+                                    for i in items])
+        self.write(self.chunks[0].replace('.json', '.out.json'), items)
+        items[1]['es_new'] = label
+        self.write(self.chunks[0].replace('.json', '.verified.json'), items)
+        return items
+
+    def dispute(self, **named: str) -> None:
+        """A second verify result that disputes one item of chunk 0."""
+        self.disputes = getattr(self, 'disputes', 1) + 1
+        self.journal(f's{self.disputes}', [dict(self.result(self.chunks[0]), disputed=[
+            dict(dict(id='7', es_writer='Sí.', es_verifier='Claro.', reason='taste'), **named)])],
+            self.disputes * 100)
+
+    def line(self, iid: str, topic: str) -> dict[str, Any]:
+        self.finish()
+        return next(e for e in self.listed() if (e['id'], e['topic']) == (iid, topic))
+
+    def test_a_disputed_literal_leaves_its_line_s_verdict(self) -> None:
+        # Regression: a dispute matched by id alone, so one on a literal, which
+        # shares its line's id, set the line's own verdict aside.
+        self.literal_line()
+        for named in ({}, dict(field='script_text:literal', topic='Tema', english='Yes.')):
+            with self.subTest(named=named):
+                self.dispute(**named)
+                entry = self.line('7', 'Tema')
+                self.assertEqual((entry['player_sex'], entry.get('dropped')), (self.NONE, None))
+
+    def test_a_literal_decided_another_way_sets_its_line_s_verdict_aside(self) -> None:
+        """The verdict judged the line with its Choice labels, so it stands
+        only when the reviewer judged the label he decided."""
+        items = self.literal_line(label='Claro.')
+        self.dispute()
+        entry = self.line('7', 'Tema')
+        self.assertIsNone(entry['player_sex'])
+        self.assertIn('not the text the verifier judged', entry['dropped'])
+        items[1]['player_sex'] = dict(verdict='none', judged='Claro.')
+        self.write(self.chunks[0].replace('.json', '.verified.json'), items)
+        self.assertEqual(self.line('7', 'Tema')['player_sex'], self.NONE)
+
+    def test_a_disputed_text_still_sets_its_line_s_verdict_aside(self) -> None:
+        items = self.literal_line()
+        items[0]['es_new'] = 'Saludos.'
+        self.write(self.chunks[0].replace('.json', '.verified.json'), items)
+        # The last names no item, and quotes none: any item of the id may be it.
+        for named in (dict(es_writer='Hola.'), dict(es_writer='Hola', field='text'),
+                      dict(es_writer='Hola', field='texto')):
+            with self.subTest(named=named):
+                self.dispute(**named)
+                entry = self.line('7', 'Tema')
+                self.assertIsNone(entry['player_sex'])
+                self.assertIn('not the text the verifier judged', entry['dropped'])
+
+    def test_a_dispute_leaves_the_line_that_reuses_its_id_in_another_topic(self) -> None:
+        self.ready()
+        items = [dict(type='DialogueInfo', id='7', field='text', es_new=es, note='',
+                      meta=dict(topic=topic), player_sex=self.NONE)
+                 for topic, es in (('Tema', 'Decidido.'), ('Otro', 'Adiós.'))]
+        self.write(self.chunks[0], [{k: i[k] for k in ('type', 'id', 'field', 'meta')}
+                                    for i in items])
+        self.write(self.chunks[0].replace('.json', '.verified.json'), items)
+        self.write(self.chunks[1].replace('.json', '.verified.json'), [])
+        self.dispute(field='text', topic='Tema')
+        self.assertEqual(self.line('7', 'Otro')['player_sex'], self.NONE)
+        self.assertIsNone(self.line('7', 'Tema')['player_sex'])
+
+    def test_a_note_on_a_line_is_listed_though_its_literal_is_disputed(self) -> None:
+        # Regression: the disputed literal's id hid the line's own noted dispute.
+        items = self.literal_line()
+        items[0]['note'] = 'keep: the clip says it'
+        items[1]['note'] = 'keep: as the writer has it'
+        self.write(self.chunks[0].replace('.json', '.verified.json'), items)
+        self.dispute()
+        self.finish()
+        listed = json.loads((self.root / 'tmp/runs/mw-mq-4-5.disputes.json').read_text())
+        self.assertEqual([(d.get('source'), d['reason']) for d in listed],
+                         [(None, 'taste'), ('note', 'keep: the clip says it')])
+
     def test_two_verdicts_on_one_line_are_set_aside(self) -> None:
         self.judged()
         items = json.loads((self.root / self.chunks[0].replace('.json', '.verified.json'))

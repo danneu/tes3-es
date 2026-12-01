@@ -2092,3 +2092,11 @@ Rule: A mod layer's DialogueInfo item has a readable speaker, filters, script, c
 Why: Writers ran `just ctx` per line, and cache reads by turn dominate a run's cost (TOOL-0702). No draft item had an audience: the built plugin lacks every line still to translate.
 
 Rejected: neighbours and journals in full in each item; the raw record, the largest field; a resolver of the batch's own. A core item and its sidecar keep their shape.
+
+## TOOL-0705. A dispute names one item of its chunk (2026-12-01, extends TOOL-0345, TOOL-0429)
+
+Rule: The verifier's dispute carries the item's `field`, its `topic` and a literal's `english`; `finish` matches it to that item (`tools/runs/run_loop.py#disputed_items`). A dispute with an id alone is about the item whose writer's text it quotes, or every item of the id when it quotes none. A disputed label decided another way still sets its line's verdict aside: the verdict judged the labels too.
+
+Why: A mod layer's literals share their line's id, and an INFO id can sit in two topics. A disputed "Yes." dropped its line's verdict and hid the line's own `keep:` note.
+
+Rejected: Literals ignored outright, which lets a verdict stand on a label it never judged; the new fields alone, since a stored journal has none.

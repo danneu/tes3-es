@@ -42,7 +42,7 @@ const VERIFY_SCHEMA = {
     verified: { type: 'string' },
     accepted: { type: 'integer' },
     corrected: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'reason'] } },
-    disputed: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, es_writer: { type: 'string' }, es_verifier: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'es_writer', 'es_verifier', 'reason'] } },
+    disputed: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, field: { type: 'string' }, topic: { type: 'string' }, english: { type: 'string' }, es_writer: { type: 'string' }, es_verifier: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'field', 'es_writer', 'es_verifier', 'reason'] } },
     player_sex_twin: { type: 'integer' },
     dryrun: { type: 'string', enum: ['passed', 'failed', 'unfinished'] },
     dryrun_tail: { type: 'string' },
@@ -81,7 +81,7 @@ Before accepting, correcting or disputing a title or context-dependent reading, 
 5. Write ${ROOT}/${chunk.replace('.json', '.verified.json')}: same shape as the writer's file (keeping each entry's "links_new", "unprotect", "meta", "own" and "rationale"), one entry per input item, with your corrections applied and the "player_sex" objects of step 4.
 6. Run from ${ROOT}, inside the project's shell: ${dryRun(chunk.replace('.json', '.verified.json'))} Make it pass (exit 0). Fix your file and rerun if it reports failures, up to 3 times. Never run apply without --dry-run. Never edit the plugins.
 
-Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, es_writer, es_verifier, reason}; es_writer is the full text your file keeps), player_sex_twin (how many twin verdicts you gave), dryrun (how the last dry run of your file ended: "passed" when it exited 0, "failed" when it exited with a failure, "unfinished" when it never exited), dryrun_tail (last 3 lines of its log).`, { label: `verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
+Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, field, topic, english, es_writer, es_verifier, reason}: id and field are the disputed item's own, topic its meta.topic when it has one, english its "en" when its field ends in ":literal", so the dispute names one item; es_writer is the full text your file keeps), player_sex_twin (how many twin verdicts you gave), dryrun (how the last dry run of your file ended: "passed" when it exited 0, "failed" when it exited with a failure, "unfinished" when it never exited), dryrun_tail (last 3 lines of its log).`, { label: `verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
 )
 
 const out = results.filter(Boolean)

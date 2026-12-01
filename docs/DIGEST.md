@@ -38,6 +38,7 @@ cites.
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless `--allow-protected <id>` names it. (TOOL-0412)
 - `player-sex-reviewed.tsv`, written only by `player_sex_review`, holds a verdict per spoken line of a split kind, the scan's only source; the checks fail an unreviewed line, and a noteless none verdict where a split twin feminizes a comma-set phrase. (TOOL-0424, TOOL-0463)
 - A pass editing dialogue judges its spoken lines by `docs/briefs/player-sex-verdict.md`; `just run finish` writes verdicts after apply and names lines left unreviewed. (TOOL-0429)
+- A dispute names its item by id, field, topic and a literal's English; it sets aside only that item's line verdict, and only when another text than the judged one is decided. (TOOL-0705)
 - Every voiced line gets pass 6's review, in one run, with every line that must match it, before the rest of the banks are voiced; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process
