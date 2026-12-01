@@ -796,7 +796,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "hall.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Npc",
+          "id": "names:Npc:male:Hall",
+          "field": "name",
+          "topic": "",
+          "reason": "A slave's personal name (Npc TR_m3_Hall), not the hall.place word."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },

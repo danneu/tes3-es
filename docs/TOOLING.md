@@ -1719,7 +1719,7 @@ Rejected: a parts table building names; judging words in a part; blaming a child
 
 ## TOOL-0651. A mod layer's own Spanish holds to its ancestry's terms (2026-11-26, plan/261126-1044/D7)
 
-Rule: a mod layer's run has `lint` (`python3 -m tools.terms.glossary check --layer <mod>`): its store's strings but script literals, and each `names` row once, in the layer's scope, which resolves its ancestors' terms and its own. An ancestor's string is the ancestor's run's. A finding's exception takes the mod layer as scope, in the term's collection; a layer beneath's on the same record, field, topic, term and direction covers it too. Only a mod layer's own exception excuses a name, its reason `<DEV id>: <why>` with a live id of that layer. Each run judges stale or absent only its own layers' exceptions, rules and forms. No pixel budgets. Batch term reasons share the scope.
+Rule: a mod layer's run has `lint` (`python3 -m tools.terms.glossary check --layer <mod>`): its store's strings but script literals, and each `names` row once, in the layer's scope, which resolves its ancestors' terms and its own. An ancestor's string is the ancestor's run's. A finding's exception takes the mod layer as scope, in the term's collection; a layer beneath's on the same record, field, topic, term and direction covers it too. Only a mod layer's own exception excuses a name (TOOL-0693). Each run judges stale or absent only its own layers' exceptions, rules and forms. No pixel budgets. Batch term reasons share the scope.
 
 Why: no term held a mod's own text (plan/261126-1044/E10).
 
@@ -2012,3 +2012,11 @@ Rule: A cell batch's chain reads the masters' and the mod's cell names once (`to
 Why: On the C15 pilot's 16 chunks, judging took 9.3 s, mostly reading those names twice per chunk; now 0.8 s, with the same output and the same tables. The pilot's 587 s check set ran cold because a tools change went in just before it. Warm, the check set after a cell-only apply took 53 s, about its 55 s floor.
 
 Rejected: judging all cell chunks as one set. A chunk now costs 0.05 s, and one set would read the "past the first part" counts (`english_left`) from other rows than one by one.
+
+## TOOL-0693. A mod layer's name exception takes a plain reason (2026-12-01, plan/261126-1044/C15, amends TOOL-0651)
+
+Rule: A mod layer's own exception may excuse a name with a plain reason: one record (a `names` row is `names:<kind>:<English>`), one term, one direction. A reason that starts with a DEV id must name a live entry of that layer (`tools/terms/term_store.py#_term`). Core's names still take none, and no name excuse carries to a child.
+
+Why: The owner's ruling of 2026-12-01. Mainland's slave "Hall" (Npc TR_m3_Hall) is a personal name, yet `lint` judged it against `hall.place`. Sense rules skip names, and narrowing needs a longer form, so nothing could excuse it. It is no departure from the English mod, so a DEV entry would be untrue.
+
+Rejected: a DEV entry for the name, which would claim a departure the plugin does not make; a longer term narrowing `hall.place`, which needs a longer form.

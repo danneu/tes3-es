@@ -38,9 +38,9 @@ mod layer's run judges it stale; that run judges no other layer's rows,
 rules or forms (`analyze`'s `judged`). A layer beneath's exception on the
 same record, field, topic, term and direction also covers the mod's own
 text of it, which revises that layer's; it stays that layer's to judge.
-A name takes no exception, save a mod layer's own whose reason cites one
-of the layer's live DEV ids (`tools/terms/term_store.py#_term`), as a documented
-deviation of its plugin; no such excuse carries to a child. Its run also
+A name takes no exception, save a mod layer's own, which excuses that
+one record under that one term (`tools/terms/term_store.py#_term`, TOOL-0693);
+no such excuse carries to a child. Its run also
 finds each Spanish name its own names share with a different English name
 of the layer or its ancestors in one family (`shared_spanish`, TOOL-0671);
 a row of its `shared-names-keep` file keeps an intended one.
@@ -791,8 +791,8 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
             status = "non-enforcement"
             explanation = "overlapping senses; legacy-v1 cannot select a concept"
         elif key in allowed and (not is_name(row["field"]) or mod_row(row)):
-            # The store admits a name exception only for a mod layer, with a
-            # reason citing one of its live DEV ids (tools/terms/term_store.py#_term).
+            # The store admits a name exception only for a mod layer
+            # (tools/terms/term_store.py#_term).
             status = "allowed"
             explanation = allowed[key]["reason"]
             applied_exception = allowed[key]

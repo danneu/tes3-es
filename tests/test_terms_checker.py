@@ -865,38 +865,49 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertEqual(glossary.analyze(store, [self.row(spanish="Anillo")]).stale_exceptions,
                          [core_excuse, under_line, under_own])
 
-    def test_only_a_mod_layer_excuses_a_name_and_only_by_one_of_its_dev_ids(self) -> None:
-        """Why it exists: a mod layer's name may depart from its English by a
-        documented deviation (pfp's DEV-PFP-12), while core's names always
-        follow their terms."""
-        def name_excuse(scope: str, reason: str, identifier: str = "named") -> ExceptionRule:
-            return {"term_id": "ring", "direction": "forward", "status": "accepted",
+    def test_only_a_mod_layer_excuses_a_name_one_record_under_one_term(self) -> None:
+        """Why it exists: a mod layer's name may keep a word a term
+        translates, as Mainland's slave "Hall" keeps the word `hall.place`
+        renders (TOOL-0693), or depart by a documented deviation (pfp's
+        DEV-PFP-12), while core's names always follow their terms."""
+        def name_excuse(scope: str, reason: str, identifier: str = "named",
+                        term_id: str = "ring") -> ExceptionRule:
+            return {"term_id": term_id, "direction": "forward", "status": "accepted",
                     "scope": scope, "type": "Clothing", "id": identifier, "field": "name",
                     "topic": "", "reason": reason}
-        refused = {"core": name_excuse("core", "DEV-TR-1: core's names follow their terms."),
+        refused = {"core": name_excuse("core", "Core's names follow their terms."),
                    "dead": name_excuse("tr", "DEV-TR-9: no such entry."),
-                   "bare": name_excuse("tr", "A reason with no DEV id."),
                    "other": name_excuse("tr", "DEV-TD-1: td's entry, not tr's.")}
         for case, exception in refused.items():
             ring = term()
             ring["exceptions"] = [exception]
-            message = "cannot exempt names" if case == "core" else "name exception needs"
+            message = "cannot exempt names" if case == "core" else "cites a DEV id"
             with self.subTest(case=case), self.assertRaisesRegex(ValueError, message):
                 self.chain([ring], [])
-        ring = term()
-        own = name_excuse("tr", "DEV-TR-1: tr's name departs on purpose.")
+        ring, bell = term(), term("bell", "Bell", "Campana")
+        own = name_excuse("tr", "A person's name, not the ring.")
+        cited = name_excuse("tr", "DEV-TR-1: tr's name departs on purpose.", "cited")
         under = name_excuse("td", "DEV-TD-1: td's.", "under")
-        ring["exceptions"] = [own, under]
-        store = self.chain([ring], [])
+        ring["exceptions"] = [own, cited, under]
+        store = self.chain([ring, bell], [])
 
-        def name_row(identifier: str) -> AlignedRow:
-            row = self.mod_row("Ring", "Aro", identifier=identifier)
+        def name_row(identifier: str, english: str = "Ring") -> AlignedRow:
+            row = self.mod_row(english, "Ring Bell" if "Bell" in english else "Ring",
+                               identifier=identifier)
             row.update(type="Clothing", field="name", topic="")
             return row
-        report = glossary.analyze(store, [name_row("named"), name_row("under")], judged={"tr"})
-        # td's name excuse is td's deviation: it carries to no child.
-        self.assertEqual(sorted((hit.row["id"], hit.status) for hit in report.findings),
-                         [("named", "allowed"), ("under", "divergence")])
+        report = glossary.analyze(store, [name_row("named", "Ring Bell"), name_row("cited"),
+                                          name_row("under"), name_row("plain")],
+                                  judged={"tr"})
+        # The excuse holds its one record under its one term: "Bell" in the
+        # same name, and "Ring" in another, still fail. td's excuse is td's
+        # deviation: it carries to no child.
+        self.assertEqual(sorted((hit.row["id"], hit.term_id, hit.status)
+                                for hit in report.findings),
+                         [("cited", "ring", "allowed"), ("named", "bell", "divergence"),
+                          ("named", "ring", "allowed"), ("plain", "ring", "divergence"),
+                          ("under", "ring", "divergence")])
+        self.assertEqual(report.stale_exceptions, [])
 
     def test_a_run_lists_absent_only_the_forms_its_layer_defines(self) -> None:
         store = self.chain([term()], [term("bell", "Bell", "Campana")])

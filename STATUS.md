@@ -146,8 +146,7 @@ C15, Mainland's cell names: its brief,
 `docs/briefs/20261201-c15-cell-names-brief.md`, has the steps. The pilot is applied (RUN-A435), its words are Mainland
 terms, and Spa stays "Termas" with no term (Dreynim Spa has hot
 springs). Banner tr_m7_narsis_banner_17 and the Hackle-Lounge lines take
-"el Salón Palma-lo". `lint` flags the slave "Hall" (TR_m3_Hall) against
-`hall.place`: a one-word name has no keep path. Next: the other cells
+"el Salón Palma-lo". Next: the other cells
 in waves, settling each wave's words.
 
 ## Open owner calls

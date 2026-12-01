@@ -89,12 +89,15 @@ and **Rule** (the log entry that holds the why).
   of the layer whose term it excuses; only the mod layer's run judges it.
   A layer beneath's exception on the same record, field, topic, term and
   direction covers the mod's own text of it too, and stays that layer's to
-  judge. A name takes no exception, save a mod layer's own whose reason is
-  `<DEV id>: <why>`, the id a live entry of that layer's `DEVIATIONS.md`.
+  judge. A name takes no exception, save a mod layer's own, on the one
+  record (a `names` row is `names:<kind>:<English>`) and the one term it
+  excuses, with a plain reason; one starting with a DEV id names a live
+  entry of that layer's `DEVIATIONS.md`.
   Names that share their Spanish on purpose take a
   `layers/<layer>/keep/shared-names-keep.tsv` row (family, spanish, the
   group's English joined by ` | `, note), pinned to that English.
-- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671.
+- Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
+  TOOL-0693.
 
 ### `cell-names`
 

@@ -246,8 +246,9 @@ def _term(value: Any, where: str, decisions: set[str],
           name_devs: Callable[[str], frozenset[str] | None] = lambda _scope: None) -> Term:
     """One validated term. `name_devs` gives a scope's live DEV ids when the
     scope is a mod layer, else None: only such a layer's exception may
-    excuse a name, and only when its reason reads `<DEV id>: <why>` with one
-    of those ids (plan/261126-1044/C10). Core's names are never excused."""
+    excuse a name, one record's under one term, with a plain reason; a
+    reason that starts with a DEV id must name a live one of that layer
+    (TOOL-0693). Core's names are never excused."""
     obj = _object(value, set(Term.__annotations__) - {"override"}, {"override"}, where)
     term_id = _string(obj["id"], f"{where}.id")
     if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*", term_id):
@@ -361,10 +362,11 @@ def _term(value: Any, where: str, decisions: set[str],
             live = name_devs(exception["scope"])
             if live is None:
                 raise ValueError(f"{where}: prose exceptions cannot exempt names")
-            problem = deviations.note_problem(exception["reason"], live)
+            problem = (deviations.note_problem(exception["reason"], live)
+                       if exception["reason"].startswith("DEV-") else None)
             if problem is not None:
-                raise ValueError(f"{where}: a mod layer's name exception needs its "
-                                 f"reason as `<DEV id>: <why>`: {problem}")
+                raise ValueError(f"{where}: a mod layer's name exception cites a DEV id "
+                                 f"as `<DEV id>: <why>`, a live one: {problem}")
         if (exception["type"] == "DialogueInfo") != bool(exception["topic"]):
             raise ValueError(f"{where}: DialogueInfo exceptions require a topic; others use an empty topic")
         identity = tuple(exception[k].lower() for k in
