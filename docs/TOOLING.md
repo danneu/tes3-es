@@ -2108,3 +2108,11 @@ Rule: `player_sex_review run` on a mod layer rebuilds its stale records first (`
 Why: The apply writes the store. The build still held the English Choice labels, so the hash of a line with a menu was stale at the next build, and the scan asked for its verdict again. The check set rebuilds the layer anyway, so the rebuild is not extra work.
 
 Rejected: laying the run's literals over the old script: a literal of an older Spanish, a twin or a partner's reads otherwise; a generator run whose build is thrown away.
+
+## TOOL-0707. A verdict on a script literal is its line's (2026-12-01, extends TOOL-0429, TOOL-0705)
+
+Rule: `tools/runs/run_loop.py#verdict_lines` counts the verdicts of a mod layer's `:literal` items for their line. A twin verdict on one item beats a none on another; two different twin verdicts set the line aside, as two items of core's do. A run that edits a line through its labels alone lists the line, with no text edit. The workflow asks for one verdict on every item of a line.
+
+Why: A label's verdict was dropped, so "Estoy listo." as a button was lost under its text's none. A label's edit also staled its line's row with no verdict to replace it.
+
+Rejected: setting a line aside when a text's none meets a label's twin: a twin verdict only makes a candidate, and a none on one item says nothing of the other.

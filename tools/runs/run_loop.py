@@ -530,13 +530,16 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
     mod layer's literal) decided another way sets it aside as well, unless
     that item's own verdict names the decided text in `judged`.
 
-    Two items of one line with different verdicts set it aside too. The
+    Two items of one line with different verdicts set it aside too, but a
+    literal holds one label: a twin verdict on it, or on the text beside a
+    literal's none, is the line's. The
     match is exact, so a verdict is also set aside when the dispute quotes
     the writer's text inexactly; that line then needs a one-off ruling
     (`player_sex_review none` or `twin`)."""
     disputed = disputed_items(root, chunks, disputes)
     lines: dict[tuple[str, str], JsonObject] = {}
     undone: dict[tuple[str, str], str] = {}
+    labels: dict[tuple[str, str], list[JsonObject]] = {}
     for c in chunks:
         path = root / c.verified
         if not path.is_file():
@@ -557,18 +560,29 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
             elif quoted is not None and es_new not in quoted:
                 undone[where] = ('disputed, and the decided es_new is not the text '
                                  'the verifier judged')
-            if field not in PLAYER_SEX_FIELDS:
+            literal = field.endswith(LITERAL)
+            if not literal and field not in PLAYER_SEX_FIELDS:
                 continue
             entry = lines.setdefault(where, dict(id=iid, topic=topic, edits={}, player_sex=None))
-            entry['edits'][field] = es_new
+            if not literal:
+                entry['edits'][field] = es_new
             if not isinstance(verdict, dict):
                 continue
             verdict = {k: v for k, v in verdict.items() if k != 'judged'}
-            if entry['player_sex'] not in (None, verdict):
+            if literal:
+                labels.setdefault(where, []).append(verdict)
+            elif entry['player_sex'] not in (None, verdict):
                 entry['dropped'] = 'its items carry two different verdicts'
             else:
                 entry['player_sex'] = verdict
     for where, entry in lines.items():
+        own: list[JsonObject] = [entry['player_sex']] if entry['player_sex'] else []
+        given = own + labels.get(where, [])
+        twins = [v for v in given if v.get('verdict') == 'twin']
+        if any(v != twins[0] for v in twins):
+            entry['dropped'] = 'its items carry two different verdicts'
+        elif given and not entry.get('dropped'):
+            entry['player_sex'] = (twins or given)[0]
         if where in undone and entry['player_sex'] is not None:
             entry['dropped'] = undone[where]
         if entry.get('dropped'):

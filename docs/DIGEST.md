@@ -40,6 +40,7 @@ cites.
 - A pass editing dialogue judges its spoken lines by `docs/briefs/player-sex-verdict.md`; `just run finish` writes verdicts after apply and names lines left unreviewed. (TOOL-0429)
 - A dispute names its item by id, field, topic and a literal's English; it sets aside only that item's line verdict, and only when another text than the judged one is decided. (TOOL-0705)
 - A run's verdicts on a mod layer are hashed on its build, which `player_sex_review run` makes current first; a line the build words otherwise takes none. (TOOL-0706)
+- A verdict on a mod layer's script literal is its line's: a twin on a label beats a none, two different twins set the line aside, and a run that edits labels alone edits the line. (TOOL-0707)
 - Every voiced line gets pass 6's review, in one run, with every line that must match it, before the rest of the banks are voiced; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process

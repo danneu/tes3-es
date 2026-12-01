@@ -647,6 +647,34 @@ class RunLoopTests(unittest.TestCase):
         self.write(self.chunks[0].replace('.json', '.verified.json'), items)
         self.assertEqual(self.line('7', 'Tema')['player_sex'], self.NONE)
 
+    def test_a_verdict_on_a_literal_is_its_line_s(self) -> None:
+        # Regression: a literal's verdict was dropped, so a twin verdict on a
+        # Choice label was lost under its text's "none".
+        items = self.literal_line()
+        path = self.chunks[0].replace('.json', '.verified.json')
+        label = dict(self.TWIN, shape='choice label')
+        text = self.NONE
+        for verdicts, expected in (
+                ((text, label, None), label), ((text, text, label), label),
+                ((None, label, label), label), ((None, text, None), text),
+                ((label, text, text), label), ((self.TWIN, label, None), None)):
+            with self.subTest(verdicts=verdicts):
+                for item, verdict in zip(items, verdicts):
+                    item.pop('player_sex', None)
+                    if verdict:
+                        item['player_sex'] = verdict
+                self.write(path, items)
+                entry = self.line('7', 'Tema')
+                self.assertEqual(entry['player_sex'], expected)
+                self.assertEqual(entry.get('dropped'), None if expected else
+                                 'its items carry two different verdicts')
+        # A run that edits a line through its labels alone edits the line.
+        items[1]['player_sex'] = label
+        self.write(path, items[1:])
+        self.write(self.chunks[1].replace('.json', '.verified.json'), [])
+        self.assertEqual(self.line('7', 'Tema'),
+                         dict(id='7', topic='Tema', edits={}, player_sex=label))
+
     def test_a_disputed_text_still_sets_its_line_s_verdict_aside(self) -> None:
         items = self.literal_line()
         items[0]['es_new'] = 'Saludos.'
