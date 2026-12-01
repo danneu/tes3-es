@@ -171,6 +171,50 @@ class CacheTests(CacheFixture):
         self.assertEqual(calls, [False, True])
 
 
+class DraftTests(CacheFixture):
+    """A draft layer's check ends non-zero when it finds problems, which
+    gates nothing (runner.py#is_draft); its result is stored and reused
+    like a pass, with its exit code."""
+
+    # The fake check with one finding, ending as a draft's check does.
+    FINDING = CHECK.replace('fixturemod.COUNT', '1') + 'sys.exit(1)\n'
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.draft = True
+        patcher = patch.object(runner, 'is_draft', lambda _layout, _name: self.draft)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_a_draft_with_findings_is_reused_with_its_exit_code_until_an_input_changes(
+            self) -> None:
+        first = self.row(self.run_checks(script=self.FINDING))
+        self.assertEqual((first['status'], first['exit_code'], first['stored']),
+                         ('draft', 1, True))
+        second = self.row(self.run_checks(script=self.FINDING))
+        self.assertEqual((second['reused_from'], second['status'], second['exit_code']),
+                         ('run1', 'draft', 1))
+        self.assertEqual(second['metrics'], {'kind_mismatches': 1})
+        write(self.root / 'rules' / 'check-keep.tsv', 'x\ty\n')
+        third = self.row(self.run_checks(script=self.FINDING))
+        self.assertIsNone(third['reused_from'])
+        self.assertEqual(third['cache'], 'file changed: rules/check-keep.tsv')
+        self.assertEqual((third['exit_code'], third['stored']), (1, True))
+
+    def test_a_reused_draft_exit_fails_once_the_layer_is_no_draft(self) -> None:
+        self.run_checks(script=self.FINDING)
+        self.draft = False
+        row = self.row(self.run_checks(script=self.FINDING))
+        self.assertEqual((row['reused_from'], row['exit_code'], row['status']),
+                         ('run1', 1, 'failed'))
+        self.assertEqual(row['error'], 'command exited 1')
+
+    def test_a_draft_that_crashed_saves_nothing(self) -> None:
+        crash = CHECK.replace('print(', 'raise SystemExit(2)\nprint(')
+        row = self.row(self.run_checks(script=crash))
+        self.assertEqual((row['status'], row.get('stored')), ('failed', None))
+
+
 class DeclaredInputTests(unittest.TestCase):
     """The inputs of programs no trace sees."""
 

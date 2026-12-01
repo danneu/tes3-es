@@ -7,9 +7,12 @@ path it probed, every environment variable it or the runner names, the
 inputs declared below for the programs a trace cannot see (sampled while
 the check ran), the programs its commands may start (`programs`), and the
 runner's outside fingerprint are byte-identical to an earlier run in which
-the check executed and passed. A listing or probe tells a symbolic link
-from what it points to. That run's logs are copied into the new receipt
-and its metrics recomputed from them, and the files it wrote, traced or
+the check executed and passed, or ended as a draft layer's check whose
+summary parsed (tools/checks/runner.py#is_draft): a draft's findings make
+it exit non-zero and gate nothing. A listing or probe tells a symbolic link
+from what it points to. That run's logs and exit code are copied into the
+new receipt and its metrics recomputed from them, so a layer that stops
+being a draft fails on a reused non-zero exit; and the files it wrote, traced or
 declared for a program no trace sees (tools/checks/runner.py#declared_outputs),
 must still hold what they held when it ended. With a shell startup file
 set (`STARTUP`), nothing is reused.
@@ -64,7 +67,7 @@ from tools.checks import trace
 JsonObject: TypeAlias = dict[str, Any]
 
 # The entry format; a new one misses every old entry.
-VERSION = 3
+VERSION = 4
 TRACE = 'TES3ES_TRACE'
 
 # Checks never reused, and why: none at present. A check whose programs'
@@ -581,10 +584,11 @@ def logs(cache: Path, name: str) -> tuple[Path, Path]:
 
 def store(cache: Path, name: str, command: list[str], found: Manifest, fingerprint: JsonObject,
           env: dict[str, str], root: Path, hashes: Hashes, receipt: str,
-          stdout: Path, stderr: Path, inputs: JsonObject) -> None:
-    """Save one executed, passing check's entry and its logs; `inputs` is
-    what `sampled` gave while it ran."""
+          stdout: Path, stderr: Path, inputs: JsonObject, exit_code: int) -> None:
+    """Save one executed, passing (or draft) check's entry, its logs and
+    its exit code; `inputs` is what `sampled` gave while it ran."""
     entry = key_parts(name, command, fingerprint, env, found.env, inputs)
+    entry['exit_code'] = exit_code
     rel = sorted({relative(root, p) for p in found.files} | set(ALWAYS))
     entry['files'] = {p: hashes.file(p) for p in rel}
     entry['dirs'] = {p: hashes.listing(p) for p in sorted(relative(root, d) for d in found.dirs)}

@@ -7,8 +7,9 @@ Usage: python3 -m tools.checks.runner [--layer ID] [--out DIR | --status DIR |
 where one does not read another's output (`execute`), into a receipt that
 records the tree it verified and the outside inputs it read. Every check
 executes. With `--reuse` (`just check-quick`), a check whose inputs are all
-unchanged since a run where it executed and passed is not run again: its
-row names that run in `reused_from` (tools/checks/cache.py). That is what
+unchanged since a run where it executed and passed, or ended as a draft's
+(`is_draft`), is not run again: its row names that run in `reused_from`
+and takes its exit code (tools/checks/cache.py). That is what
 a commit runs (`just precommit`); a release runs every check, and
 `--ratchet` refuses a receipt with a reused row (TOOL-0440).
 Every layer path comes from tools/layout.py: the commands, the receipt
@@ -1366,14 +1367,15 @@ class Pool:
     result and whose counts gate nothing."""
 
     def __init__(self, root: Path, out: Path,
-                 reuse: Callable[[Job], bool] | None = None,
+                 reuse: Callable[[Job], int | None] | None = None,
                  forks: Forks | None = None) -> None:
         self.root, self.out = root, out
         self.lock = threading.Lock()
         self.live: set[subprocess.Popen[bytes]] = set()
         self.forked: set[int] = set()
         self.stopping = False
-        # `reuse(job)` is true when it put a saved result in the job's logs.
+        # `reuse(job)` is the exit code of the run that saved the result it
+        # put in the job's logs, or None when it put none.
         # One lookup runs at a time (`looking`): side by side, the worker
         # threads' stat calls and reads fought over the interpreter lock,
         # which cost several times the CPU, most of it system time, and
@@ -1445,7 +1447,8 @@ class Pool:
 
     def run(self, job: Job) -> int:
         """Run one job to its end, its output in the job's two logs; a
-        job `reuse` satisfies is not started and ends with 0."""
+        job `reuse` satisfies is not started and ends with the exit code
+        of the run it reuses."""
         with self.lock:
             if self.stopping:
                 raise KeyboardInterrupt
@@ -1458,10 +1461,10 @@ class Pool:
             return 0
         if self.reuse is not None and not job.chain:
             with self.looking:
-                hit = self.reuse(job)
-            if hit:
+                stored = self.reuse(job)
+            if stored is not None:
                 print(f'Reused {job.name}', flush=True)
-                return 0
+                return stored
         if self.sample is None or not job.traced:
             code = self.execute(job)
             with self.lock:
@@ -1471,7 +1474,9 @@ class Pool:
         code = self.execute(job)
         with self.lock:
             self.ended[job.name] = time.time_ns()
-        if self.complete is not None and code == 0:
+        # A draft's non-zero exit is its usual result (`drafts`), which a
+        # later run may reuse too.
+        if self.complete is not None and (code == 0 or job.name in self.drafts):
             outputs = self.complete(job)
             with self.lock:
                 self.outputs[job.name] = outputs
@@ -1972,17 +1977,18 @@ def execute(layout: Tree, layer: str, out: Path,
         # worker threads and copied into its row by `done` in this thread.
         looked: dict[str, tuple[str | None, str]] = {}
 
-        def reused(job: Job) -> bool:
-            """Put a saved result in the job's logs when its entry holds."""
+        def reused(job: Job) -> int | None:
+            """Put a saved result in the job's logs when its entry holds;
+            the exit code it saved, or None."""
             if not reuse or not job.traced or job.name not in rows:
-                return False
+                return None
             entry, why = cache.lookup(store, job.name, job.command, receipt['fingerprint'],
                                       envs[job.name], root, hashes)
             if entry is not None:
                 for source, target in zip(cache.logs(store, job.name), logs(out, job.name)):
                     shutil.copyfile(source, target)
             looked[job.name] = (None if entry is None else entry['receipt'], why)
-            return entry is not None
+            return None if entry is None else int(entry['exit_code'])
 
         def done(job: Job, code: int | None, error: str | None) -> bool:
             stdout_path, stderr_path = logs(out, job.name)
@@ -2149,7 +2155,8 @@ def remember(layout: Tree, layer: str, out: Path, receipt: JsonObject,
             continue
         try:
             cache.store(store, name, row['command'], manifest, receipt['fingerprint'],
-                        envs[name], root, hashes, out.name, *logs(out, name), inputs=inputs)
+                        envs[name], root, hashes, out.name, *logs(out, name), inputs=inputs,
+                        exit_code=row['exit_code'])
             row['stored'] = True
         except (OSError, subprocess.CalledProcessError) as error:
             cache.drop(store, name)
