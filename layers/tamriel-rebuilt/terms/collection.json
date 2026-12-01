@@ -731,6 +731,935 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "hall.place",
+      "english": {
+        "canonical": "Hall",
+        "aliases": [],
+        "inflections": [
+          "Halls"
+        ],
+        "sense": "A hall in a place name: a guild's or trade's institution (Narsis, Shipbuilders and Sailors Hall), a room (Measurehall: Upper Hall), or a garrison named for an animal (Narsis, Heron Hall)."
+      },
+      "spanish": {
+        "preferred": "sala",
+        "inflections": [
+          "salas"
+        ],
+        "alternatives": [
+          {
+            "form": "salón",
+            "reason": "a room in a hall or ruin (DEC-0631)"
+          },
+          {
+            "form": "salones",
+            "reason": "plural of salón"
+          },
+          {
+            "form": "pabellón",
+            "reason": "a garrison named for an animal, as core's \"Pabellón del Carcayú\""
+          },
+          {
+            "form": "pabellones",
+            "reason": "plural of pabellón"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hall",
+          "Halls"
+        ],
+        "forward_spanish_forms": [
+          "sala",
+          "salas",
+          "salón",
+          "salones",
+          "pabellón",
+          "pabellones"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion. Three senses, each settled: \"Sala\" for an institution, as core's \"Sala de Sastres y Tintoreros\"; \"Salón\" for a room, as DEC-0631; \"Pabellón\" for a garrison named for an animal, as core's \"Pabellón del Carcayú\". Pick by the sense, never by chance.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "pasillo",
+          "reason": "a corridor, not a hall"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0631"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pit.place",
+      "english": {
+        "canonical": "Pit",
+        "aliases": [],
+        "inflections": [
+          "Pits"
+        ],
+        "sense": "A pit in a place name: an arena's fighting pit (Narsis, Arena: Pit) or a waste pit (Old Ebonheart, Sewers: Waste Pit)."
+      },
+      "spanish": {
+        "preferred": "foso",
+        "inflections": [
+          "fosos"
+        ],
+        "alternatives": [
+          {
+            "form": "fosa",
+            "reason": "a waste pit (\"Fosa de Desechos\")"
+          },
+          {
+            "form": "fosas",
+            "reason": "plural of fosa"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pit"
+        ],
+        "forward_spanish_forms": [
+          "foso",
+          "fosos",
+          "fosa",
+          "fosas"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion. The split is deliberate: \"Foso\" for an arena's pit, as \"Narsis, Coliseo: Foso\"; \"Fosa\" for a waste pit, as \"Fosa de Desechos\". Two senses, two words.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bonesmith.title",
+      "english": {
+        "canonical": "Bonesmith",
+        "aliases": [],
+        "inflections": [
+          "Bonesmiths"
+        ],
+        "sense": "A shop's trade in a cell (Narsis, Feldryn Tero: Bonesmith): one who makes bonemold armor. A woman is \"Armera de Hueso\"."
+      },
+      "spanish": {
+        "preferred": "armero de hueso",
+        "inflections": [
+          "armeros de hueso"
+        ],
+        "alternatives": [
+          {
+            "form": "armera de hueso",
+            "reason": "a woman keeper (DEC-0631)"
+          },
+          {
+            "form": "armeras de hueso",
+            "reason": "plural of armera de hueso"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bonesmith"
+        ],
+        "forward_spanish_forms": [
+          "armero de hueso",
+          "armeros de hueso",
+          "armera de hueso",
+          "armeras de hueso"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: bonemold is armor, so \"armero\"; \"de hueso\" as the bonemold items. The keeper's gender sets the form (DEC-0631).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "herrero de hueso",
+          "reason": "a herrero works iron by the word itself"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0631"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mint.place",
+      "english": {
+        "canonical": "Mint Vault",
+        "aliases": [
+          "Measurehall Mint"
+        ],
+        "inflections": [
+          "Mint Vaults"
+        ],
+        "sense": "A mint where coin is struck (Narsis, Measurehall: Mint Vaults; Measurehall Mint Vault Key). Not the herb."
+      },
+      "spanish": {
+        "preferred": "casa de moneda",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mint Vault",
+          "Mint Vaults",
+          "Measurehall Mint"
+        ],
+        "forward_spanish_forms": [
+          "casa de moneda"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: \"Casa de Moneda\", the word every dialect knows (\"Bóvedas de la Casa de Moneda\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "acuñación",
+          "reason": "names the act, not the place"
+        },
+        {
+          "form": "ceca",
+          "reason": "little known in Mexico (DEC-0039)"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0039"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "slave-quarters.place",
+      "english": {
+        "canonical": "Slave Quarters",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The slaves' living rooms in a building (Narsis, Measurehall: Slave Quarters)."
+      },
+      "spanish": {
+        "preferred": "aposentos de esclavos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Slave Quarters"
+        ],
+        "forward_spanish_forms": [
+          "aposentos de esclavos"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: no article, as core's \"Choza de Esclavos\" and \"Aposentos de Sirvientes\"; Quarters is \"Aposentos\" (DEC-0631).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "aposentos de los esclavos",
+          "reason": "the article sets it apart from core's \"Choza de Esclavos\""
+        }
+      ],
+      "decision_refs": [
+        "DEC-0631"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "shipbuilder.title",
+      "english": {
+        "canonical": "Shipbuilder",
+        "aliases": [
+          "Shipwright"
+        ],
+        "inflections": [
+          "Shipbuilders",
+          "Shipwrights"
+        ],
+        "sense": "A builder of ships, and the guild of the Shipbuilders and Sailors Hall."
+      },
+      "spanish": {
+        "preferred": "constructor naval",
+        "inflections": [
+          "constructores navales"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shipbuilders",
+          "Shipwright",
+          "Shipwrights"
+        ],
+        "forward_spanish_forms": [
+          "constructor naval",
+          "constructores navales"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: one word for the guild in cells and books, as Book \"Shipwrights' Ledger\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "constructores de barcos",
+          "reason": "a second wording for the same guild"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "watchtower.place",
+      "english": {
+        "canonical": "Watchtower",
+        "aliases": [],
+        "inflections": [
+          "Watchtowers"
+        ],
+        "sense": "A watchtower in a place name (Old Ebonheart, Southern Watchtower)."
+      },
+      "spanish": {
+        "preferred": "torre de vigilancia",
+        "inflections": [
+          "torres de vigilancia"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Watchtower"
+        ],
+        "forward_spanish_forms": [
+          "torre de vigilancia",
+          "torres de vigilancia"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: core's \"Dagon Fel, Torre de Vigilancia\"; a bearing follows, \"Torre de Vigilancia del Sur\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hideout.place",
+      "english": {
+        "canonical": "Hideout",
+        "aliases": [],
+        "inflections": [
+          "Hideouts"
+        ],
+        "sense": "A hideout in a place name."
+      },
+      "spanish": {
+        "preferred": "escondite",
+        "inflections": [
+          "escondites"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hideout"
+        ],
+        "forward_spanish_forms": [
+          "escondite",
+          "escondites"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031), apart from Lair \"Guarida\" (DEC-0631).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "guarida",
+          "reason": "is Lair's word (DEC-0631)"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0031",
+        "DEC-0631"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "depths.place",
+      "english": {
+        "canonical": "Depths",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The depths of a place in its name."
+      },
+      "spanish": {
+        "preferred": "profundidades",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Depths"
+        ],
+        "forward_spanish_forms": [
+          "profundidades"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "docks.place",
+      "english": {
+        "canonical": "Docks",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A town's docks in a place name (Narsis, Docks)."
+      },
+      "spanish": {
+        "preferred": "muelles",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Docks"
+        ],
+        "forward_spanish_forms": [
+          "muelles"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word, apart from Harbor \"Puerto\" and Waterfront \"Malecón\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "waterfront.place",
+      "english": {
+        "canonical": "Waterfront",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A town's waterfront in a place name (Narsis, Waterfront)."
+      },
+      "spanish": {
+        "preferred": "malecón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Waterfront"
+        ],
+        "forward_spanish_forms": [
+          "malecón"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: apart from Harbor \"Puerto\" and Docks \"Muelles\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "harbor.place",
+      "english": {
+        "canonical": "Harbor",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A harbor in a place name (Narsis, Harbor Guard Tower)."
+      },
+      "spanish": {
+        "preferred": "puerto",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Harbor"
+        ],
+        "forward_spanish_forms": [
+          "puerto"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: shares \"Puerto\" with Port (\"Puerto Telvannis\"), which harms nothing.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "consulate.place",
+      "english": {
+        "canonical": "Consulate",
+        "aliases": [],
+        "inflections": [
+          "Consulates"
+        ],
+        "sense": "A consulate in a place name (Narsis, Imperial Consulate)."
+      },
+      "spanish": {
+        "preferred": "consulado",
+        "inflections": [
+          "consulados"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Consulate"
+        ],
+        "forward_spanish_forms": [
+          "consulado",
+          "consulados"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hotel.place",
+      "english": {
+        "canonical": "Hotel",
+        "aliases": [],
+        "inflections": [
+          "Hotels"
+        ],
+        "sense": "A hotel in a place name (Narsis, The Fortuna: Hotel)."
+      },
+      "spanish": {
+        "preferred": "hotel",
+        "inflections": [
+          "hoteles"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hotel"
+        ],
+        "forward_spanish_forms": [
+          "hotel",
+          "hoteles"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word, apart from Inn \"Posada\" and Hostel \"Hostal\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "posada",
+          "reason": "is Inn's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "undercroft.place",
+      "english": {
+        "canonical": "Undercroft",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A vaulted room under a temple or hall."
+      },
+      "spanish": {
+        "preferred": "cripta",
+        "inflections": [
+          "criptas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Undercroft"
+        ],
+        "forward_spanish_forms": [
+          "cripta",
+          "criptas"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: core's \"Cripta del Templo\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "jeweler.title",
+      "english": {
+        "canonical": "Jeweler",
+        "aliases": [],
+        "inflections": [
+          "Jewelers"
+        ],
+        "sense": "A jeweler's trade in a shop cell. A woman is \"Joyera\"."
+      },
+      "spanish": {
+        "preferred": "joyero",
+        "inflections": [
+          "joyeros"
+        ],
+        "alternatives": [
+          {
+            "form": "joyera",
+            "reason": "a woman keeper (DEC-0631)"
+          },
+          {
+            "form": "joyeras",
+            "reason": "plural of joyera"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Jeweler"
+        ],
+        "forward_spanish_forms": [
+          "joyero",
+          "joyeros",
+          "joyera",
+          "joyeras"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: TD's Class \"Joyero\"; the keeper's gender sets the form (DEC-0631).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0631"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sanctuary.place",
+      "english": {
+        "canonical": "Sanctuary",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A worship room in a place name."
+      },
+      "spanish": {
+        "preferred": "santuario",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sanctuary"
+        ],
+        "forward_spanish_forms": [
+          "santuario"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: shares the word with Shrine; the cell is a room of worship.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "theater.place",
+      "english": {
+        "canonical": "Theater",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A theater in a place name."
+      },
+      "spanish": {
+        "preferred": "teatro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Theater"
+        ],
+        "forward_spanish_forms": [
+          "teatro"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: as Mainland's \"Cartelera del teatro\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "crossroads.place",
+      "english": {
+        "canonical": "Crossroads",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A crossroads in a place name."
+      },
+      "spanish": {
+        "preferred": "encrucijada",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Crossroads"
+        ],
+        "forward_spanish_forms": [
+          "encrucijada"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "drawbridge.place",
+      "english": {
+        "canonical": "Drawbridge",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A drawbridge in a place name."
+      },
+      "spanish": {
+        "preferred": "puente levadizo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Drawbridge"
+        ],
+        "forward_spanish_forms": [
+          "puente levadizo"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "attic.place",
+      "english": {
+        "canonical": "Attic",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An attic in a place name."
+      },
+      "spanish": {
+        "preferred": "ático",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Attic"
+        ],
+        "forward_spanish_forms": [
+          "ático"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [
+        "DEC-0031"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "mesa.place",
+      "english": {
+        "canonical": "Mesa",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A mesa in a place name."
+      },
+      "spanish": {
+        "preferred": "meseta",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mesa"
+        ],
+        "forward_spanish_forms": [
+          "meseta"
+        ]
+      },
+      "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the Spanish landform word; \"mesa\" reads as a table.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "mesa",
+          "reason": "reads as a table"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

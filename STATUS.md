@@ -142,13 +142,13 @@ and pinned developer notes are `unseen:` rows (TOOL-0672). The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader. Mainland's two factions' ranks are applied.
 Factions adds four names (a door, three marker activators) and no rank.
-Next: plan/261126-1044/C15, Mainland's cell names; its brief,
-`docs/briefs/20261201-c15-cell-names-brief.md`, holds the owner's cell
-rulings and its steps ("The run's order"). Steps 1 and 2 are in
-(TOOL-0689), and apply now fails an untouched prewrite note or a
-half-English answer (TOOL-0691); the pilot's 16 chunks
-(`tmp/batches/c15-tr-cells-pilot.*`) are cut and prewritten, its run is
-next.
+C15, Mainland's cell names: its brief,
+`docs/briefs/20261201-c15-cell-names-brief.md`, has the steps. The pilot is applied (RUN-A435), its words are Mainland
+terms, and Spa stays "Termas" with no term (Dreynim Spa has hot
+springs). Banner tr_m7_narsis_banner_17 and the Hackle-Lounge lines take
+"el Salón Palma-lo". `lint` flags the slave "Hall" (TR_m3_Hall) against
+`hall.place`: a one-word name has no keep path. Next: the other cells
+in waves, settling each wave's words.
 
 ## Open owner calls
 
