@@ -92,10 +92,8 @@ with `just mod-pin` (TOOL-0657). TD's developer names no player sees
 are `unseen:` rows of its `names` table (TOOL-0661, TOOL-0663).
 Next: plan/261126-1044/C14; its brief,
 `docs/briefs/20261129-c14-names-brief.md`, lists the steps in "The
-run's order" and what Mainland changes ("Mainland"). TD's names ran
-as a pilot, then in waves of about 40 chunks (RUN-A425 to RUN-A429),
-each from its family shortlist (TOOL-0667); waves 3 and 4's other
-"coins:" notes are not yet terms.
+run's order" and what Mainland changes ("Mainland"). TD's name waves 3
+and 4 (RUN-A425 to RUN-A429) left "coins:" notes not yet terms.
 Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
 C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
 texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
@@ -118,13 +116,18 @@ cuenta bancaria" or take a `links.tsv` exception when translated.
 The C14 TD names are done, ranks too (RUN-A430), save the activator
 chunks that wait on C15. Old Ebonheart is "Vieja Ebonheart" (TD term
 `old-ebonheart.place`): C15's cell rows must use the same form.
-Mainland's names (2026-11-30; no Activator, no cell):
-`c14-tr-names.000`-`115` (4,530 items; waves `tmp/runs/c14-tr-w1`,
-`-w2`, `-w3.args.json`). All three waves are applied (RUN-A431 to
-RUN-A433). Wave 3 moved three names whose words a cell sets into the
-places set, with strings and together rows to keep on re-extract: Ruddy Eggs Export Ledger ("Libro de
-cuentas de" + C15's firm name, with its two keys), and the ships Brazen
-Maiden and Whispered Tenet, under DEC-0674. C15 follows
+Mainland's names (no Activator, no cell) and people are applied
+(RUN-A431 to RUN-A434), save four people held for the owner
+(`tmp/batches/c14-tr-people.held.verified.json`): Dalamus, Salms and
+Rila Uvulas (does core's "Arara Úvulas" accent spread?) and Yrgjol
+Steelfist ("Puño-de-Acero", or unhyphenated by DEC-0155); C15's cell
+"Yrgjol Steelfist's Shack" follows. Later passes follow the people:
+topic "Cap'n Fentus" is "capitán Fentus", Nibbles (Wood Elves topic)
+"Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 3 moved three
+names a cell's words set to the places set (strings and together rows
+keep them on re-extract): Ruddy Eggs Export Ledger ("Libro de cuentas
+de" + C15's firm name, with its two keys) and the ships Brazen Maiden
+and Whispered Tenet (DEC-0674). C15 follows
 DEC-0674: cells "TEM Tremor March: Cabin/Hold", topic "Tremor March"
 and key TR_m3_TEM_HoldKey_1 say "Marcha del Temblor"; the Weapon row
 "Sable del estrecho" and the ship's cell "Sable del Estrecho" need one
@@ -138,9 +141,7 @@ muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest
 pass titles journals TR_NecMQ_Destroyer and TR_NecMQ_Schemer "Anilla de
 la Destructora" and "Anilla de la Intrigante"; the topics "Springheel
 Boots" and "Ice Spike" are "Botas saltarinas" and "Púa de hielo".
-Also extracted: `c14-tr-people.000`-`117` (7,550 bare personal names,
-prewritten as their English; `c14-tr-people1` to `3.args.json`,
-verifiers only) and `c14-tr-places.000`-`025` (1,040 keys and names of
+Also extracted: `c14-tr-places.000`-`025` (1,040 keys and names of
 a Mainland cell), held for C15's cell rows. The places predate the
 terms, so re-extract them before launch. Shared English and named sets
 keep one chunk (`tmp/batches/c14-tr.together.tsv`). The editor markers
