@@ -21,9 +21,7 @@ Release 0.0.9 is the current one: on 2026-11-13 it went up on GitHub
 notes lead with the OpenMW launcher (TOOL-0638). The owner uploads it
 to Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core
 zip as the main file and the two mod zips as optional files, and pastes
-in the new description. 0.0.8 added the official plugins in Spanish, the
-`.cel` place names and the lean mod patches. Every layer shares one
-version (TOOL-0532).
+in the new description. Every layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -86,17 +84,16 @@ yet. Write their `clash-keep` rows once the drafts ship every
 record E15 counts (plan/261126-1044/FU22). A new TR version is pinned
 with `just mod-pin` (TOOL-0657). TD's developer names no player sees
 are `unseen:` rows of its `names` table (TOOL-0661, TOOL-0663).
-C14's brief is `docs/briefs/20261129-c14-names-brief.md`. TD's name waves 3
-and 4 (RUN-A425 to RUN-A429) left "coins:" notes not yet terms.
+C14's brief is `docs/briefs/20261129-c14-names-brief.md`. TD's waves 3
+and 4 left "coins:" notes not yet terms.
 Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
 C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
 texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
 T_Sc_GuideToAnvilPC must use it.
-Step 4 is done: TD's 31 new topics have their owner-approved ids in
-`layers/tamriel-data/topics.tsv`, with two AddTopic ids no topic has
-("Kingdom o the Reach", "local priests") kept as they are; core's
-"nueve hoyos" and "grandes credos" lines follow. Those links resolve
-only once TD's own lines of the topics are translated. Still refused: the
+TD's new topics have their ids in `layers/tamriel-data/topics.tsv`;
+two AddTopic ids no topic has ("Kingdom o the Reach", "local priests")
+stay. Core's "nueve hoyos" and "grandes credos" links resolve once TD's
+lines of those topics are translated. Still refused: the
 test script T_ScTest_TopicsTR4, which no script starts, adds both
 "pilgrimage" and Bethesda's typo "pligrimage". Core pairs only the typo
 with "peregrinaje" (DEV-CORE-6). A second core row for "pilgrimage"
@@ -107,13 +104,14 @@ takes a tool change that lets `topics` accept a declared same-master
 fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
-TD's names are done (RUN-A430), save its activator chunks.
-Mainland's names are done: people, keys, signs and the rest
-(RUN-A431 to RUN-A434, RUN-A437). Mainland's topics that are names have their ids in
+TD's names are done, save its activator chunks, and so are Mainland's
+(RUN-A430 to RUN-A437). Mainland's topics that are names have their ids in
 `layers/tamriel-rebuilt/topics.tsv` (owner, 2026-12-01); its other
 topics wait. TD's 44 `lint` names wait.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
-headline; her lines follow. The notes named "WARNING!" are "¡AVISO!", so
+headline; her lines follow. Almalexia's is a woman too: lines
+108225223843320129 and 8333139441512538 take "la archimaga"; the
+charter's "archimago" stays, it names the office. The notes named "WARNING!" are "¡AVISO!", so
 the bodies of TR_i3-280_sc_WarningNote and TR_m4_UshuKurNote must say
 "aviso". Later passes follow the people:
 topic "Cap'n Fentus" is "capitán Fentus", Nibbles (Wood Elves topic)
@@ -151,6 +149,13 @@ follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
 Blades "Cuchillas Vyper", Fighting Chance "Dar Pelea", Shrine of
 Hindsight "Santuario de la retrospección"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
+
+C17's pilot tools are in (TOOL-0702 to TOOL-0704); the pilot has not
+started. It takes `--journal TR_m4_Arv_Metamorphosis`, its second journal
+`TR_m4_Arv_Metamorphosis_a` and `TR_m3_OE_AbductedAmbassador`, `--topic`
+"Atriban Deras", shalk, "S'Khar-ra" and Beds, and `--chunk` 20 or 40. First:
+its topic ids, and the journal-less lines of its speakers (D8). Not built:
+D8's unit plan (the `group` and `block` columns) and coverage proof.
 
 ## Open owner calls
 
@@ -217,9 +222,7 @@ earlier owner call go to the owner.
   folds wider to report two records that differ only in case, and
   `voice_text` keys clip paths as the voice tools do. Left: many other
   modules still lower ids in maps of their own (`rg -c '\.lower\(\)'
-  tools` lists them; `tools/tree/align.py#key`, `player_sex`,
-  `tools/edit/batch.py`, `tools/build/errata.py` and `check_esm_reverts`
-  hold the most). Each lowers both sides of its own lookup, so it errs
+  tools` lists them). Each lowers both sides of its own lookup, so it errs
   only where two spellings differ in an accented capital. The owner
   chose a check over a full sweep: `id-case` fails on two record ids
   that differ so, in any layer. Not covered: a mention of an id in the
@@ -300,11 +303,7 @@ earlier owner call go to the owner.
   record from the log. Each log row's `pfp` column says whether PfP
   makes the same fix, its own or none (TOOL-0556). Every zip ships its
   layer's errata.
-  PfP 5.0.7's dialogue, NPC, creature and spell leads are all judged
-  (`pfp-leads.tsv`, DEC-0552); Brerama Selas (female) and the corprus
-  spell (disease immunity) are logged on the owner's ruling of
-  2026-10-28, once TOOL-0476 took the sex bit, hair and an appended
-  effect (DEC-0475(1)).
+  PfP 5.0.7's leads are all judged (`pfp-leads.tsv`, DEC-0552).
 - **Voice pronunciations** (plan `docs/plans/impl/261029-0945-voice-pronunciations.md`):
   new takes respell invented names (TOOL-0558). C2, the queue of published
   clips to hear against the table (about 870 clips, most on the

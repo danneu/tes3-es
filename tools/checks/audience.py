@@ -405,17 +405,18 @@ def hearing(builds: list[Build], key: LineKey, owned: dict[str, set[LineKey]],
 NEITHER = 'the builds differ: the Spanish must name neither sex'
 
 
-def heard_line(heard: list[Heard]) -> str:
+def heard_line(heard: list[Heard], silent: bool = True) -> str:
     """One line for a writer: the builds that say the layer's text,
     grouped by audience, a plain warning where they differ, then the
-    builds that say other text or nothing."""
+    builds that say other text and, with `silent`, those that say nothing."""
     groups: dict[str, list[str]] = {}
     rest: list[str] = []
     for item in heard:
         if item.own:
             rest.append(f'{item.build}: its own text')
         elif not item.sexes:
-            rest.append(f'{item.build}: silent')
+            if silent:
+                rest.append(f'{item.build}: silent')
         else:
             groups.setdefault(shown(item.sexes), []).append(item.build)
     parts = [f'{", ".join(names)}: {who}' for who, names in groups.items()]
@@ -429,8 +430,9 @@ class Hearing:
     tools/edit/ctx.py, tools/mods/ctx.py and a batch item show beside a
     line's filters. `layer` is the layer whose text the writer edits: a mod
     layer's lines are seen from its own build, among the builds of the
-    translation layer below it. A build that cannot be read leaves every
-    line's answer saying why."""
+    translation layer below it, a draft's from all it places
+    (tools/build/errata.py#mod_plugins). A build that cannot be read leaves
+    every line's answer saying why."""
 
     def __init__(self, layer: str, keys: set[LineKey]) -> None:
         self.builds: list[Build] = []
@@ -457,7 +459,8 @@ class Hearing:
         if self.error:
             return f'unknown, a build cannot be read: {self.error}'
         found = hearing(self.builds, (engine_fold(topic), engine_fold(iid)), self.owned, self.view)
-        return heard_line(found) if found else None
+        # A build without the mod layer is silent on every line the mod adds.
+        return heard_line(found, silent=not self.view) if found else None
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -137,7 +137,11 @@ A pass that edits many records against a written spec runs on
    extract, and `just families-check` on the chunks shows each item of an
    approved family got its term (TOOL-0667). `batch-extract ... --together
    <tsv>` of (group, English) rows keeps each group, such as a book
-   series, in one chunk (TOOL-0668). A mod layer's cell names are a wave
+   series, in one chunk (TOOL-0668). A mod layer's quest lines are
+   chosen by `--journal` and `--topic` (English ids, repeatable; `just
+   batch-extract "" <out> --layer <layer> --journal <id>`), and each chunk
+   has a `<chunk>.context.json` with the journals, speakers and neighbour
+   lines its items name (TOOL-0703, TOOL-0704). A mod layer's cell names are a wave
    of their own (`--kinds cell`, which lists alone and runs no
    generator): one `cells` item per cell its English mod adds, each site
    in one chunk, whose answer becomes a row of the layer's `cell-names`

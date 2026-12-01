@@ -1792,6 +1792,10 @@ def main(argv: Sequence[str] | None = None,
     e.add_argument("--chunk", type=int, help="also write chunks of N groups")
     e.add_argument("--together", metavar="TSV",
                    help="a mod layer's (group, English) rows: keep each group in one chunk")
+    for name in ("journal", "topic"):
+        e.add_argument(f"--{name}", action="append", default=[], metavar="ID",
+                       help=f"a mod layer: take the strings of this {name}, by its English id, "
+                            'in place of a report (then give "" as the report); repeatable')
     e.add_argument("--no-context", dest="context", action="store_false",
                    help="leave out each DialogueInfo item's `context`")
     e.add_argument("--ids", help="file of Type:id lines to keep")
@@ -1866,6 +1870,10 @@ def main(argv: Sequence[str] | None = None,
             return (session or mod_batch.Session(layout, args.layer)).apply(args)
         if getattr(args, "together", None):
             print("batch extract: --together is for a mod layer's names", file=sys.stderr)
+            return 2
+        if getattr(args, "journal", None) or getattr(args, "topic", None):
+            print("batch extract: --journal and --topic are for a mod layer; prose_report "
+                  "selects a translation layer's lines", file=sys.stderr)
             return 2
         if not args.src_dirs:
             args.src_dirs = [str(d) for d in layout.plugin_dirs(args.layer)] + (

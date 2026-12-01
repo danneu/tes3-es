@@ -180,7 +180,8 @@ class BatchTests(Fixture):
         manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
         write(self.tree.place('core', 'links'), manifest + 'link\tk1\t\trumores\t\t\n')
         items = {i['id']: i for i in self.extract('line')}
-        self.assertEqual(items['k2']['links'], {'link': [], 'accident': [], 'en': []})
+        self.assertEqual(items['k2']['links'],
+                         {'link': [], 'accident': [], 'en': [], 'english': []})
         code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.')], dry=True)
         self.assertEqual(code, 1)
         self.assertIn('undeclared k2 rumores', err)
@@ -698,10 +699,13 @@ class RunTests(Fixture):
         with patch.object(run_loop, 'tracked', lambda *_a: True):
             code, out, _err = self.run_quiet(run_loop.main, [
                 'prepare', 'p1', '1', '2', '--brief', 'b.md', '--what', 'names',
-                '--layer', 'ed', '--kinds', 'name,literal'], runner_, self.root)
+                '--layer', 'ed', '--kinds', 'name,literal', '--journal', 'Q one',
+                '--topic', "a'b", '--topic', 'c', '--chunk', '20'], runner_, self.root)
         self.assertEqual(code, 0)
         self.assertEqual(seen[0][:4], ['python3', '-m', 'tools.mods.strings', 'units'])
         self.assertIn('name,literal', seen[0])
+        self.assertEqual(seen[0][-8:], ['--journal', 'Q one', '--topic', "a'b", '--topic', 'c',
+                                        '--chunk', '20'])
         args = json.loads((self.root / 'tmp/runs/p1-1-2.args.json').read_text())
         self.assertEqual((args['layer'], args['chunks'], args['run']['units']),
                          ('ed', ['tmp/batches/p1.000.json'], ['p1']))

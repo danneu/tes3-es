@@ -13,8 +13,12 @@ the strings, so a list is never older than the store:
            and regions the layer's English mod adds, reason `new` with no
            row of the layer's cell-names table, `own` with one and `kept`
            with a row of its cell-names-kept file
-           (tools/mods/cells.py#listing); no generator runs. The
-           reasons are short names: new (no core partner), changed (the
+           (tools/mods/cells.py#listing); no generator runs. With
+           --journal or --topic (repeatable, ids as the English mod spells
+           them, tools/mods/quests.py) only the records they take are
+           listed, in a batch's order, and two more columns give each
+           one's `group` and `block`, which `batch extract` cuts chunks
+           by. The reasons are short names: new (no core partner), changed (the
            English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
            layer keeps whole, tools/mods/overrides.py), voice (a line on a
@@ -41,7 +45,7 @@ the strings, so a list is never older than the store:
   units    the strings `list` selects, extracted as batch chunks for
            `just run prepare` (tools/runs/run_loop.py), chunks first..last
            (1-based) of the selection; prints the chunk paths last. A
-           chunk holds at most CHUNK items and stops at a size budget
+           chunk holds at most --chunk items and stops at a size budget
            (tools/mods/batch.py#packed), so the whole selection is
            extracted before the chunks are cut; a chunk's number holds
            only for one store state, so prepare each run fresh. A site's
@@ -51,10 +55,11 @@ the strings, so a list is never older than the store:
 
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
-        [--types Npc,Script] [--reasons new,changed] [--out FILE] [--counts]
+        [--types Npc,Script] [--reasons new,changed] [--journal ID ...]
+        [--topic ID ...] [--out FILE] [--counts]
     python3 -m tools.mods.strings review --layer ID [--out FILE]
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
-        [--kinds ...] [--types ...] [--reasons ...]
+        [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
 """
 from __future__ import annotations
 
@@ -70,7 +75,7 @@ from typing import Any
 
 from tools.build import record as build_record
 from tools.layout import Tree, tree
-from tools.mods import (cells, generate, names as mod_names, source as mod_source,
+from tools.mods import (cells, generate, names as mod_names, quests, source as mod_source,
                         store as mod_store)
 from tools.mods.renames import MapError, Maps
 from tools.tree import align
@@ -93,7 +98,10 @@ REASONS: dict[str, str] = {
 NEEDED: tuple[str, ...] = ('new', 'changed', 'stale', 'unsplit', 'voice', 'renderings')
 COLUMNS: tuple[str, ...] = ('record', 'key', 'type', 'id', 'topic', 'field', 'kind', 'reason',
                             'english', 'core_en', 'core_es')
+# The columns a list by journal or topic adds (tools/mods/quests.py#Pick).
+PICK_COLUMNS: tuple[str, ...] = ('group', 'block')
 CHUNK = 40
+Picks = dict[str, quests.Pick]
 
 
 @dataclass(frozen=True)
@@ -101,6 +109,14 @@ class Selection:
     kinds: frozenset[str]     # empty: every kind
     types: frozenset[str]     # empty: every type, lower case
     reasons: frozenset[str]
+    # The journals and topics that select and order the records
+    # (tools/mods/quests.py#picks); without any, every record.
+    journals: tuple[str, ...] = ()
+    topics: tuple[str, ...] = ()
+
+    @property
+    def picky(self) -> bool:
+        return bool(self.journals or self.topics)
 
     def keeps(self, item: generate.Resolved) -> bool:
         return ((not self.kinds or kind(item) in self.kinds)
@@ -124,6 +140,19 @@ def generated(layout: Tree, layer: str, maps: Maps | None = None,
         return generate.Generator(layout, name, maps, source).run()
     except (MapError, mod_store.StoreError, mod_source.SourceError) as error:
         raise generate.GenerateError(str(error)) from error
+
+
+@dataclass(frozen=True)
+class Run:
+    """One generator run and the maps it used, for a caller that lists the
+    strings and extracts them."""
+    maps: Maps
+    made: generate.Generated
+
+
+def fresh(layout: Tree, layer: str) -> Run:
+    maps = Maps(layout, layout.layer(layer).id)
+    return Run(maps, generated(layout, layer, maps))
 
 
 def resolve(layout: Tree, layer: str) -> list[generate.Resolved]:
@@ -156,25 +185,48 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool]
                    if found else {})
 
 
+def picked(made: generate.Generated, selection: Selection
+           ) -> tuple[list[generate.Resolved], Picks]:
+    """A run's strings the selection keeps, and the pick of each one's
+    record when journals or topics select (none otherwise): then they come
+    in the picks' order, a record's strings in the build's."""
+    found = [item for item in made.strings if selection.keeps(item)]
+    if not selection.picky:
+        return found, {}
+    assert made.source is not None
+    picks = quests.picks(made.source.records, selection.journals, selection.topics)
+    place = {key: number for number, key in enumerate(picks)}
+    return sorted((item for item in found if item.where.record in place),
+                  key=lambda item: place[item.where.record]), picks
+
+
 def selected(layout: Tree, layer: str, selection: Selection) -> list[generate.Resolved]:
-    return [item for item in resolve(layout, layer) if selection.keeps(item)]
+    return picked(generated(layout, layer), selection)[0]
 
 
-def tsv(items: list[generate.Resolved]) -> str:
+def rows_of(items: list[generate.Resolved], picks: Picks | None = None) -> list[dict[str, str]]:
+    """The list rows of the strings, with PICK_COLUMNS when there are picks."""
     rows: list[dict[str, str]] = []
     for item in items:
         row = item.row()
+        pick = (picks or {}).get(item.where.record)
         rows.append({**{c: str(row[c]) for c in COLUMNS[:6]}, 'english': str(row['english']),
                      'core_en': str(row['core_en'] or ''), 'core_es': str(row['core_es'] or ''),
-                     'kind': kind(item), 'reason': REASONS.get(item.status, item.status)})
-    return tsv_of(rows)
+                     'kind': kind(item), 'reason': REASONS.get(item.status, item.status),
+                     **({'group': pick.group, 'block': pick.block} if pick else {})})
+    return rows
 
 
-def tsv_of(rows: list[dict[str, str]]) -> str:
-    """The list TSV of rows keyed by COLUMNS."""
+def tsv(items: list[generate.Resolved], picks: Picks | None = None) -> str:
+    return tsv_of(rows_of(items, picks), PICK_COLUMNS if picks else ())
+
+
+def tsv_of(rows: list[dict[str, str]], more: tuple[str, ...] = ()) -> str:
+    """The list TSV of rows keyed by COLUMNS and the columns `more`."""
+    columns = COLUMNS + more
     lines = ['# The visible strings of a mod layer (tools/mods/strings.py)',
-             '# ' + '\t'.join(COLUMNS)]
-    lines += ['\t'.join(align.esc(row[c]) for c in COLUMNS) for row in rows]
+             '# ' + '\t'.join(columns)]
+    lines += ['\t'.join(align.esc(row[c]) for c in columns) for row in rows]
     return '\n'.join(lines) + '\n'
 
 
@@ -187,6 +239,8 @@ def cell_rows(layout: Tree, layer: str, selection: Selection) -> list[dict[str, 
     if selection.kinds != {cells.KIND}:
         raise ValueError(f'the kind {cells.KIND} lists alone: a cell is a row of the '
                          'cell-names table, not a string')
+    if selection.picky:
+        raise ValueError(f'a journal or a topic selects strings, not the kind {cells.KIND}')
     return cells.listing(cells.load_chain(layout, layer), selection.reasons, selection.types)
 
 
@@ -246,7 +300,9 @@ def selection_of(args: argparse.Namespace) -> Selection:
     if unknown:
         raise ValueError(f'unknown reasons {sorted(unknown)}; known: '
                          + ', '.join(REASONS.values()))
-    return Selection(split(args.kinds), split(args.types), reasons)
+    return Selection(split(args.kinds), split(args.types), reasons,
+                     tuple(getattr(args, 'journal', None) or ()),
+                     tuple(getattr(args, 'topic', None) or ()))
 
 
 def once_per_name(items: list[generate.Resolved]) -> list[generate.Resolved]:
@@ -269,8 +325,13 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     from tools.mods import batch as mod_batch
     selection = selection_of(args)
     listed = cell_rows(layout, args.layer, selection)
-    text = (tsv_of(listed) if listed is not None
-            else tsv(once_per_name(selected(layout, args.layer, selection))))
+    run: Run | None = None
+    if listed is not None:
+        text = tsv_of(listed)
+    else:
+        run = fresh(layout, args.layer)
+        found, picks = picked(run.made, selection)
+        text = tsv(once_per_name(found), picks)
     report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(text, encoding='utf-8')
@@ -278,13 +339,14 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     # Where a chunk ends depends on its items' size, so every selected
     # string is extracted before chunks first..last are cut (plan/261126-1044/FU27).
     # A site's cells stay in one chunk (tools/mods/cells.py#sites).
-    made = mod_batch.items_for(layout, args.layer, rows)
-    together = cells.sites(made, CHUNK)
-    pieces = mod_batch.packed(mod_batch.gathered(made, together), CHUNK, together)
+    made = mod_batch.items_for(layout, args.layer, rows, run=run)
+    together = cells.sites(made, args.chunk)
+    pieces = mod_batch.packed(mod_batch.gathered(made, together), args.chunk, together)
     chosen = pieces[args.first - 1:args.last]
     out = layout.root / 'tmp' / 'batches' / f'{args.prefix}.json'
     for old in out.parent.glob(f'{args.prefix}.[0-9][0-9][0-9].json'):
         old.unlink()
+        mod_batch.sidecar(old).unlink(missing_ok=True)
     chunks = mod_batch.write_pieces(out, [item for piece in chosen for item in piece], chosen)
     print(f'strings: {len(rows)} selected in {len(pieces)} chunks, '
           f'{sum(map(len, chosen))} items in chunks {args.first}..{args.last} -> {out}')
@@ -293,6 +355,14 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
         return 0
     print(''.join(f'"{path.relative_to(layout.root)}",' for path in chunks))
     return 0
+
+
+def add_picks(command: argparse.ArgumentParser) -> None:
+    """The options `selection_of` reads the journals and topics from."""
+    for name, what in (('journal', 'the lines, entries and scripts of this journal'),
+                       ('topic', 'the lines of this topic')):
+        command.add_argument(f'--{name}', action='append', default=[], metavar='ID',
+                             help=f'a mod layer: {what}, by its English id; repeatable')
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -306,6 +376,7 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument('--types', help='comma-separated record types (default: all)')
             command.add_argument('--reasons', help='comma-separated reasons (default: '
                                  + ','.join(NEEDED) + ')')
+            add_picks(command)
         if name != 'units':
             command.add_argument('--out', type=Path, help='the file to write (default: stdout)')
         if name == 'list':
@@ -314,6 +385,8 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument('--prefix', required=True)
             command.add_argument('--first', type=int, default=1)
             command.add_argument('--last', type=int, default=1)
+            command.add_argument('--chunk', type=int, default=CHUNK,
+                                 help=f'items per chunk at most (default: {CHUNK})')
     args = parser.parse_args(argv)
     layout = tree()
     try:
@@ -332,7 +405,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.counts:
             text = '\n'.join(counts(selected(layout, args.layer, selection_of(args)))) + '\n'
         else:
-            text = tsv(selected(layout, args.layer, selection_of(args)))
+            text = tsv(*picked(generated(layout, args.layer), selection_of(args)))
     except (ValueError, OSError) as error:
         print(f'strings: {error}', file=sys.stderr)
         return 1

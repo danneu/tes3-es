@@ -301,6 +301,37 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
     return out
 
 
+def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Side,
+                  own: set[str]) -> tuple[set[str], set[str]]:
+    """The English topics (engine_fold) the English of a Spanish line links
+    for its speaker: the whole-word links, which the Spanish owes, and every
+    link. `own` are the topics the line's own topic translates, which a
+    Topic response names but does not link."""
+    whole, linked = english.link_sets(en_text, line.who)
+    if line.dialogue_type == "Topic":
+        whole -= own
+        linked -= own
+    return whole, linked
+
+
+def topic_pairs(en_paths: list[str],
+                english: tuple[list[align.Topic], dict[tuple[int, str], dict[str, str]]],
+                es_topics: list[align.Topic], dead: set[int], aligned: str,
+                registry: "Registry | None"
+                ) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    """`Tree.en_of` and `Tree.es_of`: each Spanish topic's English names, and
+    each English topic's Spanish ids. `english` is `scan_english_files`'s
+    topics and texts."""
+    en_of = topic_collisions.english_ids(
+        en_paths, es_topics, dead=dead, aligned=aligned, report=False,
+        registry=registry, en_snapshot=english)
+    es_of: dict[str, list[str]] = {}
+    for es_id, en_ids in en_of.items():
+        for en_id in en_ids:
+            es_of.setdefault(engine_fold(en_id), []).append(es_id)
+    return en_of, es_of
+
+
 def reused_ids(lines: Iterable[topic_graph.Line]) -> set[str]:
     """The INFO ids (engine_fold) that sit under more than one topic."""
     topics_of: dict[str, set[str]] = {}
@@ -430,13 +461,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
         es_files, phrase_forms.forms_for_dirs(src_dirs), structural)
-    en_of = topic_collisions.english_ids(
-        en_paths, es_topics, dead=dead, aligned=aligned, report=False,
-        registry=registry, en_snapshot=(en_topics, in_topic))
-    es_of: dict[str, list[str]] = {}
-    for es_id, en_ids in en_of.items():
-        for en_id in en_ids:
-            es_of.setdefault(engine_fold(en_id), []).append(es_id)
+    en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
+                               registry)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
     owners = with_twins(owners_of(lines, copies), lines, twins or {})
     reused = reused_ids(lines)
@@ -456,11 +482,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
             en_text = topic_graph.unescape(raw) if raw else None
         view = spanish_view(line, spanish, reused, owners, en_text)
         if en_text:
-            view.en_ref, view.en_all = english.link_sets(en_text, line.who)
-            if line.dialogue_type == "Topic":
-                own = tree.paired(engine_fold(line.topic))
-                view.en_ref -= own
-                view.en_all -= own
+            view.en_ref, view.en_all = english_links(
+                line, en_text, english, tree.paired(engine_fold(line.topic)))
         tree.views.append(view)
     return tree
 
@@ -665,10 +688,10 @@ class Spoken:
         # `es_files` replaces the Dialogue files of `src_dirs` (a mod
         # layer's game, `mod_spoken`); the phrase forms stay those of the dirs.
         if es_files is None:
-            self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish(
+            self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish(
                 src_dirs, structural=False)
         else:
-            self.spanish, self.lines, _topics, _dead = topic_graph.scan_spanish_files(
+            self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish_files(
                 es_files, phrase_forms.forms_for_dirs(src_dirs), structural=False)
         # A mod layer's parent may have no aligned table yet: no copies then.
         copies = (topic_graph.read_english_text(aligned)[2]
@@ -691,6 +714,40 @@ class Spoken:
         lines = self.find(iid, topic)
         sibling = sibling_of(lines[0], self.owners) if lines else ""
         return manifest.for_line(iid, topic, sibling)
+
+
+class EnglishLinks:
+    """The links the English lines of a mod layer's game make, as `check`
+    reads them (`load_files_tree`), for a batch's spoken items: `english` is
+    the English game's records with the mod (`game_records`), `spoken` its
+    Spanish side."""
+
+    def __init__(self, spoken: Spoken, english: list[Record], en_paths: list[str],
+                 aligned: str, registry: "Registry") -> None:
+        self.spoken = spoken
+        self.side, topics, texts = topic_graph.scan_english_files([english], structural=False)
+        self.en_of, self.es_of = topic_pairs(en_paths, (topics, texts), spoken.topics,
+                                             spoken.dead, aligned, registry)
+
+    def of(self, iid: str, topic: str, en_text: str) -> dict[str, list[object]]:
+        """What a batch item's `links` say of its English: `english`, each
+        topic a whole word of it links with the topic's Spanish ids, none
+        for a topic with no Spanish id yet; and, only when there are any,
+        `english_prefix`, the topics it links through the start of a longer
+        word alone, which the Spanish does not owe."""
+        lines = self.spoken.find(iid, topic)
+        if not lines:
+            return {"english": []}
+        own = {engine_fold(name) for name in
+               self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
+        whole, linked = english_links(lines[0], en_text, self.side, own)
+        names = self.spoken.spanish.names
+        out: dict[str, list[object]] = {"english": [
+            [self.side.names.get(t, t), [names.get(e, e) for e in self.es_of.get(t, [])]]
+            for t in sorted(whole)]}
+        if linked - whole:
+            out["english_prefix"] = [self.side.names.get(t, t) for t in sorted(linked - whole)]
+        return out
 
 
 def links_object(rows: list[Row]) -> dict[str, list[object]]:
@@ -1446,12 +1503,14 @@ class ModSpoken:
     (tools/mods/generate.py#Generated.placed: every line it places, one
     still without Spanish with an empty text), the parent's manifest rows as
     the layer reads them and the layer's own (`layer_rows`), its drop rows,
-    and where the layer's own manifest lives."""
+    and where the layer's own manifest lives. `game` is the merged Spanish
+    game `spoken` reads."""
     spoken: Spoken
     parent_rows: list[Row]
     own_rows: list[Row]
     own_path: str
-    drops: list[Row] = field(default_factory=list)
+    drops: list[Row]
+    game: "merge.State"
 
     def manifest(self) -> Manifest:
         return Manifest(self.parent_rows + self.own_rows)
@@ -1486,7 +1545,7 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
             twins.update(twin_owners(generate.read_strings(layout, item.id)))
     twins.update(twin_owners(strings))
     with_twins(spoken.owners, spoken.lines, twins)
-    return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops)
+    return ModSpoken(spoken, rows.parent, rows.own, own, rows.drops, spanish)
 
 
 def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:

@@ -5,7 +5,9 @@
 batch-extract`, `just batch-apply`, the translate-batches workflow and
 `just run` work on a mod layer as on core.
 
-extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
+extract  reads a strings TSV (tools/mods/strings.py `list`), or with
+         --journal and --topic lists the strings itself (the report is
+         then the empty string, tools/mods/quests.py), takes each
          row's string fresh from the generator, and writes one item per
          string in the core items' shape:
 
@@ -37,12 +39,15 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          (`es`, `status`, `context`). Nothing is carried: the writer
          reuses that Spanish only after reading both records' context.
          `context.source` is the mod's record without its text fields (a Script's whole English text instead), so
-         the writer sees what the string belongs to; a spoken line's
-         `context.audience` says who hears it in each shipped build
-         (`add_audience`). A Topic, Greeting or
+         the writer sees what the string belongs to. A DialogueInfo's
+         context is its line's instead (tools/mods/line_context.py), and
+         what the items share is in the sidecar `<chunk>.context.json`
+         (`sidecar`); `context.audience` says who hears a spoken line in
+         each shipped build (`add_audience`). A Topic, Greeting or
          Persuasion line's text carries `links`, its declared rows in the
          parent's manifest and the layer's own links.tsv
-         (tools/links/linkmap.py#mod_spoken), as core's items do.
+         (tools/links/linkmap.py#mod_spoken), as core's items do, and the
+         links its English makes (`linkmap.EnglishLinks`).
          An object name the shared sources decide (`Resolved.shared`: no own
          entry and no partner's Spanish, tools/mods/names.py) is one item
          per English name and kind, whichever of its records the rows name
@@ -52,7 +57,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          layer) and the layer's `row` (`name_item`). With `--chunk N` the
          items also go into chunks of at most N items whose file stays
          within CHUNK_BYTES; an item larger than that is a chunk of its
-         own, never cut (`packed`). `--together TSV` (group, English rows)
+         own, never cut (`packed`). Rows with `group` and `block` columns
+         (a list by journal or topic) keep each group together in one
+         chunk; a larger one is cut between its blocks, and a block larger
+         than a chunk between its records (`runs`). `--together TSV` (group, English rows)
          keeps each group's items next to each other, where its first item
          falls, and never cuts a group across chunks: one writer gets a
          book series' every volume (`gathered`, TOOL-0668). With context,
@@ -106,7 +114,7 @@ apply    writes each item's `es_new` into the layer's store
 from __future__ import annotations
 
 import argparse
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 import csv
 import difflib
 import json
@@ -120,9 +128,9 @@ from tools.checks import typography
 from tools.edit import batch as edit_batch
 from tools.links import linkmap
 from tools.layout import Tree, tree
-from tools.mods import (applied, cells, generate, names as mod_names, repin as mod_repin,
-                        source as mod_source, store as mod_store, strings as mod_strings,
-                        widths as mod_widths)
+from tools.mods import (applied, cells, generate, line_context, merge, names as mod_names,
+                        quests, repin as mod_repin, source as mod_source, store as mod_store,
+                        strings as mod_strings, widths as mod_widths)
 from tools.mods.renames import MapError, Maps
 from tools.tree import notes as tree_notes
 from tools.tree.protect import engine_fold
@@ -376,9 +384,16 @@ def shared_names(strings: list[generate.Resolved], source: dict[str, Record]
     return members, others
 
 
+# An item's keys the batch file leaves out: what it shares with others, for
+# the sidecar (tools/mods/line_context.py#Shared), and its place in the
+# selection, for `runs` (tools/mods/quests.py#Pick).
+SHARED, PICK = '_shared', '_pick'
+
+
 def dumped_items(part: list[dict[str, Any]]) -> str:
     """A batch file's text."""
-    return json.dumps(part, indent=1, ensure_ascii=False) + '\n'
+    return json.dumps([{k: v for k, v in item.items() if k not in (SHARED, PICK)}
+                       for item in part], indent=1, ensure_ascii=False) + '\n'
 
 
 # A file `dumped_items` writes is FRAME_BYTES plus each item's `item_bytes`:
@@ -397,33 +412,70 @@ def packed(items: list[dict[str, Any]], count: int,
            together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
     """The items in order, cut into chunks of at most `count` items whose
     file holds at most CHUNK_BYTES; an item larger than that is a chunk of
-    its own, whole (plan/261126-1044/FU27). A run of adjacent items of one
-    group of `together` (English -> group, `read_together`) is never cut: it
-    starts the next chunk when it does not fit, and a run larger than a
-    chunk is a chunk of its own, whole."""
-    def group(item: dict[str, Any]) -> str | None:
-        english = item.get('en')
-        return together.get(english.strip()) if together and isinstance(english, str) else None
-
+    its own, whole (plan/261126-1044/FU27). A run of adjacent items (`runs`)
+    is never cut: it starts the next chunk when it does not fit, and a run
+    larger than a chunk is a chunk of its own, whole."""
     pieces: list[list[dict[str, Any]]] = []
     part: list[dict[str, Any]] = []
     size = FRAME_BYTES
-    start = 0
-    while start < len(items):
-        end, key = start + 1, group(items[start])
-        while key is not None and end < len(items) and group(items[end]) == key:
-            end += 1
-        run = items[start:end]
+    for run in runs(items, count, together):
         weight = sum(map(item_bytes, run))
         if part and (len(part) + len(run) > count or size + weight > CHUNK_BYTES):
             pieces.append(part)
             part, size = [], FRAME_BYTES
         part += run
         size += weight
-        start = end
     if part:
         pieces.append(part)
     return pieces
+
+
+def runs(items: list[dict[str, Any]], count: int,
+         together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
+    """The runs of adjacent items no chunk cuts. Items of one group of
+    `together` (English -> group, `read_together`) are a run. Items of one
+    group of the selection (PICK) are a run when a chunk can hold them, else
+    each of its blocks is, else each of the block's records: a line and its
+    literals stay together."""
+    def named(item: dict[str, Any]) -> object:
+        english = item.get('en')
+        return together.get(english.strip()) if together and isinstance(english, str) else None
+
+    def fits(run: list[dict[str, Any]]) -> bool:
+        return len(run) <= count and FRAME_BYTES + sum(map(item_bytes, run)) <= CHUNK_BYTES
+
+    def record(item: dict[str, Any]) -> object:
+        return item['meta']['record']
+
+    def cut(run: list[dict[str, Any]], *levels: Callable[[dict[str, Any]], object]
+            ) -> list[list[dict[str, Any]]]:
+        """The run whole when a chunk holds it, else its parts, each cut by
+        the levels left."""
+        if not levels or fits(run):
+            return [run]
+        return [one for part in adjacent(run, levels[0]) for one in cut(part, *levels[1:])]
+
+    def group(item: dict[str, Any]) -> object:
+        return item[PICK].group if PICK in item else named(item)
+
+    return [one for run in adjacent(items, group)
+            for one in (cut(run, lambda item: item[PICK].block, record)
+                        if PICK in run[0] else [run])]
+
+
+def adjacent(items: list[dict[str, Any]], key: Callable[[dict[str, Any]], object]
+             ) -> list[list[dict[str, Any]]]:
+    """The items in runs of one key; one with no key (None) is alone."""
+    out: list[list[dict[str, Any]]] = []
+    last: object = None
+    for item in items:
+        mine = key(item)
+        if out and mine is not None and mine == last:
+            out[-1].append(item)
+        else:
+            out.append([item])
+        last = mine
+    return out
 
 
 def read_together(path: Path) -> dict[str, str]:
@@ -462,13 +514,40 @@ def gathered(items: list[dict[str, Any]], together: dict[str, str]) -> list[dict
     return [item for slot in slots for item in slot]
 
 
+def sidecar(path: Path) -> Path:
+    """The file of what a batch file's items share (`shared_of`)."""
+    return path.with_name(f'{path.stem}.context.json')
+
+
+def shared_of(part: list[dict[str, Any]]) -> line_context.Shared:
+    """What the items share, each thing once, without the lines that are
+    items themselves; empty when they share nothing."""
+    out = line_context.empty()
+    for item in part:
+        for kind, found in (item.get(SHARED) or {}).items():
+            for key, one in found.items():
+                # A line may be told whole for a literal and shorter elsewhere.
+                out[kind][key] = {**out[kind].get(key, {}), **one}
+    mine = {line_context.line_key(str(item['meta']['topic']), str(item['id'])) for item in part
+            if item['type'] == 'DialogueInfo' and item['field'] == 'text'}
+    out['lines'] = {key: line for key, line in out['lines'].items() if key not in mine}
+    return {kind: found for kind, found in out.items() if found}
+
+
 def write_pieces(out: Path, items: list[dict[str, Any]],
                  pieces: list[list[dict[str, Any]]]) -> list[Path]:
-    """The batch file, and each piece as a chunk `<stem>.NNN.json`; names
-    a chunk whose one item alone outgrows the budget."""
+    """The batch file, and each piece as a chunk `<stem>.NNN.json`, each with
+    its sidecar when its items share anything; names a chunk whose one item
+    alone outgrows the budget."""
     def dump(path: Path, part: list[dict[str, Any]]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(dumped_items(part), encoding='utf-8')
+        shared = shared_of(part)
+        if shared:
+            sidecar(path).write_text(json.dumps(shared, indent=1, ensure_ascii=False) + '\n',
+                                     encoding='utf-8')
+        else:
+            sidecar(path).unlink(missing_ok=True)
     dump(out, items)
     chunks: list[Path] = []
     for number, part in enumerate(pieces):
@@ -493,12 +572,13 @@ def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None,
 def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Path,
                   chunk: int | None, context: bool = True, types: set[str] | None = None,
                   limit: int | None = None,
-                  together: dict[str, str] | None = None) -> list[Path]:
+                  together: dict[str, str] | None = None,
+                  run: mod_strings.Run | None = None) -> list[Path]:
     """Items for the strings the rows name, fresh, written to `out` and with
     `chunk` its chunks (`write_items`); returns the chunk paths. With
     `together`, each group's items sit together (`gathered`) and no chunk
     cuts a group."""
-    items = items_for(layout, layer, rows, context, types, limit)
+    items = items_for(layout, layer, rows, context, types, limit, run)
     # Each site's cells sit together (tools/mods/cells.py#sites); a group
     # of `together` names wins.
     together = {**cells.sites(items, chunk), **(together or {})}
@@ -511,10 +591,11 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
 
 
 def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: bool = True,
-              types: set[str] | None = None, limit: int | None = None) -> list[dict[str, Any]]:
+              types: set[str] | None = None, limit: int | None = None,
+              run: mod_strings.Run | None = None) -> list[dict[str, Any]]:
     """Items for the strings the rows name, fresh, in the rows' order; a
     list of cells gives `cells` items (tools/mods/cells.py), with no
-    generator run."""
+    generator run. `run` is a generator run the caller made already."""
     name = layout.layer(layer).id
     listed = {row.get('kind') == cells.KIND for row in rows}
     if True in listed:
@@ -522,18 +603,20 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             raise ValueError('a strings list of cells holds nothing else')
         return cells.items_for(layout, name, rows, context, types, limit)
     parent = layout.layer(name).parent or ''
-    maps = Maps(layout, name)
-    made = mod_strings.generated(layout, name, maps)
+    run = run or mod_strings.fresh(layout, name)
+    maps, made = run.maps, run.made
     resolved = made.strings
     current = {(engine_fold(mod_store.show_key(s.where.key)), s.field, s.english): s
                for s in resolved}
     halves = halves_of(resolved)
-    pinned = mod_source.load(layout, name)
+    assert made.source is not None
+    pinned = made.source
     source = {key: rec for key, rec in mod_source.keyed(pinned.records)}
     evidence = mod_repin.evidence(layout, name, pinned.pin)
     store = mod_store.read(layout, name)
     twins = core_twins(layout, parent)
-    spoken: Any = None
+    spoken: linkmap.ModSpoken | None = None
+    around: Around | None = None
     items: list[dict[str, Any]] = []
     missing = 0
     # A name the shared sources decide is one item per key, whichever of
@@ -564,12 +647,19 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             continue
         item = item_of(found, source.get(found.where.record), store, twins, name,
                        context, pair_of(found, current, halves), evidence)
-        if is_spoken(found):
+        if row.get('group'):
+            item[PICK] = quests.Pick(row['group'], row['block'])
+        if found.where.type == 'DialogueInfo' and (context or is_spoken(found)):
             if spoken is None:
                 spoken = linkmap.mod_spoken(name, made.placed, spoken_strings(made), maps)
                 manifest = spoken.manifest()
-            item['links'] = linkmap.links_object(
-                spoken.spoken.rows(manifest, found.where.id, found.where.topic))
+            if context and around is None:
+                around = Around(layout, name, maps, pinned, spoken)
+            if is_spoken(found):
+                item['links'] = linkmap.links_object(
+                    spoken.spoken.rows(manifest, found.where.id, found.where.topic))
+            if around is not None:
+                around.add(item, found.where, source.get(found.where.record))
         if not context:
             item.pop('context')
         items.append(item)
@@ -584,6 +674,30 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             ([f'{len(grouped)} items are shared names'] if grouped else [])
             + ([f'{missing} rows name no string'] if missing else [])))
     return items
+
+
+class Around:
+    """What a mod layer's spoken items carry beyond their own record: their
+    line's context and the links of its English, over the merged games."""
+
+    def __init__(self, layout: Tree, layer: str, maps: Maps, source: mod_source.Source,
+                 spoken: linkmap.ModSpoken) -> None:
+        from tools.checks.load_order import plugin_file
+        english = merge.load(maps.english_files
+                             + [plugin_file(str(layout.layer(layer).mod), source.records)])
+        self.lines = line_context.Lines(layer, maps, spoken.game, english)
+        self.links = linkmap.EnglishLinks(
+            spoken.spoken, linkmap.game_records(english),
+            [str(layout.english(m)) for m in maps.masters], str(layout.aligned(maps.translation)),
+            linkmap.ancestry_registry(maps))
+
+    def add(self, item: dict[str, Any], where: generate.Where, rec: Record | None) -> None:
+        if rec is not None:
+            item['context'], item[SHARED] = self.lines.of(
+                where.topic, where.id, rec, where.twin_of,
+                item['field'].endswith(mod_store.LITERAL))
+        if 'links' in item:
+            item['links'].update(self.links.of(where.id, where.topic, item['en']))
 
 
 def add_applied(items: list[dict[str, Any]], made: generate.Generated, maps: Maps,
@@ -640,8 +754,12 @@ def add_audience(layer: str, items: list[dict[str, Any]]) -> None:
     if not lines:
         return
     hearing = edit_batch.hearing_of(layer, lines)
+    told = {i['meta']['key'] for i in items
+            if i['type'] == 'DialogueInfo' and 'line' not in i['context']}
     for item in items:
-        if item['type'] == 'DialogueInfo':
+        # A literal's line says it, when that is an item too.
+        if item['type'] == 'DialogueInfo' and not (
+                'line' in item['context'] and item['meta']['key'] in told):
             heard = hearing.line(str(item['meta']['topic']), str(item['id']))
             if heard:
                 item['context']['audience'] = heard
@@ -649,11 +767,21 @@ def add_audience(layer: str, items: list[dict[str, Any]]) -> None:
 
 def extract(args: argparse.Namespace) -> int:
     layout = tree()
-    rows = mod_strings.read_tsv(Path(args.report))
+    run: mod_strings.Run | None = None
+    if args.journal or args.topic:
+        if args.report:
+            raise ValueError('--journal and --topic list the strings: give "" as the report')
+        run = mod_strings.fresh(layout, args.layer)
+        found, picks = mod_strings.picked(run.made, mod_strings.Selection(
+            frozenset(), frozenset(), frozenset(mod_strings.NEEDED),
+            tuple(args.journal), tuple(args.topic)))
+        rows = mod_strings.rows_of(found, picks)
+    else:
+        rows = mod_strings.read_tsv(Path(args.report))
     types = {t.strip().lower() for t in (args.types or '').split(',') if t.strip()}
     together = read_together(Path(args.together)) if getattr(args, 'together', None) else None
     extract_items(layout, args.layer, rows, Path(args.out), args.chunk, args.context,
-                  types or None, args.limit, together)
+                  types or None, args.limit, together, run)
     return 0
 
 

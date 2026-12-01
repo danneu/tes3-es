@@ -15,7 +15,8 @@ never cites a file that is gone (plan/261020-0900/I6). It runs
 make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
 workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `tools.mods.strings units` instead: the strings `--kinds`, `--types` and
-`--reasons` select, chunks first..last (1-based, cut by item count and
+`--reasons` select, or the lines of the journals and topics `--journal` and
+`--topic` name, chunks first..last (1-based, cut by item count and
 size, tools/mods/batch.py#packed), named
 after the prefix; the run's units are its chunks (with `--kinds cell`, a
 layer's cell names, tools/mods/cells.py). That file is
@@ -143,6 +144,11 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         for name in ('kinds', 'types', 'reasons'):
             if getattr(args, name):
                 cmd += [f'--{name}', getattr(args, name)]
+        for name in ('journal', 'topic'):
+            for value in getattr(args, name):
+                cmd += [f'--{name}', value]
+        if args.chunk:
+            cmd += ['--chunk', str(args.chunk)]
     elif args.prefix == 'book':
         cmd = ['sh', 'tools/runs/make_book_units.sh', str(args.first), str(args.last), layer]
     else:
@@ -808,6 +814,11 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
                        ('types', 'record types'), ('reasons', 'reasons, e.g. new,changed')):
         p.add_argument(f'--{name}', help=f'a mod layer: the comma-separated {what} to '
                        'select (tools/mods/strings.py)')
+    for name in ('journal', 'topic'):
+        p.add_argument(f'--{name}', action='append', default=[], metavar='ID',
+                       help=f'a mod layer: select the strings of this {name}, by its English '
+                       'id; repeatable (tools/mods/quests.py)')
+    p.add_argument('--chunk', type=int, help='a mod layer: items per chunk at most')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, commit draft; apply and check',
                        allow_abbrev=False)
     f.add_argument('sources', nargs='+', metavar='ARGS_OR_CHUNK',

@@ -2068,3 +2068,19 @@ Rule: `finish` writes tmp/runs/<name>.tokens.tsv from the stored workflow transc
 Why: The C17 pilot weighs two chunk sizes by what they cost, and cache reads dominate, so a sum of classes hides the cost. On wf_a2f01659-37d the sums equal the hand count to the token.
 
 Rejected: the workflow's own total, another measure; one price for all classes.
+
+## TOOL-0703. A mod layer's dialogue batch is chosen by journal and topic (2026-12-01, plan/261126-1044/C17, extends TOOL-0660, TOOL-0668)
+
+Rule: `batch extract`, `strings list`, `strings units` and `just run prepare` take a mod layer's `--journal` and `--topic`, repeatable, by English id (`tools/mods/quests.py#picks`); `units` and `prepare` take `--chunk`. Each record has a group (its selector) and a block (its journal or topic), two columns of the list TSV. A chunk cuts a group it cannot hold between blocks, such a block between records, never between a line and its literals (`tools/mods/batch.py#runs`).
+
+Why: The C17 pilot's list came from a throwaway script, and its largest quest was one uncuttable group. The batch holds the very strings the hand list held.
+
+Rejected: a plan file of units now: D8's can write the same two columns. Only filters, as prose_report has: 15 pilot lines reach their quest by result script alone.
+
+## TOOL-0704. A mod layer's line carries its context, and the chunk its shared part (2026-12-01, plan/261126-1044/C17, extends TOOL-0327, TOOL-0548)
+
+Rule: A mod layer's DialogueInfo item has a readable speaker, filters, script, clip, journal names, quest-name flag and the keys of its neighbours; a literal has its line's key (`tools/mods/line_context.py`). The chunk's `<chunk>.context.json` holds each named journal, speaker and line once. `links.english` names the topics the English links with their Spanish ids, by linkmap's own resolver (`tools/links/linkmap.py#EnglishLinks`). A draft's audience reads its placed plugin (`tools/build/errata.py#mod_plugins`); a mod layer's audience leaves out the builds that do not say the line.
+
+Why: Writers ran `just ctx` per line, and cache reads by turn dominate a run's cost (TOOL-0702). No draft item had an audience: the built plugin lacks every line still to translate.
+
+Rejected: neighbours and journals in full in each item; the raw record, the largest field; a resolver of the batch's own. A core item and its sidecar keep their shape.

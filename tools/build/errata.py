@@ -1324,26 +1324,29 @@ def mod_plugins(layer: str | None, seen_from: str | None = None,
     load order (tools/layout.py#Tree.below), as its build last wrote it: a
     layer outside the bundle's set is no input of core's errata
     (plan/261126-1044/D13). With `seen_from`, a mod layer, those it may
-    load with (tools/layout.py#Tree.installed) instead; with `kinds`, only
-    the records of those types are read. A missing
+    load with (tools/layout.py#Tree.installed) instead, and a `seen_from`
+    that is a draft is its placed plugin
+    (tools/mods/generate.py#Generated.placed): the built one lacks every
+    line still to translate. With `kinds`, only the records of those types
+    are read. A missing
     plugin is an error: without it, a row would start from an earlier
     plugin's record and undo the mod's (DEC-0534(1))."""
     # Here, not at the top: the `errata` check imports this module and
     # never reads a mod plugin, and the import costs a tenth of a second.
-    from tools.mods.generate import built_json
+    from tools.mods.generate import built_json, placed_json
     layout = tree()
     mods = layout.installed(seen_from) if seen_from else layout.below(layer)
-    missing = [(item.id, built_json(layout, item.id)) for item in mods
-               if not built_json(layout, item.id).is_file()]
+    paths = {item.id: (placed_json if item.draft and item.id == seen_from
+                       else built_json)(layout, item.id) for item in mods}
+    missing = [(name, path) for name, path in paths.items() if not path.is_file()]
     if missing:
         raise ErrataError('; '.join(
             f'{path.relative_to(layout.root)} is missing: run `just build {name}` (a fresh '
             f'clone first needs `just mod-fetch {name} <download>`)' for name, path in missing))
     if kinds is not None:
         from tools.mods.source import read_kinds
-        return [(item.id, read_kinds(built_json(layout, item.id), kinds)) for item in mods]
-    return [(item.id, json.loads(built_json(layout, item.id).read_text(encoding='utf-8')))
-            for item in mods]
+        return [(name, read_kinds(path, kinds)) for name, path in paths.items()]
+    return [(name, json.loads(path.read_text(encoding='utf-8'))) for name, path in paths.items()]
 
 
 @dataclass(frozen=True)
