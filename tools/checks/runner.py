@@ -1923,7 +1923,11 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     # (`commands_for`).
     built = layout.translation(layer)
     out = layout.out(built)
-    found = {str(p) for p in out.glob('*') if p.is_file()}
+    # The erratas in the out folder are the errata build's, which runs after
+    # the build: the build deletes them (tools/build/outputs.py#publish), so
+    # they are never copied, and the errata build's key holds them.
+    found = ({str(p) for p in out.glob('*') if p.is_file()}
+             - declared_outputs(layout, layer, ERRATA_BUILD))
     install = os.environ.get('OPENMW_DATA')
     if install:  # justfile#build copies the plugins, archive and companion files
         found |= {os.path.join(install, os.path.basename(p)) for p in found

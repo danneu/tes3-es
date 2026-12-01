@@ -77,8 +77,11 @@ STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
 # 'made' holds the directories made, 'imported' the folders only the import
 # system listed (a build chain's record only); the cache reads neither.
+# 'scratch' holds the directories `tempfile.mkdtemp` made, each new by
+# construction, so what lies in one is the process's own
+# (tools/checks/cache.py#manifest).
 KINDS: tuple[str, ...] = ('reads', 'writes', 'removed', 'listed', 'probed', 'made',
-                          'imported')
+                          'imported', 'scratch')
 # The audit event a build step raises for a product it bound (module doc),
 # and the table a build chain's record keeps those paths in.
 BOUND = 'tes3es.bound'
@@ -280,6 +283,8 @@ class Recorder:
                 self.mark(BOUND_KIND, args[0])
         elif event == 'os.mkdir':
             self.mark('made', args[0])
+        elif event == 'tempfile.mkdtemp':
+            self.mark('scratch', args[0])
         elif event == 'os.chdir':
             if isinstance(args[0], int):
                 self.problems.append('os.chdir to a descriptor')

@@ -109,6 +109,28 @@ class CacheTests(CacheFixture):
         self.assertEqual(self.row(self.run_checks(script=script))['stored'],
                          'read and then rewrote rules/check-keep.tsv')
 
+    def scratch_script(self, make: str) -> str:
+        """The check, then a file another program writes in a folder
+        `make` makes, which the check reads and then removes."""
+        return CHECK + ('import shutil, subprocess, tempfile\n' + make + '\n'
+                        'subprocess.run(["sh", "-c", "echo x > \\"$0/f\\"", d], check=True)\n'
+                        'open(d + "/f").read()\nshutil.rmtree(d)\n')
+
+    def test_a_file_in_the_jobs_own_temporary_folder_is_no_input(self) -> None:
+        # The build hashes what tes3conv wrote in a temporary folder before
+        # moving it (tools/mods/source.py#tes3conv).
+        script = self.scratch_script('d = tempfile.mkdtemp(dir="tmp")')
+        with patch.dict(cache.SPAWNS, {'typecheck': frozenset({'sh'})}):
+            self.assertEqual(self.row(self.run_checks(script=script))['stored'], True)
+            self.assertEqual(self.row(self.run_checks(script=script))['reused_from'], 'run1')
+
+    def test_a_file_in_a_folder_that_may_have_been_there_is_an_input(self) -> None:
+        # `os.mkdir` may meet a folder that was already there, with inputs.
+        script = self.scratch_script('d = "tmp/made"; os.makedirs(d, exist_ok=True)')
+        with patch.dict(cache.SPAWNS, {'typecheck': frozenset({'sh'})}):
+            self.assertEqual(self.row(self.run_checks(script=script))['stored'],
+                             'tmp/made/f went missing after the check read it')
+
     def test_a_process_without_a_record_saves_nothing(self) -> None:
         script = CHECK + 'sys.stdout.flush(); os._exit(0)\n'
         self.assertEqual(self.row(self.run_checks(script=script))['stored'],
@@ -260,6 +282,12 @@ class DeclaredInputTests(unittest.TestCase):
             write(layout.out('core') / 'core.esp', 'x')
             write(layout.out('core') / 'core.cel', 'x')
             write(layout.tmp('core') / 'bsa-data' / 'Textures' / 'a.dds', 'a')
+            # The errata build's plugin, which it writes after the build.
+            write(layout.place('core', 'errata'), '')
+            errata = layout.out('core') / f"{layout.errata_plugin('core')}.esp"
+            write(errata, 'x')
+            self.assertEqual(runner.declared_outputs(layout, 'core', runner.ERRATA_BUILD),
+                             {str(errata)})
             with patch.dict(os.environ, {'OPENMW_DATA': '/data'}):
                 found = runner.declared_outputs(layout, 'core', 'build')
             self.assertEqual(found, {str(layout.out('core') / 'core.esp'), '/data/core.esp',

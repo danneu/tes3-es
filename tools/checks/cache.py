@@ -30,7 +30,9 @@ file read and then rewritten, a directory that changed while the run
 went on) stores nothing, and the check runs again next time. Entries are
 written only from rows that executed, never from a reused row, so
 `reused_from` always names a run where the check executed; every reuse
-re-checks the whole entry, so reuse may chain without a limit.
+re-checks the whole entry, so reuse may chain without a limit. A path in
+a folder the job made with `tempfile.mkdtemp`, new by construction, is
+the job's own scratch, never an input (`manifest`).
 
 Rejected: a hand-kept list of each check's inputs (it goes stale silently
 and serves a wrong pass); keying on the whole tree or the whole
@@ -94,14 +96,17 @@ def never(name: str) -> str | None:
 # start). tes3conv reads only a file its own job also read (a mod's source,
 # hashed against the pin by tools/mods/source.py#located) or wrote (the
 # JSON it converts), and what it writes is a declared output
-# (tools/checks/runner.py#declared_outputs).
+# (tools/checks/runner.py#declared_outputs). dream_archivetool reads only
+# the folder the `bsa` recipe stages in the same job, a declared output made
+# from the declared assets (`assets`), and writes the archive
+# tools/build/outputs.py#archive moves into the out folder, also declared.
 SPAWNS: dict[str, frozenset[str]] = {
     'spell': frozenset({'just', 'hunspell'}),
     'doc-paths': frozenset({'git'}),
     'cites': frozenset({'git'}),
     'orphans': frozenset({'git'}),
     'mod-source': frozenset({'tes3conv'}),
-    'build': frozenset({'tes3conv'}),
+    'build': frozenset({'tes3conv', 'dream_archivetool'}),
     'pack': frozenset({'tes3conv'}),
     'errata-build': frozenset({'tes3conv'}),
     'script-compile': frozenset({'danmw-inspect'}),
@@ -501,6 +506,10 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
     reads: dict[str, int] = {}
     writes: dict[str, int] = {}
     observed: dict[str, str] = {}
+    # The new directories a process of the job made (`tempfile.mkdtemp`):
+    # what it read in one, another program of the job put there (the
+    # converted file tools/mods/source.py#tes3conv hashes before moving it).
+    scratch: set[str] = set()
     result = Manifest()
     traces = str(folder.parent) + os.sep  # the run's own trace files are no output
     for record in records:
@@ -525,7 +534,15 @@ def manifest(name: str, folder: Path, root: Path, started_ns: int, repository: s
             observed.setdefault(path, how)
         result.env.update(record['env'])
         result.files.update(record['modules'])
+        scratch.update(p + os.sep for p in record.get('scratch', {}))
+    def own(path: str) -> bool:
+        return any((path + os.sep).startswith(folder) for folder in scratch)
+    if scratch:  # the job's own scratch is never an input
+        result.dirs = {d for d in result.dirs if not own(d)}
+        result.probes = {p for p in result.probes if not own(p)}
     for path, stamp in reads.items():
+        if scratch and own(path):
+            continue
         if path in writes:
             if stamp < writes[path]:
                 return f'read and then rewrote {relative(root, path)}'
