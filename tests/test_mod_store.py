@@ -371,6 +371,97 @@ class BatchTests(Fixture):
         self.assertIsNone(mod_store.read(self.tree, 'ed').field(('DialogueInfo', 'kept', 'k2'),
                                                                 'text'))
 
+    def each_file(self, files: dict[str, list[Record]], order: list[str]
+                  ) -> tuple[int, dict[str, run_loop.Proc], int]:
+        """A real `apply-each` of the files `order` names, as finish runs
+        it: its code, each file's section and how often the layer's state
+        loaded (a generator run each)."""
+        for name, entries in files.items():
+            (self.root / f'{name}.verified.json').write_text(json.dumps(entries,
+                                                                         ensure_ascii=False))
+        loads: list[int] = []
+        real = mod_batch.load
+
+        def counted(*args: Any, **kwargs: Any) -> mod_batch.Loaded:
+            loads.append(1)
+            return real(*args, **kwargs)
+        with patch('tools.mods.batch.load', counted):
+            code, out, _err = self.run_quiet(core_batch.main, [
+                'apply-each', *(str(self.root / f'{name}.verified.json') for name in order),
+                '--layer', 'ed', '--from-finish'])
+        return code, {Path(path).name.split('.')[0]: proc
+                      for path, proc in run_loop.sections(out).items()}, len(loads)
+
+    def shown(self) -> dict[str, str]:
+        """The Spanish the build gives the fixture's line, literal and name."""
+        found = mod_strings.resolve(self.tree, 'ed')
+        return {'line': next(r.spanish for r in found if r.where.id == 'k2'),
+                'literal': next(r.spanish for r in found if r.english == 'Wake up.'),
+                'name': next(r.spanish for r in found if r.where.id == 'ann')}
+
+    def test_apply_each_writes_the_files_no_other_touches_at_once(self) -> None:
+        """Why it exists: a real apply-each loaded the layer's state again
+        after each file that wrote, one generator run per file, so the 118
+        chunks of Mainland's people took about an hour (TOOL-0690). Files
+        that touch no other file's records, strings or table keys are judged
+        against one state and written together; the rest go one by one."""
+        self.make(self.records())
+        items = {i['type']: i for i in self.extract('name,line,literal')}
+        files = {'line': [self.answer(items['DialogueInfo'], 'Dos, arreglado.')],
+                 'literal': [self.answer(items['Script'], 'Despierta.')],
+                 'name': [self.answer(items['names'], 'Ana')],
+                 'again': [self.answer(items['DialogueInfo'], 'Dos, otra vez.')]}
+        code, found, loads = self.each_file(files, ['line', 'literal', 'name'])
+        self.assertEqual(code, 0, found)
+        self.assertEqual(loads, 1)
+        self.assertEqual({name: proc.code for name, proc in found.items()},
+                         {'line': 0, 'literal': 0, 'name': 0})
+        self.assertIn('batch apply: 1 records in the store of ed, 0 no-ops',
+                      found['line'].out)
+        self.assertIn('names.tsv -0 +1 rows', found['name'].out)
+        self.assertEqual(self.shown(), {'line': 'Dos, arreglado.', 'literal': 'Despierta.',
+                                        'name': 'Ana'})
+        # "again" and "line" answer one string: they go in turn, in order,
+        # each judged after the one before wrote; "literal" is a no-op now.
+        code, found, loads = self.each_file(files, ['again', 'literal', 'line'])
+        self.assertEqual(code, 0, found)
+        self.assertEqual(loads, 2)
+        self.assertIn('0 records in the store of ed, 1 no-ops', found['literal'].out)
+        self.assertIn('1 records in the store of ed, 0 no-ops', found['again'].out)
+        self.assertIn('1 records in the store of ed, 0 no-ops', found['line'].out)
+        self.assertEqual(self.shown()['line'], 'Dos, arreglado.')
+
+    def test_apply_each_writes_nothing_when_one_file_fails(self) -> None:
+        self.make(self.records())
+        items = {i['type']: i for i in self.extract('name,line,literal')}
+        files = {'good': [self.answer(items['DialogueInfo'], 'Dos, arreglado.')],
+                 'bad': [self.answer(items['Script'], '')]}
+        code, found, _loads = self.each_file(files, ['good', 'bad'])
+        self.assertEqual(code, 1)
+        # Only the failing file has a section: the good one was never written.
+        self.assertEqual(list(found), ['bad'])
+        self.assertIn('nothing written', found['bad'].out)
+        self.assertNotEqual(self.shown()['line'], 'Dos, arreglado.')
+
+    def test_two_batches_meet_on_a_record_a_string_or_a_table_key(self) -> None:
+        def touched(records: set[Any] = set(), strings: set[Any] = set(),
+                    tables: set[Any] = set()) -> mod_batch.Touched:
+            return mod_batch.Touched(set(records), set(strings), set(tables))
+        key = ('DialogueInfo', 'kept', 'k2')
+        self.assertTrue(touched({key}).meets(touched({key})))
+        self.assertTrue(touched(strings={(key, 'text', 'A')}).meets(
+            touched(strings={(key, 'text', 'A')})))
+        self.assertTrue(touched(tables={('names', 'Npc:male', 'Ann')}).meets(
+            touched(tables={('names', 'Npc:male', 'Ann')})))
+        self.assertFalse(touched({key}, tables={('names', 'Npc', 'A')}).meets(
+            touched({('Npc', '', 'ann')}, tables={('names', 'Npc', 'B')})))
+        judged = {'a': mod_batch.Judged(0, [], {}, [], None, 0, 0, '', touched({key})),
+                  'b': mod_batch.Judged(0, [], {}, [], None, 0, 0, '', touched()),
+                  'c': mod_batch.Judged(0, [], {}, [], None, 0, 0, '', touched({key})),
+                  'cells': None}
+        self.assertEqual(mod_batch.partition(['a', 'b', 'cells', 'c'], judged),
+                         (['b'], ['a', 'cells', 'c']))
+
     def test_a_mod_layers_apply_refuses_a_file_with_verdicts_unless_finish_runs_it(self) -> None:
         """Why it exists: core's apply refused such a file, but a mod layer's
         went through and dropped C11's verdicts (plan/261126-1044/C11)."""

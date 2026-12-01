@@ -728,18 +728,24 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         print('run-loop: nothing applied; decide the disputes, patch the verified '
               'files, then pass --decided', file=sys.stderr)
         return 1
-    applied: list[str] = []
     proc = runner(apply_cmd([c.verified for c in ready], layer, False, forced))
     found = sections(proc.out)
+    # A mod layer writes the files that touch no other at once, so the
+    # written ones need not lead the list (tools/edit/batch.py#apply_all).
+    applied = [c.verified for c in ready
+               if c.verified in found and found[c.verified].code == 0]
+    stopped = [c.verified for c in ready if c.verified not in applied]
+    if stopped:
+        failed = [path for path in stopped if path in found]
+        for path in failed:
+            print(found[path].out, end='', file=sys.stderr)
+        if not failed:
+            print(proc.out + proc.err, end='', file=sys.stderr)
+        print(f'run-loop: apply failed on {(failed or stopped)[0]}; already written: '
+              + (', '.join(applied) or 'none'), file=sys.stderr)
+        return 1
     for c in ready:
-        one = found.get(c.verified)
-        if one is None or one.code != 0:
-            print(one.out if one is not None else proc.out + proc.err, end='', file=sys.stderr)
-            print(f'run-loop: apply failed on {c.verified}; already written: '
-                  + (', '.join(applied) or 'none'), file=sys.stderr)
-            return 1
-        applied.append(c.verified)
-        print(f'{c.verified}: ' + (one.out.strip().splitlines() or [''])[-1])
+        print(f'{c.verified}: ' + (found[c.verified].out.strip().splitlines() or [''])[-1])
     if verdicts:
         proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, False))
         print((proc.out + proc.err).rstrip())

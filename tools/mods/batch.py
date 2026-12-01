@@ -94,11 +94,16 @@ apply    writes each item's `es_new` into the layer's store
          delete and the summary line `just run finish` reads. A file of
          `cells` items writes rows of the layer's cell-names table
          (tools/mods/cells.py#judge) and runs no generator; a file mixing
-         them with other items is refused.
+         them with other items is refused. A real `apply-each` judges every
+         file against the state before any write (`assess`), writes those
+         that touch no other file's records, strings or table keys in one
+         go (`partition`, `write_all`), then the rest one by one, each
+         after the state is loaded again (`Session`, TOOL-0690).
 """
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping, Sequence
 import csv
 import difflib
 import json
@@ -1001,7 +1006,13 @@ class Session:
     source load once: a batch writes only the layer's own files, never
     those. The layer's own state is loaded again after a batch that wrote,
     so each batch is judged against the files as the one before left them,
-    as separate processes would judge it."""
+    as separate processes would judge it.
+
+    While `collecting` (a real `apply-each`), a batch of records is only
+    judged, against the state before any write, and kept by its path with
+    the lines it printed; `commit` then writes every batch no other one
+    touches in one go (`partition`). A cell batch is never collected: its
+    rows are judged among each other (`shown`), so it runs alone."""
 
     def __init__(self, layout: Tree, layer: str) -> None:
         self.layout = layout
@@ -1010,6 +1021,7 @@ class Session:
         self.english: mod_source.Source | None = None
         self.loaded: Loaded | None = None
         self.cells: cells.Chain | None = None
+        self.collecting: dict[str, Judged | None] | None = None
 
     def state(self) -> Loaded:
         if self.loaded is None:
@@ -1032,11 +1044,18 @@ class Session:
                   file=sys.stderr)
             return 1
         if kind:
+            if self.collecting is not None:
+                self.collecting[args.batch] = None    # it runs alone, after the others
+                return 0
             # A cell batch writes only the layer's table, which each judgment
             # reads again, so its chain loads once and no generator runs.
             if self.cells is None:
                 self.cells = cells.load_chain(self.layout, self.layer)
             return cells.judge(items, self.cells, args)[0]
+        if self.collecting is not None:
+            judged = assess(items, self.state(), args)
+            self.collecting[args.batch] = judged
+            return judged.code
         try:
             code, wrote = judge(items, self.state(), args)
         except BaseException:
@@ -1046,6 +1065,66 @@ class Session:
             self.loaded = None
         return code
 
+    def commit(self, batches: Sequence[Judged]) -> list[str]:
+        """Write `batches`, each judged against the current state and none
+        touching another's (`partition`), in one write of each file; the
+        summary line of each; a ValueError, with nothing written, when
+        their links fail together."""
+        state = self.state()
+        if not any(batch.plan or batch.edits or batch.rewrites for batch in batches):
+            return write_all(state, batches)    # no-ops: the state stays current
+        try:
+            return write_all(state, batches)
+        finally:
+            self.loaded = None
+
+
+@dataclass
+class Touched:
+    """What a judged batch reads and writes, for `partition`: the store's
+    record keys, the strings (record key, field, English) and the table
+    keys (a `names` row's (kind, English))."""
+    records: set[mod_store.Key]
+    strings: set[tuple[mod_store.Key, str, str]]
+    tables: set[tuple[str, ...]]
+
+    def meets(self, other: Touched) -> bool:
+        return bool(self.records & other.records or self.strings & other.strings
+                    or self.tables & other.tables)
+
+
+@dataclass
+class Judged:
+    """One batch judged against a state and not yet written (`assess`)."""
+    code: int                    # 1: it fails, and nothing of it may be written
+    plan: Plan
+    edits: dict[mod_names.Key, RowEdit]
+    rewrites: list[linkmap.Rewrite]
+    links: Links | None
+    noops: int
+    failed: int
+    counts: str                  # its links.tsv and names table counts
+    touched: Touched
+
+
+def partition(paths: Sequence[str], judged: Mapping[str, Judged | None]
+              ) -> tuple[list[str], list[str]]:
+    """The batches that can be written together, judged against one state,
+    and those to apply one by one in order: a cell batch (None), and each
+    batch whose records, strings or table keys another batch touches."""
+    alone: set[str] = {path for path in paths if judged.get(path) is None}
+    shared = [path for path in paths if path not in alone]
+    for number, path in enumerate(shared):
+        mine = judged[path]
+        assert mine is not None
+        for other in shared[number + 1:]:
+            theirs = judged[other]
+            assert theirs is not None
+            if mine.touched.meets(theirs.touched):
+                alone.update((path, other))
+    return ([path for path in paths if path not in alone],
+            [path for path in paths if path in alone])
+
 
 def apply(args: argparse.Namespace) -> int:
     return Session(tree(), args.layer).apply(args)
@@ -1054,6 +1133,47 @@ def apply(args: argparse.Namespace) -> int:
 def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[int, bool]:
     """Judge a batch's items against `state` and, unless a dry run, write
     them; the exit code and whether anything was written."""
+    judged = assess(items, state, args)
+    if judged.code or args.dry_run:
+        return judged.code, False
+    print(write_all(state, [judged], judged.links)[0])
+    return 0, True
+
+
+def write_all(state: Loaded, batches: Sequence[Judged],
+              links: Links | None = None) -> list[str]:
+    """Write the judged `batches` into the layer's files, each file once:
+    the store, the format-reviewed rows the plans spend, the `names` rows
+    and the layer's links.tsv, whose rows are judged again over every
+    batch's rewrites unless `links` is that judgment. Returns each batch's
+    summary line; refuses (ValueError) before writing when the links fail
+    together."""
+    layout, layer, made = state.layout, state.layer, state.made
+    rewrites = [rewrite for batch in batches for rewrite in batch.rewrites]
+    if links is None and rewrites:
+        links = links_of(layer, made, rewrites, state.maps)
+    if links is not None and links.failures:
+        raise ValueError('the batches\' links fail together: ' + '; '.join(
+            f'DialogueInfo:{line} links: {message}' for line, message in links.failures))
+    plan = [entry for batch in batches for entry in batch.plan]
+    edits: dict[mod_names.Key, RowEdit] = {}
+    for batch in batches:
+        edits.update(batch.edits)
+    write(layout, layer, state.store, plan)
+    mod_store.drop_reviews(layout, layer, spent_reviews(made, plan))
+    if edits:
+        mod_names.update(layout, layer, edits)
+    if links and (links.added or links.dropped):
+        linkmap.write_map(links.path, links.rows, layered=True)
+    return [f'batch apply: {len({found.where.key for _i, found, _r in batch.plan})} records in '
+            f'the store of {layer}, {batch.noops} no-ops, {batch.failed} warnings, '
+            f'{batch.counts}' for batch in batches]
+
+
+def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
+    """Judge a batch's items against `state`, printing each finding, the
+    diffs of a dry run and the rows it would change, and the dry run's
+    summary line; nothing is written (`write_all`)."""
     layout, layer, maps, made = state.layout, state.layer, state.maps, state.made
     current, source, store, budgets = state.current, state.source, state.store, state.budgets
     members, others = state.members, state.others
@@ -1064,6 +1184,7 @@ def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[in
     names = mod_names.Names(layout, layer, lambda: maps.core_names)
     edits: dict[mod_names.Key, RowEdit] = {}
     named_keys: set[mod_names.Key] = set()
+    touched = Touched(set(), set(), set())
     changing = 0   # the items that change something
     for item in items:
         if isinstance(item, dict) and item.get('type') == NAMES_TYPE:
@@ -1073,6 +1194,10 @@ def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[in
                 answer.problems.append('a second item of the name')
             if answer.key is not None:
                 named_keys.add(answer.key)
+                touched.tables.add(('names', *answer.key))
+                # Every record the name reaches reads the row.
+                touched.records.update(m.where.key for m in [*members.get(answer.key, ()),
+                                                             *others.get(answer.key, ())])
             if answer.problems:
                 failed += 1
                 for problem in answer.problems:
@@ -1096,6 +1221,11 @@ def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[in
         if isinstance(meta, dict):
             found = current.get((engine_fold(str(meta.get('key', ''))), str(item.get('field')),
                                  str(meta.get('english', ''))))
+        if found is not None:
+            touched.records.add(found.where.key)
+            touched.strings.add((found.where.key, found.field, found.english))
+            if found.shared is not None:
+                touched.tables.add(('names', *found.shared))
         where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
         problems = problems_of(item, found, budgets,
                                source.get(found.where.record) if found else None)
@@ -1141,19 +1271,23 @@ def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[in
                                              lineterm='', n=1):
                 if not line.startswith(('---', '+++')):
                     print(line)
+    for _item, found, _rec in plan:
+        touched.records.add(found.where.key)
     links = links_of(layer, made, rewrites, maps) if rewrites else None
     for line, message in links.failures if links else ():
         failed += 1
         print(f'batch: FAIL DialogueInfo:{line} links: {message}', file=sys.stderr)
+    judged = Judged(0, plan, edits, rewrites, links, noops, failed, '', touched)
     if failed and not args.force:
         print(f'batch apply: {failed} items fail; nothing written', file=sys.stderr)
-        return 1, False
+        judged.code = 1
+        return judged
     added, dropped = (links.added, links.dropped) if links else ([], [])
     for sign, rows in zip('-+', (dropped, added)):
         for row in rows:
             print(f'links.tsv: {sign} {row.shown()}' + (f' -- {row.note}' if row.note else ''))
     counts = f'links.tsv -{len(dropped)} +{len(added)} rows'
-    row_counts = name_rows(names, edits)
+    judged.counts = f'{counts}, {name_rows(names, edits)}'
     reviews = mod_store.drop_reviews(layout, layer, spent_reviews(made, plan), dry_run=True)
     for row in reviews:
         print(f'format-reviewed: - {row.shown()} (now own Spanish)')
@@ -1161,16 +1295,7 @@ def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[in
         # tools/runs/run_loop.py#DRY_LINE reads this line's shape.
         print(f'batch apply: {changing} items would change, {noops} no-ops, {failed} '
               f'warnings, {counts} (dry run)')
-        return 0, False
-    changed = write(layout, layer, store, plan)
-    mod_store.drop_reviews(layout, layer, spent_reviews(made, plan))
-    if edits:
-        mod_names.update(layout, layer, edits)
-    if links and (added or dropped):
-        linkmap.write_map(links.path, links.rows, layered=True)
-    print(f'batch apply: {changed} records in the store of {layer}, {noops} no-ops, '
-          f'{failed} warnings, {counts}, {row_counts}')
-    return 0, True
+    return judged
 
 
 def name_rows(names: mod_names.Names, edits: dict[mod_names.Key, RowEdit]) -> str:

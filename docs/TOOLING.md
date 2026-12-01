@@ -1988,3 +1988,11 @@ Rule: A `TR_HOLD_` cell, like a test cell, takes no `cell-names` row and is not 
 Why: The owner's rulings of 2026-12-01 (Q45, Q48). Mainland has 116 holding cells, and one script places a creature in one; no record of the set leads a player in. A kept name had no record outside a run's notes.
 
 Rejected: a keep row per holding cell; holding cells in the cell batches; reusing `unseen-keep`, whose rows mean another thing.
+
+## TOOL-0690. A mod layer's real apply-each writes its chunks at once (2026-12-01, extends TOOL-0686)
+
+Rule: On a mod layer, a real `batch apply-each` (which `just run finish --apply` runs) judges every file against the state before any write and writes none if one fails. It writes the files that share no record key, string or table key with another in one go, then applies the rest one by one, in order, each after the state is loaded again (`tools/mods/batch.py#partition`). A cell batch always runs alone. The full check set still runs after.
+
+Why: Each file that wrote loaded the layer again, one generator run per chunk. Re-applying Mainland's 118 people chunks took 701 s; now 28 s, with the same names table.
+
+Rejected: judging only the files' changed items for overlap, which misses a no-op that a write would turn; merging cell batches, whose rows are judged among each other.

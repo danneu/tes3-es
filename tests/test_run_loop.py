@@ -37,6 +37,9 @@ class FakeRunner:
         self.written: list[str] = []
         # A dry run's process that dies after the files it names here.
         self.dies_after: str | None = None
+        # A mod layer's apply writes the files no other touches together, so
+        # a failing file need not stop the ones after it (tools/edit/batch.py#apply_all).
+        self.keeps_going = False
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
@@ -69,6 +72,8 @@ class FakeRunner:
                 return rl.Proc(1, out, 'Traceback: killed\n')
             if not dry:
                 if one.code:
+                    if self.keeps_going:
+                        continue
                     break
                 self.written.append(verified)
         return rl.Proc(1 if failed else 0, out, '')
@@ -327,6 +332,16 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
         self.assertNotIn(CHECK, [c[:3] for c in self.runner.calls])
+
+    def test_apply_names_each_written_file_wherever_it_stands(self) -> None:
+        self.ready()
+        first = self.chunks[0].replace('.json', '.verified.json')
+        self.runner.apply_code[first] = 1
+        self.runner.keeps_going = True
+        code, _, err = self.finish('--apply')
+        self.assertEqual(code, 1)
+        self.assertIn(f'apply failed on {first}; already written: '
+                      'tmp/batches/mw-mq-05.000.verified.json', err)
 
     def test_commit_draft_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)

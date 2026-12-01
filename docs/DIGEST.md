@@ -271,6 +271,7 @@ cites.
 - A one-shot mod build generates with the cyclic collector paused, through the helper a batch session's load uses. (TOOL-0685)
 - A mod layer's cell names are batches: `strings list --kinds cell`, one `cells` item per cell with a site per chunk, `cells prewrite` drafts, and apply writes `cell-names` rows, its dry run judging the rows and parts the batch touches. (TOOL-0686)
 - A `TR_HOLD_` or test cell takes no cell row; the gate fails anything that leads a player into a holding cell, save a script `hold-keep` pins; an English cell answer is a `cell-names-kept` row, listed as `kept`. (TOOL-0689)
+- A mod layer's real `apply-each` judges every chunk first and writes none if one fails, then writes the chunks sharing no record, string or table key at once and the rest in turn. (TOOL-0690)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label leaving the original's canvas; drawing refuses one. (TOOL-0540)
 - `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. danmw-inspect's stderr warnings go to the check's log, never failing it. (TOOL-0565, TOOL-0583)

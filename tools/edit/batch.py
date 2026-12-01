@@ -239,8 +239,13 @@ Usage:
         maps and the English source load once, and the layer's own state
         again only after a file that wrote (tools/mods/batch.py#Session),
         so each file is judged against the files as separate runs would
-        see them. A real apply stops at the first file that fails;
-        --force-file passes --force for that file alone.
+        see them. A real apply on core stops at the first file that fails.
+        On a mod layer it judges every file against the state before any
+        write and writes none if one fails; else it writes the files that
+        touch no other file's records, strings or table keys in one go,
+        then applies the rest one by one, stopping at a failure
+        (`apply_all`, TOOL-0690). --force-file passes --force for that file
+        alone.
 """
 
 from __future__ import annotations
@@ -254,7 +259,7 @@ import json
 import os
 import re
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, TypeAlias, TypedDict
 
 from tools.tree import align  # noqa: E402
@@ -1676,33 +1681,90 @@ def apply_each(args: argparse.Namespace) -> int:
         print("batch apply-each: --force-file names no file of the call: "
               + ", ".join(sorted(unknown)), file=sys.stderr)
         return 2
-    failed = 0
-    for path in args.batches:
-        argv = (["apply", path, "--layer", layer]
+
+    def argv(path: str) -> list[str]:
+        return (["apply", path, "--layer", layer]
                 + (["--dry-run"] if args.dry_run else [])
                 + (["--from-finish"] if args.from_finish else [])
                 + (["--force"] if path in forced else []))
-        said = io.StringIO()
-        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
-            try:
-                code = main(argv, session)
-            except SystemExit as stop:
-                if not isinstance(stop.code, int):
-                    print(stop.code)
-                code = stop.code if isinstance(stop.code, int) else 1
-            except Exception:  # one file's crash is its own verdict, as a process's was
-                import traceback
-                traceback.print_exc()
-                code = 1
-        text = said.getvalue()
-        print(SECTION_BEGIN.format(path=path))
-        sys.stdout.write(text if not text or text.endswith("\n") else text + "\n")
-        print(SECTION_END.format(path=path, code=code), flush=True)
+
+    if session is not None and not args.dry_run:
+        return apply_all(session, args.batches, argv)
+    failed = 0
+    for path in args.batches:
+        code, text = run_one(argv(path), session)
+        section(path, text, code)
         if code:
             failed += 1
             if not args.dry_run:
                 break
     return 1 if failed else 0
+
+
+def run_one(argv: list[str], session: mod_batch_type.Session | None) -> tuple[int, str]:
+    """One `apply` in this process: its exit code and its output, stdout
+    and stderr together."""
+    said = io.StringIO()
+    with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+        try:
+            code = main(argv, session)
+        except SystemExit as stop:
+            if not isinstance(stop.code, int):
+                print(stop.code)
+            code = stop.code if isinstance(stop.code, int) else 1
+        except Exception:  # one file's crash is its own verdict, as a process's was
+            import traceback
+            traceback.print_exc()
+            code = 1
+    return code, said.getvalue()
+
+
+def section(path: str, text: str, code: int) -> None:
+    print(SECTION_BEGIN.format(path=path))
+    sys.stdout.write(text if not text or text.endswith("\n") else text + "\n")
+    print(SECTION_END.format(path=path, code=code), flush=True)
+
+
+def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
+              argv: Callable[[str], list[str]]) -> int:
+    """A mod layer's real `apply-each` (TOOL-0690): judge every file against
+    the state before any write; if one fails, write none and print the
+    failing ones' sections alone. Else write together the files no other
+    one touches (tools/mods/batch.py#partition), then apply the rest one by
+    one, in order, each judged against the files as the one before left
+    them, and stop at the first that fails. A file's section prints only
+    once it is written or has failed."""
+    from tools.mods import batch as mod_batch
+    session.collecting = {}
+    said: dict[str, tuple[int, str]] = {}
+    try:
+        for path in paths:
+            said[path] = run_one(argv(path), session)
+        judged = session.collecting
+    finally:
+        session.collecting = None
+    failing = [path for path in paths if said[path][0]]
+    for path in failing:
+        section(path, said[path][1], said[path][0])
+    if failing:
+        return 1
+    together, alone = mod_batch.partition(paths, judged)
+    batches = [judged[path] for path in together]
+    if batches:
+        try:
+            lines = session.commit([batch for batch in batches if batch is not None])
+        except ValueError as error:
+            for path in together:
+                section(path, said[path][1] + f"batch: FAIL {error}\n", 1)
+            return 1
+        for path, line in zip(together, lines):
+            section(path, said[path][1] + line + "\n", 0)
+    for path in alone:
+        code, text = run_one(argv(path), session)
+        section(path, text, code)
+        if code:
+            return 1
+    return 0
 
 
 def main(argv: Sequence[str] | None = None,

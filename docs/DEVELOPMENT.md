@@ -159,6 +159,9 @@ A pass that edits many records against a written spec runs on
    inputs are unchanged, as `just precommit` does (TOOL-0440). It
    dry-runs every chunk in one process and applies them in one more
    (`batch apply-each`), so the layer chain loads once, not per chunk.
+   On a mod layer that apply judges every chunk first and writes none
+   if one fails; it writes the chunks that share no record, string or
+   table key at once, then the rest one by one (TOOL-0690).
    The commit's `just precommit` can then reuse finish's results. Commit
    with the subject it drafts, which ends in the run's `RUN-A###` token.
 
