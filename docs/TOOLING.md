@@ -1940,3 +1940,11 @@ Rule: `Session.state` pauses the cyclic collector while a load runs (`tools/mods
 Why: Full collector passes over the session's live records were half of a warm tamriel-rebuilt reload. Reload went from 9.3–12.8 s to 4.0–4.3 s with byte-identical output.
 
 Rejected: `gc.freeze` after the first load (slower on small layers); sharing the records without the pause (slower, 2.0 s on tamriel-data).
+
+## TOOL-0684. The build leaves the errata to the errata build (2026-12-01, extends TOOL-0678)
+
+Rule: The build deletes no plugin another step writes in its out folder; the layer's errata stays as the errata build left it (`tools/build/outputs.py#publish`), and the build installs only its own plugins.
+
+Why: `build` stores nothing and runs on every check run; deleting the errata made `errata-build` miss on its own output each time ("output changed", 2–5 s).
+
+Rejected: deleting it so no stale errata outlives a build (every check set runs the errata build after the build, and its key holds the plugins it reads); making `build` reusable instead (worth doing, but a build that runs must still leave another step's output alone).

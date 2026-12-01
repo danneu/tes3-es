@@ -110,14 +110,19 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
         converted = stage / f'{plugin}.esm'
         mod_source.tes3conv(joined, converted)
         os.replace(converted, stage / f'{plugin}.esp')
-    return publish(stage, layout.out(name))
+    errata = layout.errata_plugin(name)
+    return publish(stage, layout.out(name),
+                   frozenset() if errata is None else frozenset({f'{errata}.esp'}))
 
 
-def publish(stage: Path, out: Path) -> list[Path]:
+def publish(stage: Path, out: Path, others: frozenset[str] = frozenset()) -> list[Path]:
     """Move each staged plugin into `out` by rename, then delete every
     other plugin there: one the layer no longer makes, or a numbered backup
     tes3conv left (name.000.esp). A plugin whose bytes `out` already holds
-    stays as it is, so a check that keys on its stat (TOOL-0679) reuses."""
+    stays as it is, so a check that keys on its stat (TOOL-0679) reuses.
+    `others` names the plugins another step writes there (the errata,
+    tools/build/errata.py#build), which stay as they are, so that step's
+    stored result still holds its output."""
     out.mkdir(parents=True, exist_ok=True)
     made = sorted(stage.glob('*.esp'))
     for path in made:
@@ -126,7 +131,7 @@ def publish(stage: Path, out: Path) -> list[Path]:
             path.unlink()
         else:
             os.replace(path, target)
-    names = {path.name for path in made}
+    names = {path.name for path in made} | others
     for path in out.glob('*.esp'):
         if path.name not in names:
             path.unlink()

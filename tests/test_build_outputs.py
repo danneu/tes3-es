@@ -91,6 +91,19 @@ class PluginTests(Temp):
         self.assertEqual(json.loads((self.out / 'Two.esp').read_text())[-1]['id'], 'b')
         self.assertEqual(list(self.tree.tmp('core').joinpath(outputs.STAGE).iterdir()), [])
 
+    def test_the_errata_build_s_plugin_stays_as_it_was(self) -> None:
+        # Regression: the build deleted the errata, which the errata build
+        # writes after it, so that check's stored output never held.
+        write(self.tree.place('core', 'errata'), '')
+        errata = self.out / f"{self.tree.errata_plugin('core')}.esp"
+        write(errata, 'errata')
+        before = errata.stat()
+        self.convert('cp "$1" "$2"')
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()),
+                         sorted(['One.esp', 'Two.esp', errata.name]))
+        after = errata.stat()
+        self.assertEqual((after.st_ino, after.st_mtime_ns), (before.st_ino, before.st_mtime_ns))
+
     def test_an_interrupted_publication_leaves_each_plugin_whole(self) -> None:
         real = os.replace
 

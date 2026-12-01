@@ -135,10 +135,14 @@ build layer="": (bsa layer)
     TES3ES_BUILD_TRACE= python3 -m tools.video.build --layer "$L"
     # This recipe does not build the erratas: they read the mod layers'
     # plugins, so they are built after them (tools/build/errata.py,
-    # DEC-0534).
+    # DEC-0534). It installs only its own plugins, never the errata that
+    # the errata build leaves in the out folder.
     if [ -n "$OPENMW_DATA" ]; then
         echo "install: $OPENMW_DATA"
-        cp "$out"/*.esp "$out"/*.bsa "$OPENMW_DATA/"
+        while IFS= read -r dir; do
+            cp "$out/$(basename "$dir").esp" "$OPENMW_DATA/"
+        done < <({{layout}} plugins "$L")
+        cp "$out"/*.bsa "$OPENMW_DATA/"
         shopt -s nullglob; beside=("$out"/*.top "$out"/*.cel); shopt -u nullglob
         [ ${#beside[@]} -eq 0 ] || cp "${beside[@]}" "$OPENMW_DATA/"
     fi
