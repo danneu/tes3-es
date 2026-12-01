@@ -39,6 +39,8 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
 - the ids of the items whose note starts "unsplit:", written to
   tmp/runs/<name>.unsplit.txt (the player-sex pass), empty when there are
   none, so a list an earlier finish wrote never outlives its notes
+- what the run's agents spent, in tokens by class, phase and chunk
+  (tools/runs/tokens.py), written to tmp/runs/<name>.tokens.tsv
 - the DialogueInfo lines the verified files edit, with each one's
   player-sex verdict from the verifier (RUN-A390; a mod layer's go to its
   own table, on the lines its plugin places), written to
@@ -76,6 +78,7 @@ from collections.abc import Callable, Sequence
 from typing import Any, TypeAlias
 
 from tools.layout import tree  # noqa: E402
+from tools.runs import tokens  # noqa: E402
 from tools.repo import ROOT  # noqa: E402
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -642,6 +645,11 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
                               chunk_paths, root))
     for journal in journals:
         print(f'journal: {journal}')
+    record = root / 'tmp/runs' / f'{name}.tokens.tsv'
+    spent = tokens.write(journals, record)
+    print(f'tokens: {len(spent)} phases -> {record.relative_to(root)}')
+    for line in spent:
+        print(f'  {line}')
     results = merge_results(journals, root)
 
     chunks: list[Chunk] = []

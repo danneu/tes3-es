@@ -224,6 +224,20 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual([d['chunk'] for d in disputes], [self.chunks[0]])
         self.assertEqual(self.runner.applied(), [])
 
+    def test_finish_records_what_the_agents_spent(self) -> None:
+        self.ready()
+        journal = self.root / 'journals/s1/subagents/workflows/wf_1/journal.jsonl'
+        with journal.open('a', encoding='utf-8') as stream:
+            stream.write(json.dumps(dict(type='started', agentId='a1', phase='Rewrite',
+                                         label='rewrite:0')) + '\n')
+        (journal.parent / 'agent-a1.jsonl').write_text(json.dumps(dict(
+            type='assistant', message=dict(id='m1', model='claude-opus-5-5', usage=dict(
+                input_tokens=1, output_tokens=2)))) + '\n', encoding='utf-8')
+        _code, out, _err = self.finish()
+        record = (self.root / 'tmp/runs/mw-mq-4-5.tokens.tsv').read_text(encoding='utf-8')
+        self.assertEqual(len(record.splitlines()), 2)
+        self.assertIn('Rewrite: 1 agents, 1 turns', out)
+
     def test_the_verified_path_is_taken_from_a_wordy_field(self) -> None:
         # Regression, STATUS A367: chunk 003 of ps-p6 was blocked because its
         # verifier wrote a sentence after the path in `verified`.

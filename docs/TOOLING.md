@@ -2060,3 +2060,11 @@ Rule: `just ctx <type> <id> [<type> <id>]...` reads the layer once. On a mod lay
 Why: One Mainland line took 51-53 s of CPU: the source loaded twice, every fingerprint checked twice, about 24 s of collections. Now 4.8 s, ten records 4.9 s, or 21 s on a stale build; 69 records print the same.
 
 Rejected: a new cache or index, which the build's record already is; remembering that a dump matched its pin.
+
+## TOOL-0702. `just run finish` records the tokens a run spent (2026-12-01, plan/261126-1044/C17, extends TOOL-0345)
+
+Rule: `finish` writes tmp/runs/<name>.tokens.tsv from the stored workflow transcripts (`tools/runs/tokens.py`): per phase, chunk and model, the agents, turns, input, cache writes, cache reads and output, each class priced apart. It stores numbers only. Never add or compare a workflow's `totalTokens`.
+
+Why: The C17 pilot weighs two chunk sizes by what they cost, and cache reads dominate, so a sum of classes hides the cost. On wf_a2f01659-37d the sums equal the hand count to the token.
+
+Rejected: the workflow's own total, another measure; one price for all classes.
