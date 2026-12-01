@@ -120,11 +120,14 @@ Key = tuple[str, ...]
 
 
 def json_copy(value: Any) -> Any:
-    """A deep copy of a parsed record, so the plugin never aliases the
-    source or the parent. A marshal round trip copies the builtin types a
-    JSON parse gives exactly, several times faster than `copy.deepcopy`
-    (most of a generator run was the deep copies of the mod's cells), and
-    raises ValueError on any other type rather than share it."""
+    """A deep copy of a parsed record the generator changes, so the change
+    never reaches the source or the parent. A record emitted as the source
+    has it (a Cell, a PathGrid, a `flat` record) is the source's own
+    object: no reader of the plugin's records changes one, and a batch
+    session's next run reads the same source (tools/mods/batch.py#Session).
+    A marshal round trip copies the builtin types a JSON parse gives
+    exactly, several times faster than `copy.deepcopy`, and raises
+    ValueError on any other type rather than share it."""
     return marshal.loads(marshal.dumps(value))
 
 # The header's author: the mod's author, then the translator (owner, Q6),
@@ -1222,7 +1225,7 @@ class Generator:
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
                 elif kind in ('Cell', 'PathGrid'):
-                    body.append(json_copy(rec))
+                    body.append(rec)  # as the source has it, shared (`json_copy`)
                 else:
                     body.append(self.flat(rec, key))
             except MapError as error:
@@ -1877,7 +1880,7 @@ class Generator:
         carried = self.maps.parent_state.flat.get(flat)
         if carried is not None:
             self.sources.add(carried[1])
-        return json_copy(rec)
+        return rec  # as the source has it, shared (`json_copy`)
 
     def object(self, rec: Record, key: str) -> Record:
         """The mod's object with each text field ours or the parent

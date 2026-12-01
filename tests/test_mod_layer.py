@@ -28,7 +28,7 @@ from tools.checks import (audience, check_esm_reverts, layer_clash, load_order, 
                           player_sex_scan as scan, runner, script_compile, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
-from tools.mods import (generate, merge, overrides, pack, source as mod_source_lib,
+from tools.mods import (batch, generate, merge, overrides, pack, source as mod_source_lib,
                         store as mod_store)
 from tools.mods.renames import Maps
 from tools.repo import ROOT
@@ -216,6 +216,40 @@ class GeneratorTests(Fixture):
         self.assertIn(land, self.generate())
         self.assertEqual(generate.mapped_key(Maps(self.tree, 'ed'), land, None),
                          ('Landscape', '0,0'))
+
+    def test_a_session_reload_finds_its_shared_records_unchanged(self) -> None:
+        # Intent: a record the plugin emits as the source has it is the
+        # source's own object (generate.py#json_copy), so nothing that reads
+        # the plugin's records may change it.
+        # Why it exists: a batch session keeps the English source and the
+        # parent's maps across reloads (batch.py#Session); a change made
+        # through a shared record would reach every later batch's verdict.
+        # Scenario: every kind the generator emits uncopied, and an INFO and
+        # an object it copies; two loads, then each reader of the plugin.
+        sound = {'type': 'SoundGen', 'flags': '', 'id': 'bob0001', 'sound_gen_type': 'Moan',
+                 'creature': 'bob', 'sound': 'moan'}
+        records = fx.source() + [fx.interior('Hall', ['rock']), fx.path_grid('Hall', (0, 0)),
+                                 fx.land((0, 0)), sound]
+        written = copy.deepcopy(records)
+        self.make(records=records)
+        session = batch.Session(self.tree, 'ed')
+        first = session.state()
+        assert session.english is not None and session.maps is not None
+        self.assertEqual(session.english.records, written)
+        shared = copy.deepcopy([[loaded.records for loaded in session.maps.parent_files],
+                                [loaded.records for loaded in session.maps.english_files]])
+        emitted = copy.deepcopy(first.made.records)
+        session.loaded = None
+        again = session.state()
+        self.write_built(again.made.records)
+        load_order.problems(self.tree, 'ed')
+        mod_coverage.problems(self.tree, 'ed')
+        linkmap.mod_spoken('ed', again.made.placed, [s.row() for s in again.made.strings],
+                           session.maps)
+        self.assertEqual(again.made.records, emitted)
+        self.assertEqual(session.english.records, written)
+        self.assertEqual([[loaded.records for loaded in session.maps.parent_files],
+                          [loaded.records for loaded in session.maps.english_files]], shared)
 
     def test_a_new_journal_keeps_its_id_and_needs_no_topic_row(self) -> None:
         quest = dict(fx.topic('q_new'), dialogue_type='Journal')

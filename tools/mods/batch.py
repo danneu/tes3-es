@@ -96,6 +96,7 @@ from __future__ import annotations
 import argparse
 import csv
 import difflib
+import gc
 import json
 from pathlib import Path
 import sys
@@ -1000,7 +1001,17 @@ class Session:
             # A sibling shares only the caches that read the parent.
             maps = (self.maps.sibling(self.layer) if self.maps is not None
                     else Maps(self.layout, self.layer))
-            self.loaded = load(self.layout, self.layer, maps, self.english)
+            # A load only builds: the cyclic collector's passes over the
+            # session's millions of live records found nothing to free and
+            # were half a warm tamriel-rebuilt reload. Paused for the load,
+            # it collects any cycle the load left once it runs again.
+            enabled = gc.isenabled()
+            gc.disable()
+            try:
+                self.loaded = load(self.layout, self.layer, maps, self.english)
+            finally:
+                if enabled:
+                    gc.enable()
             self.maps, self.english = maps, self.loaded.made.source
         return self.loaded
 
