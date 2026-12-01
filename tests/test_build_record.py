@@ -229,7 +229,10 @@ class RecordTests(ModLayer):
         fresh = [item.row() for item in mod_strings.resolve(self.tree, 'ed')]
         source = mod_source.load(self.tree, 'ed')
         with mock.patch.object(generate, 'Generator', side_effect=AssertionError('ran')):
-            rows, records = current()
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                rows, records = current()
+            self.assertEqual(err.getvalue(), '')  # the fast path says nothing
             self.assertEqual(json.loads(json.dumps(fresh)), rows)
             self.assertEqual(records, {key: rec for key, rec in mod_source.keyed(source.records)
                                        if key in {row['record'] for row in rows}})
@@ -237,14 +240,15 @@ class RecordTests(ModLayer):
             before = report.read_bytes()
             report.write_bytes(before.replace(b'Es: Something new.', b'Es: Something old.'))
             self.assert_stale('is not the report its record vouches for')
-            with self.assertRaisesRegex(AssertionError, 'ran'):
+            with self.assertRaisesRegex(AssertionError, 'ran'), contextlib.redirect_stderr(err):
                 current()
             report.write_bytes(before)
             self.assertEqual(current()[0], rows)
         store = sorted(mod_store.home(self.tree, 'ed').glob('*.json'))[0]
         store.write_text(store.read_text(encoding='utf-8').replace(
             'Es: Something new.', 'Es: Algo nuevo.'), encoding='utf-8')
-        self.assertIn('Es: Algo nuevo.', [row['spanish'] for row in current()[0]])
+        with contextlib.redirect_stderr(err):
+            self.assertIn('Es: Algo nuevo.', [row['spanish'] for row in current()[0]])
 
     def test_the_pack_writes_the_layers_cel_and_a_table_edit_packs_again(self) -> None:
         # plan/261113-0007/D6, PO4: the pack writes the table's rows beside

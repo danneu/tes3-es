@@ -63,6 +63,7 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import sys
 from typing import Any
@@ -136,11 +137,15 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool]
     the mod's records they belong to, by pin key. They are the last
     build's while its record holds (tools/build/record.py#check): a fresh
     run on the same inputs gives the same rows, but reads the whole layer
-    chain to do it. Otherwise they are a fresh run's."""
+    chain to do it. Otherwise they are a fresh run's, and one line on
+    stderr says so: whoever waits on it can build once instead."""
     name = layout.layer(layer).id
     try:
         build_record.check(layout, name)
     except build_record.StaleBuild:
+        first = '' if os.environ.get('MW_DATA') else 'set MW_DATA, then '
+        print(f'strings: {name} has no current build, so this is a slow fresh run; '
+              f'{first}run `just build {name}` once', file=sys.stderr, flush=True)
         made = generated(layout, name)
         assert made.source is not None
         found = [row for row in (item.row() for item in made.strings) if keep(row)]

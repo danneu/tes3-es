@@ -2055,7 +2055,7 @@ Rejected: rerunning an unfinished dry run in the workflow, which `just run finis
 
 ## TOOL-0700. `just ctx` takes several records and reads a current build's report (2026-12-01, extends TOOL-0588, TOOL-0685)
 
-Rule: `just ctx <type> <id> [<type> <id>]...` reads the layer once. On a mod layer it shows the last build's strings report while the records' record holds (`tools/mods/strings.py#current`), else a fresh run's; the record now holds the report's digest too. The mod's records come by type (`tools/mods/source.py#read_kinds`), each held to its own pin fingerprint, the file to the pin's sha256.
+Rule: `just ctx <type> <id> [<type> <id>]...` reads the layer once. On a mod layer it shows the last build's strings report while the records' record holds (`tools/mods/strings.py#current`), else a fresh run's, naming the remedy on stderr; the record now holds the report's digest too. The mod's records come by type (`tools/mods/source.py#read_kinds`), each held to its own pin fingerprint, the file to the pin's sha256.
 
 Why: One Mainland line took 51-53 s of CPU: the source loaded twice, every fingerprint checked twice, about 24 s of collections. Now 4.8 s, ten records 4.9 s, or 21 s on a stale build; 69 records print the same.
 

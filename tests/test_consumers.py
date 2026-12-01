@@ -133,7 +133,15 @@ class ConsumersTest(unittest.TestCase):
         a, b = shown("Book", "a")[1], shown("book", "B")[1]
         self.assertEqual(shown("Book", "b", "Book", "a"), (0, b + a, ""))
         self.assertEqual(shown("Book", "a", "Npc", "b", "Book", "b"),
-                         (1, a + b, "ctx: no record matching Npc b in the plugins\n"))
+                         (1, a + b, "ctx: no record matching Npc b in the plugins\n"
+                          "ctx: read as the pairs Book a, Npc b, Book b; "
+                          "quote an id that has spaces\n"))
+        # An unquoted `Book "a spaced id"`.
+        self.assertEqual(shown("Book", "a", "spaced", "id"),
+                         (1, a, "ctx: no record matching spaced id in the plugins\n"
+                          "ctx: read as the pairs Book a, spaced id; "
+                          "quote an id that has spaces\n"))
+        self.assertNotIn("read as", shown("Book", "none")[2])
 
     def test_ctx_candidates_label_layers_and_english_sources(self) -> None:
         sidecar = self.root / "aligned.candidates.tsv"

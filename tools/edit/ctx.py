@@ -12,7 +12,8 @@ manifest and the English master dumps default to the layer's
 
 Several `<type> <id>` pairs are shown one after the other, each as its own
 call would show it, and the layer is read once for them all. One that
-matches nothing is named on stderr, and the exit status is then 1.
+matches nothing is named on stderr, and the exit status is then 1. Quote
+an id that has spaces.
 
 Prints plain text, one labelled section per kind of context. Sections that
 have nothing to say are left out.
@@ -108,6 +109,7 @@ import io
 import json
 import os
 import re
+import shlex
 import sys
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, NamedTuple, Protocol, TypedDict
@@ -152,6 +154,14 @@ def rec_id(rec: dict[str, Any]) -> str:
 def wanted(rec: dict[str, Any], want: Want) -> bool:
     return (rec_id(rec) == want[1].lower()
             and (want[0] is None or str(rec.get("type")).lower() == want[0].lower()))
+
+
+def show_reading(wants: Sequence[Want]) -> None:
+    """After a miss among several pairs: how the words were read, since an
+    unquoted id with spaces reads as more pairs."""
+    if len(wants) > 1:
+        read = ", ".join(shlex.join(filter(None, want)) for want in wants)
+        print(f"ctx: read as the pairs {read}; quote an id that has spaces", file=sys.stderr)
 
 
 class Candidate(NamedTuple):
@@ -508,11 +518,15 @@ def main(argv: list[str] | None = None) -> int:
     elif len(args.what) % 2 == 0:
         wants = list(zip(args.what[::2], args.what[1::2]))
     else:
-        p.error("give an id, optionally preceded by a record type, or several type id pairs")
+        p.error("give an id, optionally preceded by a record type, or several type id pairs; "
+                "quote an id that has spaces")
     if layout.layer(layer).mod is not None:
         # A mod layer's records are the mod's, its strings ours or core's.
         from tools.mods import ctx as mod_ctx
-        return mod_ctx.show(layer, wants, args.full)
+        status = mod_ctx.show(layer, wants, args.full)
+        if status:
+            show_reading(wants)
+        return status
     dirs = args.src or [str(d) for item in layout.ancestry(layer)
                          for d in layout.plugin_dirs(item.id)]
     if not dirs:
@@ -529,6 +543,8 @@ def main(argv: list[str] | None = None) -> int:
     for want in missing:
         print(f"ctx: no record matching {' '.join(filter(None, want))} in the plugins",
               file=sys.stderr)
+    if missing:
+        show_reading(wants)
     if not src.hits:
         return 1
     src.vocab.add_cells(cell_names.shown(layer, args.english))

@@ -7,6 +7,7 @@ import contextlib
 import gc
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -661,9 +662,17 @@ class CtxTests(Fixture):
         def run(generator: generate.Generator) -> generate.Generated:
             runs.append(gc.isenabled())
             return real(generator)
-        with patch.object(generate.Generator, 'run', run):
+        with patch.object(generate.Generator, 'run', run), \
+                patch.dict(os.environ, {'MW_DATA': '/data'}):
             code, out, err = self.run_quiet(core_ctx.main, sum(pairs, []) + ['--layer', 'ed'])
-        self.assertEqual((code, out, err), (0, ''.join(alone), ''))
+        # No build, so the slow run says on stderr how to make it fast.
+        self.assertEqual((code, out), (0, ''.join(alone)))
+        self.assertEqual(err, 'strings: ed has no current build, so this is a slow fresh run; '
+                         'run `just build ed` once\n')
+        with patch.dict(os.environ):
+            os.environ.pop('MW_DATA', None)
+            err = self.run_quiet(core_ctx.main, pairs[0] + ['--layer', 'ed'])[2]
+        self.assertIn('; set MW_DATA, then run `just build ed` once', err)
         self.assertEqual(runs, [False])  # one load, the collector paused (TOOL-0685)
         self.assertTrue(gc.isenabled())
 
@@ -675,6 +684,7 @@ class CtxTests(Fixture):
         self.assertEqual((code, out), (1, alone))
         self.assertIn("matching 'nobody' in layer ed", err)
         self.assertIn("matching 'ann' in layer ed", err)
+        self.assertIn('read as the pairs Npc nobody, Npc ann, Book ann; quote an id', err)
 
 
 class RunTests(Fixture):
