@@ -176,7 +176,11 @@ line's own sense forbids it, and then say so in `note`:
 | Nevermind. | Olvídalo. | DEC-0339: beside a payment |
 | No thanks. | No, gracias. | one button, one text (DEC-0454) |
 | Alright. I'll take the room. | Está bien. Me quedo con la habitación. | core's "habitación" |
-| [Pay 400 septims.] Purchase the beds. | [Paga 400 septims.] Compra las camas. | DEC-0060 |
+| [Pay 400 septims.] Purchase the beds. | [Pagar 400 septims.] Comprar las camas. | GUIDELINES "Text": a button takes the infinitive |
+| Fine, stay here and hunt these vermin. | Está bien, quédate aquí a cazar estas alimañas. | this brief |
+| Surely you're better than this. Have you got no pride, your highness? | Seguro que vales más que esto. ¿No tienes orgullo, Alteza? | GUIDELINES "Variety": the bare vocative, with tú |
+| You'd rather hunt diseased vermin in a damp sewer? It is warm at the Mission, and you can hunt there too. | ¿Prefieres cazar alimañas enfermas en una alcantarilla húmeda? En la Misión no hace frío, y ahí también puedes cazar. | this brief |
+| Don't you miss moon sugar, your highness? [Offer him a pinch] | ¿No extrañas el azúcar lunar, Alteza? [Ofrecerle una pizca] | term `moon-sugar.item` |
 | The bed is yours. | La cama es tuya. | core |
 | Enjoy your stay. | Que disfrutes tu estancia. | core |
 | Great. The bed is yours. Your room is just up the stairs. Enjoy your stay. | Perfecto. La cama es tuya. Tu habitación está justo al subir las escaleras. Que disfrutes tu estancia. | core's sentences |
