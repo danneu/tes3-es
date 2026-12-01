@@ -20157,6 +20157,49 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "elden-root.place",
+      "english": {
+        "canonical": "Elden Root",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Valenwood capital as Tamriel_Data and Tamriel Rebuilt spell it; core's eldenroot.place is the same city."
+      },
+      "spanish": {
+        "preferred": "Eldenroot",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Elden Root"
+        ],
+        "forward_spanish_forms": [
+          "Eldenroot"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: the city is \"Eldenroot\" in every layer, as core's books write it (core term eldenroot.place); one word, so no stray English \"Root\". Core's term cannot hold this spelling, which core's English lacks.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Raíz de Elden",
+          "reason": "translates part of a city name the project keeps"
+        },
+        {
+          "form": "Elden Root",
+          "reason": "leaves the English word \"Root\" in Spanish text"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

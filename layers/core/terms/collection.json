@@ -49910,6 +49910,101 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "eldenroot.place",
+      "english": {
+        "canonical": "Eldenroot",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Valenwood capital, \"Eldenroot\" in core's books. Tamriel_Data and Tamriel Rebuilt write it \"Elden Root\"; TD's term elden-root.place holds that spelling, since core's English never has it."
+      },
+      "spanish": {
+        "preferred": "Eldenroot",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Eldenroot"
+        ],
+        "forward_spanish_forms": [
+          "Eldenroot"
+        ]
+      },
+      "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: a city name stays (the brief's Solitude rule), and core's books already write \"Eldenroot\". One word, so no stray English \"Root\" sits in Spanish text: \"Arieglos de Eldenroot\". TD and TR prose follow in their passes.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Raíz de Elden",
+          "reason": "translates part of a city name the project keeps"
+        },
+        {
+          "form": "Elden Root",
+          "reason": "leaves the English word \"Root\" in Spanish text"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hetman.title",
+      "english": {
+        "canonical": "Hetman",
+        "aliases": [
+          "Hetwoman"
+        ],
+        "inflections": [
+          "Hetmen"
+        ],
+        "sense": "The head of a town or village, as Hetman Abelmawia of Gnisis; \"Hetwoman\" is a woman who holds it, as Maela Kaushad of Vos. Not the Camonna Tong rank Strongman (strongman.legacy), which shares the male Spanish."
+      },
+      "spanish": {
+        "preferred": "Cacique",
+        "inflections": [
+          "caciques",
+          "Cacica",
+          "cacica",
+          "cacicas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hetman",
+          "Hetwoman"
+        ],
+        "forward_spanish_forms": [
+          "Cacique",
+          "Caciques",
+          "Cacica",
+          "Cacicas"
+        ]
+      },
+      "rationale": "Core names a hetman \"Cacique\" (\"cacique Abelmawia\"). Owner's ruling 2026-11-30, after a Fable second opinion: a woman is \"Cacica\" everywhere, TR's \"Cacica X\" names and core's \"la cacica Maela Kaushad\" alike.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la cacique",
+          "reason": "an invariable Cacique for a woman; Spanish has the feminine"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

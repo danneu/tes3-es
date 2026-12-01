@@ -478,7 +478,8 @@ What differs from TD:
 - Mainland's terms (`layers/tamriel-rebuilt/terms/collection.json`) hold
   the owner's rulings of 2026-11-30: Measurehall, Vault, Estate, Farm,
   Farmhouse, Residence, Trickster, Blunted and Baalvayn. Follow
-  `term_reasons`. Hetman is "Cacique", Speaker "portavoz" and Plantation
+  `term_reasons`. Hetman is "Cacique" and a woman "Cacica" (core term
+  `hetman.title`), Elden Root "Eldenroot" (TD term `elden-root.place`), Speaker "portavoz" and Plantation
   "plantación", as core's names in `applied_names` show.
 - "Fair Copy of <book>" is "Copia en limpio de <core's Spanish title>",
   the title always in full, never initials (DEC-0025): "Copia en limpio

@@ -128,9 +128,10 @@ Maiden and Whispered Tenet, under DEC-0674. C15 follows
 DEC-0674: cells "TEM Tremor March: Cabin/Hold", topic "Tremor March"
 and key TR_m3_TEM_HoldKey_1 say "Marcha del Temblor"; the Weapon row
 "Sable del estrecho" and the ship's cell "Sable del Estrecho" need one
-case. Wave 2 holds 2 names for the owner
-(`tmp/batches/c14-tr-w2.held.verified.json`): Arieglos of Elden Root
-and Left Gauntlet of Shieldbearing. Wave 1's rulings bind later passes: an arena is "Coliseo" (term
+case. Wave 2's held names are in: the quest pass gives TR's journal
+line 415931 "Gauntlet of Shieldbearing" the armor's "portaescudos", and
+TD and TR prose take "Eldenroot" (TD term `elden-root.place`) and
+"cacica" for a hetwoman (`hetman.title`). Wave 1's rulings bind later passes: an arena is "Coliseo" (term
 `arena.place`), so TR's topic "Arena" and C15's cells "Narsis, Arena*"
 too; C15's cell "Raathim Ancestral Tomb, Lichgate" says "Puerta de los
 muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest
@@ -269,8 +270,6 @@ earlier owner call go to the owner.
   The owner's launcher pictures are in `screenshots/` and on the Nexus
   page, and the description shows two of them;
   `screenshots/annotate.py` redraws the labelled ones.
-- **Cell names** (owner, 2026-11-12; DEC-0631). An audit of every cell
-  name led to 117 renames; prose and signs follow. The cell table holds those names (TOOL-0630).
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
