@@ -180,6 +180,20 @@ class CacheTests(CacheFixture):
         self.assertIn(str(self.root / 'rules' / 'check-keep.tsv'), record['reads'])
         self.assertEqual(record['problems'], ['os.listdir of a descriptor'])
 
+    def test_resolving_the_build_chains_programs_reads_only_their_variables(self) -> None:
+        # A mod layer's voice-text checks its build record, which resolved
+        # the chain's programs from a copy of the whole environment: every
+        # key held each session's variables, and the check never reused.
+        script = ('import pathlib, sys, tools\nfrom tools.build import record\n'
+                  'record.programs_now(pathlib.Path(sys.argv[1]))\n')
+        folder = self.root / 'trace'
+        folder.mkdir()
+        subprocess.run([sys.executable, '-c', script, str(ROOT)], cwd=self.root, check=True,
+                       env=dict(os.environ, SESSION_ONLY='x', **{cache.TRACE: str(folder)}))
+        [record] = [json.loads(p.read_text()) for p in folder.glob('*.json')]
+        self.assertNotIn('SESSION_ONLY', record['env'])
+        self.assertIn('PATH', record['env'])
+
     def test_the_build_and_a_mod_layers_checks_are_traced(self) -> None:
         for name in ('build', 'pfp:build', 'pfp:mod-source', 'pfp:twins'):
             self.assertTrue(runner.Job(name, ['true'], None, ()).traced, name)

@@ -194,7 +194,11 @@ def program_path(found: str) -> str | None:
 def programs_now(root: Path) -> dict[str, str | None]:
     """What each program of the chain resolves to in this environment, as
     the check cache keys them (tools/checks/cache.py#programs)."""
-    found = {name: value for name, value in cache.programs(dict(os.environ), root).items()
+    # Only PATH: `cache.programs` reads no other variable, and a copy of the
+    # whole environment would put every session variable in the key of
+    # each check that calls this (tools/checks/trace.py records reads).
+    path = {'PATH': os.environ['PATH']} if 'PATH' in os.environ else {}
+    found = {name: value for name, value in cache.programs(path, root).items()
              if name not in NOT_CHAIN}
     found['tes3conv'] = cache.program(shutil.which(os.environ.get('TES3CONV') or 'tes3conv'))
     return found
