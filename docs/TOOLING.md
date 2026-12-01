@@ -1948,3 +1948,11 @@ Rule: The build deletes no plugin another step writes in its out folder; the lay
 Why: `build` stores nothing and runs on every check run; deleting the errata made `errata-build` miss on its own output each time ("output changed", 2–5 s).
 
 Rejected: deleting it so no stale errata outlives a build (every check set runs the errata build after the build, and its key holds the plugins it reads); making `build` reusable instead (worth doing, but a build that runs must still leave another step's output alone).
+
+## TOOL-0685. A one-shot mod build generates with the cyclic collector paused (2026-12-01, extends TOOL-0683)
+
+Rule: Every load of a mod layer's chain pauses the cyclic collector while it builds, through one helper (`tools/mods/generate.py#collector_paused`): the one-shot build (`tools/mods/generate.py#build`) as a batch session does.
+
+Why: A one-shot tamriel-rebuilt generate spent 20 s of 61 s in collections. Paused, it took 41.6–43.3 s against 59.9–61.6 s, with byte-identical outputs; peak memory rose from 5.2 GB to 6.5 GB, the cycles the load leaves until it ends.
+
+Rejected: pausing the pack and the mod-source check (0.01 s and 1.9 s of collection, no full pass); breaking the load's cycles first (caught MapErrors keep their frames; worth doing, a larger change).

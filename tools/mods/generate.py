@@ -93,8 +93,10 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
+import gc
 import marshal
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field, replace
 from functools import cached_property
 import json
@@ -117,6 +119,22 @@ from tools.tree.literals import script_literals, sub_script_literals
 
 Record = dict[str, Any]
 Key = tuple[str, ...]
+
+
+@contextmanager
+def collector_paused() -> Iterator[None]:
+    """Run a load of the layer chain with the cyclic collector paused. Its
+    full passes over the millions of live parent and source records found
+    nothing to free and were a third of a one-shot tamriel-rebuilt build
+    and half a batch session's reload (TOOL-0683). Running again after,
+    it collects any cycle the load left; refcounting frees the rest."""
+    enabled = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if enabled:
+            gc.enable()
 
 
 def json_copy(value: Any) -> Any:
@@ -2154,8 +2172,9 @@ def build(layout: Tree, layer: str) -> int:
     report = refusal_report(layout, name)
     draft = layout.layer(name).draft
     try:
-        made = generate(layout, name)
-        shipped = made.shipped(layout, name)
+        with collector_paused():
+            made = generate(layout, name)
+            shipped = made.shipped(layout, name)
     except (GenerateError, overlay.OverlayError) as error:
         for line in str(error).splitlines():
             print(f'generate: {line}', file=sys.stderr)

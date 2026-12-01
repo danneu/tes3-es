@@ -553,6 +553,38 @@ class DraftTests(Fixture):
         self.assertFalse(receipt['passed'])
 
 
+class CollectorTests(unittest.TestCase):
+    """TOOL-0683: a load pauses the cyclic collector and leaves it as it was."""
+
+    def test_the_pause_restores_the_collector_s_state(self) -> None:
+        import gc
+        self.addCleanup(gc.enable)
+        for enabled in (True, False):
+            with self.subTest(enabled=enabled):
+                (gc.enable if enabled else gc.disable)()
+                with self.assertRaises(KeyError):
+                    with generate.collector_paused():
+                        self.assertFalse(gc.isenabled())
+                        raise KeyError('a load that breaks off')
+                self.assertEqual(gc.isenabled(), enabled)
+
+    def test_the_build_loads_with_the_collector_paused(self) -> None:
+        import gc
+        seen: list[bool] = []
+
+        def generated(layout: Any, layer: str) -> Any:
+            seen.append(gc.isenabled())
+            raise generate.GenerateError('stop here')
+        with tempfile.TemporaryDirectory() as temp:
+            tree = build(Path(temp), Declared('core', masters=['M'], plugins=[('core', 'M')]),
+                         Declared('mod', parent='core', mod='Mod.esp'))
+            with patch.object(generate, 'generate', generated), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(generate.build(tree, 'mod'), 1)
+        self.assertEqual(seen, [False])
+        self.assertTrue(gc.isenabled())
+
+
 class MergeTests(unittest.TestCase):
     """PO1: the engine's merge as tools/mods/merge.py models it."""
 
