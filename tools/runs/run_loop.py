@@ -458,19 +458,25 @@ def noted_disputes(root: Path, chunks: Sequence[Chunk], listed: Disputed) -> lis
     """The verified items whose note opens a dispute (a prefix the voice brief
     defines, `docs/briefs/20261028-voice-prose-brief.md#output`) that no
     verifier listed as disputed. A verifier can write the note and still
-    return the item as accepted; the owner must see it either way."""
+    return the item as accepted; the owner must see it either way. The
+    writer's text, which tells whether the dispute was decided another way
+    (`verdict_lines`), is the .out.json's; without one the item has none."""
     out: list[JsonObject] = []
     for c in chunks:
         path = root / c.verified
         if not path.is_file():
             continue
+        written = root / c.chunk.replace('.json', '.out.json')
+        writer = ({item_key(i): str(i.get('es_new') or '')
+                   for i in with_meta(root / c.chunk, written)} if written.is_file() else {})
         for i in with_meta(root / c.chunk, path):
             note = str(i.get('note') or '').lstrip()
             key = item_key(i)
             if note.lower().startswith(DISPUTE_NOTES) and (c.chunk, key) not in listed:
-                out.append(dict(chunk=c.chunk, id=i.get('id'), field=key[2], topic=key[3],
-                                english=key[4], es_verifier=i.get('es_new'),
-                                reason=note, source='note'))
+                out.append(dict(chunk=c.chunk, id=i.get('id'), field=key[2],
+                                topic=(i.get('meta') or {}).get('topic') or '', english=key[4],
+                                **({'es_writer': writer[key]} if key in writer else {}),
+                                es_verifier=i.get('es_new'), reason=note, source='note'))
     return out
 
 

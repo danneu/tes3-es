@@ -2116,3 +2116,11 @@ Rule: `tools/runs/run_loop.py#verdict_lines` counts the verdicts of a mod layer'
 Why: A label's verdict was dropped, so "Estoy listo." as a button was lost under its text's none. A label's edit also staled its line's row with no verdict to replace it.
 
 Rejected: setting a line aside when a text's none meets a label's twin: a twin verdict only makes a candidate, and a none on one item says nothing of the other.
+
+## TOOL-0708. A noted dispute quotes the writer's text (2026-12-01, extends TOOL-0705)
+
+Rule: A dispute `finish` reads from a note (`tools/runs/run_loop.py#noted_disputes`) carries the writer's text from the `.out.json` as its `es_writer`, so its line's verdict stands while the decided text is that one. A verifier who corrected such an item writes `judged` in its verdict. With neither, the verdict is set aside.
+
+Why: A noted dispute had no `es_writer`, so its verdict never matched and every such line went unreviewed.
+
+Rejected: taking the verified file's text as the judged one: the dispute review patches that file, so a text nobody judged would pass.

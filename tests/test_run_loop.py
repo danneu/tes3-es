@@ -713,6 +713,23 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual([(d.get('source'), d['reason']) for d in listed],
                          [(None, 'taste'), ('note', 'keep: the clip says it')])
 
+    def test_a_noted_dispute_keeps_its_verdict_while_its_text_is_the_writer_s(self) -> None:
+        # Regression: a noted dispute quoted no writer's text, so the verdict
+        # on its line was always set aside.
+        items = self.literal_line()
+        items[0]['note'] = 'keep: the clip says it'
+        path = self.chunks[0].replace('.json', '.verified.json')
+        self.write(path, items)
+        self.assertEqual(self.line('7', 'Tema')['player_sex'], self.NONE)
+        # Decided another way, and with no writer's file to tell, it is set aside.
+        items[0]['es_new'] = 'Saludos.'
+        self.write(path, items)
+        self.assertIsNone(self.line('7', 'Tema')['player_sex'])
+        items[0]['es_new'] = 'Hola.'
+        self.write(path, items)
+        (self.root / self.chunks[0].replace('.json', '.out.json')).unlink()
+        self.assertIsNone(self.line('7', 'Tema')['player_sex'])
+
     def test_two_verdicts_on_one_line_are_set_aside(self) -> None:
         self.judged()
         items = json.loads((self.root / self.chunks[0].replace('.json', '.verified.json'))
