@@ -274,7 +274,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "residence.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt-factions",
+          "type": "Book",
+          "id": "bk_yellowbook426",
+          "field": "text",
+          "topic": "",
+          "reason": "\"Gentleman of No Fixed Residence\" is a man's status, not a place's name: core's yellow book says \"sin domicilio fijo\"."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -3047,6 +3059,84 @@
       "rationale": "A female Argonian: the name agrees with her, as core's Argonian names do.",
       "provenance": "documented",
       "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "river-watch.org",
+      "english": {
+        "canonical": "River Watch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Hlaalu guard of Narsis's river; it and the Canyon Watch (TD term canyon-watch.org) report to the Narsis Watch's commander."
+      },
+      "spanish": {
+        "preferred": "Guardia del Río",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "River Watch"
+        ],
+        "forward_spanish_forms": [
+          "Guardia del Río"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: as \"Guardia del Cañón\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Vigías del Río",
+          "reason": "the word of the Order of the Watch, another body"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "the-mainland.place",
+      "english": {
+        "canonical": "the mainland",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Morrowind across the Inner Sea from Vvardenfell."
+      },
+      "spanish": {
+        "preferred": "tierra firme",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "the mainland"
+        ],
+        "forward_spanish_forms": [
+          "tierra firme"
+        ]
+      },
+      "rationale": "Core's topic \"the mainland\" is \"tierra firme\" (core topics.tsv), and the id fixes the term (C16, 2026-12-01). Core's \"continente\" lines stay.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "el continente",
+          "reason": "core's topic id is \"tierra firme\""
+        }
+      ],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],

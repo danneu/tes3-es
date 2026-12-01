@@ -1,0 +1,9 @@
+# Format-only strings of the Tamriel_Data layer that take core's Spanish:
+# TD's English differs from core's only in spacing, punctuation or case
+# (tools/mods/store.py#format_only), and a review found that core's
+# Spanish still renders TD's English (plan/261126-1044/C16, TOOL-0482). record is the
+# emitted key, english the fingerprint of TD's English. A row on a male
+# line clears its female twin too. Columns:
+# record	field	english	note
+DialogueInfo:Greeting 7:10767237971994314567	text	a7706c262285b53f	punctuation style: ".." became "...", which core's Spanish already has
+DialogueInfo:Greeting 7:23494278341976926273	text	a7706c262285b53f	punctuation style: ".." became "...", which core's Spanish already has

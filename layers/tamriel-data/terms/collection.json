@@ -15449,7 +15449,11 @@
       },
       "spanish": {
         "preferred": "Consejero",
-        "inflections": [],
+        "inflections": [
+          "Consejeros",
+          "Consejera",
+          "Consejeras"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -15459,7 +15463,10 @@
           "Councilor"
         ],
         "forward_spanish_forms": [
-          "Consejero"
+          "Consejero",
+          "Consejeros",
+          "Consejera",
+          "Consejeras"
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Indoril's rank 8 is core's Councilman rank under the spelling core's prose uses for it (\"Councilors of House Telvanni\"; core's yellow book \"Consejeros de la Casa Hlaalu\"); term councilman.legacy says rank and prose alike. One office, one word, so DEC-0072 is not broken.",
@@ -20400,6 +20407,357 @@
       "decision_refs": [
         "DEC-0031"
       ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "boethiah-s-spine.place",
+      "english": {
+        "canonical": "Boethiah's Spine",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The mountain range of Mainland's eastern peninsula, TD's Region \"Boethiah's Spine Region\" and Mainland's topic \"Boethiah's Spine\"."
+      },
+      "spanish": {
+        "preferred": "Espinazo de Boethiah",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Boethiah's Spine"
+        ],
+        "forward_spanish_forms": [
+          "Espinazo de Boethiah"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: a place name of common words is translated, its proper element kept.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Boethiah's Spine",
+          "reason": "leaves a common noun in English against the place rule"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "othreleth-woods.place",
+      "english": {
+        "canonical": "Othreleth Woods",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The forest of the Narsis District, TD's Region \"Othreleth Woods Region\" and Mainland's topic \"Othreleth Woods\"."
+      },
+      "spanish": {
+        "preferred": "Bosques de Othreleth",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Othreleth Woods"
+        ],
+        "forward_spanish_forms": [
+          "Bosques de Othreleth"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: a place name of common words is translated, its proper element kept.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Othreleth Woods",
+          "reason": "leaves a common noun in English against the place rule"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "coronati-basin.place",
+      "english": {
+        "canonical": "Coronati Basin",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The basin of the Thirr around Lake Coronati, TD's Region \"Thirr Valley Region\" (named \"Coronati Basin Region\") and Mainland's topic \"Coronati Basin\"."
+      },
+      "spanish": {
+        "preferred": "Cuenca Coronati",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Coronati Basin"
+        ],
+        "forward_spanish_forms": [
+          "Cuenca Coronati"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: a place name of common words is translated, its proper element kept.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Coronati Basin",
+          "reason": "leaves a common noun in English against the place rule"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hlavan-isle.place",
+      "english": {
+        "canonical": "Hlavan Isle",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The smallest of the Telvanni Isles, where Gah Sadrith stands."
+      },
+      "spanish": {
+        "preferred": "Isla Hlavan",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hlavan Isle"
+        ],
+        "forward_spanish_forms": [
+          "Isla Hlavan"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: as core's \"Isla Elmas\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Hlavan Isle",
+          "reason": "leaves a common noun in English against the place rule"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "sea-of-mists.place",
+      "english": {
+        "canonical": "Sea of Mists",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The sea the Maormer sail, beside the Padomaic Ocean (TD topic Maormer)."
+      },
+      "spanish": {
+        "preferred": "Mar de Brumas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Sea of Mists"
+        ],
+        "forward_spanish_forms": [
+          "Mar de Brumas"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: no article, as core's \"Mar de Fantasmas\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Mar de las Brumas",
+          "reason": "core's Sea of Ghosts takes no article"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "narusa-winery.place",
+      "english": {
+        "canonical": "Narusa Winery",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The winery of the Narusa on Veloth's Path in the Narsis District (T_Sc_GuideToNarsisDistrictTR); councilor Falena Narusa's seat in bk_yellowbook426."
+      },
+      "spanish": {
+        "preferred": "Vinícola Narusa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Narusa Winery"
+        ],
+        "forward_spanish_forms": [
+          "Vinícola Narusa"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: \"vinícola\" is the Mexican word for a winery.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Bodega Narusa",
+          "reason": "Mainland uses \"bodega\" for a cellar, and a Mexican reader takes it as a warehouse"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "parliament-of-bugs.org",
+      "english": {
+        "canonical": "Parliament of Bugs",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The traditional name of the mainland Telvanni Council at Port Telvannis (T_Bk_BrownBookTR; Mainland topic \"Parliament of Bugs\")."
+      },
+      "spanish": {
+        "preferred": "Parlamento de los Bichos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Parliament of Bugs"
+        ],
+        "forward_spanish_forms": [
+          "Parlamento de los Bichos"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: \"bichos\" keeps the mocking everyday word, as \"You are listening to the buzzing of the Parliament of Bugs\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Parliament of Bugs",
+          "reason": "leaves the name in English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "canyon-watch.org",
+      "english": {
+        "canonical": "Canyon Watch",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Hlaalu guard of Narsis's canyons, headquartered in the Canyon Keep (Torreón del Cañón); Mainland topic \"Canyon Watch\"."
+      },
+      "spanish": {
+        "preferred": "Guardia del Cañón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Canyon Watch"
+        ],
+        "forward_spanish_forms": [
+          "Guardia del Cañón"
+        ]
+      },
+      "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: a body of guards, as \"Torreón de la Guardia\" (Darvonis, Watch Keep). Core's \"Orden de los Vigías\" and \"Oficina de los Vigías\" stay.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Vigías del Cañón",
+          "reason": "the word of the Order of the Watch, another body"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "high-hlaalu.title",
+      "english": {
+        "canonical": "High Hlaalu",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The title of House Hlaalu's Grandmaster, Athires Hlaalu (T_News_Echo_31)."
+      },
+      "spanish": {
+        "preferred": "gran Hlaalu",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "High Hlaalu"
+        ],
+        "forward_spanish_forms": [
+          "gran Hlaalu"
+        ]
+      },
+      "rationale": "The applied names give it: TD's \"ABDICA EL GRAN HLAALU\" and Mainland's \"Amuleto del gran Hlaalu\"; \"gran\" as in core's Hlaalu rank \"Gran maestro\". Lower case in prose, as a title.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "alto Hlaalu",
+          "reason": "the applied names say \"gran\""
+        }
+      ],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

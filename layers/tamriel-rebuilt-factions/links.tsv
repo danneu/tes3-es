@@ -1,0 +1,88 @@
+# The hyperlink manifest (docs/links.md). One row per declared link of a
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+#   link         the Spanish links `topic` on purpose; any wording that links
+#                it will do, so `word` is empty
+#   accident     the Spanish links `topic` by accident through `word` (the
+#                lowercased word the engine's match sits in)
+#   en-accident  the English links `topic` (an English id) by accident; the
+#                Spanish need not carry it. Note required
+#   en-drop      the English links `topic` on purpose and the Spanish cannot
+#                carry it (gender, number...). Note required
+# `dialogue` names the line's own topic only for an INFO id Bethesda reused in
+# two topics; it is empty otherwise. `*` as the id of an en-* row covers every
+# line. `#` starts a comment line only; the note is free prose.
+# A mod layer's file also holds
+#   drop         the parent's `link` row of this id and topic does not hold
+#                here: the mod's English no longer makes the link. Note required
+# A parent's rows follow a text the mod moves to another INFO id
+# (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# kind	id	dialogue	topic	word	note
+link	18847189093137628129		Ashlanders		
+link	1954025441860514168		Ashlanders		
+link	2763538231500206		Ashlanders		
+link	290382292946215260		Ashlanders		
+link	28489239331556417029		Ishanuran		
+link	6591144992537117246		Ishanuran		
+drop	15192301459513027		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	183557536996218764		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	188218893783614073		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	18847189093137628129		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2124324789138728996		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	24096222712567117956		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	243942581231727101		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2474023659324475839		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2664515124226204483		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2760712338141454142		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28005266921576122606		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28791783845511839		Ahemmusa		the only mention left is inside the longer topic "Nerevarine Ahemmusa"
+drop	518828099127173574		Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	15192301459513027		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	183557536996218764		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	188218893783614073		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	18847189093137628129		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2124324789138728996		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	24096222712567117956		Erabenimsun		the only mention left is inside the longer topic "Nerevarine Erabenimsun"
+drop	243942581231727101		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2474023659324475839		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2664515124226204483		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2760712338141454142		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28005266921576122606		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28791783845511839		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	518828099127173574		Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	290382292946215260		Nerevarine Ahemmusa		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	290382292946215260		Nerevarine Erabenimsun		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	290382292946215260		Nerevarine Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	15192301459513027		Urshilaku		the only mention left is inside the longer topic "Nerevarine Urshilaku"
+drop	183557536996218764		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	188218893783614073		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	18847189093137628129		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2124324789138728996		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	24096222712567117956		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	243942581231727101		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2474023659324475839		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2664515124226204483		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2760712338141454142		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28005266921576122606		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28791783845511839		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	518828099127173574		Urshilaku		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	1561228822634628305		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	183557536996218764		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	18847189093137628129		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	243942581231727101		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2474023659324475839		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2760712338141454142		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28005266921576122606		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	518828099127173574		Vvardenfell		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	15192301459513027		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	183557536996218764		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	188218893783614073		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	18847189093137628129		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2124324789138728996		Zainab		the only mention left is inside the longer topic "Nerevarine Zainab"
+drop	24096222712567117956		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	243942581231727101		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2474023659324475839		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2664515124226204483		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	2760712338141454142		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28005266921576122606		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	28791783845511839		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here
+drop	518828099127173574		Zainab		TR_Factions' English counts four Ashlander tribes and no longer names this here

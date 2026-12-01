@@ -1,0 +1,23 @@
+# One row per spoken line a player-sex sweep judged (RUN-A380),
+# read by tools/checks/player_sex_scan.py; the columns are explained in
+# tools/checks/player_sex_review.py. verdict twin: the line genders the
+# player and wants a female twin; none: it does not; full-slots: it stays
+# one line, every filter slot taken and its published clip speaking for
+# it (DEC-0390(4)). A row whose hash no longer matches the line is
+# unreviewed again.
+# plugin	id	topic	type	hash	verdict	source	words	shape	note
+TR_Factions.esp	290382292946215260	Nerevarine	Topic	a559c58cf49a	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	18847189093137628129	Nerevarine	Topic	2623d887038d	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	28791783845511839	Nerevarine Ahemmusa	Topic	6ce7f02166b7	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	183557536996218764	Nerevarine Ahemmusa	Topic	db08de2253f3	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	2474023659324475839	Nerevarine Erabenimsun	Topic	db08de2253f3	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	24096222712567117956	Nerevarine Erabenimsun	Topic	e6fcbf629f41	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	15192301459513027	Nerevarine Urshilaku	Topic	8164680688e1	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	2760712338141454142	Nerevarine Urshilaku	Topic	db08de2253f3	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	518828099127173574	Nerevarine Zainab	Topic	db08de2253f3	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	2124324789138728996	Nerevarine Zainab	Topic	d205514f7ef4	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	243942581231727101	Quinta prueba	Topic	51efe0786312	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	28005266921576122606	Quinta prueba	Topic	db08de2253f3	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	28489239331556417029	Quinta prueba	Topic	701a34024019	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	2763538231500206	reunirte con el archicanónigo	Topic	7fe023fb4a53	none	editor			C16: the words said of the player carry no gender
+TR_Factions.esp	1954025441860514168	reunirte con el archicanónigo	Topic	e1a97fa2d257	none	editor			C16: the words said of the player carry no gender

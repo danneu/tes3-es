@@ -60,17 +60,14 @@ command-line tool in `danmw` (`research/1/D3`, roadmap B).
 
 Owned by `docs/research/3-top-mods/`, started 2026-11-13: what it takes
 to ship Spanish for the top N mods. The owner put Tamriel Rebuilt
-first, with Tamriel_Data, then Morrowind Rebirth (`research/3/D1`,
-2026-11-26). Both are sized (`research/3/F16`, F17 for TR 26.11.19).
+first, with Tamriel_Data, then Morrowind Rebirth (`research/3/D1`).
+Both are sized (`research/3/F16`, F17).
 Their layer plan is sliced and in implementation
 (`docs/plans/impl/261126-1044-tamriel-rebuilt-layers.md`, roadmap B2): a
 mod layer now builds, packs and is checked on a mod layer (TOOL-0643,
 TOOL-0644), its errata judged on its English chain (TOOL-0645), and each
 use of a topic core splits by master goes where its `split-topics` row
-says (TOOL-0646). An object name neither a layer's own entry nor its
-partner gives takes the layer's `names` row, a mod ancestor's, or core's
-one rendering of that name and kind (TOOL-0649); a batch translates such
-a name once and writes it as that row (TOOL-0659). A `bundle = false`
+says (TOOL-0646). A `bundle = false`
 layer heads a set the bundle and core's checks leave out (TOOL-0647), and
 a full release skips each draft and names it (TOOL-0648). The Tamriel_Data, Mainland and Factions
 drafts are in (`layers/tamriel-data/`, `layers/tamriel-rebuilt/`,
@@ -83,16 +80,13 @@ is over the header's 32 bytes, so each layer needs a `[mod] author` as
 pfp's has. `cell-names` holds each cell name part to its chain's Spanish
 (TOOL-0650); Mainland's 68 shared parts wait for
 C15's cell batches (TOOL-0686). The TR set loads after PfP and before
-Expansion Delay (TOOL-0655, TOOL-0658). The TR set's
-`layer-clash` finds 20 clashes, none with a verdict yet: TD with PfP on 10 lines and 2 factions, TD with
-Expansion Delay on 4 Solstheim lines, Factions with PfP on 2 lines and 2
-factions. Write their `clash-keep` rows once the drafts ship every
+Expansion Delay (TOOL-0655, TOOL-0658). `layer-clash` lists
+the TR set's clashes with PfP and Expansion Delay, none with a verdict
+yet. Write their `clash-keep` rows once the drafts ship every
 record E15 counts (plan/261126-1044/FU22). A new TR version is pinned
 with `just mod-pin` (TOOL-0657). TD's developer names no player sees
 are `unseen:` rows of its `names` table (TOOL-0661, TOOL-0663).
-Next: plan/261126-1044/C14; its brief,
-`docs/briefs/20261129-c14-names-brief.md`, lists the steps in "The
-run's order" and what Mainland changes ("Mainland"). TD's name waves 3
+C14's brief is `docs/briefs/20261129-c14-names-brief.md`. TD's name waves 3
 and 4 (RUN-A425 to RUN-A429) left "coins:" notes not yet terms.
 Brina Cross is "Cruce de Brina" (TD term `brina-cross.place`):
 C15's cell row, the banner T_Imp_SetCyr_BannerTownBrina_01 and the
@@ -113,12 +107,11 @@ takes a tool change that lets `topics` accept a declared same-master
 fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
-The C14 TD names are done, ranks too (RUN-A430), save TD's activator
-chunks, which can run now that C15 is applied.
+TD's names are done (RUN-A430), save its activator chunks.
 Mainland's names are done: people, keys, signs and the rest
 (RUN-A431 to RUN-A434, RUN-A437). Mainland's topics that are names have their ids in
 `layers/tamriel-rebuilt/topics.tsv` (owner, 2026-12-01); its other
-topics wait. Its `lint` finds nothing (2026-12-01); TD's 44 names wait.
+topics wait. TD's 44 `lint` names wait.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
 headline; her lines follow. The notes named "WARNING!" are "¡AVISO!", so
 the bodies of TR_i3-280_sc_WarningNote and TR_m4_UshuKurNote must say
@@ -138,11 +131,22 @@ The editor markers and pinned developer notes are `unseen:` rows
 (TOOL-0672, TOOL-0698), and so are unused Activators. The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader. Mainland's two factions' ranks are applied.
-Factions adds four names (a door, three marker activators) and no rank.
 C15, Mainland's cell names, is applied (RUN-A435, RUN-A436;
 `docs/briefs/20261201-c15-cell-names-brief.md`).
+C16's changed records are applied (RUN-A438). Held: Factions' line
+502118793964118253 ("price on your head"), which needs TD's line and the
+id of its topic "The Boss". Factions' infos 1291293512183729376 and
+12115267113129031325 repeat the "named Nerevarine by four Ashlander
+tribes" lines and take their Spanish; Mainland's line 1926829338197431587
+takes Factions' term `foundling.tribe`. The "Obainat" links of
+6591144992537117246 and 28489239331556417029 wait for Factions' lines of
+that topic. TD's and Factions' Brown Books share
+their Spanish: edit both. Topics "Boethiah's Spine", "Othreleth Woods"
+and "Coronati Basin" wait for rows with their TD terms' names. TD's region
+names show in English: it has no cell-names table.
 Next: TD's activator chunks (the two Rift Pass signs "Paso de la
-Grieta", term `rift-hold.place`) and Factions' four names. Later passes
+Grieta", term `rift-hold.place`) and Factions' four names
+(a door, three marker activators). Later passes
 follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
 Blades "Cuchillas Vyper", Fighting Chance "Dar Pelea", Shrine of
 Hindsight "Santuario de la retrospección"; the Hackle-Lounge lines "el

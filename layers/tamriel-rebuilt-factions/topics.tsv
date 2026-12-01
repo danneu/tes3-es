@@ -1,0 +1,7 @@
+# The Spanish id of each topic TR_Factions adds, which neither core nor
+# an ancestor mod layer carries (plan/261126-1044/C16). Same columns as
+# core's topics.tsv; `master` is the mod. Read by
+# tools/mods/renames.py#Maps.own_rows; a topic a parent already renames
+# takes the parent's row, never one here. The owner names each topic.
+# master	kind	topic_en	topic_es	note
+TR_Factions	Topic	Ishanuran Nerevarine	Nerevarine Ishanuran	owner, 2026-12-01 (plan/261126-1044/C16): as core's four "Nerevarine <tribe>" ids
