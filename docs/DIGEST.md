@@ -42,6 +42,7 @@ cites.
 - A run's verdicts on a mod layer are hashed on its build, which `player_sex_review run` makes current first; a line the build words otherwise takes none. (TOOL-0706)
 - A verdict on a mod layer's script literal is its line's: a twin on a label beats a none, two different twins set the line aside, and a run that edits labels alone edits the line. (TOOL-0707)
 - A noted dispute (`said:`, `keep:`) keeps its line's verdict while its text is the writer's `.out.json` text; a verifier who corrected the item writes `judged`. (TOOL-0708)
+- A chunk `finish` blocks shows every failure of its dry run, one per line; all its output when it names none. (TOOL-0709)
 - Every voiced line gets pass 6's review, in one run, with every line that must match it, before the rest of the banks are voiced; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process

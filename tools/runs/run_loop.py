@@ -296,25 +296,40 @@ def sections(out: str) -> dict[str, Proc]:
             for m in SECTION.finditer(out)}
 
 
-def tail(text: str) -> str:
-    return ' | '.join(text.strip().splitlines()[-3:])
+# A failing item in the output of core's apply and a mod layer's.
+FAILURE = re.compile(r'(?:batch: )?FAIL\b')
+
+
+def failures(text: str) -> str:
+    """Every failure a dry run printed and its last word, without the diffs;
+    all it printed when it names no failure (it crashed)."""
+    lines = text.strip().splitlines()
+    named = [line for line in lines if FAILURE.match(line)]
+    counts = [line for line in lines if line.startswith('batch apply: ')]
+    shown = named + counts if named else lines
+    return shown[0] if len(shown) == 1 else ''.join('\n  ' + line for line in shown)
 
 
 def dry_runs(chunks: Sequence[Chunk], layer: str, forced: set[str], runner: Runner) -> None:
     """Dry-run every chunk's verified file in one `apply-each`; a chunk whose
-    run failed, or printed no summary line, gets the problem with its tail."""
+    run failed, or printed no summary line, gets the problem with its `failures`."""
     if not chunks:
         return
+
+    def said(text: str) -> str:
+        shown = failures(text)
+        return 'dry-run failed:' + (shown if shown.startswith('\n') else f' {shown}')
+
     proc = runner(apply_cmd([c.verified for c in chunks], layer, True, forced))
     found = sections(proc.out)
     for c in chunks:
         one = found.get(c.verified)
         if one is None:
-            c.problems.append('dry-run failed: ' + tail(proc.err or proc.out))
+            c.problems.append(said(proc.err or proc.out))
             continue
         match = DRY_LINE.search(one.out)
         if one.code != 0 or match is None:
-            c.problems.append('dry-run failed: ' + tail(one.out))
+            c.problems.append(said(one.out))
             continue
         c.changed, c.noops = int(match.group(1)), int(match.group(2))
 

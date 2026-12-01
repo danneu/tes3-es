@@ -2124,3 +2124,11 @@ Rule: A dispute `finish` reads from a note (`tools/runs/run_loop.py#noted_disput
 Why: A noted dispute had no `es_writer`, so its verdict never matched and every such line went unreviewed.
 
 Rejected: taking the verified file's text as the judged one: the dispute review patches that file, so a text nobody judged would pass.
+
+## TOOL-0709. A blocked chunk shows every failure of its dry run (2026-12-01, extends TOOL-0345)
+
+Rule: `finish` prints each `FAIL` line of a blocked chunk's dry run and its closing count, one per line, without the diffs. A dry run that names no failure crashed, and all it printed is shown (`tools/runs/run_loop.py#failures`).
+
+Why: Only the last three lines were shown. A mod chunk with nine failures named two, so each fix needed another dry run to see the rest.
+
+Rejected: the whole output: a batch's diffs bury the failures.

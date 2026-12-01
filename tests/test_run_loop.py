@@ -290,6 +290,26 @@ class RunLoopTests(unittest.TestCase):
         self.assertIn(f'BLOCKED {self.chunks[0]}: dry-run failed', out)
         self.assertEqual(self.runner.applied(), [])
 
+    def test_a_blocked_chunk_shows_every_failure(self) -> None:
+        # Regression: only the last three lines of a dry run were shown, so a
+        # chunk with nine failures named two.
+        self.ready()
+        fails = [f'batch: FAIL DialogueInfo:{n} text: lost %pcname' for n in range(9)]
+        diff = ['--- DialogueInfo:1 text (current)', '+++ DialogueInfo:1 text (es_new)',
+                '@@ -1 +1 @@', '-viejo', '+FAIL nuevo']
+        last = 'batch apply: 9 items fail; nothing written'
+        self.runner.dry[self.chunks[0].replace('.json', '.verified.json')] = rl.Proc(
+            1, '\n'.join(fails + [last] + diff) + '\n', '')
+        _, out, _ = self.finish()
+        self.assertIn('\n  '.join([f'BLOCKED {self.chunks[0]}: dry-run failed:', *fails, last])
+                      + '\n', out)
+        self.assertNotIn('nuevo', out)
+        # With no failure named, all of it is shown.
+        self.runner.dry[self.chunks[0].replace('.json', '.verified.json')] = rl.Proc(
+            1, 'Traceback\n  File a\n  File b\nKeyError: 1\n', '')
+        _, out, _ = self.finish()
+        self.assertIn('dry-run failed:\n  Traceback\n    File a\n    File b\n  KeyError: 1\n', out)
+
     def test_one_process_dry_runs_every_chunk_and_one_applies_them(self) -> None:
         """Why it exists: a dry run per process loaded the layer chain per
         chunk, twice with --apply (a 40-chunk finish took about an hour)."""
