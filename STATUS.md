@@ -135,19 +135,21 @@ pass titles journals TR_NecMQ_Destroyer and TR_NecMQ_Schemer "Anilla de
 la Destructora" and "Anilla de la Intrigante"; the topics "Springheel
 Boots" and "Ice Spike" are "Botas saltarinas" and "Púa de hielo".
 Also extracted: `c14-tr-places.000`-`025` (1,040 keys and names of
-a Mainland cell), held for C15's cell rows. The places predate the
-terms, so re-extract them before launch. Shared English and named sets
+a Mainland cell), held for C15's cell rows. Shared English and named sets
 keep one chunk (`tmp/batches/c14-tr.together.tsv`). The editor markers
 and pinned developer notes are `unseen:` rows (TOOL-0672). The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader. Mainland's two factions' ranks are applied.
 Factions adds four names (a door, three marker activators) and no rank.
-C15, Mainland's cell names: its brief,
-`docs/briefs/20261201-c15-cell-names-brief.md`, has the steps. The pilot is applied (RUN-A435), its words are Mainland
-terms, and Spa stays "Termas" with no term (Dreynim Spa has hot
-springs). Banner tr_m7_narsis_banner_17 and the Hackle-Lounge lines take
-"el Salón Palma-lo". Next: the other cells
-in waves, settling each wave's words.
+C15, Mainland's cell names, is applied (RUN-A435, RUN-A436). Owner
+calls: "Dreamscape" (held English), and Forsaken Shipwreck, kept
+"Naufragio Repudiado" as Desamparado is core's Derelict Shipwreck.
+Next: re-extract places and Activators
+(`docs/briefs/20261201-c15-cell-names-brief.md` step 5;
+banner TR_m3_DarvonisBanner_06 "Planta de Salmuera"); Brazen Maiden
+topic and book "Doncella Atrevida"; banner tr_m7_narsis_banner_17 and
+the Hackle-Lounge lines "el Salón Palma-lo"; the Mint key and other
+Bonesmith cells' keys.
 
 ## Open owner calls
 

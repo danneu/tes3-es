@@ -1672,6 +1672,692 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "lookout.place",
+      "english": {
+        "canonical": "Dassur-Kur Lookout",
+        "aliases": [
+          "Iddunea Lookout",
+          "Mar-Chonal Lookout",
+          "Mar-Oniba Lookout",
+          "Narael Lookout",
+          "Passur-Sur Lookout",
+          "Punudir Lookout",
+          "Pyr-Ilu Lookout",
+          "Vyr-Moran Lookout",
+          "Vys-Ishra Lookout"
+        ],
+        "inflections": [],
+        "sense": "One of the Hlaalu lookout towers of the Thirr valley, in its place name (Dassur-Kur Lookout)."
+      },
+      "spanish": {
+        "preferred": "atalaya",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dassur-Kur Lookout",
+          "Iddunea Lookout",
+          "Mar-Chonal Lookout",
+          "Mar-Oniba Lookout",
+          "Narael Lookout",
+          "Passur-Sur Lookout",
+          "Punudir Lookout",
+          "Pyr-Ilu Lookout",
+          "Vyr-Moran Lookout",
+          "Vys-Ishra Lookout"
+        ],
+        "forward_spanish_forms": [
+          "atalaya"
+        ],
+        "narrows": [
+          {
+            "term_id": "lookout.rank",
+            "reason": "the Lookout of a tower's name is the tower, atalaya, not the rank Vigía."
+          }
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436), owner's rulings 2026-12-01 after a Fable second opinion: the English calls them towers every time (\"There are five lookout towers in total\"), and core prose uses \"atalaya\" for a settlement's watchtower. Only the towers' names match, so the rank keeps TD's \"Vigía\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "puesto de vigía",
+          "reason": "\"Vigía\" is already the rank Lookout and the Order of the Watch's \"Orden de los Vigías\"; \"puesto\" is Outpost and Post"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "housing.place",
+      "english": {
+        "canonical": "Housing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A building that houses workers or slaves (Saveri, Slave Housing; Evos, Communal Housing)."
+      },
+      "spanish": {
+        "preferred": "alojamiento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Housing"
+        ],
+        "forward_spanish_forms": [
+          "alojamiento"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436), settled from Fable's second opinion 2026-12-01: five of the seven cells already said \"Alojamiento\"; one word for one English word.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "vivienda",
+          "reason": "the minority form in the run"
+        },
+        {
+          "form": "albergue",
+          "reason": "Lodge's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lodgings.place",
+      "english": {
+        "canonical": "Lodgings",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Rooms let to retainers or lodgers (Othmura, Hlaalu Retainer Lodgings)."
+      },
+      "spanish": {
+        "preferred": "hospedaje",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lodgings"
+        ],
+        "forward_spanish_forms": [
+          "hospedaje"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436), settled from Fable's second opinion 2026-12-01: \"Alojamiento\" is Housing and \"Alojamientos\" Accommodations, so Lodgings takes its own word; the caretaker serves food there, which suits \"hospedaje\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "alojamiento",
+          "reason": "Housing's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "lodge.place",
+      "english": {
+        "canonical": "Lodge",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A lodge in a place name: a workers' or a settlement's lodge (Ald Verya, Lodge; The Grey Lodge)."
+      },
+      "spanish": {
+        "preferred": "albergue",
+        "inflections": [
+          "albergues"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Lodge"
+        ],
+        "forward_spanish_forms": [
+          "albergue",
+          "albergues"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the five Lodge cells agree on \"Albergue\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gatehouse.place",
+      "english": {
+        "canonical": "Gatehouse",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A fortified gate building (Ammar, Gatehouse; Septim's Gate Pass, Northern Gatehouse)."
+      },
+      "spanish": {
+        "preferred": "puerta fortificada",
+        "inflections": [
+          "puertas fortificadas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gatehouse"
+        ],
+        "forward_spanish_forms": [
+          "puerta fortificada",
+          "puertas fortificadas"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the four Gatehouse cells agree; kept apart from Guardhouse \"Cuerpo de Guardia\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "passage.place",
+      "english": {
+        "canonical": "Passage",
+        "aliases": [],
+        "inflections": [
+          "Passages"
+        ],
+        "sense": "An underground corridor in a place name (Hlersis, Abandoned Passage)."
+      },
+      "spanish": {
+        "preferred": "pasadizo",
+        "inflections": [
+          "pasadizos"
+        ],
+        "alternatives": [
+          {
+            "form": "tránsito",
+            "reason": "Veloth's Passage, the journey, not a corridor"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Passage",
+          "Passages"
+        ],
+        "forward_spanish_forms": [
+          "pasadizo",
+          "pasadizos",
+          "tránsito"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436), settled from Fable's second opinion 2026-12-01: the run's Passage cells say \"Pasadizo\", as core's \"Profundo Pasadizo Mineral\"; \"Pasaje\" is Passageway and Pathway. Veloth's Passage, a journey, is \"Tránsito\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "pasaje",
+          "reason": "Passageway and Pathway"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "passage.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Door",
+          "id": "names:Door:Cloth Covered Passage",
+          "field": "name",
+          "topic": "",
+          "reason": "A curtain hung in a doorway: the door's name says what the player clicks, not an underground corridor."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tollhouse.place",
+      "english": {
+        "canonical": "Tollhouse",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A toll collector's house at a crossing (Hlerynhul, Tollhouse)."
+      },
+      "spanish": {
+        "preferred": "casa de peaje",
+        "inflections": [
+          "casas de peaje"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tollhouse"
+        ],
+        "forward_spanish_forms": [
+          "casa de peaje",
+          "casas de peaje"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): both Tollhouse cells agree; the toll keeper is TD's \"peajero\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hangout.place",
+      "english": {
+        "canonical": "Hangout",
+        "aliases": [],
+        "inflections": [
+          "Hangouts"
+        ],
+        "sense": "A person's haunt in a place name (Othmura, Muck-Raker's Hangout)."
+      },
+      "spanish": {
+        "preferred": "rincón",
+        "inflections": [
+          "rincones"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hangout",
+          "Hangouts"
+        ],
+        "forward_spanish_forms": [
+          "rincón",
+          "rincones"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): both Hangout cells agree.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "forsaken.place",
+      "english": {
+        "canonical": "Forsaken",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Forsaken as a place's adjective (Dun Akafell, Forsaken Manor; Withering Murk, Forsaken Fathom)."
+      },
+      "spanish": {
+        "preferred": "desamparado",
+        "inflections": [
+          "desamparada",
+          "desamparados",
+          "desamparadas"
+        ],
+        "alternatives": [
+          {
+            "form": "repudiado",
+            "reason": "Forsaken Shipwreck only, until the owner rules: \"Naufragio Desamparado, Camarote\" is core's Derelict Shipwreck, Cabin"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Forsaken"
+        ],
+        "forward_spanish_forms": [
+          "desamparado",
+          "desamparada",
+          "desamparados",
+          "desamparadas",
+          "repudiado"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436), owner's rulings 2026-12-01 after a Fable second opinion: one word for Forsaken, agreeing in gender. \"Abandonado\" is Abandoned and core's \"Naufragio Abandonado\". Forsaken Shipwreck keeps \"Naufragio Repudiado\" until the owner rules: \"Naufragio Desamparado, Camarote\" is the name core's Derelict Shipwreck, Cabin shows.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "abandonado",
+          "reason": "Abandoned's word"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hive.place",
+      "english": {
+        "canonical": "Hive",
+        "aliases": [],
+        "inflections": [
+          "Hives"
+        ],
+        "sense": "A kwama or insect hive in a place name (Dubshal Hive)."
+      },
+      "spanish": {
+        "preferred": "colmena",
+        "inflections": [
+          "colmenas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Hive",
+          "Hives"
+        ],
+        "forward_spanish_forms": [
+          "colmena",
+          "colmenas"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the Hive cells agree on \"Colmena\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "windmill.place",
+      "english": {
+        "canonical": "Windmill",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A farm's windmill (Elvul Farm, Windmill)."
+      },
+      "spanish": {
+        "preferred": "molino de viento",
+        "inflections": [
+          "molinos de viento"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Windmill"
+        ],
+        "forward_spanish_forms": [
+          "molino de viento",
+          "molinos de viento"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the three Windmill cells agree.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "smithy.place",
+      "english": {
+        "canonical": "Smithy",
+        "aliases": [],
+        "inflections": [
+          "Smithies"
+        ],
+        "sense": "A smith's workshop in a place name (Riverkeep, Smithy)."
+      },
+      "spanish": {
+        "preferred": "herrería",
+        "inflections": [
+          "herrerías"
+        ],
+        "alternatives": [
+          {
+            "form": "fragua",
+            "reason": "Necrom's Bonewalker Smithies, a forge for bonewalkers"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Smithy",
+          "Smithies"
+        ],
+        "forward_spanish_forms": [
+          "herrería",
+          "herrerías",
+          "fragua"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the Smithy cells say \"Herrería\"; Necrom's Bonewalker Smithies are a forge (\"Fragua de Andahuesos\"), as their book.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "caravanserai.place",
+      "english": {
+        "canonical": "Caravanserai",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A caravan inn and its compound (Supai Caravanserai)."
+      },
+      "spanish": {
+        "preferred": "caravasar",
+        "inflections": [
+          "caravasares"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Caravanserai"
+        ],
+        "forward_spanish_forms": [
+          "caravasar",
+          "caravasares"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the brief's word; every Caravanserai cell agrees.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "foyer.place",
+      "english": {
+        "canonical": "Foyer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An entrance room (Dreynim Spa, Foyer)."
+      },
+      "spanish": {
+        "preferred": "vestíbulo",
+        "inflections": [
+          "vestíbulos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Foyer"
+        ],
+        "forward_spanish_forms": [
+          "vestíbulo",
+          "vestíbulos"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): both Foyer cells agree, as Entrance Hall.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "atrium.place",
+      "english": {
+        "canonical": "Atrium",
+        "aliases": [],
+        "inflections": [],
+        "sense": "An atrium in a place name (Oran Plantation, Oran Manor: Atrium)."
+      },
+      "spanish": {
+        "preferred": "atrio",
+        "inflections": [
+          "atrios"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Atrium"
+        ],
+        "forward_spanish_forms": [
+          "atrio",
+          "atrios"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): both Atrium cells agree.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "factory.place",
+      "english": {
+        "canonical": "Factory",
+        "aliases": [],
+        "inflections": [
+          "Factories"
+        ],
+        "sense": "A Dwemer factory in a place name (Bthangthamuzand, Factory)."
+      },
+      "spanish": {
+        "preferred": "fábrica",
+        "inflections": [
+          "fábricas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Factory",
+          "Factories"
+        ],
+        "forward_spanish_forms": [
+          "fábrica",
+          "fábricas"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): both Factory cells agree.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
