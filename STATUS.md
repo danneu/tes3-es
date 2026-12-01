@@ -141,9 +141,7 @@ and pinned developer notes are `unseen:` rows (TOOL-0672). The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader. Mainland's two factions' ranks are applied.
 Factions adds four names (a door, three marker activators) and no rank.
-C15, Mainland's cell names, is applied (RUN-A435, RUN-A436). Owner
-calls: "Dreamscape" (held English), and Forsaken Shipwreck, kept
-"Naufragio Repudiado" as Desamparado is core's Derelict Shipwreck.
+C15, Mainland's cell names, is applied (RUN-A435, RUN-A436).
 Next: re-extract places and Activators
 (`docs/briefs/20261201-c15-cell-names-brief.md` step 5;
 banner TR_m3_DarvonisBanner_06 "Planta de Salmuera"); Brazen Maiden
