@@ -1021,7 +1021,10 @@ tools write the data files; edit them by hand only where noted.
   case, keeping `proper-nouns.tsv` and `case-exceptions.tsv`.
 - `just batch-extract <report> <out>` and `just batch-apply <batch>
   [--dry-run]`: the reviewed-batch round trip; a pass runs through
-  `just run prepare|finish` (TOOL-0345). On a mod layer, apply and its dry
+  `just run prepare|finish` (TOOL-0345). `finish` runs them as
+  `python3 -m tools.edit.batch apply-each <batch>... [--dry-run]`: every
+  file in one process, each file's output between its own begin and end
+  lines (tools/edit/batch.py#apply_each). On a mod layer, apply and its dry
   run fail a name wider than its list, as the layer's `lint` measures it
   (TOOL-0666). On a mod layer, `--together <tsv>` keeps each group of
   (group, English) rows in one chunk (TOOL-0668).

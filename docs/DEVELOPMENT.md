@@ -148,8 +148,12 @@ A pass that edits many records against a written spec runs on
    argument it does not know.
 4. The owner decides the disputes.
 5. `just run finish <args> --apply` writes the chunks and the player-sex
-   verdicts and runs the checks. Commit with the subject it drafts, which
-   ends in the run's `RUN-A###` token.
+   verdicts and runs the check set, reusing each stored result whose
+   inputs are unchanged, as `just precommit` does (TOOL-0440). It
+   dry-runs every chunk in one process and applies them in one more
+   (`batch apply-each`), so the layer chain loads once, not per chunk.
+   The commit's `just precommit` can then reuse finish's results. Commit
+   with the subject it drafts, which ends in the run's `RUN-A###` token.
 
 ## Releasing
 

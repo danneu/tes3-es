@@ -31,7 +31,8 @@ verifiers' `player_sex` verdicts unless `finish` calls it (`--from-finish`),
 so no apply drops them: `finish` is the one way to apply such a file. It finds:
 - the verify results, from the workflow journals that name the run's chunks
 - the disputes, written to tmp/runs/<name>.disputes.json for the review
-- a fresh dry-run of every verified file
+- a fresh dry-run of every verified file, all in one `batch apply-each`,
+  which loads the layer once (tools/edit/batch.py#apply_each)
 - the proposed text's spelling; when spell-batch cannot run, `finish`
   says so on stderr, applies nothing and exits 1
 - the ids of the items whose note starts "unsplit:", written to
@@ -48,13 +49,14 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   body line with the run's counts (`commit_draft`). The token is `--run`,
   else the next number after every run id git log holds (`next_run_id`),
   so `git log --grep RUN-A###` finds the run (plan/261022-1259/D9)
-With `--apply` it also applies each verified file, writes the verdicts into
+With `--apply` it also applies each verified file (one `apply-each`), writes the verdicts into
 player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
 applied; a twin verdict makes its line a candidate of the next player-sex
 run), accepts the run's draft player-sex pairs and the accepted pairs
 whose two halves it edited (`edited_ids`, `player_sex sync --drafts`), so
 the `player-sex` gate does not report the twins the writers changed, and
-runs the check set. When the run has pairs to undo
+runs the check set, reusing each stored result whose inputs are unchanged
+(`check_cmd`). When the run has pairs to undo
 ("unsplit:" notes), it stops before the check set and prints the steps
 left: the undo follows the editor's ruling on each note.
 It writes no state; running it twice gives the same report, so the
@@ -260,23 +262,49 @@ class Chunk:
     problems: list[str] = field(default_factory=list)
 
 
-def apply_cmd(verified: str, layer: str, dry: bool, force: bool) -> list[str]:
-    """`batch apply` of one verified file over the layer's own plugins and ini.
-    A real apply passes `--from-finish`: `finish` writes the file's player-sex
+def apply_cmd(verified: Sequence[str], layer: str, dry: bool,
+              forced: set[str]) -> list[str]:
+    """`batch apply-each` of the verified files over the layer, in one
+    process that loads the layer once (tools/edit/batch.py#apply_each). A
+    real apply passes `--from-finish`: `finish` writes the files' player-sex
     verdicts itself, and `batch apply` refuses to drop them otherwise."""
-    return (['python3', '-m', 'tools.edit.batch', 'apply', verified, '--layer', layer]
+    return (['python3', '-m', 'tools.edit.batch', 'apply-each', *verified, '--layer', layer]
             + (['--dry-run'] if dry else ['--from-finish'])
-            + (['--force'] if force else []))
+            + [arg for path in verified if path in forced for arg in ('--force-file', path)])
 
 
-def dry_run(c: Chunk, layer: str, force: bool, runner: Runner) -> None:
-    proc = runner(apply_cmd(c.verified, layer, True, force))
-    match = DRY_LINE.search(proc.out)
-    if proc.code != 0 or match is None:
-        tail = (proc.err or proc.out).strip().splitlines()[-3:]
-        c.problems.append('dry-run failed: ' + ' | '.join(tail))
+# One file's output in `apply-each` (tools/edit/batch.py#SECTION_BEGIN).
+SECTION = re.compile(r'^batch apply-each: begin (?P<path>.+)\n(?P<text>(?:.*\n)*?)'
+                     r'batch apply-each: end (?P=path) exit (?P<code>-?\d+)$', re.M)
+
+
+def sections(out: str) -> dict[str, Proc]:
+    """Each file's exit code and output in an `apply-each` run."""
+    return {m.group('path'): Proc(int(m.group('code')), m.group('text'), '')
+            for m in SECTION.finditer(out)}
+
+
+def tail(text: str) -> str:
+    return ' | '.join(text.strip().splitlines()[-3:])
+
+
+def dry_runs(chunks: Sequence[Chunk], layer: str, forced: set[str], runner: Runner) -> None:
+    """Dry-run every chunk's verified file in one `apply-each`; a chunk whose
+    run failed, or printed no summary line, gets the problem with its tail."""
+    if not chunks:
         return
-    c.changed, c.noops = int(match.group(1)), int(match.group(2))
+    proc = runner(apply_cmd([c.verified for c in chunks], layer, True, forced))
+    found = sections(proc.out)
+    for c in chunks:
+        one = found.get(c.verified)
+        if one is None:
+            c.problems.append('dry-run failed: ' + tail(proc.err or proc.out))
+            continue
+        match = DRY_LINE.search(one.out)
+        if one.code != 0 or match is None:
+            c.problems.append('dry-run failed: ' + tail(one.out))
+            continue
+        c.changed, c.noops = int(match.group(1)), int(match.group(2))
 
 
 def with_meta(chunk: Path, verified: Path) -> list[JsonObject]:
@@ -473,6 +501,15 @@ def verdict_lines(root: Path, chunks: Sequence[Chunk],
     return out
 
 
+def check_cmd(layer: str, receipt: str) -> list[str]:
+    """The check set after an apply, reusing each stored result whose
+    inputs the run left unchanged, as `just precommit` does (TOOL-0440):
+    the gate a commit needs, so the commit's precommit reuses it in turn.
+    A release or a ratchet change still needs the full `just check`."""
+    return ['python3', '-m', 'tools.checks.runner', '--layer', layer, '--out', receipt,
+            '--reuse']
+
+
 def review_cmd(listed: str, name: str, layer: str, dry: bool) -> list[str]:
     """`player_sex_review run` over the list `verdict_lines` made."""
     return (['python3', '-m', 'tools.checks.player_sex_review', 'run', '--file', listed,
@@ -629,9 +666,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     for d in disputes:
         print(f'  {d.get("id")}: {d.get("reason", "")[:160]}')
 
-    for c in chunks:
-        if not c.problems:
-            dry_run(c, layer, c.verified in forced, runner)
+    dry_runs([c for c in chunks if not c.problems], layer, forced, runner)
     blocked = [c for c in chunks if c.problems]
     for c in blocked:
         print(f'BLOCKED {c.chunk}: ' + '; '.join(c.problems))
@@ -691,15 +726,17 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
               'files, then pass --decided', file=sys.stderr)
         return 1
     applied: list[str] = []
+    proc = runner(apply_cmd([c.verified for c in ready], layer, False, forced))
+    found = sections(proc.out)
     for c in ready:
-        proc = runner(apply_cmd(c.verified, layer, False, c.verified in forced))
-        if proc.code != 0:
-            print(proc.err, end='', file=sys.stderr)
+        one = found.get(c.verified)
+        if one is None or one.code != 0:
+            print(one.out if one is not None else proc.out + proc.err, end='', file=sys.stderr)
             print(f'run-loop: apply failed on {c.verified}; already written: '
                   + (', '.join(applied) or 'none'), file=sys.stderr)
             return 1
         applied.append(c.verified)
-        print(f'{c.verified}: ' + (proc.out.strip().splitlines() or [''])[-1])
+        print(f'{c.verified}: ' + (one.out.strip().splitlines() or [''])[-1])
     if verdicts:
         proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, False))
         print((proc.out + proc.err).rstrip())
@@ -728,7 +765,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     if args.no_checks:
         return 0
     receipt = (layout.tmp(layer) / 'checks' / name).relative_to(layout.root)
-    proc = runner(['just', 'check', layer, str(receipt)])
+    proc = runner(check_cmd(layer, str(receipt)))
     print('\n'.join((proc.out + proc.err).strip().splitlines()[-8:]))
     return proc.code
 

@@ -17,6 +17,8 @@ from tools.runs import run_loop as rl
 ROOT_LAYER = tree().layer().id
 
 DRY = 'batch apply: {} items would change, {} no-ops, 0 warnings, links.tsv -0 +0 rows (dry run)\n'
+CHECK = ['python3', '-m', 'tools.checks.runner']
+EACH = ['python3', '-m', 'tools.edit.batch', 'apply-each']
 
 
 class FakeRunner:
@@ -32,10 +34,13 @@ class FakeRunner:
         self.review: dict[bool, rl.Proc] = {}
         self.sync = rl.Proc(0, 'player-sex: synced, 0 refused\n', '')
         self.synced: list[str] = []
+        self.written: list[str] = []
+        # A dry run's process that dies after the files it names here.
+        self.dies_after: str | None = None
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
-        if cmd[:2] == ['just', 'check']:
+        if cmd[:3] == CHECK:
             return rl.Proc(0, 'checks: all passed\n', '')
         if cmd[0] == 'sh':
             return self.units
@@ -48,17 +53,34 @@ class FakeRunner:
         if cmd[:4] == ['python3', '-m', 'tools.checks.player_sex_review', 'run']:
             dry = '--dry-run' in cmd
             return self.review.get(dry, rl.Proc(0, f'player-sex-review: dry={dry}\n', ''))
-        verified = cmd[4]
-        if '--dry-run' in cmd:
-            return self.dry.get(verified, rl.Proc(0, DRY.format(1, 0), ''))
-        return rl.Proc(self.apply_code.get(verified, 0), 'batch apply: 1 records in 1 files\n', 'boom\n')
+        assert cmd[:4] == EACH, cmd
+        dry = '--dry-run' in cmd
+        out, failed = '', False
+        for verified in cmd[4:cmd.index('--layer')]:
+            if dry:
+                one = self.dry.get(verified, rl.Proc(0, DRY.format(1, 0), ''))
+            else:
+                code = self.apply_code.get(verified, 0)
+                one = rl.Proc(code, 'batch apply: 1 records in 1 files\n', 'boom\n' if code else '')
+            out += (f'batch apply-each: begin {verified}\n{one.out}{one.err}'
+                    f'batch apply-each: end {verified} exit {one.code}\n')
+            failed = failed or one.code != 0
+            if dry and verified == self.dies_after:
+                return rl.Proc(1, out, 'Traceback: killed\n')
+            if not dry:
+                if one.code:
+                    break
+                self.written.append(verified)
+        return rl.Proc(1 if failed else 0, out, '')
 
     def reviews(self) -> list[list[str]]:
         return [c for c in self.calls if c[:3] == ['python3', '-m', 'tools.checks.player_sex_review']]
 
     def applied(self) -> list[str]:
-        return [c[4] for c in self.calls if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']
-                and '--dry-run' not in c]
+        return self.written
+
+    def applies(self, dry: bool) -> list[list[str]]:
+        return [c for c in self.calls if c[:4] == EACH and ('--dry-run' in c) == dry]
 
 
 class RunLoopTests(unittest.TestCase):
@@ -249,13 +271,35 @@ class RunLoopTests(unittest.TestCase):
         self.assertIn(f'BLOCKED {self.chunks[0]}: dry-run failed', out)
         self.assertEqual(self.runner.applied(), [])
 
+    def test_one_process_dry_runs_every_chunk_and_one_applies_them(self) -> None:
+        """Why it exists: a dry run per process loaded the layer chain per
+        chunk, twice with --apply (a 40-chunk finish took about an hour)."""
+        self.ready()
+        verified = [c.replace('.json', '.verified.json') for c in self.chunks]
+        code, out, _ = self.finish('--apply', '--no-checks')
+        self.assertEqual(code, 0, out)
+        self.assertEqual([c[4:6] for c in self.runner.applies(dry=True)], [verified])
+        self.assertEqual([c[4:6] for c in self.runner.applies(dry=False)], [verified])
+        self.assertEqual(self.runner.applied(), verified)
+        self.assertIn(f'{verified[1]}: batch apply: 1 records in 1 files', out)
+
+    def test_a_dry_run_process_that_dies_blocks_the_chunks_it_left(self) -> None:
+        self.ready()
+        self.runner.dies_after = self.chunks[0].replace('.json', '.verified.json')
+        code, out, _ = self.finish('--apply', '--decided')
+        self.assertEqual(code, 1)
+        self.assertNotIn(f'BLOCKED {self.chunks[0]}', out)
+        self.assertIn(f'BLOCKED {self.chunks[1]}: dry-run failed: Traceback: killed', out)
+        self.assertEqual(self.runner.applies(dry=False), [])
+
     def test_force_is_per_file_and_must_belong_to_the_run(self) -> None:
         self.ready()
         first = self.chunks[0].replace('.json', '.verified.json')
         code, _, _ = self.finish('--apply', '--no-checks', '--force', first)
         self.assertEqual(code, 0)
-        forced = [c[4] for c in self.runner.calls if '--force' in c]
-        self.assertEqual(sorted(set(forced)), [first])
+        forced = {c[i + 1] for c in self.runner.calls for i, arg in enumerate(c)
+                  if arg == '--force-file'}
+        self.assertEqual(forced, {first})
         code, _, err = self.finish('--force', 'tmp/batches/other.verified.json')
         self.assertEqual(code, 2)
         self.assertIn('not a verified file of this run', err)
@@ -271,7 +315,9 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(len(self.runner.applied()), 2)
         self.assertIn('checks: all passed', out)
         receipt = (tree().tmp(ROOT_LAYER) / 'checks' / 'mw-mq-4-5').relative_to(tree().root)
-        self.assertEqual(self.runner.calls[-1], ['just', 'check', ROOT_LAYER, str(receipt)])
+        # The check set reuses unchanged results, as `just precommit` does (TOOL-0440).
+        self.assertEqual(self.runner.calls[-1], CHECK + ['--layer', ROOT_LAYER, '--out',
+                                                         str(receipt), '--reuse'])
 
     def test_apply_stops_at_first_failure_and_names_written_files(self) -> None:
         self.ready()
@@ -280,7 +326,7 @@ class RunLoopTests(unittest.TestCase):
         code, _, err = self.finish('--apply')
         self.assertEqual(code, 1)
         self.assertIn('already written: tmp/batches/mw-mq-04.000.verified.json', err)
-        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
+        self.assertNotIn(CHECK, [c[:3] for c in self.runner.calls])
 
     def test_commit_draft_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)
@@ -433,10 +479,11 @@ class RunLoopTests(unittest.TestCase):
         code, out, _ = self.finish('--apply')
         self.assertEqual(code, 0, out)
         kinds = [('review' if c[:3] == ['python3', '-m', 'tools.checks.player_sex_review']
-                  else 'check' if c[:2] == ['just', 'check']
-                  else 'apply' if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']
-                  and '--dry-run' not in c else None) for c in self.runner.calls]
-        self.assertEqual([k for k in kinds if k], ['review', 'apply', 'apply', 'review', 'check'])
+                  else 'check' if c[:3] == CHECK
+                  else 'apply' if c[:4] == EACH and '--dry-run' not in c
+                  else None) for c in self.runner.calls]
+        self.assertEqual([k for k in kinds if k], ['review', 'apply', 'review', 'check'])
+        self.assertEqual(len(self.runner.applied()), 2)
         self.assertNotIn('--dry-run', self.runner.reviews()[-1])
         self.assertIn('player-sex-review: dry=False', out)
 
@@ -447,7 +494,7 @@ class RunLoopTests(unittest.TestCase):
         code, out, _ = self.finish('--apply')
         self.assertEqual(code, 0, out)
         kinds = [c[3] if c[:3] == ['python3', '-m', 'tools.checks.player_sex']
-                 else 'check' if c[:2] == ['just', 'check'] else None
+                 else 'check' if c[:3] == CHECK else None
                  for c in self.runner.calls]
         self.assertEqual([k for k in kinds if k], ['sync', 'check'])
         sync = next(c for c in self.runner.calls if c[3:4] == ['sync'])
@@ -462,7 +509,7 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('a player-sex pair was refused; fix it, then rerun: python3 -m '
                       'tools.checks.player_sex sync --drafts', err)
-        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
+        self.assertNotIn(CHECK, [c[:3] for c in self.runner.calls])
 
     def test_pairs_to_undo_are_not_synced_and_the_checks_wait(self) -> None:
         self.ready()
@@ -478,7 +525,7 @@ class RunLoopTests(unittest.TestCase):
         self.assertIn('1 pairs to undo before the check set: python3 -m '
                       'tools.checks.player_sex unsplit --ids-file tmp/runs/mw-mq-4-5.unsplit.txt',
                       out)
-        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
+        self.assertNotIn(CHECK, [c[:3] for c in self.runner.calls])
 
     def test_a_verdict_on_a_decided_dispute_with_another_text_is_set_aside(self) -> None:
         self.judged()
@@ -541,7 +588,7 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn('the player-sex verdicts are not written; rerun: python3 -m '
                       'tools.checks.player_sex_review run', err)
-        self.assertNotIn(['just', 'check'], [c[:2] for c in self.runner.calls])
+        self.assertNotIn(CHECK, [c[:3] for c in self.runner.calls])
 
     # --- finish from chunk paths (no args file) -----------------------------
 
@@ -597,7 +644,7 @@ class RunLoopTests(unittest.TestCase):
     def test_a_real_apply_tells_batch_apply_that_finish_writes_the_verdicts(self) -> None:
         self.ready()
         self.finish('--apply', '--no-checks')
-        applies = [c for c in self.runner.calls if c[:4] == ['python3', '-m', 'tools.edit.batch', 'apply']]
+        applies = [c for c in self.runner.calls if c[:4] == EACH]
         self.assertTrue(applies)
         for cmd in applies:
             self.assertEqual('--from-finish' in cmd, '--dry-run' not in cmd, cmd)

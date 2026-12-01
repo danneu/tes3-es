@@ -948,26 +948,91 @@ def current_text(found: generate.Resolved, store: mod_store.Store) -> str:
     return own.spanish if own is not None and found.status == generate.OWN else ''
 
 
-def apply(args: argparse.Namespace) -> int:
-    layout = tree()
-    layer = layout.layer(args.layer).id
-    items = json.loads(Path(args.batch).read_text(encoding='utf-8'))
-    if not isinstance(items, list):
-        print(f'batch: {args.batch}: not a list of items', file=sys.stderr)
-        return 1
-    maps = Maps(layout, layer)
-    made = mod_strings.generated(layout, layer, maps)
+@dataclass
+class Loaded:
+    """The layer's state a batch is judged against, loaded once (`load`),
+    so the batches of one run share it until one of them writes (`Session`)."""
+    layout: Tree
+    layer: str
+    maps: Maps
+    made: generate.Generated
+    current: dict[tuple[str, str, str], generate.Resolved]
+    source: dict[str, Record]
+    store: mod_store.Store
+    budgets: mod_widths.Budgets | None
+    members: dict[mod_names.Key, list[generate.Resolved]]
+    others: dict[mod_names.Key, list[generate.Resolved]]
+
+
+def load(layout: Tree, layer: str, maps: Maps,
+         english: mod_source.Source | None = None) -> Loaded:
+    """A fresh generator run and the tables a batch is judged against. The
+    English source is the run's own (`Generated.source`), read once."""
+    made = mod_strings.generated(layout, layer, maps, english)
+    assert made.source is not None
     current = {(engine_fold(mod_store.show_key(s.where.key)), s.field, s.english): s
                for s in made.strings}
-    source = dict(mod_source.keyed(mod_source.load(layout, layer).records))
-    store = mod_store.read(layout, layer)
+    source = dict(mod_source.keyed(made.source.records))
     budgets = mod_widths.budgets(layout, layer, [
         *(rec for english in maps.english_files for rec in english.records), *source.values()])
+    members, others = shared_names(made.strings, source)
+    return Loaded(layout, layer, maps, made, current, source, mod_store.read(layout, layer),
+                  budgets, members, others)
+
+
+class Session:
+    """The batches of one layer applied in one process (`batch apply-each`,
+    which `just run finish` runs). The parent's maps and the pinned English
+    source load once: a batch writes only the layer's own files, never
+    those. The layer's own state is loaded again after a batch that wrote,
+    so each batch is judged against the files as the one before left them,
+    as separate processes would judge it."""
+
+    def __init__(self, layout: Tree, layer: str) -> None:
+        self.layout = layout
+        self.layer = layout.layer(layer).id
+        self.maps: Maps | None = None
+        self.english: mod_source.Source | None = None
+        self.loaded: Loaded | None = None
+
+    def state(self) -> Loaded:
+        if self.loaded is None:
+            # A sibling shares only the caches that read the parent.
+            maps = (self.maps.sibling(self.layer) if self.maps is not None
+                    else Maps(self.layout, self.layer))
+            self.loaded = load(self.layout, self.layer, maps, self.english)
+            self.maps, self.english = maps, self.loaded.made.source
+        return self.loaded
+
+    def apply(self, args: argparse.Namespace) -> int:
+        items = json.loads(Path(args.batch).read_text(encoding='utf-8'))
+        if not isinstance(items, list):
+            print(f'batch: {args.batch}: not a list of items', file=sys.stderr)
+            return 1
+        try:
+            code, wrote = judge(items, self.state(), args)
+        except BaseException:
+            self.loaded = None   # a batch that broke off may have written part of it
+            raise
+        if wrote:
+            self.loaded = None
+        return code
+
+
+def apply(args: argparse.Namespace) -> int:
+    return Session(tree(), args.layer).apply(args)
+
+
+def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[int, bool]:
+    """Judge a batch's items against `state` and, unless a dry run, write
+    them; the exit code and whether anything was written."""
+    layout, layer, maps, made = state.layout, state.layer, state.maps, state.made
+    current, source, store, budgets = state.current, state.source, state.store, state.budgets
+    members, others = state.members, state.others
     plan: Plan = []
     rewrites: list[linkmap.Rewrite] = []
     noops = 0
     failed = 0
-    members, others = shared_names(made.strings, source)
     names = mod_names.Names(layout, layer, lambda: maps.core_names)
     edits: dict[mod_names.Key, RowEdit] = {}
     named_keys: set[mod_names.Key] = set()
@@ -1054,7 +1119,7 @@ def apply(args: argparse.Namespace) -> int:
         print(f'batch: FAIL DialogueInfo:{line} links: {message}', file=sys.stderr)
     if failed and not args.force:
         print(f'batch apply: {failed} items fail; nothing written', file=sys.stderr)
-        return 1
+        return 1, False
     added, dropped = (links.added, links.dropped) if links else ([], [])
     for sign, rows in zip('-+', (dropped, added)):
         for row in rows:
@@ -1068,7 +1133,7 @@ def apply(args: argparse.Namespace) -> int:
         # tools/runs/run_loop.py#DRY_LINE reads this line's shape.
         print(f'batch apply: {changing} items would change, {noops} no-ops, {failed} '
               f'warnings, {counts} (dry run)')
-        return 0
+        return 0, False
     changed = write(layout, layer, store, plan)
     mod_store.drop_reviews(layout, layer, spent_reviews(made, plan))
     if edits:
@@ -1077,7 +1142,7 @@ def apply(args: argparse.Namespace) -> int:
         linkmap.write_map(links.path, links.rows, layered=True)
     print(f'batch apply: {changed} records in the store of {layer}, {noops} no-ops, '
           f'{failed} warnings, {counts}, {row_counts}')
-    return 0
+    return 0, True
 
 
 def name_rows(names: mod_names.Names, edits: dict[mod_names.Key, RowEdit]) -> str:

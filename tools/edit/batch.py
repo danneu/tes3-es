@@ -228,13 +228,28 @@ Usage:
         --dry-run runs the checks and prints the row changes and a unified
         diff per item without writing. Files are rewritten in split.py's
         format, so an untouched record produces no diff.
+
+    python3 -m tools.edit.batch apply-each <batch.json>... [--layer <id>]
+             [--dry-run] [--from-finish] [--force-file <batch.json>]...
+
+        `apply` of each file in turn, in one process, as `just run finish`
+        runs it: each file's output, stdout and stderr together, between a
+        line "batch apply-each: begin <file>" and a line "batch apply-each:
+        end <file> exit <code>" (`SECTION`). On a mod layer the parent's
+        maps and the English source load once, and the layer's own state
+        again only after a file that wrote (tools/mods/batch.py#Session),
+        so each file is judged against the files as separate runs would
+        see them. A real apply stops at the first file that fails;
+        --force-file passes --force for that file alone.
 """
 
 from __future__ import annotations
 
 import argparse
 import collections
+import contextlib
 import difflib
+import io
 import json
 import os
 import re
@@ -263,6 +278,7 @@ from tools.tree import reasons as record_reasons  # extract names term reasons `
 
 if TYPE_CHECKING:  # the builds load only when a context asks who hears a line
     from tools.checks import audience
+    from tools.mods import batch as mod_batch_type
 
 # The placeholder tokens and book tags are the `typography` gate's
 # (tools/checks/typography.py#TOKEN, #MARKUP), so the apply and the commit
@@ -1639,7 +1655,57 @@ def apply(args: argparse.Namespace) -> int:
 
 # --- cli ------------------------------------------------------------------
 
-def main(argv: Sequence[str] | None = None) -> int:
+# The lines around one file's output in `apply-each`; `{code}` is its exit.
+# tools/runs/run_loop.py#SECTION reads them.
+SECTION_BEGIN = "batch apply-each: begin {path}"
+SECTION_END = "batch apply-each: end {path} exit {code}"
+
+
+def apply_each(args: argparse.Namespace) -> int:
+    """`apply` of each of `args.batches` in one process (module doc)."""
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    session = None
+    if layout.layer(layer).mod is not None:
+        from tools.mods import batch as mod_batch
+        session = mod_batch.Session(layout, layer)
+    forced = set(args.force_file)
+    unknown = forced - set(args.batches)
+    if unknown:
+        print("batch apply-each: --force-file names no file of the call: "
+              + ", ".join(sorted(unknown)), file=sys.stderr)
+        return 2
+    failed = 0
+    for path in args.batches:
+        argv = (["apply", path, "--layer", layer]
+                + (["--dry-run"] if args.dry_run else [])
+                + (["--from-finish"] if args.from_finish else [])
+                + (["--force"] if path in forced else []))
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            try:
+                code = main(argv, session)
+            except SystemExit as stop:
+                if not isinstance(stop.code, int):
+                    print(stop.code)
+                code = stop.code if isinstance(stop.code, int) else 1
+            except Exception:  # one file's crash is its own verdict, as a process's was
+                import traceback
+                traceback.print_exc()
+                code = 1
+        text = said.getvalue()
+        print(SECTION_BEGIN.format(path=path))
+        sys.stdout.write(text if not text or text.endswith("\n") else text + "\n")
+        print(SECTION_END.format(path=path, code=code), flush=True)
+        if code:
+            failed += 1
+            if not args.dry_run:
+                break
+    return 1 if failed else 0
+
+
+def main(argv: Sequence[str] | None = None,
+         session: mod_batch_type.Session | None = None) -> int:
     p = argparse.ArgumentParser(
         description=__doc__.split("\n\n")[0],
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -1700,7 +1766,23 @@ def main(argv: Sequence[str] | None = None) -> int:
                    help="`just run finish` applies the file and writes its "
                         "player-sex verdicts itself")
 
+    each = sub.add_parser("apply-each", help="apply several batch files in one process")
+    each.add_argument("batches", nargs="+")
+    each.add_argument("--layer", help="the layer (default: the root layer)")
+    each.add_argument("--dry-run", action="store_true")
+    each.add_argument("--from-finish", action="store_true",
+                      help="`just run finish` applies the files and writes their "
+                           "player-sex verdicts itself")
+    each.add_argument("--force-file", action="append", default=[], metavar="BATCH",
+                      help="apply this file with --force; repeatable")
+
     args = p.parse_args(argv)
+    if args.mode == "apply-each":
+        try:
+            return apply_each(args)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
     try:
         layout = tree()
         args.layer = layout.layer(args.layer).id
@@ -1709,7 +1791,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             from tools.mods import batch as mod_batch
             if args.mode == "extract":
                 return mod_batch.extract(args)
-            return 1 if refuses_verdicts(args) else mod_batch.apply(args)
+            if refuses_verdicts(args):
+                return 1
+            return (session or mod_batch.Session(layout, args.layer)).apply(args)
         if getattr(args, "together", None):
             print("batch extract: --together is for a mod layer's names", file=sys.stderr)
             return 2

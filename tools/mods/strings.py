@@ -100,13 +100,16 @@ def kind(item: generate.Resolved) -> str:
     return mod_store.kind_of(item.where.type, item.field)
 
 
-def generated(layout: Tree, layer: str, maps: Maps | None = None) -> generate.Generated:
-    """The generator's run, fresh: the strings and the placed plugin."""
+def generated(layout: Tree, layer: str, maps: Maps | None = None,
+              source: mod_source.Source | None = None) -> generate.Generated:
+    """The generator's run, fresh: the strings and the placed plugin. A
+    caller that holds the pinned English source already passes it, so it
+    is not read and checked against the pin again."""
     name = layout.layer(layer).id
     if layout.layer(name).mod is None:
         raise ValueError(f'layer {name} is no mod layer')
     try:
-        return generate.Generator(layout, name, maps).run()
+        return generate.Generator(layout, name, maps, source).run()
     except (MapError, mod_store.StoreError, mod_source.SourceError) as error:
         raise generate.GenerateError(str(error)) from error
 

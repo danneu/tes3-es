@@ -18,7 +18,8 @@ from tools import layout
 from tools.checks import glyphs, notes, runner, typography, variety
 from tools.edit import batch as core_batch, ctx as core_ctx
 from tools.links import linkmap
-from tools.mods import batch as mod_batch, generate, store as mod_store, strings as mod_strings
+from tools.mods import (batch as mod_batch, generate, source as mod_source,
+                        store as mod_store, strings as mod_strings)
 from tools.runs import run_loop, spell_batch
 from tools.terms import glossary
 from test_terms_checker import term
@@ -308,6 +309,67 @@ class BatchTests(Fixture):
         found = {(r.where.id, r.field): r for r in mod_strings.resolve(self.tree, 'ed')}
         self.assertEqual((found[('b', 'text')].status, found[('b', 'text')].spanish),
                          (generate.OWN, 'Rumor B, otro.'))
+
+    def test_apply_each_loads_once_and_judges_each_file_after_the_last_write(self) -> None:
+        """Why it exists: `just run finish` dry-ran each chunk in its own
+        process, which read the English source three times and ran the
+        generator once per chunk (about 45 s of a names chunk), and again
+        per chunk with --apply. One process must still judge each file
+        against the files the one before it wrote."""
+        self.make(self.records())
+        item = next(i for i in self.extract('line') if i['id'] == 'k2')
+        paths = [self.root / 'a.verified.json', self.root / 'b.verified.json']
+        for path in paths:
+            path.write_text(json.dumps([self.answer(item, 'Dos, arreglado.')]))
+        loads: list[str] = []
+        real = mod_source.load
+
+        def counted(*args: Any, **kwargs: Any) -> mod_source.Source:
+            loads.append('load')
+            return real(*args, **kwargs)
+
+        def each(*extra: str) -> tuple[int, dict[str, run_loop.Proc]]:
+            with patch('tools.mods.source.load', counted):
+                code, out, err = self.run_quiet(core_batch.main, [
+                    'apply-each', *map(str, paths), '--layer', 'ed', *extra])
+            self.assertEqual(err, '')
+            return code, run_loop.sections(out)
+
+        code, found = each('--dry-run')
+        self.assertEqual(code, 0)
+        self.assertEqual(len(loads), 1)
+        for path in paths:
+            self.assertEqual(found[str(path)].code, 0)
+            self.assertIn('batch apply: 1 items would change, 0 no-ops', found[str(path)].out)
+        loads.clear()
+        code, found = each()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(loads), 1)
+        self.assertIn('batch apply: 1 records in the store of ed, 0 no-ops',
+                      found[str(paths[0])].out)
+        # The second file sees the first one's write: its item is a no-op now.
+        self.assertIn('batch apply: 0 records in the store of ed, 1 no-ops',
+                      found[str(paths[1])].out)
+        own = mod_store.read(self.tree, 'ed').field(('DialogueInfo', 'kept', 'k2'), 'text')
+        self.assertEqual(own.spanish if own else None, 'Dos, arreglado.')
+
+    def test_apply_each_reports_each_file_and_stops_a_real_apply_at_a_failure(self) -> None:
+        self.make(self.records())
+        item = next(i for i in self.extract('line') if i['id'] == 'k2')
+        bad, good = self.root / 'bad.verified.json', self.root / 'good.verified.json'
+        bad.write_text(json.dumps([self.answer(item, '')]))
+        good.write_text(json.dumps([self.answer(item, 'Dos, arreglado.')]))
+        for extra, sections in (('--dry-run', 2), ('--from-finish', 1)):
+            code, out, _err = self.run_quiet(core_batch.main, [
+                'apply-each', str(bad), str(good), '--layer', 'ed', extra])
+            self.assertEqual(code, 1)
+            found = run_loop.sections(out)
+            self.assertEqual(len(found), sections, out)
+            self.assertEqual(found[str(bad)].code, 1)
+            self.assertIn('nothing written', found[str(bad)].out)
+        # The real apply stopped at the failing file: the good one was never written.
+        self.assertIsNone(mod_store.read(self.tree, 'ed').field(('DialogueInfo', 'kept', 'k2'),
+                                                                'text'))
 
     def test_a_mod_layers_apply_refuses_a_file_with_verdicts_unless_finish_runs_it(self) -> None:
         """Why it exists: core's apply refused such a file, but a mod layer's

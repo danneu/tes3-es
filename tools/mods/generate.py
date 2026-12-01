@@ -93,7 +93,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-import copy
+import marshal
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from functools import cached_property
@@ -117,6 +117,15 @@ from tools.tree.literals import script_literals, sub_script_literals
 
 Record = dict[str, Any]
 Key = tuple[str, ...]
+
+
+def json_copy(value: Any) -> Any:
+    """A deep copy of a parsed record, so the plugin never aliases the
+    source or the parent. A marshal round trip copies the builtin types a
+    JSON parse gives exactly, several times faster than `copy.deepcopy`
+    (most of a generator run was the deep copies of the mod's cells), and
+    raises ValueError on any other type rather than share it."""
+    return marshal.loads(marshal.dumps(value))
 
 # The header's author: the mod's author, then the translator (owner, Q6),
 # unless the layer writes its own (tools/layout.py#Layer.author).
@@ -1213,7 +1222,7 @@ class Generator:
                 elif kind == 'Script':
                     body.append(self.script(rec, key))
                 elif kind in ('Cell', 'PathGrid'):
-                    body.append(copy.deepcopy(rec))
+                    body.append(json_copy(rec))
                 else:
                     body.append(self.flat(rec, key))
             except MapError as error:
@@ -1400,7 +1409,7 @@ class Generator:
             self.maps.own_rows.get(fold(english)))
         if kind == 'Journal' and names == [english] and \
                 fold(english) not in self.maps.parent_state.topics:
-            return [copy.deepcopy(rec)]
+            return [json_copy(rec)]
         out: list[Record] = []
         for mapped in names:
             found = self.maps.parent_state.topics.get(fold(mapped))
@@ -1408,7 +1417,7 @@ class Generator:
                 if found is not None:
                     raise MapError(f'the layer names the new topic {english!r} {mapped!r}, '
                                    'which the parent already carries', NEW_TOPIC)
-                out.append(dict(copy.deepcopy(rec), id=mapped))
+                out.append(dict(json_copy(rec), id=mapped))
                 continue
             if found is None:
                 raise MapError(f'the parent carries no topic {mapped!r}; a mod layer that adds '
@@ -1417,7 +1426,7 @@ class Generator:
                 raise MapError(f'the parent\'s {mapped!r} is a {found.record.get("dialogue_type")}',
                                'dialogue type differs')
             self.sources.add(found.file)
-            out.append(copy.deepcopy(found.record))
+            out.append(json_copy(found.record))
         return out
 
     def parent_line(self, topic: str, rid: str) -> merge.Line | None:
@@ -1548,7 +1557,7 @@ class Generator:
             self.sources.add(line.file)
             out: list[Line] = []
             for parent, of in [(line.record, '')] + chain:
-                gone = copy.deepcopy(rec)
+                gone = json_copy(rec)
                 gone['id'] = str(parent['id'])
                 gone['prev_id'] = str(parent.get('prev_id') or '')
                 gone['next_id'] = str(parent.get('next_id') or '')
@@ -1608,7 +1617,7 @@ class Generator:
             # Each of the parent's copies goes, in its place, so only the
             # whole line is live.
             for copied, of in chain:
-                gone = {k: copy.deepcopy(v) for k, v in copied.items() if not k.startswith('_')}
+                gone = {k: json_copy(v) for k, v in copied.items() if not k.startswith('_')}
                 gone['flags'] = 'DELETED'
                 lines.append(Line(rec, topic, gone, True, of))
         if parts:
@@ -1700,7 +1709,7 @@ class Generator:
         the parent lacks), whose English line is `en_line`, or with the text
         of its donors (`inherit`, `Generator.inherit`). A half's English is
         its split line's (align.copy_source)."""
-        out = copy.deepcopy(rec)
+        out = json_copy(rec)
         out['id'] = at.id
         if parent is not None and en_line is not None:
             carry_quest_state(out, rec, en_line.record, parent)
@@ -1831,7 +1840,7 @@ class Generator:
         carried = self.maps.parent_state.flat.get(flat)
         if carried is not None:
             self.sources.add(carried[1])
-        out = copy.deepcopy(rec)
+        out = json_copy(rec)
         pending = Pending()
         # The layer's declared changes (tools/mods/overrides.py) are the
         # mod's text for it: a Say's sound file is no literal we translate.
@@ -1868,7 +1877,7 @@ class Generator:
         carried = self.maps.parent_state.flat.get(flat)
         if carried is not None:
             self.sources.add(carried[1])
-        return copy.deepcopy(rec)
+        return json_copy(rec)
 
     def object(self, rec: Record, key: str) -> Record:
         """The mod's object with each text field ours or the parent
@@ -1881,7 +1890,7 @@ class Generator:
         english = self.maps.english_state.flat.get(flat)
         if carried is not None:
             self.sources.add(carried[1])
-        out = copy.deepcopy(rec)
+        out = json_copy(rec)
         at = self.where(rec, key, flat)
         pending = Pending()
         # The name first, which align.FIELDS lists first anyway: an unseen
