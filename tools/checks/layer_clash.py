@@ -111,10 +111,14 @@ def change(maps: Maps, found: list[Source]) -> list[Record]:
     """One layer's own change to a record: each source record that maps
     onto it, by pin key, without its neighbour links; the layer's
     `overrides.tsv` changes to it; and the keys its build emits for it,
-    each with whether it deletes that key (generate.mapped_states)."""
+    each with whether it deletes that key (generate.mapped_states). A world
+    record, whose bulk `sources` leaves unread, is read whole from its
+    pinned source."""
     out: list[Record] = []
     for rec, dial in found:
         name = mod_source.record_key(rec, str((dial or {}).get('id', '')))
+        if rec.get('type') in mod_source.WORLD_FIELDS:
+            rec = mod_source.load_records(maps.layout, maps.layer.id, [name])[name]
         out.append({
             'record': name,
             'source': {k: v for k, v in rec.items() if k not in LINKS},
@@ -240,6 +244,9 @@ def record_payload(key: generate.Key, earlier: tuple[Maps, dict[generate.Key, li
         # Never so for the clash's own record, which both layers emit, so
         # this field leaves the pin of a row with no `also` as it was.
         rec = inherited(maps, key)
+        if rec is not None and rec.get('type') in mod_source.WORLD_FIELDS:
+            # A mod ancestor's bulk is unread in these maps.
+            rec = inherited(Maps(maps.layout, maps.layer.id), key)
         if rec is None:
             raise ValueError(f'{generate.show_key(key)}: neither layer emits it and '
                              'the parent does not hold it')

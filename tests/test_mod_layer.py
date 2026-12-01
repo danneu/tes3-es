@@ -2782,6 +2782,39 @@ class ClashTests(Fixture):
                 self.write_core(self.k1_split(index=4))
                 self.assert_outgrown(old)
 
+    def test_a_clash_on_a_world_record_pins_its_bulk(self) -> None:
+        # Intent: the check reads its layers without the world's bulk
+        # (tools/mods/source.py#WORLD_FIELDS), yet a pin binds all of it.
+        # Scenario: a row rests on a world record of one layer, or both
+        # layers ship one; then its bulk alone changes.
+        hall = fx.interior('Hall', ['rock'])
+        grid = dict(fx.path_grid('Hall', (0, 0)), points=[{'x': 1}], connections=[0])
+        ground = dict(fx.land((2, 3)), vertex_heights={'offset': 1.0})
+        stone = copy.deepcopy(hall)
+        stone['references'][0]['translation'] = [9.0, 0.0, 0.0]
+        for also, rec, moved in (
+                ('Cell:int:hall', hall, stone),
+                ('PathGrid:int:hall', grid, dict(grid, points=[{'x': 2}])),
+                ('Landscape:2,3', ground, dict(ground, vertex_heights={'offset': 2.0}))):
+            with self.subTest(also, clash=False):
+                self.make_two()
+                fx.write_source(self.tree, 'ed', fx.source() + [rec])
+                old = self.judge(also)
+                fx.write_source(self.tree, 'ed', fx.source() + [moved])
+                self.assert_outgrown(old)
+            with self.subTest(also, clash=True):
+                self.make_two()
+                found = []
+                for theirs in (rec, moved, dict(moved, flags='PERSISTENT')):
+                    for layer, records in (('ed', fx.source() + [rec]),
+                                           ('ed2', self.later() + [theirs])):
+                        fx.write_source(self.tree, layer, records)
+                        write(generate.shipped_json(self.tree, layer), json.dumps(records))
+                    found.append([pin for _, key, pin in layer_clash.clashes(self.tree, 'ed2')
+                                  if generate.show_key(key) == also])
+                self.assertEqual([len(pins) for pins in found], [0, 1, 1])
+                self.assertNotEqual(found[1], found[2])
+
     def test_two_rows_for_one_clash_fail(self) -> None:
         self.make_two()
         pin = self.judge()

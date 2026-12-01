@@ -17,7 +17,7 @@ from typing import Any
 import mod_fixture as fx
 import test_mod_chain
 from fixture_layers import write
-from test_mod_chain import TD
+from test_mod_chain import TD, td_source
 from test_mod_split_topics import REGISTRY, split_core
 from tools import layout
 from tools.checks import layer_clash, load_order, runner
@@ -122,6 +122,24 @@ class SetTests(test_mod_chain.Chain):
         # The row is used, not stale; only the clash with PfP is left.
         self.assertEqual(out.getvalue().splitlines()[-1],
                          'layer-clash: 1 clashes, 0 stale (1 kept)')
+
+    def test_a_row_may_rest_on_land_of_the_judging_layer_s_parent(self) -> None:
+        # Neither TR nor ED writes TD's land; the pin binds its heights,
+        # which the check otherwise leaves unread.
+        pins: list[str] = []
+        for offset in (1.0, 1.0, 2.0):
+            ground = dict(fx.land((2, 3)), vertex_heights={'offset': offset})
+            fx.write_source(self.tree, 'td', td_source() + [ground])
+            self.build('pp', 'ed', 'td', 'tr', 'fa')
+            path = self.tree.place('tr', 'clash-keep')
+            write(path, '# ' + '\t'.join(layer_clash.KEEP_COLUMNS) + '\n'
+                  'ed\tDialogueInfo:rumores:a2\tLandscape:2,3\t'
+                  + '0' * layer_clash.PIN_LENGTH + '\tED loads after the TR set\n')
+            kept = keeps.read(str(path), layer_clash.KEEP_COLUMNS, pinned=('pin',))
+            pins += [pin for other, _key, pin in layer_clash.clashes(self.tree, 'tr', kept)
+                     if other == 'ed']
+        self.assertEqual(pins[0], pins[1])
+        self.assertNotEqual(pins[0], pins[2])
 
     def test_a_layer_is_replayed_after_what_its_ancestor_loads_after(self) -> None:
         self.build('pp', 'ed', 'td', 'tr', 'fa')
