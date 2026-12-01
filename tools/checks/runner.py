@@ -1893,10 +1893,10 @@ def cache_dir(layout: Tree, layer: str) -> Path:
 
 def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     """Files a check writes out of its traces' sight, which its key then
-    holds as outputs: `align`'s tes3conv dumps; a build's out folder and
-    the assets the `bsa` recipe stages (written by tes3conv, rsync and the
-    archive tool from the recipe's shell), with their copies under
-    OPENMW_DATA; each layer's errata the tes3conv
+    holds as outputs: `align`'s tes3conv dumps; a build's plugins, archive
+    and companion files and the assets the `bsa` recipe stages (written by
+    tes3conv, rsync and the archive tool from the recipe's shell), with
+    their copies under OPENMW_DATA; each layer's errata the tes3conv
     tools/build/errata.py#build starts writes; a mod layer's dump of
     its source and its plugin (tools/mods/source.py#tes3conv)."""
     own, _, check = name.rpartition(SEP)
@@ -1923,15 +1923,15 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     # (`commands_for`).
     built = layout.translation(layer)
     out = layout.out(built)
-    # The erratas in the out folder are the errata build's, which runs after
-    # the build: the build leaves them in place (tools/build/outputs.py#publish)
-    # and never copies them, and the errata build's key holds them.
-    found = ({str(p) for p in out.glob('*') if p.is_file()}
-             - declared_outputs(layout, layer, ERRATA_BUILD))
+    # The files the build makes by name, never what else lies in the out
+    # folder: the errata build writes there too (TOOL-0684, TOOL-0687).
+    stems = [folder.name for folder in layout.plugin_dirs(built)]
+    names = [f'{stem}{suffix}' for stem in stems for suffix in ('.esp', *companions.SUFFIXES)]
+    names.append(f'{layout.layer(built).release}.bsa')
+    found = {str(out / name) for name in names}
     install = os.environ.get('OPENMW_DATA')
     if install:  # justfile#build copies the plugins, archive and companion files
-        found |= {os.path.join(install, os.path.basename(p)) for p in found
-                  if p.endswith(('.esp', '.bsa', *companions.SUFFIXES))}
+        found |= {os.path.join(install, name) for name in names}
     found |= {str(p) for p in (layout.tmp(built) / 'bsa-data').rglob('*') if p.is_file()}
     return found
 

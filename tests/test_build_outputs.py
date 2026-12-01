@@ -66,9 +66,8 @@ class PluginTests(Temp):
                           'Gone.esp': 'a plugin the layer no longer makes',
                           'One.000.esp': 'a tes3conv backup'})
 
-    def test_a_finished_build_replaces_the_plugins_and_drops_the_rest(self) -> None:
+    def test_a_finished_build_replaces_the_plugins_it_makes(self) -> None:
         self.convert('cp "$1" "$2"')
-        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ['One.esp', 'Two.esp'])
         one = self.out / 'One.esp'
         self.assertEqual(json.loads(one.read_text())[0]['masters'], [])
         # A later plugin's master size is the new master's, not the old one's.
@@ -84,25 +83,35 @@ class PluginTests(Temp):
               json.dumps([{'type': 'Book', 'id': 'b'}]))
         self.convert('cp "$1" "$2"')
         after = {p.name: p.stat() for p in self.out.iterdir()}
-        self.assertEqual(sorted(after), ['One.esp', 'Two.esp'])
         same = [(s.st_ino, s.st_mtime_ns) for s in (before['One.esp'], after['One.esp'])]
         self.assertEqual(same[0], same[1])
         self.assertNotEqual(before['Two.esp'].st_ino, after['Two.esp'].st_ino)
         self.assertEqual(json.loads((self.out / 'Two.esp').read_text())[-1]['id'], 'b')
-        self.assertEqual(list(self.tree.tmp('core').joinpath(outputs.STAGE).iterdir()), [])
 
-    def test_the_errata_build_s_plugin_stays_as_it_was(self) -> None:
+    def test_no_stage_folder_outlives_the_build(self) -> None:
+        # The stage is the job's own scratch (TOOL-0678), so the check
+        # runner keys nothing on it; none may be left for a later run.
+        self.convert('cp "$1" "$2"')
+        with self.assertRaises(outputs.mod_source.SourceError):
+            self.convert('case "$1" in *Two*) exit 1;; esac; cp "$1" "$2"')
+        self.assertEqual(sorted(p.name for p in self.tree.tmp('core').iterdir()),
+                         ['One.json', 'Two.json'])
+
+    def test_a_plugin_the_build_does_not_make_stays_as_it_was(self) -> None:
         # Regression: the build deleted the errata, which the errata build
-        # writes after it, so that check's stored output never held.
+        # writes after it, so that check's stored output never held. It
+        # lists no out folder at all, so `build` can be reused (TOOL-0687).
         write(self.tree.place('core', 'errata'), '')
         errata = self.out / f"{self.tree.errata_plugin('core')}.esp"
         write(errata, 'errata')
-        before = errata.stat()
+        others = [errata, self.out / 'Gone.esp', self.out / 'One.000.esp']
+        before = [p.stat() for p in others]
         self.convert('cp "$1" "$2"')
         self.assertEqual(sorted(p.name for p in self.out.iterdir()),
-                         sorted(['One.esp', 'Two.esp', errata.name]))
-        after = errata.stat()
-        self.assertEqual((after.st_ino, after.st_mtime_ns), (before.st_ino, before.st_mtime_ns))
+                         sorted(['One.esp', 'Two.esp', *(p.name for p in others)]))
+        for path, was in zip(others, before):
+            now = path.stat()
+            self.assertEqual((now.st_ino, now.st_mtime_ns), (was.st_ino, was.st_mtime_ns))
 
     def test_an_interrupted_publication_leaves_each_plugin_whole(self) -> None:
         real = os.replace

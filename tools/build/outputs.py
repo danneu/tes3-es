@@ -7,13 +7,15 @@ reader never sees a partial one.
 
 `plugins` joins each plugin directory into one JSON (tools/tree/split.py),
 writes its Spanish masters' sizes (tools/build/master_sizes.py) and converts
-it with tes3conv into a stage folder. A later plugin takes the sizes of the
-staged masters, which are the ones this build makes. Only once every plugin
-converted does `publish` move each one into the out folder, so a failed
-join or conversion leaves the previous plugins as they were. An
-interruption while it publishes may leave old and new plugins side by side,
-each one whole; a mod layer built on them stays stale, since their sources
-changed.
+it with tes3conv into a stage folder new to the run. A later plugin takes
+the sizes of the staged masters, which are the ones this build makes. Only
+once every plugin converted does `publish` move each one into the out
+folder, so a failed join or conversion leaves the previous plugins as they
+were. An interruption while it publishes may leave old and new plugins side
+by side, each one whole; a mod layer built on them stays stale, since their
+sources changed. A plugin the layer no longer makes stays in the out
+folder: nothing reads one there by listing it (the install and the release
+copy the plugins the layout names).
 
 `convert` is one tes3conv run (tools/mods/source.py#tes3conv): `just align`
 dumps the English masters through it, so a reader such as voice-ui sees a
@@ -63,8 +65,8 @@ from tools.layout import Tree, tree
 from tools.mods import source as mod_source
 from tools.tree import split
 
-# The stage folder under the layer's tmp folder.
-STAGE = 'plugins-stage'
+# The name prefix of each run's stage folder under the layer's tmp folder.
+STAGE = 'plugins-stage-'
 # The environment variable that carries a build chain's start, in
 # nanoseconds on the file system's clock (`started_ns`).
 STARTED = 'BUILD_STARTED_NS'
@@ -92,50 +94,49 @@ def plugins(layout: Tree, layer: str) -> list[Path]:
     from tools.build import master_sizes
     name = layout.layer(layer).id
     tmp = layout.tmp(name)
-    stage = tmp / STAGE
-    shutil.rmtree(stage, ignore_errors=True)
-    stage.mkdir(parents=True)
-    for folder in layout.plugin_dirs(name):
-        plugin = folder.name
-        print(f'build: {plugin}', flush=True)
-        joined = tmp / f'{plugin}.json'
-        split.join(str(folder), str(joined))
-        try:
-            master_sizes.fill_file(joined, stage)
-        except master_sizes.MissingMaster as error:
-            raise StepFailed(str(error)) from error
-        # tes3conv takes the file type from the output's extension, not the
-        # header, so the master file is written as .esm and keeps its .esp
-        # name (TOOL-0561).
-        converted = stage / f'{plugin}.esm'
-        mod_source.tes3conv(joined, converted)
-        os.replace(converted, stage / f'{plugin}.esp')
-    errata = layout.errata_plugin(name)
-    return publish(stage, layout.out(name),
-                   frozenset() if errata is None else frozenset({f'{errata}.esp'}))
+    tmp.mkdir(parents=True, exist_ok=True)
+    # A new folder each run, so the check runner keys nothing on what lies
+    # in it (TOOL-0678); a fixed one it would list after the job's own writes.
+    stage = Path(tempfile.mkdtemp(dir=tmp, prefix=STAGE))
+    try:
+        made: list[str] = []
+        for folder in layout.plugin_dirs(name):
+            plugin = folder.name
+            print(f'build: {plugin}', flush=True)
+            joined = tmp / f'{plugin}.json'
+            split.join(str(folder), str(joined))
+            try:
+                master_sizes.fill_file(joined, stage)
+            except master_sizes.MissingMaster as error:
+                raise StepFailed(str(error)) from error
+            # tes3conv takes the file type from the output's extension, not
+            # the header, so the master file is written as .esm and keeps
+            # its .esp name (TOOL-0561).
+            converted = stage / f'{plugin}.esm'
+            mod_source.tes3conv(joined, converted)
+            os.replace(converted, stage / f'{plugin}.esp')
+            made.append(f'{plugin}.esp')
+        return publish(stage, made, layout.out(name))
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
 
 
-def publish(stage: Path, out: Path, others: frozenset[str] = frozenset()) -> list[Path]:
-    """Move each staged plugin into `out` by rename, then delete every
-    other plugin there: one the layer no longer makes, or a numbered backup
-    tes3conv left (name.000.esp). A plugin whose bytes `out` already holds
-    stays as it is, so a check that keys on its stat (TOOL-0679) reuses.
-    `others` names the plugins another step writes there (the errata,
-    tools/build/errata.py#build), which stay as they are, so that step's
-    stored result still holds its output."""
+def publish(stage: Path, made: list[str], out: Path) -> list[Path]:
+    """Move each plugin `made` names from `stage` into `out` by rename. A
+    plugin whose bytes `out` already holds stays as it is, so a check that
+    keys on its stat (TOOL-0679) reuses. It neither lists `out` nor deletes
+    a file there: another step's output (the errata,
+    tools/build/errata.py#build) stays that step's, and a listing of a
+    folder the build writes would keep the check runner from reusing it
+    (TOOL-0687)."""
     out.mkdir(parents=True, exist_ok=True)
-    made = sorted(stage.glob('*.esp'))
-    for path in made:
-        target = out / path.name
+    for plugin in made:
+        path, target = stage / plugin, out / plugin
         if target.is_file() and filecmp.cmp(path, target, shallow=False):
             path.unlink()
         else:
             os.replace(path, target)
-    names = {path.name for path in made} | others
-    for path in out.glob('*.esp'):
-        if path.name not in names:
-            path.unlink()
-    return [out / path.name for path in made]
+    return [out / plugin for plugin in made]
 
 
 def steady(path: Path, now: int) -> list[int] | None:

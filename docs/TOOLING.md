@@ -1897,7 +1897,7 @@ Rejected: adding the pack jobs, because they build plugin files no check of the 
 
 Rule: Paths under a folder that the job's own process made with `tempfile.mkdtemp` are not inputs. `dream_archivetool` is a declared program of `build`, and the errata build's outputs are not `build`'s (`tools/checks/cache.py#manifest`).
 
-Why: A `mkdtemp` folder is new by construction, so it holds only what the job put there. These were three of `build`'s four reasons to store nothing; the fourth (`build` lists out/core while other jobs write there) is open.
+Why: A `mkdtemp` folder is new by construction, so it holds only what the job put there. These were three of `build`'s four reasons to store nothing; TOOL-0687 closes the fourth.
 
 Rejected: treating folders made by `os.mkdir` the same way, because such a folder may already have existed and held inputs.
 
@@ -1964,3 +1964,11 @@ Rule: `strings list --kinds cell` lists the cells a mod layer's English mod adds
 Why: C15 sends Mainland's 3,959 cells through the workflow, whose verifier needs a dry run; nothing extracted or applied cells.
 
 Rejected: hand-built chunks (no dry run); judging every cell, which fails each batch on cells no wave reached; store records (the table is the source, TOOL-0635).
+
+## TOOL-0687. The build lists no folder it writes (2026-12-01, extends TOOL-0678, TOOL-0684)
+
+Rule: The build stages its plugins in a new `tempfile.mkdtemp` folder and publishes them by name, never listing or pruning the out folder (`tools/build/outputs.py#publish`). Its declared outputs are the files it makes, by name (`tools/checks/runner.py#declared_outputs`).
+
+Why: `build` listed its fixed stage and out folders after writing them, so it stored nothing and ran every check run. Warm, it now reuses instead of running 19–21 s, with byte-identical outputs; `check-quick` wall moved only from 34.7–36.4 s to 34.6–34.8 s, as the unit tests (32 s) run beside it.
+
+Rejected: letting a job's own writes pass in a folder it listed (a listing seen before them is not the one the key holds); still deleting a plugin the layer no longer makes (nothing lists the out folder for plugins: the install and the release copy them by name).

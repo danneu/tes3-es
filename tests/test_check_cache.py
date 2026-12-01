@@ -149,6 +149,50 @@ class CacheTests(CacheFixture):
             self.assertEqual(self.row(self.run_checks(script=script))['stored'],
                              'tmp/made/f went missing after the check read it')
 
+    def test_the_plugin_build_is_reused_until_a_plugin_file_or_its_program_changes(
+            self) -> None:
+        # Regression (TOOL-0687): the build listed its stage and out folders,
+        # which it writes itself, so it stored nothing and ran every time.
+        bin_dir = self.root / 'bin'
+        converter = write(bin_dir / 'tes3conv', '#!/bin/sh\ncp "$1" "$2"\n')
+        converter.chmod(0o755)
+        script = ('import pathlib, tools\nfrom tools.build import outputs\n'
+                  'from tools.layout import Tree\n'
+                  'outputs.plugins(Tree(pathlib.Path.cwd()), "core")\n')
+        commands = {'build': [sys.executable, '-c', script, 'core']}
+        out = self.tree.out('core')
+        write(out / 'Gone.esp', 'a plugin the layer no longer makes')
+
+        def run() -> JsonObject:
+            self.runs += 1
+            folder = self.root / 'receipts' / f'run{self.runs}'
+            with contextlib.redirect_stdout(io.StringIO()):
+                receipt = runner.execute(self.tree, 'core', folder, commands, reuse=True)
+            self.assertTrue(receipt['passed'])
+            return self.row(receipt)
+        # The fixture has no archive assets; DeclaredInputTests key those.
+        with patch.dict(os.environ, {'PATH': f"{bin_dir}{os.pathsep}{os.environ['PATH']}"}), \
+                patch.object(cache, 'assets', lambda *_args: {'assets': None}):
+            self.assertEqual(run()['stored'], True)
+            entry = json.loads(cache.entry_path(runner.cache_dir(self.tree, 'core'), 'build')
+                               .read_text())
+            self.assertIn(str(ROOT / 'tools/build/outputs.py'), entry['files'])
+            self.assertIn(str((self.plugin / 'dialogue.json').relative_to(self.root)),
+                          entry['files'])
+            plugin = out / f'{self.plugin.name}.esp'
+            self.assertIn(str(plugin.relative_to(self.root)), entry['outputs'])
+            self.assertNotIn(str(out.relative_to(self.root)), entry['dirs'])
+            self.assertEqual(run()['reused_from'], 'run1')
+            write(self.plugin / 'dialogue.json', '[{}]')
+            missed = run()
+            self.assertEqual((missed['reused_from'], missed['stored']), (None, True))
+            self.assertIn('dialogue.json', missed['cache'])
+            self.assertEqual(json.loads(plugin.read_text()), [{}])
+            write(converter, '#!/bin/sh\ncp "$1" "$2"\n:\n')
+            self.assertEqual(run()['cache'], 'program changed: tes3conv')
+            self.assertEqual(run()['reused_from'], 'run4')
+        self.assertTrue((out / 'Gone.esp').is_file())
+
     def test_a_process_without_a_record_saves_nothing(self) -> None:
         script = CHECK + 'sys.stdout.flush(); os._exit(0)\n'
         self.assertEqual(self.row(self.run_checks(script=script))['stored'],
@@ -307,12 +351,14 @@ class DeclaredInputTests(unittest.TestCase):
             subprocess.run(['git', 'add', 'Textures/b.dds'], cwd=art, env=env, check=True)
             self.assertNotEqual(cache.declared('build', root, env, command), changed)
 
-    def test_build_outputs_are_the_out_folder_the_staged_assets_and_the_copies(self) -> None:
+    def test_build_outputs_are_its_files_the_staged_assets_and_the_copies(self) -> None:
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp).resolve()
             layout = build(root, Declared('core', masters=['M'], plugins=[('core', 'M')]))
             write(layout.out('core') / 'core.esp', 'x')
             write(layout.out('core') / 'core.cel', 'x')
+            # A file the build does not make, which another job may write.
+            write(layout.out('core') / 'Gone.esp', 'x')
             write(layout.tmp('core') / 'bsa-data' / 'Textures' / 'a.dds', 'a')
             # The errata build's plugin, which it writes after the build.
             write(layout.place('core', 'errata'), '')
@@ -322,8 +368,9 @@ class DeclaredInputTests(unittest.TestCase):
                              {str(errata)})
             with patch.dict(os.environ, {'OPENMW_DATA': '/data'}):
                 found = runner.declared_outputs(layout, 'core', 'build')
-            self.assertEqual(found, {str(layout.out('core') / 'core.esp'), '/data/core.esp',
-                                     str(layout.out('core') / 'core.cel'), '/data/core.cel',
+            made = ['core.esp', 'core.top', 'core.cel', f"{layout.layer('core').release}.bsa"]
+            self.assertEqual(found, {*(str(layout.out('core') / n) for n in made),
+                                     *(f'/data/{n}' for n in made),
                                      str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})
             self.assertEqual(runner.declared_outputs(layout, 'core', 'typecheck'), set())
 
