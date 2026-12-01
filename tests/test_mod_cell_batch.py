@@ -1,0 +1,217 @@
+"""A mod layer's cell names as batches (tools/mods/cells.py, TOOL-0686):
+listed, extracted, drafted, dry-run and applied into the layer's
+`cell-names` table through the commands a `names` wave uses."""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+from typing import Any
+import unittest
+from unittest.mock import patch
+
+import mod_fixture as fx
+from fixture_layers import Declared, build, write
+from tools import layout
+from tools.edit import batch as edit_batch
+from tools.mods import cells, strings
+from tools.runs import run_loop
+from tools.tree import cell_names
+
+Record = dict[str, Any]
+CORE_ROWS = {'Balmora, Guild of Mages': 'Balmora, Gremio de Magos',
+             'Ald Velothi, Lower Level': 'Ald Velothi, Nivel Inferior',
+             'Abaelun Mine': 'Mina Abaelun', 'Koal Mine': 'Mina Koal',
+             "Aryni's House": 'Casa de Aryni', "Bero's House": 'Casa de Bero',
+             'Abandoned Shipwreck': 'Naufragio Abandonado'}
+MAINLAND = ['Narsis, Guild of Mages', 'Narsis, Lower Level', 'Halit Mine', "Fevil's House"]
+
+
+def door(target: str) -> Record:
+    return {'id': 'door', 'refr_index': 9, 'translation': [0.0, 0.0, 0.0],
+            'destination': {'cell': target}}
+
+
+class CellBatch(unittest.TestCase):
+    """Core's masters name the cells of CORE_ROWS, which its table renders;
+    `td` adds one cell, and `tr`, on `td`, adds MAINLAND, an exterior named
+    "Narsis" whose door leads into its guild, a region and a test cell."""
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.dir = Path(temp.name)
+        self.tree = build(self.dir / 'tree',
+                          Declared('core', masters=[fx.MASTER], plugins=[(fx.PLUGIN_DIR, fx.MASTER)]),
+                          Declared('td', parent='core', mod='TD.esm'),
+                          Declared('tr', parent='td', mod='TR.esm'))
+        override = layout.override(self.tree)
+        override.__enter__()
+        self.addCleanup(override.__exit__, None, None, None)
+        # The fixture has no term store.
+        for name, value in (('tools.terms.glossary.term_reasons', lambda *_a: []),
+                            ('tools.mods.cells.term_forms', lambda *_a: {})):
+            patcher = patch(name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        write(self.tree.english(fx.MASTER), json.dumps(
+            [*fx.english(), *(fx.interior(name, []) for name in CORE_ROWS)]))
+        write(self.tree.place('core', 'cell-names'), ''.join(
+            f'{en}\t{es}\n' for en, es in sorted(CORE_ROWS.items())))
+        head = fx.header([[f'{fx.MASTER}.esm', 100]])
+        fx.write_source(self.tree, 'td', [head, fx.interior('TD Keep', [])])
+        outside = dict(fx.exterior('Narsis', (1, 2)), region='TR Region',
+                       references=[door('Narsis, Guild of Mages')])
+        fx.write_source(self.tree, 'tr', [
+            head, {'type': 'Region', 'flags': '', 'id': 'tr_region', 'name': 'TR Region'},
+            fx.npc('ann', 'Ann', npc_flags='FEMALE', **{'class': 'Mage'}),
+            outside, fx.interior('Narsis, Guild of Mages', ['ann']),
+            *(fx.interior(name, []) for name in MAINLAND[1:]),
+            fx.interior('TD Keep', []), fx.interior('T_Test_Room', [])])
+
+    def quiet(self, call: Any, *args: Any) -> tuple[Any, str]:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            result = call(*args)
+        return result, out.getvalue()
+
+    def listed(self, *extra: str) -> Path:
+        path = self.dir / 'cells.tsv'
+        code, said = self.quiet(strings.main, ['list', '--layer', 'tr', '--kinds', 'cell',
+                                               '--out', str(path), *extra])
+        self.assertEqual(code, 0, said)
+        return path
+
+    def extracted(self, *extra: str) -> list[Record]:
+        out = self.dir / 'batches' / 'c.json'
+        listed = self.listed('--reasons', 'new,own')
+        code, said = self.quiet(edit_batch.main, ['extract', str(listed), str(out),
+                                                  '--layer', 'tr', *extra])
+        self.assertEqual(code, 0, said)
+        items: list[Record] = json.loads(out.read_text(encoding='utf-8'))
+        return items
+
+    def answered(self, answers: dict[str, str], **extra: Any) -> Path:
+        """An output file answering the extracted cells `answers` names."""
+        entries = [dict({'type': i['type'], 'id': i['id'], 'field': i['field'],
+                         'es_new': answers[i['id']], 'note': '', 'meta': i['meta']}, **extra)
+                   for i in self.extracted('--no-context') if i['id'] in answers]
+        path = self.dir / 'batches' / 'c.out.json'
+        path.write_text(json.dumps(entries, ensure_ascii=False), encoding='utf-8')
+        return path
+
+    def apply(self, path: Path, *extra: str) -> tuple[int, str]:
+        code, said = self.quiet(edit_batch.main, ['apply', str(path), '--layer', 'tr', *extra])
+        return int(code), said
+
+    def table(self) -> str:
+        return self.tree.place('tr', 'cell-names').read_text(encoding='utf-8')
+
+    def test_the_list_holds_the_layers_own_cells_and_no_test_cell(self) -> None:
+        rows = strings.read_tsv(self.listed())
+        self.assertEqual([(r['type'], r['english'], r['reason']) for r in rows],
+                         [('Cell', "Fevil's House", 'new'), ('Cell', 'Halit Mine', 'new'),
+                          ('Cell', 'Narsis', 'new'), ('Cell', 'Narsis, Guild of Mages', 'new'),
+                          ('Cell', 'Narsis, Lower Level', 'new'), ('Region', 'TR Region', 'new')])
+        code, said = self.quiet(strings.main, ['list', '--layer', 'tr', '--kinds', 'cell,name'])
+        self.assertEqual(code, 1)
+        self.assertIn('lists alone', said)
+
+    def test_an_item_carries_the_chains_parts_and_who_uses_the_cell(self) -> None:
+        items = {i['id']: i for i in self.extracted()}
+        self.assertEqual(items['Narsis']['context'], {'kind': 'exterior',
+                                                      'doors_out': ['Narsis, Guild of Mages']})
+        guild = items['Narsis, Guild of Mages']
+        self.assertEqual(guild['type'], cells.CELLS_TYPE)
+        self.assertEqual(guild['meta'], {'layer': 'tr', 'key': 'cells:Narsis, Guild of Mages',
+                                         'english': 'Narsis, Guild of Mages', 'cell': 'interior'})
+        self.assertEqual(guild['parts'], [{'en': 'Guild of Mages', 'es': ['Gremio de Magos']}])
+        self.assertIn('Balmora, Gremio de Magos', [n['es'] for n in guild['applied_names']])
+        self.assertEqual(guild['context'], {
+            'kind': 'interior', 'doors_in': ['Narsis, exterior 1,2 (TR Region)'],
+            'npcs': [{'id': 'ann', 'name': 'Ann', 'sex': 'female', 'class': 'Mage'}]})
+
+    def test_a_site_stays_in_one_chunk_until_it_outgrows_one(self) -> None:
+        items = [{'type': cells.CELLS_TYPE, 'en': name} for name in
+                 ('Narsis', 'Narsis, Arena', 'Narsis, Arena: Pit', 'Narsis, Docks', 'Koal Cave')]
+        self.assertEqual(set(cells.sites(items, 5).values()), {'Narsis', 'Koal Cave'})
+        cut = cells.sites(items, 3)
+        self.assertEqual(cut['Narsis, Arena'], cut['Narsis, Arena: Pit'])
+        self.assertNotEqual(cut['Narsis, Arena'], cut['Narsis, Docks'])
+
+    def test_a_dry_run_judges_the_parts_its_answers_touch(self) -> None:
+        good = {'Narsis, Guild of Mages': 'Narsis, Gremio de Magos', 'Halit Mine': 'Mina Halit'}
+        code, said = self.apply(self.answered(good), '--dry-run')
+        self.assertEqual(code, 0, said)
+        # Untranslated "Narsis, Lower Level" shows English yet fails nothing:
+        # it is no answer of this batch.
+        match = run_loop.DRY_LINE.search(said)
+        assert match is not None, said
+        self.assertEqual(match.group(1, 2), ('2', '0'))
+        self.assertFalse(self.tree.place('tr', 'cell-names').exists())
+        code, said = self.apply(self.answered({**good, 'Narsis, Lower Level':
+                                               'Narsis, Nivel Bajo'}), '--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn("the part 'Lower Level' shows 'Nivel Bajo'", said)
+
+    def test_two_cells_shown_alike_and_a_rationale_fail(self) -> None:
+        code, said = self.apply(self.answered({'Halit Mine': 'Mina Abaelun'}), '--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn('shown', said)
+        code, said = self.apply(self.answered({'Halit Mine': 'Mina Halit'}, rationale='why'),
+                                '--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn('no note', said)
+
+    def test_apply_writes_sorted_rows_and_an_english_answer_deletes_one(self) -> None:
+        answers = {'Narsis, Guild of Mages': 'Narsis, Gremio de Magos',
+                   'Narsis, Lower Level': 'Narsis, Nivel Inferior', 'Halit Mine': 'Mina Halit',
+                   "Fevil's House": 'Casa de Fevil', 'TR Region': 'Región de TR'}
+        path = self.answered(answers)
+        self.assertEqual(self.apply(path)[0], 0)
+        body = [line for line in self.table().splitlines() if not line.startswith('#')]
+        self.assertEqual(body, [f'{en}\t{answers[en]}' for en in sorted(answers)])
+        self.assertIn('TR (es).cel', self.table())
+        code, said = self.apply(path)
+        self.assertIn('0 cells in the table of tr, 5 no-ops', said)
+        # The whole chain now passes the gate the dry run stands for.
+        self.assertEqual(self.quiet(cell_names.main, ['check', '--layer', 'tr'])[0], 0)
+        code, said = self.apply(self.answered({'Halit Mine': 'Halit Mine'}))
+        self.assertEqual(code, 0, said)
+        self.assertNotIn('Halit Mine', self.table())
+
+    def test_a_batch_mixing_cells_and_records_is_refused(self) -> None:
+        path = self.dir / 'mixed.json'
+        path.write_text(json.dumps([{'type': cells.CELLS_TYPE, 'id': 'Halit Mine'},
+                                    {'type': 'Npc', 'id': 'ann'}]), encoding='utf-8')
+        code, said = self.apply(path, '--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn('holds nothing else', said)
+
+    def test_prewrite_drafts_from_the_rows_and_names_what_it_left(self) -> None:
+        items = self.extracted('--no-context')
+        chunk = self.dir / 'batches' / 'c.000.json'
+        chunk.write_text(json.dumps(items), encoding='utf-8')
+        self.assertEqual(self.quiet(cells.main, ['prewrite', '--layer', 'tr', str(chunk)])[0], 0)
+        drafts = {e['id']: e for e in json.loads(
+            chunk.with_name('c.000.out.json').read_text(encoding='utf-8'))}
+        self.assertEqual(drafts['Narsis, Guild of Mages']['es_new'], 'Narsis, Gremio de Magos')
+        self.assertEqual(drafts['Halit Mine']['es_new'], 'Mina Halit')
+        self.assertEqual(drafts["Fevil's House"]['es_new'], 'Casa de Fevil')
+        self.assertIn('kept English as a name', drafts['Narsis']['note'])
+        # A writer's file is never replaced unasked.
+        self.assertEqual(self.quiet(cells.main, ['prewrite', '--layer', 'tr', str(chunk)])[0], 1)
+
+    def test_a_pattern_takes_a_name_not_a_word_the_rows_translate(self) -> None:
+        drafter = cells.Drafter(CORE_ROWS)
+        self.assertEqual(drafter.draft('Abandoned Mine').open, ['Abandoned Mine'])
+        self.assertEqual(drafter.draft("Ulemis' House").spanish, 'Casa de Ulemis')
+        # "Guard" is no match inside "Guardia".
+        self.assertNotIn(('', 'tower'), cells.Drafter({'Guard Tower': 'Torre de Guardia',
+                                                       'Old Tower': 'Torre de Guardiana'}).templates)
+
+
+if __name__ == '__main__':
+    unittest.main()

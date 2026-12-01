@@ -8,7 +8,11 @@ the strings, so a list is never older than the store:
   list     the strings of chosen kinds (tools/mods/store.py#kind_of: name,
            description, book, literal, setting, rank, line, ...), record
            types and reasons, as a TSV that `batch extract` reads
-           (`--layer <mod layer>`), or with --counts their counts. The
+           (`--layer <mod layer>`), or with --counts their counts. The kind
+           `cell`, which lists alone, gives the interiors, named exteriors
+           and regions the layer's English mod adds, reason `new` with no
+           row of the layer's cell-names table and `own` with one
+           (tools/mods/cells.py#listing); no generator runs. The
            reasons are short names: new (no core partner), changed (the
            English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
@@ -39,7 +43,8 @@ the strings, so a list is never older than the store:
            chunk holds at most CHUNK items and stops at a size budget
            (tools/mods/batch.py#packed), so the whole selection is
            extracted before the chunks are cut; a chunk's number holds
-           only for one store state, so prepare each run fresh. The
+           only for one store state, so prepare each run fresh. A site's
+           cells stay in one chunk (tools/mods/cells.py#sites). The
            names a `names` row decides count once per name and kind, as
            `batch extract` gives them one item (tools/mods/batch.py).
 
@@ -61,7 +66,8 @@ import sys
 from typing import Any
 
 from tools.layout import Tree, tree
-from tools.mods import generate, names as mod_names, source as mod_source, store as mod_store
+from tools.mods import (cells, generate, names as mod_names, source as mod_source,
+                        store as mod_store)
 from tools.mods.renames import MapError, Maps
 from tools.tree import align
 
@@ -124,15 +130,33 @@ def selected(layout: Tree, layer: str, selection: Selection) -> list[generate.Re
 
 
 def tsv(items: list[generate.Resolved]) -> str:
-    lines = ['# The visible strings of a mod layer (tools/mods/strings.py)',
-             '# ' + '\t'.join(COLUMNS)]
+    rows: list[dict[str, str]] = []
     for item in items:
         row = item.row()
-        values = [row['record'], row['key'], row['type'], row['id'], row['topic'], row['field'],
-                  kind(item), REASONS.get(item.status, item.status), row['english'],
-                  row['core_en'] or '', row['core_es'] or '']
-        lines.append('\t'.join(align.esc(str(v)) for v in values))
+        rows.append({**{c: str(row[c]) for c in COLUMNS[:6]}, 'english': str(row['english']),
+                     'core_en': str(row['core_en'] or ''), 'core_es': str(row['core_es'] or ''),
+                     'kind': kind(item), 'reason': REASONS.get(item.status, item.status)})
+    return tsv_of(rows)
+
+
+def tsv_of(rows: list[dict[str, str]]) -> str:
+    """The list TSV of rows keyed by COLUMNS."""
+    lines = ['# The visible strings of a mod layer (tools/mods/strings.py)',
+             '# ' + '\t'.join(COLUMNS)]
+    lines += ['\t'.join(align.esc(row[c]) for c in COLUMNS) for row in rows]
     return '\n'.join(lines) + '\n'
+
+
+def cell_rows(layout: Tree, layer: str, selection: Selection) -> list[dict[str, str]] | None:
+    """The layer's own cells as list rows when the selection's kinds are
+    `cell` (tools/mods/cells.py#listing), else None: cells are no generated
+    string, so they list alone."""
+    if cells.KIND not in selection.kinds:
+        return None
+    if selection.kinds != {cells.KIND}:
+        raise ValueError(f'the kind {cells.KIND} lists alone: a cell is a row of the '
+                         'cell-names table, not a string')
+    return cells.listing(cells.load_chain(layout, layer), selection.reasons, selection.types)
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -212,19 +236,26 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     """Extract chunks first..last of the selection as batches named
     `<prefix>`, and print their paths as tools/runs/make_units.sh does."""
     from tools.mods import batch as mod_batch
-    items = once_per_name(selected(layout, args.layer, selection_of(args)))
+    selection = selection_of(args)
+    listed = cell_rows(layout, args.layer, selection)
+    text = (tsv_of(listed) if listed is not None
+            else tsv(once_per_name(selected(layout, args.layer, selection))))
     report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
     report.parent.mkdir(parents=True, exist_ok=True)
-    report.write_text(tsv(items), encoding='utf-8')
+    report.write_text(text, encoding='utf-8')
+    rows = read_tsv(report)
     # Where a chunk ends depends on its items' size, so every selected
     # string is extracted before chunks first..last are cut (plan/261126-1044/FU27).
-    pieces = mod_batch.packed(mod_batch.items_for(layout, args.layer, read_tsv(report)), CHUNK)
+    # A site's cells stay in one chunk (tools/mods/cells.py#sites).
+    made = mod_batch.items_for(layout, args.layer, rows)
+    together = cells.sites(made, CHUNK)
+    pieces = mod_batch.packed(mod_batch.gathered(made, together), CHUNK, together)
     chosen = pieces[args.first - 1:args.last]
     out = layout.root / 'tmp' / 'batches' / f'{args.prefix}.json'
     for old in out.parent.glob(f'{args.prefix}.[0-9][0-9][0-9].json'):
         old.unlink()
     chunks = mod_batch.write_pieces(out, [item for piece in chosen for item in piece], chosen)
-    print(f'strings: {len(items)} selected in {len(pieces)} chunks, '
+    print(f'strings: {len(rows)} selected in {len(pieces)} chunks, '
           f'{sum(map(len, chosen))} items in chunks {args.first}..{args.last} -> {out}')
     if not chunks:
         print('no chunks: nothing selected')
@@ -258,9 +289,15 @@ def main(argv: list[str] | None = None) -> int:
         args.layer = layout.layer(args.layer).id
         if args.command == 'units':
             return units(layout, args)
+        listed = (cell_rows(layout, args.layer, selection_of(args))
+                  if args.command == 'list' else None)
         if args.command == 'review':
             text = json.dumps(review_items(resolve(layout, args.layer)), indent=1,
                               ensure_ascii=False) + '\n'
+        elif listed is not None:
+            text = ('\n'.join(f'cell\t{t}\t{r}\t{n}' for (t, r), n in sorted(Counter(
+                (row['type'], row['reason']) for row in listed).items())) + '\n'
+                    if args.counts else tsv_of(listed))
         elif args.counts:
             text = '\n'.join(counts(selected(layout, args.layer, selection_of(args)))) + '\n'
         else:

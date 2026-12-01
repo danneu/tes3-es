@@ -136,11 +136,18 @@ A pass that edits many records against a written spec runs on
    extract, and `just families-check` on the chunks shows each item of an
    approved family got its term (TOOL-0667). `batch-extract ... --together
    <tsv>` of (group, English) rows keeps each group, such as a book
-   series, in one chunk (TOOL-0668).
+   series, in one chunk (TOOL-0668). A mod layer's cell names are a wave
+   of their own (`--kinds cell`, which lists alone and runs no
+   generator): one `cells` item per cell its English mod adds, each site
+   in one chunk, whose answer becomes a row of the layer's `cell-names`
+   table, or none when it keeps the English. `python3 -m tools.mods.cells
+   prewrite --layer <layer> <chunks>` drafts their `.out.json` from the
+   chain's rows for a `prewritten: true` run (TOOL-0686).
 3. The workflow sends each chunk to a writer, then to an Opus verifier,
    which fixes clear defects and reports disputes. Both run the batch dry
    run, which on a mod layer also fails a name wider than its list
-   (TOOL-0666). Where a script already
+   (TOOL-0666) and holds a cell batch's rows to the `cell-names` gate on
+   the cells it answers (TOOL-0686). Where a script already
    wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass
    `prewritten: true` and only the verifiers run. A workflow edited in
    this session runs from its file (`scriptPath`): a launch by name runs

@@ -298,7 +298,8 @@ FIELD_RE = re.compile(r"^([A-Za-z_]+)(?:\[(\d+)\])?$")
 
 # Fields whose value is an identifier the engine matches on: a topic rename
 # goes through rename_topic.py and a cell's shown name is a cell-names.tsv
-# row (DEC-0634), never a batch edit.
+# row (DEC-0634), never a record edit: a mod layer's `cells` batch writes
+# the row (tools/mods/cells.py).
 ID_FIELDS = {"id"}
 
 FieldIdentity: TypeAlias = tuple[str, str, str, str]

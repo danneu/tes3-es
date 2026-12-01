@@ -39,7 +39,7 @@ problem kinds `part` and `stale`.
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, field
 
 from tools.layout import Tree
@@ -75,13 +75,17 @@ def parts(name: str) -> list[str]:
 Hit = tuple[Cell, str, keeps.Key | None]
 
 
-def judge(cells: Sequence[Cell], layer: str, kept: dict[str, keeps.Keeps]) -> Judgment:
+def judge(cells: Sequence[Cell], layer: str, kept: dict[str, keeps.Keeps],
+          only: Collection[str] | None = None) -> Judgment:
     """The layer's part problems and stale keep rows over the chain's
     `cells`, every cell of an ancestor of `layer` or of `layer` itself, in
     chain order, and each layer's keep rows (`kept`, by layer; a layer with
     none may be missing). Each ancestor's forms come from the rule its own
     gate applies (`settle`), so a child is held to what the ancestors' gates
-    leave. Only `layer`'s own rows are judged stale."""
+    leave. Only `layer`'s own rows are judged stale. With `only` (folded
+    English parts), only those parts of the layer are judged and no row is
+    judged stale: a batch's dry run judges what its rows touch
+    (tools/mods/cells.py#judge)."""
     out = Judgment()
     # Layer -> folded English part -> [(cell, Spanish part, kept row or None)].
     hits: dict[str, dict[str, list[Hit]]] = {}
@@ -108,6 +112,8 @@ def judge(cells: Sequence[Cell], layer: str, kept: dict[str, keeps.Keeps]) -> Ju
             above.setdefault(low, set()).update(es for _c, es, row in settled if row is None)
     used: set[keeps.Key] = set()
     for low, found in sorted(hits.get(layer, {}).items()):
+        if only is not None and low not in only:
+            continue
         ancestry = above.get(low, set())
         found = settle(found, ancestry)
         # A row is used exactly when dropping it would raise a finding: the
@@ -129,7 +135,7 @@ def judge(cells: Sequence[Cell], layer: str, kept: dict[str, keeps.Keeps]) -> Ju
             detail += f"; the ancestors show {', '.join(map(repr, sorted(ancestry)))}"
         out.problems.append(Problem("part", repr(judged[0][0].english), detail))
     rows = kept.get(layer)
-    if rows is not None:
+    if rows is not None and only is None:
         out.problems += [Problem("stale", row.where(), f"{row.shown()} excuses no part")
                          for row in rows.stale(used)]
     return out
@@ -165,12 +171,23 @@ def read_keeps(layout: Tree, layer: str) -> keeps.Keeps:
 
 def chain_cells(layout: Tree, layer: str, english: Sequence[dict[str, object]],
                 mod: Sequence[dict[str, object]] | None) -> list[Cell]:
-    """Every cell of the layer's chain with its owner and shown name: the
+    """Every cell of the layer's chain with its owner and shown name
+    (`chain_names`), as the chain's tables show it."""
+    from tools.tree import cell_table
+    found = chain_names(layout, layer, english, mod)
+    shown = cell_table.shown_names(layer, [name for _owner, name in found])
+    return [Cell(owner, name, value) for (owner, name), value in zip(found, shown)]
+
+
+def chain_names(layout: Tree, layer: str, english: Sequence[dict[str, object]],
+                mod: Sequence[dict[str, object]] | None) -> list[tuple[str, str]]:
+    """(owner, English name) of every cell of the layer's chain: the
     masters' (`english`, in load order), then each mod ancestor's English
     mod's, then the layer's own English mod's (`mod`). Each name belongs to
-    the first that names it, folded."""
+    the first that names it, folded. Apart from `chain_cells` so a batch
+    can show the names through rows it has not written yet."""
     from tools.mods import source as mod_source
-    from tools.tree import cell_names, cell_table
+    from tools.tree import cell_names
     owners: list[tuple[str, Iterable[str]]] = [(layout.root_id, [
         *cell_names.unnamed_names(english).values(),
         *cell_names.cells(english).named().values()])]
@@ -185,8 +202,7 @@ def chain_cells(layout: Tree, layer: str, english: Sequence[dict[str, object]],
             if name.lower() not in seen:
                 seen.add(name.lower())
                 found.append((owner, name))
-    shown = cell_table.shown_names(layer, [name for _owner, name in found])
-    return [Cell(owner, name, value) for (owner, name), value in zip(found, shown)]
+    return found
 
 
 def check(layout: Tree, layer: str, english: Sequence[dict[str, object]],

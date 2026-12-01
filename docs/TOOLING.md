@@ -1956,3 +1956,11 @@ Rule: Every load of a mod layer's chain pauses the cyclic collector while it bui
 Why: A one-shot tamriel-rebuilt generate spent 20 s of 61 s in collections. Paused, it took 41.6–43.3 s against 59.9–61.6 s, with byte-identical outputs; peak memory rose from 5.2 GB to 6.5 GB, the cycles the load leaves until it ends.
 
 Rejected: pausing the pack and the mod-source check (0.01 s and 1.9 s of collection, no full pass); breaking the load's cycles first (caught MapErrors keep their frames; worth doing, a larger change).
+
+## TOOL-0686. A mod layer's cell names run as batches (2026-12-01, plan/261126-1044/C15, extends TOOL-0635)
+
+Rule: `strings list --kinds cell` lists the cells a mod layer's English mod adds, with no generator run. `batch extract` gives each a `cells` item with the chain's part forms, related rows, terms, doors and NPCs, each site in one chunk (`tools/mods/cells.py`); `cells prewrite` drafts `.out.json` from the rows' forms and patterns. `batch apply` writes the layer's `cell-names` rows, none for an English answer. Its dry run holds the table to the gate's rules, save findings it had before, and the part rule to the batch's cells among those with a row or an answer.
+
+Why: C15 sends Mainland's 3,959 cells through the workflow, whose verifier needs a dry run; nothing extracted or applied cells.
+
+Rejected: hand-built chunks (no dry run); judging every cell, which fails each batch on cells no wave reached; store records (the table is the source, TOOL-0635).

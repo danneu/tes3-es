@@ -82,7 +82,7 @@ both tamriel-rebuilt and tamriel-rebuilt-factions. Each header's author
 is over the header's 32 bytes, so each layer needs a `[mod] author` as
 pfp's has. `cell-names` holds each cell name part to its chain's Spanish
 (TOOL-0650); Mainland's 68 shared parts wait for
-plan/261126-1044/C15's rows. The TR set loads after PfP and before
+C15's cell batches (TOOL-0686). The TR set loads after PfP and before
 Expansion Delay (TOOL-0655, TOOL-0658). The TR set's
 `layer-clash` finds 20 clashes, none with a verdict yet: TD with PfP on 10 lines and 2 factions, TD with
 Expansion Delay on 4 Solstheim lines, Factions with PfP on 2 lines and 2

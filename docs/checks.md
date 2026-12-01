@@ -119,7 +119,10 @@ and **Rule** (the log entry that holds the why).
   ways, or one way no ancestor shows while one shows the part, fails; a
   cell split otherwise in Spanish is counted, not judged
   (`tools/tree/cell_parts.py`). A mod layer with no table has only its
-  parts judged.
+  parts judged. A mod layer's `cells` batch (`tools/mods/cells.py#judge`)
+  holds the rows it would write to these rules in its dry run: the whole
+  table's, save findings it had before, and the part rule on the parts of
+  its own cells, among the cells that have a row or an answer.
 - Report: the log counts the cells split otherwise.
 - Fix: edit the row; a rename is a row edit, never a record edit
   (DEC-0634). A `part` finding takes the part the chain shows.
@@ -130,7 +133,7 @@ and **Rule** (the log entry that holds the why).
   forms the ancestors show, the one most of the layer's cells show; if
   they show the part but none of those forms, every row is needed; if
   they do not show it, the layer's commonest (`cell_parts.py#settle`).
-- Rule: TOOL-0630, TOOL-0635, TOOL-0650.
+- Rule: TOOL-0630, TOOL-0635, TOOL-0650, TOOL-0686.
 
 ### `typecheck`
 

@@ -17,7 +17,8 @@ workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `tools.mods.strings units` instead: the strings `--kinds`, `--types` and
 `--reasons` select, chunks first..last (1-based, cut by item count and
 size, tools/mods/batch.py#packed), named
-after the prefix; the run's units are its chunks. That file is
+after the prefix; the run's units are its chunks (with `--kinds cell`, a
+layer's cell names, tools/mods/cells.py). That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 
 `finish` reads that file, or the chunk paths it is given in its place, and
@@ -247,9 +248,11 @@ def merge_results(journals: Sequence[Path], root: Path) -> dict[str, JsonObject]
 
 # --- finish: files --------------------------------------------------------
 
+# The table a batch's rows go to: links.tsv, or a cell batch's cell-names.tsv
+# (tools/mods/cells.py#judge).
 DRY_LINE = re.compile(r'^batch apply: (\d+) items would change, (\d+) no-ops, '
-                      r'(\d+) warnings, links\.tsv -(\d+) \+(\d+) rows \(dry run\)$',
-                      re.M)
+                      r'(\d+) warnings, (?:links|cell-names)\.tsv -(\d+) \+(\d+) rows '
+                      r'\(dry run\)$', re.M)
 
 
 @dataclass

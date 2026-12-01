@@ -269,6 +269,7 @@ cites.
 - `run finish` dry-runs every chunk in one `batch apply-each` process and applies them in one more; on a mod layer the parent's maps and English source load once, the layer's own state after each file that wrote; its check set reuses unchanged results. (TOOL-0675)
 - A batch session's load runs with the cyclic collector paused; the generator emits a Cell, PathGrid or flat record as the source's own object, which no reader may change. (TOOL-0683)
 - A one-shot mod build generates with the cyclic collector paused, through the helper a batch session's load uses. (TOOL-0685)
+- A mod layer's cell names are batches: `strings list --kinds cell`, one `cells` item per cell with a site per chunk, `cells prewrite` drafts, and apply writes `cell-names` rows, its dry run judging the rows and parts the batch touches. (TOOL-0686)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)
 - `bookart` fails a map label leaving the original's canvas; drawing refuses one. (TOOL-0540)
 - `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. danmw-inspect's stderr warnings go to the check's log, never failing it. (TOOL-0565, TOOL-0583)

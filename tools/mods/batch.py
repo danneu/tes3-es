@@ -59,7 +59,9 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          an item on a name carries `applied_names`: the names the layer's
          chain already shows in Spanish that it builds on or shares a rare
          word with, each with one record's type and id
-         (tools/mods/applied.py, `add_applied`, TOOL-0670).
+         (tools/mods/applied.py, `add_applied`, TOOL-0670). A list of
+         cells (`strings list --kinds cell`) gives `cells` items instead,
+         each site's cells kept in one chunk (tools/mods/cells.py).
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -89,7 +91,10 @@ apply    writes each item's `es_new` into the layer's store
          TOOL-0654). A file whose items carry verifiers' player-sex
          verdicts is refused outside `just run finish`, as core's is
          (tools/edit/batch.py#refuses_verdicts). The dry run prints the diffs, the review rows it would
-         delete and the summary line `just run finish` reads.
+         delete and the summary line `just run finish` reads. A file of
+         `cells` items writes rows of the layer's cell-names table
+         (tools/mods/cells.py#judge) and runs no generator; a file mixing
+         them with other items is refused.
 """
 from __future__ import annotations
 
@@ -107,7 +112,7 @@ from tools.checks import typography
 from tools.edit import batch as edit_batch
 from tools.links import linkmap
 from tools.layout import Tree, tree
-from tools.mods import (applied, generate, names as mod_names, repin as mod_repin,
+from tools.mods import (applied, cells, generate, names as mod_names, repin as mod_repin,
                         source as mod_source, store as mod_store, strings as mod_strings,
                         widths as mod_widths)
 from tools.mods.renames import MapError, Maps
@@ -486,6 +491,9 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
     `together`, each group's items sit together (`gathered`) and no chunk
     cuts a group."""
     items = items_for(layout, layer, rows, context, types, limit)
+    # Each site's cells sit together (tools/mods/cells.py#sites); a group
+    # of `together` names wins.
+    together = {**cells.sites(items, chunk), **(together or {})}
     if together:
         items = gathered(items, together)
     chunks = write_items(out, items, chunk, together)
@@ -496,8 +504,15 @@ def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Pat
 
 def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: bool = True,
               types: set[str] | None = None, limit: int | None = None) -> list[dict[str, Any]]:
-    """Items for the strings the rows name, fresh, in the rows' order."""
+    """Items for the strings the rows name, fresh, in the rows' order; a
+    list of cells gives `cells` items (tools/mods/cells.py), with no
+    generator run."""
     name = layout.layer(layer).id
+    listed = {row.get('kind') == cells.KIND for row in rows}
+    if True in listed:
+        if False in listed:
+            raise ValueError('a strings list of cells holds nothing else')
+        return cells.items_for(layout, name, rows, context, types, limit)
     parent = layout.layer(name).parent or ''
     maps = Maps(layout, name)
     made = mod_strings.generated(layout, name, maps)
@@ -994,6 +1009,7 @@ class Session:
         self.maps: Maps | None = None
         self.english: mod_source.Source | None = None
         self.loaded: Loaded | None = None
+        self.cells: cells.Chain | None = None
 
     def state(self) -> Loaded:
         if self.loaded is None:
@@ -1010,6 +1026,17 @@ class Session:
         if not isinstance(items, list):
             print(f'batch: {args.batch}: not a list of items', file=sys.stderr)
             return 1
+        kind = cells.is_cells(items)
+        if kind is None:
+            print(f'batch: {args.batch}: a batch of `cells` items holds nothing else',
+                  file=sys.stderr)
+            return 1
+        if kind:
+            # A cell batch writes only the layer's table, which each judgment
+            # reads again, so its chain loads once and no generator runs.
+            if self.cells is None:
+                self.cells = cells.load_chain(self.layout, self.layer)
+            return cells.judge(items, self.cells, args)[0]
         try:
             code, wrote = judge(items, self.state(), args)
         except BaseException:
