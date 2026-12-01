@@ -1868,3 +1868,35 @@ Rule: the unseen guard lets a kept record stand in a cell itself when its mesh i
 Why: the owner widened DEC-0662 to Mainland's placed editor markers and pinned developer notes (2026-11-30). Their result scripts name the markers in comments beside PositionCell.
 
 Rejected: reading each mesh at build time, which ties the build to the mod's data files; excusing a hidden holder, which a script may still open.
+
+## TOOL-0675. `run finish` judges a run's chunks in one process (2026-11-30, extends TOOL-0345)
+
+Rule: `just run finish` dry-runs every chunk in one `batch apply-each` and applies them in one more (`tools/edit/batch.py#apply_each`), each file's verdict and output in its own section. On a mod layer the parent's maps and the English source load once, and the layer's own state reloads after each file that wrote (`tools/mods/batch.py#Session`), so each file is judged as a separate process would judge it. The check set after apply reuses unchanged results (`tools/runs/run_loop.py#check_cmd`, TOOL-0440).
+
+Why: each chunk's process ran the generator, read the English source three times and deep-copied every cell: about 47 s of CPU per Mainland names chunk, twice with `--apply`. Ten chunks: 472 s CPU before, 34 s after.
+
+Rejected: caching a passed dry run keyed on its inputs (a sequential apply changes every later chunk's inputs); a full `just check` in finish followed by check-quick before the commit.
+
+## TOOL-0676. A draft layer's checks reuse with their exit code (2026-11-30)
+
+Rule: A draft layer's check that ended with a parsed summary is stored like a pass, whatever its exit code. Its entry keeps that exit code, and a reuse reports it (`tools/checks/runner.py#Pool.run`, `tools/checks/cache.py#store`).
+
+Why: Draft checks exit 1 on findings, which gate nothing, yet they reran every time: 11 tamriel-rebuilt checks, both load-orders 170–525 s. Warm `check-quick tamriel-rebuilt` went from 446 s to 74 s.
+
+Rejected: replaying exit 0 for every reused row, because a layer leaving draft would pass on a stored failure.
+
+## TOOL-0677. A run rebuilds the records it reads, not plugins it does not pack (2026-11-30)
+
+Rule: A run checks plugin staleness only for layers whose pack job it runs, and rebuilds the stale records of every layer it builds (`tools/checks/runner.py#Rebuild`).
+
+Why: A mod layer's run reads the records of pfp and similar layers, never their plugin files. Planning their pack made a stale core stop tamriel-rebuilt runs.
+
+Rejected: adding the pack jobs, because they build plugin files no check of the run reads.
+
+## TOOL-0678. Scratch folders are no input (2026-11-30)
+
+Rule: Paths under a folder that the job's own process made with `tempfile.mkdtemp` are not inputs. `dream_archivetool` is a declared program of `build`, and the errata build's outputs are not `build`'s (`tools/checks/cache.py#manifest`).
+
+Why: A `mkdtemp` folder is new by construction, so it holds only what the job put there. These were three of `build`'s four reasons to store nothing; the fourth (`build` lists out/core while other jobs write there) is open.
+
+Rejected: treating folders made by `os.mkdir` the same way, because such a folder may already have existed and held inputs.
