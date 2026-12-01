@@ -59,7 +59,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), takes each
          an item on a name carries `applied_names`: the names the layer's
          chain already shows in Spanish that it builds on or shares a rare
          word with, each with one record's type and id
-         (tools/mods/applied.py, `add_applied`, TOOL-0670). A list of
+         (tools/mods/applied.py, `add_applied`, TOOL-0670), and
+         `cell_rows`: the cells it relates to, each with the name the
+         chain shows (tools/mods/cells.py#CellRows, `add_cell_rows`,
+         TOOL-0695). A list of
          cells (`strings list --kinds cell`) gives `cells` items instead,
          each site's cells kept in one chunk (tools/mods/cells.py).
 apply    writes each item's `es_new` into the layer's store
@@ -575,6 +578,7 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
     if context:
         add_audience(name, items)
         add_applied(items, made, maps, source)
+        add_cell_rows(layout, name, items, maps, pinned.records)
     if grouped or missing:
         print('batch extract: ' + ', '.join(
             ([f'{len(grouped)} items are shared names'] if grouped else [])
@@ -604,6 +608,27 @@ def add_applied(items: list[dict[str, Any]], made: generate.Generated, maps: Map
         found = index.related(kind, item['en'])
         if found:
             item['applied_names'] = [name.shown() for name in found]
+
+
+def add_cell_rows(layout: Tree, layer: str, items: list[dict[str, Any]], maps: Maps,
+                  mod: Sequence[Record]) -> None:
+    """Give each name item `cell_rows`: the cells it relates to, each with
+    the name the layer's chain shows for it (tools/mods/cells.py#CellRows,
+    TOOL-0695). A `names` item's records, or the item's own record, are
+    the ones whose locks and placements count. The masters' and the
+    ancestors' records are the ones the maps loaded already."""
+    rows: cells.CellRows | None = None
+    for item in items:
+        if item['field'] != mod_names.FIELD:
+            continue
+        if rows is None:
+            rows = cells.cell_rows(layout, layer, mod,
+                                   [found.records for found in maps.english_files])
+        ids = [str(rec['id']) for rec in item['records']] if 'records' in item \
+            else [str(item['id'])]
+        found = rows.of(item['en'], ids)
+        if found:
+            item['cell_rows'] = found
 
 
 def add_audience(layer: str, items: list[dict[str, Any]]) -> None:

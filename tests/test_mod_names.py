@@ -934,6 +934,41 @@ class ChainTests(test_mod_chain.Chain):
             mod_batch.extract_items(self.tree, 'tr', rows, out, None, context=False)
         self.assertNotIn('applied_names', json.loads(out.read_text())[0])
 
+    def test_a_name_item_shows_the_cell_rows_it_relates_to(self) -> None:
+        """Why it exists: C14's keys and banners had to follow their cells'
+        Spanish names, and a scratch script gave the items the rows by hand
+        (TOOL-0695). TR's key opens a door of its hall into its vault, which
+        has a row; its banner hangs in TD's hall, which has none."""
+        layout.write_layer(self.root, 'tr', 'td', [], [], mod=test_mod_chain.TR, draft=True)
+        self.tree = layout.Tree(self.root)
+        hall =fx.interior('Narsis Hall', [])
+        hall['references'] = [{'id': 'door', 'refr_index': 1, 'translation': [0.0, 0.0, 0.0],
+                               'key': 'TR_Key', 'destination': {'cell': 'Narsis Vault'}}]
+        source = test_mod_chain.tr_source()
+        next(rec for rec in source if rec.get('name') == 'TD Hall')['references'].append(
+            {'id': 'tr_banner', 'refr_index': 7, 'translation': [1.0, 0.0, 0.0]})
+        self.put('tr', source + [
+            thing('tr_key', 'Vault Key', 'MiscItem'), thing('tr_banner', 'Narsis Banner'),
+            hall, fx.interior('Narsis Vault', [])], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=test_mod_chain.NEWS)])
+        write(self.tree.place('tr', 'cell-names'), 'Narsis Vault\tBóveda de Narsis\n')
+        self.build('td')
+        rows = [{'key': f'{kind}:{rid}', 'field': 'name', 'english': english}
+                for kind, rid, english in (('MiscItem', 'tr_key', 'Vault Key'),
+                                           ('Container', 'tr_banner', 'Narsis Banner'))]
+        out = self.root / 'batch.json'
+        with patch('tools.terms.glossary.term_reasons', lambda *_a: []), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            mod_batch.extract_items(self.tree, 'tr', rows, out, None)
+        key, banner = json.loads(out.read_text())
+        self.assertEqual(key['cell_rows'], [
+            {'cell': 'Narsis Vault', 'es': 'Bóveda de Narsis', 'why': 'opens'},
+            {'cell': 'Narsis Hall', 'es': None, 'why': 'lock is in', 'note': 'own cell, no row'}])
+        self.assertEqual(banner['cell_rows'], [
+            {'cell': 'Narsis Vault', 'es': 'Bóveda de Narsis', 'why': 'shares narsis'},
+            {'cell': 'TD Hall', 'es': None, 'why': 'placed in', 'note': 'no row in the chain'}])
+
 
 # Chain's own tests run in tests/test_mod_chain.py, not again here.
 for _name in [n for n in vars(test_mod_chain.Chain) if n.startswith('test_')]:

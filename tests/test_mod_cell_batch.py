@@ -415,5 +415,35 @@ class CellBatch(unittest.TestCase):
                                                        'Old Tower': 'Torre de Guardiana'}).templates)
 
 
+class CellRows(unittest.TestCase):
+    """The cell rows a name item relates to (TOOL-0695), on rows alone."""
+
+    def test_locks_come_first_then_the_rarest_words_then_placements(self) -> None:
+        shown = {'Narsis, Vault': 'Narsis, Bóveda', 'Narsis, Hall': 'Narsis, Sala',
+                 **{f'Mine {n}': f'Mina {n}' for n in range(cells.ROW_RARE + 1)}}
+        lockless = dict(fx.interior('Narsis, Hall', ['banner']))
+        lockless['references'] += [{'id': 'chest', 'key': 'key', 'refr_index': 2},
+                                   {'id': 'door', 'key': 'KEY', 'refr_index': 3,
+                                    'destination': {'cell': 'Narsis, Vault'}}]
+        rows = cells.CellRows(shown, {"Fevil's Shack": 'a name'}, {'Halit Mine'},
+                              [lockless, fx.interior('Halit Mine', ['banner'])])
+        self.assertEqual(rows.of('Key to the Vault', ['Key']), [
+            {'cell': 'Narsis, Hall', 'es': 'Narsis, Sala', 'why': 'opens a lock in'},
+            {'cell': 'Narsis, Vault', 'es': 'Narsis, Bóveda', 'why': 'opens'}])
+        # "Mine" is in more rows than ROW_RARE, so relates nothing; the
+        # cells sharing the most rare words win, a kept row among them.
+        self.assertEqual(rows.of("Fevil's Narsis Mine Banner", ['banner']), [
+            {'cell': "Fevil's Shack", 'es': "Fevil's Shack", 'why': 'shares fevil',
+             'kept': 'a name'},
+            {'cell': 'Narsis, Hall', 'es': 'Narsis, Sala', 'why': 'shares narsis'},
+            {'cell': 'Narsis, Vault', 'es': 'Narsis, Bóveda', 'why': 'shares narsis'},
+            {'cell': 'Halit Mine', 'es': None, 'why': 'placed in', 'note': 'own cell, no row'}])
+        self.assertEqual(rows.of('Narsis Hall Banner', []),
+                         [{'cell': 'Narsis, Hall', 'es': 'Narsis, Sala',
+                           'why': 'shares hall, narsis'}])
+        self.assertEqual(len(rows.of('Narsis', [])), 2)
+        self.assertEqual(rows.of('Iron Dagger', ['dagger']), [])
+
+
 if __name__ == '__main__':
     unittest.main()

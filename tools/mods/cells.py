@@ -1013,6 +1013,136 @@ def write_kept(chain: Chain, rows: Mapping[str, str]) -> None:
     path.write_text(''.join(line + '\n' for line in [*comments, *body]), encoding='utf-8')
 
 
+# --- the cell rows a name relates to ------------------------------------------------
+
+# Words that relate a name to no cell on their own.
+ROW_STOP: frozenset[str] = frozenset(
+    {'a', 'an', 'and', 'at', 'for', 'in', 'key', 'keys', 'of', 'on', 'the', 'to', 'with'})
+# A word relates a name to the cells that hold it only when at most this
+# many cells of the rows hold it.
+ROW_RARE = 30
+# The most cell rows one item lists, and the most cells one record's
+# placements add.
+ROW_MOST = 10
+PLACED_MOST = 3
+ROW_WORD = re.compile(r"[A-Za-z][A-Za-z'\-]+")
+
+
+def row_words(text: str) -> set[str]:
+    """The lowercased words of `text` that may relate it to a cell: three
+    letters or more, no ROW_STOP, a possessive's "'s" dropped."""
+    out: set[str] = set()
+    for word in ROW_WORD.findall(text):
+        word = re.sub(r"'s$|'$", '', word).lower()
+        if len(word) >= 3 and word not in ROW_STOP:
+            out.add(word)
+    return out
+
+
+class CellRows:
+    """The cells a mod layer's name item relates to, each with the name the
+    chain shows for it (TOOL-0695): the cells a key's locks open, or the
+    cell of the lock when its door leads nowhere, the cell where the
+    lock sits, the cells whose name shares the item's rarest words (ROW_RARE),
+    and the cells where its records are placed (PLACED_MOST each). A key,
+    banner or note then follows its cell's Spanish name. A cell shows its
+    row (`shown`, the chain's rows as `shown_rows` gives them), else its
+    `kept` row's English with that row's note, else no Spanish and why.
+    Locks and placements come from the layer's English mod (`mod`); the
+    words, from the cells with a row or a kept row."""
+
+    def __init__(self, shown: Mapping[str, str], kept: Mapping[str, str],
+                 own: Collection[str], mod: Iterable[Record]) -> None:
+        self.shown = shown
+        self.kept = kept
+        self.own = own
+        # Folded record id -> the first PLACED_MOST cells it is placed in,
+        # in record order. A mod places a million references of a few
+        # thousand ids, so each id is folded once and a list stops growing.
+        self.placed: dict[str, list[str]] = {}
+        # Folded key id -> (cell of the lock, the cell its door leads to).
+        self.locks: dict[str, list[tuple[str, str]]] = {}
+        folded: dict[str, str] = {}
+        for rec in mod:
+            name = str(rec.get('name') or '') if rec.get('type') == 'Cell' else ''
+            if not name:
+                continue
+            for ref in rec.get('references') or ():
+                raw = str(ref.get('id') or '')
+                rid = folded.get(raw)
+                if rid is None:
+                    rid = folded[raw] = engine_fold(raw)
+                cells = self.placed.get(rid)
+                if cells is None:
+                    self.placed[rid] = [name]
+                elif len(cells) < PLACED_MOST and name not in cells:
+                    cells.append(name)
+                if ref.get('key'):
+                    dest = (ref.get('destination') or {}).get('cell') or ''
+                    self.locks.setdefault(engine_fold(str(ref['key'])), []).append(
+                        (name, str(dest)))
+        self.count: Counter[str] = Counter()
+        self.by_word: dict[str, list[str]] = {}
+        for cell in [*shown, *(cell for cell in kept if cell not in shown)]:
+            for word in row_words(cell):
+                self.count[word] += 1
+                self.by_word.setdefault(word, []).append(cell)
+
+    def row(self, cell: str, why: str) -> dict[str, Any]:
+        if cell in self.shown:
+            return {'cell': cell, 'es': self.shown[cell], 'why': why}
+        if cell in self.kept:
+            return {'cell': cell, 'es': cell, 'why': why, 'kept': self.kept[cell]}
+        return {'cell': cell, 'es': None, 'why': why,
+                'note': 'own cell, no row' if cell in self.own else 'no row in the chain'}
+
+    def of(self, english: str, ids: Iterable[str]) -> list[dict[str, Any]]:
+        """The rows of the item whose English is `english` and whose records
+        have the ids `ids`, at most ROW_MOST, in the class doc's order."""
+        ids = [engine_fold(rid) for rid in ids]
+        found: dict[str, dict[str, Any]] = {}
+
+        def add(cell: str, why: str) -> None:
+            if cell and cell not in found and len(found) < ROW_MOST:
+                found[cell] = self.row(cell, why)
+        for rid in ids:
+            for cell, dest in self.locks.get(rid, ()):
+                add(dest or cell, 'opens' if dest else 'opens a lock in')
+                add(cell, 'lock is in')
+        rare = {word for word in row_words(english) if 0 < self.count[word] <= ROW_RARE}
+        score: Counter[str] = Counter()
+        for word in rare:
+            for cell in self.by_word[word]:
+                score[cell] += 1
+        if score:
+            best = max(score.values())
+            for cell, shared in sorted(score.items(), key=lambda pair: (-pair[1], pair[0])):
+                if shared == best:
+                    add(cell, 'shares ' + ', '.join(sorted(rare & row_words(cell))))
+        for rid in ids:
+            for cell in self.placed.get(rid, ()):
+                add(cell, 'placed in')
+        return list(found.values())
+
+
+def cell_rows(layout: Tree, layer: str, mod: Sequence[Record],
+              below: Iterable[Sequence[Record]]) -> CellRows:
+    """The `CellRows` of a mod layer as its build shows them: every table
+    of its ancestry with its own last (`shown_rows`), its kept rows, and
+    its own cells, those its English mod `mod` names and no file of
+    `below` (the masters' dumps and the ancestors' English mods, which
+    the batch has loaded already) names. Reads no record file."""
+    shown: dict[str, str] = {}
+    for item in layout.ancestry(layer):
+        shown.update((row.english, row.spanish) for row in cell_table.own_rows(item.id))
+    kept = {row.values[0]: row.note for row in read_kept(layout, layer).rows.values()}
+    taken: set[str] = set()
+    for records in below:
+        taken.update(cell_names.cells(records).named())
+        taken.update(cell_names.unnamed_names(records))
+    return CellRows(shown, kept, {cell.english for cell in own_cells(mod, taken)}, mod)
+
+
 def is_cells(items: Sequence[Any]) -> bool | None:
     """True for a batch of `cells` items, False for one with none, None for
     a mix, which no one batch may be: they write different files."""

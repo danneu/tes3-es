@@ -2028,3 +2028,11 @@ Rule: In `batch apply-each`, its dry run and a real one's judging before any wri
 Why: RUN-A436's first real apply wrote chunks 000-054 and stopped at 055: a Sanctuary split ("Refugio", "Santuario") across chunks passed every chunk's dry run, each judged against the table alone. On the 89 applied rest chunks the dry run took 24.1-24.9 s, against 26.2-28.3 s before.
 
 Rejected: judging all chunks as one set, which changes what `english_left` counts (TOOL-0692); writing and rolling back the table.
+
+## TOOL-0695. A mod layer's name item carries the cell rows it relates to (2026-12-01, extends TOOL-0670, TOOL-0686)
+
+Rule: With context, a mod layer's `batch extract` gives each name item `cell_rows` (`tools/mods/cells.py#CellRows`): the cells its records' keys open or lock, the cells sharing its rarest words, and where its records are placed, each with the name the chain's tables show, a kept row's English, or why none.
+
+Why: In C14, keys, banners and notes had to follow their cells' Spanish names, and a scratch script added these rows by hand. On the places and Activators lists the rows match the script's on all 1,715 items; the step took 2.5 s of a 158 s places extract on a busy machine.
+
+Rejected: loading the cell batch's chain (`load_chain`), which reads the masters and the mod again; `applied_names`' word index, whose relations differ from the script's.
