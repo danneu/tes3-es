@@ -19,6 +19,7 @@ ROOT_LAYER = tree().layer().id
 DRY = 'batch apply: {} items would change, {} no-ops, 0 warnings, links.tsv -0 +0 rows (dry run)\n'
 CHECK = ['python3', '-m', 'tools.checks.runner']
 EACH = ['python3', '-m', 'tools.edit.batch', 'apply-each']
+STRINGS = ['python3', '-m', 'tools.mods.strings']
 
 
 class FakeRunner:
@@ -45,7 +46,7 @@ class FakeRunner:
         self.calls.append(cmd)
         if cmd[:3] == CHECK:
             return rl.Proc(0, 'checks: all passed\n', '')
-        if cmd[0] == 'sh':
+        if cmd[0] == 'sh' or cmd[:3] == STRINGS:
             return self.units
         if cmd[0] == 'nix':
             return self.spell
@@ -183,6 +184,19 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(len(data['chunks']), 3)
         self.assertEqual(data['run'], dict(name='mw-mq-4-6', units=['mw-mq-04', 'mw-mq-05', 'mw-mq-06'],
                                            extracted=['mw-mq-04', 'mw-mq-05']))
+
+    def test_prepare_selects_a_mod_layers_units_of_the_plan(self) -> None:
+        self.runner.units = rl.Proc(0, '"tmp/batches/q.000.json",\n', '')
+        self.write('tmp/batches/q.000.json', [])
+        self.track('docs/briefs/b.md')
+        with redirect_stdout(io.StringIO()):
+            code = rl.main(['prepare', 'q', '1', '2', '--brief', 'docs/briefs/b.md',
+                            '--what', 'lines', '--layer', 'tamriel-rebuilt', '--unit', 'TR_q',
+                            '--unit', 'Beds', '--part', 'topics'], self.runner, self.root)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.runner.calls, [STRINGS + [
+            'units', '--layer', 'tamriel-rebuilt', '--prefix', 'q', '--first', '1', '--last', '2',
+            '--unit', 'TR_q', '--unit', 'Beds', '--part', 'topics']])
 
     def test_prepare_books_uses_book_script_and_stops_on_failure(self) -> None:
         self.runner.units = rl.Proc(1, '', 'bad\n')

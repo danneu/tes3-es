@@ -152,7 +152,7 @@ is "negocio". Held: "stalker" (a writer's); mina, faro,
 trampa, galleta, azufre, Temblores (common-word test); "Comisión
 Imperial", which links core's "Comisión Imperial del Censo" lines
 (1677529719292724254...) whose English links "Imperial"; "Varon",
-which links "varones" (13515278711142814340). D8's units and coverage proof wait. `bebida`
+which links "varones" (13515278711142814340). D8's units exist; its proof waits. `bebida`
 rows wait for a "drink" line. Linkmap lists undeclared bebida, ciudad
 alta, Narsis, Cathay-raht, melena; not-carried "good". 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.

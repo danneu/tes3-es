@@ -16,7 +16,8 @@ make_units.sh (or make_book_units.sh for the prefix `book`) and writes the
 workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `tools.mods.strings units` instead: the strings `--kinds`, `--types` and
 `--reasons` select, or the lines of the journals and topics `--journal` and
-`--topic` name, chunks first..last (1-based, cut by item count and
+`--topic` name, or of the units and parts of the unit plan `--unit` and
+`--part` name (tools/mods/units.py), chunks first..last (1-based, cut by item count and
 size, tools/mods/batch.py#packed), named
 after the prefix; the run's units are its chunks (with `--kinds cell`, a
 layer's cell names, tools/mods/cells.py). That file is
@@ -144,7 +145,7 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         for name in ('kinds', 'types', 'reasons'):
             if getattr(args, name):
                 cmd += [f'--{name}', getattr(args, name)]
-        for name in ('journal', 'topic'):
+        for name in ('journal', 'topic', 'unit', 'part'):
             for value in getattr(args, name):
                 cmd += [f'--{name}', value]
         if args.chunk:
@@ -916,6 +917,11 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
         p.add_argument(f'--{name}', action='append', default=[], metavar='ID',
                        help=f'a mod layer: select the strings of this {name}, by its English '
                        'id; repeatable (tools/mods/quests.py)')
+    p.add_argument('--unit', action='append', default=[], metavar='ID',
+                   help='a mod layer: select the strings of this unit of the unit plan; '
+                   'repeatable (tools/mods/units.py)')
+    p.add_argument('--part', action='append', default=[], choices=('quests', 'topics'),
+                   help='a mod layer: select every unit of this part of the unit plan')
     p.add_argument('--chunk', type=int, help='a mod layer: items per chunk at most')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, commit draft; apply and check',
                        allow_abbrev=False)

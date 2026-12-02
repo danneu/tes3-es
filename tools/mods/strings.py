@@ -18,7 +18,9 @@ the strings, so a list is never older than the store:
            them, tools/mods/quests.py) only the records they take are
            listed, in a batch's order, and two more columns give each
            one's `group` and `block`, which `batch extract` cuts chunks
-           by. The reasons are short names: new (no core partner), changed (the
+           by. With --unit (a unit of the plan, repeatable) or --part
+           (quests or topics) the unit plan of tools/mods/units.py selects
+           and places them instead. The reasons are short names: new (no core partner), changed (the
            English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
            layer keeps whole, tools/mods/overrides.py), voice (a line on a
@@ -56,7 +58,7 @@ the strings, so a list is never older than the store:
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
         [--types Npc,Script] [--reasons new,changed] [--journal ID ...]
-        [--topic ID ...] [--out FILE] [--counts]
+        [--topic ID ...] [--unit ID ...] [--part quests|topics] [--out FILE] [--counts]
     python3 -m tools.mods.strings review --layer ID [--out FILE]
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
         [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
@@ -76,7 +78,7 @@ from typing import Any
 from tools.build import record as build_record
 from tools.layout import Tree, tree
 from tools.mods import (cells, generate, names as mod_names, quests, source as mod_source,
-                        store as mod_store)
+                        store as mod_store, units as mod_units)
 from tools.mods.renames import MapError, Maps
 from tools.tree import align
 
@@ -113,10 +115,18 @@ class Selection:
     # (tools/mods/quests.py#picks); without any, every record.
     journals: tuple[str, ...] = ()
     topics: tuple[str, ...] = ()
+    # The units and parts of the unit plan that select and order them
+    # (tools/mods/units.py#Plan.picks), never with journals or topics.
+    units: tuple[str, ...] = ()
+    parts: tuple[str, ...] = ()
+
+    @property
+    def planned(self) -> bool:
+        return bool(self.units or self.parts)
 
     @property
     def picky(self) -> bool:
-        return bool(self.journals or self.topics)
+        return bool(self.journals or self.topics or self.planned)
 
     def keeps(self, item: generate.Resolved) -> bool:
         return ((not self.kinds or kind(item) in self.kinds)
@@ -194,7 +204,13 @@ def picked(made: generate.Generated, selection: Selection
     if not selection.picky:
         return found, {}
     assert made.source is not None
-    picks = quests.picks(made.source.records, selection.journals, selection.topics)
+    if selection.planned:
+        if selection.journals or selection.topics:
+            raise ValueError('--unit and --part select by the unit plan, '
+                             'not with --journal or --topic')
+        picks = mod_units.plan(made.source.records).picks(selection.units, selection.parts)
+    else:
+        picks = quests.picks(made.source.records, selection.journals, selection.topics)
     place = {key: number for number, key in enumerate(picks)}
     return sorted((item for item in found if item.where.record in place),
                   key=lambda item: place[item.where.record]), picks
@@ -302,7 +318,9 @@ def selection_of(args: argparse.Namespace) -> Selection:
                          + ', '.join(REASONS.values()))
     return Selection(split(args.kinds), split(args.types), reasons,
                      tuple(getattr(args, 'journal', None) or ()),
-                     tuple(getattr(args, 'topic', None) or ()))
+                     tuple(getattr(args, 'topic', None) or ()),
+                     tuple(getattr(args, 'unit', None) or ()),
+                     tuple(getattr(args, 'part', None) or ()))
 
 
 def once_per_name(items: list[generate.Resolved]) -> list[generate.Resolved]:
@@ -363,6 +381,13 @@ def add_picks(command: argparse.ArgumentParser) -> None:
                        ('topic', 'the lines of this topic')):
         command.add_argument(f'--{name}', action='append', default=[], metavar='ID',
                              help=f'a mod layer: {what}, by its English id; repeatable')
+    command.add_argument('--unit', action='append', default=[], metavar='ID',
+                         help='a mod layer: the strings of this unit of the unit plan '
+                         '(tools/mods/units.py), a quest group by its first journal or a '
+                         'topic; repeatable')
+    command.add_argument('--part', action='append', default=[],
+                         choices=(mod_units.QUESTS, mod_units.TOPICS),
+                         help='a mod layer: every unit of this part of the unit plan')
 
 
 def main(argv: list[str] | None = None) -> int:

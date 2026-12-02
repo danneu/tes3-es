@@ -2164,3 +2164,11 @@ Rule: `tools/mods/quests.py#script_journals` reads a script's journal commands a
 Why: `Choice "[Hand over the journal.]"` named a journal `.]`, and `"A journal." 3` one named `.`. Eight Tamriel Rebuilt lines named such journals, and joining quests by the journals a line names fused 60 unrelated quests into one group through `.`.
 
 Rejected: dropping names the mod does not define, alone: it hides the misread instead of fixing it, and a line's context would still show a journal `.]`.
+
+## TOOL-0714. A mod layer's dialogue has a unit plan (2026-12-01, plan/261126-1044/D8, extends TOOL-0703)
+
+Rule: `tools/mods/units.py#plan` gives every spoken line and journal entry of a mod one unit and block. The mod's journals that one line names join a quest group; a vanilla journal joins nothing. A line naming journals goes once, to its first; a journal-less one to the first signal naming one group, in `SIGNALS` order. Speaker alone ties nothing (owner); a global counts only if nothing but quest material sets it. The rest go to topic units. `strings list`, `strings units` and `run prepare` take `--unit` and `--part`, writing `group` and `block` as `--journal` does.
+
+Why: `--journal` reached no journal-less line, and placed a shared one by the command line's order.
+
+Rejected: the speaker's quest for speaker-only lines (owner: 5 of 8 sampled were not the quest's); copying a shared line into each quest; joining on vanilla journals, which fused every quest.
