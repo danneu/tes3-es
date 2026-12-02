@@ -559,21 +559,34 @@ def name_problems(layer: str, own: list[Text]) -> list[Problem]:
             for found in name_forms.problems(corpus, skip)]
 
 
+def keep_rows(layer: str) -> keeps.Keeps:
+    """The layer's own `typography-keep` rows; a mod layer's batch apply
+    reads them too (tools/mods/batch.py#typography_problems)."""
+    return keeps.read(str(tree().place(layer, 'typography-keep')), KEEP_COLUMNS,
+                      choices={'rule': RULES})
+
+
+def unkept(found: list[Problem], kept: keeps.Keeps,
+           used: set[keeps.Key] | None = None) -> list[Problem]:
+    """The problems no keep row excuses; the rows that excuse one go into
+    `used`. One row excuses every finding of its rule in its record."""
+    left: list[Problem] = []
+    for problem in found:
+        key = kept.match(kept.key(problem.rule, problem.record))
+        if key is None:
+            left.append(problem)
+        elif used is not None:
+            used.add(key)
+    return left
+
+
 def check(layer: str) -> tuple[list[Problem], list[keeps.Row], int]:
     """(problems left, stale keep rows, kept rows)."""
-    layout = tree()
-    kept = keeps.read(str(layout.place(layer, 'typography-keep')), KEEP_COLUMNS,
-                      choices={'rule': RULES})
+    kept = keep_rows(layer)
     used: set[keeps.Key] = set()
-    left: list[Problem] = []
     own = list(texts(layer))
     found = [problem for text in own for problem in problems_of(text)]
-    for problem in found + name_problems(layer, own):
-        key = kept.match(kept.key(problem.rule, problem.record))
-        if key is not None:
-            used.add(key)
-        else:
-            left.append(problem)
+    left = unkept(found + name_problems(layer, own), kept, used)
     return left, kept.stale(used), len(kept)
 
 

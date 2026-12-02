@@ -312,8 +312,8 @@ and **Rule** (the log entry that holds the why).
 - Report: none.
 - Fix: edit the text.
 - Keep: `typography-keep.tsv` (rule, record, note); one row excuses every
-  finding of its rule in the record.
-- Rule: TOOL-0464, TOOL-0500, DEC-0049.
+  finding of its rule in the record, in a mod layer's batch apply too.
+- Rule: TOOL-0464, TOOL-0500, TOOL-0711, DEC-0049.
 
 ### `l10n`
 

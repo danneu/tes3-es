@@ -80,7 +80,8 @@ apply    writes each item's `es_new` into the layer's store
          `_note` ("" drops it). An item whose string the source no longer
          has, an empty text, a character Windows-1252 lacks (the plugin's
          encoding), a quote or a line break in a literal, a header text the
-         header cannot hold, or a `typography` problem fails the item;
+         header cannot hold, or a `typography` problem no row of the
+         layer's typography-keep excuses (TOOL-0711) fails the item;
          --force writes it anyway. The spoken lines' links are judged as
          core's apply judges them (`links_new`, `unprotect`; TOOL-0325) over
          the layer's placed plugin, and the rows they add go into the
@@ -134,7 +135,7 @@ from tools.mods import (applied, cells, generate, line_context, merge, names as 
                         quests, repin as mod_repin, source as mod_source, store as mod_store,
                         strings as mod_strings, widths as mod_widths)
 from tools.mods.renames import MapError, Maps
-from tools.tree import notes as tree_notes
+from tools.tree import keeps, notes as tree_notes
 from tools.tree.protect import engine_fold
 
 Record = dict[str, Any]
@@ -883,14 +884,20 @@ def encoded(es: str) -> tuple[list[str], int]:
         return [f'a character Windows-1252 lacks: {error}'], 0
 
 
-def typography_problems(location: str, name: str, es: str, english: str) -> list[str]:
-    return [problem.line() for problem in typography.problems_of(
-        typography.Text(location, name, es, english))]
+def typography_problems(location: str, name: str, es: str, english: str,
+                        kept: keeps.Keeps | None = None) -> list[str]:
+    """The `typography` problems of a text that the layer's keep rows
+    `kept` leave, as the layer's check filters them (typography.py#unkept)."""
+    found = typography.problems_of(typography.Text(location, name, es, english))
+    if kept is not None:
+        found = typography.unkept(found, kept)
+    return [problem.line() for problem in found]
 
 
-def text_problems(location: str, name: str, es: str, english: str) -> list[str]:
+def text_problems(location: str, name: str, es: str, english: str,
+                  kept: keeps.Keeps | None = None) -> list[str]:
     """What the plugin's encoding and `typography` say of a Spanish text."""
-    return encoded(es)[0] + typography_problems(location, name, es, english)
+    return encoded(es)[0] + typography_problems(location, name, es, english, kept)
 
 
 def rationale_problems(rationale: Any) -> list[str]:
@@ -910,9 +917,9 @@ def width_problems(budgets: mod_widths.Budgets | None, es: str,
 
 def problems_of(item: dict[str, Any], found: generate.Resolved | None,
                 budgets: mod_widths.Budgets | None = None,
-                rec: Record | None = None) -> list[str]:
+                rec: Record | None = None, kept: keeps.Keeps | None = None) -> list[str]:
     """Why an item cannot be written; with `budgets`, a name is measured
-    against its record `rec`."""
+    against its record `rec`; `kept` are the layer's typography keep rows."""
     es = item.get('es_new')
     if found is None:
         return ['names no visible string of the source now (meta.key, field and '
@@ -925,7 +932,7 @@ def problems_of(item: dict[str, Any], found: generate.Resolved | None,
     if found.where.type == 'Header' and size > generate.DESCRIPTION_BYTES:
         out.append(f'{size} bytes; the header holds {generate.DESCRIPTION_BYTES}')
     out += typography_problems(f'{found.where.type}:{found.where.id}', found.field, es,
-                               found.english)
+                               found.english, kept)
     if found.field == mod_names.FIELD:
         out += width_problems(budgets, es, [(found.where.shown, rec)])
     return out + rationale_problems(item.get('rationale'))
@@ -951,7 +958,8 @@ class NameAnswer:
 def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate.Resolved]],
                 others: dict[mod_names.Key, list[generate.Resolved]], names: mod_names.Names,
                 source: dict[str, Record], store: mod_store.Store,
-                budgets: mod_widths.Budgets | None = None) -> NameAnswer:
+                budgets: mod_widths.Budgets | None = None,
+                kept: keeps.Keeps | None = None) -> NameAnswer:
     """Judge one grouped name item (`name_item`): `es_new` becomes the
     layer's row for the name, with `rationale` as its note ("" drops it,
     absent keeps the row's). An answer that says what the lookup gives
@@ -977,7 +985,8 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
     es = item.get('es_new')
     if not isinstance(es, str) or not es.strip():
         return NameAnswer(['es_new is empty'])
-    problems = text_problems(f'{NAMES_TYPE}:{kind}:{english}', mod_names.FIELD, es, english)
+    problems = text_problems(f'{NAMES_TYPE}:{kind}:{english}', mod_names.FIELD, es, english,
+                             kept)
     rationale = item.get('rationale')
     problems += rationale_problems(rationale)
     if any(c in text for text in (es, rationale or '') if isinstance(text, str)
@@ -1012,7 +1021,7 @@ def name_answer(item: dict[str, Any], members: dict[mod_names.Key, list[generate
         if own_es == es:
             problems.append(f'{where}: says what the row says; drop the entry')
         problems += [f'{where}: {p}' for p in text_problems(
-            f'{found.where.type}:{found.where.id}', mod_names.FIELD, own_es, english)]
+            f'{found.where.type}:{found.where.id}', mod_names.FIELD, own_es, english, kept)]
         problems += [f'{where}: {p}' for p in rationale_problems(why)]
         problems += [f'{where}: {p}' for p in width_problems(
             budgets, own_es, [(found.where.shown, source.get(found.where.record))])]
@@ -1151,6 +1160,7 @@ class Loaded:
     budgets: mod_widths.Budgets | None
     members: dict[mod_names.Key, list[generate.Resolved]]
     others: dict[mod_names.Key, list[generate.Resolved]]
+    kept: keeps.Keeps      # the layer's typography keep rows
     english_links: linkmap.EnglishLinks | None = None
 
     def not_carried(self, links: Links, rewrites: list[linkmap.Rewrite],
@@ -1181,7 +1191,7 @@ def load(layout: Tree, layer: str, maps: Maps,
         *(rec for english in maps.english_files for rec in english.records), *source.values()])
     members, others = shared_names(made.strings, source)
     return Loaded(layout, layer, maps, made, current, source, mod_store.read(layout, layer),
-                  budgets, members, others)
+                  budgets, members, others, typography.keep_rows(layer))
 
 
 class Session:
@@ -1387,7 +1397,8 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
     changing = 0   # the items that change something
     for item in items:
         if isinstance(item, dict) and item.get('type') == NAMES_TYPE:
-            answer = name_answer(item, members, others, names, source, store, budgets)
+            answer = name_answer(item, members, others, names, source, store, budgets,
+                                 state.kept)
             where = f"{NAMES_TYPE}:{item.get('id')}"
             if answer.key is not None and answer.key in named_keys:
                 answer.problems.append('a second item of the name')
@@ -1427,7 +1438,7 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
                 touched.tables.add(('names', *found.shared))
         where = f"{item.get('type')}:{item.get('id')} {item.get('field')}"
         problems = problems_of(item, found, budgets,
-                               source.get(found.where.record) if found else None)
+                               source.get(found.where.record) if found else None, state.kept)
         if found is not None and isinstance(item.get('es_new'), str):
             rewrite, message = edit_batch.rewrite_of(
                 item, {'id': found.where.id}, is_spoken(found), found.where.topic)

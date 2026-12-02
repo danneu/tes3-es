@@ -2140,3 +2140,11 @@ Rule: A mod layer's `batch apply` and its dry run judge each spoken line by `lin
 Why: A line new in the mod has no row to break, so a batch that lost its English link passed, and `linkmap` said so only after apply. On tamriel-rebuilt the English side costs about 3.5 s of CPU once per process, beside 20 s of loading; over the 5055 spoken lines of pfp, entertainers, firemoth and masterindex it finds 0, as their checks do.
 
 Rejected: reading the chunk's `links.english`, which goes stale as topics are named; a warning, which no one must answer.
+
+## TOOL-0711. A mod layer's apply reads its typography keep rows (2026-12-01, extends TOOL-0464)
+
+Rule: A mod layer's `batch apply` and its dry run drop each `typography` finding a row of the layer's own `typography-keep` excuses, through the check's filter (`tools/checks/typography.py#unkept`, `#keep_rows`). The rows are read with the layer's state, once per load.
+
+Why: The apply ran the rules alone, so a line kept as written in-world tongue (DEC-0012), such as Tamriel Rebuilt's Ta'agra questions, failed its batch while the layer's `typography` check passed it by its row. One filter keeps both judgments the same.
+
+Rejected: a copy of the keep match inside the batch, which would drift from the check; ancestors' rows, which the check does not read either.

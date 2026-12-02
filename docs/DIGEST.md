@@ -44,6 +44,7 @@ cites.
 - A noted dispute (`said:`, `keep:`) keeps its line's verdict while its text is the writer's `.out.json` text; a verifier who corrected the item writes `judged`. (TOOL-0708)
 - A chunk `finish` blocks shows every failure of its dry run, one per line; all its output when it names none. (TOOL-0709)
 - A mod layer's apply fails an English link a line neither carries nor declares, as `linkmap`'s not-carried does; a topic with no Spanish id yet is not owed. (TOOL-0710)
+- A mod layer's apply excuses a `typography` finding its own `typography-keep` row excuses, by the check's own filter. (TOOL-0711)
 - Every voiced line gets pass 6's review, in one run, with every line that must match it, before the rest of the banks are voiced; regular text gets no full meaning reread. (DEC-0544)
 
 ## Process

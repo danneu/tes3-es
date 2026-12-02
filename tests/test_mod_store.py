@@ -565,6 +565,20 @@ class BatchTests(Fixture):
         self.assertEqual(len(list(mod_store.read(self.tree, 'ed').owned())), 1)
         self.assertFalse(self.tree.place('ed', 'names').exists())
 
+    def test_a_typography_keep_row_of_the_layer_excuses_its_finding(self) -> None:
+        """Why it exists: the apply ran the typography rules alone, so a
+        line kept as written in-world tongue (DEC-0012) failed the batch
+        that the layer's `typography` check passes by its keep row."""
+        self.make(self.records())
+        item = self.answer({i['id']: i for i in self.extract('line')}['k2'], 'Skai? Dos.')
+        code, _out, err = self.apply([item], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn('typography: marks DialogueInfo:k2', err)
+        write(self.tree.place('ed', 'typography-keep'),
+              '# rule\trecord\tnote\nmarks\tDialogueInfo:k2\tTa\'agra as written.\n')
+        code, _out, err = self.apply([item], dry=True)
+        self.assertEqual(code, 0, err)
+
     def aligned(self) -> None:
         """Core's aligned table: two names whose English differs from the
         mod's Ann only in format, one the very same, one other."""
