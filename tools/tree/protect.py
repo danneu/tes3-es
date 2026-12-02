@@ -82,25 +82,42 @@ def links_text(record_type, dialogue_type=None, quest_state=None):
                 and quest_state == "Name")
 
 
-Trie = dict[str, list]          # {char: [subtrie, phrase | None]}
 Match = tuple[int, int, str]    # (begin, end, phrase)
 
 
-def build_trie(ids: Iterable[str]) -> Trie:
+class Trie(dict[str, list]):
+    """A char trie over topic keywords: {char: [subtrie, phrase | None]},
+    and `phrases`, every topic it was seeded with, as `engine_fold` keys
+    them: the topics an explicit link may open (`explicit_topic`)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.phrases: set[str] = set()
+
+
+def build_trie(ids: Iterable[str], keywords: Mapping[str, str] | None = None) -> Trie:
     """A char trie over topic ids as written: {char: [subtrie, phrase | None]}.
 
-    A path spells an id as the engine folds it (`engine_fold`), and the
-    phrase at its end is that fold, the key the link tools know it by.
+    A path spells the id's keyword as the engine folds it (`engine_fold`),
+    and the phrase at its end is the id's fold, the key the link tools know
+    it by. The keyword is the id, unless `keywords` (a `.mrk`'s rows, id as
+    written -> keyword, tools/links/markup.py) gives one: the lookup is
+    exact and case-sensitive, as `Translation::Storage::topicKeyword` is
+    (references/openmw tag openmw-0.51.0,
+    components/translation/translation.cpp), and the engine seeds
+    `topicKeyword(id)` (apps/openmw/mwdialogue/dialoguemanagerimp.cpp).
     """
-    root: Trie = {}
+    root = Trie()
     for name in ids:
-        path = engine_fold(name)
-        node = root
+        phrase = engine_fold(name)
+        root.phrases.add(phrase)
+        path = engine_fold(keywords.get(name, name)) if keywords else phrase
+        node: dict[str, list] = root
         for ch in path[:-1]:
             node = node.setdefault(ch, [{}, None])[0]
         if path:
             last = node.setdefault(path[-1], [{}, None])
-            last[1] = path
+            last[1] = phrase
     return root
 
 
@@ -110,18 +127,14 @@ def explicit_topic(standard_form: str, trie: Trie) -> str | None:
     `parseHyperText` folds the standard form and looks it up among the
     folded topic ids (keywordsearch.cpp, apps/openmw/mwgui/dialogue.cpp), so
     it opens a topic only where the two folds are equal; None otherwise.
+    It asks the ids, never their keywords: a topic seeded with a keyword
+    no text holds still opens by its marker.
     """
-    node: Trie = trie
-    phrase: str | None = None
-    for ch in engine_fold(standard_form):
-        step = node.get(ch)
-        if step is None:
-            return None
-        node, phrase = step
-    return phrase
+    phrase = engine_fold(standard_form)
+    return phrase if phrase in trie.phrases else None
 
 
-def trie_matches(text: str, trie: Trie) -> list[Match]:
+def trie_matches(text: str, trie: Mapping[str, list]) -> list[Match]:
     """[(begin, end, phrase)] the engine's keyword walk finds, in its order.
 
     Mirrors `KeywordSearch::highlightKeywords` before overlap resolution
@@ -136,7 +149,7 @@ def trie_matches(text: str, trie: Trie) -> list[Match]:
     for i in range(len(low)):
         if i and low[i - 1] not in LINK_SEPARATORS:
             continue
-        node = trie
+        node: Mapping[str, list] = trie
         for j in range(i, len(low)):
             step = node.get(low[j])
             if step is None:
@@ -147,7 +160,7 @@ def trie_matches(text: str, trie: Trie) -> list[Match]:
     return out
 
 
-def resolve_overlaps(matches: Iterable[Match]) -> list[Match]:
+def resolve_overlaps(matches: Iterable[Match], text: str | None = None) -> list[Match]:
     """The matches the engine keeps, longest-first, in text order.
 
     keywordsearch.cpp:66-99: overlapping candidates are not resolved
@@ -158,15 +171,17 @@ def resolve_overlaps(matches: Iterable[Match]) -> list[Match]:
     dropped only when nothing longer covers it.
 
     The engine holds a text as UTF-8 and measures a match in bytes, so
-    "ñ" counts two: "ññ b" beats "b cde". A match's phrase spells the
-    text it covers (`trie_matches`), so its bytes are the match's length.
+    "ñ" counts two: "ññ b" beats "b cde". The size is that of the span of
+    `text` the match covers; without `text`, of its phrase, which spells
+    that span unless the topic was seeded with a keyword (`build_trie`).
     """
     left = list(matches)
     out: list[Match] = []
     while left:
         best, best_size = 0, 0
         for i, (beg, end, phrase) in enumerate(left):
-            size = end - beg if phrase.isascii() else len(phrase.encode("utf-8", "surrogatepass"))
+            spelled = phrase if text is None else text[beg:end]
+            size = end - beg if spelled.isascii() else len(spelled.encode("utf-8", "surrogatepass"))
             if size > best_size:
                 best, best_size = i, size
             if i + 1 == len(left):
@@ -190,14 +205,14 @@ def hyperlinks(text: str, trie: Trie,
     both marks, and the keyword walk with its overlap resolution runs on
     each stretch of plain text between markers alone. A marker that names
     no topic links nothing. With no marker this is
-    `resolve_overlaps(trie_matches(text, trie))`.
+    `resolve_overlaps(trie_matches(text, trie), text)`.
     """
     if "@" not in text:
-        return resolve_overlaps(trie_matches(text, trie))
+        return resolve_overlaps(trie_matches(text, trie), text)
     out: list[Match] = []
     for offset, plain in markers.segments(text):
         out.extend((beg + offset, end + offset, phrase) for beg, end, phrase
-                   in resolve_overlaps(trie_matches(plain, trie)))
+                   in resolve_overlaps(trie_matches(plain, trie), plain))
     for beg, end, form in markers.explicit(text):
         phrase = explicit_topic(markers.standard_form(form, forms or {}), trie)
         if phrase is not None:
@@ -240,6 +255,9 @@ class Vocabulary:
         # The layer's phrase forms (shown form -> topic id) that `@form#`
         # markers resolve through; tools/links/phrase_forms.py#forms.
         self.forms: dict[str, str] = {}
+        # The `.mrk` rows of the game (id as written -> keyword) that seed
+        # its markup topics; tools/links/markup.py#keywords.
+        self.keywords: dict[str, str] = {}
         self._rx = None
         self._trie = None
 
@@ -330,7 +348,7 @@ class Vocabulary:
 
     def topic_trie(self) -> Trie:
         if self._trie is None:
-            self._trie = build_trie(self.topics.values())
+            self._trie = build_trie(self.topics.values(), self.keywords)
         return self._trie
 
     def topics_in(self, text: str | None, whole_word: bool = False) -> set[str]:

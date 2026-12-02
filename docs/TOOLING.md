@@ -2220,3 +2220,11 @@ Rule: The pack writes `<overlay stem>.mrk` beside the plugin (`tools/links/marku
 Why: The engine looks a keyword up by the id as its store spells it, the first plugin's (DEC-0720). Derived rows cannot miss a topic the owner names. A text holding the keyword would link it, and `linkmap` fails such a link as undeclared.
 
 Rejected: a hand-kept table (a second list of the layer's topics).
+
+## TOOL-0722. The link tools seed a markup topic by its `.mrk` keyword (2026-12-01, extends TOOL-0721)
+
+Rule: `protect.build_trie`, `topic_graph.Side` and `linkmap` seed each topic by its `.mrk` keyword when it has one (`markup.keywords`), as the engine seeds `KeywordSearch`, so a markup topic links and teaches only through `@form#`. `linkmap` fails a link row on such a topic that no marker carries as unreachable, a marker no link row declares as undeclared, and reports its accident rows as stale. The link oracle loads each built `.mrk` through the engine's own `Translation::Storage` (`tools/links/link_oracle.cpp`) and stops when a layer with rows has none.
+
+Why: A copy that matched the id would pass a line that lost its marker. Loading the engine's reader proves the keys match its case-sensitive lookup.
+
+Rejected: dropping markup topics from the trie (a marker would then name no topic to the copy).

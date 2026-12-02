@@ -1465,13 +1465,14 @@ class SplitCheckTests(Fixture):
 
 class LearnableTests(Fixture):
     """`linkmap-learnable` over a mod layer's game (tools/links/linkmap.py#mod_game):
-    a new topic the English mod teaches must stay learnable in Spanish."""
+    a new topic the English mod teaches must stay learnable in Spanish. The
+    layer links its topics by plain matching (`plain_links`, DEC-0720)."""
 
     def statuses(self, spanish: str) -> dict[str, str]:
         """English topic -> status, with k2's Spanish `spanish`."""
         records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
         records[8]['text'] = 'Kept two, about the cursed.'
-        self.make(records=records, store=[
+        self.make(records=records, plain_links=True, store=[
             fx.header_own(records),
             fx.own('DialogueInfo', 'k2', {'text': 'Kept two, about the cursed.'},
                    text=spanish, _topic='kept'),
@@ -1519,7 +1520,9 @@ class LinkCheckTests(Fixture):
     """`linkmap check` over a mod layer's game (tools/links/linkmap.py#mod_check,
     plan/261126-1044/PO14): every spoken line of the game, the parent's
     included, against the English game's text and topics. The mod adds the
-    topic "cursed" ("maldito") and rewrites k2's English to name it."""
+    topic "cursed" ("maldito") and rewrites k2's English to name it. The
+    layer links its topics by plain matching (`plain_links`), as pfp does,
+    unless a test says otherwise (DEC-0720)."""
 
     HEADER = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
 
@@ -1527,7 +1530,7 @@ class LinkCheckTests(Fixture):
                  es_k2: str = 'Dos, del maldito.', core_rows: str = '',
                  own_rows: str = 'link\tk2\t\tmaldito\t\t\n',
                  en_a: str = 'Rumor A.', es_n1: str = 'Los malditos.',
-                 draft: bool = False) -> list[str]:
+                 draft: bool = False, plain_links: bool = True) -> list[str]:
         records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
         records[8]['text'] = 'Kept two, about the cursed.'
         records[5]['text'] = en_a
@@ -1539,7 +1542,8 @@ class LinkCheckTests(Fixture):
         if es_n1:
             store.append(fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'},
                                 text=es_n1, _topic='maldito'))
-        self.make(records=records, core_files=core_files, store=store, draft=draft)
+        self.make(records=records, core_files=core_files, store=store, draft=draft,
+                  plain_links=plain_links)
         english = fx.english()
         english[10]['text'] = en_k1
         english[6]['text'] = en_a
@@ -1575,6 +1579,26 @@ class LinkCheckTests(Fixture):
                                        own_rows=rows), [])
         self.assertEqual(self.messages(es_k1='Uno.', es_n1='', draft=True, own_rows=rows), [
             'linkmap: stale links.tsv:3 accident k1 maldito "maldito"'])
+
+    def test_a_markup_layer_s_topic_links_only_where_a_line_marks_it(self) -> None:
+        """DEC-0720: with no `plain_links`, "maldito" links only through
+        its `.mrk` keyword; a plain mention links nothing, so an accident
+        row on it is stale and the line that lost its marker is caught."""
+        rows = 'link\tk2\t\tmaldito\t\t\n'
+        self.assertEqual(self.messages(es_k2='Dos, del @maldito#.', es_k1='Uno, maldito.',
+                                       plain_links=False), [])
+        self.assertEqual(self.messages(plain_links=False), [
+            'linkmap: unreachable k2 maldito -- a mod layer\'s topic links only by its marker '
+            '(DEC-0720): write @maldito# or a form phrase-forms.tsv maps to it'])
+        self.assertEqual(self.messages(es_k2='Dos, del @maldito#.', es_k1='Uno, maldito.',
+                                       plain_links=False, own_rows=(
+                                           rows + 'accident\tk1\t\tmaldito\tmaldito\t\n')), [
+            'linkmap: stale links.tsv:3 accident k1 maldito "maldito" '
+            '[a mod layer\'s topic links only by its marker (DEC-0720)]'])
+        self.assertEqual(self.messages(es_k2='Dos, del @maldito#.',
+                                       es_k1='Uno, @maldito#.', plain_links=False), [
+            'linkmap: undeclared k1 maldito "maldito" -- a marker is an intentional link: '
+            'declare it as a link row'])
 
     def test_a_mod_line_is_held_to_the_mod_s_english(self) -> None:
         self.assertEqual(self.messages(es_k2='Dos, de los condenados.', own_rows=''), [
@@ -1672,7 +1696,7 @@ class LinkCheckTests(Fixture):
         parent = 'accident\tk1\t\tmaldito\tmaldito\t\n'
         self.assertEqual(self.messages(es_k1='Uno, maldito.', core_rows=parent,
                                        own_rows=rows + parent), [
-            'linkmap: stale links.tsv:3 accident k1 maldito "maldito"'])
+            'linkmap: stale links.tsv:3 accident k1 maldito "maldito" [repeats the parent\'s row]'])
         self.assertEqual(self.messages(
             es_k1='Uno, maldito.', core_rows=parent,
             own_rows=rows + 'accident\tk1\t\tmaldito\tmaldito\tthe adjective\n'), [])

@@ -3,10 +3,13 @@
 `tools/tree/protect.py` is a hand-written copy of the matcher, and its
 tests share its assumptions. This module runs the real one instead
 (plan/261113-1855/D1): `tools/links/link_oracle.cpp` is compiled with
-`apps/openmw/mwdialogue/keywordsearch.cpp` and
-`components/translation/translation.cpp` from `references/openmw/`,
-unmodified, and `engine_matches` returns what the engine links in each
-text.
+`apps/openmw/mwdialogue/keywordsearch.cpp`,
+`components/translation/translation.cpp` and the files and encoding
+sources its loader reads through, from `references/openmw/`, unmodified,
+and `engine_matches` returns what the engine links in each text. Its
+`loads` are content files whose `.cel`, `.top` and `.mrk` the engine
+reads from a folder as the game does, so a mod layer's built `.mrk`
+seeds its topics' keywords (DEC-0720).
 
 The engine holds a text as UTF-8 bytes and answers in byte offsets;
 `engine_matches` converts them to the character offsets the copy speaks
@@ -32,6 +35,10 @@ DRIVER = Path(__file__).with_suffix('.cpp')
 ENGINE_SOURCES = (
     'apps/openmw/mwdialogue/keywordsearch.cpp',
     'components/translation/translation.cpp',
+    'components/files/collections.cpp',
+    'components/files/multidircollection.cpp',
+    'components/files/conversion.cpp',
+    'components/toutf8/toutf8.cpp',
 )
 # The headers those read. A change to any of them rebuilds the driver.
 ENGINE_HEADERS = (
@@ -39,6 +46,13 @@ ENGINE_HEADERS = (
     'components/translation/translation.hpp',
     'components/misc/strings/lower.hpp',
     'components/misc/strings/algorithm.hpp',
+    'components/misc/strings/conversion.hpp',
+    'components/files/collections.hpp',
+    'components/files/multidircollection.hpp',
+    'components/files/conversion.hpp',
+    'components/toutf8/toutf8.hpp',
+    'components/toutf8/tablesgen.hpp',
+    'components/debug/debuglog.hpp',
 )
 COMPILERS = ('clang++', 'c++')
 STANDARD = '-std=c++20'
@@ -90,9 +104,13 @@ def binary(root: Path | None = None) -> Path:
     return built
 
 
-def request(ids: Iterable[str], forms: Mapping[str, str], texts: Iterable[bytes]) -> bytes:
-    """The driver's input: every id and form, then every text."""
+def request(ids: Iterable[str], forms: Mapping[str, str], texts: Iterable[bytes],
+            loads: Iterable[tuple[Path, str]] = ()) -> bytes:
+    """The driver's input: every load, every id and form, then every text."""
     out: list[bytes] = []
+    for folder, content in loads:
+        left, right = str(folder).encode('utf-8'), content.encode('utf-8')
+        out += [b'L %d %d\n' % (len(left), len(right)), left, right, b'\n']
     for name in ids:
         raw = name.encode('utf-8')
         out += [b'K %d\n' % len(raw), raw, b'\n']
@@ -145,15 +163,19 @@ def acted_on(matches: Iterable[Match], topics: set[str]) -> list[Match]:
 
 
 def engine_matches(ids: Iterable[str], forms: Mapping[str, str], texts: Iterable[str],
-                   root: Path | None = None) -> list[list[Match]]:
+                   root: Path | None = None,
+                   loads: Iterable[tuple[Path, str]] = ()) -> list[list[Match]]:
     """What the engine links in each of `texts`, in one run of the driver.
 
     `ids` are the Dialogue record ids the engine's store holds, as written;
     each is seeded as `DialogueManager::getKeywordSearch` seeds it. `forms`
-    are the `.top` rows, shown form -> topic id.
+    are the `.top` rows, shown form -> topic id. `loads` are (folder,
+    content file name): the engine reads that content file's companion
+    files from the folder before it seeds an id.
     """
     raws = [text.encode('utf-8') for text in texts]
-    done = subprocess.run([str(binary(root))], input=request(ids, forms, raws), capture_output=True)
+    done = subprocess.run([str(binary(root))], input=request(ids, forms, raws, loads),
+                          capture_output=True)
     if done.returncode:
         raise OracleError(f'the driver failed: {done.stderr.decode("utf-8", "replace").strip()}')
     return parsed(done.stdout, raws)

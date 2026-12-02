@@ -51,6 +51,7 @@ from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.protect import engine_fold  # noqa: E402
 from tools.tree.english import files as english_files  # noqa: E402
+from tools.links import markup  # noqa: E402
 from tools.links import phrase_forms  # noqa: E402
 from tools.links import topic_collisions  # noqa: E402
 from tools.links import topic_graph  # noqa: E402
@@ -461,7 +462,9 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
                     registry: "Registry | None", game: GameEnglish | None = None,
                     twins: dict[str, str] | None = None,
-                    answers: Iterable[list[Record]] | None = None) -> Tree:
+                    answers: Iterable[list[Record]] | None = None,
+                    keywords: dict[str, str] | None = None,
+                    forms: dict[str, str] | None = None) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
@@ -469,11 +472,15 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     `game`'s when given (a mod layer's game); `aligned` still names the
     speaker-sex copies, and `twins` the female twins a mod layer splits
     (`twin_owners`). `answers`, when given, says who will answer each
-    topic (`Tree.waiting`)."""
+    topic (`Tree.waiting`). `keywords` are the game's `.mrk` rows
+    (tools/links/markup.py#keywords): a topic they name links only by its
+    marker (DEC-0720). `forms` replace the phrase forms of `src_dirs`'
+    layer (a mod layer's own rows join its parent's)."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
-        es_files, phrase_forms.forms_for_dirs(src_dirs), structural)
+        es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
+        structural, keywords)
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
                                registry)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
@@ -522,6 +529,7 @@ class Problem:
     def message(self) -> str:
         if self.problem == "stale" and self.row is not None:
             return (f"linkmap: stale links.tsv:{self.row.line} {self.row.shown()}"
+                    + (f" [{self.detail}]" if self.detail else "")
                     + (f" -- {self.row.note}" if self.row.note else ""))
         where = self.view.where if self.view else ""
         word = f' "{self.word}"' if self.word else ""
@@ -556,6 +564,9 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
                                   spanish.trie()) == topic for form in explicit):
         return "the speaker has no response on this topic"
     mine = [m for m in raw if m[2] == topic]
+    if not mine and topic in spanish.markup():
+        return (f"a mod layer's topic links only by its marker (DEC-0720): "
+                f"write @{spanish.names[topic]}# or a form phrase-forms.tsv maps to it")
     if not mine:
         return "the keyword walk does not find it in the text" + (
             "; an explicit link names it only through phrase-forms.tsv"
@@ -573,6 +584,9 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     problems: list[Problem] = []
     names_es = tree.spanish.names
     names_en = tree.english.names
+    # A topic that links only by its marker has no accident: a marker is
+    # written on purpose, and a row naming one is never in use (DEC-0720).
+    marked = tree.spanish.markup()
     for view in tree.views:
         line = view.line
         rows = manifest.for_line(line.id, line.topic, view.sibling)
@@ -582,7 +596,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         for row in rows:
             if row.kind == LINK:
                 intent.setdefault(engine_fold(row.topic), row)
-            elif row.kind == ACCIDENT:
+            elif row.kind == ACCIDENT and engine_fold(row.topic) not in marked:
                 accidents.setdefault((engine_fold(row.topic), row.word.lower()), row)
             else:
                 english_rows.setdefault(engine_fold(row.topic), row)
@@ -610,7 +624,11 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     continue
                 known = sorted(w for t, w in accidents if t == topic)
                 shown = names_es.get(topic, topic)
-                if known:
+                if topic in marked:
+                    problems.append(Problem(
+                        "undeclared", view, shown, word,
+                        "a marker is an intentional link: declare it as a link row"))
+                elif known:
                     problems.append(Problem(
                         "new-accident", view, shown, word,
                         "accepted words: " + ", ".join(f'"{w}"' for w in known)))
@@ -655,7 +673,9 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     # en rows whose English topic the line still links but the Spanish now
     # carries are unused, hence stale, like any row that excuses nothing.
     for row in manifest.stale():
-        problems.append(Problem("stale", None, row.topic, row.word, "", row))
+        why = ("a mod layer's topic links only by its marker (DEC-0720)"
+               if row.kind == ACCIDENT and engine_fold(row.topic) in marked else "")
+        problems.append(Problem("stale", None, row.topic, row.word, why, row))
     return problems
 
 
@@ -707,15 +727,19 @@ class Spoken:
 
     def __init__(self, src_dirs: list[str], aligned: str,
                  pairs: dict[str, set[str]] | None = None,
-                 es_files: Iterable[list[Record]] | None = None) -> None:
+                 es_files: Iterable[list[Record]] | None = None,
+                 keywords: dict[str, str] | None = None,
+                 forms: dict[str, str] | None = None) -> None:
         # `es_files` replaces the Dialogue files of `src_dirs` (a mod
-        # layer's game, `mod_spoken`); the phrase forms stay those of the dirs.
+        # layer's game, `mod_spoken`, whose `.mrk` rows are `keywords` and
+        # whose phrase forms are `forms`, else those of the dirs).
         if es_files is None:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish(
                 src_dirs, structural=False)
         else:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish_files(
-                es_files, phrase_forms.forms_for_dirs(src_dirs), structural=False)
+                es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
+                structural=False, keywords=keywords)
         # A mod layer's parent may have no aligned table yet: no copies then.
         copies = (topic_graph.read_english_text(aligned)[2]
                   if es_files is None or os.path.exists(aligned) else set())
@@ -1501,6 +1525,11 @@ class ModGame:
     repeats: list[Row] = field(default_factory=list)     # `Layered.repeats`
     # The game of `draft_files`, which says who will answer each topic.
     answers: list[list[Record]] | None = None
+    # The game's `.mrk` rows (tools/links/markup.py#keywords).
+    keywords: dict[str, str] = field(default_factory=dict)
+    # The phrase forms of the layer's ancestry, its own rows included
+    # (tools/links/phrase_forms.py#forms).
+    forms: dict[str, str] = field(default_factory=dict)
 
 
 def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Record]:
@@ -1607,7 +1636,8 @@ def mod_game(layer: str, answers: bool = False) -> ModGame:
                    [str(layout.english(m)) for m in maps.masters],
                    ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
                    twins, maps.info_back, rows.repeats,
-                   [game_records(states[2])] if waiting is not None else None)
+                   [game_records(states[2])] if waiting is not None else None,
+                   markup.keywords(layer, layout), phrase_forms.forms(layer))
 
 
 @dataclass
@@ -1652,7 +1682,8 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
     strings = list(strings)
     rows, own = layer_manifest(layer, parent, strings, placed)
     spoken = Spoken(src, str(layout.aligned(maps.translation)), registry_pairs(registry),
-                    es_files=[es])
+                    es_files=[es], keywords=markup.keywords(layer, layout),
+                    forms=phrase_forms.forms(layer))
     twins: dict[str, str] = {}
     for item in layout.ancestry(parent):
         if item.mod is not None:
@@ -1684,7 +1715,8 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     game = mod_game(layer, answers=True)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
-                           GameEnglish(game.en_files, game.pairs), game.twins, game.answers)
+                           GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
+                           game.keywords, game.forms)
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so
@@ -1705,7 +1737,8 @@ def mod_learnable(layer: str) -> list[Learn]:
     """`learnable` over a mod layer's game (`mod_game`)."""
     game = mod_game(layer)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
-                           game.es_files, game.registry)
+                           game.es_files, game.registry, keywords=game.keywords,
+                           forms=game.forms)
     return learnable(tree, game.en_files, game.es_files, game.src_dirs, game.manifest,
                      game.es_scripts)
 

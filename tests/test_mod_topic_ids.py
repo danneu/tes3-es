@@ -208,7 +208,7 @@ class TopicBatch(Fixture):
         item = {i['id']: i for i in json.loads(out.read_text())}['k3']
         batch = self.root / 'one.json'
         batch.write_text(json.dumps([dict({k: item[k] for k in ('type', 'id', 'field', 'meta')},
-                                          es_new='Pregunta por la Vieja Ebonheart.',
+                                          es_new='Pregunta por la @Vieja Ebonheart#.',
                                           links_new={'link': ['Vieja Ebonheart']})]))
         code, said = self.apply(batch, '--dry-run')
         self.assertEqual(code, 0, said)

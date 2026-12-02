@@ -11,7 +11,10 @@ The two sides are built apart, so the copy's seeding is under test too
 
 - The engine's side seeds the matcher with every Dialogue record id its
   store would hold after the layer's load order, whatever the record's
-  type (`store`), and the layer's phrase forms. Of what the matcher
+  type (`store`), and the layer's phrase forms. A mod layer with markup
+  rows has the engine read its built `.mrk` and `.top` from its out
+  folder first (`loads`), so its topics take their keywords as in game
+  (DEC-0720); a missing file fails the check. Of what the matcher
   answers, only a match that names a live Topic counts
   (`tools/links/link_oracle.py#acted_on`).
 - The copy's side is the one the link checks build
@@ -31,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Iterable, Sequence
+from pathlib import Path
 import sys
 from typing import Any
 
@@ -38,7 +42,7 @@ from tools.checks import merge_order
 from tools.checks.inspector import InspectError, ascii_fold
 from tools.layout import Tree, tree
 from tools.links import link_oracle as oracle
-from tools.links import phrase_forms, topic_graph
+from tools.links import markup, phrase_forms, topic_graph
 from tools.tree import protect
 
 Record = dict[str, Any]
@@ -97,7 +101,7 @@ def copy_side(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[tuple[st
         from tools.links import linkmap
         game = linkmap.mod_game(layer)
         side, lines, _topics, _dead = topic_graph.scan_spanish_files(
-            game.es_files, phrase_forms.forms_for_dirs(game.src_dirs), structural=False)
+            game.es_files, game.forms, structural=False, keywords=game.keywords)
     else:
         dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
         side, lines, _topics, _dead = topic_graph.scan_spanish(dirs, structural=False)
@@ -129,6 +133,23 @@ def differences(lines: Sequence[tuple[str, str]], engine: Sequence[Sequence[orac
     return out
 
 
+def loads(layout: Tree, layer: str) -> list[tuple[Path, str]]:
+    """(out folder, content file) of each layer of the ancestry with
+    markup rows (tools/links/markup.py#rows), whose companion files the
+    engine reads; OracleError when its built `.mrk` is missing."""
+    out: list[tuple[Path, str]] = []
+    for item in layout.ancestry(layer):
+        if not markup.rows(item.id, layout):
+            continue
+        for content in layout.content(item.id):
+            folder = layout.out(item.id)
+            if not (folder / f'{Path(content).stem}{markup.SUFFIX}').is_file():
+                raise oracle.OracleError(f'{item.id}: {Path(content).stem}{markup.SUFFIX} is '
+                                         f'missing from {folder}; run `just build {item.id}`')
+            out.append((folder, content))
+    return out
+
+
 def check(layout: Tree, layer: str) -> tuple[list[str], int]:
     """(differences, lines compared) for one layer's build."""
     files = merge_order.files(layout, layer)
@@ -143,7 +164,7 @@ def check(layout: Tree, layer: str) -> tuple[list[str], int]:
     topics = {protect.engine_fold(written) for written, kind in live.values() if kind == 'Topic'}
     answers = oracle.engine_matches([written for written, _kind in live.values()],
                                     phrase_forms.forms(layer), [text for _name, text in lines],
-                                    layout.root)
+                                    layout.root, loads(layout, layer))
     return differences(lines, [oracle.acted_on(matches, topics) for matches in answers],
                        [copy_matches(side, text) for _name, text in lines]), len(lines)
 

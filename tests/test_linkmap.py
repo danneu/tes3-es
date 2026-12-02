@@ -518,6 +518,70 @@ class TopicGraphSubsumedTest(Fixture):
         self.assertEqual(self.check(), [("undeclared", "g1", "Vas", "vasija")])
 
 
+class MarkupTest(Fixture):
+    """A topic a mod layer defines links only by its marker (DEC-0720):
+    "Vas" stands for one, its `.mrk` keyword in no text."""
+
+    KEYWORDS = {"Vas": "~Vas~"}
+
+    def found(self) -> list[tuple[str, str, str, str, str]]:
+        from tools.tree import align
+        from tools.tree.english import files as english_files
+        self.write_tree()
+        tree = L.load_files_tree(
+            self.aligned, [self.plugin], [self.en_path], english_files([self.en_path]),
+            align.json_files(topic_graph.spanish_dialogue_files([self.plugin])), None,
+            keywords=self.KEYWORDS)
+        problems = L.check_views(tree, L.Manifest(L.read_map(self.map)))
+        return [(p.problem, p.view.where if p.view else p.row.id if p.row else "",
+                 p.topic, p.word, p.message()) for p in problems]
+
+    def test_a_plain_mention_no_longer_links_so_its_accident_row_is_stale(self) -> None:
+        self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
+        self.seed()
+        [(problem, where, name, word, message)] = self.found()
+        self.assertEqual((problem, where, name, word), ("stale", "g1", "Vas", "vas"))
+        self.assertIn("links only by its marker", message)
+
+    def test_a_link_row_needs_the_marker(self) -> None:
+        self.greeting("g1", "Vas is near.", "Vas está cerca.")
+        self.seed()
+        [(problem, _where, name, _word, message)] = self.found()
+        self.assertEqual((problem, name), ("unreachable", "Vas"))
+        self.assertIn("write @Vas#", message)
+        self.rewrite("g1", "@Vas# está cerca.")
+        self.assertEqual(self.found(), [])
+
+    def test_a_marker_with_no_link_row_is_undeclared_never_an_accident(self) -> None:
+        self.greeting("g1", "Go there.", "Ve allí.")
+        self.seed()
+        self.rewrite("g1", "Ve a @Vas#.")
+        [(problem, _where, name, _word, message)] = self.found()
+        self.assertEqual((problem, name), ("undeclared", "Vas"))
+        self.assertIn("a marker is an intentional link", message)
+
+    def test_learnable_counts_only_a_marked_line(self) -> None:
+        # An English line that links Vas teaches it; the Spanish plain
+        # mention teaches nothing once the topic takes its keyword.
+        self.greeting("g1", "Vas is near.", "Vas está cerca.")
+        self.write_tree()
+        from tools.tree import align
+        from tools.tree.english import files as english_files
+        en_files = list(english_files([self.en_path]))
+        es_files = list(align.json_files(topic_graph.spanish_dialogue_files([self.plugin])))
+
+        def status() -> str:
+            tree = L.load_files_tree(self.aligned, [self.plugin], [self.en_path], en_files,
+                                     es_files, None, keywords=self.KEYWORDS)
+            found = L.learnable(tree, en_files, es_files, [self.plugin], L.Manifest([]))
+            return next(item.status for item in found if item.topic_en == "Vas")
+
+        self.assertEqual(status(), "lost")
+        es_files[[i for i, recs in enumerate(es_files)
+                  if recs[0]["id"] == "Greeting 1"][0]][1]["text"] = "@Vas# está cerca."
+        self.assertEqual(status(), "accident-only")
+
+
 class FormatTest(Fixture):
 
     def write(self, *lines: str) -> None:

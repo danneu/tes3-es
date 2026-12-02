@@ -241,8 +241,10 @@ and **Rule** (the log entry that holds the why).
   that every link check asks, links each spoken line as the engine's own
   matcher does. The engine's side is its source, built unmodified from
   `references/openmw` and seeded with every Dialogue id of the layer's
-  load order (`tools/links/link_oracle.py`). It needs the reference tree
-  and a C++ compiler, and fails without them.
+  load order (`tools/links/link_oracle.py`), and it loads each built
+  `.mrk` through the engine's own reader. It needs the reference tree
+  and a C++ compiler, and fails without them or without a `.mrk` a layer
+  has rows for.
 - Report: each difference names the line and each match only one side
   makes. The summary counts the lines compared; none is a failure.
 - Fix: a fault in the copy or in how a link check seeds it, with a test
@@ -251,7 +253,7 @@ and **Rule** (the log entry that holds the why).
   id (a Voice or Journal id) takes a topic's span in that line: reword
   the line or mark the link.
 - Keep: none.
-- Rule: TOOL-0641.
+- Rule: TOOL-0641, TOOL-0722.
 
 ### `spell`
 
@@ -331,14 +333,17 @@ and **Rule** (the log entry that holds the why).
   with the plugin, the parent's lines included, against the English game
   with the mod; the layer's own file declares what the mod makes of a
   parent's line, and only its own rows go stale
-  (`tools/links/linkmap.py#mod_check`).
+  (`tools/links/linkmap.py#mod_check`). A mod layer's topic links only
+  where a line marks it `@form#` (DEC-0720): a link row on it with no
+  marker is unreachable, a marker with no link row undeclared, and an
+  accident row on it stale.
 - Report: `tmp/<layer>/linkmap/`.
 - Fix: follow the note at the top of `docs/links.md`: reword, or edit the
   rows of `layers/<layer>/links.tsv` by hand; never reseed. A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows.
 - Keep: a `links.tsv` row: `link`, `accident` (with its word), or
   `en-accident`/`en-drop` (note required).
-- Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712.
+- Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722.
 
 ### `linkmap-learnable`
 

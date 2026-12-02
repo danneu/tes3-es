@@ -37,6 +37,25 @@ class HyperlinkTest(unittest.TestCase):
         # The row's topic is spelled with a capital the engine does not fold.
         self.assertEqual(topics("@Mandatos# nuevos"), [])
 
+    def test_a_markup_topic_links_only_by_its_marker(self) -> None:
+        # DEC-0720: its `.mrk` keyword is in no text, so a plain mention
+        # links nothing, and a marker in any A to Z case, or a mapped form,
+        # opens it. The keyword's key is exact, as the engine's lookup is.
+        trie = protect.build_trie(["bebida", "comida y bebida", "sanador"],
+                                  {"bebida": "~bebida~"})
+        forms = {"bebidas": "bebida"}
+
+        def topics(text: str) -> list[str]:
+            return [t for _b, _e, t in protect.hyperlinks(text, trie, forms)]
+
+        self.assertEqual(topics("Una bebida, sanador."), ["sanador"])
+        self.assertEqual(topics("Una @bebida#, @Bebida# y @bebidas#."),
+                         ["bebida", "bebida", "bebida"])
+        self.assertEqual(topics("Comida y bebida."), ["comida y bebida"])
+        other = protect.build_trie(["bebida"], {"Bebida": "~bebida~"})
+        self.assertEqual([t for _b, _e, t in protect.hyperlinks("Una bebida.", other)],
+                         ["bebida"])
+
     def test_a_stretch_after_a_marker_starts_a_word(self) -> None:
         self.assertEqual(self.topics("@forastera#sanador"), ["forastero", "sanador"])
 

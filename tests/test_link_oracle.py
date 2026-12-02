@@ -76,6 +76,27 @@ class EngineMatchesTest(unittest.TestCase):
         self.assertEqual([link_oracle.acted_on(matches, topics) for matches in found],
                          [[(15, 20, 'vivec', False)], []])
 
+    def test_a_mrk_keyword_beside_a_content_file_makes_a_topic_link_only_by_marker(self) -> None:
+        # DEC-0720: the engine reads `<content>.mrk` (and `.top`) as the game
+        # does, in Windows-1252, and seeds the topic with the keyword; the
+        # copy, given the same rows, links alike.
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder)
+            (data / 'TR (es).mrk').write_bytes('bebida\t~bebida~\r\nN\u00facleo\t~N\u00facleo~\r\n'
+                                               .encode('cp1252'))
+            (data / 'TR (es).top').write_bytes(b'bebidas\tbebida\r\n')
+            ids = ['bebida', 'Núcleo', 'sanador']
+            texts = ['Una bebida y un Núcleo, sanador.', 'Una @bebida#, @bebidas# y @Núcleo#.',
+                     'Un ~bebida~ raro.']
+            found = link_oracle.engine_matches(ids, {}, texts, loads=[(data, 'TR (es).esp')])
+            topics = {protect.engine_fold(name) for name in ids}
+            ours = protect.build_trie(ids, {'bebida': '~bebida~', 'Núcleo': '~Núcleo~'})
+            self.assertEqual(
+                [[(b, e, t) for b, e, t, _ in link_oracle.acted_on(m, topics)] for m in found],
+                [protect.hyperlinks(text, ours, {'bebidas': 'bebida'}) for text in texts])
+            self.assertEqual([[t for _b, _e, t, _x in m] for m in found],
+                             [['sanador'], ['bebida', 'bebida', 'núcleo'], ['bebida']])
+
     def test_many_texts_are_answered_in_order(self) -> None:
         texts = ['Vivec.', '', 'Nada.', 'Vivec y Vivec.']
         self.assertEqual(engine(['Vivec'], texts),
@@ -121,7 +142,7 @@ class CopyAgainstEngineTest(unittest.TestCase):
             self.planted()
 
     def test_a_copy_that_resolves_overlaps_leftmost_first_differs(self) -> None:
-        def leftmost(matches: list[Plain]) -> list[Plain]:
+        def leftmost(matches: list[Plain], _text: str | None = None) -> list[Plain]:
             out: list[Plain] = []
             for match in matches:
                 if not out or match[0] >= out[-1][1]:

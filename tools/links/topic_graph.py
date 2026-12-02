@@ -19,7 +19,9 @@ mirrored by `protect.trie_matches` + `protect.resolve_overlaps` (TOOL-0142),
 which this check reuses the way `link_marks.py` does. An explicit
 link `@form#` is a link to the topic the layer's phrase-forms table maps
 its form to, and the walk runs only on the text between such links
-(`protect.hyperlinks`, `Side.matches`; DEC-0388(2)).
+(`protect.hyperlinks`, `Side.matches`; DEC-0388(2)). A mod layer's topic
+is seeded with its `.mrk` keyword (`Side.keywords`), which no text holds,
+so it links only by its marker (DEC-0720).
 
 This is a diagnostic, run by `just topic-graph`. Neither the check set nor
 `just lint` runs it: `linkmap check` (tools/links/linkmap.py) is the link gate,
@@ -161,6 +163,10 @@ class Side:
         # shown form -> topic id for the `@form#` explicit links
         # (tools/links/phrase_forms.py); the English side has none.
         self.forms: dict[str, str] = {}
+        # id as written -> keyword, the `.mrk` rows of a mod layer's game
+        # (tools/links/markup.py#keywords): such a topic links only by its
+        # marker. Empty on the English side and in a translation layer's.
+        self.keywords: dict[str, str] = {}
 
     def add_topic(self, tid: str) -> None:
         key = engine_fold(tid)
@@ -176,14 +182,21 @@ class Side:
         """This side's topics and forms with other `responses`
         (`responses_of`); the two share the trie."""
         out = Side()
-        out.names, out.forms, out._trie = self.names, self.forms, self.trie()
+        out.names, out.forms, out.keywords = self.names, self.forms, self.keywords
+        out._trie = self.trie()
         out.responses = responses
         return out
 
     def trie(self) -> protect.Trie:
         if self._trie is None:
-            self._trie = protect.build_trie(self.names.values())
+            self._trie = protect.build_trie(self.names.values(), self.keywords)
         return self._trie
+
+    def markup(self) -> set[str]:
+        """The topics (engine_fold) that link only by their marker: those a
+        `.mrk` row of the game gives a keyword (tools/links/markup.py)."""
+        return {engine_fold(name) for name in self.keywords
+                if engine_fold(name) in self.names}
 
     def matches(self, text: str) -> list[protect.Match]:
         """Every link the engine makes in `text`, explicit links included
@@ -294,11 +307,12 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
 
 
 def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
-                       structural: bool = True
+                       structural: bool = True, keywords: dict[str, str] | None = None
                        ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
-    from the records of `spanish_dialogue_files` (one list per file) and the
-    explicit-link forms (`phrase_forms.forms_for_dirs`).
+    from the records of `spanish_dialogue_files` (one list per file), the
+    explicit-link forms (`phrase_forms.forms_for_dirs`) and the game's
+    `.mrk` rows (`keywords`, tools/links/markup.py#keywords).
 
     Only split Dialogue directories are read; other record groups cannot
     contribute topics, lines, responses or rename stubs. `structural=False`
@@ -306,6 +320,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     """
     side = Side()
     side.forms = forms
+    side.keywords = keywords or {}
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()
