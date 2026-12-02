@@ -15,6 +15,7 @@ from test_mod_lines import entry, journal, tests_journal
 from test_mod_store import Fixture
 from tools.edit import batch as core_batch
 from tools.mods import strings as mod_strings, topic_ids
+from tools.runs import run_loop
 
 Record = dict[str, Any]
 
@@ -138,6 +139,10 @@ class TopicBatch(Fixture):
         self.assertIn('topics.tsv: + Mod\tTopic\tdrink\tbebida\tthe cells say it', said)
         self.assertIn('batch apply: 2 items would change, 0 no-ops, 0 warnings, '
                       'topics.tsv -0 +2 rows (dry run)', said)
+        # `run finish` reads the counts from this line.
+        match = run_loop.DRY_LINE.search(said)
+        assert match is not None, said
+        self.assertEqual(match.group(1, 2), ('2', '0'))
         self.assertEqual(self.topics.read_text(), before)
         code, said = self.apply(path)
         self.assertEqual(code, 0, said)

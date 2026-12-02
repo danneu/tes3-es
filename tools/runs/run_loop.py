@@ -314,10 +314,11 @@ def merge_results(journals: Sequence[Path], root: Path) -> dict[str, JsonObject]
 
 # --- finish: files --------------------------------------------------------
 
-# The table a batch's rows go to: links.tsv, or a cell batch's cell-names.tsv
-# (tools/mods/cells.py#judge).
+# The table a batch's rows go to: links.tsv, a cell batch's cell-names.tsv
+# (tools/mods/cells.py#judge) or a topic batch's topics.tsv
+# (tools/mods/topic_ids.py#judge).
 DRY_LINE = re.compile(r'^batch apply: (\d+) items would change, (\d+) no-ops, '
-                      r'(\d+) warnings, (?:links|cell-names)\.tsv -(\d+) \+(\d+) rows '
+                      r'(\d+) warnings, (?:links|cell-names|topics)\.tsv -(\d+) \+(\d+) rows '
                       r'\(dry run\)$', re.M)
 
 
