@@ -326,6 +326,17 @@ class Layer:
     # of its own, out of the bundle's set, and every layer below it joins
     # that set (`Tree.head`, plan/261126-1044/D13).
     bundle: bool = True
+    # True when a mod layer declares `[mod] plain_links = true`: its topics
+    # link by plain matching, as core's do, not only by markup
+    # (`markup`, tools/links/markup.py). Only a layer released before
+    # markup declares it, since its topics link in core's lines.
+    plain_links: bool = False
+
+    @property
+    def markup(self) -> bool:
+        """Whether the topics the layer defines link only by markup: a
+        mod layer's do unless it keeps plain links (DEC-0720)."""
+        return self.mod is not None and not self.plain_links
 
     @property
     def overlay(self) -> str | None:
@@ -378,13 +389,20 @@ def parse(path: Path) -> Layer:
     before: list[str] = []
     author: str | None = None
     bundle = True
+    plain_links = False
     if 'mod' in data:
         if not isinstance(table, dict) \
-                or set(table) - {'draft', 'after', 'before', 'author', 'in_parent', 'bundle'} \
+                or set(table) - {'draft', 'after', 'before', 'author', 'in_parent', 'bundle',
+                                 'plain_links'} \
                 != {'plugin'} \
                 or not isinstance(table['plugin'], str) or not table['plugin']:
             raise LayoutError(f'{path}: [mod] needs exactly a nonempty plugin and an optional '
-                              'draft, after, before, author, in_parent and bundle')
+                              'draft, after, before, author, in_parent, bundle and plain_links')
+        # Only `true` is written: markup is every mod layer's default.
+        if 'plain_links' in table:
+            if table['plain_links'] is not True:
+                raise LayoutError(f'{path}: [mod] plain_links can only be true')
+            plain_links = True
         mod = table['plugin']
         draft = table.get('draft', False)
         if not isinstance(draft, bool):
@@ -441,7 +459,7 @@ def parse(path: Path) -> Layer:
                  release=data.get('release', ''), masters=tuple(masters), plugins=tuple(plugins),
                  home=path.parent, mod=mod, draft=draft, deviations=tag,
                  after=tuple(after), before=tuple(before), author=author, in_parent=in_parent,
-                 bundle=bundle)
+                 bundle=bundle, plain_links=plain_links)
 
 
 class Tree:
@@ -957,14 +975,15 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
                 draft: bool = False, deviations: str | None = None,
                 after: list[str] | None = None, author: str | None = None,
                 in_parent: bool = False, bundle: bool = True,
-                before: list[str] | None = None) -> Path:
+                before: list[str] | None = None, plain_links: bool = False) -> Path:
     """Declare a layer under `root` (a fixture tree); returns the declaration path.
 
     `plugins` is (directory, master) in load order; `mod` makes it a mod
     layer generating that plugin, a draft one with `draft`, with its own header
     `author`, one that ships in its parent's folder with `in_parent`, one that
     heads a set outside the bundle's with `bundle=False`, and the bundle's
-    layers that set loads before with `before`; `deviations` declares
+    layers that set loads before with `before`, one whose topics link by
+    plain matching with `plain_links`; `deviations` declares
     the layer's DEV tag; `version` is written for a root layer alone, since
     a child takes the root's. Nothing else is created:
     a fixture writes the parts it needs where `Tree.place` says.
@@ -997,6 +1016,8 @@ def write_layer(root: Path, name: str, parent: str | None, masters: list[str],
             lines.append('in_parent = true')
         if not bundle:
             lines.append('bundle = false')
+        if plain_links:
+            lines.append('plain_links = true')
         if before:
             lines.append(f'before = {json.dumps(before)}')
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')

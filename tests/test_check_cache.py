@@ -368,7 +368,8 @@ class DeclaredInputTests(unittest.TestCase):
                              {str(errata)})
             with patch.dict(os.environ, {'OPENMW_DATA': '/data'}):
                 found = runner.declared_outputs(layout, 'core', 'build')
-            made = ['core.esp', 'core.top', 'core.cel', f"{layout.layer('core').release}.bsa"]
+            made = ['core.esp', 'core.top', 'core.cel', 'core.mrk',
+                    f"{layout.layer('core').release}.bsa"]
             self.assertEqual(found, {*(str(layout.out('core') / n) for n in made),
                                      *(f'/data/{n}' for n in made),
                                      str(layout.tmp('core') / 'bsa-data/Textures/a.dds')})

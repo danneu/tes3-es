@@ -163,6 +163,7 @@ cites.
 - Topic ids take sentence case after the English id's own first capital, title ids included. (DEC-0185, DEC-0356)
 - One Spanish topic per English topic across masters; a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only if each is reachable and no NPC answers both, in each mod build and on each set's whole load order; a mod's new line or AddTopic of one takes its `split-topics` row. (DEC-0176, TOOL-0646, TOOL-0656)
 - Books, quest names, DELETED topics and Voice lines carry no links; only Topic, Greeting and Persuasion lines do. (DEC-0042, DEC-0078, DEC-0133)
+- A mod layer's topics link only by markup: its `.mrk` gives each a keyword no text holds, a linking line writes `@form#`, and a form that is not the id takes a `.top` row; no plain mention links or teaches one. Core's topics, and those of the mod layers shipped before, keep plain matching. (DEC-0720)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 
@@ -270,6 +271,7 @@ cites.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips an accepted female twin only scan rows name; `spell-batch` checks a Choice item's shown strings; `just run finish` fails, applying nothing, if it cannot run.
 - Tools match ids as OpenMW (`link-oracle`, `id-case`); a reference text counts only whole-word links. (TOOL-0142, TOOL-0640, TOOL-0641, TOOL-0642)
 - A mod layer's `linkmap` checks every spoken line of its game, the parent's included, against the English game with the mod; its `links.tsv` also declares what the mod makes of a parent's line, and only its own rows go stale. (TOOL-0652)
+- A mod layer's pack writes its `.mrk` from its own `topics.tsv` rows, each id to `~<id>~`, none under `plain_links`; a release needs it while there are rows. (TOOL-0721)
 - On a draft, `linkmap` counts a declared link reachable, and an accident not stale, when the placed lines will answer its topic; undeclared links still read the built game. (TOOL-0712)
 - A batch item's `links_new` also declares en-* rows and notes on links it keeps, judged with the batch in place; a mod layer's own row replaces the parent's row of its key. (TOOL-0653)
 - A mod layer's batch apply writes only what changes: text the build already ships is a no-op, only files with a changed record are rewritten, and a reviewed string given own Spanish loses its format-reviewed row; like core's, it refuses a file with verdicts outside `just run finish`. (TOOL-0654)

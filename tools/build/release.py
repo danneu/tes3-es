@@ -61,6 +61,7 @@ import zipfile
 
 from tools.build import companions, fallback
 from tools.layout import Layer, Tree, tree
+from tools.links import markup
 from tools.mods import release as mod_release
 from tools.tree import cel_files, cell_table, keeps
 from tools.video import build as video_build
@@ -270,16 +271,19 @@ def copy_companions(layout: Tree, layer: str, plugin: str, folder: Path) -> None
     path calls it, so no folder ships a plugin without them. The `.cel` of
     a content file is required while the layer's own cell-names table has
     rows: a missing one is a ValueError, since the player would read the
-    English names (plan/261113-0007/D7, TOOL-0635). The table is read
-    through `layout`, not the checkout's tree."""
+    English names (plan/261113-0007/D7, TOOL-0635). So is the `.mrk`
+    while the layer has markup rows: without it, its topics would link
+    wherever their word appears (tools/links/markup.py, DEC-0720). The
+    tables are read through `layout`, not the checkout's tree."""
     out = layout.out(layer)
     for suffix in companions.SUFFIXES:
         beside = out / f'{Path(plugin).stem}{suffix}'
         if beside.is_file():
             shutil.copyfile(beside, folder / beside.name)
-        elif suffix == cel_files.SUFFIX and plugin in layout.content(layer) \
-                and layout.has(layer, cell_table.PART) \
-                and cell_table.read(layout.path(layer, cell_table.PART)):
+        elif plugin in layout.content(layer) and (
+                (suffix == cel_files.SUFFIX and layout.has(layer, cell_table.PART)
+                 and cell_table.read(layout.path(layer, cell_table.PART)))
+                or (suffix == markup.SUFFIX and markup.rows(layer, layout))):
             raise ValueError(f'{beside.relative_to(layout.root)} is missing; build it first')
 
 

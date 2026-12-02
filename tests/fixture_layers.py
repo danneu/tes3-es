@@ -30,6 +30,7 @@ class Declared:
     in_parent: bool = False
     bundle: bool = True
     before: list[str] = field(default_factory=list)
+    plain_links: bool = False
 
 
 def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout.Tree:
@@ -41,7 +42,7 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
                            draft=layer.draft, deviations=layer.deviations,
                            after=layer.after, author=layer.author,
                            in_parent=layer.in_parent, bundle=layer.bundle,
-                           before=layer.before)
+                           before=layer.before, plain_links=layer.plain_links)
     tree = layout.Tree(root)
     if decisions is not None:
         path = tree.doc('decisions')

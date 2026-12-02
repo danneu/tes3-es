@@ -31,3 +31,6 @@ deviations = "PFP"
 [mod]
 plugin = "Patch for Purists.esm"
 author = "Half11, traducido por danneu"
+# Its topics link by plain matching, as core's do (DEC-0720): they link
+# in core's own lines ("Bal Ur", "Pueblo Maldito"), which carry no marker.
+plain_links = true

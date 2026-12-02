@@ -17,6 +17,9 @@ cell-names table, or removes it when the layer has no rows
 (tools/tree/cel_files.py#write, plan/261113-0007/D6, TOOL-0635). The table
 is read before anything is written, so a table its reader refuses is a
 pack error; the build's trace holds the read, so a table edit packs again.
+Then `<overlay stem>.mrk`, the keywords of the topics the layer defines,
+which link only by markup (tools/links/markup.py#write, DEC-0720); a
+`topics.tsv` edit packs again the same way.
 
 Last it writes what it packed beside the records (`packed_path`): the
 digests of the records and the shipped records it read, each size it wrote
@@ -38,6 +41,7 @@ import tempfile
 from typing import Any
 
 from tools.layout import Tree, tree
+from tools.links import markup
 from tools.mods import generate, source as mod_source
 from tools.tree import cel_files, cell_table
 
@@ -134,6 +138,7 @@ def pack(layout: Tree, layer: str) -> Path:
     # there (tools/build/playtest.py).
     (layout.out(name) / str(layout.layer(name).mod)).unlink(missing_ok=True)
     cel_files.write(rows, name, layout.out(name), layout)
+    markup.write(name, layout.out(name), layout)
     done ={'records': hashlib.sha256(data).hexdigest(),
             'shipped': hashlib.sha256(form).hexdigest(), 'sizes': sizes,
             'plugin': plugin_digest}

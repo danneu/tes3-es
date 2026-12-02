@@ -2212,3 +2212,11 @@ Rule: `strings units`, which `just run prepare` runs, refuses a selection by `--
 Why: The owner's ruling of 2026-12-01: a quest group's lines wait until every topic they need has an id. A line of an unnamed topic is refused by the build and silently left out of the chunks; one that links it fails `linkmap` once the topic is named.
 
 Rejected: extracting the rest of the group, which splits a quest across runs; a warning, which no one must answer.
+
+## TOOL-0721. A mod layer's `.mrk` is derived from its own topics (2026-12-01, extends TOOL-0635)
+
+Rule: The pack writes `<overlay stem>.mrk` beside the plugin (`tools/links/markup.py#write`): a row for each Topic row of the layer's own `topics.tsv`, keyed by its Spanish id, and by its English id when only the case differs, with the keyword `~<Spanish id>~`. A layer declaring `[mod] plain_links = true` writes none (`tools/layout.py#Layer.markup`). The `.mrk` is a companion (`tools/build/companions.py#SUFFIXES`), and the release stops on a missing one while the layer has rows. The link tools read the ancestry's rows, the first key winning (`markup.keywords`), as the engine does.
+
+Why: The engine looks a keyword up by the id as its store spells it, the first plugin's (DEC-0720). Derived rows cannot miss a topic the owner names. A text holding the keyword would link it, and `linkmap` fails such a link as undeclared.
+
+Rejected: a hand-kept table (a second list of the layer's topics).

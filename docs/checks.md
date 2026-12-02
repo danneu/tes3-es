@@ -791,7 +791,8 @@ names one stops the build unless a row of the layer's
 run's build jobs are the layer's recorded rebuild: `build` runs only when
 the records are stale (TOOL-0578), then seals their record, and passes unrun when they are
 current; `pack` does the same for the plugin file (TOOL-0588), and
-writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635).
+writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635)
+and its `.mrk` from the layer's own `topics.tsv` (TOOL-0721).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin file, so
 they wait for `pack` (`tools/checks/runner.py#PLUGIN_READERS`); the rest
 read the records. A job that waits for any failed job, `align` included,

@@ -171,6 +171,14 @@ class Chain(unittest.TestCase):
             [f'{fx.MASTER}.esm', 100], [TD, TD_SIZE], [TR, TR_SIZE],
             ['TD (es).esp', size['td']], ['TR (es).esp', size['tr']], [FA, source['fa']]])
 
+    def test_the_pack_writes_the_keywords_of_each_layers_own_topics(self) -> None:
+        # DEC-0720: TD's topic links only by markup; TR and Fa add none.
+        self.build('td', 'tr', 'fa')
+        self.assertEqual((self.tree.out('td') / 'TD (es).mrk').read_bytes(),
+                         f'{NEWS}\t~{NEWS}~\r\n'.encode('cp1252'))
+        for layer in ('tr', 'fa'):
+            self.assertEqual(list(self.tree.out(layer).glob('*.mrk')), [], layer)
+
     def test_td_loads_alone_and_tr_only_after_it(self) -> None:
         # D1: TD's Spanish plugin needs no TR file; TR's is refused without
         # TD's, as the engine refuses it alone or out of order.

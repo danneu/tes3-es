@@ -638,6 +638,18 @@ class BundleTests(unittest.TestCase):
         (tree.out('pfp') / 'P (es).cel').unlink()
         self.assertFalse((release.stage(tree, 'pfp').folder / 'P (es).cel').exists())
 
+    def test_a_mod_layer_with_markup_rows_ships_its_mrk_or_stops_the_release(self) -> None:
+        # DEC-0720: without the `.mrk`, its topics would link wherever their
+        # word appears.
+        write(self.tree.place('pfp', 'topics'),
+              '# master\tkind\ttopic_en\ttopic_es\tnote\nP\tTopic\tdrink\tbebida\t\n')
+        with self.assertRaisesRegex(ValueError, re.escape(
+                'out/pfp/P (es).mrk is missing; build it first')):
+            release.stage(self.tree, 'pfp')
+        write(self.tree.out('pfp') / 'P (es).mrk', 'bebida\t~bebida~\r\n')
+        self.assertEqual((release.stage(self.tree, 'pfp').folder / 'P (es).mrk').read_bytes(),
+                         b'bebida\t~bebida~\r\n')
+
     def test_a_mod_layer_whose_plugin_would_do_nothing_ships_none(self) -> None:
         # plan/261113-0850/D13, PO10: no file, no line, no notes row, no clip.
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],

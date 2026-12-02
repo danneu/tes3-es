@@ -1347,7 +1347,7 @@ Rejected:
 
 ## DEC-0388. Lines that gender the player are split by player sex (2026-10-21)
 
-Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, a line only she hears (a twin or a PcSex == 1 line) carries `@word#`, mapped by a built `.top` file; never in Voice, journals, scripts or books. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
+Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, a line only she hears (a twin or a PcSex == 1 line) carries `@word#`, mapped by a built `.top` file; never in Voice, scripts, books or journals, save DEC-0720's. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
 
 Why: Spanish marks the gender English leaves open.
 
@@ -1763,3 +1763,11 @@ Rule: In every layer, a name that cites a place called "El X" or "La X" lowers t
 Why: The owner's rulings of 2026-12-01, after a Fable second opinion. Core's prose contracts ("del Guar Alado") and ships take "del" (DEC-0674), so a key now matches the line that names its place. DEC-0333 gives capitals only to a sign that names its cell.
 
 Rejected: "Llave de El Guar Sin Nombre", the norm for an article that is part of a name; shop capitals on every banner.
+
+## DEC-0720. Mod layers' topics link by markup (2026-12-01)
+
+Rule: Every topic a mod layer defines links only by markup. The layer ships `<plugin> (es).mrk`, giving each topic a keyword no text contains; a line meant to link writes `@form#`, and a form differing from the id beyond A to Z case needs a `.top` row. Core's topics keep plain matching, as do those of the mod layers shipped before this rule (pfp, masterindex, firemoth, entertainers, ebqartifact: `plain_links`). Message boxes, voice lines and scripts never carry markers. A plain mention no longer teaches such a topic.
+
+Why: Plain matching highlights a topic wherever a line its answerers say holds its word. Accident rows only recorded those highlights, and ids such as "cosa buena" dodged them. Tested in OpenMW 0.51: dialogue and journal entries parse markers; message boxes show them raw.
+
+Rejected: markup for common-word topics only (two rules in one layer); converting core now (13,143 shipped lines).
