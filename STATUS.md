@@ -152,9 +152,10 @@ is "negocio". Held: "stalker" (a writer's); mina, faro,
 trampa, galleta, azufre, Temblores (common-word test); "Comisión
 Imperial", which links core's "Comisión Imperial del Censo" lines
 (1677529719292724254...) whose English links "Imperial"; "Varon",
-which links "varones" (13515278711142814340). `strings plan` checks D8's units. `bebida`
-rows wait for a "drink" line. Linkmap lists undeclared bebida, ciudad
-alta, Narsis, Cathay-raht, melena; not-carried "good". 1113887382136313904
+which links "varones" (13515278711142814340). `strings plan` checks D8's units.
+Markup (DEC-0720): mod topics link only by `@form#`, which may lift those
+holds; "bebida" links once a "drink" line has Spanish. Linkmap lists
+not-carried "good". 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
 ## Open owner calls

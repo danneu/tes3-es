@@ -190,13 +190,6 @@ link	246356274352912642		Vieja Ebonheart
 link	25184160052405418586		Vieja Ebonheart		
 link	6467281041413425774		Vieja Ebonheart		
 link	85725881610428650		Vieja Ebonheart		
-accident	1020133381555830647		bebida	bebida	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
-accident	1371732694641921374		bebida	bebida	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
-accident	308597046954614026		bebida	bebida	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
-accident	821927189225231220		bebida	bebida	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
-accident	821927189225231220F		bebida	bebida	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
-accident	14890311583243729807		bebida	bebidas	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
-accident	308597046954614026		bebida	bebidas	owner, 2026-12-01: the alcoholic drink of the line's own topic, not TR_Mainland's topic "drink"; core's line stays
 accident	35649494213111242		guardia	guardias	the Mission's own guards; the English 'guards' links 'guard' only as a word prefix, the same accident
 accident	780119207880613386		Mara	marayn	the name Marayn Vendalas, as in the English
 en-accident	455528728275415778		busy		"our docks are very busy" means crowded with traffic; no busy topic is meant, and "hay mucho movimiento" is the plain Spanish.
@@ -220,5 +213,6 @@ en-accident	2463815292683125145		work		'work' is the plain verb here: Polanna mu
 en-accident	30381199072003027186		work		"interested in work as ratcatchers": a job for other Khajiit, not the player's work topic, and Velmu answers no such topic; "trabajo" stays unlinked
 en-accident	747010902530026348		work		'work' is the plain verb here: Polanna must work hard to obtain the food and drinks; no work is offered
 en-drop	11025136182635915175		Velothi Tower		Talama Vandram answers no Velothi Tower topic, so the English link is dead in game too; the Spanish names the place as "la Torre Velothiana", unlinked
-drop	262387803265125370		guar		TR_Mainland's English links its topic "pack guar" here ("leading some pack guar"), not core's "guar"; the Spanish "guar de carga" carries it
-link	262387803265125370		guar de carga		
+drop	262387803265125370		guar		TR_Mainland's English links its topic "pack guar" here ("leading some pack guar"), not core's "guar"
+en-drop	262387803265125370		pack guar		Core's Spanish line cannot carry the marker a TR topic needs (DEC-0720), so "guar de carga" stays plain here
+accident	262387803265125370		guar	guar	core's "guar" matches inside the plain "guar de carga", which as a TR topic links only by its marker (DEC-0720)
