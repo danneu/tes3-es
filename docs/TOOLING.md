@@ -2172,3 +2172,11 @@ Rule: `tools/mods/units.py#plan` gives every spoken line and journal entry of a 
 Why: `--journal` reached no journal-less line, and placed a shared one by the command line's order.
 
 Rejected: the speaker's quest for speaker-only lines (owner: 5 of 8 sampled were not the quest's); copying a shared line into each quest; joining on vanilla journals, which fused every quest.
+
+## TOOL-0715. A mod layer's unit plan proves its coverage (2026-12-01, plan/261126-1044/D8, extends TOOL-0714)
+
+Rule: `tools/mods/units.py#partition` puts every visible string of the plan's records, keyed by pin key, field and English, in one part: planned (needs our Spanish), done (own), core, or refused with its reason. `strings plan` writes it to `tmp/<layer>/unit-plan.tsv`, and the units that wait for topic ids to `unit-plan.waiting.tsv`; `--check` fails on a string in no part or outside the mod. `strings units` by unit refuses a fault and a unit with a topic that has no Spanish id (owner), then proves each selected row in one chunk; `run prepare` proves the same on the chunks it got.
+
+Why: D8 asks to prove that extraction covers each selected string once, shared quest lines too.
+
+Rejected: a precommit check: the source load alone takes 20 s, and `mod-coverage` remains the release gate.

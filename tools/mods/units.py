@@ -40,19 +40,22 @@ and voice.
 
 `Plan.picks` gives the places as the `group` and `block` columns of a
 `strings list` (tools/mods/quests.py#Pick), so `batch extract` and the
-packer (tools/mods/batch.py#runs) read them unchanged.
+packer (tools/mods/batch.py#runs) read them unchanged. `partition` puts
+every visible string of the plan's records in one of `PARTS`.
 """
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 import re
 from typing import Any
 
-from tools.mods import quests
+from tools.mods import generate, quests
 from tools.mods.merge import fold
 from tools.mods.source import record_key
+from tools.mods.store import LITERAL
+from tools.tree.literals import script_literals
 
 Record = dict[str, Any]
 
@@ -428,3 +431,110 @@ def plan(records: Sequence[Record]) -> Plan:
             topics[group].setdefault(unquoted(name), name.strip('"'))
     return Plan(places, {spelled[g]: names for g, names in members.items()},
                 spelled, {g: sorted(t.values(), key=fold) for g, t in topics.items()})
+
+
+# --- the coverage partition ----------------------------------------------------------
+
+# The parts a visible string of the plan's records is in, each exactly one.
+PLANNED, DONE, CORE, REFUSED = 'planned', 'done', 'core', 'refused'
+PARTS: tuple[str, ...] = (PLANNED, DONE, CORE, REFUSED)
+# How a string takes core's Spanish (tools/mods/generate.py#RESOLVED).
+FROM_CORE: frozenset[str] = frozenset({generate.CORE, generate.REVIEWED, generate.VOICED,
+                                       generate.INHERITED})
+# A string: its record's pin key, its field and its English.
+Key = tuple[str, str, str]
+LITERAL_FIELD = 'script_text' + LITERAL
+
+
+def universe(records: Sequence[Record]) -> dict[Key, str]:
+    """Every visible string of the plan's records, from the English mod,
+    mapped to its record's pin key: each live spoken line's and journal
+    entry's text and each visible literal of its result script
+    (tools/tree/literals.py)."""
+    out: dict[Key, str] = {}
+    for rec, dial in quests.dialogue(records):
+        if str(dial.get('dialogue_type')) not in SPOKEN + (JOURNAL,):
+            continue
+        key = record_key(rec, str(dial['id']))
+        if rec.get('text'):
+            out[(key, 'text', str(rec['text']))] = key
+        for literal in script_literals(str(rec.get('script_text') or '')):
+            if literal:
+                out[(key, LITERAL_FIELD, literal)] = key
+    return out
+
+
+@dataclass
+class Partition:
+    """Each string's part and reason (the short status, or the refusal's
+    reason), the faults that break the partition, and each unit's topics
+    that have no Spanish id yet."""
+    parts: dict[Key, tuple[str, str]]
+    problems: list[str]
+    missing: dict[str, list[str]]
+
+    def counts(self, plan: Plan, units: Iterable[str] | None = None) -> dict[str, Counter[str]]:
+        """Unit -> its strings by part, of the named units or all."""
+        wanted = None if units is None else {fold(unit) for unit in units}
+        out: dict[str, Counter[str]] = defaultdict(Counter)
+        for (record, _field, _english), (part, _reason) in self.parts.items():
+            place = plan.places.get(record)
+            if place is not None and (wanted is None or fold(place.group) in wanted):
+                out[place.group][part] += 1
+        return out
+
+
+def partition(plan: Plan, records: Sequence[Record],
+              strings: Iterable[tuple[str, str, str, str]], refused: Mapping[str, str],
+              short: Mapping[str, str], needed: Iterable[str],
+              has_id: Callable[[str], bool]) -> Partition:
+    """Sort every string of `universe` into one of PARTS by a build's
+    resolved `strings` (record, field, English, status) and its `refused`
+    records (pin key -> reason): planned when a status's short name
+    (`short`) is in `needed`, done when it is our own, core when it is
+    core's, else refused with its reason. A string with two statuses (a
+    line split by sex) takes the first that applies in that order. A
+    string in no part, a planned one with no unit and a string of the
+    plan's records the universe lacks are problems. Each unit's topics
+    that `has_id` says have no Spanish id are `missing`."""
+    wanted = frozenset(needed)
+    every = universe(records)
+    statuses: dict[Key, list[str]] = defaultdict(list)
+    problems: list[str] = []
+    for record, field_name, english, status in strings:
+        if record not in plan.places:
+            continue
+        key = (record, field_name, english)
+        if key not in every:
+            problems.append(f'{record} {field_name} {english[:60]!r}: a string of the plan '
+                            'the English mod does not hold')
+            continue
+        statuses[key].append(status)
+    parts: dict[Key, tuple[str, str]] = {}
+    for key, record in every.items():
+        found = statuses.get(key)
+        if not found:
+            if record in refused:
+                parts[key] = (REFUSED, refused[record])
+            else:
+                problems.append(f'{record} {key[1]} {key[2][:60]!r}: in no part: neither '
+                                'resolved nor refused')
+            continue
+        reasons = [short.get(status, status) for status in found]
+        resolved = [status in FROM_CORE or status == generate.OWN for status in found]
+        if any(reason in wanted for reason in reasons):
+            parts[key] = (PLANNED, next(r for r in reasons if r in wanted))
+        elif not all(resolved):
+            parts[key] = (REFUSED, next(r for r, ok in zip(reasons, resolved) if not ok))
+        elif generate.OWN in found:
+            parts[key] = (DONE, short.get(generate.OWN, generate.OWN))
+        else:
+            parts[key] = (CORE, reasons[0])
+        if parts[key][0] == PLANNED and record not in plan.places:
+            problems.append(f'{record}: planned with no unit')
+    missing: dict[str, list[str]] = {}
+    for group, topics in plan.topics.items():
+        lacking = [topic for topic in topics if not has_id(topic)]
+        if lacking:
+            missing[group] = lacking
+    return Partition(parts, problems, missing)

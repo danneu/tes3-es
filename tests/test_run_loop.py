@@ -185,18 +185,58 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(data['run'], dict(name='mw-mq-4-6', units=['mw-mq-04', 'mw-mq-05', 'mw-mq-06'],
                                            extracted=['mw-mq-04', 'mw-mq-05']))
 
-    def test_prepare_selects_a_mod_layers_units_of_the_plan(self) -> None:
-        self.runner.units = rl.Proc(0, '"tmp/batches/q.000.json",\n', '')
-        self.write('tmp/batches/q.000.json', [])
+    def plan_run(self, items: list[list[dict[str, Any]]], rows: list[tuple[str, str]],
+                 last: str = '2', *options: str) -> tuple[int, str]:
+        """Prepare a run by the unit plan whose `strings units` lists `rows`
+        (record, English) of a selection of 2 chunks and writes a chunk of
+        each part of `items`."""
+        chunks = [f'tmp/batches/q.{n:03}.json' for n in range(len(items))]
+        for chunk, part in zip(chunks, items):
+            self.write(chunk, part)
+        (self.root / 'tmp/batches/q.strings.tsv').write_text(
+            '# record\tkey\tfield\tenglish\n'
+            + ''.join(f'{r}\tk\ttext\t{e}\n' for r, e in rows), encoding='utf-8')
+        self.runner.units = rl.Proc(0, f'strings: {len(rows)} selected in 2 chunks\n'
+                                    + ''.join(f'"{c}",' for c in chunks) + '\n', '')
         self.track('docs/briefs/b.md')
-        with redirect_stdout(io.StringIO()):
-            code = rl.main(['prepare', 'q', '1', '2', '--brief', 'docs/briefs/b.md',
-                            '--what', 'lines', '--layer', 'tamriel-rebuilt', '--unit', 'TR_q',
-                            '--unit', 'Beds', '--part', 'topics'], self.runner, self.root)
-        self.assertEqual(code, 0)
+        err = io.StringIO()
+        with redirect_stdout(io.StringIO()), redirect_stderr(err):
+            code = rl.main(['prepare', 'q', '1', last, '--brief', 'docs/briefs/b.md',
+                            '--what', 'lines', '--layer', 'tamriel-rebuilt', *options],
+                           self.runner, self.root)
+        return code, err.getvalue()
+
+    @staticmethod
+    def item(record: str, english: str) -> dict[str, Any]:
+        return dict(type='DialogueInfo', id=record, field='text',
+                    meta=dict(record=record, english=english))
+
+    def test_prepare_selects_a_mod_layers_units_of_the_plan(self) -> None:
+        code, err = self.plan_run([[self.item('a', 'A.')], [self.item('b', 'B.')]],
+                                  [('a', 'A.'), ('b', 'B.')], '2', '--unit', 'TR_q',
+                                  '--unit', 'Beds', '--part', 'topics')
+        self.assertEqual(code, 0, err)
         self.assertEqual(self.runner.calls, [STRINGS + [
             'units', '--layer', 'tamriel-rebuilt', '--prefix', 'q', '--first', '1', '--last', '2',
             '--unit', 'TR_q', '--unit', 'Beds', '--part', 'topics']])
+        data = json.loads((self.root / 'tmp/runs/q-1-2.args.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['run']['plan'], dict(units=['TR_q', 'Beds'], parts=['topics'],
+                                                   whole=True))
+
+    def test_prepare_refuses_chunks_that_do_not_hold_the_selection_once(self) -> None:
+        a, b = self.item('a', 'A.'), self.item('b', 'B.')
+        for items, last, said in (
+                ([[a, b], [b]], '2', "b text 'B.' is also in tmp/batches/q.000.json"),
+                ([[a], [self.item('c', 'C.')]], '2', 'c text is no row of the selection'),
+                ([[a]], '2', "b text 'B.': selected but in no chunk")):
+            with self.subTest(said=said):
+                code, err = self.plan_run(items, [('a', 'A.'), ('b', 'B.')], last,
+                                          '--unit', 'TR_q')
+                self.assertEqual(code, 1)
+                self.assertIn(said, err)
+        # A run of the first chunk alone need not hold the second's rows.
+        code, err = self.plan_run([[a]], [('a', 'A.'), ('b', 'B.')], '1', '--unit', 'TR_q')
+        self.assertEqual(code, 0, err)
 
     def test_prepare_books_uses_book_script_and_stops_on_failure(self) -> None:
         self.runner.units = rl.Proc(1, '', 'bad\n')

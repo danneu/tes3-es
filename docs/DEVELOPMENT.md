@@ -144,7 +144,10 @@ A pass that edits many records against a written spec runs on
    lines its items name (TOOL-0703, TOOL-0704). A mod layer's dialogue
    pass runs by its unit plan instead: `--unit <id>` (a quest group by its
    first journal, or a topic) and `--part quests|topics` select whole
-   units, each line once (TOOL-0714). A mod layer's cell names are a wave
+   units, each line once (TOOL-0714). `python3 -m tools.mods.strings plan
+   --layer <layer>` shows which units are ready: a unit waits until each
+   of its topics has a Spanish id, and prepare refuses it until then
+   (TOOL-0715). A mod layer's cell names are a wave
    of their own (`--kinds cell`, which lists alone and runs no
    generator): one `cells` item per cell its English mod adds, each site
    in one chunk, whose answer becomes a row of the layer's `cell-names`

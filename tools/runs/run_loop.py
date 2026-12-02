@@ -20,7 +20,10 @@ workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `--part` name (tools/mods/units.py), chunks first..last (1-based, cut by item count and
 size, tools/mods/batch.py#packed), named
 after the prefix; the run's units are its chunks (with `--kinds cell`, a
-layer's cell names, tools/mods/cells.py). That file is
+layer's cell names, tools/mods/cells.py). A run by the unit plan refuses
+chunks that hold a row of its selection twice, or a row it does not list,
+or, taking every chunk, miss one (`plan_problems`); `strings units` has
+already refused a unit that waits for a topic id. That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 
 `finish` reads that file, or the chunk paths it is given in its place, and
@@ -132,6 +135,39 @@ def tracked(root: Path, path: str) -> bool:
                           capture_output=True).returncode == 0
 
 
+# The count `strings units` prints of a whole selection.
+SELECTED = re.compile(r'strings: (\d+) selected in (\d+) chunks')
+
+
+def plan_problems(root: Path, prefix: str, chunks: Sequence[str], whole: bool) -> list[str]:
+    """The extract proof of a run by the unit plan: each item of its chunks
+    is a row of the selection `strings units` listed
+    (`tmp/batches/<prefix>.strings.tsv`), none in two chunks or twice in
+    one, and when the run takes every chunk, every row is in one."""
+    from tools.mods.strings import read_tsv
+    listed = root / 'tmp/batches' / f'{prefix}.strings.tsv'
+    try:
+        rows = {(r['record'], r['field'], r['english']) for r in read_tsv(listed)}
+    except (OSError, ValueError) as error:
+        return [f'the selection cannot be read: {error}']
+    seen: dict[tuple[str, str, str], str] = {}
+    problems: list[str] = []
+    for chunk in chunks:
+        for item in json.loads((root / chunk).read_text(encoding='utf-8')):
+            meta = item.get('meta') or {}
+            key = (str(meta.get('record')), str(item.get('field')), str(meta.get('english')))
+            if key not in rows:
+                problems.append(f'{chunk}: {key[0]} {key[1]} is no row of the selection')
+            elif key in seen:
+                problems.append(f'{chunk}: {key[0]} {key[1]} {key[2][:40]!r} is also in '
+                                f'{seen[key]}')
+            seen.setdefault(key, chunk)
+    if whole:
+        problems += [f'{key[0]} {key[1]} {key[2][:40]!r}: selected but in no chunk'
+                     for key in sorted(rows - set(seen))]
+    return problems
+
+
 def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     if not tracked(root, args.brief):
         print(f'run-loop: the brief {args.brief} is not tracked by git; '
@@ -168,6 +204,17 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         chunks=chunks, brief=args.brief, what=args.what, writer=args.writer, layer=layer,
         run=dict(name=name, units=units,
                  extracted=sorted({unit_of(c) for c in chunks})))
+    if mod and (args.unit or args.part):
+        # A run by the unit plan holds its selection once (TOOL-0715).
+        count = SELECTED.search(proc.out)
+        whole = args.first == 1 and count is not None and args.last >= int(count.group(2))
+        problems = plan_problems(root, args.prefix, chunks, whole)
+        if problems:
+            print('\n'.join(problems[:40]), file=sys.stderr)
+            print(f'run-loop: the chunks do not hold the selection once ({len(problems)} '
+                  'problems); nothing is written', file=sys.stderr)
+            return 1
+        workflow['run']['plan'] = dict(units=args.unit, parts=args.part, whole=whole)
     out = root / 'tmp/runs' / f'{name}.args.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(workflow, ensure_ascii=False, indent=1) + '\n',

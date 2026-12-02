@@ -20,8 +20,8 @@ the strings, so a list is never older than the store:
            one's `group` and `block`, which `batch extract` cuts chunks
            by. With --unit (a unit of the plan, repeatable) or --part
            (quests or topics) the unit plan of tools/mods/units.py selects
-           and places them instead. The reasons are short names: new (no core partner), changed (the
-           English words differ from core's), format (format-only,
+           and places them instead. The reasons are short names: new (no
+           core partner), changed (the English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
            layer keeps whole, tools/mods/overrides.py), voice (a line on a
            Spanish clip whose owners disagree), own, core, reviewed,
@@ -53,7 +53,16 @@ the strings, so a list is never older than the store:
            only for one store state, so prepare each run fresh. A site's
            cells stay in one chunk (tools/mods/cells.py#sites). The
            names a `names` row decides count once per name and kind, as
-           `batch extract` gives them one item (tools/mods/batch.py).
+           `batch extract` gives them one item (tools/mods/batch.py). By
+           --unit or --part it refuses a fault of the partition and a unit
+           that waits for a topic's Spanish id, and proves the chunks hold
+           each selected string once (`extract_problems`).
+  plan     the unit plan (tools/mods/units.py) and the partition of its
+           strings, from the last build while its record holds: a TSV of
+           each string's part, reason and place (default
+           tmp/<layer>/unit-plan.tsv), the units that wait for topic ids
+           beside it (`.waiting.tsv`), and counts. --check fails on a fault
+           of the partition; --unit and --part print their units' counts.
 
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
@@ -62,6 +71,9 @@ Usage:
     python3 -m tools.mods.strings review --layer ID [--out FILE]
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
         [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
+        [--unit ID ...] [--part quests|topics]
+    python3 -m tools.mods.strings plan --layer ID [--check] [--unit ID ...]
+        [--part quests|topics] [--out FILE]
 """
 from __future__ import annotations
 
@@ -195,8 +207,8 @@ def current(layout: Tree, layer: str, keep: Callable[[Row], bool]
                    if found else {})
 
 
-def picked(made: generate.Generated, selection: Selection
-           ) -> tuple[list[generate.Resolved], Picks]:
+def picked(made: generate.Generated, selection: Selection,
+           plan: mod_units.Plan | None = None) -> tuple[list[generate.Resolved], Picks]:
     """A run's strings the selection keeps, and the pick of each one's
     record when journals or topics select (none otherwise): then they come
     in the picks' order, a record's strings in the build's."""
@@ -208,7 +220,8 @@ def picked(made: generate.Generated, selection: Selection
         if selection.journals or selection.topics:
             raise ValueError('--unit and --part select by the unit plan, '
                              'not with --journal or --topic')
-        picks = mod_units.plan(made.source.records).picks(selection.units, selection.parts)
+        plan = plan or mod_units.plan(made.source.records)
+        picks = plan.picks(selection.units, selection.parts)
     else:
         picks = quests.picks(made.source.records, selection.journals, selection.topics)
     place = {key: number for number, key in enumerate(picks)}
@@ -337,6 +350,119 @@ def once_per_name(items: list[generate.Resolved]) -> list[generate.Resolved]:
     return out
 
 
+# --- the unit plan's partition (tools/mods/units.py#partition) --------------------------
+
+PLAN_COLUMNS: tuple[str, ...] = ('record', 'field', 'english', 'part', 'reason', 'group',
+                                 'block', 'how')
+
+
+@dataclass(frozen=True)
+class Planned:
+    """The unit plan of a mod layer and the partition of its strings."""
+    plan: mod_units.Plan
+    partition: mod_units.Partition
+
+
+def planned(layout: Tree, layer: str, run: Run | None = None) -> Planned:
+    """The plan and partition of `run`, or of the last build while its
+    record holds, else of a fresh run (`current` says so on stderr)."""
+    name = layout.layer(layer).id
+    if run is not None:
+        assert run.made.source is not None
+        records = run.made.source.records
+        resolved = [(s.where.record, s.field, s.english, s.status) for s in run.made.strings]
+        refused = {item.record: item.reason for item in run.made.refused}
+        maps = run.maps
+    else:
+        try:
+            build_record.check(layout, name)
+        except build_record.StaleBuild:
+            first = '' if os.environ.get('MW_DATA') else 'set MW_DATA, then '
+            print(f'strings: {name} has no current build, so this is a slow fresh run; '
+                  f'{first}run `just build {name}` once', file=sys.stderr, flush=True)
+            return planned(layout, name, fresh(layout, name))
+        records = mod_source.load(layout, name, world=False).records
+        resolved = [(row['record'], row['field'], row['english'], row['status'])
+                    for row in generate.read_strings(layout, name)]
+        refused = generate.read_refused(layout, name)
+        maps = Maps(layout, name, world=False)
+    plan = mod_units.plan(records)
+    return Planned(plan, mod_units.partition(plan, records, resolved, refused, REASONS,
+                                             NEEDED, lambda topic: bool(maps.topics_of(topic))))
+
+
+def plan_report(found: Planned) -> str:
+    """The partition as a TSV, a string a row, in plan order."""
+    places = found.plan.places
+    order = {key: number for number, key in enumerate(places)}
+    lines = ['# The unit plan and coverage partition of a mod layer (tools/mods/strings.py plan)',
+             '# ' + '\t'.join(PLAN_COLUMNS)]
+    for (record, field_name, english), (part, reason) in sorted(
+            found.partition.parts.items(), key=lambda kv: order[kv[0][0]]):
+        place = places[record]
+        lines.append('\t'.join(align.esc(value) for value in (
+            record, field_name, english, part, reason, place.group, place.block, place.how)))
+    return '\n'.join(lines) + '\n'
+
+
+def waiting(found: Planned, units: list[str]) -> list[str]:
+    """Why the units cannot start: a fault of the partition, or a topic of
+    theirs with no Spanish id yet (owner ruling: a unit starts once all its
+    topics have ids)."""
+    problems = list(found.partition.problems)
+    for unit in units:
+        lacking = found.partition.missing.get(unit)
+        if lacking:
+            problems.append(f'the unit {unit} waits for the Spanish ids of {len(lacking)} '
+                            'topics: ' + ', '.join(lacking))
+    return problems
+
+
+def plan_summary(found: Planned) -> list[str]:
+    """The partition's counts, and the units that wait for topic ids."""
+    plan, part = found.plan, found.partition
+    counts = Counter(part_ for part_, _reason in part.parts.values())
+    lines = ['strings: ' + ', '.join(f'{counts[name]} {name}' for name in mod_units.PARTS)
+             + f'; {len(part.problems)} problems']
+    for name, units in ((mod_units.QUESTS, [u for u in plan.units() if u in plan.journals]),
+                        (mod_units.TOPICS, [u for u in plan.units() if u not in plan.journals])):
+        lacking = [u for u in units if u in part.missing]
+        lines.append(f'{name}: {len(units)} units, {len(units) - len(lacking)} ready, '
+                     f'{len(lacking)} wait for {len({t for u in lacking for t in part.missing[u]})} '
+                     'topic ids')
+    return lines
+
+
+def plan_command(layout: Tree, args: argparse.Namespace) -> int:
+    """`plan`: the report, the summary, and with --check the faults, with
+    --finished the named units that still need Spanish."""
+    found = planned(layout, args.layer)
+    out = args.out or layout.tmp(args.layer) / 'unit-plan.tsv'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(plan_report(found), encoding='utf-8')
+    waits = out.with_name(out.stem + '.waiting.tsv')
+    waits.write_text('# unit\tpart\ttopics with no Spanish id\n' + ''.join(
+        f'{unit}\t{mod_units.QUESTS if unit in found.plan.journals else mod_units.TOPICS}\t'
+        + ', '.join(topics) + '\n' for unit, topics in found.partition.missing.items()),
+        encoding='utf-8')
+    for line in plan_summary(found):
+        print(line)
+    print(f'strings: wrote {out.relative_to(layout.root)} and {waits.relative_to(layout.root)}')
+    failed = False
+    if args.check:
+        for problem in found.partition.problems[:40]:
+            print(f'plan: {problem}', file=sys.stderr)
+        failed = bool(found.partition.problems)
+    if args.unit or args.part:
+        units = list(dict.fromkeys(pick.group for pick in
+                                   found.plan.picks(args.unit, args.part).values()))
+        counts = found.partition.counts(found.plan, units)
+        for unit in units:
+            print(f'unit {unit}: ' + ', '.join(f'{counts[unit][name]} {name}'
+                                                for name in mod_units.PARTS))
+    return 1 if failed else 0
+
+
 def units(layout: Tree, args: argparse.Namespace) -> int:
     """Extract chunks first..last of the selection as batches named
     `<prefix>`, and print their paths as tools/runs/make_units.sh does."""
@@ -348,7 +474,14 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
         text = tsv_of(listed)
     else:
         run = fresh(layout, args.layer)
-        found, picks = picked(run.made, selection)
+        state = planned(layout, args.layer, run) if selection.planned else None
+        found, picks = picked(run.made, selection, state.plan if state else None)
+        if state is not None:
+            problems = waiting(state, list(dict.fromkeys(p.group for p in picks.values())))
+            if problems:
+                raise ValueError('the selection cannot start:\n' + '\n'.join(problems[:40])
+                                 + (f'\n... and {len(problems) - 40} more'
+                                    if len(problems) > 40 else ''))
         text = tsv(once_per_name(found), picks)
     report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
     report.parent.mkdir(parents=True, exist_ok=True)
@@ -360,6 +493,11 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     made = mod_batch.items_for(layout, args.layer, rows, run=run)
     together = cells.sites(made, args.chunk)
     pieces = mod_batch.packed(mod_batch.gathered(made, together), args.chunk, together)
+    if selection.planned:
+        problems = extract_problems(rows, pieces)
+        if problems:
+            raise ValueError('the extract does not hold the selection once:\n'
+                             + '\n'.join(problems[:40]))
     chosen = pieces[args.first - 1:args.last]
     out = layout.root / 'tmp' / 'batches' / f'{args.prefix}.json'
     for old in out.parent.glob(f'{args.prefix}.[0-9][0-9][0-9].json'):
@@ -373,6 +511,19 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
         return 0
     print(''.join(f'"{path.relative_to(layout.root)}",' for path in chunks))
     return 0
+
+
+def extract_problems(rows: list[dict[str, str]], pieces: list[list[dict[str, Any]]]
+                     ) -> list[str]:
+    """How the chunks fail to hold each selected row exactly once, and
+    nothing else: the extract proof of a selection by the unit plan."""
+    wanted = Counter((row['record'], row['field'], row['english']) for row in rows)
+    held = Counter((str(item['meta'].get('record')), str(item.get('field')),
+                    str(item['meta'].get('english'))) for piece in pieces for item in piece)
+    return ([f'{r} {f} {e[:40]!r}: selected {wanted[(r, f, e)]} times, extracted '
+             f'{held[(r, f, e)]}' for r, f, e in wanted if held[(r, f, e)] != 1 or wanted[(r, f, e)] != 1]
+            + [f'{r} {f} {e[:40]!r}: extracted but not selected'
+               for r, f, e in held if (r, f, e) not in wanted])
 
 
 def add_picks(command: argparse.ArgumentParser) -> None:
@@ -393,9 +544,20 @@ def add_picks(command: argparse.ArgumentParser) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = parser.add_subparsers(dest='command', required=True)
-    for name in ('list', 'review', 'units'):
+    for name in ('list', 'review', 'units', 'plan'):
         command = sub.add_parser(name)
         command.add_argument('--layer', required=True)
+        if name == 'plan':
+            command.add_argument('--unit', action='append', default=[], metavar='ID',
+                                 help='print the counts of this unit; repeatable')
+            command.add_argument('--part', action='append', default=[],
+                                 choices=(mod_units.QUESTS, mod_units.TOPICS),
+                                 help='print the counts of every unit of this part')
+            command.add_argument('--check', action='store_true',
+                                 help='fail on a string in no part or outside the mod')
+            command.add_argument('--out', type=Path, help='the report (default: '
+                                 'tmp/<layer>/unit-plan.tsv)')
+            continue
         if name != 'review':
             command.add_argument('--kinds', help='comma-separated kinds (default: all)')
             command.add_argument('--types', help='comma-separated record types (default: all)')
@@ -418,6 +580,8 @@ def main(argv: list[str] | None = None) -> int:
         args.layer = layout.layer(args.layer).id
         if args.command == 'units':
             return units(layout, args)
+        if args.command == 'plan':
+            return plan_command(layout, args)
         listed = (cell_rows(layout, args.layer, selection_of(args))
                   if args.command == 'list' else None)
         if args.command == 'review':

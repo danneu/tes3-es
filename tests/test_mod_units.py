@@ -8,7 +8,7 @@ import unittest
 import mod_fixture as fx
 from test_mod_lines import entry, journal, source, tests_journal
 from test_mod_store import Fixture
-from tools.mods import quests, strings as mod_strings, units
+from tools.mods import generate, quests, strings as mod_strings, units
 
 Record = dict[str, Any]
 
@@ -118,6 +118,55 @@ class PlanTests(unittest.TestCase):
                 plan.picks(unit, part)
 
 
+class PartitionTests(unittest.TestCase):
+    def partition(self, strings: list[tuple[str, str, str, str]], refused: dict[str, str],
+                  has_id: Any = lambda _topic: True) -> units.Partition:
+        records = quests_mod()
+        return units.partition(units.plan(records), records, strings, refused,
+                               mod_strings.REASONS, mod_strings.NEEDED, has_id)
+
+    def test_every_string_is_in_one_part(self) -> None:
+        k1, k2 = 'DialogueInfo:kept:k1', 'DialogueInfo:kept:k2'
+        found = self.partition([
+            (k1, 'text', 'Both quests.', generate.NEW_STRING),
+            (k1, units.LITERAL_FIELD, 'Yes.', generate.OWN),
+            (k1, units.LITERAL_FIELD, 'No.', generate.CORE),
+            # A split line's halves: one still needs our Spanish.
+            (k2, 'text', 'You said yes.', generate.OWN),
+            (k2, 'text', 'You said yes.', generate.CHANGED_STRING),
+            ('DialogueInfo:kept:k4', 'text', 'Ann again.', generate.CLIP_PARTNERS),
+            # A string of no record of the plan is no business of it.
+            ('Script:q_a_sc', 'text:literal', 'Hi.', generate.NEW_STRING)],
+            {'DialogueInfo:mixed:m1': 'new topic'})
+        parts = found.parts
+        self.assertEqual(parts[(k1, 'text', 'Both quests.')], (units.PLANNED, 'new'))
+        self.assertEqual(parts[(k1, units.LITERAL_FIELD, 'Yes.')], (units.DONE, 'own'))
+        self.assertEqual(parts[(k1, units.LITERAL_FIELD, 'No.')], (units.CORE, 'core'))
+        self.assertEqual(parts[(k2, 'text', 'You said yes.')], (units.PLANNED, 'changed'))
+        self.assertEqual(parts[('DialogueInfo:kept:k4', 'text', 'Ann again.')],
+                         (units.REFUSED, 'partners'))
+        self.assertEqual(parts[('DialogueInfo:mixed:m1', 'text', 'For A.')],
+                         (units.REFUSED, 'new topic'))
+        # Every other string neither resolves nor is refused.
+        self.assertEqual(len(parts), 6)
+        self.assertEqual(len(found.problems), len(units.universe(quests_mod())) - 6)
+        self.assertIn("DialogueInfo:q_a:a1 text 'Quest A': in no part: neither resolved "
+                      'nor refused', found.problems)
+
+    def test_a_string_the_mod_does_not_hold_is_a_problem(self) -> None:
+        found = self.partition([('DialogueInfo:kept:k1', 'text', 'Other.', generate.OWN)], {})
+        self.assertIn('the English mod does not hold', found.problems[0])
+
+    def test_a_unit_lists_its_topics_without_a_spanish_id(self) -> None:
+        mod = quests_mod()
+        next(r for r in mod if r.get('id') == 'w1')['script_text'] = 'AddTopic "the storm"'
+        found = units.partition(units.plan(mod), mod, [], {}, mod_strings.REASONS,
+                                mod_strings.NEEDED,
+                                lambda topic: topic not in ('mixed', 'the storm'))
+        self.assertEqual(found.missing, {'q_a': ['mixed'], 'q_c': ['mixed'], 'mixed': ['mixed'],
+                                         'weather': ['the storm']})
+
+
 class ListTests(Fixture):
     def test_a_list_by_unit_gives_the_plan_as_group_and_block(self) -> None:
         self.make(source())
@@ -132,6 +181,58 @@ class ListTests(Fixture):
             ('k3', 'See the rumors of Kept.', 'Q_One', 'Q_One'), ('k3', 'Yes.', 'Q_One', 'Q_One'),
             ('k3', 'No.', 'Q_One', 'Q_One'), ('k4', 'Fine.', 'Q_One', 'Q_One'),
             ('k5', 'Unrelated.', 'Q_One', 'Q_One')])
+
+    def novel(self) -> list[Record]:
+        """The fixture's quests, and a line of Q_Two in a topic with no
+        Spanish id."""
+        return source() + [fx.topic('novel'),
+                           fx.info('n1', '', 'Something new.', speaker_id='ann',
+                                   filters=[tests_journal('Q_Two', 5)])]
+
+    def test_plan_partitions_every_string_and_names_the_units_that_wait(self) -> None:
+        self.make(self.novel())
+        report = self.root / 'plan.tsv'
+        code, out, err = self.run_quiet(mod_strings.main, [
+            'plan', '--layer', 'ed', '--check', '--out', str(report), '--unit', 'Q_Two'])
+        self.assertEqual(code, 0, err)
+        self.assertIn('strings: 9 planned, 0 done, 0 core, 1 refused; 0 problems', out)
+        self.assertIn('quests: 2 units, 1 ready, 1 wait for 1 topic ids', out)
+        self.assertIn('unit Q_Two: 1 planned, 0 done, 0 core, 1 refused', out)
+        rows = [line.split('\t') for line in report.read_text().splitlines()[2:]]
+        self.assertEqual(rows[-1], ['DialogueInfo:novel:n1', 'text', 'Something new.',
+                                    units.REFUSED, 'new topic', 'Q_Two', 'Q_Two',
+                                    units.NAMED])
+        self.assertEqual(report.with_name('plan.waiting.tsv').read_text().splitlines()[1:],
+                         ['Q_Two\tquests\tnovel'])
+
+    def test_units_refuse_a_unit_that_waits_for_a_topic_id(self) -> None:
+        self.make(self.novel())
+        code, _out, err = self.run_quiet(mod_strings.main, [
+            'units', '--layer', 'ed', '--prefix', 'p', '--unit', 'Q_Two'])
+        self.assertEqual(code, 1)
+        self.assertIn('the unit Q_Two waits for the Spanish ids of 1 topics: novel', err)
+        self.assertFalse((self.root / 'tmp' / 'batches' / 'p.000.json').exists())
+
+    def test_units_extract_a_ready_unit_whole_and_once(self) -> None:
+        self.make(self.novel())
+        code, out, err = self.run_quiet(mod_strings.main, [
+            'units', '--layer', 'ed', '--prefix', 'p', '--last', '9', '--unit', 'Q_One',
+            '--chunk', '4'])
+        self.assertEqual(code, 0, err)
+        self.assertIn('8 selected in 3 chunks', out)
+
+    def test_the_extract_proof_names_a_row_missed_or_doubled(self) -> None:
+        rows = [{'record': r, 'field': 'text', 'english': r} for r in ('a', 'b', 'c')]
+
+        def item(record: str) -> dict[str, Any]:
+            return {'field': 'text', 'meta': {'record': record, 'english': record}}
+        self.assertEqual(mod_strings.extract_problems(rows, [[item('a'), item('b')],
+                                                             [item('c')]]), [])
+        self.assertEqual(mod_strings.extract_problems(rows, [[item('a'), item('b')],
+                                                             [item('b'), item('d')]]), [
+            "b text 'b': selected 1 times, extracted 2",
+            "c text 'c': selected 1 times, extracted 0",
+            "d text 'd': extracted but not selected"])
 
     def test_a_unit_and_a_journal_together_are_refused(self) -> None:
         self.make(source())
