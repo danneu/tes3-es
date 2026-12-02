@@ -164,6 +164,7 @@ cites.
 - One Spanish topic per English topic across masters; a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only if each is reachable and no NPC answers both, in each mod build and on each set's whole load order; a mod's new line or AddTopic of one takes its `split-topics` row. (DEC-0176, TOOL-0646, TOOL-0656)
 - Books, quest names, DELETED topics and Voice lines carry no links; only Topic, Greeting and Persuasion lines do. (DEC-0042, DEC-0078, DEC-0133)
 - A mod layer's topics link only by markup: its `.mrk` gives each a keyword no text holds, a linking line writes `@form#`, and a form that is not the id takes a `.top` row; no plain mention links or teaches one. Core's topics, and those of the mod layers shipped before, keep plain matching. (DEC-0720)
+- A markup topic's id is the plain word, never reworded, qualified or recased only to dodge plain text; another form is `@form#` with a `.top` row. (DEC-0727)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 

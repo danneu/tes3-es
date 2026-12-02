@@ -1771,3 +1771,11 @@ Rule: Every topic a mod layer defines links only by markup. The layer ships `<pl
 Why: Plain matching highlights a topic wherever a line its answerers say holds its word. Accident rows only recorded those highlights, and ids such as "cosa buena" dodged them. Tested in OpenMW 0.51: dialogue and journal entries parse markers; message boxes show them raw.
 
 Rejected: markup for common-word topics only (two rules in one layer); converting core now (13,143 shipped lines).
+
+## DEC-0727. A markup topic keeps its plain id (2026-12-02)
+
+Rule: A topic that links only by markup (DEC-0720) takes the plain word for its id ("bueno", "mina", "Junta"). Its id is never reworded, qualified, recased or swapped for a synonym only to keep it out of plain text. A line that needs another form writes `@form#` with a `.top` row. Two topics still never share an id (DEC-0176). A note that argues for an id only from a plain-text clash is stale: it says why the word fits.
+
+Why: The owner, 2026-12-02 (RUN-A441): "Always use .mrk to solve problems when possible over rewording stuff just to avoid conflicts." No plain mention links such a topic, so the dodge buys nothing and costs the id its plain sense.
+
+Rejected: qualified ids such as "Junta directiva", "cosa buena" and "club del Remanso", and synonyms picked because core does not say them.

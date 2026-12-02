@@ -145,17 +145,14 @@ C17's pilot is applied (RUN-A439;
 `docs/briefs/20261201-c17-dialogue-pilot-brief.md`): 20 a chunk cost
 $23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
 $4-5k for 63,208 lines, before journals, books and reruns. Quests
-wait for topic ids (owner): pass applied (RUN-A440;
-`docs/briefs/20261201-c17-topic-ids-brief.md`), 1515 rows, 494 of 545
-groups ready; 65 held for the owner (tmp/runs/c17-tids-held.tsv).
-`business` is "negocio". Held: "stalker" (a writer's); mina, faro,
-trampa, galleta, azufre, Temblores (common-word test); "Comisión
-Imperial", which links core's "Comisión Imperial del Censo" lines
-(1677529719292724254...) whose English links "Imperial"; "Varon",
-which links "varones" (13515278711142814340). `strings plan` checks D8's units.
-Markup (DEC-0720): mod topics link only by `@form#`, which may lift those
-holds; "bebida" links once a "drink" line has Spanish. Linkmap lists
-not-carried "good". 1113887382136313904
+wait for topic ids (owner): applied (RUN-A440, RUN-A441;
+`docs/briefs/20261201-c17-topic-ids-brief.md`), 542 of 545 groups
+ready. `business` is "negocio". Held: "stalker" (a writer's);
+"haunting", whose "aparición" is core's "wraith"; "my tale". A markup
+topic keeps its plain id (DEC-0727). `strings plan` checks D8's units.
+"bebida" links once a "drink" line has Spanish. The `.top` rows
+"nuestra cacica" and "retirada" go in with the first line that marks
+them: `phrase-forms` fails an unused row. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
 ## Open owner calls
