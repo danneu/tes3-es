@@ -99,8 +99,8 @@ master; core's other folds span masters), and a TD row may not rename a
 parent's topic (tools/mods/renames.py#Maps.own_problems). Clearing it
 takes a tool change that lets `topics` accept a declared same-master
 fold; the orchestrator decides. For TR: its line
-6398485168604393 ("access your accounts") must use the singular id "tu
-cuenta bancaria" or take a `links.tsv` exception when translated.
+6398485168604393 ("access your accounts"), still English, marks
+`@tus cuentas#` with a `.top` row for TD's "tu cuenta" when translated.
 TD's names are done, save its activator chunks, and so are Mainland's
 (RUN-A430 to RUN-A437). TD's 44 `lint` names wait.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
