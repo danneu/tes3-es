@@ -102,16 +102,14 @@ fold; the orchestrator decides. For TR: its line
 6398485168604393 ("access your accounts") must use the singular id "tu
 cuenta bancaria" or take a `links.tsv` exception when translated.
 TD's names are done, save its activator chunks, and so are Mainland's
-(RUN-A430 to RUN-A437). Mainland's topics with no row in
-`layers/tamriel-rebuilt/topics.tsv` wait. TD's 44 `lint` names wait.
+(RUN-A430 to RUN-A437). TD's 44 `lint` names wait.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
 headline; her lines follow. Almalexia's is a woman too: lines
 108225223843320129 and 8333139441512538 take "la archimaga"; the
 charter's "archimago" stays, it names the office. The notes named "WARNING!" are "¡AVISO!", so
 the bodies of TR_i3-280_sc_WarningNote and TR_m4_UshuKurNote must say
 "aviso". Later passes follow the people:
-topic "Cap'n Fentus" is "capitán Fentus", Nibbles (Wood Elves topic)
-"Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 2's held names are in: the quest pass gives TR's journal
+Nibbles (Wood Elves topic) "Mordisquitos", Rifskald Whalebane "Mataballenas". Wave 2's held names are in: the quest pass gives TR's journal
 line 415931 "Gauntlet of Shieldbearing" the armor's "portaescudos", and
 TD and TR prose take "Eldenroot" (TD term `elden-root.place`) and
 "cacica" for a hetwoman (`hetman.title`). Wave 1's rulings bind later passes: an arena is "Coliseo" (term
@@ -119,8 +117,7 @@ TD and TR prose take "Eldenroot" (TD term `elden-root.place`) and
 too; C15's cell "Raathim Ancestral Tomb, Lichgate" says "Puerta de los
 muertos", as the door, and The Fortuna's cells "el Fortuna"; the quest
 pass titles journals TR_NecMQ_Destroyer and TR_NecMQ_Schemer "Anilla de
-la Destructora" and "Anilla de la Intrigante"; the topics "Springheel
-Boots" and "Ice Spike" are "Botas saltarinas" and "Púa de hielo".
+la Destructora" and "Anilla de la Intrigante".
 The editor markers and pinned developer notes are `unseen:` rows
 (TOOL-0672, TOOL-0698), and so are unused Activators. The owner
 has not seen them hidden in game: the proof is the mesh files and
@@ -135,15 +132,13 @@ tribes" lines and take their Spanish; Mainland's line 1926829338197431587
 takes Factions' term `foundling.tribe`. RUN-A438 left out the "Obainat"
 link rows of Factions' 6591144992537117246, its female twin and
 28489239331556417029. TD's and Factions' Brown Books share
-their Spanish: edit both. Topics "Boethiah's Spine", "Othreleth Woods"
-and "Coronati Basin" wait for rows with their TD terms' names. TD's region
+their Spanish: edit both. TD's region
 names show in English: it has no cell-names table.
 Next: TD's activator chunks (the two Rift Pass signs "Paso de la
 Grieta", term `rift-hold.place`) and Factions' four names
 (a door, three marker activators). Later passes
 follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
-Blades "Cuchillas Vyper", Fighting Chance "Dar Pelea", Shrine of
-Hindsight "Santuario de la retrospección"; the Hackle-Lounge lines "el
+Blades "Cuchillas Vyper"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 
 C17's pilot is applied (RUN-A439;
@@ -152,7 +147,12 @@ $23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
 $4-5k for 63,208 lines, before journals, books and reruns. Quests
 wait for topic ids (owner): the topic-id pass is first
 (`docs/briefs/20261201-c17-topic-ids-brief.md`); no tool yet makes its
-items. D8's units and coverage proof wait. `bebida`
+items. Settled ids are in (69 of 531 quest groups ready); `business`
+is "negocio". Held: "stalker" (a writer's); mina, faro,
+trampa, galleta, azufre, Temblores (common-word test); "Comisión
+Imperial", which links core's "Comisión Imperial del Censo" lines
+(1677529719292724254...) whose English links "Imperial"; "Varon",
+which links "varones" (13515278711142814340). D8's units and coverage proof wait. `bebida`
 rows wait for a "drink" line. Linkmap lists undeclared bebida, ciudad
 alta, Narsis, Cathay-raht, melena; not-carried "good". 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
