@@ -13,7 +13,12 @@ the strings, so a list is never older than the store:
            and regions the layer's English mod adds, reason `new` with no
            row of the layer's cell-names table, `own` with one and `kept`
            with a row of its cell-names-kept file
-           (tools/mods/cells.py#listing); no generator runs. With
+           (tools/mods/cells.py#listing); no generator runs.
+           --topics-unnamed, which lists alone, gives the topics the
+           English mod adds with no Spanish id in any topics.tsv of the
+           chain, kind `topic`, reason `new`; --topic-order <tsv> keeps only
+           those of the file's `topic_en` column, in its order
+           (tools/mods/topic_ids.py#listing). With
            --journal or --topic (repeatable, ids as the English mod spells
            them, tools/mods/quests.py) only the records they take are
            listed, in a batch's order, and two more columns give each
@@ -50,7 +55,10 @@ the strings, so a list is never older than the store:
            chunk holds at most --chunk items and stops at a size budget
            (tools/mods/batch.py#packed), so the whole selection is
            extracted before the chunks are cut; a chunk's number holds
-           only for one store state, so prepare each run fresh. A site's
+           only for one store state, so prepare each run fresh. A
+           selection by journal or topic whose records need a topic with
+           no Spanish id yet is refused (tools/mods/topic_ids.py#needed,
+           TOOL-0719). A site's
            cells stay in one chunk (tools/mods/cells.py#sites). The
            names a `names` row decides count once per name and kind, as
            `batch extract` gives them one item (tools/mods/batch.py). By
@@ -69,7 +77,8 @@ the strings, so a list is never older than the store:
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
         [--types Npc,Script] [--reasons new,changed] [--journal ID ...]
-        [--topic ID ...] [--unit ID ...] [--part quests|topics] [--out FILE] [--counts]
+        [--topic ID ...] [--unit ID ...] [--part quests|topics]
+        [--topics-unnamed [--topic-order TSV]] [--out FILE] [--counts]
     python3 -m tools.mods.strings review --layer ID [--out FILE]
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
         [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
@@ -273,6 +282,33 @@ def cell_rows(layout: Tree, layer: str, selection: Selection) -> list[dict[str, 
     if selection.picky:
         raise ValueError(f'a journal or a topic selects strings, not the kind {cells.KIND}')
     return cells.listing(cells.load_chain(layout, layer), selection.reasons, selection.types)
+
+
+def topic_rows(layout: Tree, layer: str, args: argparse.Namespace) -> list[dict[str, str]] | None:
+    """The topics of the English mod with no Spanish id yet as list rows,
+    with --topics-unnamed (tools/mods/topic_ids.py#listing), else None:
+    a topic id is a row of topics.tsv, not a string, so they list alone."""
+    from tools.mods import topic_ids
+    order = getattr(args, 'topic_order', None)
+    if not getattr(args, 'topics_unnamed', False):
+        if order:
+            raise ValueError('--topic-order orders --topics-unnamed')
+        return None
+    if args.kinds or args.types or args.reasons or any(
+            getattr(args, name, None) for name in ('journal', 'topic', 'unit', 'part')):
+        raise ValueError('--topics-unnamed lists alone: no kinds, types, reasons, journal, '
+                         'topic, unit or part')
+    return topic_ids.listing(layout, layer, order)
+
+
+def unnamed_needed(layout: Tree, run: Run, picks: Picks) -> None:
+    """Refuse a selection by journal or topic whose records need a topic
+    with no Spanish id yet (tools/mods/topic_ids.py#needed, TOOL-0719)."""
+    from tools.mods import topic_ids
+    assert run.made.source is not None
+    found = topic_ids.needed(layout, run.maps, run.made.source.records, picks)
+    if found:
+        raise ValueError(topic_ids.refusal(found))
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -479,7 +515,9 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     `<prefix>`, and print their paths as tools/runs/make_units.sh does."""
     from tools.mods import batch as mod_batch
     selection = selection_of(args)
-    listed = cell_rows(layout, args.layer, selection)
+    listed = topic_rows(layout, args.layer, args)
+    if listed is None:
+        listed = cell_rows(layout, args.layer, selection)
     run: Run | None = None
     if listed is not None:
         text = tsv_of(listed)
@@ -493,6 +531,8 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
                 raise ValueError('the selection cannot start:\n' + '\n'.join(problems[:40])
                                  + (f'\n... and {len(problems) - 40} more'
                                     if len(problems) > 40 else ''))
+        elif picks:
+            unnamed_needed(layout, run, picks)
         text = tsv(once_per_name(found), picks)
     report = layout.root / 'tmp' / 'batches' / f'{args.prefix}.strings.tsv'
     report.parent.mkdir(parents=True, exist_ok=True)
@@ -578,6 +618,12 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument('--reasons', help='comma-separated reasons (default: '
                                  + ','.join(NEEDED) + ')')
             add_picks(command)
+            command.add_argument('--topics-unnamed', action='store_true',
+                                 help='a mod layer: the topics its English mod adds with no '
+                                 'Spanish id yet, which list alone (tools/mods/topic_ids.py)')
+            command.add_argument('--topic-order', metavar='TSV',
+                                 help='with --topics-unnamed: only the topics of this file '
+                                 '(its topic_en column), in its order')
         if name != 'units':
             command.add_argument('--out', type=Path, help='the file to write (default: stdout)')
         if name == 'list':
@@ -596,14 +642,15 @@ def main(argv: list[str] | None = None) -> int:
             return units(layout, args)
         if args.command == 'plan':
             return plan_command(layout, args)
-        listed = (cell_rows(layout, args.layer, selection_of(args))
-                  if args.command == 'list' else None)
+        listed = (topic_rows(layout, args.layer, args) if args.command == 'list' else None)
+        if listed is None and args.command == 'list':
+            listed = cell_rows(layout, args.layer, selection_of(args))
         if args.command == 'review':
             text = json.dumps(review_items(resolve(layout, args.layer)), indent=1,
                               ensure_ascii=False) + '\n'
         elif listed is not None:
-            text = ('\n'.join(f'cell\t{t}\t{r}\t{n}' for (t, r), n in sorted(Counter(
-                (row['type'], row['reason']) for row in listed).items())) + '\n'
+            text = ('\n'.join(f'{k}\t{t}\t{r}\t{n}' for (k, t, r), n in sorted(Counter(
+                (row['kind'], row['type'], row['reason']) for row in listed).items())) + '\n'
                     if args.counts else tsv_of(listed))
         elif args.counts:
             text = '\n'.join(counts(selected(layout, args.layer, selection_of(args)))) + '\n'

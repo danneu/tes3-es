@@ -23,7 +23,10 @@ after the prefix; the run's units are its chunks (with `--kinds cell`, a
 layer's cell names, tools/mods/cells.py). A run by the unit plan refuses
 chunks that hold a row of its selection twice, or a row it does not list,
 or, taking every chunk, miss one (`plan_problems`); `strings units` has
-already refused a unit that waits for a topic id. That file is
+already refused a unit that waits for a topic id, and a selection by
+journal or topic whose records need a topic with no Spanish id yet
+(TOOL-0719). With `--topics-unnamed` a run takes the new topic ids,
+chosen and ordered by `--topic-order` (tools/mods/topic_ids.py). That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
 
 `finish` reads that file, or the chunk paths it is given in its place, and
@@ -186,6 +189,10 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         for name in ('journal', 'topic', 'unit', 'part'):
             for value in getattr(args, name):
                 cmd += [f'--{name}', value]
+        if getattr(args, 'topics_unnamed', False):
+            cmd.append('--topics-unnamed')
+        if getattr(args, 'topic_order', None):
+            cmd += ['--topic-order', args.topic_order]
         if args.chunk:
             cmd += ['--chunk', str(args.chunk)]
     elif args.prefix == 'book':
@@ -1000,6 +1007,11 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
                    'repeatable (tools/mods/units.py)')
     p.add_argument('--part', action='append', default=[], choices=('quests', 'topics'),
                    help='a mod layer: select every unit of this part of the unit plan')
+    p.add_argument('--topics-unnamed', action='store_true',
+                   help="a mod layer: its English mod's topics with no Spanish id yet "
+                   '(tools/mods/topic_ids.py)')
+    p.add_argument('--topic-order', metavar='TSV',
+                   help='with --topics-unnamed: only the topics of this file, in its order')
     p.add_argument('--chunk', type=int, help='a mod layer: items per chunk at most')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, commit draft; apply and check',
                        allow_abbrev=False)

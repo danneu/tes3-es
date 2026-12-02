@@ -772,6 +772,18 @@ class EnglishLinks:
             out["english_prefix"] = [self.side.names.get(t, t) for t in sorted(linked - whole)]
         return out
 
+    def unnamed(self, iid: str, topic: str, en_text: str) -> list[str]:
+        """The topics the English of a line links as a whole word that
+        have no Spanish id yet: `not_carried` does not owe them, but once
+        named, `check` does (tools/mods/topic_ids.py)."""
+        lines = self.spoken.find(iid, topic)
+        if not lines:
+            return []
+        own = {engine_fold(name) for name in
+               self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
+        whole = english_links(lines[0], en_text, self.side, own)[0]
+        return [self.side.names.get(t, t) for t in sorted(whole) if not self.es_of.get(t)]
+
     def not_carried(self, iid: str, topic: str, en_text: str, es_text: str,
                     manifest: Manifest) -> list[str]:
         """`check`'s rule 5 on one line a batch rewrites to `es_text`: its

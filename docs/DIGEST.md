@@ -44,6 +44,7 @@ cites.
 - A noted dispute (`said:`, `keep:`) keeps its line's verdict while its text is the writer's `.out.json` text; a verifier who corrected the item writes `judged`. (TOOL-0708)
 - A chunk `finish` blocks shows every failure of its dry run, one per line; all its output when it names none. (TOOL-0709)
 - A mod layer's apply fails an English link a line neither carries nor declares, as `linkmap`'s not-carried does; a topic with no Spanish id yet is not owed. (TOOL-0710)
+- A mod layer's dialogue dry run tells, as a note, each English link to a topic with no Spanish id yet, which the line must carry once the topic is named. (TOOL-0718)
 - A mod layer's apply excuses a `typography` finding its own `typography-keep` row excuses, by the check's own filter. (TOOL-0711)
 - Every voiced line gets pass 6's review, in one run, with every line that must match it, before the rest of the banks are voiced; regular text gets no full meaning reread. (DEC-0544)
 
@@ -281,6 +282,7 @@ cites.
 - A batch session's load runs with the cyclic collector paused; the generator emits a Cell, PathGrid or flat record as the source's own object, which no reader may change. (TOOL-0683)
 - A one-shot mod build generates with the cyclic collector paused, through the helper a batch session's load uses. (TOOL-0685)
 - A mod layer's cell names are batches: `strings list --kinds cell`, one `cells` item per cell with a site per chunk, `cells prewrite` drafts, and apply writes `cell-names` rows, its dry run judging the rows and parts the batch touches. (TOOL-0686)
+- A mod layer's new topic ids are batches: `strings list --topics-unnamed`, chosen and ordered by `--topic-order`, gives one `topics` item per topic with its answers, linking lines, AddTopics, settled names and near namesakes; apply writes `topics.tsv` rows, its dry run failing a broken house form, two ids folding alike and a new `own_problems` finding. (TOOL-0717)
 - A `TR_HOLD_`, `HOLD_NAMED` or test cell takes no cell row; the gate fails anything that leads a player into a holding cell, save a script `hold-keep` pins; an English cell answer is a `cell-names-kept` row, listed as `kept`. (TOOL-0689)
 - A `cells` answer fails with a note still "prewritten:", as English without a "kept:" or "held:" note, or keeping past its first part an English word the chain's parts always drop and Spanish lacks. (TOOL-0691)
 - A mod layer's real `apply-each` judges every chunk first and writes none if one fails, then writes the chunks sharing no record, string or table key at once and the rest in turn. (TOOL-0690)
@@ -356,6 +358,7 @@ cites.
 - A mod layer's unit plan puts each spoken line and journal entry in one unit: a quest group (journals one line joins, the mod's own) by the first journal it names, else by the first signal naming one group, never by speaker alone; else its topic's unit. `--unit` and `--part` select it. (TOOL-0714)
 - `strings plan` puts every string of a mod layer's unit plan in one part (planned, done, core, refused with its reason) and lists the units that wait for topic ids; a unit waiting for one is refused, and a run by the plan holds each selected string once. (TOOL-0715)
 - `run finish --apply` of a run by the unit plan runs `strings plan --finished` on its units after the check set; a run that took all their chunks fails while one still needs Spanish. (TOOL-0716)
+- `run prepare` refuses a selection by journal or topic whose records need a topic with no Spanish id: a line of it, a whole-word English link to it, an AddTopic of it. (TOOL-0719)
 - A mod layer's line carries readable context, the topics its English links with their Spanish ids, and its audience, a draft's too; `<chunk>.context.json` holds the journals, speakers and neighbour lines once. (TOOL-0704)
 - A mod layer's batch item on a name carries `applied_names`: names its chain already shows in Spanish that are a run of its words or share a rare word with it, bases first, capped, each with a record. (TOOL-0670)
 - It also carries `cell_rows`: the cells its records' keys open or lock, those sharing its rarest words and where its records stand, each with the name the chain's tables show. (TOOL-0695)

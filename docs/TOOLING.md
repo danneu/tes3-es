@@ -2188,3 +2188,27 @@ Rule: `just run prepare --unit` or `--part` records the run's units, and whether
 Why: D8 asks to prove that apply covers each selected string; a lost item or an apply that skipped one left no trace before the next extract.
 
 Rejected: writing finished units to a file: the plan is recomputed from the store, which already says which units are finished.
+
+## TOOL-0717. A mod layer's new topic ids run as batches (2026-12-01, plan/261126-1044/C17, extends TOOL-0686)
+
+Rule: `strings list --topics-unnamed` lists the topics a mod layer's English mod adds with no Spanish id in any topics.tsv of its chain; `--topic-order <tsv>` keeps a file's topics, in its order. `batch extract` gives each a `topics` item: its answers, its whole-word and prefix linking lines by linkmap's speaker test, its AddTopics, each capped with the rest in the sidecar, what the chain already calls it and its near namesakes (`tools/mods/topic_ids.py`). Apply writes its topics.tsv row; the dry run fails a broken house form, two ids that fold alike and a new `Maps.own_problems` finding, and runs no generator.
+
+Why: C17's 1,580 topic ids gate the dialogue pass; nothing extracted or judged them.
+
+Rejected: names rows, which name objects, not topics; hand-built chunks (no dry run); counting the Spanish lines an id would paint, since the owner ruled on 2026-12-01 that a mod layer's topics link only by markup.
+
+## TOOL-0718. A mod layer's dialogue dry run tells a link to a topic with no id (2026-12-01, plan/261126-1044/C17, extends TOOL-0710)
+
+Rule: A mod layer's `batch apply` and its dry run print, as a `batch: note` line, each topic with no Spanish id yet that a written line's English links as a whole word (`tools/links/linkmap.py#EnglishLinks.unnamed`). It fails nothing.
+
+Why: TOOL-0710 owes no link to such a topic, so a line written now passes, then fails `linkmap` once the topic is named. The note lets the writer word the line so the id can be carried later, and the run name the topic first.
+
+Rejected: failing the line, which no answer can clear until the topic is named; leaving it to the chunk's `links.english`, which goes stale as topics are named.
+
+## TOOL-0719. `run prepare` refuses a dialogue selection that needs an unnamed topic (2026-12-01, plan/261126-1044/C17, extends TOOL-0703)
+
+Rule: `strings units`, which `just run prepare` runs, refuses a selection by `--journal` or `--topic` whose records need a topic with no Spanish id yet: a line of it, a line whose English links it as a whole word for its speaker, or an AddTopic of it (`tools/mods/topic_ids.py#needed`). It names each topic and one record that needs it.
+
+Why: The owner's ruling of 2026-12-01: a quest group's lines wait until every topic they need has an id. A line of an unnamed topic is refused by the build and silently left out of the chunks; one that links it fails `linkmap` once the topic is named.
+
+Rejected: extracting the rest of the group, which splits a quest across runs; a warning, which no one must answer.

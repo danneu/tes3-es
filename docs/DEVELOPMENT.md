@@ -153,12 +153,21 @@ A pass that edits many records against a written spec runs on
    in one chunk, whose answer becomes a row of the layer's `cell-names`
    table, or none when it keeps the English. `python3 -m tools.mods.cells
    prewrite --layer <layer> <chunks>` drafts their `.out.json` from the
-   chain's rows for a `prewritten: true` run (TOOL-0686).
+   chain's rows for a `prewritten: true` run (TOOL-0686). A mod layer's new
+   topic ids are a wave of their own (`--topics-unnamed`, with
+   `--topic-order <tsv>` to choose and order them): one `topics` item per
+   topic its English mod adds with no Spanish id, with its answers, its
+   linking lines and what the chain already calls it, whose answer
+   becomes a row of the layer's `topics.tsv` (TOOL-0717). A selection by
+   `--journal` or `--topic` whose records need such a topic is refused
+   (TOOL-0719).
 3. The workflow sends each chunk to a writer, then to an Opus verifier,
    which fixes clear defects and reports disputes. Both run the batch dry
    run, which on a mod layer also fails a name wider than its list
-   (TOOL-0666) and holds a cell batch's rows to the `cell-names` gate on
-   the cells it answers (TOOL-0686). Where a script already
+   (TOOL-0666), holds a cell batch's rows to the `cell-names` gate on
+   the cells it answers (TOOL-0686), holds a topic batch's ids to the
+   house form and to each other (TOOL-0717) and tells a dialogue line's
+   English link to a topic with no Spanish id yet (TOOL-0718). Where a script already
    wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass
    `prewritten: true` and only the verifiers run. A workflow edited in
    this session runs from its file (`scriptPath`): a launch by name runs

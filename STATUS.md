@@ -146,8 +146,8 @@ C17's pilot is applied (RUN-A439;
 $23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
 $4-5k for 63,208 lines, before journals, books and reruns. Quests
 wait for topic ids (owner): the topic-id pass is first
-(`docs/briefs/20261201-c17-topic-ids-brief.md`); no tool yet makes its
-items. Settled ids are in (69 of 531 quest groups ready); `business`
+(`docs/briefs/20261201-c17-topic-ids-brief.md`, TOOL-0717). Settled
+ids are in (159 of 545 quest groups ready); `business`
 is "negocio". Held: "stalker" (a writer's); mina, faro,
 trampa, galleta, azufre, Temblores (common-word test); "Comisión
 Imperial", which links core's "Comisión Imperial del Censo" lines

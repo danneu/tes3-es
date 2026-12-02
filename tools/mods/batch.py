@@ -72,7 +72,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          chain shows (tools/mods/cells.py#CellRows, `add_cell_rows`,
          TOOL-0695). A list of
          cells (`strings list --kinds cell`) gives `cells` items instead,
-         each site's cells kept in one chunk (tools/mods/cells.py).
+         each site's cells kept in one chunk (tools/mods/cells.py). A list
+         of topics (`strings list --topics-unnamed`) gives `topics` items,
+         one per topic the mod adds with no Spanish id yet
+         (tools/mods/topic_ids.py).
 apply    writes each item's `es_new` into the layer's store
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
@@ -108,7 +111,11 @@ apply    writes each item's `es_new` into the layer's store
          delete and the summary line `just run finish` reads. A file of
          `cells` items writes rows of the layer's cell-names table
          (tools/mods/cells.py#judge) and runs no generator; a file mixing
-         them with other items is refused. A real `apply-each` judges every
+         them with other items is refused. A file of `topics` items writes
+         rows of the layer's topics.tsv (tools/mods/topic_ids.py#judge),
+         and holds nothing else either. A dry run of spoken lines tells,
+         as a note, each English link to a topic with no Spanish id yet
+         (`Loaded.unnamed`, TOOL-0718). A real `apply-each` judges every
          file against the state before any write (`assess`), writes those
          that touch no other file's records, strings or table keys in one
          go (`partition`, `write_all`), then the rest one by one, each
@@ -600,6 +607,12 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
     list of cells gives `cells` items (tools/mods/cells.py), with no
     generator run. `run` is a generator run the caller made already."""
     name = layout.layer(layer).id
+    from tools.mods import topic_ids
+    topical = {row.get('kind') == topic_ids.KIND for row in rows}
+    if True in topical:
+        if False in topical:
+            raise ValueError('a strings list of topics holds nothing else')
+        return topic_ids.items_for(layout, name, rows, context, limit)
     listed = {row.get('kind') == cells.KIND for row in rows}
     if True in listed:
         if False in listed:
@@ -1163,19 +1176,31 @@ class Loaded:
     kept: keeps.Keeps      # the layer's typography keep rows
     english_links: linkmap.EnglishLinks | None = None
 
-    def not_carried(self, links: Links, rewrites: list[linkmap.Rewrite],
-                    english: Mapping[tuple[str, str], str]) -> list[tuple[str, str]]:
-        """The English links the batch's lines neither carry nor declare
-        (linkmap.py#EnglishLinks.not_carried), (line, message); `english`
-        gives each line's by (id, topic)."""
+    def english_of(self, links: Links) -> linkmap.EnglishLinks:
         if self.english_links is None:
             assert self.made.source is not None
             self.english_links = english_links(
                 self.layout, self.maps, english_game(self.layout, self.layer, self.maps,
                                                      self.made.source.records), links.game)
+        return self.english_links
+
+    def not_carried(self, links: Links, rewrites: list[linkmap.Rewrite],
+                    english: Mapping[tuple[str, str], str]) -> list[tuple[str, str]]:
+        """The English links the batch's lines neither carry nor declare
+        (linkmap.py#EnglishLinks.not_carried), (line, message); `english`
+        gives each line's by (id, topic)."""
+        found = self.english_of(links)
         return [(rw.id, message) for rw in rewrites
-                for message in self.english_links.not_carried(
+                for message in found.not_carried(
                     rw.id, rw.topic, english[(rw.id, rw.topic)], rw.text, links.after)]
+
+    def unnamed(self, links: Links, rewrites: list[linkmap.Rewrite],
+                english: Mapping[tuple[str, str], str]) -> list[tuple[str, str]]:
+        """(line, English topic) for each topic with no Spanish id yet that
+        a line's English links whole (linkmap.py#EnglishLinks.unnamed)."""
+        found = self.english_of(links)
+        return [(rw.id, name) for rw in rewrites
+                for name in found.unnamed(rw.id, rw.topic, english[(rw.id, rw.topic)])]
 
 
 def load(layout: Tree, layer: str, maps: Maps,
@@ -1222,14 +1247,17 @@ class Session:
         self.english: mod_source.Source | None = None
         self.loaded: Loaded | None = None
         self.cells: cells.Chain | None = None
+        self.topics: Any = None    # tools/mods/topic_ids.py#Chain, on first use
         self.collecting: dict[str, Judged | None] | None = None
         self.staging = False
 
     def stage(self, on: bool) -> None:
-        """Start or end staging cell batches, from the layer's files."""
+        """Start or end staging cell and topic batches, from the layer's files."""
         self.staging = on
         if self.cells is not None:
             self.cells.staged = None
+        if self.topics is not None:
+            self.topics.staged = None
 
     def state(self) -> Loaded:
         if self.loaded is None:
@@ -1246,6 +1274,9 @@ class Session:
         if not isinstance(items, list):
             print(f'batch: {args.batch}: not a list of items', file=sys.stderr)
             return 1
+        from tools.mods import topic_ids
+        if topic_ids.is_topics(items) is not False:
+            return self.apply_topics(items, args)
         kind = cells.is_cells(items)
         if kind is None:
             print(f'batch: {args.batch}: a batch of `cells` items holds nothing else',
@@ -1269,6 +1300,29 @@ class Session:
         except BaseException:
             self.loaded = None   # a batch that broke off may have written part of it
             raise
+        if wrote:
+            self.loaded = None
+        return code
+
+    def apply_topics(self, items: list[Any], args: argparse.Namespace) -> int:
+        """A batch of `topics` items (tools/mods/topic_ids.py): judged as a
+        cell batch is, alone and staged; a write stales the loaded state."""
+        from tools.mods import topic_ids
+        if not topic_ids.is_topics(items):
+            print(f'batch: {args.batch}: a batch of `topics` items holds nothing else',
+                  file=sys.stderr)
+            return 1
+        if self.topics is None:
+            if self.maps is None:
+                self.maps = Maps(self.layout, self.layer)
+            self.topics = topic_ids.load_chain(self.layout, self.layer,
+                                               self.maps.sibling(self.layer))
+        if self.collecting is not None:
+            self.collecting[args.batch] = None    # it runs alone, after the others
+            args = argparse.Namespace(**{**vars(args), 'dry_run': True})
+        if not self.staging:
+            self.topics.staged = None
+        code, wrote = topic_ids.judge(items, self.topics, args, staged=self.staging)
         if wrote:
             self.loaded = None
         return code
@@ -1487,6 +1541,10 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
     links = links_of(layer, made, rewrites, maps) if rewrites else None
     if links is not None:
         links.failures += state.not_carried(links, rewrites, spoken)
+        # Not owed now (TOOL-0710), but owed once the topic is named (TOOL-0718).
+        for line, name in state.unnamed(links, rewrites, spoken):
+            print(f'batch: note DialogueInfo:{line} links {name!r} in English, a topic with no '
+                  'Spanish id yet: once it has one, this line fails linkmap unless it carries it')
     for line, message in links.failures if links else ():
         failed += 1
         print(f'batch: FAIL DialogueInfo:{line} links: {message}', file=sys.stderr)
