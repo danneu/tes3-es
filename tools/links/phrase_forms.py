@@ -31,8 +31,8 @@ without the `.top` sees a marked word as plain text, with no link.
               script, a Script, a book or any other record. The dialogue
               window and the journal parse hypertext
               (apps/openmw/mwgui/journalviewmodel.cpp); a subtitle, a
-              message box or a book shows the marks. A journal entry
-              takes none because no twin splits it;
+              message box or a book shows the marks. A journal entry,
+              which no twin splits, may mark only a markup topic (below);
   not-twin    a marker in a line a male player may hear: not a female
               twin (`<id>F`) nor a line testing PcSex == 1 (DEC-0388(2):
               only lines she alone hears carry markers), unless its row
@@ -45,6 +45,11 @@ and its unused rows as stale. On a mod layer it reads the built plugin
 (`mod_check`). Summary:
     phrase-forms: N problems, M stale (K kept)
 Exit 1 on any problem or stale row.
+
+A marker of a mod layer's topic (`tools/links/markup.py`: it links only by
+markup, DEC-0720) is neither not-twin nor misplaced in a journal entry,
+and needs a row only for a form other than its id in some A to Z case.
+A mod layer's own rows ship as `<overlay stem>.top` (`write_own`).
 """
 
 from __future__ import annotations
@@ -58,7 +63,8 @@ from pathlib import Path
 from typing import Any
 
 from tools.build.companions import companion_bytes
-from tools.layout import LayoutError, tree
+from tools.layout import LayoutError, Tree, tree
+from tools.links import markup
 from tools.tree import align, markers, protect
 from tools.tree.literals import script_literals
 
@@ -222,37 +228,56 @@ def case_form(row: Row) -> bool:
             and protect.engine_fold(row.phrase) != protect.engine_fold(row.topic))
 
 
-def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, bool, bool]]:
+SPOKEN = "spoken"
+JOURNAL = "journal"
+
+
+def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, bool, str]]:
     """(where, text, female only, parsed) for every text of the records
-    that holds a marker. `parsed` is whether the engine parses it as
-    hypertext: only a Topic, Greeting or Persuasion line's text is."""
+    that holds a marker. `parsed` says where the engine parses it as
+    hypertext: SPOKEN for a Topic, Greeting or Persuasion line's text,
+    JOURNAL for a journal entry's (apps/openmw/mwgui/journalviewmodel.cpp),
+    empty for any other text, whose marks the player sees: a Voice
+    subtitle, a quest name, a script's or a result script's MessageBox or
+    Choice, a book."""
     for rec in records:
         rtype = str(rec.get("type") or "")
         if rtype == "Script":
             for literal in script_literals(str(rec.get("text") or "")):
                 if markers.has_marker(literal):
-                    yield f"Script {rec.get('id')}", literal, False, False
+                    yield f"Script {rec.get('id')}", literal, False, ""
             continue
         for field, text in align.texts(rec):
             if markers.has_marker(text):
                 kind = str((rec.get("data") or {}).get("dialogue_type") or "")
-                parsed = rtype == "DialogueInfo" and kind in markers.MARKED_KINDS
+                parsed = ""
+                if rtype == "DialogueInfo" and field == "text":
+                    if kind in markers.MARKED_KINDS:
+                        parsed = SPOKEN
+                    elif kind == "Journal" and protect.links_text(
+                            rtype, kind, rec.get("quest_state")):
+                        parsed = JOURNAL
                 where = f"{rtype} {rec.get('id')}" + ("" if field == "text" else f" {field}")
-                yield where, text, parsed and female_only(rec), parsed
+                yield where, text, parsed == SPOKEN and female_only(rec), parsed
         if rtype == "DialogueInfo":
             for literal in script_literals(str(rec.get("script_text") or "")):
                 if markers.has_marker(literal):
-                    yield f"DialogueInfo {rec.get('id')} script_text", literal, False, False
+                    yield f"DialogueInfo {rec.get('id')} script_text", literal, False, ""
 
 
-def check(rows: list[Row], records: Iterable[Record], live: set[str]
-          ) -> tuple[list[Problem], list[Row]]:
+def check(rows: list[Row], records: Iterable[Record], live: set[str],
+          markup: Iterable[str] = ()) -> tuple[list[Problem], list[Row]]:
     """(problems, unused rows) for the table against the records.
 
     `live` holds the live Spanish Topic ids as the engine folds them
     (tools/tree/fold.py#engine_fold): a row whose topic differs from
-    its id in a capital the engine does not fold opens nothing.
+    its id in a capital the engine does not fold opens nothing. A marker
+    of a topic in `markup` (tools/links/markup.py#topics: a mod layer's,
+    which links only by markup, DEC-0720) belongs in any line the engine
+    parses, a journal entry's too, and needs a row only for a form other
+    than its id in some A to Z case.
     """
+    marked = set(markup) & live
     problems: list[Problem] = []
     by_phrase = {row.phrase: row for row in rows}
     used: set[str] = set()
@@ -271,7 +296,12 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str]
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
     for where, text, hers, parsed in marked_texts(records):
         for _beg, _end, form in markers.explicit(text):
-            if not parsed:
+            named = by_phrase[form].topic if form in by_phrase else form
+            if parsed and protect.engine_fold(named) in marked:
+                if form in by_phrase:
+                    used.add(form)
+                continue
+            if parsed != SPOKEN:
                 problems.append(Problem("misplaced", where,
                                         f"@{form}# where the engine shows the marks"))
                 continue
@@ -333,9 +363,32 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
-    problems, stale = check(rows, built, live)
+    problems, stale = check(rows, built, live, markup.topics(markup.keywords(layer, layout)))
     own = str(layout.place(layer, "phrase-forms"))
     return problems, [row for row in stale if row.path == own]
+
+
+def write_own(layer: str, out: Path, layout: Tree | None = None) -> list[Path]:
+    """Write a mod layer's own rows to `<overlay stem>.top` in `out`, or
+    remove the file when it has none; the paths written. Its ancestors'
+    `.top` files load before it, so it carries only the forms its own
+    lines need, a markup topic's among them (DEC-0720);
+    tools/mods/pack.py#pack calls it."""
+    layout = layout or tree()
+    found: list[tuple[str, str]] = []
+    if layout.has(layer, "phrase-forms"):
+        found = [(row.phrase, row.topic)
+                 for row in read(str(layout.place(layer, "phrase-forms")))]
+    written: list[Path] = []
+    out.mkdir(parents=True, exist_ok=True)
+    for content in layout.content(layer):
+        path = out / f"{Path(content).stem}.top"
+        if found:
+            path.write_bytes(companion_bytes(found))
+            written.append(path)
+        elif path.exists():
+            path.unlink()
+    return written
 
 
 def main(argv: list[str] | None = None) -> int:

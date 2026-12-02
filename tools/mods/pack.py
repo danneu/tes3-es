@@ -19,7 +19,8 @@ is read before anything is written, so a table its reader refuses is a
 pack error; the build's trace holds the read, so a table edit packs again.
 Then `<overlay stem>.mrk`, the keywords of the topics the layer defines,
 which link only by markup (tools/links/markup.py#write, DEC-0720); a
-`topics.tsv` edit packs again the same way.
+`topics.tsv` edit packs again the same way. Then `<overlay stem>.top`,
+the layer's own phrase forms (tools/links/phrase_forms.py#write_own).
 
 Last it writes what it packed beside the records (`packed_path`): the
 digests of the records and the shipped records it read, each size it wrote
@@ -41,7 +42,7 @@ import tempfile
 from typing import Any
 
 from tools.layout import Tree, tree
-from tools.links import markup
+from tools.links import markup, phrase_forms
 from tools.mods import generate, source as mod_source
 from tools.tree import cel_files, cell_table
 
@@ -139,6 +140,7 @@ def pack(layout: Tree, layer: str) -> Path:
     (layout.out(name) / str(layout.layer(name).mod)).unlink(missing_ok=True)
     cel_files.write(rows, name, layout.out(name), layout)
     markup.write(name, layout.out(name), layout)
+    phrase_forms.write_own(name, layout.out(name), layout)
     done ={'records': hashlib.sha256(data).hexdigest(),
             'shipped': hashlib.sha256(form).hexdigest(), 'sizes': sizes,
             'plugin': plugin_digest}

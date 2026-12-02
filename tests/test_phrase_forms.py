@@ -52,6 +52,26 @@ class TopFileTest(unittest.TestCase):
                 self.assertEqual(list(out.glob("*.top")), [])
 
 
+    def test_a_mod_layer_ships_its_own_rows_beside_its_overlay(self) -> None:
+        # DEC-0720: a markup topic's form needs a row the game loads; the
+        # parent's `.top` already loads its own rows.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            tree = build(root, Declared("core", masters=["Morrowind"],
+                                        plugins=[("Morrowind (es)", "Morrowind")]),
+                         Declared("tr", parent="core", mod="TR.esm"))
+            write(tree.place("core", "phrase-forms"),
+                  "# phrase\ttopic\tnote\nforastera\tforastero\tn\n")
+            table = write(tree.place("tr", "phrase-forms"),
+                          "# phrase\ttopic\tnote\nbebidas\tbebida\tplural\n")
+            out = root / "out"
+            self.assertEqual([p.name for p in pf.write_own("tr", out, tree)], ["TR (es).top"])
+            self.assertEqual((out / "TR (es).top").read_bytes(), b"bebidas\tbebida\r\n")
+            table.write_text("# phrase\ttopic\tnote\n", encoding="utf-8")
+            self.assertEqual(pf.write_own("tr", out, tree), [])
+            self.assertFalse((out / "TR (es).top").exists())
+
+
 class ReadTest(unittest.TestCase):
     def read(self, body: str) -> list[pf.Row]:
         with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
@@ -121,6 +141,50 @@ class GateTest(unittest.TestCase):
         for name, (rows, records, want) in cases.items():
             with self.subTest(name):
                 self.assertEqual(self.problems(rows, records), want)
+
+
+class MarkupTopicTest(unittest.TestCase):
+    """A mod layer's topic links only by markup (DEC-0720): its marker
+    belongs in any line the engine parses, and nowhere the marks show."""
+    LIVE = {"bebida", "forastero"}
+    MARKUP = {"bebida"}
+
+    def problems(self, rows: list[pf.Row], records: list[Record]) -> list[str]:
+        found, stale = pf.check(rows, records, self.LIVE, self.MARKUP)
+        return [p.kind for p in found] + ["stale"] * len(stale)
+
+    def test_its_id_in_any_a_to_z_case_needs_no_row_in_a_line_anyone_hears(self) -> None:
+        records = [line("10", "Una @bebida#."), line("11", "@Bebida# fresca.", "Topic"),
+                   line("12", "@Bebida# fresca.", "Persuasion")]
+        self.assertEqual(self.problems([], records), [])
+
+    def test_another_form_takes_a_row(self) -> None:
+        self.assertEqual(self.problems([], [line("10", "Dos @bebidas#.")]),
+                         ["not-twin", "unmapped"])
+        self.assertEqual(self.problems([row("bebidas", "bebida")],
+                                       [line("10", "Dos @bebidas#.")]), [])
+
+    def test_a_journal_entry_may_carry_it_but_not_a_core_topics(self) -> None:
+        self.assertEqual(self.problems([], [line("10", "Compré una @bebida#.", "Journal")]), [])
+        self.assertEqual(self.problems([row("forastera", "forastero")],
+                                       [line("10F", "@forastera#", "Journal")]),
+                         ["misplaced", "stale"])
+        name = dict(line("10", "La @bebida#", "Journal"), quest_state="Name")
+        self.assertEqual(self.problems([], [name]), ["misplaced"])
+
+    def test_a_voice_line_a_script_and_a_result_script_message_box_never_do(self) -> None:
+        cases = {
+            "voice line": line("10", "¡Una @bebida#!", "Voice"),
+            "message box": line("10", "Hola.", "Topic",
+                                script='MessageBox "Te da una @bebida#."'),
+            "choice": line("10", "Hola.", "Topic", script='Choice "Una @bebida#" 1'),
+            "script": {"type": "Script", "id": "s",
+                       "text": 'Begin s\nMessageBox "Una @bebida#."\nEnd'},
+            "book": {"type": "Book", "id": "b", "text": "Una @bebida#."},
+        }
+        for name, record in cases.items():
+            with self.subTest(name):
+                self.assertEqual(self.problems([], [record]), ["misplaced"])
 
 
 class MainTest(unittest.TestCase):

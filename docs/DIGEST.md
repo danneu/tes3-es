@@ -273,6 +273,7 @@ cites.
 - A mod layer's `linkmap` checks every spoken line of its game, the parent's included, against the English game with the mod; its `links.tsv` also declares what the mod makes of a parent's line, and only its own rows go stale. (TOOL-0652)
 - A mod layer's pack writes its `.mrk` from its own `topics.tsv` rows, each id to `~<id>~`, none under `plain_links`; a release needs it while there are rows. (TOOL-0721)
 - The link tools seed a markup topic by its `.mrk` keyword: a link row no marker carries is unreachable, an unmarked marker undeclared, an accident row on it stale; the oracle loads the `.mrk` through the engine's reader. (TOOL-0722)
+- A mod layer's pack ships its own phrase forms as `<overlay stem>.top`; a markup topic's marker may sit in a journal entry and needs a row only for a form other than its id. (TOOL-0723)
 - On a draft, `linkmap` counts a declared link reachable, and an accident not stale, when the placed lines will answer its topic; undeclared links still read the built game. (TOOL-0712)
 - A batch item's `links_new` also declares en-* rows and notes on links it keeps, judged with the batch in place; a mod layer's own row replaces the parent's row of its key. (TOOL-0653)
 - A mod layer's batch apply writes only what changes: text the build already ships is a no-op, only files with a changed record are rewritten, and a reviewed string given own Spanish loses its format-reviewed row; like core's, it refuses a file with verdicts outside `just run finish`. (TOOL-0654)

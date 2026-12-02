@@ -2228,3 +2228,11 @@ Rule: `protect.build_trie`, `topic_graph.Side` and `linkmap` seed each topic by 
 Why: A copy that matched the id would pass a line that lost its marker. Loading the engine's reader proves the keys match its case-sensitive lookup.
 
 Rejected: dropping markup topics from the trie (a marker would then name no topic to the copy).
+
+## TOOL-0723. A mod layer ships its own phrase forms; a markup topic's marker may sit in a journal (2026-12-01, extends TOOL-0635)
+
+Rule: The pack writes a mod layer's own `phrase-forms.tsv` rows to `<overlay stem>.top` (`tools/links/phrase_forms.py#write_own`). `phrase-forms` lets a marker of a markup topic (DEC-0720) sit in any line the engine parses, a journal entry's included, with no `not-twin`, and needs a row only for a form other than the id in some A to Z case. Voice lines, scripts, a result script's MessageBox or Choice and books stay `misplaced`.
+
+Why: The engine reads `.top` rows only from files beside a loaded plugin, and the journal parses markers as dialogue does (`apps/openmw/mwgui/journalviewmodel.cpp`). A message box shows them raw (tested in OpenMW 0.51).
+
+Rejected: putting the layer's rows in core's `.top` (core would ship rows for topics it lacks).
