@@ -323,6 +323,7 @@ cites.
 - A commit passes on reuse (`just check-quick`); a release runs a full `just check`; `--ratchet` refuses a reused row. Reuse needs every input, traced or declared, unchanged since a pass. (TOOL-0440, TOOL-0522)
 - A draft layer's check that ends with a parsed summary is stored whatever its exit code, and a reuse reports that code. (TOOL-0676)
 - A run checks plugin staleness only for layers it packs, and rebuilds the stale records of every layer it builds. (TOOL-0677)
+- A mod check that reads a pack's plugin or companion files waits for every pack of its ancestry; `link-oracle`'s key holds each companion file the engine reads. (TOOL-0728)
 - What lies in a folder the job's own process made with `tempfile.mkdtemp` is no input; `dream_archivetool` is a declared program of `build`, and the errata build's outputs are not `build`'s. (TOOL-0678)
 - A reused result keys on the inode, size and times of each regular file a check stats for more than its kind; a memo whose hit is recorded as a read stats through `trace.STAT`. (TOOL-0679)
 - Code a check runs reads named environment variables, never a copy of `os.environ`. (TOOL-0680)

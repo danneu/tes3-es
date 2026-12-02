@@ -2434,7 +2434,7 @@ class RunnerTests(Fixture):
         self.assertEqual(runner.after_of('ed:pack', active), ('build', 'ed:build'))
         for name in active:
             if name.startswith('ed:') and name not in ('ed:mod-source', 'ed:build', 'ed:pack'):
-                reads = runner.base_name(name) in runner.PLUGIN_READERS
+                reads = runner.base_name(name) in runner.PACK_READERS
                 # Each mod layer's load-order replays the erratas.
                 errata = runner.base_name(name) == 'load-order'
                 # link-oracle reads the parent's built plugins.
@@ -2446,8 +2446,10 @@ class RunnerTests(Fixture):
 
     def test_every_mod_check_that_reads_the_plugin_file_waits_for_the_pack(self) -> None:
         # plan/261105-0615/PO4: a check reads the plugin file through
-        # tools/checks/inspector.py; one that names its helpers must wait.
-        # The modules' sources are the evidence, as for BESIDE_ALIGN.
+        # tools/checks/inspector.py, or a `.mrk` the pack writes through
+        # tools/checks/link_oracle.py#loads (TOOL-0728); one that names
+        # their helpers must wait. The modules' sources are the evidence,
+        # as for BESIDE_ALIGN.
         self.make()
         readers = set()
         for name, command in runner.mod_commands('ed').items():
@@ -2455,9 +2457,21 @@ class RunnerTests(Fixture):
                 continue
             module = command[command.index('-m') + 1]
             source = (ROOT / (module.replace('.', '/') + '.py')).read_text()
-            if any(word in source for word in ('spanish_order', 'mod_plugin')):
+            if any(word in source for word in ('spanish_order', 'mod_plugin', 'markup.SUFFIX')):
                 readers.add(runner.base_name(name))
-        self.assertEqual(readers, set(runner.PLUGIN_READERS))
+        self.assertEqual(readers, set(runner.PACK_READERS))
+
+    def test_a_pack_reader_waits_for_its_mod_ancestors_packs(self) -> None:
+        # TOOL-0728: RUN-A441's link-oracle on TR_Factions read the `.mrk`
+        # before its pack rewrote it. Each pack reader of a layer on a mod
+        # parent loads both layers' products, so it waits for both packs.
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        active = runner.commands_for('tr')
+        for check in sorted(runner.PACK_READERS):
+            after = runner.after_of(f'tr{runner.SEP}{check}', active)
+            self.assertIn('td:pack', after, check)
+            self.assertIn('tr:pack', after, check)
 
     def test_the_errata_plugin_is_built_after_the_mods(self) -> None:
         # DEC-0534: core's build, then the mod builds, then the errata's

@@ -1286,7 +1286,7 @@ Rejected: one row per extra record (one clash, two pins); keys in the record col
 
 ## TOOL-0588. A mod's records no longer wait for its parent's plugin build (2026-11-05)
 
-Rule: a mod build makes two products, each with a record (`tools/build/record.py#KINDS`). The records' chain (parent alignment, source check, generation) reads no built plugin: their header lists each parent master at size 0, and the seal refuses a read in an out folder. The pack (`tools/mods/pack.py`) writes the sizes and converts. The plugin's record holds the parent's build, each size and the records' digest, and needs current records. The voice tools rebuild only records; `just build <mod>` and `just check` run each stale chain. `PLUGIN_READERS` and the errata build wait for the pack.
+Rule: a mod build makes two products, each with a record (`tools/build/record.py#KINDS`). The records' chain (parent alignment, source check, generation) reads no built plugin: their header lists each parent master at size 0, and the seal refuses a read in an out folder. The pack (`tools/mods/pack.py`) writes the sizes and converts. The plugin's record holds the parent's build, each size and the records' digest, and needs current records. The voice tools rebuild only records; `just build <mod>` and `just check` run each stale chain. `PACK_READERS` and the errata build wait for the pack.
 
 Why: each voice-tool rebuild waited 18 to 28 s for core's plugin build, which the records never read (plan/261105-0615/E4).
 
@@ -2260,3 +2260,11 @@ Rule: `tools/mods/topic_ids.py#form_problems` judges whether an English id is lo
 Why: The topics.tsv header drops the article, so its "t" forced "profesor" for "the Professor" and "espíritu de Neen" for "the Spirit of Neen", against DEC-0185's first capital and the owner's "Avenida" for "the Avenue". A proper name moved to the front keeps its capital.
 
 Rejected: dropping the check (it holds "dreams of a flood" lower case); a list of proper names (the English capital marks one). The check cannot tell a race from a name, so "Dunmer loco" for "crazy half-naked Dunmer" passes.
+
+## TOOL-0728. A check that reads a pack's files waits for every pack it loads, and keys the `.mrk` (2026-12-02, extends TOOL-0588)
+
+Rule: `tools/checks/runner.py#PACK_READERS` holds the mod checks that read what a pack writes: the plugin files, or the `.mrk`, `.top` and `.cel` that `link-oracle` hands the engine. Each waits for the pack of every mod layer of its ancestry. `link-oracle`'s cache key holds each of those companion files by content (`tools/checks/link_oracle.py#companions`).
+
+Why: In RUN-A441, TR_Factions' `link-oracle` waited only for the builds. It read the `.mrk` before the pack rewrote it: 1,635 false differences. The draft passed, and later runs reused that result, since the C++ driver reads the files out of the trace's sight.
+
+Rejected: waiting for the own pack alone (it orders the ancestors' packs only while it runs too); hashing only what `loads` names (`markup.rows` reads the English mod).

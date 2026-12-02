@@ -802,8 +802,9 @@ current; `pack` does the same for the plugin file (TOOL-0588), and
 writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635)
 and its `.mrk` from the layer's own `topics.tsv` and its English mod's
 topics no row names (TOOL-0721, TOOL-0725).
-`speaker-sex`, `script-compile` and `merge-order` read the plugin file, so
-they wait for `pack` (`tools/checks/runner.py#PLUGIN_READERS`); the rest
+`speaker-sex`, `script-compile` and `merge-order` read the plugin files,
+and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
+it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
 read the records. A job that waits for any failed job, `align` included,
 is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,
 written by

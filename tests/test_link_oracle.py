@@ -9,10 +9,10 @@ from pathlib import Path
 from unittest import mock
 
 import mod_fixture as fx
-from fixture_layers import write
+from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import link_oracle as check
-from tools.checks import runner
+from tools.checks import cache, runner
 from tools.links import link_oracle
 from tools.tree import protect, split
 
@@ -281,6 +281,30 @@ class CheckTest(unittest.TestCase):
                 contextlib.redirect_stdout(out):
             self.assertEqual(check.main(['link_oracle', '--layer', 'core']), 1)
         self.assertIn('link-oracle: 1 differences, 0 lines', out.getvalue())
+
+
+class DeclaredInputTest(unittest.TestCase):
+    """TOOL-0728: the engine's driver reads the companion files out of the
+    trace's sight, so the cache keys each one by content."""
+
+    def test_a_rewritten_mrk_misses_the_cache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            build(root, Declared('core', masters=['M'], plugins=[('M (es)', 'M')]),
+                  Declared('ed', parent='core', mod='Mod.ESP'),
+                  Declared('kid', parent='ed', mod='Kid.ESP'))
+            parent = write(root / 'out/ed/Mod (es).mrk', 'old')
+            own = write(root / 'out/kid/Kid (es).mrk', 'old')
+            env = {'PATH': ''}
+            command = ['python3', '-m', 'tools.checks.link_oracle', '--layer', 'kid']
+            before = cache.declared('kid:link-oracle', root, env, command)
+            self.assertIn([str(own), cache.Hashes(root).file(str(own))], before['link-oracle'])
+            self.assertEqual(cache.declared('kid:link-oracle', root, env, command), before)
+            write(own, 'new')
+            changed = cache.declared('kid:link-oracle', root, env, command)
+            self.assertNotEqual(changed, before)
+            write(parent, 'new')
+            self.assertNotEqual(cache.declared('kid:link-oracle', root, env, command), changed)
 
 
 if __name__ == '__main__':

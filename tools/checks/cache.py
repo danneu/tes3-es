@@ -386,6 +386,18 @@ def declared(name: str, root: Path, env: dict[str, str],
             return {'danmw-inspect': f'unreadable: {error}'}
         return {'danmw-inspect': [[[path, hashes.file(path)] for path in order]
                                   for order in orders]}
+    if name == 'link-oracle':
+        # The engine's driver reads the `.cel`, `.top` and `.mrk` beside
+        # each content file it loads (tools/checks/link_oracle.py#companions),
+        # each by content, a missing one as None.
+        from tools.layout import Tree  # the layout imports much this module never needs
+        from tools.checks.link_oracle import companions
+        hashes = Hashes(root)
+        try:
+            paths = companions(Tree(root), command[-1] if command else '')
+        except (OSError, ValueError) as error:
+            return {'link-oracle': f'unreadable: {error}'}
+        return {'link-oracle': [[str(path), hashes.file(str(path))] for path in paths]}
     if name == 'videos':
         return videos(root, env, command[-1] if command else None)
     if name == 'spell':

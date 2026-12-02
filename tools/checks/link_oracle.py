@@ -150,6 +150,18 @@ def loads(layout: Tree, layer: str) -> list[tuple[Path, str]]:
     return out
 
 
+def companions(layout: Tree, layer: str) -> list[Path]:
+    """Every companion file the engine side may read: each suffix of
+    tools/build/companions.py#SUFFIXES beside each content file of the
+    ancestry, a superset of what `loads` hands it. The driver reads them
+    out of the trace's sight, so the cache declares them
+    (tools/checks/cache.py#declared, TOOL-0728)."""
+    from tools.build.companions import SUFFIXES
+    return [layout.out(item.id) / f'{Path(content).stem}{suffix}'
+            for item in layout.ancestry(layer) for content in layout.content(item.id)
+            for suffix in SUFFIXES]
+
+
 def check(layout: Tree, layer: str) -> tuple[list[str], int]:
     """(differences, lines compared) for one layer's build."""
     files = merge_order.files(layout, layer)

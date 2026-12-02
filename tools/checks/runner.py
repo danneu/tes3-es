@@ -130,7 +130,8 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
     the build generates the plugin from it and the parent; the rest read
     the records, the source and the parent's maps (tools/mods/); the pack
     makes the plugin file from the records and the parent's plugin build
-    (tools/mods/pack.py), and `PLUGIN_READERS` read it."""
+    (tools/mods/pack.py) and its companion files, and `PACK_READERS` read
+    them."""
     checks: dict[str, list[str]] = {
         'mod-source': ['python3', '-m', 'tools.checks.mod_source', '--layer', layer],
         'build': ['python3', '-m', 'tools.mods.generate', 'build', '--layer', layer],
@@ -271,11 +272,14 @@ PACK = 'pack'
 # recorded rebuild (`Rebuild`): a mod layer's set alone runs them for each
 # mod ancestor too (`commands_for`).
 CHAIN_JOBS: tuple[str, ...] = ('mod-source', 'build', PACK)
-# The mod checks that read the layer's plugin file, not only its records,
-# through tools/checks/inspector.py#spanish_order: they wait for its pack
-# (`after_of`). tests/test_mod_layer.py pins the set against the modules'
-# sources.
-PLUGIN_READERS: frozenset[str] = frozenset({SCRIPT_COMPILE, MERGE_ORDER, 'speaker-sex'})
+# The mod checks that read what a pack writes, not only the records: the
+# plugin files through tools/checks/inspector.py#spanish_order, or the
+# companion files through tools/checks/link_oracle.py#loads. Each loads
+# its mod ancestors' products too, so it waits for the pack of every mod
+# layer of its ancestry, its own included (`after_of`, TOOL-0728).
+# tests/test_mod_layer.py pins the set against the modules' sources.
+PACK_READERS: frozenset[str] = frozenset({SCRIPT_COMPILE, MERGE_ORDER, 'speaker-sex',
+                                          LINK_ORACLE})
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
@@ -290,8 +294,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     `mod-source` (which writes the dump); its pack for the parent's build (whose plugins' sizes the
     plugin's header lists) and its own build; every other check of it for
     `align` and its build (which seals the records' record when the run
-    rebuilds them, `Rebuild`), a check in PLUGIN_READERS also for its
-    pack, its `link-oracle` also for the parent's build, whose plugins it
+    rebuilds them, `Rebuild`), a check in PACK_READERS also for the pack
+    of each mod layer of its ancestry, its `link-oracle` also for the
+    parent's build, whose plugins it
     reads, and its `load-order` and `layer-clash` also for the builds of
     the mod layers before it in its installed order
     (tools/layout.py#Tree.installed) and of the bundle's layers after its
@@ -331,8 +336,11 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = ('build', f'{layer}{SEP}build', *((f'{parent}{SEP}{PACK}',) if parent else ()))
     else:
         wanted = ('align', f'{layer}{SEP}build')
-        if base in PLUGIN_READERS:
-            wanted += (f'{layer}{SEP}{PACK}',)
+        if base in PACK_READERS:
+            layout = tree()
+            mods = ([item.id for item in layout.ancestry(layer) if item.mod is not None]
+                    if layer in layout.layers else [layer])
+            wanted += tuple(f'{each}{SEP}{PACK}' for each in mods)
         if base == LINK_ORACLE:
             wanted += ('build',)
         if base in ('load-order', 'layer-clash'):
