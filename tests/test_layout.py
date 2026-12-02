@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import io
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -300,6 +301,32 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(root.plugins)
         for directory in tree.plugin_dirs(root.id):
             self.assertTrue(directory.is_dir(), directory)
+
+
+class SharedRootTest(unittest.TestCase):
+    """Every worktree of a repository finds the main checkout's shared cache;
+    a tree git does not know keeps its own."""
+
+    def test_a_worktree_finds_the_main_checkout(self) -> None:
+        with tempfile.TemporaryDirectory() as held:
+            main = Path(held).resolve() / 'main'
+            main.mkdir()
+            git = ['git', '-c', 'user.name=t', '-c', 'user.email=t@t']
+            for args in (['init', '-q'], ['commit', '-q', '--allow-empty', '-m', 'start'],
+                         ['worktree', 'add', '-q', str(main / 'wt' / 'one')]):
+                subprocess.run([*git, *args], cwd=main, check=True)
+            worktree = main / 'wt' / 'one'
+            self.assertEqual(layout.shared_root(worktree), main)
+            self.assertEqual(layout.shared_root(main), main)
+            # A folder inside a checkout is no checkout's top.
+            inner = main / 'inner'
+            inner.mkdir()
+            self.assertEqual(layout.shared_root(inner), inner)
+
+    def test_a_tree_outside_git_keeps_its_own(self) -> None:
+        with tempfile.TemporaryDirectory() as held:
+            root = Path(held).resolve()
+            self.assertEqual(layout.shared_root(root), root)
 
 
 if __name__ == '__main__':

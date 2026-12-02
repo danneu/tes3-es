@@ -22,6 +22,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import subprocess
 import sys
 import tomllib
 
@@ -258,6 +259,8 @@ def is_directory(part: str) -> bool:
 
 
 TMP = 'tmp'
+# The cache every checkout of the repository shares (`shared_root`).
+SHARED = 'tmp/shared'
 OUT = 'out'
 # The release zips of every layer (Git-ignored).
 RELEASE = 'release'
@@ -935,6 +938,13 @@ class Tree:
         """A layer's built plugins and archive."""
         return self.root / OUT / self.layer(name).id
 
+    def shared(self) -> Path:
+        """The cache every checkout of this repository shares, so a new
+        worktree reuses what another made (`shared_root`). Only
+        content-addressed entries belong in it: any checkout may read
+        what any other wrote."""
+        return shared_root(self.root) / SHARED
+
     def releases(self) -> Path:
         """Where every layer's release zips go."""
         return self.root / RELEASE
@@ -943,6 +953,24 @@ class Tree:
         if name not in DOCS:
             raise LayoutError(f'unknown doc {name!r}')
         return self.root / DOCS[name]
+
+
+@cache
+def shared_root(root: Path) -> Path:
+    """The main checkout of the repository whose tree is `root`: the folder
+    that holds git's common dir, so every worktree finds the same one.
+    `root` itself when git does not call `root` a worktree's top, or its
+    common dir is not a `.git` folder (a bare repository): the cache then
+    stays inside this tree."""
+    def git(*args: str) -> str:
+        result = subprocess.run(['git', 'rev-parse', '--path-format=absolute', *args],
+                                cwd=root, capture_output=True, text=True, check=False)
+        return result.stdout.strip() if result.returncode == 0 else ''
+    top, common = git('--show-toplevel'), git('--git-common-dir')
+    if not top or not common or Path(top).resolve() != root.resolve():
+        return root
+    common_dir = Path(common).resolve()
+    return common_dir.parent if common_dir.name == '.git' else root
 
 
 @cache

@@ -29,6 +29,8 @@ when a check fails. AGENTS.md adds how agents work.
                         and video (reel.toml, reel.py)
       DEVIATIONS.md     where the plugin departs from its source (DEV- entries)
     out/<id>/, tmp/<id>/  builds and reports (ignored by git)
+    tmp/shared/         the main checkout's cache every worktree reads: the made
+                        videos, their stems and Demucs (TOOL-0729)
     release/            zips (ignored by git)
     docs/               logs, digest, guidelines, roadmap, briefs/, plans/, evidence/
     tools/              Python, run as `python3 -m tools.<concern>.<module>`
@@ -75,7 +77,8 @@ as `--layer <id>`; the default is `core`.
     just term <form>                # settled terminology
     just changed [ref]              # every visible text changed since HEAD (or ref)
     just build [layer]              # plugins and assets -> out/<layer>/, and core's
-                                    # fully voiced videos -> out/core/Video/ (TOOL-0601)
+                                    # fully voiced videos -> out/core/Video/ (TOOL-0601),
+                                    # copied when any checkout made them (TOOL-0729)
     just play [-- openmw args]      # every layer's fresh build in its own OpenMW profile
     just nexus-shots [scene ...]    # the Nexus screenshots, staged in OpenMW (macOS)
     just nexus-clip <shot> [...]    # a Nexus video shot, recorded in OpenMW (macOS)

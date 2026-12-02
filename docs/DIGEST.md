@@ -257,6 +257,7 @@ cites.
 - A voice's `effect` may add `tails`: delayed, quieter copies through one fixed reverb burst, a washed-out echo (the Glenmoril raven). (TOOL-0607)
 - A subtitle that is wholly `Name: '…'` speaks only the quoted words: takes leave the label out, and clip comparisons ignore it. (TOOL-0608)
 - `just build` makes a video once every line has a clip, deriving its stems with Demucs, the Spanish speech as loud in the mix as the English, and skips work while its inputs hold; an overrunning clip fails it; every release ships it loose. (TOOL-0601)
+- A made video, its stems and Demucs live in the main checkout's `tmp/shared`, named by their inputs and tools, so every worktree copies what any built. (TOOL-0729)
 - voice-ui caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
 - A promote writes its take's direction into `voice-tones`; deleting a clip writes it back. (TOOL-0604)

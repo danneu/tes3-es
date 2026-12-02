@@ -4,10 +4,12 @@ import math
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
 
+from tools.repo import ROOT
 from tools.video import build, table
 
 HEADER = "\t".join(table.LINE_HEADER) + "\n"
@@ -103,8 +105,8 @@ class RealBuildTest(Fixture):
         return sum(value * value for value in samples) / max(1, len(samples))
 
     def test_a_fully_voiced_video_keeps_its_picture_and_plays_each_clip_at_its_start(self) -> None:
-        built, _kept, _removed = build.build(self.part, self.originals, self.out, self.cache,
-                                             make_stem=self.quiet_stems)
+        built, _copied, _kept, _removed = build.build(self.part, self.originals, self.out,
+                                                      self.cache, make_stem=self.quiet_stems)
         self.assertEqual(built, ["intro.bik"])
         made = self.out / "Video" / "intro.bik"
         before = self.probe(self.originals / "intro.bik", "v:0",
@@ -145,7 +147,7 @@ class RealBuildTest(Fixture):
         self.clip(2).unlink()
         stem = mock.Mock()
         self.assertEqual(build.build(self.part, self.originals, self.out, self.cache,
-                                     make_stem=stem), ([], [], []))
+                                     make_stem=stem), ([], [], [], []))
         self.assertFalse((self.out / "Video" / "intro.bik").exists())
         stem.assert_not_called()
 
@@ -199,17 +201,70 @@ class ReuseTest(Fixture):
         self.stem = mock.Mock(side_effect=lambda original, stems: (
             stems.music.write_bytes(b"music"), stems.vocals.write_bytes(b"vocals")))
         self.encode = mock.Mock(side_effect=lambda video, stems, target: target.write_bytes(
-            b"video"))
+            b"video %d" % self.encode.call_count))
+        self.tool = "ffmpeg 1"
 
-    def run_build(self) -> tuple[list[str], list[str], list[str]]:
-        return build.build(self.part, self.originals, self.out, self.cache,
+    def run_build(self, out: Path | None = None) -> build.Outcome:
+        return build.build(self.part, self.originals, out or self.out, self.cache,
                            make_stem=self.stem, encode=self.encode,
-                           length=lambda path: 3.0 if path.suffix == ".bik" else 0.1)
+                           length=lambda path: 3.0 if path.suffix == ".bik" else 0.1,
+                           tool=lambda: self.tool)
 
     def test_unchanged_inputs_do_no_work(self) -> None:
-        self.assertEqual(self.run_build(), (["intro.bik"], [], []))
-        self.assertEqual(self.run_build(), ([], ["intro.bik"], []))
+        self.assertEqual(self.run_build(), (["intro.bik"], [], [], []))
+        self.assertEqual(self.run_build(), ([], [], ["intro.bik"], []))
         self.assertEqual((self.stem.call_count, self.encode.call_count), (1, 1))
+
+    def test_another_checkout_copies_the_made_video_from_the_shared_cache(self) -> None:
+        self.run_build()
+        other = self.root / "other-out"
+        self.assertEqual(self.run_build(other), ([], ["intro.bik"], [], []))
+        self.assertEqual((self.stem.call_count, self.encode.call_count), (1, 1))
+        self.assertEqual((other / "Video" / "intro.bik").read_bytes(),
+                         (self.out / "Video" / "intro.bik").read_bytes())
+        self.assertEqual(self.run_build(other), ([], [], ["intro.bik"], []))
+
+    def test_a_copy_from_the_shared_cache_probes_nothing(self) -> None:
+        self.run_build()
+        probe = mock.Mock(side_effect=AssertionError("probed"))
+        self.assertEqual(build.build(self.part, self.originals, self.root / "other-out",
+                                     self.cache, make_stem=self.stem, encode=self.encode,
+                                     length=probe, tool=lambda: self.tool),
+                         ([], ["intro.bik"], [], []))
+        probe.assert_not_called()
+
+    def test_a_changed_input_or_tool_misses_the_shared_cache(self) -> None:
+        self.run_build()
+        self.clip(1).write_bytes(b"clip 1 retake")
+        self.assertEqual(self.run_build(self.root / "retake")[0], ["intro.bik"])
+        self.tool = "ffmpeg 2"
+        self.assertEqual(self.run_build(self.root / "new-ffmpeg")[0], ["intro.bik"])
+        self.assertEqual((self.stem.call_count, self.encode.call_count), (1, 3))
+        # Each made video stays under its own key: going back is a copy.
+        self.clip(1).write_bytes(b"clip 1")
+        self.tool = "ffmpeg 1"
+        self.assertEqual(self.run_build(self.root / "back")[1], ["intro.bik"])
+        self.assertEqual((self.root / "back" / "Video" / "intro.bik").read_bytes(), b"video 1")
+        self.assertEqual(len(list((self.cache / build.VIDEOS).glob("*.webm"))), 3)
+
+    def test_a_changed_stem_misses_the_shared_cache(self) -> None:
+        self.run_build()
+        stems = build.stem_paths(self.cache, build.digest(self.originals / "intro.bik"))
+        stems.music.write_bytes(b"other music")
+        self.assertEqual(self.run_build(self.root / "other-out")[0], ["intro.bik"])
+        self.assertEqual(self.stem.call_count, 1)
+
+    def test_a_failed_encode_leaves_no_entry(self) -> None:
+        def broken(video: build.Video, stems: build.Stems, target: Path) -> None:
+            target.write_bytes(b"half")
+            raise build.BuildError("encoding intro.bik failed")
+        with self.assertRaisesRegex(build.BuildError, "encoding intro.bik failed"):
+            build.build(self.part, self.originals, self.out, self.cache, make_stem=self.stem,
+                        encode=broken, length=lambda path: 3.0 if path.suffix == ".bik"
+                        else 0.1, tool=lambda: self.tool)
+        self.assertEqual([path.name for path in (self.cache / build.VIDEOS).iterdir()
+                          if not path.name.endswith(".lock")], [])
+        self.assertEqual(self.run_build()[0], ["intro.bik"])
 
     def test_each_input_change_rebuilds_and_a_clip_change_reuses_the_stem(self) -> None:
         self.run_build()
@@ -236,14 +291,14 @@ class ReuseTest(Fixture):
                 self.write_rows(("0.5", "1.8"))
                 self.run_build()
                 undo()
-                self.assertEqual(self.run_build(), ([], [], ["intro.bik"]))
+                self.assertEqual(self.run_build(), ([], [], [], ["intro.bik"]))
                 self.assertEqual(list((self.out / "Video").iterdir()), [])
                 self.assertEqual(list((self.out / build.RECORDS).iterdir()), [])
 
     def test_an_old_single_stem_is_not_taken_for_the_pair(self) -> None:
         stems = build.stem_paths(self.cache, build.digest(self.originals / "intro.bik"))
-        self.cache.mkdir()
-        (self.cache / stems.music.name.replace(".music", "")).write_bytes(b"old music")
+        stems.music.parent.mkdir(parents=True)
+        stems.music.with_name(stems.music.name.replace(".music", "")).write_bytes(b"old music")
         self.run_build()
         self.assertEqual(self.stem.call_count, 1)
         self.assertEqual((stems.music.read_bytes(), stems.vocals.read_bytes()),
@@ -254,7 +309,49 @@ class ReuseTest(Fixture):
             build.build(self.part, None, self.out, self.cache, make_stem=self.stem,
                         encode=self.encode)
         self.clip(2).unlink()
-        self.assertEqual(build.build(self.part, None, self.out, self.cache), ([], [], []))
+        self.assertEqual(build.build(self.part, None, self.out, self.cache), ([], [], [], []))
+
+
+class FillTest(unittest.TestCase):
+    """Checkouts that build at once make a shared entry once, and no reader
+    sees a part of one."""
+
+    # Each process waits for `go`, then fills `entry`; its maker notes the
+    # pid in `makers`, finds no entry yet, and writes slowly.
+    WRITER = """
+import os, sys, time
+from pathlib import Path
+from tools.video import build
+entry, go, makers = map(Path, sys.argv[1:])
+while not go.exists():
+    time.sleep(0.01)
+def make(pending):
+    with makers.open("a") as log:
+        log.write(f"{os.getpid()}\\n")
+    assert not entry.exists()
+    with pending[0].open("wb") as stream:
+        for _ in range(5):
+            stream.write(b"x" * 1000)
+            stream.flush()
+            time.sleep(0.05)
+print(build.fill((entry,), make))
+"""
+
+    def test_writers_at_once_make_the_entry_once(self) -> None:
+        with tempfile.TemporaryDirectory() as held:
+            root = Path(held)
+            entry, go, makers = root / "videos" / "k.webm", root / "go", root / "makers"
+            writers = [subprocess.Popen([sys.executable, "-c", self.WRITER, str(entry), str(go),
+                                         str(makers)], cwd=ROOT, stdout=subprocess.PIPE,
+                                        text=True) for _ in range(3)]
+            go.touch()
+            said = sorted(writer.communicate(timeout=60)[0].strip() for writer in writers)
+            self.assertEqual([writer.returncode for writer in writers], [0, 0, 0])
+            self.assertEqual(said, ["False", "False", "True"])
+            self.assertEqual(len(makers.read_text().splitlines()), 1)
+            self.assertEqual(entry.read_bytes(), b"x" * 5000)
+            self.assertEqual(sorted(path.name for path in entry.parent.iterdir()),
+                             ["k.webm", "k.webm.lock"])
 
 
 if __name__ == "__main__":

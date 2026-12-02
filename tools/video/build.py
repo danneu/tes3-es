@@ -24,13 +24,22 @@ encode. The `Video` folder holds exactly the videos that
 qualify now; any other is removed with its record, so an unpromoted line
 gives the game back its original.
 
+Encoding is slow, so a made video is first kept in the cache every
+checkout shares (tools/layout.py#Tree.shared), named by `video_key`: the
+record, the stems' digests and ffmpeg's identity (`ffmpeg_identity`).
+Equal keys mean the same inputs to the same code and tools, so another
+worktree copies the entry instead of encoding again; any change is a new
+name. Entries are written whole, by rename, under a lock per entry
+(`fill`), so checkouts that build at once make each entry once and never
+read a part of one.
+
 The stems are the original sound track split by Demucs (`htdemucs`, two
 stems, no random shift): the music (`no_vocals`) and the voice
-(`vocals`). Demucs runs from a virtual environment under core's tmp folder
-made from `REQUIREMENTS` on first need. Both stems are cached there by the
-original's digest and the requirements' (`stem_paths`), so a rebuild for
-a changed clip reuses them. Nothing derived from the game's files is
-committed.
+(`vocals`). Demucs runs from a virtual environment in the shared cache,
+made from `REQUIREMENTS` on first need and named by them. Both stems are
+cached there too, by the original's digest and the requirements'
+(`stem_paths`), so a rebuild for a changed clip, or in another worktree,
+reuses them. Nothing derived from the game's files is committed.
 
 A clip that runs past the next line's start, or past the video's end,
 fails the build naming its line, before any stem is made. A voice stem
@@ -39,7 +48,7 @@ the video.
 
 Usage: python3 -m tools.video.build [--layer ID]
 Prints one line per video, then
-    videos: N built, K kept, R removed
+    videos: N built, C copied from the cache, K kept, R removed
 Exit 1 with the reason when a video cannot be built.
 """
 from __future__ import annotations
@@ -47,6 +56,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Callable
 from dataclasses import dataclass
+import fcntl
 import hashlib
 import json
 import os
@@ -67,6 +77,10 @@ REQUIREMENTS = HERE.with_name("requirements-demucs.txt")
 FOLDER = "Video"
 # Where the records live under the layer's out folder, beside FOLDER.
 RECORDS = ".videos"
+# The folders of the stems, the made videos and the Demucs environments in
+# the shared cache. A new form of `video_key` takes a new FORMAT.
+STEMS, VIDEOS, ENVS = "video-stems", "videos", "demucs-envs"
+FORMAT = 1
 # The peak ceiling of the mixed sound track, linear (`alimiter` limit).
 CEILING = 0.85
 # A clip may end this much past its slot: the gap an mp3 encoder pads.
@@ -107,6 +121,8 @@ class Stems:
 StemMaker = Callable[[Path, Stems], None]
 # (video, its stems, target video): make the finished video
 Encoder = Callable[[Video, Stems, Path], None]
+# A build's names: built, copied from the cache, kept and removed.
+Outcome = tuple[list[str], list[str], list[str], list[str]]
 
 
 def digest(path: Path) -> str:
@@ -131,6 +147,55 @@ def record_of(video: Video) -> dict[str, object]:
                   for line, clip in video.lines],
         "code": code_digest(),
     }
+
+
+def ffmpeg_identity() -> str:
+    """ffmpeg's resolved path. A nix store path fixes the build and every
+    library it links (libvpx, libvorbis), so it is the whole identity and
+    no ffmpeg starts to tell it. Elsewhere the `-version` text joins it."""
+    found = shutil.which("ffmpeg")
+    if found is None:
+        raise BuildError("ffmpeg is not on PATH; run the build in `nix develop`")
+    resolved = os.path.realpath(found)
+    if resolved.startswith("/nix/store/"):
+        return resolved
+    text = subprocess.run([found, "-version"], capture_output=True, text=True,
+                          check=True).stdout
+    return f"{resolved}\n{text}"
+
+
+def video_key(record: dict[str, object], stems: Stems, tool: str) -> str:
+    """A made video's name in the shared cache: the sha256 of everything
+    its encode reads (module doc)."""
+    whole = {"format": FORMAT, "record": record, "tool": tool,
+             "stems": [digest(stems.music), digest(stems.vocals)]}
+    return hashlib.sha256(json.dumps(whole, sort_keys=True).encode()).hexdigest()
+
+
+def fill(finals: tuple[Path, ...], make: Callable[[tuple[Path, ...]], None]) -> bool:
+    """Make the files `finals` with `make` unless they all exist; return
+    whether this call made them. `make` writes beside them under names of
+    this process. A lock beside the first keeps another process from
+    making them at the same time, and each is renamed into place whole, so
+    a reader sees a whole entry or a miss."""
+    if all(path.is_file() for path in finals):
+        return False
+    first = finals[0]
+    first.parent.mkdir(parents=True, exist_ok=True)
+    with open(first.with_name(f"{first.name}.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if all(path.is_file() for path in finals):
+            return False
+        pending = tuple(path.with_name(f".{path.name}.{os.getpid()}.part{path.suffix}")
+                        for path in finals)
+        try:
+            make(pending)
+            for part, final in zip(pending, finals):
+                os.replace(part, final)
+        finally:
+            for part in pending:
+                part.unlink(missing_ok=True)
+    return True
 
 
 def qualifying(part: Path, video_root: Path | None) -> list[Video]:
@@ -186,10 +251,11 @@ def overruns(video: Video, length: Callable[[Path], float] = probe_duration) -> 
 
 def build(part: Path, video_root: Path | None, out: Path, cache: Path,
           make_stem: StemMaker | None = None, encode: Encoder | None = None,
-          length: Callable[[Path], float] = probe_duration) -> tuple[list[str], list[str],
-                                                                       list[str]]:
+          length: Callable[[Path], float] = probe_duration,
+          tool: Callable[[], str] = ffmpeg_identity) -> Outcome:
     """Bring `out/Video` to exactly the qualifying videos (module doc);
-    return the names built, kept and removed. `cache` holds the stems."""
+    return the names built, copied from the cache, kept and removed.
+    `cache` is the shared cache (tools/layout.py#Tree.shared)."""
     make_stem = make_stem or demucs_stems(cache)
     encode = encode or encode_video
     videos = qualifying(part, video_root)
@@ -204,7 +270,9 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
                 if place == folder:
                     removed.append(old.name)
     built: list[str] = []
+    copied: list[str] = []
     kept: list[str] = []
+    identity: str | None = None
     for video in videos:
         target, note = folder / video.name, records / f"{video.name}.json"
         record = record_of(video)
@@ -212,26 +280,32 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
                 json.loads(note.read_text(encoding="utf-8")) == record:
             kept.append(video.name)
             continue
-        problems = overruns(video, length)
-        if problems:
-            raise BuildError("\n".join(problems))
         stems = stem_paths(cache, str(record["original"]))
-        if not (stems.music.is_file() and stems.vocals.is_file()):
-            cache.mkdir(parents=True, exist_ok=True)
-            pending = Stems(*(path.with_name(f"{path.stem}.{os.getpid()}.part.wav")
-                              for path in (stems.music, stems.vocals)))
-            make_stem(video.original, pending)
-            os.replace(pending.vocals, stems.vocals)
-            os.replace(pending.music, stems.music)
+        identity = identity or tool()
+        made: Path | None = None
+        if stems.music.is_file() and stems.vocals.is_file():
+            made = cache / VIDEOS / f"{video_key(record, stems, identity)}.webm"
+        # An entry passed the overrun test on these same inputs, so a copy
+        # starts no ffprobe.
+        if made is None or not made.is_file():
+            problems = overruns(video, length)
+            if problems:
+                raise BuildError("\n".join(problems))
+        if made is None:
+            # `fill` calls each maker before the loop moves on.
+            fill((stems.music, stems.vocals),
+                 lambda pending: make_stem(video.original, Stems(*pending)))  # noqa: B023
+            made = cache / VIDEOS / f"{video_key(record, stems, identity)}.webm"
+        fresh = fill((made,), lambda pending: encode(video, stems, pending[0]))  # noqa: B023
+        (built if fresh else copied).append(video.name)
         folder.mkdir(parents=True, exist_ok=True)
         records.mkdir(parents=True, exist_ok=True)
         note.unlink(missing_ok=True)
         partial = target.with_name(f".{target.name}.{os.getpid()}.part")
-        encode(video, stems, partial)
+        shutil.copyfile(made, partial)
         os.replace(partial, target)
         note.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
-        built.append(video.name)
-    return built, kept, removed
+    return built, copied, kept, removed
 
 
 def code_stem_key() -> str:
@@ -244,7 +318,7 @@ def stem_paths(cache: Path, original_digest: str) -> Stems:
     suffixes keep an older single music stem (`<key>.wav`) from passing for
     either."""
     key = f"{original_digest[:16]}-{code_stem_key()}"
-    return Stems(cache / f"{key}.music.wav", cache / f"{key}.vocals.wav")
+    return Stems(cache / STEMS / f"{key}.music.wav", cache / STEMS / f"{key}.vocals.wav")
 
 
 def run(command: list[str], what: str) -> None:
@@ -255,9 +329,9 @@ def run(command: list[str], what: str) -> None:
 
 def demucs_stems(cache: Path) -> StemMaker:
     """The stem maker that runs Demucs from its environment under `cache`,
-    made from `REQUIREMENTS` when missing or made from other pins."""
+    one per set of `REQUIREMENTS`, made on first need."""
     def make(original: Path, stems: Stems) -> None:
-        python = demucs_python(cache / "demucs-env")
+        python = demucs_python(cache / ENVS / code_stem_key())
         with tempfile.TemporaryDirectory(prefix="video-stem-") as work:
             sound = Path(work) / "track.wav"
             run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(original),
@@ -272,17 +346,23 @@ def demucs_stems(cache: Path) -> StemMaker:
 
 def demucs_python(env: Path) -> Path:
     """The Demucs environment's interpreter, made or remade so its pins are
-    `REQUIREMENTS`'."""
+    `REQUIREMENTS`'. The pins are copied in last, so they mark a whole
+    environment; a lock beside it keeps two checkouts from making it at
+    once."""
     python, pins = env / "bin" / "python", env / "requirements.txt"
-    if python.is_file() and pins.is_file() and pins.read_bytes() == REQUIREMENTS.read_bytes():
-        return python
-    print(f"videos: making the Demucs environment in {env} (downloads PyTorch once)",
-          flush=True)
-    shutil.rmtree(env, ignore_errors=True)
-    run([sys.executable, "-m", "venv", str(env)], "making the Demucs environment")
-    run([str(python), "-m", "pip", "install", "--quiet", "-r", str(REQUIREMENTS)],
-        "installing Demucs")
-    shutil.copyfile(REQUIREMENTS, pins)
+    env.parent.mkdir(parents=True, exist_ok=True)
+    with open(env.with_name(f"{env.name}.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if python.is_file() and pins.is_file() and \
+                pins.read_bytes() == REQUIREMENTS.read_bytes():
+            return python
+        print(f"videos: making the Demucs environment in {env} (downloads PyTorch once)",
+              flush=True)
+        shutil.rmtree(env, ignore_errors=True)
+        run([sys.executable, "-m", "venv", str(env)], "making the Demucs environment")
+        run([str(python), "-m", "pip", "install", "--quiet", "-r", str(REQUIREMENTS)],
+            "installing Demucs")
+        shutil.copyfile(REQUIREMENTS, pins)
     return python
 
 
@@ -438,18 +518,21 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     data = os.environ.get("MW_DATA", "")
     try:
-        built, kept, removed = build(layout.place(layer, "video"),
-                                     Path(data) / "Video" if data else None,
-                                     layout.out(layer), layout.tmp(layer) / "video-stems")
+        built, copied, kept, removed = build(layout.place(layer, "video"),
+                                             Path(data) / "Video" if data else None,
+                                             layout.out(layer), layout.shared())
     except (BuildError, ValueError) as error:
         print(f"videos: {error}", file=sys.stderr)
         print("videos: the previous videos are kept", file=sys.stderr)
         return 1
     for name in built:
         print(f"videos: built Video/{name}")
+    for name in copied:
+        print(f"videos: copied Video/{name} from {layout.shared()}")
     for name in removed:
         print(f"videos: removed Video/{name}; not every line has a clip")
-    print(f"videos: {len(built)} built, {len(kept)} kept, {len(removed)} removed")
+    print(f"videos: {len(built)} built, {len(copied)} copied from the cache, "
+          f"{len(kept)} kept, {len(removed)} removed")
     return 0
 
 

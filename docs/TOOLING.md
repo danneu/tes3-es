@@ -1382,7 +1382,7 @@ Rejected: a second provenance file for video lines (every view would merge two);
 
 ## TOOL-0601. `just build` makes each fully voiced video, doing no work while its inputs hold (2026-11-07, plan/261107-1250)
 
-Rule: `tools/video/build.py` makes `out/core/Video/<name>.bik` once every line of a video has a clip: the original picture as VP8, and Vorbis sound mixing the music stem with the clips at their starts, in WebM. The clips' gain makes the mix during the Spanish speech as loud as the original during the English speech, which the vocals stem locates (`#solve_gain`). While a record of its inputs' digests (original, clips, starts, code) matches, it does no work. The Demucs stems cache in `tmp/core/video-stems`. An overrunning clip or unreachable loudness fails the build; a video that stops qualifying is removed. Releases ship it (`tools/build/release.py#copy_translation`).
+Rule: `tools/video/build.py` makes `out/core/Video/<name>.bik` once every line of a video has a clip: the original picture as VP8, and Vorbis sound mixing the music stem with the clips at their starts, in WebM. The clips' gain makes the mix during the Spanish speech as loud as the original during the English speech, which the vocals stem locates (`#solve_gain`). While a record of its inputs' digests (original, clips, starts, code) matches, it does no work. The Demucs stems and the made videos cache where every checkout shares them (TOOL-0729). An overrunning clip or unreachable loudness fails the build; a video that stops qualifying is removed. Releases ship it (`tools/build/release.py#copy_translation`).
 
 Why: nothing game-derived in git; no rework without a change.
 
@@ -2268,3 +2268,11 @@ Rule: `tools/checks/runner.py#PACK_READERS` holds the mod checks that read what 
 Why: In RUN-A441, TR_Factions' `link-oracle` waited only for the builds. It read the `.mrk` before the pack rewrote it: 1,635 false differences. The draft passed, and later runs reused that result, since the C++ driver reads the files out of the trace's sight.
 
 Rejected: waiting for the own pack alone (it orders the ancestors' packs only while it runs too); hashing only what `loads` names (`markup.rows` reads the English mod).
+
+## TOOL-0729. Every worktree copies a made video from one shared cache (2026-12-02, extends TOOL-0601)
+
+Rule: `tools/layout.py#Tree.shared` is `tmp/shared` in the main checkout, the folder holding git's common dir. A video's encode output sits there named by `tools/video/build.py#video_key`: its record, its stems' digests and ffmpeg's nix store path. A build whose record misses copies a present entry, starting no ffmpeg, else encodes one. Stems and the Demucs environment live there too, named by the original and the Demucs pins. Entries are written by rename under a lock (`#fill`) and never changed. Nothing prunes the folder.
+
+Why: A new worktree's first build re-encoded every video, for many minutes, from the same inputs the main checkout had already encoded.
+
+Rejected: copying or symlinking the main checkout's `out/` (its videos may lag their inputs, and a symlink lets one tree's build rewrite another's); keying on the record alone (a new ffmpeg would pass).
