@@ -1347,7 +1347,7 @@ Rejected:
 
 ## DEC-0388. Lines that gender the player are split by player sex (2026-10-21)
 
-Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, a line only she hears (a twin or a PcSex == 1 line) carries `@word#`, mapped by a built `.top` file; never in Voice, scripts, books or journals, save DEC-0720's. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
+Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, a line only she hears (a twin, PcSex == 1) carries `@word#` via a `.top` file; never in Voice, scripts, books or quest names; in journals only for DEC-0720's markup topics. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
 
 Why: Spanish marks the gender English leaves open.
 
