@@ -2156,3 +2156,11 @@ Rule: When a layer of a mod layer's ancestry is a draft, `linkmap check` counts 
 Why: A draft build refuses each line still without Spanish, so a topic whose answers all wait for theirs has no response. After RUN-A439, 39 links on tamriel-rebuilt, and 21 on its factions layer, read as unreachable, and the owner's 7 `bebida` accidents as stale, though both were written against the placed lines. Every other count stayed the same on every layer.
 
 Rejected: reading the whole check from the placed game, which raised tamriel-rebuilt's undeclared from 188 to 1998: links in lines no batch has yet reached.
+
+## TOOL-0713. A word "journal" in quoted text names no journal (2026-12-01, plan/261126-1044/C17, extends TOOL-0703)
+
+Rule: `tools/mods/quests.py#script_journals` reads a script's journal commands and tests outside its quoted text: a Choice or MessageBox label that says "journal" names none.
+
+Why: `Choice "[Hand over the journal.]"` named a journal `.]`, and `"A journal." 3` one named `.`. Eight Tamriel Rebuilt lines named such journals, and joining quests by the journals a line names fused 60 unrelated quests into one group through `.`.
+
+Rejected: dropping names the mod does not define, alone: it hides the misread instead of fixing it, and a line's context would still show a journal `.]`.

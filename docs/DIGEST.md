@@ -352,6 +352,7 @@ cites.
 - A mod layer's batch chunk stops at its item count or `CHUNK_BYTES` of file, whichever comes first; a larger item is a chunk alone, whole, and extract names it. `units` extracts the whole selection before it cuts chunks first..last. (TOOL-0660)
 - `batch extract --together <tsv>` on a mod layer keeps each group of (group, English) rows together in one chunk, never cut; a group larger than a chunk is a chunk alone. A wave puts each book series in one group. (TOOL-0668)
 - A mod layer's dialogue batch is chosen by `--journal` and `--topic` (English ids); a chunk cuts a group it cannot hold between journals and topics, a topic between records, never a line from its literals. (TOOL-0703)
+- A script names a journal only outside its quoted text: a label that says "journal" names none. (TOOL-0713)
 - A mod layer's line carries readable context, the topics its English links with their Spanish ids, and its audience, a draft's too; `<chunk>.context.json` holds the journals, speakers and neighbour lines once. (TOOL-0704)
 - A mod layer's batch item on a name carries `applied_names`: names its chain already shows in Spanish that are a run of its words or share a rare word with it, bases first, capped, each with a record. (TOOL-0670)
 - It also carries `cell_rows`: the cells its records' keys open or lock, those sharing its rarest words and where its records stand, each with the name the chain's tables show. (TOOL-0695)

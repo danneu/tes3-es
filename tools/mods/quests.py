@@ -26,8 +26,10 @@ from tools.mods.source import record_key
 
 Record = dict[str, Any]
 
-# A script's command or test on a journal, and the id it names.
-JOURNAL_CALL = re.compile(r'\b(?:journal|setjournalindex|getjournalindex)\b[\s,]*'
+# A script's command or test on a journal, and the id it names. A quoted
+# text is matched whole first, so a word "journal" inside a Choice or a
+# MessageBox names nothing.
+JOURNAL_CALL = re.compile(r'"[^"\n]*"|\b(?:journal|setjournalindex|getjournalindex)\b[\s,]*'
                           r'(?:"([^"]+)"|([^\s,"()]+))', re.I)
 
 
@@ -41,7 +43,8 @@ class Pick:
 def script_journals(text: str) -> list[str]:
     """The journals a script names, as it spells them, its comments aside."""
     code = '\n'.join(line.partition(';')[0] for line in text.splitlines())
-    return list(dict.fromkeys(quoted or bare for quoted, bare in JOURNAL_CALL.findall(code)))
+    return list(dict.fromkeys(quoted or bare for quoted, bare in JOURNAL_CALL.findall(code)
+                              if quoted or bare))
 
 
 def line_journals(rec: Record) -> list[str]:

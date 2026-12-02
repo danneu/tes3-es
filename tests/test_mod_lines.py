@@ -80,6 +80,13 @@ class PickTests(unittest.TestCase):
             'Journal, "A b", 40\nif ( GetJournalIndex c_d >= 10 )\nplayer->SetJournalIndex "E" 1\n'
             '; Journal f 1\nMessageBox "read"'), ['A b', 'c_d', 'E'])
 
+    def test_a_word_journal_inside_quoted_text_names_no_journal(self) -> None:
+        """Regression, D8 scope: `Choice "[Hand over the journal.]"` gave a
+        journal `.]`, which fused 60 unrelated quests into one group."""
+        self.assertEqual(quests.script_journals(
+            'Choice "[Hand over the journal.]" 1 "A journal." 2\n'
+            'MessageBox "Your journal is updated" "Ok"\nJournal "q_x" 10'), ['q_x'])
+
 
 class LineBatchTests(Fixture):
     def extract(self, *options: str) -> list[Record]:
