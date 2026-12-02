@@ -1567,6 +1567,15 @@ class LinkCheckTests(Fixture):
         (tools/links/linkmap.py#Tree.links)."""
         self.assertEqual(self.messages(es_n1='', draft=True), [])
 
+    def test_a_draft_accident_on_a_topic_whose_answers_wait_is_not_stale(self) -> None:
+        """k1's "maldito" will link once n1 has its Spanish; a row whose
+        word the line never says is still stale."""
+        rows = 'link\tk2\t\tmaldito\t\t\naccident\tk1\t\tmaldito\tmaldito\t\n'
+        self.assertEqual(self.messages(es_k1='Uno, maldito.', es_n1='', draft=True,
+                                       own_rows=rows), [])
+        self.assertEqual(self.messages(es_k1='Uno.', es_n1='', draft=True, own_rows=rows), [
+            'linkmap: stale links.tsv:3 accident k1 maldito "maldito"'])
+
     def test_a_mod_line_is_held_to_the_mod_s_english(self) -> None:
         self.assertEqual(self.messages(es_k2='Dos, de los condenados.', own_rows=''), [
             'linkmap: not-carried k2 cursed -- English link; Spanish maldito: '

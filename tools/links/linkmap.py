@@ -618,6 +618,15 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     problems.append(Problem(
                         "undeclared", view, shown, word,
                         "declare it as a link or an accident"))
+        # An accident the line will make once its topic's answers have
+        # their Spanish (`Tree.waiting`) is in use, not stale.
+        waiting = [(key, row) for key, row in accidents.items()
+                   if key[0] not in view.es_links]
+        if waiting and tree.waiting is not None:
+            later = spanish_links(line, tree.waiting)
+            for (topic, word), row in waiting:
+                if word in later.get(topic, ()):
+                    manifest.use(row)
 
         # 5. intent against the English
         if view.en_text is None:
@@ -1649,8 +1658,8 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     game with the mod has it (`GameEnglish`), so a new English topic in a
     parent's line is one too. Only the layer's own rows can be stale: a
     parent's row the game leaves unused is the parent's run's to judge.
-    On a draft, a declared link is reachable when it will be once its
-    topic's answers have their Spanish (`Tree.links`). A mod whose pin
+    On a draft, a declared link is reachable, and an accident in use, when
+    it will be once its topic's answers have their Spanish (`Tree.waiting`). A mod whose pin
     holds no Dialogue record leaves the parent's game, which the parent's
     run judges, so every own row is stale and no game is loaded."""
     from tools.mods import source as mod_source  # noqa: E402

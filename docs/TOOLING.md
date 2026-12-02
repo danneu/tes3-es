@@ -2149,10 +2149,10 @@ Why: The apply ran the rules alone, so a line kept as written in-world tongue (D
 
 Rejected: a copy of the keep match inside the batch, which would drift from the check; ancestors' rows, which the check does not read either.
 
-## TOOL-0712. A draft's declared link waits for its topic's answers (2026-12-01, extends TOOL-0652)
+## TOOL-0712. A draft's declared row waits for its topic's answers (2026-12-01, extends TOOL-0652)
 
-Rule: When a layer of a mod layer's ancestry is a draft, `linkmap check` counts a declared link reachable if the game with each draft's placed plugin (`tools/links/linkmap.py#draft_files`) answers it: the plugin with every line still without Spanish in its place. Only the declared link asks (`Tree.links`); undeclared links and stale rows read the built game.
+Rule: When a layer of a mod layer's ancestry is a draft, `linkmap check` counts a declared row in use if the game with each draft's placed plugin (`tools/links/linkmap.py#draft_files`), every line still without Spanish in its place, makes it: a link is then reachable (`Tree.links`), an accident not stale. Undeclared links read the built game.
 
-Why: A draft build refuses each line still without Spanish, so a topic whose answers all wait for theirs has no response. RUN-A439 then read 39 links on tamriel-rebuilt, and 21 on its factions layer, as unreachable, though the batch had written them against the placed lines. Every other count stayed the same on every layer.
+Why: A draft build refuses each line still without Spanish, so a topic whose answers all wait for theirs has no response. After RUN-A439, 39 links on tamriel-rebuilt, and 21 on its factions layer, read as unreachable, and the owner's 7 `bebida` accidents as stale, though both were written against the placed lines. Every other count stayed the same on every layer.
 
 Rejected: reading the whole check from the placed game, which raised tamriel-rebuilt's undeclared from 188 to 1998: links in lines no batch has yet reached.
