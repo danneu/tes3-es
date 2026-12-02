@@ -123,8 +123,10 @@ name.
 
 Follow the voices core settled for a race, class or guild; run `just
 find "<words>"` for core lines of the same kind. NPCs say tú to the player
-(GUIDELINES "Variety"). How a character speaks to the prince is open: see
-"Open questions".
+(GUIDELINES "Variety"). The player who taunts or coaxes the prince says tú
+and the bare vocative "Alteza" ("¿No tienes orgullo, Alteza?"); Urkhu's
+"Come, my prince" takes the same register, "Ven, mi príncipe" (owner,
+2026-12-01).
 
 - **Khajiit** name themselves in the third person with their own name
   (`%Name`, "Urkhu", "Ji'Morashu-ri", "Polanna"), as the English does, with
@@ -140,6 +142,10 @@ find "<words>"` for core lines of the same kind. NPCs say tú to the player
 - **"outlander"** is "forastero" (DEC-0065); the vocative "stranger" takes
   DEC-0065's palette. Gold sums follow DEC-0060.
 - Bracketed stage directions keep the brackets and third person.
+- A bracketed player action tag in a button takes the imperative, as
+  core's "[Miente]": "[Paga 400 septims.]", "[Ofrécele una pizca]",
+  "[Miente]". This holds for every such tag in this layer (owner,
+  2026-12-01).
 
 ## Quest notes
 
@@ -188,11 +194,11 @@ line's own sense forbids it, and then say so in `note`:
 | Nevermind. | Olvídalo. | DEC-0339: beside a payment |
 | No thanks. | No, gracias. | one button, one text (DEC-0454) |
 | Alright. I'll take the room. | Está bien. Me quedo con la habitación. | core's "habitación" |
-| [Pay 400 septims.] Purchase the beds. | [Pagar 400 septims.] Compra las camas. | Shei buys them: "I'll purchase the beds." (177553167419182913). Bracket: open (a) |
-| Fine, stay here and hunt these vermin. | Está bien, quédate aquí a cazar estas alimañas. | this brief; tú: open (b) |
-| Surely you're better than this. Have you got no pride, your highness? | Seguro que vales más que esto. ¿No tienes orgullo, Alteza? | open (b) and (c) |
-| You'd rather hunt diseased vermin in a damp sewer? It is warm at the Mission, and you can hunt there too. | ¿Prefieres cazar alimañas enfermas en una alcantarilla húmeda? En la Misión no hace frío, y ahí también puedes cazar. | open (b) and (d) |
-| Don't you miss moon sugar, your highness? [Offer him a pinch] | ¿No extrañas el azúcar lunar, Alteza? [Ofrecerle una pizca] | term `moon-sugar.item`; open (a) and (b) |
+| [Pay 400 septims.] Purchase the beds. | [Paga 400 septims.] Compra las camas. | Shei buys them: "I'll purchase the beds." (177553167419182913); tag in the imperative |
+| Fine, stay here and hunt these vermin. | Está bien, quédate aquí a cazar estas alimañas. | this brief |
+| Surely you're better than this. Have you got no pride, your highness? | Esto no es digno de ti. ¿No tienes orgullo, Alteza? | owner, 2026-12-01 |
+| You'd rather hunt diseased vermin in a damp sewer? It is warm at the Mission, and you can hunt there too. | ¿Prefieres cazar alimañas enfermas en una alcantarilla húmeda? En la Misión no hace frío, y ahí también puedes cazar. | owner, 2026-12-01 |
+| Don't you miss moon sugar, your highness? [Offer him a pinch] | ¿No extrañas el azúcar lunar, Alteza? [Ofrécele una pizca] | term `moon-sugar.item`; tag in the imperative |
 | The bed is yours. | La cama es tuya. | core |
 | Enjoy your stay. | Que disfrutes tu estancia. | core |
 | Great. The bed is yours. Your room is just up the stairs. Enjoy your stay. | Perfecto. La cama es tuya. Tu habitación está justo al subir las escaleras. Que disfrutes tu estancia. | core's sentences |
@@ -211,21 +217,6 @@ Words that must agree across chunks:
 - "the Prince" and "Prince S'Khar-ra" are "el príncipe" and "el príncipe
   S'Khar-ra", Urkhu's messages included (GUIDELINES "Names"); "his
   highness" of a third person is "Su Alteza", the fixed formula.
-
-### Open questions
-
-The owner settles these, and the orchestrator puts the answers in the
-table, before a launch. The texts above are provisional.
-
-- (a) The mood of a bracket tag: "[Pay 400 septims.]", "[Offer him a
-  pinch]" and the "[Lie]" of 35832449838224020, which begins "[Miente]"
-  meanwhile. Core prints "[Lie]" as "[Miente]".
-- (b) How the prince is addressed: "Alteza" with tú or "Su Alteza" with
-  third-person agreement. GUIDELINES "Variety" settles the player and the
-  characters inside books, not this. Urkhu's "Come, my prince"
-  (1412714053331731888) goes with the answer.
-- (c) The wording of "Surely you're better than this."
-- (d) The wording of "It is warm at the Mission".
 
 ### Copies inside a chunk
 
