@@ -28,9 +28,11 @@ without the `.top` sees a marked word as plain text, with no link.
 `check` is the gate. It reports, one line each:
   misplaced   an `@...#` marker outside the text of a Topic, Greeting or
               Persuasion line: in a Voice or Journal line, a result
-              script, a Script, a book or any other record. Only the
-              dialogue window parses hypertext; a subtitle or a book would
-              show the marks;
+              script, a Script, a book or any other record. The dialogue
+              window and the journal parse hypertext
+              (apps/openmw/mwgui/journalviewmodel.cpp); a subtitle, a
+              message box or a book shows the marks. A journal entry
+              takes none because no twin splits it;
   not-twin    a marker in a line a male player may hear: not a female
               twin (`<id>F`) nor a line testing PcSex == 1 (DEC-0388(2):
               only lines she alone hears carry markers), unless its row
