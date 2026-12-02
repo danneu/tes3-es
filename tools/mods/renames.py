@@ -141,11 +141,15 @@ class Maps:
 
     @staticmethod
     def rows_of(*registries: topic_registry.Registry) -> dict[str, set[str]]:
+        """English Topic id (folded) -> the Spanish ids the rows give it,
+        a fold's included: a topic core holds under another English id's
+        Spanish record takes that id (tools/links/topics.py#fold_targets)."""
         out: dict[str, set[str]] = defaultdict(set)
         for registry in registries:
             for row in registry.rows:
-                if row.kind == 'Topic' and row.topic_en and row.topic_es:
-                    out[fold(row.topic_en)].add(row.topic_es)
+                spanish = registry.spanish(row)
+                if row.kind == 'Topic' and row.topic_en and spanish:
+                    out[fold(row.topic_en)].add(spanish)
         return out
 
     @cached_property
@@ -163,13 +167,15 @@ class Maps:
     @cached_property
     def es_to_en(self) -> dict[str, set[str]]:
         """Spanish topic id (folded) -> its English ids (folded), as
-        `check_esm_reverts.registry_map` reads topics.tsv: the rows of the
-        parent's ancestry and the layer's own."""
+        `check_esm_reverts.registry_map` reads topics.tsv, a fold's rows
+        included (`rows_of`): the rows of the parent's ancestry and the
+        layer's own."""
         out: dict[str, set[str]] = defaultdict(set)
         for registry in (*self.registries, self.own_registry):
             for row in registry.rows:
-                if row.topic_es and row.topic_en:
-                    out[fold(row.topic_es)].add(fold(row.topic_en))
+                spanish = registry.spanish(row)
+                if spanish and row.topic_en:
+                    out[fold(spanish)].add(fold(row.topic_en))
         return out
 
     @cached_property

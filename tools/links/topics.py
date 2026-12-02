@@ -53,7 +53,11 @@ What `check` reports (one line each, exit 1 if any):
     `<DEV id>: <why>` (tools/checks/deviations.py#note_problem), the id a
     live entry of the layer's DEVIATIONS.md, the why citing its DEC- or
     TOOL- entry; such a note on a row no other English id shares is
-    `stale-fold`.
+    `stale-fold`. One master's topic shipped under two English ids is
+    folded the same way, but one row keeps its Spanish side empty, since
+    the master holds one Spanish record: it takes the Spanish id of the
+    row of its master that cites the same DEV id (`fold_targets`), and a
+    fold with no such id, or two, is `fold-target`.
 With `--heuristics` (the default) the four pairing stages are run once more
 with an empty registry and every pair they would assign differently is
 printed as a warning; warnings are not problems and do not fail the check.
@@ -107,6 +111,8 @@ HEADER = """\
 #   note     required whenever one of the two sides is empty; says why.
 #            A Spanish id paired with two English ids is a fold: each of its
 #            rows reads `<DEV id>: <why>` (`just topics` checks it).
+#            A fold within one master leaves topic_es empty on one row:
+#            it takes the Spanish id of the row citing the same DEV id.
 #
 # Sorted by master (load order), kind, topic_en case-folded, topic_es.
 # `#` comments and blank lines are allowed anywhere.
@@ -151,6 +157,30 @@ def sort_key(row: Row, masters: list[str] | None = None) -> tuple[tuple[int, str
             row.topic_en.lower(), row.topic_es.lower())
 
 
+def fold_targets(rows: Iterable[Row]) -> dict[tuple[str, str, str], list[str]]:
+    """(master, kind, English id folded) -> the Spanish ids a row with no
+    Spanish id of its own folds into. Such a row is an English topic one
+    master ships twice (Bethesda's typo "pligrimage" of "pilgrimage"):
+    the translation holds it once, under the Spanish record of the other
+    name, so this row claims no record. Its note declares the fold as
+    `<DEV id>: <why>`, and its Spanish id is that of each row of the same
+    master and kind whose note names the same DEV id and that has one.
+    One Spanish id is the rule; none or two is a `fold_problems` finding."""
+    rows = list(rows)
+    out: dict[tuple[str, str, str], list[str]] = {}
+    for row in rows:
+        found = deviations.NOTE.fullmatch(row.note)
+        if row.topic_es or not row.topic_en or found is None:
+            continue
+        targets = {engine_fold(other.topic_es): other.topic_es for other in rows
+                   if other.topic_es and other.master == row.master
+                   and other.kind == row.kind
+                   and (m := deviations.NOTE.fullmatch(other.note)) is not None
+                   and m.group(1) == found.group(1)}
+        out[(row.master, row.kind, engine_fold(row.topic_en))] = sorted(targets.values())
+    return out
+
+
 class Registry:
     """The rows of `topics.tsv`, indexed the way the pairing needs them,
     in the load order `masters` gives (`master_key`)."""
@@ -170,6 +200,16 @@ class Registry:
             if row.topic_en:
                 self.by_en.setdefault(
                     (row.master, row.kind, engine_fold(row.topic_en)), []).append(row)
+        self.folds: dict[tuple[str, str, str], list[str]] = fold_targets(self.rows)
+
+    def spanish(self, row: Row) -> str:
+        """The Spanish id `row` gives its English topic: its own, or for a
+        row with none that declares a fold, the one Spanish id the fold
+        joins (`fold_targets`); else empty."""
+        if row.topic_es or not row.topic_en:
+            return row.topic_es
+        found = self.folds.get((row.master, row.kind, engine_fold(row.topic_en)), [])
+        return found[0] if len(found) == 1 else ""
 
     def __len__(self) -> int:
         return len(self.rows)
@@ -496,12 +536,30 @@ def heuristic_warnings(registry: Registry, en_topics: list[align.Topic],
 def fold_problems(registry: Registry, live: frozenset[str]) -> list[Problem]:
     """A problem per Topic row of a Spanish id two English ids share whose
     note declares no fold, and per fold note on an id no other English id
-    shares (the module docstring)."""
+    shares (the module docstring). A row with no Spanish id of its own
+    joins the group of the id it folds into (`Registry.spanish`); one whose
+    fold names no Spanish id, or two, is `fold-target`."""
     groups: dict[str, list[Row]] = {}
-    for row in registry.rows:
-        if row.kind == TOPIC and row.topic_es and row.topic_en:
-            groups.setdefault(engine_fold(row.topic_es), []).append(row)
     out: list[Problem] = []
+    for row in registry.rows:
+        if row.kind != TOPIC or not row.topic_en:
+            continue
+        spanish = registry.spanish(row)
+        if not row.topic_es:
+            targets = registry.folds.get((row.master, row.kind, engine_fold(row.topic_en)))
+            if targets is not None and len(targets) != 1:
+                dev = deviations.NOTE.fullmatch(row.note)
+                assert dev is not None  # fold_targets keys only such rows
+                out.append(Problem(
+                    "fold-target", row.master, row.kind, row.topic_en, "",
+                    f"the note folds the topic by {dev.group(1)}, but "
+                    + (f"{len(targets)} Spanish ids of {row.master} declare it "
+                       f"({', '.join(targets)})" if targets else
+                       f"no row of {row.master} with a Spanish id declares it")))
+            if not spanish:
+                continue
+            row = Row(row.master, row.kind, row.topic_en, spanish, row.note)
+        groups.setdefault(engine_fold(row.topic_es), []).append(row)
     for rows in groups.values():
         english = {engine_fold(row.topic_en) for row in rows}
         for row in rows:

@@ -299,7 +299,8 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
 
     An English topic absent from the registry whose entries all belong to
     one Spanish topic is still attached as an alias (Bethesda's duplicate
-    `pilgrimage`/`pligrimage` entries). A topic still unpaired falls back to
+    `pilgrimage`/`pligrimage` entries, which the registry also names as a
+    fold). A topic still unpaired falls back to
     an identical English id, which is what a topic named after a place has
     ("Vas"). A registry row with an empty English side is settled, not
     unpaired. With `report`, actual ties and unpaired live topics are listed
@@ -325,8 +326,10 @@ def english_ids(en_paths: list[str], es_topics: list[align.Topic],
         # intentional: the id can patch the same topic in several masters.
         live_ids = {engine_fold(tid) for tid, kind, _infos in subset
                     if kind == "Topic" and tid.strip()}
+        # A fold's row with no Spanish id of its own takes the id it folds
+        # into (tools/links/topics.py#fold_targets).
         for row in registry.rows:
-            es_id = engine_fold(row.topic_es)
+            es_id = engine_fold(registry.spanish(row))
             if (row.kind == "Topic" and es_id in live_ids
                     and row.topic_en):
                 origins.setdefault(es_id, {}).setdefault(

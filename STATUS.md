@@ -90,15 +90,8 @@ T_Sc_GuideToAnvilPC must use it.
 TD's new topics have their ids in `layers/tamriel-data/topics.tsv`;
 two AddTopic ids no topic has ("Kingdom o the Reach", "local priests")
 stay. Core's "nueve hoyos" and "grandes credos" links resolve once TD's
-lines of those topics are translated. Still refused: the
-test script T_ScTest_TopicsTR4, which no script starts, adds both
-"pilgrimage" and Bethesda's typo "pligrimage". Core pairs only the typo
-with "peregrinaje" (DEV-CORE-6). A second core row for "pilgrimage"
-fails `topics` ("over-claimed": two rows on one Spanish record of one
-master; core's other folds span masters), and a TD row may not rename a
-parent's topic (tools/mods/renames.py#Maps.own_problems). Clearing it
-takes a tool change that lets `topics` accept a declared same-master
-fold; the orchestrator decides. For TR: its line
+lines of those topics are translated. "pilgrimage" takes
+"peregrinaje" in the mod layers (TOOL-0730). For TR: its line
 6398485168604393 ("access your accounts"), still English, marks
 `@tus cuentas#` with a `.top` row for TD's "tu cuenta" when translated.
 TD's names are done, save its activator chunks, and so are Mainland's

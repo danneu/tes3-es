@@ -2276,3 +2276,11 @@ Rule: `tools/layout.py#Tree.shared` is `tmp/shared` in the main checkout, the fo
 Why: A new worktree's first build re-encoded every video, for many minutes, from the same inputs the main checkout had already encoded.
 
 Rejected: copying or symlinking the main checkout's `out/` (its videos may lag their inputs, and a symlink lets one tree's build rewrite another's); keying on the record alone (a new ffmpeg would pass).
+
+## TOOL-0730. A topic one master ships twice folds by its DEV note (2026-12-02, extends TOOL-0488)
+
+Rule: A `topics.tsv` Topic row with no Spanish id whose note reads `<DEV id>: <why>` takes the Spanish id of the row of its master and kind citing the same DEV id (`tools/links/topics.py#fold_targets`). The mod tools, linkmap and topic_collisions read it through `Registry.spanish`. `topics` fails such a fold with no target or two (`fold-target`); align and the over-claim count see the row as before.
+
+Why: Morrowind ships "pilgrimage" and the typo "pligrimage" with one line, which core holds once as "peregrinaje" (DEV-CORE-6). Mainland adds a line to "pilgrimage", which waited for an id that no row could give.
+
+Rejected: a second "pilgrimage -> peregrinaje" row (two rows on one Spanish record; align would re-pair it); a Mainland row (a mod row may not rename a parent's topic); matching by where the lines live (no declaration).

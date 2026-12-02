@@ -844,11 +844,15 @@ def links_object(rows: list[Row]) -> dict[str, list[object]]:
 
 
 def registry_pairs(registry: "Registry | None") -> dict[str, set[str]]:
-    """Spanish topic -> English topics, keyed by `engine_fold`, from topics.tsv."""
+    """Spanish topic -> English topics, keyed by `engine_fold`, from
+    topics.tsv, a fold's rows included (tools/links/topics.py#fold_targets)."""
     out: dict[str, set[str]] = {}
-    for row in registry.rows if registry is not None else ():
-        if row.kind == "Topic" and row.topic_es and row.topic_en:
-            out.setdefault(engine_fold(row.topic_es), set()).add(engine_fold(row.topic_en))
+    if registry is None:
+        return out
+    for row in registry.rows:
+        spanish = registry.spanish(row)
+        if row.kind == "Topic" and spanish and row.topic_en:
+            out.setdefault(engine_fold(spanish), set()).add(engine_fold(row.topic_en))
     return out
 
 

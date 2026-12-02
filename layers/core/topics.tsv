@@ -18,6 +18,8 @@
 #   note     required whenever one of the two sides is empty; says why.
 #            A Spanish id paired with two English ids is a fold: each of its
 #            rows reads `<DEV id>: <why>` (`just topics` checks it).
+#            A fold within one master leaves topic_es empty on one row:
+#            it takes the Spanish id of the row citing the same DEV id.
 #
 # Sorted by master (load order), kind, topic_en case-folded, topic_es.
 # `#` comments and blank lines are allowed anywhere.
@@ -1153,13 +1155,13 @@ Morrowind	Topic	persecuted by the Temple	perseguidos por el Templo
 Morrowind	Topic	persecution of the Nerevarine	persecución del Nerevarine	
 Morrowind	Topic	personal vengeance	venganza personal	
 Morrowind	Topic	personality	personalidad	
-Morrowind	Topic	pilgrimage		Bethesda shipped the same single entry under the typo 'pligrimage', which 'peregrinaje' translates; topic_collisions reads this one as a second name for it
+Morrowind	Topic	pilgrimage		DEV-CORE-6: Bethesda shipped its one line again under the typo 'pligrimage', whose 'peregrinaje' holds it once; a mod line of this topic goes there too (DEC-0176)
 Morrowind	Topic	pilgrimages	peregrinaciones	
 Morrowind	Topic	pillow shipment	cargamento de almohadas	
 Morrowind	Topic	plan	mi plan	
 Morrowind	Topic	plan to serve me	planeas servirme	
 Morrowind	Topic	Player of the Game	Jugador del Juego	
-Morrowind	Topic	pligrimage	peregrinaje	
+Morrowind	Topic	pligrimage	peregrinaje	DEV-CORE-6: Bethesda's typo of 'pilgrimage', which folds in here (DEC-0176)
 Morrowind	Topic	plunder the dungeon	saquear la mazmorra	
 Morrowind	Topic	politics and religion	política y religión	
 Morrowind	Topic	poor old Emperor	pobre y viejo emperador	

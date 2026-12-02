@@ -335,9 +335,10 @@ class Context:
         self.near: dict[tuple[str, ...], list[tuple[str, str | None]]] = {}
         for registry in (*maps.registries, maps.own_registry):
             for row in registry.rows:
-                if row.kind == 'Topic' and row.topic_en and row.topic_es:
+                spanish = registry.spanish(row)
+                if row.kind == 'Topic' and row.topic_en and spanish:
                     self.near.setdefault(near_key(row.topic_en), []).append(
-                        (row.topic_en, row.topic_es))
+                        (row.topic_en, spanish))
         for name in unnamed_now:
             self.near.setdefault(near_key(name), []).append((name, None))
         self.names: dict[str, list[dict[str, str]]] = {}

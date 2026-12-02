@@ -362,8 +362,11 @@ and **Rule** (the log entry that holds the why).
 - Report: `tmp/<layer>/topics.tsv`. Heuristic warnings are ratcheted.
 - Fix: rename with `tools/edit/rename_topic.py`, which rewrites the row;
   an unsettled pairing is a hand edit of the row.
-- Keep: a fold is a row whose note is `<DEV id>: <why>`.
-- Rule: TOOL-0488, DEC-0176.
+- Keep: a fold is a row whose note is `<DEV id>: <why>`. A topic one
+  master ships twice keeps one of its rows without a Spanish id; it takes
+  the id of the row citing the same DEV id (`fold-target` fails none or
+  two).
+- Rule: TOOL-0488, DEC-0176, TOOL-0730.
 
 ### `coverage`
 

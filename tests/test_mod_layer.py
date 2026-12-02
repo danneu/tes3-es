@@ -827,6 +827,43 @@ class DialogueOrderTests(Fixture):
         # r4 lands after the kept lines that followed c.
         self.assertEqual(self.order(built, 'rumores'), ['A2', 'b', 'c', 'k1', 'k2', 'r4', 'k3'])
 
+    def test_a_line_of_a_topic_core_folds_within_a_master_takes_the_fold_s_id(self) -> None:
+        # The master ships `kept` again as the typo `kpet`, as Morrowind
+        # ships "pilgrimage" as "pligrimage"; core holds the lines once
+        # under `guardado`, and `kept`'s row has no Spanish id of its own.
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [fx.topic('kept', deleted=True)]
+        core['04_Dialogue/0003_kpet.json'] = [fx.topic('kpet', deleted=True)]
+        core['04_Dialogue/0004_guardado.json'] = [
+            fx.topic('guardado'), fx.info('k1', '', 'Uno.', 'k2'), fx.info('k2', 'k1', 'Dos.')]
+        records = fx.source() + [fx.info('k3', 'k2', 'Kept three.')]
+        store = [fx.header_own(records), fx.own(
+            'DialogueInfo', 'k3', {'text': 'Kept three.'}, text='Tres.', _topic='guardado')]
+
+        def make(note: str, draft: bool = False) -> None:
+            self.make(records=records, core_files=core, store=store, draft=draft)
+            english = fx.english() + [fx.topic('kpet'), fx.info('k1', '', 'Kept one.', 'k2'),
+                                      fx.info('k2', 'k1', 'Kept two.')]
+            write(self.tree.english(fx.MASTER), json.dumps(english))
+            write(self.tree.place('core', 'topics'),
+                  '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+                  f'{fx.MASTER}\tTopic\tkept\t\t{note}\n'
+                  f'{fx.MASTER}\tTopic\tkpet\tguardado\tDEV-CORE-6: the typo (DEC-0176)\n'
+                  f'{fx.MASTER}\tTopic\trumors\trumores\t\n')
+
+        # A plain note declares no fold: the line waits for a new topic's id.
+        make('a second name of kpet', draft=True)
+        made = generate.Generator(self.tree, 'ed').run()
+        self.assertEqual({item.record: item.reason for item in made.refused}.get(
+            'DialogueInfo:kept:k3'), 'new topic')
+        make('DEV-CORE-6: the typo holds its lines (DEC-0176)')
+        self.assertEqual(Maps(self.tree, 'ed').topics_of('kept'), ['guardado'])
+        built = self.passes()
+        self.assertEqual([r['id'] for r in built if r['type'] == 'Dialogue'],
+                         ['rumores', 'guardado'])
+        self.assertEqual(self.order(built, 'guardado'), ['k1', 'k2', 'k3'])
+        self.assertEqual(self.by_id(built)['k3']['text'], 'Tres.')
+
     def new_topic(self) -> list[Record]:
         return fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.'),
                               fx.script('teach', 'AddTopic "cursed"')]

@@ -309,6 +309,43 @@ class FoldTest(unittest.TestCase):
             self.problems(topics.Row("Morrowind", "Topic", "a", "x", self.NOTE)),
             [("stale-fold", "Morrowind", "a")])
 
+    def test_a_row_with_no_spanish_id_folds_into_the_row_citing_its_entry(self) -> None:
+        # Morrowind ships one line under "pilgrimage" and the typo
+        # "pligrimage"; core holds it once, so the first row claims no
+        # record and takes the second's id (core cites DEV-CORE-6; any live
+        # entry does here).
+        note = "DEV-CORE-16: Bethesda's typo (DEC-0176)"
+        folded = topics.Row("Morrowind", "Topic", "pilgrimage", "", note)
+        registry = topics.Registry([
+            folded, topics.Row("Morrowind", "Topic", "pligrimage", "peregrinaje", note)])
+        self.assertEqual(registry.spanish(folded), "peregrinaje")
+        self.assertEqual(self.problems(*registry.rows), [])
+        # The fold claims no Spanish record, so `topics` counts one row for it.
+        en = english(dialogue("pilgrimage", info("p1", "Pilgrimage.")),
+                     dialogue("pligrimage", info("p1", "Pilgrimage.")), master="Morrowind")
+        es = spanish(dialogue("peregrinaje", info("p1", "Peregrinaje.")),
+                     dialogue("pilgrimage", deleted=True), master="Morrowind")
+        self.assertEqual(problems(registry, en, es), [])
+
+    def test_a_row_with_no_spanish_id_and_a_plain_note_folds_into_nothing(self) -> None:
+        row = topics.Row("Morrowind", "Topic", "pilgrimage", "", "a second name")
+        registry = topics.Registry([
+            row, topics.Row("Morrowind", "Topic", "pligrimage", "peregrinaje", "")])
+        self.assertEqual(registry.spanish(row), "")
+        self.assertEqual(self.problems(*registry.rows), [])
+
+    def test_a_fold_into_no_spanish_id_or_two_fails(self) -> None:
+        empty = topics.Row("Morrowind", "Topic", "pilgrimage", "", self.NOTE)
+        # Another master's row is no target: the fold is within one master.
+        for others in ([topics.Row("Tribunal", "Topic", "pligrimage", "peregrinaje", self.NOTE)],
+                       [topics.Row("Morrowind", "Topic", "pligrimage", "peregrinaje", self.NOTE),
+                        topics.Row("Morrowind", "Topic", "trek", "viaje", self.NOTE)]):
+            with self.subTest(others=others):
+                registry = topics.Registry([empty, *others])
+                self.assertEqual(registry.spanish(empty), "")
+                self.assertIn(("fold-target", "Morrowind", "pilgrimage"),
+                              self.problems(*registry.rows))
+
     def test_the_repository_registry_declares_every_fold(self) -> None:
         from tools.checks import deviations
         layout = tree()
