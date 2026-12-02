@@ -1,6 +1,2323 @@
 [
   {
     "type": "Dialogue",
+    "id": "Alfiq",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "68249268247726231",
+    "text": "¿Entonces eso es lo que es? De niño leí sobre los gatos domésticos que tienen en Cyrodiil, y este encajaba a la perfección con la descripción. Y caza ratas igual que los gatos de aquel libro. No teníamos ni idea de que fuera un khajiita.",
+    "_english": {
+      "text": "422a54a6b9a7db35"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "Atriban Deras",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "11278296682320520857",
+    "text": "La puerta de su casa está cerrada con llave, pero la tienda de arriba está abierta. ¿Podrías registrar su tienda en busca de pistas, o tal vez de una llave? Ojalá lo encuentres, forastero.",
+    "_english": {
+      "text": "fba3bf4fdc8c1d15"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17227248401129220810",
+    "text": "¿Un shalk...? ¿Encontraste un shalk que habla? Qué grotesco. Pobre Atriban.",
+    "_english": {
+      "text": "78146835b81db36e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "192952586501312585",
+    "text": "A pesar de todo, sigo siendo yo.",
+    "_english": {
+      "text": "adb98968429a95aa"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "20766285931938322259",
+    "text": "Gracias, forastero. Como te dije, la puerta de su casa está cerrada con llave, pero la tienda de arriba está abierta. ¿Podrías registrar su tienda en busca de pistas, o tal vez de una llave? Ojalá lo encuentres.",
+    "_english": {
+      "text": "1f10299563788ee9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2285816418180302107",
+    "text": "Vaya...",
+    "_english": {
+      "text": "888b2780f145278e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "23741245671268531403",
+    "text": "Ah, y crees que lo liberaste, ¿eh? Asesino.",
+    "_english": {
+      "text": "40ed1a8eda5d25e5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24465285031905426122",
+    "text": "Atriban ya no existe. Mátame de una vez.",
+    "_english": {
+      "text": "33e0a47de84717ef"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "34661113577142766",
+    "text": "Ya vuelve a ser el de siempre, gracias a ti.",
+    "_english": {
+      "text": "c0ae6d3bb267f88a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "9420404485031191",
+    "text": "Es el alquimista de Arvud, y un viejo amigo mío. Atriban suele estar en su tienda, pero hace tiempo que no sube. No sé dónde está y me tiene un poco preocupado, forastero. Estoy seguro de que no se iría de Arvud sin avisarme. ¿Me ayudas a encontrarlo?",
+    "_english": {
+      "text": "4278b252502d6941"
+    },
+    "literals": {
+      "script_text": {
+        "No.": "No.",
+        "Yes.": "Sí."
+      }
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "Camas",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10054298409288534",
+    "text": "Tu habitación está abajo, al fondo del pasillo, a la izquierda. Por favor, desocúpala mañana antes de esta hora, salvo que pienses prolongar tu estancia.",
+    "_english": {
+      "text": "be9e969f7e44a5ac"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10057107291668014929",
+    "text": "Muy bien. Las habitaciones están abajo; la tuya es la de la tercera puerta. ¡Que disfrutes tu estancia!",
+    "_english": {
+      "text": "95c37afc08b12268"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1010821058259412828",
+    "text": "No ofrecemos camas al público, pero puedes dormir abajo, en las camas del Gremio.",
+    "_english": {
+      "text": "f4d5ab2943b490ce"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1090482801354027350",
+    "text": "Tu habitación está en el segundo piso, la segunda puerta después de las escaleras. ¡Que disfrutes tu estancia en el seno de la Emperatriz!",
+    "_english": {
+      "text": "23986745bc07f6d4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10908471229723912",
+    "text": "Los peregrinos pueden quedarse a pasar la noche en las camas de abajo.",
+    "_english": {
+      "text": "9f5f45c24058a1b8"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "11025136182635915175",
+    "text": "Yo no alquilo ninguno de los apartamentos de aquí. De eso se encarga Tirer Gimothran. Pero, entre tú y yo, no creo que valga la pena preguntar. Mejor prueba en la Torre Velothiana.",
+    "_english": {
+      "text": "7fd649a449184abe"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "110281648220303",
+    "text": "Tu cama está en la habitación azul. Para entrar a la habitación azul, baja las escaleras y cruza la primera puerta que veas.",
+    "_english": {
+      "text": "c86efbccf3049a20"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1155016692001912128",
+    "text": "Perfecto. La cama es tuya. La habitación está al fondo del bar, junto a las escaleras. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "c4350b7b3b0edf67"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "11863306962797532107",
+    "text": "Aquí no alquilo camas. Tendrás que probar en el Helecho Marchito.",
+    "_english": {
+      "text": "b4a7274a1120b0d1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "120782960664118515",
+    "text": "Gracias. Tu habitación está arriba. Es la última del pasillo, del lado derecho. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "00eebb8ac03b638b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1222614836124615564",
+    "text": "Claro. Sube por las escaleras de la entrada. El pasillo queda a tu derecha, y tu puerta es la primera a la izquierda.",
+    "_english": {
+      "text": "23f109adb630805d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1225584753239225374",
+    "text": "De hecho, ahora mismo está libre nuestra habitación más grande, con un descuento especial solo para ti. Por 10 de oro, es tuya por lo que queda del día.",
+    "_english": {
+      "text": "3f8ef980ba33cdf3"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1247929094087306",
+    "text": "Los sacos de dormir sirven, supongo, pero por un par de draques podría comprar camas de verdad. Con almohadas y todo.",
+    "_english": {
+      "text": "f6426b364a60da00"
+    },
+    "literals": {
+      "script_text": {
+        "Nevermind.": "Olvídalo.",
+        "[Pay 400 septims.] Purchase the beds.": "[Paga 400 septims.] Compra las camas."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1248316462321858953",
+    "text": "Espero que todo sea de tu agrado.",
+    "_english": {
+      "text": "f267abd2a924d500"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "12752297171639419709",
+    "text": "Ah, no, aquí no tenemos camas para alquilar. A veces descubro a algún cliente echándose una siesta en los cojines de abajo, pero eso solo demuestra lo relajante y cómodo que es el Salón Palma-lo.",
+    "_english": {
+      "text": "3e7e6e3e5e422681"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13222472949243532",
+    "text": "Pronto tendremos camas aquí.",
+    "_english": {
+      "text": "c99d15f4846cbe6c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13293250371361812496",
+    "text": "¡Gracias! Vuelve a bajar las escaleras hasta la entrada y baja el otro tramo de escaleras, a tu izquierda. Cuando llegues al nivel más bajo, tu habitación es la primera a la derecha. Junto al biombo.",
+    "_english": {
+      "text": "c8517ba9afc8eae3"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13306298933184932088",
+    "text": "Este hostal es para los que de verdad son pobres y desamparados, %PCName. Se ve que puedes pagarte una habitación en una posada. Prueba en la Polilla y el Tigre. O en la Emperatriz Katariah. En las Posaderas Saladas también ofrecen camas, pero yo evitaría ese lugar de pecado.",
+    "_english": {
+      "text": "6b9a5bae1c2b6a99"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13754260542368130597",
+    "text": "Todas las habitaciones están ocupadas, %PCName. Prueba en los otros hostales del Templo, en la Ciudad Alta.",
+    "_english": {
+      "text": "dd0a158a54a97632"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1377322178291222923",
+    "text": "Solo pedimos 10 de oro para el mantenimiento. A cambio, puedes usar las camas de abajo por lo que queda del día. ¿Te quedas?",
+    "_english": {
+      "text": "599eba49909272ed"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1379626642301573291",
+    "text": "Tendrías que preguntar en la recepción del hotel, en el último piso. Pero no creo que haya habitaciones libres ni ahora ni en mucho tiempo. El casino Fortuna es muy popular.",
+    "_english": {
+      "text": "b140946fb2dfd9c5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1394126312632916497",
+    "text": "Eso ya está resuelto. Quizá deberíamos pensar en otras formas de mejorar el escondite.",
+    "_english": {
+      "text": "710c269c7241fe4f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "142765605439324520",
+    "text": "Perfecto. La habitación está arriba: al subir, gira a la derecha y verás tu puerta. Y no dejes todo hecho un desastre.",
+    "_english": {
+      "text": "ff2319a11f4c04bd"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "144843092362409372",
+    "text": "Los miembros del Templo pueden usar nuestras camas con toda libertad. No tienes que pagar el mantenimiento ni pedirme permiso. Basta con que elijas una de las literas de arriba.",
+    "_english": {
+      "text": "d2e568828d9cc05f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1459310678323224598",
+    "text": "¿Después de lo que me hiciste, s'wit? ¡Olvídalo!",
+    "_english": {
+      "text": "18fd679e872a3f96"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1486616287114177240",
+    "text": "La habitación está arriba, justo al lado de la puerta de entrada. Que duermas bien.",
+    "_english": {
+      "text": "4efcba79e1af62d8"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1487415806612025439",
+    "text": "Ya te lo dije: aquí no hay servicios para ti.",
+    "_english": {
+      "text": "b7048fd070ef9af9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "151142529313443381",
+    "text": "Lo siento. Parece que no te alcanza el dinero. Será en otra ocasión.",
+    "_english": {
+      "text": "c097563805f98d66"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1516823749207353311",
+    "text": "Aquí no tengo camas para alquilar. Lo mejor será que pruebes en el Cuartel Extranjero. Baja las escaleras de afuera y sigue hacia el sur bordeando el puerto. Pero antes, ¿qué tal una bebida?",
+    "_english": {
+      "text": "6a5591c885e1defd"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "154771123312912713",
+    "text": "Sí, tenemos una disponible. Como eres del %Faction, te la dejo gratis por lo que queda del día. ¿La quieres?",
+    "_english": {
+      "text": "70cdfb4b48ca16b9"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "15695315422841025788",
+    "text": "Lo siento. Parece que no te alcanza el dinero. Será en otra ocasión.",
+    "_english": {
+      "text": "c097563805f98d66"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1613126800418931548",
+    "text": "Tu habitación está en el segundo piso, la segunda puerta después de las escaleras. Espero que sea de tu agrado.",
+    "_english": {
+      "text": "821910b566b096ef"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "167842529647731258",
+    "text": "Gracias. Las habitaciones están al cruzar la puerta de la derecha. La tuya es la del fondo del pasillo.",
+    "_english": {
+      "text": "3e7b3171eea5f1f2"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1690171722100122120",
+    "text": "Perfecto. La cama es tuya. Es la puerta de la derecha al final del pasillo de arriba. Si necesitas algo durante tu estancia, no dudes en llamarme.",
+    "_english": {
+      "text": "90585a15ee0e75b6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17505111011854619338",
+    "text": "Está bien. Si cambias de opinión, vuelve a preguntar.",
+    "_english": {
+      "text": "42bef0a1ac872c9f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17519262923245319785",
+    "text": "Bien. La cama es tuya, %PCRank. Tu habitación es la que está cerca de la entrada. Sube al piso de arriba y vas a ver la puerta a tu derecha.",
+    "_english": {
+      "text": "ea145a0921cbe9e7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17613813112120961",
+    "text": "Gracias. Tu habitación está abajo, al fondo del pasillo, la última puerta a la derecha. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "1364061dd384098e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17628320312109923155",
+    "text": "Perfecto. Baja a la plataforma inferior y sigue por el pasillo. Tu habitación está a la derecha.",
+    "_english": {
+      "text": "2c59b13b04d27198"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17730303211973221447",
+    "text": "Los miembros de la Casa pueden usar nuestras camas con toda libertad. No tienes que pagar el mantenimiento ni pedirme permiso. Basta con que elijas una de las literas de arriba.",
+    "_english": {
+      "text": "09f6154b1b0a4200"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "177553167419182913",
+    "text": "Muy bien. Compraré las camas.",
+    "_english": {
+      "text": "fbd59d196391ceea"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1780519119759460",
+    "text": "Pues no, lo siento. Aquí no hay habitaciones. Solo sirvo bebidas y comida. Si buscas dónde dormir, ve a ver a Alasha Kori, allá arriba, en el Cántaro Danzante.",
+    "_english": {
+      "text": "116cafb34df2e8c5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1800611736633624643",
+    "text": "Tu habitación está en el segundo piso, la primera puerta después de las escaleras. Crucemos los dedos para que esta vez no te encuentres a un muerto ahí adentro, ¿eh?",
+    "_english": {
+      "text": "83df2e85172007a3"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "18107183441083116121",
+    "text": "Arriba tenemos una litera para peregrinos. Un donativo de 10 de oro ayuda al mantenimiento de la Sala de Peregrinos. ¿Te quedas?",
+    "_english": {
+      "text": "af05cf02c6b3927a"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1836296552151716818",
+    "text": "La puerta está abierta. Baja y disfruta. Y no olvides actuar con discreción, ¿de acuerdo? Procuramos pasar desapercibidos para no atraer a gente indeseable.",
+    "_english": {
+      "text": "51d1e8f9c5818be4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1854520746425726733",
+    "text": "Bien. La cama es tuya, %PCClass. Tu habitación es la que está cerca de la entrada. Sube al piso de arriba y vas a ver la puerta a tu derecha.",
+    "_english": {
+      "text": "83e8eb1c1de3887a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1886197943263424447",
+    "text": "Lo siento, aquí no alquilo camas. Solo tengo una, y ahora mismo hasta esa tengo que compartirla.",
+    "_english": {
+      "text": "a393300a3ab7ce20"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "18892210691274330263",
+    "text": "Eso tendrás que hablarlo con Cirifae. Ella se encarga de las habitaciones de huéspedes.",
+    "_english": {
+      "text": "fcb18f53359e4011"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1915922954159619416",
+    "text": "Los miembros de la %faction pueden usar nuestras camas con toda libertad. No tienes que pagar el mantenimiento ni pedirme permiso, %PCRank.",
+    "_english": {
+      "text": "f71c769e40b0a91f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "19679193241877118719",
+    "text": "Disfruta del salón especial de abajo.",
+    "_english": {
+      "text": "903abffa01724311"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1988219490776929658",
+    "text": "Está bien, sacos de dormir, entonces.",
+    "_english": {
+      "text": "aeac48649f1721e1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1998231853199927056",
+    "text": "La habitación está arriba. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "23e295cb5ddf435f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2033522738839622471",
+    "text": "Buena elección, %PCClass: nuestras habitaciones son más limpias y ordenadas que las de cualquier otra posada de Narsis. Puedes quedarte por 30 de oro la noche.",
+    "_english": {
+      "text": "db1da5e658e36350"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "204329161325716992",
+    "text": "Eh... está bien.",
+    "_english": {
+      "text": "1dd8be3fd20f08d9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "20590128651300813858",
+    "text": "Sí, tenemos una disponible. Son 10 de oro por lo que queda del día. ¿La quieres?",
+    "_english": {
+      "text": "34812f903fddfcfb"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "207071045910016657",
+    "text": "Aún tenemos libre la habitación pequeña. Por 20 de oro, es tuya por lo que queda del día.",
+    "_english": {
+      "text": "c9b3053d68c17e0b"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2079927191791910501",
+    "text": "Gracias por el oro, forastero. La habitación está abajo.",
+    "_english": {
+      "text": "e8a89d7f240b739e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2095114526213479807",
+    "text": "Aquí puedes dormir en la litera que quieras, %PCRank.",
+    "_english": {
+      "text": "584b538bbb879dfa"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "21120978938322635",
+    "text": "Perfecto. La habitación está arriba. ¡Que disfrutes tu estancia en la Polilla y el Tigre!",
+    "_english": {
+      "text": "6c04e7a2823560ef"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "21127256571011727030",
+    "text": "Está bien. Si cambias de opinión, vuelve a preguntar.",
+    "_english": {
+      "text": "42bef0a1ac872c9f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2142324517854523509",
+    "text": "Lo siento, no tenemos camas. ¿Quieres comprar una bebida?",
+    "_english": {
+      "text": "4ac405dea2e2d294"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2144654572713628868",
+    "text": "Sube las escaleras hasta el último piso. Es una habitación compartida; la cama más cercana a la puerta es la tuya. Espero que tu estancia te resulte esclarecedora, sera.",
+    "_english": {
+      "text": "ea062ae3b89d2b48"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2183821885456326532",
+    "text": "Aquí tienes. La habitación está abajo, la última puerta a la izquierda. Es tuya por hoy.",
+    "_english": {
+      "text": "0064644bf3dfa4db"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2196662201781721530",
+    "text": "En serio quieres quedarte aquí, ¿eh? Bueno, está bien. Son 30 draques por la habitación.",
+    "_english": {
+      "text": "bb5421649a9bd2c5"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2202147841035727645",
+    "text": "Las camas están abajo, en la cubierta inferior. No hay puertas, así que si %PCName intenta dormir sin permiso, se oirá a %PCName y no se le dejará dormir. Una cama para dormir cuesta solo un septim chiquito.",
+    "_english": {
+      "text": "ebdb7b6b51791eaa"
+    },
+    "literals": {
+      "script_text": {
+        "Alright, give me one bed.": "Está bien, dame una cama.",
+        "I'm not interested.": "No me interesa.",
+        "Sorry, no money.": "Lo siento, no tengo dinero."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2258183531206627000",
+    "text": "Esas camas no son para eso, %PCRace. Prueba en otro lugar de la ciudad.",
+    "_english": {
+      "text": "4a4290711ebf9535"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22719240542131531478",
+    "text": "Me temo que aquí no hay camas. Y dormirse en el suelo no está bien visto.",
+    "_english": {
+      "text": "7ce4fae26819b3fa"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22941209492135822752",
+    "text": "Perfecto. Las camas están arriba: la tuya es la primera litera a la izquierda al entrar a la sala común. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "305848d1bd2fc3bc"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "230633272650914761",
+    "text": "Muy bien. Tu habitación es la primera al subir las escaleras. Es tuya por un día.",
+    "_english": {
+      "text": "0ecb777408d9d743"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2314364001940811340",
+    "text": "Deberías preguntar en la Posada del Dragón Dorado, junto al Pabellón de la Garza.",
+    "_english": {
+      "text": "2e5e1a8d3f008d4b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "232214553177527157",
+    "text": "Como miembro del Templo, no tienes que pagar. Puedes ocupar cualquiera de las camas libres de arriba cuando quieras.",
+    "_english": {
+      "text": "c5b01849f2d16fa9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2328218488824728174",
+    "text": "Todo listo. Baja por las escaleras de la esquina de la sala y luego ve a la puerta de la derecha. Esa será tu habitación.",
+    "_english": {
+      "text": "fb00598276b2ac22"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2338204871805114233",
+    "text": "Está bien. Tu habitación está arriba, la primera puerta a la izquierda. La tienes por un día: no me obligues a echarte.",
+    "_english": {
+      "text": "c3c814cc61a5c7d9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "23480967967854653",
+    "text": "Me temo que ya estamos llenos. Prueba al otro lado de la plaza, en el Hostal del Templo. Quizá ahí tengan una habitación para ti.",
+    "_english": {
+      "text": "e5efe9dc68c3ec53"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "23622130052225523264",
+    "text": "Perfecto. La cama es tuya. Baja las escaleras; tu habitación está justo enfrente. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "d8f4b0b3500fe6ea"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2370488672554720742",
+    "text": "Gracias. La habitación está abajo, la primera puerta a la derecha. Dulces sueños.",
+    "_english": {
+      "text": "4e4bf22f96d94752"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2376313081202938204",
+    "text": "Bien. La cama es tuya. La habitación está arriba, la cuarta puerta a la derecha. Que disfrutes tu estancia en Teyn.",
+    "_english": {
+      "text": "0c415aaeb7922c39"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "23947115421705025304",
+    "text": "Lo siento. Parece que no te alcanza el dinero. Será en otra ocasión.",
+    "_english": {
+      "text": "c097563805f98d66"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2395418747242808997",
+    "text": "¿Por qué %PCName le habla de camas a Polanna si %PCName no quiere dormir?",
+    "_english": {
+      "text": "9e146f3488c65c62"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24165108821452231685",
+    "text": "Aun así, confío en tu discreción. Procuramos pasar desapercibidos para no atraer a gente indeseable.",
+    "_english": {
+      "text": "8134fb6be075563d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24271260193079929169",
+    "text": "Lo siento, aquí no hay camas salvo para los caravaneros o los miembros de la Casa Indoril. Eso sí, tengo mazte de sobra si lo que buscas es echarte una siesta rápida.",
+    "_english": {
+      "text": "a4879c11691bfef3"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2428075412195225364",
+    "text": "Aquí no alquilo camas. Yo vivo en el cuarto del fondo.",
+    "_english": {
+      "text": "9bdf039d2e2152fc"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2432727966271961173",
+    "text": "Nos quedan unas habitaciones muy bonitas, pero para pasar la noche tendrás que hablar con Kevlin.",
+    "_english": {
+      "text": "0329afdfa4d7f36a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2450313468318714839",
+    "text": "Perfecto, tu habitación está abajo. La puerta de la derecha. ¡Que descanses!",
+    "_english": {
+      "text": "3e08fe370b84691f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "245076880309707455",
+    "text": "Lo siento, forastero. Aquí no alquilamos camas.",
+    "_english": {
+      "text": "77297c97f0f5f09b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2463815292683125145",
+    "text": "Polanna cree que %PCName debería irse si no tiene dinero. Nada en el Serpiente Plateada es gratis; Polanna tiene que trabajar duro para conseguir de comer y de beber.",
+    "_english": {
+      "text": "dcca1708b49218b7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24707305918220209",
+    "text": "Tu habitación está en el segundo piso, la primera puerta después de las escaleras.",
+    "_english": {
+      "text": "4dabd8381fe548b9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "251061162929615339",
+    "text": "Perfecto. La cama es tuya. Tu habitación está justo al subir las escaleras. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "d76287cd4cc99136"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25527158142387722455",
+    "text": "¿Camas? Solo tengo una. Y no, esa no se alquila. La necesito.",
+    "_english": {
+      "text": "91ec05e1961db694"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25708281581868722917",
+    "text": "Gracias, %PCClass. Tu habitación es la que está debajo de las escaleras. Baja al nivel inferior y luego sigue por el pasillo que queda detrás de ti, a la izquierda.",
+    "_english": {
+      "text": "868c2f3dadff7321"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2591417531248157581",
+    "text": "Me temo que no tengo habitaciones para alquilar. Pero el Templo de Hlan Oek ofrece alojamiento gratis a los peregrinos, ¿ya preguntaste ahí?",
+    "_english": {
+      "text": "a1066dd4fda8df7f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "26135296801087523532",
+    "text": "Con gusto, forastero. Las camas están abajo; puedes quedarte en cualquiera que esté libre.",
+    "_english": {
+      "text": "f125f5f15ae7325d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "26196286301421815074",
+    "text": "Sin oro no hay habitación, forastero.",
+    "_english": {
+      "text": "553116eea7f7e5ad"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2621127360212841756",
+    "text": "Excelente. La cama es toda tuya esta noche. Sube las escaleras y entra por la primera puerta a la derecha.",
+    "_english": {
+      "text": "84d224410ceb87e7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "262531383720837866",
+    "text": "Podría conseguirnos sacos de dormir gratis, pero por un par de draques podría comprar camas de verdad. Con almohadas y todo.",
+    "_english": {
+      "text": "e08bb1046afa1c44"
+    },
+    "literals": {
+      "script_text": {
+        "Bedrolls are fine for now.": "Por ahora bastan los sacos de dormir.",
+        "Nevermind.": "Olvídalo.",
+        "[Pay 400 septims.] Purchase the beds.": "[Paga 400 septims.] Compra las camas."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2639162252264315931",
+    "text": "Esta pensión es solo para soldados de la Legión, %PCName. Enfrente, en la posada La Polilla y el Tigre, alquilan habitaciones a los civiles.",
+    "_english": {
+      "text": "0dad289d90497b41"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2646428814210108211",
+    "text": "Ya te di la llave, %PCRank.",
+    "_english": {
+      "text": "9577c8044b53c569"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2663170198227445",
+    "text": "Gracias, sera. Puedes elegir cualquiera de las literas de esta habitación.",
+    "_english": {
+      "text": "b6d603d355d065d1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2671853491397517598",
+    "text": "Encontrarás unas literas en la primera habitación a la derecha al bajar las escaleras. Se las ofrecemos gratis a los peregrinos que pasan por el pueblo, ya que el Club del Consejo ha sido... poco hospitalario con los viajeros. Por favor, mantenlas limpias, no hagas ruido de noche y no te metas en las otras habitaciones de ese piso.",
+    "_english": {
+      "text": "ce7b320152c13bda"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27453268332298516569",
+    "text": "Disculpa, %PCClass, pero aquí no alquilamos camas. Prueba en el Club del Zafiro Holgazán, en el pueblo.",
+    "_english": {
+      "text": "648c332a74a3abed"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27575513148037893",
+    "text": "Vuelve si cambias de opinión, sera.",
+    "_english": {
+      "text": "b6cd7c2b886f0438"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2762934021813123158",
+    "text": "Como miembro de la %Faction, no tienes que pagar. Puedes ocupar cualquiera de las camas libres de arriba cuando quieras.",
+    "_english": {
+      "text": "c371b4d0eed7f7f4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "276930582268417523",
+    "text": "Excelente. Tu habitación está abajo: sigue por el pasillo, deja atrás la sala común y la verás a la izquierda.",
+    "_english": {
+      "text": "e7799493a50cf9e4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2780795571112111119",
+    "text": "Entonces ya está todo listo. Cruza la puerta que tienes justo detrás y sube las escaleras. Que disfrutes tu estancia aquí, sera.",
+    "_english": {
+      "text": "29d18cdbf1256f5a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "281046539184039080",
+    "text": "Estupendo. Tu habitación está justo al subir las escaleras, la segunda puerta a la derecha al final del pasillo.",
+    "_english": {
+      "text": "288cf576a12ac7f7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2829232183137212382",
+    "text": "No tienes el dinero suficiente.",
+    "_english": {
+      "text": "b5b319cbb6c6c8f0"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2838839943118311702",
+    "text": "Lo siento, aquí no alquilo camas.",
+    "_english": {
+      "text": "15211cf93f4e1636"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "28393169211372217572",
+    "text": "Tu habitación está en el segundo piso, la primera puerta después de las escaleras.",
+    "_english": {
+      "text": "4dabd8381fe548b9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "28660316091134525965",
+    "text": "Ah, eso no va a ser problema... Verás... Sabes lo que le pasó al pobre Damilo Borovel, ¿no? ¿El caravanero al que mataron unos bandidos? Todavía estamos esperando a que alguien venga a recoger su cuerpo. Lo metimos en una caja y pusimos la caja en la habitación. Ahí está, en un rincón. Muy discreta. Ni siquiera la vas a notar, te lo garantizo.",
+    "_english": {
+      "text": "22f36c1e64f3841f"
+    },
+    "literals": {
+      "script_text": {
+        "Alright. I'll take the room.": "Está bien. Me quedo con la habitación.",
+        "No thanks.": "No, gracias."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "288294942341614333",
+    "text": "No, aquí no ofrecemos camas. Pregunta en una taberna.",
+    "_english": {
+      "text": "ca34a329e4783f87"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2891126834301866886",
+    "text": "Está bien. La habitación de arriba está a tu disposición.",
+    "_english": {
+      "text": "b51cb95173cf3468"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "289719502984715852",
+    "text": "Sí, abajo tenemos un salón especial, pero está reservado para clientes especiales. Si quieres serlo y entrar al salón, tienes que pagar una cuota especial de 50 draques.",
+    "_english": {
+      "text": "4d0086b7dfbae748"
+    },
+    "literals": {
+      "script_text": {
+        "No.": "No.",
+        "Okay.": "Está bien."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29079101402727431134",
+    "text": "Espléndido. Mi posada solo tiene una habitación, así que no te costará encontrarla. Solo tienes que subir las escaleras hasta el segundo piso. Suelo alojar en esa habitación a miembros importantes de la Casa Indoril, así que espero que tengas la amabilidad de dejarla en condiciones.",
+    "_english": {
+      "text": "9a0f2ff5f7693cf2"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29141273352705023197",
+    "text": "No sé qué te habrán contado, pero te equivocas... En este establecimiento no alquilamos habitaciones... Desde luego que no.",
+    "_english": {
+      "text": "ce49976b99ed907b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29415173381143323931",
+    "text": "Aquí no atendemos a mendigos.",
+    "_english": {
+      "text": "ae1ca1fc6ee35db6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2943628319950829477",
+    "text": "No tengo ninguna habitación disponible. ¿Por qué no preguntas en otro lado, forastero? ¿En el Cuartel Extranjero, por ejemplo? Lo dice el nombre.",
+    "_english": {
+      "text": "a5917dea34a311c9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2966532365269972743",
+    "text": "Con gusto, forastero. Las camas están abajo; todavía queda una habitación libre. La otra la ocupa un guardia rojo llamado Wesencolm, que lleva unas semanas aquí por no sé qué enfermedad.",
+    "_english": {
+      "text": "4bf617137481c787"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29744214081915313022",
+    "text": "Muy bien. %PCName puede dormir en cualquier cama libre de abajo. Solo se permite una siesta.",
+    "_english": {
+      "text": "971689dc42006ae5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29817609181122057",
+    "text": "Los miembros del Templo pueden usar nuestras camas con toda libertad. No tienes que pagar el mantenimiento ni pedirme permiso.",
+    "_english": {
+      "text": "a6774552fb598fa7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3028823740687124507",
+    "text": "¡Estupendo! Tu habitación está abajo, a la derecha. Si necesitas algo, avísame, por favor.",
+    "_english": {
+      "text": "0eddee7be4210f0c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3071723250235717032",
+    "text": "Perfecto. La cama es tuya. Tu habitación está justo al subir las escaleras. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "d76287cd4cc99136"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3095589672727317500",
+    "text": "Gracias. La habitación está abajo, la primera puerta a la derecha. Dulces sueños y... eh... todo eso.",
+    "_english": {
+      "text": "c271dc45ab476817"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "309732140170126370",
+    "text": "Está bien. Si cambias de opinión, vuelve a preguntar.",
+    "_english": {
+      "text": "42bef0a1ac872c9f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "31363248962530225069",
+    "text": "No tienes que pagar, %PCname. Después de lo que hiciste por mí, puedes quedarte gratis. Tu habitación es la que está justo enfrente de las escaleras.",
+    "_english": {
+      "text": "336513900f6e3c44"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "31685119302894319670",
+    "text": "Gracias, sera. Las habitaciones están abajo. La tuya es la de la primera puerta a la derecha.",
+    "_english": {
+      "text": "c385095c3914092e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "319831575209326902",
+    "text": "Aquí no tengo camas para alquilar. Esto es solo un bar.",
+    "_english": {
+      "text": "770a642aa4b48fa1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "320171108666037083",
+    "text": "Gracias. Tu habitación está abajo, la primera puerta.",
+    "_english": {
+      "text": "241f9bfe3929019f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3214864932935111347",
+    "text": "Tu habitación está arriba, en el lado este de la posada. No es gran cosa, pero no vas a encontrar hospedaje más cómodo al norte de Firewatch.",
+    "_english": {
+      "text": "6eeeeca8e487eb6a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3220350231207532753",
+    "text": "Lo siento. La habitación está ocupada. Ahí dentro tengo a unos marineros despejándose. ¡Hmpf! Más vale llamar las cosas por su nombre... son un par de patanes borrachos. Si el capitán se entera, van a acabar con la cabeza en una pica.",
+    "_english": {
+      "text": "73391a775fc314be"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3257324681722519506",
+    "text": "Perfecto. Puedes usar cualquiera de las camas de abajo. Que disfrutes tu estancia.",
+    "_english": {
+      "text": "373b54cea33bfbef"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3468617180088981",
+    "text": "Aquí no alquilamos camas. Prueba suerte en el Alfanje de la Reina, en la ciudad. Aunque, pensándolo bien, quizá la Soga Aullante sea más de tu estilo.",
+    "_english": {
+      "text": "8ae56f334a4d3030"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3724177321890414854",
+    "text": "Bien, bien. La tuya es la hamaca de allá arriba, en esa plataforma de la que cuelgan los tapices.",
+    "_english": {
+      "text": "57ae918d1d174b2b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "413628872267803249",
+    "text": "Aquí no tengo habitaciones para huéspedes. Deberías probar en la Avenida.",
+    "_english": {
+      "text": "444089ad4a2cbccb"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "4182270393145027102",
+    "text": "Muchas gracias. Baja las escaleras y gira a la derecha. Tu habitación es la de la izquierda.",
+    "_english": {
+      "text": "1e0bb75c65e9b71f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "4346442383326059",
+    "text": "Entonces es tuya. Es la habitación del fondo, en el piso de abajo: baja las dos escaleras y sigue el largo pasillo hasta el final.",
+    "_english": {
+      "text": "b3e0a913806e2f98"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "4749132092723917090",
+    "text": "Aquí no tenemos camas disponibles. Lo siento.",
+    "_english": {
+      "text": "d1a31dcd42dc9c0a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "5080234791707331710",
+    "text": "Muy bien. Puedes ocupar cualquiera de las camas libres de arriba. Que descanses.",
+    "_english": {
+      "text": "aa4ec2e9f4268822"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "520815891358717986",
+    "text": "Gracias, sera. Tu habitación está ahí mismo, junto a las escaleras.",
+    "_english": {
+      "text": "9b69b9cb4194aaf6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "537625077264741133",
+    "text": "¿Camas? Esto no es una posada, forastero.",
+    "_english": {
+      "text": "a4c6ef21239a0c6d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "541610569288567226",
+    "text": "Vas a tener que buscar una posada en la ciudad. Si me permites, te recomiendo la Posada Aire del Cañón, cerca del puente levadizo.",
+    "_english": {
+      "text": "3756165b47d5b90d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "55572463322227527",
+    "text": "De veras quieres pasar la noche bajo tierra, ¿eh? Hay hamacas en los aposentos de los mineros. Adelante. No hace falta pagar.",
+    "_english": {
+      "text": "0d5f106e1972eb11"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "577230181160331837",
+    "text": "Puedes usar cualquiera de las camas de abajo. Espero que todo sea de tu agrado.",
+    "_english": {
+      "text": "277c4ec296b9af5e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "6099231701970622467",
+    "text": "De veras quieres pasar la noche bajo tierra, ¿eh? Hay hamacas en los aposentos de los mineros. Adelante. No hace falta pagar.",
+    "_english": {
+      "text": "0d5f106e1972eb11"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "640615456251279896",
+    "text": "Parece que no tienes 20 de oro. Vuelve cuando tengas el dinero.",
+    "_english": {
+      "text": "2ab14da0b784248b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "646118808453216022",
+    "text": "Ejem, no... él no dormiría en la cama. La cama sería toda tuya. Verás... Sabes lo que le pasó al pobre Damilo Borovel, ¿no? ¿El caravanero al que mataron unos bandidos? Todavía estamos esperando a que alguien venga a recoger su cuerpo. Lo metimos en una caja y pusimos la caja en la habitación. Ahí está, en un rincón. Muy discreta. Ni siquiera la vas a notar, te lo garantizo.",
+    "_english": {
+      "text": "61d7329105181a6b"
+    },
+    "literals": {
+      "script_text": {
+        "Alright. I'll take the room.": "Está bien. Me quedo con la habitación.",
+        "No thanks.": "No, gracias."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "701326677174798927",
+    "text": "Sí tenemos una habitación libre con una sola cama, pero eeeh... ¿Qué te parece compartir la habitación? Te hago un descuento, claro. Solo 5 draques.",
+    "_english": {
+      "text": "369c0d3c056f0366"
+    },
+    "literals": {
+      "script_text": {
+        "Share a room with only one bed? I'm not sleeping in the same bed with some stranger.": "¿Compartir una habitación con una sola cama? No pienso dormir en la misma cama con un extraño.",
+        "Well, as long as he doesn't make much noise.": "Bueno, mientras él no haga mucho ruido."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "747010902530026348",
+    "text": "Polanna cree que %PCName debería irse si no tiene dinero. Nada en el Serpiente Plateada es gratis; Polanna tiene que trabajar duro para conseguir de comer y de beber.",
+    "_english": {
+      "text": "a67f13d6afcd31dd"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "754959201507818834",
+    "text": "Sí, tenemos una disponible. Son 10 de oro por lo que queda del día. ¿La quieres?",
+    "_english": {
+      "text": "34812f903fddfcfb"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "780119207880613386",
+    "text": "Marayn Vendalas alquila camas a forasteros en el Sabueso Aullador. Lo siento, aquí solo hay bebidas.",
+    "_english": {
+      "text": "a31e4be8c2b8171f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "7869297102049029146",
+    "text": "Gracias. La habitación está arriba, justo al lado de la puerta de entrada. Que duermas bien.",
+    "_english": {
+      "text": "201b6d50b40136ca"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "8192288701696813519",
+    "text": "Aquí no hay camas. Solo vendo bebidas.",
+    "_english": {
+      "text": "95495d142d46ad7a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "835420655118147447",
+    "text": "Para los miembros de la Casa Indoril, nuestras puertas siempre están abiertas. Aquí tienes la llave. Nuestro hospedaje está en el segundo piso de la sala, junto a la escalera.",
+    "_english": {
+      "text": "2c19bafa1c4e8f96"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "872948213170830440",
+    "text": "Esta no es esa clase de taberna. Aunque no te voy a echar si bebes hasta caer en el Oblivion y te duermes en el suelo.",
+    "_english": {
+      "text": "602381cc5bfc0982"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "8811272573229723583",
+    "text": "Gracias. Tu habitación es la que está justo enfrente de las escaleras.",
+    "_english": {
+      "text": "cb4591f84837c7c7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "88368548314868178",
+    "text": "La habitación está abajo, al fondo del pasillo. Quédate con la litera libre que más te guste.",
+    "_english": {
+      "text": "343d358d8d501cf1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "8854315433039932546",
+    "text": "Por 10 de oro, puedo ofrecerte una cama por lo que queda del día. ¿Te parece bien?",
+    "_english": {
+      "text": "2032c022262467ca"
+    },
+    "literals": {
+      "script_text": {
+        "No.": "No.",
+        "Yes.": "Sí."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "89931056027965851",
+    "text": "Me alegra haberte ayudado. Sube las escaleras y encontrarás tu habitación a la izquierda.",
+    "_english": {
+      "text": "c2f32ca2b2ed4174"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "9250320313085726450",
+    "text": "Lo siento, ahora mismo no tenemos ninguna suite disponible. Dos están ocupadas y la tercera la reservó con antelación un huésped que aún no ha llegado.",
+    "_english": {
+      "text": "b17689141e2c1796"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "961423885639619024",
+    "text": "Lo siento, %PCName, pero solo damos alojamiento a los miembros de la Casa Hlaalu.",
+    "_english": {
+      "text": "32931d3d2c4f2245"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "965878561495423089",
+    "text": "Me temo que ahora mismo no tenemos habitaciones libres. ¿Ya preguntaste en el Cuartel Extranjero? Seguro que ahí encuentras hospedaje.",
+    "_english": {
+      "text": "ba8da53b7e05b535"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "Greeting 1",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10678806430608653",
+    "text": "Me sorprende tu ignorancia, %PCName. Hay muchas clases de khajiitas. El príncipe Ji'Morashu-ri es un ohmes-raht. %Name es un cathay-raht. El príncipe S'Khar-ra es un alfiq. Ahora, Urkhu se ocupará de estos dos dunmer. ¡Tú encárgate de que el príncipe venga con nosotros!",
+    "_english": {
+      "text": "556b539e03b3bbdb"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14399157302226129366",
+    "text": "No tienes mucha gracia. Ahora, Urkhu se ocupará de estos dos dunmer. Tú encárgate de que el príncipe venga con nosotros. Por desgracia, el príncipe S'Khar-ra solo habla nuestra lengua antigua, pero Urkhu te ayudará a traducirla.",
+    "_english": {
+      "text": "aba3d53ed5611366"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "164548216201741720",
+    "text": "¡Ah, Ji'Morashu-ri se alegra tanto de ver a su noble hermano de vuelta sano y salvo! Todos te debemos mucho, %PCName. Por favor, acepta esto como muestra de la gratitud de la Misión.",
+    "_english": {
+      "text": "95f35b66bfaab185"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1665325004456013551",
+    "text": "¡Prepárense para morir, canallas!",
+    "_english": {
+      "text": "59f2605e3fa9f8e4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "167831087694731578",
+    "text": "¡Ahí estás! El príncipe Ji'Morashu-ri le pidió a Urkhu que ayudara a %PCName a encontrar al hermano mayor de Su Alteza. Urkhu siguió tu rastro por la ciudad, y tus pasos también lo trajeron a las alcantarillas. Por lo visto, Urkhu te llevaba solo un paso de ventaja. Encontramos a S'Khar-ra. ¡El príncipe Ji'Morashu-ri se pondrá muy contento!",
+    "_english": {
+      "text": "2a6ccd1e2714f33b"
+    },
+    "literals": {
+      "script_text": {
+        "I found the missing ambassador? Where is he?": "¿Que encontré al embajador desaparecido? ¿Dónde está?",
+        "Yes, of course. I always come through.": "Sí, claro. Yo siempre cumplo."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "20641310041297128480",
+    "text": "No tienes mucha gracia. Ahora, Urkhu se ocupará de estos dos dunmer. ¡Tú encárgate de que el príncipe venga con nosotros!",
+    "_english": {
+      "text": "1f0a60f3630c0f26"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22032567621028344",
+    "text": "Como %PCName prefiera. Avísale a Urkhu si cambias de idea.",
+    "_english": {
+      "text": "88fd0b85654b4614"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22595179862592212513",
+    "text": "¡Por fin, estos secuestradores ya no son un problema! Deberías hablar con S'Khar-ra y asegurarle que ya no tiene nada que temer. No te preocupes, Urkhu te hará de intérprete.",
+    "_english": {
+      "text": "7d669456a53c1687"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2506910650531217273",
+    "text": "Se nota que olvidaste por completo tus raíces, hermano. Los príncipes Ji'Morashu-ri y S'Khar-ra nacieron bajo fases distintas de las lunas. Masser y Secunda deciden qué forma tendrá un khajiita en vida. Pero ahora Urkhu se ocupará de estos dos dunmer. ¡Tú encárgate de que el príncipe venga con nosotros!",
+    "_english": {
+      "text": "6dd98ffdb530262d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "274998323322579218",
+    "text": "Urkhu no sabe bien qué hacer. ¿Y si convences al príncipe de que aprovecharía mejor el tiempo en nuestra misión que aquí en las alcantarillas? Al menos debe de extrañar nuestras reservas de azúcar lunar. ¿O crees que habla bajo coacción? ¿Debería Urkhu hacer picadillo a esos canallas que lo retienen aquí?",
+    "_english": {
+      "text": "8d7ce56f8d7d155c"
+    },
+    "literals": {
+      "script_text": {
+        "Not yet.": "Aún no.",
+        "Yes, no mercy to the thieves!": "¡Sí, sin piedad con los ladrones!"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3166730810147499973",
+    "text": "Se nota que olvidaste por completo tus raíces, hermana. Los príncipes Ji'Morashu-ri y S'Khar-ra nacieron bajo fases distintas de las lunas. Masser y Secunda deciden qué forma tendrá un khajiita en vida. Pero ahora Urkhu se ocupará de estos dos dunmer. ¡Tú encárgate de que el príncipe venga con nosotros!",
+    "_english": {
+      "text": "8077225a3aff2a55"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "320720415124451626",
+    "text": "Urkhu se encargará de estos dos. ¡Tú habla con el príncipe y haz que venga con nosotros!",
+    "_english": {
+      "text": "04ebe339b666cd88"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3428124482758853",
+    "text": "Hay muchas clases de khajiitas. El príncipe Ji'Morashu-ri es un ohmes-raht. %Name es un cathay-raht. El príncipe S'Khar-ra es un alfiq. Pero ahora Urkhu se ocupará de estos dos dunmer. Tú encárgate de que el príncipe venga con nosotros. Por desgracia, el príncipe S'Khar-ra solo habla nuestra lengua antigua, pero Urkhu te ayudará a traducirla.",
+    "_english": {
+      "text": "6512ee7ab3cdd97e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "6387580791311138",
+    "text": "¡Ah, Ji'Morashu-ri se alegra tanto de ver a su noble hermano de vuelta sano y salvo! Todos te debemos mucho, %PCName. Por favor, acepta esto como muestra de la gratitud de la Misión.",
+    "_english": {
+      "text": "95f35b66bfaab185"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "68061526540324960",
+    "text": "Los príncipes Ji'Morashu-ri y S'Khar-ra nacieron bajo fases distintas de las lunas. Masser y Secunda deciden qué forma tendrá un khajiita en vida. Pero ahora Urkhu se ocupará de estos dos dunmer. ¡Tú encárgate de que el príncipe venga con nosotros! Por desgracia, el príncipe S'Khar-ra solo habla nuestra lengua antigua, pero Urkhu te ayudará a traducirla.",
+    "_english": {
+      "text": "6a0aa9017e659cf6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "9446177311585914652",
+    "text": "¿Les damos a estos villanos su merecido?",
+    "_english": {
+      "text": "9be9839b1c7423d3"
+    },
+    "literals": {
+      "script_text": {
+        "Not yet.": "Aún no.",
+        "Yes, no mercy to the thieves!": "¡Sí, sin piedad con los ladrones!"
+      }
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "Greeting 5",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1020925731482420566",
+    "text": "[El gato te mira con malicia, como si supiera lo que hiciste. Luego se pone a lamerse la pata con energía, como para despacharte.]",
+    "_english": {
+      "text": "7499df7c7a90cd8f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10266123912906423830",
+    "text": "[El gato te mira con interés. Luego se pone a lamerse la pata con energía, como para despacharte.]",
+    "_english": {
+      "text": "d061f19436e7ecaa"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10416236992658923743",
+    "text": "S'Khar-ra vaba kara shabar missio, ahzirr levsko dan jan raj the mibeka jan boka. Bo S'Khar-ra nishjo kono in' kerstan, jan dej hirsinith mibeka janno. An jan nishjo jan veth-atha trevanka...",
+    "_english": {
+      "text": "db85999b05103e7a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10531485421531663",
+    "text": "Por desgracia, en mi estado no puedo ayudarte por ahora. Si salgo de este cuerpo de shalk, quizá pueda venderte algunas pociones e ingredientes. Si es que se puede.",
+    "_english": {
+      "text": "b9e8265a8d3c4dc9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "110556919302225573",
+    "text": "Skai? Kaaka rabiba skaiali saj wo zashto'i mibeka?",
+    "_english": {
+      "text": "4c65a60a89bb5500"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "111521588398286066",
+    "text": "Oh, gracias, quienquiera que seas. Aunque no veo cómo podrías ayudarme mucho con mi estado, ahora que soy un shalk.",
+    "_english": {
+      "text": "7e519d69fca20bd7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "116137411851317470",
+    "text": "Sigo sintiéndome cansado como shalk. Cansado y apretado.",
+    "_english": {
+      "text": "ff6c49b7690a4a6d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "11704160331842824096",
+    "text": "Muchísimas gracias por tu ayuda, %PCName. Te estoy muy agradecido, y siempre lo estaré. Toma, es la espada con la que ataqué a la mabrigash. Ya no la voy a necesitar. Y, claro, también unas pociones que te sirvan en tus viajes.",
+    "_english": {
+      "text": "9d9b2e8c0f516cde"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "11971115411097330004",
+    "text": "¡Enclenque! Te crees capaz de vencerme. Pues te vas a llevar una buena paliza.",
+    "_english": {
+      "text": "94a188423bca7b30"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "12827877223710077",
+    "text": "¿Crees que podrán hacerme frente? Soy mucho más fuerte que cualquiera de ellos. ¡Pues que vengan!",
+    "_english": {
+      "text": "05c71f2747dcd004"
+    },
+    "literals": {
+      "script_text": {
+        "Do you really think you can fight a whole town?": "¿De verdad crees que puedes enfrentarte a todo un pueblo?"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "129231032255005507",
+    "text": "No vuelvas a molestarme sin motivo, o te arrepentirás.",
+    "_english": {
+      "text": "3a230a829ec27c04"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1412714053331731888",
+    "text": "Khi tanja. S'Khar-ra vaba hirsinith mibeka.",
+    "_english": {
+      "text": "29f6546566c9b175"
+    },
+    "literals": {
+      "script_text": {
+        "Come with me, little one. Let's go home.": "Ven conmigo, pequeño. Vámonos a casa.",
+        "Hey, kitty, it's time to go. I don't have all day for you.": "Oye, gatito, ya es hora de irnos. No tengo todo el día para ti.",
+        "Urkhu: Prince S'Khar-ra says he's hunting rats. Come, my prince. It's time to return to your post.": "Urkhu: El príncipe S'Khar-ra dice que anda cazando ratas. Ven, mi príncipe. Es hora de volver a tu puesto."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14435937559163531",
+    "text": "Todavía necesito tiempo para decidirme. Por favor, déjame solo.",
+    "_english": {
+      "text": "cff000a481d150ac"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1453529423127352162",
+    "text": "Gracias otra vez, %PCName. Ojalá lo consigas.",
+    "_english": {
+      "text": "7d5623a93a9eef79"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "147141021476566962",
+    "text": "¡Te dije que te arrepentirías!",
+    "_english": {
+      "text": "2aa4efada0bce377"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14967100593082029352",
+    "text": "Gracias por tu ayuda, %PCName. Al menos Ji'Morashu-ri por fin puede estar tranquilo, ahora que sabe que su hermano está a salvo.",
+    "_english": {
+      "text": "126f7e15f2529f76"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1730329442123631756",
+    "text": "Ahziss purka khi tanja. Ahziss sajoh kor kaver jer vara. Ahziss sajoh kefa jer aki.",
+    "_english": {
+      "text": "1a5defe72884b548"
+    },
+    "literals": {
+      "script_text": {
+        "Don't you miss moon sugar, your highness? [Offer him a pinch]": "¿No extrañas el azúcar lunar, Alteza? [Ofrécele una pizca]",
+        "Fine, stay here and hunt these vermin.": "Está bien, quédate aquí a cazar estas alimañas.",
+        "Surely you're better than this. Have you got no pride, your highness?": "Esto no es digno de ti. ¿No tienes orgullo, Alteza?",
+        "You'd rather hunt diseased vermin in a damp sewer? It is warm at the Mission, and you can hunt there too.": "¿Prefieres cazar alimañas enfermas en una alcantarilla húmeda? En la Misión no hace frío, y ahí también puedes cazar."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1730631411441416999",
+    "text": "Ahziss vako jer vara huna ali kerstan!",
+    "_english": {
+      "text": "e799a15abd42d8fd"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17566227142230020207",
+    "text": "Hola, forastero. Acabas de llegar a Arvud, ¿verdad? ¿Viniste a pie? ¿No habrás visto por el camino a mi amigo Atriban Deras?",
+    "_english": {
+      "text": "1aabe1e6b699f0c9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2022614912929531466",
+    "text": "Ya veo. He oído hablar de ti. Esta pelea va a ser de lo más divertida. ¡A ver de qué eres capaz!",
+    "_english": {
+      "text": "c8308b79e493f15e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22015194982826911504",
+    "text": "Eres un asesino. A S'Khar-ra no le gusta lo que hiciste, pero ya no tiene sentido que se quede. Volverá a la misión, ¡pero mantén la distancia, asesino!",
+    "_english": {
+      "text": "f1168085f419d33e"
+    },
+    "literals": {
+      "script_text": {
+        "Continue": "Continúa."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2213537971915215534",
+    "text": "¿Qué haces aquí, %PCRace?",
+    "_english": {
+      "text": "5fc3cd095a750f1c"
+    },
+    "literals": {
+      "script_text": {
+        "I want to talk about the curse on Atriban Delas.": "Quiero hablar de la maldición que pesa sobre Atriban Deras.",
+        "Just passing by.": "Solo estoy de paso."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2227710544744423168",
+    "text": "Te dije que te fueras. No sé quién eres. No me gusta tu olor.",
+    "_english": {
+      "text": "b26db234c080d568"
+    },
+    "literals": {
+      "script_text": {
+        "Don't you miss moon sugar, your highness? [Offer him a pinch]": "¿No extrañas el azúcar lunar, Alteza? [Ofrécele una pizca]",
+        "Fine, stay here and hunt these vermin.": "Está bien, quédate aquí a cazar estas alimañas.",
+        "Surely you're better than this. Have you got no pride, your highness?": "Esto no es digno de ti. ¿No tienes orgullo, Alteza?",
+        "You'd rather hunt diseased vermin in a damp sewer? It is warm at the Mission, and you can hunt there too.": "¿Prefieres cazar alimañas enfermas en una alcantarilla húmeda? En la Misión no hace frío, y ahí también puedes cazar."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "225138844315848082",
+    "text": "¿Podrías ir a convencer a la mabrigash, por favor? No quiero quedarme convertido en shalk para siempre.",
+    "_english": {
+      "text": "d7667768e806c500"
+    },
+    "literals": {
+      "script_text": {
+        "Being a shalk might not be all that bad.": "Ser shalk quizá no sea tan malo.",
+        "I couldn't convince the mabrigash.": "No pude convencer a la mabrigash.",
+        "I have some other work to do first.": "Antes tengo otras cosas que hacer.",
+        "I'll go try to convince the mabrigash.": "Voy a tratar de convencer a la mabrigash."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22517146491028226841",
+    "text": "[El gato te mira con malicia, como si supiera lo que hiciste. Luego se pone a lamerse la pata con energía, como para despacharte.]",
+    "_english": {
+      "text": "7499df7c7a90cd8f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22708109382746915738",
+    "text": "No, no puedes. Ahora déjame en paz.",
+    "_english": {
+      "text": "2d10433723ca7976"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2320129997609919208",
+    "text": "¿Atriban va a vivir en plena naturaleza? Supongo que no es lo peor que podría pasar.",
+    "_english": {
+      "text": "377dc0ad681b0d4d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2334124151906923643",
+    "text": "Khi tanja. S'Khar-ra vaba hirsinith mibeka.",
+    "_english": {
+      "text": "29f6546566c9b175"
+    },
+    "literals": {
+      "script_text": {
+        "Come with me, little one. Let's go home.": "Ven conmigo, pequeño. Vámonos a casa.",
+        "What was that? I don't speak Khajiit.": "¿Qué dijiste? No hablo khajiita."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2428017462941428329",
+    "text": "Entiendo, %PCName. Su- Supongo que tendré que quedarme así para siempre. No, eso no puedo. Necesito escapar. Tengo un último favor que pedirte, %PCName.",
+    "_english": {
+      "text": "1f95c7478f0ca11a"
+    },
+    "literals": {
+      "script_text": {
+        "What is it?": "¿De qué se trata?"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "24907315292097522569",
+    "text": "[S'Khar-ra bufa con lo que parece desdén.]",
+    "_english": {
+      "text": "a5a971e9f724f5ed"
+    },
+    "literals": {
+      "script_text": {
+        "Urkhu: Urkhu will not tolerate you speaking to the Prince in such a manner! And neither will he.": "Urkhu: ¡Urkhu no tolerará que le hables así al príncipe! Y él tampoco."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2517531263603543",
+    "text": "[El alfiq te mira con interés. Luego se pone a lamerse la pata con energía, como para despacharte. Parece que no quiere hablar.]",
+    "_english": {
+      "text": "ffd28a998cf61bdd"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "254162605415551925",
+    "text": "Khi iso, pur ali liter di S'Khar-ra. Jan vaba ahzi mok zegata eja ahziss tele.",
+    "_english": {
+      "text": "ba30515812f0df79"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "255526773756716899",
+    "text": "[El príncipe S'Khar-ra acepta acompañar a Urkhu a la Misión de Elsweyr.]",
+    "_english": {
+      "text": "a0802576c6cc293e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2563322752168215202",
+    "text": "¡Bienvenido otra vez a las alcantarillas, hermano! ¿Tú también les tomaste el gusto a esos ratones?",
+    "_english": {
+      "text": "09e178e657157e1c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "26501236491382520757",
+    "text": "Sí, puedo. Por lo visto, lo que sea que me convirtió en shalk al menos no me afectó la voz. Bueno, no tanto.",
+    "_english": {
+      "text": "9679398554e119df"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2654603282708810",
+    "text": "[S'Khar-ra se relame y mira con hambre una caja de ratas.]",
+    "_english": {
+      "text": "68609cc8433ee42c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27281171972370026354",
+    "text": "Mátame de una vez, %PCName.",
+    "_english": {
+      "text": "0322609d75ec1961"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27419231541735522820",
+    "text": "Ahziss purka khi tanja. Ahziss sajoh kor kaver jer vara. Ahziss sajoh kefa jer aki.",
+    "_english": {
+      "text": "1a5defe72884b548"
+    },
+    "literals": {
+      "script_text": {
+        "Don't you miss moon sugar, your highness? [Offer him a pinch]": "¿No extrañas el azúcar lunar, Alteza? [Ofrécele una pizca]",
+        "Fine, stay here and hunt these vermin.": "Está bien, quédate aquí a cazar estas alimañas.",
+        "Surely you're better than this. Have you got no pride, your highness?": "Esto no es digno de ti. ¿No tienes orgullo, Alteza?",
+        "Urkhu: Heh. Prince S'Khar-ra seems to take offense with your personal hygiene.": "Urkhu: Je. Al parecer, al príncipe S'Khar-ra le ofende tu higiene personal.",
+        "You'd rather hunt diseased vermin in a damp sewer? It is warm at the Mission, and you can hunt there too.": "¿Prefieres cazar alimañas enfermas en una alcantarilla húmeda? En la Misión no hace frío, y ahí también puedes cazar."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27701294862006227094",
+    "text": "¿QUÉ? Eso es absurdo. No puedo morir. Tenía tantos sueños, tantas ambiciones. Pero supongo que ya no hay vuelta atrás, ¿verdad? Todo me dice que está mal, pero tengo que aceptarlo. La muerte es la única forma de escapar de esto.",
+    "_english": {
+      "text": "ca2055283ff19581"
+    },
+    "literals": {
+      "script_text": {
+        "Continue": "Continúa."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "281122865102063938",
+    "text": "¿De verdad esperas que me crea eso? Se te ve la mentira a leguas. Qué decepción. Creí que se te ocurrirían ideas más interesantes. Bueno, ya me hiciste enojar. ¡Es hora de enseñarte modales!",
+    "_english": {
+      "text": "7df3edf62e136a02"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2855322676180323925",
+    "text": "¿Tienes noticias de S'Khar-ra?",
+    "_english": {
+      "text": "bbae1aa3cf8a5a4f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2910932755317720992",
+    "text": "¡Tú, tú mataste a Atriban! Mi viejo amigo. No quiero hablar contigo ahora mismo.",
+    "_english": {
+      "text": "09540aec3e376514"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "295402840063744667",
+    "text": "[Al shalk parece costarle hablar] Argh... Ho- Hola. Soy Atriban Deras. ¡Ay! Hablar es tan distinto ahora. Nunca me voy a acostumbrar a esto. ¿Qué haces aquí?",
+    "_english": {
+      "text": "5960ae403cd42a63"
+    },
+    "literals": {
+      "script_text": {
+        "I wanted to buy some supplies.": "Venía a comprar suministros.",
+        "I was looking for you because you were missing.": "Te buscaba porque habías desaparecido.",
+        "Wait, you can speak?": "Espera, ¿puedes hablar?"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "299593082240901273",
+    "text": "Jer vara vardariit. S'Khar-ra sajoh kefa jer, bo S'Khar-rase mavos jer.",
+    "_english": {
+      "text": "19bac50de184c678"
+    },
+    "literals": {
+      "script_text": {
+        "Continue": "Continúa.",
+        "Urkhu: Prince S'Khar-ra is unhappy that we killed his captors, but what are the lives of two peasant ratcatchers next to the Prince's safety? They committed a serious offense, and they have paid for their deed with their lives. The important thing is that the Prince has been rescued.": "Urkhu: Al príncipe S'Khar-ra le disgusta que hayamos matado a sus captores, pero ¿qué valen las vidas de dos cazarratas plebeyos al lado de la seguridad del príncipe? Cometieron un delito grave y lo pagaron con la vida. Lo importante es que el príncipe está a salvo."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2997111172415214172",
+    "text": "Si puedes, por favor habla con la mabrigash lo antes posible. Solo quiero volver a ser dunmer.",
+    "_english": {
+      "text": "de13aac7e4539fce"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3023130253237712684",
+    "text": "Anda, ve a hablar con el hermano de S'Khar-ra. Fue él quien tanto se preocupó por su paradero.",
+    "_english": {
+      "text": "25e822f37453082d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "31156301736332403",
+    "text": "¿Y cómo voy a vivir? ¿Quieres decir que podría irme de Arvud sin más y vivir como shalk? Suena tan doloroso. Y tan inútil. Dejar todos mis sueños por una existencia sin sentido. ¿En qué ha quedado mi vida?",
+    "_english": {
+      "text": "163496bacf656bd6"
+    },
+    "literals": {
+      "script_text": {
+        "This is the only way to get a satisfying life for you. You should not treat it as a curse, but as a blessing in disguise. A chance to start over.": "Es la única forma de que tengas una vida plena. No deberías tomarlo como una maldición, sino como una suerte disfrazada de desgracia. Una oportunidad de empezar de cero."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3124926012613320",
+    "text": "¡Bienvenida otra vez a las alcantarillas, hermana! ¿Tú también les tomaste el gusto a esos ratones?",
+    "_english": {
+      "text": "07f6e3e25e7173f6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "32526315882128723169",
+    "text": "Jer vara vardariit. S'Khar-ra sajoh kefa jer, bo S'Khar-rase mavos jer.",
+    "_english": {
+      "text": "19bac50de184c678"
+    },
+    "literals": {
+      "script_text": {
+        "Continue": "Continúa."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "32759205112018029173",
+    "text": "Skai? Kaaka rabiba skaiali saj wo zashto'i mibeka?",
+    "_english": {
+      "text": "4c65a60a89bb5500"
+    },
+    "literals": {
+      "script_text": {
+        "Urkhu: Ah, the Prince has developed a taste for rats. A bit appalling, but Urkhu can understand the fascination. If you can't convince him to come with us, you at least need to inform his younger brother.": "Urkhu: Ah, el príncipe les tomó el gusto a las ratas. Es un poco repugnante, pero Urkhu entiende que le fascinen. Si no puedes convencerlo de que venga con nosotros, al menos tienes que avisar a su hermano menor."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "329719438712364",
+    "text": "[El alfiq te mira con malicia, visiblemente disgustado por lo que hiciste. Luego se pone a lamerse la pata con energía, como para despacharte. Sigue sin querer hablar.]",
+    "_english": {
+      "text": "83b50dc2ca8764e1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "35832449838224020",
+    "text": "Es tan gracioso. Casi me echo a reír con solo imaginarme su desgracia. Con esas patitas y ese cuerpo enorme, su suerte es bastante peor que la muerte. Se lo tiene bien merecido por... ¿qué fue lo que hizo? Bueno, da igual. Si le eché esa maldición, ¡algo malo habrá hecho! Ahora dime, ¿por qué iba yo a quitársela?",
+    "_english": {
+      "text": "90d3837c68330569"
+    },
+    "literals": {
+      "script_text": {
+        "I can do any favor you want in exchange.": "A cambio, puedo hacerte el favor que quieras.",
+        "If you don't, I'll fight you.": "Si no lo haces, pelearé contigo.",
+        "You are right, I can't convince you.": "Tienes razón, no puedo convencerte.",
+        "[Lie] You've angered a lot of people in Arvud by doing what you did. They will be coming for you.": "[Miente] Con lo que hiciste enfureciste a mucha gente en Arvud. Vendrán por ti."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "4137176981712711772",
+    "text": "¿Orgullo? ¿Qué tiene que ver el orgullo con unos ratones sabrosos?",
+    "_english": {
+      "text": "cf6b5d1fc0d85a8b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "539254452701727954",
+    "text": "Sí, tienes razón. Supongo que ese s'wit tendrá que volver a ser un elfo oscuro. Lo devolveré a su forma, pero esto no se me olvida. ¡Te vas a arrepentir, %PCName!",
+    "_english": {
+      "text": "563dfca61a2e06a2"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "621726329100914013",
+    "text": "Entiendo lo que dices. Supongo que podría vivir así, aunque todavía tendría que hacerme a la idea. Puede que me lleve un tiempo. Gracias, %PCName. Supongo que esto ya no me hará falta en mi nueva vida.",
+    "_english": {
+      "text": "f5363da09f8faab8"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "690521104150381094",
+    "text": "Ah, esa maldición. Ya casi la había olvidado. Debe de haber hecho efecto hace poco. Es de lo más divertido ver a la gente creer que se salió con la suya y que luego todo le estalle en la cara. Bueno, ¿qué quieres?",
+    "_english": {
+      "text": "b64d466f6eefe93d"
+    },
+    "literals": {
+      "script_text": {
+        "I want you to remove his curse.": "Quiero que le quites la maldición."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "744046201918621232",
+    "text": "Gracias por ayudar a mi viejo amigo Atriban, %PCName. Ya hasta volvió a su tienda de alquimia, como cuando todo era normal. Estaré en deuda contigo para siempre.",
+    "_english": {
+      "text": "abade0f8db111a9b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "7869102452635118850",
+    "text": "[El alfiq te mira con malicia, visiblemente disgustado por lo que hiciste. Luego se pone a lamerse la pata con energía, como para despacharte. Sigue sin querer hablar.]",
+    "_english": {
+      "text": "83b50dc2ca8764e1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "7967293471468918681",
+    "text": "Ay, no, qué terrible. No puedo quedarme convertido en shalk para siempre. ¿Qué voy a hacer?",
+    "_english": {
+      "text": "b22a5174ee729392"
+    },
+    "literals": {
+      "script_text": {
+        "Being a shalk might not be all that bad.": "Ser shalk quizá no sea tan malo.",
+        "I can't help you any further.": "No puedo ayudarte más.",
+        "If you don't want to be stuck as a shalk, I could just kill you.": "Si no quieres quedarte convertido en shalk, siempre puedo matarte."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "8440233202467731316",
+    "text": "Mátame. Líbrame de este suplicio de vida. Supongo que este es el fin.",
+    "_english": {
+      "text": "e4a29ce08b157689"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "907772582019119894",
+    "text": "[S'Khar-ra no te hace caso y se lame la pata.]",
+    "_english": {
+      "text": "075af146b33c0c17"
+    },
+    "literals": {
+      "script_text": {
+        "Urkhu: It looks like the Prince really enjoys himself here.": "Urkhu: Parece que el príncipe se divierte mucho aquí."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "921814231822629260",
+    "text": "S'Khar-ra es feliz en la Misión, ahora que nuestro personal le sirve todos los ratones que desea. Pero S'Khar-ra extraña sus días en las alcantarillas, cuando podía cazar los ratones él mismo. Y extraña a sus amigos de ojos rojos...",
+    "_english": {
+      "text": "e31d61ac9ff2740a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "93013935217029773",
+    "text": "Un favor, ¿eh? Tengo una idea. Maldición por maldición. A cambio de devolverle su forma al shalk, te maldeciré a ti. ¡Tú eliges! Bueno, la verdad es que no. Me gusta la idea. Ese shalk ya sufrió bastante. ¡Ahora te toca a ti!",
+    "_english": {
+      "text": "332c203c2f69b5d1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "95192835720161131",
+    "text": "Vete. S'Khar-ra tiene que cazar ratones.",
+    "_english": {
+      "text": "f5283dd57654df45"
+    },
+    "literals": {
+      "script_text": {
+        "Come with me, little friend. Let's go home.": "Ven conmigo, amiguito. Vámonos a casa."
+      }
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "Greeting 7",
+    "dialogue_type": "Greeting"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2469113239323485772",
+    "text": "Saludos, %PCName. %Name te da la bienvenida a la Misión de Elsweyr. Te ruego que disculpes el mal genio del príncipe Ji'Morashu-ri. Está preocupadísimo por su hermano S'Khar-ra. ¿Hay algo que el embajador %Name pueda hacer por ti?",
+    "_english": {
+      "text": "63f33da4e7ad89bc"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "31211240083107516563",
+    "text": "Da gusto volver a verte, %PCName.",
+    "_english": {
+      "text": "47e1ff6cd77a34a3"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "63779675412612801",
+    "text": "Saludos, %PCName. Siempre da gusto recibir en la Misión de Elsweyr a alguien que también es %PCRace. Te ruego que disculpes el mal genio del príncipe Ji'Morashu-ri. Está preocupadísimo por su hermano S'Khar-ra. ¿Hay algo que el embajador %Name pueda hacer por ti?",
+    "_english": {
+      "text": "0037a7eb6be257af"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "723321968111719569",
+    "text": "¿Qué quiere %PCName de %Name? Está demasiado preocupado por el pobre S'Khar-ra como para pensar en mucho más.",
+    "_english": {
+      "text": "b9ea701008e55333"
+    }
+  },
+  {
+    "type": "Dialogue",
     "id": "HH_WinCamonna",
     "dialogue_type": "Journal"
   },
@@ -26,6 +2343,842 @@
     "text": "El duque Dren me dijo que debo arrebatarle a su hermano Orvas Dren el control de la Camonna Tong antes de poder ser gran maestro de la Casa Hlaalu en algo más que de nombre. Si no lo mato, aliaré a la Casa Hlaalu con la Camonna Tong.",
     "_english": {
       "text": "3ba9b3d0b7d6aa7c"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "mabrigash",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "15824250112863030774",
+    "text": "Vaya, qué lástima. No quiero quedarme convertido en shalk para siempre, así que, si quieres ayudarme, aquí estoy.",
+    "_english": {
+      "text": "6f24b8964c1f7f05"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2444983226715882",
+    "text": "Solo espero que puedas deshacer esta maldición, %PCName. Atriban y yo somos amigos de toda la vida. Si lo logras, te daré todo lo que gané la semana pasada.",
+    "_english": {
+      "text": "3a18c07a09bf3d61"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2581993372251628392",
+    "text": "Debe de estar justo al noreste de aquí. Hay unos edificios en ruinas donde montó su campamento.",
+    "_english": {
+      "text": "fd2ecd9932ab0d6b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2607426966637116199",
+    "text": "¿Me ayudas a librarme de esta maldición? Puede que tengas que convencer a la mabrigash de que la deshaga. No será fácil, pero haré que te valga la pena, te lo prometo. Daría lo que fuera por volver a ser elfo.",
+    "_english": {
+      "text": "48e0aab68990f375"
+    },
+    "literals": {
+      "script_text": {
+        "No.": "No.",
+        "Yes, I'll help you.": "Sí, te ayudaré."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2823515209582415123",
+    "text": "Menos mal que me salvaste de esa bruja miserable. Me va a perseguir en sueños el resto de mi vida.",
+    "_english": {
+      "text": "4fdd59a4eabbb61e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "326241633040011240",
+    "text": "¿Que Atriban Deras se convirtió en shalk y cree que lo maldijo la mabrigash? Me cuesta creer que haya pasado algo así después de tanto tiempo. ¡Mi viejo amigo!",
+    "_english": {
+      "text": "6f80a722924a18c8"
+    },
+    "literals": {
+      "script_text": {
+        "Could you tell me more about the encounter?": "¿Podrías contarme más de ese encuentro?"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "385616808280923362",
+    "text": "Hace unos años viajaba por el camino del norte, la ruta que solía seguir mi caravana por entonces. De pronto apareció esa maldita mabrigash y atacó la caravana con sus esclavos bárbaros.",
+    "_english": {
+      "text": "1aface1b1a2e067f"
+    },
+    "literals": {
+      "script_text": {
+        "Continue": "Continúa."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "738262301818861",
+    "text": "Con los ojos de la mabrigash clavados en mí y sus esclavos cada vez más cerca, huir parecía imposible. Por suerte, Atriban andaba por ahí recogiendo ingredientes, y la distrajo justo el tiempo suficiente para que yo me alejara. Mientras huíamos, ella maldijo a Atriban y le gritó que se arrepentiría de aquel día. Le debo la vida, pero no puedo enfrentarme a la mabrigash: es demasiado fuerte. Solo espero que puedas deshacer esta maldición, %PCName. Si lo logras, te daré todo lo que gané la semana pasada.",
+    "_english": {
+      "text": "8c41de9f804fae42"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "84620307119338329",
+    "text": "Gracias. Tiene su campamento entre los edificios en ruinas que hay al noreste de Arvud, con algunos esclavos. Podrías intentar matarla, pero dudo que lo logres: las mabrigash son muy fuertes. También podrías convencerla, aunque tampoco creo que sea tarea fácil. Buena suerte, %PCName; la vas a necesitar.",
+    "_english": {
+      "text": "2818815482481958"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "S'Khar-ra",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1058530312246328077",
+    "text": "¿Trajiste contigo al príncipe S'Khar-ra? ¿No? ¡Entonces ve a buscarlo! ¡Podría estar en peligro de muerte!",
+    "_english": {
+      "text": "9e5ad9722319d534"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10684292041222622911",
+    "text": "Sí, me llevé al pequeño khajiita cuando lo vi cazando en las calles. ¡Míralo! Tiene el tamaño perfecto para meterse en las grietas y cazar las ratas de aquí abajo. Además, es feliz. No quiere irse.",
+    "_english": {
+      "text": "409d68be8be1da02"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10951113871787221374",
+    "text": "Me alegra que el gato, digo, Su Alteza, se quede aquí abajo con nosotros.",
+    "_english": {
+      "text": "63ae95c47e9d0043"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "123162145521966523",
+    "text": "Lo siento, pero %Name no ha visto que secuestraran a ningún khajiita. Deberías preguntarle a S'Varr o a Anjzhirra. S'Varr ronda por los callejones del barrio pobre, y Anjzhirra tiene una tienda en la plaza principal. Los dos conocen muy bien esta ciudad.",
+    "_english": {
+      "text": "bd53b5c522ffe3c2"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14468109141572730828",
+    "text": "Te agradecemos el empeño que pusiste en encontrarlo. Volverá; es solo cuestión de tiempo.",
+    "_english": {
+      "text": "f819d0e2abd67d4c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "151251820474154525",
+    "text": "¿Quieres llevarte a nuestro nuevo socio? ¿Por qué? Aquí está a gusto. Es el mejor cazarratas que he visto en mi vida.",
+    "_english": {
+      "text": "ff3cb5ac74f48c98"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "152407203232026707",
+    "text": "Un dunmer y un khajiita, ¿eh? Lo siento, no los he visto. ¿Ya buscaste en la ciudad? A lo mejor alguno de los khajiitas vio algo.",
+    "_english": {
+      "text": "ae0197752823744d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1624129552434528438",
+    "text": "Disculpa. %name no puede decirte nada más sobre el príncipe.",
+    "_english": {
+      "text": "b573e6eaf61679a0"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17923103171729022661",
+    "text": "Lamentarlo no sirve de nada. Si no puedes ayudar a Ji'Morashu-ri, vete.",
+    "_english": {
+      "text": "2bc5f4a44205c258"
+    },
+    "_note": "Answers button 2 of 35649494213111242 (\"I'm sorry to hear that.\"): \"Lamentarlo\" fits the button's sense whatever its verb; a quoted \"Lo siento\" might not match it."
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "189901951913499893",
+    "text": "Los dos lloramos a nuestro pequeño compañero cazador de ratas.",
+    "_english": {
+      "text": "c3c0b64696573647"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "19882125323199330206",
+    "text": "¿Buscas a un dunmer y a un khajiita? No he visto a nadie con esas señas. A lo mejor alguien de la ciudad vio algo. ¿Algún otro khajiita, quizá?",
+    "_english": {
+      "text": "94b1e18f82c2bb76"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2094234112514424985",
+    "text": "No quiero hablar de eso.",
+    "_english": {
+      "text": "f9117342d8437893"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2096614217552928762",
+    "text": "Hacemos un gran equipo. Me alegra que haya decidido quedarse con nosotros.",
+    "_english": {
+      "text": "344630e0e4479b3e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22688143391535317619",
+    "text": "Les ha tomado tanto gusto a estas alimañas... Ji'Morashu-ri teme que pronto tengamos aquí más carne de rata que azúcar lunar. ¡Quizá tengamos que contratar a los amigos cazarratas de mi hermano para que nos la traigan!",
+    "_english": {
+      "text": "30308b114e340870"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2302173114752647",
+    "text": "¡Este gato es increíble! En cuanto lo vi cazando en la calle supe que era un cazador de ratas nato, así que decidí ayudarlo a aprovechar su talento. ¡Esta semana atrapamos el triple de alimañas que la anterior! Muchas se las come él, pero aun así la cuenta impresiona bastante.",
+    "_english": {
+      "text": "100107f7722e3724"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2318321511280410863",
+    "text": "S'Khar-ra es el hermano mayor del príncipe Ji'Morashu-ri. Hace poco, un dunmer se lo llevó delante de nuestras narices. %Name sospecha que la Casa Hlaalu está detrás de esto. Las negociaciones con ellos han sido difíciles, y a %Name no le extrañaría que hubieran tomado como rehén al príncipe S'Khar-ra para tener con qué presionarnos.",
+    "_english": {
+      "text": "2dee6318e142e83e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "234812472937917571",
+    "text": "Ah, ¿ese gato que anda con los cazarratas? La verdad, esa cosita me pone los nervios de punta. Sobre todo cuando se pone a arañar las paredes con esas garritas.",
+    "_english": {
+      "text": "30dd9625cefd636e"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2419227122667823464",
+    "text": "%Name no sabe nada más de ese alfiq ni de lo que le pasó.",
+    "_english": {
+      "text": "c8956869b18bc526"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "246356274352912642",
+    "text": "¿El príncipe S'Khar-ra? En la misión todos están preocupados, también %Name. Hemos oído que lo secuestró un espía de los Hlaalu. %Name te aconseja preguntar por él en Vieja Ebonheart. Y pregúntale a algún khajiita: los nuestros se cuidan unos a otros en esta tierra tan extraña.",
+    "_english": {
+      "text": "3a41414499b316e0"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25184160052405418586",
+    "text": "¿Harías esto por nosotros? Ji'Morashu-ri y los demás de la Misión estarían en deuda contigo. Ya dimos parte a la capitana Maurrisha, en el puesto de mando de la Legión Imperial en la ciudad, pero actúa con demasiada lentitud. Quizá tú te muevas con más presteza. ¡Pregunta por ahí en Vieja Ebonheart y ven a contarle a Ji'Morashu-ri lo que averigües, %PCName!",
+    "_english": {
+      "text": "35607acc4096af96"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25838326851206618923",
+    "text": "Sí, nuestro pequeño socio era un buen cazarratas. Sigo disgustado porque nos lo quitaste.",
+    "_english": {
+      "text": "d4d8066a81f6519f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "26160327503205526206",
+    "text": "¿Un dunmer y un khajiita? Sí, %Name los vio. Fue allá en los muelles: el dunmer se metía en las aguas bajas cargando al alfiq. %name no sabe qué hacían ahí abajo, pero no vio ninguna barca.",
+    "_english": {
+      "text": "298ff01a552c3915"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2690057241724911764",
+    "text": "%Name te ha ayudado en todo lo que ha podido. ¿Ya les preguntaste a S'Varr y a Anjzhirra?",
+    "_english": {
+      "text": "86dec972cd4bd1ca"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27224230002575127226",
+    "text": "¡Qué calamidad! ¡Qué deshonra para esta misión! Deja a Ji'Morashu-ri con su dolor, %PCClass. ¡Hará responsable al palacio de no haber sabido proteger a sus nobles embajadores!",
+    "_english": {
+      "text": "6846bbb1c57b87fe"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "286967561309419936",
+    "text": "%Name sí vio a un dunmer que se metía en las aguas bajas cargando a un khajiita, un alfiq. A %Name le da vergüenza, pero %Name no intentó ayudar.",
+    "_english": {
+      "text": "238ac5da5eb6b077"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2919911203873529896",
+    "text": "Les ha tomado tanto gusto a estas alimañas... Ji'Morashu-ri teme que pronto tengamos aquí más carne de rata que azúcar lunar.",
+    "_english": {
+      "text": "e7fc5aac8028a282"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "29765325260318249",
+    "text": "Urkhu no quiere hablar de eso, %PCName. ¡Qué pérdida!",
+    "_english": {
+      "text": "b7cf39d8fb855ef8"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2981148261344316976",
+    "text": "Parece que al príncipe le encanta estar aquí. A Urkhu lo mandaron a traerlo de vuelta a toda costa, pero no contábamos con que él no quisiera regresar. Si no encuentras la manera de convencerlo de volver a casa, al menos puedes decirle al príncipe Ji'Morashu-ri dónde está.",
+    "_english": {
+      "text": "378727d75b38969f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2994316944132463419",
+    "text": "Me alegra que por fin se haya ido.",
+    "_english": {
+      "text": "cb0780bb6f3053f9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "30381199072003027186",
+    "text": "Ya le dije a Rothur que no íbamos a poder quedarnos con el pequeño príncipe. Y qué buen cazador de ratas era. ¿Crees que a alguno de los otros khajiitas le interesaría el trabajo de cazarratas?",
+    "_english": {
+      "text": "b8a0ae4757f5d8e6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "331118773319088799",
+    "text": "Te agradecemos tu ayuda, %PCName.",
+    "_english": {
+      "text": "3321dcb4fb03401f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "35649494213111242",
+    "text": "Sí, secuestraron al hermano de Ji'Morashu-ri, el príncipe S'Khar-ra, en plena noche. Nuestros guardias no lograron atrapar al raptor, y ahora el pobre S'Khar-ra seguramente corre grave peligro. Lo único que sabemos es que el culpable es un dunmer. ¡Ojalá no sea un esclavista o, los dioses no lo quieran, un agente de la Casa Hlaalu!",
+    "_english": {
+      "text": "30f4749ffdc02d87"
+    },
+    "literals": {
+      "script_text": {
+        "I can find your missing brother.": "Puedo encontrar a tu hermano desaparecido.",
+        "I'm sorry to hear that.": "Lamento oírlo."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "455528728275415778",
+    "text": "¿Un dunmer y un khajiita? No, que yo sepa, no. Pero en los muelles hay mucho movimiento, y no podemos estar pendientes de todo el que va y viene.",
+    "_english": {
+      "text": "e79f04c5e0e94e85"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "510920194244615997",
+    "text": "¡Ni me hables de él, %PCClass! Era el mejor compañero que un cazarratas podría desear.",
+    "_english": {
+      "text": "4ea012092290dead"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "6467281041413425774",
+    "text": "¡¿Ese dunmer espantoso se metió al agua cargando al príncipe?! Entonces hay que esperar lo peor. Aunque... quizá aún haya esperanza. Ji'Morashu-ri cree que las alcantarillas de la ciudad desembocan en los muelles. Tal vez tengan al hermano de Ji'Morashu-ri encerrado en los canales bajo Vieja Ebonheart. ¡Pobre S'Khar-ra! Si está ahí abajo, tienes que encontrarlo y traerlo de vuelta antes de que le pase algo malo.",
+    "_english": {
+      "text": "28539d8827a724c0"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "693304462112312756",
+    "text": "%Name ya te contó todo lo que sabe. Espera que ese khajiita esté a salvo.",
+    "_english": {
+      "text": "fb1c6a30bc109cb3"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "7190199001700912257",
+    "text": "¡¿Qué?! ¿Ya mataron al hermano de Ji'Morashu-ri en las alcantarillas? ¡Qué calamidad! Ay, Ji'Morashu-ri nunca debió perderlo de vista. Deja a Ji'Morashu-ri con su dolor, %PCClass. ¡Ji'Morashu-ri hará responsable al palacio de no haber sabido proteger a sus nobles embajadores!",
+    "_english": {
+      "text": "8dacd98add4fac33"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "74351125984013711",
+    "text": "El príncipe tiene derecho a pasar el tiempo como le plazca, aunque Urkhu no pueda más que negar con la cabeza. Al menos no lo secuestró la Casa Hlaalu.",
+    "_english": {
+      "text": "a26ab742f6810c0a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "75363126030125772",
+    "text": "¿Encontraste al hermano de Ji'Morashu-ri? ¡Esa sí que es una buena noticia! Pero ¿dónde está S'Khar-ra? ¿De cazarratas? ¿Él? Ah, está bien. Cuando se le mete un capricho así, ni siquiera su hermano podrá quitárselo de la cabeza. Al menos sabemos dónde está el príncipe, y que no cayó en manos de nuestros enemigos. Tarde o temprano S'Khar-ra se aburrirá de su nuevo oficio y volverá. Toma. Ji'Morashu-ri quiere darte una muestra de su gratitud.",
+    "_english": {
+      "text": "ea2fe1d3982b4a1a"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "8167280562616021589",
+    "text": "¡No pudimos hacer mejor adquisición! Ese gato es un cazador nato y, la verdad, le hemos tomado mucho cariño. A veces hasta parece que nos habla con esos ruiditos tan graciosos que hace.",
+    "_english": {
+      "text": "44835cf58ba03a56"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "85725881610428650",
+    "text": "Honras a tu pueblo, %PCRace. En tierra extranjera conviene que nos ayudemos unos a otros. Ya dimos parte a la capitana Maurrisha, en el puesto de mando de la Legión Imperial en la ciudad, pero actúa con demasiada lentitud. Quizá tú te muevas con más presteza. ¡Pregunta por ahí en Vieja Ebonheart y ven a contarle a Ji'Morashu-ri lo que averigües, %PCName!",
+    "_english": {
+      "text": "348308169d29cbc2"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "8730125592511514429",
+    "text": "¿Hablas del príncipe desaparecido de la Misión de Elsweyr? Estamos atentos, pero a menos que nos lleguen noticias nuevas de la Torre de Ébano, no podemos hacer nada más. Si quieres investigar por tu cuenta, %Name te sugiere preguntarles a S'Varr o a Anjzhirra. A S'Varr lo encontrarás merodeando por algún callejón. Anjzhirra tiene una tienda en la plaza principal. Los dos saben mucho de la ciudad, sobre todo si se trata de otros khajiitas.",
+    "_english": {
+      "text": "23b0f7258c3960d1"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "873239062869518280",
+    "text": "Qué bueno que el príncipe ya esté de vuelta donde debe estar.",
+    "_english": {
+      "text": "8cbd0254a5e7eb46"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "879343773074920622",
+    "text": "Por favor, %PCName, no me eches sal en la herida. ¡Qué tragedia!",
+    "_english": {
+      "text": "78d6609164a04f2b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "925825415192663837",
+    "text": "¿Un dunmer y un khajiita? Sí, %Name los vio. A %Name le sorprendió ver a un alfiq en Ebonheart. Los vio abajo, en el puerto. El dunmer llevaba al khajiita en brazos y se adentraba con él en las aguas poco profundas que rodean los muelles. Muy raro. Pero al alfiq no parecía molestarle, así que %Name no le dio más vueltas.",
+    "_english": {
+      "text": "3676d5034ab4060b"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "shalk",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "10957269151385014758",
+    "text": "Ahora se siente muy distinto mover los brazos y las piernas. Y hablar, también. El tiempo que pasé convertido en shalk me cambió por completo.",
+    "_english": {
+      "text": "d318efc212c42c8f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "17950111592953624697",
+    "text": "A menos que... ¡Esa maldita mabrigash me echó algún hechizo! Fue hace mucho tiempo. Tuve que librar a mi amigo Llaals de las garras de una mabrigash. La mabrigash se enfureció y me gritó que me arrepentiría. Pasé un mes entero asustado, pero como no pasó nada, lo olvidé. Ya pasó mucho tiempo, pero es la única que pudo hacerme esto. ¡Argh, esta bruja me condenó a esta vida! Hasta la muerte sería mejor que esto.",
+    "_english": {
+      "text": "99540fa7306f81f8"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "20628238091306122292",
+    "text": "Está bien, creo que podrías ayudarme. Me- me desperté convertido en shalk de la noche a la mañana. Hasta hace poco, todo era normal. Y un día, de repente, amanecí así. No sé por qué alguien me haría esto. Es una sensación horrible. Tan solo caminar, coordinar todas estas patas, ya es dificilísimo. La verdad, no he hecho enojar a nadie capaz de algo así.",
+    "_english": {
+      "text": "1d3c006623df21a9"
+    },
+    "literals": {
+      "script_text": {
+        "Continue": "Continúa."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "291031326883922844",
+    "text": "¡No miento! Me convertí en shalk y luego volví a ser el de antes. No sé cómo pasó. Ahora lo recuerdo todo borroso, pero te juro que es verdad.",
+    "_english": {
+      "text": "9253044a9c34d24b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "321482724243721921",
+    "text": "Sí, soy un shalk. No me siento cómodo hablando mucho de eso con alguien a quien apenas conozco.",
+    "_english": {
+      "text": "a718586c8af31d1c"
+    },
+    "literals": {
+      "script_text": {
+        "You can trust me, I am only here to help you.": "Puedes confiar en mí. Solo vine a ayudarte."
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "4996250751588122057",
+    "text": "Sí, soy un shalk. ¿Podrías ayudarme ahora mismo con lo de la mabrigash?",
+    "_english": {
+      "text": "def3069bedb3630c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "91001487710156688",
+    "text": "Ser un shalk es rarísimo. Las patas, el cuerpo... todo me resulta incómodo.",
+    "_english": {
+      "text": "5063f65bf64ca656"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "TR_m3_OE_AbductedAmbassador",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "12218142162633918591",
+    "text": "La capitana Maurrisha, de la guardia de Vieja Ebonheart, me dijo que no tenía pistas nuevas sobre el caso del príncipe desaparecido, pero me sugirió que hablara con Anjzhirra o con S'Varr en la ciudad.",
+    "_english": {
+      "text": "12215c6e98cf5d22"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "13476172209015887",
+    "text": "Me contaron que habían visto a un dunmer en los muelles meterse en el agua con un khajiita alfiq a cuestas.",
+    "_english": {
+      "text": "042c72e1a5a68100"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14559205212211815770",
+    "text": "Encontré a S'Khar-ra en el sector este del alcantarillado de Vieja Ebonheart, junto con dos dunmer y Urkhu Garras-de-Hierro. Urkhu, uno de los servidores del príncipe Ji'Morashu-ri, me contó que había seguido mis pasos y que logró dar con el alfiq desaparecido antes que yo.",
+    "_english": {
+      "text": "0d38e44dd899dca0"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1683575651118319410",
+    "text": "El príncipe Ji'Morashu-ri está muerto.",
+    "_english": {
+      "text": "ad76c846726783d4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1802712632725223602",
+    "text": "El príncipe Ji'Morashu-ri me pidió que buscara a su hermano en las alcantarillas que hay bajo Vieja Ebonheart. Cree que hay una entrada a las alcantarillas en los muelles, y que quizá fue por ahí por donde vieron al dunmer llevarse a su hermano.",
+    "_english": {
+      "text": "f9d8fc53fb62511f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25010545517524421",
+    "text": "S'Khar-ra aceptó volver conmigo a la Misión de Elsweyr.",
+    "_english": {
+      "text": "e58c422fb4ef752b"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27695229852586410717",
+    "text": "Secuestraron al príncipe S'Khar-ra, uno de los embajadores de la Misión de Elsweyr. Su hermano menor, el príncipe Ji'Morashu-ri, teme lo peor. Me dijo que la única pista que tenían era que el culpable era un dunmer, y me sugirió preguntar en Vieja Ebonheart por cualquier señal de dónde podrían tener retenido a su hermano.",
+    "_english": {
+      "text": "aa642494040e6722"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "281125343406427459",
+    "text": "El príncipe de las ratas",
+    "_english": {
+      "text": "1edd253581d1774c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "35522365695107109",
+    "text": "Informé al príncipe Ji'Morashu-ri del paradero del príncipe desaparecido, y me dio algo de oro como recompensa.",
+    "_english": {
+      "text": "081882ca4241bb9c"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "512297151268521873",
+    "text": "Encontré al príncipe desaparecido, pero no quiere volver a la Misión de Elsweyr.",
+    "_english": {
+      "text": "a2e5cc360103d2f5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "6073219952052916575",
+    "text": "S'Khar-ra está muerto.",
+    "_english": {
+      "text": "8d63214eabf701af"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "6541231451379316236",
+    "text": "El príncipe Ji'Morashu-ri me agradeció mucho que le devolviera a su hermano sano y salvo. Me dio un amuleto y oro como recompensa.",
+    "_english": {
+      "text": "d1d326b3f833d2d4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "757219655167234722",
+    "text": "Maté a los captores del príncipe S'Khar-ra.",
+    "_english": {
+      "text": "374d1c64ff389cf1"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "TR_m4_Arv_Metamorphosis",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1268897982533229549",
+    "text": "Convencí a Atriban Deras de pasar el resto de su vida como shalk, en plena naturaleza.",
+    "_english": {
+      "text": "9a82102b988c1ba0"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "138443097836477116",
+    "text": "Logré convencer a la mabrigash Ashvubabi Bishmalkit de que le quitara la maldición a Atriban.",
+    "_english": {
+      "text": "18cdf396118180e3"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1630878331700216555",
+    "text": "No logré convencer a la mabrigash Ashvubabi Bishmalkit de que le quitara la maldición a Atriban.",
+    "_english": {
+      "text": "0dbc24d086dd074d"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1660430328295353794",
+    "text": "Atriban Deras me dijo que lo matara para librarse de su forma de shalk.",
+    "_english": {
+      "text": "aee0ee04a0a77071"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "19809173441264816396",
+    "text": "Encontré a Atriban Deras convertido en shalk en su casa cerrada con llave.",
+    "_english": {
+      "text": "27927880691df0b9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2093560482859421164",
+    "text": "Atriban Deras cree que lo maldijo una mabrigash a la que hizo enojar hace mucho tiempo. Me pidió que le quitara la maldición, ya sea convenciendo a la mabrigash o matándola. Acepté. El campamento de la mabrigash está en las ruinas al noreste de Arvud.",
+    "_english": {
+      "text": "aa252ab9b33be373"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "221933791616516385",
+    "text": "Atriban Deras, un alquimista de Arvud, ha desaparecido de su tienda de alquimia. Su amigo Llaals Sathrobar me pidió que lo buscara. La puerta de la casa de Atriban está cerrada con llave, pero quizá encuentre algo en la tienda del piso de arriba.",
+    "_english": {
+      "text": "57aaaadfef1679c9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "23412246971353929911",
+    "text": "Maté a Atriban Deras en su forma de shalk.",
+    "_english": {
+      "text": "ba15392034d84be5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27140307582293728064",
+    "text": "Acepté cargar con una maldición de la mabrigash Ashvubabi Bishmalkit para que Atriban Deras volviera a ser un mer.",
+    "_english": {
+      "text": "f84316e3d8bb8631"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2905619658221663336",
+    "text": "Maté a la mabrigash Ashvubabi Bishmalkit.",
+    "_english": {
+      "text": "c83e9edea80c90e4"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "54489856238864544",
+    "text": "La metamorfosis de Atriban",
+    "_english": {
+      "text": "1c9e9169ffc79c6f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "771215063125211672",
+    "text": "Atriban Deras me dio las gracias por devolverle su forma de elfo oscuro. Como recompensa, me dio la espada con la que había ahuyentado a la mabrigash y algunas pociones.",
+    "_english": {
+      "text": "2a2cd8a6f6d7f95c"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "TR_m4_Arv_Metamorphosis_a",
+    "dialogue_type": "Journal"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "1882019086118473909",
+    "text": "La metamorfosis de Atriban",
+    "_english": {
+      "text": "1c9e9169ffc79c6f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27714122872578121040",
+    "text": "Soñé que me alcanzaba un hechizo de aquella mabrigash, Ashvubabi Bishmalkit. Al despertar, comprendí que me había maldecido cuando traté de convencerla de que le quitara la maldición a Atriban Deras, y que ahora se manifestaba su efecto.",
+    "_english": {
+      "text": "9e12b0775c3bcec4"
+    }
+  },
+  {
+    "type": "Dialogue",
+    "id": "últimos rumores",
+    "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "15068307021453210841",
+    "text": "Parece que Atriban Deras va a vivir en plena naturaleza. No es lo peor que podría pasar.",
+    "_english": {
+      "text": "d6771385bbdbd355"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "176603262287729119",
+    "text": "¡Ya volvió Atriban Deras! Gracias por ayudarlo, forastero.",
+    "_english": {
+      "text": "874081def3c405f7"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "19935154196672920",
+    "text": "Parece que Atriban Deras desapareció para siempre. Qué lástima. Sin un alquimista, seguro que a nuestro pueblo le esperan malos tiempos.",
+    "_english": {
+      "text": "f32e072af2f8464f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "22318140251944417288",
+    "text": "¡Ji'Morashu-ri no tiene tiempo para rumores! ¡Y menos ahora, con su querido hermano S'Khar-ra desaparecido!",
+    "_english": {
+      "text": "c4834ff95a140fcc"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "2584730797181446191",
+    "text": "Por lo visto, encontraron a ese príncipe khajiita desaparecido. Estaba abajo en las alcantarillas con unos cazarratas. Los nobles hacen cosas que no hay quien entienda.",
+    "_english": {
+      "text": "038a94e2e44cc8e5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27186963130188590",
+    "text": "Atriban Deras, que estaba desaparecido, volvió de milagro. Hay quien dice que a lo mejor quedó un poco mal de la cabeza, porque no deja de repetir que se convirtió en un shalk y que luego recuperó su forma.",
+    "_english": {
+      "text": "ff2f8a7754e392fe"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "27232290541765710242",
+    "text": "Hace tiempo que Atriban Deras, el alquimista y un buen amigo mío, no aparece por su tienda. ¿Estará enfermo?",
+    "_english": {
+      "text": "559fefb58f0b5c0f"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3086731080236724723",
+    "text": "Hace tiempo que Atriban Deras, el alquimista, no aparece por su tienda. Todos se preguntan si estará enfermo.",
+    "_english": {
+      "text": "ab5514451c48f3a6"
     }
   }
 ]

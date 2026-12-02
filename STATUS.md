@@ -16,11 +16,9 @@ commit subject ends in its `RUN-A###` token.
 Every ROADMAP.md pass is closed, as is the engine UI track (DEC-0145,
 DEC-0147). Every spoken line, Say clip and video line is voiced in
 Spanish or skipped with a reason (`just voice-ui`).
-Release 0.0.9 is the current one: on 2026-11-13 it went up on GitHub
-(tag `v0.0.9`). The owner uploads it
+Release 0.0.9 (tag `v0.0.9`) is the current one. The owner uploads it
 to Nexus Mods (https://www.nexusmods.com/morrowind/mods/60800), the core
-zip as the main file and the two mod zips as optional files, and pastes
-in the new description. Every layer shares one version (TOOL-0532).
+zip as the main file and the mod zips as optional files. Every layer shares one version (TOOL-0532).
 Read "Open owner calls" first.
 
 A run goes through `just run` (TOOL-0345). Books take the combined brief
@@ -134,9 +132,9 @@ C16's changed records are applied (RUN-A438). Held: Factions' line
 id of its topic "The Boss". Factions' infos 1291293512183729376 and
 12115267113129031325 repeat the "named Nerevarine by four Ashlander
 tribes" lines and take their Spanish; Mainland's line 1926829338197431587
-takes Factions' term `foundling.tribe`. The "Obainat" links of
-6591144992537117246 and 28489239331556417029 wait for Factions' lines of
-that topic. TD's and Factions' Brown Books share
+takes Factions' term `foundling.tribe`. RUN-A438 left out the "Obainat"
+link rows of Factions' 6591144992537117246, its female twin and
+28489239331556417029. TD's and Factions' Brown Books share
 their Spanish: edit both. Topics "Boethiah's Spine", "Othreleth Woods"
 and "Coronati Basin" wait for rows with their TD terms' names. TD's region
 names show in English: it has no cell-names table.
@@ -148,10 +146,12 @@ Blades "Cuchillas Vyper", Fighting Chance "Dar Pelea", Shrine of
 Hindsight "Santuario de la retrospección"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 
-C17's pilot has not started; its brief,
-`docs/briefs/20261201-c17-dialogue-pilot-brief.md`, holds the selection.
-First: the journal-less lines of its speakers (D8). Not
-built: D8's unit plan and coverage proof. Its `bebida` link rows are stale
+C17's pilot is applied (RUN-A439;
+`docs/briefs/20261201-c17-dialogue-pilot-brief.md`): 20 a chunk cost
+$23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
+$4-5k for 63,208 lines, before journals, books, D8 and reruns. First:
+its speakers' 14+ journal-less lines (D8). Not built: D8's unit
+plan and coverage proof. Its `bebida` link rows are stale
 until a "drink" line ships. The topic pass declares what linkmap then
 lists: undeclared bebida, ciudad alta, Narsis, Cathay-raht and melena;
 not-carried, "good" first. "The city above" in 1113887382136313904 and
@@ -200,13 +200,17 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
+- **Tag questions** (DEC-0049; RUN-A439): 69 core and 6 pfp lines open
+  "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.
+  About 23, "¿Ah, sí?" or "¿Ah, no?", need the owner. Core's spell-allow
+  rows Hmph, hmph and Hmpf contradict DEC-0572.
+
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
   Caius never offers his orders. Fixed in the tree: the id is "órdenes",
   the ship topic is "Columbrete-Élfico", and two Bloodmoon lines carry
-  `@Órdenes#`. The owner saw Caius offer the topic in OpenMW on a new
-  game, by the journal stage and by handing him the package; 0.0.10
-  carries the fix. Not checked: what a 0.0.9 save that already learned
+  `@Órdenes#`. The owner saw Caius offer it on a new game; 0.0.10 carries
+  the fix. Not checked: what a 0.0.9 save that already learned
   "Órdenes" does with the new id.
 
 - **Engine comparison check** (2026-11-13; plan/261113-1855, TOOL-0641).
@@ -235,9 +239,8 @@ earlier owner call go to the owner.
   object ids everywhere, which no layer translates.
 
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
-  from 0.0.7 or earlier break under the next release: doors in visited
-  places fail and the HUD freezes. The owner chose no note in `LEEME.txt`
-  or the release notes, since nobody uses the mod yet. Reopen if a player
+  from 0.0.7 or earlier break under the next release (doors, HUD). The
+  owner chose no note: nobody uses the mod yet. Reopen if a player
   reports a broken old save.
 
 - **Official GOTY plugins** (owner, 2026-11-12; plan

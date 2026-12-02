@@ -3726,7 +3726,41 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "token.object",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "164548216201741720",
+          "field": "text",
+          "topic": "greeting 1",
+          "reason": "\"a token of appreciation\" is a gift's sense, not the object Token (RUN-A439)"
+        },
+        {
+          "term_id": "token.object",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "6387580791311138",
+          "field": "text",
+          "topic": "greeting 1",
+          "reason": "\"a token of appreciation\" is a gift's sense, not the object Token (RUN-A439)"
+        },
+        {
+          "term_id": "token.object",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "75363126030125772",
+          "field": "text",
+          "topic": "s'khar-ra",
+          "reason": "\"a token of appreciation\" is a gift's sense, not the object Token (RUN-A439)"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -5942,7 +5976,30 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "holding.enchantment",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "27224230002575127226",
+          "field": "text",
+          "topic": "s'khar-ra",
+          "reason": "\"holding the palace responsible\" is the verb, not the enchantment (RUN-A439)"
+        },
+        {
+          "term_id": "holding.enchantment",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "7190199001700912257",
+          "field": "text",
+          "topic": "s'khar-ra",
+          "reason": "\"holding the palace responsible\" is the verb, not the enchantment (RUN-A439)"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
@@ -19053,7 +19110,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "member.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "835420655118147447",
+          "field": "text",
+          "topic": "camas",
+          "reason": "\"a member of House Indoril\" is membership, not the rank title (RUN-A439)"
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },
