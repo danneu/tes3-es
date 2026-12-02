@@ -172,6 +172,14 @@ class Side:
         self.responses.setdefault(engine_fold(tid), []).append(who)
         self._compatible.clear()
 
+    def answered_by(self, responses: dict[str, list[Speaker]]) -> "Side":
+        """This side's topics and forms with other `responses`
+        (`responses_of`); the two share the trie."""
+        out = Side()
+        out.names, out.forms, out._trie = self.names, self.forms, self.trie()
+        out.responses = responses
+        return out
+
     def trie(self) -> protect.Trie:
         if self._trie is None:
             self._trie = protect.build_trie(self.names.values())
@@ -338,6 +346,22 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                                       align.sex_copy_of(rec, before, before_prev) or ""))
                 before_prev, before = before, rec
     return side, lines, es_topics, dead
+
+
+def responses_of(files: Iterable[list[Record]]) -> dict[str, list[Speaker]]:
+    """Each live topic's responses' filters (`Side.responses`), from records
+    in `scan_spanish_files`' shape: a Dialogue record, then its INFOs."""
+    out: dict[str, list[Speaker]] = {}
+    for records in files:
+        current: str | None = None
+        for rec in records:
+            t = rec.get("type")
+            if t == "Dialogue":
+                live = rec.get("dialogue_type") == "Topic" and not align.deleted(rec)
+                current = engine_fold(str(rec.get("id") or "")) if live else None
+            elif t == "DialogueInfo" and current is not None and not align.deleted(rec):
+                out.setdefault(current, []).append(topic_collisions.speaker(rec))
+    return out
 
 
 def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str],

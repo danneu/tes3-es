@@ -269,10 +269,21 @@ class Tree:
     en_topics: list[align.Topic]
     es_topics: list[align.Topic]
     dead: set[int]
+    # `spanish` as it will be once a draft's lines have their Spanish
+    # (`draft_files`); None when the game is no draft's.
+    waiting: topic_graph.Side | None = None
 
     def paired(self, topic_es: str) -> set[str]:
         """The English topics (engine_fold) one Spanish topic translates."""
         return {engine_fold(n) for n in self.en_of.get(topic_es, [topic_es])}
+
+    def links(self, view: View, topic: str) -> bool:
+        """Whether the view's line links `topic`, or will once the lines
+        that answer it have their Spanish (`waiting`). Only a declared link
+        asks the second: the game links what it links today, so an
+        undeclared link waits for the line that makes it."""
+        return topic in view.es_links or (
+            self.waiting is not None and topic in spanish_links(view.line, self.waiting))
 
 
 # The lowercased word a match sits in: the match, run on to the end of the
@@ -449,14 +460,16 @@ class GameEnglish:
 def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     en_files: Iterable[list[Record]], es_files: Iterable[list[Record]],
                     registry: "Registry | None", game: GameEnglish | None = None,
-                    twins: dict[str, str] | None = None) -> Tree:
+                    twins: dict[str, str] | None = None,
+                    answers: Iterable[list[Record]] | None = None) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
     phrase forms it reads). Each line's English is the aligned table's, or
     `game`'s when given (a mod layer's game); `aligned` still names the
     speaker-sex copies, and `twins` the female twins a mod layer splits
-    (`twin_owners`)."""
+    (`twin_owners`). `answers`, when given, says who will answer each
+    topic (`Tree.waiting`)."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
@@ -468,7 +481,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     reused = reused_ids(lines)
 
     tree = Tree(english, spanish, lines, [], en_of, es_of, en_topics, es_topics,
-                dead)
+                dead, None if answers is None
+                else spanish.answered_by(topic_graph.responses_of(answers)))
     for line in lines:
         if not line.text:
             continue
@@ -576,7 +590,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # 1. every intentional link is reachable
         for topic, row in intent.items():
             manifest.use(row)
-            if topic not in view.es_links:
+            if not tree.links(view, topic):
                 problems.append(Problem("unreachable", view, row.topic, "",
                                         why_unreachable(tree, view, topic)))
             elif (view.en_text is not None and not row.note
@@ -1464,6 +1478,8 @@ class ModGame:
     twins: dict[str, str]                                # `twin_owners` of the chain
     pairs: dict[tuple[str, str], tuple[str, str]]        # `GameEnglish.pairs`
     repeats: list[Row] = field(default_factory=list)     # `Layered.repeats`
+    # The game of `draft_files`, which says who will answer each topic.
+    answers: list[list[Record]] | None = None
 
 
 def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Record]:
@@ -1488,11 +1504,58 @@ def ancestry_registry(maps: "Maps") -> "Registry":
                     + list(maps.own_registry.rows), maps.registry.path)
 
 
-def mod_game(layer: str) -> ModGame:
-    """The inputs of `learnable` and `check` for a mod layer (`ModGame`)."""
+def draft_files(layer: str, maps: "Maps", placed: list[Record]) -> list["merge.File"] | None:
+    """The Spanish game's content list with each draft's placed plugin
+    (tools/mods/generate.py#Generated.placed) in place of its built or
+    shipped one, the layer's (`placed`) and any mod ancestor's: who answers
+    each topic once every line has its Spanish, as the batch that writes
+    the links reads it (`mod_spoken`). A draft build refuses each line
+    still without Spanish, so a topic whose answers all wait for theirs
+    has no response in the built game. None when no layer of the ancestry
+    is a draft."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.checks.load_order import plugin_file  # noqa: E402
-    from tools.mods import generate, merge, source as mod_source  # noqa: E402
+    from tools.mods import generate, merge  # noqa: E402
+    layout = layout_tree()
+    if layout.draft_of(layer) is None:
+        return None
+    files = list(maps.english_files)
+    at = 0
+    for item in layout.ancestry(maps.parent):
+        count = len(layout.plugin_dirs(item.id)) + (item.overlay is not None)
+        files += maps.parent_files[at:at + count]
+        at += count
+        if item.overlay is not None and item.draft:
+            records = generate.read_placed(layout, item.id, world=False)
+            files[-1] = merge.File(item.overlay, header_masters(records),
+                                   [r for r in records if r.get("type") not in ("Header", "TES3")])
+    return files + [plugin_file(str(layout.layer(layer).mod), placed)]
+
+
+def merged(*orders: list["merge.File"]) -> list["merge.State"]:
+    """`merge.load` of each content list, their shared first files (the
+    same objects) loaded once and branched (`merge.Merge.copy`)."""
+    from tools.mods import merge  # noqa: E402
+    shared = 0
+    while all(len(order) > shared and order[shared] is orders[0][shared] for order in orders):
+        shared += 1
+    base = merge.Merge()
+    for content in orders[0][:shared]:
+        base.add(content)
+    out: list[merge.State] = []
+    for order in orders:
+        branch = base.copy()
+        for content in order[shared:]:
+            branch.add(content)
+        out.append(branch.done())
+    return out
+
+
+def mod_game(layer: str, answers: bool = False) -> ModGame:
+    """The inputs of `learnable` and `check` for a mod layer (`ModGame`),
+    and who answers each topic (`draft_files`) when `answers`."""
+    from tools.checks.load_order import plugin_file  # noqa: E402
+    from tools.mods import generate, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
     layout = layout_tree()
     maps = Maps(layout, layer, world=False)
@@ -1500,12 +1563,15 @@ def mod_game(layer: str) -> ModGame:
     source = mod_source.load(layout, layer, world=False)
     mod = plugin_file(source.pin.file, source.records)
     name = str(layout.layer(layer).mod)
-    english = merge.load(maps.english_files + [mod])
-    spanish = merge.load(maps.english_files + maps.parent_files
-                         + [plugin_file(name, generate.read_built(layout, layer, world=False))])
+    placed = generate.read_placed(layout, layer, world=False)
+    orders = [maps.english_files + [mod],
+              maps.english_files + maps.parent_files
+              + [plugin_file(name, generate.read_built(layout, layer, world=False))]]
+    waiting = draft_files(layer, maps, placed) if answers else None
+    states = merged(*orders, *([waiting] if waiting is not None else []))
+    english, spanish = states[0], states[1]
     strings = generate.read_strings(layout, layer)
-    rows, _own = layer_manifest(layer, parent, strings,
-                                generate.read_placed(layout, layer, world=False))
+    rows, _own = layer_manifest(layer, parent, strings, placed)
     twins: dict[str, str] = {}
     for item in layout.ancestry(layer):
         if item.mod is not None:
@@ -1519,7 +1585,8 @@ def mod_game(layer: str) -> ModGame:
                    [str(d) for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)],
                    [str(layout.english(m)) for m in maps.masters],
                    ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
-                   twins, maps.info_back, rows.repeats)
+                   twins, maps.info_back, rows.repeats,
+                   [game_records(states[2])] if waiting is not None else None)
 
 
 @dataclass
@@ -1582,9 +1649,10 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     game with the mod has it (`GameEnglish`), so a new English topic in a
     parent's line is one too. Only the layer's own rows can be stale: a
     parent's row the game leaves unused is the parent's run's to judge.
-    A mod whose pin holds no Dialogue record leaves the parent's game,
-    which the parent's run judges, so every own row is stale and no game
-    is loaded."""
+    On a draft, a declared link is reachable when it will be once its
+    topic's answers have their Spanish (`Tree.links`). A mod whose pin
+    holds no Dialogue record leaves the parent's game, which the parent's
+    run judges, so every own row is stale and no game is loaded."""
     from tools.mods import source as mod_source  # noqa: E402
     layout = layout_tree()
     if not any(key.split(":", 1)[0] in ("Dialogue", "DialogueInfo")
@@ -1592,10 +1660,10 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
         rows = read_map(str(layout.place(layer, "links")), layered=True)
         return report([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
                       out), len(rows)
-    game = mod_game(layer)
+    game = mod_game(layer, answers=True)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
-                           GameEnglish(game.en_files, game.pairs), game.twins)
+                           GameEnglish(game.en_files, game.pairs), game.twins, game.answers)
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so

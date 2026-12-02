@@ -338,7 +338,7 @@ and **Rule** (the log entry that holds the why).
   the file itself (`links_new`); `rename_topic.py` moves its rows.
 - Keep: a `links.tsv` row: `link`, `accident` (with its word), or
   `en-accident`/`en-drop` (note required).
-- Rule: TOOL-0301, TOOL-0325, TOOL-0652.
+- Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712.
 
 ### `linkmap-learnable`
 

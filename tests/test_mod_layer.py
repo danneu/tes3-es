@@ -1526,18 +1526,20 @@ class LinkCheckTests(Fixture):
     def messages(self, en_k1: str = 'Kept one.', es_k1: str = 'Uno.',
                  es_k2: str = 'Dos, del maldito.', core_rows: str = '',
                  own_rows: str = 'link\tk2\t\tmaldito\t\t\n',
-                 en_a: str = 'Rumor A.') -> list[str]:
+                 en_a: str = 'Rumor A.', es_n1: str = 'Los malditos.',
+                 draft: bool = False) -> list[str]:
         records = fx.source() + [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
         records[8]['text'] = 'Kept two, about the cursed.'
         records[5]['text'] = en_a
         core_files = fx.core()
         core_files['04_Dialogue/0002_kept.json'][1]['text'] = es_k1
-        self.make(records=records, core_files=core_files, store=[
-            fx.header_own(records),
-            fx.own('DialogueInfo', 'k2', {'text': 'Kept two, about the cursed.'},
-                   text=es_k2, _topic='kept'),
-            fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'}, text='Los malditos.',
-                   _topic='maldito')])
+        store = [fx.header_own(records),
+                 fx.own('DialogueInfo', 'k2', {'text': 'Kept two, about the cursed.'},
+                        text=es_k2, _topic='kept')]
+        if es_n1:
+            store.append(fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'},
+                                text=es_n1, _topic='maldito'))
+        self.make(records=records, core_files=core_files, store=store, draft=draft)
         english = fx.english()
         english[10]['text'] = en_k1
         english[6]['text'] = en_a
@@ -1549,12 +1551,21 @@ class LinkCheckTests(Fixture):
              'en_sources', 'es_sources']) + '\n')
         write(self.tree.place('core', 'links'), self.HEADER + core_rows)
         write(self.tree.place('ed', 'links'), self.HEADER + own_rows)
-        self.write_built(self.generate())
+        made = generate.Generator(self.tree, 'ed').run()
+        self.write_built(made.records)
+        if draft:
+            write(generate.placed_json(self.tree, 'ed'), json.dumps(made.placed))
         problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
         return [problem.message() for problem in problems]
 
     def test_a_declared_mod_line_that_carries_the_english_passes(self) -> None:
         self.assertEqual(self.messages(), [])
+
+    def test_a_draft_link_to_a_topic_whose_answers_wait_for_spanish_is_reachable(self) -> None:
+        """The draft build refuses n1, maldito's one answer, until it has its
+        Spanish, so the built game has no response on it
+        (tools/links/linkmap.py#Tree.links)."""
+        self.assertEqual(self.messages(es_n1='', draft=True), [])
 
     def test_a_mod_line_is_held_to_the_mod_s_english(self) -> None:
         self.assertEqual(self.messages(es_k2='Dos, de los condenados.', own_rows=''), [
