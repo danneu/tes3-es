@@ -150,6 +150,7 @@ wait for topic ids (owner): applied (RUN-A440, RUN-A441;
 ready. `business` is "negocio". Held: "stalker" (a writer's);
 "haunting", whose "aparición" is core's "wraith"; "my tale". A markup
 topic keeps its plain id (DEC-0727). `strings plan` checks D8's units.
+The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 "bebida" links once a "drink" line has Spanish. The `.top` rows
 "nuestra cacica" and "retirada" go in with the first line that marks
 them: `phrase-forms` fails an unused row. 1113887382136313904
