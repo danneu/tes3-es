@@ -32,6 +32,8 @@ class FakeRunner:
         self.apply_code: dict[str, int] = {}
         self.spell = rl.Proc(0, json.dumps(dict(unknown=[])), '')
         self.units = rl.Proc(0, '', '')
+        self.plan = rl.Proc(0, 'unit TR_q: 0 planned, 3 done, 0 core, 0 refused\n'
+                               'finished: 1 of 1 units\n', '')
         self.review: dict[bool, rl.Proc] = {}
         self.sync = rl.Proc(0, 'player-sex: synced, 0 refused\n', '')
         self.synced: list[str] = []
@@ -46,6 +48,8 @@ class FakeRunner:
         self.calls.append(cmd)
         if cmd[:3] == CHECK:
             return rl.Proc(0, 'checks: all passed\n', '')
+        if cmd[:4] == STRINGS + ['plan']:
+            return self.plan
         if cmd[0] == 'sh' or cmd[:3] == STRINGS:
             return self.units
         if cmd[0] == 'nix':
@@ -264,6 +268,41 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(self.runner.calls, [])
 
     # --- finish -----------------------------------------------------------
+
+    def planned_finish(self, whole: bool, left: bool, *extra: str) -> tuple[int, str, str]:
+        """Finish a run by the unit plan whose units are or are not left
+        with strings that need Spanish."""
+        data = json.loads((self.root / self.args).read_text(encoding='utf-8'))
+        data['run']['plan'] = dict(units=['TR_q'], parts=[], whole=whole)
+        self.write(self.args, data)
+        if left:
+            self.runner.plan = rl.Proc(1, 'unit TR_q: 2 planned, 1 done, 0 core, 0 refused\n'
+                                          'finished: 0 of 1 units; still to translate: TR_q\n',
+                                       '')
+        self.ready()
+        return self.finish('--apply', *extra)
+
+    def test_finish_proves_the_units_of_a_run_by_the_plan(self) -> None:
+        code, out, err = self.planned_finish(True, False)
+        self.assertEqual(code, 0, err)
+        self.assertIn(STRINGS + ['plan', '--layer', ROOT_LAYER, '--finished', '--unit', 'TR_q'],
+                      self.runner.calls)
+        # The proof reads the build the check set made.
+        self.assertLess(next(i for i, c in enumerate(self.runner.calls) if c[:3] == CHECK),
+                        self.runner.calls.index(STRINGS + ['plan', '--layer', ROOT_LAYER,
+                                                           '--finished', '--unit', 'TR_q']))
+        self.assertIn('finished: 1 of 1 units', out)
+
+    def test_finish_fails_a_whole_run_whose_units_still_need_spanish(self) -> None:
+        code, out, err = self.planned_finish(True, True)
+        self.assertEqual(code, 1)
+        self.assertIn('still to translate: TR_q', out)
+        self.assertIn('the extract missed strings', err)
+
+    def test_finish_of_part_of_a_unit_names_what_remains(self) -> None:
+        code, out, err = self.planned_finish(False, True, '--no-checks')
+        self.assertEqual(code, 0, err)
+        self.assertIn('still to translate: TR_q', out)
 
     def test_later_journal_wins_and_relative_paths_match(self) -> None:
         self.ready()

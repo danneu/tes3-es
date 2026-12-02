@@ -205,6 +205,18 @@ class ListTests(Fixture):
         self.assertEqual(report.with_name('plan.waiting.tsv').read_text().splitlines()[1:],
                          ['Q_Two\tquests\tnovel'])
 
+    def test_plan_finished_fails_a_unit_that_still_needs_spanish(self) -> None:
+        self.make(self.novel())
+        report = str(self.root / 'plan.tsv')
+        code, out, _err = self.run_quiet(mod_strings.main, [
+            'plan', '--layer', 'ed', '--out', report, '--unit', 'Q_One', '--finished'])
+        self.assertEqual(code, 1)
+        self.assertIn('finished: 0 of 1 units; still to translate: Q_One', out)
+        code, _out, err = self.run_quiet(mod_strings.main, [
+            'plan', '--layer', 'ed', '--out', report, '--finished'])
+        self.assertEqual(code, 1)
+        self.assertIn('--finished needs --unit or --part', err)
+
     def test_units_refuse_a_unit_that_waits_for_a_topic_id(self) -> None:
         self.make(self.novel())
         code, _out, err = self.run_quiet(mod_strings.main, [

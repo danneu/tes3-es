@@ -62,7 +62,9 @@ the strings, so a list is never older than the store:
            each string's part, reason and place (default
            tmp/<layer>/unit-plan.tsv), the units that wait for topic ids
            beside it (`.waiting.tsv`), and counts. --check fails on a fault
-           of the partition; --unit and --part print their units' counts.
+           of the partition; --unit and --part print their units' counts,
+           and with --finished fail when one still needs our Spanish: the
+           proof `just run finish` asks of a run's units.
 
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
@@ -72,7 +74,7 @@ Usage:
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
         [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
         [--unit ID ...] [--part quests|topics]
-    python3 -m tools.mods.strings plan --layer ID [--check] [--unit ID ...]
+    python3 -m tools.mods.strings plan --layer ID [--check] [--finished] [--unit ID ...]
         [--part quests|topics] [--out FILE]
 """
 from __future__ import annotations
@@ -437,7 +439,7 @@ def plan_command(layout: Tree, args: argparse.Namespace) -> int:
     """`plan`: the report, the summary, and with --check the faults, with
     --finished the named units that still need Spanish."""
     found = planned(layout, args.layer)
-    out = args.out or layout.tmp(args.layer) / 'unit-plan.tsv'
+    out = (args.out or layout.tmp(args.layer) / 'unit-plan.tsv').resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(plan_report(found), encoding='utf-8')
     waits = out.with_name(out.stem + '.waiting.tsv')
@@ -447,7 +449,9 @@ def plan_command(layout: Tree, args: argparse.Namespace) -> int:
         encoding='utf-8')
     for line in plan_summary(found):
         print(line)
-    print(f'strings: wrote {out.relative_to(layout.root)} and {waits.relative_to(layout.root)}')
+    def shown(path: Path) -> Path:
+        return path.relative_to(layout.root) if path.is_relative_to(layout.root) else path
+    print(f'strings: wrote {shown(out)} and {shown(waits)}')
     failed = False
     if args.check:
         for problem in found.partition.problems[:40]:
@@ -460,6 +464,13 @@ def plan_command(layout: Tree, args: argparse.Namespace) -> int:
         for unit in units:
             print(f'unit {unit}: ' + ', '.join(f'{counts[unit][name]} {name}'
                                                 for name in mod_units.PARTS))
+        if args.finished:
+            left = [unit for unit in units if counts[unit][mod_units.PLANNED]]
+            print(f'finished: {len(units) - len(left)} of {len(units)} units'
+                  + (f'; still to translate: {", ".join(left)}' if left else ''))
+            failed = failed or bool(left)
+    elif args.finished:
+        raise ValueError('--finished needs --unit or --part')
     return 1 if failed else 0
 
 
@@ -555,6 +566,9 @@ def main(argv: list[str] | None = None) -> int:
                                  help='print the counts of every unit of this part')
             command.add_argument('--check', action='store_true',
                                  help='fail on a string in no part or outside the mod')
+            command.add_argument('--finished', action='store_true',
+                                 help='fail when a unit --unit or --part names still has a '
+                                 'string that needs our Spanish')
             command.add_argument('--out', type=Path, help='the report (default: '
                                  'tmp/<layer>/unit-plan.tsv)')
             continue

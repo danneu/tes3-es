@@ -64,7 +64,9 @@ run), accepts the run's draft player-sex pairs and the accepted pairs
 whose two halves it edited (`edited_ids`, `player_sex sync --drafts`), so
 the `player-sex` gate does not report the twins the writers changed, and
 runs the check set, reusing each stored result whose inputs are unchanged
-(`check_cmd`). When the run has pairs to undo
+(`check_cmd`). A run by the unit plan then proves its units: nothing
+in them still needs our Spanish (`finished`), which fails the run only
+when it took every chunk of its units. When the run has pairs to undo
 ("unsplit:" notes), it stops before the check set and prints the steps
 left: the undo follows the editor's ruling on each note.
 It writes no state; running it twice gives the same report, so the
@@ -782,6 +784,30 @@ def read_sources(sources: Sequence[str], name: str | None, layer: str | None,
                 run=dict(name=name or stems.pop()))
 
 
+def finished_cmd(layer: str, plan: JsonObject) -> list[str]:
+    """`strings plan --finished` on the units a run by the unit plan took."""
+    cmd = ['python3', '-m', 'tools.mods.strings', 'plan', '--layer', layer, '--finished']
+    for unit in plan.get('units') or []:
+        cmd += ['--unit', unit]
+    for part in plan.get('parts') or []:
+        cmd += ['--part', part]
+    return cmd
+
+
+def finished(layer: str, plan: JsonObject, runner: Runner) -> bool:
+    """Whether the run's units are finished: nothing in them still needs
+    Spanish. A run that took only some chunks of its units says which
+    remain and is no failure."""
+    proc = runner(finished_cmd(layer, plan))
+    print('\n'.join(line for line in (proc.out + proc.err).splitlines()
+                    if line.startswith(('unit ', 'finished:', 'strings: ', 'plan: '))))
+    if proc.code != 0 and plan.get('whole'):
+        print('run-loop: the run took every chunk of its units, yet they still need Spanish; '
+              'the extract missed strings', file=sys.stderr)
+        return False
+    return True
+
+
 def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     try:
         workflow = read_sources(args.sources, args.name, args.layer, root)
@@ -925,17 +951,22 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
             print('run-loop: the batches are applied but a player-sex pair was refused; fix it, '
                   f'then rerun: {" ".join(command)}', file=sys.stderr)
             return 1
+    plan: JsonObject | None = workflow['run'].get('plan')
     if unsplit:
         print(f'run-loop: {len(unsplit)} pairs to undo before the check set: '
               f'python3 -m tools.checks.player_sex unsplit --ids-file '
               f'{listed.relative_to(root)} --layer {layer}, a none verdict for each '
-              f'(player_sex_review none), then just check {layer}')
+              f'(player_sex_review none), then just check {layer}'
+              + (f', then {" ".join(finished_cmd(layer, plan))}' if plan else ''))
         return 0
     if args.no_checks:
-        return 0
+        return 0 if plan is None or finished(layer, plan, runner) else 1
     receipt = (layout.tmp(layer) / 'checks' / name).relative_to(layout.root)
     proc = runner(check_cmd(layer, str(receipt)))
     print('\n'.join((proc.out + proc.err).strip().splitlines()[-8:]))
+    # After the check set, whose build the proof then reads.
+    if plan is not None and not finished(layer, plan, runner):
+        return 1
     return proc.code
 
 

@@ -2180,3 +2180,11 @@ Rule: `tools/mods/units.py#partition` puts every visible string of the plan's re
 Why: D8 asks to prove that extraction covers each selected string once, shared quest lines too.
 
 Rejected: a precommit check: the source load alone takes 20 s, and `mod-coverage` remains the release gate.
+
+## TOOL-0716. A run by the unit plan proves its units finished (2026-12-01, plan/261126-1044/D8, extends TOOL-0715)
+
+Rule: `just run prepare --unit` or `--part` records the run's units, and whether it took every chunk of them, in its `run` block. `finish --apply` then runs `strings plan --finished` on them after the check set, reading its build (`tools/runs/run_loop.py#finished`), and prints each unit's parts and those still to translate. It fails a run that took every chunk if one of its units still has a string that needs our Spanish; a run of some chunks only names what remains.
+
+Why: D8 asks to prove that apply covers each selected string; a lost item or an apply that skipped one left no trace before the next extract.
+
+Rejected: writing finished units to a file: the plan is recomputed from the store, which already says which units are finished.

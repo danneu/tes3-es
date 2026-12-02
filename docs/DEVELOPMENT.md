@@ -176,6 +176,9 @@ A pass that edits many records against a written spec runs on
    chunks, in the dry run as before the real writes, are each judged
    against the rows the ones before would leave, so a split across
    chunks fails the dry run (TOOL-0694).
+   A run by the unit plan then says which of its units are finished,
+   and fails if it took all their chunks and one still needs Spanish
+   (TOOL-0716).
    The commit's `just precommit` can then reuse finish's results. Commit
    with the subject it drafts, which ends in the run's `RUN-A###` token.
 

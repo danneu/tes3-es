@@ -355,6 +355,7 @@ cites.
 - A script names a journal only outside its quoted text: a label that says "journal" names none. (TOOL-0713)
 - A mod layer's unit plan puts each spoken line and journal entry in one unit: a quest group (journals one line joins, the mod's own) by the first journal it names, else by the first signal naming one group, never by speaker alone; else its topic's unit. `--unit` and `--part` select it. (TOOL-0714)
 - `strings plan` puts every string of a mod layer's unit plan in one part (planned, done, core, refused with its reason) and lists the units that wait for topic ids; a unit waiting for one is refused, and a run by the plan holds each selected string once. (TOOL-0715)
+- `run finish --apply` of a run by the unit plan runs `strings plan --finished` on its units after the check set; a run that took all their chunks fails while one still needs Spanish. (TOOL-0716)
 - A mod layer's line carries readable context, the topics its English links with their Spanish ids, and its audience, a draft's too; `<chunk>.context.json` holds the journals, speakers and neighbour lines once. (TOOL-0704)
 - A mod layer's batch item on a name carries `applied_names`: names its chain already shows in Spanish that are a run of its words or share a rare word with it, bases first, capped, each with a record. (TOOL-0670)
 - It also carries `cell_rows`: the cells its records' keys open or lock, those sharing its rarest words and where its records stand, each with the name the chain's tables show. (TOOL-0695)
