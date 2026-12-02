@@ -2161,7 +2161,7 @@ Rejected: reading the whole check from the placed game, which raised tamriel-reb
 
 Rule: `tools/mods/quests.py#script_journals` reads a script's journal commands and tests outside its quoted text: a Choice or MessageBox label that says "journal" names none.
 
-Why: `Choice "[Hand over the journal.]"` named a journal `.]`, and `"A journal." 3` one named `.`. Eight Tamriel Rebuilt lines named such journals, and joining quests by the journals a line names fused 60 unrelated quests into one group through `.`.
+Why: `Choice "[Hand over the journal.]"` named a journal `.]`, and `"A journal." 3` one named `.`. Seven Tamriel Rebuilt lines named such journals, and joining quests by the journals a line names fused 60 unrelated quests into one group through `.`.
 
 Rejected: dropping names the mod does not define, alone: it hides the misread instead of fixing it, and a line's context would still show a journal `.]`.
 
