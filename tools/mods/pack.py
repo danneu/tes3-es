@@ -18,8 +18,9 @@ cell-names table, or removes it when the layer has no rows
 is read before anything is written, so a table its reader refuses is a
 pack error; the build's trace holds the read, so a table edit packs again.
 Then `<overlay stem>.mrk`, the keywords of the topics the layer defines,
-which link only by markup (tools/links/markup.py#write, DEC-0720); a
-`topics.tsv` edit packs again the same way. Then `<overlay stem>.top`,
+which link only by markup (tools/links/markup.py#write, DEC-0720), those
+still without a row keyed by their English id; a `topics.tsv` edit packs
+again the same way. Then `<overlay stem>.top`,
 the layer's own phrase forms (tools/links/phrase_forms.py#write_own).
 
 Last it writes what it packed beside the records (`packed_path`): the

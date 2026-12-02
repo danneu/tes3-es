@@ -2244,3 +2244,11 @@ Rule: A spoken item's `links` gains `markup`: each `link` topic or Spanish id th
 Why: The writer must know which links take a marker before writing; the apply must catch the line that loses one, as `linkmap` would after it.
 
 Rejected: writing markers in a later pass (the batch's link rows would be unreachable until then).
+
+## TOOL-0725. A mod layer's `.mrk` also keys its topics still without a Spanish id (2026-12-02, extends TOOL-0721)
+
+Rule: `markup.rows` adds a row for each live Topic of the layer's pinned English mod that no `topics.tsv` of its ancestry names and no ancestor's English mod defines (`tools/links/markup.py#unnamed`), keyed by its English id, with the keyword `~<English id>~`. The pack, the link tools and the release stop without the English mod.
+
+Why: DEC-0720 makes every topic a mod layer defines link only by markup. Rows from `topics.tsv` alone left a topic with no row, such as "shalk", matching plainly. The engine looks a keyword up by whatever id the store holds (`Translation::Storage::topicKeyword`), and the topic list shows the id itself (`apps/openmw/mwgui/dialogue.cpp`), so an English key works and lists the topic as before.
+
+Rejected: waiting for every topic's row (the gap reopens with each new topic); dropping unnamed topics from the seeds (a marker would name nothing).

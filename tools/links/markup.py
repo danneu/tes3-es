@@ -13,12 +13,22 @@ standard form names (`KeywordSearch::parseHyperText`).
 So a mod layer's `.mrk` gives each topic it defines the keyword `~<id>~`
 (`keyword`), which no text contains: a plain mention of the word links
 nothing and teaches nothing, and only a line that writes `@form#` links the
-topic. The rows are derived, never written by hand: every Topic row of the
-layer's own `topics.tsv` (the topics the mod adds, which neither core nor
-an ancestor carries; tools/mods/renames.py#Maps.own_rows), keyed by its
-Spanish id, and also by its English id when the two differ only in case,
-since the English mod then loads first and its spelling is the one the
-store keeps (apps/openmw/mwworld/store.cpp, `Store<ESM::Dialogue>::load`).
+topic. The rows are derived, never written by hand, from every topic the
+mod adds, which neither core nor an ancestor carries:
+
+  named    a Topic row of the layer's own `topics.tsv`
+           (tools/mods/renames.py#Maps.own_rows), keyed by its Spanish id,
+           and also by its English id when the two differ only in case,
+           since the English mod then loads first and its spelling is the
+           one the store keeps (apps/openmw/mwworld/store.cpp,
+           `Store<ESM::Dialogue>::load`);
+  unnamed  a live Topic of the pinned English mod that no `topics.tsv` of
+           the ancestry names and no ancestor's English mod defines
+           (`unnamed`, as tools/mods/topic_ids.py#unnamed lists them),
+           keyed by its English id: the store keeps it under that id until
+           the owner names it, and the engine looks a keyword up by
+           whatever id the store holds, so a row keyed by an English id
+           works as one keyed by a Spanish id does.
 
 A layer that declares `[mod] plain_links = true` (tools/layout.py#Layer.markup)
 writes none: its topics keep plain matching, as core's do. The engine reads
@@ -32,6 +42,7 @@ from pathlib import Path
 from tools.build.companions import companion_bytes
 from tools.layout import Tree, tree
 from tools.links import topics as topic_registry
+from tools.mods import merge, source as mod_source
 from tools.tree.fold import engine_fold
 
 SUFFIX = '.mrk'
@@ -48,15 +59,18 @@ def keyword(topic: str) -> str:
 
 def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]:
     """The `.mrk` rows of the topics `layer` itself defines, (key, keyword),
-    sorted; none for a layer that keeps plain links (module doc)."""
+    sorted: the named and the unnamed (module doc); none for a layer that
+    keeps plain links."""
     layout = layout or tree()
     item = layout.layer(layer)
-    if not item.markup or not layout.has(item.id, 'topics'):
+    if not item.markup:
         return []
+    out: set[tuple[str, str]] = {(topic, keyword(topic)) for topic in unnamed(item.id, layout)}
+    if not layout.has(item.id, 'topics'):
+        return sorted(out)
     path = layout.place(item.id, 'topics')
     registry = topic_registry.registry_text(path.read_text(encoding='utf-8'), path,
                                             layout.masters_everywhere())
-    out: set[tuple[str, str]] = set()
     for row in registry.rows:
         if row.kind != 'Topic' or not row.topic_es.strip():
             continue
@@ -64,6 +78,55 @@ def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]
         if row.topic_en != row.topic_es and engine_fold(row.topic_en) == engine_fold(row.topic_es):
             out.add((row.topic_en, keyword(row.topic_es)))
     return sorted(out)
+
+
+def unnamed(layer: str, layout: Tree) -> list[str]:
+    """The English ids of the live topics the mod layer's English mod adds
+    that no `topics.tsv` of its ancestry (its own included) names and no
+    ancestor's English mod defines, as the mod spells them, in its order."""
+    named: set[str] = set()
+    for item in layout.ancestry(layer):
+        registry = topic_registry.read_registry(layout.place(item.id, 'topics'))
+        named |= {engine_fold(row.topic_en) for row in registry.rows
+                  if row.kind == 'Topic' and row.topic_en}
+        if item.id != layer and item.mod is not None:
+            named |= {engine_fold(topic) for topic in english_topics(item.id, layout)}
+    return [topic for topic in english_topics(layer, layout) if engine_fold(topic) not in named]
+
+
+# The live Topic ids of each English mod read in this process, by the
+# stat of its pin and of its source folder's files, so the link tools that
+# ask `keywords` several times check and read a large mod once.
+_TOPICS: dict[tuple[object, ...], tuple[str, ...]] = {}
+
+
+def stamp(path: Path) -> tuple[str, int, int]:
+    """A file's path, size and change time; zeros when it is missing."""
+    try:
+        found = path.stat()
+    except FileNotFoundError:
+        return str(path), 0, 0
+    return str(path), found.st_size, found.st_mtime_ns
+
+
+def english_topics(layer: str, layout: Tree) -> tuple[str, ...]:
+    """The ids of the live Topic records of the mod layer's pinned English
+    mod, as it spells them, in file order, each once. The file is checked
+    against its pin (tools/mods/source.py#located); a missing one is a
+    SourceError, since without it the rows would miss its topics."""
+    folder = layout.source(layer)
+    key = (stamp(layout.place(layer, 'mod-source')),
+           *sorted(stamp(path) for path in (folder.iterdir() if folder.is_dir() else ())))
+    if key not in _TOPICS:
+        pin, path = mod_source.located(layout, layer)
+        found: dict[str, str] = {}
+        for rec in mod_source.dumped(layout, layer, path, pin.sha256, {'Dialogue'}):
+            topic = str(rec.get('id') or '')
+            if (rec.get('dialogue_type') == 'Topic' and topic.strip()
+                    and not merge.deleted(rec)):
+                found.setdefault(engine_fold(topic), topic)
+        _TOPICS[key] = tuple(found.values())
+    return _TOPICS[key]
 
 
 def keywords(layer: str | None, layout: Tree | None = None) -> dict[str, str]:

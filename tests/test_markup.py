@@ -7,9 +7,11 @@ import unittest
 from pathlib import Path
 
 from fixture_layers import Declared, build, write
+import mod_fixture as fx
 
 from tools import layout
 from tools.links import markup
+from tools.mods import source as mod_source
 
 HEADER = '# master\tkind\ttopic_en\ttopic_es\tnote\n'
 
@@ -26,9 +28,37 @@ class MarkupRowsTest(unittest.TestCase):
                           Declared('tr', parent='td', mod='TR.esm'),
                           Declared('old', parent='core', mod='Old.esp', plain_links=True))
         self.enterContext(layout.override(self.tree))
+        for layer in ('td', 'tr', 'old'):
+            self.source(layer)
 
     def topics(self, layer: str, *rows: str) -> None:
         write(self.tree.place(layer, 'topics'), HEADER + ''.join(row + '\n' for row in rows))
+
+    def source(self, layer: str, *records: fx.Record) -> None:
+        fx.write_source(self.tree, layer, [fx.header([['Morrowind.esm', 100]]), *records])
+
+    def test_a_topic_of_the_english_mod_no_row_names_is_keyed_by_its_english_id(self) -> None:
+        # DEC-0720: every topic the mod adds links only by markup, so one
+        # still without a Spanish id matches by no word either. The store
+        # keeps the English mod's spelling, the key the engine looks up.
+        self.source('td', fx.topic('Vas'), fx.topic('kagouti'))
+        self.source('tr', fx.topic('drink'), fx.topic('Shalk'), fx.topic('Vas'),
+                    fx.topic('gone', deleted=True),
+                    dict(fx.topic('TR_q'), dialogue_type='Journal'),
+                    fx.topic('Balmora'))
+        self.topics('core', 'Morrowind\tTopic\tBalmora\tBalmora\t')
+        self.topics('td', 'TD\tTopic\tkagouti\tkagutí\t')
+        self.topics('tr', 'TR\tTopic\tdrink\tbebida\t')
+        self.assertEqual(markup.rows('td'), [('Vas', '~Vas~'), ('kagutí', '~kagutí~')])
+        self.assertEqual(markup.rows('tr'), [('Shalk', '~Shalk~'), ('bebida', '~bebida~')])
+        self.assertEqual(markup.topics(markup.keywords('tr')),
+                         {'vas', 'kagutí', 'shalk', 'bebida'})
+        self.assertEqual(markup.rows('old'), [])
+
+    def test_a_layer_without_its_english_mod_refuses_to_guess(self) -> None:
+        (self.tree.source('tr') / 'TR.esm').unlink()
+        with self.assertRaisesRegex(mod_source.SourceError, 'TR.esm is missing'):
+            markup.rows('tr')
 
     def test_each_topic_row_of_the_layer_gets_a_keyword_no_text_holds(self) -> None:
         self.topics('tr', 'TR\tTopic\tdrink\tbebida\t', 'TR\tTopic\tAlfiq\tAlfiq\t',

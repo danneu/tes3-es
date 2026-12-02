@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import contextlib
+from dataclasses import replace
 import io
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ from unittest.mock import patch
 import zipfile
 
 from fixture_layers import Declared, build, isolated_git_env, write
+import mod_fixture as fx
 from tools import layout
 from tools.build import playtest, release
 from tools.mods import source as mod_source
@@ -24,6 +26,14 @@ def record(tag: bytes, body: bytes) -> bytes:
     """One plugin record: its tag, its body's size, eight bytes of flags,
     then the body."""
     return tag + len(body).to_bytes(4, 'little') + bytes(8) + body
+
+
+def english_mod(tree: layout.Tree, layer: str, version: str = '1.0') -> None:
+    """Put the layer's English mod in place, pinned at `version`: the
+    release asks it for the topics its `.mrk` keys (tools/links/markup.py)."""
+    fx.write_source(tree, layer, [fx.header([])])
+    pin = mod_source.pin_of(tree, layer)
+    mod_source.write_pin(tree.place(layer, 'mod-source'), replace(pin, version=version))
 
 
 def tes3(count: int) -> bytes:
@@ -325,9 +335,8 @@ class BundleTests(unittest.TestCase):
         # Core's notes tell a zip player where its riders go (`riders_below`).
         write(self.tree.place('core', 'leeme'), 'core @VERSION@\n@BELOW@\n')
         write(self.tree.place('core', 'leeme-bundle'), 'completo @VERSION@\n')
-        for layer, plugin, version in (('pfp', 'P.esm', '5.0'), ('ed', 'E.ESP', '1.3')):
-            mod_source.write_pin(self.tree.place(layer, 'mod-source'), mod_source.Pin(
-                plugin, 'https://example.org/mod', version, '0' * 64, 1, ''))
+        for layer, version in (('pfp', '5.0'), ('ed', '1.3')):
+            english_mod(self.tree, layer, version)
         # The font ships as an asset; the ini is read by fallback.lines,
         # which the test replaces.
         write(self.tree.place('core', 'ini-built'), '')
@@ -382,6 +391,7 @@ class BundleTests(unittest.TestCase):
         layout.write_layer(self.root, 'td', 'core', [], [], mod='T.esm', bundle=False,
                            after=['pfp'], before=['ed'])
         tree = layout.Tree(self.root)
+        english_mod(tree, 'ab')
         write(tree.out('ab') / 'A (es).esp', 'a')
         with layout.override(tree):
             folder = release.stage_bundle(tree, 'core-completo').folder
@@ -400,6 +410,7 @@ class BundleTests(unittest.TestCase):
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
                            in_parent=True)
         tree = layout.Tree(self.root)
+        english_mod(tree, 'off')
         write(tree.out('off') / 'O (es).esp', 'o')
         write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n')
         with self.assertRaisesRegex(ValueError, 'need a line @BELOW@.*below P, E'):
@@ -537,6 +548,7 @@ class BundleTests(unittest.TestCase):
         layout.write_layer(self.root, 'wip', 'core', [], [], mod='W.esp', draft=True,
                            in_parent=True)
         tree = layout.Tree(self.root)
+        english_mod(tree, 'off')
         write(tree.out('off') / 'O (es).esp', 'o')
         write(tree.out('wip') / 'W (es).esp', 'w')
         write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n@BELOW@\n')
@@ -577,6 +589,7 @@ class BundleTests(unittest.TestCase):
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
                            in_parent=True)
         tree = layout.Tree(self.root)
+        english_mod(tree, 'off')
         errata = 'O - correcciones extra (es).esp'
         write(tree.out('off') / 'O (es).esp', 'o')
         write(tree.out('off') / errata, 'e')
@@ -615,6 +628,7 @@ class BundleTests(unittest.TestCase):
         # `.cel`, so a rider and a standalone layer with rows need theirs.
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', in_parent=True)
         tree = layout.Tree(self.root)
+        english_mod(tree, 'off')
         write(tree.out('off') / 'O (es).esp', 'o')
         for layer in ('off', 'pfp'):
             write(tree.place(layer, 'cell-names'), 'Hall\tSala\n')
@@ -655,6 +669,7 @@ class BundleTests(unittest.TestCase):
         layout.write_layer(self.root, 'off', 'core', [], [], mod='O.esp', after=['pfp'],
                            in_parent=True)
         tree = layout.Tree(self.root)
+        english_mod(tree, 'off')
         write(tree.place('core', 'leeme'), 'usa:\n@OPTIONAL@\n@BELOW@\n')
         write(tree.place('off', 'audio') / 'a/m/O1.mp3', 'clip')
         subprocess.run(['git', 'add', '.'], cwd=self.root, check=True, capture_output=True)

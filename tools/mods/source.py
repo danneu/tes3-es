@@ -383,14 +383,16 @@ def dump_of(layout: Tree, layer: str, path: Path, sha: str) -> Path:
     return dump
 
 
-def dumped(layout: Tree, layer: str, path: Path, sha: str) -> Iterator[Record]:
-    """The records of the file at `path` (sha256 `sha`), dumped once. In a
-    build chain whose step wrote the dump, its bytes must be the ones
-    written (tools/build/products.py#bound)."""
+def dumped(layout: Tree, layer: str, path: Path, sha: str,
+           kinds: Collection[str] | None = None) -> Iterator[Record]:
+    """The records of the file at `path` (sha256 `sha`), dumped once, only
+    those whose type is one of `kinds` when given. In a build chain whose
+    step wrote the dump, its bytes must be the ones written
+    (tools/build/products.py#bound)."""
     dump = dump_of(layout, layer, path, sha)
     with mapped(dump) as raw:
         products.bound(dump, products.digest_of(raw))
-        for batch in batches(raw, dump):
+        for batch in batches(raw, dump, kinds):
             yield from batch
 
 
