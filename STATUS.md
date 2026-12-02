@@ -149,13 +149,13 @@ Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 C17's pilot is applied (RUN-A439;
 `docs/briefs/20261201-c17-dialogue-pilot-brief.md`): 20 a chunk cost
 $23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
-$4-5k for 63,208 lines, before journals, books, D8 and reruns. First:
-its speakers' 14+ journal-less lines (D8). Not built: D8's unit
-plan and coverage proof. Its `bebida` link rows are stale
-until a "drink" line ships. The topic pass declares what linkmap then
-lists: undeclared bebida, ciudad alta, Narsis, Cathay-raht and melena;
-not-carried, "good" first. "The city above" in 1113887382136313904 and
-3075012971680616575 is Old Ebonheart.
+$4-5k for 63,208 lines, before journals, books and reruns. Quests
+wait for topic ids (owner): the topic-id pass is first
+(`docs/briefs/20261201-c17-topic-ids-brief.md`); no tool yet makes its
+items. D8's units and coverage proof wait. `bebida`
+rows wait for a "drink" line. Linkmap lists undeclared bebida, ciudad
+alta, Narsis, Cathay-raht, melena; not-carried "good". 1113887382136313904
+and 3075012971680616575's "city above" is Old Ebonheart.
 
 ## Open owner calls
 
