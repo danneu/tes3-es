@@ -50,7 +50,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          links its English makes (`linkmap.EnglishLinks`), and `markup`:
          each of those topics a mod layer defines, which links only
          through a marker `@form#`, with the forms it may write
-         (`add_markup`, DEC-0720).
+         (`add_markup`, DEC-0720). A journal entry's text (not a quest
+         name's: `journal_entry`) carries `links` too, its English links
+         (`EnglishLinks.of_journal`) and `markup`, with no rows: no
+         manifest row governs a journal entry.
          An object name the shared sources decide (`Resolved.shared`: no own
          entry and no partner's Spanish, tools/mods/names.py) is one item
          per English name and kind, whichever of its records the rows name
@@ -95,8 +98,8 @@ apply    writes each item's `es_new` into the layer's store
          neither carries nor declares fails as `linkmap` fails it
          (TOOL-0710), and so does a marker no `link` row declares or a
          declared markup topic with no marker; a marker outside a spoken
-         line or a journal entry, or one naming no topic a mod layer
-         defines outside a female twin, fails the item
+         line or a journal entry (a quest name is none), or one naming no
+         topic a mod layer defines outside a female twin, fails the item
          (`marker_problems`); a parent `link` row the mod's English no
          longer makes is unprotected with a note into a `drop` row there
          (`links_of`). A `names` item writes its answer as the layer's
@@ -150,6 +153,7 @@ from tools.mods import (applied, cells, generate, line_context, merge, names as 
                         strings as mod_strings, widths as mod_widths)
 from tools.mods.renames import MapError, Maps
 from tools.tree import keeps, markers, notes as tree_notes
+from tools.tree import protect
 from tools.tree.protect import engine_fold
 
 Record = dict[str, Any]
@@ -672,7 +676,8 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
                        context, pair_of(found, current, halves), evidence)
         if row.get('group'):
             item[PICK] = quests.Pick(row['group'], row['block'])
-        if found.where.type == 'DialogueInfo' and (context or is_spoken(found)):
+        entry = journal_entry(found, source.get(found.where.record))
+        if found.where.type == 'DialogueInfo' and (context or is_spoken(found) or entry):
             if spoken is None:
                 spoken = linkmap.mod_spoken(name, made.placed, spoken_strings(made), maps)
                 manifest = spoken.manifest()
@@ -681,9 +686,13 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             if is_spoken(found):
                 item['links'] = linkmap.links_object(
                     spoken.spoken.rows(manifest, found.where.id, found.where.topic))
+            elif entry:
+                # No manifest row governs a journal entry: only its English
+                # links and the markers they call for.
+                item['links'] = {}
             if around is not None:
-                around.add(item, found.where, source.get(found.where.record))
-            if is_spoken(found):
+                around.add(item, found.where, source.get(found.where.record), entry)
+            if 'links' in item:
                 add_markup(item, spoken.spoken.spanish)
         if not context:
             item.pop('context')
@@ -702,8 +711,9 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
 
 
 def add_markup(item: dict[str, Any], side: Any) -> None:
-    """Give a spoken item's `links` its `markup`: each topic of its `link`
-    rows and of the Spanish ids its English links (`english`) that a mod
+    """Give a spoken item's or a journal entry's `links` its `markup`: each
+    topic of its `link` rows and of the Spanish ids its English links
+    (`english`) that a mod
     layer defines, which links only through a marker (DEC-0720), with the
     forms a marker may write: the id, in any A to Z case, and each form the
     phrase forms map to it. `side` is the game's Spanish side
@@ -734,13 +744,16 @@ class Around:
         self.lines = line_context.Lines(layer, maps, spoken.game, english)
         self.links = english_links(layout, maps, english, spoken)
 
-    def add(self, item: dict[str, Any], where: generate.Where, rec: Record | None) -> None:
+    def add(self, item: dict[str, Any], where: generate.Where, rec: Record | None,
+            entry: bool = False) -> None:
+        """`entry`: the item is a journal entry (`journal_entry`)."""
         if rec is not None:
             item['context'], item[SHARED] = self.lines.of(
                 where.topic, where.id, rec, where.twin_of,
                 item['field'].endswith(mod_store.LITERAL))
         if 'links' in item:
-            item['links'].update(self.links.of(where.id, where.topic, item['en']))
+            item['links'].update(self.links.of_journal(item['en']) if entry
+                                 else self.links.of(where.id, where.topic, item['en']))
 
 
 def add_applied(items: list[dict[str, Any]], made: generate.Generated, maps: Maps,
@@ -839,6 +852,15 @@ def is_spoken(found: generate.Resolved) -> bool:
     manifest declares (tools/links/linkmap.py#is_spoken)."""
     return found.field == 'text' and linkmap.is_spoken(found.where.type,
                                                        found.where.dialogue_type)
+
+
+def journal_entry(found: generate.Resolved, rec: Record | None) -> bool:
+    """A journal entry's text, which the journal parses as hypertext, so
+    it may mark a markup topic (DEC-0720); a quest name's is shown raw
+    (tools/tree/protect.py#links_text). `rec` is the mod's record."""
+    return (rec is not None and found.where.type == 'DialogueInfo' and found.field == 'text'
+            and found.where.dialogue_type == 'Journal'
+            and protect.links_text('DialogueInfo', 'Journal', rec.get('quest_state')))
 
 
 # --- apply --------------------------------------------------------------------------
@@ -961,24 +983,23 @@ def width_problems(budgets: mod_widths.Budgets | None, es: str,
 
 
 def marker_problems(found: generate.Resolved, es: str, marked: set[str],
-                    forms: Mapping[str, str]) -> list[str]:
+                    forms: Mapping[str, str], rec: Record | None = None) -> list[str]:
     """Where `es` carries an explicit link `@form#` the engine would show or
     that names no topic a mod layer defines (`marked`, by engine_fold;
     tools/links/markup.py#topics), whose forms resolve through `forms`
     (DEC-0720). A spoken line's text may mark one, and a female twin's
     may mark any topic, as core's do (DEC-0388(2)); a journal entry's may
-    mark one; no other text holds a marker. Whether a spoken line declares
-    its markers is `linkmap`'s to judge (`links_of`)."""
+    mark one, a quest name's none (`journal_entry` over the mod's `rec`);
+    no other text holds a marker. Whether a spoken line declares its
+    markers is `linkmap`'s to judge (`links_of`)."""
     found_forms = [form for _beg, _end, form in markers.explicit(es)]
     if not found_forms:
         return []
     where = found.where
     spoken = is_spoken(found)
-    journal = (where.type == 'DialogueInfo' and found.field == 'text'
-               and where.dialogue_type == 'Journal')
-    if not spoken and not journal:
+    if not spoken and not journal_entry(found, rec):
         return ['an explicit link @...# where the engine shows the marks: only a Topic, '
-                'Greeting or Persuasion line or a journal entry takes one']
+                'Greeting or Persuasion line or a journal entry (not a quest name) takes one']
     if spoken and where.twin_of:
         return []
     other = [form for form in found_forms
@@ -1561,7 +1582,8 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
         problems = problems_of(item, found, budgets,
                                source.get(found.where.record) if found else None, state.kept)
         if found is not None and isinstance(item.get('es_new'), str):
-            problems += marker_problems(found, item['es_new'], state.marked, state.forms)
+            problems += marker_problems(found, item['es_new'], state.marked, state.forms,
+                                       source.get(found.where.record))
         if found is not None and isinstance(item.get('es_new'), str):
             rewrite, message = edit_batch.rewrite_of(
                 item, {'id': found.where.id}, is_spoken(found), found.where.topic)

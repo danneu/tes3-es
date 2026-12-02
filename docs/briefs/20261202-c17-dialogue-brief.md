@@ -104,6 +104,14 @@ Then:
   "@nuestra cacica#" (id "nuestro cacique"; Valosea Falden,
   1940328082917532081), and "retired" of a woman "@retirada#" (id
   "retirado").
+- A journal entry (not a quest name) carries `links` too: its English
+  links and their `markup`. Mark the first mention of a markup topic the
+  entry means, by the same rule and forms as a line: the journal parses
+  the marker and links the topic once the player has heard it, and a
+  plain mention never links it. The entry declares nothing: `links_new`
+  is a spoken line's, and no row is owed when the Spanish cannot carry
+  the topic (say why in `note`). A core topic links there plainly, as in
+  core.
 - If Spanish truly cannot carry a link, an `en-drop` row says why.
 - A link the English makes by accident takes an `en-accident` row with the
   evidence, unless the Spanish happens to carry a core topic plainly.
@@ -111,9 +119,9 @@ Then:
   tongue"), "roots", "Talk" as the plain verb, "work" as a verb, "busy".
   The list is a warning, not a ruling: read each line. Never bend a
   sentence, or add a marker, to make an accidental link.
-- No marker in a Voice line, a journal entry, a quest name, or a literal
-  (a button or a MessageBox): those carry no links (DIGEST "Topics and
-  links"), and the player would see the marks.
+- No marker in a Voice line, a quest name, or a literal (a button or a
+  MessageBox): the engine does not parse them, and the player would see
+  the marks. The dry run fails such a marker.
 - A Spanish word that links a core topic the English does not ("guar" in
   "guardia") is reworded or declared. The dry run names it.
 - The dry run prints a `batch: note` for a line whose English links a
@@ -264,9 +272,10 @@ where a departure needs a stored note. Open `note` with "name:", "term:",
 - Each item against the sidecar: the right speaker, sex, stage and button.
 - Each `links.english` topic is carried and declared, or has a row whose
   note gives this line's evidence; each markup topic is carried by a
-  marker in a listed form, in a line that may carry one; no accident was
-  bent into the prose; no marker sits in a Voice line, journal entry,
-  quest name or literal.
+  marker in a listed form, in a line that may carry one; each journal
+  entry marks the first mention of a markup topic it means; no accident
+  was bent into the prose; no marker sits in a Voice line, quest name or
+  literal.
 - No calque, no usted, no gender the English and the audience do not give;
   the place and person names are the tables' own.
 - A choice, its answer and its literals read as one exchange.

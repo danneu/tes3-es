@@ -787,7 +787,17 @@ class EnglishLinks:
             return {"english": []}
         own = {engine_fold(name) for name in
                self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
-        whole, linked = english_links(lines[0], en_text, self.side, own)
+        return self.shape(*english_links(lines[0], en_text, self.side, own))
+
+    def of_journal(self, en_text: str) -> dict[str, list[object]]:
+        """`of` for a journal entry, which the journal parses as hypertext
+        (tools/tree/protect.py#links_text): no speaker filters it, so it
+        links every topic some line answers."""
+        found = [m for m in self.side.matches(en_text) if self.side.responses.get(m[2])]
+        whole = {phrase for _beg, _end, phrase in protect.whole_word_only(en_text, found)}
+        return self.shape(whole, {phrase for _beg, _end, phrase in found})
+
+    def shape(self, whole: set[str], linked: set[str]) -> dict[str, list[object]]:
         names = self.spoken.spanish.names
         out: dict[str, list[object]] = {"english": [
             [self.side.names.get(t, t), [names.get(e, e) for e in self.es_of.get(t, [])]]

@@ -30,7 +30,9 @@ Span = tuple[int, int, str]   # (begin, end, shown form); the span covers both m
 # The dialogue kinds whose lines may carry a marker: the ones the dialogue
 # window draws as hypertext (topic_collisions.LINE_TYPES). A Voice line is a
 # subtitle (protect.py#links_text) and would show the marks; a journal entry is parsed
-# but cannot be split by player sex, so it never needs one (DEC-0388(2)).
+# but cannot be split by player sex, so it needs one only for a mod layer's
+# markup topic (DEC-0720; tools/links/phrase_forms.py#marked_texts), and a
+# quest name is never parsed.
 MARKED_KINDS: frozenset[str] = frozenset({"Topic", "Greeting", "Persuasion"})
 
 

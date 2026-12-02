@@ -2284,3 +2284,11 @@ Rule: A `topics.tsv` Topic row with no Spanish id whose note reads `<DEV id>: <w
 Why: Morrowind ships "pilgrimage" and the typo "pligrimage" with one line, which core holds once as "peregrinaje" (DEV-CORE-6). Mainland adds a line to "pilgrimage", which waited for an id that no row could give.
 
 Rejected: a second "pilgrimage -> peregrinaje" row (two rows on one Spanish record; align would re-pair it); a Mainland row (a mod row may not rename a parent's topic); matching by where the lines live (no declaration).
+
+## TOOL-0731. A mod layer's journal entry carries its markup links; a quest name none (2026-12-02, extends TOOL-0724)
+
+Rule: A journal entry's batch item (`tools/mods/batch.py#journal_entry`) gets `links`: the topics its English links (`linkmap.EnglishLinks.of_journal`, with no speaker filter) and their `markup`, but no rows, as no manifest row governs a journal. `marker_problems` fails a marker in a quest name, as `phrase-forms` already does.
+
+Why: The owner, 2026-12-02: a mod layer's journal entry marks the first mention of a markup topic it means, as a spoken line does. `BaseEntry::ensureLoaded` parses an entry's markers; without one a markup topic never links from the journal, since its keyword is `~id~`. `visitQuestNames` shows a quest name raw.
+
+Rejected: owing journal links through `linkmap` rows (a journal has no manifest, and nothing there teaches a topic).

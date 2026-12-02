@@ -77,5 +77,9 @@ the forms a marker may write:
   accident, and a marker with no `link` row fails the batch.
 - Any other form ("bebidas" with no row) needs a `phrase-forms.tsv` row;
   say so in the note and write a listed form.
-- No marker in a Voice line, a script's or a result script's text
-  (MessageBox, Choice) or a book: the player would see the marks.
+- A journal entry's item carries `links` too, with no rows (TOOL-0731):
+  mark the first mention of a markup topic the entry means, as in a line,
+  and declare nothing.
+- No marker in a Voice line, a quest name, a script's or a result
+  script's text (MessageBox, Choice) or a book: the player would see the
+  marks.
