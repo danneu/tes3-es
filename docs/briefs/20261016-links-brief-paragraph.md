@@ -59,3 +59,23 @@ no longer links, when a new link is undeclared or when a declared row is
 not one the new text makes, and on success writes the rows into
 `links.tsv` itself. The dry-run prints each planned row change as
 "links.tsv: - <row>" or "+ <row>".
+
+## A mod layer's topics: markup (DEC-0720)
+
+A topic a mod layer defines (Tamriel Data, Tamriel Rebuilt and its
+factions) links only through a marker: a plain mention of its id links
+and teaches nothing. Such an item's `links` adds `markup`, each of its
+`link` topics and of the Spanish ids its English links that is one, with
+the forms a marker may write:
+
+    "links": {"link": ["bebida"], "markup": [["bebida", ["bebida", "bebidas"]]]}
+
+- Write the word the line links as `@form#`, the form one of those listed,
+  its first letter capitalised at a sentence start if need be: "una
+  @bebida# fuerte". The marks do not show in the dialogue window.
+- Declare it in `links_new.link` as any link; a marker is never an
+  accident, and a marker with no `link` row fails the batch.
+- Any other form ("bebidas" with no row) needs a `phrase-forms.tsv` row;
+  say so in the note and write a listed form.
+- No marker in a Voice line, a script's or a result script's text
+  (MessageBox, Choice) or a book: the player would see the marks.

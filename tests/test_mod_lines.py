@@ -192,6 +192,43 @@ class LineBatchTests(Fixture):
             code, said = dry(**extra)
             self.assertEqual(code, 0, said)
 
+    def test_a_line_linking_the_layer_s_own_topic_writes_its_marker(self) -> None:
+        """DEC-0720: the item lists the topic under `markup`, apply fails a
+        plain mention and a marker the engine would show, and passes the
+        declared marker."""
+        records = source()
+        records[11]['text'] = 'See the rumors of Kept, cursed.'
+        records += [fx.topic('cursed'), fx.info('n1', '', 'The cursed ones.')]
+        self.make(records)
+        write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
+              'Mod\tTopic\tcursed\tmaldito\t\n')
+        items = self.extract('--topic', 'kept')
+        item = {i['id']: i for i in items if 'links' in i}['k3']
+        self.assertEqual(item['links']['markup'], [['maldito', ['maldito']]])
+        literal = next(i for i in items if i['id'] == 'k3' and i['en'] == 'Yes.')
+
+        def dry(*pairs: tuple[Record, str]) -> tuple[int, str]:
+            batch = self.root / 'one.json'
+            batch.write_text(json.dumps([dict(
+                {k: one[k] for k in ('type', 'id', 'field', 'meta')}, es_new=es,
+                links_new={'link': ['rumores', 'maldito']} if one is item else {})
+                for one, es in pairs]))
+            code, out, err = self.run_quiet(core_batch.main, [
+                'apply', str(batch), '--layer', 'ed', '--dry-run'])
+            return code, out + err
+
+        code, said = dry((item, 'Los rumores, maldito.'))
+        self.assertEqual(code, 1, said)
+        self.assertIn('unreachable k3 maldito', said)
+        code, said = dry((item, 'Los rumores, @maldito#.'), (literal, 'Sí, @maldito#.'))
+        self.assertEqual(code, 1, said)
+        self.assertIn('where the engine shows the marks', said)
+        code, said = dry((item, 'Los @rumores#, @maldito#.'))
+        self.assertEqual(code, 1, said)
+        self.assertIn('no topic the mod layers define (DEC-0720): @rumores#', said)
+        code, said = dry((item, 'Los rumores, @maldito#.'))
+        self.assertEqual(code, 0, said)
+
     def test_an_english_link_with_no_spanish_topic_yet_is_not_owed(self) -> None:
         records = source()
         records[11]['text'] = 'See the news of Kept.'

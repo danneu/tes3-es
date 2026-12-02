@@ -2236,3 +2236,11 @@ Rule: The pack writes a mod layer's own `phrase-forms.tsv` rows to `<overlay ste
 Why: The engine reads `.top` rows only from files beside a loaded plugin, and the journal parses markers as dialogue does (`apps/openmw/mwgui/journalviewmodel.cpp`). A message box shows them raw (tested in OpenMW 0.51).
 
 Rejected: putting the layer's rows in core's `.top` (core would ship rows for topics it lacks).
+
+## TOOL-0724. A mod layer's batch names its markup links and checks their markers (2026-12-01, extends TOOL-0710)
+
+Rule: A spoken item's `links` gains `markup`: each `link` topic or Spanish id the English links that a mod layer defines, with the forms a marker may write (`tools/mods/batch.py#add_markup`). Apply fails a marker outside a spoken line or a journal entry, and one naming no markup topic outside a female twin (`marker_problems`); `linkmap`'s rewrite check fails a declared markup link with no marker and a marker no row declares.
+
+Why: The writer must know which links take a marker before writing; the apply must catch the line that loses one, as `linkmap` would after it.
+
+Rejected: writing markers in a later pass (the batch's link rows would be unreachable until then).
