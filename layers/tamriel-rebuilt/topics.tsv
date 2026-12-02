@@ -24,7 +24,7 @@ TR_Mainland	Topic	accursed shipment of steel	maldito cargamento de acero	The ste
 TR_Mainland	Topic	accusations	acusaciones	
 TR_Mainland	Topic	accuse Odunia Hare	acusar a Odunia Hare	
 TR_Mainland	Topic	Acre of Saint Meris	Huerto de Santa Meris	owner, 2026-12-01 (plan/261126-1044/C17): the settled name: cell "Huerto de Santa Meris"
-TR_Mainland	Topic	across the bridge	otro lado del puente	Linking lines say "al otro lado del puente" (Bloodstone Pilgrimage:2376498662290420622, specific place:29955231052329428333); the id drops "al" so it carries no leading article and links inside "al/del otro lado".
+TR_Mainland	Topic	across the bridge	otro lado del puente	Linking lines say "al otro lado del puente" (Bloodstone Pilgrimage:2376498662290420622, specific place:29955231052329428333); the id is the place, without the preposition.
 TR_Mainland	Topic	acute disease	enfermedad aguda	
 TR_Mainland	Topic	Addamarys Saldro	Addamarys Saldro	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Addamarys Saldro")
 TR_Mainland	Topic	Addamarys Saldro's ring	anillo de Addamarys Saldro	
@@ -365,7 +365,7 @@ TR_Mainland	Topic	Camonna Tong's ledger	libro de registro de la Camonna Tong	The
 TR_Mainland	Topic	Camonna Tong's stash	escondite de la Camonna Tong	A place, not a hoard: the Tong's base in Hlan Oek the player must find and infiltrate (journal TR_m3_TG_AT_Q6 10; jobs:'infiltrate the Camonna Tong's stash in Hlan Oek'), so escondite, not alijo.
 TR_Mainland	Topic	Camsaron	Camsaron	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Camsaron")
 TR_Mainland	Topic	canah feathers	plumas de canah	
-TR_Mainland	Topic	Canon of the Crossing	canónigo de la travesía	Canon is the Temple office (core cell "Vivec, Canon Offices" = "Oficinas del Canónigo"); the Crossing as in the applied Weapon "Crook of the Crossing" = "Cayado de la travesía".
+TR_Mainland	Topic	Canon of the Crossing	canónigo de la Travesía	owner, 2026-12-02 (plan/261126-1044/C17): Canon is the Temple office (core cell "Vivec, Canon Offices" = "Oficinas del Canónigo"); the Crossing is the place the Canon rules, Almas Thirr ("the Temple ruler of Almas Thirr", Canon of the Crossing:28803325981798622024), a proper name, so the capital. The Weapon "Cayado de la travesía" lowers it only by sentence case.
 TR_Mainland	Topic	canyon thresher	trillador de los cañones	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: TD Creature "Trillador de los cañones"
 TR_Mainland	Topic	Canyon Watch	Guardia del Cañón	owner, 2026-12-01 (plan/261126-1044/C16): TD term canyon-watch.org
 TR_Mainland	Topic	Cap'n Fentus	capitán Fentus	owner, 2026-12-01 (plan/261126-1044/C17): Mainland Npc "Capitán Fentus"; a leading title is lower case, as TD's "rey Orgnum"
@@ -598,7 +598,7 @@ TR_Mainland	Topic	Dira Folvani	Dira Folvani	owner, 2026-12-01 (plan/261126-1044/
 TR_Mainland	Topic	Diranya	Diranya	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Diranya")
 TR_Mainland	Topic	disappearing bodies	cadáveres desaparecidos	
 TR_Mainland	Topic	disarm the Tong	desarmar a la Tong	
-TR_Mainland	Topic	discreet matter	asunto reservado	Gilar Verelnim asks the player to swear to keep it secret (discreet matter:1091621276271345176): a confidential matter. "asunto delicado" would echo core's "sensitive matters" ("asuntos delicados").
+TR_Mainland	Topic	discreet matter	asunto reservado	Gilar Verelnim asks the player to swear to keep it secret (discreet matter:1091621276271345176): a confidential matter.
 TR_Mainland	Topic	diseased ornada queen	reina ornada enferma	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: TD Creature "Reina ornada enferma"
 TR_Mainland	Topic	Disela	Disela	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Disela")
 TR_Mainland	Topic	disgruntled workers	trabajadores descontentos	
@@ -840,7 +840,7 @@ TR_Mainland	Topic	Fort Ancylis	Fuerte Ancylis	owner, 2026-12-01 (plan/261126-104
 TR_Mainland	Topic	Fort Firemoth	Fuerte Firemoth	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: Mainland Activator "Fuerte Firemoth"
 TR_Mainland	Topic	Fort Umbermoth	Fuerte Umbermoth	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: Mainland Activator "Fuerte Umbermoth"; cell "Fuerte Umbermoth"
 TR_Mainland	Topic	Fort Windmoth	Fuerte Windmoth	owner, 2026-12-01 (plan/261126-1044/C14): from Registro del Fuerte Windmoth (Book)
-TR_Mainland	Topic	Fortuna vault	bóveda del Fortuna	The vault of the casino, cell "Narsis, El Fortuna: Bóveda"; inside a longer id "el Fortuna" is safe from core's "fortuna", so no "casino" is needed (TR_m7 Thorleif jobs 117349853283754071, Boss seize the Fortuna 731556120771496).
+TR_Mainland	Topic	Fortuna vault	bóveda del Fortuna	The vault of the casino, cell 'Narsis, El Fortuna: Bóveda' (TR_m7 Thorleif jobs 117349853283754071, Boss seize the Fortuna 731556120771496).
 TR_Mainland	Topic	Forvayn Venim	Forvayn Venim	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Forvayn Venim")
 TR_Mainland	Topic	foul undead	no-muertos inmundos	
 TR_Mainland	Topic	foul water	agua contaminada	The water tastes foul because a sulphur vent contaminates the spring (foul water:8844950632652623, 'contaminating the spring'); 'contaminada' names that and reads in both Greeting 5 lines.
@@ -968,13 +968,14 @@ TR_Mainland	Topic	Hall of Contemplation	Sala de la Contemplación	owner, 2026-12
 TR_Mainland	Topic	halls of our Emperor	salas de nuestro emperador	Lower case as core's 'complot contra el emperador' and the sibling 'noticias del emperador': Qorinue-Najan speaks of the emperor he serves, in Casimor's halls (Greeting 0:63764897771818690).
 TR_Mainland	Topic	Hamdirn	Hamdirn	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Hamdirn")
 TR_Mainland	Topic	hamum root	raíz de hamum	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: TD Container "Raíz de hamum"
-TR_Mainland	Topic	hard times	malos tiempos	owner, 2026-12-01 (plan/261126-1044/C17): Ranyon-ruhn's failing mine economy (1361120569233323652)
+TR_Mainland	Topic	hard times	tiempos difíciles	owner, 2026-12-02 (plan/261126-1044/C17): Ranyon-ruhn's failing mine economy (1361120569233323652); the plain phrase, which reads in every line ("Son tiempos difíciles", local economy:163334501142922161) (DEC-0727).
 TR_Mainland	Topic	harmless prank	broma inofensiva	
 TR_Mainland	Topic	Harrumat Mine	Mina Harrumat	owner, 2026-12-01 (plan/261126-1044/C17): the settled name: cell "Mina Harrumat"
 TR_Mainland	Topic	Hasilius Brahn	Hasilius Brahn	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Hasilius Brahn")
 TR_Mainland	Topic	Hastophos Velifer	Hastophos Velifer	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Hastophos Velifer")
 TR_Mainland	Topic	hauling contraband	transportar contrabando	
 TR_Mainland	Topic	haunted drainway	desagüe embrujado	The cell 'Narsis, Alcantarillado: Desagüe Embrujado', in lower case where the English id is.
+TR_Mainland	Topic	haunting	apariciones	owner, 2026-12-02 (plan/261126-1044/C17): Duram's haunting is a string of events, voices, knocks, then a ghost each night (haunting:10760332884516835), so the plural; core says "aparición" for a haunting ("terrible aparición"), and the singular is core's "wraith".
 TR_Mainland	Topic	haunting music	música fantasmal	The settled 'Haunting Music' is an unseen editor marker. The music is the ghost of a Samalsi ancestor playing his shiratar (haunting music:870917567661313665), so 'fantasmal' keeps the haunting pun; Davenas's 'so-called' still reads.
 TR_Mainland	Topic	haunting the smithy	embrujar la herrería	
 TR_Mainland	Topic	Hautharmo	Hautharmo	owner, 2026-12-01 (plan/261126-1044/C14): the name stays English
@@ -1549,6 +1550,7 @@ TR_Mainland	Topic	my Sathasa	mi Sathasa
 TR_Mainland	Topic	my slave key	mi llave de esclavos	
 TR_Mainland	Topic	my songs	mis canciones	
 TR_Mainland	Topic	my sorrow	mi dolor	
+TR_Mainland	Topic	my tale	mi relato	owner, 2026-12-02 (plan/261126-1044/C17): the Orc knight tells his life ("I shall tell you my tale", troublesome Orc:11591248821813723868), as "my tales" is "mis relatos"; "mi historia" is core's "my story". Bloodmoon declares the topic empty and core gives it no Spanish id, so the row is the mod's.
 TR_Mainland	Topic	my tales	mis relatos	
 TR_Mainland	Topic	my training	mi entrenamiento	
 TR_Mainland	Topic	my travels out west	mis viajes por el oeste	
@@ -1620,7 +1622,7 @@ TR_Mainland	Topic	new court wizard	nuevo mago de la corte
 TR_Mainland	Topic	new entrepreneurs	nuevos empresarios	
 TR_Mainland	Topic	new ground	nuevo terreno	
 TR_Mainland	Topic	new lair	nueva guarida	
-TR_Mainland	Topic	new mortar	nueva argamasa	A mason's building mix (Eulix Festius, brick mason, Greeting 5:30534164481421728685; journal TR_m3_OE_StickySituation: 'help him create some new mortar'), so 'argamasa'; 'mortero' is core's alchemy apparatus (Maja y mortero).
+TR_Mainland	Topic	new mortar	nueva argamasa	A mason's building mix (Eulix Festius, brick mason, Greeting 5:30534164481421728685; journal TR_m3_OE_StickySituation: 'help him create some new mortar'), so 'argamasa', the mason's word for it.
 TR_Mainland	Topic	new publican	nuevo cantinero	Publican is core's class 'Cantinero'. The post is open in every linking line (inn in Omaynis:233561599907413557, Greeting 1:1068230102432710197), so the generic masculine.
 TR_Mainland	Topic	new slaves	nuevos esclavos	
 TR_Mainland	Topic	new truce	nueva tregua	
@@ -2258,6 +2260,7 @@ TR_Mainland	Topic	Staff of Dalen-Zanchu	Bastón de Dalen-Zanchu	owner, 2026-12-0
 TR_Mainland	Topic	Staff of the Blessed Velkherd	Bastón del bendito pastor de velks	owner, 2026-12-01 (plan/261126-1044/C14): the applied name
 TR_Mainland	Topic	Staff of the Typos Sophia	Bastón del Typos Sophia	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: TD Weapon "Bastón del Typos Sophia"
 TR_Mainland	Topic	Starlight Inn	Posada Luz de Estrellas	The settled cell name: 'Bosmora, The Starlight Inn' is 'Bosmora, La Posada Luz de Estrellas' (cell-names.tsv); one place, one name.
+TR_Mainland	Topic	stalker	acosador	owner, 2026-12-02 (plan/261126-1044/C17): Garrulus Meril follows Coladia Nelus and looms at her window (stalker:13910578223328332): a harasser. "Acechador" is a vampire clan rank and a creature word.
 TR_Mainland	Topic	Staron	Staron	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Staron")
 TR_Mainland	Topic	Stars of Torpor	Estrellas de entorpecimiento	owner, 2026-12-01 (plan/261126-1044/C14): from Estrella de entorpecimiento (Weapon)
 TR_Mainland	Topic	start mining again	volver a minar	owner, 2026-12-02 (plan/261126-1044/C17): Marvus, a miner idled by fear of Sandol (journal TR_m1_FW_MinerProblems); "minar" is working a mine, where a bare "picar" first reads as to sting.
@@ -2414,8 +2417,8 @@ TR_Mainland	Topic	the Elfmaid	Elfmaid	owner, 2026-12-02 (plan/261126-1044/C17): 
 TR_Mainland	Topic	The Empress Katariah	Emperatriz Katariah	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: Mainland Activator "La Emperatriz Katariah"; cell "Vieja Ebonheart, La Emperatriz Katariah"; article dropped
 TR_Mainland	Topic	the enemy	enemigo	
 TR_Mainland	Topic	the estate sewers	alcantarillado de la finca	The cell 'Bal Foyen, Andas Estate: Sewers' shows 'Bal Foyen, Finca Andas: Alcantarillado', the place the link names (Anbarnag gro-Muk:18109212531008715896).
-TR_Mainland	Topic	the Faithkeeper	Guardafé	owner, 2026-12-01 (plan/261126-1044/C14): Weapon "Guardafé"; no article, which "del" and "al" would break, as core's "Imperio"
-TR_Mainland	Topic	the Fortuna	casino Fortuna	owner, 2026-12-01 (plan/261126-1044/C17): cell "Narsis, El Fortuna", a casino; bare "Fortuna" is core's topic "fortuna", and "del" and "al" would break "El Fortuna"
+TR_Mainland	Topic	the Faithkeeper	Guardafé	owner, 2026-12-01 (plan/261126-1044/C14): Weapon "Guardafé"; no article, as core's "Imperio"
+TR_Mainland	Topic	the Fortuna	casino Fortuna	owner, 2026-12-01 (plan/261126-1044/C17): cell "Narsis, El Fortuna", a casino ("the Fortuna casino", Services:1846411601326492606). Bare "Fortuna" folds onto core's topic "fortuna", and two topics never share an id (DEC-0176).
 TR_Mainland	Topic	the Grey Lodge	Albergue Gris	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: Mainland Activator "El Albergue Gris"; cell "El Albergue Gris"; article dropped; capital as the English id
 TR_Mainland	Topic	the Huscarl	Huscarle	owner, 2026-12-02 (plan/261126-1044/C17): Hrida's ring name (the Huscarl:12418279261989917421), a byname for a name, so the capital (DEC-0185); lines write "la Huscarle".
 TR_Mainland	Topic	The Leaking Spore	Espora que Gotea	owner, 2026-12-01 (plan/261126-1044/C17): the applied name: Mainland Activator "La Espora que Gotea"; cell "Hlersis, La Espora que Gotea"; article dropped
@@ -2584,7 +2587,7 @@ TR_Mainland	Topic	Valley of Mephala	Valle de Mephala
 TR_Mainland	Topic	Vals Varano	Vals Varano	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Vals Varano")
 TR_Mainland	Topic	valuable ring	anillo valioso	
 TR_Mainland	Topic	Valvius Matius	Valvius Matius	owner, 2026-12-01 (plan/261126-1044/C17): the name stays English (Mainland Npc "Valvius Matius")
-TR_Mainland	Topic	vampire ancient	vampiro anciano	
+TR_Mainland	Topic	vampire ancient	vampiro antiguo	owner, 2026-12-02 (plan/261126-1044/C17): Varos, the Ancient of clan Orlukh (journal TR_m4_TT_STF_destroy_ancient:1422726147236893233; Npc TR_m4_varos, rank 9): the rank is "Antiguo" ("Anciano" is Elder), as "nuestro antiguo".
 TR_Mainland	Topic	vampire epidemic	epidemia de vampiros	
 TR_Mainland	Topic	vampire hunting experience	experiencia como cazavampiros	Takes core's "vampire hunter" = "cazavampiros"; Gilvas boasts of being experienced as a vampire hunter (16092998313199077, 29990304943127114251).
 TR_Mainland	Topic	vampire in your room	vampiro en tu habitación	

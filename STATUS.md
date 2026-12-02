@@ -145,11 +145,10 @@ C17's pilot is applied (RUN-A439;
 `docs/briefs/20261201-c17-dialogue-pilot-brief.md`): 20 a chunk cost
 $23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
 $4-5k for 63,208 lines, before journals, books and reruns. Quests
-wait for topic ids (owner): applied (RUN-A440, RUN-A441;
-`docs/briefs/20261201-c17-topic-ids-brief.md`), 542 of 545 groups
-ready. `business` is "negocio". Held: "stalker" (a writer's);
-"haunting", whose "aparición" is core's "wraith"; "my tale". A markup
-topic keeps its plain id (DEC-0727). `strings plan` checks D8's units.
+wait for topic ids (owner): applied (RUN-A440 to RUN-A442;
+`docs/briefs/20261201-c17-topic-ids-brief.md`), 545 of 545 groups
+ready. `business` is "negocio". A markup topic keeps its plain id
+(DEC-0727). `strings plan` checks D8's units.
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 "bebida" links once a "drink" line has Spanish. The `.top` rows
 "nuestra cacica" and "retirada" go in with the first line that marks
