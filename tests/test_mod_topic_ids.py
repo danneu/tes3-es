@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import Any
+import unittest
 from unittest.mock import patch
 
 import mod_fixture as fx
@@ -220,3 +221,31 @@ class TopicBatch(Fixture):
         self.assertIn("batch: note DialogueInfo:k3 links 'household slaves' in English, a topic "
                       'with no Spanish id yet', said)
         self.assertNotIn("links 'Old Ebonheart' in English", said)
+
+
+class FirstCapital(unittest.TestCase):
+    """`form_problems` judges case past a leading English article, and
+    lets a proper name the English capitalizes start the Spanish id
+    (DEC-0185)."""
+
+    def lower(self, english: str, es: str) -> bool:
+        return any('lower case' in problem for problem in topic_ids.form_problems(english, es))
+
+    def test_an_article_dropped_leaves_the_next_words_capital(self) -> None:
+        for english, es in (('the Professor', 'Profesor'), ('the Avenue', 'Avenida'),
+                            ('the Spirit of Neen', 'Espíritu de Neen'),
+                            ('an Ashlander', 'Ashlander'), ('a Dunmer', 'Dunmer')):
+            with self.subTest(english=english):
+                self.assertFalse(self.lower(english, es))
+
+    def test_a_proper_name_moved_to_the_front_keeps_its_capital(self) -> None:
+        self.assertFalse(self.lower('rogue Orlukh', 'Orlukh renegados'))
+        self.assertFalse(self.lower('the rogue Orlukh', 'Orlukh renegados'))
+
+    def test_an_ordinary_lower_case_id_stays_lower_case(self) -> None:
+        for english, es in (('dreams of a flood', 'Sueños de una inundación'),
+                            ('the dreams', 'Sueños'), ('rogue Orlukh', 'Renegados Orlukh'),
+                            ('drink', 'Bebida')):
+            with self.subTest(english=english):
+                self.assertTrue(self.lower(english, es))
+        self.assertFalse(self.lower('dreams of a flood', 'sueños de una inundación'))

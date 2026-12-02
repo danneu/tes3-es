@@ -31,7 +31,7 @@ gives those rows the batch path a `names` row and a cell name have:
            becomes the topic's row (master the mod, kind Topic), its
            `rationale` the row's note. An answer fails that is empty, keeps
            a leading article, capitalizes an English id written in lower
-           case, keeps the English without a rationale, or holds a tab, a
+           case (`form_problems`), keeps the English without a rationale, or holds a tab, a
            line break or a character Windows-1252 lacks. Two topics whose ids
            fold the same (the engine folds only A to Z, DEC-0639) fail, in
            the batch or against the chain, and so does any problem
@@ -80,6 +80,8 @@ ENGLISH_ARTICLES = frozenset({'the', 'a', 'an'})
 # A script's AddTopic and the id it names.
 ADD_TOPIC = re.compile(r'\baddtopic\b[\s,]*(?:"([^"]+)"|([^\s,"()]+))', re.I)
 WORD = re.compile(r"[a-z0-9']+")
+# A run of letters, accented ones included.
+LETTERS = re.compile(r"[^\W\d_]+")
 
 
 # --- what the mod adds ------------------------------------------------------------
@@ -511,11 +513,29 @@ def form_problems(english: str, es: str) -> list[str]:
     words = es.split()
     if len(words) > 1 and words[0].lower() in ARTICLES:
         out.append(f'no leading article ({words[0]!r})')
-    first_en = next((c for c in english if c.isalpha()), '')
-    first_es = next((c for c in es if c.isalpha()), '')
-    if first_en.islower() and first_es.isupper():
+    first_es = next(iter(LETTERS.findall(es)), '')
+    if (first_es[:1].isupper() and lower_case(english)
+            and first_es.casefold() not in names_within(english)):
         out.append(f'the English id is lower case, so the Spanish one is too ({es!r})')
     return out
+
+
+def lower_case(english: str) -> bool:
+    """Whether an English id starts in lower case, a leading lower-case
+    article aside: the topics.tsv header drops it, so its "t" says nothing
+    of the case of "the Professor" (DEC-0185)."""
+    words = english.split()
+    if len(words) > 1 and words[0] in ENGLISH_ARTICLES:
+        words = words[1:]
+    first = next((c for c in ' '.join(words) if c.isalpha()), '')
+    return first.islower()
+
+
+def names_within(english: str) -> set[str]:
+    """The words an English id capitalizes past its first, folded: a proper
+    name the Spanish may keep and move to the front, capital and all
+    ("rogue Orlukh" -> "Orlukh renegados")."""
+    return {word.casefold() for word in LETTERS.findall(english)[1:] if word[:1].isupper()}
 
 
 def answer_of(item: Any, names: Mapping[str, str], rows: Mapping[str, TopicRow]) -> Answer:

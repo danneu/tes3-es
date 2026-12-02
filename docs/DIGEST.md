@@ -288,6 +288,7 @@ cites.
 - A one-shot mod build generates with the cyclic collector paused, through the helper a batch session's load uses. (TOOL-0685)
 - A mod layer's cell names are batches: `strings list --kinds cell`, one `cells` item per cell with a site per chunk, `cells prewrite` drafts, and apply writes `cell-names` rows, its dry run judging the rows and parts the batch touches. (TOOL-0686)
 - A mod layer's new topic ids are batches: `strings list --topics-unnamed`, chosen and ordered by `--topic-order`, gives one `topics` item per topic with its answers, linking lines, AddTopics, settled names and near namesakes; apply writes `topics.tsv` rows, its dry run failing a broken house form, two ids folding alike and a new `own_problems` finding. (TOOL-0717)
+- A new topic id's case check reads the English past a leading article and lets a name the English capitalizes start the Spanish. (TOOL-0726)
 - A `TR_HOLD_`, `HOLD_NAMED` or test cell takes no cell row; the gate fails anything that leads a player into a holding cell, save a script `hold-keep` pins; an English cell answer is a `cell-names-kept` row, listed as `kept`. (TOOL-0689)
 - A `cells` answer fails with a note still "prewritten:", as English without a "kept:" or "held:" note, or keeping past its first part an English word the chain's parts always drop and Spanish lacks. (TOOL-0691)
 - A mod layer's real `apply-each` judges every chunk first and writes none if one fails, then writes the chunks sharing no record, string or table key at once and the rest in turn. (TOOL-0690)

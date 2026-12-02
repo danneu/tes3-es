@@ -2252,3 +2252,11 @@ Rule: `markup.rows` adds a row for each live Topic of the layer's pinned English
 Why: DEC-0720 makes every topic a mod layer defines link only by markup. Rows from `topics.tsv` alone left a topic with no row, such as "shalk", matching plainly. The engine looks a keyword up by whatever id the store holds (`Translation::Storage::topicKeyword`), and the topic list shows the id itself (`apps/openmw/mwgui/dialogue.cpp`), so an English key works and lists the topic as before.
 
 Rejected: waiting for every topic's row (the gap reopens with each new topic); dropping unnamed topics from the seeds (a marker would name nothing).
+
+## TOOL-0726. A topic id's case check looks past a leading English article (2026-12-02, extends TOOL-0717)
+
+Rule: `tools/mods/topic_ids.py#form_problems` judges whether an English id is lower case by its first word after a leading lower-case "the", "a" or "an". On a lower-case English id it still refuses a Spanish capital, unless the Spanish starts with a word the English capitalizes past its first ("rogue Orlukh" -> "Orlukh renegados").
+
+Why: The topics.tsv header drops the article, so its "t" forced "profesor" for "the Professor" and "espíritu de Neen" for "the Spirit of Neen", against DEC-0185's first capital and the owner's "Avenida" for "the Avenue". A proper name moved to the front keeps its capital.
+
+Rejected: dropping the check (it holds "dreams of a flood" lower case); a list of proper names (the English capital marks one). The check cannot tell a race from a name, so "Dunmer loco" for "crazy half-naked Dunmer" passes.
