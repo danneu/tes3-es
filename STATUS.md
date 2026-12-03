@@ -143,9 +143,12 @@ wait for topic ids (owner): applied (RUN-A440 to RUN-A442;
 ready. `business` is "negocio". A markup topic keeps its plain id
 (DEC-0727). `strings plan` checks D8's units.
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
-"bebida" links once a "drink" line has Spanish. The `.top` rows
-"nuestra cacica" and "retirada" go in with the first line that marks
-them: `phrase-forms` fails an unused row. 1113887382136313904
+Its wave w01 is applied (RUN-A444). Waves w02-w11 are HELD by the
+owner: w01 cost $676 against $521 estimated ($0.083 an item), and the
+owner wants each later wave about half w01's size.
+"bebida" links once a "drink" line has Spanish. The `.top` row
+"nuestra cacica" goes in with the first line that marks
+it: `phrase-forms` fails an unused row. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
 ## Open owner calls
