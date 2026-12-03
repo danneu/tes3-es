@@ -1,0 +1,11 @@
+# Twin-drift groups tools/checks/twin_drift.py reports for the
+# tamriel-rebuilt layer but we accept: one English line whose Spanish copies
+# differ on purpose. Columns: kind<TAB>who<TAB>en<TAB>variants<TAB>note, as
+# docs/checks.md#twins describes them. variants is the Spanish wordings
+# accepted, sorted and " || "-joined as the report prints them, compared
+# exactly. `#` comments allowed, note required; a row that excuses no group
+# is stale and fails the check (keeps.py).
+# kind	who	en	variants	note
+speaker	tr_m3_capn fentus	You killed Moranie, you cur! Get the hell out of here, before I skewer you with my cutlass.	¡Mataste a Moranie, canalla! Lárgate de aquí de una maldita vez, antes de que te ensarte con mi alfanje. || ¡Mataste a Tres-Escamas, canalla! Lárgate de aquí de una maldita vez, antes de que te ensarte con mi alfanje.	Info 15899152943110329109 fires on Three-Scales' death (its kill filter), but the English copies Moranie's name; the Spanish names the one killed. 1432622513296442734 is Moranie's.
+literal	any	What is it?	¿De qué se trata? || ¿Qué es?	"¿De qué se trata?" asks about a favor (Atriban's last favor, 2428017462941428329); "¿Qué es?" asks what a thing is (Musa's amulet, 5379211131584225830).
+literal	any	You can have it.	Es tuyo. || Te lo doy.	"Es tuyo." accepts the Dwemer artifact buyer's offer, a sale (1191132412317979507 and its copies); "Te lo doy." hands the begging greydust addict what he craves for his ring (2631626281476029871 and its copies).

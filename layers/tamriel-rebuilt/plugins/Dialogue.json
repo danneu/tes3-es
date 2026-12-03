@@ -2592,7 +2592,7 @@
   {
     "type": "DialogueInfo",
     "id": "324527357449231536",
-    "text": "Si se trata de espíritus, habla con la @mujer sabia#.",
+    "text": "Si se trata de espíritus, habla con la mujer sabia.",
     "_english": {
       "text": "cd8499fc7f1051e3"
     }
@@ -3474,7 +3474,8 @@
     "text": "Gracias por pagarme la próxima @bebida#.",
     "_english": {
       "text": "c494f10af09498fa"
-    }
+    },
+    "_note": "keeps @bebida#: \"drink\" here is a drink, as the standing topic \"drink\" is (the publicans' and Ruma's uncle's answers on what they serve), not another quest's subject (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -5856,7 +5857,7 @@
   {
     "type": "DialogueInfo",
     "id": "1832818452309948050",
-    "text": "La banda ya no está... Supongo que gracias a eso @mi vida# es un poco más fácil. No mucho. Pero algo. Te lo agradezco, %PCName.",
+    "text": "La banda ya no está... Supongo que gracias a eso mi vida es un poco más fácil. No mucho. Pero algo. Te lo agradezco, %PCName.",
     "_english": {
       "text": "574e7ab9a82877a7"
     }
@@ -5877,7 +5878,7 @@
   {
     "type": "DialogueInfo",
     "id": "19078318992590717123",
-    "text": "La banda ya no está... Supongo que gracias a eso @mi vida# es un poco más fácil. No mucho. Pero algo. Te lo agradezco, %PCName.",
+    "text": "La banda ya no está... Supongo que gracias a eso mi vida es un poco más fácil. No mucho. Pero algo. Te lo agradezco, %PCName.",
     "_english": {
       "text": "574e7ab9a82877a7"
     }
@@ -6780,7 +6781,8 @@
       "script_text": {
         "Continue": "Continúa."
       }
-    }
+    },
+    "_note": "keeps @bebida#: \"drink\" here is a drink, as the standing topic \"drink\" is (the publicans' and Ruma's uncle's answers on what they serve), not another quest's subject (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -8080,7 +8082,7 @@
   {
     "type": "DialogueInfo",
     "id": "876879602433716739",
-    "text": "Tengo un consejo sencillo pero importante. Entrar a la bóveda es una cosa, pero ¿cómo vas a sacar los lingotes de oro? Pesan bastante, ¿sabes? Asegúrate de llevar un @pergamino de retorno#, y tampoco te vendrían mal una o dos pociones de fortalecer fuerza.",
+    "text": "Tengo un consejo sencillo pero importante. Entrar a la bóveda es una cosa, pero ¿cómo vas a sacar los lingotes de oro? Pesan bastante, ¿sabes? Asegúrate de llevar un pergamino de retorno, y tampoco te vendrían mal una o dos pociones de fortalecer fuerza.",
     "_english": {
       "text": "c12fef893f45c204"
     }
@@ -14545,7 +14547,7 @@
   {
     "type": "DialogueInfo",
     "id": "4362271983145914897",
-    "text": "El @señor Delagia# no trata con gente de poca monta como tú. Habla con Medemilian Rane. Es nuestro contador.",
+    "text": "El señor Delagia no trata con gente de poca monta como tú. Habla con Medemilian Rane. Es nuestro contador.",
     "_english": {
       "text": "7cd52b853118600b"
     }
@@ -16477,7 +16479,7 @@
   {
     "type": "DialogueInfo",
     "id": "2455866531592722573",
-    "text": "No me metas en los líos de Hibdun. Si tienes que contárselo a alguien, ve a ver a Musa Ashadallit, nuestra @mujer sabia#.",
+    "text": "No me metas en los líos de Hibdun. Si tienes que contárselo a alguien, ve a ver a Musa Ashadallit, nuestra mujer sabia.",
     "_english": {
       "text": "728c6b0322a94aec"
     }
@@ -22559,7 +22561,8 @@
     "text": "Si quieres una @bebida#, habla con Ninnethel, la mayordoma de Ruma. Está poniendo la mesa en el segundo piso. Ojalá se dé prisa. ¡Ya me está dando hambre!",
     "_english": {
       "text": "cb25096e4137f64b"
-    }
+    },
+    "_note": "keeps @bebida#: the topic \"drink\" holds the drinks Ninnethel serves at Ruma's party (647421915580110684), where this guest sends the player (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -33421,7 +33424,8 @@
     "text": "Lo hiciste bien, %PCRank, dadas las circunstancias. No puedo recompensarte de manera oficial, claro. Pero puedes tomarte una @bebida# a mi cuenta. Y la próxima vez, cumple mis órdenes tal como te las doy.",
     "_english": {
       "text": "df0d8cd0498e1fa4"
-    }
+    },
+    "_note": "keeps @bebida#: \"drink\" here is a drink, as the standing topic \"drink\" is (the publicans' and Ruma's uncle's answers on what they serve), not another quest's subject (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -36035,7 +36039,7 @@
   {
     "type": "DialogueInfo",
     "id": "1428032737513519589",
-    "text": "Si quieres una asignación de nuestros jefes, tendrás que @hablar con ellos# en las habitaciones privadas del casino Fortuna. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, Vurvyn Othren, y su lugarteniente seguramente no quieren verte.",
+    "text": "Si quieres una asignación de nuestros jefes, tendrás que hablar con ellos en las habitaciones privadas del casino Fortuna. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, Vurvyn Othren, y su lugarteniente seguramente no quieren verte.",
     "_english": {
       "text": "0c28e6485e116138"
     }
@@ -36091,7 +36095,7 @@
   {
     "type": "DialogueInfo",
     "id": "2154179052460314198",
-    "text": "Si quieres una asignación de nuestros jefes, tendrás que @hablar con ellos# en las habitaciones privadas del casino Fortuna. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, Vurvyn Othren, y su lugarteniente seguramente no quieren verte.",
+    "text": "Si quieres una asignación de nuestros jefes, tendrás que hablar con ellos en las habitaciones privadas del casino Fortuna. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, Vurvyn Othren, y su lugarteniente seguramente no quieren verte.",
     "_english": {
       "text": "0c28e6485e116138"
     }
@@ -36179,7 +36183,7 @@
   {
     "type": "DialogueInfo",
     "id": "296148445169315613",
-    "text": "Si quieres una asignación de nuestros jefes, tendrás que @hablar con ellos# en las habitaciones privadas del @casino Fortuna#. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, @Vurvyn Othren#, y su lugarteniente seguramente no quieren verte.",
+    "text": "Si quieres una asignación de nuestros jefes, tendrás que hablar con ellos en las habitaciones privadas del @casino Fortuna#. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, @Vurvyn Othren#, y su lugarteniente seguramente no quieren verte.",
     "_english": {
       "text": "0c28e6485e116138"
     }
@@ -36243,7 +36247,7 @@
   {
     "type": "DialogueInfo",
     "id": "4060169191111524722",
-    "text": "Si quieres una asignación de nuestros jefes, tendrás que @hablar con ellos# en las habitaciones privadas del @casino Fortuna#. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, @Vurvyn Othren#, seguramente no quiere verte.",
+    "text": "Si quieres una asignación de nuestros jefes, tendrás que hablar con ellos en las habitaciones privadas del @casino Fortuna#. Telare Evos es nuestra contadora, Bothus Drals es el encantador y Mundrila Rindu se ocupa de las cuestiones que piden más discreción. El dueño del Fortuna, @Vurvyn Othren#, seguramente no quiere verte.",
     "_english": {
       "text": "b43e352aac4f1fb9"
     }
@@ -38414,7 +38418,8 @@
         "I'll sell you this greydust for 300 gold.": "Te vendo este polvo gris por 300 de oro.",
         "Nevermind.": "Olvídalo."
       }
-    }
+    },
+    "_note": "keeps @bebida#: \"drink\" here is a drink, as the standing topic \"drink\" is (the publicans' and Ruma's uncle's answers on what they serve), not another quest's subject (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -41638,7 +41643,7 @@
   {
     "type": "DialogueInfo",
     "id": "321337122213807580",
-    "text": "¿Dices que Massur-Dan correspondió con un obsequio? ¿Por qué será que me preocupa...? Deberías enseñarle el amuleto a nuestra @mujer sabia#, Musa. Seguro que ella sabrá qué hacer.",
+    "text": "¿Dices que Massur-Dan correspondió con un obsequio? ¿Por qué será que me preocupa...? Deberías enseñarle el amuleto a nuestra mujer sabia, Musa. Seguro que ella sabrá qué hacer.",
     "_english": {
       "text": "f220ffd4daa4f762"
     }
@@ -44578,7 +44583,8 @@
     "text": "Tendrás que deshacerte de esa @arenilla de fogonazo# si quieres hacer tratos. La ley les prohíbe comerciar con ella a particulares como yo.",
     "_english": {
       "text": "8e27dd320587971c"
-    }
+    },
+    "_note": "keeps @arenilla de fogonazo#: the topic \"flashgrit\" (Alvynu Llervas, Mertis Dalvani) explains the very substance this trader refuses to deal in (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -48041,7 +48047,8 @@
     "text": "La @maestra Rathra# me encargó tender una emboscada a la caravana que lleva herramientas de minería a la @mina# de @Ranyon-ruhn#. Debo matar al caravanero y robar las herramientas. La encontraré en el camino principal que va de @Llothanis# a Ranyon-ruhn.",
     "_english": {
       "text": "8f83e9d236e52472"
-    }
+    },
+    "_note": "keeps @mina#: the topic \"mine\" (Azariah Thelas, Mithras) answers about the Ranyon-ruhn ebony mine this entry names, so the link opens that same mine (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -48078,7 +48085,8 @@
     "text": "El caravanero que debía llevar herramientas de minería a la @mina# de @Ranyon-ruhn# está muerto.",
     "_english": {
       "text": "1433bbbf58d8654b"
-    }
+    },
+    "_note": "keeps @mina#: the topic \"mine\" (Azariah Thelas, Mithras) answers about the Ranyon-ruhn ebony mine this entry names, so the link opens that same mine (TOOL-0733)."
   },
   {
     "type": "Dialogue",
@@ -49455,7 +49463,8 @@
     "text": "A @Simeth# se le ocurrió un nuevo plan. Le pediré a Mirisun Varen, el guardia de la @mina#, que me dé algo de ébano. Luego acusaré a Sinsal Nedriem de ladrón.",
     "_english": {
       "text": "6bb67cc8971aa8cd"
-    }
+    },
+    "_note": "keeps @mina#: the topic \"mine\" (Azariah Thelas, Mithras) answers about the Ranyon-ruhn ebony mine this entry names, so the link opens that same mine (TOOL-0733)."
   },
   {
     "type": "DialogueInfo",
@@ -52412,7 +52421,7 @@
   {
     "type": "DialogueInfo",
     "id": "3111953451965028751",
-    "text": "Medemilian Rane me dijo que un khajiita llamado @S'Varr debe morir# por desafiar una y otra vez al @señor Delagia#. La casa de S'Varr está vacía, pero seguramente él sigue en algún lugar de @Vieja Ebonheart#.",
+    "text": "Medemilian Rane me dijo que un khajiita llamado @S'Varr debe morir# por desafiar una y otra vez al señor Delagia. La casa de S'Varr está vacía, pero seguramente él sigue en algún lugar de @Vieja Ebonheart#.",
     "_english": {
       "text": "4499b0e5cb32d61e"
     }
@@ -53122,7 +53131,7 @@
   {
     "type": "DialogueInfo",
     "id": "184501021233293924",
-    "text": "Parece que no hay forma de convencer a Massur-Dan, Hibdun y Ulibabi de que elijan a Asha-tara como ashkhan. Quizá tenga que pedirle ayuda a la @mujer sabia#.",
+    "text": "Parece que no hay forma de convencer a Massur-Dan, Hibdun y Ulibabi de que elijan a Asha-tara como ashkhan. Quizá tenga que pedirle ayuda a la mujer sabia.",
     "_english": {
       "text": "5ee2db542d4a12d7"
     }
@@ -53178,7 +53187,7 @@
   {
     "type": "DialogueInfo",
     "id": "26783106153069927029",
-    "text": "Hablé con Asha-tara Undunbael, líder del @campamento Obainat#, sobre convertirme en @Nerevarine Obainat#. Me dijo que los @Obainat# ya no son más que una tribu deshecha, y me pidió que hablara con la @mujer sabia#, Musa Ashadallit, para ayudar a @consolidar la tribu Obainat#.",
+    "text": "Hablé con Asha-tara Undunbael, líder del @campamento Obainat#, sobre convertirme en @Nerevarine Obainat#. Me dijo que los @Obainat# ya no son más que una tribu deshecha, y me pidió que hablara con la mujer sabia, Musa Ashadallit, para ayudar a @consolidar la tribu Obainat#.",
     "_english": {
       "text": "5cf3170765c62fa6"
     }
@@ -53202,7 +53211,7 @@
   {
     "type": "DialogueInfo",
     "id": "43382774578026583",
-    "text": "A Massur-Dan le preocupa la elección del @ashkhan de los Obainat#. Me pidió que hablara con la @mujer sabia#, Musa Ashadallit.",
+    "text": "A Massur-Dan le preocupa la elección del @ashkhan de los Obainat#. Me pidió que hablara con la mujer sabia, Musa Ashadallit.",
     "_english": {
       "text": "ba1e5e202f8c6fc4"
     }
@@ -53255,7 +53264,7 @@
   {
     "type": "DialogueInfo",
     "id": "12508190171767714720",
-    "text": "Intenté avisar a Musa Ashadallit, la @mujer sabia# de la @tribu Obainat#, del complot de Hibdun Senatmiran para @envenenar el agua# que abastece la destilería de @Mandaras Savrethi#. Pero no tomaron en serio mi acusación.",
+    "text": "Intenté avisar a Musa Ashadallit, la mujer sabia de la @tribu Obainat#, del complot de Hibdun Senatmiran para @envenenar el agua# que abastece la destilería de @Mandaras Savrethi#. Pero no tomaron en serio mi acusación.",
     "_english": {
       "text": "bf7819888d41c5ad"
     }
@@ -53319,7 +53328,7 @@
   {
     "type": "DialogueInfo",
     "id": "3133725973227862348",
-    "text": "Le conté a la @mujer sabia#, Musa Ashadallit, que ayudé a Hibdun a envenenar el suministro de agua de los Savrethi. Se puso furiosa.",
+    "text": "Le conté a la mujer sabia, Musa Ashadallit, que ayudé a Hibdun a envenenar el suministro de agua de los Savrethi. Se puso furiosa.",
     "_english": {
       "text": "965c809c4cf65e9d"
     }
@@ -53327,7 +53336,7 @@
   {
     "type": "DialogueInfo",
     "id": "3231019407393919100",
-    "text": "Puse a la @mujer sabia#, Musa Ashadallit, al tanto del complot de Hibdun. Me recompensó con un puñado de ingredientes.",
+    "text": "Puse a la mujer sabia, Musa Ashadallit, al tanto del complot de Hibdun. Me recompensó con un puñado de ingredientes.",
     "_english": {
       "text": "58695e599d073a16"
     }
@@ -53590,7 +53599,7 @@
   {
     "type": "DialogueInfo",
     "id": "156955693693627964",
-    "text": "Maté tanto al gulakhan como a la @mujer sabia#. Ahora que los ashlanders perdieron a sus líderes, puedo volver con Mandaras para informarle.",
+    "text": "Maté tanto al gulakhan como a la mujer sabia. Ahora que los ashlanders perdieron a sus líderes, puedo volver con Mandaras para informarle.",
     "_english": {
       "text": "28da1a9bc6a7c4d3"
     }
@@ -53598,7 +53607,7 @@
   {
     "type": "DialogueInfo",
     "id": "17096326731091012518",
-    "text": "No puedo negociar con los ashlanders. Mandaras me sugirió que matara al gulakhan y a la @mujer sabia# para dejar a los ashlanders descabezados.",
+    "text": "No puedo negociar con los ashlanders. Mandaras me sugirió que matara al gulakhan y a la mujer sabia para dejar a los ashlanders descabezados.",
     "_english": {
       "text": "b466c2ce498c34ab"
     }
@@ -53606,7 +53615,7 @@
   {
     "type": "DialogueInfo",
     "id": "17208166611819422703",
-    "text": "Le conté a Mandaras la verdad sobre el amuleto y, con razón, está enojado. Me sugirió que matara al gulakhan y a la @mujer sabia# para dejar a los ashlanders descabezados.",
+    "text": "Le conté a Mandaras la verdad sobre el amuleto y, con razón, está enojado. Me sugirió que matara al gulakhan y a la mujer sabia para dejar a los ashlanders descabezados.",
     "_english": {
       "text": "244e2928f9c9cfdb"
     }
@@ -53630,7 +53639,7 @@
   {
     "type": "DialogueInfo",
     "id": "2399716506327499769",
-    "text": "Hablé con la @mujer sabia# Musa Ashadallit. Cree que matar a Mandaras no sería sabio. Le quitó al amuleto el encantamiento mortal y le puso otro más leve, aunque eficaz de todos modos.",
+    "text": "Hablé con la mujer sabia Musa Ashadallit. Cree que matar a Mandaras no sería sabio. Le quitó al amuleto el encantamiento mortal y le puso otro más leve, aunque eficaz de todos modos.",
     "_english": {
       "text": "fc8210c3b0ee112d"
     }
@@ -53638,7 +53647,7 @@
   {
     "type": "DialogueInfo",
     "id": "24048299962626626316",
-    "text": "A Mandaras le alegra saber que tanto el gulakhan como la @mujer sabia# han muerto. Me recompensó con generosidad.",
+    "text": "A Mandaras le alegra saber que tanto el gulakhan como la mujer sabia han muerto. Me recompensó con generosidad.",
     "_english": {
       "text": "1726cfb4df829ddc"
     }
@@ -53646,7 +53655,7 @@
   {
     "type": "DialogueInfo",
     "id": "246582146717818863",
-    "text": "Maté tanto al gulakhan como a la @mujer sabia#.",
+    "text": "Maté tanto al gulakhan como a la mujer sabia.",
     "_english": {
       "text": "0cf7fb895b7156a2"
     }
@@ -53654,7 +53663,7 @@
   {
     "type": "DialogueInfo",
     "id": "307248227330022917",
-    "text": "Convencí a Mandaras de que, con el gulakhan y la @mujer sabia# enfrentados, el campamento caería en poco tiempo. A Mandaras le sorprendió, pero aun así dio mi misión por cumplida.",
+    "text": "Convencí a Mandaras de que, con el gulakhan y la mujer sabia enfrentados, el campamento caería en poco tiempo. A Mandaras le sorprendió, pero aun así dio mi misión por cumplida.",
     "_english": {
       "text": "abf274d4a2b5f599"
     }
