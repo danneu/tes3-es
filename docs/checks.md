@@ -336,14 +336,21 @@ and **Rule** (the log entry that holds the why).
   (`tools/links/linkmap.py#mod_check`). A mod layer's topic links only
   where a line marks it `@form#` (DEC-0720): a link row on it with no
   marker is unreachable, a marker with no link row undeclared, and an
-  accident row on it stale.
+  accident row on it stale. A mod layer's batch dry run also fails a
+  marker, in a spoken line or a journal entry, whose topic neither the
+  line's speaker nor its quest offers (`tools/links/reach.py`): such a
+  marker usually opens another quest's topic.
 - Report: `tmp/<layer>/linkmap/`.
 - Fix: follow the note at the top of `docs/links.md`: reword, or edit the
   rows of `layers/<layer>/links.tsv` by hand; never reseed. A batch keeps
-  the file itself (`links_new`); `rename_topic.py` moves its rows.
+  the file itself (`links_new`); `rename_topic.py` moves its rows. A
+  marker the batch dry run finds unoffered is dropped, and a spoken line
+  declares its English link `en-accident`.
 - Keep: a `links.tsv` row: `link`, `accident` (with its word), or
-  `en-accident`/`en-drop` (note required).
-- Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722.
+  `en-accident`/`en-drop` (note required). An unoffered marker the line
+  means: the record's note (the item's `rationale`) names it, `@form#`,
+  and says why.
+- Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733.
 
 ### `linkmap-learnable`
 
@@ -413,19 +420,25 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: one English line reads one way: per speaker, else per Spanish
   topic (Voice topics apart), script literals by their English, and lines
-  that differ only by a race name or in format.
+  that differ only by a race name or in format; on a mod layer also its
+  journal entries and quest names, by their English across journals. A
+  mod layer's batch dry run holds a run's own copies to the same rules
+  before anything is written: each chunk against every other chunk of
+  the `apply-each` call and the layer's records (`tools/mods/copies.py`).
 - Report: `tmp/<layer>/twin-drift.tsv`, `-speakerless`, `-literals`,
-  `-races` and `-formats` beside it. Every count is ratcheted at 0.
+  `-races`, `-formats` and a mod layer's `-journals` beside it. Every
+  count is ratcheted at 0.
 - Fix: give every copy one wording, set by the English and the terms.
 - Keep: `twins-keep.tsv` (kind, who, en, variants, note). Kind `speaker`:
   who is the speaker id; `topic`: who is the Spanish topic id of a group
   with no speaker, Voice groups included; `literal`: who is `any` (or
-  `any [PcSex 1]`). Copy who, en and variants from the report; variants
+  `any [PcSex 1]`); `journal` (a mod layer's): who is `any`.
+  Copy who, en and variants from the report; variants
   is the wordings accepted, sorted and " || "-joined, so a rewording
   leaves the row stale. A word pair the two halves of a
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
-- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550.
+- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733.
 
 ### `player-sex`
 

@@ -81,6 +81,13 @@ core's (tools/mods/store.py#words). Their Spanish is compared by its words
 too, so a line that follows its English's punctuation is no drift. A group
 shows its most common English line, and a keep row names that line.
 
+A sixth count, a mod layer's alone, covers journal texts (`journal_groups`,
+TOOL-0733): journal entries and quest names of the layer's own lines whose
+English is one text and whose Spanish differs, across journals, since two
+journals of one quest share a title and often an entry. A keep row of kind
+"journal" names them with "any" as who. Core's journals are left out: they
+hold such groups that no pass has judged.
+
 These differences are deliberate and are not counted, following the
 audit's classification:
 
@@ -148,6 +155,7 @@ Summary on stderr, so the check runner can ratchet it:
         W records -> <out>
     twin-drift literals: N groups, M records -> <out>
     twin-drift races: N groups, M records -> <out>
+    twin-drift journals: N groups, M records -> <out> (a mod layer's run)
 
 K counts the groups a keep row excused; S counts the stale rows of both
 the `twins-keep` file and the `twins-sex-words` list. The exit code is 1 when a row of
@@ -183,7 +191,7 @@ from tools.mods.store import words as store_words  # noqa: E402
 Files = list[list[dict[str, Any]]]
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
-KINDS: tuple[str, ...] = ("speaker", "topic", "literal")
+KINDS: tuple[str, ...] = ("speaker", "topic", "literal", "journal")
 # The `who` of a literal keep row: a literal group spans every speaker.
 ANY_SPEAKER = "any"
 # Appended to the speaker or topic of a group of female twins, which are
@@ -947,6 +955,26 @@ def literal_groups(pairs: list[tuple[str, str, str]],
     return sorted(found, key=lambda g: (g[1], g[0]))
 
 
+def journal_groups(rows: list[AlignedRow]) -> list[Group]:
+    """(who, English, {shown Spanish: [ids]}) for every English journal
+    text whose Spanish differs other than in gender agreement, across
+    journals: two journals of one quest share a title, and one quest often
+    writes the same entry in two journals (TOOL-0733). `rows` are the
+    journal entries and quest names alone; who is ANY_SPEAKER. A group
+    inside one journal is a speakerless group too (`collect` keys it by the
+    journal's id), so a mod layer's run counts it here only."""
+    table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        en, es = " ".join(said_english(row).split()), row["es"].strip()
+        if "@" in es:
+            es = markers.shown(es)
+        if en and es and row["id"] not in table[en][es]:
+            table[en][es].append(row["id"])
+    found = [(ANY_SPEAKER, en, dict(variants)) for en, variants in table.items()
+             if len(variants) > 1 and not deliberate(en, variants, False)]
+    return sorted(found, key=lambda g: g[1])
+
+
 def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS}, pinned=("variants",))
 
@@ -1205,6 +1233,13 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
         rest, more = left([group], RACE_KINDS[kind])
         formats.extend((kind, g) for g in rest)
         kept_races += more
+    # A journal text across journals, a mod layer's alone (TOOL-0733): the
+    # batch dry run holds a run's copies so, and its keep rows live here.
+    journals = journal_topics(files)
+    entries, kept_entries = left(journal_groups(
+        [row for row in table if engine_fold(row["topic"]) in journals]), "journal")
+    out_journals = str(layout.tmp(layer) / "twin-drift-journals.tsv")
+    write(out_journals, "who\ten\tvariants\tids", [shown(g) for g in entries])
     out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")
     write(out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
     write(args.out_speakerless or str(layout.tmp(layer) / "twin-drift-speakerless.tsv"),
@@ -1219,7 +1254,7 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     stale = keep.stale(used)
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
-    total_kept = kept + kept_said + kept_voiced + kept_literals + kept_races
+    total_kept = kept + kept_said + kept_voiced + kept_literals + kept_races + kept_entries
     print(f"twin-drift: {len(found)} groups, {records(found)} records, "
           f"{keeps.summary(len(stale), total_kept)} "
           f"-> {out}", file=sys.stderr)
@@ -1231,6 +1266,8 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
           file=sys.stderr)
     print(race_summary(races, out_races), file=sys.stderr)
     print(format_summary(formats, out_formats), file=sys.stderr)
+    print(f"twin-drift journals: {len(entries)} groups, {records(entries)} records "
+          f"-> {out_journals}", file=sys.stderr)
     return 1 if stale else 0
 
 

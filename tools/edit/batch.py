@@ -246,8 +246,10 @@ Usage:
         then applies the rest one by one, stopping at a failure
         (`apply_all`, TOOL-0690). Its cell batches, in a dry run as in a
         real one's judging, are each judged against the rows the ones
-        before would leave (TOOL-0694). --force-file passes --force for
-        that file alone. Outside the sections it prints only `progress`
+        before would leave (TOOL-0694). On a mod layer each file's copies
+        of an English line are also held against every other file's and
+        the layer's (tools/mods/copies.py, TOOL-0733). --force-file passes
+        --force for that file alone. Outside the sections it prints only `progress`
         lines, on stderr, one per file judged or applied (TOOL-0732).
 """
 
@@ -1686,6 +1688,7 @@ def apply_each(args: argparse.Namespace) -> int:
     if layout.layer(layer).mod is not None:
         from tools.mods import batch as mod_batch
         session = mod_batch.Session(layout, layer)
+        session.pend(args.batches)    # copies across the files (TOOL-0733)
     forced = set(args.force_file)
     unknown = forced - set(args.batches)
     if unknown:

@@ -199,4 +199,6 @@ class ModTwinsTests(unittest.TestCase):
 
     def test_the_same_wording_is_no_group(self) -> None:
         self.make('Dos.')
-        self.assertIn('twin-drift: 0 groups, 0 records', self.run_twins())
+        said = self.run_twins()
+        self.assertIn('twin-drift: 0 groups, 0 records', said)
+        self.assertIn('twin-drift journals: 0 groups, 0 records', said)   # TOOL-0733

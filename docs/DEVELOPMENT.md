@@ -170,7 +170,10 @@ A pass that edits many records against a written spec runs on
    (TOOL-0666), holds a cell batch's rows to the `cell-names` gate on
    the cells it answers (TOOL-0686), holds a topic batch's ids to the
    house form and to each other (TOOL-0717) and tells a dialogue line's
-   English link to a topic with no Spanish id yet (TOOL-0718). Where a script already
+   English link to a topic with no Spanish id yet (TOOL-0718). It also
+   fails a marker whose topic neither the line's speaker nor its quest
+   offers, and a copy of an English line its file or the layer words
+   another way (TOOL-0733). Where a script already
    wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass
    `prewritten: true` and only the verifiers run. A workflow edited in
    this session runs from its file (`scriptPath`): a launch by name runs
@@ -182,6 +185,9 @@ A pass that edits many records against a written spec runs on
    inputs are unchanged, as `just precommit` does (TOOL-0440). It
    dry-runs every chunk in one process and applies them in one more
    (`batch apply-each`), so the layer chain loads once, not per chunk.
+   On a mod layer that dry run holds each chunk's copies of an English
+   line against every other chunk's, so a run's copies agree before any
+   review (TOOL-0733).
    On a mod layer that apply judges every chunk first and writes none
    if one fails; it writes the chunks that share no record, string or
    table key at once, then the rest one by one (TOOL-0690). Its cell

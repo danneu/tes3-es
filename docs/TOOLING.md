@@ -2300,3 +2300,11 @@ Rule: A mod layer's real `apply-each` keeps each judged chunk without its `links
 Why: RUN-A444's apply of 226 Tamriel Rebuilt chunks reached 40 GB on a 32 GB machine and was killed, its log empty for 28 minutes. Over chunks 060-079 the kept links cost about 200 of the 265 MB each chunk added. The other 66 MB is no live Python object (tracemalloc).
 
 Rejected: slicing runs by hand (works, but rereads the layer per slice); writing each chunk once judged (TOOL-0690 writes none if one fails); streaming all child stderr (a failure's would show twice).
+
+## TOOL-0733. A mod layer's batch dry run holds a run's copies together and fails an unoffered marker (2026-12-02)
+
+Rule: A mod layer's `apply-each` holds each file's copies against every file's and the layer's, by the `twins` groups and `twins-keep` rows (`tools/mods/copies.py`); journal texts group across journals (kind `journal`). It fails a marker whose topic neither the line's speaker nor its quest offers (`tools/links/reach.py`), unless the record's note names `@form#`.
+
+Why: Wave w01 (RUN-A444) gave each chunk its own writer; a whole-wave review found copies worded apart and markers on other quests' topics by hand. On w01 before that review the checks find 59 groups and 78 markers, 53 of the 62 it removed. The dry run took 1043 s against 1088 s.
+
+Rejected: a keep file for meant markers (a record note holds one record's reason); the engine's full filter walk (the misses were names and helpers); a layer gate on markers (w01's flags wait for the owner).

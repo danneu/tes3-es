@@ -1,0 +1,146 @@
+"""A run's copies of one English line, held against each other before apply
+(tools/mods/copies.py, TOOL-0733)."""
+import os
+import tempfile
+import unittest
+from typing import Any
+
+from tools.checks import twin_drift
+from tools.mods import copies, generate
+from tools.tree import keeps
+
+TOPIC = 'expulsión'
+
+
+def line(rid: str, en: str, es: str = '', topic: str = TOPIC, kind: str = 'Topic',
+         field: str = 'text', twin_of: str = '') -> generate.Resolved:
+    """A resolved string of the layer, its record keyed by its id."""
+    where = generate.Where(rid, ('DialogueInfo', topic, rid), 'DialogueInfo', rid, topic,
+                           kind, twin_of)
+    return generate.Resolved(where, field, en, generate.OWN if es else 'new', es, None, None)
+
+
+def item(found: generate.Resolved, es: str) -> dict[str, Any]:
+    return {'type': 'DialogueInfo', 'id': found.where.id, 'field': found.field, 'es_new': es,
+            'meta': {'key': ':'.join(found.where.key), 'english': found.english}}
+
+
+EXPELLED = "You've been expelled from the Fighters Guild."
+
+
+class CopiesTests(unittest.TestCase):
+    def find(self, strings: list[generate.Resolved],
+             files: list[tuple[str, list[dict[str, Any]]]],
+             speakers: dict[str, str] | None = None,
+             keep_rows: str = '') -> copies.Copies:
+        source = {s.where.record: {'speaker_id': (speakers or {}).get(s.where.id, '')}
+                  for s in strings}
+        kept: list[keeps.Keeps] = []
+        if keep_rows:
+            with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False,
+                                             encoding='utf-8') as f:
+                f.write('# kind\twho\ten\tvariants\tnote\n' + keep_rows)
+            self.addCleanup(os.unlink, f.name)
+            kept.append(twin_drift.read_keep(f.name))
+        return copies.Copies(strings, source, copies.pending_of(files), kept,
+                             twin_drift.SexWords(keeps.read('', twin_drift.SEX_WORD_COLUMNS)))
+
+    def test_one_speakers_line_worded_apart_in_two_chunks_fails_both(self) -> None:
+        a, b, c = line('1', EXPELLED), line('2', EXPELLED), line('3', EXPELLED)
+        found = self.find([a, b, c], [
+            ('w.000', [item(a, 'Te expulsaron del Gremio de Guerreros.')]),
+            ('w.001', [item(b, 'Te han expulsado del Gremio de Guerreros.'),
+                       item(c, 'Te expulsaron del Gremio de Guerreros.')])],
+            {'1': 'micarya', '2': 'micarya', '3': 'micarya'})
+        self.assertEqual(len(found.problems('w.000')), 1)
+        self.assertEqual(found.problems('w.000'), found.problems('w.001'))
+        group = found.problems('w.000')[0]
+        self.assertEqual((group.kind, group.who, sorted(group.variants)), (
+            'speaker', 'micarya', ['Te expulsaron del Gremio de Guerreros.',
+                                   'Te han expulsado del Gremio de Guerreros.']))
+        self.assertIn('2 in w.001', group.message())
+
+    def test_a_batch_line_is_held_against_the_layers_own_copy(self) -> None:
+        """Drift between waves: the copy written by an earlier run reads
+        one way, the new chunk's another."""
+        old, new = line('1', EXPELLED, 'Te expulsaron del Gremio.'), line('2', EXPELLED)
+        found = self.find([old, new], [('w.000', [item(new, 'Te echaron del Gremio.')])],
+                          {'1': 'micarya', '2': 'micarya'})
+        self.assertEqual([g.where('1') for g in found.problems('w.000')],
+                         ['1 in the layer'])
+
+    def test_two_speakers_and_gender_agreement_are_no_copies(self) -> None:
+        a, b, c = line('1', EXPELLED), line('2', EXPELLED), line('3', 'Welcome back.')
+        d = line('4', 'Welcome back.')
+        found = self.find([a, b, c, d], [('w.000', [
+            item(a, 'Te expulsaron.'), item(b, 'Te echaron.'),
+            item(c, 'Bienvenido de nuevo.'), item(d, 'Bienvenida de nuevo.')])],
+            {'1': 'micarya', '2': 'corter', '3': 'corter', '4': 'corter'})
+        self.assertEqual(found.problems('w.000'), [])
+
+    def test_lines_with_no_speaker_group_by_topic(self) -> None:
+        a, b = line('1', EXPELLED), line('2', EXPELLED)
+        c = line('3', EXPELLED, topic='órdenes')
+        found = self.find([a, b, c], [('w.000', [
+            item(a, 'Te expulsaron.'), item(b, 'Te echaron.'), item(c, 'Te expulsaron.')])])
+        self.assertEqual([(g.kind, g.who, sorted(sum(g.variants.values(), [])))
+                          for g in found.problems('w.000')], [('topic', TOPIC, ['1', '2'])])
+
+    def test_a_female_twin_is_compared_with_female_twins_only(self) -> None:
+        male, twin = line('1', 'Welcome, friend.'), line('1F', 'Welcome, friend.', twin_of='1')
+        found = self.find([male, twin], [('w.000', [
+            item(male, 'Bienvenido, amigo.'), item(twin, 'Te doy la bienvenida, amiga.')])],
+            {'1': 'micarya', '1F': 'micarya'})
+        self.assertEqual(found.problems('w.000'), [])
+
+    def test_a_button_reads_one_way_whoever_shows_it(self) -> None:
+        a = line('1', 'I will pay.', field='script_text:literal')
+        b = line('2', 'I will pay.', field='script_text:literal')
+        found = self.find([a, b], [('w.000', [item(a, 'Pagaré.')]),
+                                   ('w.001', [item(b, 'Te pagaré.')])])
+        self.assertEqual([(g.kind, g.who) for g in found.problems('w.001')],
+                         [('literal', 'any')])
+
+    def test_one_quest_title_in_two_journals_reads_one_way(self) -> None:
+        a = line('1', "Thieves Guild: An Empress' Ransom", topic='TG_3', kind='Journal')
+        b = line('2', "Thieves Guild: An Empress' Ransom", topic='TG_3b', kind='Journal')
+        found = self.find([a, b], [('w.000', [item(a, 'Un rescate de emperatriz')]),
+                                   ('w.001', [item(b, 'El rescate de la emperatriz')])])
+        self.assertEqual([(g.kind, g.who) for g in found.problems('w.000')],
+                         [('journal', 'any')])
+
+    def test_a_twins_keep_row_accepts_a_group_until_its_wordings_change(self) -> None:
+        a, b = line('1', 'Yes.'), line('2', 'Yes.')
+        files = [('w.000', [item(a, 'Sí.'), item(b, 'Sí, sí.')])]
+        speakers = {'1': 'x', '2': 'x'}
+        row = 'speaker\tx\tYes.\tSí, sí. || Sí.\tthe second answers a doubt\n'
+        self.assertEqual(self.find([a, b], files, speakers, row).problems('w.000'), [])
+        files = [('w.000', [item(a, 'Sí.'), item(b, 'Claro.')])]
+        self.assertEqual(len(self.find([a, b], files, speakers, row).problems('w.000')), 1)
+
+    def test_a_file_with_no_member_has_no_problem(self) -> None:
+        a, b = line('1', 'Yes.'), line('2', 'Yes.')
+        found = self.find([a, b], [('w.000', [item(a, 'Sí.'), item(b, 'Claro.')]),
+                                   ('w.001', [])], {'1': 'x', '2': 'x'})
+        self.assertEqual(found.problems('w.001'), [])
+
+
+class JournalGroupsTests(unittest.TestCase):
+    def test_markers_and_gender_agreement_do_not_split_a_group(self) -> None:
+        rows: list[Any] = [
+            {'id': '1', 'en': 'I met the wise woman.', 'es': 'Conocí a la @mujer sabia#.'},
+            {'id': '2', 'en': 'I met the  wise woman.', 'es': 'Conocí a la mujer sabia.'},
+            {'id': '3', 'en': 'Done.', 'es': 'Hecho.'},
+            {'id': '4', 'en': 'Done.', 'es': 'Hecha.'},
+        ]
+        self.assertEqual(twin_drift.journal_groups(rows), [])
+
+    def test_two_wordings_are_one_group(self) -> None:
+        rows: list[Any] = [{'id': '1', 'en': 'Done.', 'es': 'Hecho.'},
+                           {'id': '2', 'en': 'Done.', 'es': 'Listo.'}]
+        self.assertEqual(twin_drift.journal_groups(rows), [
+            ('any', 'Done.', {'Hecho.': ['1'], 'Listo.': ['2']})])
+
+
+if __name__ == '__main__':
+    unittest.main()

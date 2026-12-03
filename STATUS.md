@@ -146,6 +146,10 @@ The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). Waves w02-w11 are HELD by the
 owner: w01 cost $676 against $521 estimated ($0.083 an item), and the
 owner wants each later wave about half w01's size.
+TOOL-0733 run over w01 as committed: 3 copy groups (Fentus
+"Moranie"/"Tres-Escamas"; "What is it?", "You can have it.") and 34
+unoffered markers, unreviewed: "@mujer sabia#" 16 (Musa Ashadallit),
+"@hablar con ellos#" 4, "@mi vida#" 2; 12 look meant.
 "bebida" links once a "drink" line has Spanish. The `.top` row
 "nuestra cacica" goes in with the first line that marks
 it: `phrase-forms` fails an unused row. 1113887382136313904

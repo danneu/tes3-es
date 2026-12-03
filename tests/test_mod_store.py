@@ -358,6 +358,33 @@ class BatchTests(Fixture):
         own = mod_store.read(self.tree, 'ed').field(('DialogueInfo', 'kept', 'k2'), 'text')
         self.assertEqual(own.spanish if own else None, 'Dos, arreglado.')
 
+    def test_apply_each_fails_a_copy_another_file_words_apart(self) -> None:
+        """Why it exists: wave w01 of C17 gave each chunk its own writer,
+        and one speaker's English line came out worded several ways across
+        chunks, found only by a whole-wave review (TOOL-0733)."""
+        records = self.records()
+        records[8]['speaker_id'] = 'bob'
+        records.insert(9, fx.info('n1', 'k2', 'Kept two, fixed.', speaker_id='bob'))
+        self.make(records)
+        items = {i['id']: i for i in self.extract('line')}
+        first, second = self.root / 'a.verified.json', self.root / 'b.verified.json'
+
+        def each(one: str, other: str) -> dict[str, run_loop.Proc]:
+            first.write_text(json.dumps([self.answer(items['k2'], one)]))
+            second.write_text(json.dumps([self.answer(items['n1'], other)]))
+            _code, out, _err = self.run_quiet(core_batch.main, [
+                'apply-each', str(first), str(second), '--layer', 'ed', '--dry-run'])
+            return run_loop.sections(out)
+
+        found = each('Dos, arreglado.', 'Dos, corregido.')
+        for path in (first, second):
+            self.assertEqual(found[str(path)].code, 1)
+            self.assertIn('copies: speaker bob: "Kept two, fixed." reads 2 ways',
+                          found[str(path)].out)
+        self.assertIn(f'n1 in {second}', found[str(first)].out)
+        found = each('Dos, arreglado.', 'Dos, arreglado.')
+        self.assertEqual([found[str(p)].code for p in (first, second)], [0, 0])
+
     def test_apply_each_reports_each_file_and_stops_a_real_apply_at_a_failure(self) -> None:
         self.make(self.records())
         item = next(i for i in self.extract('line') if i['id'] == 'k2')

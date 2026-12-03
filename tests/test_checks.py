@@ -173,6 +173,18 @@ class ChecksTests(unittest.TestCase):
         with self.assertRaises(ValueError):   # and so is the races line
             checks.metrics('twins', '', 'twin-drift: 0 groups, 0 records, 0 stale (0 kept) -> o\n'
                            + '\n'.join(loose.split('\n')[:2]))
+        # A mod layer's run adds its journal groups (TOOL-0733), which gate
+        # it at 0 like its other counts; core's run prints none.
+        clean = ('twin-drift: 0 groups, 0 records, 0 stale (0 kept) -> o\n'
+                 'twin-drift speakerless: 0 spoken groups, 0 records; '
+                 '0 Voice groups, 0 records -> o\n'
+                 'twin-drift literals: 0 groups, 0 records -> o\n'
+                 'twin-drift races: 0 groups, 0 records -> o\n'
+                 'twin-drift formats: 0 groups, 0 records -> o')
+        self.assertTrue(checks.metrics('mod:twins', '', clean)[1])
+        counts, passed = checks.metrics(
+            'mod:twins', '', clean + '\ntwin-drift journals: 1 groups, 2 records -> o')
+        self.assertEqual((counts['journals'], passed), (1, False))
         self.out = self.root / 'no-summary'
         self.errors['twins'] = ''
         self.assertFalse(self.run_checks()[1]['passed'])

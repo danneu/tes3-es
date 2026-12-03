@@ -122,6 +122,12 @@ Then:
 - No marker in a Voice line, a quest name, or a literal (a button or a
   MessageBox): the engine does not parse them, and the player would see
   the marks. The dry run fails such a marker.
+- The dry run fails a marker whose topic neither the line's speaker nor
+  its quest offers (TOOL-0733): "@deuda#" in a casino line opens another
+  quest's debt. That English link is usually an accident: drop the marker
+  and, in a spoken line, declare the `en-accident` row. If the line does
+  mean that topic, keep the marker and give a `rationale` that names it
+  (`@form#`) with the English evidence.
 - A Spanish word that links a core topic the English does not ("guar" in
   "guardia") is reworded or declared. The dry run names it.
 - The dry run prints a `batch: note` for a line whose English links a
@@ -226,8 +232,10 @@ cry is a short Spanish interjection).
 
 A chunk's writer cannot see another's, and `twins` shows core's lines only
 (the `twins` gate later holds copies, and buttons against core's, to one
-text). Use these, unless the line's own sense forbids it, and then say so
-in `note`:
+text). `just run finish`'s dry run holds each chunk's copies against the
+other chunks' and the layer's (TOOL-0733); a chunk's own dry run sees
+only the layer's. Use these, unless the line's own sense forbids it, and
+then say so in `note`:
 
 | English | Spanish | Source |
 |---|---|---|

@@ -1034,6 +1034,12 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                   'speakerless': int(loose.group(1)), 'voice': int(loose.group(2)),
                   'literals': int(literal.group(1)), 'races': int(races.group(1)),
                   'formats': int(formats.group(1))}
+        # A journal text across journals (tools/checks/twin_drift.py#journal_groups):
+        # a mod layer's run prints it, core's not (TOOL-0733).
+        entries = re.search(r'^twin-drift journals: (\d+) groups, \d+ records -> .+$',
+                            stdout + '\n' + stderr, re.MULTILINE)
+        if entries is not None:
+            counts['journals'] = int(entries.group(1))
         # A mod layer has no ratchet of its own: every count gates at 0.
         return counts, stale == 0 and (not layered or not any(counts.values()))
     if name == 'esm-reverts':

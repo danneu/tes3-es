@@ -146,9 +146,10 @@ from dataclasses import dataclass, field, replace
 
 from tools.checks import typography
 from tools.edit import batch as edit_batch
-from tools.links import linkmap, markup, phrase_forms
+from tools.links import linkmap, markup, phrase_forms, reach as link_reach
 from tools.layout import Tree, tree
-from tools.mods import (applied, cells, generate, line_context, merge, names as mod_names,
+from tools.mods import (applied, cells, copies as mod_copies, generate, line_context, merge,
+                        names as mod_names,
                         quests, repin as mod_repin, source as mod_source, store as mod_store,
                         strings as mod_strings, widths as mod_widths)
 from tools.mods.renames import MapError, Maps
@@ -1262,14 +1263,77 @@ class Loaded:
     marked: set[str] = field(default_factory=set)
     forms: dict[str, str] = field(default_factory=dict)
     english_links: linkmap.EnglishLinks | None = None
+    # Who offers each topic, read from the English game (tools/links/reach.py).
+    reach: link_reach.Reach | None = None
+    # The English game, kept only between `reach_of` and `english_of`, the
+    # two readers of one load: it is the largest thing a run holds (TOOL-0732).
+    english_state: merge.State | None = None
+    # The copies the pending texts make (tools/mods/copies.py), by the
+    # identity of the pending map they were built from.
+    copies: tuple[int, mod_copies.Copies] | None = None
+
+    def english_game(self) -> merge.State:
+        if self.english_state is None:
+            assert self.made.source is not None
+            self.english_state = english_game(self.layout, self.layer, self.maps,
+                                              self.made.source.records)
+        return self.english_state
 
     def english_of(self, links: Links) -> linkmap.EnglishLinks:
         if self.english_links is None:
-            assert self.made.source is not None
-            self.english_links = english_links(
-                self.layout, self.maps, english_game(self.layout, self.layer, self.maps,
-                                                     self.made.source.records), links.game)
+            game = self.english_game()
+            if self.reach is None:
+                self.reach = link_reach.Reach.of_state(game)
+            self.english_links = english_links(self.layout, self.maps, game, links.game)
+            self.english_state = None
         return self.english_links
+
+    def reach_of(self) -> link_reach.Reach:
+        if self.reach is None:
+            self.reach = link_reach.Reach.of_state(self.english_game())
+            if self.english_links is not None:
+                self.english_state = None
+        return self.reach
+
+    def copies_of(self, pending: Mapping[mod_copies.Key, mod_copies.Pending]
+                  ) -> mod_copies.Copies:
+        """The copies of the layer's strings with `pending` over them, built
+        once per pending map."""
+        if self.copies is None or self.copies[0] != id(pending):
+            self.copies = (id(pending), mod_copies.Copies(
+                self.made.strings, self.source, pending,
+                mod_copies.keep_files(self.layout, self.layer),
+                mod_copies.sex_words(self.layout, self.layer)))
+        return self.copies[1]
+
+    def reach_problems(self, found: generate.Resolved, es: str, note: str) -> list[str]:
+        """Each marker of `es` whose mod topic neither the line's speaker
+        nor its quest offers (tools/links/reach.py), unless the record's
+        `note` names the marker `@form#`: a line that means another quest's
+        topic says why there (TOOL-0733)."""
+        where = found.where
+        if where.type != 'DialogueInfo' or found.field != 'text' or '@' not in es:
+            return []
+        rec = self.source.get(where.record)
+        if rec is None or not (is_spoken(found) or journal_entry(found, rec)):
+            return []
+        out: list[str] = []
+        line = link_reach.line_of(rec, where.topic, where.dialogue_type)
+        for _beg, _end, form in markers.explicit(es):
+            spanish = engine_fold(markers.standard_form(form, self.forms))
+            if spanish not in self.marked or f'@{form}#' in note:
+                continue
+            english = sorted(self.maps.es_to_en.get(spanish) or {spanish})
+            reach = self.reach_of()
+            if any(reach.offered(topic, line) for topic in english):
+                continue
+            topic = english[0]
+            out.append(f'@{form}# opens the topic {reach.names.get(topic, topic)!r}, which '
+                       f'neither this line\'s speaker nor its quest offers '
+                       f'({reach.speakers(topic)}): if the English link is an accident, drop '
+                       f'the marker (a spoken line declares an en-accident row); if the line '
+                       f'means that topic, its note names @{form}# and says why (TOOL-0733)')
+        return out
 
     def not_carried(self, links: Links, rewrites: list[linkmap.Rewrite],
                     english: Mapping[tuple[str, str], str]) -> list[tuple[str, str]]:
@@ -1338,6 +1402,23 @@ class Session:
         self.topics: Any = None    # tools/mods/topic_ids.py#Chain, on first use
         self.collecting: dict[str, Judged | None] | None = None
         self.staging = False
+        # The proposed texts of every file of an `apply-each` (`pend`): each
+        # file's copies are judged against all of them (tools/mods/copies.py).
+        self.pending: dict[mod_copies.Key, mod_copies.Pending] | None = None
+
+    def pend(self, paths: Sequence[str]) -> None:
+        """Read the proposed texts of every file `paths` names, so each is
+        judged against the others' copies (TOOL-0733). A file that is no
+        list of items is left to its own `apply` to refuse."""
+        files: list[tuple[str, list[Any]]] = []
+        for path in paths:
+            try:
+                items = json.loads(Path(path).read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                continue
+            if isinstance(items, list):
+                files.append((path, items))
+        self.pending = mod_copies.pending_of(files)
 
     def stage(self, on: bool) -> None:
         """Start or end staging cell and topic batches, from the layer's files."""
@@ -1379,8 +1460,10 @@ class Session:
                 self.collecting[args.batch] = None    # it runs alone, after the others
                 args = argparse.Namespace(**{**vars(args), 'dry_run': True})
             return cells.judge(items, self.cells, args, staged=self.staging)[0]
+        pending = (self.pending if self.pending is not None
+                   else mod_copies.pending_of([(args.batch, items)]))
         if self.collecting is not None:
-            judged = assess(items, self.state(), args)
+            judged = assess(items, self.state(), args, pending)
             # `commit` judges the links of the batches it writes again, all
             # together (`write_all`), so a kept batch drops its own: they
             # hold a copy of the layer's spoken lines and manifest, which
@@ -1388,7 +1471,7 @@ class Session:
             self.collecting[args.batch] = replace(judged, links=None)
             return judged.code
         try:
-            code, wrote = judge(items, self.state(), args)
+            code, wrote = judge(items, self.state(), args, pending)
         except BaseException:
             self.loaded = None   # a batch that broke off may have written part of it
             raise
@@ -1484,10 +1567,12 @@ def apply(args: argparse.Namespace) -> int:
     return Session(tree(), args.layer).apply(args)
 
 
-def judge(items: list[Any], state: Loaded, args: argparse.Namespace) -> tuple[int, bool]:
+def judge(items: list[Any], state: Loaded, args: argparse.Namespace,
+          pending: Mapping[mod_copies.Key, mod_copies.Pending] | None = None
+          ) -> tuple[int, bool]:
     """Judge a batch's items against `state` and, unless a dry run, write
     them; the exit code and whether anything was written."""
-    judged = assess(items, state, args)
+    judged = assess(items, state, args, pending)
     if judged.code or args.dry_run:
         return judged.code, False
     print(write_all(state, [judged], judged.links)[0])
@@ -1524,10 +1609,14 @@ def write_all(state: Loaded, batches: Sequence[Judged],
             f'{batch.counts}' for batch in batches]
 
 
-def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
+def assess(items: list[Any], state: Loaded, args: argparse.Namespace,
+           pending: Mapping[mod_copies.Key, mod_copies.Pending] | None = None) -> Judged:
     """Judge a batch's items against `state`, printing each finding, the
     diffs of a dry run and the rows it would change, and the dry run's
-    summary line; nothing is written (`write_all`)."""
+    summary line; nothing is written (`write_all`). `pending` holds the
+    proposed texts of every file of the call (`Session.pend`), whose
+    copies of this batch's lines must agree with its own (TOOL-0733);
+    without it, the batch's own texts."""
     layout, layer, maps, made = state.layout, state.layer, state.maps, state.made
     current, source, store, budgets = state.current, state.source, state.store, state.budgets
     members, others = state.members, state.others
@@ -1588,6 +1677,10 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
         if found is not None and isinstance(item.get('es_new'), str):
             problems += marker_problems(found, item['es_new'], state.marked, state.forms,
                                        source.get(found.where.record))
+            note = (item['rationale'] if 'rationale' in item
+                    else store.notes.get(found.where.key))
+            problems += state.reach_problems(found, item['es_new'],
+                                             note if isinstance(note, str) else '')
         if found is not None and isinstance(item.get('es_new'), str):
             rewrite, message = edit_batch.rewrite_of(
                 item, {'id': found.where.id}, is_spoken(found), found.where.topic)
@@ -1633,6 +1726,11 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace) -> Judged:
                     print(line)
     for _item, found, _rec in plan:
         touched.records.add(found.where.key)
+    if pending is None:
+        pending = mod_copies.pending_of([(str(getattr(args, 'batch', '')), items)])
+    for group in state.copies_of(pending).problems(str(getattr(args, 'batch', ''))):
+        failed += 1
+        print(f'batch: FAIL {group.message()}', file=sys.stderr)
     links = links_of(layer, made, rewrites, maps) if rewrites else None
     if links is not None:
         links.failures += state.not_carried(links, rewrites, spoken)
