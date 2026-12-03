@@ -335,7 +335,9 @@ class BatchTests(Fixture):
             with patch('tools.mods.source.load', counted):
                 code, out, err = self.run_quiet(core_batch.main, [
                     'apply-each', *map(str, paths), '--layer', 'ed', *extra])
-            self.assertEqual(err, '')
+            # Outside the sections, stderr holds only progress lines (TOOL-0732).
+            self.assertEqual([line for line in err.splitlines()
+                              if not line.startswith(run_loop.PROGRESS)], [])
             return code, run_loop.sections(out)
 
         code, found = each('--dry-run')
@@ -432,6 +434,28 @@ class BatchTests(Fixture):
         self.assertIn('0 records in the store of ed, 1 no-ops', found['literal'].out)
         self.assertIn('1 records in the store of ed, 0 no-ops', found['again'].out)
         self.assertIn('1 records in the store of ed, 0 no-ops', found['line'].out)
+        self.assertEqual(self.shown()['line'], 'Dos, arreglado.')
+
+    def test_apply_each_keeps_no_links_of_a_judged_file(self) -> None:
+        """Why it exists: a real apply-each kept each judged file's links,
+        a copy of the layer's spoken lines and manifest, until it wrote;
+        over 226 chunks of Tamriel Rebuilt that took 40 GB (TOOL-0732).
+        `commit` judges the links of the files it writes again."""
+        self.make(self.records())
+        items = {i['type']: i for i in self.extract('name,line,literal')}
+        files = {'line': [self.answer(items['DialogueInfo'], 'Dos, arreglado.')],
+                 'literal': [self.answer(items['Script'], 'Despierta.')]}
+        kept: list[Any] = []
+        real = mod_batch.partition
+
+        def seen(paths: Any, judged: Any) -> Any:
+            kept.extend(judged.values())
+            return real(paths, judged)
+        with patch('tools.mods.batch.partition', seen):
+            code, found, _loads = self.each_file(files, ['line', 'literal'])
+        self.assertEqual(code, 0, found)
+        self.assertEqual(len(kept), 2)
+        self.assertEqual([judged.links for judged in kept], [None, None])
         self.assertEqual(self.shown()['line'], 'Dos, arreglado.')
 
     def test_apply_each_writes_nothing_when_one_file_fails(self) -> None:

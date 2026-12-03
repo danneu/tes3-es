@@ -296,6 +296,7 @@ cites.
 - A `TR_HOLD_`, `HOLD_NAMED` or test cell takes no cell row; the gate fails anything that leads a player into a holding cell, save a script `hold-keep` pins; an English cell answer is a `cell-names-kept` row, listed as `kept`. (TOOL-0689)
 - A `cells` answer fails with a note still "prewritten:", as English without a "kept:" or "held:" note, or keeping past its first part an English word the chain's parts always drop and Spanish lacks. (TOOL-0691)
 - A mod layer's real `apply-each` judges every chunk first and writes none if one fails, then writes the chunks sharing no record, string or table key at once and the rest in turn. (TOOL-0690)
+- A chunk the real `apply-each` keeps until it writes drops its own links, which the write judges again. `apply-each` and `just run finish` print a timestamped `progress:` line per chunk and step, shown as it comes. finish line-buffers its stdout. (TOOL-0732)
 - A cell batch's chain reads its masters' and mod's cell names once; each chunk is still judged after the one before. (TOOL-0692)
 - `apply-each` judges a run's cell chunks in order against the rows the ones before would leave, in its dry run and before a real one writes; one failing chunk writes none. (TOOL-0694)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)

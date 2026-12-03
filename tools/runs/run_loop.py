@@ -84,6 +84,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import threading
+import time
 from collections.abc import Callable, Sequence
 from typing import Any, TypeAlias
 
@@ -104,9 +106,39 @@ class Proc:
 Runner: TypeAlias = Callable[[list[str]], Proc]
 
 
+# A child's stderr line that says how far it is (tools/edit/batch.py#PROGRESS).
+PROGRESS = 'progress: '
+
+
 def run_command(cmd: list[str]) -> Proc:
-    done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    return Proc(done.returncode, done.stdout, done.stderr)
+    """Run `cmd` and capture its output, but pass each progress line of its
+    stderr through to ours as it comes, and leave it out of `err`, so a
+    long finish shows where it is (TOOL-0732)."""
+    with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          text=True) as child:
+        assert child.stdout is not None and child.stderr is not None
+        kept: list[str] = []
+        errors = child.stderr
+
+        def pump() -> None:
+            for line in errors:
+                if line.startswith(PROGRESS):
+                    sys.stderr.write(line)
+                    sys.stderr.flush()
+                else:
+                    kept.append(line)
+        reader = threading.Thread(target=pump)
+        reader.start()
+        out = child.stdout.read()
+        reader.join()
+        code = child.wait()
+    return Proc(code, out, ''.join(kept))
+
+
+def step(message: str) -> None:
+    """A progress line of finish's own, before a step that can take long."""
+    print(f'{PROGRESS}{time.strftime("%H:%M:%S")} finish: {message}', file=sys.stderr,
+          flush=True)
 
 
 # --- prepare --------------------------------------------------------------
@@ -863,6 +895,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     for d in disputes:
         print(f'  {d.get("id")}: {d.get("reason", "")[:160]}')
 
+    step(f'dry-running {sum(1 for c in chunks if not c.problems)} chunks in one process')
     dry_runs([c for c in chunks if not c.problems], layer, forced, runner)
     blocked = [c for c in chunks if c.problems]
     for c in blocked:
@@ -872,6 +905,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     spell_failed = False
     unknown: list[str] = []
     try:
+        step('checking the spelling')
         unknown = spell_report(ready, root, name, layer, runner)
         for line in unknown:
             print(f'spell: {line}')
@@ -892,6 +926,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     print(f'player-sex: {len(verdicts)} edited lines -> {judged.relative_to(root)}')
     verdicts_failed = False
     if verdicts:
+        step('dry-running the player-sex verdicts')
         proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, True))
         print((proc.out + proc.err).rstrip())
         if proc.code != 0:
@@ -922,6 +957,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         print('run-loop: nothing applied; decide the disputes, patch the verified '
               'files, then pass --decided', file=sys.stderr)
         return 1
+    step(f'applying {len(ready)} chunks in one process')
     proc = runner(apply_cmd([c.verified for c in ready], layer, False, forced))
     found = sections(proc.out)
     # A mod layer writes the files that touch no other at once, so the
@@ -941,6 +977,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     for c in ready:
         print(f'{c.verified}: ' + (found[c.verified].out.strip().splitlines() or [''])[-1])
     if verdicts:
+        step('writing the player-sex verdicts')
         proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, False))
         print((proc.out + proc.err).rstrip())
         if proc.code != 0:
@@ -970,6 +1007,7 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     if args.no_checks:
         return 0 if plan is None or finished(layer, plan, runner) else 1
     receipt = (layout.tmp(layer) / 'checks' / name).relative_to(layout.root)
+    step('running the check set')
     proc = runner(check_cmd(layer, str(receipt)))
     print('\n'.join((proc.out + proc.err).strip().splitlines()[-8:]))
     # After the check set, whose build the proof then reads.
@@ -1041,4 +1079,6 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
 
 
 if __name__ == '__main__':
+    # A log file gets each line as it is printed, not when the run ends (TOOL-0732).
+    sys.stdout.reconfigure(line_buffering=True)  # type: ignore[union-attr]
     raise SystemExit(main())

@@ -247,7 +247,8 @@ Usage:
         (`apply_all`, TOOL-0690). Its cell batches, in a dry run as in a
         real one's judging, are each judged against the rows the ones
         before would leave (TOOL-0694). --force-file passes --force for
-        that file alone.
+        that file alone. Outside the sections it prints only `progress`
+        lines, on stderr, one per file judged or applied (TOOL-0732).
 """
 
 from __future__ import annotations
@@ -261,6 +262,7 @@ import json
 import os
 import re
 import sys
+import time
 from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, TypeAlias, TypedDict
 
@@ -1667,6 +1669,13 @@ def apply(args: argparse.Namespace) -> int:
 # tools/runs/run_loop.py#SECTION reads them.
 SECTION_BEGIN = "batch apply-each: begin {path}"
 SECTION_END = "batch apply-each: end {path} exit {code}"
+# A stderr line that says how far a long run is; tools/runs/run_loop.py#run_command
+# shows these as they come, not when the process ends (TOOL-0732).
+PROGRESS = "progress: "
+
+
+def progress(message: str) -> None:
+    print(f"{PROGRESS}{time.strftime('%H:%M:%S')} {message}", file=sys.stderr, flush=True)
 
 
 def apply_each(args: argparse.Namespace) -> int:
@@ -1695,9 +1704,12 @@ def apply_each(args: argparse.Namespace) -> int:
     if session is not None:
         session.stage(True)    # cell batches are judged against each other
     failed = 0
-    for path in args.batches:
+    total = len(args.batches)
+    for number, path in enumerate(args.batches, 1):
         code, text = run_one(argv(path), session)
         section(path, text, code)
+        progress(f"batch apply-each: {'dry-ran' if args.dry_run else 'applied'} "
+                 f"{number}/{total} {path} exit {code}")
         if code:
             failed += 1
             if not args.dry_run:
@@ -1744,8 +1756,10 @@ def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
     session.stage(True)
     said: dict[str, tuple[int, str]] = {}
     try:
-        for path in paths:
+        for number, path in enumerate(paths, 1):
             said[path] = run_one(argv(path), session)
+            progress(f"batch apply-each: judged {number}/{len(paths)} {path} "
+                     f"exit {said[path][0]}")
         judged = session.collecting
     finally:
         session.collecting = None
@@ -1757,6 +1771,8 @@ def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
         return 1
     together, alone = mod_batch.partition(paths, judged)
     batches = [judged[path] for path in together]
+    progress(f"batch apply-each: writing {len(together)} files together, "
+             f"then {len(alone)} one by one")
     if batches:
         try:
             lines = session.commit([batch for batch in batches if batch is not None])
@@ -1766,9 +1782,11 @@ def apply_all(session: mod_batch_type.Session, paths: Sequence[str],
             return 1
         for path, line in zip(together, lines):
             section(path, said[path][1] + line + "\n", 0)
-    for path in alone:
+    for number, path in enumerate(alone, 1):
         code, text = run_one(argv(path), session)
         section(path, text, code)
+        progress(f"batch apply-each: applied {number}/{len(alone)} one by one {path} "
+                 f"exit {code}")
         if code:
             return 1
     return 0

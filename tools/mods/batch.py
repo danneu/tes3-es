@@ -142,7 +142,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from tools.checks import typography
 from tools.edit import batch as edit_batch
@@ -1381,7 +1381,11 @@ class Session:
             return cells.judge(items, self.cells, args, staged=self.staging)[0]
         if self.collecting is not None:
             judged = assess(items, self.state(), args)
-            self.collecting[args.batch] = judged
+            # `commit` judges the links of the batches it writes again, all
+            # together (`write_all`), so a kept batch drops its own: they
+            # hold a copy of the layer's spoken lines and manifest, which
+            # over a run's chunks outgrew the machine (TOOL-0732).
+            self.collecting[args.batch] = replace(judged, links=None)
             return judged.code
         try:
             code, wrote = judge(items, self.state(), args)

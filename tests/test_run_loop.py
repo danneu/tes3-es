@@ -4,6 +4,7 @@ import io
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 import tempfile
 from typing import Any
@@ -928,6 +929,22 @@ class RunLoopTests(unittest.TestCase):
         self.assertTrue(applies)
         for cmd in applies:
             self.assertEqual('--from-finish' in cmd, '--dry-run' not in cmd, cmd)
+
+
+class RunCommandTests(unittest.TestCase):
+    def test_progress_lines_pass_through_and_stay_out_of_err(self) -> None:
+        """Why it exists: finish captured each child's output until it
+        ended, so a 30-minute apply showed nothing (TOOL-0732)."""
+        script = ('import sys\n'
+                  'print("out")\n'
+                  'print("progress: 12:00:00 batch apply-each: judged 1/2", file=sys.stderr)\n'
+                  'print("a finding", file=sys.stderr)\n'
+                  'sys.exit(3)\n')
+        shown = io.StringIO()
+        with redirect_stderr(shown):
+            proc = rl.run_command([sys.executable, '-c', script])
+        self.assertEqual(proc, rl.Proc(3, 'out\n', 'a finding\n'))
+        self.assertEqual(shown.getvalue(), 'progress: 12:00:00 batch apply-each: judged 1/2\n')
 
 
 if __name__ == '__main__':

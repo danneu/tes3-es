@@ -2292,3 +2292,11 @@ Rule: A journal entry's batch item (`tools/mods/batch.py#journal_entry`) gets `l
 Why: The owner, 2026-12-02: a mod layer's journal entry marks the first mention of a markup topic it means, as a spoken line does. `BaseEntry::ensureLoaded` parses an entry's markers; without one a markup topic never links from the journal, since its keyword is `~id~`. `visitQuestNames` shows a quest name raw.
 
 Rejected: owing journal links through `linkmap` rows (a journal has no manifest, and nothing there teaches a topic).
+
+## TOOL-0732. A real `apply-each` keeps no chunk's links, and a finish shows its progress (2026-12-02, extends TOOL-0690)
+
+Rule: A mod layer's real `apply-each` keeps each judged chunk without its `links` (`tools/mods/batch.py#Session.apply`); `write_all` judges the written chunks' links again. `apply-each` and finish (`tools/runs/run_loop.py#step`) print timestamped `progress: ` stderr lines per chunk and step; `run_loop.py#run_command` shows a child's as they come. finish line-buffers its stdout.
+
+Why: RUN-A444's apply of 226 Tamriel Rebuilt chunks reached 40 GB on a 32 GB machine and was killed, its log empty for 28 minutes. Over chunks 060-079 the kept links cost about 200 of the 265 MB each chunk added. The other 66 MB is no live Python object (tracemalloc).
+
+Rejected: slicing runs by hand (works, but rereads the layer per slice); writing each chunk once judged (TOOL-0690 writes none if one fails); streaming all child stderr (a failure's would show twice).
