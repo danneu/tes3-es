@@ -922,7 +922,7 @@ has:
   fails to restate (tools/mods/overlay.py).
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
-  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656, TOOL-0658.
+  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656, TOOL-0658, TOOL-0734.
 
 ### `layer-clash`
 

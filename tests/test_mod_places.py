@@ -9,6 +9,7 @@ real overlay and shows a gate fails.
 from __future__ import annotations
 
 import copy
+import random
 from typing import Any
 import unittest
 
@@ -426,6 +427,79 @@ class BranchTests(unittest.TestCase):
         self.assertEqual(ids(head.done())['t'], ['', 'b', 'a'])
         # `t` is current when Z.esp opens, so `more` joins it first.
         self.assertEqual(ids(twig.done())['t'], ['left', 'more', 'a', 'c', 'b', 'z'])
+
+
+class ByTopicTests(unittest.TestCase):
+    """TOOL-0734: `replay` merges each topic once per sequence of the files
+    that write it when every file's dialogue reads alone; it must say what
+    merging each order whole says."""
+
+    def random_file(self, rng: random.Random, name: str, masters: list[str]) -> merge.File:
+        records: list[Record] = []
+        for _ in range(rng.randint(1, 9)):
+            roll = rng.random()
+            if roll < 0.3:
+                records.append(dial(rng.choice('tuv'), deleted=rng.random() < 0.15))
+                if not merge.deleted(records[-1]):
+                    for _ in range(rng.randint(0, 3)):
+                        records.append(dict(line(rng.choice('abcdefg'), rng.choice(['', 'a', 'b',
+                                                                                    'c', 'x'])),
+                                            text=rng.choice('xyz'), speaker_id=rng.choice(
+                                                ['', '', 'npc1', 'npc2'])))
+            elif roll < 0.6:
+                records.append({'type': 'Static', 'id': rng.choice(['rock', 'tree']),
+                                'mesh': rng.choice('pq'),
+                                'flags': 'DELETED' if rng.random() < 0.2 else ''})
+            else:
+                records.append(interior(rng.choice(['Hall', 'Cave']),
+                                        [ref(rng.choice(['chair', 'lamp']), rng.randint(1, 3),
+                                             0, deleted=rng.random() < 0.2)]))
+        if rng.random() < 0.1:
+            records.insert(0, line('lead', ''))    # it carries: the whole merge
+        return merge.File(name, masters, records)
+
+    def test_by_topic_says_what_the_whole_merge_says(self) -> None:
+        rng = random.Random(733)
+        fast = 0
+        for _ in range(300):
+            master = merge.File('M.esm', [], [dial('t'), line('a', ''), line('b', 'a'),
+                                               interior('Hall', [ref('chair', 1, 0)])])
+            ours = [self.random_file(rng, f'C{n}.esp', ['M.esm']) for n in range(3)]
+            mods = [self.random_file(rng, f'E{n}.esp', ['M.esm']) for n in range(2)]
+            mods = [(mod, ours[2 - n].name) for n, mod in enumerate(mods)]
+            orders = load_order.places([master], ours, mods)
+            where = load_order.scope([mod for mod, _name in mods],
+                                     [master, *[mod for mod, _name in mods], *ours], ours)
+            lean = [load_order.Placed(order.label,
+                                      [load_order.trimmed(item, where) for item in order.files])
+                    for order in orders]
+            # One trimmed object per file, as `replay` keeps them.
+            same: dict[str, merge.File] = {}
+            lean = [load_order.Placed(order.label, [same.setdefault(item.name, item)
+                                                    for item in order.files])
+                    for order in lean]
+            parts = {id(item): load_order.split(item) for item in same.values()}
+            whole = load_order.whole(lean, where)
+            self.assertEqual(load_order.replay(orders, where), whole)
+            alone = {key: found for key, found in parts.items() if found is not None}
+            if len(alone) == len(parts):
+                fast += 1
+                self.assertEqual(load_order.by_topic(lean, where, alone), whole)
+        self.assertGreater(fast, 100)
+
+    def test_an_info_after_a_deleted_dial_is_merged_whole(self) -> None:
+        item = merge.File('X.esp', [], [dial('t'), dial('u', deleted=True), line('a', '')])
+        self.assertIsNone(load_order.split(item))
+        self.assertIsNone(load_order.split(merge.File('Y.esp', [], [line('a', '')])))
+        found = load_order.split(merge.File('Z.esp', [], [
+            {'type': 'Static', 'id': 'rock'}, line('lost', ''), dial('t'), line('a', ''),
+            {'type': 'Static', 'id': 'tree'},
+            line('dropped', '')]))
+        assert found is not None
+        self.assertEqual(found.problems, [
+            'Z.esp: INFO lost has no dialogue before it and is dropped',
+            'Z.esp: INFO dropped has no dialogue before it and is dropped'])
+        self.assertEqual([rec.get('id') for rec in found.topics['t']], ['t', 'a'])
 
 
 if __name__ == '__main__':

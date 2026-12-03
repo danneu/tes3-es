@@ -302,12 +302,13 @@ def verified_path(value: str) -> str | None:
     return found.group(0) if found else None
 
 
-def verify_results(journal: Path, root: Path) -> dict[str, JsonObject]:
-    """chunk -> its last verify result in one journal. A `verified` string
-    that names no verified file is reported on stderr with the journal; its
-    chunk then has no result and `finish` blocks it."""
+def parse_results(text: str, root: Path) -> tuple[dict[str, JsonObject], list[str]]:
+    """chunk -> its last verify result in one journal's text, and each
+    `verified` string that names no verified file (its chunk then has no
+    result, and `finish` blocks it)."""
     found: dict[str, JsonObject] = {}
-    for line in journal.read_text(encoding='utf-8').splitlines():
+    bad: list[str] = []
+    for line in text.splitlines():
         if not line.strip():
             continue
         event: Any = json.loads(line)
@@ -316,23 +317,58 @@ def verify_results(journal: Path, root: Path) -> dict[str, JsonObject]:
                 and isinstance(result.get('verified'), str):
             path = verified_path(result['verified'])
             if path is None:
-                print(f'run-loop: {journal}: a verify result names no .verified.json file: '
-                      f'{result["verified"][:200]!r}', file=sys.stderr)
+                bad.append(result['verified'])
                 continue
             found[chunk_of_verified(path, root)] = result
+    return found, bad
+
+
+def warn_bad(journal: Path, bad: Sequence[str]) -> None:
+    """Report on stderr each verify result of a journal that names no
+    verified file."""
+    for value in bad:
+        print(f'run-loop: {journal}: a verify result names no .verified.json file: '
+              f'{value[:200]!r}', file=sys.stderr)
+
+
+def verify_results(journal: Path, root: Path) -> dict[str, JsonObject]:
+    """chunk -> its last verify result in one journal. A `verified` string
+    that names no verified file is reported on stderr with the journal."""
+    found, bad = parse_results(journal.read_text(encoding='utf-8'), root)
+    warn_bad(journal, bad)
     return found
 
 
+def mentions(chunks: Sequence[str]) -> re.Pattern[str]:
+    """A chunk's file stem as a whole name (`x.001` and not `x.0010`): a
+    journal whose text has none of the chunks' stems holds no result for
+    them, as each result's verified path ends in its chunk's stem."""
+    stems = sorted({Path(chunk).name.removesuffix('.json') for chunk in chunks})
+    return re.compile('(?:' + '|'.join(re.escape(stem) for stem in stems) + r')(?![\w-])')
+
+
 def find_journals(search: Path, chunks: Sequence[str], root: Path) -> list[Path]:
-    """Every journal under search naming one of the chunks, oldest first."""
+    """Every journal under search naming one of the chunks, oldest first.
+    The scan parses only a journal whose text names a chunk, so another
+    run's journal of the same session is skipped unparsed and unreported
+    (TOOL-0734); one that names a chunk but holds a result for none of them
+    reports its results that name no verified file, as that may be why a
+    chunk has none."""
     wanted = set(chunks)
+    named = mentions(chunks)
     hits: list[Path] = []
     for journal in search.glob('*/subagents/workflows/*/journal.jsonl'):
         try:
-            if wanted & set(verify_results(journal, root)):
-                hits.append(journal)
+            text = journal.read_text(encoding='utf-8')
+            if not named.search(text):
+                continue
+            found, bad = parse_results(text, root)
         except (OSError, ValueError):
             continue
+        if wanted & set(found):
+            hits.append(journal)
+        else:
+            warn_bad(journal, bad)
     return sorted(hits, key=lambda p: p.stat().st_mtime)
 
 

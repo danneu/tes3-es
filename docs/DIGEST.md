@@ -298,6 +298,7 @@ cites.
 - A mod layer's real `apply-each` judges every chunk first and writes none if one fails, then writes the chunks sharing no record, string or table key at once and the rest in turn. (TOOL-0690)
 - A chunk the real `apply-each` keeps until it writes drops its own links, which the write judges again. `apply-each` and `just run finish` print a timestamped `progress:` line per chunk and step, shown as it comes. finish line-buffers its stdout. (TOOL-0732)
 - A mod layer's `apply-each` holds each file's copies against the other files' and the layer's by the `twins` groups and keep rows, journal texts across journals included. It fails a marker whose markup topic neither the line's speaker nor its quest offers, unless the record's note names it. (TOOL-0733)
+- `load-order` merges each topic once per sequence of the files that write it when each file's dialogue reads alone, else each order whole; `just run finish` parses only the journals that name its chunks. (TOOL-0734)
 - A cell batch's chain reads its masters' and mod's cell names once; each chunk is still judged after the one before. (TOOL-0692)
 - `apply-each` judges a run's cell chunks in order against the rows the ones before would leave, in its dry run and before a real one writes; one failing chunk writes none. (TOOL-0694)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)

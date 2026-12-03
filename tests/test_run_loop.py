@@ -366,6 +366,21 @@ class RunLoopTests(unittest.TestCase):
         self.assertIn(f'BLOCKED {self.chunks[1]}: no verify result in any journal', out)
         self.assertEqual(self.runner.applied(), [])
 
+    def test_the_search_reports_only_journals_naming_a_chunk(self) -> None:
+        self.ready()
+        # Another run of the session, garbled: its name (`mw-mq-04.0001`)
+        # extends a chunk's stem, not names it, so it is skipped unparsed.
+        self.journal('other', [dict(verified='none: tmp/batches/mw-mq-04.0001 skipped',
+                                    accepted=0, corrected=[], disputed=[])], 150)
+        # A journal that names a chunk but holds no result for it says why.
+        self.journal('retry', [dict(verified='none written for mw-mq-05.000',
+                                    accepted=0, corrected=[], disputed=[])], 160)
+        _code, out, err = self.finish()
+        self.assertNotIn('/other/', out + err)
+        self.assertNotIn('/retry/', out)
+        self.assertIn("/retry/subagents/workflows/wf_1/journal.jsonl: a verify result names "
+                      "no .verified.json file: 'none written for mw-mq-05.000'", err)
+
     def test_missing_verified_or_result_blocks_apply(self) -> None:
         self.verified(self.chunks[0])
         self.journal('s1', [self.result(self.chunks[0])], 100)

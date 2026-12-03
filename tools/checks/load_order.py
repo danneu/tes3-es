@@ -52,7 +52,8 @@ the English mods' place can change and a file of ours writes is compared
 (`Scope`, plan/261113-0850/D6): a key only English files write ends as the
 English game leaves it in that order. Each order
 loads only that (`trimmed`); orders that share their first files load them
-once (`walk`). Mods that write nothing in common are not varied together
+once (`walk`), and each topic is merged and compared once per sequence of
+the files that write it (`by_topic`). Mods that write nothing in common are not varied together
 (`together`), so the orders do not multiply with every mod layer.
 
 Last, the erratas are replayed in their places (`errata_replays`,
@@ -566,38 +567,61 @@ def differences(want: View, got: View) -> list[str]:
     aside), a flat record, a watched
     cell's header or live references, a path grid, or a RefNum live in two
     cells."""
-    known = set(want.problems)
-    out = [problem for problem in got.problems if problem not in known]
+    out = problem_differences(want, got)
     for key in sorted(set(want.topics) | set(got.topics)):
-        a, b = want.topics.get(key), got.topics.get(key)
-        if a is None or b is None:
-            out.append(f'the topic {key!r} is ' + ('live' if b is not None else 'not live')
-                       + '; the declared order ' + ('holds it' if a is not None else 'erases it'))
-            continue
-        if not same(a[0], b[0]):
-            out.append(f'the topic {key!r} is live with other values')
-        if a[1] == b[1]:
-            continue
-        ids_a = [merge.fold(rec.get('id')) for rec in a[1]]
-        ids_b = [merge.fold(rec.get('id')) for rec in b[1]]
-        if ids_a != ids_b and heard(a[1]) == heard(b[1]):
-            theirs = dict(zip(ids_a, a[2]))
-            for rid, y in zip(ids_b, b[2]):
-                if not same(theirs[rid].record, y.record, LINKS):
-                    out.append(f'DialogueInfo:{key}:{rid} is live from {y.file} with other '
-                               'values')
-            continue
-        if ids_a != ids_b:
-            at = next((n for n, (x, y) in enumerate(zip(ids_a, ids_b)) if x != y),
-                      min(len(ids_a), len(ids_b)))
-            here = ids_b[at] if at < len(ids_b) else '(end)'
-            there = ids_a[at] if at < len(ids_a) else '(end)'
-            out.append(f'the topic {key!r} holds its lines in another order: line {at + 1} '
-                       f'is {here}, the declared order\'s {there}')
-            continue
-        for rid, x, y in zip(ids_b, a[2], b[2]):
-            if not same(x.record, y.record, LINKS):
-                out.append(f'DialogueInfo:{key}:{rid} is live from {y.file} with other values')
+        out += topic_differences(key, want.topics.get(key), got.topics.get(key))
+    return out + world_differences(want, got)
+
+
+def problem_differences(want: View, got: View) -> list[str]:
+    """The problems of `got` the declared order's view lacks."""
+    known = set(want.problems)
+    return [problem for problem in got.problems if problem not in known]
+
+
+TopicView = tuple[Record, list[Record], list[merge.Line]]
+
+
+def topic_differences(key: str, a: TopicView | None, b: TopicView | None) -> list[str]:
+    """Where one topic of an order (`b`) differs from the declared order's
+    (`a`), as `differences` says it; None is a topic that is not live."""
+    if a is None and b is None:
+        return []
+    if a is None or b is None:
+        return [f'the topic {key!r} is ' + ('live' if b is not None else 'not live')
+                + '; the declared order ' + ('holds it' if a is not None else 'erases it')]
+    out: list[str] = []
+    if not same(a[0], b[0]):
+        out.append(f'the topic {key!r} is live with other values')
+    if a[1] == b[1]:
+        return out
+    ids_a = [merge.fold(rec.get('id')) for rec in a[1]]
+    ids_b = [merge.fold(rec.get('id')) for rec in b[1]]
+    if ids_a != ids_b and heard(a[1]) == heard(b[1]):
+        theirs = dict(zip(ids_a, a[2]))
+        for rid, y in zip(ids_b, b[2]):
+            if not same(theirs[rid].record, y.record, LINKS):
+                out.append(f'DialogueInfo:{key}:{rid} is live from {y.file} with other '
+                           'values')
+        return out
+    if ids_a != ids_b:
+        at = next((n for n, (x, y) in enumerate(zip(ids_a, ids_b)) if x != y),
+                  min(len(ids_a), len(ids_b)))
+        here = ids_b[at] if at < len(ids_b) else '(end)'
+        there = ids_a[at] if at < len(ids_a) else '(end)'
+        out.append(f'the topic {key!r} holds its lines in another order: line {at + 1} '
+                   f'is {here}, the declared order\'s {there}')
+        return out
+    for rid, x, y in zip(ids_b, a[2], b[2]):
+        if not same(x.record, y.record, LINKS):
+            out.append(f'DialogueInfo:{key}:{rid} is live from {y.file} with other values')
+    return out
+
+
+def world_differences(want: View, got: View) -> list[str]:
+    """Where the flat records, watched cells, path grids and RefNums of
+    `got` differ from the declared order's, as `differences` says it."""
+    out: list[str] = []
     for flat in sorted(set(want.flat) | set(got.flat)):
         c, d = want.flat.get(flat), got.flat.get(flat)
         if not same(c[0] if c else None, d[0] if d else None):
@@ -699,13 +723,27 @@ def replay(orders: list[Placed], where: Scope) -> list[str]:
     """Each order's differences from the first's (`differences`), each line
     prefixed with the order's label. Orders that start with the same files
     load them once (`walk`). Past `SHOWN` lines an order's rest is one
-    line."""
+    line. When each file's dialogue reads alone (`split`), each topic is
+    merged and compared once per sequence of the files that write it
+    (`by_topic`), not once per order (TOOL-0734)."""
     lean: dict[int, merge.File] = {}
     for item in [item for order in orders for item in order.files]:
         if id(item) not in lean:
             lean[id(item)] = trimmed(item, where)
     orders = [Placed(order.label, [lean[id(item)] for item in order.files])
               for order in orders]
+    parts: dict[int, Parts] = {}
+    for item in lean.values():
+        found = split(item)
+        if found is None:
+            return whole(orders, where)
+        parts[id(item)] = found
+    return by_topic(orders, where, parts)
+
+
+def head_of(orders: list[Placed], where: Scope) -> tuple[merge.Merge, int, merge.Merge]:
+    """The merge of the files every order starts with, their count, and
+    the first order's merge."""
     shared = 0
     while all(len(order.files) > shared and order.files[shared] is orders[0].files[shared]
               for order in orders):
@@ -716,17 +754,165 @@ def replay(orders: list[Placed], where: Scope) -> list[str]:
     declared = head.copy()
     for item in orders[0].files[shared:]:
         declared.add(item)
+    return head, shared, declared
+
+
+def shown(label: str, lines: list[str]) -> list[str]:
+    """An order's difference lines as `replay` prints them."""
+    out = [f'{label}: {line}' for line in lines[:SHOWN]]
+    if len(lines) > SHOWN:
+        out.append(f'{label}: and {len(lines) - SHOWN} more differences')
+    return out
+
+
+def whole(orders: list[Placed], where: Scope) -> list[str]:
+    """`replay` of trimmed orders, each merged whole."""
+    head, shared, declared = head_of(orders, where)
     first = view(declared, where)
     out: list[str] = []
 
     def visit(order: Placed, merging: merge.Merge) -> None:
-        lines = differences(first, view(merging, where))
-        out.extend(f'{order.label}: {line}' for line in lines[:SHOWN])
-        if len(lines) > SHOWN:
-            out.append(f'{order.label}: and {len(lines) - SHOWN} more differences')
+        out.extend(shown(order.label, differences(first, view(merging, where))))
 
     if len(orders) > 1:
         walk(head, orders[1:], shared, visit)
+    return out
+
+
+@dataclass
+class Parts:
+    """One trimmed file as `by_topic` reads it (`split`): the problems its
+    INFOs raise wherever it loads, each topic's records in it (its DIALs
+    and the INFOs that join them), the last record of each flat key, and
+    the file with only its cells and path grids."""
+    problems: list[str]
+    topics: dict[str, list[Record]]
+    flat: dict[tuple[str, str], Record]
+    world: merge.File
+
+
+def split(item: merge.File) -> Parts | None:
+    """The file's parts, or None when its dialogue does not read alone:
+    its first INFO can join a topic of a file before it (`carries`), or an
+    INFO follows a DELETED DIAL, whose problem names a topic record an
+    earlier file may have set. Otherwise every INFO joins a topic of its
+    own file, as tools/mods/merge.py#Merge.load joins it, whatever loads
+    before."""
+    if carries(item):
+        return None
+    problems: list[str] = []
+    topics: dict[str, list[Record]] = {}
+    flat: dict[tuple[str, str], Record] = {}
+    world: list[Record] = []
+    current: str | None = None
+    erased = False
+    for rec in item.records:
+        kind = rec.get('type')
+        if kind in ('Header', 'TES3'):
+            continue
+        if kind == 'DialogueInfo':
+            if current is None:
+                problems.append(f'{item.name}: INFO {rec.get("id")} has no '
+                                'dialogue before it and is dropped')
+                continue
+            if erased:
+                return None
+            topics[current].append(rec)
+            continue
+        if kind == 'Dialogue':
+            key = merge.fold(rec.get('id'))
+            topics.setdefault(key, []).append(rec)
+            if merge.deleted(rec):
+                erased = True
+            else:
+                current, erased = key, False
+            continue
+        if kind in ('Cell', 'PathGrid'):
+            world.append(rec)
+        key = merge.flat_key(rec)
+        if key is not None:
+            flat[key] = rec
+        if not merge.deleted(rec):
+            current, erased = None, False
+    return Parts(problems, topics, flat, merge.File(item.name, item.masters, world))
+
+
+# A topic and the files that write it, by object id, in load order.
+Memo = tuple[str, tuple[int, ...]]
+
+
+def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> list[str]:
+    """`replay` when every file's dialogue reads alone (`split`). A topic's
+    end state is then its records merged in the order of the files that
+    write it, so it is merged, and compared with the declared order's,
+    once per such sequence; a flat record is the last of its key. The
+    cells and path grids are walked as `whole` walks them, with only
+    those records."""
+    world = {id(item): parts[id(item)].world for order in orders for item in order.files}
+    walked = [Placed(order.label, [world[id(item)] for item in order.files])
+              for order in orders]
+    lean = {id(cells): order for cells, order in zip(walked, orders)}
+    compared: dict[Memo, list[str]] = {}
+    topics = sorted(where.topics)
+    # Each file's topics of the scope.
+    scoped = {key: [name for name in found.topics if name in where.topics]
+              for key, found in parts.items()}
+
+    def state(key: str, writers: list[merge.File]) -> TopicView | None:
+        """The end state of a topic the files `writers` write, in their
+        order, or None when it is not live."""
+        merging = merge.Merge()
+        for item in writers:
+            merging.load(merge.File(item.name, [], parts[id(item)].topics[key]))
+        found = merging.state.topics.get(key)
+        if found is None:
+            return None
+        lines = found.order.final()
+        return found.record, [line.record for line in lines], lines
+
+    def view_of(order: Placed, merging: merge.Merge) -> tuple[View, dict[str, list[merge.File]]]:
+        """The order's view with no topics, and the files that write each
+        topic of the scope, in load order."""
+        loaded, refused = merge.loadable(order.files)
+        problems = refused + [p for item in loaded for p in parts[id(item)].problems]
+        flat: dict[tuple[str, str], tuple[Record, str]] = {}
+        for key in where.flat:
+            for item in reversed(loaded):
+                rec = parts[id(item)].flat.get(key)
+                if rec is not None:
+                    if not merge.deleted(rec):
+                        flat[key] = (rec, item.name)
+                    break
+        writers: dict[str, list[merge.File]] = {key: [] for key in topics}
+        for item in loaded:
+            for key in scoped[id(item)]:
+                writers[key].append(item)
+        world_view = view(merging, where)
+        return (View(problems, {}, flat, world_view.cells, world_view.grids,
+                     world_view.shared), writers)
+
+    head, shared, declared = head_of(walked, where)
+    first, first_writers = view_of(orders[0], declared)
+    for key in topics:
+        found = state(key, first_writers[key])
+        if found is not None:
+            first.topics[key] = found
+    out: list[str] = []
+
+    def visit(cells: Placed, merging: merge.Merge) -> None:
+        got, writers = view_of(lean[id(cells)], merging)
+        lines = problem_differences(first, got)
+        for key in topics:
+            # Only its differences are kept, not each sequence's state.
+            memo = (key, tuple(id(item) for item in writers[key]))
+            if memo not in compared:
+                compared[memo] = topic_differences(key, first.topics.get(key),
+                                                   state(key, writers[key]))
+            lines += compared[memo]
+        out.extend(shown(cells.label, lines + world_differences(first, got)))
+
+    if len(walked) > 1:
+        walk(head, walked[1:], shared, visit)
     return out
 
 
