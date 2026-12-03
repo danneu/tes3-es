@@ -3188,6 +3188,61 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "castellan.title",
+      "english": {
+        "canonical": "Castellan",
+        "aliases": [],
+        "inflections": [
+          "Castellans"
+        ],
+        "sense": "The keeper or governor of a castle or fortress (Caros Cocceius of the Ebon Tower, the castellan of Riverkeep). A woman is \"castellana\"."
+      },
+      "spanish": {
+        "preferred": "castellano",
+        "inflections": [
+          "castellanos"
+        ],
+        "alternatives": [
+          {
+            "form": "castellana",
+            "reason": "a woman castellan"
+          },
+          {
+            "form": "castellanas",
+            "reason": "plural of castellana"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Castellan"
+        ],
+        "forward_spanish_forms": [
+          "castellano",
+          "castellanos",
+          "castellana",
+          "castellanas"
+        ]
+      },
+      "rationale": "Owner's ruling (RUN-A449): \"castellano\", lower case as a post. Core's \"alcaide\" is the Warden topic and would link.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "alcaide",
+          "reason": "core's \"alcaide\" is the Warden topic and would link"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

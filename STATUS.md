@@ -145,15 +145,14 @@ ready. `business` is "negocio". A markup topic keeps its plain id
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
 estimated ($0.083 an item), so the owner halved each later wave.
-Half-wave w02a is applied (RUN-A446): $308 (writers $179, verifiers
-$129; $0.075 an item); its Opus review gave 63 fix and 18 taste rows.
-w02b is applied (RUN-A447): $315 (writers $181, verifiers $134).
-w03a is applied (RUN-A448). Next is w03b, HELD until the owner OKs
-it; w04-w11 stay held.
+Half-waves w02a to w03b are applied (RUN-A446 to RUN-A449; about
+$310 each). w04-w11 stay held until the owner OKs each.
 The layer's player-sex-scan lists 137 unreviewed lines, none of
-w02-w03a's: 126 predate w01 and 11 are RUN-A445's reworded lines.
-w01's TOOL-0733 flags are settled (RUN-A445): 25 markers dropped, 9
-kept with a note, 3 copy groups kept in the layer's twins-keep.
+w02-w03b's: 126 predate w01 and 11 are RUN-A445's reworded lines.
+w03b still drops the vocative "sir" in five recruits' lines
+(269281461213140167, 268302725203931011, 25779266413200017389,
+21068271151654811012, 180899715982520611); RUN-A449 restored it in
+3149069631653029498 only. The owner may want "señor" back in them.
 "bebida" links once a "drink" line has Spanish. The `.top` row
 "nuestra cacica" goes in with the first line that marks
 it: `phrase-forms` fails an unused row. 1113887382136313904

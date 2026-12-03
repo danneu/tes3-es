@@ -365,7 +365,7 @@ Rejected:
 
 ## DEC-0065. Outlander is reserved; the stranger palette (2026-09-05)
 
-Rule: "Outlander" and "outland" are "forastero/a", reserved for them: `reserved.tsv` lists it and lint reports any other use. "foreigner/foreign" is "extranjero"; "outsider" is "de fuera" or "ajeno". The vocative "stranger" is never "extraño" or "forastero": "viajero/a" by default, "caminante" on roads and in the wild, "peregrino/a" near temples and shrines, "desconocido/a" for a wary speaker, "amigo/a" for a warm one, or none; twins with identical English and filters get identical Spanish. The third-person noun stays "un extraño" or "un desconocido".
+Rule: "Outlander" and "outland" are "forastero/a", reserved for them: `reserved.tsv` lists it and lint reports any other use. "foreigner/foreign" is "extranjero"; "outsider" is "de fuera" or "ajeno", and as a vocative "fuereño/a" (owner, RUN-A449). The vocative "stranger" is never "extraño" or "forastero": "viajero/a" by default, "caminante" on roads and in the wild, "peregrino/a" near temples and shrines, "desconocido/a" for a wary speaker, "amigo/a" for a warm one, or none; twins with identical English and filters get identical Spanish. The third-person noun stays "un extraño" or "un desconocido".
 
 Why: "extranjero" is a passport word that loses the Dunmer's suspicion; the vocative "extraño" is a dubbing calque whose adjective sense dominates, and no one addresses a person that way.
 
@@ -1317,15 +1317,16 @@ Rejected:
 - "el Lord Despertado" as an epithet.
 - a capital "Soñador" in prose: it splits "durmientes y soñadores".
 
-## DEC-0375. An unpaired " -- " break is "..." (2026-10-20)
+## DEC-0375. An unpaired " -- " break is "..." where speech breaks off (2026-10-20)
 
-Rule: An English " -- " that breaks a sentence with nothing to pair it becomes "..." in Spanish, written as the project writes "..." elsewhere ("...que desperdiciaste... es un pecado."). A paired dash around an aside takes the Spanish raya pair, and a signature "-- Name" is "—Name" (DEC-0313). A deliberate "--" (a stutter such as "D-d--d-disculpa", separator lines, a rules list) is listed in `layers/core/keep/typography-keep.tsv`; the `typography` gate fails on any other.
+Rule: An unpaired English " -- " becomes "..." where speech breaks off or pauses, as in the level-up texts. In dialogue, where it joins an explanation, a consequence or an afterthought, it takes the colon, semicolon or comma the sense needs (owner, RUN-A449). A paired dash takes the raya pair; a signature "-- Name" is "—Name" (DEC-0313). A deliberate "--" (a stutter, separator lines) is listed in `layers/core/keep/typography-keep.tsv`; the `typography` gate fails on any other.
 
 Why: Spanish does not write a double hyphen.
 
 Rejected:
-- A lone raya "—": a raya opens and closes an aside; alone it reads as English.
-- A colon or comma chosen per line: more idiomatic in places, but it loses the pause the level-up texts are written around.
+- A lone raya "—": alone it reads as English.
+- "..." for every dialogue dash: it adds a hesitation the English lacks.
+- A colon or comma in the level-up texts: it loses their pause.
 
 ## DEC-0378. Honorifics are lower case before a name (2026-10-20)
 

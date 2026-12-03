@@ -86,7 +86,7 @@ cites.
 - Arch- titles take "archi-", save "arcipreste" and "arzobispo"; "supremo" renders only supreme, chief or High. (DEC-0072, DEC-0233)
 - Magister is "magíster"/"magísteres", lower case in prose; "gran maestro" is only Grandmaster. A retainer is "servidor", never "vasallo"; kin "parientes"; "simpatizante" only for sympathizer. (DEC-0046, DEC-0071)
 - The class Enforcer is "Matón", shared with the Camonna Tong Tough; Witchhunter is "Cazador de brujas". (terms `enforcer.class`, `witchhunter.class`)
-- Outlander is "forastero/a", only for outlander/outland; foreigner "extranjero"; outsider "de fuera" or "ajeno"; a guild or House steward "administrador/a". (DEC-0065)
+- Outlander is "forastero/a", only for outlander/outland; foreigner "extranjero"; outsider "de fuera" or "ajeno", vocative "fuereño/a"; a guild or House steward "administrador/a". (DEC-0065)
 - Gold: a sum is "N de oro", never "monedas/piezas de oro", save book wordings DEC-0060 keeps; "draques" only for drake; septims stay "septims". (DEC-0060)
 - Months are capitalized as the sMonth GameSettings show them; Frostfall is "Caída de la Escarcha". (DEC-0143)
 - Killing: "murder" and "assassin" are asesinato/asesinar/asesino; kill "matar", formal "dar muerte"; a Morag Tong writ killing is an execution, never asesinato. (DEC-0189)
@@ -205,7 +205,7 @@ cites.
 - Verse stays literal, rhyming only when free; entertainers' ballad and jokes adapt. Daedric-font inscriptions are capitals; a vocative epithet in an incantation fronts its adjective. The era format "426 3E" stays; 2920 datelines read "10 de Caída de la Escarcha, 2920". (DEC-0049, DEC-0144, DEC-0283, DEC-0356, DEC-0628)
 - Formula families (deeds, charters, city guides) are fixed in their entries and notes; a family's documents share their Spanish. (DEC-0296, DEC-0298, DEC-0299, DEC-0304, DEC-0309)
 - `bk_Yagrum's_Book` and `bk_Artifacts_Tamriel` share one text from the artifact list on; the Saryoni grace texts and shrine MessageBoxes are edited together. (DEC-0316)
-- Typography: a signature "-- Name" is "—Name"; an unpaired " -- " break is "..."; quoted thoughts take straight double quotes, period outside. (DEC-0313, DEC-0375)
+- Typography: a signature "-- Name" is "—Name"; an unpaired " -- " is "..." where speech breaks off, else the colon or comma the sense needs; quoted thoughts take straight double quotes, period outside. (DEC-0313, DEC-0375)
 - The Stranger prophecy reads alike in books and dialogue, subjunctive after a future "cuando". "pesado" for tedious; "la Morag Tong" is feminine. (DEC-0143, DEC-0144, DEC-0296)
 
 ## Journal
