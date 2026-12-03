@@ -143,9 +143,13 @@ wait for topic ids (owner): applied (RUN-A440 to RUN-A442;
 ready. `business` is "negocio". A markup topic keeps its plain id
 (DEC-0727). `strings plan` checks D8's units.
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
-Its wave w01 is applied (RUN-A444). Waves w02-w11 are HELD by the
-owner: w01 cost $676 against $521 estimated ($0.083 an item), and the
-owner wants each later wave about half w01's size.
+Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
+estimated ($0.083 an item), so the owner halved each later wave.
+Half-wave w02a is applied (RUN-A446): $308 (writers $179, verifiers
+$129; $0.075 an item); its Opus review gave 63 fix and 18 taste rows.
+Next is w02b, HELD until the owner OKs it; w03-w11 stay held.
+The layer's player-sex-scan lists 137 unreviewed lines, none of them
+w02a's: 126 predate w01 and 11 are RUN-A445's reworded lines.
 w01's TOOL-0733 flags are settled (RUN-A445): 25 markers dropped, 9
 kept with a note, 3 copy groups kept in the layer's twins-keep.
 "bebida" links once a "drink" line has Spanish. The `.top` row
