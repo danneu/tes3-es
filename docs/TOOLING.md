@@ -2316,3 +2316,11 @@ Rule: (1) When each trimmed file's dialogue reads alone (no INFO joins an earlie
 Why: (1) The factions errata replay reloaded every file after the mod's place in 3053 orders: about 8 minutes, now about 2 with identical output. (2) An old c14 run's garbled results warned on a c17 finish.
 
 Rejected: sharing a sequence's merge with longer ones (9 GB peak); keeping each sequence's state; an index of journals by chunk.
+
+## TOOL-0735. The batch copy gate groups by character and by sentence, and prints texts as stored (2026-12-04, extends TOOL-0733)
+
+Rule: `tools/mods/copies.py` adds kind `character`, one English line under several speaker ids of one character (`characters`: the actor's name, unless more than `SHARED_NAME` records bear it), and kind `sentence`, one character's English sentence in lines whose English differs, buttons included. A line joins only when `sentence_pairs` pairs its sentences. A message shows each text as stored, markers included. The `twins` check never calls these kinds' keep rows stale.
+
+Why: Most of w04b's 71 review fixes were one character's sentence drift. On w04b before that review the gate flags 29 of its 54 drift fixes, against 2 before. A fixer once copied a marker-less text the message showed.
+
+Rejected: name alone (sixteen speaking ids are "Guard"); pairing unequal sentence counts (a guess); speakerless sentence groups (no character); failing a run for older drift.

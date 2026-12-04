@@ -141,7 +141,8 @@ the report prints them, a pinned column (tools/tree/keeps.py)). A group
 whose wordings differ in any way, a third one drifting in or an accepted
 one reworded, is not excused and is judged afresh, and the row goes stale
 with it. A row that excuses no group is stale, as in every exception file of the tree
-(keeps.py). A row is keyed by who and English, as the report prints a
+(keeps.py), save a row of `GATE_KINDS`, which only a mod layer's batch dry
+run builds (tools/mods/copies.py). A row is keyed by who and English, as the report prints a
 group, not by info id: one group can span several ids and topics, and the
 copies of a line have ids of their own.
 
@@ -191,7 +192,11 @@ from tools.mods.store import words as store_words  # noqa: E402
 Files = list[list[dict[str, Any]]]
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
-KINDS: tuple[str, ...] = ("speaker", "topic", "literal", "journal")
+KINDS: tuple[str, ...] = ("speaker", "topic", "literal", "journal", "character", "sentence")
+# The kinds only a mod layer's batch gate makes (tools/mods/copies.py,
+# TOOL-0735): this check never builds them, so it never calls their rows
+# stale.
+GATE_KINDS: tuple[str, ...] = ("character", "sentence")
 # The `who` of a literal keep row: a literal group spans every speaker.
 ANY_SPEAKER = "any"
 # Appended to the speaker or topic of a group of female twins, which are
@@ -1251,7 +1256,7 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     write(out_races, RACE_HEAD, [[kind] + shown(g) for kind, g in races])
     out_formats = args.out_formats or str(layout.tmp(layer) / "twin-drift-formats.tsv")
     write(out_formats, RACE_HEAD, [[kind] + shown(g) for kind, g in formats])
-    stale = keep.stale(used)
+    stale = [row for row in keep.stale(used) if row.key[0] not in GATE_KINDS]
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
     total_kept = kept + kept_said + kept_voiced + kept_literals + kept_races + kept_entries

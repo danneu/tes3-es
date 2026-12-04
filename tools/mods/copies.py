@@ -25,9 +25,19 @@ group of journal entries or quest names is one English text, whatever
 the journal (`twin_drift.journal_groups`). Only the layer's own strings are
 compared here; a copy of a parent's line is the `twins` check's to judge
 after the apply.
+
+Two kinds only this gate makes, both by character, not speaker id
+(TOOL-0735): `character`, one English line said under several speaker ids
+of one character (`characters`), and `sentence`, one English sentence one
+character says inside lines whose English differs, a button of the line
+counting as the speaker's (`sentence_pairs` says which lines pair their
+sentences safely). Different characters may word one line apart: each
+voice is its own.
 """
 from __future__ import annotations
 
+import re
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
@@ -35,7 +45,7 @@ from typing import Any
 from tools.checks import twin_drift
 from tools.layout import Tree
 from tools.mods import store as mod_store
-from tools.tree import align, keeps
+from tools.tree import align, keeps, markers
 from tools.tree.aligned import AlignedRow
 from tools.tree.fold import engine_fold
 
@@ -75,29 +85,169 @@ def pending_of(files: Iterable[tuple[str, Sequence[Any]]]) -> dict[Key, Pending]
     return out
 
 
+# A sentence ends in a run of . ! or ?, with any closing quote or bracket,
+# then space. It breaks there only before what opens a sentence: a
+# capital, a digit or a %placeholder, and in Spanish an opening ¿ or ¡ or
+# a @marker#. An ellipsis never breaks: "Wait... you met him?" is one
+# sentence in English, while its Spanish opens a question after the dots.
+_END = r'([.!?…]+)["”»\')\]]*\s+'
+EN_BREAK = re.compile(_END + r'(?=["“\'(]?[A-Z0-9%])')
+ES_BREAK = re.compile(_END + r'(?=["“«\'(]?[¿¡A-ZÁÉÍÓÚÑÜ0-9%@])')
+CLOSERS = '"”»\')] '
+
+
+def sentences(text: str, breaks: re.Pattern[str]) -> list[str]:
+    """`text`, its spaces collapsed, cut at each of `breaks` but an
+    ellipsis."""
+    text = ' '.join(text.split())
+    out: list[str] = []
+    start = 0
+    for found in breaks.finditer(text):
+        if '..' in found.group(1) or '…' in found.group(1):
+            continue
+        out.append(text[start:found.end()].strip())
+        start = found.end()
+    out.append(text[start:].strip())
+    return [s for s in out if s]
+
+
+def closing(sentence: str) -> str:
+    """How a sentence closes: '?', '!' or '.' (a stop, an ellipsis or no
+    mark at all)."""
+    last = sentence.rstrip(CLOSERS)[-1:]
+    return last if last in '?!' else '.'
+
+
+def sentence_pairs(en: str, es: str) -> list[tuple[str, str]] | None:
+    """Each English sentence of a line with the Spanish one in its place,
+    or None when position cannot pair them: the two sides split into
+    different counts, or a pair closes apart (a question against a
+    statement), the sign that a writer merged one sentence and split
+    another. The gate then leaves the line out rather than guess."""
+    english, spanish = sentences(en, EN_BREAK), sentences(es, ES_BREAK)
+    if len(english) != len(spanish) or any(closing(a) != closing(b)
+                                           for a, b in zip(english, spanish)):
+        return None
+    return list(zip(english, spanish))
+
+
+# A name borne by more actor records than this is a role ("Guard",
+# "Ordinator"), not one character, so each of its ids stays apart.
+SHARED_NAME = 3
+
+
+def characters(actors: Iterable[Mapping[str, Any]]) -> dict[str, str]:
+    """Each NPC's or creature's id (engine_fold) -> its character: the
+    folded name, when at most `SHARED_NAME` records bear it, for a
+    character the mod spreads over several ids (one per quest stage or
+    place); else its own id. A later record of an id wins, as in the
+    game."""
+    names: dict[str, str] = {}
+    for rec in actors:
+        if rec.get('type') in ('Npc', 'Creature'):
+            names[engine_fold(str(rec.get('id') or ''))] = engine_fold(
+                str(rec.get('name') or '').strip())
+    bearers = Counter(names.values())
+    return {rid: name if name and bearers[name] <= SHARED_NAME else rid
+            for rid, name in names.items()}
+
+
 @dataclass(frozen=True)
 class Copy:
     """One group whose copies differ: its kind (a twins-keep kind), who
-    says it, its English, and each Spanish wording with its members'
-    records (`Type:id`, or a DialogueInfo's bare id) and the files they
-    come from ('' for a record already in the layer)."""
+    says it, its English, and each Spanish wording, as the player sees it,
+    with its members' records (`Type:id`, or a DialogueInfo's bare id), the
+    files they come from ('' for a record already in the layer) and each
+    member's text as stored, markers and all."""
     kind: str
     who: str
     en: str
     variants: dict[str, list[str]]
     files: dict[str, str]
+    texts: dict[str, str]
 
     def message(self) -> str:
-        shown = ' || '.join(
-            f'"{es}" ({", ".join(self.where(i) for i in ids)})'
-            for es, ids in sorted(self.variants.items()))
+        shown = ' || '.join(self.wording(es, ids) for es, ids in sorted(self.variants.items()))
         return (f'copies: {self.kind} {self.who}: "{self.en}" reads '
                 f'{len(self.variants)} ways: {shown}; give every copy one text, or accept '
-                f'the group with a twins-keep row (kind {self.kind}, who {self.who}; TOOL-0733)')
+                f'the group with a twins-keep row (kind {self.kind}, who {self.who}; '
+                f'TOOL-0733, TOOL-0735)')
+
+    def wording(self, es: str, ids: list[str]) -> str:
+        """One wording as its members store it: a fixer copies the text
+        shown, so it keeps every @form# marker; members that store the
+        wording apart (a marker in one) show each stored text."""
+        stored: dict[str, list[str]] = {}
+        for member in ids:
+            stored.setdefault(self.texts.get(member, es), []).append(member)
+        return ' | '.join(f'"{text}" ({", ".join(self.where(i) for i in members)})'
+                          for text, members in stored.items())
 
     def where(self, member: str) -> str:
         path = self.files.get(member, '')
         return f'{member} in {path}' if path else f'{member} in the layer'
+
+
+# A sentence shorter than this many English words ("Oh.", "Fine.",
+# "Let's go.") answers what comes before it, and its Spanish follows
+# that context ("Ah." or "Vaya.", one listener or several), so it is no
+# sentence group; a whole line that short is still a line group.
+SENTENCE_WORDS = 3
+
+
+@dataclass(frozen=True)
+class Said:
+    """A line or a button for the sentence groups: its member name, who
+    says it (a character, a female twin's marked), its English and stored
+    Spanish, whether it is a button, and whether it plays only in a Voice
+    topic."""
+    member: str
+    who: str
+    en: str
+    es: str
+    button: bool
+    voice: bool
+
+
+def sentence_groups(said: Iterable[Said], sex_copies: set[str],
+                    faction: dict[str, str], sex: dict[str, str],
+                    words: twin_drift.SexWords
+                    ) -> tuple[list[twin_drift.Group], dict[tuple[str, str, str], str]]:
+    """The drifting groups of one character's English sentence, and each
+    member's stored Spanish sentence by (who, English, member). A group
+    whose lines all say one English line whole is left to the line
+    groups, which already hold it.
+
+    The English alone finds the shared sentences first, so only the lines
+    that hold one have their Spanish split: most sentences are said once."""
+    lines = [(line, sentences(line.en, EN_BREAK)) for line in said]
+    whole: dict[tuple[str, str], set[tuple[bool, str]]] = defaultdict(set)
+    for line, english in lines:
+        said_whole = (line.button, ' '.join(line.en.split()))
+        for en in english:
+            whole[(line.who, en)].add(said_whole)
+    table: twin_drift.Table = defaultdict(lambda: defaultdict(list))
+    spoken: set[tuple[str, str]] = set()
+    stored: dict[tuple[str, str, str], str] = {}
+    paired: dict[tuple[str, str], set[tuple[bool, str]]] = defaultdict(set)
+    for line, english in lines:
+        if not any(len(whole[(line.who, en)]) > 1 for en in english):
+            continue
+        pairs = sentence_pairs(line.en, line.es)
+        for en, es in pairs or ():
+            key = (line.who, en)
+            if len(whole[key]) < 2 or len(en.split()) < SENTENCE_WORDS:
+                continue
+            ids = table[key][markers.shown(es) if '@' in es else es]
+            if line.member not in ids:
+                ids.append(line.member)
+            stored.setdefault((line.who, en, line.member), es)
+            paired[key].add((line.button, ' '.join(line.en.split())))
+            if not line.voice:
+                spoken.add(key)
+    shared = {key: variants for key, variants in table.items() if len(paired[key]) > 1}
+    found, voiced = twin_drift.drifting(shared, spoken, sex_copies, faction, sex, words)
+    return found + voiced, stored
 
 
 def keep_files(layout: Tree, layer: str) -> list[keeps.Keeps]:
@@ -121,20 +271,26 @@ def sex_words(layout: Tree, layer: str) -> twin_drift.SexWords:
 
 
 class Copies:
-    """The layer's strings with the pending texts over them (module doc)."""
+    """The layer's strings with the pending texts over them (module doc).
+    `cast` maps a speaker id (engine_fold) to its character (`characters`);
+    an id it lacks is its own character."""
 
     def __init__(self, strings: Iterable[Any], source: Mapping[str, Mapping[str, Any]],
                  pending: Mapping[Key, Pending], kept: Sequence[keeps.Keeps],
-                 words: twin_drift.SexWords) -> None:
+                 words: twin_drift.SexWords, cast: Mapping[str, str] | None = None) -> None:
+        cast = cast or {}
         rows: list[AlignedRow] = []
         journal_rows: list[AlignedRow] = []
         pairs: list[tuple[str, str, str]] = []
+        said: list[Said] = []
         who: dict[str, str] = {}
+        character: dict[str, str] = {}
         faction: dict[str, str] = {}
         sex: dict[str, str] = {}
         voices: set[str] = set()
         twins: set[str] = set()
         files: dict[str, str] = {}
+        stored: dict[str, str] = {}
         for found in strings:
             where = found.where
             if where.type != 'DialogueInfo':
@@ -146,22 +302,35 @@ class Copies:
                 continue
             rid = str(where.id)
             twin = bool(where.twin_of) and rid == align.twin_id(str(where.twin_of))
+            rec = source.get(where.record) or {}
+            speaker = engine_fold(str(rec.get('speaker_id') or ''))
+            voice = where.dialogue_type == 'Voice'
+            if voice:
+                voices.add(engine_fold(where.topic))
+            # Who says a line, for the character and sentence kinds; a
+            # female twin is compared only with female twins, as `collect`
+            # does.
+            cast_as = (cast.get(speaker, speaker)
+                       + (twin_drift.FEMALE_PLAYER if twin else '')) if speaker else ''
             if found.field.endswith(LITERAL):
                 member = f'DialogueInfo:{rid}'
                 pairs.append((found.english.strip(), es.strip(), member))
+                stored[member] = es.strip()
                 if twin:
                     twins.add(engine_fold(member))
                 if hit is not None:
                     files[member] = hit.path
+                if cast_as:
+                    said.append(Said(member, cast_as, found.english, es, True, False))
                 continue
             if found.field != 'text':
                 continue
-            rec = source.get(where.record) or {}
             row: AlignedRow = {  # type: ignore[typeddict-item]
                 'type': 'DialogueInfo', 'id': rid, 'field': 'text', 'topic': where.topic,
                 'en': found.english, 'es': es,
                 'match': (align.MATCH_PLAYER_SEX_COPY if twin else
                           align.MATCH_SEX_COPY if where.twin_of else '')}
+            stored[rid] = es.strip()
             if hit is not None:
                 files[rid] = hit.path
             if where.dialogue_type == 'Journal':
@@ -169,32 +338,41 @@ class Copies:
                 continue
             rows.append(row)
             lower = engine_fold(rid)
-            speaker = engine_fold(str(rec.get('speaker_id') or ''))
             if speaker:
                 who[lower] = speaker
+                character[lower] = cast.get(speaker, speaker)
+                said.append(Said(rid, cast_as, found.english, es, False, voice))
             faction[lower] = engine_fold(str(rec.get('speaker_faction') or '').strip())
             sex[lower] = str((rec.get('data') or {}).get('speaker_sex') or 'Any').lower()
-            if where.dialogue_type == 'Voice':
-                voices.add(engine_fold(where.topic))
         self.files = files
         found_groups: list[tuple[str, twin_drift.Group]] = []
-        said, voiced = twin_drift.drifting(
-            *twin_drift.collect(rows, who, voices, False), faction, sex, words)
-        found_groups += [('speaker', g) for g in said + voiced]
-        said, voiced = twin_drift.drifting(
+        table, spoken, sex_copies = twin_drift.collect(rows, who, voices, False)
+        said_groups, voiced = twin_drift.drifting(table, spoken, sex_copies, faction, sex, words)
+        found_groups += [('speaker', g) for g in said_groups + voiced]
+        said_groups, voiced = twin_drift.drifting(
             *twin_drift.collect(rows, who, voices, True), faction, sex, words)
-        found_groups += [('topic', g) for g in said + voiced]
+        found_groups += [('topic', g) for g in said_groups + voiced]
         found_groups += [('literal', g) for g in twin_drift.literal_groups(pairs, twins)]
         found_groups += [('journal', g) for g in twin_drift.journal_groups(journal_rows)]
+        # One character over several speaker ids: a group inside one id is
+        # the speaker kind's.
+        said_groups, voiced = twin_drift.drifting(
+            *twin_drift.collect(rows, character, voices, False), faction, sex, words)
+        found_groups += [('character', g) for g in said_groups + voiced
+                         if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
+        sentence, sentence_texts = sentence_groups(said, sex_copies, faction, sex, words)
         self.groups: list[Copy] = []
-        for kind, group in found_groups:
+        for kind, group in found_groups + [('sentence', g) for g in sentence]:
             rest = [group]
             for keep in kept:
                 rest, _excused = twin_drift.excuse(rest, kind, keep, set())
             for who_key, en, variants in rest:
                 members = {m for ids in variants.values() for m in ids}
+                texts = ({m: sentence_texts[(who_key, en, m)] for m in members}
+                         if kind == 'sentence' else
+                         {m: stored[m] for m in members if m in stored})
                 self.groups.append(Copy(kind, who_key, en, variants,
-                                        {m: files[m] for m in members if m in files}))
+                                        {m: files[m] for m in members if m in files}, texts))
 
     def problems(self, path: str) -> list[Copy]:
         """The groups that hold an item of the file `path`."""

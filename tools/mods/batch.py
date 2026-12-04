@@ -1300,10 +1300,14 @@ class Loaded:
         """The copies of the layer's strings with `pending` over them, built
         once per pending map."""
         if self.copies is None or self.copies[0] != id(pending):
+            assert self.made.source is not None
+            actors = [*(rec for english in self.maps.english_files for rec in english.records),
+                      *self.made.source.records]
             self.copies = (id(pending), mod_copies.Copies(
                 self.made.strings, self.source, pending,
                 mod_copies.keep_files(self.layout, self.layer),
-                mod_copies.sex_words(self.layout, self.layer)))
+                mod_copies.sex_words(self.layout, self.layer),
+                mod_copies.characters(actors)))
         return self.copies[1]
 
     def reach_problems(self, found: generate.Resolved, es: str, note: str) -> list[str]:

@@ -425,6 +425,10 @@ and **Rule** (the log entry that holds the why).
   mod layer's batch dry run holds a run's own copies to the same rules
   before anything is written: each chunk against every other chunk of
   the `apply-each` call and the layer's records (`tools/mods/copies.py`).
+  The dry run alone also holds one character's lines together across its
+  speaker ids, and one character's English sentence inside lines whose
+  English differs, where both sides split into sentences that pair; it
+  prints each text as stored, markers included.
 - Report: `tmp/<layer>/twin-drift.tsv`, `-speakerless`, `-literals`,
   `-races`, `-formats` and a mod layer's `-journals` beside it. Every
   count is ratcheted at 0.
@@ -432,13 +436,16 @@ and **Rule** (the log entry that holds the why).
 - Keep: `twins-keep.tsv` (kind, who, en, variants, note). Kind `speaker`:
   who is the speaker id; `topic`: who is the Spanish topic id of a group
   with no speaker, Voice groups included; `literal`: who is `any` (or
-  `any [PcSex 1]`); `journal` (a mod layer's): who is `any`.
+  `any [PcSex 1]`); `journal` (a mod layer's): who is `any`; `character`
+  and `sentence` (the dry run's alone, never stale): who is the character
+  the message names, en the line or sentence.
   Copy who, en and variants from the report; variants
   is the wordings accepted, sorted and " || "-joined, so a rewording
   leaves the row stale. A word pair the two halves of a
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
-- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733.
+- Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
+  TOOL-0735.
 
 ### `player-sex`
 

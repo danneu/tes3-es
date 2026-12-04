@@ -1,5 +1,5 @@
 """A run's copies of one English line, held against each other before apply
-(tools/mods/copies.py, TOOL-0733)."""
+(tools/mods/copies.py, TOOL-0733, TOOL-0735)."""
 import os
 import tempfile
 import unittest
@@ -32,7 +32,7 @@ class CopiesTests(unittest.TestCase):
     def find(self, strings: list[generate.Resolved],
              files: list[tuple[str, list[dict[str, Any]]]],
              speakers: dict[str, str] | None = None,
-             keep_rows: str = '') -> copies.Copies:
+             keep_rows: str = '', cast: dict[str, str] | None = None) -> copies.Copies:
         source = {s.where.record: {'speaker_id': (speakers or {}).get(s.where.id, '')}
                   for s in strings}
         kept: list[keeps.Keeps] = []
@@ -43,7 +43,8 @@ class CopiesTests(unittest.TestCase):
             self.addCleanup(os.unlink, f.name)
             kept.append(twin_drift.read_keep(f.name))
         return copies.Copies(strings, source, copies.pending_of(files), kept,
-                             twin_drift.SexWords(keeps.read('', twin_drift.SEX_WORD_COLUMNS)))
+                             twin_drift.SexWords(keeps.read('', twin_drift.SEX_WORD_COLUMNS)),
+                             cast)
 
     def test_one_speakers_line_worded_apart_in_two_chunks_fails_both(self) -> None:
         a, b, c = line('1', EXPELLED), line('2', EXPELLED), line('3', EXPELLED)
@@ -123,6 +124,93 @@ class CopiesTests(unittest.TestCase):
         found = self.find([a, b], [('w.000', [item(a, 'Sí.'), item(b, 'Claro.')]),
                                    ('w.001', [])], {'1': 'x', '2': 'x'})
         self.assertEqual(found.problems('w.001'), [])
+
+    def test_one_character_under_two_speaker_ids_is_one_voice(self) -> None:
+        a, b = line('1', EXPELLED), line('2', EXPELLED)
+        files = [('w.000', [item(a, 'Te expulsaron del Gremio.')]),
+                 ('w.001', [item(b, 'Te echaron del Gremio.')])]
+        speakers = {'1': 'treram_a', '2': 'treram_b'}
+        self.assertEqual(self.find([a, b], files, speakers).problems('w.000'), [])
+        cast = {'treram_a': 'treram varalaryn', 'treram_b': 'treram varalaryn'}
+        found = self.find([a, b], files, speakers, cast=cast)
+        self.assertEqual([(g.kind, g.who) for g in found.problems('w.000')],
+                         [('character', 'treram varalaryn')])
+
+    def test_a_shared_name_is_a_role_not_a_character(self) -> None:
+        guards = [{'type': 'Npc', 'id': f'guard_{n}', 'name': 'Guard'} for n in range(4)]
+        cast = copies.characters([
+            {'type': 'Npc', 'id': 'TR_Treram', 'name': 'Treram Varalaryn'},
+            {'type': 'Npc', 'id': 'TR_Treram_2', 'name': 'Treram Varalaryn'}, *guards])
+        self.assertEqual(cast['tr_treram'], cast['tr_treram_2'])
+        self.assertEqual(cast['guard_0'], 'guard_0')
+
+    def test_one_characters_sentence_inside_longer_lines_reads_one_way(self) -> None:
+        a = line('1', 'Get out of my cornerclub. Now.')
+        b = line('2', 'I know your kind. Get out of my cornerclub.')
+        files = [('w.000', [item(a, 'Lárgate de mi club. Ya.')]),
+                 ('w.001', [item(b, 'Conozco a los de tu calaña. Fuera de mi club.')])]
+        found = self.find([a, b], files, {'1': 'llaynu', '2': 'llaynu'})
+        self.assertEqual(
+            [(g.kind, g.en, sorted(g.variants)) for g in found.problems('w.001')],
+            [('sentence', 'Get out of my cornerclub.', ['Fuera de mi club.',
+                                                         'Lárgate de mi club.'])])
+        other = self.find([a, b], files, {'1': 'llaynu', '2': 'jo_kaar'})
+        self.assertEqual(other.problems('w.001'), [])
+
+    def test_a_line_whose_sentences_do_not_pair_is_left_out(self) -> None:
+        """Two English sentences the writer joined into one: position
+        cannot say which Spanish sentence is which, so no group."""
+        a = line('1', 'Get out of my cornerclub. Now.')
+        b = line('2', 'I know your kind. Get out of my cornerclub.')
+        found = self.find([a, b], [('w.000', [
+            item(a, 'Lárgate de mi club. Ya.'),
+            item(b, 'Conozco a los de tu calaña, así que fuera de mi club.')])],
+            {'1': 'llaynu', '2': 'llaynu'})
+        self.assertEqual(found.problems('w.000'), [])
+
+    def test_a_button_counts_as_its_speakers(self) -> None:
+        said = line('1', "Fine. I thought we were friends.")
+        button = line('1', 'I thought we were friends.', field='script_text:literal')
+        found = self.find([said, button], [('w.000', [
+            item(said, 'Bien. Creía que éramos amigos.'),
+            item(button, 'Pensé que éramos amigos.')])], {'1': 'tattara'})
+        self.assertEqual([(g.kind, sorted(g.variants)) for g in found.problems('w.000')],
+                         [('sentence', ['Creía que éramos amigos.',
+                                        'Pensé que éramos amigos.'])])
+
+    def test_the_message_shows_each_text_as_stored_markers_and_all(self) -> None:
+        """A fixer once copied a text the message showed without its
+        marker and dropped the link (w04b review)."""
+        a, b = line('1', 'Talk to Eleanor.'), line('2', 'Talk to Eleanor.')
+        c = line('3', 'Talk to Eleanor.')
+        found = self.find([a, b, c], [('w.000', [
+            item(a, 'Habla con @Eleanor#.'), item(b, 'Habla con Eleanor.'),
+            item(c, 'Ve a ver a @Eleanor#.')])], {'1': 'x', '2': 'x', '3': 'x'})
+        message = found.problems('w.000')[0].message()
+        self.assertIn('"Habla con @Eleanor#." (1 in w.000) | "Habla con Eleanor." (2 in w.000)',
+                      message)
+        self.assertIn('"Ve a ver a @Eleanor#."', message)
+
+
+class SentencePairsTests(unittest.TestCase):
+    def test_sentences_pair_by_position(self) -> None:
+        self.assertEqual(copies.sentence_pairs(
+            'Well... no. Is it %PCName? Go!', 'Bueno... no. ¿Eres %PCName? ¡Vete!'),
+            [('Well... no.', 'Bueno... no.'), ('Is it %PCName?', '¿Eres %PCName?'),
+             ('Go!', '¡Vete!')])
+
+    def test_an_ellipsis_never_breaks_a_sentence(self) -> None:
+        """Spanish opens a question after the dots where English goes on
+        in lower case (w04b, Neras Hardil's reward line)."""
+        self.assertEqual(copies.sentence_pairs(
+            'Wait... you met him? Fine... I see. Go.',
+            'Espera... ¿lo conociste? Bueno... Ya veo. Vete.'),
+            [('Wait... you met him?', 'Espera... ¿lo conociste?'),
+             ('Fine... I see.', 'Bueno... Ya veo.'), ('Go.', 'Vete.')])
+
+    def test_counts_or_closing_marks_apart_pair_nothing(self) -> None:
+        self.assertIsNone(copies.sentence_pairs('Yes. Go.', 'Sí, vete.'))
+        self.assertIsNone(copies.sentence_pairs('Yes. Go.', '¿Sí? Vete.'))
 
 
 class JournalGroupsTests(unittest.TestCase):
