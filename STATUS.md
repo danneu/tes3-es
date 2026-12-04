@@ -135,9 +135,8 @@ Blades "Cuchillas Vyper"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 
 C17's pilot is applied (RUN-A439;
-`docs/briefs/20261201-c17-dialogue-pilot-brief.md`): 20 a chunk cost
-$23.21 ($0.100 an item), 40 a chunk $14.05 ($0.064). The owner chose 40:
-$4-5k for 63,208 lines, before journals, books and reruns. Quests
+`docs/briefs/20261201-c17-dialogue-pilot-brief.md`). The owner chose
+40-item chunks: $4-5k for 63,208 lines, before journals, books and reruns. Quests
 wait for topic ids (owner): applied (RUN-A440 to RUN-A442;
 `docs/briefs/20261201-c17-topic-ids-brief.md`), 545 of 545 groups
 ready. `business` is "negocio". A markup topic keeps its plain id
@@ -145,11 +144,12 @@ ready. `business` is "negocio". A markup topic keeps its plain id
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
 estimated ($0.083 an item), so the owner halved each later wave.
-Half-waves w02a to w04a are applied (RUN-A446 to RUN-A450). w04b-w11
-stay held until the owner OKs each.
-TR's player-sex-scan lists 138 unreviewed lines, none of a wave's:
-126 predate w01, 11 are RUN-A445's rewords, and 9939246038843549's
-verdict went stale with RUN-A449's hand edit.
+Half-waves w02a to w04b are applied (RUN-A446 to RUN-A451). w05a-w11
+stay held until the owner OKs each. "the Elder Sister" and "the
+Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
+proper-nouns); w05 (chunk 059) and w09 (Mar-Utu) follow it.
+TR's player-sex-scan lists 137 unreviewed lines, none of a wave's:
+126 predate w01, 11 are RUN-A445's rewords.
 w03b still drops the vocative "sir" in five recruits' lines
 (269281461213140167, 268302725203931011, 25779266413200017389,
 21068271151654811012, 180899715982520611); RUN-A449 restored it in
