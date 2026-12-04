@@ -1,5 +1,5 @@
 """A run's copies of one English line, held against each other before apply
-(tools/mods/copies.py, TOOL-0733, TOOL-0735)."""
+(tools/mods/copies.py, TOOL-0733, TOOL-0735, TOOL-0736)."""
 import os
 import tempfile
 import unittest
@@ -178,6 +178,60 @@ class CopiesTests(unittest.TestCase):
                          [('sentence', ['Creía que éramos amigos.',
                                         'Pensé que éramos amigos.'])])
 
+    def test_a_quoted_character_is_held_to_their_own_words(self) -> None:
+        """Intent: a MessageBox that quotes a character holds each quoted
+        sentence to the lines of whoever says it, not of the line's speaker.
+        Why it exists: w05a's quotes of Simine on Alvu's lines drifted from
+        Simine's own lines unflagged (review rows on 1187715116189593232).
+        Scenario: Simine says two sentences; Alvu's line quotes them, one
+        worded apart."""
+        said = line('1', 'The Daedra taught us to grow. To hold onto vengeance is to rot.')
+        quote = line('2', "Simine says, 'The Daedra taught us to grow. "
+                          "To hold onto vengeance is to rot.'", field='script_text:literal')
+        files = [('w.000', [item(said, 'Los daedra nos enseñaron a crecer. '
+                                       'Aferrarse a la venganza es pudrirse.')]),
+                 ('w.001', [item(quote, "Simine dice: 'Los daedra nos enseñaron a crecer. "
+                                        "Aferrarse a la venganza es corromperse.'")])]
+        found = self.find([said, quote], files, {'1': 'simine', '2': 'alvu'})
+        self.assertEqual(
+            [(g.kind, g.who, g.en, sorted(g.variants)) for g in found.problems('w.001')],
+            [('sentence', 'simine', 'To hold onto vengeance is to rot.',
+              ['Aferrarse a la venganza es corromperse.', 'Aferrarse a la venganza es pudrirse.'])])
+
+    def test_a_quote_may_read_as_any_one_who_says_it(self) -> None:
+        """Two characters word one sentence apart, as each voice may; a
+        quote of it fails only when it reads as neither."""
+        a = line('1', 'Not everyone would agree with you.')
+        b = line('2', 'Well. Not everyone would agree with you.')
+        quote = line('3', "Verendes says, 'Not everyone would agree with you.'",
+                     field='script_text:literal')
+        speakers = {'1': 'verendes', '2': 'alvu', '3': 'simine'}
+
+        def drift(wording: str) -> list[tuple[str, str]]:
+            files = [('w.000', [item(a, 'No todos estarían de acuerdo contigo.'),
+                                item(b, 'Bueno. No todos coincidirían contigo.'),
+                                item(quote, f"Verendes dice: '{wording}'")])]
+            return sorted((g.kind, g.who) for g in
+                          self.find([a, b, quote], files, speakers).problems('w.000'))
+
+        self.assertEqual(drift('No todos coincidirían contigo.'), [])
+        self.assertEqual(drift('No todos estarán de acuerdo contigo.'),
+                         [('sentence', 'alvu'), ('sentence', 'verendes')])
+
+    def test_the_message_shows_each_literal_of_a_record_as_stored(self) -> None:
+        """A record with several literals once showed one of its other
+        literals for each member (w05a, "Olvídalo." on both sides)."""
+        a = line('1', 'Forget it.', field='script_text:literal')
+        a2 = line('1', 'Continue', field='script_text:literal')
+        b = line('2', 'Forget it.', field='script_text:literal')
+        b2 = line('2', 'Continue', field='script_text:literal')
+        found = self.find([a, a2, b, b2], [('w.000', [
+            item(a, 'Olvídalo.'), item(a2, 'Continúa.'),
+            item(b, 'Déjalo.'), item(b2, 'Continúa.')])])
+        message = found.problems('w.000')[0].message()
+        self.assertIn('"Déjalo." (DialogueInfo:2 in w.000) || '
+                      '"Olvídalo." (DialogueInfo:1 in w.000)', message)
+
     def test_the_message_shows_each_text_as_stored_markers_and_all(self) -> None:
         """A fixer once copied a text the message showed without its
         marker and dropped the link (w04b review)."""
@@ -211,6 +265,20 @@ class SentencePairsTests(unittest.TestCase):
     def test_counts_or_closing_marks_apart_pair_nothing(self) -> None:
         self.assertIsNone(copies.sentence_pairs('Yes. Go.', 'Sí, vete.'))
         self.assertIsNone(copies.sentence_pairs('Yes. Go.', '¿Sí? Vete.'))
+
+
+class QuoteBodyTests(unittest.TestCase):
+    def test_an_attributed_quote_gives_its_words(self) -> None:
+        self.assertEqual(copies.quote_body("Alvu says, 'They did not MURDER him!'"),
+                         'They did not MURDER him!')
+        self.assertEqual(copies.quote_body("Luego Verendes se vuelve hacia ti: 'Vete.'"),
+                         'Vete.')
+        self.assertEqual(copies.quote_body('Alvu dice: «¿Y tú qué sabes?»'), '¿Y tú qué sabes?')
+
+    def test_other_literals_are_no_quotes(self) -> None:
+        for text in ('Continue', "I'll keep it, thanks.", "Simine says, 'Go on",
+                     "Wait. Simine says, 'Go.'", "'Go,' says Simine."):
+            self.assertIsNone(copies.quote_body(text), text)
 
 
 class JournalGroupsTests(unittest.TestCase):

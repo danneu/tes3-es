@@ -32,7 +32,9 @@ of one character (`characters`), and `sentence`, one English sentence one
 character says inside lines whose English differs, a button of the line
 counting as the speaker's (`sentence_pairs` says which lines pair their
 sentences safely). Different characters may word one line apart: each
-voice is its own.
+voice is its own. A literal that quotes someone ("Simine says, '...'",
+`quote_body`) is not its speaker's: each quoted sentence must read as one
+of the characters who say it (`sentence_groups`, TOOL-0736).
 """
 from __future__ import annotations
 
@@ -158,13 +160,14 @@ class Copy:
     says it, its English, and each Spanish wording, as the player sees it,
     with its members' records (`Type:id`, or a DialogueInfo's bare id), the
     files they come from ('' for a record already in the layer) and each
-    member's text as stored, markers and all."""
+    member's text as stored, markers and all, by (member, wording): one
+    record holds several literals."""
     kind: str
     who: str
     en: str
     variants: dict[str, list[str]]
     files: dict[str, str]
-    texts: dict[str, str]
+    texts: dict[tuple[str, str], str]
 
     def message(self) -> str:
         shown = ' || '.join(self.wording(es, ids) for es, ids in sorted(self.variants.items()))
@@ -179,7 +182,7 @@ class Copy:
         wording apart (a marker in one) show each stored text."""
         stored: dict[str, list[str]] = {}
         for member in ids:
-            stored.setdefault(self.texts.get(member, es), []).append(member)
+            stored.setdefault(self.texts.get((member, es), es), []).append(member)
         return ' | '.join(f'"{text}" ({", ".join(self.where(i) for i in members)})'
                           for text, members in stored.items())
 
@@ -209,27 +212,87 @@ class Said:
     voice: bool
 
 
-def sentence_groups(said: Iterable[Said], sex_copies: set[str],
+@dataclass(frozen=True)
+class Quote:
+    """A literal that quotes someone, its attribution cut off both sides
+    (`quote_body`): its member name, whether it is a female twin's, and the
+    quoted English and Spanish."""
+    member: str
+    twin: bool
+    en: str
+    es: str
+
+
+# "Alvu says, '...'", "Verendes then turns to you: '...'", "Alvu dice:
+# '...'": a short attribution with no sentence end, a comma or colon, and
+# a quote that runs to the end of the text.
+_QUOTE = re.compile(r'''([^'"“«.!?]{1,60}?)[,:]\s*(['"“«])(.+)''', re.DOTALL)
+_CLOSES = {"'": "'", '"': '"', '“': '”', '«': '»'}
+
+
+def quote_body(text: str) -> str | None:
+    """The quoted words of a literal shaped as an attributed quote, or None
+    for any other literal (a button, a narration)."""
+    found = _QUOTE.fullmatch(text.strip())
+    if found is None:
+        return None
+    body = found.group(3).rstrip()
+    close = _CLOSES[found.group(2)]
+    return body[:-len(close)].strip() if body.endswith(close) else None
+
+
+def sentence_groups(said: Iterable[Said], quotes: Iterable[Quote], sex_copies: set[str],
                     faction: dict[str, str], sex: dict[str, str],
                     words: twin_drift.SexWords
-                    ) -> tuple[list[twin_drift.Group], dict[tuple[str, str, str], str]]:
+                    ) -> tuple[list[twin_drift.Group], dict[tuple[str, str, str, str], str]]:
     """The drifting groups of one character's English sentence, and each
-    member's stored Spanish sentence by (who, English, member). A group
-    whose lines all say one English line whole is left to the line
+    member's stored Spanish sentence by (who, English, member, wording). A
+    group whose lines all say one English line whole is left to the line
     groups, which already hold it.
+
+    A quote does not say who it quotes reliably (a first name, a role), so
+    each quoted sentence joins the group of every character who says it,
+    unless it reads as one of them already: two characters may word one
+    sentence apart, and a quote cannot match both.
 
     The English alone finds the shared sentences first, so only the lines
     that hold one have their Spanish split: most sentences are said once."""
     lines = [(line, sentences(line.en, EN_BREAK)) for line in said]
     whole: dict[tuple[str, str], set[tuple[bool, str]]] = defaultdict(set)
+    sayers: dict[str, set[str]] = defaultdict(set)
     for line, english in lines:
         said_whole = (line.button, ' '.join(line.en.split()))
         for en in english:
             whole[(line.who, en)].add(said_whole)
+            sayers[en].add(line.who)
+    quoted: list[tuple[Quote, str, str, list[str]]] = []
+    for quote in quotes:
+        if not any(en in sayers for en in sentences(quote.en, EN_BREAK)):
+            continue
+        for en, es in sentence_pairs(quote.en, quote.es) or ():
+            who = [w for w in sorted(sayers.get(en, ()))
+                   if w.endswith(twin_drift.FEMALE_PLAYER) == quote.twin]
+            if not who or len(en.split()) < SENTENCE_WORDS:
+                continue
+            quoted.append((quote, en, es, who))
+            for character in who:
+                whole[(character, en)].add((True, ' '.join(quote.en.split())))
     table: twin_drift.Table = defaultdict(lambda: defaultdict(list))
     spoken: set[tuple[str, str]] = set()
-    stored: dict[tuple[str, str, str], str] = {}
+    stored: dict[tuple[str, str, str, str], str] = {}
     paired: dict[tuple[str, str], set[tuple[bool, str]]] = defaultdict(set)
+
+    def add(key: tuple[str, str], member: str, es: str, said_whole: tuple[bool, str],
+            voice: bool) -> None:
+        shown = markers.shown(es) if '@' in es else es
+        ids = table[key][shown]
+        if member not in ids:
+            ids.append(member)
+        stored.setdefault((*key, member, shown), es)
+        paired[key].add(said_whole)
+        if not voice:
+            spoken.add(key)
+
     for line, english in lines:
         if not any(len(whole[(line.who, en)]) > 1 for en in english):
             continue
@@ -238,13 +301,13 @@ def sentence_groups(said: Iterable[Said], sex_copies: set[str],
             key = (line.who, en)
             if len(whole[key]) < 2 or len(en.split()) < SENTENCE_WORDS:
                 continue
-            ids = table[key][markers.shown(es) if '@' in es else es]
-            if line.member not in ids:
-                ids.append(line.member)
-            stored.setdefault((line.who, en, line.member), es)
-            paired[key].add((line.button, ' '.join(line.en.split())))
-            if not line.voice:
-                spoken.add(key)
+            add(key, line.member, es, (line.button, ' '.join(line.en.split())), line.voice)
+    for quote, en, es, who in quoted:
+        shown = markers.shown(es) if '@' in es else es
+        if any(shown in table.get((character, en), {}) for character in who):
+            continue
+        for character in who:
+            add((character, en), quote.member, es, (True, ' '.join(quote.en.split())), False)
     shared = {key: variants for key, variants in table.items() if len(paired[key]) > 1}
     found, voiced = twin_drift.drifting(shared, spoken, sex_copies, faction, sex, words)
     return found + voiced, stored
@@ -283,6 +346,7 @@ class Copies:
         journal_rows: list[AlignedRow] = []
         pairs: list[tuple[str, str, str]] = []
         said: list[Said] = []
+        quotes: list[Quote] = []
         who: dict[str, str] = {}
         character: dict[str, str] = {}
         faction: dict[str, str] = {}
@@ -315,12 +379,16 @@ class Copies:
             if found.field.endswith(LITERAL):
                 member = f'DialogueInfo:{rid}'
                 pairs.append((found.english.strip(), es.strip(), member))
-                stored[member] = es.strip()
                 if twin:
                     twins.add(engine_fold(member))
                 if hit is not None:
                     files[member] = hit.path
-                if cast_as:
+                quoted_en = quote_body(found.english)
+                if quoted_en is not None:
+                    quoted_es = quote_body(es)
+                    if quoted_es is not None:
+                        quotes.append(Quote(member, twin, quoted_en, quoted_es))
+                elif cast_as:
                     said.append(Said(member, cast_as, found.english, es, True, False))
                 continue
             if found.field != 'text':
@@ -360,19 +428,22 @@ class Copies:
             *twin_drift.collect(rows, character, voices, False), faction, sex, words)
         found_groups += [('character', g) for g in said_groups + voiced
                          if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
-        sentence, sentence_texts = sentence_groups(said, sex_copies, faction, sex, words)
+        sentence, sentence_texts = sentence_groups(said, quotes, sex_copies, faction, sex,
+                                                   words)
         self.groups: list[Copy] = []
         for kind, group in found_groups + [('sentence', g) for g in sentence]:
             rest = [group]
             for keep in kept:
                 rest, _excused = twin_drift.excuse(rest, kind, keep, set())
             for who_key, en, variants in rest:
-                members = {m for ids in variants.values() for m in ids}
-                texts = ({m: sentence_texts[(who_key, en, m)] for m in members}
+                held = [(m, es) for es, ids in variants.items() for m in ids]
+                # A literal group's wording is its text as stored.
+                texts = ({(m, es): sentence_texts[(who_key, en, m, es)] for m, es in held}
                          if kind == 'sentence' else
-                         {m: stored[m] for m in members if m in stored})
+                         {(m, es): es for m, es in held} if kind == 'literal' else
+                         {(m, es): stored[m] for m, es in held if m in stored})
                 self.groups.append(Copy(kind, who_key, en, variants,
-                                        {m: files[m] for m in members if m in files}, texts))
+                                        {m: files[m] for m, _es in held if m in files}, texts))
 
     def problems(self, path: str) -> list[Copy]:
         """The groups that hold an item of the file `path`."""

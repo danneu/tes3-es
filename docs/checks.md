@@ -427,8 +427,10 @@ and **Rule** (the log entry that holds the why).
   the `apply-each` call and the layer's records (`tools/mods/copies.py`).
   The dry run alone also holds one character's lines together across its
   speaker ids, and one character's English sentence inside lines whose
-  English differs, where both sides split into sentences that pair; it
-  prints each text as stored, markers included.
+  English differs, where both sides split into sentences that pair. A
+  literal that quotes someone ("Simine says, '...'") counts as no
+  speaker's: each quoted sentence must read as one of the characters who
+  say it. It prints each member's text as stored, markers included.
 - Report: `tmp/<layer>/twin-drift.tsv`, `-speakerless`, `-literals`,
   `-races`, `-formats` and a mod layer's `-journals` beside it. Every
   count is ratcheted at 0.
@@ -445,7 +447,7 @@ and **Rule** (the log entry that holds the why).
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
-  TOOL-0735.
+  TOOL-0735, TOOL-0736.
 
 ### `player-sex`
 

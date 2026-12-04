@@ -2324,3 +2324,11 @@ Rule: `tools/mods/copies.py` adds kind `character`, one English line under sever
 Why: Most of w04b's 71 review fixes were one character's sentence drift. On w04b before that review the gate flags 29 of its 54 drift fixes, against 2 before. A fixer once copied a marker-less text the message showed.
 
 Rejected: name alone (sixteen speaking ids are "Guard"); pairing unequal sentence counts (a guess); speakerless sentence groups (no character); failing a run for older drift.
+
+## TOOL-0736. The batch copy gate holds a quote to whoever says it, and prints each literal as stored (2026-12-04, extends TOOL-0735)
+
+Rule: In `tools/mods/copies.py`, a literal shaped as an attributed quote (`quote_body`: "Simine says, '...'") is no speaker's. Each quoted sentence joins the `sentence` group of every character who says it, unless it already reads as one of them. A message shows each member's own text, keyed by member and wording.
+
+Why: w05a's MessageBoxes on one character's lines quoted another, and the gate held them to the wrong voice. On w05a before review it now flags 5 of the 7 MessageBox fixes (the other 2 differ in the English): 7 groups, all real, none on the final chunks. A record's several literals all showed its last one.
+
+Rejected: the character the attribution names (a first name, not an actor's); every sayer at once (two voices may differ); every literal against every character (a button is no quote).
