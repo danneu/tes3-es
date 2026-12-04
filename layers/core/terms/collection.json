@@ -46211,7 +46211,9 @@
       "spanish": {
         "preferred": "archicanónigo",
         "inflections": [
-          "archicanónigos"
+          "archicanónigos",
+          "archicanóniga",
+          "archicanónigas"
         ],
         "alternatives": [],
         "unclassified": []
@@ -46224,15 +46226,21 @@
         ],
         "forward_spanish_forms": [
           "archicanónigo",
-          "archicanónigos"
+          "archicanónigos",
+          "archicanóniga",
+          "archicanónigas"
         ]
       },
-      "rationale": "Every arch- title takes archi- (DEC-0233), as archimago and archimagíster already did; lower case in prose, capitalised before a name.",
+      "rationale": "Every arch- title takes archi- (DEC-0233), as archimago and archimagíster already did; lower case in prose, capitalised before a name. A woman who holds the office is \"la archicanóniga\" (owner, RUN-A452: Tamriel Rebuilt's Alvu Sareleth is a woman).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "canónigo supremo",
           "reason": "supremo never renders an arch- title (DEC-0233): it is an adjective of degree and reads \"most exalted\"."
+        },
+        {
+          "form": "archicanonesa",
+          "reason": "owner, RUN-A452: \"canonesa\" suggests a different office (a canoness of a chapter), not a woman holding the archcanon's."
         }
       ],
       "decision_refs": [

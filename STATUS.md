@@ -144,10 +144,10 @@ ready. `business` is "negocio". A markup topic keeps its plain id
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
 estimated ($0.083 an item), so the owner halved each later wave.
-Half-waves w02a to w04b are applied (RUN-A446 to RUN-A451). w05a-w11
+Half-waves w02a to w05a are applied (RUN-A446 to RUN-A452). w05b-w11
 stay held until the owner OKs each. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
-proper-nouns); w05 (chunk 059) and w09 (Mar-Utu) follow it.
+proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists 137 unreviewed lines, none of a wave's:
 126 predate w01, 11 are RUN-A445's rewords.
 w03b still drops the vocative "sir" in five recruits' lines
