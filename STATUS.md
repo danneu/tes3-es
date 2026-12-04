@@ -145,10 +145,11 @@ ready. `business` is "negocio". A markup topic keeps its plain id
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
 estimated ($0.083 an item), so the owner halved each later wave.
-Half-waves w02a to w03b are applied (RUN-A446 to RUN-A449; about
-$310 each). w04-w11 stay held until the owner OKs each.
-The layer's player-sex-scan lists 137 unreviewed lines, none of
-w02-w03b's: 126 predate w01 and 11 are RUN-A445's reworded lines.
+Half-waves w02a to w04a are applied (RUN-A446 to RUN-A450). w04b-w11
+stay held until the owner OKs each.
+TR's player-sex-scan lists 138 unreviewed lines, none of a wave's:
+126 predate w01, 11 are RUN-A445's rewords, and 9939246038843549's
+verdict went stale with RUN-A449's hand edit.
 w03b still drops the vocative "sir" in five recruits' lines
 (269281461213140167, 268302725203931011, 25779266413200017389,
 21068271151654811012, 180899715982520611); RUN-A449 restored it in
