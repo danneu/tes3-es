@@ -3243,6 +3243,47 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "knights-questing.org",
+      "english": {
+        "canonical": "Knights Questing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A knightly order of the mainland; Faurwin fights in its name as the Knight of the Woods (Greeting 0:2636117038393719504; w09 Background 2643527130167415974)."
+      },
+      "spanish": {
+        "preferred": "Caballeros de la Búsqueda",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Knights Questing"
+        ],
+        "forward_spanish_forms": [
+          "Caballeros de la Búsqueda"
+        ]
+      },
+      "rationale": "RUN-A454; DEC-0072: would collide with knight-errant.legacy. A coined order name, so later waves (w09) use the same one.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Caballeros Andantes",
+          "reason": "DEC-0072: would collide with knight-errant.legacy, the Imperial Legion rank \"Caballero andante\""
+        }
+      ],
+      "decision_refs": [
+        "DEC-0072"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
