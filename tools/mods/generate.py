@@ -986,9 +986,12 @@ def script_text(texts: Texts, maps: Maps, at: Where, field_name: str, text: str,
                 partner: Callable[[], dict[str, str]] | None, pending: Pending) -> str:
     """A script's or result script's text with its visible literals ours or
     the parent's and its hidden ids through the renames. A literal that
-    needs our Spanish is left English and recorded in `pending`."""
+    needs our Spanish is left English and recorded in `pending`. A blank
+    literal (a Say line's `" "` subtitle) has no words to translate, so it
+    stays as it is: the batch apply refuses a blank Spanish, so it could
+    never get one, and its line would stay unbuilt."""
     def literal(english: str) -> str:
-        if not english:
+        if not english.strip():
             return english
 
         def core() -> tuple[str, str]:

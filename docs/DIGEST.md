@@ -301,6 +301,7 @@ cites.
 - That dry run also holds one character's lines across its speaker ids (an id's actor name, unless more than `SHARED_NAME` records bear it) and its English sentences, short ones aside, inside lines whose English differs, pairing sentences only where both sides split alike; a button counts as its speaker's. It prints each text as stored, markers included. (TOOL-0735)
 - That dry run holds a quote ("Simine says, '...'") to no speaker: each quoted sentence must read as one of the characters who say it. It prints each member's own literal. (TOOL-0736)
 - `load-order` merges each topic once per sequence of the files that write it when each file's dialogue reads alone, else each order whole; `just run finish` parses only the journals that name its chunks. (TOOL-0734)
+- A mod layer's build keeps a blank script literal (a Say line's `" "` subtitle) as it stands and asks no Spanish for it. (TOOL-0737)
 - A cell batch's chain reads its masters' and mod's cell names once; each chunk is still judged after the one before. (TOOL-0692)
 - `apply-each` judges a run's cell chunks in order against the rows the ones before would leave, in its dry run and before a real one writes; one failing chunk writes none. (TOOL-0694)
 - `just play` runs fresh builds in their own profiles. (TOOL-0515, TOOL-0516, TOOL-0517)

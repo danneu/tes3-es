@@ -2332,3 +2332,11 @@ Rule: In `tools/mods/copies.py`, a literal shaped as an attributed quote (`quote
 Why: w05a's MessageBoxes on one character's lines quoted another, and the gate held them to the wrong voice. On w05a before review it now flags 5 of the 7 MessageBox fixes (the other 2 differ in the English): 7 groups, all real, none on the final chunks. A record's several literals all showed its last one.
 
 Rejected: the character the attribution names (a first name, not an actor's); every sayer at once (two voices may differ); every literal against every character (a button is no quote).
+
+## TOOL-0737. A mod layer's blank script literal needs no Spanish (2026-12-05)
+
+Rule: `tools/mods/generate.py#script_text` keeps a literal with no visible text (a Say line's `" "` subtitle) as it stands, as it keeps an empty one. It asks no Spanish for it, so it is no batch item.
+
+Why: Run w06a (RUN-A454) left four Tamriel Rebuilt Greeting 1 lines and one script unbuilt. Each line's Say subtitle `" "` was a batch item, and apply refuses a blank Spanish, so it could never get one. The scan then found the run's four verdicts on those lines naming no line.
+
+Rejected: a store entry `" "` to `" "` per record (apply refuses it, and each new line would need one); dropping blank strings from `tools/tree/literals.py#line_literals` (the checks that pair English and Spanish literals read it); failing the draft layer's check set on a stale row (a draft gates nothing, by plan D6 of docs/plans/20261023-pfp-replacement-layer.md).

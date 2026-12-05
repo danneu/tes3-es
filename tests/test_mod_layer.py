@@ -167,6 +167,14 @@ class GeneratorTests(Fixture):
         self.assertIn('MessageBox "¡Despierta!"', text)
         self.assertIn('MessageBox "Hola."', text)  # the other literal is still core's
 
+    def test_a_blank_literal_needs_no_spanish(self) -> None:
+        # A Say line's " " subtitle: a blank Spanish is refused by the
+        # batch apply, so asking for one left the line unbuilt (RUN-A454).
+        records = fx.source()
+        records[1] = fx.script('scr', 'MessageBox "Hello there."', 'MessageBox " "')
+        self.make(records=records)
+        self.assertIn('MessageBox " "', self.by_id(self.generate())['scr']['text'])
+
     def test_an_object_takes_the_mod_fields_and_the_parent_name(self) -> None:
         core = fx.core()
         core['02_Npc.json'] = [fx.npc('bob', 'Roberto')]
