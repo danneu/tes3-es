@@ -178,7 +178,7 @@ cites.
 - The vocative "stranger" is never "extraño" or "forastero": "viajero/a" by default, else a word DEC-0065 lists, or none; the noun stays "un extraño". (DEC-0065)
 - A sex-Any line describing a speaker women voice splits: the original filtered Male, a Female copy changing only her words, every topic id kept; other word pairs go in `twins-sex-words.tsv`; other sex-Any lines gender no speaker. A mod, not core, fixes a line its records give a woman. (DEC-0076, DEC-0274, DEC-0277, DEC-0580)
 - A Voice line whose filter fixes the player's sex follows it. (DEC-0359)
-- A %Faction line with no faction filter reads "la facción %Faction"; filtered copies keep "del/de la %Faction". (DEC-0347)
+- A %Faction line with no faction filter reads "la facción %Faction"; filtered copies, and lines with a speaker id, keep "del/de la %Faction". (DEC-0347)
 - A Spanish line overriding a master info reuses its English id, else it adds a second line; a live twin beside a DELETED stub keeps its ids. A Tribunal info Bloodmoon re-saves has one id in both plugins. (DEC-0178, DEC-0351)
 - A Choice button granting a spell names it in sentence case, save shrine cures; a title in a Choice literal takes single quotes; "Nevermind" is "Olvídalo." ("No me interesa." where its quest uses it); a button takes a period only where its English does. (DEC-0333, DEC-0339, DEC-0454)
 - Blessings take the subjunctive ("Que los Nueve te concedan sabiduría"); "¿Dónde vas?" is accepted. (DEC-0342)

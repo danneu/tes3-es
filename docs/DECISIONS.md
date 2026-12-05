@@ -1246,9 +1246,9 @@ Rejected:
 
 ## DEC-0347. "señor" for Dagoth Ur; "la facción %Faction" (2026-10-19)
 
-Rule: (1) A bare or possessive "Lord" for Dagoth Ur is "señor" in lower case ("Sirve a tu señor, Dagoth Ur"), the way the Temple says "nuestra señora Almalexia"; "Lord Dagoth" before a name keeps its capital. (2) A %Faction line with no faction filter reads "la facción %Faction"; faction-filtered copies keep "del/de la %Faction".
+Rule: (1) A bare or possessive "Lord" for Dagoth Ur is "señor" in lower case ("Sirve a tu señor, Dagoth Ur"), the way the Temple says "nuestra señora Almalexia"; "Lord Dagoth" before a name keeps its capital. (2) A %Faction line with no faction filter reads "la facción %Faction"; faction-filtered copies, and a line whose speaker id fixes the faction, keep "del/de la %Faction" (owner, RUN-A455).
 
-Why: the bare word describes him, it is not a title before a name. %Faction expands to masculine and feminine names, so no bare article fits every speaker.
+Why: the bare word describes him, it is not a title before a name. %Faction expands to masculine and feminine names, so no bare article fits every speaker. A speaker id fixes one faction as a filter does, and "la facción Templo" from a Temple monk reads wrong.
 
 Rejected: "tu lord". "de tu facción, %Faction".
 
