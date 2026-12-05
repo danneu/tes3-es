@@ -2085,6 +2085,37 @@ class InheritedTests(Fixture):
               '\t\t\t\n')
         self.assertEqual([row.id for row in scan.scan('ed', set()).stale_reviewed], ['n1'])
 
+    def own_row(self, text: str) -> None:
+        """The layer's own none row on n1, for `text`."""
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
+              + f'{fx.MOD}\tn1\tkept\tTopic\t{review.review_hash(text, [])}\tnone\tsweep'
+              '\t\t\t\n')
+
+    def test_a_line_whose_donors_give_no_verdict_takes_its_own_current_row(self) -> None:
+        # A donor with no row, as one in a layer with no table.
+        self.setup_line()
+        self.verdicts(self.CORE_ROWS)
+        self.own_row('Uno.')
+        found = self.scanned()
+        self.assertEqual((found.classes[scan.NONE], found.unreviewed, found.stale_reviewed),
+                         (4, [], []))
+
+    def test_an_own_row_for_another_text_judges_no_donor_line(self) -> None:
+        self.setup_line()
+        self.verdicts(self.CORE_ROWS)
+        self.own_row('Uno, antes.')
+        found = self.scanned()
+        self.assertEqual([u.rec['id'] for u in found.unreviewed], ['n1'])
+        self.assertEqual([row.id for row in found.stale_reviewed], ['n1'])
+
+    def test_the_donors_verdict_wins_over_the_lines_own_row(self) -> None:
+        self.setup_line()
+        self.verdicts(self.CORE_ROWS + [('k1', 'kept', 'Uno.', review.TWIN)])
+        self.own_row('Uno.')
+        found = self.scanned()
+        self.assertEqual((found.classes[scan.NONE], found.classes[scan.CANDIDATE]), (3, 1))
+        self.assertEqual([row.id for row in found.stale_reviewed], ['n1'])
+
     def test_the_scan_asks_again_when_the_donor_or_the_labels_change(self) -> None:
         self.setup_line(k1='Uno, otra vez.')
         self.verdicts(self.CORE_ROWS + [('k1', 'kept', 'Uno.', review.NONE)])

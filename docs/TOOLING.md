@@ -2340,3 +2340,11 @@ Rule: `tools/mods/generate.py#script_text` keeps a literal with no visible text 
 Why: Run w06a (RUN-A454) left four Tamriel Rebuilt Greeting 1 lines and one script unbuilt. Each line's Say subtitle `" "` was a batch item, and apply refuses a blank Spanish, so it could never get one. The scan then found the run's four verdicts on those lines naming no line.
 
 Rejected: a store entry `" "` to `" "` per record (apply refuses it, and each new line would need one); dropping blank strings from `tools/tree/literals.py#line_literals` (the checks that pair English and Spanish literals read it); failing the draft layer's check set on a stale row (a draft gates nothing, by plan D6 of docs/plans/20261023-pfp-replacement-layer.md).
+
+## TOOL-0738. A donor line with no donor verdict falls back to its own player-sex row (2026-12-05, extends TOOL-0424)
+
+Rule: In a mod layer's scan (`tools/checks/player_sex_scan.py#mod_scan`), a line that plays its donors' Spanish takes their verdict (`donor_verdict`) first, and its own row is then stale. When the donors give none, the line's own row judges it if that row's hash is current (`tools/checks/player_sex_review.py#Reviewed.find_current`); a row for another text is not used and stays stale.
+
+Why: 30 Tamriel Rebuilt Voice lines (28 Hello, 2 Idle) have donors in Tamriel_Data, whose layer has no verdict table. They stayed unreviewed, and the scan called their own rows stale. The hash covers the text the line plays, its donors' text, so the own row judges exactly what is said.
+
+Rejected: a verdict table for tamriel-data (it would have to judge every voiced Tamriel_Data line, untranslated ones included); dropping the 30 rows (the lines would stay unreviewed for good).

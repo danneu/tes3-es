@@ -470,10 +470,12 @@ and **Rule** (the log entry that holds the why).
   `full-slots` verdict (a line kept whole for want of a slot, DEC-0390(4))
   fails once its line as built tests PcSex, leaves a slot index free, or
   plays no published clip that says its text. A mod line that takes the
-  Spanish of core's lines on its clip has no row of its own: it takes
-  their verdict while every donor's row is current for its text and Choice
-  labels and all agree. One kept whole over donors core splits keeps its
-  own `full-slots` row.
+  Spanish of its parent's lines on its clip takes their verdict while every
+  donor's row is current for its text and Choice labels and all agree, and
+  then its own row is stale. When the donors give no verdict (a donor in a
+  layer with no table, such as tamriel-data), its own row judges it if
+  that row's hash is current. One kept whole over donors the parent splits
+  keeps its own `full-slots` row.
 - Report: `tmp/<layer>/player-sex-candidates.tsv`; the log names the
   unreviewed lines and the full-slots verdicts that do not hold.
 - Fix: judge each named line with
@@ -486,7 +488,7 @@ and **Rule** (the log entry that holds the why).
   that no longer holds wants the split, or a fix to the line or its clip. A candidate is split
   with `python3 -m tools.checks.player_sex split <in.tsv>`.
 - Keep: the verdict table is the record; never type a row by hand.
-- Rule: TOOL-0424, TOOL-0463.
+- Rule: TOOL-0424, TOOL-0463, TOOL-0738.
 
 ### `speaker-sex`
 

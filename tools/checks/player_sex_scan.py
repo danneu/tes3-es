@@ -617,10 +617,12 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     table for the same id and topic whose hash is the line's: a line that
     keeps core's text and Choice labels keeps core's verdict. A line that
     takes its donors' Spanish (tools/mods/generate.py#clip_donors, named in
-    the strings report) has no row of its own: its verdict is the one its
-    donors' rows give (`donor_verdict`), each half its donors' half's, but
-    for a line kept whole over split donors, whose verdict is its own
-    `full-slots` row (DEC-0390(4)). Only the layer's rows can be
+    the strings report) takes the verdict its donors' rows give
+    (`donor_verdict`), each half its donors' half's, but for a line kept
+    whole over split donors, whose verdict is its own `full-slots` row
+    (DEC-0390(4)). When the donors give none (a donor in a layer with no
+    table), its own row judges it if that row's hash is current: the hash
+    covers the donors' text the line plays. Only the layer's rows can be
     stale. The English is the mod's: the masters with the mod merged over
     them, so a pair the mod makes or keeps counts."""
     from tools.checks import load_order  # noqa: E402
@@ -713,7 +715,10 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
             # fits, so the line's own full-slots row is its verdict.
             row = own.find(plugin, iid, topic, reused)
         elif gave is not None:
-            row = donor_verdict(core, core_plugins, gave, current)
+            # The donors' verdict, else the line's own row for the text it
+            # plays (its donors'), as for donors in a layer with no table.
+            row = (donor_verdict(core, core_plugins, gave, current)
+                   or own.find_current(plugin, iid, topic, current))
         elif (row := own.find(plugin, iid, topic, reused)) is None or row.hash != current:
             inherited = next((r for p in core_plugins
                               if (r := core.find(p, iid, topic, reused)) is not None

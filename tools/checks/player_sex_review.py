@@ -249,6 +249,17 @@ class Reviewed:
         self.used.add(id(found[0]))
         return found[0]
 
+    def find_current(self, plugin: str, iid: str, topic: str, current: str) -> Row | None:
+        """The row `find` gives when its hash is `current`, marked used;
+        else None, and no row is marked, so a row for another text stays
+        stale."""
+        row = next((r for r in self.by_id.get((plugin.lower(), iid.lower()), [])
+                    if r.topic.lower() == topic.lower()), None)
+        if row is None or row.hash != current:
+            return None
+        self.used.add(id(row))
+        return row
+
     def stale(self) -> list[Row]:
         return [row for row in self.rows if id(row) not in self.used]
 

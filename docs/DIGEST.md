@@ -37,6 +37,7 @@ cites.
 - `split` and `unsplit` follow the engine's prev_id order, relinking only the male line's file outside a renamed topic; `split` refuses a shape a later plugin or file order would break. (TOOL-0395)
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless `--allow-protected <id>` names it. (TOOL-0412)
 - `player-sex-reviewed.tsv`, written only by `player_sex_review`, holds a verdict per spoken line of a split kind, the scan's only source; the checks fail an unreviewed line, and a noteless none verdict where a split twin feminizes a comma-set phrase. (TOOL-0424, TOOL-0463)
+- A mod line that plays its parent's lines' Spanish takes their verdict; when they give none (a donor in a layer with no table), its own row judges it if its hash is current. (TOOL-0738)
 - A pass editing dialogue judges its spoken lines by `docs/briefs/player-sex-verdict.md`; `just run finish` writes verdicts after apply and names lines left unreviewed. (TOOL-0429)
 - A dispute names its item by id, field, topic and a literal's English; it sets aside only that item's line verdict, and only when another text than the judged one is decided. (TOOL-0705)
 - A run's verdicts on a mod layer are hashed on its build, which `player_sex_review run` makes current first; a line the build words otherwise takes none. (TOOL-0706)
