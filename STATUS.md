@@ -148,8 +148,8 @@ Half-waves w02a to w07b are applied (RUN-A446 to RUN-A457).
 w08-w11 wait for the owner's OK. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
-TR's player-sex-scan lists 141 unreviewed lines, none a wave's: 126
-predate w01, 11 RUN-A445 rewords, 4 f9e25bd4 recasings.
+TR's player-sex-scan lists no unreviewed line since the sweep-tr-1
+import.
 w03b still drops the vocative "sir" in five recruits' lines
 (269281461213140167, 268302725203931011, 25779266413200017389,
 21068271151654811012, 180899715982520611); RUN-A449 restored it in
@@ -206,6 +206,24 @@ earlier owner call go to the owner.
   "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.
   About 23, "¿Ah, sí?" or "¿Ah, no?", need the owner. Core's spell-allow
   rows Hmph, hmph and Hmpf contradict DEC-0572.
+
+- **Tamriel Rebuilt player-sex split** (owner deferred, 2026-12-06).
+  TR has no DEVIATIONS.md. Write DEV-TR-1 on the model of firemoth
+  DEV-FM-1 and pfp DEV-PFP-13, then split every twin-verdict line of
+  `layers/tamriel-rebuilt/tables/player-sex-reviewed.tsv` in one pass
+  (2491 twin rows on 2026-12-06), the 13 sweep-tr-1 twins among them.
+  The 9 voiced "ciudadano" Hello lines carry a voice-text caveat: check
+  `voice-text` before splitting them.
+
+- **Copy gate misses extended journal entries**. `tools/mods/copies.py`
+  groups journal entries only by their whole English
+  (`tools/checks/twin_drift.py#journal_groups`), so an entry that extends
+  another entry's sentences is never compared with it. Example:
+  TR_m7_HO_TT_05 entries 120 to 132 against 110 and 111.
+
+- **"señores magos" for magelords**. Committed TR lines
+  136028721742616731 and 26336254521648511434 say "señores magos" for
+  "magelords"; fix them later.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
