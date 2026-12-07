@@ -144,19 +144,16 @@ ready. `business` is "negocio". A markup topic keeps its plain id
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
 estimated ($0.083 an item), so the owner halved each later wave.
-Half-waves w02a to w07b are applied (RUN-A446 to RUN-A457).
-w08-w11 wait for the owner's OK. "the Elder Sister" and "the
+Half-waves w02a to w08a are applied (RUN-A446 to RUN-A458).
+w08b-w11 wait for the owner's OK. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
-TR's player-sex-scan lists no unreviewed line since the sweep-tr-1
-import.
+TR's player-sex-scan lists no unreviewed line.
 w03b still drops the vocative "sir" in five recruits' lines
 (269281461213140167, 268302725203931011, 25779266413200017389,
 21068271151654811012, 180899715982520611); RUN-A449 restored it in
 3149069631653029498 only. The owner may want "señor" back in them.
-"bebida" links once a "drink" line has Spanish. The `.top` row
-"nuestra cacica" goes in with the first line that marks
-it: `phrase-forms` fails an unused row. 1113887382136313904
+"bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
 ## Open owner calls
@@ -172,9 +169,8 @@ earlier owner call go to the owner.
 ### Waiting on the owner (from 2026-10-15)
 
 - **Expansion Delay's header names no page** (2026-11-12). Every other
-  shipped plugin's description ends with the Nexus page's address. Its
-  own is 230 of the header's 256 bytes, so the address fits only if the
-  mod's description is shortened.
+  shipped plugin's description ends with the Nexus address. ED's takes
+  230 of the header's 256 bytes, so the address fits only if it shrinks.
 - **Errata rows for Patch for Purists** (owner; a later idea). Send the
   errata's rows to Patch for Purists' author.
 - **In-game look at 0.0.4** (DEC-0025; owner, deferred 2026-10-20).
@@ -208,7 +204,7 @@ earlier owner call go to the owner.
   rows Hmph, hmph and Hmpf contradict DEC-0572.
 
 - **Tamriel Rebuilt player-sex split** (owner deferred, 2026-12-06).
-  TR has no DEVIATIONS.md. Write DEV-TR-1 on the model of firemoth
+  TR has no DEVIATIONS.md. Write its first entry on the model of firemoth
   DEV-FM-1 and pfp DEV-PFP-13, then split every twin-verdict line of
   `layers/tamriel-rebuilt/tables/player-sex-reviewed.tsv` in one pass
   (2491 twin rows on 2026-12-06), the 13 sweep-tr-1 twins among them.
@@ -216,14 +212,20 @@ earlier owner call go to the owner.
   `voice-text` before splitting them.
 
 - **Copy gate misses extended journal entries**. `tools/mods/copies.py`
-  groups journal entries only by their whole English
+  groups journal entries by their whole English
   (`tools/checks/twin_drift.py#journal_groups`), so an entry that extends
-  another entry's sentences is never compared with it. Example:
-  TR_m7_HO_TT_05 entries 120 to 132 against 110 and 111.
+  another's sentences is never compared with it: TR_m7_HO_TT_05 entries
+  120 to 132 against 110 and 111.
 
-- **"señores magos" for magelords**. Committed TR lines
-  136028721742616731 and 26336254521648511434 say "señores magos" for
-  "magelords"; fix them later.
+- **"señores magos" for magelords** (owner). Core dialogue says
+  "lord-mago"; bk_ShortHistoryMorrowind says "señores magos" for
+  "mage-lords". TR's one-word "magelord(s)" lines split 3 "lord-magos"
+  to 2 "señores magos" (136028721742616731, 26336254521648511434), the
+  likely outliers; they stay until the owner rules.
+
+- **"nordeste" in core's "la Maldición de los elfos oscuros" line**
+  breaks DEC-0060's "noreste"; TR copy 62678480410643426 inherits it.
+  Fix it in core.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
@@ -234,9 +236,9 @@ earlier owner call go to the owner.
   "Órdenes" does with the new id.
 
 - **Engine comparison check** (2026-11-13; plan/261113-1855, TOOL-0641).
-  `link-oracle` is in every layer's check set and reports no difference
-  on any layer. Left: its Linux build is not shown, and FU1, a scripted
-  OpenMW run that asserts Caius offers "órdenes".
+  `link-oracle` runs in every layer's check set, with no difference.
+  Left: showing its Linux build, and FU1, a scripted OpenMW run that asserts
+  Caius offers "órdenes".
 
 - **Ids still keyed by `str.lower`** (2026-11-13; TOOL-0640, TOOL-0642). Keep
   files, the mod store and `tools/tree/align.py`'s info signatures now
@@ -249,56 +251,42 @@ earlier owner call go to the owner.
   tools` lists them). Each lowers both sides of its own lookup, so it errs
   only where two spellings differ in an accented capital. The owner
   chose a check over a full sweep: `id-case` fails on two record ids
-  that differ so, in any layer. Not covered: a mention of an id in the
-  other case, in a table row or a script. No layer file holds one today
-  (a scan of `layers/`, 2026-11-13). The tools that join table rows to
-  ids and write what the game loads now key by the engine's fold: the
-  errata builder and its two checks, the `said` table
-  (`tools/tree/said.py`) and the mod generator. `tools/links/topics.py`
-  lowers only to sort. Left: the check-only modules, and cell names and
-  object ids everywhere, which no layer translates.
+  that differ so, in any layer. Not covered: an id mentioned in the
+  other case in a table row or script; no layer file holds one
+  (2026-11-13). The errata builder and its two checks, the `said` table
+  (`tools/tree/said.py`) and the mod generator key by the engine's
+  fold; `tools/links/topics.py` lowers only to sort. Left: the
+  check-only modules, and cell names and object ids, which no layer
+  translates.
 
 - **Saves from 0.0.7** (owner, 2026-11-13; research/2 D2, F15). Saves
-  from 0.0.7 or earlier break under the next release (doors, HUD). The
-  owner chose no note: nobody uses the mod yet. Reopen if a player
-  reports a broken old save.
+  from 0.0.7 or earlier break under the next release (doors, HUD). No
+  note, as nobody uses the mod yet; reopen if a player reports one.
 
 - **Official GOTY plugins** (owner, 2026-11-12; plan
   `docs/plans/impl/261112-1236-official-plugins.md`). All eight are
-  verified (2026-11-13) and ship in 0.0.8 inside core's zip, switched
-  off in the paste block; the plan's Status and C4 to C11 hold the
-  results. They stay switched off: the game's `Morrowind.ini` enables
-  only the three masters, so a player who changes nothing has them off
-  (owner, 2026-11-13). 0.0.9 says so in shorter
-  player texts. Optional, not done: the full Firemoth trip and the
-  EBQ_Artifact fight played by hand. A fresh clone needs, for each
+  verified and ship inside core's zip since 0.0.8, switched off: the
+  game's `Morrowind.ini` enables only the three masters (owner,
+  2026-11-13). The plan's Status and C4 to C11 hold the results.
+  Optional, not done: the full Firemoth trip and the EBQ_Artifact fight
+  played by hand. A fresh clone needs, for each
   layer, `python3 -m tools.mods.source fetch --layer <layer>
   "$MW_DATA/<plugin>"`.
-- **Launcher-first install** (owner, 2026-11-13; TOOL-0638). Released
-  in 0.0.9: core's LEEME and the Nexus description lead with the OpenMW
-  launcher and keep the paste block as the manual route; core's folder
-  gains `pegar-textos-y-fuente.cfg`. The two mod folders' notes and the
-  description's mod section follow; the bundle keeps the paste route.
-  The launcher sorts the official plugins' Spanish files above the
-  Patch for Purists ones, where they lose what both write (a replay
-  with `tools/mods/merge.py#Merge`, 2026-11-13: 7 records, 4 lines and
-  2 topics' order; clean without mods, and clean once the official
-  files sit below). The notes tell that player to drag them down.
-  Won't fix unless a player reports it (owner, 2026-11-13): the loss is
-  small and the drag note covers it. The fix would be a third plugin
-  per official plugin that masters both sides and restates what both
-  write, which adds files with warnings to every player's launcher
-  list; the deleted plan `261113-1144-official-plugins-on` in git holds
-  the design (D4). Also known and left: with Siege at Firemoth and
-  Patch for Purists, our documented order puts the chargen captain's "Soy %name"
-  line of `greeting 1` before his "¿Dónde están tus papeles?" (the
-  replay, and OpenMW's own list read through Lua's
-  `core.dialogue.greeting`, 2026-11-13). The two papers hand-over lines
-  still come first, so the game start works; only a player who reaches
-  him without the papers hears the other line.
-  The owner's launcher pictures are in `screenshots/` and on the Nexus
-  page, and the description shows two of them;
-  `screenshots/annotate.py` redraws the labelled ones.
+- **Launcher-first install** (owner, 2026-11-13; TOOL-0638). Since
+  0.0.9 core's LEEME, the mod notes and the Nexus description lead with
+  the OpenMW launcher; the paste block is the manual route, and the
+  bundle's. Core gains `pegar-textos-y-fuente.cfg`. The launcher sorts
+  the official plugins' Spanish files above PfP's, which loses 7
+  records, 4 lines and 2 topics' order (a `tools/mods/merge.py#Merge`
+  replay); the notes say to drag them down. Won't fix unless a player
+  reports it: the fix, a third plugin per official plugin (deleted plan
+  `261113-1144-official-plugins-on`, D4), adds warned files to every
+  launcher list. Also left: with Firemoth and PfP, the chargen
+  captain's "Soy %name" (`greeting 1`) comes before "¿Dónde están tus
+  papeles?"; the papers lines still come first, so only a player
+  without the papers hears it. The launcher pictures are in
+  `screenshots/` and on the Nexus page; `screenshots/annotate.py`
+  redraws the labelled ones.
 - **Expansion Delay layer** (DEC-0479). Released for testers as 0.0.1
   (on core 0.0.5), then with core from 0.0.6. The in-game smoke test
   of `docs/plans/20261023-expansion-delay-layer.md#5-done-test` passed on
