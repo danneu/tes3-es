@@ -144,8 +144,8 @@ ready. `business` is "negocio". A markup topic keeps its plain id
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
 Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
 estimated ($0.083 an item), so the owner halved each later wave.
-Half-waves w02a to w08a are applied (RUN-A446 to RUN-A458).
-w08b-w11 wait for the owner's OK. "the Elder Sister" and "the
+Half-waves w02a to w08b are applied (RUN-A446 to RUN-A459).
+w09-w11 wait for the owner's OK. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists no unreviewed line.
@@ -219,9 +219,9 @@ earlier owner call go to the owner.
 
 - **"señores magos" for magelords** (owner). Core dialogue says
   "lord-mago"; bk_ShortHistoryMorrowind says "señores magos" for
-  "mage-lords". TR's one-word "magelord(s)" lines split 3 "lord-magos"
-  to 2 "señores magos" (136028721742616731, 26336254521648511434), the
-  likely outliers; they stay until the owner rules.
+  "mage-lords". The layers say "lord-magos" 52 times to 4 (RUN-A459);
+  TR's outliers 136028721742616731, 26336254521648511434 and
+  1017616393178263396 stay until the owner rules.
 
 - **"nordeste" in core's "la Maldición de los elfos oscuros" line**
   breaks DEC-0060's "noreste"; TR copy 62678480410643426 inherits it.
