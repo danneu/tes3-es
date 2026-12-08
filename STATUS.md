@@ -149,6 +149,9 @@ done. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists no unreviewed line.
+C18, Tamriel_Data's dialogue and Factions' rest (C17's Hortator quests
+included), takes `docs/briefs/20261208-c18-dialogue-brief.md`; its two
+"OPEN (owner)" items wait for the owner.
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
