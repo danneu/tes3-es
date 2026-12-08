@@ -428,7 +428,8 @@ and **Rule** (the log entry that holds the why).
   before anything is written: each chunk against every other chunk of
   the `apply-each` call and the layer's records (`tools/mods/copies.py`).
   The dry run alone also holds one character's lines together across its
-  speaker ids, format twins among them, and one character's English
+  speaker ids, format twins among them, lines with no speaker id across
+  topics whose filters are identical and pick their speakers, and one character's English
   sentence inside lines whose English differs, where both sides split
   into sentences that pair. A
   literal that quotes someone ("Simine says, '...'") counts as no
@@ -443,14 +444,15 @@ and **Rule** (the log entry that holds the why).
   with no speaker, Voice groups included; `literal`: who is `any` (or
   `any [PcSex 1]`); `journal` (a mod layer's): who is `any`; `character`
   and `sentence` (the dry run's alone, never stale): who is the character
-  the message names, en the line or sentence.
+  the message names, en the line or sentence. Kind `filter` (the dry run's alone): who is
+  the filter set the message names.
   Copy who, en and variants from the report; variants
   is the wordings accepted, sorted and " || "-joined, so a rewording
   leaves the row stale. A word pair the two halves of a
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
-  TOOL-0735, TOOL-0736, TOOL-0739.
+  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741.
 
 ### `player-sex`
 

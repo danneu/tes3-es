@@ -158,6 +158,48 @@ def characters(actors: Iterable[Mapping[str, Any]]) -> dict[str, str]:
             for rid, name in names.items()}
 
 
+# What a line with no speaker id is filtered on, as `voice_of` prints it.
+SPEAKER_FIELDS = ('speaker_race', 'speaker_class', 'speaker_faction', 'speaker_cell',
+                  'player_faction')
+DATA_FIELDS = ('speaker_rank', 'speaker_sex', 'player_rank', 'disposition')
+COMPARISONS = {'Equal': '=', 'NotEqual': '!=', 'Greater': '>', 'GreaterEqual': '>=',
+               'Less': '<', 'LessEqual': '<='}
+# A data field at this value filters nothing.
+UNSET: dict[str, object] = {'speaker_rank': -1, 'speaker_sex': 'Any', 'player_rank': -1,
+                            'disposition': 0}
+
+
+def voice_of(rec: Mapping[str, Any]) -> str:
+    """The voice of a line with no speaker id: its filters as one text,
+    slots and case aside, or '' when no filter picks who says it (a race,
+    class, faction or cell, or a Local variable, which names the speakers'
+    script). Lines of one voice are said by the same NPCs under the same
+    conditions, so identical English reads one way across topics, as the
+    twins rule has it within one (TOOL-0741)."""
+    parts: list[str] = []
+    picks = False
+    for name in SPEAKER_FIELDS:
+        value = engine_fold(str(rec.get(name) or '').strip())
+        if value:
+            parts.append(f'{name.removeprefix("speaker_")} {value}')
+            picks = picks or name.startswith('speaker_')
+    data = rec.get('data') or {}
+    for name in DATA_FIELDS:
+        value = data.get(name, UNSET[name])
+        if value is not None and value != UNSET[name]:
+            parts.append(f'{name.removeprefix("speaker_")} {engine_fold(str(value))}')
+    for found in rec.get('filters') or ():
+        kind = str(found.get('filter_type') or '')
+        picks = picks or kind == 'Local'
+        value = found.get('value')
+        value = value.get('data') if isinstance(value, dict) else value
+        comparison = str(found.get('comparison') or '')
+        parts.append(engine_fold(' '.join(str(p) for p in (
+            kind, found.get('id') or found.get('function') or '',
+            COMPARISONS.get(comparison, comparison), value) if p != '')))
+    return '; '.join(sorted(parts)) if picks else ''
+
+
 @dataclass(frozen=True)
 class Copy:
     """One group whose copies differ: its kind (a twins-keep kind), who
@@ -353,6 +395,10 @@ class Copies:
         quotes: list[Quote] = []
         who: dict[str, str] = {}
         character: dict[str, str] = {}
+        # A line with no speaker id: its voice (`voice_of`), when its filters
+        # pick its speakers, and every line's topic.
+        filtered: dict[str, str] = {}
+        topic: dict[str, str] = {}
         faction: dict[str, str] = {}
         sex: dict[str, str] = {}
         voices: set[str] = set()
@@ -410,10 +456,13 @@ class Copies:
                 continue
             rows.append(row)
             lower = engine_fold(rid)
+            topic[lower] = engine_fold(where.topic)
             if speaker:
                 who[lower] = speaker
                 character[lower] = cast.get(speaker, speaker)
                 said.append(Said(rid, cast_as, found.english, es, False, voice))
+            elif rec and (heard := voice_of(rec)):
+                filtered[lower] = heard
             faction[lower] = engine_fold(str(rec.get('speaker_faction') or '').strip())
             sex[lower] = str((rec.get('data') or {}).get('speaker_sex') or 'Any').lower()
         self.files = files
@@ -443,6 +492,14 @@ class Copies:
                              cast_rows, character, voices, faction, sex, words,
                              speakerless=False)
                          if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
+        # One voice of lines with no speaker id over several topics: a
+        # group inside one topic is the topic kind's (TOOL-0741).
+        said_groups, voiced = twin_drift.drifting(
+            *twin_drift.collect([row for row in rows if engine_fold(row['id']) in filtered],
+                                filtered, voices, False), faction, sex, words)
+        found_groups += [('filter', g) for g in said_groups + voiced
+                         if len({topic[engine_fold(i)] for ids in g[2].values()
+                                 for i in ids}) > 1]
         sentence, sentence_texts = sentence_groups(said, quotes, sex_copies, faction, sex,
                                                    words)
         self.groups: list[Copy] = []

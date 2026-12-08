@@ -32,9 +32,10 @@ class CopiesTests(unittest.TestCase):
     def find(self, strings: list[generate.Resolved],
              files: list[tuple[str, list[dict[str, Any]]]],
              speakers: dict[str, str] | None = None,
-             keep_rows: str = '', cast: dict[str, str] | None = None) -> copies.Copies:
-        source = {s.where.record: {'speaker_id': (speakers or {}).get(s.where.id, '')}
-                  for s in strings}
+             keep_rows: str = '', cast: dict[str, str] | None = None,
+             records: dict[str, dict[str, Any]] | None = None) -> copies.Copies:
+        source = {s.where.record: (records or {}).get(
+            s.where.id, {'speaker_id': (speakers or {}).get(s.where.id, '')}) for s in strings}
         kept: list[keeps.Keeps] = []
         if keep_rows:
             with tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False,
@@ -167,6 +168,37 @@ class CopiesTests(unittest.TestCase):
         files = [('w.000', [item(a, 'Te propongo algo: ¡te voy a ayudar!')]),
                  ('w.001', [item(b, 'Te propongo algo... ¡te voy a ayudar!')])]
         self.assertEqual(self.find([a, b], files, speakers, cast=cast).problems('w.001'), [])
+
+    def test_speakerless_lines_with_one_speaker_filter_are_one_voice(self) -> None:
+        """Intent: lines with no speaker id but the same speaker filters
+        read one way across topics.
+        Why it exists: w10b's Khalaan ghost lines 665521035490232500 (Taunt
+        Fail) and 3063137242337918906 (Bribe Fail) drifted; the gate
+        compares speakerless lines only inside one topic.
+        Scenario: one cell and local filter in two topics, the filter slots
+        apart; then a Function filter alone, which picks no speaker."""
+        en = 'You picked a bad place to die, but suit yourself.'
+        a, b = line('1', en, topic='Taunt Fail'), line('2', en, topic='Bribe Fail')
+
+        def ghost(index: int, local: str = 'TR_m3_Kha_ghost', cell: str = 'Khalaan'
+                  ) -> dict[str, Any]:
+            return {'speaker_cell': cell, 'filters': [
+                {'index': 0, 'filter_type': 'Local', 'function': 'VariableCompare',
+                 'comparison': 'Equal', 'id': local, 'value': {'type': 'Integer', 'data': 1}},
+                {'index': index, 'filter_type': 'Function', 'function': 'ShouldAttack',
+                 'comparison': 'Equal', 'id': '', 'value': {'type': 'Integer', 'data': 1}}]}
+
+        files = [('w.000', [item(a, 'Escogiste un pésimo lugar para morir, pero allá tú.')]),
+                 ('w.001', [item(b, 'Escogiste un pésimo lugar para morir, como quieras.')])]
+        found = self.find([a, b], files, records={'1': ghost(1), '2': ghost(2)})
+        self.assertEqual(
+            [(g.kind, g.who) for g in found.problems('w.001')],
+            [('filter', 'cell khalaan; function shouldattack = 1; local tr_m3_kha_ghost = 1')])
+        other = self.find([a, b], files, records={'1': ghost(1), '2': ghost(1, 'TR_Other')})
+        self.assertEqual(other.problems('w.001'), [])
+        anyone = {'filters': ghost(1)['filters'][1:]}
+        self.assertEqual(self.find([a, b], files, records={'1': anyone, '2': anyone})
+                         .problems('w.001'), [])
 
     def test_one_characters_sentence_inside_longer_lines_reads_one_way(self) -> None:
         a = line('1', 'Get out of my cornerclub. Now.')

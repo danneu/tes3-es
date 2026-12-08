@@ -2364,3 +2364,11 @@ Rule: A term's `matching.wrong_spanish_forms` lists forms, each with a reason, t
 Why: TR's "Factor" is "factor" for a man and "factora" for a woman (Aetia Nemesia, Disela). The forward test passes "la factor", since it holds "factor". TR's lint took 19.9 s before and after; the term adds no divergence, with one sense rule for the verb "factor in".
 
 Rejected: enforcing every `rejected` form (some reject only a capital, as "el Potentado", which correct text says); a reservation (it ties a Spanish form to an English one, and a woman Factor is "Factor" in English too); a forward form per article (every preposition and determiner would need one).
+
+## TOOL-0741. The batch copy gate holds speakerless lines of one filter set across topics (2026-12-08, extends TOOL-0733)
+
+Rule: In `tools/mods/copies.py`, kind `filter` holds lines with no speaker id whose filters are identical, slots aside (`voice_of`), and whose English is one text, across topics. A filter set counts only when it picks its speakers: a race, class, faction or cell, or a Local variable. Its keep row's who is the filter set as the message prints it.
+
+Why: w10b's Khalaan ghosts said one line in Taunt Fail and Bribe Fail two ways (665521035490232500, 3063137242337918906), and the gate compares speakerless lines inside one topic only. A replay of w10b's chunks now flags them. The gate builds in the same 1.6 to 1.8 s.
+
+Rejected: speaker filters alone (the conditions decide when a line plays); filterless lines across topics (anyone says them, so the topic is their context).

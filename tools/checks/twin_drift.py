@@ -192,11 +192,12 @@ from tools.mods.store import words as store_words  # noqa: E402
 Files = list[list[dict[str, Any]]]
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
-KINDS: tuple[str, ...] = ("speaker", "topic", "literal", "journal", "character", "sentence")
+KINDS: tuple[str, ...] = ("speaker", "topic", "literal", "journal", "character", "sentence",
+                          "filter")
 # The kinds only a mod layer's batch gate makes (tools/mods/copies.py,
-# TOOL-0735): this check never builds them, so it never calls their rows
-# stale.
-GATE_KINDS: tuple[str, ...] = ("character", "sentence")
+# TOOL-0735, TOOL-0741): this check never builds them, so it never calls
+# their rows stale.
+GATE_KINDS: tuple[str, ...] = ("character", "sentence", "filter")
 # The `who` of a literal keep row: a literal group spans every speaker.
 ANY_SPEAKER = "any"
 # Appended to the speaker or topic of a group of female twins, which are
