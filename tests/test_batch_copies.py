@@ -137,12 +137,36 @@ class CopiesTests(unittest.TestCase):
                          [('character', 'treram varalaryn')])
 
     def test_a_shared_name_is_a_role_not_a_character(self) -> None:
-        guards = [{'type': 'Npc', 'id': f'guard_{n}', 'name': 'Guard'} for n in range(4)]
+        """TR's largest cast of one person is four records (Antio Florane);
+        a name on more is a role ("Guard Captain", five captains)."""
+        guards = [{'type': 'Npc', 'id': f'guard_{n}', 'name': 'Guard'} for n in range(5)]
+        antio = [{'type': 'Npc', 'id': f'antio_{n}', 'name': 'Antio Florane'} for n in range(4)]
         cast = copies.characters([
             {'type': 'Npc', 'id': 'TR_Treram', 'name': 'Treram Varalaryn'},
-            {'type': 'Npc', 'id': 'TR_Treram_2', 'name': 'Treram Varalaryn'}, *guards])
+            {'type': 'Npc', 'id': 'TR_Treram_2', 'name': 'Treram Varalaryn'}, *guards, *antio])
         self.assertEqual(cast['tr_treram'], cast['tr_treram_2'])
+        self.assertEqual({cast[f'antio_{n}'] for n in range(4)}, {'antio florane'})
         self.assertEqual(cast['guard_0'], 'guard_0')
+
+    def test_one_characters_line_differing_only_in_format_reads_one_way(self) -> None:
+        """Intent: one character's line whose English differs only in
+        punctuation across their speaker ids reads one way.
+        Why it exists: w11a's Nalvos Omayn lines 1108219832361226746 and
+        6483323793226632 ("Tell you what, ..." against "Tell you what --
+        ...") drifted under two speaker ids, and the gate passed them.
+        Scenario: two ids of one character, a comma against a dash."""
+        a = line('1', "Tell you what, I'll help you out!")
+        b = line('2', "Tell you what -- I'll help you out!")
+        files = [('w.000', [item(a, 'Te propongo algo: ¡te voy a ayudar!')]),
+                 ('w.001', [item(b, 'Mira, ¡te echo una mano!')])]
+        speakers = {'1': 'nalvos', '2': 'nalvos2'}
+        cast = {'nalvos': 'nalvos omayn', 'nalvos2': 'nalvos omayn'}
+        found = self.find([a, b], files, speakers, cast=cast)
+        self.assertEqual([(g.kind, g.who) for g in found.problems('w.001')],
+                         [('character', 'nalvos omayn')])
+        files = [('w.000', [item(a, 'Te propongo algo: ¡te voy a ayudar!')]),
+                 ('w.001', [item(b, 'Te propongo algo... ¡te voy a ayudar!')])]
+        self.assertEqual(self.find([a, b], files, speakers, cast=cast).problems('w.001'), [])
 
     def test_one_characters_sentence_inside_longer_lines_reads_one_way(self) -> None:
         a = line('1', 'Get out of my cornerclub. Now.')

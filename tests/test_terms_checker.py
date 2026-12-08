@@ -410,6 +410,29 @@ class TermsCheckerTest(unittest.TestCase):
                                         "pattern": r"\bto hide\b", "reason": "The verb, not the skin."})
         self.assertIsNone(allowed.exception)
 
+    def test_a_wrong_spanish_form_its_accepted_forms_hide_diverges(self) -> None:
+        """Intent: a term names a Spanish wording that holds an accepted
+        form but is wrong, and lint flags it where the term's English is.
+        Why it exists: "la factor" holds "factor", so the forward test
+        passed it, though a woman Factor is "la factora".
+        Scenario: the rank said of a woman, a man, and with no Factor in
+        the English."""
+        factor = term("factor", "Factor", "Factor")
+        factor["spanish"]["inflections"] = ["Factora"]
+        factor["matching"]["forward_spanish_forms"] = ["Factor", "Factora"]
+        factor["matching"]["wrong_spanish_forms"] = [
+            {"form": "la factor", "reason": "A woman Factor is la factora."}]
+        self.collection("core", [factor])
+        for english, spanish, divergent in (
+                ("Ask the Factor.", "Pregúntale a la factor.", 1),
+                ("Ask the Factor.", "Pregúntale a La Factor, Aetia.", 1),
+                ("Ask the Factor.", "Pregúntale a la factora.", 0),
+                ("Ask the Factor.", "Pregúntale al factor.", 0),
+                ("Ask her.", "Pregúntale a la factor.", 0)):
+            with self.subTest(english=english, spanish=spanish):
+                self.assertEqual(self.report([self.row(english, spanish)])
+                                 .count("divergence", "forward"), divergent)
+
     def test_names_only_term_is_enforced_in_names_but_not_prose(self) -> None:
         ring = term("ring", "Detect Ring", "Anillo detectar")
         ring["matching"]["names_only"] = {"reason": "Shortened inventory label."}
@@ -610,6 +633,10 @@ class TermsCheckerTest(unittest.TestCase):
                                        {"pattern": "a", "reason": "y"}]}, "duplicate"),
                 ({"excluded_english": [{"pattern": "a"}]}, "missing"),
                 ({"names_only": {"reason": ""}}, "nonempty"),
+                ({"wrong_spanish_forms": []}, "nonempty"),
+                ({"wrong_spanish_forms": [{"form": "el anillo"}]}, "missing"),
+                ({"wrong_spanish_forms": [{"form": "sortija", "reason": "x"}]}, "hides no"),
+                ({"wrong_spanish_forms": [{"form": "anillo", "reason": "x"}]}, "hides no"),
                 ({"unknown_rule": True}, "unknown")):
             ring = term()
             ring["matching"].update(matching)  # type: ignore[typeddict-item]

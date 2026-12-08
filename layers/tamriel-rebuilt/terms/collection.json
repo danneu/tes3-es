@@ -3284,6 +3284,77 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "factor.title",
+      "english": {
+        "canonical": "Factor",
+        "aliases": [],
+        "inflections": [
+          "Factors"
+        ],
+        "sense": "The head of a trading company's post: the East Empire Company's top rank (Aetia Nemesia, Rogatus Cipius), and the Factors of the Zafirbel Bay and Hlaalu Council Companies. A woman is \"factora\". Not a factor that causes something."
+      },
+      "spanish": {
+        "preferred": "factor",
+        "inflections": [
+          "factores"
+        ],
+        "alternatives": [
+          {
+            "form": "factora",
+            "reason": "a woman Factor"
+          },
+          {
+            "form": "factoras",
+            "reason": "plural of factora"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Factor"
+        ],
+        "forward_spanish_forms": [
+          "factor",
+          "factores",
+          "factora",
+          "factoras"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bfactor in\\b",
+            "reason": "the verb \"factor in\" (count in), not the post"
+          }
+        ],
+        "wrong_spanish_forms": [
+          {
+            "form": "la factor",
+            "reason": "a woman Factor is \"la factora\""
+          },
+          {
+            "form": "una factor",
+            "reason": "a woman Factor is \"una factora\""
+          }
+        ]
+      },
+      "rationale": "Core's East Empire Company rank is \"Factor\" (Bloodmoon), lower case as a post in prose, as castellan.title. The layer says \"la factora\" for Aetia Nemesia and Disela (w11b brief: a woman East Empire Company Factor is \"factora\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "la factor",
+          "reason": "an invariable factor for a woman; Spanish has the feminine"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

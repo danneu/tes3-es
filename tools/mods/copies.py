@@ -28,7 +28,8 @@ after the apply.
 
 Two kinds only this gate makes, both by character, not speaker id
 (TOOL-0735): `character`, one English line said under several speaker ids
-of one character (`characters`), and `sentence`, one English sentence one
+of one character (`characters`), or lines whose English differs only in
+format (TOOL-0739), and `sentence`, one English sentence one
 character says inside lines whose English differs, a button of the line
 counting as the speaker's (`sentence_pairs` says which lines pair their
 sentences safely). Different characters may word one line apart: each
@@ -134,8 +135,11 @@ def sentence_pairs(en: str, es: str) -> list[tuple[str, str]] | None:
 
 
 # A name borne by more actor records than this is a role ("Guard",
-# "Ordinator"), not one character, so each of its ids stays apart.
-SHARED_NAME = 3
+# "Guard Captain"), not one character, so each of its ids stays apart. TR's
+# largest cast of one person is four records, a base and its quest stages
+# (Antio Florane); its smallest role over that is five (TOOL-0739). A role
+# at or under it groups too: its records share the name the player sees.
+SHARED_NAME = 4
 
 
 def characters(actors: Iterable[Mapping[str, Any]]) -> dict[str, str]:
@@ -423,10 +427,21 @@ class Copies:
         found_groups += [('literal', g) for g in twin_drift.literal_groups(pairs, twins)]
         found_groups += [('journal', g) for g in twin_drift.journal_groups(journal_rows)]
         # One character over several speaker ids: a group inside one id is
-        # the speaker kind's.
+        # the speaker kind's, so only the lines of such a character count.
+        ids_of: dict[str, set[str]] = defaultdict(set)
+        for lower, speaker in who.items():
+            ids_of[character[lower]].add(speaker)
+        cast_rows = [row for row in rows
+                     if len(ids_of.get(character.get(engine_fold(row['id']), ''), ())) > 1]
         said_groups, voiced = twin_drift.drifting(
-            *twin_drift.collect(rows, character, voices, False), faction, sex, words)
+            *twin_drift.collect(cast_rows, character, voices, False), faction, sex, words)
         found_groups += [('character', g) for g in said_groups + voiced
+                         if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
+        # ... and its lines whose English differs only in format, as the
+        # twins check's format groups hold one speaker id's (TOOL-0739).
+        found_groups += [('character', g) for _kind, g in twin_drift.format_groups(
+                             cast_rows, character, voices, faction, sex, words,
+                             speakerless=False)
                          if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
         sentence, sentence_texts = sentence_groups(said, quotes, sex_copies, faction, sex,
                                                    words)

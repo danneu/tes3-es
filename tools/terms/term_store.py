@@ -79,6 +79,11 @@ class Matching(TypedDict):
     excluded_english: NotRequired[list[EnglishExclusion]]
     names_only: NotRequired[NamesOnly]
     narrows: NotRequired[list[Narrowing]]
+    # Spanish wordings that hold an accepted form and are still wrong, as
+    # "la factor" holds "factor": where a forward English form matches, one
+    # of them in the Spanish is a divergence (TOOL-0740). Each must hold an
+    # accepted form as whole words, or the forward test already sees it.
+    wrong_spanish_forms: NotRequired[list[QualifiedForm]]
 
 
 class Reservation(TypedDict):
@@ -266,7 +271,7 @@ def _term(value: Any, where: str, decisions: set[str],
     _qualified(spanish["alternatives"], f"{where}.spanish.alternatives")
     # `from __future__ import annotations` hides NotRequired from TypedDict,
     # so the optional keys are named here, as `override` is for Term.
-    optional_matching = {"excluded_english", "names_only", "narrows"}
+    optional_matching = {"excluded_english", "names_only", "narrows", "wrong_spanish_forms"}
     matching = _object(obj["matching"], set(Matching.__annotations__) - optional_matching,
                        optional_matching, where)
     if matching["policy"] != "legacy-v1":
@@ -315,6 +320,19 @@ def _term(value: Any, where: str, decisions: set[str],
         raise ValueError(f"{where}: forward Spanish forms must be recorded as accepted knowledge")
     if normalize(spanish["preferred"]) not in {normalize(f) for f in forward_es}:
         raise ValueError(f"{where}: preferred Spanish must be accepted by matching")
+    if "wrong_spanish_forms" in matching:
+        wrong = _list(matching["wrong_spanish_forms"], f"{where}.wrong_spanish_forms")
+        if not wrong:
+            raise ValueError(f"{where}: wrong_spanish_forms must be nonempty when present")
+        _qualified(wrong, f"{where}.wrong_spanish_forms")
+        accepted_words = [normalize(f).split() for f in forward_es]
+        for item in wrong:
+            words = normalize(item["form"]).split()
+            if not any(words != form and any(words[i:i + len(form)] == form
+                                             for i in range(len(words) - len(form) + 1))
+                       for form in accepted_words):
+                raise ValueError(f"{where}: wrong Spanish form {item['form']!r} hides no "
+                                 "accepted form, so the forward test already sees it")
     provenance = obj["provenance"]
     if provenance not in ("documented", "missing", "partial"):
         raise ValueError(f"{where}: invalid provenance status")

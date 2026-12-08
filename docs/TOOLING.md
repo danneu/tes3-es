@@ -2348,3 +2348,19 @@ Rule: In a mod layer's scan (`tools/checks/player_sex_scan.py#mod_scan`), a line
 Why: 30 Tamriel Rebuilt Voice lines (28 Hello, 2 Idle) have donors in Tamriel_Data, whose layer has no verdict table. They stayed unreviewed, and the scan called their own rows stale. The hash covers the text the line plays, its donors' text, so the own row judges exactly what is said.
 
 Rejected: a verdict table for tamriel-data (it would have to judge every voiced Tamriel_Data line, untranslated ones included); dropping the 30 rows (the lines would stay unreviewed for good).
+
+## TOOL-0739. The batch copy gate holds one character's format twins, and a cast of four records (2026-12-08, extends TOOL-0735)
+
+Rule: In `tools/mods/copies.py`, kind `character` also holds one character's lines whose English differs only in format across its speaker ids (`tools/checks/twin_drift.py#format_groups`). Only characters with several speaker ids are searched. `SHARED_NAME` is 4.
+
+Why: The gate passed two w11a pairs of Nalvos Omayn's two records ("Tell you what, ..." against "Tell you what -- ..."). A replay of w11a's chunks now flags both. TR's largest cast of one person is four records (Antio Florane); its smallest role over that is five ("Guard Captain"). The gate builds in the same 1.6 to 1.8 s, and flags no committed line.
+
+Rejected: name alone ("Guard"); one face per character (Nalvos's records have two heads, while guards share theirs); phrase drift inside a sentence, which no copy rule sees.
+
+## TOOL-0740. A term may name the Spanish wordings its accepted forms hide (2026-12-08)
+
+Rule: A term's `matching.wrong_spanish_forms` lists forms, each with a reason, that hold an accepted form as whole words and are still wrong ("la factor" holds "factor"). Where the term's English matches, one of them in the Spanish is a forward divergence (`tools/terms/glossary.py#analyze`). The store refuses one that hides no accepted form.
+
+Why: TR's "Factor" is "factor" for a man and "factora" for a woman (Aetia Nemesia, Disela). The forward test passes "la factor", since it holds "factor". TR's lint took 19.9 s before and after; the term adds no divergence, with one sense rule for the verb "factor in".
+
+Rejected: enforcing every `rejected` form (some reject only a capital, as "el Potentado", which correct text says); a reservation (it ties a Spanish form to an English one, and a woman Factor is "Factor" in English too); a forward form per article (every preposition and determiner would need one).

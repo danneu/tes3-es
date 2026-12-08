@@ -413,6 +413,8 @@ class CompiledTerm:
     # The forms of the terms that narrow this one (`matching.narrows`), as
     # folded whole-word patterns: their spans are another sense's.
     claimed: list[re.Pattern[str]] = field(default_factory=list)
+    # `matching.wrong_spanish_forms`, as folded whole-word patterns.
+    wrong: list[re.Pattern[str]] = field(default_factory=list)
 
     def narrowing(self) -> bool:
         """Whether `narrowed` can change what this term matches."""
@@ -511,7 +513,9 @@ def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
             [(re.compile(rule["pattern"]), rule) for rule in rules
              if rule["rule"] == "excluded_english"],
             next((rule for rule in rules if rule["rule"] == "names_only"), None),
-            claims.get(resolved.definition["id"], [])))
+            claims.get(resolved.definition["id"], []),
+            [word_re(item["form"]) for item in
+             resolved.definition["matching"].get("wrong_spanish_forms", [])]))
     return compiled
 
 
@@ -847,7 +851,10 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                 seen.update(form_key(term, "forward", form) for form in matched)
             if matched:
                 ambiguous = all(form in ambiguous_forms for form in matched)
-                if ambiguous or not any(pattern.search(spanish) for pattern in term.spanish):
+                # A wrong form holds an accepted one ("la factor"), so it
+                # fails the row even where an accepted form is found.
+                if ambiguous or not any(pattern.search(spanish) for pattern in term.spanish) \
+                        or any(pattern.search(spanish) for pattern in term.wrong):
                     emit(row, term, "forward", definition["english"]["canonical"],
                          definition["spanish"]["preferred"],
                          definition["matching"]["forward_spanish_forms"], ambiguous)

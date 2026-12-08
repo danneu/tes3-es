@@ -73,6 +73,8 @@ and **Rule** (the log entry that holds the why).
   is judged in that ancestor's run. A mod layer's own name that shares its
   Spanish with another English name of the layer or its ancestors, in one
   family, is a name issue (`tools/terms/glossary.py#shared_spanish`).
+  A term's `matching.wrong_spanish_forms` ("la factor") fails where its
+  English matches, though the text holds an accepted form.
 - Report: `just lint <layer> --explain` prints why each finding fires; on a
   mod layer, `python3 -m tools.terms.glossary check --layer <layer> --explain`.
 - Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
@@ -97,7 +99,7 @@ and **Rule** (the log entry that holds the why).
   `layers/<layer>/keep/shared-names-keep.tsv` row (family, spanish, the
   group's English joined by ` | `, note), pinned to that English.
 - Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
-  TOOL-0693.
+  TOOL-0693, TOOL-0740.
 
 ### `cell-names`
 
@@ -426,8 +428,9 @@ and **Rule** (the log entry that holds the why).
   before anything is written: each chunk against every other chunk of
   the `apply-each` call and the layer's records (`tools/mods/copies.py`).
   The dry run alone also holds one character's lines together across its
-  speaker ids, and one character's English sentence inside lines whose
-  English differs, where both sides split into sentences that pair. A
+  speaker ids, format twins among them, and one character's English
+  sentence inside lines whose English differs, where both sides split
+  into sentences that pair. A
   literal that quotes someone ("Simine says, '...'") counts as no
   speaker's: each quoted sentence must read as one of the characters who
   say it. It prints each member's text as stored, markers included.
@@ -447,7 +450,7 @@ and **Rule** (the log entry that holds the why).
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
-  TOOL-0735, TOOL-0736.
+  TOOL-0735, TOOL-0736, TOOL-0739.
 
 ### `player-sex`
 

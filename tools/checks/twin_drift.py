@@ -660,15 +660,18 @@ RACE_KINDS: dict[str, str] = {"speaker": "speaker", "spoken": "topic", "voice": 
 
 def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                  frame: Frame, faction: dict[str, str] | None = None,
-                 sex: dict[str, str] | None = None, words: SexWords | None = None
+                 sex: dict[str, str] | None = None, words: SexWords | None = None,
+                 speakerless: bool | None = None
                  ) -> list[tuple[str, Group, dict[str, str]]]:
     """(kind, (who, frame, {masked Spanish: [ids]}), English by lower id)
     for every frame whose lines differ other than on purpose; kind is a key
     of RACE_KINDS, and who the speaker or the Spanish topic, as in the other
     groups. A frame of one English line is left out: identical English is
-    the other groups' work, and counting it here would count it twice."""
+    the other groups' work, and counting it here would count it twice.
+    `speakerless` True or False keeps only the lines without or with a
+    speaker; None takes both."""
     out: list[tuple[str, Group, dict[str, str]]] = []
-    for speakerless in (False, True):
+    for speakerless in ((False, True) if speakerless is None else (speakerless,)):
         english: dict[str, str] = {}
         table, spoken, copies = collect(rows, who, voices, speakerless, frame, english)
         for key, variants in table.items():
@@ -710,7 +713,8 @@ class FormatFrame:
 
 def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                   faction: dict[str, str] | None = None,
-                  sex: dict[str, str] | None = None, words: SexWords | None = None
+                  sex: dict[str, str] | None = None, words: SexWords | None = None,
+                  speakerless: bool | None = None
                   ) -> list[tuple[str, Group]]:
     """(kind, (who, English, {Spanish: [ids]})) for every group of lines
     whose English differs only in format (FormatFrame) and whose Spanish
@@ -721,7 +725,7 @@ def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                if row["type"] == "DialogueInfo" and row["field"] == "text"}
     out: list[tuple[str, Group]] = []
     for kind, (key, _frame, variants), english in frame_groups(
-            rows, who, voices, FormatFrame(), faction, sex, words):
+            rows, who, voices, FormatFrame(), faction, sex, words, speakerless):
         lines = Counter(english[engine_fold(i)] for ids in variants.values() for i in ids)
         shown_en = min(lines, key=lambda line: (-lines[line], line))
         out.append((kind, (key, shown_en, {spanish[engine_fold(ids[0])]: ids
