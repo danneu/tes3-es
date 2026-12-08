@@ -3355,6 +3355,69 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "triune.lore",
+      "english": {
+        "canonical": "Triune",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Tribunal as one three-fold godhead, ALMSIVI: the noun (\"the Triune\", \"the holy Triune\") and the adjective (\"Triune grace\", \"Triune blessings\", \"Triune theology\")."
+      },
+      "spanish": {
+        "preferred": "Trino",
+        "inflections": [],
+        "alternatives": [
+          {
+            "form": "trino",
+            "reason": "the adjective with a masculine noun (\"el trino ALMSIVI\")"
+          },
+          {
+            "form": "trina",
+            "reason": "the adjective with a feminine noun (\"gracia trina\", \"teología trina\")"
+          },
+          {
+            "form": "trinos",
+            "reason": "plural of the adjective"
+          },
+          {
+            "form": "trinas",
+            "reason": "plural of the adjective (\"bendiciones trinas\")"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Triune"
+        ],
+        "forward_spanish_forms": [
+          "Trino",
+          "trina",
+          "trinos",
+          "trinas"
+        ]
+      },
+      "rationale": "Core says \"el Trino\" for the noun (BookSkill_Alchemy5 \"the sword of the Triune\", BookSkill_Mysticism4 \"the armies of the Triune\") and \"trino/trina\" for the adjective (bk_vivecandmephala \"the triune ALMSIVI\", BookSkill_Block4 \"the Triune way\"). The noun keeps its capital as a name of the godhead; the adjective is lower case. Owner, 2026-12-08: TR follows core. Almsivi's epithet \"Gracia Trina\" keeps its capitals as core's (the book title Triune Grace).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Triuno",
+          "reason": "core's noun is \"Trino\""
+        },
+        {
+          "form": "triuna",
+          "reason": "core's adjective is \"trina\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

@@ -149,10 +149,6 @@ done. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists no unreviewed line.
-w03b still drops the vocative "sir" in five recruits' lines
-(269281461213140167, 268302725203931011, 25779266413200017389,
-21068271151654811012, 180899715982520611); RUN-A449 restored it in
-3149069631653029498 only. The owner may want "señor" back in them.
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
@@ -216,16 +212,6 @@ earlier owner call go to the owner.
   (`tools/checks/twin_drift.py#journal_groups`), so an entry that extends
   another's sentences is never compared with it: TR_m7_HO_TT_05 entries
   120 to 132 against 110 and 111.
-
-- **"señores magos" for magelords** (owner). Core dialogue says
-  "lord-mago"; bk_ShortHistoryMorrowind says "señores magos" for
-  "mage-lords". The layers say "lord-magos" 52 times to 4 (RUN-A459);
-  TR's outliers 136028721742616731, 26336254521648511434 and
-  1017616393178263396 stay until the owner rules.
-
-- **"nordeste" in core's "la Maldición de los elfos oscuros" line**
-  breaks DEC-0060's "noreste"; TR copy 62678480410643426 inherits it.
-  Fix it in core.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so
