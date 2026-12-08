@@ -1812,7 +1812,9 @@ class Generator:
         (plan D4), or None for a line on no such clip: the text of `parent`,
         the parent's record of the half, while the parent's line plays that
         clip; else that of the parent's lines that own the clip
-        (renames.py#Maps.clip_owners), which must agree. A twin of a line
+        (renames.py#Maps.clip_owners), which must agree; with no owner,
+        that of the parent's Says that play it (`Maps.clip_says`), which
+        must agree too. A twin of a line
         that moved onto another line's clip plays that clip plus F when it
         is a Spanish clip (`split`), and takes its owners' text; else it has
         no such text."""
@@ -1834,10 +1836,14 @@ class Generator:
                     raise MapError(f'its male line plays the clip {clip}, which the parent\'s '
                                    'line does not, so no twin text says it', VOICE_OWNERS)
                 said = twin_clip
-            texts = list(dict.fromkeys(str(owner.get('text') or '')
-                                       for owner in self.maps.clip_owners.get(said, [])))
+            owners = self.maps.clip_owners.get(said, [])
+            # A clip no line owns says what the parent's Says of it say.
+            texts = list(dict.fromkeys(
+                [str(owner.get('text') or '') for owner in owners] if owners
+                else self.maps.clip_says.get(said, [])))
             if len(texts) != 1:
-                raise MapError(f'the parent\'s lines on {said} say {len(texts)} texts: '
+                who = 'lines' if owners else 'Says'
+                raise MapError(f'the parent\'s {who} on {said} say {len(texts)} texts: '
                                + ' | '.join(texts), VOICE_OWNERS)
             return texts[0]
         return text

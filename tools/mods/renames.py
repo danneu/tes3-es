@@ -100,7 +100,7 @@ class Maps:
         'registries', 'registry', 'topic_rows', 'id_pairs', 'info_pairs', 'info_back',
         'parent_dialogue', 'english_files', 'spanish', 'parent_plugins', 'parent_files',
         'english_state', 'parent_state', 'erased_topics', 'spanish_clips', 'clip_owners',
-        'clip_partners', 'parent_said', 'translation_states', 'core_names')
+        'clip_says', 'clip_partners', 'parent_said', 'translation_states', 'core_names')
 
     def sibling(self, layer: str) -> Maps:
         """The maps of another layer of the same parent, sharing every cache
@@ -666,6 +666,33 @@ class Maps:
                         and align.twin_sound(rec, prev) == 'male':
                     continue
                 out[key].append(rec)
+        return dict(out)
+
+    @cached_property
+    def clip_says(self) -> dict[str, list[str]]:
+        """Folded clip key -> what each Say of the parent's live scripts
+        that plays that Spanish clip speaks
+        (tools/voice/ui/catalog.py#say_text), in load order: the text of a
+        clip no line owns (`clip_owners`), as core's followers' "Gracias."
+        on Flw_DM004."""
+        # Local: the voice catalog is needed only on a line with no owner.
+        from tools.voice import box_says
+        from tools.voice.ui.catalog import box_links, parse_says, say_text
+        clips = self.spanish_clips
+        scripts: dict[str, Record] = {}
+        for content in self.parent_plugins:
+            for rec in content.records:
+                if rec.get('type') == 'Script':
+                    scripts[str(rec.get('id') or '').casefold()] = rec
+        links = box_links(box_says.tables(self.layout, self.parent))
+        out: dict[str, list[str]] = defaultdict(list)
+        for rec in scripts.values():
+            if merge.deleted(rec):
+                continue
+            for say in parse_says(str(rec.get('text') or '')):
+                key = clip_key(say.sound)
+                if key and key in clips:
+                    out[key].append(say_text(str(rec.get('id') or ''), say, links))
         return dict(out)
 
     @cached_property

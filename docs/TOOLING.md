@@ -648,9 +648,9 @@ Rejected: one master at a time (the engine merges across them); moving the share
 
 ## TOOL-0490. A mod's plugin keeps more of core: voiced text, journal flags (2026-10-24)
 
-Rule: a mod's changed or new line on a Spanish clip of the parent's takes the text of the parent's line on that clip (its own line's, else the clip owners' one text, else refused `voice`; tools/mods/generate.py#Generator.voice); its status is `voiced`, and an own entry for it is a store problem. A female twin's format-only change takes its male line's review row. A journal entry keeping the masters' quest flag takes the parent's (`carry_quest_state`).
+Rule: a mod's changed or new line on a Spanish clip of the parent's takes the text of the parent's line on that clip (its own line's, else the clip owners' one text, else, for a clip no line owns, the one text the parent's Says of it speak (`tools/mods/renames.py#Maps.clip_says`), else refused `voice`; tools/mods/generate.py#Generator.voice); its status is `voiced`, and an own entry for it is a store problem. A female twin's format-only change takes its male line's review row. A journal entry keeping the masters' quest flag takes the parent's (`carry_quest_state`).
 
-Why: plan D4 (voice-text); DEV-CORE-9's flag fixes.
+Why: plan D4 (voice-text); DEV-CORE-9's flag fixes. TR's Hello "Thank you." 135151231317999818 plays Flw_DM004, which only core's followers' Says play, and was refused with no owner.
 
 Rejected: the mod's words on a Spanish clip; a review row per twin; an override row per flag.
 

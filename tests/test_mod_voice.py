@@ -120,6 +120,29 @@ class VoiceTests(Fixture):
         self.assertIn(('DialogueInfo:kept:n1', generate.VOICE_OWNERS),
                       {(r.record, r.reason) for r in made.refused})
 
+    @staticmethod
+    def said_only(*subtitles: str) -> dict[str, list[Record]]:
+        """Core with no line on the clip: only scripts' Says play it."""
+        core = fx.core()
+        core['01_Script.json'] = core['01_Script.json'] + [
+            fx.script(f'sayer{n}', f'Say "{CLIP}" "{said}"') for n, said in enumerate(subtitles)]
+        return core
+
+    def test_a_clip_only_says_play_takes_their_text(self) -> None:
+        # TR's Hello 135151231317999818 "Thank you." plays Flw_DM004, which
+        # only core's followers' Says play, each "Gracias.".
+        self.make(self.source(k1='Kept one.', new='Thank you.'), self.said_only('Gracias.',
+                                                                                'Gracias.'))
+        made = self.run_build()
+        self.assertEqual(self.strings(made)['n1'], (generate.VOICED, 'Gracias.'))
+        self.assertEqual(made.refused, [])
+
+    def test_says_that_disagree_refuse_a_line_on_their_clip(self) -> None:
+        self.make(self.source(k1='Kept one.', new='Thank you.'), self.said_only('Gracias.',
+                                                                                'Ten cuidado.'))
+        made = self.run_build()
+        self.assertEqual(self.strings(made)['n1'][0], generate.VOICE_OWNERS)
+
     def test_our_own_text_for_a_voiced_line_is_a_problem(self) -> None:
         records = self.source()
         self.make(records, self.core(), store=[fx.header_own(records), fx.own(
