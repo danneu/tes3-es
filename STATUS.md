@@ -151,7 +151,9 @@ proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists no unreviewed line.
 C18, Tamriel_Data's dialogue and Factions' rest (C17's Hortator quests
 included), takes `docs/briefs/20261208-c18-dialogue-brief.md`, the owner's
-Khajiit "this one" and broken-speech rulings folded in.
+Khajiit "this one" and broken-speech rulings folded in. Half-wave
+w01a's Factions run is applied (RUN-A466): Factions' quest units,
+C17's leftovers, are done.
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
