@@ -1780,3 +1780,11 @@ Rule: A topic that links only by markup (DEC-0720) takes the plain word for its 
 Why: The owner, 2026-12-02 (RUN-A441): "Always use .mrk to solve problems when possible over rewording stuff just to avoid conflicts." No plain mention links such a topic, so the dodge buys nothing and costs the id its plain sense.
 
 Rejected: qualified ids such as "Junta directiva", "cosa buena" and "club del Remanso", and synonyms picked because core does not say them.
+
+## DEC-0742. "guerras entre Casas" is lower case everywhere (2026-12-08)
+
+Rule: "House War(s)" is a common phrase, "guerra(s) entre Casas"; "Casas" keeps its capital as the Great Houses. This holds in core and every layer, copies of core lines included. Core's topic id is "guerras entre Casas" and the phrase has no proper-nouns row.
+
+Why: The owner ruled TR prose lower case during C17 and on 2026-12-08 extended it to core. The phrase names recurring conflicts between the Houses, not one named war. One spelling keeps TR's copies of core lines equal to their source.
+
+Rejected: core keeping the capital while TR prose is lower case (two spellings, and copies of core lines keep the capital).
