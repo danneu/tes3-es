@@ -217,7 +217,8 @@ Then:
   for it with a calque, a limp line or a lost link. Never add a feminine
   to a line no filter splits.
 - The split of the TR set's lines by player sex is deferred (STATUS.md,
-  "Tamriel Rebuilt player-sex split"). Until it runs, where the Spanish
+  "Tamriel Rebuilt player-sex split"). It covers Tamriel_Data's lines as
+  well as Tamriel Rebuilt's. Until it runs, where the Spanish
   must mark the player, write the masculine; the verifier's verdict is
   then "twin" (`docs/briefs/player-sex-verdict.md`), and the split pass
   gives her the feminine. This holds for a vocative that names the
@@ -267,17 +268,20 @@ vocative ("¿No tienes orgullo, Alteza?").
   DEC-0573). Where the English slips into "I" or "we", the Spanish does
   too. A Khajiit breed is lower case and invariable in running text ("los
   cathay-raht", "un alfiq"; Tamriel Data's term `cathay.people`).
-- **OPEN (owner): a Khajiit's "this one" for the player.** "Welcome. This
-  one will buy from us, yes?" (Hello 144944242171184960 and its copies)
-  names the player in the third person. No entry settles it: write the
-  line as you judge, say "open: this one" in `note`, and the orchestrator
-  aligns the copies once the owner rules.
-- **OPEN (owner): broken English as a race's speech.** Tamriel_Data's
-  Argonian and Khajiit merchants speak in clipped grammar ("Knowledge you
-  need? I have for right price.", Hello 18456189891585320581; "Khajiit
-  will make special deal. Yes?", Hello 32629333253113412). No entry says
-  whether the Spanish keeps the broken shape. Write it as you judge, say
-  "open: broken speech" in `note`, and keep one wording per English line.
+- **A Khajiit's "this one" for the player.** Where a Khajiit calls the
+  player "this one", the Spanish says "este" and keeps the Khajiit's third
+  person: "Welcome. This one will buy from us, yes?" is "Este nos
+  comprará algo, ¿sí?" (Hello 144944242171184960, 204601609775881822,
+  12932381082910801795 and lines like them). "este" marks the player, so
+  the line's verdict is "twin" and the deferred split gives her "esta".
+  Never "esta persona" or a plain tú.
+- **Broken English as a race's speech.** Where an Argonian or Khajiit
+  merchant speaks in clipped grammar ("Knowledge you need? I have for
+  right price.", Hello 18456189891585320581), the Spanish stays lightly
+  broken: odd word order or a dropped article, always clear. That line is
+  "¿Conocimiento necesitas? Yo tengo, por precio justo." Invent no dialect
+  and never smooth it into correct Spanish. Keep one wording per English
+  line.
 - **In-world tongues** (Ta'agra, Daedric, Ashlander words the English
   leaves untranslated) stay letter for letter (DEC-0012), their own
   punctuation too: no "¡" a Ta'agra line does not have. If the whole line
@@ -480,13 +484,13 @@ where a departure needs a stored note. Open `note` with "name:", "term:",
    tokens by journal (TOOL-0702), and a shared journal would charge each
    wave for the other.
 3. Fable reviews each wave's verified files before `just run finish
-   --apply`; the owner decides the disputes, the open questions above and
-   Fable's findings.
+   --apply`; the owner decides the disputes and Fable's findings.
 4. `just run finish` then each wave in turn (docs/DEVELOPMENT.md#a-batch-run),
    one commit per wave, each ending in its `RUN-A###` token. A wave
    whose run took all its chunks proves its units finished (TOOL-0716).
 5. Tamriel_Data has no player-sex table yet (TOOL-0738 rejected one
-   while its lines were English): confirm the first wave's finish writes
-   one. Tamriel Rebuilt's Voice lines that play Tamriel_Data's text then
+   while its lines were English): its first wave's finish writes it, as
+   TOOL-0738 sets up; confirm it does. The deferred split covers that
+   table's twin rows too. Tamriel Rebuilt's Voice lines that play Tamriel_Data's text then
    take its verdicts, so run `just check-quick tamriel-rebuilt` after
    each Tamriel_Data wave.

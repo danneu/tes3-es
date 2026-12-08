@@ -150,8 +150,8 @@ Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists no unreviewed line.
 C18, Tamriel_Data's dialogue and Factions' rest (C17's Hortator quests
-included), takes `docs/briefs/20261208-c18-dialogue-brief.md`; its two
-"OPEN (owner)" items wait for the owner.
+included), takes `docs/briefs/20261208-c18-dialogue-brief.md`, the owner's
+Khajiit "this one" and broken-speech rulings folded in.
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 
@@ -207,6 +207,8 @@ earlier owner call go to the owner.
   DEV-FM-1 and pfp DEV-PFP-13, then split every twin-verdict line of
   `layers/tamriel-rebuilt/tables/player-sex-reviewed.tsv` in one pass
   (2491 twin rows on 2026-12-06), the 13 sweep-tr-1 twins among them.
+  The split covers Tamriel_Data too: its player-sex table, written by
+  its first C18 finish (TOOL-0738), splits in the same pass.
   The 9 voiced "ciudadano" Hello lines carry a voice-text caveat: check
   `voice-text` before splitting them.
 
