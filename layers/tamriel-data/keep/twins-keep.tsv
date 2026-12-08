@@ -1,0 +1,14 @@
+# Twin-drift groups tools/checks/twin_drift.py reports for the
+# tamriel-data layer but we accept: one English line whose Spanish copies
+# differ on purpose. Columns: kind<TAB>who<TAB>en<TAB>variants<TAB>note, as
+# docs/checks.md#twins describes them. variants is the Spanish wordings
+# accepted, sorted and " || "-joined as the report prints them, compared
+# exactly. `#` comments allowed, note required; a row that excuses no group
+# is stale and fails the check (keeps.py).
+# kind	who	en	variants	note
+topic	Attack	Rarrgh!	¡Arrgh! || ¡Que no escape!	Each copy says what its clip says (DEC-0538): the Khajiit line 2144821972031822816 plays core's vampire clip, whose recording says "Seize him!" (said.tsv, donors 11800258661872830224 and 216121966542789968), so it reads "¡Que no escape!"; the other copies play growls (CrAtk_vKM002 and others) and read "¡Arrgh!" as core's twins do.
+topic	Hit	Gasp.	¡Aah! || ¡Argh! || ¡Arrgh!	Each copy says what its clip says (DEC-0538): the Reachman line 3167723596153582409 plays Hit_RcM015, the clip of "Hurgh!" (25761248612592592), so it reads "¡Argh!"; 2280531325076326103 plays Hit_RcM008, the clip of "Arrgh!" (172928292196629726), so it reads "¡Arrgh!"; the other copies take core's twin "¡Aah!".
+topic	Hit	Groan.	[Gime] || ¡Aah! || ¡Argh! || ¡Uf! || ¡Ungh!	Each copy says what its clip says (DEC-0538): the copies that play a core clip take their donor's text (321372161272967124 "¡Uf!" from Hit:27474314318512418, 22231302378157543 "¡Argh!", 23689574257975829261 "¡Aah!", 71339208487798375889 "¡Ungh!" and the rest by their donors); the copies with their own clips take core's twin "[Gime]".
+topic	Hit	Grunt.	[Gime] || ¡Agh! || ¡Arrgh! || ¡Hmpf! || ¡Mmf! || ¡Ugh! || ¡Ungh!	Each copy says what its clip says (DEC-0538): the copies that play a core clip take their donor's text (2654715385131131 "¡Mmf!" from Hit:2142019362157174099, 318662775129227755 "[Gime]", 2868779078588878333 "¡Agh!", 1423378202644528431 "¡Arrgh!" and the rest by their donors); the copies with their own clips take core's twin "¡Ungh!".
+topic	Flee	This fight is over!	Se acabó la pelea. || ¡Se acabó la pelea!	Each copy says what its clip says (DEC-0538): the Malahk Orc line 1866076991629925104 plays core's clip and keeps its donor's text "Se acabó la pelea."; the Reachman line 46722951762536143 has its own clip and follows the English "!", as core's twin 2524129082597430675 does.
+topic	Hello	This is a wondrous encounter. Welcome.	¡Qué encuentro tan maravilloso! Bienvenido. || ¡Qué encuentro tan maravilloso! Te doy la bienvenida.	The Tamriel_Data copies 481213513171427658 and 249047605292447711 say "Te doy la bienvenida", which marks no player sex (DEC-0077; owner's ruling of 2026-12-08); core's twins 17114753623615185 and 2920216281206407196 keep their "Bienvenido".

@@ -152,8 +152,13 @@ TR's player-sex-scan lists no unreviewed line.
 C18, Tamriel_Data's dialogue and Factions' rest (C17's Hortator quests
 included), takes `docs/briefs/20261208-c18-dialogue-brief.md`, the owner's
 Khajiit "this one" and broken-speech rulings folded in. Half-wave
-w01a's Factions run is applied (RUN-A466): Factions' quest units,
-C17's leftovers, are done.
+w01a is applied: Factions (RUN-A466; its quest units, C17's
+leftovers, are done) and TD's rules, Voice and Greeting units
+(RUN-A467). TD's player-sex-scan lists 32 unreviewed Voice lines
+that take core's Spanish and were not in the run; two of them read
+wrong ("The Argonian speaks?" 44584692339260244771 says "bosmer";
+"Hireling of House Hlaalu" 24209884197727164 and its copies say
+"Recluta y legionario").
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 

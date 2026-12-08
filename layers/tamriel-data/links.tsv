@@ -1,0 +1,370 @@
+# The hyperlink manifest (docs/links.md). One row per declared link of a
+# spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
+#   link         the Spanish links `topic` on purpose; any wording that links
+#                it will do, so `word` is empty
+#   accident     the Spanish links `topic` by accident through `word` (the
+#                lowercased word the engine's match sits in)
+#   en-accident  the English links `topic` (an English id) by accident; the
+#                Spanish need not carry it. Note required
+#   en-drop      the English links `topic` on purpose and the Spanish cannot
+#                carry it (gender, number...). Note required
+# `dialogue` names the line's own topic only for an INFO id Bethesda reused in
+# two topics; it is empty otherwise. `*` as the id of an en-* row covers every
+# line. `#` starts a comment line only; the note is free prose.
+# A mod layer's file also holds
+#   drop         the parent's `link` row of this id and topic does not hold
+#                here: the mod's English no longer makes the link. Note required
+# A parent's rows follow a text the mod moves to another INFO id
+# (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
+# kind	id	dialogue	topic	word	note
+link	1706015857917326536		aburrido		
+link	172061026522945666		aburrido		
+link	181262787252368224		aburrido		
+link	19067114371296528391		aburrido		
+link	453225664220368441		aburrido		
+link	1017210748406132393		alguien en particular		
+link	19169518950221694		Ascenso		
+link	243323656220931849		Ascenso		
+link	26865668232028308		Ascenso		
+link	3125728580158968978		Ascenso		
+link	3168419819680229472		Ascenso		
+link	482221238553427621		Ascenso		
+link	544426173064017195		Ascenso		
+link	38865319624721933		asistirte		
+link	960093171791011760		asistirte		
+link	131073237262148994		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	14089223683213325181		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	16962279761447730546		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	1972016776411011169		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	21451285181381228436		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	217541376202017104		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	2526715549825330896		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	26861283662185222068		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	2755510150145648095		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	2796520462169792835		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	29947585813545140		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	321288900166658062		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	37519100327725468		bendición		the line offers the shrine/altar blessing service the topic explains, as core's twins 94511731628056774 and 18758287621369452 link it
+link	558424225295664992		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	76271290987613441		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	927837751890718691		bendición		the line is the shrine/altar blessing that cures disease, what the topic explains; the English misses it only through singular "blessing" against the plural id, as core's twin rows
+link	258388325186622241		Casa Indoril		
+link	30432205521981418689		Casa Indoril		
+link	14089223683213325181		Culto Imperial		
+link	1972016776411011169		Culto Imperial		
+link	21451285181381228436		Culto Imperial		
+link	217541376202017104		Culto Imperial		
+link	2526715549825330896		Culto Imperial		
+link	26861283662185222068		Culto Imperial		
+link	2755510150145648095		Culto Imperial		
+link	2796520462169792835		Culto Imperial		
+link	29947585813545140		Culto Imperial		
+link	321288900166658062		Culto Imperial		
+link	558424225295664992		Culto Imperial		
+link	76271290987613441		Culto Imperial		
+link	12526138981147514739		cura del vampirismo		
+link	1284248281501931197		cura del vampirismo		
+link	181262787252368224		Cyrodiil		
+link	254977646514525707		Cyrodiil		
+link	4795213401518216726		Cyrodiil		
+link	1017210748406132393		destino		
+link	258388325186622241		discutir		
+link	7318174252966716196		discutir		
+link	143604641694220470		en libertad		
+link	131073237262148994		enfermedad		
+link	16962279761447730546		enfermedad		
+link	18643197071595618411		enfermedad		
+link	23960306852297226956		enfermedad		
+link	24592210621622613828		enfermedad		
+link	25595229852616110497		enfermedad		
+link	294983240419129617		enfermedad		
+link	562779712173519454		enfermedad		
+link	14089223683213325181		enfermedad común		
+link	1972016776411011169		enfermedad común		
+link	21451285181381228436		enfermedad común		
+link	217541376202017104		enfermedad común		
+link	2526715549825330896		enfermedad común		
+link	26861283662185222068		enfermedad común		
+link	27115131712388029342		enfermedad común		
+link	2755510150145648095		enfermedad común		
+link	2796520462169792835		enfermedad común		
+link	29947585813545140		enfermedad común		
+link	31017300207222190		enfermedad común		
+link	321288900166658062		enfermedad común		
+link	37519100327725468		enfermedad común		
+link	558424225295664992		enfermedad común		
+link	562779712173519454		enfermedad común		
+link	76271290987613441		enfermedad común		
+link	927837751890718691		enfermedad común		
+link	18759163308015774		expiar		
+link	44254485203382639		expiar		
+link	1017210748406132393		Gremio de Magos		
+link	17236750446441682		Gremio de Magos		
+link	217543239067164497		Gremio de Magos		
+link	28540723687153349		Gremio de Magos		
+link	4588315011196119602		Gremio de Magos		
+link	837512318273229017		Gremio de Magos		
+link	8614122841354418207		Gremio de Magos		
+link	820882202400518218		guardia		
+link	1017210748406132393		guía del gremio		
+link	1767027474107445293		habla conmigo		"Talk to me after you finish your game": the English links Talk by the same words
+link	2252925483983030357		habla conmigo		the "Talk to me" of the English, as core's twin 2350315055279237208 carries it
+link	3938123333517478		habla conmigo		the "Talk to me" of the English, as core's twin 2350315055279237208 carries it
+link	230652631865030846		hacerme un favor		
+link	1706015857917326536		Hammerfell		
+link	314703398187627743		Hammerfell		
+link	32671191462527816039		Hammerfell		
+link	564722397738326569		Imperio		
+link	42375686405522		justicia		
+link	564722397738326569		las Manos		"you are the hands that complete the work of Almsivi": a figure for the Ordinators; the English links Hands by the same word
+link	1752317450252552625		Legión Imperial		
+link	6272311171863729375		Legión Imperial		
+link	10957189692594420484		ley		
+link	1184655812343521354		ley		
+link	12189206401735811476		ley		the guard names the law the player broke, as core's twin does
+link	1814219448987816705		ley		
+link	1829351091465728837		ley		
+link	184819323194579276		ley		
+link	1861034892501319009		ley		the guard names the law the player broke, as core's twin does
+link	23302316862025432400		ley		
+link	2514222652862128771		ley		
+link	285616190187823339		ley		
+link	3158515654236617330		ley		
+link	3227685753677472		ley		
+link	5198155112289826109		ley		
+link	564722397738326569		ley		
+link	803019715869423029		ley		the guard names the law the player broke, as core's twin does
+link	903780972523822457		ley		the guard names the law the player broke, as core's twin does
+link	1017210748406132393		lugar específico		
+link	1882299571765719376		mi oficio		
+link	25128259062890428036		mi oficio		
+link	34393067492546850		mi oficio		
+link	258388325186622241		misiones		
+link	30432205521981418689		misiones		
+link	12526138981147514739		Morrowind		
+link	1284248281501931197		Morrowind		
+link	190624720143409873		Morrowind		
+link	17236750446441682		nigromantes		
+link	217543239067164497		nigromantes		
+link	28540723687153349		nigromantes		
+link	4588315011196119602		nigromantes		
+link	837512318273229017		nigromantes		
+link	8614122841354418207		nigromantes		
+link	1165821086874326030		nuevo amigo		
+link	289405716281878642		nuevo amigo		
+link	29257310873051914831		obras		
+link	31719215792644121989		pequeño consejo		
+link	85256732614120183		pequeño consejo		
+link	131073237262148994		pociones		
+link	16962279761447730546		pociones		
+link	14089223683213325181		poción		
+link	1972016776411011169		poción		
+link	21451285181381228436		poción		
+link	217541376202017104		poción		
+link	2526715549825330896		poción		
+link	26861283662185222068		poción		
+link	2755510150145648095		poción		
+link	2796520462169792835		poción		
+link	29947585813545140		poción		
+link	321288900166658062		poción		
+link	37519100327725468		poción		
+link	558424225295664992		poción		
+link	76271290987613441		poción		
+link	927837751890718691		poción		
+link	1077643462881416426		precio a tu cabeza		
+link	1531718114171836309		precio a tu cabeza		
+link	1865024573874015510		precio a tu cabeza		
+link	19210287792320126932		precio a tu cabeza		
+link	1962816698254779249		precio a tu cabeza		
+link	2393112974307721810		precio a tu cabeza		
+link	2437319610206357484		precio a tu cabeza		
+link	453125990149095144		precio a tu cabeza		
+link	18759163308015774		preguntas		"no questions asked": the English links questions by the same idiom
+link	938014023952625258		preguntas		
+link	124618636957721544		reglas		
+link	13293134701507127035		reglas		an editor section label said only by the never-placed 'dialog placeholder' NPC; no player hears it
+link	2016023086185714298		reglas		an editor section label said only by the never-placed 'dialog placeholder' NPC; no player hears it
+link	4275187183138120838		Reino de Anvil		
+link	27757645965915335		Reino de Sutch		
+link	124618636957721544		Requisitos		
+link	1619729501220318132		rey Orgnum		
+link	130186746212331312		Roca Alta		
+link	19067114371296528391		Roca Alta		
+link	20627274402325011500		Roca Alta		
+link	131073237262148994		sanador		
+link	18643197071595618411		sanador		
+link	1972016776411011169		sanador		
+link	21451285181381228436		sanador		
+link	23960306852297226956		sanador		
+link	2526715549825330896		sanador		
+link	25595229852616110497		sanador		
+link	26861283662185222068		sanador		
+link	27115131712388029342		sanador		
+link	2755510150145648095		sanador		
+link	31017300207222190		sanador		
+link	37519100327725468		sanador		
+link	558424225295664992		sanador		
+link	562779712173519454		sanador		
+link	23960306852297226956		ser curado		
+link	27115131712388029342		ser curado		
+link	562779712173519454		ser curado		
+link	1017210748406132393		Servicios		
+link	14089223683213325181		Servicios		
+link	17236750446441682		Servicios		
+link	1972016776411011169		Servicios		
+link	21451285181381228436		Servicios		
+link	217541376202017104		Servicios		
+link	217543239067164497		Servicios		
+link	2526715549825330896		Servicios		
+link	26861283662185222068		Servicios		
+link	2755510150145648095		Servicios		
+link	2796520462169792835		Servicios		
+link	28540723687153349		Servicios		
+link	29947585813545140		Servicios		
+link	321288900166658062		Servicios		
+link	37519100327725468		Servicios		
+link	4588315011196119602		Servicios		
+link	558424225295664992		Servicios		
+link	76271290987613441		Servicios		
+link	837512318273229017		Servicios		
+link	8614122841354418207		Servicios		
+link	927837751890718691		Servicios		
+link	820882202400518218		Sindicato Ja-Natta		
+link	453225664220368441		Skyrim		
+link	6306146191761117695		Skyrim		
+link	84602319379866178		Skyrim		
+link	14040117642861019497		tareas		
+link	15055526423807944		tareas		
+link	2780019621600631219		tareas		
+link	31123106911905120286		tareas		
+link	42375686405522		tareas		
+link	564722397738326569		tareas		
+link	7318174252966716196		tareas		
+link	35889311285981296		te conozco		
+link	564722397738326569		Templo		
+link	3125728580158968978		trabajo		
+link	243323656220931849		trabajos		
+link	3168419819680229472		trabajos		
+link	172061026522945666		tradiciones de Morrowind		
+link	190624720143409873		tradiciones de Morrowind		
+link	284825762227311499		tradiciones de Morrowind		
+link	1165821086874326030		un favor		
+link	289405716281878642		un favor		
+link	120171277894011184		unirte a la Casa Indoril		
+link	882830549996226615		unirte a los ordenanzas		
+link	124618636957721544		unirte a los Sacerdotes Itinerantes		
+link	16367141162866122217		unirte al Gremio de Ladrones		
+link	4905230042499822129		unirte al Gremio de Ladrones		
+link	2241315388247592412		unirte al Gremio de Luchadores		
+link	323162754768425709		unirte al Gremio de Luchadores		
+link	23450194074111110		unirte al Gremio de Magos		
+link	2976411676174573398		unirte al Gremio de Magos		
+link	426815236786210324		unirte al Gremio de Magos		
+link	272511818107993728		unirte al Sindicato Ja-Natta		
+link	8694220702785615801		unirte al Sindicato Ja-Natta		
+link	2109731955268267615		vampiros		
+link	19169518950221694		órdenes		
+link	482221238553427621		órdenes		
+link	692210394142749675		últimos rumores		
+accident	14089223683213325181		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	1972016776411011169		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	21451285181381228436		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	217541376202017104		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	2526715549825330896		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	26861283662185222068		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	2755510150145648095		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	2796520462169792835		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	29947585813545140		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	321288900166658062		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	37519100327725468		enfermedad	enfermedades	
+accident	558424225295664992		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	76271290987613441		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	927837751890718691		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
+accident	30432205521981418689		ley	leyes	"Leyes Determinadas" names an Indoril doctrine; the English links law only through the start of "Laws"
+accident	619125262937015340		preguntas	preguntas	the verb preguntar, as core's twin 1421427949619953
+accident	120171277894011184		salud	saludos	
+accident	7318174252966716196		salud	saludos	
+accident	882830549996226615		salud	saludos	
+accident	23237123151370819919		suerte	suerte	"feeling lucky" at a game; the English links luck only through the start of "lucky"
+accident	12189206401735811476		trabajo	trabajo	forced labor (DEC-0064), as on core's twin 10464318192407517480
+accident	1861034892501319009		trabajo	trabajo	forced labor (DEC-0064), as on core's twin 10464318192407517480
+accident	803019715869423029		trabajo	trabajo	forced labor (DEC-0064), as on core's twin 10464318192407517480
+accident	903780972523822457		trabajo	trabajo	forced labor (DEC-0064), as on core's twin 10464318192407517480
+en-accident	15050237212913518591		bounty		keeps: English accident, the player's own bounty; the topic "bounty" answers only about the price on the trader Pemenie's head (quest MV_TraderAbandoned).
+en-accident	2149228548215143732		bounty		keeps: English accident, "bounty" here is the price on the player's own head; the topic "bounty" (ES "precio a su cabeza") answers only about the price on the trader Pemenie's head (quest MV_TraderAbandoned), as core's other bounty en-accident rows say.
+en-accident	2915180342959016167		bounty		keeps: English accident, the player's own bounty; the topic "bounty" answers only about the price on the trader Pemenie's head (quest MV_TraderAbandoned).
+en-accident	10957189692594420484		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	1184655812343521354		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the Hlaalu duty-givers' "let's talk business".
+en-accident	1814219448987816705		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	1829351091465728837		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	184819323194579276		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	23302316862025432400		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	2514222652862128771		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	285616190187823339		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	3158515654236617330		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	3227685753677472		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the Hlaalu duty-givers' "let's talk business".
+en-accident	5198155112289826109		business		keeps: English accident, "none of my business" is the idiom "no es asunto mío", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business"); core twin 89118641342614358 has the same row.
+en-accident	44254485203382639		Favor		"expect no favor from me" is favorable treatment, not the errand topic Favor; core's twins 21128152871371620819 and 32841880133803226 keep the same row.
+en-accident	23960306852297226956		know you		"Don't you know you're sick?": "know" with "you" as its object, not Blatta Hateria's "know you" topic
+en-accident	27115131712388029342		know you		keeps: English accident, "know" with "you" as its object; the topic "know you" is Blatta Hateria's fishing line.
+en-accident	1017210748406132393		need		keeps: English accident, "need" here is the ordinary verb ("Do you need services?"); the topic "need" is Sul-Matuul's Urshilaku answer about the proofs of the Nerevarine; core twin 785113791011226478 has the same row.
+en-accident	1077643462881416426		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	12297342026297991		need		"need" here is the verb; the topic answers Sul-Matuul's proofs of the Nerevarine, as core's twin rows say
+en-accident	1531718114171836309		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	1865024573874015510		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	19210287792320126932		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	1962816698254779249		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	20765862809719730		need		"need" here is the verb; the topic answers Sul-Matuul's proofs of the Nerevarine, as core's twin rows say
+en-accident	2393112974307721810		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	2437319610206357484		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	31017300207222190		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	453125990149095144		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	464918746237713546		need		"need" here is the verb; the topic answers Sul-Matuul's proofs of the Nerevarine, as core's twin rows say
+en-accident	562779712173519454		need		keeps: English accident, "need" is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the Nerevarine proofs.
+en-accident	882830549996226615		report		"something you would like to report" is reporting a crime to an Ordinator; the topic report is Falco's Bloodmoon dispatch to Carnius, and Tamriel_Data adds no line to it.
+en-accident	2157930784119908260		sacred		the general adjective "sacred" (the Order's armor); the topic "sacred" ("sagrado") is Graring's account of the Skaal's holy Stalhrim, as on core's twin 7532245362007625229
+en-accident	564722397738326569		sacred		"sacred duties" and "sacred armor" are adjectives, not Bloodmoon's Skaal topic; Spanish "sagradas"/"sagrada" do not start with "sagrado"
+en-accident	24592210621622613828		seen anything		"I have never seen anything like them" is the plain verb about the symptoms, not the Bloodmoon "seen anything" topic
+en-accident	294983240419129617		seen anything		"I have never seen anything like them" is the plain verb about the symptoms, not the Bloodmoon "seen anything" topic
+en-accident	12189206401735811476		surrender		"surrender your stolen goods" is handing them over, not yielding: the topic "surrender" ("rendición") is Dagoth Vemyn's duel topic, as on core's twin 10464318192407517480
+en-accident	1861034892501319009		surrender		"surrender your stolen goods" is handing them over, not yielding: the topic "surrender" ("rendición") is Dagoth Vemyn's duel topic, as on core's twin 10464318192407517480
+en-accident	803019715869423029		surrender		"surrender your stolen goods" is handing them over, not yielding: the topic "surrender" ("rendición") is Dagoth Vemyn's duel topic, as on core's twin 10464318192407517480
+en-accident	903780972523822457		surrender		"surrender your stolen goods" is handing them over, not yielding: the topic "surrender" ("rendición") is Dagoth Vemyn's duel topic, as on core's twin 10464318192407517480
+en-accident	1273819125256474278		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
+en-accident	127922610759513651		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	1415926049919322012		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	15495284102126717598		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	1706015857917326536		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	171125046121429602		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	172061026522945666		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	181262787252368224		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	18759163308015774		Talk		"talk to a Taskmaster" is the plain verb, not the Talk topic
+en-accident	1882299571765719376		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	19067114371296528391		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	20627274402325011500		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	209574537144798475		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
+en-accident	225416793230857399		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
+en-accident	2305411705227179300		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	230652631865030846		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	2439824724104622941		Talk		English accident: the ordinary verb "talk" (speak with someone), as core's twin; topic Talk is the Ashlander camp topic
+en-accident	25128259062890428036		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	254977646514525707		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	25595229852616110497		Talk		"no one is going to talk to you" is the plain verb, not the Talk topic
+en-accident	28234297131477811651		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
+en-accident	284825762227311499		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	28541223831061528562		Talk		keeps: English accident, the ordinary verb "talk" (speak with someone); topic Talk is the Ashlander camp topic; core twin 185430971194412906 has the same row.
+en-accident	3025117993169716614		Talk		keeps: English accident, the ordinary verb "talk" (speak with someone); topic Talk is the Ashlander camp topic; core twin 283238755243816603 has the same row.
+en-accident	31017300207222190		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
+en-accident	32671191462527816039		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	34393067492546850		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	453225664220368441		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	55674303149804982		Talk		keeps: English accident, "talk" is the ordinary verb; the topic "Talk" is the Urshilaku camp's audience topic.
+en-accident	61871506622830		Talk		"Talk to %Name after you finish" is the plain verb, not the Talk topic
+en-accident	84602319379866178		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	85256732614120183		Talk		ordinary verb "talk"/"hablar"; the topic Talk ("habla conmigo") is the Urshilaku Ashlanders' leave to speak with Sul-Matuul or Nibani Maesa, as core's twin rows say
+en-accident	1647727759250776079		work		"work to become the person you would be proud to be" is the plain verb, not the job topic
+en-accident	287751795357827889		work		English accident: "work at it" as make an effort, as core's twin
+en-accident	2915180342959016167		work		keeps: English accident, "keep up the good work" is the idiom "sigue así"; the topic "work" is a Telvanni job payoff.
+en-accident	564722397738326569		work		"the work of Almsivi" is the gods' divine work, said "su obra", not the job topic
+en-accident	2924256871778917218		works		"you know how this works" is the plain verb, how the coffer functions; not the works topic
+en-drop	30432205521981418689		faith		core's Spanish id is "fe verdadera" (core's * en-drop row); here faith is one of the two Indoril Laws, said "la fe", and adding "verdadera" would change the doctrine the line states
