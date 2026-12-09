@@ -94,8 +94,8 @@ lines of those topics are translated. "pilgrimage" takes
 "peregrinaje" in the mod layers (TOOL-0730). For TR: its line
 6398485168604393 ("access your accounts"), still English, marks
 `@tus cuentas#` with a `.top` row for TD's "tu cuenta" when translated.
-TD's names are done, save its activator chunks, and so are Mainland's
-(RUN-A430 to RUN-A437). TD's 44 `lint` names wait.
+C14's names are done across the chain: TD's, Mainland's and Factions'
+(RUN-A430 to RUN-A437, RUN-A470, RUN-A471). TD's 44 `lint` names wait.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
 headline; her lines follow. Almalexia's is a woman too: lines
 108225223843320129 and 8333139441512538 take "la archimaga"; the
@@ -127,10 +127,7 @@ link rows of Factions' 6591144992537117246, its female twin and
 28489239331556417029. TD's and Factions' Brown Books share
 their Spanish: edit both. TD's cells and
 regions are applied (RUN-A469).
-Next: TD's activator chunks (the two Rift Pass signs "Paso de la
-Grieta", term `rift-hold.place`) and Factions' four names
-(a door, three marker activators). Later passes
-follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
+Next: later passes follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
 Blades "Cuchillas Vyper"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
 

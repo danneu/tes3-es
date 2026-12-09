@@ -572,7 +572,7 @@ release folder names may change before the first draft.
     layer's chain, so PfP and Mainland could together let one NPC answer
     both halves of a split while each passes alone.
 - [x] C13. feat(mods): re-pin against the outgoing English
-- [ ] C14. Names, terms and topic registries settled from TD to Factions
+- [x] C14. Names, terms and topic registries settled from TD to Factions
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [x] C15. Cell names settled across the chain
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
