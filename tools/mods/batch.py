@@ -1588,9 +1588,11 @@ def write_all(state: Loaded, batches: Sequence[Judged],
     """Write the judged `batches` into the layer's files, each file once:
     the store, the format-reviewed rows the plans spend, the `names` rows
     and the layer's links.tsv, whose rows are judged again over every
-    batch's rewrites unless `links` is that judgment. Returns each batch's
-    summary line; refuses (ValueError) before writing when the links fail
-    together."""
+    batch's rewrites unless `links` is that judgment. A `names` row it
+    writes deletes each descendant layer's row of the key that now repeats
+    it (tools/mods/names.py#prune_below). Returns each batch's output: a
+    line per such row its keys deleted, then its summary line; refuses
+    (ValueError) before writing when the links fail together."""
     layout, layer, made = state.layout, state.layer, state.made
     rewrites = [rewrite for batch in batches for rewrite in batch.rewrites]
     if links is None and rewrites:
@@ -1604,13 +1606,22 @@ def write_all(state: Loaded, batches: Sequence[Judged],
         edits.update(batch.edits)
     write(layout, layer, state.store, plan)
     mod_store.drop_reviews(layout, layer, spent_reviews(made, plan))
+    pruned: list[mod_names.Pruned] = []
+    unread = ''
     if edits:
         mod_names.update(layout, layer, edits)
+        try:
+            pruned = mod_names.prune_below(layout, layer, lambda: state.maps.core_names,
+                                           set(edits))
+        except mod_names.NamesError as error:
+            unread = f'{mod_names.PRUNED.strip()} nothing below {layer}: {error}\n'
     if links and (links.added or links.dropped):
         linkmap.write_map(links.path, links.rows, layered=True)
-    return [f'batch apply: {len({found.where.key for _i, found, _r in batch.plan})} records in '
+    return [(unread if number == 0 else '')
+            + ''.join(row.line() + '\n' for row in pruned if row.row.key in batch.edits)
+            + f'batch apply: {len({found.where.key for _i, found, _r in batch.plan})} records in '
             f'the store of {layer}, {batch.noops} no-ops, {batch.failed} warnings, '
-            f'{batch.counts}' for batch in batches]
+            f'{batch.counts}' for number, batch in enumerate(batches)]
 
 
 def assess(items: list[Any], state: Loaded, args: argparse.Namespace,

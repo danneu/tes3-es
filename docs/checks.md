@@ -817,7 +817,11 @@ from what an ancestor or core gives, and an own entry on a name with no
 `_note` that says other than its record would without it (its partner's
 Spanish, else the shared source; tools/mods/names.py, TOOL-0649). A batch
 writes such a name as the row, from one item per name and kind, and a
-record that must differ as an own entry with its reason (TOOL-0659). A
+record that must differ as an own entry with its reason (TOOL-0659). Its
+apply deletes each descendant's row that now repeats a row it wrote and
+prints a `names: pruned` line per row; a row that repeats for any other
+reason goes with `python3 -m tools.mods.generate prune --layer ID`, and
+one that departs needs its note (TOOL-0746). A
 row whose note starts `unseen:` keeps a developer's name no player sees in
 English: no text gate reads it, and the build stops when a record that
 shows it, or a holder of one, stands in the layer's or an ancestor's cells

@@ -87,7 +87,8 @@ the records alone name them as the English mod (tools/layout.py#Layer.mod).
 
 Usage: python3 -m tools.mods.generate build --layer ID
        python3 -m tools.mods.generate prune --layer ID   (deletes the store's
-           entries, verdict rows and split rows of inherited strings, `prune`)
+           entries, verdict rows and split rows of inherited strings, and
+           the `names` rows that repeat what an ancestor or core gives, `prune`)
 """
 from __future__ import annotations
 
@@ -2214,12 +2215,14 @@ class Pruned:
     """What `prune` deleted: the own fields, the records left owning
     nothing, the verdict rows, the redundant `split` and `unsplit` rows,
     and the notes of the records it changed that still own something, which
-    a reader checks still fit."""
+    a reader checks still fit; and the `names` rows that repeated what
+    gives their Spanish without them."""
     fields: list[str] = field(default_factory=list)
     records: list[str] = field(default_factory=list)
     verdicts: list[str] = field(default_factory=list)
     kept_notes: list[str] = field(default_factory=list)
     splits: list[str] = field(default_factory=list)
+    names: list[mod_names.Pruned] = field(default_factory=list)
 
 
 def prune(layout: Tree, layer: str) -> Pruned:
@@ -2229,19 +2232,28 @@ def prune(layout: Tree, layer: str) -> Pruned:
     lines, the layer's player-sex verdict rows of inherited lines, whose
     verdict is their donors' (tools/checks/player_sex_scan.py#mod_scan), and
     each `split` row on a line its donors split already and `unsplit` row on
-    one its donors keep whole (`Generator.redundant_splits`). Literals, the entries an `own-text` row
+    one its donors keep whole (`Generator.redundant_splits`). First, the
+    layer's `names` rows that repeat what an ancestor's row or core gives
+    (tools/mods/names.py#prune), which the build reads. Literals, the entries an `own-text` row
     keeps and a `full-slots` verdict, which a line kept whole needs of its
     own, are not redundant, so they stay. A second run finds nothing. A
     build that fails before it checks the store raises GenerateError."""
     from tools.checks import player_sex_review as review  # noqa: E402
     name = layout.layer(layer).id
-    gen = Generator(layout, name)
+    # What can fail to load loads first, so a refusal has pruned nothing.
+    maps = Maps(layout, name)
+    source, store = mod_source.load(layout, name), mod_store.read(layout, name)
+    try:
+        pruned = mod_names.prune(layout, name, lambda: maps.core_names)
+    except mod_names.NamesError as error:
+        raise GenerateError(str(error)) from error
+    gen = Generator(layout, name, maps=maps, source=source, store=store)
     try:
         gen.run()
     except GenerateError:
-        if not gen.texts.redundant and not gen.redundant_splits:
+        if not gen.texts.redundant and not gen.redundant_splits and not pruned:
             raise
-    out = Pruned()
+    out = Pruned(names=pruned)
     store = gen.texts.store
     by_key: dict[Key, Record] = {}
     for _path, topic, rec in store.records:
@@ -2308,9 +2320,12 @@ def prune_main(layout: Tree, layer: str) -> int:
         return 1
     for note in done.kept_notes:
         print(f'prune: kept the note of {note}')
+    for row in done.names:
+        print(row.line())
     print(f'prune: {len(done.fields)} own fields of inherited strings, {len(done.records)} '
           f'records left owning nothing, {len(done.verdicts)} verdict rows of inherited lines, '
-          f'{len(done.splits)} split or unsplit rows its donors make')
+          f'{len(done.splits)} split or unsplit rows its donors make, '
+          f'{len(done.names)} names rows that repeat what gives them')
     return 0
 
 

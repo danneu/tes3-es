@@ -69,8 +69,11 @@ so a person re-reads them at each pin of the set (docs/DEVELOPMENT.md#commands).
 tools/mods/batch.py. The English keeps any space at its ends, as the
 record spells it; the other columns are stripped. `table_problems`
 holds the layer's rows to the source, a fault even in a draft: a kind
-that names no object, a key twice, a row no record takes, one that repeats what the next source gives, and one that departs from it
-with no note. `entry_problems` holds the layer's own entries on names to
+that names no object, a key twice, a row no record takes, one that repeats what the next source gives (`Names.repeats`), and one that departs from it
+with no note. A repeat needs no judgment, so the tools delete it: `batch
+apply` the descendants' rows on the keys it writes (`prune_below`), and
+`python3 -m tools.mods.generate prune` the layer's own (`prune`). A row
+whose Spanish differs stays, held to the note rule. `entry_problems` holds the layer's own entries on names to
 the rule: an entry with no `_note` must say what its record would take
 without it (its partner's Spanish while their English is the same, else
 the shared source), and two such entries with neither must agree.
@@ -78,7 +81,7 @@ the shared source), and two such entries with neither must agree.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -114,6 +117,9 @@ RENDERINGS = 'name row needed: core gives the name more than one Spanish'
 CORE = 'core'
 # The note prefix of a row that keeps a name no player sees in English.
 UNSEEN = 'unseen:'
+# How a line about a row `prune` deleted begins (`Pruned.line`);
+# tools/runs/run_loop.py#finish shows these lines of an apply.
+PRUNED = 'names: pruned '
 # How the console-only test cells of Tamriel_Data and its children begin
 # (T_Test_HF, T_Test_PC, ...), folded; no door leads into them.
 TEST_CELLS = 't_test'
@@ -210,13 +216,14 @@ class Table:
     rows: list[Row] = field(default_factory=list)
     by_key: dict[Key, Row] = field(default_factory=dict)
     faults: list[str] = field(default_factory=list)
+    layer: str = ''
 
 
 def read(layout: Tree, layer: str) -> Table:
     """The layer's rows; a missing file has none. The header line names the
     columns; every field but the note is required."""
     path = layout.place(layer, 'names')
-    table = Table(path)
+    table = Table(path, layer=layout.layer(layer).id)
     if not path.is_file():
         return table
     header = '# ' + '\t'.join(COLUMNS)
@@ -358,12 +365,38 @@ class Names:
         """Note one own entry the build used on a name."""
         self.entries.append(Entry(key, spanish, noted, where, partner))
 
+    def judged(self) -> list[Row]:
+        """The layer's rows the rules hold: of a kind, and the first of
+        their key (a second is a fault of `read`)."""
+        return [row for row in self.own.rows
+                if row.kind in KINDS and self.own.by_key.get(row.key) is row]
+
+    def repeats(self, keys: Collection[Key] | None = None) -> list[tuple[Row, Found]]:
+        """The layer's rows (of `keys`, if given) whose Spanish the sources
+        after them give already (`below`), each with what gives it. The
+        build refuses them (`table_problems`); `prune` deletes them. A
+        name core renders two ways repeats nothing: the row settles it."""
+        out: list[tuple[Row, Found]] = []
+        for row in self.judged():
+            if keys is not None and row.key not in keys:
+                continue
+            try:
+                found = self.below(row.key)
+            except MapError:
+                continue
+            if found is not None and found.spanish == row.spanish:
+                out.append((row, found))
+        return out
+
+    def giver(self, key: Key) -> str:
+        """The layer whose row `below` reads for `key`, else `core`."""
+        return next((table.layer for table in self.ancestors if key in table.by_key), CORE)
+
     def table_problems(self) -> list[str]:
         """The faults of the layer's own rows (module doc)."""
         out = list(self.own.faults)
-        for row in self.own.rows:
-            if row.kind not in KINDS or self.own.by_key.get(row.key) is not row:
-                continue
+        repeated = {id(row): found for row, found in self.repeats()}
+        for row in self.judged():
             shown = f'{row.where}: {row.kind} {row.english!r}'
             if row.unseen and row.spanish != row.english.strip():
                 out.append(f'{shown}: an {UNSEEN!r} row keeps the English, so its spanish is '
@@ -372,7 +405,8 @@ class Names:
                 found = self.below(row.key)
             except MapError:
                 found = None  # core's two renderings: the row settles them
-            if found is not None and found.spanish == row.spanish:
+            if id(row) in repeated:
+                found = repeated[id(row)]
                 out.append(f'{shown}: {found.where} gives {found.spanish!r} already; '
                            'delete the row')
             elif found is not None and not row.note:
@@ -505,6 +539,48 @@ class Names:
                        + ': delete the row, so a batch translates the name, or give the '
                        'record its own Spanish')
         return out + script_problems(source, carries, kept)
+
+
+@dataclass(frozen=True)
+class Pruned:
+    """A row `prune` deleted from `layer`'s table, and what gives its
+    Spanish without it: `giver`'s row at `found.where`, or core."""
+    layer: str
+    row: Row
+    found: Found
+    giver: str
+
+    def line(self) -> str:
+        """One line a commit body can cite: the row deleted and its giver."""
+        given = self.giver if self.giver == CORE else f'{self.giver}/{self.found.where}'
+        return (f'{PRUNED}{self.layer}/{self.row.where}: {self.row.kind} '
+                f'{self.row.english!r}: {given} gives {self.row.spanish!r} already')
+
+
+def prune(layout: Tree, layer: str, core: Callable[[], dict[Key, frozenset[str]]],
+          keys: Collection[Key] | None = None) -> list[Pruned]:
+    """Delete the layer's rows (of `keys`, if given) that repeat what the
+    sources after them give (`Names.repeats`, the build's own test), and
+    return them. A row whose Spanish differs stays. NamesError when the
+    layer's table does not read."""
+    names = Names(layout, layer, core)
+    found = names.repeats(keys)
+    if found:
+        update(layout, layer, {row.key: None for row, _found in found})
+    return [Pruned(names.own.layer, row, given, names.giver(row.key)) for row, given in found]
+
+
+def prune_below(layout: Tree, layer: str, core: Callable[[], dict[Key, frozenset[str]]],
+                keys: Collection[Key]) -> list[Pruned]:
+    """`prune` each layer below `layer` on `keys`, the rows `layer` just
+    changed, parents first: a grandchild is judged against the rows its
+    parent keeps, so a row that repeats a pruned one goes too."""
+    out: list[Pruned] = []
+    if not keys:
+        return out
+    for child in layout.descendants(layer):
+        out += prune(layout, child.id, core, keys)
+    return out
 
 
 def mesh_key(mesh: object) -> str:

@@ -60,7 +60,9 @@ so no apply drops them: `finish` is the one way to apply such a file. It finds:
   body line with the run's counts (`commit_draft`). The token is `--run`,
   else the next number after every run id git log holds (`next_run_id`),
   so `git log --grep RUN-A###` finds the run (plan/261022-1259/D9)
-With `--apply` it also applies each verified file (one `apply-each`), writes the verdicts into
+With `--apply` it also applies each verified file (one `apply-each`), prints
+each descendant layer's `names` row the apply deleted as a repeat of a row it
+wrote (tools/mods/names.py#prune_below), for the commit body, writes the verdicts into
 player-sex-reviewed.tsv (`player_sex_review run`, hashed on the lines as
 applied; a twin verdict makes its line a candidate of the next player-sex
 run), accepts the run's draft player-sex pairs and the accepted pairs
@@ -1010,8 +1012,14 @@ def finish(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         print(f'run-loop: apply failed on {(failed or stopped)[0]}; already written: '
               + (', '.join(applied) or 'none'), file=sys.stderr)
         return 1
+    from tools.mods.names import PRUNED
     for c in ready:
-        print(f'{c.verified}: ' + (found[c.verified].out.strip().splitlines() or [''])[-1])
+        said = found[c.verified].out.strip().splitlines() or ['']
+        # The descendants' name rows the apply deleted, for the commit body.
+        for line in said:
+            if line.startswith(PRUNED):
+                print(line)
+        print(f'{c.verified}: ' + said[-1])
     if verdicts:
         step('writing the player-sex verdicts')
         proc = runner(review_cmd(str(judged.relative_to(root)), name, layer, False))

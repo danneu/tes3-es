@@ -193,7 +193,9 @@ A pass that edits many records against a written spec runs on
    table key at once, then the rest one by one (TOOL-0690). Its cell
    chunks, in the dry run as before the real writes, are each judged
    against the rows the ones before would leave, so a split across
-   chunks fails the dry run (TOOL-0694).
+   chunks fails the dry run (TOOL-0694). Its `names` rows delete each
+   descendant layer's row that now repeats one; finish prints a
+   `names: pruned` line per row, for the commit body to cite (TOOL-0746).
    A run by the unit plan then says which of its units are finished,
    and fails if it took all their chunks and one still needs Spanish
    (TOOL-0716).

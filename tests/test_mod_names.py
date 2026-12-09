@@ -910,6 +910,79 @@ class ChainTests(test_mod_chain.Chain):
         self.assertIn('1 no-ops', stdout.getvalue())
         self.assertFalse(self.tree.place('tr', 'names').exists())
 
+    def apply_td_barrel(self, spanish: str) -> str:
+        """Apply TD's new answer for its "Barrel" name, which its row gave
+        as "Cuba" before; the apply's output."""
+        write(self.tree.place('td', 'names'), HEADER + 'Container\tBarrel\tCuba\t\n')
+        rows = [{'key': 'Container:td_barrel', 'field': 'name', 'english': 'Barrel'}]
+        out = self.root / 'batch.json'
+        with patch('tools.terms.glossary.term_reasons', lambda *_a: []), \
+                contextlib.redirect_stdout(io.StringIO()):
+            mod_batch.extract_items(self.tree, 'td', rows, out, None)
+        [item] = json.loads(out.read_text())
+        answer = self.root / 'batch.out.json'
+        answer.write_text(json.dumps([{**{k: item[k] for k in ('type', 'id', 'field', 'meta')},
+                                       'es_new': spanish}]))
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            code = core_batch.main(['apply', str(answer), '--layer', 'td'])
+        self.assertEqual(code, 0, stdout.getvalue())
+        self.assertEqual(self.tree.place('td', 'names').read_text(),
+                         HEADER + f'Container\tBarrel\t{spanish}\t\n')
+        return stdout.getvalue()
+
+    def test_an_apply_deletes_the_descendants_rows_that_now_repeat_its_row(self) -> None:
+        """Why it exists: a TD apply of 755 names left 79 TR rows that
+        repeated them, each a build failure deleted by hand."""
+        self.tr('Container\tBarrel\tBarril\tTR names it before TD does\n'
+                'Container\tCrate\tCajón\tTR\'s crates are drawers\n')
+        write(self.tree.place('fa', 'names'), HEADER + 'Container\tBarrel\tBarril\t\n')
+        said = self.apply_td_barrel('Barril')
+        # Fa's row repeated TR's and now repeats TD's: parents go first.
+        self.assertIn(f"{names.PRUNED}tr/names.tsv:2: Container 'Barrel': "
+                      "td/names.tsv:2 gives 'Barril' already\n", said)
+        self.assertIn(f"{names.PRUNED}fa/names.tsv:2: Container 'Barrel': "
+                      "td/names.tsv:2 gives 'Barril' already\n", said)
+        self.assertTrue(said.rstrip().splitlines()[-1].startswith('batch apply: '))
+        # A key the apply did not write stays, as does every other line.
+        self.assertEqual(self.tree.place('tr', 'names').read_text(),
+                         HEADER + 'Container\tCrate\tCajón\tTR\'s crates are drawers\n')
+        self.assertEqual(self.tree.place('fa', 'names').read_text(), HEADER)
+
+    def test_an_apply_keeps_a_descendant_row_whose_spanish_differs(self) -> None:
+        tr_rows = HEADER + 'Container\tBarrel\tTonel\tTR\'s barrels are tuns\n'
+        fa_rows = HEADER + 'Container\tBarrel\tBarril\tFa\'s are barrels again\n'
+        self.tr(tr_rows.removeprefix(HEADER))
+        write(self.tree.place('fa', 'names'), fa_rows)
+        # Fa's row repeats TD's new one, but Fa reads TR's row first.
+        said = self.apply_td_barrel('Barril')
+        self.assertNotIn(names.PRUNED, said)
+        self.assertEqual(self.tree.place('tr', 'names').read_text(), tr_rows)
+        self.assertEqual(self.tree.place('fa', 'names').read_text(), fa_rows)
+
+    def test_prune_deletes_the_layer_s_rows_the_build_refuses_as_repeats(self) -> None:
+        """`generate prune` uses the build's test: a row that repeats an
+        ancestor's row or core goes; one that departs stays."""
+        self.tr('Container\tBarrel\tBarril\t\nContainer\tCrate\tCaja\t\n'
+                'Container\tChest\tArca\tcore says it two ways\n')
+        self.build('td')
+        with self.assertRaises(generate.GenerateError) as raised:
+            generate.Generator(self.tree, 'tr').run()
+        refused = str(raised.exception)
+        self.assertIn("names.tsv:2 gives 'Barril' already; delete the row", refused)
+        self.assertIn("core gives 'Caja' already; delete the row", refused)
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(io.StringIO()):
+            code = generate.main(['prune', '--layer', 'tr'])
+        self.assertEqual(code, 0)
+        self.assertIn(f"{names.PRUNED}tr/names.tsv:2: Container 'Barrel': "
+                      "td/names.tsv:2 gives 'Barril' already\n", stdout.getvalue())
+        self.assertIn(f"{names.PRUNED}tr/names.tsv:3: Container 'Crate': "
+                      "core gives 'Caja' already\n", stdout.getvalue())
+        self.assertIn('2 names rows that repeat what gives them', stdout.getvalue())
+        self.assertEqual(self.tree.place('tr', 'names').read_text(),
+                         HEADER + 'Container\tChest\tArca\tcore says it two ways\n')
+
     def test_a_name_item_shows_the_names_its_chain_applied_that_it_builds_on(self) -> None:
         """Why it exists: C14's wave 4 needed wave 3's "Mariposa nube" for
         "Cloud Butterfly Wing", and its prep copied a list into the brief by

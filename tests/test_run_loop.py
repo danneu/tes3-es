@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from fixture_layers import isolated_git_env
 from tools.layout import tree
+from tools.mods.names import PRUNED
 from tools.runs import run_loop as rl
 
 ROOT_LAYER = tree().layer().id
@@ -44,6 +45,8 @@ class FakeRunner:
         # A mod layer's apply writes the files no other touches together, so
         # a failing file need not stop the ones after it (tools/edit/batch.py#apply_all).
         self.keeps_going = False
+        # A real apply's output by file, else one summary line.
+        self.apply_out: dict[str, str] = {}
 
     def __call__(self, cmd: list[str]) -> rl.Proc:
         self.calls.append(cmd)
@@ -70,7 +73,8 @@ class FakeRunner:
                 one = self.dry.get(verified, rl.Proc(0, DRY.format(1, 0), ''))
             else:
                 code = self.apply_code.get(verified, 0)
-                one = rl.Proc(code, 'batch apply: 1 records in 1 files\n', 'boom\n' if code else '')
+                one = rl.Proc(code, self.apply_out.get(verified, 'batch apply: 1 records in 1 files\n'),
+                              'boom\n' if code else '')
             out += (f'batch apply-each: begin {verified}\n{one.out}{one.err}'
                     f'batch apply-each: end {verified} exit {one.code}\n')
             failed = failed or one.code != 0
@@ -485,6 +489,16 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn(f'apply failed on {first}; already written: '
                       'tmp/batches/mw-mq-05.000.verified.json', err)
+
+    def test_apply_shows_the_descendants_name_rows_it_deleted(self) -> None:
+        self.ready()
+        first = self.chunks[0].replace('.json', '.verified.json')
+        pruned = (f"{PRUNED}tr/names.tsv:2: Container 'Barrel': td/names.tsv:2 gives "
+                  "'Barril' already")
+        self.runner.apply_out[first] = f'{pruned}\nbatch apply: 1 records in 1 files\n'
+        code, out, _err = self.finish('--apply')
+        self.assertEqual(code, 0)
+        self.assertIn(f'{pruned}\n{first}: batch apply: 1 records in 1 files\n', out)
 
     def test_commit_draft_from_journal_and_dry_runs(self) -> None:
         self.ready(disputed=1)

@@ -2388,3 +2388,11 @@ Rule: `tools/video/build.py#build` takes the shared cache or what finds it (`too
 Why: since TOOL-0729, every core `build` started git, which `tools/checks/cache.py#SPAWNS` does not allow for it, so the check cache never stored the build. Every `just check-quick` of every layer rebuilt core, about 50 s on a quiet machine, and the checks that wait for the build waited too.
 
 Rejected: allowing git for `build` in SPAWNS with the shared root as a declared input (any later git call in the build would pass unseen).
+
+## TOOL-0746. An apply deletes the descendants' `names` rows that now repeat its own (2026-12-09)
+
+Rule: When `batch apply` writes a mod layer's `names` rows, it deletes each descendant's row of a written key that now repeats what gives it (`tools/mods/names.py#prune_below`), parents first. Each deletion prints a `names: pruned` line, which `just run finish` shows for the commit body. A row whose Spanish differs stays. `python3 -m tools.mods.generate prune` deletes a layer's own repeats on any key. Both use the build's test (`Names.repeats`).
+
+Why: A TD apply of 755 names left 79 TR rows that repeated them. Each failed TR's build until someone checked the texts with a script and deleted the rows by hand. Every TD run that overlaps Mainland's names would do it again.
+
+Rejected: a second duplicate test (the apply and the build could disagree); one rule per table (only `names` holds a child's row against an ancestor's value; `cell-names` refuses a key another layer holds whatever its value).
