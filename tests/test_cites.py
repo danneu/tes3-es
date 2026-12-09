@@ -227,6 +227,13 @@ class GateTreeTest(unittest.TestCase):
                           f'cites: {rel(self.tree.place("core", "terms"))}:1 dead DEC-0002',
                           'cites: tools/a.py:1 old TOOLING 9'])
 
+    def test_each_record_note_keeps_its_own_line_number(self) -> None:
+        text = '[{\n  "_note": "a"\n}, {\n\n  "text": "x",\n  "_note": "b"\n}]\n  "_x": 1\n'
+        self.assertEqual(cites.notes(text), [(2, '  "_note": "a"'), (6, '  "_note": "b"'),
+                                             (8, '  "_x": 1')])
+        self.assertEqual(cites.notes('"_a"\n'), [(1, '"_a"')])
+        self.assertEqual(cites.notes('{}\n'), [])
+
     def test_a_tables_note_column_is_checked_for_sub_items(self) -> None:
         """PO13: a note of a layer table cites a Rule item that exists."""
         self.put(self.tree.doc('decisions'), '## DEC-0001. One\n\nRule: (1) A. (2) B.\n')

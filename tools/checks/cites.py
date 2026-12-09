@@ -228,8 +228,16 @@ NOTE_LINE = re.compile(r'^[ \t]*"_.*$', re.MULTILINE)
 
 
 def notes(text: str) -> list[tuple[int, str]]:
-    """(line number, line) for each `_`-keyed line of a plugin file."""
-    return [(text.count('\n', 0, m.start()) + 1, m.group(0)) for m in NOTE_LINE.finditer(text)]
+    """(line number, line) for each `_`-keyed line of a plugin file. Lines
+    are counted on from the last match: counting from the start each time
+    made a large plugin file quadratic."""
+    found: list[tuple[int, str]] = []
+    at, number = 0, 1
+    for m in NOTE_LINE.finditer(text):
+        number += text.count('\n', at, m.start())
+        at = m.start()
+        found.append((number, m.group(0)))
+    return found
 
 
 def live_files(layout: Tree, files: list[str]) -> dict[str, str]:

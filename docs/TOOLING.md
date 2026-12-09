@@ -2380,3 +2380,11 @@ Rule: Before the apply, `player_sex_review run` passes an entry whose twin id `<
 Why: A mod layer emits a `split` row's halves only once the twin has text (`tools/mods/generate.py#Generator.own_split`). So ps-td-1-999's dry run found none of its 530 twins and refused the list. Core's twins exist before a run (`player_sex split`), so they never hit this.
 
 Rejected: dropping the twins from `run finish`'s list (the after-apply step would no longer prove they were built); a verdict row per twin (the scan sorts a PcSex line as split and reads none).
+
+## TOOL-0745. A build whose videos all hold starts no git (2026-12-09, extends TOOL-0729)
+
+Rule: `tools/video/build.py#build` takes the shared cache or what finds it (`tools/layout.py#Tree.shared`) and asks for it only when a video is not kept. Finding it runs `git rev-parse`, so a build whose videos all hold starts no git.
+
+Why: since TOOL-0729, every core `build` started git, which `tools/checks/cache.py#SPAWNS` does not allow for it, so the check cache never stored the build. Every `just check-quick` of every layer rebuilt core, about 50 s on a quiet machine, and the checks that wait for the build waited too.
+
+Rejected: allowing git for `build` in SPAWNS with the shared root as a declared input (any later git call in the build would pass unseen).

@@ -215,6 +215,19 @@ class ReuseTest(Fixture):
         self.assertEqual(self.run_build(), ([], [], ["intro.bik"], []))
         self.assertEqual((self.stem.call_count, self.encode.call_count), (1, 1))
 
+    def test_a_build_that_keeps_every_video_never_asks_where_the_shared_cache_is(self) -> None:
+        # Finding the cache runs git, which would keep the check cache from
+        # reusing the build (tools/checks/cache.py#SPAWNS).
+        where = mock.Mock(return_value=self.cache)
+        run = lambda: build.build(self.part, self.originals, self.out, where,  # noqa: E731
+                                  make_stem=self.stem, encode=self.encode,
+                                  length=lambda path: 3.0 if path.suffix == ".bik" else 0.1,
+                                  tool=lambda: self.tool)
+        self.assertEqual(run(), (["intro.bik"], [], [], []))
+        self.assertEqual(where.call_count, 1)
+        self.assertEqual(run(), ([], [], ["intro.bik"], []))
+        self.assertEqual(where.call_count, 1)
+
     def test_another_checkout_copies_the_made_video_from_the_shared_cache(self) -> None:
         self.run_build()
         other = self.root / "other-out"

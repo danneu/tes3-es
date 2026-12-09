@@ -249,14 +249,23 @@ def overruns(video: Video, length: Callable[[Path], float] = probe_duration) -> 
     return out
 
 
-def build(part: Path, video_root: Path | None, out: Path, cache: Path,
+def build(part: Path, video_root: Path | None, out: Path, cache: Path | Callable[[], Path],
           make_stem: StemMaker | None = None, encode: Encoder | None = None,
           length: Callable[[Path], float] = probe_duration,
           tool: Callable[[], str] = ffmpeg_identity) -> Outcome:
     """Bring `out/Video` to exactly the qualifying videos (module doc);
     return the names built, copied from the cache, kept and removed.
-    `cache` is the shared cache (tools/layout.py#Tree.shared)."""
-    make_stem = make_stem or demucs_stems(cache)
+    `cache` is the shared cache (tools/layout.py#Tree.shared), or what
+    finds it, asked only when a video is not kept: finding it runs git,
+    which a build whose videos all hold must not start, or the check
+    cache could not reuse it (tools/checks/cache.py#SPAWNS)."""
+    found: list[Path] = []
+
+    def shared() -> Path:
+        if not found:
+            found.append(cache() if callable(cache) else cache)
+        return found[0]
+    make_stem = make_stem or (lambda original, stems: demucs_stems(shared())(original, stems))
     encode = encode or encode_video
     videos = qualifying(part, video_root)
     folder, records = out / FOLDER, out / RECORDS
@@ -280,11 +289,11 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
                 json.loads(note.read_text(encoding="utf-8")) == record:
             kept.append(video.name)
             continue
-        stems = stem_paths(cache, str(record["original"]))
+        stems = stem_paths(shared(), str(record["original"]))
         identity = identity or tool()
         made: Path | None = None
         if stems.music.is_file() and stems.vocals.is_file():
-            made = cache / VIDEOS / f"{video_key(record, stems, identity)}.webm"
+            made = shared() / VIDEOS / f"{video_key(record, stems, identity)}.webm"
         # An entry passed the overrun test on these same inputs, so a copy
         # starts no ffprobe.
         if made is None or not made.is_file():
@@ -295,7 +304,7 @@ def build(part: Path, video_root: Path | None, out: Path, cache: Path,
             # `fill` calls each maker before the loop moves on.
             fill((stems.music, stems.vocals),
                  lambda pending: make_stem(video.original, Stems(*pending)))  # noqa: B023
-            made = cache / VIDEOS / f"{video_key(record, stems, identity)}.webm"
+            made = shared() / VIDEOS / f"{video_key(record, stems, identity)}.webm"
         fresh = fill((made,), lambda pending: encode(video, stems, pending[0]))  # noqa: B023
         (built if fresh else copied).append(video.name)
         folder.mkdir(parents=True, exist_ok=True)
@@ -520,7 +529,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         built, copied, kept, removed = build(layout.place(layer, "video"),
                                              Path(data) / "Video" if data else None,
-                                             layout.out(layer), layout.shared())
+                                             layout.out(layer), layout.shared)
     except (BuildError, ValueError) as error:
         print(f"videos: {error}", file=sys.stderr)
         print("videos: the previous videos are kept", file=sys.stderr)
