@@ -2508,3 +2508,11 @@ Rule: `worktree_tree` stages the working tree in a copy of the index that keeps 
 Why: a copy with a fresh mtime made git trust stat data for a same-size edit made in the second the index was written; `git add -u` kept the old blob, and the snapshot and receipt named a tree without the edit. `SnapshotTests` failed once on it under load.
 
 Rejected: hashing every tracked file (reads the whole tree each run); `update-index --really-refresh` (it still trusts matching stat data).
+
+## TOOL-XXXX. Command-line batch dry runs take one of a few slots (2026-12-09)
+
+Rule: a command-line `batch apply --dry-run` first takes one of `TES3ES_DRY_RUN_SLOTS` (else `tools/edit/slots.py#DEFAULT`) flock slots in the main checkout's `tmp/locks/`, shared by every worktree, and holds it until it exits; the rest wait, saying so once (`tools/edit/slots.py#held`). A real apply and `apply-each`, which `just run finish` runs, take none.
+
+Why: two workflows' verifiers ran 16 dry runs at once; each loads a whole mod layer, and under that contention one took 5 to 18 minutes and all of them about 4 GB.
+
+Rejected: a server holding the layer warm (a long-lived process to keep current); dropping the verifiers' dry run (finish repeats it, but the verifier loses its early feedback); a lock in finish (it must never wait behind verifiers).

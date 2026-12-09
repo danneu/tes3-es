@@ -227,7 +227,9 @@ Usage:
 
         --dry-run runs the checks and prints the row changes and a unified
         diff per item without writing. Files are rewritten in split.py's
-        format, so an untouched record produces no diff.
+        format, so an untouched record produces no diff. On the command
+        line it first takes a dry-run slot, and waits while the machine's
+        slots are all taken (tools/edit/slots.py; `apply-each` takes none).
 
     python3 -m tools.edit.batch apply-each <batch.json>... [--layer <id>]
              [--dry-run] [--from-finish] [--force-file <batch.json>]...
@@ -272,6 +274,7 @@ from tools.tree import align  # noqa: E402
 from tools.tree import cell_names
 from tools.tree import cell_table
 from tools.edit import ctx  # noqa: E402
+from tools.edit import slots
 from tools.tree import markers
 from tools.tree import protect  # noqa: E402
 from tools.checks import spell  # noqa: E402
@@ -1914,5 +1917,27 @@ def main(argv: Sequence[str] | None = None,
         return 1
 
 
+def takes_slot(argv: Sequence[str]) -> bool:
+    """Whether the command line is an `apply --dry-run`, which holds a
+    dry-run slot while it runs (tools/edit/slots.py)."""
+    return bool(argv) and argv[0] == "apply" and "--dry-run" in argv[1:]
+
+
+def cli(argv: Sequence[str]) -> int:
+    """The command line: `main`, an `apply --dry-run` holding a dry-run slot
+    from before it loads anything until it exits. An in-process `main`
+    (`apply-each`, which `just run finish` runs) takes none."""
+    if not takes_slot(argv):
+        return main(argv)
+    try:
+        cap = slots.cap()
+    except ValueError as exc:
+        print(f"batch: {exc}", file=sys.stderr)
+        return 2
+    with slots.held(slots.folder(layout_tree().root), cap,
+                    lambda text: print(text, file=sys.stderr, flush=True)):
+        return main(argv)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli(sys.argv[1:]))
