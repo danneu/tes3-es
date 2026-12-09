@@ -2436,3 +2436,11 @@ Rule: A check run prints each count that differs from its baseline with the chan
 Why: After a names run, TD's lint rose from 44 to 48 and TR's from 0 to 5, and finding the new ones took digging through old receipts. The receipts already hold each check's counts and logs.
 
 Rejected: a committed per-layer counts file (no finding keys, churn in every commit, and `just precommit` would rewrite the tree it checks).
+
+## TOOL-0752. A check run reads a snapshot of the tree as it began (2026-12-09)
+
+Rule: A run of a git checkout (`just check`, `just check-quick`) writes its tree (`tools/checks/runner.py#worktree_tree`) into a per-layer git worktree under `tmp/check-trees/` and runs there (`tools/checks/runner.py#run_in_snapshot`), under the checkout's lock. `tmp`, `out` and `references` are links to the checkout's own, so builds, the cache and receipts are shared. The receipt names the checkout as its root.
+
+Why: any edit during a run failed it with "Inputs changed during checks"; one day cost two reruns of a 10-minute set. Now an edit neither fails the run nor enters it.
+
+Rejected: checks reading blobs (every tool would change); rerunning affected checks (they would judge a mixed tree); a copy per run (slow; a cold cache).

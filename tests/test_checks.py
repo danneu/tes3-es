@@ -778,10 +778,10 @@ class ChecksTests(unittest.TestCase):
             write(fixture.place('core', 'dupes-keep'), '')
             for name in ('tools/a/b.py', 'tools/c.sh', 'tests/e.py',
                          'flake.nix', 'flake.lock', 'justfile', 'README.md', 'docs/f/g.md',
-                         'docs/DECISIONS.md'):
+                         'docs/DECISIONS.md', '.claude/workflows/h.js'):
                 write(root / name, '')
             found = checks.basis(fixture, 'core')
-            self.assertEqual(len(found), 12)
+            self.assertEqual(len(found), 13)
             for path in found:
                 self.assertTrue(checks.is_input(path), path)
 
@@ -844,6 +844,116 @@ class ChecksTests(unittest.TestCase):
         self.assertIn('records.json', result.stderr)
         self.assertEqual(old.read_text(), 'old first')
 
+    def test_a_snapshot_run_names_the_checkout_as_its_root(self) -> None:
+        origin = self.root / 'checkout'
+        asked: list[Path] = []
+
+        def head_trees(root: Path) -> dict[str, int]:
+            asked.append(root)
+            return {}
+        with contextlib.redirect_stdout(io.StringIO()), \
+                patch.object(checks.since, 'head_trees', head_trees):
+            receipt = checks.execute(self.tree, 'core', self.out, self.commands(),
+                                     origin=origin)
+        self.assertTrue(receipt['passed'])
+        self.assertEqual(receipt['root'], str(origin))
+        self.assertEqual(receipt['snapshot'], str(self.root))
+        # The baseline is the checkout's HEAD, not the snapshot's commit.
+        self.assertEqual(asked, [origin])
+
+    def test_the_cli_runs_a_checkout_in_its_snapshot_under_the_lock(self) -> None:
+        # A git checkout's run goes to `run_in_snapshot` with the resolved
+        # receipt folder, while this runner holds the layer's lock.
+        lock_path = self.tree.tmp('core') / 'checks.lock'
+        calls: list[tuple[str, str, Path, bool]] = []
+
+        def recorded(tree: layout.Tree, layer: str, tree_id: str, out: Path,
+                     reuse: bool) -> int:
+            with lock_path.open('a') as lock, self.assertRaises(BlockingIOError):
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            calls.append((layer, tree_id, out, reuse))
+            return 3
+        with layout.override(self.tree), \
+                patch.object(checks, 'worktree_tree', lambda _root: 'T'), \
+                patch.object(checks, 'run_in_snapshot', recorded):
+            self.assertEqual(checks.main(['--out', str(self.out), '--reuse']), 3)
+        self.assertEqual(calls, [('core', 'T', self.out.resolve(), True)])
+
+
+class SnapshotTests(unittest.TestCase):
+    """A run checks a git worktree holding the tree as the run began
+    (`snapshot`), so an edit to the checkout during the run changes nothing
+    it reads."""
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve() / 'repo'
+        self.root.mkdir()
+        env = patch.dict(os.environ, {'GIT_CONFIG_GLOBAL': os.devnull,
+                                      'GIT_CONFIG_NOSYSTEM': '1'})
+        env.start()
+        self.addCleanup(env.stop)
+        write(self.root / '.gitignore', (ROOT / '.gitignore').read_text())
+        write(self.root / 'layers' / 'a.txt', 'one\n')
+        write(self.root / 'tools' / 'x.py', '')
+        for name in checks.LINKED:
+            (self.root / name).mkdir()
+        self.git(self.root, 'init', '--quiet')
+        self.git(self.root, 'add', '.')
+        self.git(self.root, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '--quiet',
+                 '-m', 'base')
+
+    def git(self, where: Path, *args: str) -> str:
+        return subprocess.run(['git', *args], cwd=where, env=checks.without_git_env(),
+                              capture_output=True, text=True, check=True).stdout
+
+    def take(self) -> Path:
+        tree_id = checks.worktree_tree(self.root)
+        assert tree_id is not None
+        return checks.snapshot(self.root, 'core', tree_id)
+
+    def test_the_snapshot_holds_the_tree_and_no_later_edit(self) -> None:
+        (self.root / 'layers' / 'a.txt').write_text('two\n')
+        write(self.root / 'docs' / 'new.md', 'new\n')
+        write(self.root / 'junk.txt', 'not an input\n')
+        place = self.take()
+        self.assertEqual((place / 'layers' / 'a.txt').read_text(), 'two\n')
+        self.assertEqual((place / 'docs' / 'new.md').read_text(), 'new\n')
+        self.assertFalse((place / 'junk.txt').exists())
+        for name in checks.LINKED:
+            self.assertEqual((place / name).readlink(), self.root / name)
+        # The links are ignored: the snapshot's status is clean, and the
+        # checkout does not list its snapshot.
+        self.assertEqual(self.git(place, 'status', '--porcelain'), '')
+        self.assertNotIn('tmp', self.git(self.root, 'status', '--porcelain'))
+        (self.root / 'layers' / 'a.txt').write_text('three\n')
+        self.assertEqual((place / 'layers' / 'a.txt').read_text(), 'two\n')
+
+    def test_a_new_snapshot_follows_the_tree_exactly(self) -> None:
+        place = self.take()
+        head = self.git(place, 'rev-parse', 'HEAD')
+        self.assertEqual(self.take(), place)
+        self.assertEqual(self.git(place, 'rev-parse', 'HEAD'), head, 'same tree, same commit')
+        write(place / 'layers' / 'stray.txt', 'left by a check\n')
+        (self.root / 'tools' / 'x.py').unlink()
+        (self.root / 'layers' / 'a.txt').write_text('two\n')
+        self.take()
+        self.assertFalse((place / 'layers' / 'stray.txt').exists())
+        self.assertFalse((place / 'tools' / 'x.py').exists())
+        self.assertEqual((place / 'layers' / 'a.txt').read_text(), 'two\n')
+        self.assertTrue((place / checks.TMP).is_symlink())
+        # A snapshot whose folder went is made again.
+        shutil.rmtree(place)
+        self.assertEqual((self.take() / 'layers' / 'a.txt').read_text(), 'two\n')
+
+    def test_a_receipt_path_in_a_linked_folder_goes_through_the_link(self) -> None:
+        place = self.root / checks.SNAPSHOTS / 'core'
+        receipt = self.root / checks.TMP / 'core' / 'checks' / 'r'
+        self.assertEqual(checks.in_snapshot(self.root, place, receipt),
+                         place / checks.TMP / 'core' / 'checks' / 'r')
+        for elsewhere in (self.root / 'layers' / 'r', Path('/elsewhere/r')):
+            self.assertEqual(checks.in_snapshot(self.root, place, elsewhere), elsewhere)
 
 
 class JobOrderTests(unittest.TestCase):

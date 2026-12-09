@@ -15,6 +15,12 @@ a commit runs (`just precommit`); a release runs every check, and
 Every layer path comes from tools/layout.py: the commands, the receipt
 basis, the receipts under the layer's tmp folder and the ratchet file.
 
+In a git checkout the checks never read the live tree: `main` writes the
+tree as the run begins into the layer's snapshot (`snapshot`) and runs
+there (`run_in_snapshot`), so an edit made during the run neither fails
+it nor enters it (TOOL-0752). Only a tree that is no git checkout (a
+test's fixture) is checked in place, where an edit fails the run.
+
 The run's build jobs are the recorded rebuild of its mod layers
 (`Rebuild`, plan/261104-2045/D6): a stale mod layer is built again and its
 record sealed, a current one is not, and no check reads a build that
@@ -43,7 +49,7 @@ import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import shutil
 import signal
@@ -60,7 +66,7 @@ from tools.build import companions
 from tools.checks import cache, since, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import LAYERS_DIR, Layer, Tree, tree
+from tools.layout import LAYERS_DIR, MOD_SOURCES, OUT, TMP, Layer, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -609,7 +615,8 @@ DIGEST_DOCS: tuple[str, ...] = ('decisions', 'tooling', 'digest')
 # Where a check can read a repository file: an untracked file here is part of
 # what a run verifies, so it enters the receipt's tree (`worktree_tree`). A
 # static superset of `basis` (tests/test_checks.py pins that).
-INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'tests/', 'docs/', 'nix/')
+INPUT_DIRS: tuple[str, ...] = (f'{LAYERS_DIR}/', 'tools/', 'tests/', 'docs/', 'nix/',
+                               '.claude/workflows/')
 INPUT_FILES: tuple[str, ...] = ('justfile', 'flake.nix', 'flake.lock')
 # The executables the checks run, by the name the commands use.
 TOOLS: tuple[str, ...] = ('python3', 'just', 'nix', 'tes3conv', 'hunspell')
@@ -666,6 +673,99 @@ def worktree_tree(root: Path) -> str | None:
             return git(root, 'write-tree', env=env).decode().strip()
     except (OSError, subprocess.CalledProcessError):
         return None
+
+
+# Where a run checks a frozen copy of the tree (`snapshot`): one git
+# worktree per layer under the checkout's Git-ignored tmp folder.
+SNAPSHOTS = f'{TMP}/check-trees'
+# The Git-ignored folders a run reads and writes in place, which a snapshot
+# links to the checkout's own: the outputs and caches (tmp, out) and the
+# references (the OpenMW checkout, the mod sources). Their .gitignore
+# patterns carry no trailing slash, so git ignores the links too.
+LINKED: tuple[str, ...] = (TMP, OUT, PurePosixPath(MOD_SOURCES).parts[0])
+# A snapshot's commit is a function of its tree and HEAD alone, so the same
+# tree on the same HEAD makes no new object.
+SNAPSHOT_IDENTITY: dict[str, str] = {
+    'GIT_AUTHOR_NAME': 'checks', 'GIT_AUTHOR_EMAIL': 'checks@localhost',
+    'GIT_COMMITTER_NAME': 'checks', 'GIT_COMMITTER_EMAIL': 'checks@localhost',
+    'GIT_AUTHOR_DATE': '@0 +0000', 'GIT_COMMITTER_DATE': '@0 +0000'}
+
+
+def snapshot(root: Path, layer: str, tree_id: str) -> Path:
+    """Check out `tree_id` (`worktree_tree`) into the layer's snapshot and
+    return its folder. The snapshot is a detached git worktree of the
+    repository, kept between runs, so a run rewrites only the files that
+    changed since the last; anything else in it that git does not ignore
+    is removed, so it holds exactly the tree. Each folder of `LINKED` is
+    a link to the checkout's own."""
+    place = root / SNAPSHOTS / layer
+    env = {**without_git_env(), **SNAPSHOT_IDENTITY}
+    try:
+        parents = ['-p', git(root, 'rev-parse', '--verify', '--quiet', 'HEAD^{commit}',
+                             env=env).decode().strip()]
+    except subprocess.CalledProcessError:
+        parents = []  # a repository with no commit yet
+    commit = git(root, 'commit-tree', tree_id, *parents, '-m', 'checks: the tree a run checked',
+                 env=env).decode().strip()
+    try:
+        top = git(place, 'rev-parse', '--show-toplevel', env=env).decode().strip()
+        current = (place / '.git').is_file() and Path(top).resolve() == place.resolve()
+    except (OSError, subprocess.CalledProcessError):
+        current = False
+    if current:
+        try:
+            git(place, 'checkout', '--force', '--detach', '--quiet', commit, env=env)
+            git(place, 'clean', '-d', '--force', '--quiet', env=env)
+        except subprocess.CalledProcessError:
+            current = False  # a lock left by a killed run, say: make it afresh
+    if not current:
+        if place.is_symlink() or place.is_file():
+            place.unlink()
+        elif place.exists():
+            shutil.rmtree(place)
+        place.parent.mkdir(parents=True, exist_ok=True)
+        # `--force`: a snapshot whose folder went (tmp was cleared) is still
+        # registered, and git refuses its path without it.
+        git(root, 'worktree', 'add', '--force', '--detach', '--quiet', str(place), commit,
+            env=env)
+    for name in LINKED:
+        link, target = place / name, root / name
+        if target.exists() and not link.is_symlink():
+            link.symlink_to(target)
+    return place
+
+
+def in_snapshot(root: Path, place: Path, path: Path) -> Path:
+    """`path`, an absolute path in the checkout, as the snapshot at `place`
+    reaches it: through its link when it lies in a `LINKED` folder, else
+    unchanged."""
+    try:
+        parts = path.relative_to(root).parts
+    except ValueError:
+        return path
+    return place.joinpath(*parts) if parts and parts[0] in LINKED else path
+
+
+def run_in_snapshot(layout: Tree, layer: str, tree_id: str, out: Path,
+                    reuse: bool) -> int:
+    """Run the layer's checks in a snapshot of `tree_id`, the tree as the
+    run began, so an edit made while they run neither fails the run nor
+    enters it. The snapshot's own runner runs them (`--snapshot-of`); the
+    receipt lands in `out` through the snapshot's link and names this
+    checkout as its root."""
+    place = snapshot(layout.root, layer, tree_id)
+    command = [sys.executable, '-m', 'tools.checks.runner', '--layer', layer,
+               '--out', str(in_snapshot(layout.root, place, out)),
+               '--snapshot-of', str(layout.root), *(['--reuse'] if reuse else [])]
+    env = {**without_git_env(), 'PWD': str(place)}
+    process = subprocess.Popen(command, cwd=place, env=env)
+    try:
+        return process.wait()
+    except KeyboardInterrupt:
+        # The terminal's interrupt reached the child too; let it mark its
+        # receipt interrupted rather than kill it.
+        process.wait()
+        raise
 
 
 def file_sha(path: Path) -> str:
@@ -1987,8 +2087,12 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
 def execute(layout: Tree, layer: str, out: Path,
             commands: dict[str, list[str]] | None = None,
             tests: list[str] | None = None, reuse: bool = False,
-            fork: bool = False) -> JsonObject:
+            fork: bool = False, origin: Path | None = None) -> JsonObject:
     """New directory only. Failures retain logs; an interrupted receipt never passes.
+
+    `origin` is the checkout the tree under `layout.root` is a snapshot of
+    (`run_in_snapshot`): the receipt names it as its root, so `inspect`
+    there holds the receipt against that checkout's files.
 
     `tests` is the unit-test command a full run (`main`) passes; the receipt
     then vouches for the tests too. The checks run side by side (`jobs_for`,
@@ -2011,18 +2115,22 @@ def execute(layout: Tree, layer: str, out: Path,
     active = commands if commands is not None else commands_for(layer)
     out.mkdir(parents=True, exist_ok=False)
     start = scan(layout, layer)
-    receipt: JsonObject = {'version': 1, 'root': str(root), 'layer': layer,
+    receipt: JsonObject = {'version': 1, 'root': str(origin or root), 'layer': layer,
                'status': 'running',
                'started': datetime.now(timezone.utc).isoformat(),
                'basis': start.digests,
                'selection': {'mode': 'full', 'checks': list(active), 'skipped': []},
                'tree': None, 'fingerprint': None, 'checks': [], 'passed': False}
+    if origin is not None:
+        receipt['snapshot'] = str(root)
     save(out / 'receipt.json', receipt)
     rebuilding: Rebuild | None = None
     try:
         tree_before = worktree_tree(root)
         receipt['fingerprint'] = fingerprint(layout, layer)
-        baseline = since.find(receipts(layout, layer), since.head_trees(root))
+        # HEAD is the checkout's: a snapshot's HEAD is the commit of the
+        # tree it checks, whose parent is the checkout's HEAD.
+        baseline = since.find(receipts(layout, layer), since.head_trees(origin or root))
         receipt['baseline'] = None if baseline is None else {
             'commit': baseline.label, 'receipt': str(baseline.folder)}
         print(f'baseline: {baseline.label}, {baseline.folder}' if baseline is not None
@@ -2295,6 +2403,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--reuse', action='store_true',
                         help='reuse a stored result whose inputs are unchanged (`just '
                         'check-quick`); `--ratchet` refuses such a receipt')
+    parser.add_argument('--snapshot-of', type=Path, metavar='CHECKOUT',
+                        help=argparse.SUPPRESS)  # set by `run_in_snapshot` alone
     args = parser.parse_args(argv)
     try:
         layout = tree()
@@ -2314,6 +2424,21 @@ def main(argv: list[str] | None = None) -> int:
         else:
             directory = args.out or receipts(layout, layer) / datetime.now(
                 timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
+            if args.snapshot_of is not None:
+                # A snapshot's run: its caller holds the layer's lock, the
+                # same file through the snapshot's link. The receipt path
+                # stays unresolved, inside the snapshot, as every path of
+                # its run is.
+                directory = Path(os.path.abspath(directory))
+                result = execute(layout, layer, directory, commands_for(layer), UNIT_TESTS,
+                                 reuse=args.reuse, fork=True, origin=args.snapshot_of)
+                shown = args.snapshot_of / directory.relative_to(layout.root) \
+                    if directory.is_relative_to(layout.root) else directory
+                print(f"Checks {result['status']}; receipt: {shown / 'receipt.json'}")
+                if result.get('changed_inputs'):
+                    print('The snapshot changed during checks: '
+                          + ', '.join(result['changed_inputs']))
+                return 0 if result['passed'] else 1
             lock_path = layout.tmp(layer) / 'checks.lock'
             lock_path.parent.mkdir(parents=True, exist_ok=True)
             with lock_path.open('a') as lock:
@@ -2321,13 +2446,20 @@ def main(argv: list[str] | None = None) -> int:
                     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     raise ValueError('another checks runner is active')
-                result = execute(layout, layer, directory.resolve(), commands_for(layer),
+                directory = directory.resolve()
+                tree_id = worktree_tree(layout.root)
+                if tree_id is not None:
+                    return run_in_snapshot(layout, layer, tree_id, directory, args.reuse)
+                # No git checkout (a test's fixture): the checks read the
+                # tree in place, and an edit during the run fails it.
+                result = execute(layout, layer, directory, commands_for(layer),
                                  UNIT_TESTS, reuse=args.reuse, fork=True)
             print(f"Checks {result['status']}; receipt: {directory / 'receipt.json'}")
             if result.get('changed_inputs'):
                 print('Inputs changed during checks: ' + ', '.join(result['changed_inputs']))
         return 0 if result['passed'] else 1
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError,
+            subprocess.CalledProcessError) as error:
         print(f'checks: {error}', file=sys.stderr)
         return 1
     except KeyboardInterrupt:

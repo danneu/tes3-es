@@ -1,15 +1,15 @@
 .direnv/
-tmp/
-out/
+# No trailing slash on tmp, out and references: a check run's snapshot
+# links them (tools/checks/runner.py#snapshot), and git ignores the links too.
+tmp
+out
 .DS_Store
 __pycache__/
 *-diff.txt
-/references/openmw/
-/references/pfp/
+/references
 release/
 /.envrc
 /scratch/
-/references/mods/
 # The Nexus header source: a raw capture, kept local
 /layers/core/nexus/header-original.png
 /artifacts

@@ -261,8 +261,11 @@ class CacheTests(CacheFixture):
         def execute(*_args: Any, reuse: bool = False, **_kwargs: Any) -> JsonObject:
             calls.append(reuse)
             return {'status': 'passed', 'passed': True}
+        # No git tree, so the run is in place (a snapshot's run takes
+        # `--reuse` the same way: test_checks.py pins that it is passed on).
         with patch.object(runner, 'execute', execute), patch.object(runner, 'tree',
                                                                     lambda: self.tree), \
+                patch.object(runner, 'worktree_tree', lambda _root: None), \
                 contextlib.redirect_stdout(io.StringIO()):
             runner.main(['--out', str(self.root / 'receipts' / 'a')])
             runner.main(['--reuse', '--out', str(self.root / 'receipts' / 'b')])

@@ -25,6 +25,13 @@ says where to go.
   (`tools/checks/since.py`). A check whose findings go only to a report
   file shows its counts alone. A run on a clean tree is the next run's
   baseline (TOOL-0751).
+- **Snapshot.** A run checks the tree as it began, not the live files:
+  `tools/checks/runner.py#run_in_snapshot` writes it into a git worktree
+  under `tmp/check-trees/<layer>` and runs the checks there, so you may
+  edit while a run goes on; the edit is judged by the next run. A path
+  in a log under `tmp/check-trees/` is the snapshot's copy of the file:
+  fix it in the checkout. The receipt's `root` is the checkout and
+  `snapshot` the worktree it ran in (TOOL-0752).
 - **Pass rule.** A check passes on its exit code and its counts at the
   thresholds of `tools/checks/runner.py#metrics`: 0 for a gate. Some counts
   are not gates yet; `layers/core/keep/ratchet.tsv` pins them, and a run
