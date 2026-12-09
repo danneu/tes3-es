@@ -664,7 +664,7 @@ def worktree_tree(root: Path) -> str | None:
     hide behind equal stat data, and git compares content instead. A copy
     with a fresh mtime makes every such entry look older than its index,
     and `git add -u` would keep the stale blob for a same-size edit made
-    in the second the index was written (TOOL-XXXX)."""
+    in the second the index was written (TOOL-0760)."""
     try:
         index = os.environ.get('GIT_INDEX_FILE') or git(
             root, 'rev-parse', '--git-path', 'index').decode().strip()

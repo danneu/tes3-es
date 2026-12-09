@@ -2501,7 +2501,7 @@ Why: a held run (C19, C20) could not be re-run on a hand-picked set, such as the
 
 Rejected: an `--id` flag per record (hundreds on one command line).
 
-## TOOL-XXXX. The tree a run hashes keeps git's racy-entry rule (2026-12-09, extends TOOL-0752)
+## TOOL-0760. The tree a run hashes keeps git's racy-entry rule (2026-12-09, extends TOOL-0752)
 
 Rule: `worktree_tree` stages the working tree in a copy of the index that keeps the index's mtime (`tools/checks/runner.py#worktree_tree`), so git still compares content for an entry no older than its index.
 
