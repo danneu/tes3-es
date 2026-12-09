@@ -106,6 +106,26 @@ class ChecksTests(unittest.TestCase):
         checks.inspect(self.tree, self.out, self.commands())
         self.assertEqual(before, (self.out / 'receipt.json').read_bytes())
 
+    def test_counts_and_findings_print_their_change_since_head(self) -> None:
+        """A run at HEAD's tree is the next run's baseline: a changed count
+        prints its change and the finding it adds (tools/checks/since.py)."""
+        folder = checks.receipts(self.tree, 'core')
+        with patch.object(checks, 'worktree_tree', lambda *_a: 'HEAD-TREE'), \
+                patch.object(checks.since, 'head_trees', lambda *_a: {'HEAD-TREE': 0}):
+            with contextlib.redirect_stdout(io.StringIO()) as first:
+                checks.execute(self.tree, 'core', folder / 'a', self.commands())
+            self.assertIn('baseline: none;', first.getvalue())
+            self.outputs['typecheck'] = ('typecheck: Npc:x_01 kind\n'
+                                         'typecheck: 1 kind mismatches')
+            with contextlib.redirect_stdout(io.StringIO()) as second:
+                receipt = checks.execute(self.tree, 'core', folder / 'b', self.commands())
+        self.assertEqual(receipt['baseline'], {'commit': 'HEAD', 'receipt': str(folder / 'a')})
+        lines = second.getvalue().splitlines()
+        at = lines.index("typecheck: failed {'kind_mismatches': 1 (+1 since HEAD)}")
+        self.assertEqual(lines[at + 1:at + 3],
+                         ['  new since HEAD (1):', '    typecheck: Npc:x_01 kind'])
+        self.assertIn("spell: passed {'unknown_words': 0}", lines)
+
     def test_command_failure_cannot_be_hidden_by_later_success(self) -> None:
         receipt, status = self.run_checks(exit_codes={'lint': 7})
         self.assertFalse(status['passed'])

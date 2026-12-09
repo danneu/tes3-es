@@ -30,6 +30,9 @@ exactly the metrics it lists: a run above its value fails, and a run below
 it fails too, with `lower it`, so the file always states the truth and an
 improvement is a visible diff. `--ratchet` writes the last run's values back
 into the file, keeping the notes.
+
+Every count printed shows its change since HEAD's receipt, and under it
+the findings that are new or fixed since then (tools/checks/since.py).
 """
 import argparse
 from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
@@ -54,7 +57,7 @@ from collections.abc import Callable
 from typing import Any, TypeAlias
 
 from tools.build import companions
-from tools.checks import cache, zygote
+from tools.checks import cache, since, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
 from tools.layout import LAYERS_DIR, Layer, Tree, tree
@@ -2019,6 +2022,12 @@ def execute(layout: Tree, layer: str, out: Path,
     try:
         tree_before = worktree_tree(root)
         receipt['fingerprint'] = fingerprint(layout, layer)
+        baseline = since.find(receipts(layout, layer), since.head_trees(root))
+        receipt['baseline'] = None if baseline is None else {
+            'commit': baseline.label, 'receipt': str(baseline.folder)}
+        print(f'baseline: {baseline.label}, {baseline.folder}' if baseline is not None
+              else f'baseline: none; no receipt holds HEAD or its last {since.DEPTH - 1} '
+              'parents', flush=True)
         rows: dict[str, JsonObject] = {}
         for name, command in active.items():
             rows[name] = {'name': name, 'command': command, 'status': 'pending',
@@ -2095,8 +2104,14 @@ def execute(layout: Tree, layer: str, out: Path,
                 row['seconds'] = pool.seconds(job.name)
             row['logs'] = {p.name: sha(p) for p in (stdout_path, stderr_path) if p.exists()}
             save(out / 'receipt.json', receipt)
-            print(f"{job.name}: {row['status']} {row.get('metrics', row.get('error', ''))}",
-                  flush=True)
+            shown = row.get('metrics', row.get('error', ''))
+            if baseline is not None and 'metrics' in row:
+                shown = since.annotate(row['metrics'], baseline.rows.get(job.name),
+                                       baseline.label)
+            print(f"{job.name}: {row['status']} {shown}", flush=True)
+            if baseline is not None:
+                for line in since.changes(job.name, out, row, baseline):
+                    print(line, flush=True)
             if not row['passed'] and stdout_path.exists():
                 try:
                     stdout = stdout_path.read_text()

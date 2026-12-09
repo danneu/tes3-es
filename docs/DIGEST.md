@@ -340,6 +340,7 @@ cites.
 - Unit tests stay cheap: `just build` asks the layout once and reads it with `declare`; servers poll shutdown every 10 ms; a shared class fixture is made once and copied; a two-run comparison waits out racy windows. (TOOL-0688)
 - Checks read dumps and plugins once, via `english.py#load`/`shared.py#parsed`, never `json.load`; parses are kept by content; speed-ups change no output; skips need exact tests; runner hashing is serial; the end rescan skips files whose lstat held. (TOOL-0405, TOOL-0494, TOOL-0521, TOOL-0524, TOOL-0525, TOOL-0590)
 - A commit passes on reuse (`just check-quick`); a release runs a full `just check`; `--ratchet` refuses a reused row. Reuse needs every input, traced or declared, unchanged since a pass. (TOOL-0440, TOOL-0522)
+- Check output shows each changed count's change since HEAD's receipt (else the nearest ancestor's, `HEAD~n`) and names up to 20 new and 20 fixed findings from the logs; a check whose findings sit only in a report file shows counts alone. (TOOL-0751)
 - A draft layer's check that ends with a parsed summary is stored whatever its exit code, and a reuse reports that code. (TOOL-0676)
 - A run checks plugin staleness only for layers it packs, and rebuilds the stale records of every layer it builds. (TOOL-0677)
 - A mod check that reads a pack's plugin or companion files waits for every pack of its ancestry; `link-oracle`'s key holds each companion file the engine reads. (TOOL-0728)

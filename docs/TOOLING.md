@@ -2428,3 +2428,11 @@ Rule: A mod layer's extract (`batch extract`, and `strings units` for `just run 
 Why: TR's split run sent its twins' 930 Choice labels to Opus writers; 817 of them, and 16 texts, hold no verdict word.
 
 Rejected: a regex list of gendered words (the verdict names what changes); dropping the items (the twin's literals must be ours, and verifiers read them); a skip flag in mixed chunks (the writer still reads them).
+
+## TOOL-0751. Check output shows each count's change since HEAD (2026-12-09)
+
+Rule: A check run prints each count that differs from its baseline with the change (`48 (+4 since HEAD)`), and under it the findings its logs name that are new or fixed, the first 20 of each (`tools/checks/since.py`). The baseline is the layer's newest receipt whose tree is HEAD's, else the nearest first-parent ancestor's, labelled `HEAD~n`. Lint findings are keyed by record, field and term, other logs by line; a line whose counts alone changed is no finding.
+
+Why: After a names run, TD's lint rose from 44 to 48 and TR's from 0 to 5, and finding the new ones took digging through old receipts. The receipts already hold each check's counts and logs.
+
+Rejected: a committed per-layer counts file (no finding keys, churn in every commit, and `just precommit` would rewrite the tree it checks).

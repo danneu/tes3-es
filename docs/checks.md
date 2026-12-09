@@ -17,6 +17,14 @@ says where to go.
   of a log are the summary counts the runner reads. A check that runs
   `danmw-inspect` copies its warnings into its stderr log; they never fail
   it (TOOL-0583).
+- **Since HEAD.** A run compares its counts with a baseline receipt: the
+  layer's newest whose tree is HEAD's, else the nearest first-parent
+  ancestor's (`HEAD~n`). The console's first line names it. A changed
+  count prints as `48 (+4 since HEAD)`, and the lines under it name the
+  findings its logs hold that are new or fixed since then
+  (`tools/checks/since.py`). A check whose findings go only to a report
+  file shows its counts alone. A run on a clean tree is the next run's
+  baseline (TOOL-0751).
 - **Pass rule.** A check passes on its exit code and its counts at the
   thresholds of `tools/checks/runner.py#metrics`: 0 for a gate. Some counts
   are not gates yet; `layers/core/keep/ratchet.tsv` pins them, and a run
