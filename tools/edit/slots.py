@@ -24,7 +24,7 @@ from tools.layout import TMP, shared_root
 
 # The environment variable that overrides the cap, and the cap without it.
 ENV = 'TES3ES_DRY_RUN_SLOTS'
-DEFAULT = 3
+DEFAULT = 2
 # How often a waiting run tries the slots again.
 POLL_SECONDS = 1.0
 
