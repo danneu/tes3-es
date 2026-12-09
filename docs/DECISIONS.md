@@ -126,15 +126,13 @@ Rejected: a word per mesh ("Baúl", "Arcón"); "Yelmo"; "Canilleras"; "Muñequer
 
 ## DEC-0025. A name fits the narrowest list that shows it (2026-09-04)
 
-Rule: A name a clipping list can show fits the narrowest one, in pixels in the shipped font: 273 px for spells, powers and cast-when-used or cast-once items, 277 px for armor, weapons with a condition and cast-on-strike items. Other names have no limit, and a faction rank stops at 31 characters, a fixed field. Only a name over budget is shortened, by upstream's rungs (a dropped preposition, "Guant.", "vol."/"cap.", "Perg."), never by another head noun, "d" for "de", a cut word or a one-letter abbreviation.
+Rule: A name a clipping list shows fits the narrowest one in shipped-font pixels: 273 px for spells, powers and cast-when-used or cast-once items; 277 px for armor, weapons with a condition and cast-on-strike items. Other names have no limit; a faction rank stops at 31 characters. Only a name over budget is shortened, by upstream's rungs (a dropped preposition, "Guant.", "vol."/"cap.", "Perg.") and, when those fail, a dropped weapon-class qualifier ("de guerra", "de batalla"), never by another head noun, "d" for "de", a cut word or a one-letter abbreviation.
 
-Why: The quick-key magic, repair and recharge lists clip with no ellipsis; tooltips, the HUD and messages widen or wrap.
+Why: The quick-key magic, repair and recharge lists clip with no ellipsis; other views widen or wrap. The qualifier rung is the owner's (2026-12-09), for the TR set's war axes and hammers.
 
 Rejected:
 - A 31- or 38-character cap: it cut names no list clips.
-- Room for the stack count: the icon shows it.
-- One shape per family: one long scroll would abbreviate them all.
-- Budgeting the magic menu: the player resizes it.
+- One shape per family, or budgeting the resizable magic menu.
 
 ## DEC-0026. Record names take sentence case (2026-09-04)
 

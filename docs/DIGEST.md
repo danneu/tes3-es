@@ -134,7 +134,7 @@ cites.
 - A bare or possessive "Lord" for Dagoth Ur is "señor", the Awakened Lord "el señor despertado de la Sexta Casa"; "Lord Dagoth" keeps its capital. (DEC-0317, DEC-0347, DEC-0373)
 - Case: one unique thing, or a byname standing for a name, is capitalized; a group member, rank or description is lower case; a one-word topic id keeps the English capital. A god's epithet in apposition is lower case ("Julianos, dios de la sabiduría"); only bynames are proper-noun rows. (DEC-0185, DEC-0244, DEC-0373)
 - "guerra(s) entre Casas" is lower case everywhere, core and copies included; "Casas" keeps its capital. (DEC-0742)
-- A name a clipping list shows fits the narrowest one in shipped-font pixels; faction ranks stop at 31. Only an over-budget name is shortened, by upstream's rungs, never by another head noun, "d" for "de", a cut word or a one-letter abbreviation. (DEC-0025)
+- A name a clipping list shows fits the narrowest one in shipped-font pixels; faction ranks stop at 31. Only an over-budget name is shortened, by upstream's rungs, then a dropped weapon-class qualifier ("de guerra"), never by another head noun, "d" for "de", a cut word or a one-letter abbreviation. (DEC-0025)
 - A weapon's "of <abstract noun>" takes the article on a staff or a unique ("del castigo") and goes bare on other weapons ("de desarme"); an English "the" keeps it. (DEC-0665)
 - A potion is "Poción de" and its GMST effect, its grade feminine, never cut without a width budget. A Sanguine item's adjective agrees with its effect and holds the Spell name verbatim; "sanguíneo/a" is lower case. (DEC-0015, DEC-0030)
 - An "X Slave Key" is "Llave de esclavos de X"; in prose, "la llave de los esclavos". (DEC-0458)

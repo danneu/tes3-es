@@ -2355,7 +2355,7 @@ Rule: In a mod layer's scan (`tools/checks/player_sex_scan.py#mod_scan`), a line
 
 Why: 30 Tamriel Rebuilt Voice lines (28 Hello, 2 Idle) have donors in Tamriel_Data, whose layer had no verdict table then. They stayed unreviewed, and the scan called their own rows stale. The hash covers the text the line plays, its donors' text, so the own row judges exactly what is said.
 
-Rejected: waiting for a verdict table for tamriel-data (it would have to judge every voiced Tamriel_Data line, untranslated ones included; TD has one since, and a donor row there for the line's hash wins over the own row); dropping the 30 rows (the lines would stay unreviewed for good).
+Rejected: waiting for a verdict table for tamriel-data (TD has one since; a donor row there for the hash wins over the own row); dropping the 30 rows (the lines would stay unreviewed for good).
 
 ## TOOL-0739. The batch copy gate holds one character's format twins, and a cast of four records (2026-12-08, extends TOOL-0735)
 
