@@ -151,7 +151,9 @@ C19 (script literals) runs TD (done, RUN-A473), then Mainland, then
 Factions, each prepared after its parent applies
 (`docs/briefs/20261209-c19-script-literals-brief.md`). C20 (books) runs
 TD's books TR uses, Mainland's, then TD's rest
-(`docs/briefs/20261209-c20-books-brief.md`).
+(`docs/briefs/20261209-c20-books-brief.md`). The dialogue audit's
+fixes (251 confirmed findings plus rulings) run per layer after the TR
+split applies (`docs/briefs/20261209-audit-fixes-brief.md`).
 
 ## Open owner calls
 
