@@ -117,16 +117,9 @@ has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader.
 C15, Mainland's cell names, is applied (RUN-A435, RUN-A436;
 `docs/briefs/20261201-c15-cell-names-brief.md`).
-C16's changed records are applied (RUN-A438). Held: Factions' line
-502118793964118253 ("price on your head"), which needs TD's line and the
-id of its topic "The Boss". Factions' infos 1291293512183729376 and
-12115267113129031325 repeat the "named Nerevarine by four Ashlander
-tribes" lines and take their Spanish; Mainland's line 1926829338197431587
-takes Factions' term `foundling.tribe`. RUN-A438 left out the "Obainat"
-link rows of Factions' 6591144992537117246, its female twin and
-28489239331556417029. TD's and Factions' Brown Books share
-their Spanish: edit both. TD's cells and
-regions are applied (RUN-A469).
+C16's changed records are applied (RUN-A438), its held lines since:
+`strings list --reasons changed,format,stale` finds none in TD, Mainland
+or Factions. TD's cells and regions are applied (RUN-A469).
 Next: later passes follow the places: topics Brazen Maiden "Doncella Atrevida", Vyper
 Blades "Cuchillas Vyper"; the Hackle-Lounge lines "el
 Salón Palma-lo"; journal TR_m7_HH_Alvynu_7BC's support pillar "puntal".
