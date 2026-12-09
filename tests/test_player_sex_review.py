@@ -532,6 +532,30 @@ class RunMainTest(unittest.TestCase):
                 self.assertIn(message, err)
                 self.assertEqual(self.table.read_text(encoding='utf-8'), before)
 
+    def test_a_dry_run_passes_a_new_twin_the_apply_makes(self) -> None:
+        # ps-td-1-999: a mod layer's `split` emits its twin `<id>F` only once
+        # the apply writes the twin's text, so the dry run found no line and
+        # refused the whole list. The twin tests PcSex: it takes no row.
+        twin = {'id': '3F', 'topic': 'Greeting 1', 'edits': {'text': 'Adiós, amiga.'},
+                'player_sex': None}
+        self.entries = [twin]
+        before = self.table.read_text(encoding='utf-8')
+        code, out, err = self.run_main('--dry-run')
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.table.read_text(encoding='utf-8'), before)
+        self.assertIn('1 female twins the apply makes; each tests PcSex, so it takes no row',
+                      out)
+        self.assertNotIn('lack a verdict', out)
+        # After the apply the rebuilt build must hold the twin.
+        code, _, err = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn('3F (Greeting 1): names no line', err)
+        # A twin id whose male line is missing too is still refused.
+        self.entries = [dict(twin, id='99F')]
+        code, _, err = self.run_main('--dry-run')
+        self.assertEqual(code, 1)
+        self.assertIn('99F (Greeting 1): names no line', err)
+
     def test_a_twin_verdict_without_its_words_is_not_written(self) -> None:
         self.entries = [{'id': '1', 'topic': 'Greeting 1', 'edits': {'text': 'Hola, forastero.'},
                          'player_sex': {'verdict': 'twin', 'shape': 'address', 'why': 'x'}}]

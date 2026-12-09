@@ -2372,3 +2372,11 @@ Rule: In `tools/mods/copies.py`, kind `filter` holds lines with no speaker id wh
 Why: w10b's Khalaan ghosts said one line in Taunt Fail and Bribe Fail two ways (665521035490232500, 3063137242337918906), and the gate compares speakerless lines inside one topic only. A replay of w10b's chunks now flags them. The gate builds in the same 1.6 to 1.8 s.
 
 Rejected: speaker filters alone (the conditions decide when a line plays); filterless lines across topics (anyone says them, so the topic is their context).
+
+## TOOL-0744. A run's dry verdicts pass a female twin its apply makes (2026-12-09, extends TOOL-0706)
+
+Rule: Before the apply, `player_sex_review run` passes an entry whose twin id `<id>F` names no line while its male line exists (`tools/checks/player_sex_review.py#run_plan`). It is the female half of a split the apply makes, which tests PcSex and so takes no row (`needs_no_row`). After the apply the rebuilt build must hold it.
+
+Why: A mod layer emits a `split` row's halves only once the twin has text (`tools/mods/generate.py#Generator.own_split`). So ps-td-1-999's dry run found none of its 530 twins and refused the list. Core's twins exist before a run (`player_sex split`), so they never hit this.
+
+Rejected: dropping the twins from `run finish`'s list (the after-apply step would no longer prove they were built); a verdict row per twin (the scan sorts a PcSex line as split and reads none).

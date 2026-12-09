@@ -642,6 +642,7 @@ class RunPlan:
     current: int
     disagree: list[str]
     unjudged: list[tuple[str, str]]
+    new_twins: int = 0
 
 
 def read_run(path: str) -> list[dict[str, Any]]:
@@ -684,15 +685,27 @@ def run_plan(index: player_sex.Index, reviewed: Reviewed, entries: list[dict[str
     when `applied` (a field that differs from the run's text is reported,
     not judged), with the edits laid over it otherwise. A line whose row
     already matches that hash keeps it, so an unchanged line keeps a
-    sweep's verdict."""
+    sweep's verdict.
+
+    Before the apply, a twin id that names no line while its male line
+    exists is the female half of a split the apply makes: a mod layer
+    emits a `split` row's halves only once the twin has text
+    (tools/mods/generate.py#Generator.own_split). That half tests PcSex,
+    so it takes no row (`needs_no_row`); it is counted, not refused.
+    After the apply the rebuilt build holds it."""
     from tools.checks.player_sex_scan import choices
     reused = reused_ids(index)
     plan = RunPlan([], [], 0, [], [])
     seen: set[tuple[str, str, str]] = set()
+    suffix = align.TWIN_SUFFIX
     for entry in entries:
         iid, topic = str(entry['id']), str(entry.get('topic') or '') or None
         edits: dict[str, str] = {k: str(v) for k, v in entry['edits'].items()}
         places = matches(index, '', iid, topic)
+        if not places and not applied and iid.lower().endswith(suffix.lower()) \
+                and matches(index, '', iid[:-len(suffix)], topic):
+            plan.new_twins += 1
+            continue
         if not places:
             raise ValueError(f"{iid} ({topic or 'no topic'}): names no line")
         if topic is None and len({(p.plugin, p.topic.lower()) for p in places}) > len(
@@ -748,6 +761,9 @@ def report_run(plan: RunPlan, layer: str, applied: bool) -> None:
     decides which lines still want one (a `SameSex` or vanilla-pair line
     needs none) and names any other unreviewed line of the layer."""
     from tools.checks import player_sex_scan as scan
+    if plan.new_twins:
+        print(f"player-sex-review: {plan.new_twins} female twins the apply makes; each "
+              "tests PcSex, so it takes no row")
     if plan.twins:
         print(f"player-sex-review: {len(plan.twins)} twin verdicts; "
               + ('' if applied else 'once applied, ')
