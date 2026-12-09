@@ -147,6 +147,15 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 `overrides.tsv` change moves an INFO's clip (owner).
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
+C19, the set's script literals, runs one layer at a time, TD first, then
+Mainland and Factions, each prepared after its parent applies
+(`docs/briefs/20261209-c19-script-literals-brief.md`):
+
+    just run prepare c19-lit-td 1 999 --layer tamriel-data --kinds literal --types Script --chunk 40 --brief docs/briefs/20261209-c19-script-literals-brief.md --what "script literals"
+
+C20, the set's books, runs TD's books Tamriel Rebuilt uses, then
+Mainland's, then TD's rest, in that order
+(`docs/briefs/20261209-c20-books-brief.md`).
 
 ## Open owner calls
 
