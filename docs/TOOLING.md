@@ -2460,3 +2460,11 @@ Rule: A mod layer's Script literal item gives only the script's type and id in `
 Why: each literal item carried its whole script, so TD's 1,346 literals took 87 chunks and 11.3 MB; a script with 30 literals was copied 30 times.
 
 Rejected: a cut of the script around the literal (a writer needs the branches that lead to a MessageBox); a separate sidecar kind of file (the chunk already has one the workflow reads).
+
+## TOOL-0755. A mod layer's chunks can be cut by English words (2026-12-09, extends TOOL-0660)
+
+Rule: `strings units --words N`, and `just run prepare --words N`, cut a mod layer's chunks at N English words of their items' `en` in place of the byte budget, still at most `--chunk` items (`tools/mods/batch.py#packed`, `Budget`). No item is cut: one over N words is a chunk alone, and a run `runs` keeps together starts the next chunk.
+
+Why: C20's books came in at 6 items a chunk and 150 kB, so a chunk held anything from a few hundred to 11,000 words; a writer's load is its words, and the brief asked for about 11,000.
+
+Rejected: a word budget on top of the byte budget (a book's bytes double with its `meta.english` and term reasons, so bytes would bind first).

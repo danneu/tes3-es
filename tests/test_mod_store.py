@@ -857,12 +857,13 @@ class RunTests(Fixture):
             code, out, _err = self.run_quiet(run_loop.main, [
                 'prepare', 'p1', '1', '2', '--brief', 'b.md', '--what', 'names',
                 '--layer', 'ed', '--kinds', 'name,literal', '--journal', 'Q one',
-                '--topic', "a'b", '--topic', 'c', '--chunk', '20'], runner_, self.root)
+                '--topic', "a'b", '--topic', 'c', '--chunk', '20', '--words', '900'],
+                runner_, self.root)
         self.assertEqual(code, 0)
         self.assertEqual(seen[0][:4], ['python3', '-m', 'tools.mods.strings', 'units'])
         self.assertIn('name,literal', seen[0])
-        self.assertEqual(seen[0][-8:], ['--journal', 'Q one', '--topic', "a'b", '--topic', 'c',
-                                        '--chunk', '20'])
+        self.assertEqual(seen[0][-10:], ['--journal', 'Q one', '--topic', "a'b", '--topic', 'c',
+                                         '--chunk', '20', '--words', '900'])
         args = json.loads((self.root / 'tmp/runs/p1-1-2.args.json').read_text())
         self.assertEqual((args['layer'], args['chunks'], args['run']['units']),
                          ('ed', ['tmp/batches/p1.000.json'], ['p1']))
@@ -949,6 +950,19 @@ class RunTests(Fixture):
                 map(mod_batch.item_bytes, items))):
             self.assertEqual(ids(mod_batch.packed(items[:6], 40, together)),
                              [['a', 'b'], ['v1', 'v2', 'v3'], ['c']])
+
+    def test_packed_by_words_keeps_each_book_whole(self) -> None:
+        """Why it exists: books were cut by item count (`--chunk 6`) and a
+        byte budget, so a chunk held anything from 600 to 11,000 words."""
+        lengths = [400, 300, 200, 1500, 100, 100]
+        items = [{'type': 'Book', 'id': f'b{n}', 'field': 'text', 'en': ' '.join(['w'] * size),
+                  'meta': {'record': f'Book:b{n}'}} for n, size in enumerate(lengths)]
+        pieces = mod_batch.packed(items, 40, words=1000)
+        # The 1,500-word book is a chunk alone; no chunk passes 1,000 words otherwise.
+        self.assertEqual([[i['id'] for i in p] for p in pieces],
+                         [['b0', 'b1', 'b2'], ['b3'], ['b4', 'b5']])
+        # The item count still binds.
+        self.assertEqual([len(p) for p in mod_batch.packed(items, 2, words=10_000)], [2, 2, 2])
 
     def test_gathered_moves_a_group_to_its_first_item(self) -> None:
         items = [{'en': en} for en in ['v2', 'a', 'w1', 'v1', 'b', 'w2']]

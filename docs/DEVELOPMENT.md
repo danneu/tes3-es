@@ -134,7 +134,9 @@ A pass that edits many records against a written spec runs on
    of `docs/briefs/20261016-links-brief-paragraph.md`.
 2. `just run prepare` extracts the batches. On a mod layer a chunk also
    stops at a size budget, and an item larger than it is a chunk of its
-   own (TOOL-0660). A wave of a mod layer's names first lists its strings
+   own (TOOL-0660); `--words N` cuts it at N English words instead, never
+   inside an item, for long texts such as books (TOOL-0755). A wave of a
+   mod layer's names first lists its strings
    (`python3 -m tools.mods.strings list --kinds name ...`) and runs `just
    families` on that list; the reviewed families become terms before the
    extract, and `just families-check` on the chunks shows each item of an

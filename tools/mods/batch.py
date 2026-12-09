@@ -495,31 +495,62 @@ def item_bytes(item: dict[str, Any]) -> int:
 
 
 def packed(items: list[dict[str, Any]], count: int,
-           together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
+           together: dict[str, str] | None = None,
+           words: int | None = None) -> list[list[dict[str, Any]]]:
     """The items in order, cut into chunks of at most `count` items whose
-    file holds at most CHUNK_BYTES; an item larger than that is a chunk of
-    its own, whole (plan/261126-1044/FU27). A run of adjacent items (`runs`)
-    is never cut: it starts the next chunk when it does not fit, and a run
-    larger than a chunk is a chunk of its own, whole. A script the items
-    share (`script_shared`) counts once per chunk, as its sidecar holds it."""
+    file holds at most CHUNK_BYTES, or with `words` whose items' English
+    holds at most that many words (`item_words`); an item larger than that
+    is a chunk of its own, whole (plan/261126-1044/FU27). A run of adjacent
+    items (`runs`) is never cut: it starts the next chunk when it does not
+    fit, and a run larger than a chunk is a chunk of its own, whole. A
+    script the items share (`script_shared`) counts once per chunk, as its
+    sidecar holds it; the word budget counts the items' English alone."""
     pieces: list[list[dict[str, Any]]] = []
     part: list[dict[str, Any]] = []
-    size = FRAME_BYTES
+    budget = Budget(count, words)
+    size = budget.frame
     seen: set[str] = set()
-    for run in runs(items, count, together):
-        scripts = shared_scripts(run)
-        weight = sum(map(item_bytes, run)) + sum(
-            n for sid, n in scripts.items() if sid not in seen)
-        if part and (len(part) + len(run) > count or size + weight > CHUNK_BYTES):
+    for run in runs(items, count, together, words):
+        scripts = {} if words else shared_scripts(run)
+        weight = budget.weight(run) + sum(n for sid, n in scripts.items() if sid not in seen)
+        if part and (len(part) + len(run) > count or size + weight > budget.cap):
             pieces.append(part)
-            part, size, seen = [], FRAME_BYTES, set()
-            weight = sum(map(item_bytes, run)) + sum(scripts.values())
+            part, size, seen = [], budget.frame, set()
+            weight = budget.weight(run) + sum(scripts.values())
         part += run
         size += weight
         seen.update(scripts)
     if part:
         pieces.append(part)
     return pieces
+
+
+def item_words(item: dict[str, Any]) -> int:
+    """The English words an item asks a writer to translate: its `en`, and
+    a `names` item's name once."""
+    return len(str(item.get('en') or '').split())
+
+
+@dataclass(frozen=True)
+class Budget:
+    """What a chunk holds at most besides its item count: CHUNK_BYTES of
+    file, or with `words` that many English words (`item_words`)."""
+    count: int
+    words: int | None = None
+
+    @property
+    def frame(self) -> int:
+        return 0 if self.words else FRAME_BYTES
+
+    @property
+    def cap(self) -> int:
+        return self.words if self.words else CHUNK_BYTES
+
+    def weight(self, run: list[dict[str, Any]]) -> int:
+        return sum(map(item_words if self.words else item_bytes, run))
+
+    def fits(self, run: list[dict[str, Any]]) -> bool:
+        return len(run) <= self.count and self.frame + self.weight(run) <= self.cap
 
 
 def shared_scripts(run: list[dict[str, Any]]) -> dict[str, int]:
@@ -530,7 +561,8 @@ def shared_scripts(run: list[dict[str, Any]]) -> dict[str, int]:
 
 
 def runs(items: list[dict[str, Any]], count: int,
-         together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
+         together: dict[str, str] | None = None,
+         words: int | None = None) -> list[list[dict[str, Any]]]:
     """The runs of adjacent items no chunk cuts. Items of one group of
     `together` (English -> group, `read_together`) are a run. Items of one
     group of the selection (PICK) are a run when a chunk can hold them, else
@@ -540,8 +572,7 @@ def runs(items: list[dict[str, Any]], count: int,
         english = item.get('en')
         return together.get(english.strip()) if together and isinstance(english, str) else None
 
-    def fits(run: list[dict[str, Any]]) -> bool:
-        return len(run) <= count and FRAME_BYTES + sum(map(item_bytes, run)) <= CHUNK_BYTES
+    fits = Budget(count, words).fits
 
     def record(item: dict[str, Any]) -> object:
         return item['meta']['record']
@@ -692,11 +723,12 @@ def prewritten_last(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def cut(items: list[dict[str, Any]], count: int,
-        together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
+        together: dict[str, str] | None = None,
+        words: int | None = None) -> list[list[dict[str, Any]]]:
     """`packed`, with the PREWRITTEN items after the rest, in chunks of
     their own, so the workflow runs no writer on those (`write_batches`)."""
-    return (packed([item for item in items if PREWRITTEN not in item], count, together)
-            + packed([item for item in items if PREWRITTEN in item], count, together))
+    return (packed([item for item in items if PREWRITTEN not in item], count, together, words)
+            + packed([item for item in items if PREWRITTEN in item], count, together, words))
 
 
 def write_batches(out: Path, items: list[dict[str, Any]],

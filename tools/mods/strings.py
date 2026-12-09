@@ -52,8 +52,9 @@ the strings, so a list is never older than the store:
   units    the strings `list` selects, extracted as batch chunks for
            `just run prepare` (tools/runs/run_loop.py), chunks first..last
            (1-based) of the selection; prints the chunk paths last. A
-           chunk holds at most --chunk items and stops at a size budget
-           (tools/mods/batch.py#packed), so the whole selection is
+           chunk holds at most --chunk items and stops at a size budget,
+           or with --words at that many English words, an item over it a
+           chunk alone (tools/mods/batch.py#packed), so the whole selection is
            extracted before the chunks are cut; a chunk's number holds
            only for one store state, so prepare each run fresh. A
            selection by journal or topic whose records need a topic with
@@ -81,7 +82,7 @@ Usage:
         [--topics-unnamed [--topic-order TSV]] [--out FILE] [--counts]
     python3 -m tools.mods.strings review --layer ID [--out FILE]
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
-        [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
+        [--chunk N] [--words N] [--kinds ...] [--types ...] [--reasons ...] [--journal ID ...] [--topic ID ...]
         [--unit ID ...] [--part quests|topics]
     python3 -m tools.mods.strings plan --layer ID [--check] [--finished] [--unit ID ...]
         [--part quests|topics] [--out FILE]
@@ -543,7 +544,8 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     # A site's cells stay in one chunk (tools/mods/cells.py#sites).
     made = mod_batch.items_for(layout, args.layer, rows, run=run)
     together = cells.sites(made, args.chunk)
-    pieces = mod_batch.cut(mod_batch.gathered(made, together), args.chunk, together)
+    pieces = mod_batch.cut(mod_batch.gathered(made, together), args.chunk, together,
+                           getattr(args, 'words', None))
     if selection.planned:
         problems = extract_problems(rows, pieces)
         if problems:
@@ -634,6 +636,10 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument('--last', type=int, default=1)
             command.add_argument('--chunk', type=int, default=CHUNK,
                                  help=f'items per chunk at most (default: {CHUNK})')
+            command.add_argument('--words', type=int,
+                                 help='English words per chunk at most, in place of the '
+                                 'byte budget; an item over it is a chunk alone '
+                                 '(tools/mods/batch.py#packed)')
     args = parser.parse_args(argv)
     layout = tree()
     try:

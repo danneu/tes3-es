@@ -18,7 +18,7 @@ workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `--reasons` select, or the lines of the journals and topics `--journal` and
 `--topic` name, or of the units and parts of the unit plan `--unit` and
 `--part` name (tools/mods/units.py), chunks first..last (1-based, cut by item count and
-size, tools/mods/batch.py#packed), named
+size, or by English words with `--words`, tools/mods/batch.py#packed), named
 after the prefix; the run's units are its chunks (with `--kinds cell`, a
 layer's cell names, tools/mods/cells.py). A run by the unit plan refuses
 chunks that hold a row of its selection twice, or a row it does not list,
@@ -241,6 +241,8 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
             cmd += ['--topic-order', args.topic_order]
         if args.chunk:
             cmd += ['--chunk', str(args.chunk)]
+        if getattr(args, 'words', None):
+            cmd += ['--words', str(args.words)]
     elif args.prefix == 'book':
         cmd = ['sh', 'tools/runs/make_book_units.sh', str(args.first), str(args.last), layer]
     else:
@@ -1112,6 +1114,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
     p.add_argument('--topic-order', metavar='TSV',
                    help='with --topics-unnamed: only the topics of this file, in its order')
     p.add_argument('--chunk', type=int, help='a mod layer: items per chunk at most')
+    p.add_argument('--words', type=int, help='a mod layer: English words per chunk at most, '
+                   'in place of the byte budget; a longer item is a chunk alone')
     f = sub.add_parser('finish', help='disputes, dry-run, spelling, commit draft; apply and check',
                        allow_abbrev=False)
     f.add_argument('sources', nargs='+', metavar='ARGS_OR_CHUNK',
