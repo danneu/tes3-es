@@ -8,7 +8,7 @@ repository shares (`folder`), and holds it until it exits. The OS frees
 a flock when its process dies, so a crashed run leaves no stale slot.
 An in-process dry run (`batch apply-each`, which `just run finish` runs)
 takes none: it runs one file at a time, and finish never waits behind
-the verifiers (TOOL-XXXX).
+the verifiers (TOOL-0761).
 """
 
 from __future__ import annotations

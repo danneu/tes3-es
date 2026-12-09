@@ -2509,7 +2509,7 @@ Why: a copy with a fresh mtime made git trust stat data for a same-size edit mad
 
 Rejected: hashing every tracked file (reads the whole tree each run); `update-index --really-refresh` (it still trusts matching stat data).
 
-## TOOL-XXXX. Command-line batch dry runs take one of a few slots (2026-12-09)
+## TOOL-0761. Command-line batch dry runs take one of a few slots (2026-12-09)
 
 Rule: a command-line `batch apply --dry-run` first takes one of `TES3ES_DRY_RUN_SLOTS` (else `tools/edit/slots.py#DEFAULT`) flock slots in the main checkout's `tmp/locks/`, shared by every worktree, and holds it until it exits; the rest wait, saying so once (`tools/edit/slots.py#held`). A real apply and `apply-each`, which `just run finish` runs, take none.
 
