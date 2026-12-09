@@ -154,7 +154,8 @@ included), takes `docs/briefs/20261208-c18-dialogue-brief.md`, the owner's
 Khajiit "this one" and broken-speech rulings folded in. Half-wave
 w01a is applied: Factions (RUN-A466; its quest units, C17's
 leftovers, are done) and TD's rules, Voice and Greeting units
-(RUN-A467). TD's female Khajiit Hello lines to an Argonian and a
+(RUN-A467). w01b, TD's remaining topics, is applied (RUN-A468);
+TD's unit plan lists 0 planned, so C18 is done. TD's female Khajiit Hello lines to an Argonian and a
 Bosmer (44584692339260244771, 93083939946976291869) play each
 other's vanilla clip (Hlo_KF101 and Hlo_KF102), so they read "bosmer"
 and "argoniano"; plan D4 keeps a line on its clip's words, and no
