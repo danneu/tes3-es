@@ -959,13 +959,14 @@ class SnapshotTests(unittest.TestCase):
         a, index = self.root / 'layers' / 'a.txt', self.root / '.git' / 'index'
         past = int(os.stat(index).st_mtime) - 100
         os.utime(a, (past, past))
-        self.git(self.root, 'add', 'layers/a.txt')
+        rel = a.relative_to(self.root).as_posix()
+        self.git(self.root, 'add', rel)
         a.write_text('two\n')
         os.utime(a, (past, past))
         os.utime(index, (past, past))
         tree_id = checks.worktree_tree(self.root)
         assert tree_id is not None
-        self.assertEqual(self.git(self.root, 'cat-file', '-p', f'{tree_id}:layers/a.txt'),
+        self.assertEqual(self.git(self.root, 'cat-file', '-p', f'{tree_id}:{rel}'),
                          'two\n')
 
     def test_a_receipt_path_in_a_linked_folder_goes_through_the_link(self) -> None:
