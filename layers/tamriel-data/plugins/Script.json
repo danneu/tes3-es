@@ -1,0 +1,3157 @@
+[
+  {
+    "type": "Script",
+    "id": "T_ScBank_All_Balances",
+    "literals": {
+      "text": {
+        "T_ScBank_All_Balances: Global T_Glob_Bank_All_CurrentBank check failed.": "T_ScBank_All_Balances: falló la comprobación de la variable global T_Glob_Bank_All_CurrentBank.",
+        "[You have %G day(s) to pay off your outstanding loan balance]": "[Tienes %G día(s) para liquidar tu préstamo]",
+        "[Your account balance is %G gold]": "[El saldo de tu cuenta es de %G de oro]",
+        "[Your outstanding loan balance is %G gold]": "[Aún debes %G de oro de tu préstamo]"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_All_Deposit",
+    "literals": {
+      "text": {
+        "T_ScBank_All_Deposit: Global T_Glob_Bank_All_CurrentBank check failed.": "T_ScBank_All_Deposit: falló la comprobación de la variable global T_Glob_Bank_All_CurrentBank.",
+        "[You do not have enough gold to deposit that amount.]": "[No tienes suficiente oro para depositar esa cantidad.]",
+        "[You have deposited %G gold. Your account balance is now: %G gold.]": "[Has depositado %G de oro. El saldo de tu cuenta es ahora de %G de oro.]"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_All_LoanObtain",
+    "literals": {
+      "text": {
+        "T_ScBank_All_LoanObtain: Global T_Glob_Bank_All_CurrentBank check failed.": "T_ScBank_All_LoanObtain: falló la comprobación de la variable global T_Glob_Bank_All_CurrentBank.",
+        "[You already have an outstanding loan with this bank.]": "[Ya tienes un préstamo pendiente con este banco.]",
+        "[You have taken out a loan of %G gold. Full payment of %G gold is due within 10 days.]": "[Has pedido un préstamo de %G de oro. Debes pagar un total de %G de oro en un plazo de 10 días.]"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_All_LoanPayment",
+    "literals": {
+      "text": {
+        "T_ScBank_All_LoanPayment: Global T_Glob_Bank_All_CurrentBank check failed.": "T_ScBank_All_LoanPayment: falló la comprobación de la variable global T_Glob_Bank_All_CurrentBank.",
+        "[You cannot pay more than you owe.]": "[No puedes pagar más de lo que debes.]",
+        "[You do not have enough gold to make that payment.]": "[No tienes suficiente oro para hacer ese pago.]",
+        "[You have deposited %G gold and paid off your loan.]": "[Has pagado %G de oro y liquidado tu préstamo.]",
+        "[You have deposited %G gold. Your loan balance is now: %G gold.]": "[Has pagado %G de oro. Ahora debes %G de oro de tu préstamo.]"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_All_Withdraw",
+    "literals": {
+      "text": {
+        "T_ScBank_All_Withdraw: Global T_Glob_Bank_All_CurrentBank check failed.": "T_ScBank_All_Withdraw: falló la comprobación de la variable global T_Glob_Bank_All_CurrentBank.",
+        "[You do not have enough gold to withdraw that amount.]": "[No tienes suficiente oro para retirar esa cantidad.]",
+        "[You have withdrawn %G gold and closed your bank account.]": "[Has retirado %G de oro y cerrado tu cuenta bancaria.]",
+        "[You have withdrawn %G gold. Your account balance is now: %G gold.]": "[Has retirado %G de oro. El saldo de tu cuenta es ahora de %G de oro.]"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_Bri_LoanFail",
+    "literals": {
+      "text": {
+        "You are late on your loan repayments to Briricca Bank. A bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Banco Briricca. El resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your loan repayments to Briricca Bank. Your deposit account has been closed and a bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Banco Briricca. Se ha cerrado tu cuenta de depósito, y el resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your payments and Briricca Bank has called the loan. Your debt has been paid out of your deposit account, which is now closed.": "Te has retrasado en los pagos y el Banco Briricca ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito, que queda cerrada.",
+        "You are late on your payments and Briricca Bank has called the loan. Your debt has been paid out of your deposit account.": "Te has retrasado en los pagos y el Banco Briricca ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_Cmp_LoanFail",
+    "literals": {
+      "text": {
+        "You are late on your loan repayments to the Winterhold Compact. A bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Pacto de Winterhold. El resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your loan repayments to the Winterhold Compact. Your deposit account has been closed and a bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Pacto de Winterhold. Se ha cerrado tu cuenta de depósito, y el resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your payments and the Winterhold Compact has called the loan. Your debt has been paid out of your deposit account, which is now closed.": "Te has retrasado en los pagos y el Pacto de Winterhold ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito, que queda cerrada.",
+        "You are late on your payments and the Winterhold Compact has called the loan. Your debt has been paid out of your deposit account.": "Te has retrasado en los pagos y el Pacto de Winterhold ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_Cro_LoanFail",
+    "literals": {
+      "text": {
+        "You are late on your loan repayments to the Crown Reserve. A bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con la Reserva de las Coronas. El resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your loan repayments to the Crown Reserve. Your deposit account has been closed and a bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con la Reserva de las Coronas. Se ha cerrado tu cuenta de depósito, y el resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your payments and the Crown Reserve has called the loan. Your debt has been paid out of your deposit account, which is now closed.": "Te has retrasado en los pagos y la Reserva de las Coronas ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito, que queda cerrada.",
+        "You are late on your payments and the Crown Reserve has called the loan. Your debt has been paid out of your deposit account.": "Te has retrasado en los pagos y la Reserva de las Coronas ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_Hla_LoanFail",
+    "literals": {
+      "text": {
+        "You are late on your loan repayments to Hlaalu Bank. A bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Banco Hlaalu. El resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your loan repayments to Hlaalu Bank. Your deposit account has been closed and a bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Banco Hlaalu. Se ha cerrado tu cuenta de depósito, y el resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your payments and Hlaalu Bank has called the loan. Your debt has been paid out of your deposit account, which is now closed.": "Te has retrasado en los pagos y el Banco Hlaalu ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito, que queda cerrada.",
+        "You are late on your payments and Hlaalu Bank has called the loan. Your debt has been paid out of your deposit account.": "Te has retrasado en los pagos y el Banco Hlaalu ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBank_Mas_LoanFail",
+    "literals": {
+      "text": {
+        "You are late on your loan repayments to the Masolaude Merchant Bank. A bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Banco Mercantil Masolaude. El resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your loan repayments to the Masolaude Merchant Bank. Your deposit account has been closed and a bounty has been placed on your head for the remainder of the debt.": "Te has retrasado en los pagos de tu préstamo con el Banco Mercantil Masolaude. Se ha cerrado tu cuenta de depósito, y el resto de la deuda se ha convertido en un precio por tu cabeza.",
+        "You are late on your payments and the Masolaude Merchant Bank has called the loan. Your debt has been paid out of your deposit account, which is now closed.": "Te has retrasado en los pagos y el Banco Mercantil Masolaude ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito, que queda cerrada.",
+        "You are late on your payments and the Masolaude Merchant Bank has called the loan. Your debt has been paid out of your deposit account.": "Te has retrasado en los pagos y el Banco Mercantil Masolaude ha reclamado el préstamo. Tu deuda se ha cobrado de tu cuenta de depósito."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpAbsorbFatigue",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Tag from this book.": "Has aprendido el hechizo Tú las traes de este libro."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpAlmsiviIntervention",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Temple Song from this book.": "Este libro te ha enseñado el hechizo Canto del Templo."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBlind",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Blindfold from this book.": "Este libro te ha enseñado el hechizo Venda en los ojos."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBonewalkerRitual",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Ritual of the Bonewalker from this book.": "Este libro te ha enseñado el hechizo Ritual del andahuesos."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBoundAxe",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Blood-letter from this scroll.": "Este pergamino te ha enseñado el hechizo Sangrador."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBoundBoots",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Foundation from this scroll.": "Este pergamino te ha enseñado el hechizo Cimiento."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBoundCuirass",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Flesh of the Dremora from this scroll.": "Este pergamino te ha enseñado el hechizo Carne de dremora."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBoundGloves",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fool's Gloves from this book.": "Este libro te ha enseñado el hechizo Guantes del tonto."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBoundLongsword",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Razor Edge from this book.": "Este libro te ha enseñado el hechizo Filo de navaja."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpBurden",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Weight of Guilt from this book.": "Este libro te ha enseñado el hechizo Peso de la culpa."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCalmCreature",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Serene Nature from this book.": "Este libro te ha enseñado el hechizo Naturaleza serena."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpChameleon",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Smoke and Mirrors from this book.": "Este libro te ha enseñado el hechizo Cortina de humo."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCharm",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Alluring Speech from this book.": "Este libro te ha enseñado el hechizo Discurso seductor."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCommandCreature",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Call of the Beasts from this scroll.": "Este pergamino te ha enseñado el hechizo Llamado a las bestias."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCommandHumanoid",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Assistance from this scroll.": "Este pergamino te ha enseñado el hechizo Asistencia."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCureBlight",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Generosity from this scroll.": "Este pergamino te ha enseñado el hechizo Generosidad."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCureCommonDisease",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Pure Blood from this book.": "Este libro te ha enseñado el hechizo Sangre pura."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpCureParalyzation",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Still Image from this scroll.": "Este pergamino te ha enseñado el hechizo Imagen fija."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDaedricSeptis",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Mehrunes' Absolution from this book.": "Este libro te ha enseñado el hechizo Absolución de Mehrunes."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDamageHealth",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Pinprick from this book.": "Este libro te ha enseñado el hechizo Pinchazo."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDemoralizeCreature",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Monstrous Vision from this scroll.": "Este pergamino te ha enseñado el hechizo Visión monstruosa."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDemoralizeHumanoid",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell On the Move from this book.": "Este libro te ha enseñado el hechizo En marcha."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDetectKey",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fuchon Cire's Keyfinder from this book.": "Este libro te ha enseñado el hechizo Buscallaves de Fuchon Cire."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDisIntegrateArmor",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fracture Armor from this book.": "Este libro te ha enseñado el hechizo Fracturar armadura."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDispel",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Reunrefine from this scroll.": "Este pergamino te ha enseñado el hechizo Redesrefinar."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDrainFatigue",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Duck from this book.": "Este libro te ha enseñado el hechizo Agacharse."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDrainHealth",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Vampire's Touch from this book.": "Este libro te ha enseñado el hechizo Toque del vampiro."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpDrainMagicka",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Rage of Magnus from this scroll.": "Este pergamino te ha enseñado el hechizo Furia de Magnus."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpFeather",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this note, but you cannot decipher it.": "En esta nota hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fling from this note.": "Esta nota te ha enseñado el hechizo Lanzamiento."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpFortifyAttack",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this note, but you cannot decipher it.": "En esta nota hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Blood Beat from this note.": "Esta nota te ha enseñado el hechizo Latido de sangre."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpFortifyFatigue",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Impossible Effort from this book.": "Este libro te ha enseñado el hechizo Esfuerzo imposible."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpFortifyIntelligence",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Unearned Genius from this book.": "Este libro te ha enseñado el hechizo Genio inmerecido."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpInvisibility",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Shameful Cowardice from this book.": "Este libro te ha enseñado el hechizo Cobardía vergonzosa."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpJump",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell ja-Kha'jay from this book.": "Este libro te ha enseñado el hechizo Hasta el ja-Kha'jay."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpLight",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Azura's Light from this scroll.": "Este pergamino te ha enseñado el hechizo Luz de Azura."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpLock",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Dalgor's Entwining from this book.": "Este libro te ha enseñado el hechizo Entrelazamiento de Dalgor."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpNighteye",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Orc's Eye from this book.": "Este libro te ha enseñado el hechizo Ojo de orco."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpParalyze",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Living Statue from this book.": "Este libro te ha enseñado el hechizo Estatua viviente."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpPeryitonEast",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Summon Mackkhan-Lhas from this book.": "Este libro te ha enseñado el hechizo Invocar a Mackkhan-Lhas."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpPeryitonFringes",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Summon Imago Storm from this book.": "Este libro te ha enseñado el hechizo Invocar a Imago Storm."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpPeryitonNorth",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Paruddma's Arsenal from this book.": "Este libro te ha enseñado el hechizo Arsenal de Paruddma."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpPeryitonSouth",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Summon Horde of Southern Demons from this book.": "Este libro te ha enseñado el hechizo Invocar horda de demonios del sur."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpPeryitonWest",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Summon Haskill's Guard from this book.": "Este libro te ha enseñado el hechizo Invocar guardia de Haskill."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpRallyHumanoid",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Steadfast from this scroll.": "Este pergamino te ha enseñado el hechizo Inquebrantable."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpReflect",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Distorted Reflection from this scroll.": "Este pergamino te ha enseñado el hechizo Reflejo distorsionado."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpRestoreHealth",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Mercy Unexpected from this book.": "Este libro te ha enseñado el hechizo Misericordia inesperada."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSanctuary",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Falen's Justice from this book.": "Este libro te ha enseñado el hechizo Justicia de Falen."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSlowFall",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fuchon Cire's Gentle Descent from this book.": "Este libro te ha enseñado el hechizo Descenso suave de Fuchon Cire."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSoulTrapGrand",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Necromancer's Soul Trap from this book.": "Este libro te ha enseñado el hechizo Atrapalmas del nigromante."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSound",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this note, but you cannot decipher it.": "En esta nota hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Voices from this note.": "Esta nota te ha enseñado el hechizo Voces."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSummonBonelord",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Children of Lord Ji'har from this book.": "Este libro te ha enseñado el hechizo Hijos de Lord Ji'har."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSummonFrostAtronach",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Experimental Frost Atronach from this book.": "Este libro te ha enseñado el hechizo Atronach de hielo experimental."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSummonScamp",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Minion of Mehrunes from this book.": "Este libro te ha enseñado el hechizo Siervo de Mehrunes."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSummonSkeleton",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this scroll, but you cannot decipher it.": "En este pergamino hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell The Bone Song from this scroll.": "Este pergamino te ha enseñado el hechizo La canción de los huesos."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpSwiftSwim",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Dreugh's Grace from this book.": "Este libro te ha enseñado el hechizo Gracia de dreugh."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpTurnUndead",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Kievier Sounien's Spectrebane from this book.": "Este libro te ha enseñado el hechizo Mataespectros de Kievier Sounien."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpWaterBreathing",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Suicide Dive from this book.": "Este libro te ha enseñado el hechizo Zambullida suicida."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpWeaknessCorprus",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fovila's Love from this book.": "Este libro te ha enseñado el hechizo Amor de Fovila."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpWeaknessFire",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Fear of the Flame from this book.": "Este libro te ha enseñado el hechizo Miedo a la llama."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScBook_SpWeaknessFrost",
+    "literals": {
+      "text": {
+        "There is a spell to be learned from this book, but you cannot decipher it.": "En este libro hay un hechizo que aprender, pero no logras descifrarlo.",
+        "You have learned the spell Terror of Baluok-Mir from this book.": "Este libro te ha enseñado el hechizo Terror de Baluok-Mir."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflyCyr_01",
+    "literals": {
+      "text": {
+        "2 Red Fan Butterfly Wings have been added to your inventory.": "2 alas de mariposa abanico rojo se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflyCyr_02",
+    "literals": {
+      "text": {
+        "2 Blue Chalk Butterfly Wings have been added to your inventory.": "2 alas de mariposa tiza azul se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflyCyr_03",
+    "literals": {
+      "text": {
+        "2 Ocularis Butterfly Wings have been added to your inventory.": "2 alas de mariposa ocularis se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflyCyr_04",
+    "literals": {
+      "text": {
+        "2 Fruitbearer Butterfly Wings have been added to your inventory.": "2 alas de mariposa frutera se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflyCyr_05",
+    "literals": {
+      "text": {
+        "2 Ephialtic Butterfly Wings have been added to your inventory.": "2 alas de beso nocturno efiáltico se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflyCyr_06",
+    "literals": {
+      "text": {
+        "2 Drakewing Butterfly Wings have been added to your inventory.": "2 alas de mariposa dragón se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflySky_01",
+    "literals": {
+      "text": {
+        "2 Sweetroll Butterfly Wings have been added to your inventory.": "2 alas de mariposa pan dulce se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflySky_02",
+    "literals": {
+      "text": {
+        "2 Scrapling Butterfly Wings have been added to your inventory.": "2 alas de mariposa retazo se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflySky_03",
+    "literals": {
+      "text": {
+        "2 Amberwing Butterfly Wings have been added to your inventory.": "2 alas de mariposa ámbar se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_ButterflySky_04",
+    "literals": {
+      "text": {
+        "2 Cloud Flutterling Wings have been added to your inventory.": "2 alas de mariposa nube se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_EyestarHarvest",
+    "literals": {
+      "text": {
+        "Do you want to attempt to harvest this eyestar for its eye?": "¿Quieres intentar sacarle el ojo a esta estrella ojo?",
+        "No": "No",
+        "Yes": "Sí",
+        "You managed to extract the Star's Eye.": "Conseguiste extraer el ojo de la estrella.",
+        "You successfully extracted the Star's Eye.": "Extrajiste el ojo de la estrella con éxito.",
+        "Your attempt was a failure, and the eyestar lashed at you.": "El intento fracasó y la estrella ojo te dio un latigazo."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothAncestor",
+    "literals": {
+      "text": {
+        "2 Ancestor Moth Wings have been added to your inventory.": "2 alas de polilla ancestral se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothAntler",
+    "literals": {
+      "text": {
+        "2 Antler Moth Wings have been added to your inventory.": "2 alas de polilla asta se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothArrow",
+    "literals": {
+      "text": {
+        "2 Arrow Moth Wings have been added to your inventory.": "2 alas de polilla flecha se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothAsh",
+    "literals": {
+      "text": {
+        "2 Ash Moth Wings have been added to your inventory.": "2 alas de polilla de ceniza se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothBlight",
+    "literals": {
+      "text": {
+        "2 Blight Moth Wings have been added to your inventory.": "2 alas de polilla de la plaga se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothBuck",
+    "literals": {
+      "text": {
+        "2 Buck Moth Wings have been added to your inventory.": "2 alas de polilla ciervo se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothClearwing",
+    "literals": {
+      "text": {
+        "2 Clearwing Moth Wings have been added to your inventory.": "2 alas de polilla cristalina se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothCusp",
+    "literals": {
+      "text": {
+        "2 Cusp Moth Wings have been added to your inventory.": "2 alas de polilla cúspide se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothLute",
+    "literals": {
+      "text": {
+        "2 Lute Moth Wings have been added to your inventory.": "2 alas de polilla laúd se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothMoon",
+    "literals": {
+      "text": {
+        "2 Moon Moth Wings have been added to your inventory.": "2 alas de polilla lunar se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothRosy",
+    "literals": {
+      "text": {
+        "2 Rosy Moth Wings have been added to your inventory.": "2 alas de polilla rosada se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothUmber",
+    "literals": {
+      "text": {
+        "2 Umber Moth Wings have been added to your inventory.": "2 alas de polilla parda se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScCrea_MothYellow",
+    "literals": {
+      "text": {
+        "2 Yellow Moth Wings have been added to your inventory.": "2 alas de polilla amarilla se han añadido a tu inventario."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScGlobal_NineholesCheckWin",
+    "literals": {
+      "text": {
+        "%G Gold has been added to your inventory.": "%G de oro se han añadido a tu inventario.",
+        "Ok": "Aceptar",
+        "You lost the practice round as Red!": "¡Perdiste la ronda de práctica con las rojas!",
+        "You lost the practice round as White!": "¡Perdiste la ronda de práctica con las blancas!",
+        "You won the game as Red! This ends the challenge. Talk to the opponent for a rematch or conclusion.": "¡Ganaste la partida con las rojas! Aquí termina el reto. Habla con tu rival para pedir la revancha o dar el juego por terminado.",
+        "You won the game as White! This ends the challenge. Talk to the opponent for a rematch or conclusion.": "¡Ganaste la partida con las blancas! Aquí termina el reto. Habla con tu rival para pedir la revancha o dar el juego por terminado.",
+        "You won the practice round as Red!": "¡Ganaste la ronda de práctica con las rojas!",
+        "You won the practice round as White!": "¡Ganaste la ronda de práctica con las blancas!",
+        "Your opponent, as Red, beat you. You can play again for a rematch.": "Tu rival te ganó con las rojas. Puedes volver a jugar para desquitarte.",
+        "Your opponent, as White, beat you. You can play again for a rematch.": "Tu rival te ganó con las blancas. Puedes volver a jugar para desquitarte."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Armun_BaluathPile",
+    "literals": {
+      "text": {
+        "10 Gold has been added to your inventory.": "10 de oro se han añadido a tu inventario.",
+        "100 Gold has been added to your inventory.": "100 de oro se han añadido a tu inventario.",
+        "25 Gold has been added to your inventory.": "25 de oro se han añadido a tu inventario.",
+        "Do you want to dig into the ash pile?": "¿Quieres cavar en el montón de ceniza?",
+        "Human Flesh has been added to your inventory.": "Carne humana se ha añadido a tu inventario.",
+        "No": "No",
+        "Skull has been added to your inventory.": "Calavera se ha añadido a tu inventario.",
+        "Yes": "Sí",
+        "You dig up a large pouch of gold.": "Desentierras una gran bolsa de oro.",
+        "You dig up a pouch of gold.": "Desentierras una bolsa de oro.",
+        "You dig up a skull.": "Desentierras una calavera.",
+        "You dig up rotting human flesh.": "Desentierras carne humana podrida.",
+        "You dig up some gold.": "Desentierras algo de oro.",
+        "You find nothing of interest.": "No encuentras nada interesante.",
+        "You hit something.": "Das con algo.",
+        "You need a shovel to dig here.": "Necesitas una pala para cavar aquí."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_AylGasProxOn",
+    "literals": {
+      "text": {
+        "You resisted magic.": "Resististe la magia."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_BearTrap_Brk",
+    "literals": {
+      "text": {
+        "This trap is permanently broken.": "Esta trampa está rota sin remedio."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_BearTrap_Clo",
+    "literals": {
+      "text": {
+        "Attempt to pry its jaws open.": "Intentar abrirle las mandíbulas.",
+        "Leave it alone.": "Dejarla en paz.",
+        "The jaws refuse to open.": "Las mandíbulas no ceden.",
+        "The trap breaks.": "La trampa se rompe.",
+        "This trap has already sprung.": "Esta trampa ya se disparó.",
+        "You have successfully armed the trap.": "Lograste armar la trampa."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_BearTrap_Dis",
+    "literals": {
+      "text": {
+        "Attempt to arm it.": "Intentar armarla.",
+        "Leave it alone.": "Dejarla en paz.",
+        "The trap breaks.": "La trampa se rompe.",
+        "This trap is disarmed.": "Esta trampa está desarmada.",
+        "You failed to arm the trap.": "No lograste armar la trampa.",
+        "You have successfully armed the trap.": "Lograste armar la trampa."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_BlockedDoorTR",
+    "literals": {
+      "text": {
+        "This door is blocked for your safety.": "Por tu seguridad, esta puerta está bloqueada."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_CardHortBox",
+    "literals": {
+      "text": {
+        "Abandon game?": "¿Abandonar la partida?",
+        "No": "No",
+        "Open the box": "Abrir la caja",
+        "Play Hortator": "Jugar al adalid",
+        "The box contains a complete deck of cards.": "En la caja hay una baraja completa.",
+        "Yes": "Sí",
+        "You have won the game! Clean up?": "¡Ganaste la partida! ¿Quieres recoger las cartas?"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBApprPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Apprentice?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Aprendiz?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Apprentice shine upon you. You have gained the Void Seed Greater Power.": "Las estrellas del Aprendiz brillan sobre ti. Has obtenido el gran poder Semilla del vacío.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBAtroPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Atronach?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Atronach?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Atronach shine upon you. You have gained the Arcane Well power.": "Las estrellas del Atronach brillan sobre ti. Has obtenido el poder Pozo arcano.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBLadyPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Lady?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas de la Doncella?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Lady shine upon you. You have gained the Lady's Warding power.": "Las estrellas de la Doncella brillan sobre ti. Has obtenido el poder Protección de la Doncella.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBLordPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Lord?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Señor?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Lord shine upon you. You have gained the Ysmir's Scales power.": "Las estrellas del Señor brillan sobre ti. Has obtenido el poder Escamas de Ysmir.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBLoverPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Lover?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Amante?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Lover shine upon you. You have gained the Lover's Bower power.": "Las estrellas del Amante brillan sobre ti. Has obtenido el poder Enramada del Amante.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBMagePC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Mage?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Mago?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Mage shine upon you. You have gained the Manifold Magicka power.": "Las estrellas del Mago brillan sobre ti. Has obtenido el poder Magicka multiplicada.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBRitualPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Ritual?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Ritual?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Ritual shine upon you. You have gained the Mara's Milk and Mara's Mercy powers.": "Las estrellas del Ritual brillan sobre ti. Has obtenido los poderes Leche de Mara y Misericordia de Mara.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBSerpPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Serpent?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas de la Serpiente?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Serpent shine upon you. You have gained the Cobra's Dance power.": "Las estrellas de la Serpiente brillan sobre ti. Has obtenido el poder Danza de la cobra.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBShadowPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Shadow?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas de la Sombra?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Shadow shine upon you. You have gained the Fingernail Moon power.": "Las estrellas de la Sombra brillan sobre ti. Has obtenido el poder Uña de luna.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBSteedPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Steed?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Corcel?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Steed shine upon you. You have gained the Hellride power.": "Las estrellas del Corcel brillan sobre ti. Has obtenido el poder Galope infernal.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBThiefPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Thief?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Ladrón?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Thief shine upon you. You have gained the Cheater's Nip power.": "Las estrellas del Ladrón brillan sobre ti. Has obtenido el poder Pellizco del tramposo.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBTowerPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Tower?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas de la Torre?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Tower shine upon you. You have gained the Warden Key and Master's Hand powers.": "Las estrellas de la Torre brillan sobre ti. Has obtenido los poderes Llave del guardián y Mano del maestro.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomBWarriorPC",
+    "literals": {
+      "text": {
+        "Marked by a special fate, you rule your destiny. Do you choose to steer by the stars of the Warrior?": "Un destino singular te ha marcado, y tu sino está en tus manos. ¿Decides guiarte por las estrellas del Guerrero?",
+        "No": "No",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "The stars of the Warrior shine upon you. You have gained the War Cry power.": "Las estrellas del Guerrero brillan sobre ti. Has obtenido el poder Grito de guerra.",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHAethPC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "The stars in their courses mark the Hero's doom upon Aetherius. You have gained the Gates of Aetherius power.": "Las estrellas, en su curso, trazan sobre Aetherius el sino del Héroe. Has obtenido el poder Puertas de Aetherius.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHDragonPC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Dragon dreams, but the Hero gleams in his Eye. You have gained the Dragon Dream power.": "El Dragón sueña, pero en su ojo brilla el Héroe. Has obtenido el poder Sueño del Dragón.",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHJodePC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "On Jode's face, the Hero's doom is traced. You have gained the Jode's Blood power.": "En la faz de Jode se traza el sino del Héroe. Has obtenido el poder Sangre de Jode.",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHJonePC",
+    "literals": {
+      "text": {
+        "Marks of the Hero's Doom are traced on Jone's face. You have gained the Jone's Shadow power.": "Las señales del sino del Héroe se trazan en la faz de Jone. Has obtenido el poder Sombra de Jone.",
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHMagnusPC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "The children of Magnus chart the Hero's doom in their paths. You have gained the Skein of Magnus power.": "Los hijos de Magnus trazan en sus sendas el sino del Héroe. Has obtenido el poder Madeja de Magnus.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHNirnPC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "The heavens wheel around Nirn and Nirn's Hero. You have gained the Nirn's Breath power.": "Los cielos giran en torno a Nirn y a su Héroe. Has obtenido el poder Aliento de Nirn.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHShezarrPC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "The shade of Shezarr shrouds the Hero's doom. You have gained the Shield of Shezarr power.": "La sombra de Shezarr envuelve el sino del Héroe. Has obtenido el poder Escudo de Shezarr.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DoomHSithisPC",
+    "literals": {
+      "text": {
+        "No stars shine upon the doomstone.": "Ninguna estrella brilla sobre la piedra.",
+        "Ok": "Aceptar",
+        "The Hero's doom is figured in Sithian mystery. You have gained the Sithian Web power.": "El sino del Héroe se cifra en el misterio de Sithis. Has obtenido el poder Telaraña de Sithis.",
+        "The Hero's fate is known when the Hero's fame has grown.": "El destino del Héroe se revela cuando su fama se eleva.",
+        "You've been shown fate's fortunes.": "Ya has visto lo que el destino te depara."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_Button",
+    "literals": {
+      "text": {
+        "Nothing happens when you push the button.": "Presionas el botón, pero no pasa nada.",
+        "You hear something happen when you push the button.": "Presionas el botón y oyes que algo sucede."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_Coh_Charg",
+    "literals": {
+      "text": {
+        "Nothing happens when you place the Powered Dwemer Coherer into the socket.": "Colocas el cohesor dwemer alimentado en la ranura, pero no pasa nada.",
+        "You place the Dwemer Coherer into the opening.": "Colocas el cohesor dwemer en la abertura.",
+        "You see an opening which might fit a Dwemer Coherer.": "Ves una abertura en la que podría caber un cohesor dwemer."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_Crank",
+    "literals": {
+      "text": {
+        "The crank seems to be stuck.": "La manivela parece estar atascada."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_CrankLift01",
+    "literals": {
+      "text": {
+        "Do not use this in a real int!": "¡No uses esto en un interior real!"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_CrankLift02",
+    "literals": {
+      "text": {
+        "Do not use this in a real int!": "¡No uses esto en un interior real!"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_FuseBox",
+    "literals": {
+      "text": {
+        "The broken Dwemer Tube needs to be replaced.": "Hay que cambiar el tubo dwemer roto.",
+        "You replace the broken Dwemer Tube.": "Cambias el tubo dwemer roto."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_GearBox",
+    "literals": {
+      "text": {
+        "The mechanism appears to be missing a cog.": "Parece que al mecanismo le falta un engranaje.",
+        "You place a Dwemer Cog into the mechanism.": "Colocas un engranaje dwemer en el mecanismo."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_JuncBox",
+    "literals": {
+      "text": {
+        "Nothing happens when you place the inactive Dwemer Coherer into the socket.": "Colocas el cohesor dwemer inactivo en el hueco, pero no pasa nada.",
+        "You place the Powered Dwemer Coherer into the opening.": "Colocas el cohesor dwemer alimentado en la abertura.",
+        "You see an opening which might fit a Dwemer Coherer.": "Ves una abertura en la que podría caber un cohesor dwemer."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_PipeBrk",
+    "literals": {
+      "text": {
+        "You make a strap to cover the leak.": "Haces una abrazadera para tapar la fuga.",
+        "You need dwemer rubber and scrap metal to repair the leak.": "Necesitas caucho dwemer y chatarra metálica para reparar la fuga."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Dwe_PwrBox",
+    "literals": {
+      "text": {
+        "You need Dwemer Wire to fix the connection.": "Necesitas alambre dwemer para arreglar la conexión.",
+        "You repair the cut wire.": "Reparas el alambre cortado."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DWelk_FIR",
+    "literals": {
+      "text": {
+        "Deactivation failed.": "Desactivación fallida.",
+        "Deactivation succeeded.": "Desactivación exitosa.",
+        "Do you want to deactivate the stone?": "¿Quieres desactivar la piedra?",
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DWelk_FRS",
+    "literals": {
+      "text": {
+        "Deactivation failed.": "Desactivación fallida.",
+        "Deactivation succeeded.": "Desactivación exitosa.",
+        "Do you want to deactivate the stone?": "¿Quieres desactivar la piedra?",
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_DWelk_SHK",
+    "literals": {
+      "text": {
+        "Deactivation failed.": "Desactivación fallida.",
+        "Deactivation succeeded.": "Desactivación exitosa.",
+        "Do you want to deactivate the stone?": "¿Quieres desactivar la piedra?",
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_GateToCyrodiilTR",
+    "literals": {
+      "text": {
+        "Beyond this gate lies the Imperial Province. However, the pass is closed until further notice.": "Más allá de esta puerta se extiende la Provincia Imperial. Sin embargo, el paso está cerrado hasta nuevo aviso."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_GateToSkyrimTR",
+    "literals": {
+      "text": {
+        "You are standing at the western edge of Morrowind. No road leads beyond this gate for the time being.": "Estás en el límite occidental de Morrowind. Por ahora, ningún camino continúa más allá de esta puerta."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_IncarnadinePool",
+    "literals": {
+      "text": {
+        "Do you want to take a sip of this liquid?": "¿Quieres dar un sorbo de este líquido?",
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_KingOrgnumCoffer_01",
+    "literals": {
+      "text": {
+        "Do you wish to open the coffer or pick it up?": "¿Quieres abrir el cofrecillo o recogerlo?",
+        "Open the coffer": "Abrir el cofrecillo",
+        "Pick it up": "Recogerlo",
+        "The lid of the coffer refuses to budge.": "La tapa del cofrecillo no cede."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_NineholesBoard",
+    "literals": {
+      "text": {
+        "%G Gold has been removed from your inventory.": "Se retiraron %G de oro de tu inventario.",
+        "Accept": "Aceptar",
+        "Accept opponent's challenge? [Bet %G gold]": "¿Aceptar el desafío del rival? [Apuesta de %G de oro]",
+        "Accept opponent's challenge? [No starting gold bet]": "¿Aceptar el desafío del rival? [Sin apuesta inicial de oro]",
+        "Bet": "Apostar",
+        "Choose a color to play nine-holes. [Challenge]": "Elige un color para jugar a los nueve hoyos. [Desafío]",
+        "Choose a color to play nine-holes. [Practice, as you cannot afford the %G gold bet]": "Elige un color para jugar a los nueve hoyos. [Práctica, pues no puedes pagar la apuesta de %G de oro]",
+        "Choose a color to play nine-holes. [Practice]": "Elige un color para jugar a los nueve hoyos. [Práctica]",
+        "Don't play": "No jugar",
+        "No": "No",
+        "Ok": "Aceptar",
+        "Practice": "Practicar",
+        "Red": "Rojo",
+        "Resign the game?": "¿Abandonar la partida?",
+        "White": "Blanco",
+        "Yes": "Sí",
+        "You canceled your last game of nine-holes.": "Cancelaste tu partida de nueve hoyos.",
+        "You canceled your last practice game of nine-holes.": "Cancelaste tu partida de nueve hoyos de práctica.",
+        "You're already playing a game on a different board.": "Ya estás jugando una partida en otro tablero."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_OrcAltarWarrior",
+    "literals": {
+      "text": {
+        "Nevermind.": "Olvídalo.",
+        "Offer your own blood.": "Ofrecer tu propia sangre.",
+        "Will you offer your own blood to the Warrior Spirit?": "¿Ofreces tu propia sangre al espíritu guerrero?",
+        "Your blighted blood is refused.": "Los espíritus rechazan tu sangre infectada por la plaga.",
+        "Your blood is that of the Betrayer, Dunmer. Your offering is refused.": "Tu sangre es la del Traidor, dunmer. Los espíritus rechazan tu ofrenda.",
+        "Your blood is that of the Old Adversary, Breton. Your offering is refused.": "Tu sangre es la del Antiguo Adversario, bretón. Los espíritus rechazan tu ofrenda.",
+        "Your blood is that of the Old Adversary, Imperial. Your offering is refused.": "Tu sangre es la del Antiguo Adversario, imperial. Los espíritus rechazan tu ofrenda.",
+        "Your blood is that of the Old Adversary, Nord. Your offering is refused.": "Tu sangre es la del Antiguo Adversario, nórdico. Los espíritus rechazan tu ofrenda.",
+        "Your blood is that of the Old Adversary, Redguard. Your offering is refused.": "Tu sangre es la del Antiguo Adversario, guardia rojo. Los espíritus rechazan tu ofrenda.",
+        "Your blood spills upon the stone. In return, you receive the Spirit of the Warrior.": "Tu sangre se derrama sobre la piedra. A cambio, recibes el Espíritu del guerrero.",
+        "Your blood spills upon the stone. The spirits recognize a Hound of Hircine! You receive the Spirit of the Warrior.": "Tu sangre se derrama sobre la piedra. ¡Los espíritus reconocen a un sabueso de Hircine! Recibes el Espíritu del guerrero.",
+        "Your blood spills upon the stone. The spirits recognize that you were once a Hound of Hircine! You receive the Spirit of the Warrior.": "Tu sangre se derrama sobre la piedra. ¡Los espíritus reconocen que alguna vez fuiste un sabueso de Hircine! Recibes el Espíritu del guerrero.",
+        "Your diseased blood is refused.": "Los espíritus rechazan tu sangre enferma.",
+        "Your undead blood is refused, vampire.": "Los espíritus rechazan tu sangre no muerta, vampiro.",
+        "Your weakling blood is refused.": "Los espíritus rechazan tu sangre débil."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_PlesiosaurBowl_UNI",
+    "literals": {
+      "text": {
+        "Black Pearl has been added to your inventory.": "Perla negra se ha añadido a tu inventario.",
+        "Blue Pearl has been added to your inventory.": "Perla azul se ha añadido a tu inventario.",
+        "Interact with it.": "Interactuar con él.",
+        "It is a newly hatched seadrake! It snaps and hisses at you, seemingly taking you for a predator. If you give it fish feed, you might be able to win the tiny creature over.": "¡Es un dragón marino recién salido del cascarón! Te lanza mordiscos y te sisea; parece que te toma por un depredador. Si le das alimento para peces, quizá logres ganarte a la pequeña criatura.",
+        "It is a tiny seadrake in a bowl.": "Es un pequeño dragón marino en una pecera.",
+        "Leave it alone.": "Dejarlo en paz.",
+        "OK": "Aceptar",
+        "Pearl has been added to your inventory.": "Perla se ha añadido a tu inventario.",
+        "Pick up the bowl.": "Recoger la pecera.",
+        "Pink Pearl has been added to your inventory.": "Perla rosa se ha añadido a tu inventario.",
+        "The tiny seadrake digs in the sand and, as if by magic, produces a shiny pearl. It flicks it out of the bowl, right into your hand.": "El pequeño dragón marino escarba en la arena y, como por arte de magia, saca una perla reluciente. La lanza fuera de la pecera y te cae justo en la mano.",
+        "The tiny seadrake is happy to see you!": "¡El pequeño dragón marino se alegra de verte!",
+        "The tiny seadrake regards you warily.": "El pequeño dragón marino te mira con recelo.",
+        "The tiny seadrake watches you with curiosity.": "El pequeño dragón marino te observa con curiosidad.",
+        "Watching the tiny seadrake jump in its bowl, you can't help but feel lucky to have made a friend like this.": "Al ver saltar al pequeño dragón marino en su pecera, no puedes evitar pensar que tienes suerte de contar con un amigo así.",
+        "You give the tiny seadrake a sprinkle of fish feed.": "Le echas al pequeño dragón marino una pizca de alimento para peces.",
+        "You have gained the ability Tiny Seadrake's Friendship.": "Has obtenido el rasgo Amistad del pequeño dragón marino."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_Reactor_01",
+    "literals": {
+      "text": {
+        "    1    ": "    1    ",
+        "    2    ": "    2    ",
+        "    3    ": "    3    ",
+        "    4    ": "    4    ",
+        "It's gonna blow!": "¡Va a explotar!"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ReactorConsole",
+    "literals": {
+      "text": {
+        "Exit": "Salir",
+        "Lower control rods": "Bajar las barras de control",
+        "Raise control rods": "Subir las barras de control",
+        "Reactor control console": "Consola de control del reactor",
+        "Toggle Daedron Field Generator": "Activar o desactivar el generador de campo de daedrones",
+        "Toggle Oblivion Stream Conduit": "Activar o desactivar el conducto de corriente de Oblivion",
+        "Toggle Thaumatic Disruptor": "Activar o desactivar el perturbador taumatúrgico"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_RenaldLute",
+    "literals": {
+      "text": {
+        "Absolutely, please go ahead.": "Claro que sí. Adelante, por favor.",
+        "May I play a most wonderful song for you, outlander?": "¿Puedo tocarte una canción de lo más maravillosa, forastero?",
+        "No, thank you Renald.": "No, gracias, Renald."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_RuneHestra",
+    "literals": {
+      "text": {
+        "No": "No",
+        "Stones sleep. Stones rest this day.": "Las piedras duermen. Las piedras reposan hoy.",
+        "The stone stirs under your hand. Do you seek its conjured weapon and armor?": "La piedra se agita bajo tu mano. ¿Buscas el arma y la armadura que conjura?",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_RuneReman",
+    "literals": {
+      "text": {
+        "No": "No",
+        "Stones sleep. Stones rest this day.": "Las piedras duermen. Las piedras reposan hoy.",
+        "The stone stirs under your hand. Do you seek its conjured weapon and armor?": "La piedra se agita bajo tu mano. ¿Buscas el arma y la armadura que conjura?",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_RuneSidri",
+    "literals": {
+      "text": {
+        "No": "No",
+        "Stones sleep. Stones rest this day.": "Las piedras duermen. Las piedras reposan hoy.",
+        "The stone stirs under your hand. Do you seek its conjured weapon and armor?": "La piedra se agita bajo tu mano. ¿Buscas el arma y la armadura que conjura?",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineAlessia",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Dragonborn Orison": "Plegaria de la Nacida de Dragón",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineAlmalexiaMercy",
+    "literals": {
+      "text": {
+        "Almalexia's Mercy": "Misericordia de Almalexia",
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineAndothrenAlma",
+    "literals": {
+      "text": {
+        "Here Almalexia struck down upon the demon hordes of Ada'Soom Dir-Kamal with divine fury and all the splendor of stars. When her rage finally subsided, Kamal was no more.": "Aquí Almalexia cayó sobre las hordas demoníacas de Ada'Soom Dir-Kamal con furia divina y todo el esplendor de las estrellas. Cuando al fin se aplacó su ira, Kamal había dejado de existir.",
+        "No": "No",
+        "The Gift of Almalexia's Divine Fury: Thank you, O Face-Snaked Queen, for teaching me how to strike down my enemies as you once struck down Ada'Soom Dir-Kamal.": "El don de la furia divina de Almalexia: gracias, oh, Reina Rostro de Serpiente, por enseñarme a abatir a mis enemigos como antaño abatiste a Ada'Soom Dir-Kamal.",
+        "Would you like to donate Frost Salts and ask for a blessing?": "¿Te gustaría donar sales de hielo y pedir una bendición?",
+        "Would you like to donate an Ice Crystal and ask for a blessing?": "¿Te gustaría donar un cristal de hielo y pedir una bendición?",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineClavicusPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Light of the Morningstar": "Luz del Lucero del Alba",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineCuhlecain",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Falcrenth Breeze": "Brisa de Falcrenth",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineDivines",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Inspiration of Aetherius": "Inspiración de Aetherius",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluAkatosh",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Jaws of Akatosh": "Fauces de Akatosh",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluArkay",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Wheel of Arkay": "Rueda de Arkay",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluDibella",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Kiss of Dibella": "Beso de Dibella",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluJulianos",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "Scales of Julianos": "Balanza de Julianos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluKynareth",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "Way of Kynareth": "Senda de Kynareth",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluMara",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Embrace of Mara": "Abrazo de Mara",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluStendarr",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Judgement of Stendarr": "Juicio de Stendarr",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluTalos",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Fist of Talos": "Puño de Talos",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineHlaaluZenithar",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Providence of Zenithar": "Providencia de Zenithar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineImperialPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineMorihaus",
+    "literals": {
+      "text": {
+        "Breath of Storms": "Aliento de las tormentas",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineOrdinator",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Watchman's Vigil": "Vigilia del vigía",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrinePelinal",
+    "literals": {
+      "text": {
+        "Crusader's Fury": "Furia del cruzado",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineReman",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Light of Man": "Luz de los hombres",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintArtPC",
+    "literals": {
+      "text": {
+        "Artist's Inspiration": "Inspiración del artista",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintColoPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Founder's Grace": "Gracia del fundador",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintEmpPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Rites of the Imperator": "Ritos del Imperator",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintFortunePC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Spark of Fortune": "Chispa de la fortuna",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintHealerPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Saint's Ward": "Amparo del santo",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintHearthPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Hearth's Warmth": "Calor del hogar",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintLawPC",
+    "literals": {
+      "text": {
+        "Barrister's Tongue": "Lengua del abogado",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintProphPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Hierophant's Gnosis": "Gnosis del hierofante",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintTeachPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Tutor's Mantra": "Mantra del tutor",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintTradePC",
+    "literals": {
+      "text": {
+        "Beast of the Caravan": "Bestia de la caravana",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintWarPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "War-Saint's Fortress": "Fortaleza del santo guerrero",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSaintWorkPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Sacred Hammer": "Martillo sagrado",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineSothaSilMastery",
+    "literals": {
+      "text": {
+        "Cure Blight": "Curar plaga",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Sotha Sil's Mastery": "Maestría de Sotha Sil",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a blight disease.": "No estás aquejado de ninguna enfermedad de plaga.",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayAkatoshPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Akatosh. Honor the Nine and do your duty.": "Has recibido la bendición de Akatosh. Honra a los Nueve y cumple con tu deber."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayArkayPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Arkay. Honor your body and spirit.": "Has recibido la bendición de Arkay. Honra tu cuerpo y tu espíritu."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayDibellaPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Dibella. Love Beauty and honor its mysteries.": "Has recibido la bendición de Dibella. Ama la Belleza y honra sus misterios."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayJulianosPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Julianos. Know the truth. Observe the law.": "Has recibido la bendición de Julianos. Conoce la verdad. Respeta la ley."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayKynarethPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Kynareth. Go carefully upon Nature's path.": "Has recibido la bendición de Kynareth. Anda con cuidado por la senda de la naturaleza."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayMaraPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Mara. Be humble and live in peace.": "Has recibido la bendición de Mara. Sé humilde y vive en paz."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayStendarrPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Stendarr. Protect the weak.": "Has recibido la bendición de Stendarr. Protege a los débiles."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayTemplatePC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of XXX. Insert proverb here.": "Has recibido la bendición de XXX. Insertar aquí un proverbio."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayTiberPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Tiber Imperator. Be strong for war and fight evil.": "Has recibido la bendición de Tiber Imperator. Sé fuerte para la guerra y lucha contra el mal."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_ShrineWayZenitharPC",
+    "literals": {
+      "text": {
+        "No": "No",
+        "OK": "Aceptar",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "You have received the blessing of Zenithar. Honest labor earns it own reward.": "Has recibido la bendición de Zenithar. El trabajo honrado trae su propia recompensa."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StartFrostPower",
+    "literals": {
+      "text": {
+        "Wearing this amulet grants you the power of Celestial Frost": "Este amuleto te concede el poder de Hielo celestial mientras lo llevas puesto."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueAkatoshPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Eternal Flame of Akatosh": "Llama eterna de Akatosh",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueArkayPC",
+    "literals": {
+      "text": {
+        "Arkay's Everturning Wheel": "Rueda incesante de Arkay",
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueDibellaPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Dibella's Caress": "Caricia de Dibella",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueJulianosPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Reason of Julianos": "Razón de Julianos",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueKynarethPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Kynareth's Breath": "Aliento de Kynareth",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueMaraPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "Mara's Compassion": "Compasión de Mara",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueStendarrPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "Shield of Stendarr": "Escudo de Stendarr",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueTalosPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "Talos' Storm": "Tormenta de Talos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScObj_StatueZenitharPC",
+    "literals": {
+      "text": {
+        "Cure Disease": "Curar enfermedad",
+        "Cure Poison": "Curar veneno",
+        "No": "No",
+        "OK": "Aceptar",
+        "Restore Attributes": "Restaurar atributos",
+        "What blessing do you ask for?": "¿Qué bendición deseas?",
+        "Would you like to make a donation of %.0f and receive a blessing?": "¿Te gustaría hacer una donación de %.0f y recibir una bendición?",
+        "Yes": "Sí",
+        "You are not afflicted with a common disease.": "No estás aquejado de ninguna enfermedad común.",
+        "You are not poisoned.": "No estás envenenado.",
+        "You do not have enough gold to make a donation.": "No tienes suficiente dinero para hacer una donación.",
+        "Zenithar's Prosperity": "Prosperidad de Zenithar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScSpeech_SkillCheck",
+    "literals": {
+      "text": {
+        "npcDisposition %.0f": "npcDisposition %.0f",
+        "npcMult %.3f pcMult %.3f": "npcMult %.3f pcMult %.3f",
+        "npcPower %.3f \tpcPower %.3f \tT_Glob_Speech_Debate %.3f": "npcPower %.3f \tpcPower %.3f \tT_Glob_Speech_Debate %.3f",
+        "npcPower %.3f \tpcPower %.3f \tT_Glob_Speech_Haggle %.3f": "npcPower %.3f \tpcPower %.3f \tT_Glob_Speech_Haggle %.3f",
+        "npcPower %.3f \tpcPower %.3f \tT_Glob_Speech_Sway %.3f": "npcPower %.3f \tpcPower %.3f \tT_Glob_Speech_Sway %.3f",
+        "npcSpeechcraft %.0f \t\tnpcMercantile %.0f \tnpcPersonality %.0f \t\tnpcIntelligence %.0f \tnpcLuck %.0f": "npcSpeechcraft %.0f \t\tnpcMercantile %.0f \tnpcPersonality %.0f \t\tnpcIntelligence %.0f \tnpcLuck %.0f",
+        "pcFatigueCurrent %.0f \tpcFatigueMax %.0f \tpcFatigueRatio %.3f": "pcFatigueCurrent %.0f \tpcFatigueMax %.0f \tpcFatigueRatio %.3f",
+        "pcSpeechcraft %.0f \t\tpcMercantile %.0f \t\tpcPersonality %.0f \t\tpcIntelligence %.0f \tpcLuck %.0f": "pcSpeechcraft %.0f \t\tpcMercantile %.0f \t\tpcPersonality %.0f \t\tpcIntelligence %.0f \tpcLuck %.0f"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_ManageCharTR",
+    "literals": {
+      "text": {
+        "Acrobatics Package added.": "Paquete de acrobacias activado.",
+        "Acrobatics Package removed.": "Paquete de acrobacias desactivado.",
+        "Aundae Vampire": "Vampiro Aundae",
+        "Berne Vampire": "Vampiro Berne",
+        "Bright Lights added.": "Luz brillante activada.",
+        "Bright Lights removed.": "Luz brillante desactivada.",
+        "Effects Removed.": "Efectos eliminados.",
+        "Flight added.": "Vuelo activado.",
+        "Flight removed.": "Vuelo desactivado.",
+        "Go Back": "Volver",
+        "Nothing": "Nada",
+        "Quarra Vampire": "Vampiro Quarra",
+        "Regeneration added.": "Regeneración activada.",
+        "Regeneration removed.": "Regeneración desactivada.",
+        "Remove Harmful Effects": "Eliminar efectos dañinos",
+        "Toggle Acrobatics Package": "Alternar paquete de acrobacias",
+        "Toggle Bright Light": "Alternar luz brillante",
+        "Toggle Flight": "Alternar vuelo",
+        "Toggle Monstrous Status": "Alternar estado monstruoso",
+        "Toggle Regeneration": "Alternar regeneración",
+        "Toggle Water Walking": "Alternar caminar sobre el agua",
+        "Water Walking added.": "Caminar sobre el agua activado.",
+        "Water Walking removed.": "Caminar sobre el agua desactivado.",
+        "Werewolf": "Hombre lobo",
+        "Where do you want?": "¿Qué quieres hacer?",
+        "Which Monstrous Status?": "¿Qué estado monstruoso?"
+      }
+    },
+    "_note": "The English prompt is a leftover of the teleport menu; this menu's buttons toggle test effects, so it asks what to do, not where to go."
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveMap1TR",
+    "literals": {
+      "text": {
+        "Map 1 is not loaded !": "¡El mapa 1 no está cargado!",
+        "OK": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveMap2TR",
+    "literals": {
+      "text": {
+        "Map 2 is not loaded !": "¡El mapa 2 no está cargado!",
+        "OK": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveMap3TR",
+    "literals": {
+      "text": {
+        "Map 3 is not loaded !": "¡El mapa 3 no está cargado!",
+        "OK": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveMap4TR",
+    "literals": {
+      "text": {
+        "Map 4 is not loaded !": "¡El mapa 4 no está cargado!",
+        "OK": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveMap5TR",
+    "literals": {
+      "text": {
+        "Map 5 is not loaded !": "¡El mapa 5 no está cargado!",
+        "OK": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveMap6TR",
+    "literals": {
+      "text": {
+        "Map 6 is not loaded !": "¡El mapa 6 no está cargado!",
+        "OK": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_MoveTR",
+    "literals": {
+      "text": {
+        "Ahemmusa Camp": "Campamento Ahemmusa",
+        "Ald-ruhn": "Ald-ruhn",
+        "Altar of Thrond": "Altar de Thrond",
+        "Andasreth": "Andasreth",
+        "Ashlanders": "Ashlanders",
+        "Bal Isra": "Bal Isra",
+        "Balmora": "Balmora",
+        "Bamz-Amchend/Norenen-Dur/Sotha Sil": "Bamz-Amschend/Norenen-dur/Sotha Sil",
+        "Bamz-Amschend, King's Walk": "Bamz-Amschend, Paseo del Rey",
+        "Bamz-Amschend, Radac's Forge": "Bamz-Amschend, Forja de Radac",
+        "Bamz-Amschend, Skybreak Gallery": "Bamz-Amschend, Galería Rompecielos",
+        "Battlefield": "Campo de Batalla",
+        "Berandas": "Berandas",
+        "Brodir Grove": "Arboleda Brodir",
+        "Caldera": "Caldera",
+        "Castle Karstaag": "Castillo Karstaag",
+        "Character Stuff Wonderland": "Maravillas para el Personaje",
+        "Chimer Strongholds": "Fortalezas chimer",
+        "Clutter Warehouse - Everything Must Go!": "Almacén Desordenado - ¡Todo Debe Salir!",
+        "Construction Cells": "Celdas en construcción",
+        "Dagon Fel": "Dagon Fel",
+        "Draugr Test": "Prueba de draugr",
+        "Ebonheart": "Ebonheart",
+        "Erabenimsun Camp": "Campamento Erabenimsun",
+        "Expansion Cells": "Celdas de las expansiones",
+        "Falasmaryon": "Falasmaryon",
+        "Falensarano": "Falensarano",
+        "Fort Frostmoth": "Fuerte Frostmoth",
+        "Ghostgate": "Puerta Espiritual",
+        "Gnaar Mok": "Gnaar Mok",
+        "Gnisis": "Gnisis",
+        "Go Back": "Volver",
+        "Godsreach": "Barrio Paraíso",
+        "Great Bazaar": "Gran Bazar",
+        "Great House Hlaalu": "Gran Casa Hlaalu",
+        "Great House Redoran": "Gran Casa Redoran",
+        "Great House Telvanni": "Gran Casa Telvanni",
+        "Gyldenhul Barrow Entrance": "Entrada al Túmulo Gyldenhul",
+        "Hla Oad": "Hla Oad",
+        "Hlormaren": "Hlormaren",
+        "Holamayan": "Holamayan",
+        "Hrothmund's Bane": "Perdición de Hrothmund",
+        "Hvitkald Peak": "Pico de Hvitkald",
+        "Imperial Towns": "Pueblos imperiales",
+        "Indoranyon": "Indoranyon",
+        "Ken's test hole": "Hoyo de prueba de Ken",
+        "Khuul": "Khuul",
+        "Kogoruhn": "Kogoruhn",
+        "Maar Gan": "Maar Gan",
+        "Manor District": "Distrito de las Mansiones",
+        "Map 1": "Mapa 1",
+        "Map 2": "Mapa 2",
+        "Map 3": "Mapa 3",
+        "Map 4": "Mapa 4",
+        "Map 5": "Mapa 5",
+        "Map 6": "Mapa 6",
+        "Marandus": "Marandus",
+        "Mark's Script Testing Cell": "Celda de prueba de scripts de Mark",
+        "Mark's Vampire Test Cell": "Celda de prueba de vampiros de Mark",
+        "Molag Mar": "Molag Mar",
+        "More Test Cells": "Más celdas de prueba",
+        "More strongholds...": "Más fortalezas...",
+        "Mortrag Glacier": "Glaciar Mortrag",
+        "Mournhold": "Mournhold",
+        "Mournhold Temple": "Mournhold, Templo",
+        "Mournhold, Royal Palace": "Mournhold, Palacio Real",
+        "Norenen-dur, Citadel of Myn Dhrur": "Norenen-dur, Ciudadela de Myn Dhrur",
+        "Norenen-dur, The Wailingdelve": "Norenen-dur, El Lamento Profundo",
+        "Nowhere": "A ningún sitio",
+        "Odai Plateau": "Meseta Odai",
+        "Old Mournhold": "Viejo Mournhold",
+        "Pelagiad": "Pelagiad",
+        "Plaza Brindisi Dorom": "Plaza Brindisi Dorom",
+        "Raven Rock": "Roca del Cuervo",
+        "Redoran interior": "Interior Redoran",
+        "Redoran interior2": "Interior Redoran 2",
+        "Rotheran": "Rotheran",
+        "Sadrith Mora": "Sadrith Mora",
+        "Seyda Neen": "Seyda Neen",
+        "Skaal Village": "Poblado Skaal",
+        "Solstheim": "Solstheim",
+        "Solstheim Landmarks": "Parajes de Solstheim",
+        "Solstheim Settled Lands": "Lugares habitados de Solstheim",
+        "Sotha Sil,": "Sotha Sil",
+        "Sotha Sil, Central Gearworks": "Sotha Sil, Engranaje Central",
+        "Sotha Sil, Dome of the Imperfect": "Sotha Sil, Cúpula de lo Imperfecto",
+        "Suran": "Suran",
+        "TR Cells": "Celdas de TR",
+        "TR Test Cell": "Celda de prueba de TR",
+        "Tears of Amun-Shae": "Lágrimas de Amun-Shae",
+        "Tel Aruhn": "Tel Aruhn",
+        "Tel Branora": "Tel Branora",
+        "Tel Fyr": "Tel Fyr",
+        "Tel Mora": "Tel Mora",
+        "Tel Vos": "Tel Vos",
+        "Telasero": "Telasero",
+        "Temple Crypt": "Cripta del Templo",
+        "Temple Gardens": "Jardines del Templo",
+        "Temple High Chapel": "Capilla Magna del Templo",
+        "Teran Hall": "Salón Teran",
+        "Test Cell": "Celda de prueba",
+        "Test Cells": "Celdas de prueba",
+        "Thirsk": "Thirsk",
+        "Thormoor's Watch": "Mirador de Thormoor",
+        "Todd": "Todd",
+        "Tribunal Holy Land": "Tierra santa del Tribunal",
+        "Urshilaku Camp": "Campamento Urshilaku",
+        "Uvirith's Grave": "Sepulcro de Uvirith",
+        "Valenvaryon": "Valenvaryon",
+        "Vivec": "Vivec",
+        "Vos": "Vos",
+        "Vvardenfell Cells": "Celdas de Vvardenfell",
+        "Where do you want to be moved ?": "¿Adónde quieres ir?",
+        "Which Ashlander Camp?": "¿Qué campamento ashlander?",
+        "Which Cell?": "¿Qué celda?",
+        "Which Chimer Stronghold?": "¿Qué fortaleza chimer?",
+        "Which Holy Tribunal Temple Land?": "¿Qué tierra santa del Templo del Tribunal?",
+        "Which House Hlaalu Settlement?": "¿Qué asentamiento de la Casa Hlaalu?",
+        "Which House Redoran Settlement?": "¿Qué asentamiento de la Casa Redoran?",
+        "Which House Telvanni Settlement?": "¿Qué asentamiento de la Casa Telvanni?",
+        "Which Imperial Settlement?": "¿Qué asentamiento imperial?",
+        "Which Mournhold Location?": "¿Qué lugar de Mournhold?",
+        "Which Old Mournhold Location?": "¿Qué lugar del Viejo Mournhold?",
+        "Which Place of Construction?": "¿Qué lugar en construcción?",
+        "Which Solstheim landmark?": "¿Qué paraje de Solstheim?",
+        "Which Solstheim settled location?": "¿Qué lugar habitado de Solstheim?",
+        "Which Strange City Location?": "¿Qué lugar de las ciudades extrañas?",
+        "Which TR Map?": "¿Qué mapa de TR?",
+        "Which Test Cell?": "¿Qué celda de prueba?",
+        "Which type of place?": "¿Qué tipo de lugar?",
+        "Which type of settlement?": "¿Qué tipo de asentamiento?",
+        "Wolverine Hall": "Pabellón del Carcayú",
+        "You are sent to Ald-ruhn!": "¡Te envían a Ald-ruhn!",
+        "You are sent to Andasreth!": "¡Te envían a Andasreth!",
+        "You are sent to Bal Isra!": "¡Te envían a Bal Isra!",
+        "You are sent to Balmora!": "¡Te envían a Balmora!",
+        "You are sent to Berandas!": "¡Te envían a Berandas!",
+        "You are sent to Brodir Grove!": "¡Te envían a la Arboleda Brodir!",
+        "You are sent to Caldera!": "¡Te envían a Caldera!",
+        "You are sent to Castle Karstaag!": "¡Te envían al Castillo Karstaag!",
+        "You are sent to Dagon Fel!": "¡Te envían a Dagon Fel!",
+        "You are sent to Ebonheart!": "¡Te envían a Ebonheart!",
+        "You are sent to Falasmaryon!": "¡Te envían a Falasmaryon!",
+        "You are sent to Falensarano!": "¡Te envían a Falensarano!",
+        "You are sent to Fort Frostmoth!": "¡Te envían al Fuerte Frostmoth!",
+        "You are sent to Gnaar Mok!": "¡Te envían a Gnaar Mok!",
+        "You are sent to Gnisis!": "¡Te envían a Gnisis!",
+        "You are sent to Hla Oad!": "¡Te envían a Hla Oad!",
+        "You are sent to Hlormaren!": "¡Te envían a Hlormaren!",
+        "You are sent to Holamayan!": "¡Te envían a Holamayan!",
+        "You are sent to Hrothmund's Bane!": "¡Te envían a la Perdición de Hrothmund!",
+        "You are sent to Hvitkald Peak!": "¡Te envían al Pico de Hvitkald!",
+        "You are sent to Indoranyon!": "¡Te envían a Indoranyon!",
+        "You are sent to Ken's Test Hole!": "¡Te envían al Hoyo de prueba de Ken!",
+        "You are sent to Khartag Point!": "¡Te envían a Punta Khartag!",
+        "You are sent to Khuul!": "¡Te envían a Khuul!",
+        "You are sent to Kogoruhn!": "¡Te envían a Kogoruhn!",
+        "You are sent to Maar Gan!": "¡Te envían a Maar Gan!",
+        "You are sent to Marandus!": "¡Te envían a Marandus!",
+        "You are sent to Mark's Script Testing Cell!": "¡Te envían a la Celda de prueba de scripts de Mark!",
+        "You are sent to Mark's Vampire Test Cell!": "¡Te envían a la Celda de prueba de vampiros de Mark!",
+        "You are sent to Molag Mar!": "¡Te envían a Molag Mar!",
+        "You are sent to Mortrag Glacier!": "¡Te envían al Glaciar Mortrag!",
+        "You are sent to Mournhold!": "¡Te envían a Mournhold!",
+        "You are sent to Odai Plateau!": "¡Te envían a la Meseta Odai!",
+        "You are sent to Pelagiad!": "¡Te envían a Pelagiad!",
+        "You are sent to Plaza Brindisi Dorom!": "¡Te envían a la Plaza Brindisi Dorom!",
+        "You are sent to Radac's Forge!": "¡Te envían a la Forja de Radac!",
+        "You are sent to Raven Rock!": "¡Te envían a Roca del Cuervo!",
+        "You are sent to Rotheran!": "¡Te envían a Rotheran!",
+        "You are sent to Sadrith Mora!": "¡Te envían a Sadrith Mora!",
+        "You are sent to Seyda Neen!": "¡Te envían a Seyda Neen!",
+        "You are sent to Solstheim!": "¡Te envían a Solstheim!",
+        "You are sent to Sotha Sil!": "¡Te envían a Sotha Sil!",
+        "You are sent to Suran!": "¡Te envían a Suran!",
+        "You are sent to Tel Aruhn!": "¡Te envían a Tel Aruhn!",
+        "You are sent to Tel Branora!": "¡Te envían a Tel Branora!",
+        "You are sent to Tel Fyr!": "¡Te envían a Tel Fyr!",
+        "You are sent to Tel Mora!": "¡Te envían a Tel Mora!",
+        "You are sent to Tel Vos!": "¡Te envían a Tel Vos!",
+        "You are sent to Telasero!": "¡Te envían a Telasero!",
+        "You are sent to Thirsk!": "¡Te envían a Thirsk!",
+        "You are sent to Thormoor's Watch!": "¡Te envían al Mirador de Thormoor!",
+        "You are sent to ToddTest! Happy toddtesting!": "¡Te envían a la Prueba de Todd! ¡Que disfrutes las pruebas toddianas!",
+        "You are sent to Uvirith's Grave!": "¡Te envían al Sepulcro de Uvirith!",
+        "You are sent to Valenvaryon!": "¡Te envían a Valenvaryon!",
+        "You are sent to Vivec!": "¡Te envían a Vivec!",
+        "You are sent to Vos!": "¡Te envían a Vos!",
+        "You are sent to the Ahemmusa Camp!": "¡Te envían al Campamento Ahemmusa!",
+        "You are sent to the Altar of Thrond!": "¡Te envían al Altar de Thrond!",
+        "You are sent to the Battlefield!": "¡Te envían al Campo de Batalla!",
+        "You are sent to the Central Gearworks!": "¡Te envían al Engranaje Central!",
+        "You are sent to the Character Stuff Wonderland!": "¡Te envían a Maravillas para el Personaje!",
+        "You are sent to the Citadel of Myn Dhrur!": "¡Te envían a la Ciudadela de Myn Dhrur!",
+        "You are sent to the Clutter Warehouse - Everything Must Go!": "¡Te envían al Almacén Desordenado! ¡Todo Debe Salir!",
+        "You are sent to the Dome of the Imperfect!": "¡Te envían a la Cúpula de lo Imperfecto!",
+        "You are sent to the Draugr Test!": "¡Te envían a la Prueba de draugr!",
+        "You are sent to the Erabenimsun Camp!": "¡Te envían al Campamento Erabenimsun!",
+        "You are sent to the Ghostgate!": "¡Te envían a la Puerta Espiritual!",
+        "You are sent to the Godsreach!": "¡Te envían al Barrio Paraíso!",
+        "You are sent to the Great Bazaar!": "¡Te envían al Gran Bazar!",
+        "You are sent to the Gyldenhul Barrow!": "¡Te envían al Túmulo Gyldenhul!",
+        "You are sent to the High Chapel of the Mournhold Temple!": "¡Te envían a la Capilla Magna del Templo de Mournhold!",
+        "You are sent to the King's Walk!": "¡Te envían al Paseo del Rey!",
+        "You are sent to the Manor District!": "¡Te envían al Distrito de las Mansiones!",
+        "You are sent to the Mournhold Royal Palace!": "¡Te envían al Palacio Real de Mournhold!",
+        "You are sent to the Mournhold Temple!": "¡Te envían al Templo de Mournhold!",
+        "You are sent to the Redoran Interior!": "¡Te envían al Interior Redoran!",
+        "You are sent to the Redoran Interior2!": "¡Te envían al Interior Redoran 2!",
+        "You are sent to the Skaal Village!": "¡Te envían al Poblado Skaal!",
+        "You are sent to the Skybreak Gallery!": "¡Te envían a la Galería Rompecielos!",
+        "You are sent to the Tamriel Rebuilt Test Cell!": "¡Te envían a la celda de prueba de Tamriel Rebuilt!",
+        "You are sent to the Tears of Amun-Shae!": "¡Te envían a las Lágrimas de Amun-Shae!",
+        "You are sent to the Temple Crypt!": "¡Te envían a la Cripta del Templo!",
+        "You are sent to the Temple Gardens!": "¡Te envían a los Jardines del Templo!",
+        "You are sent to the Teran Hall!": "¡Te envían al Salón Teran!",
+        "You are sent to the Urshilaku Camp!": "¡Te envían al Campamento Urshilaku!",
+        "You are sent to the Wailingdelve!": "¡Te envían al Lamento Profundo!",
+        "You are sent to the Wolverine Hall!": "¡Te envían al Pabellón del Carcayú!",
+        "You are sent to the Zainab Camp!": "¡Te envían al Campamento Zainab!",
+        "Zainab Camp": "Campamento Zainab"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_SkullTR",
+    "literals": {
+      "text": {
+        "Add Topics": "Agregar temas",
+        "Manage Character Options": "Administrar opciones del personaje",
+        "Move Character": "Mover personaje",
+        "Munchkinize Character": "Potenciar personaje",
+        "Nothing": "Nada",
+        "What do you need?": "¿Qué necesitas?",
+        "Wimpize Character": "Debilitar personaje"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_TopicsMap1TR",
+    "literals": {
+      "text": {
+        "Map1 Topics": "Temas del mapa 1"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_TopicsMap2TR",
+    "literals": {
+      "text": {
+        "Map2 Topics": "Temas del mapa 2"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_TopicsMap3TR",
+    "literals": {
+      "text": {
+        "Map3 Topics": "Temas del mapa 3"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_TopicsMap4TR",
+    "literals": {
+      "text": {
+        "Map4 Topics": "Temas del mapa 4"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_TopicsMap5TR",
+    "literals": {
+      "text": {
+        "Map5 Topics": "Temas del mapa 5"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTest_TopicsMap6TR",
+    "literals": {
+      "text": {
+        "Map6 Topics": "Temas del mapa 6"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTrans_WereboarPC",
+    "literals": {
+      "text": {
+        "The flesh and blood of your prey has strengthened you for another night.": "La carne y la sangre de tu presa te han dado fuerzas para otra noche.",
+        "You feel your skin stretch and your muscles ache, as your body starts to violently transform. Fur starts growing all over your body, and your face feels utterly painful as sharp tusks spring out in the sides of your mouth. Your appearance is grotesque. But under the moons, your one and only urge is to wet your tusks with fresh blood. The Hunter observes you from afar.": "Sientes que la piel se te estira y te duelen los músculos, mientras tu cuerpo empieza a transformarse con violencia. Te crece pelo por todo el cuerpo y un dolor atroz te invade el rostro cuando te brotan unos colmillos afilados a los lados de la boca. Tu aspecto es grotesco. Pero bajo las lunas, tu único deseo es empapar los colmillos en sangre fresca. El Cazador te observa desde lejos.",
+        "You wake up naked and confused, covered in dirt and what appears to be dried blood. Memories of the night before are hazy and chaotic. You can't shake a feeling of being deeply changed.": "Despiertas sin ropa y con la mente confusa, el cuerpo cubierto de tierra y de lo que parece sangre seca. Los recuerdos de la noche anterior son borrosos y caóticos. No logras quitarte la sensación de que algo en ti ha cambiado profundamente."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScTrans_WerewolfPC",
+    "literals": {
+      "text": {
+        "As the moons dominate the night sky, you feel a terrible transformation of your body. The pain is excruciating as your limbs twist and your muscles expand. Dark fur covers your skin, and your face is distorted. You look at your hands, only to see that paws have replaced them. A feral lust of blood clouds your mind, and you know you must kill. The Hunter observes you from afar.": "Mientras las lunas dominan el cielo nocturno, sientes que tu cuerpo sufre una terrible transformación. El dolor es insoportable: se te retuercen las extremidades y se te hinchan los músculos. Un pelaje oscuro te cubre la piel y se te deforma el rostro. Te miras las manos y descubres que en su lugar hay zarpas. Una sed salvaje de sangre te nubla la mente, y sabes que debes matar. El Cazador te observa desde lejos.",
+        "The flesh and blood of your prey has strengthened you for another night.": "La carne y la sangre de tu presa te han dado fuerzas para otra noche.",
+        "You wake up naked and confused, covered in dirt and what appears to be dried blood. Memories of the night before are hazy and chaotic. You can't shake a feeling of being deeply changed.": "Despiertas sin ropa y con la mente confusa, el cuerpo cubierto de tierra y de lo que parece sangre seca. Los recuerdos de la noche anterior son borrosos y caóticos. No logras quitarte la sensación de que algo en ti ha cambiado profundamente."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScVamp_Baluath_PC",
+    "literals": {
+      "text": {
+        "I dreamt of a blond maiden. I drew near, and saw she was crying, but her tears were red as blood. I touched her tears and tasted them, and they were wonderfully salty, sharp with spice and savor. But the maiden's face had changed, her skin grey-white, and red tears dripped from her lips, and her hair had turned black, and wreathed her head like twining snakes. I was afraid, but could not run. I screamed, and then I woke, heart pounding, cramped and aching.": "Soñé con una doncella rubia. Me acerqué y vi que estaba llorando, pero sus lágrimas eran rojas como la sangre. Las toqué y probé, y eran deliciosamente saladas, picantes y sabrosas. Pero la cara de la doncella había cambiado, su piel era gris pálido, lágrimas rojas goteaban de sus labios y su pelo se había vuelto negro, adornando su cabeza como serpientes enroscadas. Tenía miedo, pero no podía huir. Grité y entonces desperté, con el corazón palpitante, entumecido y dolorido.",
+        "Ok": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScVamp_Dreams_Cyr",
+    "literals": {
+      "text": {
+        "A warm, gentle breeze causes a tickle on your face, but as you go to brush it off, you find you cannot move your arms. Looking at your skin, you realize that it has turned to a brittle glass. Standing perfectly still, you breathe in shallow gulps of air, knowing that moving would cause your skin to shatter into thousands of pieces. The tickle on your face worsens, and you know that you are about to sneeze. As your skin shatters, you wake up sweating.": "Una cálida y suave brisa provoca un cosquilleo en tu cara, pero cuando intentas quitártelo, te das cuenta de que no puedes mover los brazos. Al mirarte la piel, ves que se ha vuelto vidrio quebradizo. Estando totalmente quieto, respiras bocanadas de aire, sabiendo que moverte podría provocar que tu piel se rompiera en mil pedazos. El cosquilleo de tu cara se agudiza y sabes que estás a punto de estornudar. Cuando tu piel se hace añicos, te despiertas sudando.",
+        "In a dream from your childhood you remember playing hiding games with your young friends on a warm summer afternoon. You hide in your parents' barn, sure you will not be found. Soon, the sweet smell of hay is replaced by a darker, sickly smell. You move deeper into the barn, only to stumble on the rotting corpses of your parents, their throats ripped out. You try to scream as your parents rise and pull you into an embrace.": "En un sueño sobre tu infancia recuerdas jugar al escondite con tus jóvenes amigos en una cálida tarde veraniega. Te escondes en el establo de tus padres, seguro de que no te encontrarán. Pronto, el dulce olor del heno es reemplazado por uno más lóbrego y enfermizo. Te adentras más en el establo, hasta que tropiezas con los cadáveres descompuestos de tus padres, sus gargantas están desgarradas. Intentas gritar cuando tus padres se levantan y te abrazan.",
+        "In your dream, an old Nibenese priest treats you for burns on your hands. As he applies a salve to your skin, you feel the tingle of magic as the pain begins to subside. But as you watch, the flesh of your hands begins to bubble, crack, and split, falling in chunks to the floor. As the priest smiles, you wake up.": "En tu sueño, un viejo sacerdote nibenés te cura de quemaduras en las manos. Aplica un bálsamo sobre tu piel, y sientes el hormigueo de la magia cuando el dolor comienza a remitir. Pero, mientras miras, la carne de tus manos comienza a hervir, agrietarse, y quebrarse, cayendo a trozos al suelo. Mientras el sacerdote sonríe, te despiertas.",
+        "In your dream, you approach a vampire ancient. Having just completed a perilous task for him, you swell with pride, sure that he will now bestow even greater power upon you. The entire clan's eyes are upon you. Walking towards the dais where he stands, you realize that your task for him is actually unfinished, and that all of your vampiric powers have left you. You cry out as the clan descends upon you, and the ancient's fangs rip into the flesh of your throat.": "En tu sueño, te aproximas a un vampiro anciano. Acabas de completar una misión arriesgada para él, te llenas de orgullo, seguro de que ahora te otorgará poderes aún mayores. Los ojos de todo el clan están sobre ti. Caminando hacia el estrado donde él está, te das cuenta de que tu misión para él está aún sin acabar, y que todos tus poderes vampíricos te han abandonado. Gritas cuando el clan se abalanza sobre ti, y los colmillos del anciano se clavan en tu garganta.",
+        "In your dream, you open your eyes to a beautiful blue sky. The sun is bright, but you feel cool, even a bit damp. You draw a breath but begin to cough, as you expel blood and dirt that you've inhaled into your lungs. As you try to draw another, you see a shovel of dirt being emptied onto your face. The sunlight grows fainter as you view it through the soil that covers your body. You would scream, but your mouth fills with dirt before you can make a sound.": "En tu sueño, abres los ojos a un hermoso cielo azul. El sol está radiante, pero sientes frío, incluso un poco de humedad. Tomas aliento pero comienzas a toser, y escupes sangre y la tierra que has inhalado. Cuando intentas respirar de nuevo, ves cómo te echan una palada de tierra en la cara. La luz del sol pierde intensidad cuando la ves a través de la tierra que cubre tu cuerpo. Gritarías, pero se te llena la boca de tierra antes de que puedas emitir sonido alguno.",
+        "In your dream, you see a beautiful young Colovian woman holding an infant to her breast. It is only as you draw near that you realize that the woman is a desiccated corpse and the child is purple and bloated, dying of plague. As mother and child crumble to dust, you awaken.": "En tu sueño, ves una joven y preciosa coloviana sosteniendo un bebé contra su pecho. Solo cuando te acercas te das cuenta de que la mujer es un cadáver reseco y el niño está morado e hinchado, muriendo de plaga. Cuando madre e hijo se convierten en polvo, te despiertas.",
+        "OK": "Aceptar",
+        "You dream of a sumptuous banquet spread out before you. You feast on a particularly choice cut of roasted meat, and its aroma makes your mouth water. It is only as you cut into the last portion that you see the spikeworm larvae squirming inside. You cough blood as the larvae begin eating their way out of your stomach.": "Sueñas con un suntuoso banquete servido ante ti. Te deleitas con un trozo en particular de carne asada de primera calidad, y su aroma te hace la boca agua. Solo cuando cortas la última porción ves las larvas de gusano de púas retorciéndose en su interior. Escupes sangre mientras las larvas empiezan a salir de tu estómago a mordiscos.",
+        "You dream of long days spent basking in the sunlight of your native lands. You feel the warmth and the heat, and feel your body become refreshed. Then you awaken, knowing it was but a dream.": "Sueñas con largos días tomando el sol en tu tierra natal. Sientes el calor, y tu cuerpo se renueva. Entonces te despiertas, sabiendo que solo fue un sueño.",
+        "You dream of walking through the cool night air. Your body cries for blood, having not fed for days. Weakly, you stumble to a small pool. As you bend down to it, you see that it is not water in the pool, but warm, fresh blood, steam rising off of it. You lower your head to drink, but cannot open your mouth. As you realize in horror that your lips have been sewn shut, a pair of cold, white hands reach out from the pool and draw you under.": "Sueñas que caminas por el frío aire de la noche. Tu cuerpo necesita sangre, no te has alimentado en días. Débilmente, andas dando traspiés hasta un pequeño estanque. Cuando te agachas, ves que no hay agua en el estanque, sino sangre fresca y caliente, humeando. Bajas la cabeza para beber, pero no puedes abrir la boca. Cuando te das cuenta horrorizado de que tus labios están cosidos, un par de manos frías y blanquinosas que salen del estanque te agarran y te atraen adentro.",
+        "You lay on your back, with a blissful feeling of peace swirling through your brain. Your every muscle is relaxed. There is no tension in any part of your body. You feel completely at ease. As your vision comes into focus, you notice others standing around you. As a woman leans towards you, you recognize the robes of the necromancer, and you see a glint of light from her knife as it begins to cut through your flesh.": "Estás acostado boca arriba, con una dichosa sensación de paz arremolinándose en tu mente. Todos tus músculos están relajados. No hay tensión en ninguna parte de tu cuerpo. Te sientes completamente tranquilo. Cuando centras tu visión, notas que hay gente alrededor tuyo. Cuando una mujer se inclina hacia ti, reconoces su túnica de nigromante, y ves un destello de luz en su cuchillo cuando empieza a cortarte la carne."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScVamp_Dreams_Sky",
+    "literals": {
+      "text": {
+        "A warm, gentle breeze causes a tickle on your face, but as you go to brush it off, you find you cannot move your arms. Looking at your skin, you realize that it has turned to a brittle glass. Standing perfectly still, you breathe in shallow gulps of air, knowing that moving would cause your skin to shatter into thousands of pieces. The tickle on your face worsens, and you know that you are about to sneeze. As your skin shatters, you wake up sweating.": "Una cálida y suave brisa provoca un cosquilleo en tu cara, pero cuando intentas quitártelo, te das cuenta de que no puedes mover los brazos. Al mirarte la piel, ves que se ha vuelto vidrio quebradizo. Estando totalmente quieto, respiras bocanadas de aire, sabiendo que moverte podría provocar que tu piel se rompiera en mil pedazos. El cosquilleo de tu cara se agudiza y sabes que estás a punto de estornudar. Cuando tu piel se hace añicos, te despiertas sudando.",
+        "In a dream from your childhood you remember playing hiding games with your young friends on a warm summer afternoon. You hide in your parents' barn, sure you will not be found. Soon, the sweet smell of hay is replaced by a darker, sickly smell. You move deeper into the barn, only to stumble on the rotting corpses of your parents, their throats ripped out. You try to scream as your parents rise and pull you into an embrace.": "En un sueño sobre tu infancia recuerdas jugar al escondite con tus jóvenes amigos en una cálida tarde veraniega. Te escondes en el establo de tus padres, seguro de que no te encontrarán. Pronto, el dulce olor del heno es reemplazado por uno más lóbrego y enfermizo. Te adentras más en el establo, hasta que tropiezas con los cadáveres descompuestos de tus padres, sus gargantas están desgarradas. Intentas gritar cuando tus padres se levantan y te abrazan.",
+        "In your dream, an old Nord shaman treats you for burns on your hands. As she applies a salve to your skin, you feel the tingle of magic as the pain begins to subside. But as you watch, the flesh of your hands begins to bubble, crack, and split, falling in chunks to the floor of her yurt. As the shaman smiles, you wake up.": "En tu sueño, una vieja chamana nórdica te cura de quemaduras en las manos. Aplica un bálsamo sobre tu piel, y sientes el hormigueo de la magia cuando el dolor comienza a remitir. Pero, mientras miras, la carne de tus manos comienza a hervir, agrietarse, y quebrarse, cayendo a trozos al suelo de su yurta. Mientras la chamana sonríe, te despiertas.",
+        "In your dream, you approach a vampire ancient. Having just completed a perilous task for him, you swell with pride, sure that he will now bestow even greater power upon you. The entire clan's eyes are upon you. Walking towards the dais where he stands, you realize that your task for him is actually unfinished, and that all of your vampiric powers have left you. You cry out as the clan descends upon you, and the ancient's fangs rip into the flesh of your throat.": "En tu sueño, te aproximas a un vampiro anciano. Acabas de completar una misión arriesgada para él, te llenas de orgullo, seguro de que ahora te otorgará poderes aún mayores. Los ojos de todo el clan están sobre ti. Caminando hacia el estrado donde él está, te das cuenta de que tu misión para él está aún sin acabar, y que todos tus poderes vampíricos te han abandonado. Gritas cuando el clan se abalanza sobre ti, y los colmillos del anciano se clavan en tu garganta.",
+        "In your dream, you open your eyes to a beautiful blue sky. The sun is bright, but you feel cool, even a bit damp. You draw a breath but begin to cough, as you expel blood and dirt that you've inhaled into your lungs. As you try to draw another, you see a shovel of dirt being emptied onto your face. The sunlight grows fainter as you view it through the soil that covers your body. You would scream, but your mouth fills with dirt before you can make a sound.": "En tu sueño, abres los ojos a un hermoso cielo azul. El sol está radiante, pero sientes frío, incluso un poco de humedad. Tomas aliento pero comienzas a toser, y escupes sangre y la tierra que has inhalado. Cuando intentas respirar de nuevo, ves cómo te echan una palada de tierra en la cara. La luz del sol pierde intensidad cuando la ves a través de la tierra que cubre tu cuerpo. Gritarías, pero se te llena la boca de tierra antes de que puedas emitir sonido alguno.",
+        "In your dream, you see a beautiful young Nord woman holding an infant to her breast. It is only as you draw near that you realize that the woman is a desiccated corpse and the child is purple and bloated, dying of plague. As mother and child crumble to dust, you awaken.": "En tu sueño, ves una joven y preciosa nórdica sosteniendo un bebé contra su pecho. Solo cuando te acercas te das cuenta de que la mujer es un cadáver reseco y el niño está morado e hinchado, muriendo de plaga. Cuando madre e hijo se convierten en polvo, te despiertas.",
+        "OK": "Aceptar",
+        "You dream of a sumptuous banquet spread out before you. You feast on a particularly choice cut of roasted meat, and its aroma makes your mouth water. It is only as you cut into the last portion that you see the spikeworm larvae squirming inside. You cough blood as the larvae begin eating their way out of your stomach.": "Sueñas con un suntuoso banquete servido ante ti. Te deleitas con un trozo en particular de carne asada de primera calidad, y su aroma te hace la boca agua. Solo cuando cortas la última porción ves las larvas de gusano de púas retorciéndose en su interior. Escupes sangre mientras las larvas empiezan a salir de tu estómago a mordiscos.",
+        "You dream of long days spent basking in the sunlight of your native lands. You feel the warmth and the heat, and feel your body become refreshed. Then you awaken, knowing it was but a dream.": "Sueñas con largos días tomando el sol en tu tierra natal. Sientes el calor, y tu cuerpo se renueva. Entonces te despiertas, sabiendo que solo fue un sueño.",
+        "You dream of walking through the cool night air. Your body cries for blood, having not fed for days. Weakly, you stumble to a small pool. As you bend down to it, you see that it is not water in the pool, but warm, fresh blood, steam rising off of it. You lower your head to drink, but cannot open your mouth. As you realize in horror that your lips have been sewn shut, a pair of cold, white hands reach out from the pool and draw you under.": "Sueñas que caminas por el frío aire de la noche. Tu cuerpo necesita sangre, no te has alimentado en días. Débilmente, andas dando traspiés hasta un pequeño estanque. Cuando te agachas, ves que no hay agua en el estanque, sino sangre fresca y caliente, humeando. Bajas la cabeza para beber, pero no puedes abrir la boca. Cuando te das cuenta horrorizado de que tus labios están cosidos, un par de manos frías y blanquinosas que salen del estanque te agarran y te atraen adentro.",
+        "You lay on your back, with a blissful feeling of peace swirling through your brain. Your every muscle is relaxed. There is no tension in any part of your body. You feel completely at ease. As your vision comes into focus, you notice others standing around you. As a woman leans towards you, you recognize her as a witch, and you see a glint of light from her knife as it begins to cut through your flesh.": "Estás acostado boca arriba, con una dichosa sensación de paz arremolinándose en tu mente. Todos tus músculos están relajados. No hay tensión en ninguna parte de tu cuerpo. Te sientes completamente tranquilo. Cuando centras tu visión, notas que hay gente alrededor tuyo. Cuando una mujer se inclina hacia ti, reconoces en ella a una bruja, y ves un destello de luz en su cuchillo cuando empieza a cortarte la carne."
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScVamp_Khulari_PC",
+    "literals": {
+      "text": {
+        "I dreamt of a blond maiden. I drew near, and saw she was crying, but her tears were red as blood. I touched her tears and tasted them, and they were wonderfully salty, sharp with spice and savor. But the maiden's face had changed, her skin grey-white, and red tears dripped from her lips, and her hair had turned black, and wreathed her head like twining snakes. I was afraid, but could not run. I screamed, and then I woke, heart pounding, cramped and aching.": "Soñé con una doncella rubia. Me acerqué y vi que estaba llorando, pero sus lágrimas eran rojas como la sangre. Las toqué y probé, y eran deliciosamente saladas, picantes y sabrosas. Pero la cara de la doncella había cambiado, su piel era gris pálido, lágrimas rojas goteaban de sus labios y su pelo se había vuelto negro, adornando su cabeza como serpientes enroscadas. Tenía miedo, pero no podía huir. Grité y entonces desperté, con el corazón palpitante, entumecido y dolorido.",
+        "Ok": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScVamp_Order_PC",
+    "literals": {
+      "text": {
+        "I dreamt of a blond maiden. I drew near, and saw she was crying, but her tears were red as blood. I touched her tears and tasted them, and they were wonderfully salty, sharp with spice and savor. But the maiden's face had changed, her skin grey-white, and red tears dripped from her lips, and her hair had turned black, and wreathed her head like twining snakes. I was afraid, but could not run. I screamed, and then I woke, heart pounding, cramped and aching.": "Soñé con una doncella rubia. Me acerqué y vi que estaba llorando, pero sus lágrimas eran rojas como la sangre. Las toqué y probé, y eran deliciosamente saladas, picantes y sabrosas. Pero la cara de la doncella había cambiado, su piel era gris pálido, lágrimas rojas goteaban de sus labios y su pelo se había vuelto negro, adornando su cabeza como serpientes enroscadas. Tenía miedo, pero no podía huir. Grité y entonces desperté, con el corazón palpitante, entumecido y dolorido.",
+        "Ok": "Aceptar"
+      }
+    }
+  },
+  {
+    "type": "Script",
+    "id": "T_ScVamp_Orlukh_PC",
+    "literals": {
+      "text": {
+        "I dreamt of a blond maiden. I drew near, and saw she was crying, but her tears were red as blood. I touched her tears and tasted them, and they were wonderfully salty, sharp with spice and savor. But the maiden's face had changed, her skin grey-white, and red tears dripped from her lips, and her hair had turned black, and wreathed her head like twining snakes. I was afraid, but could not run. I screamed, and then I woke, heart pounding, cramped and aching.": "Soñé con una doncella rubia. Me acerqué y vi que estaba llorando, pero sus lágrimas eran rojas como la sangre. Las toqué y probé, y eran deliciosamente saladas, picantes y sabrosas. Pero la cara de la doncella había cambiado, su piel era gris pálido, lágrimas rojas goteaban de sus labios y su pelo se había vuelto negro, adornando su cabeza como serpientes enroscadas. Tenía miedo, pero no podía huir. Grité y entonces desperté, con el corazón palpitante, entumecido y dolorido.",
+        "Ok": "Aceptar"
+      }
+    }
+  }
+]
