@@ -57,6 +57,7 @@ import atexit
 import importlib.util
 import json
 import os
+import pathlib
 import stat
 import sys
 import time
@@ -101,7 +102,15 @@ LSTAT = os.lstat
 KIND_QUERIES: frozenset[Any] = frozenset(
     getattr(function, '__code__', None)
     for function in (os.path.exists, os.path.lexists, os.path.isfile, os.path.isdir,
-                     os.path.islink, os.path.realpath)) - {None}
+                     os.path.islink, os.path.realpath,
+                     pathlib.Path.exists, pathlib.Path.is_file, pathlib.Path.is_dir,
+                     pathlib.Path.is_symlink)) - {None}
+# `Path.stat` and `Path.lstat`, which pathlib's kind queries call on some
+# Python versions (3.13's `Path.exists` calls `self.stat`): a stat from one
+# is judged by the function that called it.
+PATH_STATS: frozenset[Any] = frozenset(
+    getattr(function, '__code__', None)
+    for function in (pathlib.Path.stat, pathlib.Path.lstat)) - {None}
 # The audit event a build step raises for a product it bound (module doc),
 # and the table a build chain's record keeps those paths in.
 BOUND = 'tes3es.bound'
@@ -130,6 +139,14 @@ def seen(mode: int | None, follows: bool) -> str:
     else:
         kind = 'other'
     return ('stat:' if follows else 'lstat:') + kind
+
+
+def kind_query(frame: Any) -> bool:
+    """Whether the stat `frame` made was for a kind query: past any
+    `Path.stat` or `Path.lstat` between them, its caller is one."""
+    while frame is not None and frame.f_code in PATH_STATS:
+        frame = frame.f_back
+    return frame is not None and frame.f_code in KIND_QUERIES
 
 
 def fields(found: os.stat_result, follows: bool) -> str:
@@ -378,8 +395,7 @@ class Recorder:
                     recorder.events.append(('probed', path, seen(None, _follows)))
                     raise
                 recorder.events.append(('probed', path, seen(found.st_mode, _follows)))
-                if (stat.S_ISREG(found.st_mode)
-                        and sys._getframe(1).f_code not in KIND_QUERIES):
+                if stat.S_ISREG(found.st_mode) and not kind_query(sys._getframe(1)):
                     recorder.events.append(('stated', path, fields(found, _follows)))
                 return found
             setattr(os, name, probe)
