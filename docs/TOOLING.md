@@ -2500,3 +2500,11 @@ Rule: `strings list` and `units --ids FILE`, and `just run prepare --ids FILE`, 
 Why: a held run (C19, C20) could not be re-run on a hand-picked set, such as the books a review sent back.
 
 Rejected: an `--id` flag per record (hundreds on one command line).
+
+## TOOL-XXXX. The tree a run hashes keeps git's racy-entry rule (2026-12-09, extends TOOL-0752)
+
+Rule: `worktree_tree` stages the working tree in a copy of the index that keeps the index's mtime (`tools/checks/runner.py#worktree_tree`), so git still compares content for an entry no older than its index.
+
+Why: a copy with a fresh mtime made git trust stat data for a same-size edit made in the second the index was written; `git add -u` kept the old blob, and the snapshot and receipt named a tree without the edit. `SnapshotTests` failed once on it under load.
+
+Rejected: hashing every tracked file (reads the whole tree each run); `update-index --really-refresh` (it still trusts matching stat data).

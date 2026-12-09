@@ -656,14 +656,22 @@ def worktree_tree(root: Path) -> str | None:
     """The tree of the working tree as the checks read it: the index with
     every tracked change and every untracked input added, built in a copy
     of the index. Staging all of that makes the index this tree. None
-    outside a git checkout."""
+    outside a git checkout.
+
+    The copy keeps the index's mtime. Git trusts an entry whose stat data
+    matches the file, unless the entry is "racily clean": its file's mtime
+    is no older than the index's own, so an edit in the same second could
+    hide behind equal stat data, and git compares content instead. A copy
+    with a fresh mtime makes every such entry look older than its index,
+    and `git add -u` would keep the stale blob for a same-size edit made
+    in the second the index was written (TOOL-XXXX)."""
     try:
         index = os.environ.get('GIT_INDEX_FILE') or git(
             root, 'rev-parse', '--git-path', 'index').decode().strip()
         with tempfile.TemporaryDirectory() as scratch:
             copy = Path(scratch) / 'index'
             if (root / index).is_file():
-                shutil.copyfile(root / index, copy)
+                shutil.copy2(root / index, copy)
             env = dict(os.environ, GIT_INDEX_FILE=str(copy), GIT_LITERAL_PATHSPECS='1')
             git(root, 'add', '-u', env=env)
             extra = untracked_inputs(root)

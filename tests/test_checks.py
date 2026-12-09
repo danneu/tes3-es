@@ -950,6 +950,24 @@ class SnapshotTests(unittest.TestCase):
         shutil.rmtree(place)
         self.assertEqual((self.take() / 'layers' / 'a.txt').read_text(), 'two\n')
 
+    def test_the_tree_holds_an_edit_racily_clean_in_the_index(self) -> None:
+        # A same-size edit in the second the index was written leaves
+        # stat data git cannot tell apart, so git compares content for an
+        # entry no older than its index. Setting the mtimes, and ignoring
+        # ctime, which no call can set, stands in for that second.
+        self.git(self.root, 'config', 'core.trustctime', 'false')
+        a, index = self.root / 'layers' / 'a.txt', self.root / '.git' / 'index'
+        past = int(os.stat(index).st_mtime) - 100
+        os.utime(a, (past, past))
+        self.git(self.root, 'add', 'layers/a.txt')
+        a.write_text('two\n')
+        os.utime(a, (past, past))
+        os.utime(index, (past, past))
+        tree_id = checks.worktree_tree(self.root)
+        assert tree_id is not None
+        self.assertEqual(self.git(self.root, 'cat-file', '-p', f'{tree_id}:layers/a.txt'),
+                         'two\n')
+
     def test_a_receipt_path_in_a_linked_folder_goes_through_the_link(self) -> None:
         place = self.root / checks.SNAPSHOTS / 'core'
         receipt = self.root / checks.TMP / 'core' / 'checks' / 'r'
