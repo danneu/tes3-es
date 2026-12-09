@@ -554,3 +554,28 @@ answer departs from a twin. A rank item has no `own`.
   TD's `lint` does (`name-shape.length`), so count it yourself.
 - A rank word this pass had to choose is a TD term before the run, and
   `term_reasons` carries it. Follow it as any term.
+
+## Tamriel_Data Activators
+
+The last TD names wave, run c14-td-act (2026-12-09, 19 chunks), after
+TD's cells and regions (RUN-A469), so a sign takes its place's row.
+What binds it beyond the sections above:
+
+- Every name is translated, the ones made for other projects too: the
+  Cyrodiil saint shrines, the wayshrines, the circuits (DEC-0743). Only
+  a developer record with evidence is "unseen?:" (DEC-0662).
+- Follow `term_reasons`: "santuario" (shrine), "Ermita de <dios>"
+  (wayshrine; DEC-0743), "Paso" (a pass), "Marca de las X" (a march),
+  "Circuito <Color>" with the color agreeing, "caravasar". "St." is "San"
+  or "Santa" by the saint's sex: look it up (UESP, TD's books and
+  lines) and cite it in the note; never guess.
+- An article contracts inside another name, and a sign no cell names
+  takes sentence case (DEC-0697). Brina Cross is "Cruce de Brina", Rift
+  Pass "Paso de la Grieta".
+- "Khalaan Propylon" is "Propylon de Khalaan" and "Oblivion Stream
+  Conduit" "Conducto de corriente de Oblivion", as TR's rows say.
+- "Sound Effect: Haunted Choir" is translated: TR's script
+  TR_m3_HH_GM_ritualshrine_scr places it. The "Art by …" plaques in
+  T_Gallery are translated too ("Obra de …"): no door reaches the cell,
+  but the tool counts only `t_test` cells as test cells.
+- The dry run is `nix develop -c just batch-apply-dry tamriel-data <file>`.
