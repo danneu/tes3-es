@@ -205,6 +205,9 @@ class ChecksTests(unittest.TestCase):
         counts, passed = checks.metrics(
             'mod:twins', '', clean + '\ntwin-drift journals: 1 groups, 2 records -> o')
         self.assertEqual((counts['journals'], passed), (1, False))
+        counts, passed = checks.metrics(
+            'mod:twins', '', clean + '\ntwin-drift books: 1 groups, 2 records -> o')
+        self.assertEqual((counts['books'], passed), (1, False))   # TOOL-0758
         self.out = self.root / 'no-summary'
         self.errors['twins'] = ''
         self.assertFalse(self.run_checks()[1]['passed'])

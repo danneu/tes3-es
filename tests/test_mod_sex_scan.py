@@ -271,3 +271,4 @@ class ModTwinsTests(unittest.TestCase):
         said = self.run_twins()
         self.assertIn('twin-drift: 0 groups, 0 records', said)
         self.assertIn('twin-drift journals: 0 groups, 0 records', said)   # TOOL-0733
+        self.assertIn('twin-drift books: 0 groups, 0 records', said)   # TOOL-0758

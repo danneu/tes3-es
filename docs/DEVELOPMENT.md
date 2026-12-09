@@ -179,7 +179,7 @@ A pass that edits many records against a written spec runs on
    English link to a topic with no Spanish id yet (TOOL-0718). It also
    fails a marker whose topic neither the line's speaker nor its quest
    offers, and a copy of an English line its file or the layer words
-   another way (TOOL-0733). Where a script already
+   another way (TOOL-0733), a book's text among them (TOOL-0758). Where a script already
    wrote each chunk's `.out.json` (a mod layer's own Spanish, say), pass
    `prewritten: true` and only the verifiers run. A workflow edited in
    this session runs from its file (`scriptPath`): a launch by name runs

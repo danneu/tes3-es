@@ -2484,3 +2484,11 @@ Rule: A mod layer's extract gives a Book's text one item per English text, as it
 Why: TD has 1,365 book records whose English repeats 232 times (78k of its 777k words), TR 40 times; each was written apart, and nothing held their Spanish together.
 
 Rejected: grouping by words (`twin_key`), which joins texts whose layout differs, so one Spanish could not serve both; a `names`-like item type (a book text has no table row; the store holds each record's text).
+
+## TOOL-0758. A mod layer's books of one English text read one way (2026-12-09, extends TOOL-0733)
+
+Rule: The `twins` check groups a mod layer's Book texts with its mod ancestors' by their English, spaces collapsed, and counts a group whose Spanish differs and that holds one of the layer's books (`tools/checks/twin_drift.py#book_groups`, `#mod_books`); it prints `twin-drift books`, which gates at 0. The batch copy gate holds the layer's own books so before apply (`tools/mods/copies.py`). A keep row of kind `book`, who `any`, accepts a group. A book item's `twins` add the chain's books that show its English in Spanish (`tools/mods/batch.py#add_book_twins`).
+
+Why: the copy gate and the check held dialogue and literals only, so two TR-set books of one text could take two Spanish texts; TD repeats 232 texts and TR 40, and 18 of TR's repeat TD's. Today's builds have no such group.
+
+Rejected: a parallel check and keep file (the twins machinery already keys groups by English and excuses them by kind).

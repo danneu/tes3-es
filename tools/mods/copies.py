@@ -22,7 +22,8 @@ lines by speaker id, the lines with no speaker id by Spanish topic, a
 female twin apart from its male line, a script literal by its English
 alone, gender agreement and a speaker-sex split's word pairs aside. A
 group of journal entries or quest names is one English text, whatever
-the journal (`twin_drift.journal_groups`). Only the layer's own strings are
+the journal (`twin_drift.journal_groups`), and so is a group of book
+texts, whatever the book (`twin_drift.book_groups`, TOOL-0758). Only the layer's own strings are
 compared here; a copy of a parent's line is the `twins` check's to judge
 after the apply.
 
@@ -405,14 +406,22 @@ class Copies:
         twins: set[str] = set()
         files: dict[str, str] = {}
         stored: dict[str, str] = {}
+        books: list[twin_drift.BookText] = []
         for found in strings:
             where = found.where
-            if where.type != 'DialogueInfo':
+            if where.type not in ('DialogueInfo', 'Book') or (
+                    where.type == 'Book' and found.field != 'text'):
                 continue
             key = (engine_fold(mod_store.show_key(where.key)), found.field, found.english)
             hit = pending.get(key)
             es = hit.es if hit is not None else ('' if found.refused else found.spanish)
             if not es.strip() or not found.english.strip():
+                continue
+            if where.type == 'Book':
+                member = f'Book:{where.id}'
+                books.append((member, found.english, es))
+                if hit is not None:
+                    files[member] = hit.path
                 continue
             rid = str(where.id)
             twin = bool(where.twin_of) and rid == align.twin_id(str(where.twin_of))
@@ -475,6 +484,7 @@ class Copies:
         found_groups += [('topic', g) for g in said_groups + voiced]
         found_groups += [('literal', g) for g in twin_drift.literal_groups(pairs, twins)]
         found_groups += [('journal', g) for g in twin_drift.journal_groups(journal_rows)]
+        found_groups += [('book', g) for g in twin_drift.book_groups(books)]
         # One character over several speaker ids: a group inside one id is
         # the speaker kind's, so only the lines of such a character count.
         ids_of: dict[str, set[str]] = defaultdict(set)
@@ -512,7 +522,7 @@ class Copies:
                 # A literal group's wording is its text as stored.
                 texts = ({(m, es): sentence_texts[(who_key, en, m, es)] for m, es in held}
                          if kind == 'sentence' else
-                         {(m, es): es for m, es in held} if kind == 'literal' else
+                         {(m, es): es for m, es in held} if kind in ('literal', 'book') else
                          {(m, es): stored[m] for m, es in held if m in stored})
                 self.groups.append(Copy(kind, who_key, en, variants,
                                         {m: files[m] for m, _es in held if m in files}, texts))

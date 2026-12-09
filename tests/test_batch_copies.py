@@ -354,5 +354,44 @@ class JournalGroupsTests(unittest.TestCase):
             ('any', 'Done.', {'Hecho.': ['1'], 'Listo.': ['2']})])
 
 
+def book(rid: str, en: str, es: str = '') -> generate.Resolved:
+    """A resolved Book text of the layer."""
+    where = generate.Where(f'Book:{rid}', ('Book', rid), 'Book', rid)
+    return generate.Resolved(where, 'text', en, generate.OWN if es else 'new', es, None, None)
+
+
+def book_item(rid: str, en: str, es: str) -> dict[str, Any]:
+    return {'type': 'Book', 'id': rid, 'field': 'text', 'es_new': es,
+            'meta': {'key': f'Book:{rid}', 'english': en}}
+
+
+class BookCopiesTests(CopiesTests):
+    TEXT = 'The Wolf Queen, book one.'
+
+    def test_two_books_of_one_english_must_read_alike(self) -> None:
+        """Why it exists: the copy gate held dialogue and literals only, so
+        two books of one text could take two Spanish texts (TOOL-0758)."""
+        old, new = book('a', self.TEXT, 'La reina loba, libro uno.'), book('b', self.TEXT)
+        files = [('w.000', [book_item('b', self.TEXT, 'La Reina Loba, tomo I.')])]
+        group = self.find([old, new], files).problems('w.000')[0]
+        self.assertEqual((group.kind, group.who), ('book', 'any'))
+        self.assertIn('Book:a in the layer', group.message())
+        kept = self.find([old, new], files, keep_rows=(
+            f'book\tany\t{self.TEXT}\tLa Reina Loba, tomo I. || La reina loba, libro uno.'
+            '\tone is a later edition\n'))
+        self.assertEqual(kept.problems('w.000'), [])
+
+    def test_two_books_of_one_english_that_agree_are_no_problem(self) -> None:
+        found = self.find([book('a', self.TEXT, 'Uno.'), book('b', self.TEXT, 'Uno.')], [])
+        self.assertEqual(found.groups, [])
+
+    def test_the_twins_check_groups_book_texts_whatever_the_book(self) -> None:
+        groups = twin_drift.book_groups([('Book:a', 'One  text.', 'Un texto.'),
+                                         ('Book:b', 'One text.', 'Un texto.'),
+                                         ('Book:c', 'One text.', 'Otro texto.')])
+        self.assertEqual(groups, [('any', 'One text.', {'Un texto.': ['Book:a', 'Book:b'],
+                                                        'Otro texto.': ['Book:c']})])
+
+
 if __name__ == '__main__':
     unittest.main()

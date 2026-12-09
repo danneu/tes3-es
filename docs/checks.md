@@ -438,8 +438,9 @@ and **Rule** (the log entry that holds the why).
 - Guards: one English line reads one way: per speaker, else per Spanish
   topic (Voice topics apart), script literals by their English, and lines
   that differ only by a race name or in format; on a mod layer also its
-  journal entries and quest names, by their English across journals. A
-  mod layer's batch dry run holds a run's own copies to the same rules
+  journal entries and quest names, by their English across journals, and
+  its books, by their English across the books of the layer and its mod
+  ancestors. A mod layer's batch dry run holds a run's own copies to the same rules
   before anything is written: each chunk against every other chunk of
   the `apply-each` call and the layer's records (`tools/mods/copies.py`).
   The dry run alone also holds one character's lines together across its
@@ -451,13 +452,13 @@ and **Rule** (the log entry that holds the why).
   speaker's: each quoted sentence must read as one of the characters who
   say it. It prints each member's text as stored, markers included.
 - Report: `tmp/<layer>/twin-drift.tsv`, `-speakerless`, `-literals`,
-  `-races`, `-formats` and a mod layer's `-journals` beside it. Every
+  `-races`, `-formats` and a mod layer's `-journals` and `-books` beside it. Every
   count is ratcheted at 0.
 - Fix: give every copy one wording, set by the English and the terms.
 - Keep: `twins-keep.tsv` (kind, who, en, variants, note). Kind `speaker`:
   who is the speaker id; `topic`: who is the Spanish topic id of a group
   with no speaker, Voice groups included; `literal`: who is `any` (or
-  `any [PcSex 1]`); `journal` (a mod layer's): who is `any`; `character`
+  `any [PcSex 1]`); `journal` and `book` (a mod layer's): who is `any`; `character`
   and `sentence` (the dry run's alone, never stale): who is the character
   the message names, en the line or sentence. Kind `filter` (the dry run's alone): who is
   the filter set the message names.
@@ -467,7 +468,7 @@ and **Rule** (the log entry that holds the why).
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
-  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741.
+  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758.
 
 ### `player-sex`
 

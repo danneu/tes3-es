@@ -88,6 +88,11 @@ journals of one quest share a title and often an entry. A keep row of kind
 "journal" names them with "any" as who. Core's journals are left out: they
 hold such groups that no pass has judged.
 
+A seventh count, a mod layer's alone, covers book texts (`book_groups`,
+TOOL-0758): Book records of the layer and its mod ancestors whose English is
+one text and whose Spanish differs, a group counting when it holds one of
+the layer's books. A keep row of kind "book" names one with "any" as who.
+
 These differences are deliberate and are not counted, following the
 audit's classification:
 
@@ -157,6 +162,7 @@ Summary on stderr, so the check runner can ratchet it:
     twin-drift literals: N groups, M records -> <out>
     twin-drift races: N groups, M records -> <out>
     twin-drift journals: N groups, M records -> <out> (a mod layer's run)
+    twin-drift books: N groups, M records -> <out> (a mod layer's run)
 
 K counts the groups a keep row excused; S counts the stale rows of both
 the `twins-keep` file and the `twins-sex-words` list. The exit code is 1 when a row of
@@ -193,7 +199,7 @@ Files = list[list[dict[str, Any]]]
 KEEP_COLUMNS: tuple[str, ...] = ("kind", "who", "en", "variants", "note")
 SEX_WORD_COLUMNS: tuple[str, ...] = ("masculine", "feminine", "note")
 KINDS: tuple[str, ...] = ("speaker", "topic", "literal", "journal", "character", "sentence",
-                          "filter")
+                          "filter", "book")
 # The kinds only a mod layer's batch gate makes (tools/mods/copies.py,
 # TOOL-0735, TOOL-0741): this check never builds them, so it never calls
 # their rows stale.
@@ -985,6 +991,48 @@ def journal_groups(rows: list[AlignedRow]) -> list[Group]:
     return sorted(found, key=lambda g: g[1])
 
 
+# A book's text: (member "Book:id", English, Spanish as the build shows it).
+BookText = tuple[str, str, str]
+
+
+def book_groups(texts: list[BookText]) -> list[Group]:
+    """(who, English, {Spanish: [records]}) for every English book text
+    whose Spanish differs other than in gender agreement, whichever books
+    show it: two books of one text read one way (TOOL-0758). Who is
+    ANY_SPEAKER; the English is compared with its spaces collapsed, the
+    Spanish as stored, outer spaces aside."""
+    table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for member, en, es in texts:
+        en, es = " ".join(en.split()), es.strip()
+        if en and es and member not in table[en][es]:
+            table[en][es].append(member)
+    found = [(ANY_SPEAKER, en, dict(variants)) for en, variants in table.items()
+             if len(variants) > 1 and not deliberate(en, variants, False)]
+    return sorted(found, key=lambda g: g[1])
+
+
+def mod_books(layout: Any, layer: str) -> tuple[list[BookText], set[str]]:
+    """The Book texts of a mod layer's last build and of each mod
+    ancestor's, as each build shows them (a refused one aside), a record
+    the layer writes replacing an ancestor's of its id; and the lower
+    members of the layer's own."""
+    from tools.mods import generate  # noqa: E402
+    texts: dict[str, BookText] = {}
+    ours: set[str] = set()
+    for item in layout.ancestry(layer):
+        if item.mod is None:
+            continue
+        for row in generate.read_strings(layout, item.id):
+            if row.get("type") != "Book" or row.get("field") != "text" \
+                    or row.get("status") not in generate.RESOLVED:
+                continue
+            member = f"Book:{row['id']}"
+            texts[engine_fold(member)] = (member, str(row["english"]), str(row["spanish"] or ""))
+            if item.id == layer:
+                ours.add(engine_fold(member))
+    return list(texts.values()), ours
+
+
 def read_keep(path: str) -> keeps.Keeps:
     return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS}, pinned=("variants",))
 
@@ -1262,6 +1310,12 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     journals = journal_topics(files)
     entries, kept_entries = left(journal_groups(
         [row for row in table if engine_fold(row["topic"]) in journals]), "journal")
+    # A book text across the books of the set, a mod layer's alone (TOOL-0758).
+    texts, own_books = mod_books(layout, layer)
+    ours |= own_books
+    books, kept_books = left(book_groups(texts), "book")
+    out_books = str(layout.tmp(layer) / "twin-drift-books.tsv")
+    write(out_books, "who\ten\tvariants\tids", [shown(g) for g in books])
     out_journals = str(layout.tmp(layer) / "twin-drift-journals.tsv")
     write(out_journals, "who\ten\tvariants\tids", [shown(g) for g in entries])
     out = args.out or str(layout.tmp(layer) / "twin-drift.tsv")
@@ -1278,7 +1332,8 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     stale = [row for row in keep.stale(used) if row.key[0] not in GATE_KINDS]
     for row in stale:
         print(row.stale_line("twin-drift"), file=sys.stderr)
-    total_kept = kept + kept_said + kept_voiced + kept_literals + kept_races + kept_entries
+    total_kept = (kept + kept_said + kept_voiced + kept_literals + kept_races + kept_entries
+                  + kept_books)
     print(f"twin-drift: {len(found)} groups, {records(found)} records, "
           f"{keeps.summary(len(stale), total_kept)} "
           f"-> {out}", file=sys.stderr)
@@ -1292,6 +1347,8 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     print(format_summary(formats, out_formats), file=sys.stderr)
     print(f"twin-drift journals: {len(entries)} groups, {records(entries)} records "
           f"-> {out_journals}", file=sys.stderr)
+    print(f"twin-drift books: {len(books)} groups, {records(books)} records "
+          f"-> {out_books}", file=sys.stderr)
     return 1 if stale else 0
 
 

@@ -1143,6 +1143,12 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                             stdout + '\n' + stderr, re.MULTILINE)
         if entries is not None:
             counts['journals'] = int(entries.group(1))
+        # A book text across the set's books (tools/checks/twin_drift.py#book_groups),
+        # a mod layer's run only (TOOL-0758).
+        books = re.search(r'^twin-drift books: (\d+) groups, \d+ records -> .+$',
+                          stdout + '\n' + stderr, re.MULTILINE)
+        if books is not None:
+            counts['books'] = int(books.group(1))
         # A mod layer has no ratchet of its own: every count gates at 0.
         return counts, stale == 0 and (not layered or not any(counts.values()))
     if name == 'esm-reverts':

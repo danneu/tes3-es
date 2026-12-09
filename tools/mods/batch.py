@@ -75,7 +75,9 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          layer) and the layer's `row` (`name_item`). A Book's text is one
          item per English text: the first record's, with each other record
          of that English in `meta.copies` and what tells it apart (title,
-         Spanish, note) in `context.copies` (`add_copy`). With `--chunk N` the
+         Spanish, note) in `context.copies` (`add_copy`); its `twins` add
+         the books of the layer and its mod ancestors that show its English
+         in Spanish already (`add_book_twins`). With `--chunk N` the
          items also go into chunks of at most N items whose file stays
          within CHUNK_BYTES; an item larger than that is a chunk of its
          own, never cut (`packed`). Rows with `group` and `block` columns
@@ -868,6 +870,8 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
         items.append(item)
         if limit is not None and len(items) >= limit:
             break
+    if books:
+        add_book_twins(layout, name, items, resolved)
     add_verdicts(layout, name, items, made)
     if context:
         add_audience(name, items)
@@ -905,6 +909,41 @@ def add_copy(first: dict[str, Any], item: dict[str, Any]) -> None:
     if 'record_note' in item:
         shown['record_note'] = item['record_note']['note']
     first['context'].setdefault(COPIES, []).append(shown)
+
+
+def add_book_twins(layout: Tree, layer: str, items: list[dict[str, Any]],
+                   strings: list[generate.Resolved]) -> None:
+    """Give each Book text item, after core's twins, the other books of its
+    English that already show Spanish: the layer's own, and each mod
+    ancestor's as its last build shows them, with the ancestor's id as
+    `layer`. The `twins` check holds them all to one text (TOOL-0758)."""
+    found: dict[str, list[dict[str, str]]] = {}
+    for item in layout.ancestry(layer):
+        if item.mod is None or item.id == layer:
+            continue
+        try:
+            rows = generate.read_strings(layout, item.id)
+        except generate.GenerateError:
+            continue
+        for row in rows:
+            if row.get('type') == 'Book' and row.get('field') == 'text' and row.get('spanish') \
+                    and row.get('status') in generate.RESOLVED:
+                found.setdefault(' '.join(str(row['english']).split()), []).append(
+                    {'type': 'Book', 'id': str(row['id']), 'layer': item.id,
+                     'es': str(row['spanish'])})
+    for one in strings:
+        if one.where.type == 'Book' and one.field == 'text' and shown_es(one):
+            found.setdefault(' '.join(one.english.split()), []).append(
+                {'type': 'Book', 'id': one.where.id, 'layer': layer, 'es': shown_es(one)})
+    for item in items:
+        if item['type'] != 'Book' or item['field'] != 'text':
+            continue
+        mine = {engine_fold(f'Book:{rid}') for rid in
+                [item['id']] + [c['id'] for c in item['meta'].get(COPIES, [])]}
+        more = [t for t in found.get(' '.join(item['en'].split()), [])
+                if not (t['layer'] == layer and engine_fold(f"Book:{t['id']}") in mine)]
+        if more:
+            item['twins'] = (item['twins'] + more)[:TWINS]
 
 
 def expanded(items: list[Any]) -> list[Any]:
