@@ -17,7 +17,7 @@ workflow's args to tmp/runs/<name>.args.json. For a mod layer it runs
 `tools.mods.strings units` instead: the strings `--kinds`, `--types` and
 `--reasons` select, or the lines of the journals and topics `--journal` and
 `--topic` name, or of the units and parts of the unit plan `--unit` and
-`--part` name (tools/mods/units.py), chunks first..last (1-based, cut by item count and
+`--part` name, kept to the records `--ids FILE` lists (tools/mods/units.py), chunks first..last (1-based, cut by item count and
 size, or by English words with `--words`, tools/mods/batch.py#packed), named
 after the prefix; the run's units are its chunks (with `--kinds cell`, a
 layer's cell names, tools/mods/cells.py). A run by the unit plan refuses
@@ -232,8 +232,8 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     if mod:
         cmd = ['python3', '-m', 'tools.mods.strings', 'units', '--layer', layer,
                '--prefix', args.prefix, '--first', str(args.first), '--last', str(args.last)]
-        for name in ('kinds', 'types', 'reasons'):
-            if getattr(args, name):
+        for name in ('kinds', 'types', 'reasons', 'ids'):
+            if getattr(args, name, None):
                 cmd += [f'--{name}', getattr(args, name)]
         for name in ('journal', 'topic', 'unit', 'part'):
             for value in getattr(args, name):
@@ -1111,6 +1111,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner = run_command,
                    'repeatable (tools/mods/units.py)')
     p.add_argument('--part', action='append', default=[], choices=('quests', 'topics'),
                    help='a mod layer: select every unit of this part of the unit plan')
+    p.add_argument('--ids', metavar='FILE', help='a mod layer: only the records this file '
+                   'lists, one id or Type:id a line (tools/mods/strings.py#read_ids)')
     p.add_argument('--topics-unnamed', action='store_true',
                    help="a mod layer: its English mod's topics with no Spanish id yet "
                    '(tools/mods/topic_ids.py)')

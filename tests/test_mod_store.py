@@ -924,6 +924,33 @@ class RunTests(Fixture):
         self.assertEqual((args['layer'], args['chunks'], args['run']['units']),
                          ('ed', ['tmp/batches/p1.000.json'], ['p1']))
 
+    def test_an_id_list_keeps_only_its_records(self) -> None:
+        """Why it exists: a run could not take a hand-picked set of records."""
+        records = self.records()
+        records[2] = fx.script('new', 'short y', 'MessageBox "Hello there."')
+        self.make(records)
+        ids = self.root / 'ids.txt'
+        ids.write_text('# a comment\nscript:NEW\nann\n')
+        selection = mod_strings.selection_of(argparse.Namespace(
+            kinds='name,literal', types=None, reasons=None, ids=str(ids)))
+        self.assertEqual(sorted(s.where.shown for s in
+                                mod_strings.selected(self.tree, 'ed', selection)),
+                         ['Npc:ann', 'Script:new'])
+        ids.write_text('# nothing\n')
+        with self.assertRaises(ValueError):
+            mod_strings.selection_of(argparse.Namespace(
+                kinds=None, types=None, reasons=None, ids=str(ids)))
+        seen: list[list[str]] = []
+
+        def runner_(cmd: list[str]) -> run_loop.Proc:
+            seen.append(cmd)
+            return run_loop.Proc(0, '"tmp/batches/p1.000.json",\n', '')
+        with patch.object(run_loop, 'tracked', lambda *_a: True):
+            self.run_quiet(run_loop.main, [
+                'prepare', 'p1', '1', '2', '--brief', 'b.md', '--what', 'books',
+                '--layer', 'ed', '--ids', 'ids.txt'], runner_, self.root)
+        self.assertIn(['--ids', 'ids.txt'], [seen[0][i:i + 2] for i in range(len(seen[0]))])
+
     def test_units_writes_chunks_of_the_selection(self) -> None:
         self.make(self.records())
         with patch.object(self.tree, 'root', self.root):

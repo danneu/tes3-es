@@ -25,7 +25,8 @@ the strings, so a list is never older than the store:
            one's `group` and `block`, which `batch extract` cuts chunks
            by. With --unit (a unit of the plan, repeatable) or --part
            (quests or topics) the unit plan of tools/mods/units.py selects
-           and places them instead. The reasons are short names: new (no
+           and places them instead. With --ids FILE (one id or Type:id a
+           line) only the records it lists are kept, whatever else selects. The reasons are short names: new (no
            core partner), changed (the English words differ from core's), format (format-only,
            unreviewed), stale (a stale own string), unsplit (a line the
            layer keeps whole, tools/mods/overrides.py), voice (a line on a
@@ -78,7 +79,7 @@ the strings, so a list is never older than the store:
 Usage:
     python3 -m tools.mods.strings list --layer ID [--kinds name,literal]
         [--types Npc,Script] [--reasons new,changed] [--journal ID ...]
-        [--topic ID ...] [--unit ID ...] [--part quests|topics]
+        [--topic ID ...] [--unit ID ...] [--part quests|topics] [--ids FILE]
         [--topics-unnamed [--topic-order TSV]] [--out FILE] [--counts]
     python3 -m tools.mods.strings review --layer ID [--out FILE]
     python3 -m tools.mods.strings units --layer ID --prefix P --first N --last M
@@ -105,6 +106,7 @@ from tools.mods import (cells, generate, names as mod_names, quests, source as m
                         store as mod_store, units as mod_units)
 from tools.mods.renames import MapError, Maps
 from tools.tree import align
+from tools.tree.fold import engine_fold
 
 Row = dict[str, Any]
 
@@ -143,6 +145,9 @@ class Selection:
     # (tools/mods/units.py#Plan.picks), never with journals or topics.
     units: tuple[str, ...] = ()
     parts: tuple[str, ...] = ()
+    # The records to keep, by engine_fold of `id` or `Type:id` (`read_ids`);
+    # empty: every record.
+    ids: frozenset[str] = frozenset()
 
     @property
     def planned(self) -> bool:
@@ -155,6 +160,8 @@ class Selection:
     def keeps(self, item: generate.Resolved) -> bool:
         return ((not self.kinds or kind(item) in self.kinds)
                 and (not self.types or item.where.type.lower() in self.types)
+                and (not self.ids or engine_fold(item.where.id) in self.ids
+                     or engine_fold(f'{item.where.type}:{item.where.id}') in self.ids)
                 and REASONS.get(item.status, item.status) in self.reasons)
 
 
@@ -372,7 +379,20 @@ def selection_of(args: argparse.Namespace) -> Selection:
                      tuple(getattr(args, 'journal', None) or ()),
                      tuple(getattr(args, 'topic', None) or ()),
                      tuple(getattr(args, 'unit', None) or ()),
-                     tuple(getattr(args, 'part', None) or ()))
+                     tuple(getattr(args, 'part', None) or ()),
+                     read_ids(args.ids) if getattr(args, 'ids', None) else frozenset())
+
+
+def read_ids(path: Path | str) -> frozenset[str]:
+    """The records of an id list: one `id` or `Type:id` a line, `#` lines
+    comments, folded as the engine folds ids. An empty list is an error:
+    it would select every record."""
+    found = frozenset(engine_fold(line.strip()) for line in
+                      Path(path).read_text(encoding='utf-8').splitlines()
+                      if line.strip() and not line.startswith('#'))
+    if not found:
+        raise ValueError(f'{path}: no id')
+    return found
 
 
 def once_per_name(items: list[generate.Resolved]) -> list[generate.Resolved]:
@@ -621,6 +641,9 @@ def main(argv: list[str] | None = None) -> int:
             command.add_argument('--reasons', help='comma-separated reasons (default: '
                                  + ','.join(NEEDED) + ')')
             add_picks(command)
+            command.add_argument('--ids', metavar='FILE',
+                                 help='only the records this file lists, one id or Type:id '
+                                 'a line')
             command.add_argument('--topics-unnamed', action='store_true',
                                  help='a mod layer: the topics its English mod adds with no '
                                  'Spanish id yet, which list alone (tools/mods/topic_ids.py)')

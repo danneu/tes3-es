@@ -2492,3 +2492,11 @@ Rule: The `twins` check groups a mod layer's Book texts with its mod ancestors' 
 Why: the copy gate and the check held dialogue and literals only, so two TR-set books of one text could take two Spanish texts; TD repeats 232 texts and TR 40, and 18 of TR's repeat TD's. Today's builds have no such group.
 
 Rejected: a parallel check and keep file (the twins machinery already keys groups by English and excuses them by kind).
+
+## TOOL-0759. A mod layer's run can take a list of records (2026-12-09)
+
+Rule: `strings list` and `units --ids FILE`, and `just run prepare --ids FILE`, keep only the records the file lists, one `id` or `Type:id` a line, folded as the engine folds ids, on top of the other selectors (`tools/mods/strings.py#read_ids`). An empty list is refused.
+
+Why: a held run (C19, C20) could not be re-run on a hand-picked set, such as the books a review sent back.
+
+Rejected: an `--id` flag per record (hundreds on one command line).
