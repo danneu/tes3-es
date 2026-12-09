@@ -49,7 +49,9 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          the writer sees what the string belongs to; a Script's is its type
          and id, and its whole English text is in the sidecar's `scripts`,
          by id, once per chunk (`script_shared`), which the byte budget
-         counts once per chunk too. A DialogueInfo's
+         counts once per chunk too. A Book text's item carries the book's
+         `name` in its context, English and the Spanish the build shows
+         (`book_name`), as the text drops the name field. A DialogueInfo's
          context is its line's instead (tools/mods/line_context.py), and
          what the items share is in the sidecar `<chunk>.context.json`
          (`sidecar`); `context.audience` says who hears a spoken line in
@@ -291,6 +293,16 @@ def script_shared(rec: Record) -> dict[str, dict[str, Any]]:
     whole English text under `scripts`, by id, so a script with many
     literals is in the sidecar once, not in each item (`shared_of`)."""
     return {'scripts': {str(rec.get('id')): rec.get('text') or ''}}
+
+
+def book_name(rec: Record | None, name: generate.Resolved | None) -> dict[str, str]:
+    """A book's title for its text's item: the mod's English name and the
+    Spanish the build shows for it (an own entry, a `names` row, core's),
+    empty when it shows none yet; {} for a record with no name."""
+    english = str((rec or {}).get('name') or '').strip()
+    if not english:
+        return {}
+    return {'en': english, 'es': shown_es(name) if name is not None else ''}
 
 
 def shown_es(found: generate.Resolved) -> str:
@@ -786,6 +798,8 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
     # A name the shared sources decide is one item per key, whichever of
     # its records the rows name (plan/261126-1044/D6, FU12).
     members, others = shared_names(resolved, source)
+    # Each record's name as the build shows it, for a book's item (`book_name`).
+    named = {s.where.record: s for s in resolved if s.field == mod_names.FIELD}
     names: mod_names.Names | None = None
     grouped: set[mod_names.Key] = set()
     for row in rows:
@@ -833,6 +847,10 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
                 around.add(item, found.where, source.get(found.where.record), entry)
             if 'links' in item:
                 add_markup(item, spoken.spoken.spanish)
+        if context and found.where.type == 'Book' and found.field != mod_names.FIELD:
+            shown = book_name(source.get(found.where.record), named.get(found.where.record))
+            if shown:
+                item['context']['name'] = shown
         if not context:
             item.pop('context')
             item.pop(SHARED, None)

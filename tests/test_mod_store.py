@@ -766,6 +766,23 @@ class BatchTests(Fixture):
         # A literal no parent record shows has none.
         self.assertEqual(items[('scr', 'Wake up.')]['twins'], [])
 
+    def test_a_books_text_carries_its_name(self) -> None:
+        """Why it exists: `context_of` drops the text fields, so a book's
+        writer could not see its title."""
+        book = {'type': 'Book', 'flags': '', 'id': 'tome', 'name': 'Old Tome',
+                'text': 'Once upon a time.', 'mesh': 'm.nif', 'icon': 'i.dds', 'script': '',
+                'enchanting': '', 'data': {'weight': 1.0, 'value': 1, 'flags': 0,
+                                           'skill': 'None', 'enchantment': 0}}
+        self.make(self.records() + [book])
+        items = {(i['id'], i['field']): i for i in self.extract('book')}
+        self.assertEqual(items[('tome', 'text')]['context']['name'],
+                         {'en': 'Old Tome', 'es': ''})
+        write(self.tree.place('ed', 'names'),
+              '# type\tenglish\tspanish\tnote\nBook\tOld Tome\tTomo viejo\t\n')
+        items = {(i['id'], i['field']): i for i in self.extract('book')}
+        self.assertEqual(items[('tome', 'text')]['context']['name'],
+                         {'en': 'Old Tome', 'es': 'Tomo viejo'})
+
     def test_literal_twins_show_each_wording_once_the_most_common_first(self) -> None:
         found = {'Yes': [{'type': 'Script', 'id': f's{n}', 'es': 'Sí'} for n in range(3)]
                  + [{'type': 'Script', 'id': 'odd', 'es': 'Si'},

@@ -2468,3 +2468,11 @@ Rule: `strings units --words N`, and `just run prepare --words N`, cut a mod lay
 Why: C20's books came in at 6 items a chunk and 150 kB, so a chunk held anything from a few hundred to 11,000 words; a writer's load is its words, and the brief asked for about 11,000.
 
 Rejected: a word budget on top of the byte budget (a book's bytes double with its `meta.english` and term reasons, so bytes would bind first).
+
+## TOOL-0756. A mod layer's book item carries its title (2026-12-09)
+
+Rule: A Book text's batch item has `context.name`: the mod's English name and the Spanish the build shows for it, an own entry, a `names` row or core's, empty when none yet (`tools/mods/batch.py#book_name`).
+
+Why: `context_of` drops every text field, the name among them, so C20's writers could not see a book's title, nor keep the text's heading in line with the Spanish name the player sees.
+
+Rejected: keeping the name field in `context.source` (it would show the English alone).
