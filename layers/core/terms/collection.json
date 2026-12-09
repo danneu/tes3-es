@@ -6823,6 +6823,17 @@
           "topic": "",
           "reason": "\"At the helm were Bosmer sailors\", a ship's helm: \"Al timón\", not the Casco item.",
           "status": "accepted"
+        },
+        {
+          "term_id": "helm.legacy",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "Activator",
+          "id": "names:Activator:Helm",
+          "field": "name",
+          "topic": "",
+          "reason": "The airship's steering wheel (mesh pc_f_airskiff_wheel_01, script T_ScObj_AirSkiffWheel_01): a ship's helm, \"Timón\", not the Casco item."
         }
       ],
       "legacy_notes": [

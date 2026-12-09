@@ -1,0 +1,6 @@
+# Proper nouns of Tamriel_Data's Spanish that keep their capital when
+# names go to sentence case. Same columns and reader as
+# layers/core/tables/proper-nouns.tsv (tools/edit/sentence_case.py#read_proper),
+# which this layer inherits; a row here adds to core's.
+word	category	count	evidence	example	note
+Emperador Cero	person	0	phrase	Activator:Shrine of Emperor Zero  Santuario del Emperador Cero	Cuhlecain's byname, worshipped by a cult and a temple in TD's books, used in place of his name, as core's "Rey Sombrío" (owner, 2026-12-09, DEC-0743's run)
