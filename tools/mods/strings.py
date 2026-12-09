@@ -571,8 +571,9 @@ def extract_problems(rows: list[dict[str, str]], pieces: list[list[dict[str, Any
     """How the chunks fail to hold each selected row exactly once, and
     nothing else: the extract proof of a selection by the unit plan."""
     wanted = Counter((row['record'], row['field'], row['english']) for row in rows)
-    held = Counter((str(item['meta'].get('record')), str(item.get('field')),
-                    str(item['meta'].get('english'))) for piece in pieces for item in piece)
+    from tools.mods.batch import records_of
+    held = Counter((record, str(item.get('field')), str(item['meta'].get('english')))
+                   for piece in pieces for item in piece for record in records_of(item))
     return ([f'{r} {f} {e[:40]!r}: selected {wanted[(r, f, e)]} times, extracted '
              f'{held[(r, f, e)]}' for r, f, e in wanted if held[(r, f, e)] != 1 or wanted[(r, f, e)] != 1]
             + [f'{r} {f} {e[:40]!r}: extracted but not selected'

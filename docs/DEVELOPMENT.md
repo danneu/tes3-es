@@ -135,7 +135,10 @@ A pass that edits many records against a written spec runs on
 2. `just run prepare` extracts the batches. On a mod layer a chunk also
    stops at a size budget, and an item larger than it is a chunk of its
    own (TOOL-0660); `--words N` cuts it at N English words instead, never
-   inside an item, for long texts such as books (TOOL-0755). A wave of a
+   inside an item, for long texts such as books (TOOL-0755). A mod
+   layer's books of one English text are one item, which apply writes to
+   each of them (TOOL-0757), and a book item shows its title (TOOL-0756).
+   A wave of a
    mod layer's names first lists its strings
    (`python3 -m tools.mods.strings list --kinds name ...`) and runs `just
    families` on that list; the reviewed families become terms before the

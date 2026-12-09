@@ -187,6 +187,7 @@ def plan_problems(root: Path, prefix: str, chunks: Sequence[str], whole: bool) -
     (`tmp/batches/<prefix>.strings.tsv`), none in two chunks or twice in
     one, and when the run takes every chunk, every row is in one."""
     from tools.mods.strings import read_tsv
+    from tools.mods.batch import records_of
     listed = root / 'tmp/batches' / f'{prefix}.strings.tsv'
     try:
         rows = {(r['record'], r['field'], r['english']) for r in read_tsv(listed)}
@@ -197,13 +198,15 @@ def plan_problems(root: Path, prefix: str, chunks: Sequence[str], whole: bool) -
     for chunk in chunks:
         for item in json.loads((root / chunk).read_text(encoding='utf-8')):
             meta = item.get('meta') or {}
-            key = (str(meta.get('record')), str(item.get('field')), str(meta.get('english')))
-            if key not in rows:
-                problems.append(f'{chunk}: {key[0]} {key[1]} is no row of the selection')
-            elif key in seen:
-                problems.append(f'{chunk}: {key[0]} {key[1]} {key[2][:40]!r} is also in '
-                                f'{seen[key]}')
-            seen.setdefault(key, chunk)
+            # An item writes its own record and each of its copies'.
+            for record in records_of(item):
+                key = (record, str(item.get('field')), str(meta.get('english')))
+                if key not in rows:
+                    problems.append(f'{chunk}: {key[0]} {key[1]} is no row of the selection')
+                elif key in seen:
+                    problems.append(f'{chunk}: {key[0]} {key[1]} {key[2][:40]!r} is also in '
+                                    f'{seen[key]}')
+                seen.setdefault(key, chunk)
     if whole:
         problems += [f'{key[0]} {key[1]} {key[2][:40]!r}: selected but in no chunk'
                      for key in sorted(rows - set(seen))]

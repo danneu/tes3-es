@@ -2476,3 +2476,11 @@ Rule: A Book text's batch item has `context.name`: the mod's English name and th
 Why: `context_of` drops every text field, the name among them, so C20's writers could not see a book's title, nor keep the text's heading in line with the Spanish name the player sees.
 
 Rejected: keeping the name field in `context.source` (it would show the English alone).
+
+## TOOL-0757. A mod layer's books of one English text are one batch item (2026-12-09, extends TOOL-0659)
+
+Rule: A mod layer's extract gives a Book's text one item per English text, as it gives a shared name one item per name (TOOL-0659): the first record's item carries each other record of that English in `meta.copies`, and its title, Spanish and note in `context.copies` (`tools/mods/batch.py#add_copy`). Apply, and the dry run's copy gate, write its answer to every record listed (`expanded`); the extract proofs count each copy as held (`records_of`).
+
+Why: TD has 1,365 book records whose English repeats 232 times (78k of its 777k words), TR 40 times; each was written apart, and nothing held their Spanish together.
+
+Rejected: grouping by words (`twin_key`), which joins texts whose layout differs, so one Spanish could not serve both; a `names`-like item type (a book text has no table row; the store holds each record's text).

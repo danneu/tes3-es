@@ -783,6 +783,35 @@ class BatchTests(Fixture):
         self.assertEqual(items[('tome', 'text')]['context']['name'],
                          {'en': 'Old Tome', 'es': 'Tomo viejo'})
 
+    def book(self, bid: str, name: str, text: str) -> Record:
+        return {'type': 'Book', 'flags': '', 'id': bid, 'name': name, 'text': text,
+                'mesh': 'm.nif', 'icon': 'i.dds', 'script': '', 'enchanting': '',
+                'data': {'weight': 1.0, 'value': 1, 'flags': 0, 'skill': 'None',
+                         'enchantment': 0}}
+
+    def test_books_of_one_english_are_one_item_and_apply_writes_each(self) -> None:
+        """Why it exists: TD has 373 books whose English repeats another's,
+        each written apart, and nothing held their Spanish together."""
+        self.make(self.records() + [self.book('tome', 'Old Tome', 'Once upon a time.'),
+                                    self.book('other', 'Other', 'Something else.'),
+                                    self.book('tome2', 'Old Tome, Copy', 'Once upon a time.')])
+        items = [i for i in self.extract('book') if i['type'] == 'Book']
+        self.assertEqual([i['id'] for i in items], ['tome', 'other'])
+        tome = items[0]
+        self.assertEqual(tome['meta']['copies'], [
+            {'type': 'Book', 'id': 'tome2', 'key': 'Book:tome2', 'record': 'Book:tome2'}])
+        self.assertEqual(tome['context']['copies'], [
+            {'id': 'tome2', 'es': '', 'name': {'en': 'Old Tome, Copy', 'es': ''}}])
+        # The selection holds each record once: the copy through its item.
+        rows = mod_strings.rows_of(mod_strings.selected(self.tree, 'ed', mod_strings.selection_of(
+            argparse.Namespace(kinds='book', types=None, reasons=None))))
+        self.assertEqual(mod_strings.extract_problems(rows, [items]), [])
+        code, out, _err = self.apply([self.answer(tome, 'Érase una vez.')])
+        self.assertEqual(code, 0, _err)
+        store = mod_store.read(self.tree, 'ed')
+        self.assertEqual([store.field(('Book', key), 'text').spanish for key in ('tome', 'tome2')],
+                         ['Érase una vez.', 'Érase una vez.'])
+
     def test_literal_twins_show_each_wording_once_the_most_common_first(self) -> None:
         found = {'Yes': [{'type': 'Script', 'id': f's{n}', 'es': 'Sí'} for n in range(3)]
                  + [{'type': 'Script', 'id': 'odd', 'es': 'Si'},

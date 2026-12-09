@@ -72,7 +72,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          (plan/261126-1044/D6): type `names`, id `<kind>:<English>`, its
          `records` each with its context, the `others` of that name the row
          does not decide, `shared` (what the name takes with no row of the
-         layer) and the layer's `row` (`name_item`). With `--chunk N` the
+         layer) and the layer's `row` (`name_item`). A Book's text is one
+         item per English text: the first record's, with each other record
+         of that English in `meta.copies` and what tells it apart (title,
+         Spanish, note) in `context.copies` (`add_copy`). With `--chunk N` the
          items also go into chunks of at most N items whose file stays
          within CHUNK_BYTES; an item larger than that is a chunk of its
          own, never cut (`packed`). Rows with `group` and `block` columns
@@ -94,7 +97,8 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          of topics (`strings list --topics-unnamed`) gives `topics` items,
          one per topic the mod adds with no Spanish id yet
          (tools/mods/topic_ids.py).
-apply    writes each item's `es_new` into the layer's store
+apply    writes each item's `es_new` into the layer's store, and into each
+         record of its `meta.copies` (`expanded`),
          (tools/mods/store.py) with the `_english` fingerprint of the mod's
          English (a literal under its English): a copy under its own id,
          fingerprinted on its line's English, `rationale` as the record's
@@ -800,6 +804,8 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
     members, others = shared_names(resolved, source)
     # Each record's name as the build shows it, for a book's item (`book_name`).
     named = {s.where.record: s for s in resolved if s.field == mod_names.FIELD}
+    # A book's text by its English: one item writes every record (`add_copy`).
+    books: dict[str, dict[str, Any]] = {}
     names: mod_names.Names | None = None
     grouped: set[mod_names.Key] = set()
     for row in rows:
@@ -854,6 +860,11 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
         if not context:
             item.pop('context')
             item.pop(SHARED, None)
+        if found.where.type == 'Book' and found.field == 'text':
+            first = books.setdefault(found.english, item)
+            if first is not item:
+                add_copy(first, item)
+                continue
         items.append(item)
         if limit is not None and len(items) >= limit:
             break
@@ -867,6 +878,60 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             ([f'{len(grouped)} items are shared names'] if grouped else [])
             + ([f'{missing} rows name no string'] if missing else [])))
     return items
+
+
+# The key of an item's `meta` that lists the other records of its English,
+# each written with its answer (`add_copy`, `expanded`).
+COPIES = 'copies'
+
+
+def add_copy(first: dict[str, Any], item: dict[str, Any]) -> None:
+    """Fold `item`, a book text whose English is `first`'s, into `first`:
+    its record goes into `meta.copies`, which apply writes with the same
+    Spanish (`expanded`), and what tells it apart (its title, its Spanish
+    now, its note) into `context.copies`."""
+    meta = item['meta']
+    first['meta'].setdefault(COPIES, []).append(
+        {'type': item['type'], 'id': item['id'], 'key': meta['key'], 'record': meta['record']})
+    for flag in item['flags']:
+        if flag not in first['flags']:
+            first['flags'].append(flag)
+    if 'context' not in first:
+        return
+    shown: dict[str, Any] = {'id': item['id'], 'es': item['es']}
+    for key in ('name',):
+        if key in item.get('context', {}):
+            shown[key] = item['context'][key]
+    if 'record_note' in item:
+        shown['record_note'] = item['record_note']['note']
+    first['context'].setdefault(COPIES, []).append(shown)
+
+
+def expanded(items: list[Any]) -> list[Any]:
+    """A batch's items with one more for each record of an item's
+    `meta.copies` (`add_copy`): the same answer, under that record's type,
+    id and meta key."""
+    out: list[Any] = []
+    for item in items:
+        out.append(item)
+        meta = item.get('meta') if isinstance(item, dict) else None
+        copies = meta.get(COPIES) if isinstance(meta, dict) else None
+        if not isinstance(copies, list):
+            continue
+        base = {k: v for k, v in meta.items() if k != COPIES}
+        for copy in copies:
+            if isinstance(copy, dict):
+                out.append({**item, 'type': copy.get('type'), 'id': copy.get('id'),
+                            'meta': {**base, 'key': copy.get('key'),
+                                     'record': copy.get('record')}})
+    return out
+
+
+def records_of(item: dict[str, Any]) -> list[str]:
+    """The pin keys of the records an item writes: its own and its copies'."""
+    meta = item.get('meta') or {}
+    return [str(meta.get('record'))] + [str(c.get('record')) for c in meta.get(COPIES) or []
+                                        if isinstance(c, dict)]
 
 
 def add_markup(item: dict[str, Any], side: Any) -> None:
@@ -1668,7 +1733,7 @@ class Session:
             except (OSError, ValueError):
                 continue
             if isinstance(items, list):
-                files.append((path, items))
+                files.append((path, expanded(items)))
         self.pending = mod_copies.pending_of(files)
 
     def stage(self, on: bool) -> None:
@@ -1694,6 +1759,7 @@ class Session:
         if not isinstance(items, list):
             print(f'batch: {args.batch}: not a list of items', file=sys.stderr)
             return 1
+        items = expanded(items)
         from tools.mods import topic_ids
         if topic_ids.is_topics(items) is not False:
             return self.apply_topics(items, args)
