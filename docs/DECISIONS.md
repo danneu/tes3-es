@@ -1788,3 +1788,11 @@ Rule: "House War(s)" is a common phrase, "guerra(s) entre Casas"; "Casas" keeps 
 Why: The owner ruled TR prose lower case during C17 and on 2026-12-08 extended it to core. The phrase names recurring conflicts between the Houses, not one named war. One spelling keeps TR's copies of core lines equal to their source.
 
 Rejected: core keeping the capital while TR prose is lower case (two spellings, and copies of core lines keep the capital).
+
+## DEC-0743. TD's records for other projects are translated (2026-12-09)
+
+Rule: A Tamriel_Data record made for another project that uses TD (a Cyrodiil saint shrine, a wayshrine, a Skyrim sign) is translated, though no record of the TR set places it. It is no developer's name, so DEC-0662's `unseen:` rows do not take it. "Wayshrine of <god>" is "Ermita de <dios>" (TD term `wayshrine.place`).
+
+Why: The owner, 2026-12-09, for C14's TD Activators (584 of 803 placed by nothing in the TR set). TD is a shared master: a player of Project Cyrodiil or Skyrim: Home of the Nords on our layer sees these names.
+
+Rejected: keeping them English as out of scope, which bends DEC-0662; "Santuario del camino de <dios>" (long, a doubled "de", next to the run's "Santuario de <dios>"); "humilladero" (rare, peninsular).

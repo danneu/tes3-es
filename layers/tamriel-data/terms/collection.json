@@ -20874,6 +20874,355 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "shrine.place",
+      "english": {
+        "canonical": "Shrine",
+        "aliases": [],
+        "inflections": [
+          "Shrines"
+        ],
+        "sense": "A shrine to a god or saint in a name (Shrine of Akatosh, Shrine of St. Seryn, the Cyrodiil saint shrines on wayshrine meshes pc_ex_wshrn_*). Not core's Spell \"Shrine X Skill\" (\"Habilidad sagrada\") nor its Door \"Shrine Door\" (\"Puerta del sepulcro\")."
+      },
+      "spanish": {
+        "preferred": "santuario",
+        "inflections": [
+          "santuarios"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Shrine",
+          "Shrines"
+        ],
+        "forward_spanish_forms": [
+          "santuario",
+          "santuarios"
+        ]
+      },
+      "rationale": "C14 Activator families (owner-approved 2026-12-09): core gives \"Santuario\" 32 times in 60 (Shrine of St. Seryn = \"Santuario de Santa Seryn\", Shrine of the Mask = \"Santuario de la máscara\"), every TR row with Shrine has \"santuario\" (Shrine of St. Ino = \"Santuario de Santa Ino\", Bonelord Shrine Warder) and TR cells say \"X, Santuario\". The 121 TD names span chunks 001-019, so the term keeps one word where a writer might reach for \"capilla\" or \"altar\". \"St.\" becomes San or Santa by each saint's sex, as core does.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "capilla",
+          "reason": "core and TR say \"santuario\" for every Shrine name"
+        },
+        {
+          "form": "altar",
+          "reason": "is Altar's word (\"Altar de Akatosh\")"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "shrine.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "1166117493596626971",
+          "field": "text",
+          "topic": "kusha-molag",
+          "reason": "\"east of this shrine\" is where the speaker stands, a sentence's \"aquí\", not a shrine's name (C14 Activator families, 2026-12-09)"
+        },
+        {
+          "term_id": "shrine.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "488310354155676650",
+          "field": "text",
+          "topic": "núcleo angustiado",
+          "reason": "\"the shrine rooms\" of the Daedric towers are described, not named: \"las salas de los altares\" (C14 Activator families, 2026-12-09)"
+        },
+        {
+          "term_id": "shrine.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "143522072114025745",
+          "field": "text",
+          "topic": "peridoto",
+          "reason": "\"one such shrine\" is a common noun in a sentence, \"uno de esos lugares de culto\", not a shrine's name (C14 Activator families, 2026-12-09)"
+        },
+        {
+          "term_id": "shrine.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "325931560562027604",
+          "field": "text",
+          "topic": "últimos rumores",
+          "reason": "\"a shrine to the Nine Divines\" inside a tomb is a common noun in a sentence, not a shrine's name (C14 Activator families, 2026-12-09)"
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wayshrine.place",
+      "english": {
+        "canonical": "Wayshrine",
+        "aliases": [],
+        "inflections": [
+          "Wayshrines"
+        ],
+        "sense": "A small roadside shrine of the Divines in Cyrodiil (T_Imp_Set_Wayshrine*, mesh PC_Act_WShrn): \"Ermita de <dios>\"."
+      },
+      "spanish": {
+        "preferred": "Ermita",
+        "inflections": [
+          "Ermitas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wayshrine"
+        ],
+        "forward_spanish_forms": [
+          "Ermita",
+          "Ermitas"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C14 Activator families): \"Wayshrine of <god>\" is \"Ermita de <dios>\". Core, TD and TR have no rendering. The nine wayshrines sit in the same run as \"Shrine of Akatosh\" and \"Altar of Akatosh\", so a wayshrine needs its own word; \"ermita\" is short, known in every variety for a small roadside chapel, and distinct from santuario and altar.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Santuario del camino de <dios>",
+          "reason": "long, doubles \"de\", and too close to \"Santuario de <dios>\" in the same run"
+        },
+        {
+          "form": "humilladero",
+          "reason": "the exact word, but rare and peninsular"
+        },
+        {
+          "form": "altar de camino",
+          "reason": "clashes with Altar of X (\"Altar de X\")"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "pass.place",
+      "english": {
+        "canonical": "Pass",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A mountain pass in a place name (Redgate Pass, Aranyon Pass, Septim's Gate Pass): \"Paso de <nombre>\". Not a permit (core's Book \"Gnisis Eggmine Pass\", \"Pase\")."
+      },
+      "spanish": {
+        "preferred": "Paso",
+        "inflections": [
+          "Pasos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Pass"
+        ],
+        "forward_spanish_forms": [
+          "Paso",
+          "Pasos"
+        ],
+        "names_only": {
+          "reason": "prose uses \"pass\" as a verb (\"pass the time\", \"pass on the sentiment\"), which takes \"pasar\" or another word as the sentence needs; the rule governs place names only."
+        }
+      },
+      "rationale": "C14 Activator families (owner-approved 2026-12-09): TR cells \"Verulas Pass\" = \"Paso de Verulas\", \"Stormgate Pass\" = \"Paso de Stormgate\", \"Septim's Gate Pass\" = \"Paso de la Puerta de Septim\"; TR topic \"Aranyon Pass\" = \"Paso de Aranyon\"; TD's term rift-hold.place gives \"Paso de la Grieta\". The term keeps writers off core's permit word \"Pase\". \"X via Aranyon Pass\" is \"X por el Paso de Aranyon\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Pase",
+          "reason": "a permit (core's Gnisis Eggmine Pass), another sense"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "pass.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "MiscItem",
+          "id": "names:MiscItem:Sehutu Labyrinth Pass Key",
+          "field": "name",
+          "topic": "",
+          "reason": "A pass key, \"llave de acceso\" to Bel-Betu's labyrinth, not a mountain pass."
+        },
+        {
+          "term_id": "pass.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "Book",
+          "id": "names:Book:Tower of Tel Mothrivra Pass",
+          "field": "name",
+          "topic": "",
+          "reason": "A permit to enter the tower, \"Pase\", not a mountain pass."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": [
+        "Only \"Pass\" is matched: \"Passes\" is the verb in TD's headline \"COURT WIZARD PASSES AWAY\"."
+      ]
+    },
+    {
+      "id": "march.place",
+      "english": {
+        "canonical": "March",
+        "aliases": [
+          "Ashes March",
+          "Snows March",
+          "Stones March",
+          "Waters March"
+        ],
+        "inflections": [],
+        "sense": "A Redoran march, a border district (Ashes, Snows, Stones and Waters March): \"Marca de las <X>\". Not the walking sense (\"Ring of the Long March\", \"Anillo de la larga marcha\")."
+      },
+      "spanish": {
+        "preferred": "Marca",
+        "inflections": [
+          "Marcas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ashes March",
+          "Snows March",
+          "Stones March",
+          "Waters March"
+        ],
+        "forward_spanish_forms": [
+          "Marca",
+          "Marcas"
+        ]
+      },
+      "rationale": "C14 Activator families (owner-approved 2026-12-09): TR topics \"Ashes March\" = \"Marca de las Cenizas\", \"Snows March\" = \"Marca de las Nieves\", \"Stones March\" = \"Marca de las Piedras\", \"Waters March\" = \"Marca de las Aguas\" (owner, 2026-12-01); TR row \"Waters March Signet Ring\" = \"Anillo de sello de la Marca de las Aguas\". The term keeps writers off \"marcha\", the walking sense.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Marcha",
+          "reason": "the walking sense (Ring of the Long March)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Only the four march names are matched: a bare \"March\" is often the walking sense in names (\"Honor's March\", \"Treads of the Endless March\") and the ship \"Tremor March\"."
+      ]
+    },
+    {
+      "id": "circuit.faction",
+      "english": {
+        "canonical": "Circuit",
+        "aliases": [],
+        "inflections": [
+          "Circuits"
+        ],
+        "sense": "One of the eight Circuits of Cyrodiil's racing league, named by color (Blue, Gold, Green, Purple, Red, Silver, White Circuit): \"Circuito <Color>\", the color an agreeing capitalized adjective (Azul, Dorado, Verde, Morado, Rojo, Plateado, Blanco)."
+      },
+      "spanish": {
+        "preferred": "Circuito",
+        "inflections": [
+          "Circuitos"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Circuit"
+        ],
+        "forward_spanish_forms": [
+          "Circuito",
+          "Circuitos"
+        ]
+      },
+      "rationale": "C14 Activator families (owner-approved 2026-12-09): TR topics \"White Circuit\" = \"Circuito Blanco\", \"eight Circuits\" = \"ocho Circuitos\". The seven banners split over chunks 013 and 014, so the term fixes the shape: the color is an adjective, as TR's \"Blanco\" and TD's \"morado\" (Imperial Purple Dye = \"Tinte morado imperial\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Circuito de Oro",
+          "reason": "a noun color; TR's \"Circuito Blanco\" sets the adjective (\"Circuito Dorado\", \"Circuito Plateado\")"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "caravanserai.place",
+      "english": {
+        "canonical": "Caravanserai",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A caravan inn and its compound (Supai Caravanserai, Mavandes Caravanserai, the bare shop sign T_Rga_Set_SignShopCaravan)."
+      },
+      "spanish": {
+        "preferred": "caravasar",
+        "inflections": [
+          "caravasares"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Caravanserai"
+        ],
+        "forward_spanish_forms": [
+          "caravasar",
+          "caravasares"
+        ]
+      },
+      "rationale": "C15 rest (RUN-A436): the brief's word; every Caravanserai cell agrees (owner, 2026-12-01; TR cells \"Supai Caravanserai\" = \"Caravasar Supai\", \"Mavandes Caravanserai\" = \"Caravasar Mavandes\"). Moved from Mainland to Tamriel_Data with the C14 Activator families (2026-12-09), so TD's signs take it too.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
