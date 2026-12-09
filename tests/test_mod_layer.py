@@ -1188,6 +1188,10 @@ class OverrideTests(Fixture):
 
     def test_the_full_slots_tool_refuses_a_line_the_verdict_does_not_hold_for(self) -> None:
         self.full_slots_line('Dos, ella.')
+        # The build written by hand is the current one (player_sex_review.current_build).
+        current = patch('tools.voice.rebuild.stale', return_value=[])
+        current.start()
+        self.addCleanup(current.stop)
         self.clip(None)
         with contextlib.redirect_stderr(io.StringIO()) as err, \
                 contextlib.redirect_stdout(io.StringIO()):

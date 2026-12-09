@@ -2109,6 +2109,14 @@ Why: The apply writes the store. The build still held the English Choice labels,
 
 Rejected: laying the run's literals over the old script: a literal of an older Spanish, a twin or a partner's reads otherwise; a generator run whose build is thrown away.
 
+## TOOL-0747. Every player-sex verdict and scan reads a current mod build (2026-12-09, extends TOOL-0706)
+
+Rule: `player_sex_review` (every command but a dry run) and `player_sex_scan` first rebuild a mod layer's stale records (`tools/checks/player_sex_review.py#current_build`), so a row is hashed on the text the scan compares. The staleness test takes no lock; a current build costs no rebuild.
+
+Why: A one-off verdict hashed the line of the last build. After an edit to the store, it recorded the old text's hash, and the scan, on the next build, asked again. Agents had to run `just build <layer>` before each verdict.
+
+Rejected: hashing the store's text, which would copy the build's work and miss what it changes in a line. Refusing a stale build, which keeps the manual step. The hash basis is unchanged, so no row needs rewriting.
+
 ## TOOL-0707. A verdict on a script literal is its line's (2026-12-01, extends TOOL-0429, TOOL-0705)
 
 Rule: `tools/runs/run_loop.py#verdict_lines` counts the verdicts of a mod layer's `:literal` items for their line. A twin verdict on one item beats a none on another; two different twin verdicts set the line aside, as two items of core's do. A run that edits a line through its labels alone lists the line, with no text edit. The workflow asks for one verdict on every item of a line.

@@ -80,8 +80,7 @@ unreviewed, which the check set requires to be none.
 `run` records the verdicts a batch run's verifiers gave on the spoken
 lines the run edits (`.claude/workflows/translate-batches.js`), from the
 list `just run finish` writes (`read_run`). `finish` runs it with
-`--dry-run` before apply and for real after it, when a mod layer's stale
-records are rebuilt first (tools/voice/rebuild.py#rebuild):
+`--dry-run` before apply and for real after it:
 
     python3 -m tools.checks.player_sex_review run \
         --file tmp/runs/<run>.player-sex.json --source <run> [--dry-run] [--layer <id>]
@@ -91,6 +90,11 @@ the run leaves it, except where the line's row is still current
 (`run_plan`); then it names the twin verdicts, now scan candidates, and
 the run's lines the scan still finds unreviewed, with how to judge them
 (`report_run`).
+
+Every command but a dry run first makes a mod layer's build current
+(`current_build`), as the scan does, so a row is hashed on the text the
+scan compares: an edit to the store needs no `just build` before its
+verdict.
 """
 
 from __future__ import annotations
@@ -102,7 +106,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -167,6 +171,28 @@ def published_texts(layer: str) -> dict[str, tuple[str, str]]:
             with path.open(encoding='utf-8') as stream:
                 out |= recorded_texts(json.load(stream))
     return out
+
+
+def current_build(layer: str, note: Callable[[str], None] = print) -> list[str]:
+    """Make a mod layer's build current before its lines are hashed or
+    scanned, and return the layers rebuilt. The verdict tools and the scan
+    read a mod layer's lines from its build (player_sex.py#layer_index,
+    player_sex_scan.py#mod_scan), and only the build says how a line and
+    its Choice labels read in the game, so an edit to the store counts
+    once the build has it. The stale records of the layer and its mod
+    ancestors are rebuilt (tools/voice/rebuild.py#rebuild). A root layer's
+    lines are its plugin JSON, always current. The staleness test takes no
+    lock, so a scan the check set runs on its fresh build never waits for
+    another layer's rebuild."""
+    from tools.layout import tree
+    from tools.voice import rebuild
+    layout = tree()
+    if layout.layer(layer).mod is None or not rebuild.stale(layout, [layer]):
+        return []
+    try:
+        return rebuild.rebuild(layout, [layer], note=note)
+    except rebuild.RebuildError as error:
+        raise ValueError(str(error)) from error
 
 
 def full_slots_problem(rec: Record, published: dict[str, tuple[str, str]]) -> str:
@@ -874,14 +900,9 @@ def main(argv: list[str] | None = None) -> int:
     layer = layout.layer(args.layer).id
     path = str(layout.place(layer, 'player-sex-reviewed'))
     try:
-        if args.command == 'run' and not args.dry_run and layout.layer(layer).mod is not None:
-            # The apply wrote the layer's store, not its build, and only the
-            # build says how the line and its Choice labels read in the game.
-            from tools.voice import rebuild
-            try:
-                rebuild.rebuild(layout, [layer], note=print)
-            except rebuild.RebuildError as error:
-                raise ValueError(str(error)) from error
+        if not (args.command == 'run' and args.dry_run):
+            # Hash each line as the scan will read it: from a current build.
+            current_build(layer)
         index = player_sex.layer_index(layer)
         if args.command == 'run':
             reviewed = read(path)

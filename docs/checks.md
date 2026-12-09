@@ -480,7 +480,9 @@ and **Rule** (the log entry that holds the why).
   then its own row is stale. When the donors give no verdict (a donor in a
   layer with no table, such as tamriel-data), its own row judges it if
   that row's hash is current. One kept whole over donors the parent splits
-  keeps its own `full-slots` row.
+  keeps its own `full-slots` row. On a mod layer, the scan and every
+  verdict command read the build, and rebuild its stale records first, so
+  a verdict after an edit needs no `just build`.
 - Report: `tmp/<layer>/player-sex-candidates.tsv`; the log names the
   unreviewed lines and the full-slots verdicts that do not hold.
 - Fix: judge each named line with
@@ -493,7 +495,7 @@ and **Rule** (the log entry that holds the why).
   that no longer holds wants the split, or a fix to the line or its clip. A candidate is split
   with `python3 -m tools.checks.player_sex split <in.tsv>`.
 - Keep: the verdict table is the record; never type a row by hand.
-- Rule: TOOL-0424, TOOL-0463, TOOL-0738.
+- Rule: TOOL-0424, TOOL-0463, TOOL-0738, TOOL-0747.
 
 ### `speaker-sex`
 

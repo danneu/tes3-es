@@ -74,9 +74,9 @@ class ModScanTests(unittest.TestCase):
         self.assertEqual(len(index.find(fx.MOD, 'k2', 'kept')), 1)
 
 
-class RunVerdictTests(unittest.TestCase):
-    """A run's verdicts on a mod layer's lines (`player_sex_review run`):
-    the batches are in the store, and the build is older than they are."""
+class StoreCase(unittest.TestCase):
+    """A mod layer with a line waiting for its Spanish and Choice labels,
+    core's verdicts, and a build of its store."""
 
     LABELS = {'Yes, I am ready.': 'Sí, estoy en camino.', 'No.': 'No.'}
 
@@ -117,6 +117,11 @@ class RunVerdictTests(unittest.TestCase):
                    text='Una línea nueva.', _topic='kept',
                    literals={'script_text': labels or self.LABELS})])
 
+
+class RunVerdictTests(StoreCase):
+    """A run's verdicts on a mod layer's lines (`player_sex_review run`):
+    the batches are in the store, and the build is older than they are."""
+
     def run_verdicts(self, *extra: str) -> int:
         entry = dict(id='n1', topic='kept', edits={'text': 'Una línea nueva.'},
                      player_sex={'verdict': 'none'})
@@ -148,6 +153,70 @@ class RunVerdictTests(unittest.TestCase):
 
     def test_a_dry_run_builds_nothing(self) -> None:
         self.assertEqual(self.run_verdicts('--dry-run'), 0)
+        self.assertEqual(self.built, 0)
+
+
+class StaleBuildTests(StoreCase):
+    """A one-off verdict and the scan on a mod layer whose store is newer
+    than its build (`player_sex_review.current_build`)."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.dirty = False
+        self.built = 0
+        for name, fake in (('stale', self.fake_stale), ('rebuild', self.fake_rebuild)):
+            patch = mock.patch(f'tools.voice.rebuild.{name}', side_effect=fake)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def fake_stale(self, _tree: layout.Tree, layers: list[str]) -> list[str]:
+        return list(layers) if self.dirty else []
+
+    def fake_rebuild(self, tree: layout.Tree, layers: list[str], *a: Any, **k: Any) -> list[str]:
+        self.built += 1
+        self.dirty = False
+        return self.rebuild(tree, layers)
+
+    def edit(self) -> None:
+        """An edit to the store, with no `just build`."""
+        self.apply()
+        self.dirty = True
+
+    def judge(self) -> int:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return review.main(['none', '--ids', 'n1@kept', '--source', 'editor',
+                                '--note', 'No player.', '--layer', 'ed'])
+
+    def scan_main(self) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            scan.main(['--layer', 'ed', '--out', str(self.root / 'c.tsv')])
+        return out.getvalue()
+
+    def test_a_verdict_after_an_edit_is_hashed_on_the_edit(self) -> None:
+        # Regression: `none` hashed the line of the build made before the
+        # edit, so the scan, on the next build, found it unreviewed again.
+        self.edit()
+        self.assertEqual(self.judge(), 0)
+        self.assertEqual(self.built, 1)
+        rows = review.read(str(self.tree.place('ed', 'player-sex-reviewed'))).rows
+        self.assertEqual([(r.id, r.hash) for r in rows], [
+            ('n1', review.review_hash('Una línea nueva.', list(self.LABELS.values())))])
+        self.assertIn('player-sex-scan: 0 unreviewed lines', self.scan_main())
+
+    def test_the_scan_reads_an_edit_made_after_the_verdict(self) -> None:
+        self.edit()
+        self.judge()
+        self.apply({**self.LABELS, 'No.': 'No, gracias.'})
+        self.dirty = True
+        said = self.scan_main()
+        self.assertEqual(self.built, 2)
+        self.assertIn('player-sex-scan: unreviewed', said)
+        self.assertIn('|n1|kept', said)
+
+    def test_a_current_build_is_not_rebuilt(self) -> None:
+        self.judge()
+        self.scan_main()
         self.assertEqual(self.built, 0)
 
 

@@ -835,6 +835,12 @@ def main(argv: list[str] | None = None) -> int:
     layout = tree()
     layer = layout.layer(args.layer).id
     topics = {t.strip().lower() for t in args.topics.split(',') if t.strip()}
+    try:
+        # Read the lines as the verdict tools hash them: from a current build.
+        review.current_build(layer, note=lambda text: print(text, file=sys.stderr))
+    except ValueError as error:
+        print(f"player-sex-scan: {error}", file=sys.stderr)
+        return 1
     found = scan(layer, topics)
     cands = found.candidates
     out = args.out or layout.tmp(layer) / 'player-sex-candidates.tsv'
