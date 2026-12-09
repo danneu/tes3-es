@@ -1173,11 +1173,9 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
     built = generate.read_built(layout, name, world=False)
     emitted = {engine_fold(f"{rec.get('type')}:{rec.get('id')}") for rec in built
                if rec.get("type") in ("Script", "DialogueInfo")}
-    english_by_line, _twins, _texts = aligned_lines(parent_rows)
-    pairs = [pair for pair in literal_pairs([layout.english(m) for m in layout.masters(parent)],
-                                            layout.place(translation, "topics"),
-                                            [item.records for item in maps.parent_files],
-                                            english_by_line)
+    pairs = [pair for pair in parent_literal_pairs(layout, parent,
+                                                   [item.records for item in maps.parent_files],
+                                                   parent_rows)
              if engine_fold(pair[2]) not in emitted]
     for item in generate.read_strings(layout, name):
         if str(item["field"]).endswith(":literal") and item["spanish"] \
@@ -1186,6 +1184,22 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
                           f"{item['type']}:{item['id']}"))
             ours.add(engine_fold(f"{item['type']}:{item['id']}"))
     return table, files, ours, pairs, race_slots(parent_rows)
+
+
+def parent_literal_pairs(layout: Any, parent: str, files: Files,
+                         rows: list[AlignedRow] | None = None) -> list[tuple[str, str, str]]:
+    """The `literal_pairs` of a mod layer's parent: its Spanish `files`
+    against the English masters, through its translation layer's aligned
+    `rows` (read here when not given) and topic registry. A mod layer's
+    literal groups and its batch items' literal twins both read them
+    (tools/mods/batch.py#literal_twins)."""
+    translation = layout.translation(parent)
+    if rows is None:
+        path = layout.aligned(translation)
+        rows = list(read_aligned(path, core_only=True)) if path.is_file() else []
+    english_by_line, _twins, _texts = aligned_lines(rows)
+    return literal_pairs([layout.english(m) for m in layout.masters(parent)],
+                         layout.place(translation, "topics"), files, english_by_line)
 
 
 def mine(found: list[Group], ours: set[str]) -> list[Group]:

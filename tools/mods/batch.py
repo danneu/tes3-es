@@ -30,7 +30,10 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          copies: both translate the mod's English of that line. `twins` lists core's records whose
          English of the same field has the same words (`twin_key`), with
          their Spanish, so a name or a line stays consistent with core; a
-         twin whose English differs in format shows it as `en`. `meta` identifies the string for apply
+         twin whose English differs in format shows it as `en`. A script
+         literal's `twins` are the parent's literals of the same English,
+         as the `twins` check pairs and holds them, one per Spanish wording
+         (`literal_twins_of`). `meta` identifies the string for apply
          (`key`, `english`, `topic` of an INFO) and carries `record` (the
          mod's pin key), `reason`, `core_en` and `core_es`; the workflow
          copies it into its output. A string a re-pin changed, or an own
@@ -223,6 +226,43 @@ def twins_of(twins: Twins, base: str, english: str) -> list[dict[str, str]]:
     return ([{k: v for k, v in t.items() if k != 'en'} for t in same] + near)[:TWINS]
 
 
+# English literal (stripped) -> the parent's records that show it, with
+# their Spanish (`literal_twins`).
+LiteralTwins = dict[str, list[dict[str, str]]]
+
+
+def literal_twins(layout: Tree, layer: str, maps: Maps) -> LiteralTwins:
+    """The parent's script literals by their English, as the `twins` check
+    pairs them with the English masters and holds a mod layer's literals to
+    them (tools/checks/twin_drift.py#parent_literal_pairs)."""
+    from tools.checks import twin_drift
+    parent = layout.layer(layer).parent
+    assert parent is not None
+    out: LiteralTwins = {}
+    for en, es, where in twin_drift.parent_literal_pairs(
+            layout, parent, [found.records for found in maps.parent_files]):
+        rtype, _sep, rid = where.partition(':')
+        out.setdefault(en, []).append({'type': rtype, 'id': rid, 'es': es})
+    return out
+
+
+def literal_twins_of(twins: LiteralTwins, english: str, where: str) -> list[dict[str, Any]]:
+    """The parent's records of one English literal, at most TWINS, the
+    record `where` ("Type:id") left out: one per Spanish wording, the most
+    common first, with `records`, how many show it when more than one, so a
+    button that a hundred scripts show takes a line per way it reads."""
+    found = [t for t in twins.get(english.strip(), [])
+             if engine_fold(f"{t['type']}:{t['id']}") != engine_fold(where)]
+    counts: dict[str, int] = {}
+    first: dict[str, dict[str, str]] = {}
+    for twin in found:
+        counts[twin['es']] = counts.get(twin['es'], 0) + 1
+        first.setdefault(twin['es'], twin)
+    order = sorted(first, key=lambda es: -counts[es])
+    return [{**first[es], **({'records': counts[es]} if counts[es] > 1 else {})}
+            for es in order][:TWINS]
+
+
 def context_of(rec: Record | None) -> dict[str, Any]:
     """The mod's record without its text fields; a script's whole text."""
     if rec is None:
@@ -284,7 +324,10 @@ def pair_of(found: generate.Resolved, current: dict[tuple[str, str, str], genera
 def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store,
             twins: Twins, layer: str,
             terms: bool, pair: dict[str, str] | None = None,
-            evidence: mod_repin.Evidence | None = None) -> dict[str, Any]:
+            evidence: mod_repin.Evidence | None = None,
+            literals: LiteralTwins | None = None) -> dict[str, Any]:
+    """One string's item; a literal's `twins` are the parent's literals of
+    its English (`literal_twins`), when the caller gives them."""
     where = found.where
     reason = mod_strings.REASONS.get(found.status, found.status)
     es = shown_es(found)
@@ -297,8 +340,9 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
     item: dict[str, Any] = {
         'type': where.type, 'id': where.id, 'field': found.field, 'en': found.english, 'es': es,
         'flags': [reason], 'protect': [],
-        'twins': [] if found.field.endswith(mod_store.LITERAL)
-        else twins_of(twins, base, found.english),
+        'twins': (literal_twins_of(literals or {}, found.english, f'{where.type}:{where.id}')
+                  if found.field.endswith(mod_store.LITERAL)
+                  else twins_of(twins, base, found.english)),
         'meta': meta, 'context': context_of(rec)}
     if where.twin_of:
         item['twin_of'] = where.twin_of
@@ -673,6 +717,7 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
     evidence = mod_repin.evidence(layout, name, pinned.pin)
     store = mod_store.read(layout, name)
     twins = core_twins(layout, parent)
+    literals: LiteralTwins | None = None    # read at the first literal
     spoken: linkmap.ModSpoken | None = None
     around: Around | None = None
     items: list[dict[str, Any]] = []
@@ -703,8 +748,10 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
             if limit is not None and len(items) >= limit:
                 break
             continue
+        if literals is None and found.field.endswith(mod_store.LITERAL):
+            literals = literal_twins(layout, name, maps)
         item = item_of(found, source.get(found.where.record), store, twins, name,
-                       context, pair_of(found, current, halves), evidence)
+                       context, pair_of(found, current, halves), evidence, literals)
         if row.get('group'):
             item[PICK] = quests.Pick(row['group'], row['block'])
         entry = journal_entry(found, source.get(found.where.record))

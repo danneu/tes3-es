@@ -2444,3 +2444,11 @@ Rule: A run of a git checkout (`just check`, `just check-quick`) writes its tree
 Why: any edit during a run failed it with "Inputs changed during checks"; one day cost two reruns of a 10-minute set. Now an edit neither fails the run nor enters it.
 
 Rejected: checks reading blobs (every tool would change); rerunning affected checks (they would judge a mixed tree); a copy per run (slow; a cold cache).
+
+## TOOL-0753. A mod layer's literal item carries the parent's literals of its English (2026-12-09)
+
+Rule: A script literal's batch item lists in `twins` the parent's literals of the same English, as the `twins` check pairs them with the English masters (`tools/checks/twin_drift.py#parent_literal_pairs`), one per Spanish wording, the most common first, with `records` when more than one record shows it (`tools/mods/batch.py#literal_twins_of`).
+
+Why: the `twins` check holds a mod literal to core's by its English, yet literal items had empty `twins`, so C19's writers could not see what core's buttons say.
+
+Rejected: one twin per record (a button a hundred scripts show would fill the list with one wording).

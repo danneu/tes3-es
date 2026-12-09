@@ -735,6 +735,26 @@ class BatchTests(Fixture):
         self.assertEqual(mod_batch.shown_es(found(generate.VOICED, 'Uno.')), 'Uno.')
         self.assertEqual(mod_batch.shown_es(found(generate.NEW_STRING, '')), '')
 
+    def test_a_literal_carries_the_parents_literals_of_its_english(self) -> None:
+        """Why it exists: a literal's `twins` were empty, yet the `twins`
+        check holds a mod literal to core's literal of the same English."""
+        records = self.records()
+        records[2] = fx.script('new', 'short y', 'MessageBox "Hello there."')
+        self.make(records)
+        items = {(i['id'], i['en']): i for i in self.extract('literal')}
+        self.assertEqual(items[('new', 'Hello there.')]['twins'],
+                         [{'type': 'Script', 'id': 'scr', 'es': 'Hola.'}])
+        # A literal no parent record shows has none.
+        self.assertEqual(items[('scr', 'Wake up.')]['twins'], [])
+
+    def test_literal_twins_show_each_wording_once_the_most_common_first(self) -> None:
+        found = {'Yes': [{'type': 'Script', 'id': f's{n}', 'es': 'Sí'} for n in range(3)]
+                 + [{'type': 'Script', 'id': 'odd', 'es': 'Si'},
+                    {'type': 'Script', 'id': 'mine', 'es': 'Vale'}]}
+        self.assertEqual(mod_batch.literal_twins_of(found, ' Yes ', 'script:MINE'), [
+            {'type': 'Script', 'id': 's0', 'es': 'Sí', 'records': 3},
+            {'type': 'Script', 'id': 'odd', 'es': 'Si'}])
+
     def test_a_text_without_words_is_its_own_twin_key(self) -> None:
         self.assertEqual(mod_batch.twin_key('...'), ('', '...'))
         self.assertNotEqual(mod_batch.twin_key('...'), mod_batch.twin_key('!!!'))
