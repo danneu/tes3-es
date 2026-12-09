@@ -391,6 +391,7 @@ cites.
 - `run prepare` refuses a selection by journal or topic whose records need a topic with no Spanish id: a line of it, a whole-word English link to it, an AddTopic of it. (TOOL-0719)
 - A mod layer's line carries readable context, the topics its English links with their Spanish ids, and its audience, a draft's too; `<chunk>.context.json` holds the journals, speakers and neighbour lines once. (TOOL-0704)
 - A mod layer's literal item lists the parent's literals of its English as `twins`, one per Spanish wording, the most common first. (TOOL-0753)
+- A mod chunk's sidecar holds each Script's whole English text once under `scripts`, by id; a literal item's `context.source` names only its script, and the byte budget counts each script once per chunk. (TOOL-0754)
 - A mod layer's batch item on a name carries `applied_names`: names its chain already shows in Spanish that are a run of its words or share a rare word with it, bases first, capped, each with a record. (TOOL-0670)
 - It also carries `cell_rows`: the cells its records' keys open or lock, those sharing its rarest words and where its records stand, each with the name the chain's tables show. (TOOL-0695)
 - A `names` row whose note starts `unseen:` keeps a developer's name no player sees in English: it resolves as `unseen`, no default batch or text gate takes it, a child inherits it; the build stops when a record showing it, or its holder (inventory, leveled list, NPC class or faction), stands in a non-test cell or a line's result names it. Reachable records are translated. (DEC-0662, TOOL-0661)

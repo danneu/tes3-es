@@ -2452,3 +2452,11 @@ Rule: A script literal's batch item lists in `twins` the parent's literals of th
 Why: the `twins` check holds a mod literal to core's by its English, yet literal items had empty `twins`, so C19's writers could not see what core's buttons say.
 
 Rejected: one twin per record (a button a hundred scripts show would fill the list with one wording).
+
+## TOOL-0754. A script's text is in a mod chunk's sidecar once (2026-12-09)
+
+Rule: A mod layer's Script literal item gives only the script's type and id in `context.source`; the script's whole English text is in the chunk's sidecar `<chunk>.context.json` under `scripts`, by id, once per chunk (`tools/mods/batch.py#script_shared`). The byte budget counts each script once per chunk (`packed`). translate-batches tells writers and verifiers where it is.
+
+Why: each literal item carried its whole script, so TD's 1,346 literals took 87 chunks and 11.3 MB; a script with 30 literals was copied 30 times.
+
+Rejected: a cut of the script around the literal (a writer needs the branches that lead to a MessageBox); a separate sidecar kind of file (the chunk already has one the workflow reads).

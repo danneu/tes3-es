@@ -45,8 +45,11 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          unique move the source's Spanish, reason and outgoing record
          (`es`, `status`, `context`). Nothing is carried: the writer
          reuses that Spanish only after reading both records' context.
-         `context.source` is the mod's record without its text fields (a Script's whole English text instead), so
-         the writer sees what the string belongs to. A DialogueInfo's
+         `context.source` is the mod's record without its text fields, so
+         the writer sees what the string belongs to; a Script's is its type
+         and id, and its whole English text is in the sidecar's `scripts`,
+         by id, once per chunk (`script_shared`), which the byte budget
+         counts once per chunk too. A DialogueInfo's
          context is its line's instead (tools/mods/line_context.py), and
          what the items share is in the sidecar `<chunk>.context.json`
          (`sidecar`); `context.audience` says who hears a spoken line in
@@ -264,9 +267,12 @@ def literal_twins_of(twins: LiteralTwins, english: str, where: str) -> list[dict
 
 
 def context_of(rec: Record | None) -> dict[str, Any]:
-    """The mod's record without its text fields; a script's whole text."""
+    """The mod's record without its text fields; a script's type and id,
+    whose whole text the chunk's sidecar holds once (`script_shared`)."""
     if rec is None:
         return {}
+    if rec.get('type') == 'Script':
+        return {'source': {'type': 'Script', 'id': rec.get('id')}}
     if rec.get('type') in mod_store.LITERAL_FIELDS:
         name = mod_store.LITERAL_FIELDS[str(rec['type'])]
         shown = {k: v for k, v in rec.items() if k in ('type', 'id', name)}
@@ -278,6 +284,13 @@ def context_of(rec: Record | None) -> dict[str, Any]:
     return {'source': {k: v for k, v in rec.items()
                        if k not in texts and k not in ('flags',) and v not in ('', None, [], {})
                        and k.split('[')[0] not in texts}}
+
+
+def script_shared(rec: Record) -> dict[str, dict[str, Any]]:
+    """What a Script literal's item shares with the chunk: its script's
+    whole English text under `scripts`, by id, so a script with many
+    literals is in the sidecar once, not in each item (`shared_of`)."""
+    return {'scripts': {str(rec.get('id')): rec.get('text') or ''}}
 
 
 def shown_es(found: generate.Resolved) -> str:
@@ -344,6 +357,8 @@ def item_of(found: generate.Resolved, rec: Record | None, store: mod_store.Store
                   if found.field.endswith(mod_store.LITERAL)
                   else twins_of(twins, base, found.english)),
         'meta': meta, 'context': context_of(rec)}
+    if rec is not None and rec.get('type') == 'Script':
+        item[SHARED] = script_shared(rec)
     if where.twin_of:
         item['twin_of'] = where.twin_of
     if pair is not None:
@@ -485,20 +500,33 @@ def packed(items: list[dict[str, Any]], count: int,
     file holds at most CHUNK_BYTES; an item larger than that is a chunk of
     its own, whole (plan/261126-1044/FU27). A run of adjacent items (`runs`)
     is never cut: it starts the next chunk when it does not fit, and a run
-    larger than a chunk is a chunk of its own, whole."""
+    larger than a chunk is a chunk of its own, whole. A script the items
+    share (`script_shared`) counts once per chunk, as its sidecar holds it."""
     pieces: list[list[dict[str, Any]]] = []
     part: list[dict[str, Any]] = []
     size = FRAME_BYTES
+    seen: set[str] = set()
     for run in runs(items, count, together):
-        weight = sum(map(item_bytes, run))
+        scripts = shared_scripts(run)
+        weight = sum(map(item_bytes, run)) + sum(
+            n for sid, n in scripts.items() if sid not in seen)
         if part and (len(part) + len(run) > count or size + weight > CHUNK_BYTES):
             pieces.append(part)
-            part, size = [], FRAME_BYTES
+            part, size, seen = [], FRAME_BYTES, set()
+            weight = sum(map(item_bytes, run)) + sum(scripts.values())
         part += run
         size += weight
+        seen.update(scripts)
     if part:
         pieces.append(part)
     return pieces
+
+
+def shared_scripts(run: list[dict[str, Any]]) -> dict[str, int]:
+    """Script id -> the bytes of its text, for each script the items share
+    (`script_shared`)."""
+    return {sid: len(json.dumps(text, ensure_ascii=False).encode('utf-8'))
+            for item in run for sid, text in (item.get(SHARED) or {}).get('scripts', {}).items()}
 
 
 def runs(items: list[dict[str, Any]], count: int,
@@ -597,8 +625,9 @@ def shared_of(part: list[dict[str, Any]]) -> line_context.Shared:
     for item in part:
         for kind, found in (item.get(SHARED) or {}).items():
             for key, one in found.items():
+                here = out.setdefault(kind, {})
                 # A line may be told whole for a literal and shorter elsewhere.
-                out[kind][key] = {**out[kind].get(key, {}), **one}
+                here[key] = ({**here.get(key, {}), **one} if isinstance(one, dict) else one)
     mine = {line_context.line_key(str(item['meta']['topic']), str(item['id'])) for item in part
             if item['type'] == 'DialogueInfo' and item['field'] == 'text'}
     out['lines'] = {key: line for key, line in out['lines'].items() if key not in mine}
@@ -774,6 +803,7 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
                 add_markup(item, spoken.spoken.spanish)
         if not context:
             item.pop('context')
+            item.pop(SHARED, None)
         items.append(item)
         if limit is not None and len(items) >= limit:
             break

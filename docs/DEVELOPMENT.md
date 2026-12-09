@@ -144,7 +144,8 @@ A pass that edits many records against a written spec runs on
    chosen by `--journal` and `--topic` (English ids, repeatable; `just
    batch-extract "" <out> --layer <layer> --journal <id>`), and each chunk
    has a `<chunk>.context.json` with the journals, speakers and neighbour
-   lines its items name (TOOL-0703, TOOL-0704). A mod layer's dialogue
+   lines its items name (TOOL-0703, TOOL-0704), and each script its
+   literals belong to, once (TOOL-0754). A mod layer's dialogue
    pass runs by its unit plan instead: `--unit <id>` (a quest group by its
    first journal, or a topic) and `--part quests|topics` select whole
    units, each line once (TOOL-0714). `python3 -m tools.mods.strings plan

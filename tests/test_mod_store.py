@@ -136,7 +136,26 @@ class BatchTests(Fixture):
                          ('Kept two, fixed.', 'Dos.', 'Kept two.', 'kept'))
         literal = items[('scr', 'text:literal')]
         self.assertEqual((literal['en'], literal['meta']['english']), ('Wake up.', 'Wake up.'))
-        self.assertIn('Wake up.', literal['context']['source']['text'])
+        # The script's text is in the sidecar once, not in the item.
+        self.assertEqual(literal['context']['source'], {'type': 'Script', 'id': 'scr'})
+        side = json.loads(mod_batch.sidecar(self.root / 'batch.json').read_text())
+        self.assertIn('Wake up.', side['scripts']['scr'])
+
+    def test_a_scripts_text_counts_once_per_chunk(self) -> None:
+        """Why it exists: each literal item carried its script's whole text,
+        so TD's 1,346 literals took 86 chunks and 11 MB."""
+        text = 'x' * 500
+        items = [{'type': 'Script', 'id': f's{n // 3}', 'field': 'text:literal',
+                  'en': str(n), 'meta': {'record': f'Script:s{n // 3}'},
+                  mod_batch.SHARED: {'scripts': {f's{n // 3}': text}}} for n in range(6)]
+        one = mod_batch.item_bytes(items[0])
+        script = mod_batch.shared_scripts(items[:1])['s0']
+        # Room for one script and its three items, not for a second script.
+        with patch.object(mod_batch, 'CHUNK_BYTES',
+                          mod_batch.FRAME_BYTES + 3 * one + script + 1):
+            self.assertEqual([len(p) for p in mod_batch.packed(items, 40)], [3, 3])
+        side = mod_batch.shared_of(items[:3])
+        self.assertEqual(side, {'scripts': {'s0': text}})
 
     def test_apply_writes_the_store_and_the_build_takes_it(self) -> None:
         self.make(self.records())
