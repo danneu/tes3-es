@@ -19,6 +19,10 @@ const BRIEF = args.brief
 const WHAT = args.what || 'lines'
 const WRITER = args.writer || 'sonnet'   // 'opus' for books and long text
 const LAYER = args.layer || ''           // empty: the root layer
+// The run's name, from its first chunk ("tmp/batches/c19-lit-td.000.json" ->
+// "c19-lit-td"), heads every agent label so parallel runs tell apart in
+// /workflows; the meta name must stay a literal.
+const TAG = (args.chunks && args.chunks.length ? args.chunks[0] : 'batch').split('/').pop().replace(/(\.\d+)?\.json$/, '')
 // A script already wrote each chunk's .out.json (e.g. Spanish a mod layer
 // owns): no writer runs, and the verifiers judge the script's drafts. A list
 // names only those chunks: a mod layer's extract answers a female twin's
@@ -53,6 +57,7 @@ const VERIFY_SCHEMA = {
   required: ['verified', 'accepted', 'corrected', 'disputed', 'dryrun'],
 }
 
+log(`run ${TAG}: ${CHUNKS.length} chunks, layer ${LAYER || 'root'}, writer ${WRITER}`)
 const results = await pipeline(
   CHUNKS,
   (chunk, _item, i) => prewritten(chunk)
@@ -66,7 +71,7 @@ Before choosing or retaining a title, ambiguous sense or thematic rendering, fol
 4. Write ${ROOT}/${chunk.replace('.json', '.out.json')} as a JSON list of {"type","id","field","es_new","note"} (plus "rationale" where step 3 calls for one) with one entry per input item, same order, valid JSON (write it with python3 rather than a heredoc if quoting is a concern). Add "links_new" to an entry only when it declares a new link, a note on a link the line keeps, or an en-* row (an English link the Spanish does not carry; the brief says when), and copy the input's "unprotect" and "meta" into the entry when the input has them (meta.topic tells apply which line a reused INFO id means; a "names" item's meta names its row), plus "own" where step 3 calls for one; apply reads them from your file.
 5. Run from ${ROOT}, inside the project's shell: ${dryRun(chunk.replace('.json', '.out.json'))} It only checks and prints diffs; it does not write. If it reports failures, fix your output and rerun, up to 3 times. Never run apply without --dry-run. Never edit the plugins.
 
-Return: out (the file path), count (items written), notes (each non-empty note as "id: note").`, { label: `rewrite:${i}`, phase: 'Rewrite', model: WRITER, effort: WRITER === 'opus' ? 'high' : 'medium', schema: WRITE_SCHEMA }),
+Return: out (the file path), count (items written), notes (each non-empty note as "id: note").`, { label: `${TAG} rewrite:${i}`, phase: 'Rewrite', model: WRITER, effort: WRITER === 'opus' ? 'high' : 'medium', schema: WRITE_SCHEMA }),
   (w, chunk, i) => agent(`You are the reviewer for a batch of Morrowind Spanish ${WHAT} rewritten by another model. Working directory: ${ROOT}. Never call the advisor tool; only the orchestrator may. Be strict about naturalness for a Mexican reader, about fidelity to the English, and about calques; be skeptical of the writer.
 
 1. Read the guidelines, the file "python3 -m tools.layout doc guidelines" names when run from ${ROOT} (the standing rules), and then ${ROOT}/${BRIEF} in full (the specification both of you follow). The "No calques" rule is top level: an English passive, word order, possessive or literal idiom left standing in an edited clause is a defect, not a taste.
@@ -84,7 +89,7 @@ Before accepting, correcting or disputing a title or context-dependent reading, 
 5. Write ${ROOT}/${chunk.replace('.json', '.verified.json')}: same shape as the writer's file (keeping each entry's "links_new", "unprotect", "meta", "own" and "rationale"), one entry per input item, with your corrections applied and the "player_sex" objects of step 4.
 6. Run from ${ROOT}, inside the project's shell: ${dryRun(chunk.replace('.json', '.verified.json'))} Make it pass (exit 0). Fix your file and rerun if it reports failures, up to 3 times. Never run apply without --dry-run. Never edit the plugins.
 
-Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, field, topic, english, es_writer, es_verifier, reason}: id and field are the disputed item's own, topic its meta.topic when it has one, english its "en" when its field ends in ":literal", so the dispute names one item; es_writer is the full text your file keeps), player_sex_twin (how many twin verdicts you gave), dryrun (how the last dry run of your file ended: "passed" when it exited 0, "failed" when it exited with a failure, "unfinished" when it never exited), dryrun_tail (last 3 lines of its log).`, { label: `verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
+Return: verified (the file path), accepted (count), corrected (list of {id, reason}), disputed (list of {id, field, topic, english, es_writer, es_verifier, reason}: id and field are the disputed item's own, topic its meta.topic when it has one, english its "en" when its field ends in ":literal", so the dispute names one item; es_writer is the full text your file keeps), player_sex_twin (how many twin verdicts you gave), dryrun (how the last dry run of your file ended: "passed" when it exited 0, "failed" when it exited with a failure, "unfinished" when it never exited), dryrun_tail (last 3 lines of its log).`, { label: `${TAG} verify:${i}`, phase: 'Verify', model: 'opus', effort: 'high', schema: VERIFY_SCHEMA }),
 )
 
 const out = results.filter(Boolean)
