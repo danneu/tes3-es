@@ -110,7 +110,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from tools.layout import tree
+from tools.layout import Tree, tree
 from tools.checks import player_sex, player_sex_review as review
 from tools.tree import align, markers
 from tools.voice.voice_stale import clip_key
@@ -642,12 +642,8 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     lists = {item: set().union(*(read_list(layout.place(a.id, item)) for a in ancestors
                                  if layout.has(a.id, item)))
              for item in PROTECTED_LISTS if any(layout.has(a.id, item) for a in ancestors)}
-    own = review.read(str(layout.place(name, 'player-sex-reviewed')))
-    tables = [review.read(str(layout.place(a.id, 'player-sex-reviewed'))) for a in ancestors]
-    core = review.Reviewed(tables[-1].path, [row for table in tables for row in table.rows])
-    core_plugins = [part for a in ancestors
-                    for part in [d.name for d in layout.plugin_dirs(a.id)] + ([a.mod] if a.mod
-                                                                              else [])]
+    tables = mod_tables(layout, name)
+    own, core, core_plugins = tables.own, tables.ancestors, tables.plugins
     dirs = [d for item in layout.ancestry(parent) for d in layout.plugin_dirs(item.id)]
     npcs, female_npcs = read_npcs(dirs)
     from tools.mods import generate  # noqa: E402
@@ -759,6 +755,38 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
     if not topics:
         found.stale_reviewed = own.stale()
     return found
+
+
+@dataclass(frozen=True)
+class ModTables:
+    """A mod layer's verdicts: its own table, every ancestor's rows as one
+    table (`ancestors`), and the plugin names those rows use (`plugins`):
+    a mod ancestor's rows name its English mod's file, as the layer's own
+    rows do (tools/checks/load_order.py#live_dialogue)."""
+    own: review.Reviewed
+    ancestors: review.Reviewed
+    plugins: list[str]
+
+    def current(self, plugin: str, iid: str, topic: str, current: str) -> review.Row | None:
+        """The row that judges a line no donor gives its text, as
+        `mod_scan` reads it, but only for the line's `review_hash`
+        (`current`): the layer's own, else an ancestor's."""
+        return self.own.find_current(plugin, iid, topic, current) or next(
+            (r for p in self.plugins
+             if (r := self.ancestors.find_current(p, iid, topic, current)) is not None), None)
+
+
+def mod_tables(layout: Tree, layer: str) -> ModTables:
+    """The verdict tables of mod layer `layer` (`ModTables`)."""
+    parent = layout.layer(layer).parent
+    assert parent is not None
+    ancestors = layout.ancestry(parent)
+    tables = [review.read(str(layout.place(a.id, 'player-sex-reviewed'))) for a in ancestors]
+    return ModTables(
+        review.read(str(layout.place(layer, 'player-sex-reviewed'))),
+        review.Reviewed(tables[-1].path, [row for table in tables for row in table.rows]),
+        [part for a in ancestors
+         for part in [d.name for d in layout.plugin_dirs(a.id)] + ([a.mod] if a.mod else [])])
 
 
 def donor_verdict(core: review.Reviewed, plugins: list[str],

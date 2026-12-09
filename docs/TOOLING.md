@@ -2353,9 +2353,9 @@ Rejected: a store entry `" "` to `" "` per record (apply refuses it, and each ne
 
 Rule: In a mod layer's scan (`tools/checks/player_sex_scan.py#mod_scan`), a line that plays its donors' Spanish takes their verdict (`donor_verdict`) first, and its own row is then stale. When the donors give none, the line's own row judges it if that row's hash is current (`tools/checks/player_sex_review.py#Reviewed.find_current`); a row for another text is not used and stays stale.
 
-Why: 30 Tamriel Rebuilt Voice lines (28 Hello, 2 Idle) have donors in Tamriel_Data, whose layer has no verdict table. They stayed unreviewed, and the scan called their own rows stale. The hash covers the text the line plays, its donors' text, so the own row judges exactly what is said.
+Why: 30 Tamriel Rebuilt Voice lines (28 Hello, 2 Idle) have donors in Tamriel_Data, whose layer had no verdict table then. They stayed unreviewed, and the scan called their own rows stale. The hash covers the text the line plays, its donors' text, so the own row judges exactly what is said.
 
-Rejected: a verdict table for tamriel-data (it would have to judge every voiced Tamriel_Data line, untranslated ones included); dropping the 30 rows (the lines would stay unreviewed for good).
+Rejected: waiting for a verdict table for tamriel-data (it would have to judge every voiced Tamriel_Data line, untranslated ones included; TD has one since, and a donor row there for the line's hash wins over the own row); dropping the 30 rows (the lines would stay unreviewed for good).
 
 ## TOOL-0739. The batch copy gate holds one character's format twins, and a cast of four records (2026-12-08, extends TOOL-0735)
 
@@ -2404,3 +2404,27 @@ Rule: When `batch apply` writes a mod layer's `names` rows, it deletes each desc
 Why: A TD apply of 755 names left 79 TR rows that repeated them. Each failed TR's build until someone checked the texts with a script and deleted the rows by hand. Every TD run that overlaps Mainland's names would do it again.
 
 Rejected: a second duplicate test (the apply and the build could disagree); one rule per table (only `names` holds a child's row against an ancestor's value; `cell-names` refuses a key another layer holds whatever its value).
+
+## TOOL-0748. A mod twin's batch item carries its male line's verdict (2026-12-09)
+
+Rule: A mod layer's `batch extract` flags each female twin's item with its male line's twin verdict, `player-sex:verdict:<words> [<shape>] why: <note>`, as core's twins get it from `player_sex_scan --report` (`tools/mods/batch.py#add_verdicts`). The verdict is the layer's own row for the male line as built, else an ancestor's, each only for the line's current hash (`tools/checks/player_sex_scan.py#ModTables.current`). Extract names on stderr each twin whose male line has none.
+
+Why: TR's split run had no verdicts on its items, so its prep added them with a one-off script (tmp/ps-tr/scripts/add_flags.py), which matched rows by id alone: no topic, plugin or hash.
+
+Rejected: reading the scan's candidates (a split male line tests PcSex, so the scan files it as split, with no verdict).
+
+## TOOL-0749. An own split's twin plays a feminine clip the parent publishes (2026-12-09, extends TOOL-0546)
+
+Rule: The twin of a layer's `split` row plays its line's sound path plus F when a clip is there: a Spanish clip of the parent's or one of the layer's own (`tools/mods/generate.py#Generator.own_split`, `#Generator.published_twin`). On the parent's clip it says that clip's words (`Generator.voice`), as its male line says his clip's; under its own clip its text stays ours.
+
+Why: 20 voiced Hello twins in TD and TR (on Hlo_KF101, tHlo_IM003 and others core voices in both halves) played the male clip, so a woman heard the masculine. `Generator.split` returns before its sound rule when it has no male record, which an own split never has. Donor splits already played the F clip (TOOL-0546).
+
+Rejected: the male clip under our feminine subtitle (the audio contradicts the text).
+
+## TOOL-0750. A twin's item that only copies its male line is prewritten (2026-12-09)
+
+Rule: A mod layer's extract (`batch extract`, and `strings units` for `just run prepare`) answers a female twin's item with its male line's Spanish when the twin verdict changes nothing in it, by core's report rule (`tools/checks/player_sex_scan.py#report_rows`): a Choice label holding no piece of the verdict's words, unless the shape is "choice label"; the text, when it is (`tools/mods/batch.py#copy_only`). They go last, in chunks of their own with their `.out.json`; prepare lists those as `prewritten`, and translate-batches runs only their verifiers.
+
+Why: TR's split run sent its twins' 930 Choice labels to Opus writers; 817 of them, and 16 texts, hold no verdict word.
+
+Rejected: a regex list of gendered words (the verdict names what changes); dropping the items (the twin's literals must be ours, and verifiers read them); a skip flag in mixed chunks (the writer still reads them).

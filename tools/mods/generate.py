@@ -1499,9 +1499,8 @@ class Generator:
             return
         path = str(out.get('sound_path') or '')
         moved = fold(path).replace('\\', '/') != fold(male.get('sound_path')).replace('\\', '/')
-        twin = align.twin_sound_path(path)
-        if moved and path and (self.maps.spanish_clip(twin)
-                               or renames_clip_key(twin) in self.maps.own_clips):
+        twin = self.published_twin(path)
+        if moved and twin is not None:
             out['sound_path'] = twin
         elif align.twin_sound(half.record, male) == 'own':
             if moved:
@@ -1509,6 +1508,17 @@ class Generator:
                                f'{male.get("sound_path")!r}, and the mod plays {path!r}',
                                SPLIT_SOUND)
             out['sound_path'] = align.twin_sound_path(path)
+
+    def published_twin(self, path: str) -> str | None:
+        """The twin path of a male line on `path` (align.twin_sound_path)
+        when a clip plays there: a Spanish clip of the parent's or one of
+        the layer's own; else None."""
+        if not path:
+            return None
+        twin = align.twin_sound_path(path)
+        if self.maps.spanish_clip(twin) or renames_clip_key(twin) in self.maps.own_clips:
+            return twin
+        return None
 
     def info(self, rec: Record, dial: Record, key: str) -> list[Line]:
         """The INFOs the plugin holds for one of the mod's: the line, or
@@ -1660,8 +1670,12 @@ class Generator:
         of the parent's (DEC-0388): the line under its id with `PcSex 0` in
         its highest free slot, then its twin `<id>F` with `PcSex 1`, which
         plays the line's sound path (DEC-0399) and copies its result script
-        but for the shown literals. The twin's text and literals are our
-        own; so are the line's once the twin's are (`halves_agree`)."""
+        but for the shown literals. Where a clip plays on that path plus F
+        (`published_twin`), the twin plays it, as a donor split's twin
+        does (TOOL-0546), so a woman hears no masculine clip; a Spanish
+        one of the parent's also gives the twin its text (`half`). Else
+        the twin's text and literals are our own; so are the line's once
+        the twin's are (`halves_agree`)."""
         pending = Pending()
         mark = len(self.texts.strings)
         lines: list[Line] = []
@@ -1671,6 +1685,9 @@ class Generator:
                 key, ('DialogueInfo', fold(topic), fold(hid)), 'DialogueInfo', hid, topic, kind,
                 twin_of, split=dev), parent, en_line if parent is not None else None, pending)
             self.split(out_rec, Half(out_rec, twin_of, pc_sex_filter(value), None), None)
+            twin = self.published_twin(str(out_rec.get('sound_path') or '')) if twin_of else None
+            if twin is not None:
+                out_rec['sound_path'] = twin
             lines.append(Line(rec, topic, out_rec, True, twin_of))
         self.halves_agree(mark, pending)
         if pending.error is not None:
@@ -1741,10 +1758,14 @@ class Generator:
         if rec.get('text'):
             # A line with donors takes their text, which wins over the
             # clip's (`clip_donors`).
-            # The twin of the layer's own split speaks over its line's clip:
-            # no clip says its text (DEC-0399).
-            voice = None if (at.split and at.twin_of) or inherit is not None else self.voice(
-                rec, at, parent)
+            # The twin of the layer's own split speaks over its line's clip,
+            # which says no text of its own (DEC-0399), unless the parent
+            # publishes a Spanish clip on that path plus F, which it plays
+            # and whose words it takes (`own_split`).
+            path = str(rec.get('sound_path') or '')
+            mute = bool(at.split and at.twin_of) and not (
+                path and self.maps.spanish_clip(align.twin_sound_path(path)))
+            voice = None if mute or inherit is not None else self.voice(rec, at, parent)
 
             def partner() -> tuple[str, str]:
                 if parent is None:

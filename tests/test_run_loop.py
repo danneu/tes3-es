@@ -232,6 +232,16 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual(data['run']['plan'], dict(units=['TR_q', 'Beds'], parts=['topics'],
                                                    whole=True))
 
+    def test_prepare_lists_the_chunks_the_extract_answered_whole(self) -> None:
+        """A chunk whose every item is `prewritten` (tools/mods/batch.py#copy_only)
+        goes to no writer; a mixed one, or a plain one, does."""
+        copied = dict(self.item('c', 'C.'), prewritten='prewritten: copies its male line')
+        code, err = self.plan_run([[self.item('a', 'A.')], [copied, self.item('b', 'B.')],
+                                   [copied]], [('a', 'A.'), ('b', 'B.'), ('c', 'C.')], '3')
+        self.assertEqual(code, 0, err)
+        data = json.loads((self.root / 'tmp/runs/q-1-3.args.json').read_text(encoding='utf-8'))
+        self.assertEqual(data['prewritten'], ['tmp/batches/q.002.json'])
+
     def test_prepare_refuses_chunks_that_do_not_hold_the_selection_once(self) -> None:
         a, b = self.item('a', 'A.'), self.item('b', 'B.')
         for items, last, said in (

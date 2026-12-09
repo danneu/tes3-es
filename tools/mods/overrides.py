@@ -18,7 +18,9 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               parent does not split, as `player_sex split` splits one of the
               parent's (DEC-0388): the line takes `PcSex 0` in its highest
               free slot and a female twin `<id>F` follows it with `PcSex 1`,
-              on the line's sound path, both halves' text the layer's own
+              on the line's sound path, or on that path plus F where a clip
+              plays there (tools/mods/generate.py#Generator.own_split), both
+              halves' text the layer's own unless a Spanish clip says it
               (a line whose donors the parent splits is split as they are,
               so a row on it is redundant, and one on a line whose donors
               the parent does not split is refused); or

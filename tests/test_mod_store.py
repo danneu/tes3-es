@@ -20,7 +20,7 @@ from tools import layout
 from tools.checks import glyphs, notes, runner, typography, variety
 from tools.edit import batch as core_batch, ctx as core_ctx
 from tools.links import linkmap
-from tools.mods import (batch as mod_batch, generate, source as mod_source,
+from tools.mods import (batch as mod_batch, generate, overrides, source as mod_source,
                         store as mod_store, strings as mod_strings)
 from tools.runs import run_loop, spell_batch
 from tools.terms import glossary
@@ -598,6 +598,59 @@ class BatchTests(Fixture):
         made = {str(r.get('id')): r for r in generate.Generator(self.tree, 'ed').run().records}
         self.assertEqual((made['k2']['text'], made['k2F']['text']),
                          ('Dos, arreglado.', 'Dos, arreglada.'))
+
+    def test_a_twin_carries_its_verdict_and_items_it_need_not_change_are_prewritten(
+            self) -> None:
+        """Why it exists: a mod twin's items lacked its male line's verdict,
+        which core's carry (`player_sex_scan --report`), and every Choice
+        label of a split line went to a writer, though most only copy the
+        male line's: 949 such items in TR's split run."""
+        from tools.checks import player_sex_review as review
+        records = fx.source()
+        records[8]['script_text'] = 'Choice "Sure" 1 "I am a traveler" 2'
+        entry = ('## DEV-ED-1. A declared change (2026-10-24)\nSource: a.\nOurs: b.\n'
+                 'Records: k2.\nWhy: c.\n')
+        male = fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos.', literals={
+            'script_text': {'Sure': 'Claro', 'I am a traveler': 'Soy viajero'}}, _topic='kept')
+
+        def setup(shape: str) -> None:
+            self.make(records, store=[fx.header_own(records), male])
+            write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + entry)
+            write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS)
+                  + '\n' + '\t'.join(('DialogueInfo:kept:k2', 'split',
+                                      overrides.filters_fingerprint(None), 'DEV-ED-1: a row'))
+                  + '\n')
+            digest = review.review_hash('Dos.', ['Claro', 'Soy viajero'])
+            write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
+                  + '\t'.join((fx.MOD, 'k2', 'kept', 'Topic', digest, 'twin', 'sweep',
+                               'viajero', shape, 'she is a traveler')) + '\n')
+
+        for shape, copied in (('address', {'Sure'}), (review.CHOICE_SHAPE, {'Dos.'})):
+            with self.subTest(shape=shape):
+                setup(shape)
+                items = [i for i in self.extract('line,literal') if i['id'] == 'k2F']
+                self.assertEqual({i['en'] if i['field'] != 'text' else 'Dos.'
+                                  for i in items if 'prewritten' in i}, copied)
+                for item in items:
+                    self.assertIn(f'player-sex:verdict:viajero [{shape}] why: she is a traveler',
+                                  item['flags'])
+                # The prewritten items come last, in a chunk of their own,
+                # with its answer; `prepare` hands that chunk to no writer.
+                chunks = sorted(self.root.glob('batch.[0-9][0-9][0-9].json'))
+                self.assertEqual([run_loop.prewritten(path) for path in chunks],
+                                 [False, True])
+                answer = json.loads(chunks[-1].with_suffix('.out.json').read_text())
+                self.assertEqual({(a['field'], a['es_new']) for a in answer},
+                                 {('text', 'Dos.')} if 'Dos.' in copied
+                                 else {('script_text:literal', 'Claro')})
+                self.assertFalse(chunks[0].with_suffix('.out.json').exists())
+                code, _out, err = self.apply(answer, dry=True)
+                self.assertEqual(code, 0, err)
+        # A twin whose male line has no current verdict gets no flag.
+        setup('address')
+        write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n')
+        self.assertFalse([i for i in self.extract('line,literal')
+                          if any(str(f).startswith('player-sex:') for f in i['flags'])])
 
     def test_a_bad_item_fails_and_nothing_is_written(self) -> None:
         self.make(self.records())

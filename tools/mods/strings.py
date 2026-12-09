@@ -543,7 +543,7 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     # A site's cells stay in one chunk (tools/mods/cells.py#sites).
     made = mod_batch.items_for(layout, args.layer, rows, run=run)
     together = cells.sites(made, args.chunk)
-    pieces = mod_batch.packed(mod_batch.gathered(made, together), args.chunk, together)
+    pieces = mod_batch.cut(mod_batch.gathered(made, together), args.chunk, together)
     if selection.planned:
         problems = extract_problems(rows, pieces)
         if problems:
@@ -554,7 +554,7 @@ def units(layout: Tree, args: argparse.Namespace) -> int:
     for old in out.parent.glob(f'{args.prefix}.[0-9][0-9][0-9].json'):
         old.unlink()
         mod_batch.sidecar(old).unlink(missing_ok=True)
-    chunks = mod_batch.write_pieces(out, [item for piece in chosen for item in piece], chosen)
+    chunks = mod_batch.write_batches(out, [item for piece in chosen for item in piece], chosen)
     print(f'strings: {len(rows)} selected in {len(pieces)} chunks, '
           f'{sum(map(len, chosen))} items in chunks {args.first}..{args.last} -> {out}')
     if not chunks:

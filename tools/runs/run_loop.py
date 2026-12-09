@@ -28,6 +28,9 @@ journal or topic whose records need a topic with no Spanish id yet
 (TOOL-0719). With `--topics-unnamed` a run takes the new topic ids,
 chosen and ordered by `--topic-order` (tools/mods/topic_ids.py). That file is
 the workflow input as it is, plus a `run` block that only `finish` reads.
+On a mod layer its `prewritten` lists the chunks whose every item the
+extract answered with its male line's Spanish, each with its .out.json
+(tools/mods/batch.py#copy_only): the workflow runs only their verifiers.
 
 `finish` reads that file, or the chunk paths it is given in its place, and
 recomputes everything from disk each time. With chunk paths the run's name
@@ -207,6 +210,15 @@ def plan_problems(root: Path, prefix: str, chunks: Sequence[str], whole: bool) -
     return problems
 
 
+def prewritten(chunk: Path) -> bool:
+    """Whether every item of a mod layer's chunk is `prewritten`
+    (tools/mods/batch.py#PREWRITTEN): the workflow runs no writer on it."""
+    if not chunk.is_file():
+        return False
+    items = json.loads(chunk.read_text(encoding='utf-8'))
+    return bool(items) and all('prewritten' in item for item in items)
+
+
 def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
     if not tracked(root, args.brief):
         print(f'run-loop: the brief {args.brief} is not tracked by git; '
@@ -247,6 +259,10 @@ def prepare(args: argparse.Namespace, root: Path, runner: Runner) -> int:
         chunks=chunks, brief=args.brief, what=args.what, writer=args.writer, layer=layer,
         run=dict(name=name, units=units,
                  extracted=sorted({unit_of(c) for c in chunks})))
+    copied = [chunk for chunk in chunks if mod and prewritten(root / chunk)]
+    if copied:
+        # The extract wrote their .out.json (tools/mods/batch.py#write_batches).
+        workflow['prewritten'] = copied
     if mod and (args.unit or args.part):
         # A run by the unit plan holds its selection once (TOOL-0715).
         count = SELECTED.search(proc.out)

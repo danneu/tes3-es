@@ -1275,6 +1275,50 @@ class OverrideTests(Fixture):
         self.declare('split', None)
         self.assertIn('the parent splits the line by sex already', self.error())
 
+    def test_an_own_split_twin_plays_a_feminine_clip_the_parent_publishes(self) -> None:
+        """Regression (TD's Hello on Hlo_KF101): the twin of a split row
+        played its male line's clip, so a woman heard the masculine though
+        core publishes the feminine on that path plus F. Core splits k1 on
+        X1 (twin on X1F); the mod's new n2 plays X1 and is split by a row."""
+        clip, twin_clip = 'Vo\\a\\m\\X1.mp3', 'Vo\\a\\m\\X1F.mp3'
+        core = fx.core()
+        core['04_Dialogue/0002_kept.json'] = [
+            fx.topic('kept'),
+            fx.info('k1', '', 'Uno.', 'k1F', sound_path=clip, filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', sound_path=twin_clip, filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.')]
+        records = fx.source() + [fx.info('n2', 'k2', 'Kept new.', sound_path=clip)]
+
+        def publish(*names: str, layer: str = 'core') -> None:
+            for name in names:
+                found = self.tree.place(layer, 'audio') / 'a/m' / name
+                found.parent.mkdir(parents=True, exist_ok=True)
+                found.write_bytes(b'mp3')
+
+        self.make(records=records, core_files=core, store=[fx.header_own(records)])
+        self.declare('split', None, record='DialogueInfo:kept:n2')
+        publish('X1.mp3', 'X1F.mp3')
+        lines = self.by_id(self.passes())
+        # Each half says what its clip says: k1's and its twin's Spanish.
+        self.assertEqual([(lines[r]['sound_path'], lines[r]['text']) for r in ('n2', 'n2F')],
+                         [(clip, 'Uno.'), (twin_clip, 'Una.')])
+        # With no feminine clip, the twin stays on X1 and waits for our text;
+        # with one of the layer's own, it plays that and still waits.
+        for own, path in ((False, clip), (True, twin_clip)):
+            with self.subTest(own=own):
+                shutil.rmtree(self.root)
+                self.make(records=records, core_files=core, store=[fx.header_own(records)],
+                          draft=True)
+                self.declare('split', None, record='DialogueInfo:kept:n2')
+                publish('X1.mp3')
+                if own:
+                    publish('X1F.mp3', layer='ed')
+                made = generate.Generator(self.tree, 'ed').run()
+                self.assertEqual([(s.where.id, s.status) for s in made.strings
+                                  if s.where.topic == 'kept' and s.where.id != 'k2'],
+                                 [('n2', generate.VOICED), ('n2F', generate.NEW_STRING)])
+                self.assertEqual(self.by_id(made.placed)['n2F']['sound_path'], path)
+
     # The mod's script `new` with two Says; an empty subtitle needs no Spanish.
     SAYS = ('short y', 'Say "Vo\\x\\a.mp3" ""', 'Say "Vo\\x\\old.mp3" ""')
 

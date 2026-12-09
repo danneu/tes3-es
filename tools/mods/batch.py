@@ -20,10 +20,14 @@ extract  reads a strings TSV (tools/mods/strings.py `list`), or with
          script. `en` is the mod's English, from the pin. `es` is our own
          Spanish when the store has it, else core's partner's, else empty.
          `flags` holds the short reason (new, changed, format, stale, own,
-         core). A half of a line core splits by sex carries `pair` (the
-         other half's id and current Spanish, as core's items do), and a
-         copy `twin_of`, the id of the line it copies: both translate the
-         mod's English of that line. `twins` lists core's records whose
+         core), and on a female twin's item its male line's current twin
+         verdict, as core's report gives it (`add_verdicts`). A twin's item
+         that only copies its male line's Spanish is `prewritten`: it comes
+         last, in chunks of their own, each with its `.out.json`
+         (`copy_only`, `write_batches`). A half of a line core splits by
+         sex carries `pair` (the other half's id and current Spanish, as
+         core's items do), and a copy `twin_of`, the id of the line it
+         copies: both translate the mod's English of that line. `twins` lists core's records whose
          English of the same field has the same words (`twin_key`), with
          their Spanish, so a name or a line stays consistent with core; a
          twin whose English differs in format shows it as `en`. `meta` identifies the string for apply
@@ -144,7 +148,8 @@ from typing import Any
 
 from dataclasses import dataclass, field, replace
 
-from tools.checks import typography
+from tools.checks import (player_sex, player_sex_review as review, player_sex_scan as scan,
+                          typography)
 from tools.edit import batch as edit_batch
 from tools.links import linkmap, markup, phrase_forms, reach as link_reach
 from tools.layout import Tree, tree
@@ -583,32 +588,57 @@ def write_pieces(out: Path, items: list[dict[str, Any]],
     return chunks
 
 
-def write_items(out: Path, items: list[dict[str, Any]], chunk: int | None,
-                together: dict[str, str] | None = None) -> list[Path]:
-    """The batch file, and with `chunk` its chunks `<stem>.NNN.json`, each of
-    at most `chunk` items and CHUNK_BYTES (`packed`), never cutting a group
-    of `together`."""
-    return write_pieces(out, items, packed(items, chunk, together) if chunk else [])
-
-
 def extract_items(layout: Tree, layer: str, rows: list[dict[str, str]], out: Path,
                   chunk: int | None, context: bool = True, types: set[str] | None = None,
                   limit: int | None = None,
                   together: dict[str, str] | None = None,
                   run: mod_strings.Run | None = None) -> list[Path]:
     """Items for the strings the rows name, fresh, written to `out` and with
-    `chunk` its chunks (`write_items`); returns the chunk paths. With
+    `chunk` its chunks of at most `chunk` items and CHUNK_BYTES (`packed`,
+    `write_pieces`); returns the chunk paths. With
     `together`, each group's items sit together (`gathered`) and no chunk
-    cuts a group."""
+    cuts a group. PREWRITTEN items come last (`cut`, `write_batches`)."""
     items = items_for(layout, layer, rows, context, types, limit, run)
     # Each site's cells sit together (tools/mods/cells.py#sites); a group
     # of `together` names wins.
     together = {**cells.sites(items, chunk), **(together or {})}
     if together:
         items = gathered(items, together)
-    chunks = write_items(out, items, chunk, together)
+    items = prewritten_last(items)
+    pieces = cut(items, chunk, together) if chunk else []
+    chunks = write_batches(out, items, pieces)
     print(f'batch extract: {len(items)} items -> {out}'
           + (f', {len(chunks)} chunks' if chunk else ''))
+    return chunks
+
+
+def prewritten_last(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The items with the PREWRITTEN ones moved after the rest."""
+    return ([item for item in items if PREWRITTEN not in item]
+            + [item for item in items if PREWRITTEN in item])
+
+
+def cut(items: list[dict[str, Any]], count: int,
+        together: dict[str, str] | None = None) -> list[list[dict[str, Any]]]:
+    """`packed`, with the PREWRITTEN items after the rest, in chunks of
+    their own, so the workflow runs no writer on those (`write_batches`)."""
+    return (packed([item for item in items if PREWRITTEN not in item], count, together)
+            + packed([item for item in items if PREWRITTEN in item], count, together))
+
+
+def write_batches(out: Path, items: list[dict[str, Any]],
+                  pieces: list[list[dict[str, Any]]]) -> list[Path]:
+    """`write_pieces`, then the `.out.json` of each chunk, or with no
+    pieces of the batch file, that holds PREWRITTEN items alone
+    (`write_prewritten`); says how many there are."""
+    chunks = write_pieces(out, items, pieces)
+    files = list(zip(chunks, pieces)) if pieces else [(out, items)]
+    copied = sum(PREWRITTEN in item for item in items)
+    done = [path.name for path, part in files if write_prewritten(path, part)]
+    if copied:
+        print(f'batch extract: {copied} items prewritten with their male line\'s Spanish'
+              + (f'; {len(done)} files hold them alone, each with its .out.json: '
+                 + ' '.join(done) if done else ''))
     return chunks
 
 
@@ -700,6 +730,7 @@ def items_for(layout: Tree, layer: str, rows: list[dict[str, str]], context: boo
         items.append(item)
         if limit is not None and len(items) >= limit:
             break
+    add_verdicts(layout, name, items, made)
     if context:
         add_audience(name, items)
         add_applied(items, made, maps, source)
@@ -820,6 +851,95 @@ def add_audience(layer: str, items: list[dict[str, Any]]) -> None:
             heard = hearing.line(str(item['meta']['topic']), str(item['id']))
             if heard:
                 item['context']['audience'] = heard
+
+
+def add_verdicts(layout: Tree, layer: str, items: list[dict[str, Any]],
+                 made: generate.Generated) -> None:
+    """Give each female twin's item (`twin_of`) its male line's current twin
+    verdict as a flag, `player-sex:verdict:<words> [<shape>] why: <note>`,
+    as core's twins take it from `player_sex_scan --report`
+    (tools/checks/player_sex_scan.py#verdict_match), and mark the items
+    that need no writer (`copy_only`). The verdict is the one the scan
+    reads for the male line as the build places it
+    (tools/checks/player_sex_scan.py#ModTables.current); a twin whose male
+    line has none is named on stderr and gets no flag."""
+    twins = [item for item in items if item['type'] == 'DialogueInfo' and item.get('twin_of')]
+    if not twins:
+        return
+    plugin = layout.layer(layer).mod
+    assert plugin is not None
+    tables = scan.mod_tables(layout, layer)
+    lines = {(engine_fold(str(dial['id'])), engine_fold(str(rec['id']))): rec
+             for rec, dial in generate.with_dialogue(made.placed)
+             if dial is not None and rec.get('type') == 'DialogueInfo'}
+    tag = player_sex.REPORT_CATEGORY + ':'
+    missing: set[str] = set()
+    for item in twins:
+        topic, male = str(item['meta']['topic']), str(item['twin_of'])
+        rec = lines.get((engine_fold(topic), engine_fold(male)))
+        row = None
+        if rec is not None:
+            labels = scan.choices(str(rec.get('script_text') or ''))
+            row = tables.current(plugin, male, topic,
+                                 review.review_hash(str(rec.get('text') or ''), labels))
+        if row is None or row.verdict != review.TWIN:
+            missing.add(f'{topic}:{male}')
+            continue
+        item['flags'] = [flag for flag in item['flags'] if not str(flag).startswith(tag)] \
+            + [tag + scan.verdict_match(row)]
+        why = copy_only(item, row)
+        if why:
+            item[PREWRITTEN] = why
+    if missing:
+        print(f'batch extract: {len(missing)} male lines of female twins have no current twin '
+              'verdict, so their twins carry none: ' + ', '.join(sorted(missing)[:10])
+              + (' ...' if len(missing) > 10 else ''), file=sys.stderr)
+
+
+# An item a script answered (`copy_only`): the writers skip a chunk of them,
+# and its reason is the note of its entry (`write_prewritten`).
+PREWRITTEN = 'prewritten'
+
+
+def copy_only(item: dict[str, Any], row: review.Row) -> str:
+    """Why a female twin's item needs no writer, or "": its answer is its
+    male line's Spanish (`pair.other_es`), since the twin verdict `row`
+    changes nothing it says. Core's split copies the male line's result
+    script, and core's report hands a writer a twin's Choice labels only
+    when the verdict's shape is "choice label" or a piece of its words is in
+    a label, and its text only when the shape is not "choice label"
+    (tools/checks/player_sex_scan.py#report_rows). The same rule holds for
+    each of a mod twin's items, judged on the male Spanish it would copy:
+    a literal outside that rule, or a text whose verdict is about its
+    labels alone, copies it. An item with Spanish of its own other than
+    that is the writer's."""
+    pair = item.get('pair') or {}
+    male = str(pair.get('other_es') or '')
+    if pair.get('half') != 'female' or not male.strip() or item.get('es') not in ('', male) \
+            or review.names_any(row.words, [male]):
+        return ''
+    if item['field'].endswith(mod_store.LITERAL) and row.shape != review.CHOICE_SHAPE:
+        return (f'prewritten: copies its male line\'s; the verdict changes "{row.words}" '
+                f'[{row.shape}], which this literal does not say')
+    if item['field'] == 'text' and row.shape == review.CHOICE_SHAPE:
+        return (f'prewritten: copies its male line\'s; the verdict changes "{row.words}" '
+                'in its Choice labels only')
+    return ''
+
+
+def write_prewritten(path: Path, items: list[dict[str, Any]]) -> bool:
+    """Write `<path stem>.out.json`, the workflow's writer output, when every
+    item of the batch file `path` is PREWRITTEN: each its male line's
+    Spanish, its reason as the note. Returns whether it wrote one."""
+    if not items or not all(PREWRITTEN in item for item in items):
+        return False
+    rows = [{'type': item['type'], 'id': item['id'], 'field': item['field'],
+             'es_new': item['pair']['other_es'], 'note': item[PREWRITTEN],
+             **{key: item[key] for key in ('unprotect', 'meta') if key in item}}
+            for item in items]
+    path.with_suffix('.out.json').write_text(
+        json.dumps(rows, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    return True
 
 
 def extract(args: argparse.Namespace) -> int:
