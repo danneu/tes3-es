@@ -404,3 +404,30 @@ docs/DEVELOPMENT.md#a-batch-run says, with `--layer tamriel-rebuilt
    Activators, re-extracted so they carry the cell rows; the Brazen Maiden
    topic and the held book "Search Warrant: Brazen Maiden" take "Doncella
    Atrevida" (Q40).
+
+## Tamriel_Data
+
+The same pass for `tamriel-data`, prepared on 2026-12-09 as run c15-td
+(`tmp/runs/c15-td-1-999.args.json`, 3 chunks, 82 items). Each answer
+becomes a row of TD's `cell-names` table, which the first apply
+creates. The dry run is
+`nix develop -c just batch-apply-dry tamriel-data <file>`. What differs
+from Mainland:
+
+- Most items are regions (type `Region`). They have no door context: a
+  region's name shows on the map and in the HUD as the player crosses it.
+  Follow core's region rows (`layers/core/tables/cell-names.tsv`):
+  "Región de (la/las) X", the article the Spanish place name takes
+  ("Región de la Costa Amarga", "Región de Molag Amur"); a glued or
+  coined English place word core keeps stays ("Región de las Ashlands",
+  "Región de las Grazelands"); a place word core or a layer term already
+  translates takes that Spanish. A region whose English has no "Region"
+  ("Padomaic Ocean", "Sea of Ghosts", "Telvanni Isles") gets none.
+- TD is a shared master: a region of Cyrodiil, Skyrim, Hammerfell or
+  High Rock is named as those provinces' own projects' places are in TD's
+  terms and names; `just term` before coining.
+- Settled terms bind, among them `boethiah-s-spine.place` and
+  `old-ebonheart.place`.
+- The six cells T_Banish, T_BanishTemp, T_Gallery, T_GazeOfVeloth,
+  T_ScriptHolder and T_Wabbajack are developer cells whose names are ids:
+  answer "kept:" with that reason.

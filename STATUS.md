@@ -125,8 +125,8 @@ tribes" lines and take their Spanish; Mainland's line 1926829338197431587
 takes Factions' term `foundling.tribe`. RUN-A438 left out the "Obainat"
 link rows of Factions' 6591144992537117246, its female twin and
 28489239331556417029. TD's and Factions' Brown Books share
-their Spanish: edit both. TD's region
-names show in English: it has no cell-names table.
+their Spanish: edit both. TD's cells and
+regions are applied (RUN-A469).
 Next: TD's activator chunks (the two Rift Pass signs "Paso de la
 Grieta", term `rift-hold.place`) and Factions' four names
 (a door, three marker activators). Later passes
@@ -149,13 +149,8 @@ done. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
 TR's player-sex-scan lists no unreviewed line.
-C18, Tamriel_Data's dialogue and Factions' rest (C17's Hortator quests
-included), takes `docs/briefs/20261208-c18-dialogue-brief.md`, the owner's
-Khajiit "this one" and broken-speech rulings folded in. Half-wave
-w01a is applied: Factions (RUN-A466; its quest units, C17's
-leftovers, are done) and TD's rules, Voice and Greeting units
-(RUN-A467). w01b, TD's remaining topics, is applied (RUN-A468);
-TD's unit plan lists 0 planned, so C18 is done. TD's female Khajiit Hello lines to an Argonian and a
+C18, TD's dialogue and Factions' rest, is done (RUN-A466 to
+RUN-A468; `docs/briefs/20261208-c18-dialogue-brief.md`). TD's female Khajiit Hello lines to an Argonian and a
 Bosmer (44584692339260244771, 93083939946976291869) play each
 other's vanilla clip (Hlo_KF101 and Hlo_KF102), so they read "bosmer"
 and "argoniano"; plan D4 keeps a line on its clip's words, and no
