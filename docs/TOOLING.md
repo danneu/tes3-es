@@ -2556,3 +2556,11 @@ Rule: `just digest` also counts `placeholders`: a `DEC-` or `TOOL-` token whose 
 Why: a branch writes four X for the number until the orchestrator gives one; such a heading is no entry and such a cite names none, so `just digest`, which AGENTS.md asks for with each new entry, passed two of them. `just cites` already calls them malformed.
 
 Rejected: leaving them to `just cites` alone (a branch that runs only `just digest` lands them); counting them as unknown cites (the heading would still pass).
+
+## TOOL-0770. The variety rules pass the Tamriel layers' plain nouns and verbs (2026-12-10)
+
+Rule: a variety rule skips a form whose neighbours show the neutral sense: bare "sed" and "id" before what only the noun takes (`tools/checks/variety.py#AMBIG_NOUN`), and each `variety-lexicon.tsv` row the exclusions its note names. `tests/test_variety.py#FalsePositiveTests` pairs each false positive with a peninsular use that still hits. A row with `archaic` as its replacement and no register fails to load.
+
+Why: 49 of the 86 Tamriel Data and Mainland hits were such false positives ("Sed de sangre", a pestle, a scrip, a real negation); a report that never empties hides new hits. A dropped tab once made the "haber de" row silently stop being archaic.
+
+Rejected: keep rows (TOOL-0505 keeps them for the archaic register); skipping a word the English holds, for names and "tío" as uncle (it needs each record's English; owner).

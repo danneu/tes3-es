@@ -22,24 +22,24 @@
 #   colleague everywhere).
 pattern	note	replacement	register
 (?<![^\W\d_])cog[eií]\w*	coger in the indicative/infinitive; obscene in most of LatAm. recoger, escoger, acoger are not matched (a letter precedes "cog")	tomar, agarrar, atrapar
-(?<![^\W\d_])coj(?:a|as|an|amos|áis)(?![^\W\d_])	coger in the subjunctive/present 1sg (coja, cojan, cojo). cojo (lame) excluded; FP: "coja" the adjective "lame"	tome, agarre
-(?:^|[¡¿]|[.!?]\s{1,3})(?P<w>vale)(?![^\W\d_])(?!\s+la\s+pena)(?!\s+(?:más|menos|los|las|el|la|un|una|mucho|poco|tanto|\d))	"vale" as the interjection "OK", sentence-initial or after ¡ ¿ . ! ?	de acuerdo, está bien, bueno
-(?<!lo que )(?<!cuanto )(?<![^\W\d_])(?P<w>vale)(?=\s*[.,?!])(?<!no vale)	standalone "vale." / "vale," / "vale?"; "no vale" and "vale la pena" are excluded	de acuerdo, está bien
+(?<![^\W\d_])(?<!(?<![^\W\d_])sea )(?<!(?<![^\W\d_])sean )(?<!(?<![^\W\d_])es )(?<!(?<![^\W\d_])son )(?<!(?<![^\W\d_])está )(?<!(?<![^\W\d_])están )coj(?:a|as|an|amos|áis)(?![^\W\d_])	coger in the subjunctive/present 1sg (coja, cojan, cojo). cojo (lame) excluded, and so is the adjective after a form of ser or estar ("sean cojas"); FP: "coja" the adjective "lame" elsewhere	tome, agarre
+(?:^|[¡¿]|[.!?]\s{1,3})(?P<w>vale)(?![^\W\d_])(?!\s+la\s+pena)(?!\s+(?:más|menos|los|las|el|la|un|una|mucho|poco|tanto|de|cada|\d))	"vale" as the interjection "OK", sentence-initial or after ¡ ¿ . ! ?; not the noun "Vale de la Compañía" or the verb "Vale cada moneda"	de acuerdo, está bien, bueno
+(?<!lo que )(?<!cuanto )(?<!cuánto )(?<!aquel )(?<!verdad )(?<!palabra )(?<!cada )(?<!ningún )(?<![^\W\d_])(?P<w>vale)(?=\s*[.,?!])(?<!no vale)	standalone "vale." / "vale," / "vale?"; "no vale", "vale la pena", the verb ("cuánto vale.", "lo que aquel vale.", "lo que de verdad vale,", "mi palabra vale.") and the noun ("por cada vale.", "ningún vale.") are excluded	de acuerdo, está bien
 (?:^|[¡¿]|[.!?]\s{1,3})(?P<w>venga)(?![^\W\d_])(?=\s*[,.!?]|\s+(?:ya|hombre|va|vamos))	"venga" as the interjection "come on" (not the subjunctive of venir)	vamos, dale, ándale
 (?<![^\W\d_])enfad\w*	enfadar/enfadado is peninsular	enojar, enojado, molestar
-(?<![^\W\d_])(?:apetec|apetez)\w*	apetecer is peninsular for "feel like"	antojarse, tener ganas de
+(?<![^\W\d_])(?:apetec(?!ibles?(?![^\W\d_]))|apetez)\w*	apetecer is peninsular for "feel like"; the pan-Hispanic adjective "apetecible(s)" is not matched	antojarse, tener ganas de
 (?<![^\W\d_])chaval\w*	chaval/chavala/chavales	chico, muchacho, joven
 (?<![^\W\d_])ech\w+\s+de\s+menos	echar de menos	extrañar
 (?<![^\W\d_])gilipollas(?![^\W\d_])	strongly peninsular insult	imbécil, idiota
 (?<![^\W\d_])hostia\w*	peninsular expletive	demonios, carajo, maldición
 (?<![^\W\d_])joder(?![^\W\d_])	peninsular as an interjection	maldición, carajo
-(?<![^\W\d_])capullo(?![^\W\d_])(?!\s+de\b)	insult sense is peninsular. FP: the botanical "capullo" (bud, cocoon)	imbécil, idiota
+(?<![^\W\d_])(?<!(?<![^\W\d_])en )(?<!(?<![^\W\d_])su )capullo(?![^\W\d_])(?!\s+de\b)	insult sense is peninsular; "en capullo" and "su capullo" (bud, cocoon) are not matched. FP: other botanical uses	imbécil, idiota
 (?<![^\W\d_])(?:mola|molas|molan|molaba|molaban|molar)(?![^\W\d_])	molar "to be cool". FP: "molar" the tooth/adjective	estar genial, gustar
 (?<![^\W\d_])guay(?![^\W\d_])	peninsular slang	genial, buenísimo
-(?<![^\W\d_])maj[ao]s?(?![^\W\d_])(?!\s+y\s+mortero)	majo/maja "nice". "Maja y mortero" (the alchemy apparatus, where maja is the pestle) is excluded	simpático, amable, buena gente
+(?<![^\W\d_])(?<!mortero y la )(?<!mortero y una )maj[ao]s?(?![^\W\d_])(?!\s+y\s+(?:el\s+)?mortero)	majo/maja "nice". "Maja y (el) mortero" and "mortero y la/una maja" (the alchemy apparatus, where maja is the pestle) are excluded	simpático, amable, buena gente
 (?<![^\W\d_])chul[ao]s?(?![^\W\d_])	chulo "cocky/cool" is peninsular; in LatAm it reads as "pimp" or "cute"	presumido, fanfarrón
 (?<![^\W\d_])curr(?:o|os|as|a|an|ar|ando|ado|ante|antes)(?![^\W\d_])	curro/currar "job/to work". FP: the given name Curro	trabajo, trabajar, chamba
-(?<![^\W\d_])pill(?:ar|o|as|a|amos|an|é|aste|ó|amos|aron|ado|ada|ados|adas|ando|aba|aban)(?![^\W\d_])	pillar "to catch/to get"	atrapar, agarrar, cachar
+(?<![^\W\d_])(?<!saqueando y )(?:(?<!(?<![^\W\d_])un )(?<!(?<![^\W\d_])ese )pillo|pill(?:ar|as|a|amos|an|é|aste|ó|aron|ado|ada|ados|adas|ando|aba|aban))(?![^\W\d_])	pillar "to catch/to get"; pillage beside "saqueando y" and the pan-Hispanic noun "pillo" (rascal: "todo un pillo", "ese pillo") are not matched	atrapar, agarrar, cachar
 (?<![^\W\d_])flip\w*	flipar	alucinar, quedar impresionado
 (?<![^\W\d_])cutre(?:s)?(?![^\W\d_])	cutre	corriente, de mala muerte, cochambroso
 (?<![^\W\d_])coche(?:s)?(?![^\W\d_])	coche	carro, auto
@@ -50,7 +50,7 @@ pattern	note	replacement	register
 (?<![^\W\d_])cerilla(?:s)?(?![^\W\d_])	cerilla	fósforo, cerillo
 (?<![^\W\d_])melocot[oó]n(?:es)?(?![^\W\d_])	melocotón	durazno
 (?<![^\W\d_])(?:jud[ií]as|alubias)(?![^\W\d_])	judías/alubias. FP: "judías" the demonym (feminine of judío)	frijoles
-(?<![^\W\d_])aparc\w*	aparcar	estacionar
+(?<![^\W\d_])aparc(?!er[oa]s?(?![^\W\d_]))\w*	aparcar; "aparcero/a" (sharecropper) is not matched	estacionar
 (?<![^\W\d_])foll[oó]n(?:es)?(?![^\W\d_])	follón	lío, desorden, relajo
 (?<![^\W\d_])cabre[aá]\w*	cabrear/cabreado	enojar, enojado, molestar
 (?<![^\W\d_])mosque[aá]\w*	mosquear(se)	molestar(se), sospechar
@@ -60,9 +60,9 @@ a\s+tomar\s+por\s+culo	strongly peninsular	al diablo, a la mierda
 (?<![^\W\d_])coste(?:s)?(?![^\W\d_])	coste is peninsular; the alchemical/other senses do not occur	costo, costos
 (?<![^\W\d_])camarer[ao]s?(?![^\W\d_])	camarero is peninsular for waiter/bartender	mesero, cantinero
 (?<![^\W\d_])cuneta(?:s)?(?![^\W\d_])	cuneta as "roadside" is peninsular usage	junto al camino, orilla del camino
-(?<![^\W\d_])a\s+por(?![^\W\d_])	"a por" (ir, venir, volver a por algo) is peninsular	por
-(?<![^\W\d_])hasta\s+que\s+no(?![^\W\d_])(?!\s+(?:haya|hubiera|hubiese|quede|queden|exista|existan)\b)	expletive "no" after "hasta que" is peninsular. FP: a real negation ("hasta que no quede nada") is fine everywhere; read the line	hasta que
-(?<![^\W\d_])(?:he|has|ha|hemos|han|había|habías|habían|habré|habrás|habrá|habrán|habría|habrían)\s+de\s+(?!(?:ser|estar|haber|tener|existir)\b)(?P<w>\w+r(?:me|te|se|le|lo|la|nos|les|los|las)?)(?![^\W\d_])	"haber de + infinitive" for obligation is bookish in Spain and reads as conjecture ("ha de ser") in Mexico; FP: real conjecture, read the line	tener que, deber	archaic
+(?<![^\W\d_])a\s+por(?![^\W\d_])(?!\s+qué(?![^\W\d_]))	"a por" (ir, venir, volver a por algo) is peninsular; "en cuanto a por qué" is not matched	por
+(?<![^\W\d_])hasta\s+que\s+no(?![^\W\d_])(?!\s+(?:haya|hubiera|hubiese|hubo|quede|queden|exista|existan|existió)\b)(?![^.,;:!?<]{0,30}?(?<![^\W\d_])(?:nada|nadie|ningún|ningun[oa]s?|más\s+que)(?![^\W\d_]))	expletive "no" after "hasta que" is peninsular. A real negation is fine everywhere and is excluded where its clause shows it: existential haber or existir ("hasta que no hubo camino"), or a negative word close behind ("hasta que no quedó nada", "no queda más que"); FP: any other real negation, read the line	hasta que
+(?<![^\W\d_])(?:he|has|ha|hemos|han|había|habías|habían|habré|habrás|habrá|habrán|habría|habrían)\s+de\s+(?!(?:ser|estar|haber|tener|existir)\b)(?P<w>\w+(?:ar|er|ir|ír)(?:me|te|se|le|lo|la|nos|les|los|las)?)(?![^\W\d_])	"haber de + infinitive" for obligation is bookish in Spain and reads as conjecture ("ha de ser") in Mexico; the word after "de" must end like an infinitive, so "lo que había de valor" is not matched; FP: real conjecture, read the line	tener que, deber	archaic
 (?<![^\W\d_])llev\w+\s+raz[oó]n(?![^\W\d_])	"llevar razón" is peninsular	tener razón
 (?<![^\W\d_])por\s+libre(?![^\W\d_])	"por libre" (trabajar, ir por libre) is peninsular	por cuenta propia, independiente
 (?<![^\W\d_])enhorabuena(?![^\W\d_])	"enhorabuena" is peninsular; "dar la enhorabuena" -> felicitar	felicidades, felicitar
@@ -72,5 +72,5 @@ a\s+tomar\s+por\s+culo	strongly peninsular	al diablo, a la mierda
 (?<![^\W\d_])(?:un|una|unos|unas|ese|esa|esos|esas|este|esta|estos|estas|aquel|aquella|menudo|vaya)\s+(?P<w>tí[oa]s?)(?![^\W\d_])(?!\s+(?:de|del|abuelo|abuela|paterno|materno|repartedulces)(?![^\W\d_]))	tío/tía as "guy/gal" after an article or demonstrative; the kinship sense ("mi tío", "el tío Crassius", "un tío de", "este Tío Repartedulces") is not matched	tipo(s), sujeto, mujer
 (?<![^\W\d_])de\s+qué\s+(?P<w>va|van|iba|iban)(?![^\W\d_])(?!\s+a(?![^\W\d_]))	"ir de" for "be about" ("¿De qué va esto?") is peninsular; only the accented interrogative "qué" is matched, so "de que van bien armados" is not, and "de qué va a..." (future) is not matched	de qué se trata (it takes no subject: "¿De qué se trata?", but "¿Qué es todo esto?", never "¿De qué se trata todo esto?"), qué pasa aquí
 (?:^\s*|[¡\"“«(]|[.,;:!?…]\s+|(?<![^\W\d_])y\s+)(?P<w>menud[oa]s?)\s+(?!y(?![^\W\d_]))(?=[^\W\d_])	"menudo/menuda" before a noun as an exclamative ("¡Menudo banquete!", "Oh, menuda infección tienes") is peninsular; only clause-initial (line start, ¡, an opening quote or parenthesis, punctuation and a space, or "y"), so "a menudo" (any spacing), "por lo menudo", "menudo y" and the adjective ("un hombre menudo pero fuerte", "trozos menudos") are not matched	qué ("¡Qué banquete!")
-(?<![^\W\d_])(?:(?<!de\s)(?<!de\smuy\s)(?:buena|mala)|la|tu|su|sus|mi|esa|esta|qué|(?:t(?:ie|e)n|tuv)[^\W\d_]*(?:\s+una)?|con(?=\s+pinta\s+de(?![^\W\d_]))|de(?=\s+pinta\s+(?!de(?![^\W\d_]))[^\W\d_]))\s+(?P<w>pintas?)(?![^\W\d_])	"pinta" for looks, appearance ("No tienes buena pinta", "Tienes pinta de aventurero", "si les gusta tu pinta") is peninsular in register (DEC-0268); "de mala pinta" after a noun of persons ("tipos de mala pinta", pan-Hispanic), the adjective of a horse ("yegua pinta"), the verb after the relative "que" ("el artista que pinta") and spots ("con pintas rojas") are not matched; "con" counts only before "pinta de", "de" only before "pinta" and an adjective ("gente de pinta rara"); FP: the verb after a pronoun ("la pinta de rojo"), a pint ("tiene una pinta de cerveza")	te ves (bien/mal), se ve (mal), aspecto, cara de, se ve que, parece
+(?<![^\W\d_])(?:(?<!de\s)(?<!de\smuy\s)(?:buena|mala)|la|tu|su|sus|mi|esa|esta|(?<!por\s)qué|(?:t(?:ie|e)n|tuv)[^\W\d_]*(?:\s+una)?|con(?=\s+pinta\s+de(?![^\W\d_]))|de(?=\s+pinta\s+(?!de(?![^\W\d_]))[^\W\d_]))\s+(?P<w>pintas?)(?![^\W\d_])	"pinta" for looks, appearance ("No tienes buena pinta", "Tienes pinta de aventurero", "si les gusta tu pinta") is peninsular in register (DEC-0268); "de mala pinta" after a noun of persons ("tipos de mala pinta", pan-Hispanic), the adjective of a horse ("yegua pinta"), the verb after the relative "que" ("el artista que pinta") or "por qué" ("¿Por qué pintas cuadros?") and spots ("con pintas rojas") are not matched; "con" counts only before "pinta de", "de" only before "pinta" and an adjective ("gente de pinta rara"); FP: the verb after a pronoun ("la pinta de rojo"), a pint ("tiene una pinta de cerveza")	te ves (bien/mal), se ve (mal), aspecto, cara de, se ve que, parece
 (?<![^\W\d_])(?P<w>(?:prob(?:ar|ando|ado|é|ó|aste|amos|aron|aba|abas|aban|ábamos|aría|arías|arían|aré|arás|ará|aremos|arán|emos)|prueb(?:o|as|a|an|e|es|en))\s+a)\s+[a-záéíóúñü]+(?:ar|er|ir|ír)(?:(?:me|te|se|nos)?(?:lo|la|los|las|le|les)|me|te|se|nos)?(?![^\W\d_])	"probar a" + infinitive ("prueba a preguntar") is peninsular for "try to". The word after "a" must be an infinitive, so "probar a las tribus", "pone a prueba a los dunmer" and "pruebas a la vista" are not matched	intentar, tratar de

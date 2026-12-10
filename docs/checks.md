@@ -297,7 +297,7 @@ and **Rule** (the log entry that holds the why).
   sacred register; it keeps only that register's hits. Its stale rows do
   not fail: the file is also the list of records no script edits, and only
   the owner removes a row.
-- Rule: DEC-0039, DEC-0506, TOOL-0505.
+- Rule: DEC-0039, DEC-0506, TOOL-0505, TOOL-0770.
 
 ### `glyphs`
 

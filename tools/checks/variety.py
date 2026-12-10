@@ -128,6 +128,15 @@ BARE_IMP = {
 # Also nouns or other words ("la sed", "el id"), so only flagged when they
 # open a sentence or follow ¡ / ¿ / a comma.
 BARE_IMP_AMBIG = {"id", "sed"}
+# What follows the noun, never the imperative (TOOL-0770): "Sed de sangre",
+# "Sed en verso", "sed y desecación"; "Id Vano" (a name), "Id. de la misión"
+# (an abbreviation). Case matters: "¡ID A POR ÉL!" is still the imperative.
+AMBIG_NOUN = {
+    "sed": re.compile(r"\s+(?:de|en|y)" + END, re.I),
+    "id": re.compile(r"\.\s+[a-záéíóúñü]| +[A-ZÁÉÍÓÚÑ][a-záéíóúñü]"),
+}
+# "ID de los PNJ": the capitals then a lower-case word are a developer label.
+ID_LABEL = re.compile(r"\s+[a-záéíóúñü]")
 
 # Reflexive plural imperatives from -er and -ir verbs. These are a closed list
 # on purpose: -eos and -íos are also the plural of a great many nouns and
@@ -227,10 +236,13 @@ def scan_vosotros(text):
         if low in BARE_IMP or low in IMP_REFLEX:
             if take(m.start(), m.end(), m.group(0)):
                 yield m.start(), m.end(), m.group(0)
-    # "id" and "sed" are also words ("la sed"), so only at a sentence start
+    # "id" and "sed" are also words ("la sed"), so only at a sentence start,
+    # and not where what follows reads as the noun (AMBIG_NOUN)
     for m in re.finditer(BEG + r"(?:id|sed)" + END, text, re.I):
         if m.group(0).lower() in BARE_IMP_AMBIG \
                 and sentence_initial(text, m.start()) \
+                and not AMBIG_NOUN[m.group(0).lower()].match(text, m.end()) \
+                and not (m.group(0) == "ID" and ID_LABEL.match(text, m.end())) \
                 and take(m.start(), m.end(), m.group(0)):
             yield m.start(), m.end(), m.group(0)
 
@@ -289,6 +301,9 @@ def read_lexicon_file(path: str, out: list[LexiconRule], archaic: set[str]) -> N
             except re.error as e:
                 sys.exit(f"{path}:{lineno}: bad regex: {e}")
             register = row[3].strip() if len(row) > 3 else ""
+            if len(row) > 2 and row[2].strip() == ARCHAIC and not register:
+                # A lost tab shifts the register into the replacement column.
+                sys.exit(f"{path}:{lineno}: {ARCHAIC!r} is in the replacement column")
             if register not in ("", ARCHAIC):
                 sys.exit(f"{path}:{lineno}: register is {register!r}, not empty or {ARCHAIC!r}")
             if register:

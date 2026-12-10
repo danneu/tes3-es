@@ -167,6 +167,96 @@ Ese tío. ¿De qué va esto? ¡Menudo banquete! Cotillean. No tienes buena pinta
             ["Book", "b0", "text", "vosotros", "os"], ["Book", "b1", "text", "vosotros", "os"]])
 
 
+class FalsePositiveTests(unittest.TestCase):
+    """The Tamriel layers' false positives stay quiet and the peninsular use
+    beside each still hits (TOOL-0770)."""
+
+    def assert_lexicon(self, quiet: tuple[str, ...], loud: tuple[tuple[str, str], ...]) -> None:
+        lexicon = variety.read_lexicon(variety.default_lexicon())
+        for text in quiet:
+            with self.subTest(text=text):
+                self.assertEqual(list(variety.lexicon_hits(text, lexicon)), [])
+        for text, word in loud:
+            with self.subTest(text=text):
+                self.assertIn(word, [w for _a, _b, w in variety.lexicon_hits(text, lexicon)])
+
+    def test_t1_id_and_sed_as_nouns(self) -> None:
+        for text in ("Sed de sangre de Molag Bal", "¿Qué fue, sed de sangre, o pura estupidez?",
+                     "Sed en verso", "Seco:<BR><BR> Aridez, sed y desecación",
+                     "Id Vano", "Id. de la misión: TR_m3_wil_Seer",
+                     "ID de los PNJ: TR_m7_Brelyna Saran"):
+            with self.subTest(text=text):
+                self.assertEqual(list(variety.scan_vosotros(text)), [])
+        for text, word in (("Sed fuertes, hermanos.", "Sed"), ("Id con cuidado.", "Id"),
+                           ("Id en paz.", "Id"), ("Id y buscadlo.", "Id"),
+                           ("¡ID A POR ÉL!", "ID"), ("Id de inmediato.", "Id")):
+            with self.subTest(text=text):
+                self.assertIn(word, [w for _a, _b, w in variety.scan_vosotros(text)])
+
+    def test_t3_maja_beside_mortero(self) -> None:
+        self.assert_lexicon(
+            ("El mortero y la maja son un cuenco y una herramienta.",
+             "[Entrega la maja y el mortero.]",
+             "¿Acaso sabes usar un mortero y una maja?", "Una maja y mortero."),
+            (("Tu hermana es muy maja.", "maja"),))
+
+    def test_t4_vale_as_worth_and_scrip(self) -> None:
+        self.assert_lexicon(
+            ("Vale de la Compañía Hlaalu (10)", "Recibirás uno de oro por cada vale.",
+             "Lleva la cuenta de cuánto vale. Si alguna vez...",
+             "Trabaja mucho. Vale cada moneda.", "Paga lo que de verdad vale, y es tuya.",
+             "Y mi palabra vale. Como te dije...", "No llevas ningún vale.",
+             "que proclamen al mundo lo que aquel vale. Le sirve"),
+            (("Vale, nos vemos mañana.", "Vale"), ("Está bien, vale.", "vale"),
+             ("¿Vale?", "Vale")))
+
+    def test_t5_hasta_que_no_with_a_real_negation(self) -> None:
+        self.assert_lexicon(
+            ("los hijos de Belharza, hasta que no quedó ninguno con vida.",
+             "miembro a miembro,<BR> hasta que no queda más que<BR> un montón",
+             "hasta que no hubo camino que recorrer,", "hasta que no existió tal cosa",
+             "crecía ante él hasta que no vio nada más.",
+             "hervimos el agua hasta que no le queda nada de sal."),
+            (("No me iré hasta que no me pagues.", "hasta que no"),
+             ("Esperó hasta que no quedó satisfecho.", "hasta que no")))
+
+    def test_t6_haber_de_needs_an_infinitive(self) -> None:
+        self.assert_lexicon(("Hemos encontrado todo lo que había de valor.",),
+                            (("Has de marcharte ya.", "marcharte"),
+                             ("Ha de cumplir su palabra.", "cumplir")))
+
+    def test_t7_en_cuanto_a_por_que(self) -> None:
+        self.assert_lexicon(('En cuanto a por qué Tiber Septim no ha intentado nada,',),
+                            (("Ve a por él.", "a por"),))
+
+    def test_t8_apetecible_is_an_adjective(self) -> None:
+        self.assert_lexicon(("La carne se vuelve más apetecible.",
+                             "las bebidas bosmer menos apetecibles"),
+                            (("¿Te apetece un trago?", "apetece"),))
+
+    def test_t9_aparcero_is_a_sharecropper(self) -> None:
+        self.assert_lexicon(("Yo era granjero, ¿sabes? Aparcero. Un siervo.",),
+                            (("Aparca el carro aquí.", "Aparca"),))
+
+    def test_t10_capullo_as_bud_or_cocoon(self) -> None:
+        self.assert_lexicon(("como una rosa en capullo.", "se acomodó en su capullo, sin"),
+                            (("Eres un capullo.", "capullo"),))
+
+    def test_t11_cojas_after_ser_is_lame(self) -> None:
+        self.assert_lexicon(("sean fuertes o sean cojas,<BR> para mí",),
+                            (("Coja la espada.", "Coja"), ("Que no cojas eso.", "cojas")))
+
+    def test_t12_pillar_as_plunder_and_pillo_the_noun(self) -> None:
+        self.assert_lexicon(("se ganaban la vida saqueando y pillando los asentamientos",
+                             "A veces, Endelius es todo un pillo.", "Ese pillo me robó."),
+                            (("Te he pillado.", "pillado"), ("Si te pillo, verás.", "pillo"),
+                             ("Lo están pillando ahora.", "pillando")))
+
+    def test_t14_por_que_pintas_is_the_verb(self) -> None:
+        self.assert_lexicon(("Ely: ¿Por qué pintas cuadros tan sombríos?",),
+                            (("¡Qué pinta tienes!", "pinta"),))
+
+
 class OwnHitsTests(unittest.TestCase):
     """A mod layer's own texts: a kept record is scanned and its row used, so
     the row is not stale; a skipped one is left out (variety.own_hits)."""
@@ -226,6 +316,13 @@ class KeptRowsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "lexicon.tsv"
             path.write_text("han de\tbookish\tdeben\told\n", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                variety.read_lexicon(str(path))
+
+    def test_a_register_shifted_into_the_replacement_is_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "lexicon.tsv"
+            path.write_text("han de\tbookish, deben\tarchaic\n", encoding="utf-8")
             with self.assertRaises(SystemExit):
                 variety.read_lexicon(str(path))
 

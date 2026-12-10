@@ -149,7 +149,9 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 (books, RUN-A484, RUN-A485, RUN-A488) and C21 (fields, RUN-A486,
 RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
-Left: Mainland and TD variety hits. C22 to C25 wait for the
+Left: 6 Mainland, 31 TD variety hits (after TOOL-0770): English
+names and "tío" (uncle) need a check reading the English, and
+T_Bk_CaseHumanEdiblesTR a keep row (owner). C22 to C25 wait for the
 owner: each needs Lua (C23 and C24 ship the Lua check).
 
 ## Open owner calls
