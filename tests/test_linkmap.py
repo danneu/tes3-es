@@ -938,6 +938,19 @@ class PruneTest(Fixture):
             topic_collisions.speaker({"speaker_faction": "Mages Guild",
                                       "data": {"speaker_rank": 1}}), actors=actors))
 
+    def test_prune_refuses_a_map_its_games_do_not_read(self) -> None:
+        """A mod's game, and every game below, read the layer's own file:
+        rows of another file would go on that file's evidence."""
+        with patch.object(L, "default_map", lambda layer=None: self.map), \
+                patch.object(L, "mod_problems", side_effect=AssertionError), \
+                contextlib.redirect_stderr(io.StringIO()):
+            other = os.path.join(self.root, "other.tsv")
+            self.assertEqual(L.prune_main("ed", True, other, self.aligned, [self.plugin],
+                                          [self.en_path], None, None), 2)
+            with patch.object(L, "descendants", lambda layer: ["ed"]):
+                self.assertEqual(L.prune_main("core", False, other, self.aligned,
+                                              [self.plugin], [self.en_path], None, None), 2)
+
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
         picked, left = L.prunable([L.Problem("stale", None, "Vas", "vas", "", row)],

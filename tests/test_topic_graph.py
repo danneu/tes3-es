@@ -427,6 +427,47 @@ class SayTest(unittest.TestCase):
         self.assertFalse(say(line(filters=[select("Function", "", "Equal", 2,
                                                   "TalkedToPc")])))
 
+    def test_notlocal_beside_local_negates_its_comparison(self) -> None:
+        """A Local filter needs the local declared, so NotLocal on it is
+        the negated comparison (filter.cpp#testSelectStructNumeric)."""
+        say = self.actors.can_say
+        self.assertFalse(say(line(filters=[select("Local", "questvar"),
+                                           select("NotLocal", "questvar")])))
+        self.assertTrue(say(line(filters=[select("Local", "questvar", "GreaterEqual"),
+                                          select("NotLocal", "questvar")])))
+
+    def test_a_short_local_and_a_capped_function_hold_whole_values(self) -> None:
+        """The guard's `short questvar` holds no value above 5 and below 6,
+        and FriendHit never passes 4 (filter.cpp#getSelectStructInteger)."""
+        say = self.actors.can_say
+        between = [select("Local", "questvar", "Greater", 5),
+                   select("Local", "questvar", "Less", 6)]
+        self.assertFalse(say(line(filters=between)))
+        self.actors.add({"type": "Script", "id": "guardScript", "flags": "",
+                         "text": "Begin guardScript\r\nfloat QuestVar\r\nEnd"})
+        self.assertTrue(say(line(filters=between)))
+        self.assertFalse(say(line(filters=[select("Function", "", "Greater", 4,
+                                                  "FriendHit")])))
+        self.assertTrue(say(line(filters=[select("Function", "", "Equal", 4,
+                                                 "FriendHit")])))
+
+    def test_a_player_rank_with_no_player_faction_needs_a_speaker_faction(self) -> None:
+        """The player's rank is read in the speaker's own faction
+        (filter.cpp#testPlayer): a factionless speaker fails."""
+        say = self.actors.can_say
+        ranked = {"speaker_sex": "Any", "speaker_rank": -1, "player_rank": 0}
+        self.assertFalse(say(line(speaker_id="guard", data=ranked)))
+        self.assertTrue(say(line(speaker_id="trader", data=ranked)))
+
+    def test_a_weather_filter_fails_in_an_ordinary_interior(self) -> None:
+        """filter.cpp#testSelectStruct rejects a Weather condition outside
+        an exterior or a cell that behaves like one."""
+        weather = [select("Function", "", "Equal", 0, "Weather")]
+        self.actors.place([("Balmora, Guard Tower", "guard", True)])
+        self.assertFalse(self.actors.can_say(line(speaker_id="guard", filters=weather)))
+        self.actors.place([("Balmora, Guard Tower", "guard", False)])
+        self.assertTrue(self.actors.can_say(line(speaker_id="guard", filters=weather)))
+
     def test_a_function_a_creature_or_a_factionless_actor_fails(self) -> None:
         """SameRace, SameSex and Werewolf are false for a creature, and
         SameFaction for an actor with no faction, whatever the player
@@ -468,8 +509,8 @@ class SayTest(unittest.TestCase):
     def test_an_actor_says_a_line_only_where_a_reference_places_it(self) -> None:
         """Once the cells are known, an unplaced record says nothing, and the
         cell and NotCell filters test the cells its references stand in."""
-        self.actors.place([("Balmora, Guard Tower", "guard"), ("", "scamp"),
-                           ("Balmora, Guard Tower", "guard_sword")])
+        self.actors.place([("Balmora, Guard Tower", "guard", True), ("", "scamp", False),
+                           ("Balmora, Guard Tower", "guard_sword", True)])
         self.assertEqual(self.actors.placed, {"guard": {"balmora, guard tower"},
                                               "scamp": {""}})
         self.assertFalse(self.actors.can_say(line(speaker_class="Trader")))
@@ -504,6 +545,16 @@ class PossibleTest(unittest.TestCase):
         # A Redoran noble may answer it, or may not yet: both stay possible.
         noble = line(speaker_class="Noble")
         self.assertEqual([m[2] for m in side.possible(text, noble)], ["casa", "casa roja"])
+
+    def test_a_rival_with_a_disposition_hides_nothing(self) -> None:
+        """Below its disposition a response falls back to Info Refusal,
+        which may hold no answer (filter.cpp#Filter::list): the rival is
+        not always answered."""
+        side = self.side(line(data={"speaker_sex": "Any", "speaker_rank": -1,
+                                    "disposition": 50}))
+        self.assertEqual([m[2] for m in side.possible("La casa roja.",
+                                                      line(speaker_class="Guard"))],
+                         ["casa", "casa roja"])
 
     def test_a_rival_every_npc_answers_hides_the_shorter_topic(self) -> None:
         side = self.side(line())

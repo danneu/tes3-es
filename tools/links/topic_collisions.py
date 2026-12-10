@@ -119,8 +119,10 @@ SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_factio
                  "NotClass": "not_class", "NotRace": "not_race", "NotCell": "not_cell"}
 # The flags `speaker` sets from the select filters' comparisons
 # (`select_bars`): no state passes them, or only an NPC, or only an actor
-# with a faction.
-BAR_FIELDS = ("never", "npc_only", "faction_only")
+# with a faction, or only one outside an ordinary interior (a Weather
+# filter); and the locals no whole number passes, which an actor whose
+# script declares them short or long cannot pass.
+BAR_FIELDS = ("never", "npc_only", "faction_only", "weather", "whole_locals")
 SAYER_FIELDS = FILTER_FIELDS + tuple(SELECT_FIELDS.values()) + BAR_FIELDS
 # Joins the values of one select field (`speaker`).
 SEP = "\x1f"
@@ -133,15 +135,24 @@ BOOLEAN_FUNCTIONS = {"samesex", "samerace", "samefaction", "talkedtopc", "pcexpe
                      "alarmed", "detected", "attacked", "shouldattack", "werewolf",
                      "pcsex"}
 WHOLE_TYPES = {"Journal", "Item", "Dead"}
+# The functions whose value is a real number (SelectWrapper::getType
+# Type_Numeric); every other function's is whole.
+REAL_FUNCTIONS = {"pchealth", "pcmagicka", "pcfatigue", "pchealthpercent", "healthpercent"}
+# The range a function's value keeps to (filter.cpp#getSelectStructInteger).
+FUNCTION_RANGE = {"friendhit": (0, 4), "creaturetarget": (0, 2)}
+# A NotLocal comparison read as the Local one it negates.
+NEGATED = {"Equal": "NotEqual", "NotEqual": "Equal", "Greater": "LessEqual",
+           "GreaterEqual": "Less", "Less": "GreaterEqual", "LessEqual": "Greater"}
 # Functions false for a creature, whatever the player
 # (filter.cpp#getSelectStructBoolean), and false for an actor with no
 # faction (`getPrimaryFaction` is empty).
 NPC_FUNCTIONS = {"samesex", "samerace", "werewolf"}
 FACTION_FUNCTIONS = {"samefaction", "pcexpelled"}
 # The filter types `select_bars` reads as one variable compared with a
-# value. NotLocal passes an actor without the local, and the Not filters
-# ignore their comparison, so neither is one.
-COMPARED_TYPES = {"Function", "Global", "Local", "Journal", "Item", "Dead"}
+# value. NotLocal passes an actor without the local, so it counts only
+# beside a Local filter on the same local, which needs it declared; the
+# Not filters ignore their comparison.
+COMPARED_TYPES = {"Function", "Global", "Local", "NotLocal", "Journal", "Item", "Dead"}
 
 # The speaker_faction value that means "no faction" (ESM::DialInfo
 # mFactionLess), lowercased as `speaker` reads it.
@@ -184,10 +195,18 @@ def speaker(rec):
         out[slot] = SEP.join(sorted(names))
     out.update(select_bars(filters))
     player_rank = data.get("player_rank")
+    ranked = isinstance(player_rank, int) and player_rank >= 0
+    if ranked and not str(rec.get("player_faction") or "").strip():
+        # The player's rank in the speaker's own faction
+        # (filter.cpp#testPlayer): a speaker with none fails.
+        out["faction_only"] = "1"
+    # A response below its disposition falls back to Info Refusal, which
+    # may hold no answer for the speaker (filter.cpp#Filter::list).
+    disposition = data.get("disposition")
     out["always"] = "1" if (
         not filters and not any(out[f] for f in FILTER_FIELDS)
-        and not str(rec.get("player_faction") or "").strip()
-        and not (isinstance(player_rank, int) and player_rank >= 0)) else ""
+        and not str(rec.get("player_faction") or "").strip() and not ranked
+        and not (isinstance(disposition, int) and disposition > 0)) else ""
     return out
 
 
@@ -236,27 +255,45 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     records do not fix (a local, a global, the player) counts as reachable
     (`Actors`)."""
     groups: dict[tuple[str, str, str], list[tuple[str, float]]] = {}
+    negated: dict[str, list[tuple[str, float]]] = {}
     out = {f: "" for f in BAR_FIELDS}
     for select in filters:
         kind = str(select.get("filter_type") or "")
         if kind not in COMPARED_TYPES:
             continue
         function = str(select.get("function") or "").strip().lower()
+        if kind == "Function" and function == "weather":
+            out["weather"] = "1"
         value = (select.get("value") or {}).get("data")
         comparison = str(select.get("comparison") or "")
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             continue
         name = str(select.get("id") or "").strip().lower()
-        groups.setdefault((kind, function, name), []).append((comparison, float(value)))
+        if kind == "NotLocal":
+            negated.setdefault(name, []).append((NEGATED.get(comparison, ""), float(value)))
+            continue
+        groups.setdefault((kind, "" if kind == "Local" else function, name), []).append(
+            (comparison, float(value)))
         if kind == "Function" and not compare(comparison, 0, value):
             if function in NPC_FUNCTIONS:
                 out["npc_only"] = "1"
             if function in FACTION_FUNCTIONS:
                 out["faction_only"] = "1"
-    for (kind, function, _name), tests in groups.items():
+    whole_locals: set[str] = set()
+    for (kind, function, name), tests in groups.items():
+        if kind == "Local":
+            tests = tests + [t for t in negated.get(name, []) if t[0]]
+        low, high = FUNCTION_RANGE.get(function, (None, None)) if kind == "Function" else (
+            None, None)
+        if low is not None:
+            tests = tests + [("GreaterEqual", float(low)), ("LessEqual", float(high))]
         boolean = kind == "Function" and function in BOOLEAN_FUNCTIONS
-        if not satisfiable(tests, kind in WHOLE_TYPES, boolean):
+        whole = kind in WHOLE_TYPES or kind == "Function" and function not in REAL_FUNCTIONS
+        if not satisfiable(tests, whole, boolean):
             out["never"] = "1"
+        elif kind == "Local" and not satisfiable(tests, True, False):
+            whole_locals.add(name)
+    out["whole_locals"] = SEP.join(sorted(whole_locals))
     return out
 
 
@@ -335,6 +372,14 @@ def declared_locals(code: str) -> frozenset[str]:
                      if (m := LOCAL.match(raw.split(";", 1)[0])))
 
 
+def whole_locals(code: str) -> frozenset[str]:
+    """The locals a script's text declares short or long, lowercased: they
+    hold whole numbers only."""
+    return frozenset(m.group(1).lower() for raw in code.splitlines()
+                     if (m := LOCAL.match(raw.split(";", 1)[0]))
+                     and not raw.strip().lower().startswith("float"))
+
+
 class Actors:
     """The speakers a game holds, as the speaker tests read them: each NPC
     record's facts, the creature ids, each actor's script and the locals
@@ -360,6 +405,7 @@ class Actors:
         self.npc_script: dict[str, str] = {}
         self.creature_script: dict[str, str] = {}
         self.script_locals: dict[str, frozenset[str]] = {}
+        self.script_whole: dict[str, frozenset[str]] = {}
         self.script_calls: dict[str, Calls] = {}
         # Each dialogue result's calls, by (speaker id, speaker faction),
         # either "" when the line does not filter on it.
@@ -367,6 +413,9 @@ class Actors:
         # Actor id -> the cells (lowercased names) it stands in; None until
         # `place` runs, when no placement is tested.
         self.placed: dict[str, set[str]] | None = None
+        # The placed cells that are ordinary interiors, where every Weather
+        # filter fails (filter.cpp#testSelectStruct).
+        self.indoor: set[str] = set()
         self._rising: tuple[set[str], set[str], bool] | None = None
         self._profiles: set[Actor] | None = None
         self._groups: dict[Actor, list[str]] | None = None
@@ -384,6 +433,8 @@ class Actors:
         out.npcs, out.creatures = dict(self.npcs), set(self.creatures)
         out.npc_script, out.creature_script = dict(self.npc_script), dict(self.creature_script)
         out.script_locals, out.script_calls = dict(self.script_locals), dict(self.script_calls)
+        out.script_whole = dict(self.script_whole)
+        out.indoor = set(self.indoor)
         out.result_calls = {k: list(v) for k, v in self.result_calls.items()}
         out.placed = None if self.placed is None else dict(self.placed)
         return out
@@ -424,10 +475,12 @@ class Actors:
         elif kind == "Script":
             self.script_calls.pop(key, None)
             self.script_locals.pop(key, None)
+            self.script_whole.pop(key, None)
             if not gone:
                 text = str(rec.get("text") or "")
                 self.script_calls[key] = calls(text)
                 self.script_locals[key] = declared_locals(text)
+                self.script_whole[key] = whole_locals(text)
         elif kind == "DialogueInfo" and not gone:
             found = calls(str(rec.get("script_text") or ""))
             if found.raised or found.raises_self or found.starts_self or found.starts_on:
@@ -438,18 +491,22 @@ class Actors:
             return
         self._changed()
 
-    def place(self, refs: Iterable[tuple[str, str]]) -> None:
-        """Take the game's placed references, (cell name, reference id) of
-        each live one, after every record is added: the cells each NPC and
-        creature stands in, which `can_say` reads. An actor no reference
-        places (a record another project places, one only a script or a
-        levelled list brings) says nothing here."""
+    def place(self, refs: Iterable[tuple[str, str, bool]]) -> None:
+        """Take the game's placed references, (cell name, reference id,
+        whether the cell is an ordinary interior) of each live one, after
+        every record is added: the cells each NPC and creature stands in,
+        which `can_say` reads. An actor no reference places (a record
+        another project places, one only a script or a levelled list
+        brings) says nothing here."""
         placed: dict[str, set[str]] = {}
-        for cell, rid in refs:
+        indoor: set[str] = set()
+        for cell, rid, inside in refs:
             key = rid.strip().lower()
             if key in self.npcs or key in self.creatures:
                 placed.setdefault(key, set()).add(cell.strip().lower())
-        self.placed = placed
+                if inside:
+                    indoor.add(cell.strip().lower())
+        self.placed, self.indoor = placed, indoor
         self._changed()
 
     def _changed(self) -> None:
@@ -557,10 +614,14 @@ class Actors:
         wanted = split(who.get("locals", ""))
         if wanted and not wanted <= self.script_locals.get(script, frozenset()):
             return False
+        if split(who.get("whole_locals", "")) & self.script_whole.get(script, frozenset()):
+            return False
         if self.placed is None:
             return True
         cell, banned = who.get("speaker_cell", ""), split(who.get("not_cell", ""))
+        outside = bool(who.get("weather"))
         return any(name.startswith(cell) and not any(name.startswith(b) for b in banned)
+                   and not (outside and name in self.indoor)
                    for name in self.placed.get(key, ()))
 
     def witness(self, a: dict[str, str], b: dict[str, str]) -> bool:

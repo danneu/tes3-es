@@ -483,11 +483,13 @@ def world_files(layer: str) -> list["merge.File"]:
     return out
 
 
-def placements(files: list["merge.File"]) -> list[tuple[str, str]] | None:
-    """(cell name, reference id) of each live reference of the game the
-    content files load, as the engine merges cells
-    (tools/mods/merge.py#load_cells) and names them: an unnamed exterior
-    by its region's name (apps/openmw/mwworld/worldimp.cpp#World::getCellName).
+def placements(files: list["merge.File"]) -> list[tuple[str, str, bool]] | None:
+    """(cell name, reference id, whether the cell is an ordinary interior)
+    of each live reference of the game the content files load, as the
+    engine merges cells (tools/mods/merge.py#load_cells) and names them: an
+    unnamed exterior by its region's name
+    (apps/openmw/mwworld/worldimp.cpp#World::getCellName). An interior that
+    behaves like an exterior is none (`Actors.indoor`).
     None for a game with no cell (a test fixture), whose actors go
     unplaced (`Actors.place`)."""
     from tools.mods import merge  # noqa: E402
@@ -499,11 +501,14 @@ def placements(files: list["merge.File"]) -> list[tuple[str, str]] | None:
             if rec.get("type") == "Region":
                 regions[engine_fold(str(rec.get("id") or ""))] = str(rec.get("name") or "")
     cells = merge.load_cells(files)
-    out: list[tuple[str, str]] = []
+    out: list[tuple[str, str, bool]] = []
     for cell in cells.cells.values():
         name = str(cell.record.get("name") or "") or regions.get(
             engine_fold(str(cell.record.get("region") or "")), "")
-        out += [(name, str(ref.record.get("id") or "")) for ref in cell.live().values()]
+        flags = str((cell.record.get("data") or {}).get("flags") or "").upper()
+        inside = "IS_INTERIOR" in flags and "LIKE_EXTERIOR" not in flags
+        out += [(name, str(ref.record.get("id") or ""), inside)
+                for ref in cell.live().values()]
     return out
 
 
@@ -2154,6 +2159,12 @@ def descendants(layer: str) -> list[str]:
     return sorted(out, key=lambda name: len(layout.ancestry(name)))
 
 
+def foreign_map(layer: str, map_path: str) -> bool:
+    """Whether `map_path` is not the layer's own links.tsv, the file every
+    game that judges its rows reads (`mod_problems`, `needed_below`)."""
+    return os.path.realpath(map_path) != os.path.realpath(default_map(layer))
+
+
 def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[str],
                en: list[str], registry: "Registry | None", log: str | None) -> int:
     """`prune` of one layer: the rows its check proves needless
@@ -2163,6 +2174,13 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
     row are stale (`mod_problems`), so they go too. Prints the deleted rows
     by kind and every unreachable or stale problem left."""
     pruned: list[Pruned] = []
+    if (is_mod or descendants(layer)) and foreign_map(layer, map_path):
+        # The games that judge the rows read the layer's own file
+        # (`mod_problems`, `needed_below`): another file's rows would be
+        # deleted on that file's evidence.
+        print(f"linkmap prune: --map must be {layer}'s own links.tsv: its games read "
+              "that file", file=sys.stderr)
+        return 2
     if is_mod:
         problems, manifest, own = mod_problems(layer)
     else:
@@ -2254,6 +2272,10 @@ def main(argv: list[str]) -> int:
     if args.command == "check":
         out = args.out or os.path.join(reports, "check.tsv")
         if is_mod:
+            if foreign_map(layer, args.map):
+                print(f"linkmap: {layer}'s check reads its own links.tsv; --map names "
+                      "another file", file=sys.stderr)
+                return 2
             problems, rows = mod_check(layer, out)
         else:
             problems, _tree, manifest = run_check(args.aligned, src, args.en,
