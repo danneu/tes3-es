@@ -50145,6 +50145,59 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "beastfolk.people",
+      "english": {
+        "canonical": "beastfolk",
+        "aliases": [
+          "beast folk"
+        ],
+        "inflections": [],
+        "sense": "The beast races as peoples: Argonians, Khajiit and kin."
+      },
+      "spanish": {
+        "preferred": "pueblos bestia",
+        "inflections": [
+          "pueblo bestia"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "beastfolk",
+          "beast folk"
+        ],
+        "forward_spanish_forms": [
+          "pueblos bestia",
+          "pueblo bestia"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 sweep call): \"pueblos bestia\" for beastfolk; \"beast races\" stays \"razas bestia\" and \"beastmen\" \"hombres bestia\". It holds in every layer, core included (owner, 2026-12-09).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "razas bestia",
+          "reason": "kept for English \"beast races\""
+        },
+        {
+          "form": "gente bestia",
+          "reason": "reads as a crowd, not peoples"
+        },
+        {
+          "form": "hombres bestia",
+          "reason": "kept for English \"beastmen\""
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
