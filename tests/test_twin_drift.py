@@ -970,6 +970,28 @@ class FormatTwinTests(unittest.TestCase):
             {"1": "a", "2": "a", "3": "b"})
         self.assertEqual(found, [])
 
+    # Core reuses this info id in Ascenso and two join topics (TOOL-0796).
+    REUSED = "4019180222525518104"
+
+    def test_an_id_reused_in_another_topic_reads_only_its_own_line(self) -> None:
+        # Identical English in one topic is no format group, whatever the
+        # reused id says in another topic.
+        found = self.groups(
+            row(self.REUSED, "Ready?", "¿Listo?", "Ascenso")
+            + row("2", "Ready?", "¿Preparado?", "Ascenso")
+            + row(self.REUSED, "Welcome.", "Bienvenido.", "unirte"),
+            {})
+        self.assertEqual(found, [])
+
+    def test_a_group_with_a_reused_id_shows_its_own_text(self) -> None:
+        found = self.groups(
+            row(self.REUSED, "Ready?", "¿Listo?", "Ascenso")
+            + row("2", "ready!", "¿Preparado?", "Ascenso")
+            + row(self.REUSED, "Welcome.", "Bienvenido.", "unirte"),
+            {})
+        self.assertEqual(found, [("spoken", (
+            "Ascenso", "Ready?", {"¿Listo?": [self.REUSED], "¿Preparado?": ["2"]}))])
+
 
 if __name__ == "__main__":
     unittest.main()

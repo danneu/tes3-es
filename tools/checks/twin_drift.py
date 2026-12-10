@@ -730,11 +730,15 @@ def voice_topics(files: Files) -> set[str]:
 
 Group = tuple[str, str, dict[str, list[str]]]
 Table = dict[tuple[str, str], dict[str, list[str]]]
+# A frame line's English and its Spanish as stored, keyed by its group key,
+# its variant and its lower id: an id a mod reuses across topics (TOOL-0787)
+# is a different line in each, so an id alone would read another topic's.
+Lines = dict[tuple[tuple[str, str], str, str], tuple[str, str]]
 
 
 def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
             speakerless: bool, slots: Frame | None = None,
-            english: dict[str, str] | None = None
+            english: Lines | None = None
             ) -> tuple[Table, set[tuple[str, str]], set[str]]:
     """The Spanish variants of each group, the groups with a line outside a
     Voice topic, and the lower ids aligned as sex copies. A speaker group
@@ -743,8 +747,9 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
 
     With `slots` (a Frame), a group is a frame: its English is
     `slots.frame` of the line's, a line with none is left out, and its
-    Spanish is `slots.mask` of the line's; `english` then gets each lower
-    id's English line, which tells the frame's lines apart.
+    Spanish is `slots.mask` of the line's; `english` then gets each
+    line's English, which tells the frame's lines apart, and its stored
+    Spanish (Lines).
 
     A line is grouped by the text the player sees (markers.shown), so twins
     that differ only by a link marker (a Topic twin's "@forastera#", a Voice
@@ -761,6 +766,7 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
             continue
         # A line translates what its recording says (tools/tree/said.py).
         en, es = " ".join(said_english(row).split()), row["es"].strip()
+        line_en, stored = en, es
         if "@" in es:  # a substring test first: few lines hold a marker
             es = markers.shown(es)
         speaker = who.get(engine_fold(row["id"]), "")
@@ -770,8 +776,6 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
             frame = slots.frame(en)
             if frame is None:
                 continue
-            if english is not None:
-                english[engine_fold(row["id"])] = en
             en, es = frame, slots.mask(es)
         who_key = row["topic"] if speakerless else speaker
         if row["match"] == align.MATCH_PLAYER_SEX_COPY:
@@ -788,6 +792,8 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
         ids = table[key][es]
         if row["id"] not in ids:
             ids.append(row["id"])
+            if slots is not None and english is not None:
+                english[(key, es, engine_fold(row["id"]))] = (line_en, stored)
     # The female twin of a speaker-sex copy is a speaker-sex copy too
     # (the chain Mm, MmF, Fm, FmF): its halves may differ by speaker.
     copies |= {i for i in twins if i[:-len(align.TWIN_SUFFIX)] in copies}
@@ -856,8 +862,8 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                  frame: Frame, faction: dict[str, str] | None = None,
                  sex: dict[str, str] | None = None, words: SexWords | None = None,
                  speakerless: bool | None = None, splits: Splits | None = None
-                 ) -> list[tuple[str, Group, dict[str, str]]]:
-    """(kind, (who, frame, {masked Spanish: [ids]}), English by lower id)
+                 ) -> list[tuple[str, Group, Lines]]:
+    """(kind, (who, frame, {masked Spanish: [ids]}), its lines' text)
     for every frame whose lines differ other than on purpose; kind is a key
     of RACE_KINDS, and who the speaker or the Spanish topic, as in the other
     groups. A frame of one English line is left out: identical English is
@@ -865,13 +871,14 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
     `speakerless` True or False keeps only the lines without or with a
     speaker; None takes both. `splits` is as `drifting` reads it, each
     sentence masked as the frame masks a line."""
-    out: list[tuple[str, Group, dict[str, str]]] = []
+    out: list[tuple[str, Group, Lines]] = []
     for speakerless in ((False, True) if speakerless is None else (speakerless,)):
-        english: dict[str, str] = {}
+        english: Lines = {}
         table, spoken, copies = collect(rows, who, voices, speakerless, frame, english)
         for key, variants in table.items():
             voice = key not in spoken
-            lines = {english[engine_fold(i)] for ids in variants.values() for i in ids}
+            lines = {english[(key, es, engine_fold(i))][0]
+                     for es, ids in variants.items() for i in ids}
             if len(variants) > 1 and len(lines) > 1 and not deliberate(
                     key[1], variants, voice, faction, sex, copies, words, splits,
                     frame.mask):
@@ -925,15 +932,15 @@ def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
     differs in words. A group shows its most common English line, and each
     variant as the Spanish of its first line, so a report and a keep row
     read as the game does."""
-    spanish = {engine_fold(row["id"]): row["es"].strip() for row in rows
-               if row["type"] == "DialogueInfo" and row["field"] == "text"}
     out: list[tuple[str, Group]] = []
-    for kind, (key, _frame, variants), english in frame_groups(
+    for kind, (who_key, frame, variants), text in frame_groups(
             rows, who, voices, FormatFrame(), faction, sex, words, speakerless, splits):
-        lines = Counter(english[engine_fold(i)] for ids in variants.values() for i in ids)
+        key = (who_key, frame)
+        lines = Counter(text[(key, es, engine_fold(i))][0]
+                        for es, ids in variants.items() for i in ids)
         shown_en = min(lines, key=lambda line: (-lines[line], line))
-        out.append((kind, (key, shown_en, {spanish[engine_fold(ids[0])]: ids
-                                           for ids in variants.values()})))
+        out.append((kind, (who_key, shown_en, {text[(key, es, engine_fold(ids[0]))][1]: ids
+                                               for es, ids in variants.items()})))
     return sorted(out, key=lambda g: (g[1][0], g[1][1]))
 
 

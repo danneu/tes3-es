@@ -2716,6 +2716,14 @@ Why: Tamriel Rebuilt reuses info ids across topics, so the id alone gave copies 
 
 Rejected: keying the English by id alone.
 
+## TOOL-0796. A frame group reads each line's own text, not its id's (2026-12-10, extends TOOL-0787)
+
+Rule: `tools/checks/twin_drift.py#collect` keeps a frame line's English and stored Spanish under its group, its variant and its id (`Lines`), and `frame_groups` and `format_groups` read them from there, so an id reused across topics reads only its own topic's line.
+
+Why: core reuses info ids across topics (4019180222525518104 in Ascenso and two join topics). Keyed by id alone, the last row read won: a format group counted another topic's English, so identical English in one topic was reported, and it showed that topic's Spanish. Tamriel_Data needed two keep rows for groups that were not drift.
+
+Rejected: keep rows for the false groups (they hide the error and depend on row order); keying by (topic, id), which still mixes a speaker group's lines when one speaker says a reused id in two topics.
+
 ## TOOL-0792. The build keeps a BSA its note vouches for (2026-12-10)
 
 Rule: `just bsa` packs again only when the note beside the archive (`tools/build/bsa.py#NOTE`) no longer holds: its digest of the packed files' working-tree bytes by path, the archive tool, `tools/build/bsa.py` and `tools/build/outputs.py`, or its digest of the archive. The packed folders are `tools/checks/cache.py#PACKED`, which the check cache declares as the build's inputs. A rebuild stages by hard link in a `mkdtemp` folder and removes it.
