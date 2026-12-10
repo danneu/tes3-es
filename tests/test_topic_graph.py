@@ -257,6 +257,21 @@ class CompatibleTest(unittest.TestCase):
             self.assertTrue(topic_collisions.compatible(filters("member"), resp,
                                                         actors=actors), starter)
 
+    def test_a_generic_result_raises_only_the_faction_it_picks(self) -> None:
+        """A result with no speaker id runs on whoever says it, so it raises
+        only an NPC its faction filter admits; without one, anyone."""
+        resp = filters(faction="T_Mw_JaNattaSyndicate", rank=9)
+        promote = {"type": "Script", "id": "promote", "flags": "", "text": "RaiseRank"}
+        for faction, raises in (("Temple", False), ("T_Mw_JaNattaSyndicate", True),
+                                ("", True)):
+            actors = topic_collisions.Actors()
+            actors.add(npc("member", "T_Mw_JaNattaSyndicate", 3))
+            actors.add(promote)
+            actors.add({"type": "DialogueInfo", "id": "i", "flags": "",
+                        "speaker_faction": faction, "script_text": 'StartScript "promote"'})
+            self.assertEqual(topic_collisions.compatible(filters("member"), resp,
+                                                         actors=actors), raises, faction)
+
     def test_pcraiserank_and_a_comment_raise_no_one(self) -> None:
         self.assertEqual(topic_collisions.raise_targets(
             "PCRaiseRank\n; RaiseRank\n\"x\"->PCRaiseRank"), ([], False))

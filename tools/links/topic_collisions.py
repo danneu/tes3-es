@@ -268,12 +268,13 @@ class Actors:
         self.creature_script: dict[str, str] = {}
         self.script_locals: dict[str, frozenset[str]] = {}
         self.script_calls: dict[str, Calls] = {}
-        # Each dialogue result's calls, by its speaker id ("" for any).
-        self.result_calls: dict[str, list[Calls]] = {}
+        # Each dialogue result's calls, by (speaker id, speaker faction),
+        # either "" when the line does not filter on it.
+        self.result_calls: dict[tuple[str, str], list[Calls]] = {}
         # Actor id -> the cells (lowercased names) it stands in; None until
         # `place` runs, when no placement is tested.
         self.placed: dict[str, set[str]] | None = None
-        self._rising: tuple[set[str], bool] | None = None
+        self._rising: tuple[set[str], set[str], bool] | None = None
         self._profiles: set[Actor] | None = None
         self._groups: dict[Actor, list[str]] | None = None
         self._witness: dict[tuple[str, ...], bool] = {}
@@ -338,7 +339,8 @@ class Actors:
             found = calls(str(rec.get("script_text") or ""))
             if found.raised or found.raises_self or found.starts_self or found.starts_on:
                 who = str(rec.get("speaker_id") or "").strip().lower()
-                self.result_calls.setdefault(who, []).append(found)
+                faction = str(rec.get("speaker_faction") or "").strip().lower()
+                self.result_calls.setdefault((who, faction), []).append(found)
         else:
             return
         self._changed()
@@ -364,12 +366,15 @@ class Actors:
         self._witness.clear()
         self._say.clear()
 
-    def rising(self) -> tuple[set[str], bool]:
-        """(the ids a script or result can raise in rank, whether a generic
-        result can raise any speaker). A script raises its own actor when
-        it holds a bare RaiseRank or a bare StartScript of a script that
-        does; it raises an actor it is the local script of, that an
-        `id->StartScript` runs it on, or that a result starts it on."""
+    def rising(self) -> tuple[set[str], set[str], bool]:
+        """(the ids a script or result can raise in rank, the factions whose
+        every member a result can raise, whether a result can raise any
+        speaker). A script raises its own actor when it holds a bare
+        RaiseRank or a bare StartScript of a script that does; it raises an
+        actor it is the local script of, that an `id->StartScript` runs it
+        on, or that a result starts it on. A result raises its speaker: the
+        id it names, else any member of the faction it names, else
+        anyone."""
         if self._rising is not None:
             return self._rising
         selfish = {name for name, c in self.script_calls.items() if c.raises_self}
@@ -381,22 +386,25 @@ class Actors:
                     selfish.add(name)
                     grown = True
         raised: set[str] = set()
+        factions: set[str] = set()
         anyone = False
         every = [("", c) for c in self.script_calls.values()] + [
-            (who, c) for who, found in self.result_calls.items() for c in found]
-        for who, c in every:
+            (who, c) for (who, _f), found in self.result_calls.items() for c in found]
+        for _who, c in every:
             raised.update(c.raised)
             raised.update(target for target, name in c.starts_on if name in selfish)
-        for who, found in self.result_calls.items():
+        for (who, faction), found in self.result_calls.items():
             if any(c.raises_self or c.starts_self & selfish for c in found):
                 if who:
                     raised.add(who)
+                elif faction:
+                    factions.add(faction)
                 else:
                     anyone = True
         for key, script in self.npc_script.items():
             if script in selfish:
                 raised.add(key)
-        self._rising = (raised, anyone)
+        self._rising = (raised, factions, anyone)
         return self._rising
 
     def npc(self, key: str) -> Actor | None:
@@ -408,8 +416,9 @@ class Actors:
         return npc
 
     def can_rise(self, key: str) -> bool:
-        raised, anyone = self.rising()
-        return anyone or key in raised
+        raised, factions, anyone = self.rising()
+        npc = self.npcs.get(key)
+        return anyone or key in raised or (npc is not None and npc.faction in factions)
 
     def can_say(self, who: dict[str, str]) -> bool:
         """Whether some actor of the game, as its records prove it, passes
