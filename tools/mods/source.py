@@ -615,10 +615,10 @@ def find(root: Path, name: str) -> Path | None:
 
 def fetch_download(layout: Tree, layer: str, download: Path, readme: Path | None) -> int:
     """Fetch the plugin from a whole download (an archive or an unpacked
-    folder), then place every file beside it, its data folder, so a test
-    install (`tools/build/playtest.py`) has the mod's meshes and textures.
-    The pin names the plugin and the readme, wherever the download keeps
-    them."""
+    folder) and every file beside it, its data folder, so a test install
+    (`tools/build/playtest.py`) has the mod's meshes and textures. The pin
+    names the plugin and the readme, wherever the download keeps them; the
+    plugin and the pin's other files are checked before anything is placed."""
     pin = pin_of(layout, layer)
     scratch_parent = layout.tmp(layer)
     scratch_parent.mkdir(parents=True, exist_ok=True)
@@ -633,16 +633,28 @@ def fetch_download(layout: Tree, layer: str, download: Path, readme: Path | None
             return 1
         if readme is None and pin.readme:
             readme = find(root, pin.readme)
-        status = fetch(layout, layer, plugin, readme)
-        if status:
-            return status
         data = plugin.parent
+        if file_sha(plugin) != pin.sha256:
+            return fetch(layout, layer, plugin, readme)  # names what changed, places nothing
+        # The pin's other files are checked in the download before any is
+        # placed, so a wrong one never replaces the pinned one.
+        for name, want in pin.files.items():
+            found = data / name
+            if not found.is_file() or file_sha(found) != want:
+                print(f'fetch: {name} of the download is '
+                      + ('missing' if not found.is_file() else 'not the pinned one')
+                      + '; nothing placed; a new version needs a new pin '
+                      '(`python3 -m tools.mods.source pin`)', file=sys.stderr)
+                return 1
         home = layout.source(layer)
         files = [p for p in data.rglob('*') if p.is_file() and p != plugin]
         for path in files:
             target = home / path.relative_to(data)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
+        status = fetch(layout, layer, plugin, readme)
+        if status:
+            return status
     print(f'fetch: {len(files)} more files of the download placed in '
           f'{home.relative_to(layout.root)}/')
     return 0

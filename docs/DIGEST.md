@@ -231,7 +231,7 @@ cites.
 - Engine UI strings, in the l10n `es.yaml` files, take common Spanish software-menu forms, exempt from the plugins' LatAm target; file location draws the line. (DEC-0145)
 - A malformed l10n file drops its context to English. `just l10n` checks the files against the pinned en.yaml; `just spell` and `lint` read their values, `variety` does not. (DEC-0145)
 - A GMST-covered l10n key copies its GameSetting's Spanish, others take sentence case; other renderings are DEC-0147's. `sDifficulty`, `sEasy` and `sHard` must exist as GameSettings, else OpenMW shows English. (DEC-0145, DEC-0147)
-- A mod's Lua `l10n/<Context>/en.yaml` joins its pin's `[files]`; the mod layer's build fails, draft too, when its `es.yaml` misses, adds or reorders a key or changes a placeholder; the folder ships it loose and `lint` reads the mod's English. (TOOL-0774)
+- A mod's Lua `l10n/<Context>/en.yaml` joins its pin's `[files]`; the mod layer's build fails, draft too, when its `es.yaml` misses, adds or reorders a key or changes or renames a placeholder; the folder ships it loose and `lint` reads the mod's English. (TOOL-0774)
 - GameSetting strings take sentence case, a sentence ending in a period; `sKeyName_*` and the start-cell settings are kept; `sDefaultCellname` shows as "Tierra salvaje". (DEC-0184, DEC-0499)
 - Persuasion and refusal titles ("s" + topic id) are Spanish. (DEC-0178)
 - Engine-read values: `sMagicCreature01-03ID` and sMagicFabricantID keep creature ids; sLevelUpMenu1 is "Has subido al nivel", no trailing space. Summon effects say "Invocar"/"Llamar". (DEC-0200)

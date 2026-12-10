@@ -10,7 +10,8 @@ The English is the mod's own catalog, which joins the pin
 (tools/mods/source.py#catalogs), so a catalog whose bytes changed fails
 as a changed plugin does. `problems` holds each Spanish catalog to its
 pinned English as `tools/checks/l10n_check.py` holds core's to OpenMW's:
-the same keys in the same order and the same placeholders. A pinned
+the same keys in the same order and the same placeholders, each argument
+under its English name (`argued`). A pinned
 context with no Spanish catalog, and a Spanish catalog with no pinned
 English, are problems too. The build runs it and fails on an error, a
 draft's too (tools/mods/generate.py#build); a warning, such as a value
@@ -52,9 +53,19 @@ def problems(layout: Tree, layer: str) -> list[l10n_check.Problem]:
             f'the pin holds no English catalog of {context} (pin it with '
             f'`python3 -m tools.mods.source pin --with l10n/{context}/en.yaml`)'))
     for context in sorted(ours.keys() & english.keys()):
-        out += l10n_check.check_file(str(ours[context]), str(english[context].parent.parent),
-                                     None, {})
+        out += [argued(problem) for problem in l10n_check.check_file(
+            str(ours[context]), str(english[context].parent.parent), None, {})]
     return out
+
+
+def argued(problem: l10n_check.Problem) -> l10n_check.Problem:
+    """An argument named otherwise than in the English as an error: the
+    mod's script supplies only the English names, so the value would show
+    the bare name. Core's `l10n` only warns, for a deliberate swap such as
+    German's date argument."""
+    if problem.kind != 'argument':
+        return problem
+    return problem._replace(kind='placeholder', detail=f'an argument is renamed: {problem.detail}')
 
 
 def lines(layout: Tree, found: list[l10n_check.Problem]) -> list[str]:

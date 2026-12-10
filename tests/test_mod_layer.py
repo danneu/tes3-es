@@ -2155,13 +2155,37 @@ class CatalogTests(Fixture):
         problems = {(Path(p.path).parent.name, p.key, p.kind)
                     for p in catalogs.problems(self.tree, 'ed')}
         self.assertEqual(problems, {('Ctx', 'Bye', 'missing'), ('Ctx', 'Adios', 'extra'),
-                                    ('Ctx', 'Hello', 'argument'), ('Other', '', 'extra')})
+                                    ('Ctx', 'Hello', 'placeholder'), ('Other', '', 'extra')})
         self.assertEqual(self.build()[0], 1)
         (self.tree.place('ed', 'l10n') / 'Other' / 'es.yaml').unlink()
+        # A renamed argument alone fails: the script supplies only `name`.
+        self.spanish('Hello: "Hola, {nombre}"\nBye: "Bye"\n')
+        code, err = self.build()
+        self.assertEqual(code, 1)
+        self.assertIn('Hello: placeholder: an argument is renamed', err)
         self.spanish('Hello: "Hola, {name}"\nBye: "Bye"\n')
         code, err = self.build()
         self.assertEqual(code, 0, err)
         self.assertIn('Bye: english: identical to the English', err)
+
+    def test_a_download_places_its_pinned_catalog_and_refuses_another(self) -> None:
+        # The catalog is checked in the download, before anything is placed.
+        self.make()
+        catalog = self.pin_catalog()
+        plugin = self.tree.source('ed') / fx.MOD
+        folder = self.root / 'download' / 'Data'
+        write(folder / self.CATALOG, self.ENGLISH + 'New: "New"\n')
+        shutil.copyfile(plugin, folder / fx.MOD)
+        shutil.rmtree(self.tree.source('ed'))
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(mod_source_lib.fetch(self.tree, 'ed', folder.parent, None), 1)
+        self.assertIn('l10n/Ctx/en.yaml of the download is not the pinned one', err.getvalue())
+        self.assertFalse(self.tree.source('ed').exists())
+        write(folder / self.CATALOG, self.ENGLISH)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(mod_source_lib.fetch(self.tree, 'ed', folder.parent, None), 0)
+        self.assertEqual(catalog.read_text(encoding='utf-8'), self.ENGLISH)
+        self.assertEqual(mod_source.problems(self.tree, 'ed')[0], [])
 
     def test_lint_pairs_a_catalog_key_with_the_mods_own_english(self) -> None:
         # FU18: not OpenMW's catalogs, which hold no mod context.

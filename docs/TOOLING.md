@@ -2583,7 +2583,7 @@ Rejected: keep rows for them (TOOL-0505); skipping on any occurrence in the Engl
 
 ## TOOL-0774. A mod's Lua catalogs join its pin, and the build checks the Spanish against them (2026-12-10, extends TOOL-0480)
 
-Rule: a mod layer's pin lists in `[files]` each other English file the layer translates, by its data path and sha256 (`pin --with`). `tools/mods/source.py#located` checks them as it checks the plugin. The build first checks each `l10n/<Context>/es.yaml` against the pinned `en.yaml`: keys, their order and placeholders. A missing Spanish catalog or an unpinned one fails too, a draft included (`tools/mods/catalogs.py`). The release folder ships the catalogs loose, and `lint` pairs their keys with the mod's English.
+Rule: a mod layer's pin lists in `[files]` each other English file the layer translates, by its data path and sha256 (`pin --with`). `tools/mods/source.py#located` checks them as it checks the plugin. The build first checks each `l10n/<Context>/es.yaml` against the pinned `en.yaml`: keys, their order, placeholders and argument names. A missing Spanish catalog or an unpinned one fails too, a draft included (`tools/mods/catalogs.py`). The release folder ships the catalogs loose, and `lint` pairs their keys with the mod's English.
 
 Why: plan/261126-1044/D11. TR 26.11.19 changed only such files (F17), so a pin of the plugin alone would have missed it. A bad catalog makes OpenMW drop its whole context back to English.
 

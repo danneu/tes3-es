@@ -96,8 +96,8 @@ def profile(layout: Tree, user_cfg: str, out: Path) -> str:
     lines += fallback.lines(layout.path(core.id, 'ini-built'), layout.path(core.id, 'font'))
     for layer in mods:
         # The layer's own clips, on paths only its lines play
-        # (plan/261103-1304/D6).
-        if layout.place(layer.id, 'audio').is_dir():
+        # (plan/261103-1304/D6), and its Lua catalogs (plan/261126-1044/D11).
+        if any(layout.place(layer.id, part).is_dir() for part in ('audio', 'l10n')):
             lines.append(f'data={quoted(layout.place(layer.id, "assets"))}')
         lines.append(f'data={quoted(layout.out(layer.id))}')
         lines += [f'content={name}' for name in layout.shipped(layer.id)]

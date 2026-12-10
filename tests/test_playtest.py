@@ -66,7 +66,8 @@ class ProfileTests(unittest.TestCase):
                             f'data="{layout.out(core.id)}"']
                          + [line for m in mods for line in (
                              [f'data="{layout.place(m.id, "assets")}"']
-                             if layout.place(m.id, 'audio').is_dir() else []
+                             if any(layout.place(m.id, part).is_dir()
+                                for part in ('audio', 'l10n')) else []
                          ) + [f'data="{layout.out(m.id)}"']])
         # Each English mod loads before core, the player's own line of it
         # dropped, and its Spanish plugin on it (plan/261111-1152/D1), each
