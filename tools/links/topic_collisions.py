@@ -144,6 +144,9 @@ BOOLEAN_FUNCTIONS = {"samesex", "samerace", "samefaction", "talkedtopc", "pcexpe
                      "alarmed", "detected", "attacked", "shouldattack", "werewolf",
                      "pcsex"}
 WHOLE_TYPES = {"Journal", "Item", "Dead"}
+# A count of items or of the dead, or a journal index, is 0 or more
+# (ContainerStore::count sums stack sizes).
+COUNT_TYPES = WHOLE_TYPES
 # The functions whose value is a real number (filter.cpp#testSelectStructNumeric
 # casts the health percentages to whole numbers); every other function's is
 # whole.
@@ -230,6 +233,11 @@ def speaker(rec):
             out["never"] = "1"
     # A response below its disposition falls back to Info Refusal, which
     # may hold no answer for the speaker (filter.cpp#Filter::list).
+    # "sole": nothing but the speaker id restricts the response.
+    out["sole"] = "1" if (
+        not filters and not any(out[f] for f in FILTER_FIELDS if f != "speaker_id")
+        and not str(rec.get("player_faction") or "").strip() and not ranked
+        and not (isinstance(disposition, int) and disposition > 0)) else ""
     out["always"] = "1" if (
         not filters and not any(out[f] for f in FILTER_FIELDS)
         and not str(rec.get("player_faction") or "").strip() and not ranked
@@ -333,6 +341,8 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
             continue
         low, high = FUNCTION_RANGE.get(function, (None, None)) if kind == "Function" else (
             None, None)
+        if kind in COUNT_TYPES:
+            low, high = 0, float("inf")
         if low is not None:
             tests = tests + [("GreaterEqual", float(low))] + (
                 [("LessEqual", float(high))] if high != float("inf") else [])

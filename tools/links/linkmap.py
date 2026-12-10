@@ -254,6 +254,12 @@ class Manifest:
 
 # --- the tree, through topic_graph's engine model -------------------------------
 
+# The player's name in a response (%PCName, ^PCName;
+# components/interpreter/defines.cpp): the player chooses it, so the
+# window can link any topic there (`View.free`).
+FREE_NAME = re.compile(r"[%^]pcname", re.I)
+
+
 @dataclass
 class View:
     """One spoken Spanish line (one plugin copy) and what links in it."""
@@ -273,6 +279,16 @@ class View:
     @property
     def where(self) -> str:
         return self.line.id + ("@" + self.dialogue if self.dialogue else "")
+
+    @property
+    def free(self) -> bool:
+        """Whether the Spanish text puts the player's name in (`FREE_NAME`):
+        every row on it may be in use."""
+        return bool(FREE_NAME.search(self.line.text))
+
+    @property
+    def en_free(self) -> bool:
+        return self.en_text is not None and bool(FREE_NAME.search(self.en_text))
 
 
 @dataclass
@@ -299,7 +315,7 @@ class Tree:
         that answer it have their Spanish (`waiting`). Only a declared link
         asks the second: the game links what it links today, so an
         undeclared link waits for the line that makes it."""
-        return topic in view.maybe or (
+        return topic in view.maybe or view.free or (
             self.waiting is not None and topic in spanish_links(view.line, self.waiting,
                                                                 possible=True))
 
@@ -728,7 +744,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # (`topic_graph.Line.live`).
         # An NPC never says a line an earlier INFO answering every NPC
         # shadows (`topic_graph.Line.shadowed`); a creature skips that INFO.
-        spoken = line.live and actors.can_say(line.who) and not (
+        spoken = line.live and actors.can_say(line.who) and not line.shadowed_named and not (
             line.shadowed and line.who["speaker_id"] not in actors.creatures)
         for row in rows:
             manifest.seen.add(id(row))
@@ -790,7 +806,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # that the line will make once its topic's answers have their
         # Spanish (`Tree.waiting`), is in use, not stale.
         for (topic, word), row in accidents.items():
-            if word in view.maybe.get(topic, ()):
+            if word in view.maybe.get(topic, ()) or view.free:
                 manifest.use(row)
         waiting = [(key, row) for key, row in accidents.items()
                    if key[1] not in view.maybe.get(key[0], ())]
@@ -805,7 +821,8 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             continue
         # A row excusing an English link some speaker might see is in use
         # (`View.en_maybe`); the links the Spanish owes stay `en_ref`.
-        for en_topic in sorted(view.en_maybe - view.en_ref):
+        maybe_en = set(english_rows) if view.en_free else view.en_maybe
+        for en_topic in sorted(maybe_en - view.en_ref):
             if not any(en_topic in tree.paired(t) for t in intent):
                 row = english_rows.get(en_topic) or manifest.en_rules.get(en_topic)
                 if row is not None:
@@ -971,6 +988,8 @@ def delete_rows(path: str, rows: Iterable[Row]) -> None:
     other line as it was. A line that no longer holds its row raises
     ValueError, so an edit made since the read is never lost."""
     numbers = {row.line: row for row in rows}
+    if not numbers:
+        return
     with open(path, encoding="utf-8") as f:
         lines = f.readlines()
     for number, row in numbers.items():

@@ -462,6 +462,9 @@ class SayTest(unittest.TestCase):
         say = self.actors.can_say
         self.assertFalse(say(line(filters=[select("Local", "questvar", value=0.5)])))
         self.assertFalse(say(line(filters=[select("Journal", "q", value=0.5)])))
+        # A count is never below 0 (ContainerStore::count).
+        self.assertFalse(say(line(filters=[select("Item", "gold_001", "Less", 0)])))
+        self.assertTrue(say(line(filters=[select("Item", "gold_001", "Equal", 0)])))
         self.actors.add({"type": "Script", "id": "guardScript", "flags": "",
                          "text": "Begin guardScript\r\nfloat QuestVar\r\nEnd"})
         self.assertTrue(say(line(filters=[select("Local", "questvar", value=0.5)])))
@@ -670,6 +673,14 @@ class PossibleTest(unittest.TestCase):
         opened = topic_graph.scan_spanish_files(
             [greeting("") + [dict(greeting("absent")[1], id="g2")]], {}, structural=False)[1]
         self.assertEqual([(ln.id, ln.shadowed) for ln in opened], [("g1", False), ("g2", True)])
+        # An earlier greeting naming the same actor, and nothing else, is
+        # the one that actor says (filter.cpp#Filter::list).
+        named = topic_graph.scan_spanish_files(
+            [greeting("absent") + [dict(greeting("absent")[1], id="g2"),
+                                   dict(greeting("other")[1], id="g3")]], {},
+            structural=False)[1]
+        self.assertEqual([(ln.id, ln.shadowed, ln.shadowed_named) for ln in named],
+                         [("g1", False, False), ("g2", False, True), ("g3", False, False)])
         # A later file reopening the dialogue still follows the answer to all
         # (infoorder.hpp inserts its INFO after the earlier ones).
         later = topic_graph.scan_spanish_files(

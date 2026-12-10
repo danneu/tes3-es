@@ -137,7 +137,7 @@ class Line:
     """One spoken DialogueInfo of the Spanish tree, with its filters."""
 
     __slots__ = ("id", "topic", "dialogue_type", "who", "shown", "text",
-                 "copy_of", "live", "shadowed")
+                 "copy_of", "live", "shadowed", "shadowed_named")
 
     def __init__(self, rec: Record, topic: str, copy_of: str = "") -> None:
         self.id: str = str(rec.get("id") or "")
@@ -158,6 +158,9 @@ class Line:
         # every state: the engine takes the first INFO that passes
         # (filter.cpp#Filter::list), so no NPC says this one.
         self.shadowed: bool = False
+        # True when an earlier INFO names its speaker and nothing else: that
+        # actor, the only one it can be, says the earlier one.
+        self.shadowed_named: bool = False
 
 
 class Side:
@@ -552,8 +555,9 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     dead: set[int] = set()
     # topic -> INFO id, both engine_fold -> its latest line.
     seen: dict[str, dict[str, Line]] = {}
-    # topic -> the INFO ids (engine_fold) of it that answer every NPC.
-    openers: dict[str, set[str]] = {}
+    # topic -> (INFO id, the speaker id it names or "") of each of its INFOs
+    # that answers that speaker, or every NPC, in every state.
+    openers: dict[str, set[tuple[str, str]]] = {}
     for records in es_files:
         current: str | None = None
         kind: str | None = None
@@ -589,7 +593,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 if info in slot:
                     # A later file's INFO of this id replaces the earlier.
                     slot.pop(info).live = False
-                opener.discard(info)
+                for held in [o for o in opener if o[0] == info]:
+                    opener.discard(held)
                 if align.deleted(rec):
                     if kind == "Topic":
                         side.drop_response(current, str(rec.get("id") or ""))
@@ -609,10 +614,12 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     # earlier one, answers every NPC. A later file's INFO
                     # the engine puts before that one reads as shadowed
                     # too, which keeps its row unjudged.
-                    lines[-1].shadowed = bool(opener)
+                    lines[-1].shadowed = any(not named for _i, named in opener)
+                    lines[-1].shadowed_named = bool(who["speaker_id"]) and any(
+                        named == who["speaker_id"] for _i, named in opener)
                     slot[info] = lines[-1]
-                if who.get("always"):
-                    opener.add(info)
+                if who.get("sole"):
+                    opener.add((info, who["speaker_id"]))
                 before_prev, before = before, rec
     return side, lines, es_topics, dead
 

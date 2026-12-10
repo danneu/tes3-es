@@ -759,7 +759,12 @@ class PruneTest(Fixture):
                 in rows]
 
     def test_unreachable_and_stale_rows_of_every_kind_go_and_nothing_else(self) -> None:
-        self.greeting("g1", "Smuggling is everywhere.", "El contrabando, ya vas a ver.")
+        # g1 waits on a journal entry, so the NPC also says g2 after it
+        # (topic_graph.py#Line.shadowed_named).
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando, ya vas a ver.",
+                      filters=[{"filter_type": "Journal", "function": "JournalType",
+                                "comparison": "GreaterEqual", "id": "q",
+                                "value": {"type": "Integer", "data": 10}}])
         self.greeting("g2", "More smuggling.", "Más trapicheos.")
         self.seed()
         self.edit_map(lambda r: True, [
@@ -977,6 +982,30 @@ class PruneTest(Fixture):
         self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
         self.spanish["Greeting 1"].insert(1, topic_graph_info("g0", "Hola."))
         self.assertEqual(self.check(), [])
+
+    def test_rows_on_a_line_with_the_player_s_name_stay(self) -> None:
+        """%PCName (or ^PCName) puts the player's name in, which can be any
+        topic (components/interpreter/defines.cpp): a link or an accident
+        on such a line is in use, in the Spanish and the English."""
+        for name in ("%PCName", "^PCName"):
+            self.rows = self.rows[:2]
+            self.spanish = {k: v for k, v in self.spanish.items() if k != "Greeting 1"}
+            self.english = self.english[:5]
+            self.greeting("g1", f"Hello, {name}.", f"Hola, {name}.")
+            self.edit_map(lambda r: False, [
+                L.Row("link", "g1", "", "contrabando", "", "the name"),
+                L.Row("accident", "g1", "", "Vas", "vas", "the name"),
+                L.Row("en-accident", "g1", "", "Vas", "", "the name")])
+            self.assertEqual(self.check(), [], name)
+            self.assertEqual(self.prune(), [], name)
+
+    def test_a_prune_with_nothing_to_delete_leaves_an_absent_map_absent(self) -> None:
+        """`delete_rows` opens no file when nothing goes; check reads an
+        absent map as empty."""
+        if os.path.exists(self.map):
+            os.remove(self.map)
+        self.assertEqual(self.prune(), [])
+        self.assertFalse(os.path.exists(self.map))
 
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
