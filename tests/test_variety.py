@@ -218,10 +218,12 @@ class FalsePositiveTests(unittest.TestCase):
              "miembro a miembro,<BR> hasta que no queda más que<BR> un montón",
              "hasta que no hubo camino que recorrer,", "hasta que no existió tal cosa",
              "crecía ante él hasta que no vio nada más.",
-             "hervimos el agua hasta que no le queda nada de sal."),
+             "hervimos el agua hasta que no le queda nada de sal.",
+             "lo pulió hasta que no se distinguía de un ser mortal."),
             (("No me iré hasta que no me pagues.", "hasta que no"),
              ("Esperó hasta que no quedó satisfecho.", "hasta que no"),
-             ("No abriré hasta que no se vaya el que nada sabe.", "hasta que no")))
+             ("No abriré hasta que no se vaya el que nada sabe.", "hasta que no"),
+             ("No pararé hasta que no se distinga el camino.", "hasta que no")))
 
     def test_t6_haber_de_needs_an_infinitive(self) -> None:
         self.assert_lexicon(("Hemos encontrado todo lo que había de valor.",),

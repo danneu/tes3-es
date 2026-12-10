@@ -149,10 +149,7 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 (books, RUN-A484, RUN-A485, RUN-A488) and C21 (fields, RUN-A486,
 RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
-Left: 1 TD variety hit (after TOOL-0773): T_Bk_TalesWovenCityPC_V2's
-"hasta que no se distinguía de un ser mortal" ("until it was
-indistinguishable") is a real negation no lexicon exclusion covers
-yet (triage T5). C22 to C25 wait for the
+Variety is 0 on every layer. C22 to C25 wait for the
 owner: each needs Lua (C23 and C24 ship the Lua check).
 
 ## Open owner calls
