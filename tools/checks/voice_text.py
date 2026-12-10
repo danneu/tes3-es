@@ -90,6 +90,8 @@ KEEP_COLUMNS: tuple[str, ...] = ("id", "clip", "note")
 # A written cry's word: a cluster no Spanish word ends or holds ("¡Arrgh!",
 # "¡Oof!", "¡Aumph!", "Juah."), or a laugh of vowels and h ("¡Ja!", j read as h).
 CRY_WORD = re.compile(r"\w*(?:gh|rr|ff|hh|mph)\w*|\w*[hf]|[aeiouh]+")
+# A bracketed description of a sound ("[Gime]", "[Gruñe]"): no take says it.
+CRY_BRACKET = re.compile(r"\[[^\[\]]+\]")
 
 Record = dict[str, Any]
 
@@ -158,12 +160,15 @@ class ClipGroup:
 
 
 def is_cry(text: str) -> bool:
-    """Whether a Spanish line only writes cries (`CRY_WORD`). A word with
-    "rr" ("¡Corre!") reads as a cry too; a shared clip of such words alone
-    is rare enough to accept. Rejected: twin_drift's `is_sound`, written
-    for the English, which misses "¡Rarrrh!" and "¡Oof!"."""
-    words = re.findall(r"[^\W\d_]+", text.lower().replace("j", "h"))
-    return bool(words) and all(CRY_WORD.fullmatch(word) for word in words)
+    """Whether a Spanish line only writes cries: words of `CRY_WORD` and
+    bracketed descriptions ("[Gruñe]"), the two forms of a cry DEC-0572
+    allows (TOOL-0780). A word with "rr" ("¡Corre!") reads as a cry too; a
+    shared clip of such words alone is rare enough to accept. Rejected:
+    twin_drift's `is_sound`, written for the English, which misses
+    "¡Rarrrh!" and "¡Oof!"."""
+    brackets = CRY_BRACKET.findall(text)
+    words = re.findall(r"[^\W\d_]+", CRY_BRACKET.sub(" ", text).lower().replace("j", "h"))
+    return bool(words or brackets) and all(CRY_WORD.fullmatch(word) for word in words)
 
 
 def file_mismatches(records: list[Record], recorded: dict[str, tuple[str, str]],

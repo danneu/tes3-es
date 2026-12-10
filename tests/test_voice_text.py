@@ -107,8 +107,16 @@ class SharedClipTest(unittest.TestCase):
     def test_a_cry_is_told_from_a_word(self) -> None:
         for cry in ("¡Arrgh!", "¡Aumph!", "¡Hughn!", "¡JA!", "Oooff.", "¡Ejj!"):
             self.assertTrue(voice_text.is_cry(cry), cry)
-        for word in ("¡Vete!", "¡Largo!", "¡Márchate!", "¡Ahora muere!", "[Gruñe]"):
+        for word in ("¡Vete!", "¡Largo!", "¡Márchate!", "¡Ahora muere!", "", "[]"):
             self.assertFalse(voice_text.is_cry(word), word)
+
+    def test_a_bracketed_description_is_a_cry(self) -> None:
+        """DEC-0572: a cry is an interjection or a bracket; no take says either."""
+        for cry in ("[Gruñe]", "[Gime].", "¡Agh! [Tose]"):
+            self.assertTrue(voice_text.is_cry(cry), cry)
+        for word in ("[Gime] ¡Vete!", "¡Largo! [Gruñe]"):
+            self.assertFalse(voice_text.is_cry(word), word)
+        self.assertEqual(self.groups(["¡Arrrgh!", "[Gruñe]"]), [])
 
 
 class ShapeTest(unittest.TestCase):

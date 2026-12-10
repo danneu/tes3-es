@@ -563,7 +563,7 @@ and **Rule** (the log entry that holds the why).
   the clip and its provenance entry, and the line plays English again.
 - Keep: `voice-text-keep.tsv` (id, clip, note), only for a mismatch the
   owner chooses to hear.
-- Rule: DEC-0399, DEC-0415, TOOL-0543, TOOL-0567, TOOL-0606.
+- Rule: DEC-0399, DEC-0415, TOOL-0543, TOOL-0567, TOOL-0606, TOOL-0780.
 
 ### `voice-pronunciations`
 

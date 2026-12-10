@@ -1388,7 +1388,6 @@ Why: nothing game-derived in git; no rework without a change.
 
 Rejected: committing stems or videos; partly voiced videos; `demucs-rs` (worse stem); matching the vocals stem's loudness (Bloodmoon 1-3.5 dB quiet).
 
-
 ## TOOL-0602. A character's `effect` shapes every take it makes; `just voice-effect` remakes older ones (2026-11-07, extends TOOL-0593)
 
 Rule: a character (TOOL-0611) may carry an `effect`, the keyword arguments of `tools/voice/ui/audio.py#apply_effect`: pitch-shifted layers, echoes, EQ bands and a high shelf. Each take of a line that speaks as that character goes through it, after a `v` line's vampire effect (`tools/voice/ui/server.py#line_effects`), and records it under `effect`. A save or re-clone keeps it. `just voice-effect <character>` remakes its older takes from their raw files, with no credits, and republishes its promoted ones (`tools/voice/effect.py`). Azura's effect matches the echoes and tone the English dream clips (`DA_Azura*`) share; the owner chose its pitch layer, five semitones down, by ear.
@@ -2644,3 +2643,11 @@ Rule: a run reads the ratchet file of its layer and of each mod layer of its set
 Why: the owner approved TOOL-0771's link cleanup on 2026-12-10 and asked that the TR link counts only go down. A draft layer's checks gate nothing, so nothing stopped those counts from rising.
 
 Rejected: rows that name the run's prefixed check (a file could then hold another layer's checks); one file at the set's head (`just check tamriel-rebuilt` would not read it).
+
+## TOOL-0780. `voice-text` counts a bracketed description as a cry (2026-12-10, extends TOOL-0543)
+
+Rule: a line made only of cry words and bracketed descriptions ("[Gruñe]", "¡Agh! [Tose]") is a written cry (`tools/checks/voice_text.py#is_cry`), so the lines on one sound path that all write cries may differ, and a voice run leaves them out.
+
+Why: DEC-0572 made a bracket the second form of a cry after the cry test was written. Three Tamriel_Data clips that play "Growl!" and "Arrrgh." failed as two texts ("[Gruñe]", "¡Arrrgh!"), though no take is made of a cry and each copy follows its own English.
+
+Rejected: a `voice-text-keep` row per clip (the owner's choice for a mismatch they hear, not a cry); one spelling per clip, which would subtitle a growl as words its English never wrote.
