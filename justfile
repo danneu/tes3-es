@@ -67,6 +67,7 @@ bsa layer="":
 build layer="": (bsa layer)
     #!/usr/bin/env bash
     set -euo pipefail
+    [ -n "${TES3ES_BUILD_LOCK:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps build "{{layer}}"
     # The layer's id and what else this recipe asks of the layout, from one
     # process (tools/layout.py#build_facts); `declare` sets each value as
     # written, running nothing in it.
@@ -245,6 +246,7 @@ voice-effect group: _need-mw-data
 align layer="": _need-mw-data
     #!/usr/bin/env bash
     set -euo pipefail
+    [ -n "${TES3ES_BUILD_LOCK:-}" ] || exec python3 -m tools.build.lock "{{just_executable()}}" --no-deps align "{{layer}}"
     L=$({{layout}} layer "{{layer}}")
     paste <({{layout}} masters "$L") <({{layout}} english "$L") \
         | while IFS=$'\t' read -r master dump; do

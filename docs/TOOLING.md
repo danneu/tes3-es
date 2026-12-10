@@ -2517,7 +2517,7 @@ Why: two workflows' verifiers ran 16 dry runs at once; each loads a whole mod la
 
 Rejected: a server holding the layer warm (a long-lived process to keep current); dropping the verifiers' dry run (finish repeats it, but the verifier loses its early feedback); a lock in finish (it must never wait behind verifiers).
 
-## TOOL-XXXX. Every build holds one build lock (2026-12-09, extends TOOL-0752)
+## TOOL-0762. Every build holds one build lock (2026-12-09, extends TOOL-0752)
 
 Rule: every builder of a checkout holds `tmp/build.lock` while it writes `out/` and `tmp/`: `just build` and `just align` (each runs itself again under `python3 -m tools.build.lock`), a voice tool's rebuild and a check run's build jobs, from the chain's start to its last job. A holder's steps run with `TES3ES_BUILD_LOCK` set and take no lock of their own (`tools/build/lock.py`). A mod chain's record no longer counts the parent build's compare of a built plugin it then replaces as an input (`tools/build/record.py#Sealer.in_place`).
 
@@ -2525,7 +2525,7 @@ Why: a snapshot links the checkout's `out/` and `tmp/`, and hand builds took no 
 
 Rejected: a snapshot with its own `out/` and `tmp/` (a cold rebuild of every layer per snapshot, and the caches in `tmp/` split).
 
-## TOOL-XXXX. `player_sex unsplit` undoes a mod layer's own splits (2026-12-09)
+## TOOL-0763. `player_sex unsplit` undoes a mod layer's own splits (2026-12-09)
 
 Rule: on a mod layer, `player_sex unsplit` deletes the `split` row of each line it names from the layer's `overrides.tsv` and the twin's record from its store, refusing the whole list when an id names no such row (`tools/checks/player_sex.py#mod_unsplit_rows`); the next build emits the line whole. An id given twice counts once, and `just run finish` lists a line once however many of its items say "unsplit:".
 

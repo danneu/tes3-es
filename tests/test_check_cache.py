@@ -429,7 +429,7 @@ class RecipeProgramTests(unittest.TestCase):
                             'cp', 'mv', 'basename', 'tail', 'head'})}
     # Shell words that lead into a command, and builtins that start none.
     WORDS = frozenset({'if', 'then', 'else', 'fi', 'while', 'do', 'done', 'for', 'in',
-                       '!', '{', '}'})
+                       '!', '{', '}', 'exec'})
     BUILTINS = frozenset({'set', 'read', 'echo', 'exit', '[', 'test', 'true', 'local',
                           'export', 'shopt', 'printf', 'cd', 'command', 'unset',
                           'declare'})
