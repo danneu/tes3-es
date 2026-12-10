@@ -25,4 +25,4 @@ linkmap	stale	0	Rows nothing uses (rule 4). Prune deletes them (TOOL-0771).
 linkmap-learnable	accident_only	0	Topics whose Spanish partner is learnable only through lines no `link` row declares.
 linkmap-learnable	unpaired	0	English-learnable topics with no live Spanish partner.
 linkmap-learnable	lost	15	Topics the English makes learnable that the Spanish does not. A reword that links the topic lowers it (DEC-0300).
-linkmap-learnable	dead_addtopic	2	Live AddTopics in the Spanish game that name no live Spanish topic.
+linkmap-learnable	dead_addtopic	0	Live AddTopics in the Spanish game that name no live Spanish topic.
