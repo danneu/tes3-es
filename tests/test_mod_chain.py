@@ -252,6 +252,42 @@ class Chain(unittest.TestCase):
         self.assertIn(merge.fold('td news'), maps.erased_topics)
         self.assertNotIn(merge.fold('td news'), maps.parent_state.topics)
 
+    def test_a_line_on_a_clip_takes_both_halves_of_donors_a_mod_ancestor_splits(self) -> None:
+        # Core splits k1 by player sex. TD's new line t1 on k1's clip with
+        # its English is split as k1 is, and TD's build, which moves t1,
+        # writes the twin t1F before it (generate.py#Generator.carry). TR's
+        # new line r1 on that clip has core's k1 and TD's t1 as donors, both
+        # split: it takes both halves.
+        clip = 'Vo\\a\\m\\X1.mp3'
+        write(self.tree.plugin_dirs('core')[0] / '04_Dialogue/0002_kept.json', json.dumps([
+            fx.topic('kept'),
+            fx.info('k1', '', 'Uno.', 'k1F', sound_path=clip, filters=[fx.pc_sex(0)]),
+            fx.info('k1F', 'k1', 'Una.', 'k2', sound_path=clip, filters=[fx.pc_sex(1)]),
+            fx.info('k2', 'k1F', 'Dos.')]))
+        english = fx.english()
+        english[-2]['sound_path'] = clip
+        write(self.tree.english(fx.MASTER), json.dumps(english))
+        self.put('td', td_source() + [fx.topic('kept'), fx.info(
+            't1', 'k2', 'Kept one.', sound_path=clip)], [
+            fx.own('Npc', 'td_guard', {'name': 'Guard'}, name='Guardia'),
+            fx.own('DialogueInfo', 'n1', {'text': 'News.'}, text='Noticias.', _topic=NEWS)])
+        self.build('td')
+        kept = [(r['id'], r['prev_id']) for r in generate.read_built(self.tree, 'td')
+                if r['type'] == 'DialogueInfo' and r['id'].startswith('t1')]
+        self.assertEqual(kept, [('t1F', 'k2'), ('t1', 'k2')])
+        maps = Maps(self.tree, 'tr')
+        self.assertEqual([(r['id'], of) for r, of in maps.copies('kept', 't1')], [('t1F', 't1')])
+        self.put('tr', tr_source() + [fx.topic('kept'), fx.info(
+            'r1', 't1', 'Kept one.', sound_path=clip)], [
+            fx.own('DialogueInfo', 'n2', {'text': 'More news.'}, text='Más noticias.',
+                   _topic=NEWS)])
+        made = generate.Generator(self.tree, 'tr').run()
+        found = [(s.where.id, s.status, s.spanish, s.donors) for s in made.strings
+                 if s.where.id.startswith('r1')]
+        self.assertEqual(found, [
+            ('r1', generate.INHERITED, 'Uno.', (('kept', 'k1'), ('kept', 't1'))),
+            ('r1F', generate.INHERITED, 'Una.', (('kept', 'k1F'), ('kept', 't1F')))])
+
     def test_a_missing_parent_build_is_a_map_error_naming_it(self) -> None:
         with self.assertRaisesRegex(generate.GenerateError,
                                     'layer td: tmp/td/TD.json is missing; run the build first'):

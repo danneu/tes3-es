@@ -477,7 +477,10 @@ class Maps:
         their sex copies after them, and loads as its shipped records, the
         overlay on its English mod (tools/mods/overlay.py), which restates
         each line twice; its build must be current, which `just build` and
-        the rebuild see to (tools/build/record.py#check)."""
+        the rebuild see to (tools/build/record.py#check). A split line its
+        build moves holds its copies before it in the file
+        (tools/mods/generate.py#Generator.carry), so the walk reads them in
+        the engine's order (`carried_in_place`)."""
         out: list[tuple[Layer, merge.File]] = []
         for item in self.layout.ancestry(self.parent):
             for directory in self.layout.plugin_dirs(item.id):
@@ -491,7 +494,8 @@ class Maps:
                 except generate.GenerateError as error:
                     raise MapError(f'layer {item.id}: {error}') from error
                 where = str(generate.built_json(self.layout, item.id))
-                body = [r for r in built if r.get('type') not in ('Header', 'TES3')]
+                body = carried_in_place([r for r in built
+                                         if r.get('type') not in ('Header', 'TES3')])
                 out.append((Layer(item.overlay, header_masters(built), body, [where] * len(body)),
                             merge.File(item.overlay, header_masters(shipped),
                                        [r for r in shipped
@@ -726,7 +730,12 @@ class Maps:
                 prev = lines[n - 1].record if n else None
                 before = lines[n - 2].record if n > 1 else None
                 english = self.english_of(topic, rid)
-                copied = align.sex_copy_of(rec, prev, before)
+                # Each line follows the one before it here, whatever its
+                # prev_id: a copy a mod ancestor's build carries holds its
+                # line's prev_id (`carried_in_place`).
+                copied = align.sex_copy_of(after(rec, prev),
+                                           after(prev, before) if prev is not None else None,
+                                           before)
                 if copied is not None and head is not None and (
                         fold(rid) == fold(align.twin_id(copied)) or english is None):
                     head.chain.append((rec, copied))
@@ -776,6 +785,40 @@ class ClipPartner:
     @property
     def shown(self) -> str:
         return f'{self.topic}:{self.id}'
+
+
+def after(rec: Record, prev: Record | None) -> Record:
+    """`rec` with its prev_id the id of `prev`, the line the engine holds
+    before it: the link the sex-copy tests (align.sex_copy_of) read."""
+    if prev is None or fold(rec.get('prev_id')) == fold(prev.get('id')):
+        return rec
+    return dict(rec, prev_id=prev.get('id'))
+
+
+def carried_in_place(records: list[Record]) -> list[Record]:
+    """A mod ancestor's built records in the engine's order. Its build
+    writes the copies of a split line it moves before the line, the last
+    copy first, each with the line's new prev_id
+    (tools/mods/generate.py#Generator.carry); the engine inserts each right
+    after that prev_id, so it holds the line, then its copies in turn
+    (references/openmw components/esm3/infoorder.hpp#InfoOrder::insertInfo).
+    Each run of live INFOs that share a prev_id is turned around and
+    relinked so (`after`), as the build's own `place` gives no two other
+    lines one prev_id."""
+    out: list[Record] = []
+    n = 0
+    while n < len(records):
+        rec, end = records[n], n + 1
+        if rec.get('type') == 'DialogueInfo' and not merge.deleted(rec):
+            link = fold(rec.get('prev_id'))
+            while end < len(records) and records[end].get('type') == 'DialogueInfo' \
+                    and not merge.deleted(records[end]) \
+                    and fold(records[end].get('prev_id')) == link:
+                end += 1
+        run = records[n:end][::-1]
+        out += run[:1] + [after(line, run[k]) for k, line in enumerate(run[1:])]
+        n = end
+    return out
 
 
 def plugin_files(plugin: Layer) -> Iterator[tuple[str, list[Record]]]:

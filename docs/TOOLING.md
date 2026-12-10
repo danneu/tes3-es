@@ -2532,3 +2532,11 @@ Rule: on a mod layer, `player_sex unsplit` deletes the `split` row of each line 
 Why: `just run finish` printed `player_sex unsplit` as a mod run's next step, and it refused every mod layer.
 
 Rejected: printing hand steps for a mod run (each run would redo them by hand); undoing a line the parent or its donors split (it has no row; it needs an `unsplit` row and a DEV entry, a decision).
+
+## TOOL-XXXX. A mod parent's carried twins count as its sex copies (2026-12-09, extends TOOL-0574)
+
+Rule: a mod layer reads its mod parent's sex copies in the engine's order. The walk of a mod ancestor's built records turns each run of live INFOs sharing a prev_id around and relinks it (`tools/mods/renames.py#carried_in_place`), so `Maps.copies` finds a twin the parent's build carried before its moved line (`tools/mods/generate.py#Generator.carry`). `Maps.clip_partners` tests each line against the one before it in the merged order, whatever its prev_id (`tools/mods/renames.py#after`). A line whose donors include such a split takes both halves.
+
+Why: TD writes each moved split line's twin first, with the line's prev_id; the copy test read that prev_id, so 27 Mainland Hello lines over core's and TD's split donors were refused as mixed.
+
+Rejected: writing the twin after its line (the engine would leave it behind); judging copies by id alone (a twin is one by place and filters, DEC-0388).
