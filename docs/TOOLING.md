@@ -2749,8 +2749,8 @@ Why: a cold worktree has no dump. `mod-source` wrote it after the start that bot
 Rejected: sealing the pack with the records chain's traces (its record would hold the records chain's reads); a start per chain in `just build` (TOOL-0582 shares one on purpose).
 ## TOOL-0791. A mod source's checked records are kept by pin, dump and code (2026-12-10, extends TOOL-0594)
 
-Rule: a load that checks a mod's records against its pin keeps them and the pin as two marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of this module's code; a load still reads the pin and hashes the dump and the plugin, and takes an entry only when all three match. No trace records the folder (`tools/checks/trace.py#KEPT_PART`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
+Rule: a load that checks a mod's records against its pin keeps them and the pin as marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of this module's code; a load still reads the pin and hashes the dump and plugin, and takes an entry only when all three keys and its body's digest match. A lean read keeps only the lean entry. No trace records the folder (`tools/checks/trace.py#KEPT_PART`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
 
-Why: owner, 2026-12-10. About 38 checks per Tamriel_Data run each parsed TR's 666 MB dump and fingerprinted every record: 15-19 s a load.
+Why: owner, 2026-12-10. About 38 checks per Tamriel_Data run each parsed TR's 666 MB dump and fingerprinted every record.
 
 Rejected: one file per layer rewritten on a miss (a reader could see another key's records); a hand-bumped code version (an edit without a bump serves stale records).

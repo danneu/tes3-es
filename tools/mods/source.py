@@ -591,13 +591,13 @@ def read_source(layout: Tree, name: str, world: bool = True) -> Source:
             for batch in batches(text, dump):
                 for rec in batch:
                     yield rec
-                    records.append(rec)
+                    records.append(rec if world else without_world(rec))
 
         if fingerprints(kept()) != pin.records:
             raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
                               'rewrite the pin with `python3 -m tools.mods.source pin`')
-    keep_source(layout, name, raw, digest, pin, records)
-    return Source(pin, path, records if world else [without_world(rec) for rec in records])
+    keep_source(layout, name, raw, digest, pin, records, world)
+    return Source(pin, path, records)
 
 
 # --- the checked records, kept -----------------------------------------------
@@ -688,7 +688,11 @@ def kept_source(layout: Tree, name: str, raw: bytes, world: bool) -> Source | No
     if keys is None:
         return None
     try:
-        entry = marshal.loads(kept_path(layout, name, keys).read_bytes())
+        blob = kept_path(layout, name, keys).read_bytes()
+        noted, _line, body = blob.partition(b'\n')
+        if noted.decode('ascii') != hashlib.sha256(body).hexdigest():
+            return None  # damaged after it was written
+        entry = marshal.loads(body)
     except (OSError, EOFError, ValueError, TypeError):
         return None
     if not isinstance(entry, tuple) or len(entry) != 3 or entry[0] != keys:
@@ -708,45 +712,54 @@ def kept_source(layout: Tree, name: str, raw: bytes, world: bool) -> Source | No
 
 
 def lean(rec: Record) -> Record:
-    """The record, its `WORLD_FIELDS` null, for a lean entry: a new dict
-    when it has one, so the record itself is never changed."""
+    """The record, its `WORLD_FIELDS` null (whole or already `Unread`), for
+    a lean entry: a new dict when it has one, so the record itself is never
+    changed."""
     names = [n for n in WORLD_FIELDS.get(str(rec.get('type')), ()) if n in rec]
     return {**rec, **dict.fromkeys(names)} if names else rec
 
 
 def keep_source(layout: Tree, name: str, raw: bytes, digest: str, pin: Pin,
-                records: list[Record]) -> None:
+                records: list[Record], world: bool) -> None:
     """Keep the checked records of the pin whose bytes are `raw` and the
-    dump whose sha256 is `digest`, whole and lean, and drop the oldest
-    entries past `KEPT_ENTRIES`. A failure keeps nothing more, since the
-    cache only saves time; `records` are not changed."""
+    dump whose sha256 is `digest`: whole and lean from a whole read, lean
+    alone from a lean one, whose records were stripped as they were checked
+    so it never holds the whole dump; and drop the oldest entries past
+    `KEPT_ENTRIES`. A failure keeps nothing more, since the cache only
+    saves time; `records` are not changed."""
     held = (pin.file, pin.page, pin.version, pin.sha256, pin.size, pin.readme,
             pin.records, pin.files)
-    for world in (True, False):
-        keys = kept_keys(raw, digest, world)
+    for whole in (True, False) if world else (False,):
+        keys = kept_keys(raw, digest, whole)
         if keys is None:
             return
-        rows = records if world else [lean(rec) for rec in records]
+        rows = records if whole else [lean(rec) for rec in records]
         write_kept(kept_path(layout, name, keys), marshal.dumps((keys, held, rows)))
-    folder = layout.tmp(name) / KEPT
     try:
-        entries = sorted(folder.glob('*.marshal'), key=lambda p: p.stat().st_mtime,
-                         reverse=True)
+        entries = sorted((layout.tmp(name) / KEPT).glob('*.marshal'),
+                         key=lambda p: p.stat().st_mtime, reverse=True)
         for old in entries[KEPT_ENTRIES:]:
             old.unlink(missing_ok=True)
     except OSError:
         pass
 
 
-def write_kept(path: Path, blob: bytes) -> None:
-    """Write one entry whole, by rename; a failure leaves the folder as it was."""
+def write_kept(path: Path, body: bytes) -> None:
+    """Write one entry whole, by rename, its first line the sha256 of the
+    rest (`kept_source` refuses an entry damaged since); a failure leaves
+    the folder as it was."""
     temporary = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary.write_bytes(blob)
+        with temporary.open('wb') as handle:
+            handle.write(hashlib.sha256(body).hexdigest().encode('ascii') + b'\n')
+            handle.write(body)
         os.replace(temporary, path)
     except OSError:
-        temporary.unlink(missing_ok=True)
+        try:
+            temporary.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 # The sources a `held` block has loaded, by layer.

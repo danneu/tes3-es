@@ -2116,11 +2116,11 @@ class KeptSourceTests(Fixture):
         return sorted((self.tree.tmp('ed') / mod_source_lib.KEPT).glob('*.marshal'))
 
     def poison(self) -> None:
-        """Replace the records of every entry, so a load that takes one
-        returns `POISON`."""
+        """Replace the records of every entry, its digest made to match, so
+        a load that takes one returns `POISON`."""
         for path in self.entries():
-            keys, held, _records = marshal.loads(path.read_bytes())
-            path.write_bytes(marshal.dumps((keys, held, self.POISON)))
+            keys, held, _records = marshal.loads(path.read_bytes().partition(b'\n')[2])
+            mod_source_lib.write_kept(path, marshal.dumps((keys, held, self.POISON)))
 
     def test_a_load_keeps_its_records_and_the_next_load_takes_them(self) -> None:
         first = mod_source_lib.load(self.tree, 'ed')
@@ -2129,6 +2129,37 @@ class KeptSourceTests(Fixture):
         self.assertEqual(mod_source_lib.load(self.tree, 'ed'), first)
         self.poison()
         self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.POISON)
+
+    def test_a_damaged_entry_misses(self) -> None:
+        # Codex: an entry whose bytes changed after it was written is
+        # refused by its digest, though it still parses.
+        mod_source_lib.load(self.tree, 'ed')
+        for path in self.entries():
+            noted, _line, body = path.read_bytes().partition(b'\n')
+            keys, held, _records = marshal.loads(body)
+            path.write_bytes(noted + b'\n' + marshal.dumps((keys, held, self.POISON)))
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+
+    def test_an_unusable_cache_folder_still_loads(self) -> None:
+        # Codex: the cache only saves time, so failing to write it loses nothing.
+        folder = self.tree.tmp('ed') / mod_source_lib.KEPT
+        folder.parent.mkdir(parents=True, exist_ok=True)
+        folder.write_text('not a folder', encoding='utf-8')
+        for world in (True, False):
+            self.assertEqual(len(mod_source_lib.load(self.tree, 'ed', world=world).records),
+                             len(self.records))
+
+    def test_a_lean_miss_keeps_only_the_lean_entry(self) -> None:
+        # Codex: a lean read strips each record as it checks it, so it
+        # never holds the whole dump; the next whole read keeps the rest.
+        lean = mod_source_lib.load(self.tree, 'ed', world=False).records
+        with self.assertRaises(TypeError):
+            list(lean[-1]['references'])
+        self.assertEqual(len(self.entries()), 1)
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        self.assertEqual(len(self.entries()), 2)
+        self.poison()
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed', world=False).records, self.POISON)
 
     def test_a_changed_pin_misses(self) -> None:
         mod_source_lib.load(self.tree, 'ed')
