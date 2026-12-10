@@ -35,9 +35,10 @@ fetch-references:
 
 # The archive is for the custom engine, which loads Morrowind-style
 # layered archives; the OpenMW release ships loose files instead
-# (docs/DEVELOPMENT.md#the-release-folder). Staging prevents untracked files (such as
-# .DS_Store) and OpenMW-only l10n files from entering the archive. A
-# failed pack keeps the old archive (tools/build/outputs.py).
+# (docs/DEVELOPMENT.md#the-release-folder). Packing only what git tracks
+# keeps untracked files (such as .DS_Store) and OpenMW-only l10n files
+# out of the archive. An archive whose note still holds is kept, and a
+# failed pack keeps the old one (tools/build/bsa.py).
 # Pack a layer's tracked game assets into a TES3 BSA for the custom engine
 bsa layer="":
     #!/usr/bin/env bash
@@ -53,13 +54,12 @@ bsa layer="":
     out=$({{layout}} out "$L")
     tmp=$({{layout}} tmp "$L")
     archive="${out:?}/$({{layout}} release "$L").bsa"
+    # The fixed stage an older build left (TOOL-0792).
     rm -rf "${tmp:?}/bsa-data"
-    mkdir -p "$tmp/bsa-data" "$out"
-    # `git ls-files` still names a file deleted but not yet staged;
-    # --ignore-missing-args lets the copy pass without it.
-    (cd "$art" && git ls-files -z Bookart Sound Textures) \
-        | rsync -a --from0 --ignore-missing-args --files-from=- "$art/" "$tmp/bsa-data/"
-    python3 -m tools.build.outputs archive "{{archive_tool}}" "$tmp/bsa-data" "$archive"
+    # git runs from the shell: a build's Python may start no git
+    # (tools/checks/cache.py#SPAWNS). The module picks the packed folders.
+    (cd "$art" && git ls-files -z) \
+        | python3 -m tools.build.bsa "{{archive_tool}}" "$art" "$archive" "$tmp"
 
 # Packs the layer's ini source into its built ini text first (see
 # tools/build/ini_text.py), joins each plugin directory into <name>.esp in the

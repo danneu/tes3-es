@@ -346,7 +346,7 @@ class DeclaredInputTests(unittest.TestCase):
             command = ['just', 'build', 'core']
             before = cache.declared('build', root, env, command)
             self.assertEqual(list(before['assets']), ['Textures/a.dds'])
-            write(art / 'Textures' / 'b.dds', 'b')  # untracked: rsync skips it
+            write(art / 'Textures' / 'b.dds', 'b')  # untracked: the archive skips it
             self.assertEqual(cache.declared('build', root, env, command), before)
             write(art / 'Textures' / 'a.dds', 'changed')
             changed = cache.declared('build', root, env, command)
@@ -427,12 +427,13 @@ class RecipeProgramTests(unittest.TestCase):
     # Beyond these, the programs each recipe may start; their inputs are in
     # every key through the fingerprint (tes3conv and the masters).
     PLAIN = frozenset({'python3', 'mkdir', 'just', 'dirname', 'paste'})
-    # The build's: tes3conv reads what its job wrote; rsync the assets
-    # `cache.declared` lists; the archive tool what rsync staged; and its
-    # outputs are declared (tools/checks/runner.py#declared_outputs).
+    # The build's: tes3conv reads what its job wrote; the archive tool
+    # what tools/build/bsa.py staged from the assets `cache.declared`
+    # lists; and its outputs are declared
+    # (tools/checks/runner.py#declared_outputs).
     DECLARED: dict[str, frozenset[str]] = {
         'align': frozenset({'tes3conv'}),
-        'build': frozenset({'tes3conv', 'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
+        'build': frozenset({'tes3conv', 'dream_archivetool', 'git', 'rm', 'chmod',
                             'cp', 'mv', 'basename', 'tail', 'head'})}
     # Shell words that lead into a command, and builtins that start none.
     WORDS = frozenset({'if', 'then', 'else', 'fi', 'while', 'do', 'done', 'for', 'in',

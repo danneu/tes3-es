@@ -2715,3 +2715,11 @@ Rule: a line the parent lacks takes the English of its id in the English topic i
 Why: Tamriel Rebuilt reuses info ids across topics, so the id alone gave copies another topic's English and grouped unrelated lines.
 
 Rejected: keying the English by id alone.
+
+## TOOL-0792. The build keeps a BSA its note vouches for (2026-12-10)
+
+Rule: `just bsa` packs again only when the note beside the archive (`tools/build/bsa.py#NOTE`) no longer holds: its digest of the packed files' working-tree bytes by path, the archive tool, `tools/build/bsa.py` and `tools/build/outputs.py`, or its digest of the archive. The packed folders are `tools/checks/cache.py#PACKED`, which the check cache declares as the build's inputs. A rebuild stages by hard link in a `mkdtemp` folder and removes it.
+
+Why: the owner approved it on 2026-12-10. Every core build deleted, copied (179 MB, 6,498 files) and packed the stage. Interleaved at load 34–37, an unchanged `just build core` took 21.5–23.4 s before and 6.1–9.5 s after (3.2–4.6 s once no old stage is left to remove). A repacked archive is byte-identical.
+
+Rejected: a `git ls-files -s` key (misses unstaged edits); file times (a replacement can keep its time); a fixed stage folder (the runner hashes it as a build output).
