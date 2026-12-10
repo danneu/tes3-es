@@ -28,9 +28,11 @@ id, the engine's identity for a script. A mod's record takes the source
 record whose build keys (tools/mods/generate.py#mapped_states) land on it,
 so a split half, a renamed topic and a new id each reach their source.
 danmw-inspect names a record with its case folded by ASCII alone, as
-the engine does, and the provenance maps fold the same way
-(tools/tree/fold.py#engine_fold), so "Ébano" and "ébano" are two records
-on both sides, as they are in the game.
+the engine does (tools/tree/fold.py#engine_fold). A mod's provenance map
+folds the same way, so "Ébano" and "ébano" are two records there, as in
+the game. align's sources fold with `str.lower`, so a core record is
+looked up by that fold, and two records only it joins are a problem,
+never one judged as the other.
 
 A record that compiles in its English must compile in the Spanish: a
 refusal is a problem naming the record, the line and danmw's reason. Only
@@ -48,7 +50,7 @@ reported record, then `script-compile: N problems, R reported, J judged`.
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 import os
@@ -66,9 +68,9 @@ from tools.tree.fold import engine_fold
 # A script's key is ('script', id), a result's ('result', topic, info).
 # danmw-inspect folds case by ASCII alone (`ascii_fold`), as the engine does
 # (tools/tree/fold.py#engine_fold): its Key names one record. A `Look` is the
-# same key as the provenance maps give it, folded by `fold`, the engine's
-# fold too, so one Look names one record and a topic id with an accented
-# capital meets its own map entry.
+# same key folded by `fold`, the engine's fold too, so a topic id with an
+# accented capital meets a mod's map entry; an Origin's `key` maps it into
+# the fold of its provenance map.
 Key = tuple[str, ...]
 Look = tuple[str, ...]
 @dataclass(frozen=True)
@@ -208,14 +210,27 @@ def defined(records: list[dict[str, Any]], out: dict[Look, str]) -> None:
             out[look] = text
 
 
+def same_look(look: Look) -> Look:
+    return look
+
+
+def lowered(look: Look) -> Look:
+    """A look as align keys its sources sidecar, each part by `str.lower`
+    (tools/tree/align.py#align_layer); `id-case` holds such a join to the
+    engine's (TOOL-0642)."""
+    return tuple(part.lower() for part in look)
+
+
 @dataclass
 class Origin:
     """What one layer's records are judged against: its provenance map
     (built Look -> source Looks), its English load order's outcomes and
-    the English records that order holds, each with its text."""
+    the English records that order holds, each with its text, all keyed
+    by `key` of a Look."""
     sources: dict[Look, set[Look]]
     english: dict[Look, Outcome]
     records: dict[Look, str]
+    key: Callable[[Look], Look] = same_look
 
 
 def core_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
@@ -226,20 +241,17 @@ def core_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin
     from tools.tree.english import load as load_english
     sources: dict[Look, set[Look]] = defaultdict(set)
     for row in align.read_sources(align.sources_path(str(layout.aligned(layer)))):
-        sources[('result', fold(row['topic']), fold(row['id']))].add(
-            ('result', fold(row['en_topic']), fold(row['en_id'])))
-    records: dict[Look, str] = {}
+        sources[lowered(('result', row['topic'], row['id']))].add(
+            lowered(('result', row['en_topic'], row['en_id'])))
+    found: dict[Look, str] = {}
     for master in layout.masters(layer):
-        defined(load_english(layout.english(master)), records)
+        defined(load_english(layout.english(master)), found)
+    records = {lowered(look): text for look, text in found.items()}
     for look in records:
         if look[0] == 'script':
             sources[look].add(look)
-        elif any(part != part.lower() for part in look[1:]):
-            # align writes an English topic and id lowered by `str.lower`
-            # (tools/tree/align.py#align_layer), which names no such record.
-            raise InspectError(f'{shown(look)}: align names an English line by `str.lower`, '
-                               'which folds this id apart from the engine')
-    return Origin(sources, by_look(english), records)
+    return Origin(sources, {lowered(look): outcome for look, outcome in by_look(english).items()},
+                  records, lowered)
 
 
 def mod_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
@@ -287,10 +299,16 @@ def judge(build: Build, spanish: dict[Key, Outcome], origin_of: Callable[[Look],
     problems: list[str] = []
     reported: list[str] = []
     judged = [found for found in spanish.values() if found.plugin in build.judged]
+    # Two records one origin's key joins (core's `lowered`: "Ébano" and
+    # "ébano") cannot be told apart by its provenance map.
+    keys = Counter((id(origin_of(f.look)), origin_of(f.look).key(f.look)) for f in judged)
     for found in judged:
         where = f'{build.name}: {found.name}'
         origin = origin_of(found.look)
-        names = sorted(origin.sources.get(found.look, set()))
+        if keys[(id(origin), origin.key(found.look))] > 1:
+            problems.append(f'{where}: another record differs from it only in case')
+            continue
+        names = sorted(origin.sources.get(origin.key(found.look), set()))
         if not names:
             problems.append(f'{where}: no English source')
             continue

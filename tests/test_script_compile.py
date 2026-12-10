@@ -98,8 +98,7 @@ class CoreTests(unittest.TestCase):
             Line('n', previous='q', result='ModDisposition 1.0x'),
             Dialogue('kept'),
             Line('x', result='ModDisposition 10.5x'),
-            # Two topics, as the engine folds case: only `str.lower` joins
-            # them, and align pairs the lower one alone.
+            # Two topics only `str.lower` joins, as align's sources do.
             Dialogue('Ébano'), Line('e1', result='ModDisposition 1'),
             Dialogue('ébano'), Line('e1', result='ModDisposition 1')])
         write(Path(align.sources_path(str(self.tree.aligned('core')))), sources(
@@ -132,7 +131,8 @@ class CoreTests(unittest.TestCase):
             'record',
             # Its English line has no result: a broken one is not excused.
             'core: DialogueInfo rumores/n: line 1: ModDisposition 1.0x: a number is malformed',
-            'core: DialogueInfo Ébano/e1: no English source'])
+            'core: DialogueInfo Ébano/e1: another record differs from it only in case',
+            'core: DialogueInfo ébano/e1: another record differs from it only in case'])
         self.assertEqual(reported, [
             'core: Script odd: its English Script odd is refused: line 2: '
             'a string is not closed on its line',
@@ -144,14 +144,7 @@ class CoreTests(unittest.TestCase):
                 patch('builtins.print') as shown:
             self.assertEqual(script_compile.main(['script_compile', '--layer', 'core']), 1)
         self.assertEqual(shown.call_args.args[0],
-                         'script-compile: 9 problems, 2 reported, 13 judged')
-
-    def test_an_english_id_the_two_folds_part_fails_the_check(self) -> None:
-        # align names an English line by `str.lower`, so an English
-        # "Ébano" would be judged as a missing "ébano": fail instead.
-        write(self.tree.english('M'), json.dumps(dumped([Dialogue('Ébano'), Line('e1')])))
-        with self.assertRaisesRegex(script_compile.InspectError, 'DialogueInfo Ébano/e1'):
-            script_compile.core_origin(self.tree, 'core', {})
+                         'script-compile: 10 problems, 2 reported, 13 judged')
 
     def test_a_plugin_the_tool_cannot_read_fails_the_check(self) -> None:
         (self.tree.out('core') / 'M (es).esp').unlink()
@@ -173,6 +166,21 @@ class FoldTests(unittest.TestCase):
         origin = script_compile.Origin({mapped: {source}}, script_compile.by_look(english),
                                        {source: 'Journal x 10'})
         build = script_compile.Build('ed', (), frozenset({'p'}), ('ed',))
+        self.assertEqual(script_compile.judge(build, spanish, lambda _look: origin),
+                         ([], [], 1))
+
+    def test_a_core_line_meets_align_s_lowered_sources(self) -> None:
+        # align's sources lower each id by `str.lower` (align_layer), so
+        # core's origin keys by that fold on both sides, the English too.
+        line = {'type': 'result', 'topic': 'Ébano', 'info': 'É9', 'plugin': 'p',
+                'status': 'compiled', 'error': None}
+        spanish = script_compile.parse([line])
+        english = script_compile.parse([dict(line, topic='Ebony', info='9')])
+        source = ('result', 'ebony', '9')
+        origin = script_compile.Origin({('result', 'ébano', 'é9'): {source}},
+                                       script_compile.by_look(english), {source: 'Journal x 10'},
+                                       script_compile.lowered)
+        build = script_compile.Build('core', (), frozenset({'p'}), ('core',))
         self.assertEqual(script_compile.judge(build, spanish, lambda _look: origin),
                          ([], [], 1))
 
