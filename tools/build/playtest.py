@@ -6,7 +6,8 @@ The profile is a config directory (`tmp/playtest/` by default) that
 player's own setup -- every line outside the `# --- <release>: inicio/fin ---`
 blocks our releases paste -- and then sets each layer up as a player would
 install it: each mod layer's English source folder
-(`tools/layout.py#Tree.source`, its download unpacked there) before the
+(`tools/layout.py#Tree.source`, its download unpacked there, and each
+folder in it that holds a pinned file, `nested_folders`) before the
 tes3-es data, so core's art wins over the mod's, and its English plugin
 right after the player's own content lines, as for a player who installed
 the mod first; core's assets and out folder with its content and fallback
@@ -29,11 +30,11 @@ import argparse
 import re
 import shutil
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from tools.build import fallback
 from tools.layout import Layer, Tree, tree
-from tools.mods import guard
+from tools.mods import guard, source as mod_source
 
 USER_CONFIG = Path.home() / 'Library/Preferences/openmw'
 COPIED = ('settings.cfg', 'input_v3.xml')
@@ -82,17 +83,26 @@ def order(layout: Tree) -> list[Layer]:
     return found + [item for item in layout.mods() if item.id not in held]
 
 
-def profile(layout: Tree, user_cfg: str, out: Path) -> str:
+def profile(layout: Tree, user_cfg: str, out: Path,
+            nested: dict[str, list[Path]] | None = None) -> str:
+    """The profile's openmw.cfg (module doc); `nested` gives each mod
+    layer's data folders inside its source folder (`nested_folders`),
+    each loaded after it."""
     core = layout.ordered()[0]
     mods = order(layout)
     loaded = {name.lower() for layer in layout.ordered() for name in layout.shipped(layer.id)}
     loaded |= {f'{stem}.esp'.lower() for layer in layout.ordered()
                if (stem := layout.errata_plugin(layer.id)) is not None}
     loaded |= {str(layer.mod).lower() for layer in mods}
+    # A pasted release block's warning line, which the profile adds itself:
+    # OpenMW refuses a content file listed twice.
+    loaded |= {guard.omwscripts(layout, layer.id).lower() for layer in mods
+               if guard.ships(layout, layer.id)}
     lines = own_lines(user_cfg, loaded)
     lines += ['', '# --- playtest (tools/build/playtest.py) ---',
               f'user-data={quoted(out / "userdata")}']
-    lines += [f'data={quoted(layout.source(layer.id))}' for layer in mods]
+    lines += [f'data={quoted(folder)}' for layer in mods
+              for folder in [layout.source(layer.id), *(nested or {}).get(layer.id, [])]]
     lines += [f'data={quoted(layout.path(core.id, "assets"))}',
               f'data={quoted(layout.out(core.id))}']
     lines += [f'content={layer.mod}' for layer in mods]
@@ -109,6 +119,20 @@ def profile(layout: Tree, user_cfg: str, out: Path) -> str:
             lines.append(f'data={quoted(guarded(out, layer))}')
             lines.append(f'content={guard.omwscripts(layout, layer.id)}')
     return '\n'.join(lines) + '\n'
+
+
+def nested_folders(layout: Tree, layer: str) -> list[Path]:
+    """The data folders of the layer's pinned files that sit below its
+    source folder, as an unpacked download keeps them
+    (tools/mods/source.py#file_place): the mod's Lua and catalogs live
+    there, and the warning reads the catalogs (tools/mods/guard.py)."""
+    home = layout.source(layer)
+    found: list[Path] = []
+    for name, path in sorted(mod_source.pinned_files(layout, layer).items()):
+        folder = path.parents[len(PurePosixPath(name).parts) - 1]
+        if folder != home and folder not in found:
+            found.append(folder)
+    return found
 
 
 def guarded(out: Path, layer: Layer) -> Path:
@@ -135,17 +159,19 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
         problems.append(f'{cfg} is missing; pass --user-config')
     if problems:
         return problems
+    nested: dict[str, list[Path]] = {}
     for layer in layout.mods():
-        if guard.ships(layout, layer.id):
-            try:
+        try:
+            nested[layer.id] = nested_folders(layout, layer.id)
+            if guard.ships(layout, layer.id):
                 guard.rewrite(layout, layer.id, guarded(out, layer))
-            except ValueError as error:  # a SourceError too
-                problems.append(f'{layer.id}: {error}')
+        except ValueError as error:  # a SourceError too
+            problems.append(f'{layer.id}: {error}')
     if problems:
         return problems
     out.mkdir(parents=True, exist_ok=True)
-    (out / 'openmw.cfg').write_text(profile(layout, cfg.read_text(encoding='utf-8'), out),
-                                    encoding='utf-8')
+    (out / 'openmw.cfg').write_text(
+        profile(layout, cfg.read_text(encoding='utf-8'), out, nested), encoding='utf-8')
     for name in COPIED:
         if (user / name).is_file() and not (out / name).exists():
             shutil.copyfile(user / name, out / name)

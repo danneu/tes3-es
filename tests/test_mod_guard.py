@@ -168,10 +168,38 @@ class GuardTests(unittest.TestCase):
         self.assertIn(f'data="{held}"', lines)
         self.assertLess(lines.index('content=T (es).esp'),
                         lines.index('content=T (es).omwscripts'))
+        # A released block already pasted: its warning line is dropped, as
+        # OpenMW refuses a content file listed twice.
+        pasted = ('# --- td-es: inicio ---\ncontent=T (es).esp\n'
+                  'content=T (es).omwscripts\n# --- td-es: fin ---\n')
+        with patch.object(playtest.fallback, 'lines', return_value=[]), \
+                layout.override(self.tree):
+            lines = playtest.profile(self.tree, pasted, out).splitlines()
+        self.assertEqual(lines.count('content=T (es).omwscripts'), 1)
         write(held / 'stale.lua', 'x')
         guard.rewrite(self.tree, 'td', held)
         self.assertFalse((held / 'stale.lua').exists())
         self.assertTrue((held / guard.PINS).is_file())
+
+    def test_play_loads_the_folder_an_unpacked_download_keeps_its_files_in(self) -> None:
+        # The pins hold a catalog under `Data/`, as `00 Data Files/`; without
+        # that folder the warning would call the pinned catalog wrong.
+        (self.tree.source('td') / 'l10n/TCtx/en.yaml').unlink()
+        self.pin('td', plugin(b'T v1', 2), {'Data/l10n/TCtx/en.yaml': 'K: "k"\n'})
+        pin = mod_source.pin_of(self.tree, 'td')
+        mod_source.write_pin(self.tree.place('td', 'mod-source'), mod_source.Pin(
+            pin.file, pin.page, pin.version, pin.sha256, pin.size, '', {},
+            {'l10n/TCtx/en.yaml': pin.files['Data/l10n/TCtx/en.yaml']}))
+        nested = {'td': playtest.nested_folders(self.tree, 'td'),
+                  'tr': playtest.nested_folders(self.tree, 'tr')}
+        self.assertEqual(nested, {'td': [self.tree.source('td') / 'Data'], 'tr': []})
+        write(self.tree.place('core', 'ini-built'), '')
+        write(self.tree.place('core', 'font'), '')
+        with patch.object(playtest.fallback, 'lines', return_value=[]), \
+                layout.override(self.tree):
+            lines = playtest.profile(self.tree, '', self.root / 'p', nested).splitlines()
+        source = lines.index(f'data="{self.tree.source("td")}"')
+        self.assertEqual(lines[source + 1], f'data="{self.tree.source("td") / "Data"}"')
 
 
 if __name__ == '__main__':
