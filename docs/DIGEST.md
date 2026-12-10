@@ -291,6 +291,7 @@ cites.
 - A batch script item is never link-checked; its "en" is the English script, its `pair.other_es` the other half's.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips an accepted female twin only scan rows name; `spell-batch` checks a Choice item's shown strings; `just run finish` fails, applying nothing, if it cannot run.
 - Tools match ids as OpenMW (`link-oracle`, `id-case`); a reference text counts only whole-word links. (TOOL-0142, TOOL-0640, TOOL-0641, TOOL-0642)
+- A key looked up in a map the mod store keys folds with `engine_fold`, never `str.lower`, so "Ébano" is not "ébano", as in the game. (TOOL-0777)
 - A mod layer's `linkmap` checks every spoken line of its game, the parent's included, against the English game with the mod; its `links.tsv` also declares what the mod makes of a parent's line, and only its own rows go stale. (TOOL-0652)
 - A mod layer's pack writes its `.mrk` from its own `topics.tsv` rows, each id to `~<id>~`, and from its English mod's topics no row names, each English id to `~<id>~`; none under `plain_links`; a release needs it while there are rows. (TOOL-0721, TOOL-0725)
 - The link tools seed a markup topic by its `.mrk` keyword: a link row no marker carries is unreachable, an unmarked marker undeclared, an accident row on it stale; the oracle loads the `.mrk` through the engine's reader. (TOOL-0722)

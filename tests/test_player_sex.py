@@ -943,5 +943,15 @@ class ArticleAgreementTests(unittest.TestCase):
         self.assertNotIn("article", gate.kinds())
 
 
+class DonorFoldTests(unittest.TestCase):
+    def test_donor_lines_key_as_the_mod_maps_do(self) -> None:
+        # mod_unsplit looks a line up by its Maps key (tools/mods/merge.py#fold),
+        # which leaves "É" alone; a `str.lower` key missed it (TOOL-0640).
+        rows = [{"type": "DialogueInfo", "field": "text", "topic": "Torre de Ébano",
+                 "id": "12A", "donors": [["Torre de Ébano", "34"]]}]
+        self.assertEqual(player_sex.donor_lines(rows),
+                         {("torre de Ébano", "12a"): [("Torre de Ébano", "34")]})
+
+
 if __name__ == "__main__":
     unittest.main()

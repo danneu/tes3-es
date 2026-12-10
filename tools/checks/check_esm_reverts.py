@@ -81,6 +81,7 @@ from typing import TYPE_CHECKING, Any, Iterable
 from tools.tree import align, markers
 from tools.tree import shared
 from tools.tree.english import load as load_english
+from tools.tree.fold import engine_fold
 
 if TYPE_CHECKING:
     from tools.links import topics
@@ -246,7 +247,7 @@ def same(a: Any, b: Any) -> bool:
         return (isinstance(a, (int, float)) and isinstance(b, (int, float))
                 and float32(a) == float32(b))
     if isinstance(a, str) and isinstance(b, str):
-        return a.replace("/", "\\").lower() == b.replace("/", "\\").lower()
+        return engine_fold(a.replace("/", "\\")) == engine_fold(b.replace("/", "\\"))
     if isinstance(a, dict) and isinstance(b, dict):
         keys = {k for k in a if not k.startswith("_")} | {k for k in b if not k.startswith("_")}
         return all(k in a and k in b and same(a[k], b[k]) for k in keys)
@@ -339,7 +340,7 @@ def code_part(line: str) -> str:
 def cell_value(ours: str, master: str) -> bool:
     """Whether a cell value passes: equal to the master's, case folded, as
     the engine matches a cell name."""
-    return ours.lower() == master.lower()
+    return engine_fold(ours) == engine_fold(master)
 
 
 CELL_EXACT = frozenset(f.lower() for f in EXACT_FUNCS)
@@ -423,7 +424,7 @@ def norm_line(raw: str, cells: bool = True) -> str:
     line = QUOTED.sub('"S"', raw)
     if ";" in line:
         line = line[: line.index(";")]
-    line = " ".join(line.lower().replace(",", " ").split())
+    line = " ".join(engine_fold(line).replace(",", " ").split())
     m = TEXT_ARG.match(line)
     if m and m.group(1) in ("showmap", "addtopic"):
         return m.group(1) + " S"
@@ -509,7 +510,7 @@ def script_ids(text: str) -> list[Id]:
 def id_ok(ours: Id, theirs: Id, renames: Renames) -> bool:
     if ours[0] != theirs[0]:
         return False
-    a, b = ours[1].replace("/", "\\").lower(), theirs[1].replace("/", "\\").lower()
+    a, b = engine_fold(ours[1].replace("/", "\\")), engine_fold(theirs[1].replace("/", "\\"))
     if a == b:
         return True
     return ours[0] == "topic" and b in renames.topics.get(a, ())
@@ -527,7 +528,7 @@ def ids_diff(ours_text: str, master_text: str, renames: Renames,
         bad = [(a, b) for a, b in zip(ours, theirs) if not id_ok(a, b, renames)]
         if not bad:
             for (role, a), (_r, b) in zip(ours, theirs):
-                if role == "topic" and a.lower() != b.lower():
+                if role == "topic" and engine_fold(a) != engine_fold(b):
                     count(tally, "topic-rename")
             return None
         return (", ".join(f"{r} {v!r}" for (r, v), _b in bad),
@@ -544,7 +545,7 @@ def journal_writes(text: str) -> list[tuple[str, int]]:
         line = raw.split(";", 1)[0]
         m = JOURNAL.match(line)
         if m:
-            out.append((m.group(2).lower(), int(m.group(3))))
+            out.append((engine_fold(m.group(2)), int(m.group(3))))
     return out
 
 
@@ -555,10 +556,10 @@ def record_key(rec: Record) -> Key | None:
     if not isinstance(rtype, str) or rtype in ("Header", "TES3") or rtype in WORLD or rtype in DIALOGUE:
         return None
     if rtype == "Skill":
-        return (rtype, str(rec.get("skill_id")).lower())
+        return (rtype, engine_fold(str(rec.get("skill_id"))))
     if rtype == "MagicEffect":
-        return (rtype, str(rec.get("effect_id")).lower())
-    return (rtype, str(rec.get("id", "")).lower())
+        return (rtype, engine_fold(str(rec.get("effect_id"))))
+    return (rtype, engine_fold(str(rec.get("id", ""))))
 
 
 def record_skip(rec: Record) -> frozenset[str]:
@@ -584,7 +585,7 @@ def name_slots(rec: Record, last: Record) -> list[tuple[str, str, str]]:
     cell value: a Region's name, and the value of a CELL_GMSTS setting."""
     if rec.get("type") == "Region":
         return [(".name", str(rec.get("name") or ""), str(last.get("name") or ""))]
-    if rec.get("type") == "GameSetting" and str(rec.get("id", "")).lower() in CELL_GMSTS:
+    if rec.get("type") == "GameSetting" and engine_fold(str(rec.get("id", ""))) in CELL_GMSTS:
         return [(".value.data", str((rec.get("value") or {}).get("data") or ""),
                  str((last.get("value") or {}).get("data") or ""))]
     return []
@@ -606,9 +607,9 @@ def check_records(masters: list[Layer], plugins: list[Layer],
                 table[key] = rec
         tables.append(table)
     out: list[Finding] = []
-    names = [m.name.lower() for m in masters]
+    names = [engine_fold(m.name) for m in masters]
     for layer in plugins:
-        own = {m.lower() for m in layer.masters}
+        own = {engine_fold(m) for m in layer.masters}
         for rec in layer.records:
             key = record_key(rec)
             if key is None or is_deleted(rec):
@@ -673,7 +674,7 @@ def held(plugins: list[Layer]) -> list[Finding]:
     for layer in plugins:
         for rec in layer.records:
             kind = str(rec.get("type"))
-            if kind == "GameSetting" and str(rec.get("id", "")).lower() in CELL_GMSTS:
+            if kind == "GameSetting" and engine_fold(str(rec.get("id", ""))) in CELL_GMSTS:
                 name: Any = (rec.get("value") or {}).get("data")
             elif kind in ROOT_HELD:
                 name = rec.get("grid") if kind == "Landscape" \
@@ -681,7 +682,7 @@ def held(plugins: list[Layer]) -> list[Finding]:
             else:
                 continue
             grid = rec.get("grid") or (rec.get("data") or {}).get("grid") or [0, 0]
-            label = str(rec.get("id") or "").lower() or str(rec.get("cell") or rec.get("name") or "") \
+            label = engine_fold(str(rec.get("id") or "")) or str(rec.get("cell") or rec.get("name") or "") \
                 or "%s,%s" % tuple(grid)
             out.append(Finding(kind, label, "<held>", show(name),
                                "core holds no world record (DEC-0634)"))
@@ -761,7 +762,7 @@ def merged_topics(layers: Iterable[Layer]) -> tuple[dict[str, list[Record]], dic
         for rec in layer.records:
             t = rec.get("type")
             if t == "Dialogue":
-                key = str(rec["id"]).lower()
+                key = engine_fold(str(rec["id"]))
                 if is_deleted(rec):
                     orders.pop(key, None)
                     dials.pop(key, None)
@@ -801,7 +802,7 @@ def norm_filters(fs: list[Record], cells: bool = True) -> list[Any]:
     """The filters as compared: ids folded, a cell filter's id masked (a
     cell value, info_cells), or with `cells` false the cell filters
     dropped."""
-    return [dict(f, id="" if f.get("filter_type") in CELL_FILTERS else str(f.get("id", "")).lower())
+    return [dict(f, id="" if f.get("filter_type") in CELL_FILTERS else engine_fold(str(f.get("id", ""))))
             for f in fs or [] if cells or f.get("filter_type") not in CELL_FILTERS]
 
 
@@ -844,7 +845,7 @@ def info_diff(rec: Record, last: Record, sex_split: bool,
         rec = dict(rec, filters=list(rec.get("filters") or [])[:-1])
     out: list[tuple[str, Any, Any]] = []
     for f in INFO_IDS:
-        if str(rec.get(f, "")).lower() != str(last.get(f, "")).lower():
+        if engine_fold(str(rec.get(f, ""))) != engine_fold(str(last.get(f, ""))):
             out.append(("." + f, rec.get(f), last.get(f)))
     for k in sorted(set(rec.get("data", {})) | set(last.get("data", {}))):
         if k == "speaker_sex" and sex_split:
@@ -904,7 +905,7 @@ def topic_infos(layer: Layer) -> dict[str, dict[str, Record]]:
     topic = ""
     for rec in layer.records:
         if rec.get("type") == "Dialogue":
-            topic = str(rec["id"]).lower()
+            topic = engine_fold(str(rec["id"]))
         elif rec.get("type") == "DialogueInfo":
             out[topic][rec["id"]] = rec
     return out
@@ -990,7 +991,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
         for n, rec in enumerate(layer.records):
             prev, before = before, (rec if rec.get("type") == "DialogueInfo" else None)
             if rec.get("type") == "Dialogue":
-                topic = str(rec["id"]).lower()
+                topic = engine_fold(str(rec["id"]))
                 if is_deleted(rec):
                     count(tally, "topic-rename")
                 else:
@@ -1033,7 +1034,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
         topic = ""
         for n, rec in enumerate(layer.records):
             if rec.get("type") == "Dialogue":
-                topic = str(rec["id"]).lower()
+                topic = engine_fold(str(rec["id"]))
             if rec.get("type") != "DialogueInfo":
                 continue
             following = layer.records[n + 1] if n + 1 < len(layer.records) else None
@@ -1053,7 +1054,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
         topic = ""
         for rec in layer.records:
             if rec.get("type") == "Dialogue":
-                topic = str(rec["id"]).lower()
+                topic = engine_fold(str(rec["id"]))
                 continue
             if rec.get("type") != "DialogueInfo" or is_deleted(rec):
                 continue
@@ -1086,12 +1087,12 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
                                         renames, tally):
                 out.append(Finding("DialogueInfo", rec["id"], path, show(a), show(b)))
     # Script records' journal writes the master's script does not make
-    master_scripts = {str(r.get("id", "")).lower(): r for layer in masters for r in layer.records
+    master_scripts = {engine_fold(str(r.get("id", ""))): r for layer in masters for r in layer.records
                       if r.get("type") == "Script"}
     for layer in plugins:
         for rec in layer.records:
             if rec.get("type") == "Script":
-                m = master_scripts.get(str(rec.get("id", "")).lower())
+                m = master_scripts.get(engine_fold(str(rec.get("id", ""))))
                 theirs = set(journal_writes(m.get("text", ""))) if m else set()
                 for name, index in journal_writes(rec.get("text", "")):
                     if (name, index) not in theirs and name in journal_index and index not in journal_index[name]:
@@ -1104,7 +1105,7 @@ def check_dialogue(masters: list[Layer], plugins: list[Layer],
         topic = ""
         for rec in layer.records:
             if rec.get("type") == "Dialogue":
-                topic = str(rec["id"]).lower()
+                topic = engine_fold(str(rec["id"]))
             elif rec.get("type") == "DialogueInfo" and id(rec) in refit:
                 refit_by_id[(topic, rec["id"])] = (refit[id(rec)][1], refit[id(rec)][2])
     en_pos = {t: {i["id"]: n for n, i in enumerate(infos)} for t, infos in en_order.items()}
@@ -1195,7 +1196,7 @@ def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]]
         en_meta=align.topic_meta(en_files, lambda p: file_master[p]),
         es_meta=align.topic_meta(es_files, lambda p: file_master[p]),
         registry=registry, shape_only=True)
-    en_ids = {str(rec.get("id", "")).lower() for recs in masters.values() for rec in recs
+    en_ids = {engine_fold(str(rec.get("id", ""))) for recs in masters.values() for rec in recs
               if rec.get("type") == "DialogueInfo"}
     out: dict[int, RecKey] = {}
     n = -1
@@ -1207,12 +1208,12 @@ def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]]
                 n += 1
                 here = n
                 continue
-            rid = str(rec.get("id", "")).lower()
+            rid = engine_fold(str(rec.get("id", "")))
             if t != "DialogueInfo" or here is None or rid in en_ids:
                 continue
             en_id = fallback.get((here, rid))
             if en_id is not None and here in paired:
-                out[id(rec)] = ("DialogueInfo", en_topics[paired[here]][0].lower(), en_id)
+                out[id(rec)] = ("DialogueInfo", engine_fold(en_topics[paired[here]][0]), en_id)
     return out
 
 
@@ -1245,7 +1246,7 @@ def registry_map(path: str) -> dict[str, set[str]]:
     out: dict[str, set[str]] = collections.defaultdict(set)
     for row in topics.read_registry(path).rows:
         if row.topic_es and row.topic_en:
-            out[row.topic_es.lower()].add(row.topic_en.lower())
+            out[engine_fold(row.topic_es)].add(engine_fold(row.topic_en))
     return out
 
 
@@ -1286,7 +1287,7 @@ def world_diff(ours: Record, source: Record, our_masters: list[str],
 
     def num_of(ref: Record, masters: list[str], own: str) -> tuple[str, int]:
         index = int(ref.get("mast_index") or 0)
-        return (masters[index - 1].lower() if 0 < index <= len(masters) else own,
+        return (engine_fold(masters[index - 1]) if 0 < index <= len(masters) else own,
                 int(ref.get("refr_index") or 0))
 
     theirs = {num_of(ref, source_masters, "<mod>"): ref for ref in source.get("references") or []}

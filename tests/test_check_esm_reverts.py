@@ -7,6 +7,7 @@ from unittest import mock
 from typing import Any
 
 from tools.checks import check_esm_reverts as drift  # noqa: E402
+from tools.mods import merge  # noqa: E402
 from tools.tree import keeps  # noqa: E402
 
 Record = dict[str, Any]
@@ -322,6 +323,13 @@ class DialogueTests(unittest.TestCase):
         self.addCleanup(Path(handle.name).unlink)
         self.assertEqual(dict(drift.registry_map(handle.name)), {'futuros incentivos': {'future rewards'}})
 
+    def test_registry_map_keys_by_the_engines_fold(self) -> None:
+        handle = tempfile.NamedTemporaryFile('w', suffix='.tsv', delete=False, encoding='utf-8')
+        handle.write('Morrowind\tTopic\tEbon Tower\tTorre de Ébano\t\n')
+        handle.close()
+        self.addCleanup(Path(handle.name).unlink)
+        self.assertEqual(dict(drift.registry_map(handle.name)), {'torre de Ébano': {'ebon tower'}})
+
     def test_renamed_topic_order_is_compared(self) -> None:
         en = [topic('future rewards'), info('1'), info('2', '1')]
         es = [topic('futuros incentivos'), info('2'), info('1', '2')]
@@ -377,6 +385,22 @@ class ScriptIdTests(unittest.TestCase):
         en = [topic('t'), info('1', script_text='Journal BM_MoonSugar 30\nModPCFacRep 5 "Imperial Legion"')]
         es = [topic('t'), info('1', script_text='Journal BM_MoonSugar 30\nModPCFacRep 5 "Imperial Legión"')]
         self.assertEqual(fields(run_dialogue(en, es)), [('DialogueInfo', '1', '.script_text(ids)')])
+
+    def test_a_topic_with_an_accented_capital_folds_as_the_engine_does(self) -> None:
+        # A mod layer's map (tools/mods/renames.py#Maps.es_to_en) is keyed
+        # by the engine's fold, which leaves "É" alone (TOOL-0640); a
+        # `str.lower` key missed it and read a mapped rename as drift.
+        renames = drift.Renames({merge.fold('Torre de Ébano'): {'ebon tower'}})
+        mw = master('Morrowind.esm', [script('AddTopic "Ebon Tower"')])
+        ours = script('AddTopic "Torre de Ébano"')
+        self.assertEqual(drift.check_records([mw], [plugin([ours])], renames), [])
+        en = [topic('t'), info('1', script_text='AddTopic "Ebon Tower"')]
+        es = [topic('t'), info('1', script_text='AddTopic "Torre de Ébano"')]
+        self.assertEqual(run_dialogue(en, es, renames.topics), [])
+        # The engine tells "É" from "é": another id, so drift.
+        other = script('AddTopic "Torre de ébano"')
+        self.assertEqual(fields(drift.check_records([mw], [plugin([other])], renames)),
+                         [('Script', 's', '.text(ids)')])
 
     def test_a_bare_addtopic_pairs_with_its_quoted_rename(self) -> None:
         en = [topic('t'), info('1', script_text='AddTopic sculptor')]

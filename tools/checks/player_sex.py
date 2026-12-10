@@ -169,6 +169,7 @@ from typing import TYPE_CHECKING, Any
 
 from tools.layout import tree
 from tools.tree import align, markers
+from tools.tree.fold import engine_fold
 from tools.tree.literals import sub_script_literals
 
 if TYPE_CHECKING:
@@ -948,8 +949,8 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     rows: list[PairRow] = []
     for row in pairs.rows:
         found = index.find(live.plugin, row.male_id, row.dialogue)
-        if len(found) != 1 or (found[0].topic.lower(), row.male_id.lower()) in whole \
-                or (found[0].topic.lower(), row.male_id.lower()) in donated:
+        if len(found) != 1 or (engine_fold(found[0].topic), engine_fold(row.male_id)) in whole \
+                or (engine_fold(found[0].topic), engine_fold(row.male_id)) in donated:
             continue
         twin = found[0].after() or {}
         rows.append(PairRow(live.plugin, row.male_id, row.dialogue,
@@ -958,7 +959,8 @@ def mod_pairs(layer: str, maps: Maps | None = None) -> tuple[Table, Index]:
     # The lines the layer splits itself (tools/mods/overrides.py `split`):
     # accepted pairs, so their twins are listed and held like the parent's.
     for (topic, pid), override in sorted(maps.split_lines().items()):
-        found = [item for item in index.find(live.plugin, pid, "") if item.topic.lower() == topic]
+        found = [item for item in index.find(live.plugin, pid, "")
+                 if engine_fold(item.topic) == topic]
         male = found[0] if len(found) == 1 else None
         rows.append(PairRow(live.plugin, str(male.rec.get("id")) if male else pid, "",
                             male_hash(male.rec, male.topic) if male else "",
@@ -992,7 +994,7 @@ def donor_lines(strings: list[dict[str, Any]]) -> dict[tuple[str, str], list[tup
     """(folded Spanish topic, folded id) -> its donors, (Spanish topic,
     parent id), of each line of a mod layer's strings report that takes its
     text from donors (tools/mods/generate.py#clip_donors)."""
-    return {(str(row["topic"]).lower(), str(row["id"]).lower()):
+    return {(engine_fold(str(row["topic"])), engine_fold(str(row["id"]))):
             [(str(t), str(i)) for t, i in row["donors"]]
             for row in strings if row.get("donors") and row["type"] == "DialogueInfo"
             and row["field"] == "text"}
@@ -1058,7 +1060,7 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
     donated = donor_lines(generate.read_strings(layout, name)) if whole else {}
     for (topic, pid), row in sorted(whole.items()):
         where = f"{plugin} {pid} ({row.dev})"
-        found = [item for item in index.find(plugin, pid, "") if item.topic.lower() == topic]
+        found = [item for item in index.find(plugin, pid, "") if engine_fold(item.topic) == topic]
         if len(found) != 1:
             out.append(Problem("unsplit", where, f"{len(found)} live lines under {topic!r}"))
             continue
@@ -1070,18 +1072,18 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
         # The split given up by a line with no partner by id is the one of
         # its donors, which agree; their copies stay live, as core's.
         own = male is not None or bool(copies)
-        for donor_topic, donor in [] if own else donated.get((topic, pid.lower()), []):
+        for donor_topic, donor in [] if own else donated.get((topic, engine_fold(pid)), []):
             male = maps.split_line(donor_topic, donor)
             if male is not None:
                 copies = maps.copies(donor_topic, donor)
                 twin = align.twin_id(pid)
                 if [item for item in index.find(plugin, twin, "")
-                        if item.topic.lower() == topic]:
+                        if engine_fold(item.topic) == topic]:
                     out.append(Problem("unsplit", where, f"its twin {twin} is live"))
                 break
         for twin, _of in copies if own else []:
             if [item for item in index.find(plugin, str(twin.get("id")), "")
-                    if item.topic.lower() == topic]:
+                    if engine_fold(item.topic) == topic]:
                 out.append(Problem("unsplit", where, f"its copy {twin.get('id')} is live"))
         twins = [t for t, of in copies if align.player_sex_copy_of(t, male) is not None]
         if male is None or not twins:

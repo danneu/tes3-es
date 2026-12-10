@@ -18,7 +18,7 @@ from fixture_esp import Dialogue, Line, Script, plugin
 from fixture_layers import Declared, build, write
 from tools import layout as layout_module
 from tools.checks import cache, script_compile
-from tools.mods import generate
+from tools.mods import generate, merge
 from tools.mods import source as mod_source
 from tools.tree import align
 
@@ -98,7 +98,8 @@ class CoreTests(unittest.TestCase):
             Line('n', previous='q', result='ModDisposition 1.0x'),
             Dialogue('kept'),
             Line('x', result='ModDisposition 10.5x'),
-            # Two topics only Python's case folding joins.
+            # Two topics, as the engine folds case: only `str.lower` joins
+            # them, and align pairs the lower one alone.
             Dialogue('Ébano'), Line('e1', result='ModDisposition 1'),
             Dialogue('ébano'), Line('e1', result='ModDisposition 1')])
         write(Path(align.sources_path(str(self.tree.aligned('core')))), sources(
@@ -131,8 +132,7 @@ class CoreTests(unittest.TestCase):
             'record',
             # Its English line has no result: a broken one is not excused.
             'core: DialogueInfo rumores/n: line 1: ModDisposition 1.0x: a number is malformed',
-            'core: DialogueInfo Ébano/e1: another record differs from it only in case',
-            'core: DialogueInfo ébano/e1: another record differs from it only in case'])
+            'core: DialogueInfo Ébano/e1: no English source'])
         self.assertEqual(reported, [
             'core: Script odd: its English Script odd is refused: line 2: '
             'a string is not closed on its line',
@@ -144,12 +144,30 @@ class CoreTests(unittest.TestCase):
                 patch('builtins.print') as shown:
             self.assertEqual(script_compile.main(['script_compile', '--layer', 'core']), 1)
         self.assertEqual(shown.call_args.args[0],
-                         'script-compile: 10 problems, 2 reported, 13 judged')
+                         'script-compile: 9 problems, 2 reported, 13 judged')
 
     def test_a_plugin_the_tool_cannot_read_fails_the_check(self) -> None:
         (self.tree.out('core') / 'M (es).esp').unlink()
         with self.assertRaisesRegex(script_compile.InspectError, 'exited 2'):
             script_compile.check(self.tree, 'core')
+
+
+class FoldTests(unittest.TestCase):
+    def test_a_topic_with_an_accented_capital_meets_its_mapped_source(self) -> None:
+        # A mod layer's provenance map is keyed by the mod store's fold
+        # (generate.mapped_states), which leaves "É" alone; a Look folded by
+        # `str.lower` missed it and read "no English source" (TOOL-0640).
+        line = {'type': 'result', 'topic': 'Torre de Ébano', 'info': '7', 'plugin': 'p',
+                'status': 'compiled', 'error': None}
+        spanish = script_compile.parse([line])
+        english = script_compile.parse([dict(line, topic='Ebon Tower')])
+        source = ('result', 'ebon tower', '7')
+        mapped = ('result', merge.fold('Torre de Ébano'), merge.fold('7'))
+        origin = script_compile.Origin({mapped: {source}}, script_compile.by_look(english),
+                                       {source: 'Journal x 10'})
+        build = script_compile.Build('ed', (), frozenset({'p'}), ('ed',))
+        self.assertEqual(script_compile.judge(build, spanish, lambda _look: origin),
+                         ([], [], 1))
 
 
 @unittest.skipUnless(HAVE_TOOL, 'danmw-inspect is not on PATH (nix develop)')

@@ -27,9 +27,10 @@ one, or the line a sex copy or female twin copies) and a script its own
 id, the engine's identity for a script. A mod's record takes the source
 record whose build keys (tools/mods/generate.py#mapped_states) land on it,
 so a split half, a renamed topic and a new id each reach their source.
-danmw-inspect names a record with its case folded by ASCII alone; the
-provenance maps fold with Python's `lower`, so two records that only
-those tell apart are a problem, never one judged as the other.
+danmw-inspect names a record with its case folded by ASCII alone, as
+the engine does, and the provenance maps fold the same way
+(tools/tree/fold.py#engine_fold), so "Ébano" and "ébano" are two records
+on both sides, as they are in the game.
 
 A record that compiles in its English must compile in the Spanish: a
 refusal is a problem naming the record, the line and danmw's reason. Only
@@ -47,7 +48,7 @@ reported record, then `script-compile: N problems, R reported, J judged`.
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 import os
@@ -60,18 +61,21 @@ from tools.checks.inspector import (PROGRAM, InspectError, ascii_fold, content, 
                                     english_order, errata_run, masters, mod_plugin, run,
                                     spanish_order, with_erratas)
 from tools.layout import Tree, tree
+from tools.tree.fold import engine_fold
 
 # A script's key is ('script', id), a result's ('result', topic, info).
-# danmw-inspect folds case by ASCII alone (`ascii_fold`): its Key names one
-# record. The rest of the tools fold with Python's `lower`, and the
-# provenance maps they give are read by that `Look`.
+# danmw-inspect folds case by ASCII alone (`ascii_fold`), as the engine does
+# (tools/tree/fold.py#engine_fold): its Key names one record. A `Look` is the
+# same key as the provenance maps give it, folded by `fold`, the engine's
+# fold too, so one Look names one record and a topic id with an accented
+# capital meets its own map entry.
 Key = tuple[str, ...]
 Look = tuple[str, ...]
 @dataclass(frozen=True)
 class Outcome:
     """One script's or result's compile outcome, as danmw-inspect prints it."""
     name: str              # `Script <id>` or `DialogueInfo <topic>/<id>`, as written
-    look: Look             # its key as the Python tools fold it
+    look: Look             # its key as `fold` gives it
     plugin: str            # the path of the file whose record wins, as given
     refused: bool
     line: int | None
@@ -94,7 +98,9 @@ class Build:
 
 
 def fold(value: object) -> str:
-    return str(value or '').lower()
+    """An id as the engine and the mod store fold it (TOOL-0640): `lower`
+    would turn "Ébano" into "ébano" and miss a map keyed "Ébano"."""
+    return engine_fold(str(value or ''))
 
 
 def shown(look: Look) -> str:
@@ -169,13 +175,9 @@ def inspect(order: tuple[Path, ...]) -> dict[Key, Outcome]:
     return parse(run('compile', order))
 
 
-def by_look(outcomes: dict[Key, Outcome]) -> dict[Look, Outcome | None]:
-    """Outcomes by Look; None where two records share one, which no
-    provenance map can tell apart."""
-    out: dict[Look, Outcome | None] = {}
-    for found in outcomes.values():
-        out[found.look] = None if found.look in out else found
-    return out
+def by_look(outcomes: dict[Key, Outcome]) -> dict[Look, Outcome]:
+    """Outcomes by Look."""
+    return {found.look: found for found in outcomes.values()}
 
 
 def defined(records: list[dict[str, Any]], out: dict[Look, str]) -> None:
@@ -212,7 +214,7 @@ class Origin:
     (built Look -> source Looks), its English load order's outcomes and
     the English records that order holds, each with its text."""
     sources: dict[Look, set[Look]]
-    english: dict[Look, Outcome | None]
+    english: dict[Look, Outcome]
     records: dict[Look, str]
 
 
@@ -280,12 +282,8 @@ def judge(build: Build, spanish: dict[Key, Outcome], origin_of: Callable[[Look],
     problems: list[str] = []
     reported: list[str] = []
     judged = [found for found in spanish.values() if found.plugin in build.judged]
-    looks = Counter(found.look for found in judged)
     for found in judged:
         where = f'{build.name}: {found.name}'
-        if looks[found.look] > 1:
-            problems.append(f'{where}: another record differs from it only in case')
-            continue
         origin = origin_of(found.look)
         names = sorted(origin.sources.get(found.look, set()))
         if not names:
@@ -295,10 +293,6 @@ def judge(build: Build, spanish: dict[Key, Outcome], origin_of: Callable[[Look],
             problems.append(f'{where}: two English sources, ' + ', '.join(map(shown, names)))
             continue
         look = names[0]
-        if look in origin.english and origin.english[look] is None:
-            problems.append(f'{where}: its English {shown(look)} is two records that differ '
-                            'only in case')
-            continue
         before = origin.english.get(look)
         if before is None and (look not in origin.records or origin.records[look].strip()):
             # danmw-inspect leaves out only a result with no text.

@@ -140,7 +140,7 @@ def rests_on(row: keeps.Row, key: generate.Key, maps: Maps,
         return []
     out: list[generate.Key] = []
     for name in (part.strip() for part in text.split(JOIN)):
-        found = emitted.get(name.lower()) or parent_key(maps, name)
+        found = emitted.get(fold(name)) or parent_key(maps, name)
         if found is None:
             raise ValueError(f'{row.where()}: also names {name!r}, which neither layer '
                              'emits and the parent does not hold')
@@ -357,7 +357,7 @@ def clashes(layout: Tree, layer: str,
         if change(first[0], first[1][key]) == change(last[0], last[1][key]):
             return  # both make one change, so neither drops the other's
         row = rows.get((fold(shown), fold(generate.show_key(key))))
-        emitted = {generate.show_key(k).lower(): k for k in set(first[1]) | set(last[1])}
+        emitted = {fold(generate.show_key(k)): k for k in set(first[1]) | set(last[1])}
         also = rests_on(row, key, judging, emitted) if row is not None else []
         out.append((shown, key, pin(key, first, last, also, judging)))
 
