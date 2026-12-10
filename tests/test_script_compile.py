@@ -184,6 +184,21 @@ class FoldTests(unittest.TestCase):
         self.assertEqual(script_compile.judge(build, spanish, lambda _look: origin),
                          ([], [], 1))
 
+    def test_two_english_records_core_s_fold_joins_are_a_problem(self) -> None:
+        line = {'type': 'result', 'topic': 'Ébano', 'info': '9', 'plugin': 'p',
+                'status': 'compiled', 'error': None}
+        spanish = script_compile.parse([line])
+        english = script_compile.parse([dict(line, status='refused'),
+                                        dict(line, topic='ébano')])
+        source = ('result', 'ébano', '9')
+        origin = script_compile.Origin({source: {source}},
+                                       script_compile.by_look(english, script_compile.lowered),
+                                       {source: 'Journal x 10'}, script_compile.lowered)
+        build = script_compile.Build('core', (), frozenset({'p'}), ('core',))
+        self.assertEqual(script_compile.judge(build, spanish, lambda _look: origin)[0],
+                         ['core: DialogueInfo Ébano/9: its English DialogueInfo ébano/9 is two '
+                          'records that differ only in case'])
+
 
 @unittest.skipUnless(HAVE_TOOL, 'danmw-inspect is not on PATH (nix develop)')
 class ModTests(unittest.TestCase):

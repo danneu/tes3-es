@@ -177,9 +177,16 @@ def inspect(order: tuple[Path, ...]) -> dict[Key, Outcome]:
     return parse(run('compile', order))
 
 
-def by_look(outcomes: dict[Key, Outcome]) -> dict[Look, Outcome]:
-    """Outcomes by Look."""
-    return {found.look: found for found in outcomes.values()}
+def by_look(outcomes: dict[Key, Outcome],
+            key: Callable[[Look], Look] | None = None) -> dict[Look, Outcome | None]:
+    """Outcomes by `key` of their Look (the Look itself by default); None
+    where two records share one, which the provenance map cannot tell
+    apart."""
+    out: dict[Look, Outcome | None] = {}
+    for found in outcomes.values():
+        look = key(found.look) if key is not None else found.look
+        out[look] = None if look in out else found
+    return out
 
 
 def defined(records: list[dict[str, Any]], out: dict[Look, str]) -> None:
@@ -228,7 +235,7 @@ class Origin:
     the English records that order holds, each with its text, all keyed
     by `key` of a Look."""
     sources: dict[Look, set[Look]]
-    english: dict[Look, Outcome]
+    english: dict[Look, Outcome | None]
     records: dict[Look, str]
     key: Callable[[Look], Look] = same_look
 
@@ -250,8 +257,7 @@ def core_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin
     for look in records:
         if look[0] == 'script':
             sources[look].add(look)
-    return Origin(sources, {lowered(look): outcome for look, outcome in by_look(english).items()},
-                  records, lowered)
+    return Origin(sources, by_look(english, lowered), records, lowered)
 
 
 def mod_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
@@ -316,6 +322,10 @@ def judge(build: Build, spanish: dict[Key, Outcome], origin_of: Callable[[Look],
             problems.append(f'{where}: two English sources, ' + ', '.join(map(shown, names)))
             continue
         look = names[0]
+        if look in origin.english and origin.english[look] is None:
+            problems.append(f'{where}: its English {shown(look)} is two records that differ '
+                            'only in case')
+            continue
         before = origin.english.get(look)
         if before is None and (look not in origin.records or origin.records[look].strip()):
             # danmw-inspect leaves out only a result with no text.
