@@ -2058,7 +2058,10 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
                   file=sys.stderr)
     everything = merged_below(below)
     picked, left = prunable(problems, manifest, own, everything)
-    unjudged_rows = {id(p.row) for p in alone if unjudged(p.row, manifest, everything)}
+    mine = {id(row) for row in own}
+    unjudged_rows = {id(p.row) for p in problems
+                     if p.problem in PRUNED and p.row is not None and id(p.row) in mine
+                     and unjudged(p.row, manifest, everything)}
     if unjudged_rows:
         print(f"linkmap prune: {len(unjudged_rows)} rows kept: unjudged, no actor of any "
               "modelled game can say their lines (DEC-0743)", file=sys.stderr)
