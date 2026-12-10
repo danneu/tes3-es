@@ -147,13 +147,12 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 `overrides.tsv` change moves an INFO's clip (owner).
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
-C20 (books): TD's books TR uses (RUN-A484) and Mainland's (RUN-A485) are
-done; TD's rest follows (`docs/briefs/20261209-c20-books-brief.md`).
-"White Hold" (T_Bk_TheGrandAllianceSHOTN_V1) is still English. Left:
-lower-case "Guerra del Primer Consejo" (`rg -i "guerra del primer"`) and
-Mainland variety hits. C21 is next
-(`docs/briefs/20261210-c21-fields-brief.md`). 16 Mainland lines the
-audit touched (RUN-A478 to RUN-A483) wait for a player-sex run.
+C20 (books, RUN-A484, RUN-A485, RUN-A488) and C21 (fields, RUN-A486,
+RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
+Left: lower-case "Guerra del Primer Consejo" (`rg -i "guerra del primer"`),
+Mainland variety hits, and 16 Mainland lines the audit touched (RUN-A478
+to RUN-A483) that wait for a player-sex run. C22 and C25 wait for the
+owner (no Lua work for now).
 
 ## Open owner calls
 

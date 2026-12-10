@@ -584,9 +584,9 @@ release folder names may change before the first draft.
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [x] C19. Script literals translated
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
-- [ ] C20. Books translated whole
+- [x] C20. Books translated whole
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
-- [ ] C21. Remaining fields translated; full mod coverage passes
+- [x] C21. Remaining fields translated; full mod coverage passes
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [ ] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
 - [ ] C23. feat(mods): warn in game on a wrong TR pin, partner or order
