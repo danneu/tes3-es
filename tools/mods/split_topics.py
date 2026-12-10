@@ -27,7 +27,7 @@ records load: no NPC answers two of a topic's Spanish ids.
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -190,10 +190,12 @@ def problems(maps: Maps, records: list[Record]) -> list[str]:
 
 # --- DEC-0176 -----------------------------------------------------------------
 
-# The filter kinds the speaker test of `answer_problems` reads; a cell, a
-# Local and every function filter count as passing, so it errs toward
-# finding a speaker who answers both.
+# The filter kinds the speaker test of `answer_problems` reads besides a
+# line's speaker cell (`placements`); a Local and every function filter
+# count as passing, so it errs toward finding a speaker who answers both.
 SPEAKER_FILTERS: frozenset[str] = frozenset({'NotId', 'NotFaction', 'NotClass', 'NotRace'})
+# Where the NPCs of some ids are placed (`placements`).
+Places = Callable[[set[str]], dict[str, set[str]]]
 
 
 def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
@@ -203,8 +205,9 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
     each line it writes, live or DELETED, replace the parent's of the same
     id. An NPC answers a topic when it passes a live line's speaker id,
     sex, race, class, faction and rank and its Not- filters of those
-    (tools/checks/speaker_sex.py#passes); a cell, a Local or any other
-    filter never rules one out."""
+    (tools/checks/speaker_sex.py#passes), and its speaker cell where the
+    NPC is placed (`placements`): in the English files, the parent's and
+    the layer's records. A Local or any other filter never rules one out."""
     splits = split_ids(maps)
     if not splits:
         return []
@@ -224,19 +227,45 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
         lines.update(mine.get(fold(name), {}))
         return lines
 
-    return collisions(splits, people, lines_of)
+    def places(ids: set[str]) -> dict[str, set[str]]:
+        files = [content.records for content in maps.english_files + maps.parent_files]
+        return placements(files + [records], ids)
+
+    return collisions(splits, people, lines_of, places)
 
 
-def set_answer_problems(maps: Maps, state: merge.State) -> list[str]:
+def set_answer_problems(maps: Maps, state: merge.State,
+                        files: list[merge.File]) -> list[str]:
     """`answer_problems` on a whole set's merged `state` (plan/261126-1044/D3,
     tools/checks/load_order.py#set_answers): layers that each pass alone
     may together let one NPC answer two Spanish ids of a split topic. The
-    splits are those `maps`' ancestry renames per master."""
+    splits are those `maps`' ancestry renames per master; `files` are the
+    content files of `state`, which place its NPCs."""
     splits = split_ids(maps)
     if not splits:
         return []
     return collisions(splits, npc_records(state), lambda name: {
-        fold(line.record.get('id')): line.record for line in state.order(name)})
+        fold(line.record.get('id')): line.record for line in state.order(name)},
+        lambda ids: placements([content.records for content in files], ids))
+
+
+def placements(files: Iterable[list[Record]], ids: set[str]) -> dict[str, set[str]]:
+    """Each of the folded NPC `ids` some cell of `files` holds a reference
+    to, with those cells' names as a speaker cell test reads them (folded):
+    a cell's name, or an unnamed exterior's region
+    (tools/checks/speaker_sex.py#place). Every cell that ever holds the NPC
+    counts, so it errs toward a speaker who answers."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for records in files:
+        for rec in records:
+            if rec.get('type') != 'Cell':
+                continue
+            name = fold(rec.get('name') or rec.get('region'))
+            for ref in rec.get('references') or ():
+                nid = fold(ref.get('id'))
+                if nid in ids:
+                    out[nid].add(name)
+    return dict(out)
 
 
 def split_ids(maps: Maps) -> dict[str, list[str]]:
@@ -251,9 +280,16 @@ def npc_records(state: merge.State) -> dict[str, Record]:
 
 
 def collisions(splits: dict[str, list[str]], people: dict[str, Record],
-               lines_of: Callable[[str], dict[str, Record]]) -> list[str]:
-    """The DEC-0176 test of `answer_problems`: `people` by folded id, and
-    each Spanish id's lines (`lines_of`) by folded id, DELETED ones too."""
+               lines_of: Callable[[str], dict[str, Record]], places: Places) -> list[str]:
+    """The DEC-0176 test of `answer_problems`: `people` by folded id, each
+    Spanish id's lines (`lines_of`) by folded id, DELETED ones too, and
+    where some NPCs are placed (`places`, `placements`). A line with a
+    speaker cell takes an NPC placed in a cell whose name starts with it,
+    case aside, as the engine reads it (references/openmw
+    apps/openmw/mwdialogue/filter.cpp#Filter::testPlayer, which tests the
+    player's cell, where the NPC stands to talk), or one placed nowhere.
+    Only an NPC that answers another id is placed, so a set with no such
+    line reads no cell."""
     from tools.checks.speaker_sex import Npc, passes  # it imports the mod tools
     npcs: dict[str, Npc] = {}
     by_faction: dict[str, list[str]] = defaultdict(list)
@@ -266,15 +302,19 @@ def collisions(splits: dict[str, list[str]], people: dict[str, Record],
         npcs[nid] = npc
         by_faction[npc.faction].append(nid)
 
-    def answerers(name: str) -> dict[str, str]:
-        """NPC id -> the id of the first live line of `name` it answers."""
+    def answerers(name: str) -> tuple[dict[str, str], dict[str, list[tuple[str, str]]]]:
+        """NPC id -> the id of the first live line of `name` with no
+        speaker cell it answers, and NPC id -> each (line id, folded
+        speaker cell) of the lines with one it answers before that."""
         out: dict[str, str] = {}
+        celled: dict[str, list[tuple[str, str]]] = defaultdict(list)
         for rec in lines_of(name).values():
             if merge.deleted(rec):
                 continue
             speaker = fold(rec.get('speaker_id') or '')
             faction = str(rec.get('speaker_faction') or '').lower()
             sex = str((rec.get('data') or {}).get('speaker_sex') or 'Any')
+            cell = fold(rec.get('speaker_cell'))
             loose = dict(rec, speaker_cell='', filters=[
                 f for f in rec.get('filters') or [] if f.get('filter_type') in SPEAKER_FILTERS])
             for nid in ([speaker] if speaker else by_faction.get(faction, []) if faction
@@ -284,14 +324,41 @@ def collisions(splits: dict[str, list[str]], people: dict[str, Record],
                         sex == 'Female' and not npc.female:
                     continue
                 if passes(loose, nid, npc, {}):
-                    out[nid] = str(rec.get('id'))
+                    if cell:
+                        celled[nid].append((str(rec.get('id')), cell))
+                    else:
+                        out[nid] = str(rec.get('id'))
+        return out, celled
+
+    found = {name: answerers(name) for names in splits.values() for name in names}
+    # The NPCs that answer two ids, one of them only through a speaker cell.
+    reached: dict[str, int] = defaultdict(int)
+    for plain, celled in found.values():
+        for nid in set(plain) | set(celled):
+            reached[nid] += 1
+    unsure = {nid for plain, celled in found.values() for nid in celled
+              if nid not in plain and reached[nid] > 1}
+    placed = places(unsure) if unsure else {}
+
+    def answered(name: str) -> dict[str, str]:
+        """NPC id -> the id of the first line of `name` it answers."""
+        plain, celled = found[name]
+        out = dict(plain)
+        for nid, lines in celled.items():
+            if nid in out or reached[nid] < 2:
+                continue
+            cells = placed.get(nid)
+            rid = next((rid for rid, cell in lines
+                        if cells is None or any(c.startswith(cell) for c in cells)), None)
+            if rid is not None:
+                out[nid] = rid
         return out
 
     out: list[str] = []
     for english, names in sorted(splits.items()):
-        found = [(name, answerers(name)) for name in names]
-        for n, (first, theirs) in enumerate(found):
-            for second, others in found[n + 1:]:
+        answers = [(name, answered(name)) for name in names]
+        for n, (first, theirs) in enumerate(answers):
+            for second, others in answers[n + 1:]:
                 out += [f'Dialogue:{first} and Dialogue:{second}: the NPC {nid} answers both '
                         f'Spanish ids of the English topic {english!r} (DEC-0176), through '
                         f'{theirs[nid]} and {others[nid]}'

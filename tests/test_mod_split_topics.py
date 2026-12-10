@@ -138,6 +138,27 @@ class SplitTopicTests(Fixture):
                       "Spanish ids of the English topic 'kept' (DEC-0176), through k3 and k1",
                       self.error())
 
+    def test_a_speaker_cell_takes_only_the_npcs_placed_in_a_cell_it_starts(self) -> None:
+        # k3 has no race filter, but a speaker cell: Bob answers it only
+        # placed in a cell whose name starts with it, case aside, as the
+        # engine matches it; placed nowhere, he may answer it anywhere.
+        rows = 'kept\t*\tconservado\tHlaalu quest givers say it\n'
+        both = "the NPC bob answers both Spanish ids of the English topic 'kept' (DEC-0176)"
+        for cell, home, answers in (('Hallway', 'Hall of Bob', False), ('hall', 'Hallway Annex', True),
+                                    ('Hallway', '', True)):
+            with self.subTest(cell=cell, home=home):
+                records = uses(race='')
+                records[-2]['speaker_cell'] = cell
+                self.split(records, rows)
+                english = fx.english()
+                if home:
+                    english.append(fx.interior(home, ['bob']))
+                write(self.tree.english(fx.MASTER), json.dumps(english))
+                if answers:
+                    self.assertIn(both, self.error())
+                else:
+                    self.generate()
+
 
 class ChainTests(test_mod_chain.Chain):
     """A destination TD records places TD's line; TR's copy of the line

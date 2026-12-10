@@ -1254,9 +1254,11 @@ def set_answers(layout: Tree, layer: str, maps: Maps) -> list[str]:
         keys = core | overlay.core_keys([p for p in plugins if p.name in ancestors])
         plugins.append(plugin_file(item.overlay, overlay.records(
             generate.read_placed(layout, item.id), mod, size, keys)))
-    state = merge.load(base + english + spanish + plugins)
+    files = base + english + spanish + plugins
+    state = merge.load(files)
     shown = ' + '.join([layout.layer().id] + [item.id for item in mods])
-    return [f'set, {shown}: {line}' for line in split_topics.set_answer_problems(maps, state)]
+    return [f'set, {shown}: {line}'
+            for line in split_topics.set_answer_problems(maps, state, files)]
 
 
 @mod_source.held()

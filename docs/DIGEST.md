@@ -170,6 +170,7 @@ cites.
 - Fix a topic an inverted mark blocks by rewording, never punctuation tricks; a homonym the English does not link gets a `link-keep.tsv` row; `just links` only diagnoses. (DEC-0150)
 - Topic ids take sentence case after the English id's own first capital, title ids included. (DEC-0185, DEC-0356)
 - One Spanish topic per English topic across masters; a Spanish info keeps its English id and prev/next. An untranslated or untaught duplicate folds into its partner; a split stays only if each is reachable and no NPC answers both, in each mod build and on each set's whole load order; a mod's new line or AddTopic of one takes its `split-topics` row. (DEC-0176, TOOL-0646, TOOL-0656)
+- The split-topic speaker test gives a line with a speaker cell only the NPCs placed in a cell whose name starts with it, case aside, or placed nowhere. (TOOL-XXXX)
 - A topic one master ships under two English ids keeps one row with no Spanish id, its note citing the DEV id its partner row cites; a mod's line or AddTopic of it takes the partner's Spanish id. (TOOL-0730)
 - Books, quest names, DELETED topics and Voice lines carry no links; only Topic, Greeting and Persuasion lines do. (DEC-0042, DEC-0078, DEC-0133)
 - A mod layer's topics link only by markup: its `.mrk` gives each a keyword no text holds, a linking line writes `@form#`, and a form that is not the id takes a `.top` row; no plain mention links or teaches one. Core's topics, and those of the mod layers shipped before, keep plain matching. (DEC-0720)

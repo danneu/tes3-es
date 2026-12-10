@@ -1679,7 +1679,7 @@ Rejected: judging on the layer's overlay alone (a twin Tamriel_Data defines woul
 
 ## TOOL-0646. A mod layer records where each use of a split topic goes (2026-11-26, plan/261126-1044/D3)
 
-Rule: of a topic the parent renames per master (core's "business": "negocio", "asuntos"), a mod line the parent holds under one id keeps it; a new line, and an AddTopic of the topic, take the layer's `split-topics` row: the record's own, else the topic's `*` row (tools/mods/split_topics.py). The build refuses a use no row covers and, even in a draft, a row no use needs, naming no id of the topic, given twice or repeating the `*` row. It fails an NPC answering two ids of one split, judged by speaker, sex, race, class, faction and rank and their Not- filters alone (DEC-0176).
+Rule: of a topic the parent renames per master (core's "business": "negocio", "asuntos"), a mod line the parent holds under one id keeps it; a new line, and an AddTopic of the topic, take the layer's `split-topics` row: the record's own, else the topic's `*` row (tools/mods/split_topics.py). The build refuses a use no row covers and, even in a draft, a row no use needs, naming no id of the topic, given twice or repeating the `*` row. It fails an NPC answering two ids of one split, judged by speaker, sex, race, class, faction and rank, their Not- filters and the speaker cell (DEC-0176).
 
 Why: Mainland writes 267 new "business" lines and 16 AddTopic calls; the first registry row would be an unrecorded guess.
 
@@ -2540,3 +2540,11 @@ Rule: a mod layer reads its mod parent's sex copies in the engine's order. The w
 Why: TD writes each moved split line's twin first, with the line's prev_id; the copy test read that prev_id, so 27 Mainland Hello lines over core's and TD's split donors were refused as mixed.
 
 Rejected: writing the twin after its line (the engine would leave it behind); judging copies by id alone (a twin is one by place and filters, DEC-0388).
+
+## TOOL-XXXX. The split-topic speaker test reads a line's speaker cell (2026-12-09, extends TOOL-0646)
+
+Rule: the DEC-0176 speaker test of a build and of a set's `load-order` (TOOL-0656) gives a line with a speaker cell only the NPCs placed in a cell whose name starts with it, case aside, as OpenMW tests the player's cell, where the NPC stands to talk; an unnamed exterior goes by its region, and an NPC placed nowhere passes (`tools/mods/split_topics.py#collisions`). Its cells are every cell record of the English files, the parent's and the layer's that holds it (`placements`), read only for an NPC that answers another id.
+
+Why: Mainland line 1077127035848248 under "negocio" speaks only in "Narsis, Second Family Manor", yet the test paired it with Dovor Oren in Mournhold, who answers Tribunal's "asuntos".
+
+Rejected: placing every NPC on each build (a scan of every reference when nothing needs it); the merged cells (a whole cell merge for one NPC).
