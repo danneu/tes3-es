@@ -2548,3 +2548,11 @@ Rule: the DEC-0176 speaker test of a build and of a set's `load-order` (TOOL-065
 Why: Mainland line 1077127035848248 ("negocio", Narsis only) was paired with Dovor Oren in Mournhold, who answers Tribunal's "asuntos".
 
 Rejected: a result of a line with no speaker moving all it passes (Morrowind's "j'saddha" AiTravel then frees every NPC).
+
+## TOOL-0768. `just digest` fails an unnumbered entry token (2026-12-09, extends TOOL-0448)
+
+Rule: `just digest` also counts `placeholders`: a `DEC-` or `TOOL-` token whose number is letters (four X for a number not yet given) in DECISIONS.md, TOOLING.md or DIGEST.md, outside history notes, each listed with its file and line (`tools/checks/digest_check.py#placeholders`). The heading template `NNNN` is none. The count gates at 0 with the others.
+
+Why: a branch writes four X for the number until the orchestrator gives one; such a heading is no entry and such a cite names none, so `just digest`, which AGENTS.md asks for with each new entry, passed two of them. `just cites` already calls them malformed.
+
+Rejected: leaving them to `just cites` alone (a branch that runs only `just digest` lands them); counting them as unknown cites (the heading would still pass).

@@ -58,6 +58,7 @@ cites.
 
 - Git is the archive: the tree holds only what is in force; delete what is superseded, resolved, orphaned or done. One token per entry or run (`DEC-0447`, `RUN-A392`, sub-item `DEC-0399(3)`); a reason is written once, at its widest scope; an entry is Rule, Why, Rejected. (DEC-0447)
 - Log headings read `## DEC-NNNN.` and `## TOOL-NNNN.`; live files cite entries and runs only by token. `just cites` fails a malformed or dead token, and a retired spelling outside a history-note block; `just digest` fails a log with no entry. (TOOL-0448)
+- `just digest` fails a `DEC-` or `TOOL-` token numbered with letters (four X for a number not yet given) in DECISIONS, TOOLING or DIGEST: number the entry before it lands. (TOOL-0768)
 - Moving or deleting an entry, plan, brief or evidence file rewrites its cites and deletes what it orphans (`just orphans`); `just sizes` caps STATUS, DIGEST and entries. (TOOL-0448)
 - Keys starting with "_" are editor-only, stripped at build. A choice local to one record goes in its `"_note"` (only what the English and rules do not show) on the chain's original line; an item's `rationale` writes it; `just notes` checks them. (DEC-0006)
 - A record id in several plugins carries one best Spanish in every copy; a fix is done when all agree; `just en <id>` shows them. (DEC-0011)

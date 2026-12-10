@@ -63,6 +63,19 @@ class DigestCheckTests(unittest.TestCase):
                                     note + "DEC-0001, TOOL-0002, DEC-0084, TOOL-0084, DEC-0005")
         self.assertEqual(result, {"missing": ["DEC-0003"], "unknown": ["DEC-0005"], "empty": []})
 
+    def test_a_placeholder_token_fails_in_any_of_the_three_files(self) -> None:
+        # Regression (review of C21's tool fixes): a branch's `TOOL-XXXX`
+        # heading and cite were neither an entry nor a cite, so the other
+        # counts passed them. The heading template `NNNN` and a history
+        # note's example are no placeholders.
+        note = "<!-- history-note -->\n> `TOOL-XXXX` was a placeholder\n<!-- /history-note -->\n"
+        docs = {"DECISIONS.md": "## DEC-NNNN. Title\nsee DEC-XXXX\n",
+                "TOOLING.md": note + "## TOOL-XXXX. New\n",
+                "DIGEST.md": "- A rule. (TOOL-XXXX, TOOL-0002, DEC-9)\n"}
+        self.assertEqual(digest_check.placeholders(docs), [
+            "DECISIONS.md:2: DEC-XXXX", "TOOLING.md:4: TOOL-XXXX", "DIGEST.md:1: TOOL-XXXX"])
+        self.assertEqual(digest_check.placeholders({"DIGEST.md": f"- ({ALL})\n"}), [])
+
     def test_old_spellings_and_bare_numbers_are_not_cites(self) -> None:
         digest = f"- ({ALL}) D9, T9, DEC-9, DEC-00099, 185(3), amends 137.\n"
         self.assertEqual(run(digest), {"missing": [], "unknown": [], "empty": []})

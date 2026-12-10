@@ -1167,7 +1167,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         return counts, counts['drift'] == 0 and counts['stale'] == 0 and counts['undeclared'] == 0
     if name == 'digest':
         report = json.loads(stdout)
-        counts = {key: report[key] for key in ('missing', 'unknown', 'empty')}
+        counts = {key: report[key] for key in ('missing', 'unknown', 'empty', 'placeholders')}
         if not all(isinstance(value, int) for value in counts.values()):
             raise ValueError('invalid digest counts')
         return counts, not any(counts.values())

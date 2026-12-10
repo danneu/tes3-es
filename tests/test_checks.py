@@ -487,11 +487,11 @@ class ChecksTests(unittest.TestCase):
                     {'reverts': 0, 'drift': 0, 'stale': 0, 'undeclared': 1}):
             self.assertEqual(checks.metrics('esm-reverts', json.dumps(bad), ''), (bad, False))
 
-    def test_digest_metric_gates_missing_unknown_and_empty(self) -> None:
-        ok = '{"missing": 0, "unknown": 0, "empty": 0}'
+    def test_digest_metric_gates_missing_unknown_empty_and_placeholders(self) -> None:
+        ok = '{"missing": 0, "unknown": 0, "empty": 0, "placeholders": 0}'
         self.assertEqual(checks.metrics('digest', ok, ''),
-                         ({'missing': 0, 'unknown': 0, 'empty': 0}, True))
-        for key in ('missing', 'unknown', 'empty'):
+                         ({'missing': 0, 'unknown': 0, 'empty': 0, 'placeholders': 0}, True))
+        for key in ('missing', 'unknown', 'empty', 'placeholders'):
             with self.subTest(key=key):
                 self.assertFalse(checks.metrics('digest', ok.replace(f'"{key}": 0', f'"{key}": 1'),
                                                 '')[1])
