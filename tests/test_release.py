@@ -488,8 +488,9 @@ class BundleTests(unittest.TestCase):
         # data folder, so it ships loose under that path.
         write(self.tree.place('pfp', 'l10n') / 'PfpLua' / 'es.yaml', 'Key: "Valor"\n')
         write(self.tree.place('pfp', 'l10n') / 'PfpLua' / 'untracked.yaml', 'x')
-        subprocess.run(['git', 'add', 'layers/pfp/assets/l10n/PfpLua/es.yaml'], cwd=self.root,
-                       check=True, capture_output=True)
+        tracked = self.tree.place('pfp', 'l10n') / 'PfpLua' / 'es.yaml'
+        subprocess.run(['git', 'add', str(tracked)], cwd=self.root, check=True,
+                       capture_output=True)
         catalog = 'l10n/PfpLua/es.yaml'
         folder = release.stage(self.tree, 'pfp').folder
         self.assertEqual((folder / catalog).read_text(), 'Key: "Valor"\n')
