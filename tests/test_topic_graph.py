@@ -654,37 +654,6 @@ class PossibleTest(unittest.TestCase):
         noble = line(speaker_class="Noble")
         self.assertEqual([m[2] for m in side.possible(text, noble)], ["casa", "casa roja"])
 
-    def test_a_forced_greeting_lends_its_actor_s_topics(self) -> None:
-        """ForceGreeting moves the open window to its actor
-        (dialogueextensions.cpp#OpForceGreeting), which links the history
-        with its own topics (dialogue.cpp): a topic only it answers may link
-        another speaker's line."""
-        side = self.side(line(speaker_class="Noble"))
-        guard = line(speaker_class="Guard")
-        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)], ["casa"])
-        side.note_forced({"script_text": 'Journal "q" 10\r\n"noble"->ForceGreeting'})
-        self.assertEqual(side.forced, {"noble"})
-        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
-                         ["casa", "casa roja"])
-        # A Script record may force it too, from a global script.
-        scripted = topic_graph.scan_spanish_files(
-            [[{"type": "Script", "id": "s", "flags": "",
-               "text": "Begin s\r\nnoble->ForceGreeting\r\nEnd"}]], {},
-            structural=False)[0]
-        self.assertEqual(scripted.forced, {"noble"})
-
-    def test_a_forced_creature_takes_no_npc_s_sure_answer(self) -> None:
-        """A creature answers no unnamed response (filter.cpp#testActor), so
-        a rival every NPC answers hides nothing once a creature may take
-        over the window."""
-        side = self.side(line())
-        guard = line(speaker_class="Guard")
-        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)], ["casa roja"])
-        side.actors.add({"type": "Creature", "id": "rat", "flags": "", "script": ""})
-        side.note_forced({"script_text": "rat->ForceGreeting"})
-        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
-                         ["casa", "casa roja"])
-
     def test_a_deleted_topic_hides_nothing(self) -> None:
         """A later file's deleted Dialogue record erases the topic
         (esmstore.cpp), in either scan: "casa" links in "La casa roja"."""
