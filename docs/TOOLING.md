@@ -2742,7 +2742,7 @@ Rejected: caching on every input of the old per-NPC test (cells keep nearly ever
 
 ## TOOL-0789. A build dumps each mod's source before its chains start (2026-12-10, extends TOOL-0582)
 
-Rule: an entry whose chains pack first dumps the source of each layer it builds, then takes the start its chains share (`tools/mods/source.py#dump_each`): the check run (`tools/checks/runner.py#Rebuild.jobs`) and `just build` (`tools/build/outputs.py`, `started`). The voice tools' rebuild packs nothing, so its `mod-source` still dumps inside the chain (TOOL-0592). `mod-source` still reports a source it cannot dump.
+Rule: an entry whose chains pack first dumps the source of each layer it builds, one at a time and only where the pinned dump is missing, then takes the start its chains share (`tools/mods/source.py#dump_each`); a dump whose source changed meanwhile is dropped: the check run (`tools/checks/runner.py#Rebuild.jobs`) and `just build` (`tools/build/outputs.py`, `started`). The voice tools' rebuild packs nothing, so its `mod-source` still dumps inside the chain (TOOL-0592). `mod-source` still reports a source it cannot dump.
 
 Why: a cold worktree has no dump. `mod-source` wrote it after the start that both of a layer's chains share. The pack reads it through the markup, so its seal failed with "tmp/<mod>/source/<sha>.json changed during the chain" (`tests/test_check_rebuild.py#RecordedRebuildTests`, `tests/test_build_record.py#EntryTests`).
 

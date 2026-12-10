@@ -36,7 +36,6 @@ from __future__ import annotations
 
 import argparse
 from collections.abc import Collection, Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 import hashlib
@@ -460,25 +459,45 @@ def dump_of(layout: Tree, layer: str, path: Path, sha: str) -> Path:
     return dump
 
 
-def dump_each(layout: Tree, layers: Collection[str]) -> None:
-    """Dump the source of each of `layers` at its sha256, as
-    tools/checks/mod_source.py does, unless already dumped. A build chain's
-    start is taken after this (TOOL-0789): a dump written during a chain
-    that one of its steps did not write fails the chain's seal, and the
-    pack reads the dump the records chain's `mod-source` would write. A
-    source that cannot be dumped is left to `mod-source`, which reports
-    why."""
-    def dump(layer: str) -> None:
-        try:
-            path = layout.source(layer) / pin_of(layout, layer).file
-            if path.is_file():
-                dump_of(layout, layer, path, file_sha(path))
-        except (SourceError, OSError, ValueError):
-            pass
+def pinned_dump(layout: Tree, layer: str) -> tuple[str, Path]:
+    """(the pinned file's name, where its dump goes), from the pin's
+    top-level keys alone: TOML puts them before any table, so the
+    `[records]` table, nearly all of a large pin, is not parsed. A head
+    that does not parse falls back to the whole pin (`pin_of`)."""
+    text = layout.path(layer, 'mod-source').read_text(encoding='utf-8')
+    head = re.split(r'^\s*\[', text, maxsplit=1, flags=re.M)[0]
+    try:
+        data = tomllib.loads(head)
+        name, sha = data['file'], data['sha256']
+        if isinstance(name, str) and isinstance(sha, str) and name and sha:
+            return name, dump_path(layout, layer, sha)
+    except (tomllib.TOMLDecodeError, KeyError):
+        pass
+    pin = pin_of(layout, layer)
+    return pin.file, dump_path(layout, layer, pin.sha256)
 
-    if layers:
-        with ThreadPoolExecutor(len(layers)) as pool:
-            list(pool.map(dump, layers))
+
+def dump_each(layout: Tree, layers: Iterable[str]) -> None:
+    """Dump the source of each of `layers` that has no dump of its pinned
+    file yet, as tools/checks/mod_source.py does, one at a time. A build
+    chain's start is taken after this (TOOL-0789): a dump written during a
+    chain that one of its steps did not write fails the chain's seal, and
+    the pack reads the dump the records chain's `mod-source` would write.
+    A dump whose source changed while it was made is removed, so the
+    chain's `mod-source` makes it again; a source that cannot be dumped is
+    left to `mod-source`, which reports why."""
+    for layer in layers:
+        try:
+            name, dump = pinned_dump(layout, layer)
+            path = layout.source(layer) / name
+            if dump.is_file() or not path.is_file():
+                continue
+            sha = file_sha(path)
+            made = dump_of(layout, layer, path, sha)
+            if file_sha(path) != sha:
+                made.unlink(missing_ok=True)
+        except (SourceError, OSError, ValueError):
+            continue
 
 
 def dumped(layout: Tree, layer: str, path: Path, sha: str,
