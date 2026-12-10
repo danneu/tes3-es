@@ -343,6 +343,7 @@ cites.
 - A commit passes on reuse (`just check-quick`); a release runs a full `just check`; `--ratchet` refuses a reused row. Reuse needs every input, traced or declared, unchanged since a pass. (TOOL-0440, TOOL-0522)
 - Check output shows each changed count's change since HEAD's receipt (else the nearest ancestor's, `HEAD~n`) and names up to 20 new and 20 fixed findings from the logs; a check whose findings sit only in a report file shows counts alone. (TOOL-0751)
 - A check run reads a git worktree of the tree as it began (`tmp/check-trees/<layer>`, linking `tmp`, `out` and `references`), so an edit made while it runs neither fails it nor enters it; the receipt names the checkout. Its tree is staged in an index copy that keeps the index mtime, so git still rehashes racily clean entries. (TOOL-0752, TOOL-0760)
+- Every build holds `tmp/build.lock` while it writes `out/` and `tmp/` (`just build`, `just align`, a voice rebuild, a check run's chain end to end); a holder's steps carry `TES3ES_BUILD_LOCK` and take none, so no build rewrites a file under another's chain. (TOOL-XXXX)
 - A draft layer's check that ends with a parsed summary is stored whatever its exit code, and a reuse reports that code. (TOOL-0676)
 - A run checks plugin staleness only for layers it packs, and rebuilds the stale records of every layer it builds. (TOOL-0677)
 - A mod check that reads a pack's plugin or companion files waits for every pack of its ancestry; `link-oracle`'s key holds each companion file the engine reads. (TOOL-0728)

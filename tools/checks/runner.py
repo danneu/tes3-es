@@ -1839,9 +1839,11 @@ class Rebuild:
     The run's jobs that run a step of tools/voice/rebuild.py#steps (the
     parent's `align` and `build`, each mod layer's `mod-source`, `build`
     and `pack`) are the two chains, one for both entries. While they run,
-    the run holds the rebuild lock (tools/voice/rebuild.py#one_at_a_time),
-    so a voice tool never builds beside them, and only then reads which
-    layers' records and plugin files are stale.
+    the run holds the build lock (tools/build/lock.py), so no other build
+    writes beside them, and only then reads which layers' records and
+    plugin files are stale. Each of those jobs runs as the lock's holder
+    (`lock.held_env`), one the chain skips or does not plan too, so its
+    `just build` or `just align` never waits on the run's own lock.
 
     A product whose record holds is not built again: a layer's `build`
     passes unrun (`Job.skip`) while its records are current, and its
@@ -1867,7 +1869,7 @@ class Rebuild:
     chain (plan/261126-1044/D2)."""
 
     def __init__(self, layout: Tree, active: dict[str, list[str]]) -> None:
-        from tools.build import record
+        from tools.build import lock, record
         from tools.voice import rebuild
         self.layout = layout
         self.lock = contextlib.ExitStack()
@@ -1904,8 +1906,7 @@ class Rebuild:
             commands += [step[0] for step in rebuild.steps(layout, [layer], Path(), [layer],
                                                            with_parents=False)]
         self.pending = {name for name, command in active.items() if command in commands}
-        self.lock.enter_context(rebuild.one_at_a_time(layout, lambda text: print(text,
-                                                                               flush=True)))
+        self.lock.enter_context(lock.held(layout, lambda text: print(text, flush=True)))
         try:
             # Only a layer whose pack is a job of the run has its plugin
             # file made here: a run that reads only a layer's records (a
@@ -1961,7 +1962,7 @@ class Rebuild:
         """The run's jobs, those of the chains made their steps (class doc)."""
         if not self.layers:
             return jobs
-        from tools.build import outputs, record
+        from tools.build import lock, outputs, record
         from tools.voice import rebuild
         current = {f'{layer}{SEP}build' for layer in self.layers if layer not in self.stale}
         packed = {f'{layer}{SEP}{PACK}' for layer in self.layers if layer not in self.unpacked}
@@ -2001,6 +2002,10 @@ class Rebuild:
                 else:
                     job = replace(job, chain=True)
                     self.lazy.add(job.name)
+            elif job.name in self.pending:
+                # A parent step no chain plans runs all the same, while
+                # the run holds the lock (class doc).
+                job = replace(job, env=lock.held_env(job.env or os.environ))
             out.append(job)
         return out
 

@@ -709,6 +709,8 @@ class Chain(ModLayer):
         self.steps = self.root / 'steps.log'
         write(bin_dir / 'just', '#!/bin/sh\n'
               'echo "$1 $2" >> "$STEPS"\n'
+              # Whether the step runs as the build lock's holder (tools/build/lock.py).
+              '[ -z "$HELD_LOG" ] || echo "$1 $2 ${TES3ES_BUILD_LOCK:-unheld}" >> "$HELD_LOG"\n'
               'case "$1 $2" in\n'
               '"align core") [ -z "$BEFORE_ALIGN" ] || sh -c "$BEFORE_ALIGN"\n'
               '    python3 -m tools.build.outputs convert "$MW_DATA/M.esm" \\\n'
@@ -907,6 +909,27 @@ class EntryTests(Chain):
         self.assert_plugin_stale('is unverified')
         self.by_hand()
         self.assert_current()
+        self.assert_plugin_current()
+
+    def test_a_parent_plugin_the_chain_rebuilds_to_the_same_size_is_vouched_for(self) -> None:
+        # TOOL-XXXX: the parent's build compares each built plugin with the
+        # new one before it replaces it (tools/build/outputs.py#publish),
+        # and reads it only when the sizes match. Regression: that read
+        # left the plugin's record unverified ("the chain read out/core/...
+        # before it rewrote it") whenever another build had left a parent
+        # plugin of the same size but other bytes.
+        self.by_hand()
+        built = self.tree.out('core') / f'{self.tree.plugin_dirs("core")[0].name}.esp'
+        before = built.read_bytes()
+        core = self.core_file()
+        text = core.read_text(encoding='utf-8')
+        self.assertIn('Uno.', text)
+        core.write_text(text.replace('Uno.', 'Una.'), encoding='utf-8')
+        self.by_hand(steps=None)
+        after = built.read_bytes()
+        self.assertEqual(len(after), len(before))
+        self.assertNotEqual(after, before)
+        self.assertIsNone(self.sealed(record.PLUGIN)['problem'])
         self.assert_plugin_current()
 
     def overlap(self) -> Path:

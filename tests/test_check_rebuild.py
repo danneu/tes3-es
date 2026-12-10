@@ -20,7 +20,7 @@ import mod_fixture as fx
 from fixture_layers import Declared, write
 from test_build_record import Chain, KidChain
 from tools import layout
-from tools.build import record
+from tools.build import lock, record
 from tools.checks import runner
 from tools.layout import TMP
 from tools.mods import generate
@@ -166,8 +166,8 @@ class RecordedRebuildTests(Chain):
         self.assertEqual(self.stale(record.PLUGIN), {})
 
     def assert_unlocked(self) -> None:
-        """The run let go of the rebuild lock."""
-        with (self.root / TMP / rebuild.LOCK).open('a') as handle:
+        """The run let go of the build lock."""
+        with (self.root / TMP / lock.LOCK).open('a') as handle:
             fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
             fcntl.flock(handle, fcntl.LOCK_UN)
 
@@ -186,6 +186,23 @@ class RecordedRebuildTests(Chain):
         before = self.built_times()
         self.assert_rebuilt_nothing(self.run_checks(), before)
         self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
+
+    def test_every_parent_step_runs_as_the_build_locks_holder(self) -> None:
+        # TOOL-XXXX: the run holds the build lock while its parent steps
+        # run, so each must run as its holder, or its own `just build`
+        # would wait on that lock for ever: in a run that rebuilds, and in
+        # one that rebuilds nothing, whose parent steps no chain plans.
+        held = self.root / 'held.log'
+        self.env['HELD_LOG'] = str(held)
+        for run in ('rebuilds', 'rebuilds nothing'):
+            with self.subTest(run):
+                held.write_text('')
+                self.assert_passed(self.run_checks())
+                # The loader also asks the stand-in `just` for the recipes.
+                self.assertEqual(sorted(line for line in held.read_text().splitlines()
+                                        if not line.startswith('--')),
+                                 ['align core 1', 'build core 1'])
+                self.assert_unlocked()
 
     def test_after_the_voice_tools_rebuild_a_run_only_packs(self) -> None:
         # plan/261105-0615/PO2, PO4: the voice tools' rebuild leaves each

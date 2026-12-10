@@ -43,7 +43,8 @@ its product. Where its writer noted the bytes it wrote, a reading step
 must have checked them (tools/build/products.py, TOOL-0592), since
 another process may replace a shared path in between. So is a declared
 in-place output (`IN_PLACE`) that the process that read it first rewrote
-(the ini step packs its ini in place); a folder made before the chain began is no folder the chain made.
+(the ini step packs its ini in place; the plugin build compares each
+built plugin before it replaces it); a folder made before the chain began is no folder the chain made.
 A folder it changed itself may differ from what it listed by exactly the
 entries the chain wrote, made or removed there;
 anything else that changed during the chain makes the record unable to
@@ -106,6 +107,7 @@ RACY_NS = cache.RACY_NS
 # the rest of the cache's list.
 # The layout parts a build step rewrites in place, reading them first:
 # `ini_text.py pack` packs the ini text into the built ini (justfile#build).
+# A translation layer's built plugins are rewritten so too (`Sealer.in_place`).
 IN_PLACE: tuple[str, ...] = ('ini-built',)
 NOT_CHAIN: frozenset[str] = frozenset({'rsync', 'dream_archivetool', 'git', 'rm', 'chmod',
                                        'hunspell', 'danmw-inspect'})
@@ -367,9 +369,16 @@ class Sealer:
     @property
     def in_place(self) -> set[str]:
         """The files the parent's build declares it rewrites in place
-        (`IN_PLACE`): a process may read one before it rewrites it."""
-        return {str(self.layout.place(item.id, part))
-                for item in self.layout.ancestry(self.layer) for part in IN_PLACE}
+        (`IN_PLACE`), and its built plugins, which it reads to keep one
+        whose bytes are unchanged (tools/build/outputs.py#publish): a
+        process may read one before it rewrites it."""
+        found = {str(self.layout.place(item.id, part))
+                 for item in self.layout.ancestry(self.layer) for part in IN_PLACE}
+        for item in self.layout.ancestry(self.layer):
+            if item.mod is None:
+                found.update(str(self.layout.out(item.id) / f'{folder.name}.esp')
+                             for folder in self.layout.plugin_dirs(item.id))
+        return found
 
     def named(self, path: str) -> str:
         return named(self.shown(path))

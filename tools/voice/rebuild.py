@@ -19,25 +19,23 @@ layer's pack, for the check runner, which runs both chains
 recipes; the mod steps are those of the mod branch of `just build`, so
 each chain stays the recipe's.
 
-Rebuilds hold a lock file under the repository's tmp folder, so two voice
-tools never write a layer's build files at once. A second request waits,
-then rebuilds only the layers still stale. The check runner runs the same
-`steps` as its own build jobs and holds the same lock while they run
-(plan/261104-2045/D6). A `just build` run by hand takes no lock
-(plan/261104-1610/AR1).
+A rebuild holds the build lock (tools/build/lock.py), as every builder
+does, so no other build writes a layer's build files during its chain. A
+second request waits, then rebuilds only the layers still stale. The
+check runner runs the same `steps` as its own build jobs and holds the
+same lock while they run (plan/261104-2045/D6). Each step runs marked as
+the holder's (`step_env`), so its `just build` takes no lock of its own.
 """
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Iterator, Mapping
-from contextlib import contextmanager
-import fcntl
+from collections.abc import Callable, Iterable, Mapping
 import os
 from pathlib import Path
 import subprocess
 
-from tools.build import outputs, record
+from tools.build import lock, outputs, record
 from tools.checks import trace
-from tools.layout import TMP, Tree
+from tools.layout import Tree
 from tools.mods import renames
 from tools.mods import source as mod_source
 from tools.voice import lines
@@ -48,8 +46,6 @@ Runner = Callable[[list[str], dict[str, str], Path], tuple[int, str]]
 # A step of `steps`: its command, the layers that wait on it, and the
 # trace folder it records into (none for a seal).
 Step = tuple[list[str], list[str], Path | None]
-# The lock file, under the repository's tmp folder.
-LOCK = 'voice-rebuild.lock'
 # How many of a failed step's last lines its error shows; `output` has all.
 SHOWN_LINES = 30
 # Hears a layer's place in its rebuild: the layer, its steps done, its steps
@@ -118,8 +114,10 @@ def why_stale(layout: Tree, layers: Iterable[str],
 
 def step_env(base: Mapping[str, str], started: int, traced: Path | None) -> dict[str, str]:
     """The environment of a step of the chain: `base`, with the chain's
-    start and the folder the step records into, if any."""
-    env = {name: value for name, value in base.items() if name != trace.BUILD_ENV}
+    start and the folder the step records into, if any, run by the build
+    lock's holder (tools/build/lock.py#held_env)."""
+    env = lock.held_env({name: value for name, value in base.items()
+                         if name != trace.BUILD_ENV})
     env[outputs.STARTED] = str(started)
     if traced is not None:
         env[trace.BUILD_ENV] = str(traced)
@@ -198,24 +196,6 @@ def step_label(command: list[str]) -> str:
     return ' '.join(command)
 
 
-@contextmanager
-def one_at_a_time(layout: Tree, note: Callable[[str], None]) -> Iterator[None]:
-    """Hold the rebuild lock, waiting for another holder: a voice tool's
-    rebuild or a check run's build jobs."""
-    path = layout.root / TMP / LOCK
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open('a') as handle:
-        try:
-            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            note('waiting for another rebuild to finish')
-            fcntl.flock(handle, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(handle, fcntl.LOCK_UN)
-
-
 def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
             note: Callable[[str], None] | None = None,
             progress: Progress | None = None) -> list[str]:
@@ -236,7 +216,7 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
     depth = {layer: sum(item.mod is not None for item in layout.ancestry(layer))
              for layer in wanted}
     rebuilt: list[str] = []
-    with one_at_a_time(layout, say):
+    with lock.held(layout, say):
         for level in sorted(set(depth.values())):
             rebuilt += chain(layout, [layer for layer in wanted if depth[layer] == level],
                              run, say, progress)
@@ -247,7 +227,7 @@ def rebuild(layout: Tree, layers: Iterable[str], run: Runner | None = None,
 def chain(layout: Tree, wanted: list[str], run: Runner | None,
           say: Callable[[str], None], progress: Progress | None) -> list[str]:
     """Rebuild the stale ones of `wanted`, none of them another's ancestor,
-    as one chain (`rebuild`), the rebuild lock held; return them."""
+    as one chain (`rebuild`), the build lock held; return them."""
     tell = progress or (lambda _layer, _done, _total, _step: None)
     step = run or run_step
     todo = list(why_stale(layout, wanted))
