@@ -151,7 +151,8 @@ C20 (books): TD's books TR uses (RUN-A484) and Mainland's (RUN-A485) are
 done; TD's rest follows (`docs/briefs/20261209-c20-books-brief.md`).
 "White Hold" (T_Bk_TheGrandAllianceSHOTN_V1) is still English. Left:
 lower-case "Guerra del Primer Consejo" (`rg -i "guerra del primer"`) and
-Mainland variety hits. C21's fields run is next. 16 Mainland lines the
+Mainland variety hits. C21 is next
+(`docs/briefs/20261210-c21-fields-brief.md`). 16 Mainland lines the
 audit touched (RUN-A478 to RUN-A483) wait for a player-sex run.
 
 ## Open owner calls
