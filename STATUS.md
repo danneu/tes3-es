@@ -147,9 +147,7 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 `overrides.tsv` change moves an INFO's clip (owner).
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
-C19 (script literals) runs TD (done, RUN-A473), then Mainland (done,
-RUN-A474), then Factions, each prepared after its parent applies
-(`docs/briefs/20261209-c19-script-literals-brief.md`). C20 (books) runs
+C19 (script literals) is done (RUN-A473, RUN-A474, RUN-A476). C20 (books) runs
 TD's books TR uses, Mainland's, then TD's rest
 (`docs/briefs/20261209-c20-books-brief.md`). The dialogue audit's
 fixes (251 confirmed findings plus rulings) run per layer after the TR
