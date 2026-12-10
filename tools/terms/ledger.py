@@ -60,7 +60,10 @@ def problems(report: Mapping[str, Any], archives: Mapping[str, bytes],
                 if identifier not in definitions:
                     out.append(f'{name}: {row.get("raw")!r} names {identifier}, no live term')
     for row in ledger:
-        if row.get('kind') != 'row' or not row.get('term_ids'):
+        if row.get('kind') != 'row':
+            continue
+        if not row.get('term_ids'):
+            out.append(f'{row.get("source")}: {row.get("raw")!r} names no term')
             continue
         definition = definitions.get(row['term_ids'][0])
         if definition is None:
@@ -86,11 +89,13 @@ def problems(report: Mapping[str, Any], archives: Mapping[str, bytes],
 
 def check(layout: Tree, definitions: Mapping[str, Mapping[str, Any]]) -> list[str]:
     """`problems` of the root layer's ledger against the live terms; none
-    when the layer keeps no ledger."""
+    when the layer keeps no ledger folder."""
     report_path = layout.place(layout.root_id, 'migration-report')
-    if not report_path.is_file():
-        return []
     folder = layout.place(layout.root_id, 'term-ledger')
+    if not report_path.is_file():
+        # A tree that never had a ledger (a fixture); one whose archive
+        # stays without its report has lost it.
+        return ['legacy ledger: the migration report is missing'] if folder.is_dir() else []
     report = json.loads(report_path.read_text(encoding='utf-8'))
     archives = {name: (folder / name).read_bytes() for name in FILES
                 if (folder / name).is_file()}

@@ -84,6 +84,13 @@ class LedgerTests(unittest.TestCase):
                          ["glossary-fix.tsv: fargoth lost the row's note",
                           "glossary.tsv: bell lost the English form 'Bell'"])
 
+    def test_a_row_naming_no_term_fails(self) -> None:
+        self.report['ledger'][2]['term_ids'] = []
+        self.definitions['old0'] = {}
+        self.report['ledger'][-1]['term_ids'].append('fargoth')
+        self.assertEqual(self.problems(), ["glossary-fix.tsv: 'Fargoth\\tFargoth\\tx\\tfix note' "
+                                           'names no term'])
+
     def test_changed_totals_or_blockers_fail(self) -> None:
         self.report['totals']['exceptions'] += 1
         self.report['blockers'] = ['x']
@@ -98,6 +105,8 @@ class LedgerTests(unittest.TestCase):
             for name, data in self.archives.items():
                 (folder / name).parent.mkdir(parents=True, exist_ok=True)
                 (folder / name).write_bytes(data)
+            self.assertEqual(ledger.check(layout, self.definitions),
+                             ['legacy ledger: the migration report is missing'])
             write(layout.place('core', 'migration-report'), json.dumps(self.report))
             self.assertEqual(ledger.check(layout, self.definitions), [])
             gone = copy.deepcopy(self.definitions)

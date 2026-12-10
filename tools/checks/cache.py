@@ -519,17 +519,25 @@ def layer_files(root: Path) -> list[str]:
         found += [layer.home / DECLARATION, layout.place(layer.id, 'deviations'),
                   # tests/test_playtest.py: a TR warning script puts its
                   # `.omwscripts` in the profile.
-                  layout.place(layer.id, 'assets') / guard.MENU]
-    # tests/test_checks.py: the twins rows of the ratchet.
-    found.append(layout.place(core, 'ratchet'))
+                  layout.place(layer.id, 'assets') / guard.MENU,
+                  # tests/test_release.py: what each folder's notes tell.
+                  layout.place(layer.id, 'leeme')]
+    # tests/test_checks.py: the twins rows of the ratchet;
+    # tests/test_rename_topic.py: the links manifest's order;
+    # tests/test_term_integration.py: a record each protected list names.
+    found += [layout.place(core, part)
+              for part in ('ratchet', 'links', 'spell-nofix', 'variety-keep')]
+    # tests/test_font.py, tests/test_glyphs.py, tests/test_name_width.py and
+    # tests/test_bookart.py: the shipped fonts against their tables.
+    fonts = layout.place(core, 'font').parent
+    found += [layout.place(core, 'font-coverage'), layout.place(core, 'font-widths'),
+              *(p for p in (sorted(fonts.iterdir()) if fonts.is_dir() else []) if p.is_file())]
     # tests/test_buttons.py: the table against the button art it draws.
     textures = layout.place(core, 'assets') / 'Textures'
     found += [layout.place(core, 'buttons'),
               *(textures / name for name in buttons.unlisted(textures, []))]
-    # tests/test_playtest.py: the font line the install notes spell.
-    found += [layout.place(core, 'leeme'), layout.place(core, 'nexus') / 'description.bbcode']
-    # tests/test_bookart.py: the font a label is measured in.
-    found.append(layout.place(core, 'font').with_suffix('.ttf'))
+    # tests/test_playtest.py and tests/test_release.py: the Nexus page.
+    found.append(layout.place(core, 'nexus') / 'description.bbcode')
     return sorted({relative(root, str(path)) for path in found})
 
 

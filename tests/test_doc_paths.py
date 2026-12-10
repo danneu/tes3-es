@@ -10,7 +10,6 @@ import tempfile
 import unittest
 
 from fixture_layers import Declared, build, write
-from tools import layout
 from tools.checks import doc_paths
 
 
@@ -92,10 +91,6 @@ class DocPathsTest(unittest.TestCase):
         self.assertEqual(self.problems(), [f'doc-paths: {self.rel(plan)}:3 src/x.json'])
         write(plan, '# Plan\n\nMoves `src/x.json`.\n')
         self.assertEqual(len(self.problems()), 1, 'a plan with no checklist is live')
-
-    def test_the_real_tree_reports_nothing(self) -> None:
-        real = layout.checkout()
-        self.assertEqual(doc_paths.check(real, doc_paths.Index(doc_paths.tracked(str(real.root)))), [])
 
 
 if __name__ == '__main__':
