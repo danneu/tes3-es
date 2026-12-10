@@ -994,7 +994,7 @@ class PruneTest(Fixture):
             self.english = self.english[:5]
             self.greeting("g1", f"Hello, {name}.", f"Hola, {name}.")
             self.edit_map(lambda r: False, [
-                L.Row("link", "g1", "", "contrabando", "", "the name"),
+                L.Row("link", "g1", "", "contrabando", "", ""),
                 L.Row("accident", "g1", "", "Vas", "vas", "the name"),
                 L.Row("en-drop", "*", "", "Vas", "", "any line")])
             self.assertEqual(self.check(), [], name)

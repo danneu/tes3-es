@@ -311,12 +311,13 @@ class Tree:
         """The English topics (engine_fold) one Spanish topic translates."""
         return {engine_fold(n) for n in self.en_of.get(topic_es, [topic_es])}
 
-    def links(self, view: View, topic: str) -> bool:
+    def links(self, view: View, topic: str, free: bool = True) -> bool:
         """Whether the view's line links `topic`, or will once the lines
         that answer it have their Spanish (`waiting`). Only a declared link
         asks the second: the game links what it links today, so an
-        undeclared link waits for the line that makes it."""
-        return topic in view.maybe or view.free or (
+        undeclared link waits for the line that makes it. `free` counts any
+        topic on a line with a substitution (`View.free`)."""
+        return topic in view.maybe or (free and view.free) or (
             self.waiting is not None and topic in spanish_links(view.line, self.waiting,
                                                                 possible=True))
 
@@ -774,7 +775,10 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     problems.append(problem)
                 continue
             manifest.reached.add(id(row))
+            # A link only a substitution may make owes no note: the text
+            # does not make it.
             if (view.en_text is not None and not row.note
+                  and tree.links(view, topic, free=False)
                   and not (tree.paired(topic) & view.en_all)):
                 problems.append(Problem(
                     "unnoted", view, row.topic, "",
