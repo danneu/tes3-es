@@ -709,7 +709,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     for view in tree.views:
         line = view.line
         rows = manifest.for_line(line.id, line.topic, view.sibling)
-        spoken = not actors or actors.can_say(line.who)
+        spoken = actors.can_say(line.who)
         for row in rows:
             manifest.seen.add(id(row))
             if spoken:

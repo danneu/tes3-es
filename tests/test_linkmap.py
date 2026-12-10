@@ -45,7 +45,9 @@ def topic(name: str, dialogue_type: str, *infos: Record, deleted: bool = False
 class Fixture(unittest.TestCase):
     """A tree with two paired topics answered by anyone:
     English "smuggling" = Spanish "contrabando" (entry s1) and English
-    "Vas" = Spanish "Vas" (entry v1, a Dwemer ruin and a Spanish verb)."""
+    "Vas" = Spanish "Vas" (entry v1, a Dwemer ruin and a Spanish verb).
+    Its one NPC, "npc", says the lines: without an actor no line is proven
+    spoken (`Actors.can_say`)."""
 
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
@@ -57,7 +59,9 @@ class Fixture(unittest.TestCase):
         self.aligned = os.path.join(self.root, "aligned.tsv")
         self.map = os.path.join(self.root, "links.tsv")
         self.out = os.path.join(self.root, "check.tsv")
-        self.english: list[Record] = []
+        self.english: list[Record] = [
+            {"type": "Npc", "id": "npc", "flags": "", "race": "Dark Elf", "class": "Agent",
+             "faction": "", "npc_flags": "", "data": {"rank": 0}}]
         self.spanish: dict[str, list[Record]] = {}
         self.rows: list[tuple[str, str, str, str]] = []
         self.pair("smuggling", "contrabando", "s1", "Smuggling is bad.",
@@ -247,7 +251,7 @@ class CheckTest(Fixture):
         self.greeting("g1", "Smuggling is everywhere.", "El contrabando.", speaker="npc")
         self.seed()
         self.spanish["contrabando"][1]["speaker_id"] = "otro"  # type: ignore[index]
-        self.english[1]["speaker_id"] = "otro"  # type: ignore[index]
+        self.english[2]["speaker_id"] = "otro"  # type: ignore[index]
         found = self.check()
         self.assertIn(("unreachable", "g1", "contrabando", ""), found)
         self.assertTrue(any("no response on this topic" in m for m in self.messages()))
@@ -707,7 +711,7 @@ class LearnableTest(Fixture):
     def test_a_line_carried_under_its_topics_spanish_id_is_not_an_english_source(self) -> None:
         """No stub erases "smuggling" here, as in a mod layer's own topic:
         the Spanish line s1 under "contrabando" still stands for it."""
-        self.english[1]["script_text"] = 'AddTopic "smuggling"'
+        self.english[2]["script_text"] = 'AddTopic "smuggling"'
         self.spanish["contrabando"][1]["script_text"] = 'AddTopic "contrabando"'
         self.seed()
         result = self.learn()
@@ -844,6 +848,17 @@ class PruneTest(Fixture):
         self.unjudged_tree("questvar")
         self.assertEqual(self.check(), [("unreachable", "g1", "Vas", "")])
         self.assertEqual([p[:3] for p in self.prune()], [("link", "g1", "Vas")])
+
+    def test_a_game_with_no_npc_proves_no_line_spoken(self) -> None:
+        """Without an NPC record nothing proves the greeting's speaker, so
+        its dropped link stays unjudged rather than pruned (DEC-0743)."""
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando abunda.")
+        self.seed()
+        self.rewrite("g1", "Hay trapicheo.")
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+        self.english.pop(0)
+        self.assertEqual(self.check(), [])
+        self.assertEqual(self.prune(), [])
 
     def test_the_unjudged_rule_holds_below(self) -> None:
         """A row no game says stays; one a game below says is judged; a

@@ -272,6 +272,15 @@ class CompatibleTest(unittest.TestCase):
             self.assertEqual(topic_collisions.compatible(filters("member"), resp,
                                                          actors=actors), raises, faction)
 
+    def test_a_creature_ignores_the_npc_filters_in_a_game_of_creatures(self) -> None:
+        """Two lines naming one scamp are compatible whatever their sex
+        filters (filter.cpp#testActor tests the sex of an NPC only), even
+        when the game holds no NPC."""
+        actors = topic_collisions.Actors()
+        actors.add({"type": "Creature", "id": "scamp", "flags": ""})
+        self.assertTrue(topic_collisions.compatible(
+            filters("scamp", sex="Male"), filters("scamp", sex="Female"), actors=actors))
+
     def test_pcraiserank_and_a_comment_raise_no_one(self) -> None:
         self.assertEqual(topic_collisions.raise_targets(
             "PCRaiseRank\n; RaiseRank\n\"x\"->PCRaiseRank"), ([], False))
@@ -369,9 +378,10 @@ def line(**fields: object) -> dict[str, str]:
     return topic_collisions.speaker(rec)
 
 
-def select(kind: str, name: str) -> dict[str, object]:
-    return {"filter_type": kind, "function": "VariableCompare", "comparison": "Equal",
-            "id": name, "value": {"type": "Integer", "data": 1}}
+def select(kind: str, name: str, comparison: str = "Equal", value: float = 1,
+           function: str = "VariableCompare") -> dict[str, object]:
+    return {"filter_type": kind, "function": function, "comparison": comparison,
+            "id": name, "value": {"type": "Integer", "data": value}}
 
 
 class SayTest(unittest.TestCase):
@@ -398,6 +408,40 @@ class SayTest(unittest.TestCase):
         self.assertFalse(self.actors.can_say(line(speaker_id="trader",
                                                   filters=[select("Local", "questvar")])))
         self.assertTrue(self.actors.can_say(line(filters=[select("NotLocal", "othervar")])))
+
+    def test_no_actor_passes_comparisons_no_value_meets(self) -> None:
+        """filter.cpp#testSelectStructs needs every select to hold, on the
+        one value its variable has: a local equal to both 1 and 2 never
+        holds, nor a journal index above 5 and below 6."""
+        say = self.actors.can_say
+        self.assertFalse(say(line(filters=[select("Local", "questvar"),
+                                           select("Local", "questvar", value=2)])))
+        self.assertTrue(say(line(filters=[select("Local", "questvar"),
+                                          select("Local", "questvar", "GreaterEqual")])))
+        self.assertFalse(say(line(filters=[select("Journal", "q", "Greater", 5),
+                                           select("Journal", "q", "Less", 6)])))
+        self.assertTrue(say(line(filters=[select("Global", "g", "Greater", 5),
+                                          select("Global", "g", "Less", 6)])))
+        self.assertFalse(say(line(filters=[select("Global", "g", "GreaterEqual", 5),
+                                           select("Global", "g", "Less", 5)])))
+        self.assertFalse(say(line(filters=[select("Function", "", "Equal", 2,
+                                                  "TalkedToPc")])))
+
+    def test_a_function_a_creature_or_a_factionless_actor_fails(self) -> None:
+        """SameRace, SameSex and Werewolf are false for a creature, and
+        SameFaction for an actor with no faction, whatever the player
+        (filter.cpp#getSelectStructBoolean)."""
+        say = self.actors.can_say
+        same_race = select("Function", "", function="SameRace")
+        self.assertFalse(say(line(speaker_id="scamp", filters=[same_race])))
+        self.assertTrue(say(line(speaker_id="scamp", filters=[
+            select("Function", "", value=0, function="SameRace")])))
+        self.assertTrue(say(line(speaker_id="guard", filters=[same_race])))
+        same_faction = select("Function", "", function="SameFaction")
+        self.assertFalse(say(line(speaker_id="guard", filters=[same_faction])))
+        self.assertFalse(say(line(speaker_id="scamp", filters=[same_faction])))
+        self.assertTrue(say(line(speaker_id="trader", filters=[same_faction])))
+        self.assertFalse(say(line(speaker_class="Guard", filters=[same_faction])))
 
     def test_the_not_filters_exclude_their_actors(self) -> None:
         self.assertFalse(self.actors.can_say(line(speaker_class="Guard",

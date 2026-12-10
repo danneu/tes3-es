@@ -74,6 +74,7 @@ Exit code is always 0; the count is the report.
 """
 
 import argparse
+import math
 import os
 import re
 import sys
@@ -116,9 +117,31 @@ FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
 # passes an actor whose script lacks the local (filter.cpp#testSelectStructNumeric).
 SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_faction",
                  "NotClass": "not_class", "NotRace": "not_race", "NotCell": "not_cell"}
-SAYER_FIELDS = FILTER_FIELDS + tuple(SELECT_FIELDS.values())
+# The flags `speaker` sets from the select filters' comparisons
+# (`select_bars`): no state passes them, or only an NPC, or only an actor
+# with a faction.
+BAR_FIELDS = ("never", "npc_only", "faction_only")
+SAYER_FIELDS = FILTER_FIELDS + tuple(SELECT_FIELDS.values()) + BAR_FIELDS
 # Joins the values of one select field (`speaker`).
 SEP = "\x1f"
+
+# Functions whose value is 0 or 1 (filter.cpp#getSelectStructBoolean, and
+# PcSex), and the filter types whose variable is a whole number (a journal
+# index, an item or death count): a comparison outside that range fails.
+BOOLEAN_FUNCTIONS = {"samesex", "samerace", "samefaction", "talkedtopc", "pcexpelled",
+                     "pcvampire", "pccommondisease", "pcblightdisease", "pccorprus",
+                     "alarmed", "detected", "attacked", "shouldattack", "werewolf",
+                     "pcsex"}
+WHOLE_TYPES = {"Journal", "Item", "Dead"}
+# Functions false for a creature, whatever the player
+# (filter.cpp#getSelectStructBoolean), and false for an actor with no
+# faction (`getPrimaryFaction` is empty).
+NPC_FUNCTIONS = {"samesex", "samerace", "werewolf"}
+FACTION_FUNCTIONS = {"samefaction", "pcexpelled"}
+# The filter types `select_bars` reads as one variable compared with a
+# value. NotLocal passes an actor without the local, and the Not filters
+# ignore their comparison, so neither is one.
+COMPARED_TYPES = {"Function", "Global", "Local", "Journal", "Item", "Dead"}
 
 # The speaker_faction value that means "no faction" (ESM::DialInfo
 # mFactionLess), lowercased as `speaker` reads it.
@@ -159,11 +182,81 @@ def speaker(rec):
             picked[slot].add(name)
     for slot, names in picked.items():
         out[slot] = SEP.join(sorted(names))
+    out.update(select_bars(filters))
     player_rank = data.get("player_rank")
     out["always"] = "1" if (
         not filters and not any(out[f] for f in FILTER_FIELDS)
         and not str(rec.get("player_faction") or "").strip()
         and not (isinstance(player_rank, int) and player_rank >= 0)) else ""
+    return out
+
+
+def compare(comparison: str, have: float, want: float) -> bool:
+    """`SelectWrapper::selectCompare` for one tes3conv comparison name."""
+    return {"Equal": have == want, "NotEqual": have != want, "Greater": have > want,
+            "GreaterEqual": have >= want, "Less": have < want,
+            "LessEqual": have <= want}.get(comparison, True)
+
+
+def satisfiable(tests: list[tuple[str, float]], whole: bool, boolean: bool) -> bool:
+    """Whether one value passes every (comparison, value) of `tests`: a
+    0 or 1 when `boolean`, a whole number when `whole`, else any real."""
+    if boolean:
+        return any(all(compare(c, v, w) for c, w in tests) for v in (0, 1))
+    lo, lo_open, hi, hi_open = float("-inf"), True, float("inf"), True
+    points: set[float] = set()
+    banned: set[float] = set()
+    for c, w in tests:
+        if c == "Equal":
+            points.add(w)
+        elif c == "NotEqual":
+            banned.add(w)
+        elif c in ("Greater", "GreaterEqual") and (w, c == "Greater") > (lo, lo_open):
+            lo, lo_open = w, c == "Greater"
+        elif c in ("Less", "LessEqual") and (w, c != "Less") < (hi, not hi_open):
+            hi, hi_open = w, c == "Less"
+    if points:
+        return len(points) == 1 and all(compare(c, next(iter(points)), w) for c, w in tests)
+    if whole:
+        if lo == float("-inf") or hi == float("inf"):
+            return lo < hi
+        first = math.floor(lo) + 1 if lo_open else math.ceil(lo)
+        last = math.ceil(hi) - 1 if hi_open else math.floor(hi)
+        return any(v not in banned for v in range(first, min(last, first + len(banned)) + 1))
+    if lo < hi:
+        return True
+    return lo == hi and not lo_open and not hi_open and lo not in banned
+
+
+def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
+    """`BAR_FIELDS` from a line's select filters: "never" when the
+    comparisons on one variable leave it no value; "npc_only" when a
+    function a creature fails (`NPC_FUNCTIONS`) must hold; "faction_only"
+    when one an actor without a faction fails must hold. A value the
+    records do not fix (a local, a global, the player) counts as reachable
+    (`Actors`)."""
+    groups: dict[tuple[str, str, str], list[tuple[str, float]]] = {}
+    out = {f: "" for f in BAR_FIELDS}
+    for select in filters:
+        kind = str(select.get("filter_type") or "")
+        if kind not in COMPARED_TYPES:
+            continue
+        function = str(select.get("function") or "").strip().lower()
+        value = (select.get("value") or {}).get("data")
+        comparison = str(select.get("comparison") or "")
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            continue
+        name = str(select.get("id") or "").strip().lower()
+        groups.setdefault((kind, function, name), []).append((comparison, float(value)))
+        if kind == "Function" and not compare(comparison, 0, value):
+            if function in NPC_FUNCTIONS:
+                out["npc_only"] = "1"
+            if function in FACTION_FUNCTIONS:
+                out["faction_only"] = "1"
+    for (kind, function, _name), tests in groups.items():
+        boolean = kind == "Function" and function in BOOLEAN_FUNCTIONS
+        if not satisfiable(tests, kind in WHOLE_TYPES, boolean):
+            out["never"] = "1"
     return out
 
 
@@ -434,10 +527,13 @@ class Actors:
         return found
 
     def _can_say(self, who: dict[str, str]) -> bool:
+        if who.get("never"):
+            return False
         named = who["speaker_id"]
         if named:
             if named in self.creatures:
-                return self._sayer(named, self.creature_script.get(named, ""), who)
+                return (not who.get("npc_only") and not who.get("faction_only")
+                        and self._sayer(named, self.creature_script.get(named, ""), who))
             npc = self.npcs.get(named)
             return (npc is not None and passes(npc, who) and not_excluded(npc, who)
                     and self._sayer(named, self.npc_script.get(named, ""), who))
@@ -487,8 +583,10 @@ def split(joined: str) -> set[str]:
 
 def not_excluded(npc: Actor, who: dict[str, str]) -> bool:
     """Whether the NPC passes the line's NotFaction, NotClass and NotRace
-    filters (`Filter::getSelectStructBoolean`)."""
-    return (npc.faction not in split(who.get("not_faction", ""))
+    filters (`Filter::getSelectStructBoolean`), and has a faction when a
+    function needs one (`select_bars`)."""
+    return ((npc.faction or not who.get("faction_only"))
+            and npc.faction not in split(who.get("not_faction", ""))
             and npc.cls not in split(who.get("not_class", ""))
             and npc.race not in split(who.get("not_race", "")))
 
@@ -536,14 +634,15 @@ def compatible(line, resp, cells: bool = True,
       * when neither side names a speaker, some NPC of the game must pass
         both (`Actors.witness`).
 
-    An id with no record stays "any", as does every test without `actors`
-    or with no NPC record in it (a test fixture of dialogue alone).
+    An id with no record stays "any", as does every test without `actors`;
+    with no NPC record in them only the creature test runs (a test
+    fixture of dialogue alone).
     """
     if cells:
         a, b = line["speaker_cell"], resp["speaker_cell"]
         if a and b and not (a.startswith(b) or b.startswith(a)):
             return False
-    if actors:
+    if actors is not None:
         for one, other in ((line, resp), (resp, line)):
             key = one["speaker_id"]
             if key and key in actors.creatures:
