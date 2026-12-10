@@ -454,6 +454,28 @@ class SayTest(unittest.TestCase):
                          "text": "Begin guardScript\r\nfloat QuestVar\r\nEnd"})
         self.assertTrue(say(line(filters=[select("Local", "questvar", value=0.5)])))
 
+    def test_pcsex_and_samesex_must_leave_the_player_a_sex(self) -> None:
+        """A female player (PcSex 1) of the male guard's sex (SameSex 1) is
+        no player; a female guard leaves one (filter.cpp#getSelectStructInteger,
+        #getSelectStructBoolean)."""
+        both = [select("Function", "", "Equal", 1, "PcSex"),
+                select("Function", "", "Equal", 1, "SameSex")]
+        self.assertFalse(self.actors.can_say(line(speaker_id="guard", filters=both)))
+        self.actors.add(npc("guardess", cls="Guard", female=True))
+        self.assertTrue(self.actors.can_say(line(speaker_id="guardess", filters=both)))
+        self.assertTrue(self.actors.can_say(line(speaker_class="Guard", filters=both)))
+
+    def test_health_percentages_are_whole_and_rank_requirement_tops_at_three(self) -> None:
+        """filter.cpp casts both health percentages to whole numbers, and
+        RankRequirement sums two flags worth 1 and 2."""
+        say = self.actors.can_say
+        self.assertFalse(say(line(filters=[select("Function", "", "Greater", 0, "HealthPercent"),
+                                           select("Function", "", "Less", 1, "HealthPercent")])))
+        self.assertFalse(say(line(speaker_id="trader", filters=[
+            select("Function", "", "Equal", 4, "RankRequirement")])))
+        self.assertTrue(say(line(speaker_id="trader", filters=[
+            select("Function", "", "Equal", 3, "RankRequirement")])))
+
     def test_a_disposition_above_an_npc_s_highest_leaves_a_creature(self) -> None:
         """An NPC's disposition stays at 100 or below
         (MechanicsManager::getDerivedDisposition); a creature skips the test
@@ -611,10 +633,27 @@ class PossibleTest(unittest.TestCase):
                     {"type": "DialogueInfo", "id": "g1", "flags": "", "text": "Hola.",
                      "speaker_id": speaker,
                      "data": {"dialogue_type": "Greeting", "speaker_sex": "Any"}}]
-        lines = topic_graph.scan_spanish_files([greeting(""), greeting("absent")], {},
-                                               structural=False)[1]
+        side, lines = topic_graph.scan_spanish_files([greeting(""), greeting("absent")], {},
+                                                     structural=False)[:2]
         self.assertEqual([(ln.who["speaker_id"], ln.live) for ln in lines],
                          [("", False), ("absent", True)])
+        # A greeting is no topic, but the discovery search reads its name.
+        self.assertEqual((side.names, side.others), ({}, {"greeting 1": "Greeting 1"}))
+        english = topic_graph.scan_english_files([greeting("")], structural=False)[0]
+        self.assertEqual(english.others, {"greeting 1": "Greeting 1"})
+
+    def test_a_rival_the_text_does_not_teach_hides_nothing(self) -> None:
+        """The player knows a topic once a text teaches it: the discovery
+        search over every dialogue (dialoguemanagerimp.cpp#addTopicsFromText)
+        here picks the longer greeting name, so "casa roja" stays unknown
+        and the window links the known "casa"."""
+        side = self.side(line())
+        side.add_other("la casa roja entera")
+        guard = line(speaker_class="Guard")
+        self.assertEqual([m[2] for m in side.possible("La casa roja entera.", guard)],
+                         ["casa", "casa roja"])
+        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
+                         ["casa roja"])
 
     def test_a_rival_with_a_disposition_hides_nothing(self) -> None:
         """Below its disposition a response falls back to Info Refusal,

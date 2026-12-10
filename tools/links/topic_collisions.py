@@ -125,7 +125,7 @@ SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_factio
 # and those no whole number passes, which one declared short or long
 # cannot.
 BAR_FIELDS = ("never", "npc_only", "faction_only", "no_npc", "weather", "dead_locals",
-              "whole_locals")
+              "whole_locals", "pc_sex", "same_sex")
 # The highest disposition an NPC has (MechanicsManager::getDerivedDisposition
 # clamps it).
 MAX_DISPOSITION = 100
@@ -141,11 +141,12 @@ BOOLEAN_FUNCTIONS = {"samesex", "samerace", "samefaction", "talkedtopc", "pcexpe
                      "alarmed", "detected", "attacked", "shouldattack", "werewolf",
                      "pcsex"}
 WHOLE_TYPES = {"Journal", "Item", "Dead"}
-# The functions whose value is a real number (SelectWrapper::getType
-# Type_Numeric); every other function's is whole.
-REAL_FUNCTIONS = {"pchealth", "pcmagicka", "pcfatigue", "pchealthpercent", "healthpercent"}
+# The functions whose value is a real number (filter.cpp#testSelectStructNumeric
+# casts the health percentages to whole numbers); every other function's is
+# whole.
+REAL_FUNCTIONS = {"pchealth", "pcmagicka", "pcfatigue"}
 # The range a function's value keeps to (filter.cpp#getSelectStructInteger).
-FUNCTION_RANGE = {"friendhit": (0, 4), "creaturetarget": (0, 2)}
+FUNCTION_RANGE = {"friendhit": (0, 4), "creaturetarget": (0, 2), "rankrequirement": (0, 3)}
 # A NotLocal comparison read as the Local one it negates.
 NEGATED = {"Equal": "NotEqual", "NotEqual": "Equal", "Greater": "LessEqual",
            "GreaterEqual": "Less", "Less": "GreaterEqual", "LessEqual": "Greater"}
@@ -296,6 +297,10 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     # it must fail every comparison, one that lacks it passes.
     for name in set(negated) - {n for k, _f, n in groups if k == "Local"}:
         groups[("Local", "", name)] = []
+    for field, function in (("pc_sex", "pcsex"), ("same_sex", "samesex")):
+        tests = groups.get(("Function", function, ""), [])
+        held = [v for v in (0, 1) if all(compare(c, v, w) for c, w in tests)]
+        out[field] = str(held[0]) if tests and len(held) == 1 else ""
     for (kind, function, name), tests in groups.items():
         if kind == "Local":
             tests = tests + [t for t in negated.get(name, []) if t[0]]
@@ -669,8 +674,12 @@ def split(joined: str) -> set[str]:
 
 def not_excluded(npc: Actor, who: dict[str, str]) -> bool:
     """Whether the NPC passes the line's NotFaction, NotClass and NotRace
-    filters (`Filter::getSelectStructBoolean`), and has a faction when a
-    function needs one (`select_bars`)."""
+    filters (`Filter::getSelectStructBoolean`), has a faction when a
+    function needs one, and leaves the player a sex PcSex and SameSex both
+    allow (`select_bars`; PcSex is 1 for a female player)."""
+    pc, same = who.get("pc_sex", ""), who.get("same_sex", "")
+    if pc and same and (pc == "1") != ((npc.sex == "female") == (same == "1")):
+        return False
     return ((npc.faction or not who.get("faction_only"))
             and npc.faction not in split(who.get("not_faction", ""))
             and npc.cls not in split(who.get("not_class", ""))

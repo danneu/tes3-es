@@ -166,6 +166,12 @@ class Side:
         # a later file's INFO of that id replaces or deletes it.
         self._slots: dict[str, dict[str, int]] = {}
         self._trie: protect.Trie | None = None
+        # The other dialogues' names (greetings, voices, journals), folded
+        # -> as written: the engine's discovery search seeds every dialogue
+        # (dialoguemanagerimp.cpp#getKeywordSearch), so one can hide a topic
+        # from discovery (`possible`).
+        self.others: dict[str, str] = {}
+        self._discovery: protect.Trie | None = None
         self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
         # shown form -> topic id for the `@form#` explicit links
         # (tools/links/phrase_forms.py); the English side has none.
@@ -187,7 +193,13 @@ class Side:
         key = engine_fold(tid)
         self.names.setdefault(key, tid)
         self.responses.setdefault(key, [])
-        self._trie = None
+        self._trie = self._discovery = None
+
+    def add_other(self, tid: str) -> None:
+        """Note a dialogue of another kind than Topic (`others`)."""
+        if tid.strip():
+            self.others.setdefault(engine_fold(tid), tid)
+            self._discovery = None
 
     def add_response(self, tid: str, who: Speaker, iid: str = "") -> None:
         """Add one response's filters to topic `tid`; the INFO `iid` a
@@ -212,6 +224,8 @@ class Side:
         key = engine_fold(tid)
         if self.names.pop(key, None) is not None:
             self._trie = None
+        self.others.pop(key, None)
+        self._discovery = None
         self.responses.pop(key, None)
         self._slots.pop(key, None)
         self._compatible.clear()
@@ -235,8 +249,10 @@ class Side:
         (`responses_of`); the two share the trie."""
         out = Side()
         out.names, out.forms, out.keywords = self.names, self.forms, self.keywords
+        out.others = self.others
         out.actors = self.actors
         out._trie = self.trie()
+        out._discovery = self.discovery()
         out.responses = responses
         return out
 
@@ -244,6 +260,14 @@ class Side:
         if self._trie is None:
             self._trie = protect.build_trie(self.names.values(), self.keywords)
         return self._trie
+
+    def discovery(self) -> protect.Trie:
+        """The trie of every dialogue's name, topics and `others`."""
+        if self._discovery is None:
+            self._discovery = protect.build_trie(
+                [*self.names.values(), *(n for k, n in self.others.items()
+                                         if k not in self.names)], self.keywords)
+        return self._discovery
 
     def markup(self) -> set[str]:
         """The topics (engine_fold) that link only by their marker: those a
@@ -328,8 +352,11 @@ class Side:
         dialogue.cpp#DialogueWindow::setKeywords), so a longer topic one
         actor cannot answer does not hide a shorter one from that actor.
         A match the speaker can answer is kept unless a longer topic every
-        NPC answers in every state hides it (`sure`); an explicit link is
-        kept when the speaker answers it."""
+        NPC answers in every state hides it (`sure_hidden`), and only when
+        this text teaches that topic: the engine's discovery search over
+        every dialogue picks it here (dialoguemanagerimp.cpp#addTopicsFromText),
+        so the player knows it. An explicit link is kept when the speaker
+        answers it."""
         if not text:
             return []
         creature = who["speaker_id"] in self.actors.creatures
@@ -337,7 +364,11 @@ class Side:
         pieces = [(0, text)] if "@" not in text else list(markers.segments(text))
         for offset, plain in pieces:
             raw = protect.trie_matches(plain, self.trie())
-            hidden = set() if creature else sure_hidden(plain, raw, self.always)
+            taught = {phrase for _b, _e, phrase in
+                      protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
+                                                      plain)}
+            hidden = set() if creature else sure_hidden(
+                plain, raw, lambda phrase: phrase in taught and self.always(phrase))
             out += [(beg + offset, end + offset, phrase)
                     for i, (beg, end, phrase) in enumerate(raw)
                     if i not in hidden and self.answers(phrase, who, cells)]
@@ -429,6 +460,8 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                     current, kind = None, None
                 elif kind == "Topic" and current.strip():
                     side.add_topic(current)
+                else:
+                    side.add_other(current)
             elif t == "DialogueInfo":
                 if align.deleted(rec):
                     if current is not None and kind == "Topic":
@@ -538,6 +571,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     current, kind = None, None
                 elif kind == "Topic" and current.strip():
                     side.add_topic(current)
+                else:
+                    side.add_other(current)
             elif t == "DialogueInfo" and current is not None:
                 slot = seen.setdefault(engine_fold(current), {})
                 info = engine_fold(str(rec.get("id") or ""))
