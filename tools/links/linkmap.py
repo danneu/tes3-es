@@ -328,7 +328,8 @@ def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Sid
     for its speaker: the whole-word links, which the Spanish owes, and every
     link. `own` are the topics the line's own topic translates, which a
     Topic response names but does not link."""
-    whole, linked = english.link_sets(en_text, *topic_graph.english_who(english, line))
+    whole, linked = english.link_sets(en_text,
+                                      *topic_graph.english_who(english, line, en_text))
     if line.dialogue_type == "Topic":
         whole -= own
         linked -= own

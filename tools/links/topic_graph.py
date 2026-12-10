@@ -170,8 +170,9 @@ class Side:
         # The game's NPC records, by speaker id, which the speaker test reads
         # (topic_collisions.py#compatible); filled by the scans.
         self.actors = topic_collisions.Actors()
-        # INFO id (engine_fold) -> its speaker_cell filter, lowercased, for
-        # an id with one: the English side's own cells (`cell_of`).
+        # "id:" + INFO id (engine_fold), or "text:" + its text -> its
+        # speaker_cell filter, lowercased: the English side's own cells
+        # (`cell_of`).
         self.cells: dict[str, str] = {}
         self._cell_clash: set[str] = set()
 
@@ -212,21 +213,29 @@ class Side:
         return protect.hyperlinks(text, self.trie(), self.forms)
 
     def note_cell(self, rec: Record) -> None:
-        """Remember one INFO's cell filter (`cell_of`)."""
-        key = engine_fold(str(rec.get("id") or ""))
+        """Remember one INFO's cell filter by its id and by its text
+        (`cell_of`); a key two INFOs of different cells share is dropped."""
         cell = topic_collisions.speaker(rec)["speaker_cell"]
-        if key in self._cell_clash:
-            return
-        if self.cells.setdefault(key, cell) != cell:
-            self._cell_clash.add(key)
-            del self.cells[key]
+        text = rec.get("text")
+        keys = ["id:" + engine_fold(str(rec.get("id") or ""))]
+        if isinstance(text, str) and text:
+            keys.append("text:" + text)
+        for key in keys:
+            if key in self._cell_clash:
+                continue
+            if self.cells.setdefault(key, cell) != cell:
+                self._cell_clash.add(key)
+                del self.cells[key]
 
-    def cell_of(self, *ids: str) -> str | None:
-        """The cell filter of the first of `ids` this side holds one INFO
-        of, None when it holds none."""
-        for iid in ids:
-            if iid and engine_fold(iid) in self.cells:
-                return self.cells[engine_fold(iid)]
+    def cell_of(self, text: str | None, *ids: str) -> str | None:
+        """The cell filter of the INFO saying `text`, else of the first of
+        `ids`; None when this side holds no such INFO, or two of different
+        cells."""
+        keys = (["text:" + text] if text else []) + [
+            "id:" + engine_fold(iid) for iid in ids if iid]
+        for key in keys:
+            if key in self.cells:
+                return self.cells[key]
         return None
 
     def link_sets(self, text: str, who: Speaker, cells: bool = False
@@ -262,12 +271,15 @@ class Side:
         return whole_hits, all_hits
 
 
-def english_who(english: Side, line: Line) -> tuple[Speaker, bool]:
+def english_who(english: Side, line: Line, en_text: str | None
+                ) -> tuple[Speaker, bool]:
     """A Spanish line's filters as its English line has them, and whether
     the cell can be compared: the English INFO's own cell, which names it
-    in the English responses' language (`Side.cell_of`, by the line's id,
-    else the line it copies). With no such INFO the cell is left out."""
-    cell = english.cell_of(line.id, line.copy_of)
+    in the English responses' language (`Side.cell_of`: the INFO saying
+    the aligned English `en_text`, else the line's id, else the line it
+    copies; align pairs some lines to an English line of another id). With
+    no such INFO the cell is left out."""
+    cell = english.cell_of(en_text, line.id, line.copy_of)
     if cell is None:
         return line.who, False
     return dict(line.who, speaker_cell=cell), True
@@ -489,7 +501,7 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
     own_en = {engine_fold(n) for n in en_of.get(own_es, [own_es])}
     echo = line.dialogue_type == "Topic"
 
-    en_ref, en_all = english.link_sets(en_text, *english_who(english, line))
+    en_ref, en_all = english.link_sets(en_text, *english_who(english, line, en_text))
     es_ref, es_all = spanish.link_sets(line.text, line.who, cells=True)
     if echo:
         en_ref -= own_en

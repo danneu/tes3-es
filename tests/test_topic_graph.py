@@ -301,13 +301,16 @@ class CompatibleTest(unittest.TestCase):
         spanish_line = topic_graph.Line(dict(info("g1", "Greeting", "Los negocios."),
                                              speaker_cell="Mournhold, Gran Bazar"),
                                         "Greeting 1")
-        who, cells = topic_graph.english_who(english, spanish_line)
+        who, cells = topic_graph.english_who(english, spanish_line, None)
         self.assertEqual((who["speaker_cell"], cells), ("mournhold", True))
         self.assertEqual(english.link_sets("Business is slow.", who, cells)[1], set())
         self.assertEqual(english.link_sets("Business is slow.", spanish_line.who)[1],
                          {"business"})
         unknown = topic_graph.Line(info("g9", "Greeting", "x"), "Greeting 1")
-        self.assertEqual(topic_graph.english_who(english, unknown)[1], False)
+        self.assertEqual(topic_graph.english_who(english, unknown, None)[1], False)
+        # align paired g9 to g1 by its text: g1's cell holds.
+        self.assertEqual(topic_graph.english_who(english, unknown, "Business is slow.")[0]
+                         ["speaker_cell"], "mournhold")
 
 
 class TopicPairingTest(unittest.TestCase):
