@@ -51,6 +51,28 @@ class DumpEachTests(unittest.TestCase):
             mod_source.dump_each(self.tree, ['ed'])
         self.assertFalse(self.dump.exists())
 
+    def test_a_dump_whose_source_vanished_meanwhile_is_dropped(self) -> None:
+        def tes3conv(source: Path, target: Path) -> str:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b'[]')
+            source.unlink()
+            return hashlib.sha256(b'[]').hexdigest()
+        with mock.patch.object(mod_source, 'tes3conv', side_effect=tes3conv):
+            mod_source.dump_each(self.tree, ['ed'])
+        self.assertFalse(self.dump.exists())
+
+    def test_a_pinned_file_outside_the_source_folder_is_not_read(self) -> None:
+        pin = self.tree.path('ed', 'mod-source')
+        text = pin.read_text(encoding='utf-8')
+        outside = self.tree.source('ed').parent / 'outside.esp'
+        shutil.copy(self.source, outside)
+        pin.write_text(text.replace(f'"{self.source.name}"', '"../outside.esp"', 1),
+                       encoding='utf-8')
+        self.assertNotEqual(pin.read_text(encoding='utf-8'), text)
+        with self.converted() as made:
+            mod_source.dump_each(self.tree, ['ed'])
+        self.assertEqual(made.call_count, 0)
+
     def test_a_missing_source_is_left_to_mod_source(self) -> None:
         self.source.unlink()
         with self.converted() as made:

@@ -469,7 +469,8 @@ def pinned_dump(layout: Tree, layer: str) -> tuple[str, Path]:
     try:
         data = tomllib.loads(head)
         name, sha = data['file'], data['sha256']
-        if isinstance(name, str) and isinstance(sha, str) and name and sha:
+        if (isinstance(name, str) and isinstance(sha, str) and name and sha
+                and '/' not in name):  # a file name, as `read_pin` requires
             return name, dump_path(layout, layer, sha)
     except (tomllib.TOMLDecodeError, KeyError):
         pass
@@ -494,7 +495,11 @@ def dump_each(layout: Tree, layers: Iterable[str]) -> None:
                 continue
             sha = file_sha(path)
             made = dump_of(layout, layer, path, sha)
-            if file_sha(path) != sha:
+            try:
+                same = file_sha(path) == sha
+            except OSError:
+                same = False
+            if not same:
                 made.unlink(missing_ok=True)
         except (SourceError, OSError, ValueError):
             continue
