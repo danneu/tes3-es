@@ -203,11 +203,11 @@ earlier owner call go to the owner.
   rows Hmph, hmph and Hmpf contradict DEC-0572.
 
 - **Tamriel Rebuilt player-sex split** (owner approved, 2026-12-09).
-  Prepared, not run: DEV-TD-1, DEV-TR-1 and DEV-TRF-1 and their `split`
-  rows (530, 4066 and 13) split every candidate of each layer's
-  player-sex-scan; the run writes the twins with
-  `docs/briefs/20261209-tr-player-sex-split-addendum.md`, one run per
-  layer (ps-td, ps-tr, ps-trf). Held out: 38 lines with all six filter
+  DEV-TD-1, DEV-TR-1 and DEV-TRF-1 and their `split` rows split every
+  candidate of each layer's player-sex-scan; the run writes the twins
+  with `docs/briefs/20261209-tr-player-sex-split-addendum.md`, one run
+  per layer. Tamriel_Data (RUN-A472) and Mainland (RUN-A475) done;
+  Factions (ps-trf) next. Held out: 38 lines with all six filter
   slots taken (37 TR, 1 TD), which want a neutral reword or a
   `full-slots` verdict (DEC-0390(4)), and 29 TR lines a `SameSex`
   filter gives to a female player only, whose Spanish is feminine

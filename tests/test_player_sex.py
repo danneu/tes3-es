@@ -922,6 +922,9 @@ class ArticleAgreementTests(unittest.TestCase):
                 ("Saluda al amo.", "Saluda al ama."),
                 # Punctuation between: no article.
                 ("un día de estos, amigo.", "un día de estos, amiga."),
+                # A determiner word after another is a pronoun, not a noun.
+                ("Un día de estos los vamos a matar a todos.",
+                 "Un día de estos las vamos a matar a todas."),
                 ("Es nuestro, forastero.", "Es nuestro, @forastera#."),
                 # The determiner changed with the noun, or the noun did not change.
                 ("Es el mismo libro.", "Es el mismo libro."),

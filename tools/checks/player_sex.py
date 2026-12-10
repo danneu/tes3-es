@@ -814,7 +814,8 @@ def article_agreement(male: str, twin: str) -> list[str]:
     same place, unchanged and with only spaces after it ("de estos, amiga"
     is no article), before a word that differs from the male one only by a
     feminine ending (`feminine_of`), is reported, but for a stressed-a noun
-    ("el ama", STRESSED_A)."""
+    ("el ama", STRESSED_A) and a word that is itself a determiner, a
+    pronoun there ("de estos las vamos a matar")."""
     if male == twin:
         return []
     shown = markers.shown(twin)
@@ -836,6 +837,7 @@ def article_agreement(male: str, twin: str) -> list[str]:
         if (i is None or at.get(j - 1) != i - 1 or det not in MASCULINE_DETERMINERS
                 or shown[spans[j - 1].end():spans[j].start()].strip()
                 or low_male[i - 1] != det or low_male[i] == low_twin[j]
+                or low_male[i] in MASCULINE_DETERMINERS
                 or not feminine_of(low_male[i], low_twin[j])):
             continue
         if low_twin[j] in STRESSED_A and det in STRESSED_A_DETERMINERS:
