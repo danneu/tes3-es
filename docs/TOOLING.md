@@ -2636,3 +2636,11 @@ Rule: a tool that looks a topic or record id up in a map the mod store keys (too
 Why: plan/261126-1044/C25. `str.lower` turned "Torre de Ébano" into "torre de ébano", which missed the map's "torre de Ébano": 13 mapped renames read as esm-reverts drift and 9 TR lines as script-compile's "no English source".
 
 Rejected: converting every `str.lower` call (TOOL-0642 holds a join whose two sides both lower).
+
+## TOOL-0778. A mod layer's ratchet holds its own checks in its set's run (2026-12-10, extends TOOL-0087, TOOL-0771)
+
+Rule: a run reads the ratchet file of its layer and of each mod layer of its set below it (`tools/checks/runner.py#ratchet_files`). A mod layer's file names its own checks bare, and the run reads them as `<layer>:<check>`; `just ratchet` rewrites every such file. A ratchet lifts no gate. `layers/tamriel-rebuilt/keep/ratchet.tsv` holds that draft layer's `linkmap` and `linkmap-learnable` counts.
+
+Why: the owner approved TOOL-0771's link cleanup on 2026-12-10 and asked that the TR link counts only go down. A draft layer's checks gate nothing, so nothing stopped those counts from rising.
+
+Rejected: rows that name the run's prefixed check (a file could then hold another layer's checks); one file at the set's head (`just check tamriel-rebuilt` would not read it).

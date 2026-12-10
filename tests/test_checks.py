@@ -667,7 +667,7 @@ class ChecksTests(unittest.TestCase):
         failing = 'typography: stale x.tsv:5 marks Book:b pending\ntypography: 0 problems, 1 stale (3 kept)\n'
         self.assertEqual(checks.metrics('typography', failing + names, ''),
                          ({'problems': 0, 'stale': 1, 'names': 2}, False))
-        # A mod layer has no ratchet: its name problems fail (TOOL-0500).
+        # A mod layer's name problems fail: its ratchet lifts no gate (TOOL-0500).
         self.assertEqual(checks.metrics('ed:typography', 'typography: 0 problems, 0 stale (0 kept)\n'
                                         + names, ''),
                          ({'problems': 0, 'stale': 0, 'names': 2}, False))

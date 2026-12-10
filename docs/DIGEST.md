@@ -338,6 +338,7 @@ cites.
 ## Checks
 
 - A check passes on its exit code and summary counts at the runner's thresholds (0 for gates); a later success erases no failure. `ratchet.tsv` pins counts not yet 0, failing on any change; `just ratchet` rewrites them. (TOOL-0087)
+- A run also reads the ratchet of each mod layer of its set below it, whose rows name that layer's checks bare; a ratchet lifts no gate. Tamriel-rebuilt's holds its draft link counts down. (TOOL-0778)
 - `lint` also fails a lone "d" in a name, a name over its list's pixel budget, and an Npc name's word lowered where the English capitalizes it (a `proper-nouns.tsv` row fixes that). (TOOL-0087, TOOL-0301, TOOL-0374, TOOL-0459)
 - A mod layer's `names` row fits the narrowest list among the records the build gives it, an own entry its own record's; its `lint`, batch apply and dry run measure alike and name the record, list and pixels. (TOOL-0666)
 - A mod layer's `lint` finds a Spanish name its own names share with another English (words in any order are one) of the layer or its ancestors in one family (items, actors, else the type); a pinned `shared-names-keep` row keeps an intended one. (TOOL-0671)

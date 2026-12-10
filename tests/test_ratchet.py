@@ -115,6 +115,39 @@ class RatchetTests(unittest.TestCase):
         self.assertEqual(checks.ratchet(self.path, self.receipt()),
                          {'rows': [], 'problems': [], 'passed': True})
 
+    def test_a_mod_layer_ratchet_holds_its_own_checks_in_its_set_run(self) -> None:
+        # The TR set's linkmap counts are held by its own file (TOOL-0778).
+        tree = build(self.root / 'tree', Declared('core'),
+                     Declared('td', parent='core', mod='TD.esm', bundle=False),
+                     Declared('tr', parent='td', mod='TR.esm'))
+        def own(layer: str) -> Path:
+            return tree.place(layer, 'ratchet')
+        files = {layer: checks.ratchet_files(tree, layer) for layer in ('core', 'td', 'tr')}
+        self.assertEqual(files['core'], [('', own('core'))])
+        self.assertEqual(files['td'], [('td:', own('td')), ('tr:', own('tr'))])
+        self.assertEqual(files['tr'], [('tr:', own('tr'))])
+        path = tree.place('tr', 'ratchet')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(HEADER + 'linkmap\tundeclared\t5\tlines that lost a link\n')
+        run = {'checks': [{'name': 'tr:linkmap', 'metrics': {'undeclared': 6}},
+                          {'name': 'linkmap', 'metrics': {'undeclared': 0}}]}
+        # td has no file, so it ratchets nothing; tr's row reads tr's check.
+        self.assertEqual(checks.ratchets(tree, 'td', run)['problems'],
+                         ['ratchet: tr:linkmap.undeclared 6 > 5'])
+        run['checks'][0]['metrics']['undeclared'] = 4
+        # `just ratchet` rewrites no file of the set unless it can rewrite all.
+        head = tree.place('td', 'ratchet')
+        head.parent.mkdir(parents=True, exist_ok=True)
+        head.write_text(HEADER + 'twins\tgroups\t1\tnot produced by this run\n')
+        before = path.read_text()
+        with self.assertRaisesRegex(ValueError, 'td:twins.groups was not produced'):
+            checks.rewrite_all(tree, 'td', run)
+        self.assertEqual(path.read_text(), before)
+        head.unlink()
+        self.assertEqual(checks.rewrite_all(tree, 'td', run), ['tr:linkmap.undeclared 5 -> 4'])
+        self.assertTrue(path.read_text().endswith('linkmap\tundeclared\t4\tlines that lost a link\n'))
+        self.assertTrue(checks.ratchets(tree, 'tr', run)['passed'])
+
     def test_the_last_receipt_is_the_newest_one(self) -> None:
         tree = build(self.root / 'tree', Declared('core'))
         directory = checks.receipts(tree, 'core')

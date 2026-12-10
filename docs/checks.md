@@ -52,7 +52,11 @@ says where to go.
 - **Mod layers.** A mod layer's checks run as `<layer>:<name>` (for example
   `pfp:twins`). They read the built plugin as the engine loads it; the
   fix and keep paths are those of the entry with the same name, in the mod
-  layer's own folder. A mod layer has no ratchet, so every count gates at 0.
+  layer's own folder. A mod layer's counts gate at 0. Its own
+  `keep/ratchet.tsv` names its checks bare and holds counts no gate does,
+  as on a draft: a run reads the ratchet of each mod layer of its set below
+  it, and `just ratchet --layer <head>` rewrites them all. Tamriel-rebuilt's
+  holds its link counts (TOOL-0778).
   The checks only a mod layer has are under "Mod-layer checks".
   Core's run holds the bundle's set alone: a layer outside it (`[mod]
   bundle = false` and the layers below) is checked by `just check <head>`
@@ -381,7 +385,7 @@ and **Rule** (the log entry that holds the why).
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778.
 
 ### `linkmap-learnable`
 
@@ -391,7 +395,7 @@ and **Rule** (the log entry that holds the why).
 - Fix: reword the line so it links the topic. An AddTopic or a keep row is
   no fix.
 - Keep: none.
-- Rule: DEC-0300.
+- Rule: DEC-0300, TOOL-0778.
 
 ### `topics`
 
@@ -1141,4 +1145,4 @@ tools write the data files; edit them by hand only where noted.
 - `python3 -m tools.checks.player_sex split|sync|unsplit|reslot`: make,
   accept, undo or reslot a player-sex pair.
 - `just ratchet [--layer <id>]`: write the last run's counts back into the
-  layer's ratchet.
+  ratchets of the layer and of the mod layers its run holds.

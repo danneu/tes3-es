@@ -31,11 +31,12 @@ Some of the counts a run records cannot be zero yet: the `variety` rows
 that no longer excuse a hit, the `topics` heuristic warnings, the live
 Spanish topics the pairing leaves unplaced and the `twins` same-speaker
 drift groups. They are not gates, so nothing stopped them from rising. The
-layer's ratchet file (check, metric, value, note) is the baseline for
-exactly the metrics it lists: a run above its value fails, and a run below
+ratchet files (check, metric, value, note) of the layer and of each mod
+layer of its set below it (`ratchet_files`) are the baseline for exactly
+the metrics they list: a run above its value fails, and a run below
 it fails too, with `lower it`, so the file always states the truth and an
 improvement is a visible diff. `--ratchet` writes the last run's values back
-into the file, keeping the notes.
+into the files, keeping the notes.
 
 Every count printed shows its change since HEAD's receipt, and under it
 the findings that are new or fixed since then (tools/checks/since.py).
@@ -191,8 +192,8 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # verdict: the layer's own, or the parent's while the line keeps its
         # text (tools/checks/player_sex_scan.py#mod_scan); and identical
         # English said by one speaker reads the same once the plugin loads
-        # (tools/checks/twin_drift.py#mod_main). A mod layer has no ratchet,
-        # so both gate at 0 (`metrics`).
+        # (tools/checks/twin_drift.py#mod_main). A mod layer's counts gate
+        # at 0 (`metrics`); its ratchet lifts no gate.
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
         # Every voiced line the mod rewrites on the master's recording is
@@ -1115,7 +1116,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         if found is None:
             raise ValueError('speaker-sex summary line not found')
         problems, stale = int(found.group(1)), int(found.group(2))
-        # A mod layer has no ratchet of its own: its count gates at 0.
+        # A mod layer's count gates at 0; its ratchet lifts no gate.
         return {'problems': problems, 'stale': stale}, stale == 0 and (
             problems == 0 or not layered)
     if name == 'topics':
@@ -1198,7 +1199,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                           stdout + '\n' + stderr, re.MULTILINE)
         if books is not None:
             counts['books'] = int(books.group(1))
-        # A mod layer has no ratchet of its own: every count gates at 0.
+        # A mod layer's counts gate at 0; its ratchet lifts no gate.
         return counts, stale == 0 and (not layered or not any(counts.values()))
     if name == 'esm-reverts':
         report = json.loads(stdout)
@@ -1426,25 +1427,50 @@ def produced(receipt: JsonObject) -> dict[tuple[str, str], int]:
             for metric, value in row.get('metrics', {}).items()}
 
 
+def ratchet_files(layout: Tree, layer: str) -> list[tuple[str, Path]]:
+    """Each ratchet file a run of `layer` answers to, with the prefix the
+    run gives its rows' checks: the layer's own, then each mod layer's of
+    its set below it, whose checks the run holds (`commands_for`). A mod
+    layer's file names its own checks bare (`linkmap`), and the run names
+    them `<layer>:linkmap` (`mod_commands`). A file may be missing."""
+    item = layout.layer(layer)
+    return [(f'{each.id}{SEP}' if each.mod is not None else '',
+             layout.place(each.id, 'ratchet'))
+            for each in [item, *layout.below(item.id)]]
+
+
+def ratchets(layout: Tree, layer: str, receipt: JsonObject) -> JsonObject:
+    """The run against every ratchet file it answers to (`ratchet_files`)."""
+    rows: list[JsonObject] = []
+    problems: list[str] = []
+    for prefix, path in ratchet_files(layout, layer):
+        result = ratchet(path, receipt, prefix=prefix)
+        rows += result['rows']
+        problems += result['problems']
+    return {'rows': rows, 'problems': problems, 'passed': not problems}
+
+
 def ratchet(path: Path, receipt: JsonObject,
-            only: set[str] | None = None) -> JsonObject:
+            only: set[str] | None = None, prefix: str = '') -> JsonObject:
     """Compare the run against every ratchet row.
 
     Above the baseline is a regression; below it is a baseline that no
     longer states the truth, and both fail. A row naming a metric the run
     did not produce is stale, on the terms every exception file of the tree
-    keeps. A metric with no row is simply not ratcheted.
+    keeps. A metric with no row is simply not ratcheted. `prefix` turns a
+    row's check into the run's name for it (`ratchet_files`).
     """
     now = produced(receipt)
     rows: list[JsonObject] = []
     problems: list[str] = []
     for baseline in read_ratchet(path):
-        if only is not None and baseline.check not in only:
+        check = prefix + baseline.check
+        if only is not None and check not in only:
             continue
-        value = now.get((baseline.check, baseline.metric))
-        rows.append({'check': baseline.check, 'metric': baseline.metric,
+        value = now.get((check, baseline.metric))
+        rows.append({'check': check, 'metric': baseline.metric,
                      'baseline': baseline.value, 'value': value})
-        name = f'{baseline.check}.{baseline.metric}'
+        name = f'{check}.{baseline.metric}'
         if value is None:
             problems.append(baseline.row.stale_line('ratchet'))
         elif value > baseline.value:
@@ -1454,12 +1480,30 @@ def ratchet(path: Path, receipt: JsonObject,
     return {'rows': rows, 'problems': problems, 'passed': not problems}
 
 
-def rewrite(path: Path, receipt: JsonObject) -> list[str]:
-    """Write the run's values into the ratchet file, keeping comments and notes."""
+def rewrite(path: Path, receipt: JsonObject, prefix: str = '') -> list[str]:
+    """Write the run's values into the ratchet file, keeping comments and
+    notes; `prefix` as `ratchet` takes it."""
+    text, changed = rewritten(path, receipt, prefix)
+    path.write_text(text, encoding='utf-8')
+    return changed
+
+
+def rewrite_all(layout: Tree, layer: str, receipt: JsonObject) -> list[str]:
+    """`rewrite` every ratchet file of the run (`ratchet_files`), none
+    of them unless all can be."""
+    texts = [(path, *rewritten(path, receipt, prefix))
+             for prefix, path in ratchet_files(layout, layer) if path.exists()]
+    for path, text, _changed in texts:
+        path.write_text(text, encoding='utf-8')
+    return [line for _path, _text, changed in texts for line in changed]
+
+
+def rewritten(path: Path, receipt: JsonObject, prefix: str) -> tuple[str, list[str]]:
+    """The ratchet file's text with the run's values, and what changed."""
     if reused(receipt):
         raise ValueError(f'cannot ratchet from a receipt that reused {reused(receipt)} stored '
                          'results; run `just check`')
-    read_ratchet(path)  # the format is validated before the file is touched
+    read_ratchet(path)  # the format is validated before the text is made
     now = produced(receipt)
     changed: list[str] = []
     lines: list[str] = []
@@ -1468,15 +1512,14 @@ def rewrite(path: Path, receipt: JsonObject) -> list[str]:
             lines.append(raw)
             continue
         check, metric, value, note = (p.strip() for p in raw.split('\t'))
-        current = now.get((check, metric))
+        current = now.get((prefix + check, metric))
         if current is None:
-            raise ValueError(f'{path.name}:{number}: {check}.{metric} '
+            raise ValueError(f'{path.name}:{number}: {prefix}{check}.{metric} '
                              'was not produced by this run')
         if str(current) != value:
-            changed.append(f'{check}.{metric} {value} -> {current}')
+            changed.append(f'{prefix}{check}.{metric} {value} -> {current}')
         lines.append('\t'.join([check, metric, str(current), note]))
-    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    return changed
+    return '\n'.join(lines) + '\n', changed
 
 
 def receipts(layout: Tree, layer: str) -> Path:
@@ -2316,7 +2359,7 @@ def execute(layout: Tree, layer: str, out: Path,
         if rebuilding.layers:
             receipt['rebuild'] = rebuilding.receipt()
         try:
-            receipt['ratchet'] = ratchet(layout.place(layer, 'ratchet'), receipt)
+            receipt['ratchet'] = ratchets(layout, layer, receipt)
         except (OSError, ValueError) as error:
             receipt['ratchet'] = {'rows': [], 'problems': [f'ratchet: {error}'],
                                   'passed': False}
@@ -2464,7 +2507,7 @@ def main(argv: list[str] | None = None) -> int:
     options.add_argument('--status', type=Path, help='inspect existing receipt without running checks')
     options.add_argument('--ratchet', nargs='?', const='', metavar='RECEIPT',
                          help="write the values of a receipt (default: the layer's "
-                         "last run) into the layer's ratchet file")
+                         "last run) into the ratchet files of the run's layers")
     parser.add_argument('--reuse', action='store_true',
                         help='reuse a stored result whose inputs are unchanged (`just '
                         'check-quick`); `--ratchet` refuses such a receipt')
@@ -2480,7 +2523,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.ratchet is not None:
             directory = Path(args.ratchet).resolve() if args.ratchet else newest(layout, layer)
             receipt = json.loads((directory / 'receipt.json').read_text())
-            changed = rewrite(layout.path(layer, 'ratchet'), receipt)
+            changed = rewrite_all(layout, layer, receipt)
             print(f"ratchet: {len(changed)} values rewritten from "
                   f"{directory / 'receipt.json'}")
             for line in changed:
