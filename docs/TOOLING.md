@@ -2670,8 +2670,8 @@ Rejected: rewording core's lines; a keep row (the words are hers); the player-se
 
 ## TOOL-0779. Spell passes a name the English holds and en_US rejects (2026-12-10, extends TOOL-0773)
 
-Rule: on a mod layer, `spell` drops a word es_ES rejects when the layer's English holds it and en_US rejects it too: a name or coinage kept as the mod spells it (`tools/checks/spell.py#kept_names`). The English is the layer's whole strings report, read only when a word is rejected; core, which runs beside `align`, keeps its word-list rows. An English word left untranslated is one en_US knows, so it still stands. A plugin file name and a web address are no words (`FILE_RE`).
+Rule: on a mod layer, `spell` and `spell-batch` drop a word es_ES rejects when the layer's strings report English holds it and en_US rejects it too: a name kept as the mod spells it (`tools/checks/spell.py#kept_names`). An English word left untranslated is one en_US knows, so it stands. Core, beside `align`, keeps its word-list rows. The cache key holds the en_US files. A plugin file name or web address is no word.
 
 Why: plan/261126-1044/C25. 4,653 of the Tamriel layers' 7,383 unknown words were such names (Remyn, Gyron); a female twin has no English of its own, so the vocabulary is the layer's.
 
-Rejected: about 4,600 word-list rows; a capitalized-word rule (it passes "Guild" and misses "devahr"); the record's own English (a twin has none).
+Rejected: about 4,600 word-list rows; a capitalized-word rule (passes "Guild", misses "devahr"); the record's own English.

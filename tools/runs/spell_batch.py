@@ -26,6 +26,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+from collections.abc import Callable
 from typing import Any
 
 from tools.checks import spell
@@ -96,9 +97,12 @@ def own_targets(item: JsonObject) -> list[tuple[dict[str, str], tuple[str, ...],
     return out
 
 
-def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) -> JsonObject:
-    """Check complete proposals with the corpus rules (the word lists and the
-    deliberate misspellings), then recheck input bytes."""
+def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path],
+            vocabulary: Callable[[], set[str] | None] | None = None) -> JsonObject:
+    """Check complete proposals with the corpus rules (the word lists, the
+    deliberate misspellings and, given a mod layer's English `vocabulary`,
+    its kept names: tools/checks/spell.py#kept_names), then recheck input
+    bytes."""
     if not paths:
         raise ValueError('at least one explicit batch is required')
     inputs: list[Path] = [path.resolve() for path in paths]
@@ -151,7 +155,9 @@ def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path]) 
                     entry: JsonObject = locations.setdefault(word, {}).setdefault(
                         where, dict(target=at, occurrences=0))
                     entry['occurrences'] += 1
-    bad: dict[str, list[str]] = spell.hunspell(sorted(counts))
+    bad: dict[str, list[str]] = (
+        spell.hunspell(sorted(counts)) if vocabulary is None else
+        spell.hunspell(sorted(counts), lambda rejected: spell.kept_names(rejected, vocabulary)))
     rows: list[JsonObject] = [dict(word=word, occurrences=counts[word],
                                  kind=spell.kind(word, suggestions), suggestions=suggestions,
                                  targets=list(locations[word].values()))
@@ -184,7 +190,11 @@ def main(argv: list[str] | None = None) -> int:
         layer = layout.layer(args.layer).id
         allow = args.allow or layout.chain(layer, 'spell-allow')
         skip = args.skip if args.skip is not None else spell.record_lists(layout, layer)
-        report: JsonObject = inspect(allow, skip, args.batches)
+        # A mod layer's names kept from its English pass, as in `spell`.
+        mod = layout.layer(layer).mod is not None
+        report: JsonObject = inspect(allow, skip, args.batches,
+                                     (lambda: spell.english_vocabulary(layout, layer))
+                                     if mod else None)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f'spell-batch: {exc}', file=sys.stderr)
         return 2

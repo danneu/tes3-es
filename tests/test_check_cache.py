@@ -410,7 +410,14 @@ class DeclaredInputTests(unittest.TestCase):
             after = cache.declared('spell', root, env)
             self.assertNotEqual(after, before)
             write(root / 'home' / '.hunspell_es_ES', 'palabra\n')
-            self.assertNotEqual(cache.declared('spell', root, env), after)
+            spanish = cache.declared('spell', root, env)
+            self.assertNotEqual(spanish, after)
+            # A mod layer's run asks en_US too (TOOL-0779).
+            write(root / 'dicts' / 'en_US.dic', '1\nhello\n')
+            english = cache.declared('spell', root, env)
+            self.assertNotEqual(english, spanish)
+            write(root / 'home' / '.hunspell_en_US', 'Remyn\n')
+            self.assertNotEqual(cache.declared('spell', root, env), english)
 
 
 class RecipeProgramTests(unittest.TestCase):

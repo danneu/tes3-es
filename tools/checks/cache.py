@@ -403,18 +403,20 @@ def declared(name: str, root: Path, env: dict[str, str],
     if name == 'spell':
         # hunspell finds es_ES in the working directory, DICPATH, then its
         # defaults, and reads a personal dictionary from HOME. A store path
-        # is its content; anything else is hashed.
+        # is its content; anything else is hashed. A mod layer's run asks
+        # en_US too (tools/checks/spell.py#kept_names), so its files count.
         hashes = Hashes(root)
         found: dict[str, Any] = {'hunspell': shutil.which('hunspell', path=env.get('PATH'))}
         places = [str(root)] + [p for p in env.get('DICPATH', '').split(':') if p]
         for place in places:
             if place.startswith('/nix/store/'):
                 continue
-            for suffix in ('dic', 'aff'):
-                path = os.path.join(place, f'es_ES.{suffix}')
-                found[path] = hashes.file(path)
+            for dictionary in ('es_ES', 'en_US'):
+                for suffix in ('dic', 'aff'):
+                    path = os.path.join(place, f'{dictionary}.{suffix}')
+                    found[path] = hashes.file(path)
         home = env.get('HOME', '')
-        for personal in ('.hunspell_default', '.hunspell_es_ES'):
+        for personal in ('.hunspell_default', '.hunspell_es_ES', '.hunspell_en_US'):
             path = os.path.join(home, personal)
             found[path] = hashes.file(path) if home else None
         return found

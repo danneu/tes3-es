@@ -51,6 +51,21 @@ class SpellBatchTests(unittest.TestCase):
         self.assertEqual(len(report['rules']), 2)
         self.assertTrue(report['advisory'])
 
+    def test_a_mod_layers_kept_names_pass_as_in_spell(self) -> None:
+        """TOOL-0779: a name the mod's English holds and en_US rejects."""
+        self.write([self.item(text='Remyn Mats errata')])
+        rejects = {'es_ES': {'Remyn', 'Mats', 'errata'}, 'en_US': {'Remyn', 'errata'}}
+
+        def ask(words: list[str], dictionary: str = 'es_ES') -> set[str]:
+            return {w for w in words if w in rejects[dictionary]}
+
+        with patch.object(sb.spell, 'ask', side_effect=ask):
+            plain = sb.inspect(self.allow, self.skip, [self.batch])
+            mod = sb.inspect(self.allow, self.skip, [self.batch], lambda: {'remyn', 'mats'})
+        self.assertEqual(sorted(row['word'] for row in plain['unknown']),
+                         ['Mats', 'Remyn', 'errata'])
+        self.assertEqual(sorted(row['word'] for row in mod['unknown']), ['Mats', 'errata'])
+
     def test_shared_token_rules_and_accent_sensitive_allowance(self) -> None:
         (self.root / 'spell-allow.txt').write_text('ámbito\n', encoding='utf-8')
         book: dict[str, Any] = dict(type='Book', id='book', field='text',
