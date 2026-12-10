@@ -14,7 +14,8 @@ accent obeys the stress rules:
   ("vámonos", "digámoselo"), and a vosotros imperative drops its -d before
   "os" ("sentaos"), except "idos". The forms that keep the letter fail.
 
-A verb form is one `hunspell -m` derives with a conjugation flag (`VERB`),
+A verb form is one `hunspell -m` derives with a conjugation flag (`VERB`)
+but no past form (`past`),
 an infinitive whose "-se" form it derives or knows ("vigilarse", "darse"),
 an irregular form the dictionary lists bare (`IRREGULAR`), or a tú
 imperative of a compound of poner, tener, venir or hacer ("mantén").
@@ -44,9 +45,13 @@ CLITICS: tuple[tuple[str, ...], ...] = tuple((p,) for p in SINGLE) + PAIRS
 VERB = frozenset('REIX')
 # Forms the dictionary lists bare, with no flag to say they are verbs.
 IRREGULAR = frozenset({'di', 'haz', 'pon', 'sal', 'ten', 'ven', 've', 'da', 'dé', 'den',
-                       'demos', 'dad', 'id', 'vamos', 'vaya', 'vayan', 'vayamos', 'yendo'})
+                       'demos', 'dad', 'id', 'vamos', 'vaya', 'vayan', 'vayamos', 'yendo',
+                       'está', 'esté', 'estén', 'estemos'})
 # The one-syllable tú imperatives.
 TU = frozenset({'di', 'haz', 'pon', 'sal', 'ten', 'ven', 've', 'da'})
+# The endings `past` reads after an infinitive's root.
+PAST: tuple[str, ...] = ('aste', 'iste', 'aba', 'abas', 'aban', 'ábamos', 'ía', 'ías', 'ían',
+                         'íamos')
 # A tú imperative of a compound ("mantén"), by its ending and infinitive.
 COMPOUNDS: dict[str, str] = {'pón': 'poner', 'tén': 'tener', 'vén': 'venir', 'haz': 'hacer'}
 
@@ -183,6 +188,7 @@ def fits(form: str, clitics: tuple[str, ...]) -> bool:
     - "os" after anything but an infinitive, a gerund or a vosotros
       imperative ("Tenos", "siseos");
     - a lone "se" after a one-syllable tú imperative ("Salse");
+    - a form ending in "s" but not "-mos", a present tú ("cántastelo");
     - any pronoun but "os" after "id" ("Idle")."""
     first = clitics[0]
     tu = form in TU or form[-3:] in COMPOUNDS
@@ -191,6 +197,8 @@ def fits(form: str, clitics: tuple[str, ...]) -> bool:
     if first == 'os' and not (infinitive(form) or plain(form).endswith(('ndo', 'd'))):
         return False
     if form in TU and clitics == ('se',):
+        return False
+    if plain(form).endswith('s') and not plain(form).endswith('mos'):
         return False
     groups = nuclei(form)
     last = groups[-1] if groups else []
@@ -204,12 +212,23 @@ def infinitive(form: str) -> bool:
     return len(form) > 2 and form[-2:] in ('ar', 'er', 'ir', 'ír')
 
 
+def past(form: str, stem: str) -> bool:
+    """Whether `form` is the preterite tú, the imperfect or the conditional
+    of the infinitive `stem` ("cantaste", "cantaba", "cantaría"): forms
+    that took attached pronouns only in old prose ("cantástelo")."""
+    if not infinitive(stem):
+        return False
+    root = stem[:-2]
+    return (any(form == root + end for end in PAST)
+            or any(form == stem + end for end in ('ía', 'ías', 'ían', 'íamos')))
+
+
 def verb(form: str, analyses: Analyses) -> bool:
     """Whether es_ES knows `form` as a verb form (the module doc)."""
     found = analyses.get(form, [])
     if not found:
         return False
-    if any(flag in VERB for _stem, flag in found if flag):
+    if any(flag in VERB and not past(form, stem) for stem, flag in found if flag):
         return True
     if infinitive(form):
         for stem, flag in analyses.get(form + 'se', []):

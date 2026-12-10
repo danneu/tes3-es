@@ -43,6 +43,12 @@ ANALYSES: enclitic.Analyses = {
     'sal': [('sal', None)],
     'da': [('da', None)],
     'sise': [('sisar', 'E')],
+    'cantaste': [('cantar', 'R')],
+    'cantaba': [('cantar', 'R')],
+    'cantar': [('cantar', None)],
+    'cantarse': [('cantar', 'R')],
+    'estemos': [('estemos', None)],
+    'cantas': [('cantar', 'E')],
 }
 
 
@@ -62,7 +68,8 @@ def check(words: list[str]) -> tuple[set[str], dict[str, list[str]]]:
 class SpellingTests(unittest.TestCase):
     def test_an_attached_form_spelled_by_the_stress_rules_passes(self) -> None:
         words = ['Entrégamelo', 'vigilarla', 'Dejémoslo', 'duplícate', 'dármelo', 'darlo',
-                 'oírlo', 'diciéndole', 'prohíbelo', 'mantenlo', 'ponte', 'detente', 'dáselo', 'Tenlo']
+                 'oírlo', 'diciéndole', 'prohíbelo', 'mantenlo', 'ponte', 'detente', 'dáselo', 'Tenlo', 'estémonos',
+                 'cantárselo']
         self.assertEqual(check(words), (set(words), {}))
 
     def test_a_wrong_accent_fails_and_names_the_right_one(self) -> None:
@@ -90,7 +97,8 @@ class SpellingTests(unittest.TestCase):
         # forms `fits` leaves out.
         accepted, fixes = check(['sentadolo', 'lugarlo', 'dose', 'cásala', 'darmete',
                                  'dármele', 'Duplicate', 'DUPLÍCATE', 'zumbante', 'Idle',
-                                 'Tirele', 'Selos', 'Tenos', 'Salse', 'dase', 'siseos'])
+                                 'Tirele', 'Selos', 'Tenos', 'Salse', 'dase', 'siseos',
+                                 'cantástelo', 'cantastele', 'cantábalo'])
         self.assertEqual(accepted, set())
         self.assertEqual(fixes, {'Duplicate': ['Duplícate']})
 

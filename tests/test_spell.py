@@ -23,6 +23,9 @@ class TokensTests(unittest.TestCase):
     def test_file_names_and_web_addresses_are_not_words(self) -> None:
         text = 'Traducción de TR_Factions.esp\\r\\nhttps://www.nexusmods.com/x y Data.ESM.'
         self.assertEqual(list(spell.tokens(text)), ['Traducción', 'de', 'y'])
+        # A "%20" in an address's path is no placeholder to split it at.
+        self.assertEqual(list(spell.tokens('Ver https://example.com/A%20B/Remyn ahora')),
+                         ['Ver', 'ahora'])
 
     def test_script_messagebox_lines_are_checked_whole(self) -> None:
         script = 'MessageBox "Encadenados\\nEl Templo seguro\\n" "Aceptar"\n'
