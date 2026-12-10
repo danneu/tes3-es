@@ -688,11 +688,14 @@ def kept_source(layout: Tree, name: str, raw: bytes, world: bool) -> Source | No
     if keys is None:
         return None
     try:
-        blob = kept_path(layout, name, keys).read_bytes()
-        noted, _line, body = blob.partition(b'\n')
-        if noted.decode('ascii') != hashlib.sha256(body).hexdigest():
-            return None  # damaged after it was written
-        entry = marshal.loads(body)
+        # Mapped, and the body read through a view: no copy of the entry.
+        with mapped(kept_path(layout, name, keys)) as blob, memoryview(blob) as whole:
+            cut = blob.find(b'\n')
+            with whole[cut + 1:] as body:
+                if cut != 64 or bytes(whole[:cut]).decode('ascii') \
+                        != hashlib.sha256(body).hexdigest():
+                    return None  # damaged after it was written
+                entry = marshal.loads(body)
     except (OSError, EOFError, ValueError, TypeError):
         return None
     if not isinstance(entry, tuple) or len(entry) != 3 or entry[0] != keys:
@@ -764,10 +767,10 @@ def write_kept(path: Path, body: bytes) -> None:
 
 # The sources a `held` block has loaded, by layer.
 HELD: dict[str, Source] | None = None
-# The number of the innermost open `held` block, 0 outside any: a memo of
-# records shared in one block is no good in another (generate.py#record_list).
-BLOCK = 0
-_BLOCKS = 0
+# The built lists the innermost open `held` block has read, which share
+# its sources' records, so they live and die with it
+# (tools/mods/generate.py#record_list).
+HELD_LISTS: dict[Any, Any] | None = None
 
 
 @contextmanager
@@ -777,14 +780,13 @@ def held() -> Iterator[None]:
     own objects (`share`): a check that reads both, and several layers'
     chains, holds a large mod's world once rather than once per read. No
     reader may change a record it is handed (tools/mods/generate.py#json_copy)."""
-    global HELD, BLOCK, _BLOCKS
-    _BLOCKS += 1
+    global HELD, HELD_LISTS
     before, HELD = HELD, {}
-    outer, BLOCK = BLOCK, _BLOCKS
+    lists, HELD_LISTS = HELD_LISTS, {}
     try:
         yield
     finally:
-        HELD, BLOCK = before, outer
+        HELD, HELD_LISTS = before, lists
 
 
 def share(layout: Tree, layer: str, records: Iterable[list[Record]]) -> list[Record]:

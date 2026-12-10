@@ -2161,6 +2161,16 @@ class KeptSourceTests(Fixture):
         self.poison()
         self.assertEqual(mod_source_lib.load(self.tree, 'ed', world=False).records, self.POISON)
 
+    def test_no_trace_records_the_folder_and_only_that_folder(self) -> None:
+        # Codex: the same name outside a layer's tmp folder is traced.
+        from tools.checks import trace
+        folder = str(self.tree.tmp('ed') / mod_source_lib.KEPT)
+        for path in (folder, folder + '/x.marshal', folder + '/.x.marshal.1.tmp'):
+            self.assertTrue(trace.ignored(path), path)
+        for path in ('/home/me/mod-source-cache/layers/ed/mod/source.toml',
+                     '/home/me/mod-source-cache', folder + 'd/x.marshal'):
+            self.assertFalse(trace.ignored(path), path)
+
     def test_a_changed_pin_misses(self) -> None:
         mod_source_lib.load(self.tree, 'ed')
         self.poison()
@@ -2233,6 +2243,20 @@ class RecordListTests(Fixture):
         self.assertIsNot(second, first)
         path.write_text(json.dumps([fx.npc('ann', 'Ann')], indent=2), encoding='utf-8')
         self.assertEqual(generate.record_list(self.tree, 'ed', path), [fx.npc('ann', 'Ann')])
+
+    def test_a_held_block_keeps_its_lists_only_while_it_is_open(self) -> None:
+        # Codex: a block's lists share its sources' records, so they go with it.
+        self.make()
+        path = self.root / 'built.json'
+        path.write_text(json.dumps([fx.npc('bob', 'Bob')], indent=2), encoding='utf-8')
+        outside = generate.record_list(self.tree, 'ed', path)
+        with mod_source_lib.held():
+            first = generate.record_list(self.tree, 'ed', path)
+            self.assertIsNot(first[0], outside[0])
+            self.assertIs(generate.record_list(self.tree, 'ed', path)[0], first[0])
+            self.assertEqual(len(mod_source_lib.HELD_LISTS or {}), 1)
+        self.assertIsNone(mod_source_lib.HELD_LISTS)
+        self.assertIs(generate.record_list(self.tree, 'ed', path)[0], outside[0])
 
 
 class CatalogTests(Fixture):

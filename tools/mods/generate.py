@@ -2141,10 +2141,10 @@ def built_json(layout: Tree, layer: str) -> Path:
     return layout.tmp(layer) / f'{Path(plugin).stem}.json'
 
 
-# The built lists this process has read (`record_list`), by path, `world`
-# and the `held` block that shared them (tools/mods/source.py#BLOCK, 0 for
-# none): the file's status when read, and its records.
-_LISTS: dict[tuple[str, bool, int], tuple[tuple[int, int, int, int], list[Record]]] = {}
+# The built lists this process has read outside any `held` block
+# (`record_list`), by path and `world`: the file's status when read, and
+# its records. A block keeps its own (tools/mods/source.py#HELD_LISTS).
+_LISTS: dict[tuple[str, bool], tuple[tuple[int, int, int, int], list[Record]]] = {}
 
 
 def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> list[Record]:
@@ -2158,9 +2158,10 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     if not path.is_file():
         raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
     where = os.path.abspath(path)
-    key = (where, world, mod_source.BLOCK)
+    key = (where, world)
+    lists = _LISTS if mod_source.HELD_LISTS is None else mod_source.HELD_LISTS
     status = shared.signature(where)
-    memo = _LISTS.get(key)
+    memo = lists.get(key)
     if memo is not None and status is not None and memo[0] == status:
         return list(memo[1])
     try:
@@ -2170,10 +2171,7 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     except mod_source.SourceError as error:
         raise GenerateError(str(error)) from error
     if status is not None and status == shared.signature(where):
-        # Another block's lists hold its sources' records: drop them.
-        for stale in [k for k in _LISTS if k[2] not in (0, mod_source.BLOCK)]:
-            del _LISTS[stale]
-        _LISTS[key] = (status, records)
+        lists[key] = (status, records)
     return list(records)
 
 

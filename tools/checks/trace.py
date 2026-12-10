@@ -58,6 +58,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import stat
 import sys
 import time
@@ -85,8 +86,10 @@ CACHE_PART = '/tmp/align-cache'
 # kept under the layer's tmp folder: an entry is a function of the pin,
 # the dump and the code, which the process reads and records itself, so
 # no record or check key holds the folder, an entry, or a probe of one.
+# Only that folder of a layer's tmp folder: the same name anywhere else
+# (a checkout's own folder, say) is traced as ever.
 KEPT_PART = '/mod-source-cache'
-CACHE_PARTS = (CACHE_PART, KEPT_PART)
+KEPT_FOLDER = re.compile(r'/tmp/[^/]+/mod-source-cache(?:/|$)')
 STORE_PART = '/nix/store/'
 # The tables of a record, besides the working-directory changes ('cd').
 # 'made' holds the directories made, 'imported' the folders only the import
@@ -178,8 +181,9 @@ def probe_now(path: str, how: str) -> str:
 
 def ignored(path: str) -> bool:
     return (path.startswith(IGNORED_PREFIXES) or any(p in path for p in IGNORED_PARTS)
-            or path.endswith('.pyc') or path.endswith(CACHE_PARTS)
-            or any(part + '/' in path for part in CACHE_PARTS))
+            or path.endswith('.pyc') or path.endswith(CACHE_PART)
+            or CACHE_PART + '/' in path
+            or (KEPT_PART in path and KEPT_FOLDER.search(path) is not None))
 
 
 def import_stem(name: str) -> str:
