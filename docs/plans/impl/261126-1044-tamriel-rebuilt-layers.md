@@ -515,7 +515,7 @@ release folder names may change before the first draft.
   such line and topic, so a writer moves the name or the layer keeps an
   en-* row knowingly; `check` reports these only as not-carried or
   unreachable, without the cause.
-- FU22. PO15's `layer-clash` verdicts: the TR set's 20 clashes (C12's
+- [x] FU22. PO15's `layer-clash` verdicts: the TR set's 20 clashes (C12's
   note) have no `clash-keep` row. Write them once the drafts ship every
   record E15 counts, before C25 takes the layers out of draft.
 - [x] FU23. Moving the late layers after the set reorders them against the

@@ -2683,3 +2683,19 @@ Rule: on every layer, `spell` and `spell-batch` pass a word es_ES rejects that i
 Why: the owner approved it on 2026-12-10. hunspell attaches pronouns to only some verbs ("dámelo" passes, "vigilarla" fails), so 401 word-list rows held regular forms and the TR layers reported 727 more.
 
 Rejected: more rows (DEC-0331); any known word plus pronouns ("dose", "Tirele"); a diminutive rule.
+
+## TOOL-0784. `load-order` holds a cell to its English mod's name and passes a RefNum the mod doubles (2026-12-10, extends TOOL-0636)
+
+Rule: a cell a mod layer's source writes must be live under the name the last English plugin gives it (DEC-0634): its English mod's, else the parent's (`tools/checks/load_order.py#world_problems`). A RefNum live in two cells passes when the English mod itself writes it in each of them.
+
+Why: plan/261126-1044/C25. TR_Mainland names 23 exteriors Morrowind.esm leaves unnamed (Bal Foyen), and the engine takes the later name (`apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load`). It writes reference #241981 in two cells, so English has it in both. The overlay writes no cell or reference.
+
+Rejected: keep rows for an English state no layer can change.
+
+## TOOL-0785. `load-order` holds a set's lines to the English game's order (2026-12-10, extends TOOL-0491)
+
+Rule: replayed after the layers it loads after, each mod layer's live lines hold the order the English game gives the lines its English mod writes last: the English masters, then the chain's English mods in load order, mapped to the parent's ids, one English topic at a time (`tools/checks/load_order.py#english_orders`).
+
+Why: plan/261126-1044/C25. PfP moves vanilla greetings, and TD's lines placed after them follow, in English too. The old target, built on core alone, flagged `hello`, `hit` and `idle` on all three TR layers.
+
+Rejected: each layer's target on its parent alone; keep rows.

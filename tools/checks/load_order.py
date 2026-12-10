@@ -19,7 +19,8 @@ parent's content, then the layer's plugin as it ships, on the English mod
     moved and deleted lines (tools/mods/topic_order.py#target); a topic
     with no placed line keeps the parent's order;
   - cells (tools/mods/merge.py#load_cells, plan G7, I3): every cell the
-    source writes is live under the parent's name, every path grid live
+    source writes is live under the name the last English plugin gives
+    it (DEC-0634): the English mod's, else the parent's, every path grid live
     from the plugin, and every reference the plugin writes live from it
     where it writes it (or gone, where it deletes one); and no RefNum the plugin writes is live in two cells, as the engine's
     reference registry holds one object per RefNum (plan AR2). A cell or
@@ -34,9 +35,11 @@ theirs (plan/261126-1044/D2), in installed order (`combined`): no refused
 file, no topic the parent
 erases live again, every record of each layer live from the last layer
 that emits it, or its English mod as above (or gone, where that one
-deletes it), and every touched topic
-holding each layer's target order among its own lines that are live: the
-lines its plugin writes. Where a line of one layer stands among the lines
+deletes it), and every topic holding each layer's own lines that are live
+(the lines its plugin writes) in the order the English game leaves the
+lines its English mod writes last (`english_orders`): a line an earlier
+mod moved carries a later mod's line placed after it along, in English
+too. Where a line of one layer stands among the lines
 of another is not compared: a plugin sets each line it writes right after
 its `prev_id` (tools/mods/overlay.py), so a vanilla line one mod restates
 may stand before lines another mod put after the same neighbour, where the
@@ -163,7 +166,15 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
         for item in loaded[:at]:
             if merge.fold(item.name) not in english:
                 parent.load(item)
+    # The name the last English plugin gives each cell (DEC-0634): the
+    # English mod's own where it writes the cell, which may name one its
+    # masters leave unnamed (TOOL-0784), else the parent's.
     names = {key[1]: parent.name(key[1]) for key, _gone in keys if key[0] == 'Cell'}
+    for item in loaded[:at]:
+        if merge.fold(item.name) in english:
+            for rec in item.records:
+                if rec.get('type') == 'Cell' and merge.cell_key(rec) in names:
+                    names[merge.cell_key(rec)] = str(rec.get('name') or '')
     for item in loaded[at:]:
         cells.load(item)
     out: list[str] = []
@@ -173,8 +184,8 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             if now is None:
                 out.append(f'{generate.show_key(key)} is not live')
             elif names[key[1]] is not None and now != names[key[1]]:
-                out.append(f'{generate.show_key(key)} is named {now!r}; the parent names it '
-                           f'{names[key[1]]!r}')
+                out.append(f'{generate.show_key(key)} is named {now!r}; the last English '
+                           f'plugin names it {names[key[1]]!r}')
         elif key[0] == 'PathGrid' and not gone:
             grid = cells.grids.get(key[1])
             if grid is None:
@@ -201,8 +212,20 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
                 out.append(f'{shown} is not live')
             elif found.record is not ref:
                 out.append(f'{shown} is live from {found.file}, not {item.name}')
+    # The cells where an English mod itself writes each RefNum: one it
+    # writes in two cells is live in both in the English game too, and the
+    # plugin, which places no reference (tools/mods/overlay.py), cannot
+    # change that (TOOL-0784).
+    theirs: dict[merge.RefNum, set[str]] = {}
+    for home, rec, item in ((home, rec, item) for home, pairs in owned.items()
+                            for rec, item in pairs):
+        if merge.fold(item.name) not in english:
+            continue
+        for ref in rec.get('references') or []:
+            if not ref.get('deleted') and not ref.get('moved_cell'):
+                theirs.setdefault(merge.ref_num(ref, item.name, item.masters), set()).add(home)
     for num, where in sorted(cells.shared().items()):
-        if num not in nums:
+        if num not in nums or set(where) <= theirs.get(num, set()):
             continue
         out.append(f'reference {num[0]}#{num[1]} is live in {len(where)} cells: '
                    + ', '.join(sorted(where)))
@@ -1023,6 +1046,35 @@ def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
     return out
 
 
+def english_orders(files: list[merge.File], mods: list[merge.File], layer_maps: list[Maps],
+                   problems: list[str]) -> list[dict[tuple[str, str], list[str]]]:
+    """For each English mod of `mods` (with its layer's maps in
+    `layer_maps`), the order the English game (`files`: the English masters,
+    then the mods in load order) leaves the lines that mod writes last,
+    mapped to the parent's ids: (folded Spanish topic, folded English
+    topic) -> ids. A line an earlier mod moved stays where that mod put it,
+    so a later mod's line placed after it follows it there, as in the
+    English game (TOOL-0785). Each English topic is kept apart, so two
+    merged into one Spanish topic are not ordered against each other. A
+    line its layer cannot map is added to `problems`."""
+    state = merge.load(files)
+    out: list[dict[tuple[str, str], list[str]]] = [{} for _mod in mods]
+    owner = {merge.fold(mod.name): n for n, mod in enumerate(mods)}
+    for key, topic in state.topics.items():
+        tid, kind = str(topic.record.get('id')), str(topic.record.get('dialogue_type'))
+        for line in topic.order.final():
+            at = owner.get(merge.fold(line.file))
+            if at is None:
+                continue
+            try:
+                name, pid = layer_maps[at].info(tid, str(line.record.get('id')), kind)
+            except MapError as error:
+                problems.append(f'DialogueInfo:{tid}:{line.record.get("id")}: {error}')
+                continue
+            out[at].setdefault((merge.fold(name), key), []).append(merge.fold(pid))
+    return out
+
+
 def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     """The problems of the layer's plugin loaded after the mod layers it
     loads after (see the module docstring), each prefixed with the order;
@@ -1051,7 +1103,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     # whether it deletes it; and the record that layer's build holds there.
     keys: dict[Key, tuple[str, str, bool]] = {}
     values: dict[Key, Record] = {}
-    targets: list[dict[str, list[str]]] = []
+    # Each layer's maps, in chain order.
+    layer_maps: list[Maps] = []
     # The lines each layer's plugin writes, by folded topic.
     wrote: list[dict[str, set[str]]] = []
     out: list[str] = []
@@ -1087,10 +1140,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                     values.pop(key, None)
             if key[0] == 'DialogueInfo':
                 wrote[-1].setdefault(key[1], set()).add(key[2])
-        found, missed = target_orders(mine, source.records,
-                                      generate.read_refused(layout, item.id))
-        out += missed
-        targets.append(found)
+        layer_maps.append(mine)
     state = merge.load(base + english + spanish + plugins)
     out += list(state.problems)
     for topic in sorted(maps.erased_topics & set(state.topics)):
@@ -1107,8 +1157,9 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
         elif merge.fold(found_live[1]) != merge.fold(plugin) and not left_to(
                 found_live, key, frozenset({merge.fold(mod_name)}), values.get(key)):
             out.append(f'{generate.show_key(key)} is live from {found_live[1]}, not {plugin}')
-    for item, target, own in zip(chain, targets, wrote):
-        for topic, order in sorted(target.items()):
+    for item, target, own in zip(chain, english_orders(base + english, english, layer_maps,
+                                                       out), wrote):
+        for (topic, _english), order in sorted(target.items()):
             now = [merge.fold(line.record.get('id')) for line in state.order(topic)]
             wanted = {merge.fold(rid) for rid in order} & own.get(topic, set())
             held = [rid for rid in now if rid in wanted]
@@ -1118,8 +1169,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
             if held != want:
                 moved = [f'{rid} at {n}' for n, (rid, other) in enumerate(zip(held, want))
                          if rid != other][:3]
-                out.append(f'the topic {topic!r} does not hold {item.id}\'s target order among '
-                           'its lines: ' + ', '.join(moved))
+                out.append(f'the topic {topic!r} does not hold the English order of '
+                           f'{item.id}\'s lines: ' + ', '.join(moved))
     orders = every_place(base, spanish + plugins,
                          [(mod, str(item.overlay)) for mod, item in zip(english, chain)])
     out += replay(orders, scope(english, base + english + spanish + plugins, spanish + plugins))

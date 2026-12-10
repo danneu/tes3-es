@@ -1,0 +1,28 @@
+# Records TR_Factions emits that another mod layer of the install emits
+# too (tools/checks/layer_clash.py). The overlays load in the order of
+# their English files (plan/261126-1044/D14): Patch for Purists.esm loads
+# before TR_Factions.esp, as the launcher loads every .esm before an
+# .esp. So TR_Factions' record is live, as it is in the English game, and
+# no layer changes its mod's logic to merge the two (plan/261126-1044/E15,
+# PO15). Each row says what that drops of PfP's change; the English game
+# drops it too. PfP's English wording fixes need nothing: the Spanish
+# text is TR_Factions' own. also names the other records a note rests on
+# (`-` for none). pin is the fingerprint of both layers' changes to the
+# record, as the check prints it; a change to either leaves the row stale.
+# layer	record	also	pin	note
+pfp	Book:bk_brownbook426	-	a0defe804cf3ed88	TR_Factions rewrites the book for all Telvannis councilors; PfP's layout and Mouth-name fixes to the Vvardenfell text are dropped in English too
+pfp	Book:bk_charterfg	-	fb61b871ba9cfd9c	TR_Factions adds the mainland chapters; PfP's only change is two English wording fixes
+pfp	Book:bk_chartermg	-	6da1a11644717bf1	TR_Factions adds the mainland chapters; PfP's only change is an English wording fix
+pfp	Book:bk_yellowbook426	-	bf4508d8f42dd51c	TR_Factions adds the mainland councilors and events; PfP's layout fix and its added introduction are dropped in English too
+pfp	DialogueInfo:a2_6_incarnate:36104382652719067	-	a84cb96f95cbd821	PfP's only change is a double space in the English text; TR_Factions rewrites the text for the mainland tribes
+pfp	DialogueInfo:adalid telvanni:97061008048819821	-	1fb5743cc19bcb5d	PfP's only change is a double space in the English text; TR_Factions raises the HortatorVotes filter from 5 to 10
+pfp	DialogueInfo:nombrar al nerevarine:1561228822634628305	-	0d1310b9f06dbe8f	TR_Factions rewrites the text for the mainland tribes; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's B8_All_Nerevarine < 50 filter in English too
+pfp	DialogueInfo:nombrarte nerevarine:2540886782558121314	-	cfcb58c4fd5f522d	PfP's only change is capitals in the English text; TR_Factions adds the TR_Fac_NerevarineCount counter to the result
+pfp	DialogueInfo:quinta prueba:243942581231727101	-	ab4fe5ebf56ebf77	TR_Factions rewrites the text for the mainland tribes; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter in English too
+pfp	DialogueInfo:quinta prueba:2664515124226204483	-	209222c18bc9f2a9	TR_Factions adds a B1_UnifyUrshilaku filter and rewrites the text; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter in English too
+pfp	DialogueInfo:quinta prueba:28005266921576122606	-	9b83c6d7180b532c	TR_Factions replaces the four tribe filters with TR_Fac_NerevarineCount >= 4; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter in English too
+pfp	DialogueInfo:quinta prueba:28489239331556417029	-	bdf6f841140251f1	TR_Factions rewrites the text for the mainland tribes; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter and its double-space fix in English too
+pfp	DialogueInfo:quinta prueba:6591144992537117246	-	8e83bc90e954fa0f	TR_Factions rewrites the text for the mainland tribes; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter in English too
+pfp	DialogueInfo:reunirte con el archicanónigo:1954025441860514168	-	2dfa6d3dbbdfbbc9	PfP's only change is a double space in the English text; TR_Factions rewrites the text for the mainland tribes
+pfp	Faction:temple	-	d16e7fb91b7793f8	TR_Factions raises the rank reputations; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's Willpower favored attribute and Clan Aundae reaction in English too
+pfp	Faction:thieves guild	-	d5db7823cff8d98d	TR_Factions raises the rank reputations; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's Speed favored attribute in English too

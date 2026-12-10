@@ -981,7 +981,11 @@ has:
   writes (core's plugins, the overlays, the erratas); what only English
   files write ends as the English game leaves it. A record the plugin
   leaves to its English mod may be live from it with the build's values,
-  unless it is dialogue. Two mods
+  unless it is dialogue. A cell keeps the name its last English plugin
+  gives it, and a RefNum the English mod itself writes in two cells
+  passes (TOOL-0784). Replayed after the layers it loads after, each
+  layer's lines hold the order the English game gives them (TOOL-0785).
+  Two mods
   move at once only when both write the same record. Two orders of a
   topic that differ only between lines of different named speakers are
   the same order (`tools/checks/load_order.py#heard`). With the
@@ -1000,7 +1004,8 @@ has:
   fails to restate (tools/mods/overlay.py).
 - Keep: none.
 - Rule: TOOL-0483, TOOL-0491, TOOL-0613, TOOL-0614, TOOL-0617, TOOL-0621,
-  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656, TOOL-0658, TOOL-0734.
+  TOOL-0625, TOOL-0636, TOOL-0655, TOOL-0656, TOOL-0658, TOOL-0734, TOOL-0784,
+  TOOL-0785.
 
 ### `layer-clash`
 

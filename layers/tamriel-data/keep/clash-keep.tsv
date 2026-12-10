@@ -1,0 +1,32 @@
+# Records Tamriel_Data emits that another mod layer of the install emits
+# too (tools/checks/layer_clash.py). The overlays load in the order of
+# their English files (plan/261126-1044/D14): Patch for Purists, then
+# Tamriel_Data, then Expansion Delay, an .esp the launcher loads after
+# every .esm. So the later layer's record is live, as the later English
+# file's is in the English game, and no layer changes its mod's logic to
+# merge the two (plan/261126-1044/E15, PO15). Each row says what that
+# keeps or drops of the earlier layer's change. A dropped change is one
+# the English game drops too. also names the other records a note rests
+# on (`-` for none). pin is the fingerprint of both layers' changes to
+# the record, as the check prints it; a change to either leaves the row
+# stale.
+# layer	record	also	pin	note
+pfp	DialogueInfo:almalexia:1629530673227419863	-	95f09fcb0ab950a6	Both add the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotFaction Temple filter in English too
+pfp	DialogueInfo:almalexia:175649058167116682	-	de3ca1bbf3cbebe1	Both add the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotFaction Temple filter in English too
+pfp	DialogueInfo:almalexia:2066941002246624310	-	37de94a0c813702d	Both add the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotFaction Temple filter in English too
+pfp	DialogueInfo:almalexia:2195033431462926284	-	7eca9d138f2c6b22	Both add the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotFaction Temple filter in English too
+pfp	DialogueInfo:almalexia:27854294722000614405	-	72f8b47d5ccda86e	Both add the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotFaction Temple filter in English too
+pfp	DialogueInfo:almalexia:30990172302627631518	-	a092f44759431978	Both add the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotFaction Temple filter in English too
+pfp	DialogueInfo:apelles matius:3163273781849611460	-	65c05a269013bd6e	TD adds the NoLore filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotId apelles matius filter in English too
+pfp	DialogueInfo:greeting 7:10767237971994314567	-	7d5caabe36cf1c41	TD's line holds PfP's whole change (the Pauper class and the English text fix) and adds a script comment
+pfp	DialogueInfo:greeting 7:23494278341976926273	-	d8f43742fc1de11d	TD's line holds PfP's whole change (the Pauper class and the English text fix) and adds a script comment
+pfp	DialogueInfo:service refusal:2456544071464426424	-	cc0fbfe06c322d3e	TD adds a NotLocal T_Local_Khajiit filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's four NotId filters in English too
+pfp	DialogueInfo:service refusal:277125218205084722	-	e8e7b17f5eeea669	TD adds a NotLocal T_Local_Khajiit filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's four NotId filters in English too
+pfp	DialogueInfo:service refusal:287378702993122269	-	2a31f53a10329346	TD adds a NotLocal T_Local_Khajiit filter; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's NotId bildren areleth filter in English too
+pfp	Faction:temple	-	c3f35a65106aa269	TD holds PfP's Clan Aundae reaction and adds the mainland factions' reactions; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's Willpower favored attribute in English too
+pfp	Faction:thieves guild	-	b3791f78b28017c0	TD adds the mainland factions' reactions; Tamriel_Data.esm, loaded after Patch for Purists.esm, drops PfP's Speed favored attribute in English too
+pfp	Faction:twin lamps	-	e54d57eb7c2db2e9	TD's faction holds PfP's rank name Abolitionist and adds a House Dres reaction
+expansion-delay	DialogueInfo:solstheim:1169922125955110917	-	c2a2b848c221280b	TD's only change is the NoLore filter, which Expansion Delay's line holds
+expansion-delay	DialogueInfo:solstheim:2278720479126556737	-	ee81413c9a5b97e1	TD's only change is the NoLore filter, which Expansion Delay's line holds
+expansion-delay	DialogueInfo:solstheim:2798917491184915920	-	266049e3d2d8b0d0	TD's only change is the NoLore filter, which Expansion Delay's line holds
+expansion-delay	DialogueInfo:solstheim:3095424884419930413	-	9c7c5a3b1e84361f	TD's only change is the NoLore filter, which Expansion Delay's line holds

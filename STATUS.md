@@ -75,10 +75,10 @@ is over the header's 32 bytes, so each layer needs a `[mod] author` as
 pfp's has. `cell-names` holds each cell name part to its chain's Spanish
 (TOOL-0650); Mainland's 68 shared parts wait for
 C15's cell batches (TOOL-0686). The TR set loads after PfP and before
-Expansion Delay (TOOL-0655, TOOL-0658). `layer-clash` lists
-the TR set's clashes with PfP and Expansion Delay, none with a verdict
-yet. Write their `clash-keep` rows once the drafts ship every
-record E15 counts (plan/261126-1044/FU22). A new TR version is pinned
+Expansion Delay (TOOL-0655, TOOL-0658). Each of the TR set's clashes
+with PfP and Expansion Delay has a `clash-keep` row in TD's or
+Factions' keep file: the later English file wins, as in English
+(plan/261126-1044/FU22). A new TR version is pinned
 with `just mod-pin` (TOOL-0657). TD's developer names no player sees
 are `unseen:` rows of its `names` table (TOOL-0661, TOOL-0663).
 C14's brief is `docs/briefs/20261129-c14-names-brief.md`. TD's waves 3

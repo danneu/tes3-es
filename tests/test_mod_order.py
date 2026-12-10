@@ -107,6 +107,33 @@ class CombinedTests(Fixture):
         self.assertEqual(load_order.problems(self.tree, 'ed')[0], [])  # alone: k1, kn, k2
         self.assertEqual(load_order.combined(self.tree, 'ed2'), [])
 
+    def test_a_later_layer_s_lines_follow_a_line_an_earlier_one_moved(self) -> None:
+        # TOOL-0785: `ed` moves k1 after k2, as PfP moves a vanilla
+        # greeting; `ed2` puts n after k1 and m after k2, as TD puts its
+        # lines. In English the order is k2, m, k1, n, so ed2's lines hold
+        # m before n, though against core alone n comes first.
+        records = [fx.header([[f'{fx.MASTER}.esm', 100]], description='A mod.'),
+                   fx.topic('kept'), fx.info('k1', 'k2', 'Kept one.')]
+        self.make(after=['ed'], records=records)
+        two = [fx.header([[f'{fx.MASTER}.esm', 100]], description='Two.'), fx.topic('kept'),
+               fx.info('n', 'k1', 'New one.'), fx.info('m', 'k2', 'New two.')]
+        fx.write_source(self.tree, 'ed2', two)
+        fx.write_store(self.tree, 'ed2', [
+            fx.header_own(two),
+            fx.own('DialogueInfo', 'n', {'text': 'New one.'}, text='Nuevo uno.', _topic='kept'),
+            fx.own('DialogueInfo', 'm', {'text': 'New two.'}, text='Nuevo dos.', _topic='kept')])
+        self.build('ed')
+        self.build('ed2')
+        self.assertEqual(load_order.combined(self.tree, 'ed2'), [])
+        # An ed2 plugin that kept core's order instead is caught.
+        built = self.build('ed2')
+        lines = {r.get('id'): r for r in built if r.get('type') == 'DialogueInfo'}
+        swapped = [dict(lines['m'], prev_id='n') if r is lines['m'] else r for r in built]
+        write(generate.built_json(self.tree, 'ed2'), json.dumps(swapped))
+        found = load_order.combined(self.tree, 'ed2')
+        self.assertIn("core + ed + ed2: the topic 'kept' does not hold the English order of "
+                      "ed2's lines: n at 0, m at 1", found)
+
     def test_a_record_the_later_plugin_lacks_is_reported(self) -> None:
         self.make(after=['ed'])
         self.build('ed')

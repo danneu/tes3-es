@@ -305,6 +305,46 @@ class OursTests(unittest.TestCase):
             [MASTER, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
             ['reference mod.esp#5 lamp in Cell:int:hall is live from Z.esp, not Mod.ESP'])
 
+    def test_an_exterior_keeps_the_name_its_english_mod_gives_it(self) -> None:
+        # DEC-0634, TOOL-0784: M.esm leaves ext:3,4 unnamed and Mod.ESP
+        # names it, as TR_Mainland names Morrowind.esm's sea; the engine
+        # takes the later name (apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load).
+        def outside(name: str) -> Record:
+            return {'type': 'Cell', 'flags': '', 'name': name,
+                    'data': {'flags': 'HAS_WATER', 'grid': [3, 4]}, 'references': []}
+
+        master = merge.File('M.esm', [], [outside('')])
+        english = merge.File('Mod.ESP', ['M.esm'], [outside('Bal Foyen')])
+        mine = merge.File(OVERLAY, ['M.esm', 'Mod.ESP'], [])
+        keys = [(('Cell', 'ext:3,4'), False)]
+        self.assertEqual(load_order.world_problems(
+            [master, english, mine], OVERLAY, keys, frozenset({'mod.esp'})), [])
+        # A later file that restates the master's name is still caught.
+        later = merge.File('Z.esp', ['M.esm'], [outside('')])
+        self.assertEqual(load_order.world_problems(
+            [master, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
+            ["Cell:ext:3,4 is named ''; the last English plugin names it 'Bal Foyen'"])
+
+    def test_a_reference_the_english_mod_writes_in_two_cells_is_its_own(self) -> None:
+        # TOOL-0784: TR_Mainland writes its cave entrance #241981 in two
+        # cells, so it is live in both in English too; the overlay places no
+        # reference and cannot change that. A later file that copies one
+        # into a third cell is still caught.
+        def outside(at: tuple[int, int], refs: list[Record]) -> Record:
+            return {'type': 'Cell', 'flags': '', 'name': '',
+                    'data': {'flags': 'HAS_WATER', 'grid': list(at)}, 'references': refs}
+
+        english = merge.File('Mod.ESP', ['M.esm'], [outside((1, 1), [ref('cave', 9, 0)]),
+                                                    outside((1, 3), [ref('cave', 9, 0)])])
+        mine = merge.File(OVERLAY, ['M.esm', 'Mod.ESP'], [])
+        keys = [(('Cell', 'ext:1,1'), False), (('Cell', 'ext:1,3'), False)]
+        self.assertEqual(load_order.world_problems(
+            [MASTER, english, mine], OVERLAY, keys, frozenset({'mod.esp'})), [])
+        later = merge.File('Z.esp', ['M.esm', 'Mod.ESP'], [outside((1, 5), [ref('cave', 9, 2)])])
+        self.assertEqual(load_order.world_problems(
+            [MASTER, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
+            ['reference mod.esp#9 is live in 3 cells: ext:1,1, ext:1,3, ext:1,5'])
+
     # Two English mods that write Hall's header differently, and their
     # overlays, which leave it to them.
     A = merge.File('A.esp', ['M.esm'], [dict(interior('Hall', []), water_height=1.0)])
