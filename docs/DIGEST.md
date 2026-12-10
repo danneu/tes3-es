@@ -324,6 +324,7 @@ cites.
 - `nix develop` has each CLI. `flake.nix` pins danmw's commit; a bump reruns checks, not mods. danmw-inspect's stderr warnings go to the check's log, never failing it. (TOOL-0565, TOOL-0583)
 - A variety lexicon row needs no code change; "achís" is on the vosotros stop list. (DEC-0194)
 - A variety rule skips the neutral sense its neighbours show ("Sed de sangre", "Id Vano", "mortero y la maja", "cuánto vale.", "hasta que no quedó nada"), each held by a unit test beside a peninsular use that still hits. (TOOL-0770)
+- `variety` drops a hit whose word the record's English holds as often as its Spanish (a name, foreign text), and a "tío" its English calls "uncle"; so it waits for `align`. (TOOL-0773)
 - An Activator named as its cell's sign is exempt from sentence case; a shortened sign takes a `name` row in `case-exceptions.tsv`; lint fails a `name` row matching no Spanish name. (DEC-0333, TOOL-0181)
 - `batch-apply` skips the variety gate only under a note "keeps archaic register: <why>", and refuses a pair left alike unless a note starts "unsplit:" or "identical:". (TOOL-0465, TOOL-0466)
 

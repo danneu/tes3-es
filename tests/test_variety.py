@@ -335,5 +335,70 @@ class KeptRowsTests(unittest.TestCase):
         self.assertEqual(variety.kept_rows([self.VOS, self.LEX], None, used),
                          [self.VOS, self.LEX])
 
+
+class ForeignTests(unittest.TestCase):
+    """A hit the record's English holds is not Spanish, unless the Spanish
+    uses the word more often than the English does (TOOL-0773)."""
+
+    def hits(self, spanish: str, english: str | None) -> list[str]:
+        lexicon = variety.read_lexicon(variety.default_lexicon())
+        rows = [("Book", "b", "text", category, word, "")
+                for _a, _b, word, category in variety.hits(spanish, lexicon)]
+        theirs = {} if english is None else {"book:b": english}
+        return [row[4] for row in variety.foreign(rows, {"book:b": spanish},
+                                                  lambda _locations: theirs)]
+
+    def test_t2_a_word_of_the_english_is_a_name(self) -> None:
+        self.assertEqual(self.hits("El viejo Wheedle se rió. Wheedle sabía.",
+                                   "Old Wheedle laughed. Wheedle knew."), [])
+        self.assertEqual(self.hits("Greidla", "Greidla"), [])
+        self.assertEqual(self.hits("Mola, el sabio, habló.", "Mola, the sage, spoke."), [])
+        # Without English, or in another case there, the word still hits.
+        self.assertEqual(self.hits("Mola, el sabio, habló.", None), ["Mola"])
+        self.assertEqual(self.hits("Esto mola.", "Mola thinks this is cool."), ["mola"])
+
+    def test_t2_a_peninsular_use_beside_the_name_still_hits(self) -> None:
+        # "Vale" is the place once in the English; the Spanish's second
+        # "Vale" is the interjection. Which one is which, the check cannot
+        # tell, so the record keeps every hit of the word.
+        self.assertIn("Vale", self.hits("Nos vemos en el Vale. Vale, hasta luego.",
+                                         "Meet me in the Vale. Fine, see you."))
+
+    def test_t13_tio_for_uncle_is_kinship(self) -> None:
+        self.assertEqual(self.hits("No soporto a ese tío tan pesado.",
+                                   "I can't stand that annoying uncle."), [])
+        self.assertEqual(self.hits("Ese tío es un pesado.", "That guy is a bore."), ["tío"])
+
+    def test_t13_a_tio_beyond_the_uncles_still_hits(self) -> None:
+        self.assertEqual(self.hits("Mi tío dice que ese tío es un pesado.",
+                                   "My uncle says that guy is a bore."), ["tío"])
+
+    def test_no_row_reads_no_english(self) -> None:
+        def unread(_locations: set[str]) -> dict[str, str]:
+            raise AssertionError("read the English with nothing to judge")
+        self.assertEqual(variety.foreign([], {}, unread), [])
+
+    def test_a_translation_layer_reads_its_aligned_english(self) -> None:
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "aligned.tsv"
+            path.write_text(
+                "type\tid\tfield\ten\tes\tsaid\n"
+                "Book\tB1\tname\tWheedle\tWheedle\t\n"
+                "Book\tB1\ttext\tOld Wheedle.\tEl viejo Wheedle.\t\n"
+                "DialogueInfo\t7\ttext\tMy uncle.\tMi tío.\tMy dear uncle.\n"
+                "Book\tB2\ttext\tOther.\tOtro.\t\n", encoding="utf-8")
+            layout = SimpleNamespace(layer=lambda _name: SimpleNamespace(mod=None),
+                                     aligned=lambda _name: path)
+            self.assertEqual(variety.english_texts(layout, "core", {"book:b1", "dialogueinfo:7"}),
+                             {"book:b1": "Wheedle\nOld Wheedle.",
+                              "dialogueinfo:7": "My dear uncle."})
+            with contextlib.redirect_stderr(io.StringIO()) as said:
+                missing = SimpleNamespace(layer=layout.layer,
+                                          aligned=lambda _name: Path(directory) / "none.tsv")
+                self.assertEqual(variety.english_texts(missing, "core", {"book:b1"}), {})
+            self.assertIn("every hit stands", said.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

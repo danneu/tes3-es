@@ -377,8 +377,7 @@ class ChecksTests(unittest.TestCase):
         # tools.tree.cell_table gives the readers their Spanish cell names
         # (plan/261112-1915/D1); tests/test_cell_table.py runs each of them
         # on a tree with no dump and no aligned table.
-        modules = {'variety': ['tools.checks.variety', 'tools.tree.cell_table'],
-                   'bookart': ['tools.build.bookart', 'tools.tree.cell_table'],
+        modules = {'bookart': ['tools.build.bookart', 'tools.tree.cell_table'],
                    'glyphs': ['tools.checks.glyphs', 'tools.tree.cell_table'],
                    'digest': ['tools.checks.digest_check'],
                    'doc-paths': ['tools.checks.doc_paths'],

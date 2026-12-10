@@ -2563,7 +2563,7 @@ Rule: a variety rule skips a form whose neighbours show the neutral sense: bare 
 
 Why: 49 of the 86 Tamriel Data and Mainland hits were such false positives ("Sed de sangre", a pestle, a scrip, a real negation); a report that never empties hides new hits. A dropped tab once made the "haber de" row silently stop being archaic.
 
-Rejected: keep rows (TOOL-0505 keeps them for the archaic register); skipping a word the English holds, for names and "tío" as uncle (it needs each record's English; owner).
+Rejected: keep rows (TOOL-0505 keeps them for the archaic register).
 
 ## TOOL-0772. Typography skips web addresses; book twins drop carriage returns (2026-12-10, extends TOOL-0464, TOOL-0758)
 
@@ -2572,3 +2572,11 @@ Rule: the `typography` rules that read words, digits and punctuation blank each 
 Why: `numbers` read the Nexus page id as an ungrouped number, so three mod layers kept a `Header` row; a "?" or point in an address would also break `marks`. OpenMW drops every "\r" in a book (`apps/openmw/mwgui/formatting.cpp#BookTextParser`), yet two books whose English differed only so had to share one Spanish line ending.
 
 Rejected: a keep row per address; skipping addresses for every rule (an invisible character breaks a link); collapsing Spanish whitespace as the English is (a book renders "\n" and double spaces).
+
+## TOOL-0773. A variety hit the record's English holds is not Spanish (2026-12-10, extends TOOL-0770)
+
+Rule: `variety` drops a reported hit whose word, whole and in the same case, occurs in the record's English at least as often as in its Spanish; "tío" counts the English's "uncle" (`tools/checks/variety.py#untranslated`). The English comes from the aligned table on core, so `variety` now waits for `align`, and from the strings report on a mod layer; it is read only for the records with hits. Keep rows count as before.
+
+Why: names and foreign text (Wheedle, Greidla, Chula, Mola) and "tío" for uncle were 35 Tamriel hits that no rule on the Spanish alone can tell apart; owner, 2026-12-10.
+
+Rejected: keep rows for them (TOOL-0505); skipping on any occurrence in the English, which would hide a peninsular "Vale" beside the place "Vale"; a capitalised-word rule (it misses the names records).

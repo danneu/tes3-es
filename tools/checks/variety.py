@@ -35,6 +35,12 @@ word reads as Spain, not as old (DEC-0506). Both files are
 `<id>F` is listed when its male line is (`tools/tree/align.py#listed_key`),
 so its hits count toward that row.
 
+A reported hit whose word the record's English holds as often as its
+Spanish is a name or foreign text, not Spanish, and is dropped
+(`untranslated`, TOOL-0773). The English is the aligned table's on a
+translation layer and the last build's strings report on a mod layer;
+an explicit source list has none.
+
 A `variety-keep` row whose record has no archaic register left -- or names a record
 that is no longer in the tree -- is reported as stale, one line per row:
 
@@ -67,6 +73,7 @@ from tools.checks.literals import Rule, fold  # noqa: E402
 from tools.layout import tree  # noqa: E402
 from tools.tree import cell_table  # noqa: E402
 from tools.tree.align import listed_key as listed  # noqa: E402
+from tools.tree.aligned import read_aligned, said_english  # noqa: E402
 
 
 def default_lexicon(layer: str | None = None) -> list[str]:
@@ -406,6 +413,73 @@ def kept_rows(found: list[Row], kept_by: str | None, used: set[str]) -> list[Row
     return [row for row in found if row[3] not in KEPT]
 
 
+# "tío" where the English says "uncle" is kinship, not "guy" (TOOL-0773).
+TIO = re.compile(BEG + r"tíos?" + END, re.I)
+UNCLE = re.compile(BEG + r"uncles?" + END, re.I)
+
+
+def untranslated(word: str, spanish: str, english: str) -> bool:
+    """Whether a hit's `word` reads as the record's English, not as Spanish
+    (TOOL-0773): the word, as a whole word in the same case, occurs in the
+    record's English at least as often as in its Spanish (a name, foreign
+    text); a "tío" counts the English's "uncle". A Spanish use beyond the
+    English's count may be the peninsular one, so the word still hits."""
+    if TIO.fullmatch(word):
+        ours, theirs = TIO, UNCLE
+    else:
+        ours = theirs = re.compile(BEG + re.escape(word) + END)
+    count = len(ours.findall(spanish))
+    return 0 < count <= len(theirs.findall(english))
+
+
+def foreign(rows: list[Row], spanish: Mapping[str, str],
+            english: Callable[[set[str]], Mapping[str, str]]) -> list[Row]:
+    """`rows` less the hits that are `untranslated`. `spanish` and `english`
+    map a record's `Type:id`, lower-cased, to all its text; `english` is
+    asked for the records of `rows` alone, and not at all without one,
+    since it reads a large table."""
+    if not rows:
+        return rows
+    theirs = english({f"{row[0]}:{row[1]}".lower() for row in rows})
+    out = []
+    for row in rows:
+        location = f"{row[0]}:{row[1]}".lower()
+        if location not in theirs or not untranslated(row[4], spanish.get(location, ""),
+                                                      theirs[location]):
+            out.append(row)
+    return out
+
+
+def english_texts(layout: Any, layer: str, locations: set[str],
+                  owns: Iterable[Any] = ()) -> dict[str, str]:
+    """Each of `locations` (`Type:id`, lower-cased) -> all the English of
+    that record of the layer: a mod layer's, of its own texts `owns`, from
+    the last build's strings report (tools/mods/store.py#own_english), a
+    translation layer's from its aligned table (which is why `variety`
+    waits for `align`). With no such file there is no English, and every
+    hit stands."""
+    found: dict[str, list[str]] = collections.defaultdict(list)
+    mod = layout.layer(layer).mod is not None
+    if mod:
+        from tools.mods import generate, store
+        path = generate.strings_report(layout, layer)
+    else:
+        path = layout.aligned(layer)
+    if not path.is_file():
+        print(f"variety: no English ({path} is missing): every hit stands", file=sys.stderr)
+    elif mod:
+        wanted = [own for own in owns if own.location.lower() in locations]
+        for own, text in store.own_english(layout, layer, wanted) if wanted else []:
+            if text is not None:
+                found[own.location.lower()].append(text)
+    else:
+        for row in read_aligned(path):
+            location = f"{row['type']}:{row['id']}".lower()
+            if location in locations:
+                found[location].append(said_english(row))
+    return {location: "\n".join(texts) for location, texts in found.items()}
+
+
 def own_hits(owns: Iterable[Any], skip: Collection[str], keep: Mapping[str, Any],
              text_hits: Callable[[str], list[tuple[int, int, str, str]]],
              used: set[str]) -> tuple[list[Row], int]:
@@ -479,13 +553,20 @@ def main(argv=None):
         if found is None:
             found = scanned[text] = list(hits(text, lexicon, args.category))
         return found
+    # Each reporting record's Spanish, all fields, for `foreign`.
+    spanish: dict[str, list[str]] = collections.defaultdict(list)
+    owns: list[Any] = []
     if layout.layer(layer).mod is not None and not args.src_dirs:
         # A mod layer's own Spanish (tools/mods/store.py, plan I5).
         from tools.mods import store
-        found_own, skipped_own = own_hits(store.own_texts(layout, layer), skip, keep,
-                                          text_hits, used)
+        owns = store.own_texts(layout, layer)
+        found_own, skipped_own = own_hits(owns, skip, keep, text_hits, used)
         rows.extend(found_own)
         skipped += skipped_own
+        hit = {f"{row[0]}:{row[1]}".lower() for row in found_own}
+        for own in owns if hit else []:
+            if own.location.lower() in hit:
+                spanish[own.location.lower()].append(own.spanish)
     for rec in spell.align.load_src_dirs(args.src_dirs):
         loc = spell.location(rec)
         low = loc.lower()
@@ -503,7 +584,10 @@ def main(argv=None):
             kept_rows(found, kept_by, used)
             skipped += 1
             continue
-        rows.extend(kept_rows(found, kept_by, used))
+        reported = kept_rows(found, kept_by, used)
+        if reported:
+            rows.extend(reported)
+            spanish[low] += [text for _, text in spell.record_texts(rec)]
     # The Spanish cell names come from the cell-names table, not from Cell
     # records (tools/tree/cell_table.py#texts, plan/261112-1915/D3); an
     # explicit source list takes none, as it takes no store text.
@@ -518,7 +602,15 @@ def main(argv=None):
             kept_rows(found, kept_by, used)
             skipped += 1
             continue
-        rows.extend(kept_rows(found, kept_by, used))
+        reported = kept_rows(found, kept_by, used)
+        if reported:
+            rows.extend(reported)
+            spanish[loc.lower()].append(text)
+    # A hit the record's English holds is not Spanish (TOOL-0773); an
+    # explicit source list has no English, as it has no store text.
+    if not explicit:
+        rows = foreign(rows, {loc: "\n".join(texts) for loc, texts in spanish.items()},
+                       lambda locations: english_texts(layout, layer, locations, owns))
 
     stale =[keep[key] for key in keep if key not in used]
 

@@ -289,7 +289,8 @@ and **Rule** (the log entry that holds the why).
 ### `variety`
 
 - Guards: no peninsular usage (vosotros, coger, vale...) is left, cell
-  names read from the `cell-names` table.
+  names read from the `cell-names` table. A word the record's English
+  holds (a name, foreign text) is not one.
 - Report: `tmp/<layer>/variety.tsv`, which `just batch-extract` reads.
 - Fix: a batch pass or a hand edit. A new peninsular word is a row of
   `variety-lexicon.tsv` (pattern, note).
@@ -297,7 +298,7 @@ and **Rule** (the log entry that holds the why).
   sacred register; it keeps only that register's hits. Its stale rows do
   not fail: the file is also the list of records no script edits, and only
   the owner removes a row.
-- Rule: DEC-0039, DEC-0506, TOOL-0505, TOOL-0770.
+- Rule: DEC-0039, DEC-0506, TOOL-0505, TOOL-0770, TOOL-0773.
 
 ### `glyphs`
 

@@ -557,7 +557,7 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
 # list of exceptions is kept, not a declared read set per check, which
 # would be more to keep true.
 BESIDE_ALIGN: frozenset[str] = frozenset({
-    'build', 'spell', 'variety', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
+    'build', 'spell', 'glyphs', 'bookart', 'l10n', 'player-sex', 'voice-text',
     'voice-pronunciations', 'unscripted', 'videos', 'characters',
     'phrase-forms', 'pfp-leads', 'reasons', 'digest', 'doc-paths', 'cites', 'deviations',
     'sizes', 'orphans', 'headers', 'script-lines'})
