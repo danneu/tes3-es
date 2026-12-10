@@ -279,6 +279,7 @@ cites.
 - A made video, its stems and Demucs live in the main checkout's `tmp/shared`, named by their inputs and tools, so every worktree copies what any built. (TOOL-0729)
 - `just build` asks where the shared video cache is only when a video must be made or copied, so a build whose videos hold starts no git and the check cache can reuse it. (TOOL-0745)
 - voice-ui caches English lines by dump bytes and folder listings by mtime; align keeps a dump its master made and reuses its work while its inputs and code hold. (TOOL-0542, TOOL-0564, TOOL-0589, TOOL-0594)
+- A mod source's checked records are kept in `tmp/<layer>/mod-source-cache/`, named by the pin's, the dump's and the code's sha256, which every load still reads and hashes; no trace records the folder. A built list is read once per process while its file holds. (TOOL-0791)
 - A `voice-tones` direction is written "gruff,slow" and sent as "[gruff, slow]". (TOOL-0541)
 - A promote writes its take's direction into `voice-tones`; deleting a clip writes it back. (TOOL-0604)
 - A promoted take's leading hints join the line's direction and its other hints stay in `voice-tones`' `hinted` column; voice-ui moves them onto reworded Spanish and warns of any it cannot place. (TOOL-0605)

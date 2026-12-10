@@ -119,7 +119,7 @@ from tools.mods import (catalogs as mod_catalogs, merge, names as mod_names, ove
                         topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
-from tools.tree import align, keeps, said as said_table
+from tools.tree import align, keeps, said as said_table, shared
 from tools.tree.fold import engine_fold
 from tools.tree.literals import script_literals, sub_script_literals
 
@@ -2141,16 +2141,40 @@ def built_json(layout: Tree, layer: str) -> Path:
     return layout.tmp(layer) / f'{Path(plugin).stem}.json'
 
 
+# The built lists this process has read (`record_list`), by path, `world`
+# and the `held` block that shared them (tools/mods/source.py#BLOCK, 0 for
+# none): the file's status when read, and its records.
+_LISTS: dict[tuple[str, bool, int], tuple[tuple[int, int, int, int], list[Record]]] = {}
+
+
 def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> list[Record]:
-    """The records of one of the layer's built lists."""
+    """The records of one of the layer's built lists, read once per
+    process while the file keeps its status: a check that walks several
+    parents' maps reads each ancestor's lists once. Each call returns a new
+    list of the same records, which no reader changes (`json_copy`). The
+    status is taken with the stat no trace records, as the forked checks'
+    store takes it (tools/tree/shared.py#signature): the first read of the
+    file, and any read after it changed, is traced as before."""
     if not path.is_file():
         raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+    where = os.path.abspath(path)
+    key = (where, world, mod_source.BLOCK)
+    status = shared.signature(where)
+    memo = _LISTS.get(key)
+    if memo is not None and status is not None and memo[0] == status:
+        return list(memo[1])
     try:
         found = mod_source.read_batches(path, world=world)
-        return mod_source.share(layout, layer, found) if world else \
+        records = mod_source.share(layout, layer, found) if world else \
             [rec for batch in found for rec in batch]
     except mod_source.SourceError as error:
         raise GenerateError(str(error)) from error
+    if status is not None and status == shared.signature(where):
+        # Another block's lists hold its sources' records: drop them.
+        for stale in [k for k in _LISTS if k[2] not in (0, mod_source.BLOCK)]:
+            del _LISTS[stale]
+        _LISTS[key] = (status, records)
+    return list(records)
 
 
 def read_built(layout: Tree, layer: str, world: bool = True) -> list[Record]:

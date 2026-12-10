@@ -928,9 +928,11 @@ has:
   and keeps that report in `tmp/<layer>/repin/` for the review; `--dry-run`
   only prints. `--with l10n/<Context>/en.yaml` pins a file beside the
   plugin, and a re-pin hashes each again. A text that names another
-  version: type the pin's.
+  version: type the pin's. Every reader keeps the checked records in
+  `tmp/<layer>/mod-source-cache/`, named by the pin's, the dump's and the
+  code's bytes; deleting the folder only costs the next load its time.
 - Keep: none.
-- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774.
+- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774, TOOL-0791.
 
 ### `pack`
 

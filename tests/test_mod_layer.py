@@ -8,6 +8,7 @@ import copy
 import dataclasses
 import io
 import json
+import marshal
 import os
 from pathlib import Path
 import shutil
@@ -2098,6 +2099,109 @@ class SourceTests(Fixture):
             json.dumps(records), encoding='utf-8')
         with self.assertRaisesRegex(mod_source_lib.SourceError, 'do not match the pin'):
             mod_source_lib.load(self.tree, 'ed', world=False)
+
+
+class KeptSourceTests(Fixture):
+    """TOOL-0791: a checked load is kept, and an entry serves only the pin,
+    dump and code it was made from."""
+
+    POISON: list[Record] = [{'type': 'Poison'}]
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.records = fx.source() + [fx.interior('Hall', ['rock'])]
+        self.make(records=self.records)
+
+    def entries(self) -> list[Path]:
+        return sorted((self.tree.tmp('ed') / mod_source_lib.KEPT).glob('*.marshal'))
+
+    def poison(self) -> None:
+        """Replace the records of every entry, so a load that takes one
+        returns `POISON`."""
+        for path in self.entries():
+            keys, held, _records = marshal.loads(path.read_bytes())
+            path.write_bytes(marshal.dumps((keys, held, self.POISON)))
+
+    def test_a_load_keeps_its_records_and_the_next_load_takes_them(self) -> None:
+        first = mod_source_lib.load(self.tree, 'ed')
+        self.assertEqual(first.records, self.records)
+        self.assertEqual(len(self.entries()), 2)  # whole and lean
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed'), first)
+        self.poison()
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.POISON)
+
+    def test_a_changed_pin_misses(self) -> None:
+        mod_source_lib.load(self.tree, 'ed')
+        self.poison()
+        place = self.tree.place('ed', 'mod-source')
+        pin = mod_source_lib.read_pin(place)
+        mod_source_lib.write_pin(place, dataclasses.replace(pin, version='1.0b'))
+        found = mod_source_lib.load(self.tree, 'ed')
+        self.assertEqual((found.records, found.pin.version), (self.records, '1.0b'))
+        self.assertEqual(len(self.entries()), 4)
+
+    def test_a_changed_dump_misses(self) -> None:
+        mod_source_lib.load(self.tree, 'ed')
+        self.poison()
+        pin = mod_source_lib.pin_of(self.tree, 'ed')
+        dump = mod_source_lib.dump_path(self.tree, 'ed', pin.sha256)
+        dump.write_text(json.dumps(self.records, indent=2), encoding='utf-8')
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        changed = copy.deepcopy(self.records)
+        changed[1]['text'] += '\r\n'
+        dump.write_text(json.dumps(changed), encoding='utf-8')
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'do not match the pin'):
+            mod_source_lib.load(self.tree, 'ed')
+
+    def test_a_changed_code_stamp_misses(self) -> None:
+        mod_source_lib.load(self.tree, 'ed')
+        self.poison()
+        with patch.object(mod_source_lib, '_STAMP', ['another code']):
+            self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        with patch.object(mod_source_lib, '_STAMP', [None]):
+            self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        self.assertEqual(len(self.entries()), 4)  # none kept without a stamp
+
+    def test_a_kept_source_still_checks_the_file_in_place(self) -> None:
+        mod_source_lib.load(self.tree, 'ed')
+        (self.tree.source('ed') / fx.MOD).write_bytes(b'other')
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'has sha256'):
+            mod_source_lib.load(self.tree, 'ed')
+
+    def test_a_lean_read_leaves_the_shared_records_whole(self) -> None:
+        # Codex: without_world changes records in place, so a lean read
+        # must never reach the records a held block shares.
+        with mod_source_lib.held():
+            whole = mod_source_lib.load(self.tree, 'ed').records
+            for kept in (False, True):  # a miss, then a kept entry
+                if not kept:
+                    for path in self.entries():
+                        path.unlink()
+                lean = mod_source_lib.load(self.tree, 'ed', world=False).records
+                with self.assertRaises(TypeError):
+                    list(lean[-1]['references'])
+                self.assertEqual(whole, self.records)
+                self.assertIs(mod_source_lib.load(self.tree, 'ed').records, whole)
+        again = mod_source_lib.load(self.tree, 'ed').records
+        self.assertEqual(again, self.records)
+        self.assertEqual(again[-1]['references'], self.records[-1]['references'])
+
+
+class RecordListTests(Fixture):
+    """TOOL-0791: a built list is read once per process while its file holds."""
+
+    def test_a_list_is_read_once_until_its_file_changes(self) -> None:
+        self.make()
+        path = self.root / 'built.json'
+        path.write_text(json.dumps([fx.npc('bob', 'Bob')], indent=2), encoding='utf-8')
+        first = generate.record_list(self.tree, 'ed', path)
+        with patch.object(mod_source_lib, 'read_batches') as read:
+            second = generate.record_list(self.tree, 'ed', path)
+        read.assert_not_called()
+        self.assertEqual(second, first)
+        self.assertIsNot(second, first)
+        path.write_text(json.dumps([fx.npc('ann', 'Ann')], indent=2), encoding='utf-8')
+        self.assertEqual(generate.record_list(self.tree, 'ed', path), [fx.npc('ann', 'Ann')])
 
 
 class CatalogTests(Fixture):

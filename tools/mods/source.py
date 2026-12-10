@@ -40,6 +40,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 import hashlib
 import json
+import marshal
 import mmap
 import os
 from pathlib import Path
@@ -161,8 +162,19 @@ def file_sha(path: Path) -> str:
 
 def read_pin(path: Path) -> Pin:
     try:
-        data = tomllib.loads(path.read_text(encoding='utf-8'))
-    except (OSError, tomllib.TOMLDecodeError) as error:
+        data = path.read_bytes()
+    except OSError as error:
+        raise SourceError(f'{path}: {error}') from error
+    return parse_pin(path, data)
+
+
+def parse_pin(path: Path, raw: bytes) -> Pin:
+    """The pin whose bytes, read at `path`, are `raw`, its lines read as
+    `Path.read_text` reads them."""
+    text = raw.decode('utf-8').replace('\r\n', '\n').replace('\r', '\n')
+    try:
+        data = tomllib.loads(text)
+    except tomllib.TOMLDecodeError as error:
         raise SourceError(f'{path}: {error}') from error
     if not set(PIN_KEYS) | {'records'} <= set(data) <= set(PIN_KEYS) | {'records', 'files'}:
         raise SourceError(f'{path}: keys must be exactly {sorted(PIN_KEYS)}, [records] and '
@@ -232,6 +244,11 @@ def located(layout: Tree, layer: str) -> tuple[Pin, Path]:
     """The pin and the source file, checked against it: a missing file or
     another sha256 is a SourceError that says how to fetch the pinned one."""
     pin = pin_of(layout, layer)
+    return pin, placed(layout, layer, pin)
+
+
+def placed(layout: Tree, layer: str, pin: Pin) -> Path:
+    """The source file of `pin`, checked against it as `located` checks it."""
     path = layout.source(layer) / pin.file
     if not path.is_file():
         raise SourceError(f'{path.relative_to(layout.root)} is missing; '
@@ -241,7 +258,7 @@ def located(layout: Tree, layer: str) -> tuple[Pin, Path]:
         raise SourceError(f'{path.relative_to(layout.root)} has sha256 {sha}, the pin '
                           f'{pin.sha256}; ' + fetch_text(layout, layer, pin))
     pinned_files(layout, layer, pin)
-    return pin, path
+    return path
 
 
 def file_place(layout: Tree, layer: str, name: str) -> Path | None:
@@ -551,23 +568,193 @@ def load(layout: Tree | None = None, layer: str | None = None, world: bool = Tru
 
 
 def read_source(layout: Tree, name: str, world: bool = True) -> Source:
-    """`load` without `held`."""
-    pin, path = located(layout, name)
+    """`load` without `held`: the layer's kept records when every key of
+    the entry holds (`kept_source`), else read and checked as ever and
+    then kept."""
+    place = layout.path(name, 'mod-source')
+    try:
+        raw = place.read_bytes()
+    except OSError as error:
+        raise SourceError(f'{place}: {error}') from error
+    found = kept_source(layout, name, raw, world)
+    if found is not None:
+        return found
+    pin = parse_pin(place, raw)
+    path = placed(layout, name, pin)
+    dump = dump_of(layout, name, path, pin.sha256)
     records: list[Record] = []
+    with mapped(dump) as text:
+        digest = products.digest_of(text)
+        products.bound(dump, digest)
 
-    def kept() -> Iterator[Record]:
-        for rec in dumped(layout, name, path, pin.sha256):
-            yield rec
-            records.append(rec if world else without_world(rec))
+        def kept() -> Iterator[Record]:
+            for batch in batches(text, dump):
+                for rec in batch:
+                    yield rec
+                    records.append(rec)
 
-    if fingerprints(kept()) != pin.records:
-        raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
-                          'rewrite the pin with `python3 -m tools.mods.source pin`')
+        if fingerprints(kept()) != pin.records:
+            raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
+                              'rewrite the pin with `python3 -m tools.mods.source pin`')
+    keep_source(layout, name, raw, digest, pin, records)
+    return Source(pin, path, records if world else [without_world(rec) for rec in records])
+
+
+# --- the checked records, kept -----------------------------------------------
+#
+# Every check of a large mod's layer loads its source, and the check takes
+# far longer than the reading: parsing the dump and fingerprinting each
+# record against the pin. So once a load has checked the records, it keeps
+# them, and the pin, as marshal files in the layer's `KEPT` folder, one
+# whole and one without the `WORLD_FIELDS` (lean), named by their keys
+# (`kept_keys`): the sha256 of the pin's bytes, of the dump's bytes and of
+# this module's code. A later load reads the pin and hashes the dump and
+# the source file as before, all traced as before, and takes an entry only
+# when all three keys match; any change to one is another name, never a
+# stale hit. No trace records a path in the folder
+# (tools/checks/trace.py#KEPT_PART): an entry is a function of inputs
+# the process reads and records itself.
+
+KEPT = 'mod-source-cache'
+# The entries kept per layer: the whole and the lean one of the current
+# keys and of the ones before.
+KEPT_ENTRIES = 4
+# The form of an entry; a new form is a new name.
+KEPT_FORMAT = 1
+# The code stamp of this process, once taken: a 1-tuple, None inside when
+# the code cannot be shown (`code_stamp`).
+_STAMP: list[str | None] = []
+
+
+def code_stamp() -> str | None:
+    """The sha256 of this entry form, the Python install and this module's
+    source as the process imported it; None when that cannot be shown
+    (tools/tree/align_cache.py#module_digest), and then nothing is kept."""
+    if not _STAMP:
+        from tools.tree import align_cache
+        try:
+            parts = [KEPT_FORMAT, sys.version, os.path.realpath(sys.prefix), marshal.version,
+                     align_cache.module_digest(os.path.abspath(__file__))]
+        except align_cache.Off:
+            _STAMP.append(None)
+        else:
+            _STAMP.append(hashlib.sha256(json.dumps(parts).encode()).hexdigest())
+    return _STAMP[0]
+
+
+def kept_keys(raw: bytes, digest: str, world: bool) -> list[str] | None:
+    """The keys of the entry of the pin whose bytes are `raw` and the dump
+    whose sha256 is `digest`, whole or lean; None without a code stamp."""
+    stamp = code_stamp()
+    if stamp is None:
+        return None
+    return [stamp, hashlib.sha256(raw).hexdigest(), digest, 'whole' if world else 'lean']
+
+
+def kept_path(layout: Tree, name: str, keys: list[str]) -> Path:
+    named = hashlib.sha256(json.dumps(keys).encode()).hexdigest()[:32]
+    return layout.tmp(name) / KEPT / f'{named}.marshal'
+
+
+def pinned_sha(raw: bytes) -> str | None:
+    """The source's sha256 the pin's head names, from the text before its
+    `[records]`, so the dump is found without parsing every record; None
+    when the pin is not in `write_pin`'s form. Only a name: the entry the
+    dump leads to holds the pin these bytes parse to."""
+    head, mark, _rest = raw.partition(b'\n[records]\n')
+    if not mark:
+        return None
+    try:
+        sha = tomllib.loads(head.decode('utf-8')).get('sha256')
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return None
+    return sha if isinstance(sha, str) and re.fullmatch('[0-9a-f]{64}', sha) else None
+
+
+def kept_source(layout: Tree, name: str, raw: bytes, world: bool) -> Source | None:
+    """The source from its kept entry, the pin's bytes being `raw`, or None
+    when there is none whose keys all match. The source file is checked
+    against the kept pin as `located` checks it."""
+    sha = pinned_sha(raw)
+    if sha is None or code_stamp() is None:
+        return None
+    dump = dump_path(layout, name, sha)
+    if not dump.is_file():
+        return None
+    with mapped(dump) as text:
+        digest = products.digest_of(text)
+    products.bound(dump, digest)
+    keys = kept_keys(raw, digest, world)
+    if keys is None:
+        return None
+    try:
+        entry = marshal.loads(kept_path(layout, name, keys).read_bytes())
+    except (OSError, EOFError, ValueError, TypeError):
+        return None
+    if not isinstance(entry, tuple) or len(entry) != 3 or entry[0] != keys:
+        return None
+    _keys, held, records = entry
+    try:
+        pin = Pin(*held)
+    except TypeError:
+        return None
+    if pin.sha256 != sha or not isinstance(records, list):
+        return None
+    path = placed(layout, name, pin)
+    if not world:
+        for rec in records:
+            without_world(rec)
     return Source(pin, path, records)
+
+
+def lean(rec: Record) -> Record:
+    """The record, its `WORLD_FIELDS` null, for a lean entry: a new dict
+    when it has one, so the record itself is never changed."""
+    names = [n for n in WORLD_FIELDS.get(str(rec.get('type')), ()) if n in rec]
+    return {**rec, **dict.fromkeys(names)} if names else rec
+
+
+def keep_source(layout: Tree, name: str, raw: bytes, digest: str, pin: Pin,
+                records: list[Record]) -> None:
+    """Keep the checked records of the pin whose bytes are `raw` and the
+    dump whose sha256 is `digest`, whole and lean, and drop the oldest
+    entries past `KEPT_ENTRIES`. A failure keeps nothing more, since the
+    cache only saves time; `records` are not changed."""
+    held = (pin.file, pin.page, pin.version, pin.sha256, pin.size, pin.readme,
+            pin.records, pin.files)
+    for world in (True, False):
+        keys = kept_keys(raw, digest, world)
+        if keys is None:
+            return
+        rows = records if world else [lean(rec) for rec in records]
+        write_kept(kept_path(layout, name, keys), marshal.dumps((keys, held, rows)))
+    folder = layout.tmp(name) / KEPT
+    try:
+        entries = sorted(folder.glob('*.marshal'), key=lambda p: p.stat().st_mtime,
+                         reverse=True)
+        for old in entries[KEPT_ENTRIES:]:
+            old.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
+def write_kept(path: Path, blob: bytes) -> None:
+    """Write one entry whole, by rename; a failure leaves the folder as it was."""
+    temporary = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary.write_bytes(blob)
+        os.replace(temporary, path)
+    except OSError:
+        temporary.unlink(missing_ok=True)
 
 
 # The sources a `held` block has loaded, by layer.
 HELD: dict[str, Source] | None = None
+# The number of the innermost open `held` block, 0 outside any: a memo of
+# records shared in one block is no good in another (generate.py#record_list).
+BLOCK = 0
+_BLOCKS = 0
 
 
 @contextmanager
@@ -577,12 +764,14 @@ def held() -> Iterator[None]:
     own objects (`share`): a check that reads both, and several layers'
     chains, holds a large mod's world once rather than once per read. No
     reader may change a record it is handed (tools/mods/generate.py#json_copy)."""
-    global HELD
+    global HELD, BLOCK, _BLOCKS
+    _BLOCKS += 1
     before, HELD = HELD, {}
+    outer, BLOCK = BLOCK, _BLOCKS
     try:
         yield
     finally:
-        HELD = before
+        HELD, BLOCK = before, outer
 
 
 def share(layout: Tree, layer: str, records: Iterable[list[Record]]) -> list[Record]:
