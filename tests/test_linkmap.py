@@ -744,6 +744,17 @@ class LearnableTest(Fixture):
         self.assertNotIn("dead:local priests", result)
         self.assertEqual(result.get("dead:reino"), "dead-addtopic")
 
+    def test_a_dead_addtopic_is_matched_against_its_own_english_record(self) -> None:
+        """The English record is the line's own, its topic renamed: an
+        English line of another topic with the same INFO id excuses nothing."""
+        self.english[2]["script_text"] = 'AddTopic "ghost topic"'
+        self.spanish["contrabando"][1]["script_text"] = 'AddTopic "ghost topic"'
+        self.assertNotIn("dead:ghost topic", self.learn())
+        self.english[2]["script_text"] = ""
+        self.english.extend(topic("Greeting 2", "Greeting", info(
+            "s1", "Greeting", "Hello.", "npc", 'AddTopic "ghost topic"')))
+        self.assertEqual(self.learn().get("dead:ghost topic"), "dead-addtopic")
+
     def test_a_link_only_through_accidents_is_flagged(self) -> None:
         self.greeting("g1", "Vas is to the north.", "Nada al norte.")
         self.greeting("g2", "Nothing.", "Ya vas viendo.")

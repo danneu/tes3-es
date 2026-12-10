@@ -1678,12 +1678,17 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     # record the plugin leaves live. Each AddTopic is kept with its source,
     # and the AddTopics of that source's English record, so one naming no
     # live Spanish topic can be reported.
-    en_by_info: dict[str, list[str]] = {}
-    for (_topic, iid), args in en_info.items():
-        en_by_info.setdefault(iid, []).extend(args)
+    # A Spanish line's English record: the same INFO id under its topic's
+    # English id, or under the same id where the topic keeps it.
+    en_topics_of: dict[str, list[str]] = {}
+    for en_topic, partners in tree.es_of.items():
+        for partner in partners:
+            en_topics_of.setdefault(partner, []).append(en_topic)
     es_sources: list[tuple[str, list[str], list[str]]] = []
     for (topic, iid), args in es_info.items():
-        es_sources.append((f"DialogueInfo {iid} ({topic})", args, en_by_info.get(iid, [])))
+        en_args = [arg for en_topic in {topic, *en_topics_of.get(topic, [])}
+                   for arg in en_info.get((en_topic, iid), [])]
+        es_sources.append((f"DialogueInfo {iid} ({topic})", args, en_args))
     for (topic, iid), args in en_info.items():
         # A line the Spanish carries under the topic's Spanish id is carried:
         # a mod layer renames its mod's own topic without a stub of the
