@@ -666,6 +666,24 @@ class PossibleTest(unittest.TestCase):
         self.assertEqual(side.forced, {"noble"})
         self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
                          ["casa", "casa roja"])
+        # A Script record may force it too, from a global script.
+        scripted = topic_graph.scan_spanish_files(
+            [[{"type": "Script", "id": "s", "flags": "",
+               "text": "Begin s\r\nnoble->ForceGreeting\r\nEnd"}]], {},
+            structural=False)[0]
+        self.assertEqual(scripted.forced, {"noble"})
+
+    def test_a_forced_creature_takes_no_npc_s_sure_answer(self) -> None:
+        """A creature answers no unnamed response (filter.cpp#testActor), so
+        a rival every NPC answers hides nothing once a creature may take
+        over the window."""
+        side = self.side(line())
+        guard = line(speaker_class="Guard")
+        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)], ["casa roja"])
+        side.actors.add({"type": "Creature", "id": "rat", "flags": "", "script": ""})
+        side.note_forced({"script_text": "rat->ForceGreeting"})
+        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
+                         ["casa", "casa roja"])
 
     def test_a_deleted_topic_hides_nothing(self) -> None:
         """A later file's deleted Dialogue record erases the topic
@@ -736,6 +754,12 @@ class PossibleTest(unittest.TestCase):
         self.assertEqual([(ln.id, ln.shadowed, ln.shadowed_named) for ln in same],
                          [("g1", False, False), ("g2", False, True), ("g3", False, True),
                           ("g4", False, False)])
+        # A line naming a guard follows the greeting to every guard.
+        named_guard = topic_graph.scan_spanish_files(
+            [[npc("watch", cls="Guard"), greeting("")[0], guards("g1"),
+              dict(greeting("watch")[1], id="g2")]], {}, structural=False)[1]
+        self.assertEqual([(ln.id, ln.shadowed_named) for ln in named_guard],
+                         [("g1", False), ("g2", True)])
         # Either may come first, so both read shadowed.
         self.assertEqual([(ln.id, ln.shadowed_named) for ln in named_ahead],
                          [("g1", True), ("g0", True)])

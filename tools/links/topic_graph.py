@@ -318,9 +318,11 @@ class Side:
         return None
 
     def note_forced(self, rec: Record) -> None:
-        """Remember the actors the INFO's result script forces a greeting
-        from (`FORCED`)."""
-        for quoted, bare in FORCED.findall(str(rec.get("script_text") or "")):
+        """Remember the actors an INFO's result script, or a Script record,
+        forces a greeting from (`FORCED`): a global script may run it while
+        a window is open."""
+        code = rec.get("text") if rec.get("type") == "Script" else rec.get("script_text")
+        for quoted, bare in FORCED.findall(str(code or "")):
             self.forced.add((quoted or bare).strip().translate(topic_collisions.ASCII_LOWER))
 
     def answers_forced(self, phrase: str, cells: bool = False) -> bool:
@@ -398,7 +400,8 @@ class Side:
             taught = {phrase for _b, _e, phrase in
                       protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
                                                       plain)}
-            hidden = set() if creature or "%" in plain or "^" in plain else sure_hidden(
+            hidden = set() if (creature or "%" in plain or "^" in plain
+                               or self.forced & self.actors.creatures) else sure_hidden(
                 plain, raw, lambda phrase: phrase in taught and self.always(phrase))
             out += [(beg + offset, end + offset, phrase)
                     for i, (beg, end, phrase) in enumerate(raw)
@@ -483,6 +486,8 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
         for rec in records:
             t = rec.get("type")
             side.actors.add(rec)
+            if t == "Script":
+                side.note_forced(rec)
             if t == "Dialogue":
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
@@ -595,6 +600,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
         for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
             side.actors.add(rec)
+            if t == "Script":
+                side.note_forced(rec)
             if t == "Dialogue":
                 before = before_prev = None
                 current = str(rec.get("id") or "")
@@ -644,7 +651,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     # the engine puts before that one reads as shadowed
                     # too, which keeps its row unjudged.
                     lines[-1].shadowed = any(not held for _i, held in opener)
-                    lines[-1].shadowed_named = any(held and covers(held, who)
+                    lines[-1].shadowed_named = any(held and covers(held, who, side.actors)
                                                    for _i, held in opener)
                     slot[info] = lines[-1]
                     line_file[id(lines[-1])] = number
@@ -664,7 +671,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     continue
                 if not fields:
                     line.shadowed = True
-                elif covers(fields, line.who):
+                elif covers(fields, line.who, side.actors):
                     line.shadowed_named = True
     return side, lines, es_topics, dead
 
@@ -678,10 +685,21 @@ FORCED = re.compile(r'(?:"([^"]+)"|([\w.\-]+))\s*->\s*forcegreeting\b', re.I)
 Opener = tuple[tuple[str, str], ...]
 
 
-def covers(fields: Opener, who: Speaker) -> bool:
+def covers(fields: Opener, who: Speaker, actors: topic_collisions.Actors) -> bool:
     """Whether every actor that passes `who` passes the opener's actor
-    fields: the line asks each of them for the same value."""
-    return all(who[f] == value for f, value in fields)
+    fields: the line asks each of them for the same value, or names an NPC
+    whose record passes them (`topic_collisions.passes`; a rank only
+    rises)."""
+    if all(who[f] == value for f, value in fields):
+        return True
+    named = who["speaker_id"]
+    npc = actors.npcs.get(named) if named else None
+    held = dict(fields)
+    if npc is None or held.get("speaker_id", named) != named or held.get(
+            "speaker_cell", who["speaker_cell"]) != who["speaker_cell"]:
+        return False
+    return topic_collisions.passes(npc, {f: held.get(f, "")
+                                         for f in topic_collisions.FILTER_FIELDS})
 
 
 def responses_of(files: Iterable[list[Record]]) -> dict[str, list[Speaker]]:
