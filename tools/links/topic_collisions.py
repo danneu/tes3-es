@@ -79,7 +79,7 @@ import re
 import sys
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
@@ -110,6 +110,16 @@ SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                   "speaker_faction", "sex", "speaker_cell")
 FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
 
+# The select filters that pick the speaker, by tes3conv filter_type, and
+# the `speaker` field each fills: `Actors.can_say` reads them, the
+# compatibility test ignores them (`Actors`). NotLocal is not one: it
+# passes an actor whose script lacks the local (filter.cpp#testSelectStructNumeric).
+SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_faction",
+                 "NotClass": "not_class", "NotRace": "not_race", "NotCell": "not_cell"}
+SAYER_FIELDS = FILTER_FIELDS + tuple(SELECT_FIELDS.values())
+# Joins the values of one select field (`speaker`).
+SEP = "\x1f"
+
 # The speaker_faction value that means "no faction" (ESM::DialInfo
 # mFactionLess), lowercased as `speaker` reads it.
 FACTIONLESS = "ffff"
@@ -124,7 +134,15 @@ def esc(s):
 # --- src ------------------------------------------------------------------
 
 def speaker(rec):
-    """The filters of one DialogueInfo, lowercased, empty string for "any"."""
+    """The filters of one DialogueInfo, lowercased, empty string for "any".
+
+    Besides the speaker fields (`FILTER_FIELDS`) it holds the select
+    filters that pick the speaker (`SAYER_FIELDS`, read by `Actors.can_say`
+    only): the locals the speaker's script must declare, and the ids,
+    factions, classes, races and cells a Not filter excludes, each set
+    joined by `SEP`; and `always`, "1" when the engine gives the response to
+    any NPC in any state (no speaker, player or select filter; a low
+    disposition falls back to Info Refusal, which still answers)."""
     out = {f: str(rec.get(f) or "").strip().lower()
            for f in SPEAKER_FIELDS if f != "sex"}
     data = rec.get("data") or {}
@@ -132,6 +150,20 @@ def speaker(rec):
     out["sex"] = "" if sex in ("", "any") else sex
     rank = data.get("speaker_rank")
     out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
+    picked: dict[str, set[str]] = {slot: set() for slot in SELECT_FIELDS.values()}
+    filters = rec.get("filters") or []
+    for select in filters:
+        slot = SELECT_FIELDS.get(str(select.get("filter_type") or ""))
+        name = str(select.get("id") or "").strip().lower()
+        if slot is not None and name:
+            picked[slot].add(name)
+    for slot, names in picked.items():
+        out[slot] = SEP.join(sorted(names))
+    player_rank = data.get("player_rank")
+    out["always"] = "1" if (
+        not filters and not any(out[f] for f in FILTER_FIELDS)
+        and not str(rec.get("player_faction") or "").strip()
+        and not (isinstance(player_rank, int) and player_rank >= 0)) else ""
     return out
 
 
@@ -149,46 +181,118 @@ class Actor:
 # `"id"->RaiseRank` or `id->RaiseRank`.
 RAISE_RANK = re.compile(r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\braiserank\b', re.I)
 
+# A StartScript call, with its explicit target if any, and the script it
+# starts. Without a target the script runs on the caller's own actor: the
+# implicit reference of a local script or a dialogue result
+# (references/openmw/apps/openmw/mwscript/miscextensions.cpp#OpStartScript).
+START_SCRIPT = re.compile(
+    r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\bstartscript\b[\s,]*(?:"([^"]+)"|([\w.\'-]+))',
+    re.I)
+
+# A local variable a script declares: `short name`, `long name`, `float name`.
+LOCAL = re.compile(r'^\s*(?:short|long|float)\s+"?([^\s";,]+)', re.I)
+
 # A rank no filter asks for: an NPC a script can raise passes every rank.
 ANY_RANK = 1 << 30
+
+
+@dataclass
+class Calls:
+    """What one script or dialogue result does to actors' ranks: the ids
+    its `id->RaiseRank` raises, whether a bare RaiseRank raises its own
+    actor, the scripts a bare StartScript runs on its own actor, and the
+    (target, script) pairs of its `id->StartScript`."""
+    raised: list[str] = field(default_factory=list)
+    raises_self: bool = False
+    starts_self: set[str] = field(default_factory=set)
+    starts_on: list[tuple[str, str]] = field(default_factory=list)
+
+
+def calls(code: str) -> Calls:
+    """The rank calls of a script's text, comments aside (`Calls`)."""
+    out = Calls()
+    for raw in code.splitlines():
+        line = raw.split(";", 1)[0]
+        for m in RAISE_RANK.finditer(line):
+            target = m.group(1) or m.group(2)
+            if target:
+                out.raised.append(target.strip().lower())
+            else:
+                out.raises_self = True
+        for m in START_SCRIPT.finditer(line):
+            target = (m.group(1) or m.group(2) or "").strip().lower()
+            script = (m.group(3) or m.group(4) or "").strip().lower()
+            if target:
+                out.starts_on.append((target, script))
+            elif script:
+                out.starts_self.add(script)
+    return out
 
 
 def raise_targets(code: str) -> tuple[list[str], bool]:
     """(the ids a script's explicit `id->RaiseRank` raises, lowercased,
     whether it also raises the actor it runs on), comments aside."""
-    targets: list[str] = []
-    implicit = False
-    for raw in code.splitlines():
-        for m in RAISE_RANK.finditer(raw.split(";", 1)[0]):
-            target = m.group(1) or m.group(2)
-            if target:
-                targets.append(target.strip().lower())
-            else:
-                implicit = True
-    return targets, implicit
+    found = calls(code)
+    return found.raised, found.raises_self
+
+
+def declared_locals(code: str) -> frozenset[str]:
+    """The local variables a script's text declares, lowercased."""
+    return frozenset(m.group(1).lower() for raw in code.splitlines()
+                     if (m := LOCAL.match(raw.split(";", 1)[0])))
 
 
 class Actors:
-    """The speakers a game holds, as the speaker test reads them: each NPC
-    record's facts, the creature ids, and who a script can raise in rank.
+    """The speakers a game holds, as the speaker tests read them: each NPC
+    record's facts, the creature ids, each actor's script and the locals
+    it declares, who a script can raise in rank, and, once `place` has
+    run, the cells each actor stands in.
 
     Fed record by record in load order (`add`): a later record replaces an
-    earlier one, a deleted one removes it."""
+    earlier one, a deleted one removes it.
+
+    Two tests read it, and each errs on its own safe side.
+    `compatible` asks whether a link might work, so it reads a raisable
+    NPC's rank as any rank and ignores the select filters and the cells
+    (`witness`). `can_say` takes away a row's unjudged protection
+    (linkmap.py#unjudged), so it claims a speaker only for an actor the
+    records prove: placed, at its record's rank, passing every filter that
+    picks the speaker (`SAYER_FIELDS`). Player and world state (journal,
+    globals, items, disposition) it treats as reachable, as every link
+    test does."""
 
     def __init__(self) -> None:
         self.npcs: dict[str, Actor] = {}
         self.creatures: set[str] = set()
         self.npc_script: dict[str, str] = {}
-        self.raising_scripts: set[str] = set()
-        self.raised: set[str] = set()      # ids a script or result raises
-        self.raised_any = False            # a generic result raises its speaker
+        self.creature_script: dict[str, str] = {}
+        self.script_locals: dict[str, frozenset[str]] = {}
+        self.script_calls: dict[str, Calls] = {}
+        # Each dialogue result's calls, by its speaker id ("" for any).
+        self.result_calls: dict[str, list[Calls]] = {}
+        # Actor id -> the cells (lowercased names) it stands in; None until
+        # `place` runs, when no placement is tested.
+        self.placed: dict[str, set[str]] | None = None
+        self._rising: tuple[set[str], bool] | None = None
         self._profiles: set[Actor] | None = None
+        self._groups: dict[Actor, list[str]] | None = None
         self._witness: dict[tuple[str, ...], bool] = {}
+        self._say: dict[tuple[str, ...], bool] = {}
 
     def __bool__(self) -> bool:
         """Whether the game holds any NPC: without one there is no speaker
         to test (`compatible`)."""
         return bool(self.npcs)
+
+    def copy(self) -> "Actors":
+        """Actors to add to that leave these as they are."""
+        out = Actors()
+        out.npcs, out.creatures = dict(self.npcs), set(self.creatures)
+        out.npc_script, out.creature_script = dict(self.npc_script), dict(self.creature_script)
+        out.script_locals, out.script_calls = dict(self.script_locals), dict(self.script_calls)
+        out.result_calls = {k: list(v) for k, v in self.result_calls.items()}
+        out.placed = None if self.placed is None else dict(self.placed)
+        return out
 
     def add(self, rec: dict[str, Any]) -> None:
         """Take one record: an Npc, a Creature, a Script, or a
@@ -197,9 +301,12 @@ class Actors:
         kind = rec.get("type")
         key = str(rec.get("id") or "").strip().lower()
         gone = align.deleted(rec)
+        script = str(rec.get("script") or "").strip().lower()
         if kind == "Npc":
             self.npcs.pop(key, None)
             self.npc_script.pop(key, None)
+            self.creatures.discard(key)
+            self.creature_script.pop(key, None)
             if not gone:
                 rank = (rec.get("data") or {}).get("rank")
                 self.npcs[key] = Actor(
@@ -209,33 +316,88 @@ class Actors:
                     rank if isinstance(rank, int) else 0,
                     "female" if "FEMALE" in str(rec.get("npc_flags") or "").upper()
                     else "male")
-                script = str(rec.get("script") or "").strip().lower()
                 if script:
                     self.npc_script[key] = script
-            self.creatures.discard(key)
         elif kind == "Creature":
             self.creatures.discard(key)
+            self.creature_script.pop(key, None)
+            self.npcs.pop(key, None)
+            self.npc_script.pop(key, None)
             if not gone:
                 self.creatures.add(key)
-                self.npcs.pop(key, None)
-        elif kind == "Script" and not gone:
-            targets, implicit = raise_targets(str(rec.get("text") or ""))
-            self.raised.update(targets)
-            if implicit:
-                self.raising_scripts.add(key)
+                if script:
+                    self.creature_script[key] = script
+        elif kind == "Script":
+            self.script_calls.pop(key, None)
+            self.script_locals.pop(key, None)
+            if not gone:
+                text = str(rec.get("text") or "")
+                self.script_calls[key] = calls(text)
+                self.script_locals[key] = declared_locals(text)
         elif kind == "DialogueInfo" and not gone:
-            targets, implicit = raise_targets(str(rec.get("script_text") or ""))
-            self.raised.update(targets)
-            if implicit:
+            found = calls(str(rec.get("script_text") or ""))
+            if found.raised or found.raises_self or found.starts_self or found.starts_on:
                 who = str(rec.get("speaker_id") or "").strip().lower()
-                if who:
-                    self.raised.add(who)
-                else:
-                    self.raised_any = True
+                self.result_calls.setdefault(who, []).append(found)
         else:
             return
+        self._changed()
+
+    def place(self, refs: Iterable[tuple[str, str]]) -> None:
+        """Take the game's placed references, (cell name, reference id) of
+        each live one, after every record is added: the cells each NPC and
+        creature stands in, which `can_say` reads. An actor no reference
+        places (a record another project places, one only a script or a
+        levelled list brings) says nothing here."""
+        placed: dict[str, set[str]] = {}
+        for cell, rid in refs:
+            key = rid.strip().lower()
+            if key in self.npcs or key in self.creatures:
+                placed.setdefault(key, set()).add(cell.strip().lower())
+        self.placed = placed
+        self._changed()
+
+    def _changed(self) -> None:
+        self._rising = None
         self._profiles = None
+        self._groups = None
         self._witness.clear()
+        self._say.clear()
+
+    def rising(self) -> tuple[set[str], bool]:
+        """(the ids a script or result can raise in rank, whether a generic
+        result can raise any speaker). A script raises its own actor when
+        it holds a bare RaiseRank or a bare StartScript of a script that
+        does; it raises an actor it is the local script of, that an
+        `id->StartScript` runs it on, or that a result starts it on."""
+        if self._rising is not None:
+            return self._rising
+        selfish = {name for name, c in self.script_calls.items() if c.raises_self}
+        grown = True
+        while grown:
+            grown = False
+            for name, c in self.script_calls.items():
+                if name not in selfish and c.starts_self & selfish:
+                    selfish.add(name)
+                    grown = True
+        raised: set[str] = set()
+        anyone = False
+        every = [("", c) for c in self.script_calls.values()] + [
+            (who, c) for who, found in self.result_calls.items() for c in found]
+        for who, c in every:
+            raised.update(c.raised)
+            raised.update(target for target, name in c.starts_on if name in selfish)
+        for who, found in self.result_calls.items():
+            if any(c.raises_self or c.starts_self & selfish for c in found):
+                if who:
+                    raised.add(who)
+                else:
+                    anyone = True
+        for key, script in self.npc_script.items():
+            if script in selfish:
+                raised.add(key)
+        self._rising = (raised, anyone)
+        return self._rising
 
     def npc(self, key: str) -> Actor | None:
         """The NPC `key` names, its rank lifted past every filter when a
@@ -246,21 +408,55 @@ class Actors:
         return npc
 
     def can_rise(self, key: str) -> bool:
-        return (self.raised_any or key in self.raised
-                or self.npc_script.get(key, "") in self.raising_scripts)
+        raised, anyone = self.rising()
+        return anyone or key in raised
 
     def can_say(self, who: dict[str, str]) -> bool:
-        """Whether some actor of the game passes a line's actor filters
-        (`passes`; the cell aside, as no record says where an actor
-        stands): its creature or its NPC when it names a speaker, else
-        some NPC."""
-        key = who["speaker_id"]
-        if key:
-            if key in self.creatures:
-                return True
-            npc = self.npc(key)
-            return npc is not None and passes(npc, who)
-        return self.witness(who, who)
+        """Whether some actor of the game, as its records prove it, passes
+        every filter that picks a line's speaker (`passes` at the record's
+        rank, `SAYER_FIELDS`, the cell): the creature or NPC the line
+        names, else some NPC. Without `place` the cell and the placing go
+        untested (a fixture with no cell)."""
+        key = tuple(who.get(f, "") for f in SAYER_FIELDS)
+        found = self._say.get(key)
+        if found is None:
+            found = self._can_say(who)
+            self._say[key] = found
+        return found
+
+    def _can_say(self, who: dict[str, str]) -> bool:
+        named = who["speaker_id"]
+        if named:
+            if named in self.creatures:
+                return self._sayer(named, self.creature_script.get(named, ""), who)
+            npc = self.npcs.get(named)
+            return (npc is not None and passes(npc, who) and not_excluded(npc, who)
+                    and self._sayer(named, self.npc_script.get(named, ""), who))
+        if self._groups is None:
+            groups: dict[Actor, list[str]] = {}
+            for key, npc in self.npcs.items():
+                groups.setdefault(npc, []).append(key)
+            self._groups = groups
+        return any(passes(npc, who) and not_excluded(npc, who)
+                   and any(self._sayer(key, self.npc_script.get(key, ""), who) for key in keys)
+                   for npc, keys in self._groups.items())
+
+    def _sayer(self, key: str, script: str, who: dict[str, str]) -> bool:
+        """Whether the actor `key` running `script` passes the line's
+        filters on the actor itself: no NotId names it, its script declares
+        every local a Local filter reads (`Filter::testFunctionLocal`
+        rejects an actor without one), and it stands in a cell the cell
+        and NotCell filters allow."""
+        if key in split(who.get("not_id", "")):
+            return False
+        wanted = split(who.get("locals", ""))
+        if wanted and not wanted <= self.script_locals.get(script, frozenset()):
+            return False
+        if self.placed is None:
+            return True
+        cell, banned = who.get("speaker_cell", ""), split(who.get("not_cell", ""))
+        return any(name.startswith(cell) and not any(name.startswith(b) for b in banned)
+                   for name in self.placed.get(key, ()))
 
     def witness(self, a: dict[str, str], b: dict[str, str]) -> bool:
         """Whether some NPC passes both filter sets (`passes`)."""
@@ -273,6 +469,19 @@ class Actors:
             found = any(passes(p, a) and passes(p, b) for p in self._profiles)
             self._witness[key] = found
         return found
+
+
+def split(joined: str) -> set[str]:
+    """A `SEP`-joined set of `speaker` (empty for none)."""
+    return set(joined.split(SEP)) if joined else set()
+
+
+def not_excluded(npc: Actor, who: dict[str, str]) -> bool:
+    """Whether the NPC passes the line's NotFaction, NotClass and NotRace
+    filters (`Filter::getSelectStructBoolean`)."""
+    return (npc.faction not in split(who.get("not_faction", ""))
+            and npc.cls not in split(who.get("not_class", ""))
+            and npc.race not in split(who.get("not_race", "")))
 
 
 def passes(npc: Actor, filters: dict[str, str]) -> bool:
@@ -310,8 +519,9 @@ def compatible(line, resp, cells: bool = True,
     what the records can decide (`Filter::testActor`):
 
       * a speaker id naming a creature matches only that id on the other
-        side: a creature is offered only the responses that name it, and
-        never says a line that names no speaker;
+        side, whatever the NPC filters say: a creature is offered only the
+        responses that name it, never says a line that names no speaker,
+        and passes every race, class, faction and sex filter;
       * a speaker id naming an NPC must pass the other side's race, class,
         faction, rank and sex filters (`passes`);
       * when neither side names a speaker, some NPC of the game must pass
@@ -320,11 +530,18 @@ def compatible(line, resp, cells: bool = True,
     An id with no record stays "any", as does every test without `actors`
     or with no NPC record in it (a test fixture of dialogue alone).
     """
+    if cells:
+        a, b = line["speaker_cell"], resp["speaker_cell"]
+        if a and b and not (a.startswith(b) or b.startswith(a)):
+            return False
+    if actors:
+        for one, other in ((line, resp), (resp, line)):
+            key = one["speaker_id"]
+            if key and key in actors.creatures:
+                return other["speaker_id"] == key
     for f in SPEAKER_FIELDS:
         a, b = line[f], resp[f]
-        if not a or not b or a == b or (f == "speaker_cell" and not cells):
-            continue
-        if f == "speaker_cell" and (a.startswith(b) or b.startswith(a)):
+        if f == "speaker_cell" or not a or not b or a == b:
             continue
         return False
     if not actors:
@@ -332,8 +549,6 @@ def compatible(line, resp, cells: bool = True,
     ids = (line["speaker_id"], resp["speaker_id"])
     for one, other in ((line, resp), (resp, line)):
         key = one["speaker_id"]
-        if key in actors.creatures:
-            return other["speaker_id"] == key
         npc = actors.npc(key) if key else None
         if npc is not None and not passes(npc, other):
             return False

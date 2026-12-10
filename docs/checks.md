@@ -370,7 +370,9 @@ and **Rule** (the log entry that holds the why).
   rows of `layers/<layer>/links.tsv` by hand; never reseed. For many
   unreachable or stale rows at once, `python3 -m tools.links.linkmap prune
   --layer <layer>` deletes them. A row a game below the layer needs is no
-  finding (`tools/links/linkmap.py#needless`). A batch keeps
+  finding (`tools/links/linkmap.py#needless`), and a row no modelled
+  actor can say is unjudged; a line that lost a link another line still
+  makes stays a finding for the text (`#text_fault`). A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
   declares its English link `en-accident`.
@@ -379,7 +381,7 @@ and **Rule** (the log entry that holds the why).
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765.
+  TOOL-0764, TOOL-0765, TOOL-0771.
 
 ### `linkmap-learnable`
 

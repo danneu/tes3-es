@@ -2535,15 +2535,15 @@ Rejected: printing hand steps for a mod run (each run would redo them by hand); 
 
 ## TOOL-0764. The speaker test reads the game's NPCs, creatures and cells (2026-12-09)
 
-Rule: `tools/links/topic_collisions.py#compatible` applies `Filter::testActor` to the game's records (`#Actors`): a creature's id matches only itself; a named NPC must pass the other side's race, class, faction, rank and sex filters; with no speaker on either side, some NPC must pass both. A script or result that can RaiseRank an NPC lifts its rank past every filter. Each side compares cells in its own language, the English side by the English line's own cell (`tools/links/topic_graph.py#english_who`).
+Rule: `tools/links/topic_collisions.py#compatible` applies `Filter::testActor` to the game's records (`#Actors`): a creature's id matches only itself, whatever the NPC filters say; a named NPC must pass the other side's race, class, faction, rank and sex filters; with no speaker on either side, some NPC must pass both. A script or result that can RaiseRank an NPC, itself or through a script StartScript runs on it, lifts its rank past every filter. Core's game is the masters under its plugins (`tools/links/linkmap.py#load_tree`). Each side compares cells in its own language, the English side by the English line's own cell (`tools/links/topic_graph.py#english_who`).
 
 Why: empty filters read as "any", so TD's Ja-Natta "work" responses linked "trabajo" in about 1600 Mainland lines, and a creature or cell-gated response linked lines no speaker of it says.
 
-Rejected: the record's rank alone (ajiraScript and two results RaiseRank); testing only the faction.
+Rejected: the record's rank alone (ajiraScript RaiseRanks); the plugins' scripts alone (they omit unchanged ones).
 
 ## TOOL-0765. `linkmap prune` deletes the rows no game needs (2026-12-09)
 
-Rule: a row is unreachable or stale only when no game that reads it needs it: no line of the layer's game makes it, and no game below reaches or uses it (`tools/links/linkmap.py#needless`, `#needed_below`). A row whose lines no actor of any modelled game can say is unjudged (`#unjudged`, DEC-0743): counted apart, never a finding, never deleted. The check (`#layer_findings`) and `python3 -m tools.links.linkmap prune --layer L [--log TSV]` (`#prunable`) share that rule, so the check fails exactly on the rows prune deletes. A mod layer's check judges only its own rows. On a mod layer the drop rows naming a deleted parent row go first.
+Rule: a row is unreachable or stale only when no game that reads it needs it: no line of the layer's game makes it, and no game below reaches or uses it (`tools/links/linkmap.py#needless`, `#needed_below`). The games below are every mod whose pin can change dialogue or speakers (`#speaks`). A row on lines no modelled actor can say is unjudged (`#unjudged`, DEC-0743): never a finding, never deleted. The check (`#layer_findings`) and `python3 -m tools.links.linkmap prune --layer L [--log TSV]` (`#prunable`) share that rule; the check also keeps a line that lost a link another line still makes (`#text_fault`). A mod layer's check judges only its own rows; a drop naming no parent link row is stale in both.
 
 Why: the speaker test left thousands of rows declaring links the engine never makes, and a child game can make a parent's link.
 
@@ -2580,6 +2580,14 @@ Rule: a variety rule skips a form whose neighbours show the neutral sense: bare 
 Why: 49 of the 86 Tamriel Data and Mainland hits were such false positives ("Sed de sangre", a pestle, a scrip, a real negation); a report that never empties hides new hits. A dropped tab once made the "haber de" row silently stop being archaic.
 
 Rejected: keep rows (TOOL-0505 keeps them for the archaic register).
+
+## TOOL-0771. A row loses its protection only on what the records prove (2026-12-09, extends TOOL-0765)
+
+Rule: `tools/links/topic_collisions.py#Actors.can_say`, which ends a row's unjudged protection, claims a speaker only for an actor a live reference places, at its record's rank, passing every filter that picks the speaker: its script declares each Local, no NotId, NotFaction, NotClass or NotRace excludes it, and it stands in a cell the cell and NotCell filters allow. A row is in use when any window might show its link: a window searches only its actor's topics, so a longer topic hides a shorter one only when every NPC always answers it (`tools/links/topic_graph.py#Side.possible`).
+
+Why: a review found TD lines gated by another project's locals marked spoken, and rows deleted for a rival the speaker cannot answer.
+
+Rejected: ignoring such filters (it removes protection); all-topic overlaps.
 
 ## TOOL-0772. Typography skips web addresses; book twins drop carriage returns (2026-12-10, extends TOOL-0464, TOOL-0758)
 

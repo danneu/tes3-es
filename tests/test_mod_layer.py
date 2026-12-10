@@ -1684,7 +1684,10 @@ class LinkCheckTests(Fixture):
         english = fx.english()
         english[10]['text'] = en_k1
         english[6]['text'] = en_a
-        write(self.tree.english(fx.MASTER), json.dumps(english + [fx.SCOUT]))
+        # The game's cells place Bob and the Scout: an actor no reference
+        # places says nothing (tools/links/topic_collisions.py#Actors.can_say).
+        write(self.tree.english(fx.MASTER), json.dumps(
+            english + [fx.SCOUT, fx.interior('Barracks', ['bob', 'scout'])]))
         write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
               'Mod\tTopic\tcursed\tmaldito\t\n')
         write(self.tree.aligned('core'), '\t'.join(
@@ -1843,9 +1846,25 @@ class LinkCheckTests(Fixture):
         self.assertEqual((found.parent, [r.note for r in found.own], found.repeats),
                          ([], ['kept on purpose'], []))
 
-    def test_a_mod_that_writes_no_dialogue_has_only_stale_rows(self) -> None:
-        """Its game's links are the parent's, which the parent's run judges."""
-        self.make(records=fx.source()[:4])
+    def test_a_drop_naming_no_parent_link_is_stale_in_check_and_prune(self) -> None:
+        """A parent's prune can delete the link row a drop names. The check
+        loads the game without the orphan and reports it stale, and prune
+        deletes it: one rule (tools/links/linkmap.py#mod_problems)."""
+        rows = 'link\tk2\t\tmaldito\t\t\ndrop\tk1\t\trumores\t\twhy\n'
+        found = self.messages(own_rows=rows)
+        self.assertEqual(len(found), 1)
+        self.assertIn('stale links.tsv:3', found[0])
+        self.assertIn(linkmap.ORPHAN, found[0])
+        path = str(self.tree.place('ed', 'links'))
+        with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(linkmap.prune_main('ed', True, path, '', [], [], None, None), 0)
+        self.assertEqual([(r.kind, r.id) for r in linkmap.read_map(path, layered=True)],
+                         [('link', 'k2')])
+
+    def test_a_mod_that_changes_no_dialogue_or_speaker_has_only_stale_rows(self) -> None:
+        """Its game's links are the parent's, which the parent's run judges
+        (tools/links/linkmap.py#speaks)."""
+        self.make(records=fx.source()[:1])
         out = str(self.root / 'check.tsv')
         self.assertEqual(linkmap.mod_check('ed', out), ([], 0))
         write(self.tree.place('ed', 'links'),

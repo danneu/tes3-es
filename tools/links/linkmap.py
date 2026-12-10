@@ -264,6 +264,11 @@ class View:
     es_links: dict[str, set[str]]   # Spanish topic (engine_fold) -> matched words
     en_ref: set[str] = field(default_factory=set)   # English whole-word links
     en_all: set[str] = field(default_factory=set)   # every English link
+    # The links some speaker of the line might see (`Side.possible`): a
+    # superset of `es_links` and `en_ref`, which the rows a game needs are
+    # judged by, so no row a window may show is deleted.
+    maybe: dict[str, set[str]] = field(default_factory=dict)
+    en_maybe: set[str] = field(default_factory=set)
 
     @property
     def where(self) -> str:
@@ -294,8 +299,9 @@ class Tree:
         that answer it have their Spanish (`waiting`). Only a declared link
         asks the second: the game links what it links today, so an
         undeclared link waits for the line that makes it."""
-        return topic in view.es_links or (
-            self.waiting is not None and topic in spanish_links(view.line, self.waiting))
+        return topic in view.maybe or (
+            self.waiting is not None and topic in spanish_links(view.line, self.waiting,
+                                                                possible=True))
 
 
 # The lowercased word a match sits in: the match, run on to the end of the
@@ -304,18 +310,25 @@ class Tree:
 word_at = topic_collisions.word_at
 
 
-def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
-                  ) -> dict[str, set[str]]:
+def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side,
+                  possible: bool = False) -> dict[str, set[str]]:
     """Spanish topic (engine_fold) -> the words it links through, for one line.
 
     The set of topics is `Side.link_sets` (keyword walk, longest match,
     speaker compatibility); the words come from the same resolved matches.
-    A Topic response naming its own topic is not a link (self-echo).
+    `possible` asks instead for every link some speaker might see
+    (`Side.possible`). A Topic response naming its own topic is not a link
+    (self-echo).
     """
-    _whole, linked = spanish.link_sets(line.text, line.who, cells=True)
-    if line.dialogue_type == "Topic":
-        linked.discard(engine_fold(line.topic))
     out: dict[str, set[str]] = {}
+    own = engine_fold(line.topic) if line.dialogue_type == "Topic" else None
+    if possible:
+        for beg, end, phrase in spanish.possible(line.text, line.who, cells=True):
+            if phrase != own:
+                out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
+        return out
+    _whole, linked = spanish.link_sets(line.text, line.who, cells=True)
+    linked.discard(own or "")
     if not linked:
         return out
     for beg, end, phrase in spanish.matches(line.text):
@@ -336,6 +349,15 @@ def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Sid
         whole -= own
         linked -= own
     return whole, linked
+
+
+def english_maybe(line: topic_graph.Line, en_text: str, english: topic_graph.Side,
+                  own: set[str]) -> set[str]:
+    """The English whole-word links some speaker of the line might see
+    (`Side.possible`), `english_links`' first set at most widened."""
+    found = english.possible(en_text, *topic_graph.english_who(english, line, en_text))
+    whole = {phrase for _b, _e, phrase in protect.whole_word_only(en_text, found)}
+    return whole - own if line.dialogue_type == "Topic" else whole
 
 
 def topic_pairs(en_paths: list[str],
@@ -407,17 +429,82 @@ def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
                  en_text: str | None = None) -> View:
     """The Spanish half of a View: the line's key and what links in it."""
     return View(line, line.topic if engine_fold(line.id) in reused else "",
-                sibling_of(line, owners), en_text, spanish_links(line, spanish))
+                sibling_of(line, owners), en_text, spanish_links(line, spanish),
+                maybe=spanish_links(line, spanish, possible=True))
 
 
 def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
               registry: "Registry | None") -> Tree:
     """`load_files_tree` over the dumps at `en_paths` and the NPC and
-    Dialogue files of `src_dirs`, each read once as it is scanned."""
+    Dialogue files of `src_dirs`, each read once as it is scanned. The
+    game is the masters with the plugins over them: an NPC or script the
+    plugins leave runs as the master has it (`under`), and the masters'
+    cells place the actors (`placements`)."""
     return load_files_tree(aligned, src_dirs, en_paths, english_files(en_paths),
                            align.json_files(topic_graph.actor_files(src_dirs)
                                             + topic_graph.spanish_dialogue_files(src_dirs)),
-                           registry)
+                           registry, under=True,
+                           placed=placements(master_files(en_paths)))
+
+
+def master_files(en_paths: list[str]) -> list["merge.File"]:
+    """The English master dumps at `en_paths` as content files, each named
+    as its master (`Morrowind.esm`)."""
+    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
+    from tools.mods import merge  # noqa: E402
+    from tools.tree.english import load as load_english  # noqa: E402
+    out: list[merge.File] = []
+    for path in en_paths:
+        data = load_english(path)
+        records = data if isinstance(data, list) else [data]
+        out.append(merge.File(os.path.splitext(os.path.basename(path))[0] + ".esm",
+                              header_masters(records),
+                              [r for r in records if r.get("type") not in ("Header", "TES3")]))
+    return out
+
+
+def world_files(layer: str) -> list["merge.File"]:
+    """A mod layer's English game as content files of what places its
+    actors: each ancestor's masters' dumps, and each pinned English mod's
+    cells and regions, references read (tools/mods/source.py#dumped). The
+    translation renames no cell, so the English cells are the game's."""
+    from tools.checks.check_esm_reverts import header_masters  # noqa: E402
+    from tools.mods import merge, source as mod_source  # noqa: E402
+    layout = layout_tree()
+    out: list[merge.File] = []
+    for item in layout.ancestry(layer):
+        out += master_files([str(layout.english(m)) for m in item.masters])
+        if item.mod is not None:
+            pin, path = mod_source.located(layout, item.id)
+            records = list(mod_source.dumped(layout, item.id, path, pin.sha256,
+                                             ("Header", "Cell", "Region")))
+            out.append(merge.File(pin.file, header_masters(records),
+                                  [r for r in records if r.get("type") != "Header"]))
+    return out
+
+
+def placements(files: list["merge.File"]) -> list[tuple[str, str]] | None:
+    """(cell name, reference id) of each live reference of the game the
+    content files load, as the engine merges cells
+    (tools/mods/merge.py#load_cells) and names them: an unnamed exterior
+    by its region's name (apps/openmw/mwworld/worldimp.cpp#World::getCellName).
+    None for a game with no cell (a test fixture), whose actors go
+    unplaced (`Actors.place`)."""
+    from tools.mods import merge  # noqa: E402
+    if not any(rec.get("type") == "Cell" for f in files for rec in f.records):
+        return None
+    regions: dict[str, str] = {}
+    for f in files:
+        for rec in f.records:
+            if rec.get("type") == "Region":
+                regions[engine_fold(str(rec.get("id") or ""))] = str(rec.get("name") or "")
+    cells = merge.load_cells(files)
+    out: list[tuple[str, str]] = []
+    for cell in cells.cells.values():
+        name = str(cell.record.get("name") or "") or regions.get(
+            engine_fold(str(cell.record.get("region") or "")), "")
+        out += [(name, str(ref.record.get("id") or "")) for ref in cell.live().values()]
+    return out
 
 
 class GameEnglish:
@@ -477,7 +564,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     twins: dict[str, str] | None = None,
                     answers: Iterable[list[Record]] | None = None,
                     keywords: dict[str, str] | None = None,
-                    forms: dict[str, str] | None = None) -> Tree:
+                    forms: dict[str, str] | None = None, under: bool = False,
+                    placed: Iterable[tuple[str, str]] | None = None) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
@@ -488,12 +576,17 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     topic (`Tree.waiting`). `keywords` are the game's `.mrk` rows
     (tools/links/markup.py#keywords): a topic they name links only by its
     marker (DEC-0720). `forms` replace the phrase forms of `src_dirs`'
-    layer (a mod layer's own rows join its parent's)."""
+    layer (a mod layer's own rows join its parent's). `under` loads the
+    English masters' actors under `es_files` (a translation's plugins,
+    which hold only what they change); `placed` are the game's placed
+    references (`placements`), which `Actors.can_say` reads."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
         es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
-        structural, keywords)
+        structural, keywords, english.actors.copy() if under else None)
+    if placed is not None:
+        spanish.actors.place(placed)
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
                                registry)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
@@ -516,8 +609,9 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
             en_text = topic_graph.unescape(raw) if raw else None
         view = spanish_view(line, spanish, reused, owners, en_text)
         if en_text:
-            view.en_ref, view.en_all = english_links(
-                line, en_text, english, tree.paired(engine_fold(line.topic)))
+            own = tree.paired(engine_fold(line.topic))
+            view.en_ref, view.en_all = english_links(line, en_text, english, own)
+            view.en_maybe = english_maybe(line, en_text, english, own)
         tree.views.append(view)
     return tree
 
@@ -587,13 +681,15 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
         return "the keyword walk does not find it in the text" + (
             "; an explicit link names it only through phrase-forms.tsv"
             if explicit else "")
-    kept = spanish.matches(line.text)
-    if not any(m[2] == topic for m in kept):
-        beg, end, _ = mine[0]
-        over = [m[2] for m in kept if m[0] < end and m[1] > beg]
-        name = spanish.names.get(over[0], over[0]) if over else "?"
-        return f'overshadowed by the longer topic "{name}"'
-    return NO_RESPONSE
+    if not spanish.answers(topic, line.who, cells=True):
+        return NO_RESPONSE
+    # The speaker answers it, so `Side.possible` found a longer topic every
+    # NPC answers that hides it in every window.
+    beg, end, _ = mine[0]
+    over = [m[2] for m in raw if m[2] != topic and m[0] < end and m[1] > beg
+            and spanish.always(m[2])]
+    name = spanish.names.get(over[0], over[0]) if over else "?"
+    return f'overshadowed by the longer topic "{name}", which every NPC answers'
 
 
 def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
@@ -670,8 +766,12 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     problems.append(Problem(
                         "undeclared", view, shown, word,
                         "declare it as a link or an accident"))
-        # An accident the line will make once its topic's answers have
-        # their Spanish (`Tree.waiting`) is in use, not stale.
+        # An accident some speaker of the line might see (`View.maybe`), or
+        # that the line will make once its topic's answers have their
+        # Spanish (`Tree.waiting`), is in use, not stale.
+        for (topic, word), row in accidents.items():
+            if word in view.maybe.get(topic, ()):
+                manifest.use(row)
         waiting = [(key, row) for key, row in accidents.items()
                    if key[0] not in view.es_links]
         if waiting and tree.waiting is not None:
@@ -683,6 +783,13 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # 5. intent against the English
         if view.en_text is None:
             continue
+        # A row excusing an English link some speaker might see is in use
+        # (`View.en_maybe`); the links the Spanish owes stay `en_ref`.
+        for en_topic in sorted(view.en_maybe - view.en_ref):
+            if not any(en_topic in tree.paired(t) for t in intent):
+                row = english_rows.get(en_topic) or manifest.en_rules.get(en_topic)
+                if row is not None:
+                    manifest.use(row)
         for en_topic in sorted(view.en_ref):
             partners = [t for t in intent if en_topic in tree.paired(t)]
             if partners:
@@ -854,28 +961,6 @@ def delete_rows(path: str, rows: Iterable[Row]) -> None:
     with open(tmp, "w", encoding="utf-8") as f:
         f.writelines(line for number, line in enumerate(lines, 1) if number not in numbers)
     os.replace(tmp, path)
-
-
-def orphan_drops(layer: str) -> list[Row]:
-    """A mod layer's drop rows that name no parent `link` row: a parent's
-    prune deleted it. A strict read of the layer's manifest refuses them."""
-    from tools.mods import generate  # noqa: E402
-    layout = layout_tree()
-    parent = layout.layer(layer).parent
-    assert parent is not None
-    layered, _path = layer_manifest(layer, parent, generate.read_strings(layout, layer),
-                                    generate.read_placed(layout, layer, world=False),
-                                    strict=False)
-    return layered.orphans
-
-
-def prune(layer: str, problems: list[Problem], manifest: Manifest, own: list[Row],
-          path: str) -> tuple[list[Pruned], list[Problem]]:
-    """Delete from the manifest at `path` the rows `prunable` picks from a
-    check's `problems`; return them and the problems left."""
-    picked, left = prunable(problems, manifest, own)
-    delete_rows(path, [p.row for p in picked])
-    return picked, left
 
 
 def write_pruned(log: str, layer: str, pruned: Iterable[Pruned]) -> None:
@@ -1734,6 +1819,8 @@ class ModGame:
     # The phrase forms of the layer's ancestry, its own rows included
     # (tools/links/phrase_forms.py#forms).
     forms: dict[str, str] = field(default_factory=dict)
+    # The layer's drop rows that name no parent link row (`Layered.orphans`).
+    orphans: list[Row] = field(default_factory=list)
 
 
 def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Record]:
@@ -1846,7 +1933,8 @@ def mod_game(layer: str, answers: bool = False, strict: bool = True) -> ModGame:
                    ancestry_registry(maps), Manifest(rows.parent + rows.own), rows.own,
                    twins, maps.info_back, rows.repeats,
                    [game_records(states[2])] if waiting is not None else None,
-                   markup.keywords(layer, layout), phrase_forms.forms(layer))
+                   markup.keywords(layer, layout), phrase_forms.forms(layer),
+                   rows.orphans)
 
 
 @dataclass
@@ -1910,8 +1998,7 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     return report(layer_findings(layer, found, manifest), out), len(own)
 
 
-def mod_problems(layer: str, strict: bool = True
-                 ) -> tuple[list[Problem], Manifest, list[Row]]:
+def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     """`check` over a mod layer's game (`mod_game`, plan/261126-1044/PO14),
     and the rows of the layer's own file: every spoken line of the Spanish
     game, the parent's included, so a new Spanish id that links in a
@@ -1921,21 +2008,23 @@ def mod_problems(layer: str, strict: bool = True
     unreachable: a parent's row is judged by the parent's check, over every
     game that reads it, this one included (`layer_findings`).
     On a draft, a declared link is reachable, and an accident in use, when
-    it will be once its topic's answers have their Spanish (`Tree.waiting`). A mod whose pin
-    holds no Dialogue record leaves the parent's game, which the parent's
-    run judges, so every own row is stale and no game is loaded."""
-    from tools.mods import source as mod_source  # noqa: E402
+    it will be once its topic's answers have their Spanish (`Tree.waiting`).
+    A drop row naming no parent link row (a parent's prune deleted it) is
+    stale (`ORPHAN`), the game loading without it. A mod whose pin changes
+    neither dialogue nor speakers (`speaks`) leaves the parent's game, which
+    the parent's run judges, so every own row is stale and no game is
+    loaded."""
     layout = layout_tree()
-    if not any(key.split(":", 1)[0] in ("Dialogue", "DialogueInfo")
-               for key in mod_source.pin_of(layout, layer).records):
+    if not speaks(layer):
         rows = read_map(str(layout.place(layer, "links")), layered=True)
         return ([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
                 Manifest(rows), rows)
-    game = mod_game(layer, answers=True, strict=strict)
+    game = mod_game(layer, answers=True, strict=False)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
-                           game.keywords, game.forms)
+                           game.keywords, game.forms,
+                           placed=placements(world_files(layer)))
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so
@@ -1950,7 +2039,26 @@ def mod_problems(layer: str, strict: bool = True
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, row.word, "repeats the parent's row", row)
               for row in game.repeats]
-    return found, manifest, game.own
+    found += [Problem("stale", None, row.topic, row.word, ORPHAN, row) for row in game.orphans]
+    return found, manifest, game.own + game.orphans
+
+
+# Why a drop row naming no parent link row is stale (`mod_problems`).
+ORPHAN = "a drop naming no parent link row"
+
+# The record types whose records can change a game's dialogue or who passes
+# a line's or a response's speaker filters (`speaks`).
+SPEAKING = ("Dialogue", "DialogueInfo", "Npc", "Creature", "Class", "Faction", "Race",
+            "Script", "Cell")
+
+
+def speaks(layer: str) -> bool:
+    """Whether a mod layer's pin holds a record that can change its game's
+    dialogue or speakers (`SPEAKING`): a mod with none plays its parent's
+    game, as far as links go."""
+    from tools.mods import source as mod_source  # noqa: E402
+    return any(key.split(":", 1)[0] in SPEAKING
+               for key in mod_source.pin_of(layout_tree(), layer).records)
 
 
 def mod_learnable(layer: str) -> list[Learn]:
@@ -1977,9 +2085,7 @@ def needed_below(layer: str) -> dict[str, Below]:
     rows (`Below`)."""
     out: dict[str, Below] = {}
     for child in descendants(layer):
-        # Not strict: a child's drop row may name a row a parent's prune
-        # just deleted; the child's own prune deletes it (`orphan_drops`).
-        _found, manifest, _own = mod_problems(child, strict=False)
+        _found, manifest, _own = mod_problems(child)
         out[child] = Below()
         out[child].add(manifest)
     return out
@@ -1998,8 +2104,11 @@ def layer_findings(layer: str, problems: list[Problem], manifest: Manifest
                    ) -> list[Problem]:
     """A layer check's problems without those on a row a game that reads
     it needs (`needless`): the rule `prune` deletes by, so the check fails
-    exactly on the rows prune would delete. The rows no modelled actor can
-    judge (`unjudged`) are counted apart, on stderr."""
+    on the rows prune would delete. A line whose text loses a link its row
+    declares stays a finding while another line still makes the link
+    (`text_fault`): prune keeps that row, and the text needs the fix. The
+    rows no modelled actor can judge (`unjudged`) are counted apart, on
+    stderr."""
     if not any(p.problem in PRUNED for p in problems):
         return problems
     below = merged_below(needed_below(layer))
@@ -2009,39 +2118,46 @@ def layer_findings(layer: str, problems: list[Problem], manifest: Manifest
     if rows:
         print(f"linkmap: {len(rows)} rows unjudged: no actor of any modelled game can "
               "say their lines (DEC-0743)", file=sys.stderr)
-    return [p for p in problems if p.problem not in PRUNED or needless(p, manifest, below)]
+    return [p for p in problems if p.problem not in PRUNED or needless(p, manifest, below)
+            or text_fault(p, manifest, below)]
+
+
+def text_fault(problem: Problem, manifest: Manifest, below: Below) -> bool:
+    """Whether an unreachable problem is a line's text, not its speaker
+    (`why_unreachable` gives no `NO_RESPONSE`), on a row a line of this
+    game or a game below still links: a sex copy or twin that lost the
+    keyword its male line keeps."""
+    row = problem.row
+    return (problem.problem == "unreachable" and problem.detail != NO_RESPONSE
+            and row is not None
+            and (id(row) in manifest.reached or row_key(row) in below.needed))
 
 
 def descendants(layer: str) -> list[str]:
     """The mod layers whose game reads `layer`'s rows, nearest first: every
-    layer below it whose pin holds dialogue (a mod with none leaves its
-    parent's game, `mod_problems`)."""
-    from tools.mods import source as mod_source  # noqa: E402
+    layer below it whose pin can change dialogue or speakers (`speaks`; a
+    mod with none plays its parent's game)."""
     layout = layout_tree()
     out: list[str] = []
     for item in layout.layers.values():
         chain = [a.id for a in layout.ancestry(item.id)]
         if item.id == layer or layer not in chain or item.mod is None:
             continue
-        if any(key.split(":", 1)[0] in ("Dialogue", "DialogueInfo")
-               for key in mod_source.pin_of(layout, item.id).records):
+        if speaks(item.id):
             out.append(item.id)
     return sorted(out, key=lambda name: len(layout.ancestry(name)))
 
 
 def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[str],
                en: list[str], registry: "Registry | None", log: str | None) -> int:
-    """`prune` of one layer: its drop rows that name a deleted parent row
-    first (a mod layer's game cannot load with them), then the rows its
-    check proves needless (`prunable`) that no game below it needs either
-    (`descendants`, `needed`): a child game reads the parent's rows and can
-    make a link the parent's game cannot. Prints the deleted rows by kind
-    and every unreachable or stale problem left."""
+    """`prune` of one layer: the rows its check proves needless
+    (`prunable`) that no game below it needs either (`descendants`,
+    `needed`): a child game reads the parent's rows and can make a link the
+    parent's game cannot. A mod layer's drop rows naming a deleted parent
+    row are stale (`mod_problems`), so they go too. Prints the deleted rows
+    by kind and every unreachable or stale problem left."""
     pruned: list[Pruned] = []
     if is_mod:
-        orphans = orphan_drops(layer)
-        delete_rows(map_path, orphans)
-        pruned += [Pruned(row, "drop: names no parent link row") for row in orphans]
         problems, manifest, own = mod_problems(layer)
     else:
         manifest = Manifest(read_map(map_path))

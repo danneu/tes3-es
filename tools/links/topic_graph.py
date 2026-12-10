@@ -104,10 +104,11 @@ Exit code is 0; the counts are the report.
 import argparse
 import os
 import sys
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
+from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.english import files as english_files  # noqa: E402
 from tools.tree.protect import engine_fold  # noqa: E402
@@ -238,37 +239,102 @@ class Side:
                 return self.cells[key]
         return None
 
+    def answers(self, phrase: str, who: Speaker, cells: bool = False) -> bool:
+        """Whether some actor who passes `who` can answer the topic
+        `phrase`: one of its responses is `topic_collisions.compatible`
+        with it. Remembered by filter set, which many lines share.
+        Cell-blind unless `cells`: a caller whose line names its cell in
+        another language than the responses passes False."""
+        key = (phrase, tuple(who[field] for field in topic_collisions.FILTER_FIELDS)
+               + ("cells" if cells else "",))
+        found = self._compatible.get(key)
+        if found is None:
+            found = any(topic_collisions.compatible(who, response, cells=cells,
+                                                    actors=self.actors)
+                        for response in self.responses.get(phrase, ()))
+            self._compatible[key] = found
+        return found
+
     def link_sets(self, text: str, who: Speaker, cells: bool = False
                   ) -> tuple[set[str], set[str]]:
-        """(whole-word links, all engine links) for one speaker's line.
+        """(whole-word links, all engine links) for one speaker's line: the
+        topics the keyword walk over every topic keeps (`matches`) that the
+        speaker can answer (`answers`).
 
         Both graph directions need both views of the same keyword walk. Build
-        them together so each language's text traverses its topic trie once,
-        and remember speaker compatibility because many dialogue lines share
-        the same filter set.
+        them together so each language's text traverses its topic trie once.
         """
         if not text:
             return set(), set()
         found = self.matches(text)
-        signature = tuple(who[field] for field in topic_collisions.FILTER_FIELDS) + (
-            "cells" if cells else "",)
-        all_hits: set[str] = set()
-        for _beg, _end, phrase in found:
-            key = (phrase, signature)
-            compatible = self._compatible.get(key)
-            if compatible is None:
-                # Cell-blind unless `cells`: a caller whose line names its
-                # cell in another language than the responses passes False.
-                compatible = any(topic_collisions.compatible(
-                    who, response, cells=cells, actors=self.actors)
-                    for response in self.responses.get(phrase, ()))
-                self._compatible[key] = compatible
-            if compatible:
-                all_hits.add(phrase)
+        all_hits = {phrase for _beg, _end, phrase in found
+                    if self.answers(phrase, who, cells)}
         whole_hits = {phrase for _beg, _end, phrase in
                       protect.whole_word_only(text, found)
                       if phrase in all_hits}
         return whole_hits, all_hits
+
+    def possible(self, text: str, who: Speaker, cells: bool = False) -> list[protect.Match]:
+        """Every link some speaker of the line might see, in text order: a
+        superset of `link_sets`' all links, for a test that must not call
+        a live link dead.
+
+        The dialogue window searches only the topics this actor answers and
+        the player knows (references/openmw/apps/openmw/mwdialogue/
+        dialoguemanagerimp.cpp#getAvailableTopics, apps/openmw/mwgui/
+        dialogue.cpp#DialogueWindow::setKeywords), so a longer topic one
+        actor cannot answer does not hide a shorter one from that actor.
+        A match the speaker can answer is kept unless a longer topic every
+        NPC answers in every state hides it (`sure`); an explicit link is
+        kept when the speaker answers it."""
+        if not text:
+            return []
+        creature = who["speaker_id"] in self.actors.creatures
+        out: list[protect.Match] = []
+        pieces = [(0, text)] if "@" not in text else list(markers.segments(text))
+        for offset, plain in pieces:
+            raw = protect.trie_matches(plain, self.trie())
+            hidden = set() if creature else sure_hidden(plain, raw, self.always)
+            out += [(beg + offset, end + offset, phrase)
+                    for i, (beg, end, phrase) in enumerate(raw)
+                    if i not in hidden and self.answers(phrase, who, cells)]
+        if "@" in text:
+            for beg, end, form in markers.explicit(text):
+                phrase = protect.explicit_topic(markers.standard_form(form, self.forms),
+                                                self.trie())
+                if phrase is not None and self.answers(phrase, who, cells):
+                    out.append((beg, end, phrase))
+        out.sort(key=lambda m: (m[0], m[1]))
+        return out
+
+    def always(self, phrase: str) -> bool:
+        """Whether the topic has a response the engine gives any NPC in any
+        state (`topic_collisions.speaker`'s `always`)."""
+        return any(r.get("always") for r in self.responses.get(phrase, ()))
+
+
+def sure_hidden(text: str, raw: list[protect.Match],
+                always: Callable[[str], bool]) -> set[int]:
+    """The indices of the matches of `raw` (`protect.trie_matches` over
+    `text`) that no actor's window links: each overlaps a match of a topic
+    every NPC answers (`always`) that no overlapping match can drop. Such
+    a match survives `protect.resolve_overlaps` over any subset holding it
+    when every match overlapping it starts at or after it and is shorter,
+    or as long and later: it then sits in the same run as each of them
+    and wins it."""
+    sizes = [end - beg if text[beg:end].isascii()
+             else len(text[beg:end].encode("utf-8", "surrogatepass"))
+             for beg, end, _phrase in raw]
+    keepers: list[int] = []
+    for i, (beg, end, phrase) in enumerate(raw):
+        if not always(phrase):
+            continue
+        rivals = [j for j, (b, e, _p) in enumerate(raw) if j != i and b < end and e > beg]
+        if all(raw[j][0] >= beg and (sizes[j] < sizes[i] or (sizes[j] == sizes[i] and j > i))
+               for j in rivals):
+            keepers.append(i)
+    return {j for i in keepers for j, (b, e, _p) in enumerate(raw)
+            if j != i and b < raw[i][1] and e > raw[i][0]}
 
 
 def english_who(english: Side, line: Line, en_text: str | None
@@ -375,7 +441,8 @@ def scan_spanish(src_dirs: list[str], structural: bool = True
 
 
 def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
-                       structural: bool = True, keywords: dict[str, str] | None = None
+                       structural: bool = True, keywords: dict[str, str] | None = None,
+                       actors: topic_collisions.Actors | None = None
                        ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
     from the records of `actor_files` and `spanish_dialogue_files` (one list
@@ -387,10 +454,14 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     `actors`, and cannot contribute topics, lines, responses or rename
     stubs. `structural=False`
     omits signatures that direct registry pairing does not consume.
+    `actors`, when given, are the records loaded under these files (the
+    English masters under a translation's plugins), which they add to.
     """
     side = Side()
     side.forms = forms
     side.keywords = keywords or {}
+    if actors is not None:
+        side.actors = actors
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()

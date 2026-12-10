@@ -256,7 +256,7 @@ id):
     linkmap: unreachable <where> <topic_es> -- not a live Spanish topic id
     linkmap: unreachable <where> <topic_es> -- the line is a response of this topic (self-echo)
     linkmap: unreachable <where> <topic_es> -- the keyword walk does not find it in the text
-    linkmap: unreachable <where> <topic_es> -- overshadowed by the longer topic "<topic_es>"
+    linkmap: unreachable <where> <topic_es> -- overshadowed by the longer topic "<topic_es>", which every NPC answers
     linkmap: unreachable <where> <topic_es> -- the speaker has no response on this topic
     linkmap: undeclared <where> <topic_es> "<word>" -- declare it as a link or an accident
     linkmap: new-accident <where> <topic_es> "<word>" -- accepted words: "<word>", ...

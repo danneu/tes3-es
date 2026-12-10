@@ -235,6 +235,28 @@ class CompatibleTest(unittest.TestCase):
             self.assertTrue(topic_collisions.compatible(filters("member"), resp,
                                                         actors=actors), raising)
 
+    def test_a_script_started_on_an_actor_raises_it(self) -> None:
+        """StartScript runs a script on its explicit target, else on the
+        caller's own actor: the NPC a local script runs on, a result's
+        speaker (miscextensions.cpp#OpStartScript). A RaiseRank in the
+        started script raises that actor."""
+        resp = filters(faction="T_Mw_JaNattaSyndicate", rank=9)
+        promote = {"type": "Script", "id": "promote", "flags": "", "text": "RaiseRank"}
+        for starter in ({"type": "Script", "id": "q", "flags": "",
+                         "text": '"member"->StartScript "promote"'},
+                        {"type": "Script", "id": "s", "flags": "",
+                         "text": "StartScript promote ; on its own NPC"},
+                        {"type": "DialogueInfo", "id": "i", "flags": "",
+                         "speaker_id": "member", "script_text": "StartScript, promote"}):
+            actors = topic_collisions.Actors()
+            actors.add(npc("member", "T_Mw_JaNattaSyndicate", 3, script="s"))
+            actors.add(promote)
+            self.assertFalse(topic_collisions.compatible(filters("member"), resp,
+                                                         actors=actors))
+            actors.add(starter)
+            self.assertTrue(topic_collisions.compatible(filters("member"), resp,
+                                                        actors=actors), starter)
+
     def test_pcraiserank_and_a_comment_raise_no_one(self) -> None:
         self.assertEqual(topic_collisions.raise_targets(
             "PCRaiseRank\n; RaiseRank\n\"x\"->PCRaiseRank"), ([], False))
@@ -258,6 +280,18 @@ class CompatibleTest(unittest.TestCase):
         self.assertFalse(self.compatible(filters(), god))
         self.assertFalse(self.compatible(god, filters()))
         self.assertTrue(self.compatible(god, filters("vivec_god")))
+
+    def test_a_creature_named_on_both_sides_passes_their_npc_filters(self) -> None:
+        """For a creature filter.cpp returns at the first race, class or
+        faction filter, and tests the sex of NPCs only: two INFOs naming
+        the same creature match whatever those say. The cell is the
+        player's, tested for every speaker."""
+        self.assertTrue(self.compatible(filters("vivec_god", sex="Male"),
+                                        filters("vivec_god", sex="Female")))
+        self.assertTrue(self.compatible(filters("vivec_god", cls="Savant"),
+                                        filters("vivec_god", faction="Temple")))
+        self.assertFalse(self.compatible(filters("vivec_god", cell="Vivec"),
+                                         filters("vivec_god", cell="Balmora")))
 
     def test_a_line_with_no_speaker_needs_an_npc_passing_both(self) -> None:
         """No NPC is both a Savant and a Ja-Natta member: no witness."""
@@ -311,6 +345,112 @@ class CompatibleTest(unittest.TestCase):
         # align paired g9 to g1 by its text: g1's cell holds.
         self.assertEqual(topic_graph.english_who(english, unknown, "Business is slow.")[0]
                          ["speaker_cell"], "mournhold")
+
+
+def line(**fields: object) -> dict[str, str]:
+    """A line's filters (`topic_collisions.speaker`) from INFO fields."""
+    rec: dict[str, object] = {"data": {"speaker_sex": "Any", "speaker_rank": -1}}
+    rec.update(fields)
+    return topic_collisions.speaker(rec)
+
+
+def select(kind: str, name: str) -> dict[str, object]:
+    return {"filter_type": kind, "function": "VariableCompare", "comparison": "Equal",
+            "id": name, "value": {"type": "Integer", "data": 1}}
+
+
+class SayTest(unittest.TestCase):
+    """`Actors.can_say`, which takes away a row's unjudged protection
+    (linkmap.py#unjudged): it claims a speaker only for an actor the
+    records prove passes every filter that picks the speaker."""
+
+    def setUp(self) -> None:
+        self.actors = topic_collisions.Actors()
+        for rec in (npc("guard", cls="Guard", script="guardscript"),
+                    npc("trader", cls="Trader", faction="Hlaalu", rank=2),
+                    {"type": "Creature", "id": "scamp", "flags": "", "script": ""},
+                    {"type": "Script", "id": "guardScript", "flags": "",
+                     "text": "Begin guardScript\r\n\tshort QuestVar ; the quest sets it\r\nEnd"},
+                    {"type": "Script", "id": "raise", "flags": "",
+                     "text": '"trader"->RaiseRank'}):
+            self.actors.add(rec)
+
+    def test_a_local_filter_needs_an_actor_whose_script_declares_it(self) -> None:
+        """filter.cpp#testFunctionLocal rejects an actor whose script lacks
+        the local, whatever its value; NotLocal passes it."""
+        self.assertTrue(self.actors.can_say(line(filters=[select("Local", "questvar")])))
+        self.assertFalse(self.actors.can_say(line(filters=[select("Local", "othervar")])))
+        self.assertFalse(self.actors.can_say(line(speaker_id="trader",
+                                                  filters=[select("Local", "questvar")])))
+        self.assertTrue(self.actors.can_say(line(filters=[select("NotLocal", "othervar")])))
+
+    def test_the_not_filters_exclude_their_actors(self) -> None:
+        self.assertFalse(self.actors.can_say(line(speaker_class="Guard",
+                                                  filters=[select("NotId", "guard")])))
+        self.assertFalse(self.actors.can_say(line(speaker_id="guard",
+                                                  filters=[select("NotClass", "Guard")])))
+        self.assertFalse(self.actors.can_say(line(filters=[
+            select("NotClass", "Guard"), select("NotFaction", "Hlaalu")])))
+        self.assertTrue(self.actors.can_say(line(filters=[select("NotClass", "Guard")])))
+        # A creature has no class, race or faction to exclude.
+        self.assertTrue(self.actors.can_say(line(speaker_id="scamp",
+                                                 filters=[select("NotClass", "Guard")])))
+
+    def test_the_rank_is_the_record_s(self) -> None:
+        """A script can raise the trader, which lets a response reach it
+        (`compatible`), but proves no speaker of a higher rank's line."""
+        high = line(speaker_faction="Hlaalu", data={"speaker_rank": 5})
+        self.assertTrue(topic_collisions.compatible(line(speaker_id="trader"), high,
+                                                    actors=self.actors))
+        self.assertFalse(self.actors.can_say(high))
+        self.assertTrue(self.actors.can_say(line(speaker_faction="Hlaalu",
+                                                 data={"speaker_rank": 2})))
+
+    def test_an_actor_says_a_line_only_where_a_reference_places_it(self) -> None:
+        """Once the cells are known, an unplaced record says nothing, and the
+        cell and NotCell filters test the cells its references stand in."""
+        self.actors.place([("Balmora, Guard Tower", "guard"), ("", "scamp"),
+                           ("Balmora, Guard Tower", "guard_sword")])
+        self.assertEqual(self.actors.placed, {"guard": {"balmora, guard tower"},
+                                              "scamp": {""}})
+        self.assertFalse(self.actors.can_say(line(speaker_class="Trader")))
+        self.assertTrue(self.actors.can_say(line(speaker_class="Guard",
+                                                 speaker_cell="Balmora")))
+        self.assertFalse(self.actors.can_say(line(speaker_class="Guard",
+                                                  speaker_cell="Vivec")))
+        self.assertFalse(self.actors.can_say(line(speaker_class="Guard",
+                                                  filters=[select("NotCell", "Balmora")])))
+        self.assertTrue(self.actors.can_say(line(speaker_id="scamp")))
+
+
+class PossibleTest(unittest.TestCase):
+    """`Side.possible`: the window searches only the topics its actor
+    answers (dialoguemanagerimp.cpp#getAvailableTopics), so a longer topic
+    one speaker cannot answer hides no shorter one from that speaker."""
+
+    def side(self, red_house: dict[str, str]) -> topic_graph.Side:
+        records = [npc("guard", cls="Guard"), npc("noble", cls="Noble", faction="Redoran")]
+        side = topic_graph.scan_spanish_files([records], {}, structural=False)[0]
+        for tid, who in (("casa", line()), ("casa roja", red_house)):
+            side.add_topic(tid)
+            side.add_response(tid, who)
+        return side
+
+    def test_a_rival_some_speakers_cannot_answer_hides_nothing(self) -> None:
+        side = self.side(line(speaker_faction="Redoran", filters=[select("Journal", "q")]))
+        text = "La casa roja está cerca."
+        guard = line(speaker_class="Guard")
+        self.assertEqual(side.link_sets(text, guard)[1], set())
+        self.assertEqual([m[2] for m in side.possible(text, guard)], ["casa"])
+        # A Redoran noble may answer it, or may not yet: both stay possible.
+        noble = line(speaker_class="Noble")
+        self.assertEqual([m[2] for m in side.possible(text, noble)], ["casa", "casa roja"])
+
+    def test_a_rival_every_npc_answers_hides_the_shorter_topic(self) -> None:
+        side = self.side(line())
+        text = "La casa roja está cerca."
+        self.assertEqual([m[2] for m in side.possible(text, line(speaker_class="Guard"))],
+                         ["casa roja"])
 
 
 class TopicPairingTest(unittest.TestCase):

@@ -12,6 +12,7 @@ import os
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from collections.abc import Callable, Sequence
 
@@ -77,11 +78,18 @@ class Fixture(unittest.TestCase):
         self.rows.append((iid, es_id, en, "id"))
 
     def greeting(self, iid: str, en: str, es: str, speaker: str = "npc",
-                 kind: str = "Greeting", name: str = "Greeting 1") -> None:
-        self.english.extend(topic(name, kind, info(iid, kind, en, speaker)))
+                 kind: str = "Greeting", name: str = "Greeting 1", **extra: object) -> None:
+        self.english.extend(topic(name, kind, info(iid, kind, en, speaker, **extra)))
         self.spanish.setdefault(name, topic(name, kind)).append(
-            info(iid, kind, es, speaker))
+            info(iid, kind, es, speaker, **extra))
         self.rows.append((iid, name, en, "id"))
+
+    def answered_by(self, iid: str, **fields: object) -> None:
+        """Set filters on the response `iid`, in both languages."""
+        for records in [self.english, *self.spanish.values()]:
+            for rec in records:
+                if rec.get("id") == iid and rec["type"] == "DialogueInfo":
+                    rec.update(fields)
 
     def rewrite(self, iid: str, es: str) -> None:
         for records in self.spanish.values():
@@ -115,18 +123,24 @@ class Fixture(unittest.TestCase):
         L.write_map(self.map, rows)
         return L.read_map(self.map)
 
-    def check(self) -> list[tuple[str, str, str, str]]:
+    def run_check(self) -> list[L.Problem]:
+        """`check` as the command runs it on the root layer, its findings
+        filtered by the rule prune shares (`layer_findings`); the fixture
+        has no game below it."""
         self.write_tree()
-        problems, _tree, _manifest = L.run_check(
-            self.aligned, [self.plugin], [self.en_path], self.map, self.out, None)
+        with patch.object(L, "descendants", lambda layer: []), \
+                contextlib.redirect_stderr(io.StringIO()):
+            problems, _tree, _manifest = L.run_check(
+                self.aligned, [self.plugin], [self.en_path], self.map, self.out, None,
+                "core")
+        return problems
+
+    def check(self) -> list[tuple[str, str, str, str]]:
         return [(p.problem, p.view.where if p.view else p.row.id if p.row else "",
-                 p.topic, p.word) for p in problems]
+                 p.topic, p.word) for p in self.run_check()]
 
     def messages(self) -> list[str]:
-        self.write_tree()
-        problems, _tree, _manifest = L.run_check(
-            self.aligned, [self.plugin], [self.en_path], self.map, self.out, None)
-        return [p.message() for p in problems]
+        return [p.message() for p in self.run_check()]
 
     def edit_map(self, keep: Callable[[L.Row], bool], add: Sequence[L.Row] = ()
                  ) -> None:
@@ -721,13 +735,24 @@ class PruneTest(Fixture):
     """`prune` deletes exactly the rows the check reports unreachable or
     stale, and leaves every other line of the file as it was."""
 
-    def prune(self) -> list[L.Pruned]:
+    def prune(self) -> list[tuple[str, str, str, str, str]]:
+        """`prune_main` on the root layer: the deleted rows its log lists,
+        (kind, id, topic, word, reason) each."""
         self.write_tree()
-        manifest = L.Manifest(L.read_map(self.map))
-        tree = L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
-        problems = L.check_views(tree, manifest)
-        pruned, _left = L.prune("core", problems, manifest, manifest.rows, self.map)
-        return pruned
+        log = os.path.join(self.root, "pruned.tsv")
+        if os.path.exists(log):
+            os.remove(log)
+        with patch.object(L, "descendants", lambda layer: []), \
+                contextlib.redirect_stderr(io.StringIO()), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(L.prune_main("core", False, self.map, self.aligned,
+                                          [self.plugin], [self.en_path], None, log), 0)
+        if not os.path.exists(log):
+            return []
+        with open(log, encoding="utf-8") as f:
+            rows = [line.rstrip("\n").split("\t") for line in f][1:]
+        return [(kind, iid, name, word, reason) for _layer, kind, iid, name, word, reason
+                in rows]
 
     def test_unreachable_and_stale_rows_of_every_kind_go_and_nothing_else(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "El contrabando, ya vas a ver.")
@@ -738,18 +763,21 @@ class PruneTest(Fixture):
             L.Row("accident", "g2", "", "Vas", "vasija", "no longer said"),
             L.Row("en-accident", "g1", "", "Vas", "", "the English never links it"),
             L.Row("en-drop", "g2", "", "Vas", "", "the English never links it either")])
+        before = L.read_map(self.map)
         with open(self.map, encoding="utf-8") as f:
-            before = f.read()
+            text = f.read()
         pruned = self.prune()
-        self.assertEqual({(p.row.kind, p.row.id, p.row.topic) for p in pruned},
+        self.assertEqual({(kind, iid, name) for kind, iid, name, _w, _r in pruned},
                          {("link", "g2", "Vas"), ("accident", "g2", "Vas"),
                           ("en-accident", "g1", "Vas"), ("en-drop", "g2", "Vas")})
-        self.assertTrue(all(p.reason.startswith(("unreachable", "stale")) for p in pruned))
+        self.assertTrue(all(reason.startswith(("unreachable", "stale"))
+                            for *_rest, reason in pruned))
         with open(self.map, encoding="utf-8") as f:
             after = f.read()
-        gone = {p.row.line for p in pruned}
+        gone = {r.line for r in before
+                if (r.kind, r.id, r.topic, r.word) in {p[:4] for p in pruned}}
         self.assertEqual(after, "".join(line for n, line in
-                                        enumerate(before.splitlines(True), 1)
+                                        enumerate(text.splitlines(True), 1)
                                         if n not in gone))
         # The seeded en-drop of g2 is unnoted, a problem prune leaves alone.
         self.assertEqual(self.check(), [("unnoted", "g2", "smuggling", "")])
@@ -771,7 +799,7 @@ class PruneTest(Fixture):
         pruned; a row no game needs is both (`needless`)."""
         kept = L.Row("link", "g1", "", "Vas", "", "", 3, "/p/links.tsv")
         dead = L.Row("accident", "g2", "", "Vas", "vas", "", 4, "/p/links.tsv")
-        problems = [L.Problem("unreachable", None, "Vas", "", "", kept),
+        problems = [L.Problem("unreachable", None, "Vas", "", L.NO_RESPONSE, kept),
                     L.Problem("stale", None, "Vas", "vas", "", dead),
                     L.Problem("undeclared", None, "Vas", "vas", "", None)]
         manifest = L.Manifest([kept, dead])
@@ -787,38 +815,86 @@ class PruneTest(Fixture):
         with patch.object(L, "needed_below", lambda layer: {}):
             self.assertEqual(len(L.layer_findings("core", problems, manifest)), 3)
 
+    def unjudged_tree(self, local: str) -> None:
+        """A greeting gated by a Local filter on `local`, which only the
+        guard's script declares, links "Vas", which only a Skyrim faction
+        no actor here belongs to answers (DEC-0743)."""
+        self.english += [
+            {"type": "Npc", "id": "guard", "flags": "", "race": "Nord", "class": "Guard",
+             "faction": "", "npc_flags": "", "script": "guardscript", "data": {"rank": 0}},
+            {"type": "Script", "id": "guardscript", "flags": "",
+             "text": "Begin guardscript\nshort questvar\nEnd"}]
+        self.answered_by("v1", speaker_faction="T_Sky_ImperialCult")
+        self.greeting("g1", "Go to Vas.", "Ve a Vas.", speaker="", filters=[
+            {"filter_type": "Local", "function": "VariableCompare", "comparison": "Equal",
+             "id": local, "value": {"type": "Integer", "data": 1}}])
+        self.edit_map(lambda r: True, [L.Row("link", "g1", "", "Vas", "", "the ruin")])
+
     def test_a_row_on_lines_no_modelled_actor_can_say_is_unjudged(self) -> None:
-        """DEC-0743: a TD line for a Skyrim faction no game here holds is
-        neither a finding nor pruned; a line some actor of a game below can
-        say is judged again, and a row on no line of any game stays
-        prunable."""
+        """DEC-0743: no actor's script declares the local the greeting
+        reads, so no modelled actor says it (filter.cpp#testFunctionLocal):
+        its row is neither a finding nor pruned, through `can_say`."""
+        self.unjudged_tree("othervar")
+        self.assertEqual(self.check(), [])
+        self.assertEqual(self.prune(), [])
+
+    def test_a_row_on_a_line_a_modelled_actor_says_is_judged(self) -> None:
+        """The guard's script declares the local: the guard says the line,
+        cannot answer "Vas", and the row is both a finding and pruned."""
+        self.unjudged_tree("questvar")
+        self.assertEqual(self.check(), [("unreachable", "g1", "Vas", "")])
+        self.assertEqual([p[:3] for p in self.prune()], [("link", "g1", "Vas")])
+
+    def test_the_unjudged_rule_holds_below(self) -> None:
+        """A row no game says stays; one a game below says is judged; a
+        row on no line of any game is prunable."""
         row = L.Row("link", "g1", "", "Vas", "", "", 3, "/p/links.tsv")
         gone = L.Row("link", "g9", "", "Vas", "", "", 4, "/p/links.tsv")
-        problems = [L.Problem("unreachable", None, "Vas", "", "", row),
-                    L.Problem("unreachable", None, "Vas", "", "", gone)]
+        problems = [L.Problem("unreachable", None, "Vas", "", L.NO_RESPONSE, row),
+                    L.Problem("unreachable", None, "Vas", "", L.NO_RESPONSE, gone)]
         manifest = L.Manifest([row, gone])
-        manifest.seen.add(id(row))  # held, but no actor can say it
+        manifest.seen.add(id(row))
         self.assertEqual([L.needless(p, manifest) for p in problems], [False, True])
-        picked, left = L.prunable(problems, manifest, manifest.rows)
-        self.assertEqual(([p.row for p in picked], [p.row for p in left]), ([gone], [row]))
-        with patch.object(L, "needed_below", lambda layer: {}):
-            self.assertEqual([p.row for p in L.layer_findings("core", problems, manifest)],
-                             [gone])
         spoken_below = L.Below(seen={("/p/links.tsv", 3)}, spoken={("/p/links.tsv", 3)})
         self.assertTrue(L.needless(problems[0], manifest, spoken_below))
 
-    def test_a_line_no_actor_passes_cannot_be_said(self) -> None:
-        """`Actors.can_say`, which `check_views` marks `Manifest.spoken` by."""
-        actors = topic_collisions.Actors()
-        actors.add({"type": "Npc", "id": "nord", "flags": "", "race": "Nord",
-                    "class": "Guard", "faction": "", "npc_flags": "", "data": {"rank": 0}})
-        self.assertTrue(actors.can_say(topic_collisions.speaker(
-            {"speaker_race": "Nord", "data": {"speaker_rank": -1, "speaker_sex": "Any"}})))
-        self.assertFalse(actors.can_say(topic_collisions.speaker(
-            {"speaker_faction": "T_Sky_ImperialCult",
-             "data": {"speaker_rank": -1, "speaker_sex": "Any"}})))
-        self.assertFalse(actors.can_say(topic_collisions.speaker(
-            {"speaker_id": "nobody", "data": {"speaker_rank": -1, "speaker_sex": "Any"}})))
+    def test_a_link_only_some_speakers_see_is_not_pruned(self) -> None:
+        """The window searches the topics its actor answers
+        (dialoguemanagerimp.cpp#getAvailableTopics): "casa roja", which
+        only a Redoran answers, hides "casa" from no guard. A rival every
+        NPC answers hides it from all."""
+        self.english.append({"type": "Npc", "id": "guard", "flags": "", "race": "Nord",
+                             "class": "Guard", "faction": "", "npc_flags": "",
+                             "data": {"rank": 0}})
+        self.pair("house", "casa", "h1", "A house.", "Una casa.")
+        self.pair("red house", "casa roja", "r1", "The red house.", "La casa roja.")
+        self.answered_by("r1", speaker_faction="Redoran")
+        self.greeting("g1", "The red house is near.", "La casa roja está cerca.",
+                      speaker="")
+        self.edit_map(lambda r: True, [L.Row("link", "g1", "", "casa", "", "the house")])
+        self.assertEqual(self.check(), [])
+        self.assertEqual(self.prune(), [])
+        self.answered_by("r1", speaker_faction="")
+        self.assertIn(("unreachable", "g1", "casa", ""), self.check())
+        self.assertEqual([p[:3] for p in self.prune()], [("link", "g1", "casa")])
+
+    def test_core_s_actors_run_the_master_s_scripts_under_its_plugins(self) -> None:
+        """The plugins restate Ajira, not her script: the game runs the
+        master's ajiraScript, whose RaiseRank lifts her rank."""
+        self.english += [
+            {"type": "Npc", "id": "ajira", "flags": "", "race": "Khajiit",
+             "class": "Alchemist", "faction": "Mages Guild", "npc_flags": "FEMALE",
+             "script": "ajiraScript", "data": {"rank": 0}},
+            {"type": "Script", "id": "ajiraScript", "flags": "",
+             "text": "if ( GetJournalIndex MG_StolenReport >= 100 )\n\tRaiseRank\nendif"}]
+        with open(os.path.join(self.plugin, "19_Npc.json"), "w", encoding="utf-8") as f:
+            json.dump([dict(self.english[-2], name="Ajira")], f)
+        actors = self.tree().spanish.actors
+        self.assertTrue(actors.can_rise("ajira"))
+        self.assertTrue(topic_collisions.compatible(
+            topic_collisions.speaker({"speaker_id": "ajira"}),
+            topic_collisions.speaker({"speaker_faction": "Mages Guild",
+                                      "data": {"speaker_rank": 1}}), actors=actors))
 
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
@@ -868,6 +944,31 @@ class PruneTest(Fixture):
             lines = f.read().splitlines()
         self.assertEqual(lines[0].split("\t"), list(L.PRUNE_COLUMNS))
         self.assertEqual(lines[1:], ["core\taccident\tg1@Greeting 1\tVas\tvas\tstale"] * 2)
+
+
+
+class SpeaksTest(unittest.TestCase):
+    """`descendants` loads every game below a layer whose mod can change who
+    says or answers a line, not only one with dialogue of its own: an NPC
+    alone can be the first to pass an inherited greeting's filters."""
+
+    PINS = {"arrows": ["Npc:aradraen", "Weapon:arrow"], "texture": ["Static:rock"],
+            "talk": ["Dialogue:rumors"]}
+
+    def test_a_mod_with_an_npc_alone_is_a_game_below(self) -> None:
+        def item(name: str, mod: str | None) -> SimpleNamespace:
+            return SimpleNamespace(id=name, mod=mod)
+        layers = {"core": item("core", None), **{name: item(name, name + ".esp")
+                                                 for name in self.PINS}}
+        layout = SimpleNamespace(
+            layers=layers,
+            ancestry=lambda name: [layers["core"]] + ([layers[name]] if name != "core" else []))
+        def pin_of(_layout: object, layer: str) -> SimpleNamespace:
+            return SimpleNamespace(records={key: "" for key in self.PINS[layer]})
+        with patch.object(L, "layout_tree", lambda: layout), \
+                patch("tools.mods.source.pin_of", pin_of):
+            self.assertEqual(L.descendants("core"), ["arrows", "talk"])
+            self.assertFalse(L.speaks("texture"))
 
 
 if __name__ == "__main__":
