@@ -3381,6 +3381,56 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "guar-carriage.object",
+      "english": {
+        "canonical": "guar carriage",
+        "aliases": [
+          "guar cart"
+        ],
+        "inflections": [
+          "guar carriages",
+          "guar carts"
+        ],
+        "sense": "The guar-drawn passenger cart TR's caravaners drive between towns, the mainland's travel service."
+      },
+      "spanish": {
+        "preferred": "carreta de guar",
+        "inflections": [
+          "carretas de guar"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "guar carriage",
+          "guar cart",
+          "guar carriages",
+          "guar carts"
+        ],
+        "forward_spanish_forms": [
+          "carreta de guar",
+          "carretas de guar"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09: one word for both English forms. A guar draws a rough working cart, not a coach, so \"carreta\" fits; the drafts of the dialogue audit fix run move every \"carruaje de guar\" to it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "carruaje de guar",
+          "reason": "a carriage is a sprung coach for people of rank; the owner chose carreta"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
