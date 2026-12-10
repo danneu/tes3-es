@@ -394,8 +394,9 @@ and **Rule** (the log entry that holds the why).
 - Report: `tmp/<layer>/linkmap/`.
 - Fix: reword the line so it links the topic. An AddTopic or a keep row is
   no fix.
-- Keep: none.
-- Rule: DEC-0300, TOOL-0778.
+- Keep: none. An AddTopic its English record writes for an id no English
+  topic has is no finding (TOOL-0781).
+- Rule: DEC-0300, TOOL-0778, TOOL-0781.
 
 ### `topics`
 

@@ -2651,3 +2651,11 @@ Rule: a line made only of cry words and bracketed descriptions ("[Gruñe]", "¡A
 Why: DEC-0572 made a bracket the second form of a cry after the cry test was written. Three Tamriel_Data clips that play "Growl!" and "Arrrgh." failed as two texts ("[Gruñe]", "¡Arrrgh!"), though no take is made of a cry and each copy follows its own English.
 
 Rejected: a `voice-text-keep` row per clip (the owner's choice for a mismatch they hear, not a cry); one spelling per clip, which would subtitle a growl as words its English never wrote.
+
+## TOOL-0781. `linkmap-learnable` passes an AddTopic dead in its English record too (2026-12-10, extends TOOL-0629)
+
+Rule: `dead-addtopic` skips an AddTopic whose id no English topic has either, when the English record of the same line or script names that id too (`tools/links/linkmap.py#dead_in_english`). An id the Spanish writes that its English record lacks is still reported.
+
+Why: plan/261126-1044/C25. Tamriel_Data's lines 1395378299184814 ("Kingdom o the Reach") and 3201410363316631076 ("local priests") grant topics that exist in no version of the game, so the English makes nothing learnable through them; the check allows no keep row, so each TR layer failed on the English mod's own slip.
+
+Rejected: rewriting the AddTopic to a live id (a logic change the English does not make); a keep row, which the check refuses by design (DEC-0300).

@@ -44,7 +44,7 @@ import glob
 import os
 import re
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -1618,6 +1618,14 @@ def script_files(src_dirs: list[str]) -> list[str]:
     return sorted(p for d in src_dirs for p in glob.glob(os.path.join(d, "*_Script.json")))
 
 
+def dead_in_english(arg: str, en_args: Iterable[str], en_names: Mapping[str, str]) -> bool:
+    """Whether an AddTopic is the English record's own and names no topic of
+    the English game either: the English makes nothing learnable through it,
+    so the Spanish loses nothing (TOOL-0781)."""
+    fold = engine_fold(arg)
+    return fold not in en_names and any(engine_fold(a) == fold for a in en_args)
+
+
 def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Record]],
               src_dirs: list[str], manifest: Manifest,
               es_script_files: Iterable[list[Record]] | None = None) -> list[Learn]:
@@ -1667,28 +1675,33 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     for args in en_scripts.values():
         count(en_add, args)
     # The built game's scripts: a Spanish record, else the English master's
-    # record the plugin leaves live. Each AddTopic is kept with its source so
-    # one naming no live Spanish topic can be reported.
-    es_sources: list[tuple[str, list[str]]] = []
+    # record the plugin leaves live. Each AddTopic is kept with its source,
+    # and the AddTopics of that source's English record, so one naming no
+    # live Spanish topic can be reported.
+    en_by_info: dict[str, list[str]] = {}
+    for (_topic, iid), args in en_info.items():
+        en_by_info.setdefault(iid, []).extend(args)
+    es_sources: list[tuple[str, list[str], list[str]]] = []
     for (topic, iid), args in es_info.items():
-        es_sources.append((f"DialogueInfo {iid} ({topic})", args))
+        es_sources.append((f"DialogueInfo {iid} ({topic})", args, en_by_info.get(iid, [])))
     for (topic, iid), args in en_info.items():
         # A line the Spanish carries under the topic's Spanish id is carried:
         # a mod layer renames its mod's own topic without a stub of the
         # English one, which no Spanish line can reach.
         renamed = any((partner, iid) in es_carried for partner in tree.es_of.get(topic, []))
         if (topic, iid) not in es_carried and topic not in es_deleted and not renamed:
-            es_sources.append((f"English DialogueInfo {iid} ({topic})", args))
+            es_sources.append((f"English DialogueInfo {iid} ({topic})", args, args))
     for sid, args in es_scripts.items():
-        es_sources.append((f"Script {sid}", args))
+        es_sources.append((f"Script {sid}", args, en_scripts.get(sid, [])))
     for sid, args in en_scripts.items():
         if sid not in es_scripts:
-            es_sources.append((f"English Script {sid}", args))
+            es_sources.append((f"English Script {sid}", args, args))
     es_add: dict[str, int] = {}
     dead: list[tuple[str, str]] = []
-    for source, args in es_sources:
+    for source, args, en_args in es_sources:
         count(es_add, args)
-        dead.extend((source, a) for a in args if engine_fold(a) not in spanish.names)
+        dead.extend((source, a) for a in args if engine_fold(a) not in spanish.names
+                    and not dead_in_english(a, en_args, english.names))
 
     out: list[Learn] = []
     for en_topic, shown in sorted(english.names.items(), key=lambda kv: kv[0]):

@@ -89,7 +89,7 @@ texts of T_News_AbMonitor_10, T_News_AbMonitor_13 and
 T_Sc_GuideToAnvilPC must use it.
 TD's new topics have their ids in `layers/tamriel-data/topics.tsv`;
 two AddTopic ids no topic has ("Kingdom o the Reach", "local priests")
-stay. Core's "nueve hoyos" and "grandes credos" links resolve once TD's
+stay, the English mod's own; `linkmap-learnable` passes them (TOOL-0781). Core's "nueve hoyos" and "grandes credos" links resolve once TD's
 lines of those topics are translated. "pilgrimage" takes
 "peregrinaje" in the mod layers (TOOL-0730). For TR: its line
 6398485168604393 ("access your accounts"), still English, marks

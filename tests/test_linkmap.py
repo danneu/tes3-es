@@ -728,6 +728,22 @@ class LearnableTest(Fixture):
         self.assertEqual((result["smuggling"], result["dead:smuggling"]),
                          ("lost", "dead-addtopic"))
 
+    def test_an_addtopic_dead_in_the_english_record_too_is_no_loss(self) -> None:
+        """TOOL-0781: the English record's own AddTopic of an id no English
+        topic has makes nothing learnable, so the Spanish loses nothing; a
+        dead id the Spanish wrote itself is still reported."""
+        self.english.append({"type": "Script", "id": "grant", "flags": "",
+                             "text": 'AddTopic "Kingdom o the Reach"'})
+        self.english.append({"type": "Script", "id": "left", "flags": "",
+                             "text": 'AddTopic "local priests"'})
+        self.greeting("g1", "Nothing.", "Nada.")
+        self.es_scripts = [{"type": "Script", "id": "grant", "flags": "",
+                            "text": 'AddTopic "kingdom o the reach"\r\nAddTopic "reino"'}]
+        result = self.learn()
+        self.assertNotIn("dead:kingdom o the reach", result)
+        self.assertNotIn("dead:local priests", result)
+        self.assertEqual(result.get("dead:reino"), "dead-addtopic")
+
     def test_a_link_only_through_accidents_is_flagged(self) -> None:
         self.greeting("g1", "Vas is to the north.", "Nada al norte.")
         self.greeting("g2", "Nothing.", "Ya vas viendo.")
