@@ -1131,9 +1131,13 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
 
     if not VARIETY_KEEP.search(str(item.get("note") or "")):
         left = []
+        # A word the field's English holds is a name, not Spanish, as the
+        # report has it (tools/checks/variety.py#untranslated).
+        en = str(item.get("en") or "")
         for piece in scan_texts(str(item.get("type", "")), field, es_new):
             for _, _, word, cat in variety.hits(piece, lexicon):
-                if not (kept and cat in variety.KEPT):
+                if not (kept and cat in variety.KEPT) \
+                        and not variety.untranslated(word, es_new, en):
                     left.append(f"{cat}:{word}")
         if left:
             fails.append("variety hits remain: " + ", ".join(sorted(set(left))))

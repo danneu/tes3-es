@@ -31,6 +31,25 @@ def said_english(row: AlignedRow) -> str:
     return row.get("said") or row["en"]
 
 
+ESCAPES = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\"}
+
+
+def unescape(text: str) -> str:
+    """A text as its record holds it: undo tools/tree/align.py#esc, which
+    writes a line break, tab or backslash into the table as two characters."""
+    if "\\" not in text:
+        return text
+    out, i = [], 0
+    while i < len(text):
+        if text[i] == "\\" and i + 1 < len(text):
+            out.append(ESCAPES.get(text[i + 1], text[i:i + 2]))
+            i += 2
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
+
+
 FieldIdentity = tuple[str, str, str, str, str, str]
 
 

@@ -473,6 +473,19 @@ class BatchIdentityTests(unittest.TestCase):
         fails, _warns, _noop = batch.check_item(item, "Escuchad.", None, lexicon)
         self.assertEqual(fails, ["variety hits remain: vosotros:Escuchad"])
 
+    def test_a_word_the_english_holds_is_no_variety_hit(self) -> None:
+        # As the report has it (TOOL-0773): a name, and "tío" for uncle.
+        from tools.checks import variety
+        lexicon = variety.read_lexicon(variety.default_lexicon())
+        item = {"type": "Book", "id": "b", "field": "text",
+                "es_new": "Wheedle llegó. Ese tío tan pesado.",
+                "en": "Wheedle came. That annoying uncle."}
+        fails, _warns, _noop = batch.check_item(item, "Viejo texto.", None, lexicon)
+        self.assertEqual(fails, [])
+        item["en"] = "He came. That annoying man."
+        fails, _warns, _noop = batch.check_item(item, "Viejo texto.", None, lexicon)
+        self.assertEqual(fails, ["variety hits remain: lexicon:tío, vosotros:Wheedle"])
+
     def test_ungluing_a_placeholder_plural_needs_no_force(self) -> None:
         # The engine reads "%PCRaces" as %PCRace and a letter "s".
         path = self.write_records("topic.json", self.dialogue("First", "Más %PCRaces como tú."))

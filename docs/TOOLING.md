@@ -2575,7 +2575,7 @@ Rejected: a keep row per address; skipping addresses for every rule (an invisibl
 
 ## TOOL-0773. A variety hit the record's English holds is not Spanish (2026-12-10, extends TOOL-0770)
 
-Rule: `variety` drops a reported hit whose word, whole and in the same case, occurs in the record's English at least as often as in its Spanish; "tío" counts the English's "uncle" (`tools/checks/variety.py#untranslated`). The English comes from the aligned table on core, so `variety` now waits for `align`, and from the strings report on a mod layer; it is read only for the records with hits. Keep rows count as before.
+Rule: `variety` drops a reported hit whose word, whole and in the same case, occurs in the record's English at least as often as in its Spanish; "tío" counts the English's "uncle" (`tools/checks/variety.py#untranslated`). The English comes from the aligned table on core, so `variety` now waits for `align`, and from the strings report on a mod layer; it is read only for the records with hits, and an id two INFOs share has none. Keep rows count as before; batch validation skips the same words.
 
 Why: names and foreign text (Wheedle, Greidla, Chula, Mola) and "tío" for uncle were 35 Tamriel hits that no rule on the Spanish alone can tell apart; owner, 2026-12-10.
 

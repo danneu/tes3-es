@@ -385,14 +385,27 @@ class ForeignTests(unittest.TestCase):
             path.write_text(
                 "type\tid\tfield\ten\tes\tsaid\n"
                 "Book\tB1\tname\tWheedle\tWheedle\t\n"
-                "Book\tB1\ttext\tOld Wheedle.\tEl viejo Wheedle.\t\n"
+                "Book\tB1\ttext\tOld man.\\nWheedle laughed.\tViejo.\t\n"
                 "DialogueInfo\t7\ttext\tMy uncle.\tMi tío.\tMy dear uncle.\n"
                 "Book\tB2\ttext\tOther.\tOtro.\t\n", encoding="utf-8")
             layout = SimpleNamespace(layer=lambda _name: SimpleNamespace(mod=None),
                                      aligned=lambda _name: path)
-            self.assertEqual(variety.english_texts(layout, "core", {"book:b1", "dialogueinfo:7"}),
-                             {"book:b1": "Wheedle\nOld Wheedle.",
-                              "dialogueinfo:7": "My dear uncle."})
+            english = variety.english_texts(layout, "core", {"book:b1", "dialogueinfo:7"})
+            # The table's escaped line break is read as one, so the name
+            # after it is a whole word.
+            self.assertEqual(english, {"book:b1": "Wheedle\nOld man.\nWheedle laughed.",
+                                       "dialogueinfo:7": "My dear uncle."})
+            self.assertTrue(variety.untranslated("Wheedle", "Wheedle, Wheedle",
+                                                 english["book:b1"]))
+            # Two INFOs of one id under two topics: a row cannot say whose
+            # English it is, so neither has any.
+            shared = Path(directory) / "shared.tsv"
+            shared.write_text(
+                "type\tid\tfield\ten\tes\ttopic\n"
+                "DialogueInfo\t9\ttext\tThe Vale.\tEl Vale.\tplaces\n"
+                "DialogueInfo\t9\ttext\tFine.\tVale.\tgreeting\n", encoding="utf-8")
+            two = SimpleNamespace(layer=layout.layer, aligned=lambda _name: shared)
+            self.assertEqual(variety.english_texts(two, "core", {"dialogueinfo:9"}), {})
             with contextlib.redirect_stderr(io.StringIO()) as said:
                 missing = SimpleNamespace(layer=layout.layer,
                                           aligned=lambda _name: Path(directory) / "none.tsv")

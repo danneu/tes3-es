@@ -73,7 +73,7 @@ from tools.checks.literals import Rule, fold  # noqa: E402
 from tools.layout import tree  # noqa: E402
 from tools.tree import cell_table  # noqa: E402
 from tools.tree.align import listed_key as listed  # noqa: E402
-from tools.tree.aligned import read_aligned, said_english  # noqa: E402
+from tools.tree.aligned import read_aligned, said_english, unescape  # noqa: E402
 
 
 def default_lexicon(layer: str | None = None) -> list[str]:
@@ -457,8 +457,10 @@ def english_texts(layout: Any, layer: str, locations: set[str],
     the last build's strings report (tools/mods/store.py#own_english), a
     translation layer's from its aligned table (which is why `variety`
     waits for `align`). With no such file there is no English, and every
-    hit stands."""
+    hit stands; so it does for an id two records share (INFOs of two
+    topics), since a row names only the id."""
     found: dict[str, list[str]] = collections.defaultdict(list)
+    records: dict[str, set[Any]] = collections.defaultdict(set)
     mod = layout.layer(layer).mod is not None
     if mod:
         from tools.mods import generate, store
@@ -470,14 +472,17 @@ def english_texts(layout: Any, layer: str, locations: set[str],
     elif mod:
         wanted = [own for own in owns if own.location.lower() in locations]
         for own, text in store.own_english(layout, layer, wanted) if wanted else []:
+            records[own.location.lower()].add(own.key)
             if text is not None:
                 found[own.location.lower()].append(text)
     else:
         for row in read_aligned(path):
             location = f"{row['type']}:{row['id']}".lower()
             if location in locations:
-                found[location].append(said_english(row))
-    return {location: "\n".join(texts) for location, texts in found.items()}
+                records[location].add(row["topic"].lower())
+                found[location].append(unescape(said_english(row)))
+    return {location: "\n".join(texts) for location, texts in found.items()
+            if len(records[location]) == 1}
 
 
 def own_hits(owns: Iterable[Any], skip: Collection[str], keep: Mapping[str, Any],
