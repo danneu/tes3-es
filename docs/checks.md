@@ -233,7 +233,8 @@ and **Rule** (the log entry that holds the why).
 - Guards: every Script and dialogue result a build's own plugins win
   compiles under OpenMW's grammar (`danmw-inspect compile`) where the
   English record it came from compiles: core's build with its errata,
-  each mod layer's build, and the mod layers' erratas over the whole set. A record with no English
+  each mod layer's build, and the mod layers' erratas over the whole set
+  (a set head's run: its set's on core). A record with no English
   source, or two, fails.
 - Report: the log names each failure's record, line and reason; a
   record whose English is refused too is listed as `reported`, not gated.
@@ -248,8 +249,8 @@ and **Rule** (the log entry that holds the why).
 - Guards: our dialogue merge (`tools/mods/merge.py`), which the mod checks
   and the generator rest on, leaves the topics and each topic's live
   lines in the order OpenMW does (`danmw-inspect order`): core's build,
-  each mod layer's, and the whole set with every errata, read from the
-  built plugins.
+  each mod layer's, and the whole set with every errata (a set head's
+  run: its set's on core), read from the built plugins.
 - Report: each difference names the build, the topic and the first line
   where the two orders part.
 - Fix: a fault in `tools/mods/merge.py`, never in the records; see its
@@ -649,7 +650,11 @@ and **Rule** (the log entry that holds the why).
 - Guards: each layer's errata is built after the mod layers' builds:
   core's on core's plugins, a mod layer's on its chain (core, then each
   mod ancestor's overlay and its own), re-carrying each record of core's
-  that its own overlay defines. Each record's rows are
+  that its own overlay defines. Core's run builds the bundle's set's; the
+  head of a set outside it (`tamriel-data`) builds its set's, and core's
+  and the bundle's, which its `load-order` replays, rewriting those only
+  when they changed, and judges no keep row stale
+  (`tools/build/errata.py#errata_layers`, TOOL-0776). Each record's rows are
   judged together with its twin on its last definition in that chain:
   the record takes the rest of its fix, its rows already held
   are no-ops, or it yields whole (a mod changed part of the fix another
@@ -672,7 +677,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `errata-keep.tsv` (type, id, topic, note): a record the owner
   lets yield for want of filter slots; a row whose record has room
   fails the build. `rename_topic.py` moves its topic with the log's.
-- Rule: DEC-0534, TOOL-0556, TOOL-0617, TOOL-0645.
+- Rule: DEC-0534, TOOL-0556, TOOL-0617, TOOL-0645, TOOL-0776.
 
 ### `errata-base`
 
@@ -683,11 +688,12 @@ and **Rule** (the log entry that holds the why).
   the rules say to carry is carried and no other; each DIAL equals the
   topic's last definition; each cell holds only its last definition's
   name and DATA; the header masters the layer's chain alone. A cell
-  reference a Cell row is on counts as a record (TOOL-0627).
+  reference a Cell row is on counts as a record (TOOL-0627). A set head's
+  run judges its set's erratas, core's run core's and the bundle's.
 - Report: none.
 - Fix: a build fault: see `tools/build/errata.py#errata`.
 - Keep: none.
-- Rule: DEC-0534, TOOL-0535, TOOL-0617, TOOL-0627, TOOL-0645.
+- Rule: DEC-0534, TOOL-0535, TOOL-0617, TOOL-0627, TOOL-0645, TOOL-0776.
 
 ### `errata`
 
@@ -714,8 +720,10 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: one spoken line, one text, one audience by player sex in every
   shipped build, each with its erratas: core, core with each mod layer,
-  and the bundle. A mod or the errata may flip a line's PcSex or SameSex filter
-  while it keeps core's text, or change the sex of the NPC who says it.
+  and the bundle. A set head's run judges its set's lines: core, each
+  member on its mod ancestors, and each with the erratas (TOOL-0776). A
+  mod or the errata may flip a line's PcSex or SameSex filter while it
+  keeps core's text, or change the sex of the NPC who says it.
 - Report: each finding prints the line, its text and who hears it in each
   build.
 - Fix: reword the line so it reads right to every player who hears it
@@ -723,7 +731,7 @@ and **Rule** (the log entry that holds the why).
 - Keep: `audience-keep.tsv` (id, topic, spanish, note): the exact Spanish
   judged; an edit to the line leaves the row stale. `rename_topic.py`
   moves its topic.
-- Rule: TOOL-0547, TOOL-0617.
+- Rule: TOOL-0547, TOOL-0617, TOOL-0776.
 
 ### `pfp-leads`
 

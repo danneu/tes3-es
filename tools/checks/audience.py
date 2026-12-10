@@ -274,24 +274,26 @@ def spoken_by(dirs: list[Path], speakers: set[str]) -> set[LineKey]:
 
 
 def assemble(name: str, dirs: list[Path], mods: list[tuple[str, list[Record]]],
-             chains: list[tuple[str, list[str]]], wanted: set[LineKey] | None = None
-             ) -> tuple[list[Build], set[LineKey]]:
+             chains: list[tuple[str, list[str]]], wanted: set[LineKey] | None = None,
+             keyed: set[str] | None = None) -> tuple[list[Build], set[LineKey]]:
     """The builds `builds_of` names, from the layer's plugin `dirs` and the
     named plugins laid over them (each mod layer's and each errata's):
     the layer alone, then each `(build, chain of plugin names)`. The keys
     are the lines a plugin defines and those whose speaker a plugin's NPC
     record redefines (`Npcs.redefined`): an NPC that turns female flips
-    the SameSex audience of lines no plugin touches."""
+    the SameSex audience of lines no plugin touches. With `keyed`, only the
+    plugins it names give keys."""
     npcs = core_npcs(dirs)
     if wanted is not None:
         keys = wanted
     else:
         keys = set()
-        for _n, records in mods:
+        keying = [(n, r) for n, r in mods if keyed is None or n in keyed]
+        for _n, records in keying:
             found: dict[LineKey, Record] = {}
             add_lines(records, found, {})
             keys |= set(found)
-        keys |= spoken_by(dirs, npcs.redefined([r for _n, r in mods]))
+        keys |= spoken_by(dirs, npcs.redefined([r for _n, r in keying]))
     base = core_build(name, dirs, {t for t, _i in keys}, npcs)
     plugins = dict(mods)
     out = [base]
@@ -307,10 +309,15 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None, seen_from: str | N
     of the lines the check compares (`assemble`). With `wanted`, the
     layer's own plugins are read only for those lines, and the keys are
     `wanted`: the cheap path `Hearing` takes for a few lines. The mod
-    layers are those of the layer's set (tools/layout.py#Tree.below) or,
-    with `seen_from`, those that mod layer may load with
-    (tools/layout.py#Tree.installed); the bundle's build holds its set alone."""
+    layers are those of the layer's errata set (tools/layout.py#Tree.errata_set)
+    or, with `seen_from`, those that mod layer may load with
+    (tools/layout.py#Tree.installed); the bundle's build holds its set alone.
+    For the head of a set outside the bundle's, the builds are its set's on
+    the translation layer below it: each member with its mod ancestors,
+    then each with every errata (plan/261126-1044/FU9)."""
     layout = tree()
+    if layout.layer(layer).mod is not None:
+        return set_builds(layer)
     root = layout.layer(layer).id
     mods = gen.mod_plugins(layer, seen_from, READ_KINDS)
     # Each layer's errata by its plugin's stem, which no mod layer's store
@@ -347,6 +354,41 @@ def builds_of(layer: str, wanted: set[LineKey] | None = None, seen_from: str | N
                                                  if layout.head(n) == root])))
     return assemble(root, layout.plugin_dirs(layer),
                     mods + list(erratas.values()), chains, wanted)
+
+
+def set_builds(head: str) -> tuple[list[Build], set[LineKey]]:
+    """The builds of the set `head` heads (tools/layout.py#Tree.errata_set)
+    on its translation layer, and the keys of the lines they compare: the
+    translation layer alone, each member on its mod ancestors (whose
+    plugins it masters), then the same with every errata right after its
+    plugins, core's first. The keys are the lines the set's plugins and
+    erratas define or whose speaker they redefine: core's run judges the
+    rest and never sees these (plan/261126-1044/FU9)."""
+    layout = tree()
+    root = layout.translation(head)
+    mods = gen.mod_plugins(head, None, READ_KINDS)
+    erratas: dict[str, tuple[str, list[Record]]] = {}
+    if layout.errata_plugin(root) is not None:
+        for name in [root] + [n for n, _r in mods]:
+            path = gen.plugin_json(name)
+            if path.is_file():
+                erratas[name] = (path.stem, json.loads(path.read_text(encoding='utf-8')))
+            elif name == root:
+                raise gen.ErrataError(f'{path.relative_to(layout.root)} is missing: the '
+                                      'errata build writes it')
+    chains = [(name, [item.id for item in layout.ancestry(name) if item.mod is not None])
+              for name, _r in mods]
+    if root in erratas:
+        core = [erratas[root][0]]
+        chains = [(f'{root}+errata', core)] + chains + [
+            (f'{name}+errata', core + [step for each in chain
+                                       for step in [each] + ([erratas[each][0]]
+                                                             if each in erratas else [])])
+            for name, chain in chains]
+    keyed = {name for name, _r in mods} | {erratas[name][0] for name, _r in mods
+                                           if name in erratas}
+    return assemble(root, layout.plugin_dirs(root), mods + list(erratas.values()), chains,
+                    keyed=keyed)
 
 
 def owned_lines(layer: str, seen_from: str | None = None) -> dict[str, set[LineKey]]:

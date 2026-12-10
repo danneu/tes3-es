@@ -490,13 +490,6 @@ class Tree:
         version = self.layers[self.root_id].version
         self.layers = {name: replace(layer, version=version)
                        for name, layer in self.layers.items()}
-        for name, layer in self.layers.items():
-            if layer.in_parent:
-                parent = self.layers.get(layer.parent or '')
-                if parent is None or parent.mod is not None:
-                    raise LayoutError(f'layer {name}: in_parent needs a translation layer '
-                                      'as its parent')
-                self.layers[name] = replace(layer, release=parent.release)
         self.order: list[str] = []
         visiting: set[str] = set()
 
@@ -522,6 +515,19 @@ class Tree:
 
         for name in sorted(self.layers):
             visit(name)
+        for name in self.order:
+            layer = self.layers[name]
+            if layer.in_parent:
+                parent = self.layers[str(layer.parent)]
+                # A mod parent only outside the bundle's set, whose block
+                # places the root's riders alone (plan/261126-1044/D2, D13);
+                # a rider has no folder to hold another.
+                if parent.in_parent or (parent.mod is not None
+                                        and self.head(parent.id) == self.root_id):
+                    raise LayoutError(f'layer {name}: in_parent needs a translation layer, or '
+                                      'a mod layer with a folder of its own outside the '
+                                      'bundle\'s set, as its parent')
+                self.layers[name] = replace(layer, release=parent.release)
         for name in self.order:
             layer = self.layers[name]
             if not layer.bundle and layer.parent and self.head(layer.parent) != self.root_id:
@@ -768,6 +774,20 @@ class Tree:
         under = {layer.id for layer in self.descendants(name)}
         return [layer for layer in self.installed(name)
                 if layer.id in under and self.head(layer.id) == top]
+
+    def errata_set(self, name: str | None = None) -> list[Layer]:
+        """The mod layers whose erratas a run of `name` builds and judges
+        beside the root's: for a translation layer, its set below it
+        (`below`), the root's being the bundle's; for the head of another
+        set, that set (`members`), which no run of the root's sees
+        (plan/261126-1044/FU9). Empty for any other mod layer, whose
+        erratas its head's run builds."""
+        item = self.layer(name)
+        if item.mod is None:
+            return self.below(item.id)
+        if self.head(item.id) == item.id:
+            return self.members(item.id)
+        return []
 
     def riders(self, name: str | None = None) -> list[Layer]:
         """The mod layers that ship inside the layer's release folder

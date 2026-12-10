@@ -448,30 +448,32 @@ def check_errata(plugin: list[Record], made: gen.Plan, mods: gen.ModPlugins, lay
 
 
 def run(layer: str | None) -> Result:
-    """Every errata of the layer's set (tools/layout.py#Tree.below): core's
-    on core alone, then each mod layer's on its English chain, each mod
-    ancestor's overlay then its own (`check` with `wanted`), whether or not
-    the build wrote one: a mod layer with groups in scope must have one."""
+    """Every errata of the layer's errata set (tools/layout.py#Tree.errata_set):
+    core's on core alone, then each mod layer's on its English chain, each
+    mod ancestor's overlay then its own (`check` with `wanted`), whether or
+    not the build wrote one: a mod layer with groups in scope must have one.
+    A set head's run judges its set's alone; core's run judges core's
+    (plan/261126-1044/FU9)."""
     layout = tree()
-    if layout.errata_plugin(layer) is None:
+    root = layout.translation(layer)
+    if layout.errata_plugin(root) is None:
         return Result([], 0, 0)
-    root = layout.layer(layer).id
     path = gen.plugin_json(root)
     if not path.is_file():
         return Result([Found('read', str(path.relative_to(layout.root)),
                              'missing: the errata build writes it')], 0, 0)
     try:
-        made = gen.plan(gen.read(layout.path(layer, 'errata')), layout.plugin_dirs(layer))
-        keep = gen.read_keep(layout.place(layer, 'errata-keep'))
+        made = gen.plan(gen.read(layout.path(root, 'errata')), layout.plugin_dirs(root))
+        keep = gen.read_keep(layout.place(root, 'errata-keep'))
     except gen.ErrataError as error:
         return Result([Found('read', 'errata', str(error))], 0, 0)
     core = json.loads(path.read_text(encoding='utf-8'))
     wanted = {key for key, _rec in gen.keyed(core)}
     out = Result([], 0, 0)
-    jobs: list[tuple[str, list[Record], gen.ModPlugins, set[gen.Key] | None]] = [
-        (root, core, [], None)]
+    jobs: list[tuple[str, list[Record], gen.ModPlugins, set[gen.Key] | None]] = \
+        [(root, core, [], None)] if layout.layer(layer).id == root else []
     loaded: dict[str, list[Record]] = {}
-    for item in layout.below(layer):
+    for item in layout.errata_set(layer):
         if item.mod is None:
             continue
         try:

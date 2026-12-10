@@ -97,14 +97,27 @@ def with_mods(layout: Tree, layer: str, mods: list[str], data: str) -> tuple[Pat
             *content(layout, base), *(mod_plugin(layout, m) for m in line))
 
 
+def errata_run(layout: Tree, layer: str) -> bool:
+    """Whether the layer's run builds and judges erratas
+    (tools/layout.py#Tree.errata_set), so its checks judge the erratas'
+    build (`with_erratas`): the root's, and the head's of a set outside the
+    bundle's (plan/261126-1044/FU9), when the root keeps an errata log."""
+    item = layout.layer(layer)
+    return bool(layout.errata_plugin(layout.root_id)) and (
+        item.id == layout.root_id or (item.mod is not None and layout.head(item.id) == item.id))
+
+
 def with_erratas(layout: Tree, layer: str, data: str) -> tuple[Path, ...]:
     """The whole set as its notes load it (plan/261111-1730/D2, D3): the
-    English masters, each English mod, the layer's plugins and its errata,
-    then each mod layer of its set's plugin and its errata, in its install's
-    order (tools/layout.py#Tree.shipped, tools/layout.py#Tree.below)."""
-    mods = [m.id for m in layout.below(layer)]
-    return (*masters(layout, layer, data), *(english_mod(layout, m) for m in mods),
-            *(layout.out(item) / name for item in [layout.layer(layer).id, *mods]
+    English masters, each English mod, the translation layer's plugins and
+    its errata, then each mod layer of the errata set's plugin and its
+    errata, in its install's order (tools/layout.py#Tree.shipped,
+    tools/layout.py#Tree.errata_set): a translation layer's set below it, or
+    a set head's set on its translation layer (plan/261126-1044/FU9)."""
+    base = layout.translation(layer)
+    mods = [m.id for m in layout.errata_set(layer)]
+    return (*masters(layout, base, data), *(english_mod(layout, m) for m in mods),
+            *(layout.out(item) / name for item in [base, *mods]
               for name in layout.shipped(item)))
 
 

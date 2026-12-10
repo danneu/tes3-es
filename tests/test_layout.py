@@ -166,6 +166,39 @@ class LayoutTest(unittest.TestCase):
             self.assertEqual([item.id for item in tree.installed(name)],
                              ['pfp', 'ab', 'zz', 'td', 'tr', 'ed'])
 
+    def test_a_rider_rides_a_mod_layer_with_a_folder_outside_the_bundle(self) -> None:
+        # plan/261126-1044/D2, D13: Factions ships in Mainland's folder,
+        # switched off; the bundle places the root's riders alone.
+        core, pfp = Declared('core'), Declared('pfp', 'core', mod='P.esm')
+        td = Declared('td', 'core', mod='T.esm', bundle=False)
+        tr = Declared('tr', 'td', mod='R.esm')
+        tree = self.tree(core, pfp, td, tr, Declared('fac', 'tr', mod='F.esp', in_parent=True))
+        self.assertEqual(tree.layer('fac').release, tree.layer('tr').release)
+        self.assertEqual([item.id for item in tree.riders('tr')], ['fac'])
+        self.assertEqual([item.id for item in tree.released()], ['core', 'td', 'tr', 'pfp'])
+        self.assertEqual([item.id for item in tree.installed('fac')], ['pfp', 'td', 'tr', 'fac'])
+        cases = [
+            [core, pfp, Declared('pr', 'pfp', mod='R.esp', in_parent=True)],
+            [core, pfp, td, Declared('tr', 'td', mod='R.esm', in_parent=True),
+             Declared('fac', 'tr', mod='F.esp', in_parent=True)],
+        ]
+        for declared in cases:
+            with self.subTest(declared=declared[-1]), self.assertRaisesRegex(
+                    layout.LayoutError, 'in_parent needs a translation layer, or a mod layer'):
+                self.tree(*declared)
+
+    def test_a_layer_builds_the_erratas_of_its_set_when_it_heads_one(self) -> None:
+        # plan/261126-1044/FU9: core's run builds the bundle's, a set head's
+        # its own set's, and no other layer's run builds any.
+        tree = self.tree(Declared('core'), Declared('pfp', 'core', mod='P.esm'),
+                         Declared('td', 'core', mod='T.esm', bundle=False),
+                         Declared('tr', 'td', mod='R.esm'),
+                         Declared('fac', 'tr', mod='F.esp', in_parent=True))
+        self.assertEqual({name: [item.id for item in tree.errata_set(name)]
+                          for name in ('core', 'pfp', 'td', 'tr', 'fac')},
+                         {'core': ['pfp'], 'pfp': [], 'td': ['td', 'tr', 'fac'], 'tr': [],
+                          'fac': []})
+
     def test_no_layer_the_bundle_lists_earlier_loads_after_a_rider(self) -> None:
         core, pfp = Declared('core'), Declared('pfp', 'core', mod='P.esm')
         ab = Declared('ab', 'core', mod='A.esp', in_parent=True)

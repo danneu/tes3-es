@@ -1,0 +1,139 @@
+Tamriel_Data en español, para tes3-es
+Versión @VERSION@ (para Tamriel_Data @MOD_VERSION:tamriel-data@, del equipo de Tamriel_Data)
+
+QUÉ ES
+
+La versión en español de Tamriel_Data @MOD_VERSION:tamriel-data@ para tes3-es, la traducción de
+Morrowind para OpenMW. Tamriel_Data reúne los objetos, criaturas, libros,
+hechizos y diálogos que usan Tamriel Rebuilt y otros mods de provincias.
+Todo lo que el mod muestra en pantalla sale en español, con los textos de
+tes3-es. Las frases con voz del mod se oyen en inglés.
+
+Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya instalado
+y Tamriel_Data @MOD_VERSION:tamriel-data@ en inglés, descargado e instalado. Este zip trae:
+
+- Tamriel_Data (es).esp, que se carga encima del mod en inglés y pone sus
+  textos en español;
+- Tamriel_Data - correcciones extra (es).esp (ver CORRECCIONES EXTRA);
+- Tamriel_Data (es).omwscripts, un aviso en el menú principal (ver EL
+  AVISO);
+- los textos en español de los scripts Lua del mod (carpeta l10n).
+
+El mod en inglés se queda instalado: sus mallas, texturas, sonidos y
+scripts salen de esa descarga.
+
+Este archivo está hecho para Tamriel_Data @MOD_VERSION:tamriel-data@. Con otra versión del mod
+en inglés, OpenMW arranca igual, pero puede faltar diálogo y quedar texto
+en inglés. El aviso del menú principal te lo dice.
+
+TAMRIEL REBUILT
+
+¿Usas Tamriel Rebuilt (TR_Mainland.esm)? Instala también su versión en
+español, tamriel-rebuilt-es, hecha para Tamriel Rebuilt
+@MOD_VERSION:tamriel-rebuilt@. Es el archivo opcional "TR_Mainland (es)" de la página de
+tes3-es en Nexus Mods y trae su propio LEEME. Sin ella, Tamriel Rebuilt
+pierde líneas de diálogo y sale en inglés.
+
+INSTALACIÓN
+
+1. Instala Tamriel_Data @MOD_VERSION:tamriel-data@ en inglés como dice su autor y déjalo
+   activado: sus líneas content=Tamriel_Data.esm y
+   content=Tamriel_Data.omwscripts se quedan en tu openmw.cfg.
+
+2. Descomprime el zip en cualquier lugar. Se crea la carpeta
+   tamriel-data-es.
+
+3. Abre el lanzador de OpenMW. En la pestaña "Data Directories", pulsa
+   "Append" y elige la carpeta tamriel-data-es.
+
+4. En la pestaña "Content Files", marca
+   "Tamriel_Data - correcciones extra (es).esp" y
+   "Tamriel_Data (es).omwscripts". "Tamriel_Data (es).esp" se marca solo.
+
+5. ¿Usas también Expansion Delay en español? Arrastra
+   "Expansion Delay (es).esp" debajo de los archivos de Tamriel_Data y de
+   Tamriel Rebuilt en español. Los archivos de Patch for Purists en
+   español y los plugins oficiales en español, como
+   "adamantiumarmor (es).esp", se quedan encima de los de Tamriel_Data.
+
+6. Inicia OpenMW.
+
+INSTALACIÓN MANUAL (AVANZADO)
+
+Si prefieres editar openmw.cfg a mano, haz esto en vez de los pasos 3 a
+5. Usa una sola de las dos formas: si un archivo queda dos veces, OpenMW
+no arranca.
+
+1. Abre pegar-en-openmw.cfg (está dentro de la carpeta tamriel-data-es),
+   copia todo su contenido y pégalo al final de tu openmw.cfg, después del
+   bloque de tes3-es y de los bloques de los otros mods en español que
+   uses.
+
+2. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+   ruta completa de la carpeta tamriel-data-es, entre comillas.
+
+3. El bloque de tamriel-rebuilt-es va después de este.
+
+4. ¿Usas también Expansion Delay en español? Mueve su línea
+   content=Expansion Delay (es).esp debajo de las líneas de este bloque y
+   de las de tamriel-rebuilt-es. Las líneas de los plugins oficiales en
+   español se quedan encima de este bloque.
+
+5. Guarda openmw.cfg. Si falta el mod en inglés, o si el bloque de
+   tamriel-data-es queda antes de las líneas de tes3-es o antes de la
+   línea content=Tamriel_Data.esm, OpenMW se niega a arrancar y dice qué
+   archivo falta o está fuera de orden.
+
+EL AVISO
+
+Tamriel_Data (es).omwscripts muestra un aviso en el menú principal de
+OpenMW si algo no encaja:
+
+- un archivo en inglés de Tamriel_Data o de Tamriel Rebuilt no es la
+  versión para la que se hizo la traducción;
+- un plugin en inglés de los dos mods está activado sin su archivo en
+  español;
+- los archivos en español no cargan en el orden de este LEEME.
+
+El aviso dice qué archivo es y qué hacer. Si no sale ninguno, todo está
+en su sitio.
+
+Los textos de los scripts Lua del mod, y los del aviso, salen en español
+si en las opciones de OpenMW elegiste "Spanish" en "Primary Language",
+como dice el LEEME de tes3-es.
+
+CORRECCIONES EXTRA
+
+Tamriel_Data - correcciones extra (es).esp lleva a los registros del mod
+las correcciones extra de tes3-es, los arreglos de errores del juego
+original que trae Morrowind - correcciones extra (es).esp: donde el mod ya
+arregló un error a su manera, se mantiene su arreglo. Se carga justo
+después de Tamriel_Data (es).esp; el bloque ya lo pone ahí.
+
+Si prefieres jugar sin ellas, borra de tu openmw.cfg todas las líneas
+content= que terminan en "correcciones extra (es).esp", la de tes3-es y
+la de cada mod, o desmarca la de tes3-es en el lanzador de OpenMW: esta
+no se carga sin ella.
+
+CRÉDITOS
+
+Tamriel_Data es obra del equipo de Tamriel_Data, que lo mantiene para
+Tamriel Rebuilt, Project Tamriel y otros mods de provincias:
+  https://www.nexusmods.com/morrowind/mods/44537
+Todo lo que el mod hace es trabajo suyo; esta versión solo cambia sus
+textos por los de tes3-es.
+
+ACTUALIZAR Y DESINSTALAR
+
+El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
+borra la carpeta tamriel-data-es y descomprime la nueva en el mismo
+lugar. Si actualizas también el mod en inglés, usa la versión que nombra
+el nuevo LEEME.txt.
+
+Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
+será la tuya) y después la carpeta tamriel-data-es:
+
+@LINES@
+
+Sin esta carpeta, tamriel-rebuilt-es no arranca: desinstálalo también. El
+mod en inglés se queda como estaba.

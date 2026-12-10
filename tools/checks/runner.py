@@ -221,6 +221,17 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # engine does not fold (tools/checks/id_case.py).
         ID_CASE: ['python3', '-m', 'tools.checks.id_case', '--layer', layer],
     }
+    layout = tree()
+    if layer in layout.layers and layout.layer(layer).mod is not None \
+            and layout.head(layer) == layer and layout.errata_plugin(layout.root_id):
+        # The head of a set outside the bundle's builds its set's erratas and
+        # judges them, as core's run does the bundle's (plan/261126-1044/FU9);
+        # its `script-compile` and `merge-order` judge their build too.
+        checks.update({
+            ERRATA_BUILD: ['python3', '-m', 'tools.build.errata', 'build', '--layer', layer],
+            ERRATA_BASE: ['python3', '-m', 'tools.checks.errata_base', '--layer', layer],
+            AUDIENCE: ['python3', '-m', 'tools.checks.audience', '--layer', layer],
+        })
     return {f'{layer}{SEP}{name}': command for name, command in checks.items()}
 
 
@@ -318,7 +329,11 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     Only the jobs of this run count."""
     layer, sep, base = name.rpartition(SEP)
     parent = mod_parent(tree(), layer) if sep else None
-    if name == ERRATA_BUILD:
+    # The errata build of this check's run: core's, or a set head's
+    # (plan/261126-1044/FU9).
+    head = set_head(layer) if sep else ''
+    errata_build = f'{head}{SEP}{ERRATA_BUILD}' if head else ERRATA_BUILD
+    if base == ERRATA_BUILD:
         # Core's build first, which clears its out folder's plugins, then
         # every mod build and pack of the run, whose records and plugins
         # it reads (DEC-0534).
@@ -326,8 +341,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
                                               and base_name(job) in ('build', PACK)))
     elif name == 'errata':
         wanted = ('align', ERRATA_BUILD)
-    elif name in (ERRATA_BASE, AUDIENCE):
-        wanted = (ERRATA_BUILD,)
+    elif base in (ERRATA_BASE, AUDIENCE):
+        wanted = (errata_build,)
     elif name in (SCRIPT_COMPILE, MERGE_ORDER):
         wanted = ('align', 'build', ERRATA_BUILD)
     elif name in ('speaker-sex', LINK_ORACLE):
@@ -352,6 +367,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             wanted += tuple(f'{each}{SEP}{PACK}' for each in mods)
         if base == LINK_ORACLE:
             wanted += ('build',)
+        if base in (SCRIPT_COMPILE, MERGE_ORDER) and set_head(layer) == layer:
+            # A set head's judges its set's erratas' build too.
+            wanted += (errata_build,)
         if base in ('load-order', 'layer-clash'):
             layout = tree()
             others = installed_reads(layout, layer) if layer in layout.layers else []
@@ -359,8 +377,19 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             if base == 'load-order':
                 # It replays the erratas in their places
                 # (tools/checks/load_order.py#errata_replays).
-                wanted += (ERRATA_BUILD,)
+                wanted += (errata_build,)
     return tuple(job for job in wanted if job in active and job != name)
+
+
+def set_head(layer: str) -> str:
+    """The head of a mod layer's set outside the bundle's, whose run builds
+    its erratas (tools/layout.py#Tree.errata_set), or '' for any other
+    layer and for a name that is no layer (a test's stand-in)."""
+    layout = tree()
+    if layer not in layout.layers:
+        return ''
+    top = layout.head(layer)
+    return '' if top == layout.root_id else top
 
 
 def layer_commands(layer: str) -> dict[str, list[str]]:
@@ -2080,12 +2109,17 @@ def declared_outputs(layout: Tree, layer: str, name: str) -> set[str]:
     if own and check == PACK:
         plugin = layout.layer(own).mod
         return {str(layout.out(own) / plugin)} if plugin else set()
+    if check == ERRATA_BUILD:
+        # Core's run's, or a set head's, which writes core's and the
+        # bundle's too (tools/build/errata.py#errata_layers,
+        # plan/261126-1044/FU9).
+        base = layout.translation(own or layer)
+        return {str(layout.out(item.id) / f'{stem}.esp')
+                for item in [layout.layer(base), *layout.below(base),
+                             *layout.errata_set(own or layer)]
+                if (stem := layout.errata_plugin(item.id)) is not None}
     if own:
         return set()
-    if check == ERRATA_BUILD:
-        return {str(layout.out(item.id) / f'{stem}.esp')
-                for item in [layout.layer(layer), *layout.below(layer)]
-                if (stem := layout.errata_plugin(item.id)) is not None}
     if check == 'align':
         return {str(layout.english(master)) for master in layout.masters(layer)}
     if check != 'build':

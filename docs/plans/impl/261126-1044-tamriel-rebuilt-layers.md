@@ -424,12 +424,13 @@ release folder names may change before the first draft.
   that breaks a TR draft's build or check shows only in `just check
   tamriel-data`. Decide, once C7's drafts land, whether precommit also runs
   each head's set, weighed against PO9 (`tools/checks/runner.py#commands_for`).
-- FU9. Nothing builds or judges the errata of a set outside the bundle's:
+- [x] FU9. Nothing builds or judges the errata of a set outside the bundle's:
   `errata-build`, `errata-base`, `audience` and the erratas' builds in
   `script-compile` and `merge-order` run only in core's run, which now reads
   the bundle's set (`tools/build/errata.py#build`,
   `tools/checks/runner.py#layer_commands`). The head's run needs them for
-  TR before C24's release folders; C24 owns it (its sub-bullet).
+  TR before C24's release folders; C24 owns it (its sub-bullet). Done in
+  C24 (TOOL-0776).
 - FU10. `audience` builds a mod layer's install as the layers it loads
   after plus itself, so a layer on a mod parent (Mainland on TD) is heard
   without its ancestors' plugins (`tools/checks/audience.py#builds_of`,
@@ -591,7 +592,7 @@ release folder names may change before the first draft.
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [x] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
 - [x] C23. feat(mods): warn in game on a wrong TR pin, partner or order
-- [ ] C24. feat(release): release folders for Tamriel_Data and Mainland
+- [x] C24. feat(release): release folders for Tamriel_Data and Mainland
   - Also gives the TR head's run the errata build and the checks that
     judge it (FU9): since C5 core's run builds and judges the bundle's set's
     erratas alone, so a TR zip would ship none.
@@ -1156,3 +1157,39 @@ release folder names may change before the first draft.
   Mainland, one on English Factions without its Spanish, and one on
   Expansion Delay's plugin above TD's; it proves nothing about the engine,
   which PO10 does.
+- C24. Factions rides in Mainland's folder as an `in_parent` layer
+  (TOOL-0776): the layout lets a rider sit on a mod layer with a folder of
+  its own outside the bundle's set, never on a bundle mod layer, whose
+  riders the bundle's block would not place, nor on a rider. The folder
+  copies it switched off by `tools/build/release.py#copy_riders`, as core's
+  folder does, under a comment that names it a module, not an official
+  plugin. Rejected: a Factions folder of its own, which D13 rules out.
+- C24. The head's run (`just check tamriel-data`) holds
+  `tamriel-data:errata-build`, `:errata-base` and `:audience`, and its
+  `script-compile` and `merge-order` add the build of core with the set and
+  each errata (`tools/checks/inspector.py#with_erratas`). The build writes
+  the members' erratas, core's, which they master, and the bundle's, which
+  the run's `load-order` replays in the whole install: without them a
+  fresh checkout's run judged Factions' install without PfP's errata
+  (25,039 findings). Core's and the bundle's are rewritten only when their
+  JSON changed, so core's stored results stay warm, and no keep row is
+  judged stale there, since core's run sees the bundle's. `audience` keys
+  the lines the set's plugins and erratas define, so core's findings are
+  not judged twice, and builds each member on its mod ancestors (FU10's
+  gap stays for core's run). The set's errata build holds the set on core
+  alone, not the bundle's layers: each errata is judged on its own chain,
+  and the TR run does not pack the bundle's layers. Rejected: the TR
+  erratas in core's run, which C5 keeps out of it.
+- C24. On real data (2026-12-10) TD carries 4 lines of core's errata (2
+  rows no-op), Mainland and Factions none: `python3 -m tools.build.errata
+  build --layer tamriel-data` writes `Tamriel_Data - correcciones extra
+  (es).esp`, and a second run leaves core's errata files untouched (same
+  mtime). `errata-base` 0 problems on 4 records; `audience` 0 problems over
+  8 builds and 84,814 lines. The guard's order still leaves the erratas
+  out (C23); each errata masters what it follows, and FU7 stays open.
+- C24. The notes: TD's name the `.omwscripts`, its errata, Mainland's file
+  (AR2), the warning, and FU26's order: Patch for Purists' files and the
+  official plugins stay above the TR files, Expansion Delay's line moves
+  below them. Mainland's cite the readme's title (E1), a test holding it to
+  the pinned readme, and list Factions at `@OPTIONAL@` (AR5). They say
+  nothing of the Firemoth remover until PO6 proves its order (D4).

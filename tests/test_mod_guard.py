@@ -157,6 +157,35 @@ class GuardTests(unittest.TestCase):
         mod_release.assemble(self.tree, 'tr', self.root / 'tr-folder')
         self.assertFalse((self.root / 'tr-folder' / 'scripts').exists())
 
+    def test_a_members_folder_ships_its_rider_switched_off(self) -> None:
+        # plan/261126-1044/D13: Factions in Mainland's folder, its line
+        # commented out after the live ones and listed where the notes say;
+        # a draft rider ships nothing.
+        layout.write_layer(self.root, 'fac', 'tr', [], [], mod='F.esp', in_parent=True)
+        self.tree = tree = layout.Tree(self.root)
+        self.pin('fac', plugin(b'F v1', 1))
+        write(tree.out('tr') / 'R (es).esp', 'x')
+        write(tree.out('fac') / 'F (es).esp', 'f')
+        write(tree.place('tr', 'leeme'), 'tr\n@OPTIONAL@\n')
+        folder = self.root / 'tr-folder'
+        mod_release.assemble(tree, 'tr', folder)
+        self.assertEqual((folder / 'F (es).esp').read_text(), 'f')
+        block = (folder / 'pegar-en-openmw.cfg').read_text().splitlines()
+        self.assertEqual(block[block.index('content=R (es).esp') + 1:-1],
+                         [mod_release.MODULE_NOTE, '#content=F (es).esp'])
+        self.assertEqual((folder / 'LEEME.txt').read_text(), 'tr\n  F.esp: content=F (es).esp\n')
+        # Notes that would not list it are refused.
+        write(tree.place('tr', 'leeme'), 'tr\n')
+        with self.assertRaisesRegex(ValueError, 'the notes need @OPTIONAL@'):
+            mod_release.assemble(tree, 'tr', self.root / 'tr-again')
+        layout.write_layer(self.root, 'fac', 'tr', [], [], mod='F.esp', in_parent=True,
+                           draft=True)
+        tree = layout.Tree(self.root)
+        folder = self.root / 'tr-draft'
+        mod_release.assemble(tree, 'tr', folder)
+        self.assertFalse((folder / 'F (es).esp').exists())
+        self.assertNotIn('F (es)', (folder / 'pegar-en-openmw.cfg').read_text())
+
     def test_play_loads_the_warning_written_afresh(self) -> None:
         out = self.root / 'profile'
         write(self.tree.place('core', 'ini-built'), '')

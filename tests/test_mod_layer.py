@@ -2749,6 +2749,42 @@ class RunnerTests(Fixture):
         self.assertEqual([build.origins for build in script_compile.builds(
             self.tree, 'core', str(self.root))], [('core',), ('core', 'ed')])
 
+    def test_a_head_run_builds_and_judges_its_sets_erratas(self) -> None:
+        # plan/261126-1044/FU9: core's run builds the bundle's erratas alone,
+        # so the head's run builds its set's, and core's, which they master.
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        self.assertNotIn('td:errata-build', runner.commands_for('td'))
+        write(self.tree.place('core', 'errata'), '')
+        active = runner.commands_for('td')
+        jobs = [runner.ERRATA_BUILD, runner.ERRATA_BASE, runner.AUDIENCE]
+        self.assertLessEqual({f'td{runner.SEP}{job}' for job in jobs}, set(active))
+        self.assertFalse([name for name in active if runner.base_name(name) in jobs
+                          and not name.startswith('td' + runner.SEP)])
+        self.assertEqual(active['td:errata-build'][-2:], ['--layer', 'td'])
+        built = set(runner.after_of('td:errata-build', active))
+        self.assertLessEqual({'build', 'td:build', 'td:pack', 'tr:build', 'tr:pack'}, built)
+        for name in ('td:errata-base', 'td:audience', 'td:merge-order', 'td:script-compile',
+                     'td:load-order', 'tr:load-order'):
+            with self.subTest(name=name):
+                self.assertIn('td:errata-build', runner.after_of(name, active))
+        # A member's own builds hold no errata.
+        self.assertNotIn('td:errata-build', runner.after_of('tr:merge-order', active))
+        self.assertEqual([item.id for item in self.tree.errata_set('td')], ['td', 'tr'])
+        for name in ('td', 'tr', 'ed'):
+            write(generate.built_json(self.tree, name), '[]')
+        self.assertEqual([name for name, _records in errata.mod_plugins('td')], ['td', 'tr'])
+        # It writes the bundle's too, which its load-order replays.
+        self.assertEqual({Path(p).parent.name for p in runner.declared_outputs(
+            self.tree, 'td', 'td:errata-build')}, {'core', 'ed', 'td', 'tr'})
+        self.assertEqual([item.id for item in errata.errata_layers(self.tree, 'td')],
+                         ['ed', 'td', 'tr'])
+        self.assertEqual([item.id for item in errata.errata_layers(self.tree, 'core')], ['ed'])
+        # A member that heads nothing has no errata build of its own.
+        with contextlib.redirect_stderr(io.StringIO()) as said:
+            self.assertEqual(errata.build('tr'), 1)
+        self.assertIn('heads no set', said.getvalue())
+
     def test_a_line_outside_the_bundles_set_is_heard_among_its_own_builds(self) -> None:
         # plan/261126-1044/D13: `just ctx` and a batch item still show who
         # hears a TR line; a bundle layer's lines never see a TR build.

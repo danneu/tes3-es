@@ -17,7 +17,11 @@ and the layer's Spanish catalogs for its mod's Lua contexts, the tracked
 files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11). The head of
 a set outside the bundle's also ships its set's in-game warning, an OpenMW
 Lua menu script, whose `.omwscripts` file its block loads after its
-plugins (tools/mods/guard.py, plan/261126-1044/D13).
+plugins (tools/mods/guard.py, plan/261126-1044/D13). A mod layer of such a
+set that ships inside its parent's folder (`[mod] in_parent`) is copied
+switched off, as core's riders are: its content= lines commented out in
+the block, and listed where the notes say `@OPTIONAL@`
+(tools/build/release.py#copy_riders, plan/261126-1044/D13).
 It ships no ini text, font or other assets: those are core's. A plugin
 that would do nothing ships nowhere (`shipped`, plan/261113-0850/D13).
 `just release` checks, assembles, records and zips it
@@ -59,23 +63,29 @@ def pasted(name: str, plugins: list[str], more: list[str] | None = None) -> list
             *(more or [])]
 
 
-# The comment over a paste block's commented-out lines (`commented`).
+# The comment over a paste block's commented-out lines (`commented`): core's
+# riders are Bethesda's official plugins; a mod layer's are its English
+# mod's optional modules, as Tamriel Rebuilt's readme calls TR_Factions.
 OPTIONAL_NOTE = ('# Plugins oficiales: si tienes uno activado en inglés, quita el # de su '
                  'línea.')
+MODULE_NOTE = ('# Módulos opcionales: si tienes uno activado en inglés, quita el # de su '
+               'línea.')
 
 
-def commented(riders: list[tuple[str, list[str]]], below: list[str] | None = None) -> list[str]:
+def commented(riders: list[tuple[str, list[str]]], below: list[str] | None = None,
+              note: str = OPTIONAL_NOTE) -> list[str]:
     """The paste block's lines for the plugins that ship inside a folder
-    switched off (tools/build/release.py#copy_riders): a comment, then each
-    file's content= line commented out. None for no such plugin. `below`
-    names the English mods whose zips' lines those plugins load below
-    (tools/build/release.py#riders_below), which a second comment says."""
+    switched off (tools/build/release.py#copy_riders): the comment `note`,
+    then each file's content= line commented out. None for no such plugin.
+    `below` names the English mods whose zips' lines those plugins load
+    below (tools/build/release.py#riders_below), which a second comment
+    says."""
     lines = [f'#content={plugin}' for _, plugins in riders for plugin in plugins]
     if not lines:
         return []
     moved = [f'# Si usas {either(below)} en español, mueve estas líneas debajo de las suyas.'] \
         if below else []
-    return [OPTIONAL_NOTE, *moved, *lines]
+    return [note, *moved, *lines]
 
 
 def either(names: list[str]) -> str:
@@ -141,10 +151,11 @@ def fill(layout: Tree, notes: str, version: str, lines: list[str] | None = None,
     return filled
 
 
-def block(name: str, version: str, plugins: list[str], parent: str, mod: str) -> str:
+def block(name: str, version: str, plugins: list[str], parent: str, mod: str,
+          riders: list[tuple[str, list[str]]] | None = None) -> str:
     """The lines a player pastes at the end of openmw.cfg, loading `plugins`
-    in order; `mod` is the English mod they are built for, with its version
-    (`english`)."""
+    in order, then each file of `riders` commented out (`commented`); `mod`
+    is the English mod they are built for, with its version (`english`)."""
     return '\n'.join([
         f'# --- {name}: inicio ---',
         f'# {name} {version}: {mod} en español, para {parent}. Instrucciones en LEEME.txt.',
@@ -152,6 +163,7 @@ def block(name: str, version: str, plugins: list[str], parent: str, mod: str) ->
         f'# y cambia la ruta de data= por la ruta completa de la carpeta {name}.',
         f'data="/ruta/completa/a/{name}"',
         *(f'content={plugin}' for plugin in plugins),
+        *commented(riders or [], note=MODULE_NOTE),
         f'# --- {name}: fin ---',
     ]) + '\n'
 
@@ -205,22 +217,29 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
             raise ValueError(f'{built.relative_to(layout.root)} is missing; build it first')
     folder.mkdir(parents=True)
     # Imported here: tools/build/release.py imports this module.
-    from tools.build.release import copy_companions
+    from tools.build.release import copy_companions, copy_riders
     for plugin in plugins:
         shutil.copyfile(layout.out(item.id) / plugin, folder / plugin)
         copy_companions(layout, item.id, plugin, folder)
     content = plugins + ([guard.omwscripts(layout, item.id)]
                          if guard.ships(layout, item.id) else [])
+    copy_audio(layout, item.id, folder)
+    copy_l10n(layout, item.id, folder)
+    # The mod layers that ship inside this folder, switched off, as
+    # Tamriel Rebuilt's Factions ships in Mainland's (plan/261126-1044/D13).
+    riders = copy_riders(layout, item.id, folder)
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
+    if riders and '@OPTIONAL@' not in notes:
+        raise ValueError(f'{layout.place(item.id, "leeme").relative_to(layout.root)}: the notes '
+                         'need @OPTIONAL@, which lists the plugins the folder ships switched off')
     (folder / 'LEEME.txt').write_text(
-        fill(layout, notes, item.version, pasted(item.release, content)), encoding='utf-8')
+        fill(layout, notes, item.version, pasted(item.release, content), optional(riders)),
+        encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
         block(item.release, item.version, content, layout.layer(item.parent).release,
-              english(layout, item.id)),
+              english(layout, item.id), riders),
         encoding='utf-8')
-    copy_audio(layout, item.id, folder)
-    copy_l10n(layout, item.id, folder)
     if guard.ships(layout, item.id):
         guard.write(layout, item.id, folder)
 

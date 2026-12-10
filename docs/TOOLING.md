@@ -2596,3 +2596,11 @@ Rule: the head of a set outside the bundle's ships an OpenMW Lua menu script (`t
 Why: plan/261126-1044/Q1, Q7, Q8. TR 26.11.01's and 26.11.19's Mainland differ only in header text.
 
 Rejected: a record value as marker, which the overlay restates; hashing whole plugins in Lua (Mainland is 245 MB).
+
+## TOOL-0776. A set head's run builds its set's erratas; a rider may ride a mod layer outside the bundle (2026-12-10, extends TOOL-0647, TOOL-0620)
+
+Rule: the head of a set outside the bundle's builds its members' erratas, and core's and the bundle's, which its `load-order` replays; those are rewritten only when they change (`tools/build/errata.py#errata_layers`). Its run judges them: `errata-base`, `audience` on core and each member with its mod ancestors, and its `script-compile` and `merge-order` on the set's errata build. An `in_parent` layer may sit on such a set's mod layer: it ships switched off in that folder, listed where the notes say `@OPTIONAL@` (`tools/mods/release.py#assemble`).
+
+Why: plan/261126-1044/FU9, D13. Core's run saw the bundle's erratas alone, so a TR zip shipped none.
+
+Rejected: TR erratas in core's run, which C5 keeps out; a Factions folder of its own.

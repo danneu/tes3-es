@@ -1,0 +1,110 @@
+Tamriel Rebuilt en español, para tes3-es
+Versión @VERSION@ (para Tamriel Rebuilt @MOD_VERSION:tamriel-rebuilt@, del equipo de Tamriel Rebuilt)
+
+QUÉ ES
+
+La versión en español de Tamriel Rebuilt @MOD_VERSION:tamriel-rebuilt@ para tes3-es, la traducción
+de Morrowind para OpenMW. Su TR_Readme.txt la llama "BUILD 26.11.19
+(Poison Song Patch 3)". Tamriel Rebuilt añade el continente de Morrowind:
+ciudades, misiones, personajes y libros. Todo lo que el mod muestra en
+pantalla sale en español, con los textos de tes3-es. Las frases con voz
+del mod se oyen en inglés.
+
+Necesitas OpenMW con Morrowind, Tribunal y Bloodmoon, tes3-es ya
+instalado, Tamriel_Data en español (el archivo opcional
+"Tamriel_Data (es)", carpeta tamriel-data-es) ya instalado y
+Tamriel Rebuilt @MOD_VERSION:tamriel-rebuilt@ en inglés, descargado e instalado. Este zip trae
+el archivo TR_Mainland (es).esp, que se carga encima del mod en inglés y
+pone sus textos en español, y apagado, TR_Factions (es).esp, para su
+módulo opcional (ver MÓDULO OPCIONAL). El mod en inglés se queda
+instalado: sus mallas, texturas, sonidos y scripts salen de esa descarga.
+
+Este archivo está hecho para Tamriel Rebuilt @MOD_VERSION:tamriel-rebuilt@. Con otra versión del
+mod en inglés, OpenMW arranca igual, pero puede faltar diálogo y quedar
+texto en inglés. El aviso de tamriel-data-es te lo dice en el menú
+principal.
+
+INSTALACIÓN
+
+1. Instala Tamriel Rebuilt @MOD_VERSION:tamriel-rebuilt@ en inglés como dice su TR_Readme.txt y
+   déjalo activado: sus líneas content=TR_Mainland.esm y
+   content=tamrielrebuilt.omwscripts se quedan en tu openmw.cfg.
+
+2. Descomprime el zip en cualquier lugar. Se crea la carpeta
+   tamriel-rebuilt-es.
+
+3. Abre el lanzador de OpenMW. En la pestaña "Data Directories", pulsa
+   "Append" y elige la carpeta tamriel-rebuilt-es. Tiene que quedar debajo
+   de tamriel-data-es.
+
+4. En la pestaña "Content Files", marca "TR_Mainland (es).esp".
+
+5. ¿Tienes activado TR_Factions.esp, el módulo opcional de Tamriel
+   Rebuilt? Marca también "TR_Factions (es).esp". Si no, déjalo sin
+   marcar.
+
+6. ¿Usas también Expansion Delay en español? Arrastra
+   "Expansion Delay (es).esp" debajo de los archivos de Tamriel Rebuilt en
+   español.
+
+7. Inicia OpenMW.
+
+INSTALACIÓN MANUAL (AVANZADO)
+
+Si prefieres editar openmw.cfg a mano, haz esto en vez de los pasos 3 a
+6. Usa una sola de las dos formas: si un archivo queda dos veces, OpenMW
+no arranca.
+
+1. Abre pegar-en-openmw.cfg (está dentro de la carpeta
+   tamriel-rebuilt-es), copia todo su contenido y pégalo al final de tu
+   openmw.cfg, después del bloque de tamriel-data-es.
+
+2. En la línea data= que acabas de pegar, cambia la ruta de ejemplo por la
+   ruta completa de la carpeta tamriel-rebuilt-es, entre comillas.
+
+3. ¿Tienes activado TR_Factions.esp? Quita el # de la línea
+   #content=TR_Factions (es).esp del bloque que pegaste.
+
+4. ¿Usas también Expansion Delay en español? Mueve su línea
+   content=Expansion Delay (es).esp debajo de las líneas de este bloque.
+
+5. Guarda openmw.cfg. Si falta el mod en inglés, o si el bloque de
+   tamriel-rebuilt-es queda antes del de tamriel-data-es o antes de la
+   línea content=TR_Mainland.esm, OpenMW se niega a arrancar y dice qué
+   archivo falta o está fuera de orden.
+
+MÓDULO OPCIONAL
+
+Esta carpeta trae en español el módulo opcional de Tamriel Rebuilt,
+apagado. A la izquierda, el plugin en inglés:
+
+@OPTIONAL@
+
+- ¿Lo tienes activado en inglés? Marca también su archivo (es) en el
+  lanzador, o quita el # de su línea en el bloque que pegaste. Si no,
+  sus temas de conversación y sus líneas salen en inglés.
+- ¿No lo tienes activado en inglés? Deja su archivo (es) sin marcar, o
+  su línea con el #: sin el plugin en inglés, OpenMW no arranca.
+
+CRÉDITOS
+
+Tamriel Rebuilt es obra del equipo de Tamriel Rebuilt:
+  https://www.nexusmods.com/morrowind/mods/42145
+  https://www.tamriel-rebuilt.org
+Todo lo que el mod hace es trabajo suyo; esta versión solo cambia sus
+textos por los de tes3-es.
+
+ACTUALIZAR Y DESINSTALAR
+
+El archivo VERSION de la carpeta dice qué versión tienes. Para actualizar,
+borra la carpeta tamriel-rebuilt-es y descomprime la nueva en el mismo
+lugar. Si actualizas también el mod en inglés, usa la versión que nombra
+el nuevo LEEME.txt, y actualiza tamriel-data-es a la vez.
+
+Para desinstalar, borra estas líneas de tu openmw.cfg (la ruta de data=
+será la tuya), la de TR_Factions (es).esp si la tienes, y después la
+carpeta tamriel-rebuilt-es:
+
+@LINES@
+
+El mod en inglés se queda como estaba.

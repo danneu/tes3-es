@@ -17,7 +17,7 @@ from fixture_layers import Declared, build, isolated_git_env, write
 import mod_fixture as fx
 from tools import layout
 from tools.build import playtest, release
-from tools.mods import source as mod_source
+from tools.mods import guard, source as mod_source
 
 HEADER = '# layer\tversion\tsha256\tnote\n'
 
@@ -821,6 +821,41 @@ class RealOrderTests(unittest.TestCase):
                     notes = tree.path(item.id, 'leeme').read_text(encoding='utf-8')
                     self.assertIn('Si tienes líneas de plugins oficiales en español, muévelas '
                                   'debajo de\n   las de este bloque.', notes)
+
+
+class RealSetNotesTests(unittest.TestCase):
+    """The notes of each folder of a set outside the bundle's against what
+    its block loads and its install's order (plan/261126-1044/C24)."""
+
+    def test_each_folder_of_a_set_tells_its_player_what_the_install_needs(self) -> None:
+        tree = layout.checkout()
+        heads = [item.id for item in tree.mods()
+                 if item.id == tree.head(item.id) and not item.bundle]
+        self.assertTrue(heads)
+        for head in heads:
+            for item in tree.members(head):
+                if item.in_parent:
+                    continue
+                with self.subTest(layer=item.id):
+                    notes = tree.path(item.id, 'leeme').read_text(encoding='utf-8')
+                    # Q7, FU26: the bundle's layers after the set move below it.
+                    for late in tree.late(head):
+                        self.assertIn(f'content={late.overlay}', notes)
+                    # The warning's line, which the block loads (D13, C23).
+                    if guard.ships(tree, item.id):
+                        self.assertIn(f'"{guard.omwscripts(tree, item.id)}"', notes)
+                    # Its switched-off plugins (D13, AR5).
+                    if [rider for rider in tree.members(head)
+                            if rider.in_parent and rider.parent == item.id]:
+                        self.assertIn('@OPTIONAL@\n', notes)
+                    # E1: the title the pinned readme gives its build.
+                    pin = mod_source.pin_of(tree, item.id)
+                    readme = tree.source(item.id) / pin.readme if pin.readme else None
+                    if readme is not None and readme.is_file():
+                        title = next(line for line in readme.read_text(
+                            encoding='utf-8-sig').splitlines() if ':: BUILD ' in line)
+                        cited = ' '.join(notes.split())
+                        self.assertIn(f'"{title.split(":: ", 1)[1]}"', cited)
 
 
 class CleanTreeTests(unittest.TestCase):

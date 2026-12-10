@@ -279,7 +279,10 @@ one, ship in its parent's folder and in the bundle, and each one's `content=` li
 written commented out, after every live one, for the player who has the
 English plugin to uncomment (TOOL-0620).
 A draft one ships nothing, and neither does one whose plugin would do
-nothing: no record, no `.cel` rows and no errata (TOOL-0637).
+nothing: no record, no `.cel` rows and no errata (TOOL-0637). Its parent
+is core, or a mod layer with a folder of its own outside the bundle's set:
+Factions rides in Mainland's folder, and Mainland's notes list it where
+they say `@OPTIONAL@` (TOOL-0776).
 
 A plugin of a mod layer is built for the one English version its pin
 records, so every `LEEME.txt` that names a mod layer writes its version as
@@ -295,7 +298,8 @@ the player keeps each English download, its `data=` line before the
 bundle's and its `content=` line (DEC-0612). A mod layer whose
 `layer.toml` says `[mod] bundle = false` heads a set of its own with the
 layers below it: they get their zips but no place in the bundle, and
-`just check <head>` checks them, not core's run (TOOL-0647). Its
+`just check <head>` checks them, not core's run (TOOL-0647), and builds
+and judges their erratas (TOOL-0776). Its
 `[mod] before` names the bundle's layers that load after the set, as
 Expansion Delay loads after the Tamriel Rebuilt set (TOOL-0655). Such a
 head whose `assets/scripts/` holds the warning's Lua also ships its set's

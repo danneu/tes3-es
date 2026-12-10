@@ -12,7 +12,8 @@ own plugins win:
            every mod layer's plugin and errata in tree order, as the
            bundle loads them (tools/checks/inspector.py#with_erratas). Only
            the records the mod layers' erratas win; core's build judges
-           core's. An errata copies a record's last
+           core's. A set head's run judges its set's the same way, on core
+           and that set alone. An errata copies a record's last
            definition on its chain, so one a mod's build defines is judged
            as that mod's record, against its English; any other as core's.
   a mod    the masters and the English mod; the masters, the English
@@ -56,8 +57,8 @@ from typing import Any
 
 # PROGRAM and InspectError are this check's names too (tests, the cache).
 from tools.checks.inspector import (PROGRAM, InspectError, ascii_fold, content,  # noqa: F401
-                                    english_order, masters, mod_plugin, run, spanish_order,
-                                    with_erratas)
+                                    english_order, errata_run, masters, mod_plugin, run,
+                                    spanish_order, with_erratas)
 from tools.layout import Tree, tree
 
 # A script's key is ('script', id), a result's ('result', topic, info).
@@ -111,19 +112,22 @@ def builds(layout: Tree, layer: str, data: str | None = None) -> list[Build]:
     if item.mod is not None:
         assert item.parent is not None
         plugin = mod_plugin(layout, item.id)
-        return [Build(item.id, spanish_order(layout, item.id, data),
-                      frozenset({str(plugin)}), (item.id,))]
-    english = masters(layout, item.id, data)
-    own = content(layout, item.id)
-    if item.parent is None:
-        own += [layout.out(item.id) / name for name in layout.errata_files(item.id)]
-    out = [Build(item.id, (*english, *own), frozenset(map(str, own)), (item.id,))]
-    if layout.errata_plugin(item.id) and item.parent is None:
-        mods = [m.id for m in layout.below(item.id)]
+        out = [Build(item.id, spanish_order(layout, item.id, data),
+                     frozenset({str(plugin)}), (item.id,))]
+    else:
+        english = masters(layout, item.id, data)
+        own = content(layout, item.id)
+        if item.parent is None:
+            own += [layout.out(item.id) / name for name in layout.errata_files(item.id)]
+        out = [Build(item.id, (*english, *own), frozenset(map(str, own)), (item.id,))]
+    if errata_run(layout, item.id):
+        # The root's run, or a set head's (plan/261126-1044/FU9).
+        base = layout.translation(item.id)
+        mods = [m.id for m in layout.errata_set(item.id)]
         erratas = {str(layout.out(name) / plugin) for name in mods
                    for plugin in layout.errata_files(name)}
         out.append(Build('errata', with_erratas(layout, item.id, data),
-                         frozenset(erratas), (item.id, *mods)))
+                         frozenset(erratas), (base, *mods)))
     return out
 
 

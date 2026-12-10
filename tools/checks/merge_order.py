@@ -9,7 +9,7 @@ For a translation layer's build (the English masters and its plugins), a
 mod layer's (the parent's build with the English mod and the plugin on it,
 which holds each line twice, plan/261111-1152/PO2) and the erratas' (the
 masters, every English mod, core and its errata, every mod layer and its
-errata, as the bundle ships them),
+errata, as the bundle ships them; from a set head's run, its set's),
 the set of topics and
 each topic's live INFO ids, in order, deleted lines dropped, must be the
 same on both sides. Links (prev_id, next_id) are not compared: the order
@@ -40,8 +40,8 @@ import sys
 
 from pathlib import Path
 
-from tools.checks.inspector import (InspectError, ascii_fold, mod_line, run, spanish_order,
-                                    with_erratas)
+from tools.checks.inspector import (InspectError, ascii_fold, errata_run, mod_line, run,
+                                    spanish_order, with_erratas)
 from tools.layout import Tree, tree
 from tools.mods import merge
 
@@ -53,11 +53,11 @@ def builds(layout: Tree, layer: str, data: str) -> list[tuple[str, tuple[Path, .
     """Each build the check compares, by name, with its load order: the
     layer's; on the root layer with an errata log also the whole set with
     each layer's errata (tools/checks/inspector.py#with_erratas), as the
-    bundle ships it (plan/261111-1730/D5)."""
+    bundle ships it (plan/261111-1730/D5), and on the head of a set outside
+    the bundle's its set's (plan/261126-1044/FU9)."""
     out = [(layer, spanish_order(layout, layer, data))]
-    item = layout.layer(layer)
-    if item.mod is None and item.parent is None and layout.errata_plugin(item.id):
-        out.append(('errata', with_erratas(layout, item.id, data)))
+    if errata_run(layout, layer):
+        out.append(('errata', with_erratas(layout, layer, data)))
     return out
 
 
@@ -85,11 +85,12 @@ def errata_files(layout: Tree, layer: str) -> list[merge.File]:
     tools/checks/inspector.py#with_erratas: each errata's JSON
     (tools/build/errata.py#plugin_json) right after its layer's plugins."""
     from tools.build import errata as gen
-    mods = [m.id for m in layout.below(layer)]
-    plain = with_mod_files(layout, layer, mods)
+    base = layout.translation(layer)
+    mods = [m.id for m in layout.errata_set(layer)]
+    plain = with_mod_files(layout, base, mods)
     count = len(plain) - len(mods)
     out = plain[:count]
-    for item, plugins in [(layer, []), *((m, [plain[count + n]]) for n, m in enumerate(mods))]:
+    for item, plugins in [(base, []), *((m, [plain[count + n]]) for n, m in enumerate(mods))]:
         out += plugins
         for name in layout.errata_files(item):
             joined = gen.plugin_json(item)

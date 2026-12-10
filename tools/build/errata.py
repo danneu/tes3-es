@@ -110,7 +110,7 @@ from typing import Any
 
 from tools.build import objects
 from tools.build.objects import MISSING, Missing, get_at, set_at  # noqa: F401 (re-exported)
-from tools.layout import tree
+from tools.layout import Layer, Tree, tree
 from tools.tree import align
 from tools.tree import english as english_dumps
 from tools.tree.fold import engine_fold
@@ -1320,10 +1320,11 @@ ModPlugins = list[tuple[str, list[Record]]]
 
 def mod_plugins(layer: str | None, seen_from: str | None = None,
                 kinds: frozenset[str] | None = None) -> ModPlugins:
-    """The generated plugin of each mod layer of `layer`'s set below it, in
-    load order (tools/layout.py#Tree.below), as its build last wrote it: a
-    layer outside the bundle's set is no input of core's errata
-    (plan/261126-1044/D13). With `seen_from`, a mod layer, those it may
+    """The generated plugin of each mod layer of `layer`'s errata set, in
+    load order (tools/layout.py#Tree.errata_set), as its build last wrote
+    it: a layer outside the bundle's set is no input of core's errata
+    (plan/261126-1044/D13), and a set's head reads its set's
+    (plan/261126-1044/FU9). With `seen_from`, a mod layer, those it may
     load with (tools/layout.py#Tree.installed) instead, and a `seen_from`
     that is a draft is its placed plugin
     (tools/mods/generate.py#Generated.placed): the built one lacks every
@@ -1335,7 +1336,7 @@ def mod_plugins(layer: str | None, seen_from: str | None = None,
     # never reads a mod plugin, and the import costs a tenth of a second.
     from tools.mods.generate import built_json, placed_json
     layout = tree()
-    mods = layout.installed(seen_from) if seen_from else layout.below(layer)
+    mods = layout.installed(seen_from) if seen_from else layout.errata_set(layer)
     paths = {item.id: (placed_json if item.draft and item.id == seen_from
                        else built_json)(layout, item.id) for item in mods}
     missing = [(name, path) for name, path in paths.items() if not path.is_file()]
@@ -2100,28 +2101,34 @@ def on_english(name: str) -> list[Record]:
 def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], list[Problem]]:
     """Each layer's errata, header first, by layer, and the keep rows no
     errata used: core's carries every row on core's chain
-    (plan/261111-1730/D2); each mod layer of its set below
-    (tools/layout.py#Tree.below) that defines a record
+    (plan/261111-1730/D2); each mod layer of the run's errata set
+    (tools/layout.py#Tree.errata_set) that defines a record
     core's carries has its own (plan/261111-1730/D3 and D4), which reads
     its own overlay on its English mod (`on_english`) after each mod
     ancestor's, its English chain (plan/261126-1044/D10), and no other
     mod's (plan/261111-1730/I7). A log the plan refuses any row of is an error.
     Core's result also holds the `pfp` column's judgment (`against_pfp`),
-    on the records PfP's errata reads."""
+    on the records PfP's errata reads. `layer` is a translation layer, whose
+    log it is, or the head of a set outside the bundle's, which reads its
+    translation layer's log (tools/layout.py#Tree.translation), makes the
+    bundle's erratas too (`errata_layers`) and judges no keep row stale:
+    core's run sees every row the bundle's erratas use
+    (plan/261126-1044/FU9)."""
     layout = tree()
-    rows = read(layout.path(layer, 'errata'))
-    dirs, root = layout.plugin_dirs(layer), layout.layer(layer).id
+    base = layout.translation(layer)
+    rows = read(layout.path(base, 'errata'))
+    dirs, root = layout.plugin_dirs(base), base
     made = plan(rows, dirs)
     if made.problems:
         raise Refused(made.problems)
-    keep = read_keep(layout.place(layer, 'errata-keep'))
+    keep = read_keep(layout.place(base, 'errata-keep'))
     core = errata(made, [], dirs, root, keep, stale=False)
     core.rows = rows
-    out = {root: (with_header(errata_header(layer, 0, []), core), core)}
-    stem = layout.errata_plugin(layer)
-    pfp = pfp_layer(layer)
+    out = {root: (with_header(errata_header(base, 0, []), core), core)}
+    stem = layout.errata_plugin(base)
+    pfp = pfp_layer(base) if layout.layer(layer).id == base else None
     loaded: dict[str, list[Record]] = {}
-    for item in layout.below(layer):
+    for item in errata_layers(layout, layer):
         if item.mod is None:
             continue
         loaded[item.id] = records = on_english(item.id)
@@ -2134,18 +2141,30 @@ def erratas(layer: str | None) -> tuple[dict[str, tuple[list[Record], Errata]], 
         if not result.fixed and not result.problems:
             continue  # plan/261111-1730/D1: nothing to carry, no errata
         result.rows = rows
-        after = [sized(layout.out(layer) / f'{stem}.esp')]
+        after = [sized(layout.out(base) / f'{stem}.esp')]
         for name, mine in chain:
             # Each English mod with the size its overlay names it by.
             mod = str(layout.layer(name).mod)
             after += [list(next((m for m in mine[0].get('masters') or []
                                  if str(m[0]).lower() == mod.lower()), [mod, 0])),
                       sized(layout.out(name) / str(layout.layer(name).overlay))]
-        out[item.id] = (with_header(errata_header(layer, 0, after, item.id), result), result)
+        out[item.id] = (with_header(errata_header(base, 0, after, item.id), result), result)
+    if layout.layer(layer).id != base:
+        return out, []
     kept: set[tuple[str, str, str]] = set()
     for _records, result in out.values():
         kept |= result.kept
     return out, stale_keep(keep, kept)
+
+
+def errata_layers(layout: Tree, layer: str | None) -> list[Layer]:
+    """The mod layers whose erratas a build of `layer` makes: its errata
+    set (tools/layout.py#Tree.errata_set), and for the head of a set
+    outside the bundle's, the bundle's set first, whose erratas its run's
+    `load-order` replays in the whole install (plan/261126-1044/FU9)."""
+    base = layout.translation(layer)
+    shared = [] if layout.layer(layer).id == base else layout.below(base)
+    return shared + layout.errata_set(layer)
 
 
 def report(result: Errata) -> list[str]:
@@ -2191,24 +2210,36 @@ def mod_report(name: str, result: Errata) -> list[str]:
 
 
 def build(layer: str | None) -> int:
-    """Write the errata of each layer of `layer`'s set (`erratas`,
-    tools/layout.py#Tree.below) to that layer's out folder with tes3conv,
-    core's first. It is built whenever the layer keeps a log;
-    each layer's zip ships its own (plan/261111-1730/D5)."""
+    """Write the errata of each layer of `layer`'s errata set (`erratas`,
+    tools/layout.py#Tree.errata_set) to that layer's out folder with
+    tes3conv, core's first. It is built whenever the layer keeps a log;
+    each layer's zip ships its own (plan/261111-1730/D5). The head of a set
+    outside the bundle's builds its set's (plan/261126-1044/FU9), core's,
+    which they master, and the bundle's, which its `load-order` replays;
+    those core's run owns are rewritten only when they change, or deleted
+    when they carry nothing, since a rewrite would make its stored results
+    stale."""
     layout = tree()
-    names = [layout.layer(layer).id] + [item.id for item in layout.below(layer)
-                                        if item.mod is not None]
+    item = layout.layer(layer)
+    base = layout.translation(item.id)
+    if item.id != base and layout.head(item.id) != item.id:
+        print(f'errata: layer {item.id} heads no set; its errata is built by the run of '
+              f'{layout.head(item.id)}', file=sys.stderr)
+        return 1
+    names = [base] + [other.id for other in errata_layers(layout, item.id)]
+    # The erratas this run owns; core's run owns the rest.
+    own = set(names) if item.id == base else {o.id for o in layout.errata_set(item.id)}
     # No plugin of an earlier build outlives a failed one, nor its JSON,
     # which the checks read; nor the errata of a layer that now carries
     # nothing (tools/layout.py#Tree.errata_files). tes3conv would also
     # keep a numbered backup of an output it overwrites.
     for name in names:
         stem = layout.errata_plugin(name)
-        if stem is not None:
+        if stem is not None and name in own:
             (layout.out(name) / f'{stem}.esp').unlink(missing_ok=True)
             plugin_json(name).unlink(missing_ok=True)
-    if layout.errata_plugin(layer) is None:
-        print(f'errata: layer {layout.layer(layer).id} keeps no errata log')
+    if layout.errata_plugin(base) is None:
+        print(f'errata: layer {base} keeps no errata log')
         print('errata: pfp: 0 stale; no log')
         print('errata: 0 applied, 0 no-op, 0 yielded, 0 failing, 0 rows')
         return 0
@@ -2219,7 +2250,7 @@ def build(layer: str | None) -> int:
             print(problem.line(), file=sys.stderr)
         print(f'errata: {error}; nothing built', file=sys.stderr)
         return 1
-    root = layout.layer(layer).id
+    root = base
     core = out[root][1]
     core.problems += stale
     for line in report(core):
@@ -2245,15 +2276,26 @@ def build(layer: str | None) -> int:
         source, target = plugin_json(name), layout.out(name) / f'{layout.errata_plugin(name)}.esp'
         target.parent.mkdir(parents=True, exist_ok=True)
         source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n',
-                          encoding='utf-8')
-        subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)],
-                       check=True)
+        text = json.dumps(records, indent=2, ensure_ascii=False) + '\n'
+        # A head's run leaves core's run's files alone while they hold this text.
+        if not (name not in own and target.is_file() and source.is_file()
+                and source.read_text(encoding='utf-8') == text):
+            source.write_text(text, encoding='utf-8')
+            target.unlink(missing_ok=True)
+            subprocess.run([os.environ.get('TES3CONV', 'tes3conv'), str(source), str(target)],
+                           check=True)
         sizes[target.name.lower()] = target.stat().st_size
         infos = sum(1 for r in records if r.get('type') == DIALOGUE)
         things = sum(1 for r in records[1:] if r.get('type') in objects.TYPES)
         print(f'build: {target.name} ({infos} lines and {things} objects, '
               f'{len(result.applied)} rows applied)')
+    for name in set(names) - own - set(out):
+        # A bundle layer's errata that now carries nothing, as core's run
+        # would leave it.
+        stem = layout.errata_plugin(name)
+        if stem is not None:
+            (layout.out(name) / f'{stem}.esp').unlink(missing_ok=True)
+            plugin_json(name).unlink(missing_ok=True)
     return 0
 
 

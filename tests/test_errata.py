@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 from fixture_layers import Declared, build, write
 from mod_fixture import write_source
@@ -974,6 +975,52 @@ class AddedLayerTest(LayerFixture):
             after = {name: json.dumps(records) for name, (records, _r) in self.erratas().items()}
         self.assertEqual(sorted(after), ['core', 'ed', 'pfp'])
         self.assertEqual({k: v for k, v in after.items() if k != 'ed'}, before)
+
+
+class OutsideSetErrataTest(LayerFixture):
+    """plan/261126-1044/FU9: the head of a set outside the bundle's builds
+    its set's erratas, and core's and the bundle's, which its run replays,
+    leaving core's run's files alone while they hold the same text."""
+
+    MODS = (PFP, Declared('td', parent='core', mod='TD.esm', bundle=False, after=['pfp']))
+
+    def built(self) -> dict[str, str]:
+        """Build the erratas of `td`'s run after core's, each plugin
+        holding the number of the build that wrote it."""
+        runs = iter(range(1, 10))
+        writes: list[int] = []
+
+        def tes3conv(args: list[str], check: bool) -> None:
+            writes.append(next(runs))
+            write(Path(args[2]), str(writes[-1]))
+
+        tree = layout.tree()
+        with patch.object(gen.subprocess, 'run', tes3conv), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gen.build('core'), 0)
+            self.assertEqual(gen.build('td'), 0)
+        return {name: path.read_text() for name in ('core', 'pfp', 'td')
+                if (path := tree.out(name) / f'{tree.errata_plugin(name)}.esp').is_file()}
+
+    def test_a_head_builds_its_sets_erratas_and_keeps_core_runs_files(self) -> None:
+        self.log(ROW_2)
+        self.overlay('pfp', topic(), line_2(speaker_race='Nord'))
+        self.overlay('td', topic(), line_2(speaker_race='Dunmer'))
+        out, stale = gen.erratas('td')
+        self.assertEqual((sorted(out), stale), (['core', 'pfp', 'td'], []))
+        self.assertEqual(json.dumps(out['pfp'][0]), json.dumps(self.erratas()['pfp'][0]))
+        self.assertNotIn('td', self.erratas())
+        # Core's run wrote core's (1) and PfP's (2); td's run only its own.
+        self.assertEqual(self.built(), {'core': '1', 'pfp': '2', 'td': '3'})
+        # A bundle errata that now carries nothing goes, as core's run would.
+        self.overlay('pfp', topic())
+        gen.plugin_json('core').unlink()
+        with patch.object(gen.subprocess, 'run', lambda args, check: write(Path(args[2]), 'x')), \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(gen.build('td'), 0)
+        tree = layout.tree()
+        self.assertFalse((tree.out('pfp') / f'{tree.errata_plugin("pfp")}.esp').is_file())
+        self.assertTrue(gen.plugin_json('core').is_file())
 
 
 TD = Declared('td', parent='core', mod='TD.esm')

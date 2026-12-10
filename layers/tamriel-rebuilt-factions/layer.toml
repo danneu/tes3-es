@@ -6,14 +6,14 @@
 #
 # parent   tamriel-rebuilt: TR_Factions masters TR_Mainland
 #          (plan/261126-1044/D1).
-# release  a folder of its own while it is a draft; plan/261126-1044/D13
-#          ships it in Mainland's folder, switched off, once a rider may sit
-#          on a mod-layer parent (plan/261126-1044/D2).
 # [mod]    plugin: the English mod's file. draft: as tamriel-data's.
+#          in_parent: it ships in Mainland's folder, switched off, as the
+#          English download's optional module (plan/261126-1044/D13); a
+#          rider may sit on a mod layer outside the bundle's set
+#          (plan/261126-1044/D2), and it has no release name of its own.
 
 id = "tamriel-rebuilt-factions"
 parent = "tamriel-rebuilt"
-release = "tamriel-rebuilt-factions-es"
 masters = []
 plugins = []
 deviations = "TRF"
@@ -22,3 +22,4 @@ deviations = "TRF"
 plugin = "TR_Factions.esp"
 author = "TR Team, traducido por danneu"
 draft = true
+in_parent = true
