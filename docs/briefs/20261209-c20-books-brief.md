@@ -236,7 +236,7 @@ Names from C15 to C18 a book may repeat: "Hermana Mayor" and "Hermana
 Menor" (TR proper-nouns rows), "Mordisquitos" (Nibbles), "Mataballenas"
 (Rifskald Whalebane), "Doncella Atrevida" (Brazen Maiden), "Cuchillas
 Vyper" (Vyper Blades), "el Salón Palma-lo" (the Hackle-Lounge),
-"yermos de Armun", "el Confín Occidental", "Cédula del Valle de las
+"Ashlands de Armun", "el Confín Occidental", "Cédula del Valle de las
 Tormentas", "el Potentado akaviriano", "lord-magos", "factorías" (the
 East Empire Company's factories). The notes titled "WARNING!" are
 "¡AVISO!", so `TR_i3-280_sc_WarningNote` and `TR_m4_UshuKurNote` say

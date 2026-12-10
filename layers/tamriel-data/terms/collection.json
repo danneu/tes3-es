@@ -21226,6 +21226,743 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "valenwood.place",
+      "english": {
+        "canonical": "Valenwood",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Bosmer province."
+      },
+      "spanish": {
+        "preferred": "Bosque de Valen",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Valenwood"
+        ],
+        "forward_spanish_forms": [
+          "Bosque de Valen"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: core writes \"Bosque de Valen\" 96 to 1, and TD's and Mainland's rows agree.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Valenwood",
+          "reason": "leaves the province in English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tamriel.place",
+      "english": {
+        "canonical": "Tamriel",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The continent; masculine in Spanish (\"todo Tamriel\")."
+      },
+      "spanish": {
+        "preferred": "Tamriel",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Tamriel"
+        ],
+        "forward_spanish_forms": [
+          "Tamriel"
+        ],
+        "wrong_spanish_forms": [
+          {
+            "form": "toda Tamriel",
+            "reason": "Tamriel is masculine: \"todo Tamriel\""
+          },
+          {
+            "form": "toda la Tamriel",
+            "reason": "Tamriel is masculine: \"todo Tamriel\""
+          }
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: masculine, as core (\"todo Tamriel\" 54 to 1) and the rest of the run.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "toda Tamriel",
+          "reason": "feminine; core writes \"todo Tamriel\" 54 to 1"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "guar.creature",
+      "english": {
+        "canonical": "guar",
+        "aliases": [],
+        "inflections": [
+          "guars"
+        ],
+        "sense": "The Dunmer beast of burden; plural \"guars\"."
+      },
+      "spanish": {
+        "preferred": "guar",
+        "inflections": [
+          "guars"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "guar",
+          "guars"
+        ],
+        "forward_spanish_forms": [
+          "guar",
+          "guars"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: plural \"guars\", as core (44 \"guars\", 0 \"guares\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "guares",
+          "reason": "core never writes it"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "hold.skyrim",
+      "english": {
+        "canonical": "Hold",
+        "aliases": [
+          "Haafingar Hold"
+        ],
+        "inflections": [],
+        "sense": "One of Skyrim's administrative holds (\"Haafingar Hold\"): \"comarca\", as \"la comarca de Haafinheim\" in Sea of Ghosts."
+      },
+      "spanish": {
+        "preferred": "comarca",
+        "inflections": [
+          "comarcas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Haafingar Hold"
+        ],
+        "forward_spanish_forms": [
+          "comarca",
+          "comarcas"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: the run writes Skyrim's holds as \"comarca\"; T_Bk_LilyOfDibellaSHOTN had dropped \"Hold\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "feudo",
+          "reason": "TD keeps it for Colovian holdings (\"Feudo del Árbol\")"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "Only \"Haafingar Hold\" is matched. Bare \"Hold\" also names Colovian holdings, Mournhold's archaic \"Mourning Hold\" and the place name \"White Hold\", so other Skyrim holds are for the writer to keep."
+      ]
+    },
+    {
+      "id": "paravant.title",
+      "english": {
+        "canonical": "Paravant",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The first of Alessia's lieutenants, a woman: \"la Paravant\"."
+      },
+      "spanish": {
+        "preferred": "Paravant",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Paravant"
+        ],
+        "forward_spanish_forms": [
+          "Paravant"
+        ],
+        "wrong_spanish_forms": [
+          {
+            "form": "el Paravant",
+            "reason": "the Paravant is a woman: \"la Paravant\""
+          }
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: every chunk writes \"la Paravant\", feminine as the English's Paravant.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "el Paravant",
+          "reason": "the Paravant is a woman"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nocturnal.daedra",
+      "english": {
+        "canonical": "Nocturnal",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Daedric Prince."
+      },
+      "spanish": {
+        "preferred": "Nocturna",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nocturnal"
+        ],
+        "forward_spanish_forms": [
+          "Nocturna"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: TD's creature row and \"Ojo de Nocturna\" already write \"Nocturna\"; no store writes \"Nocturnal\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Nocturnal",
+          "reason": "leaves the Prince in English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dragontail-mountains.place",
+      "english": {
+        "canonical": "Dragontail Mountains",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The range between Hammerfell and Skyrim."
+      },
+      "spanish": {
+        "preferred": "Montañas Cola de Dragón",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dragontail Mountains"
+        ],
+        "forward_spanish_forms": [
+          "Montañas Cola de Dragón"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: as core's books and T_Bk_LikeInTheDealTR.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "montañas Dragontail",
+          "reason": "leaves the name in English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "dragontail-mountains.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "174703236141902943",
+          "field": "text",
+          "topic": "orco",
+          "reason": "\"the Wrothgarian and Dragontail Mountains\" shares \"Montañas\" between two ranges: \"Montañas Wrothgarianas y Cola de Dragón\"."
+        },
+        {
+          "term_id": "dragontail-mountains.place",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "353430989950528943",
+          "field": "text",
+          "topic": "orco",
+          "reason": "\"the Wrothgarian and Dragontail Mountains\" shares \"Montañas\" between two ranges: \"Montañas Wrothgarianas y Cola de Dragón\"."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "elder-council.faction",
+      "english": {
+        "canonical": "Elder Council",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial council of Cyrodiil."
+      },
+      "spanish": {
+        "preferred": "Antiguo Consejo",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Elder Council"
+        ],
+        "forward_spanish_forms": [
+          "Antiguo Consejo",
+          "ANTIGUO CONSEJO"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: the run writes \"Antiguo Consejo\" 27 times; core has no term row.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Consejo de Ancianos",
+          "reason": "a council of old men, not the Imperial body"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "T_Bk_KingHelsethBiographyTR keeps \"Consejo de Ancianos\": its English defines Wayrest's own council. It needs an exception if the check flags it."
+      ]
+    },
+    {
+      "id": "glenumbra-moors.place",
+      "english": {
+        "canonical": "Glenumbra Moors",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The moors of High Rock."
+      },
+      "spanish": {
+        "preferred": "Páramos de Glenumbra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Glenumbra Moors"
+        ],
+        "forward_spanish_forms": [
+          "Páramos de Glenumbra"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: as both Broken Diamonds copies; the run writes it 12 times.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Glenumbra Moors",
+          "reason": "leaves the place in English"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bendr-mahk.place",
+      "english": {
+        "canonical": "Bend'r-Mahk",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Reach's name for its land (\"Bend'r-Mahk\")."
+      },
+      "spanish": {
+        "preferred": "Bend'r-Mahk",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bend'r-Mahk"
+        ],
+        "forward_spanish_forms": [
+          "Bend'r-Mahk"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: kept as written, as Grand Alliance II-IV and Peoples of the Reach.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "undead.creature",
+      "english": {
+        "canonical": "undead",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The risen dead, noun or adjective, in every gender and number."
+      },
+      "spanish": {
+        "preferred": "no-muerto",
+        "inflections": [
+          "no-muerta",
+          "no-muertos",
+          "no-muertas"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "undead"
+        ],
+        "forward_spanish_forms": [
+          "no-muerto",
+          "no-muerta",
+          "no-muertos",
+          "no-muertas"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 sweep call): hyphenated in every form, as core writes it almost everywhere.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "no muerto",
+          "reason": "unhyphenated; core and the run hyphenate it"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": [
+        "The Script message \"Your undead blood is refused, vampire.\" writes \"sangre no muerta\" today."
+      ]
+    },
+    {
+      "id": "beastfolk.people",
+      "english": {
+        "canonical": "beastfolk",
+        "aliases": [
+          "beast folk"
+        ],
+        "inflections": [],
+        "sense": "The beast races as peoples: Argonians, Khajiit and kin."
+      },
+      "spanish": {
+        "preferred": "pueblos bestia",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "beastfolk",
+          "beast folk"
+        ],
+        "forward_spanish_forms": [
+          "pueblos bestia"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 sweep call): \"pueblos bestia\" for beastfolk; \"beast races\" stays \"razas bestia\" and \"beastmen\" \"hombres bestia\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "razas bestia",
+          "reason": "kept for English \"beast races\""
+        },
+        {
+          "form": "gente bestia",
+          "reason": "reads as a crowd, not peoples"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "beastfolk.people",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "1208127797225518129",
+          "field": "text",
+          "topic": "Humanos",
+          "reason": "A twin of core's Humans lore line (2139314167937420670, 352196002288126763), which says \"hombres bestia\"; a twin keeps core's text."
+        },
+        {
+          "term_id": "beastfolk.people",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "DialogueInfo",
+          "id": "1294222892318047173",
+          "field": "text",
+          "topic": "Humanos",
+          "reason": "A twin of core's Humans lore line (2139314167937420670, 352196002288126763), which says \"hombres bestia\"; a twin keeps core's text."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "witchmen.people",
+      "english": {
+        "canonical": "Witchmen",
+        "aliases": [],
+        "inflections": [
+          "Witchman"
+        ],
+        "sense": "The Reachmen of High Rock and their warriors."
+      },
+      "spanish": {
+        "preferred": "hombres brujos",
+        "inflections": [
+          "hombre brujo"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Witchmen",
+          "Witchman"
+        ],
+        "forward_spanish_forms": [
+          "hombres brujos",
+          "hombre brujo"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 sweep call): \"hombres brujos\", as T_Bk_LineOfEmperorsPC_V05 already wrote.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "brujos",
+          "reason": "loses the people; reads as any witch"
+        },
+        {
+          "form": "hombres-brujo",
+          "reason": "calque of the hyphen"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "war-wife.title",
+      "english": {
+        "canonical": "War-Wife",
+        "aliases": [
+          "War-Husband",
+          "War-Married"
+        ],
+        "inflections": [],
+        "sense": "A Nord warrior's wife who fights beside him (War-Husband, War-Married)."
+      },
+      "spanish": {
+        "preferred": "esposa guerrera",
+        "inflections": [
+          "Esposa Guerrera",
+          "esposo guerrero",
+          "Esposo Guerrero",
+          "Casados Guerreros"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "War-Wife",
+          "War-Husband",
+          "War-Married"
+        ],
+        "forward_spanish_forms": [
+          "esposa guerrera",
+          "Esposa Guerrera",
+          "esposo guerrero",
+          "Esposo Guerrero",
+          "Casados Guerreros"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 sweep call): \"esposa guerrera\"; Shor, Son of Shor keeps the set capitalized as titles.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Esposa de Guerra",
+          "reason": "calque of the compound"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "chantry.akatosh",
+      "english": {
+        "canonical": "Chantry",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Chantry of Akatosh, the temple body and its building in Fool's Ebony."
+      },
+      "spanish": {
+        "preferred": "Capilla",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Chantry"
+        ],
+        "forward_spanish_forms": [
+          "Capilla"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 sweep call): \"Capilla de Akatosh\" throughout; the play uses it for the body and its building.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Capellanía",
+          "reason": "a benefice, not a temple body"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "white-gold-throne.title",
+      "english": {
+        "canonical": "White-Gold Throne",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Imperial throne."
+      },
+      "spanish": {
+        "preferred": "Trono de Oro Blanco",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "White-Gold Throne"
+        ],
+        "forward_spanish_forms": [
+          "Trono de Oro Blanco"
+        ]
+      },
+      "rationale": "C20 sweep, 2026-12-09: all ten Line of Emperors volumes write it.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "trono de Oro Blanco",
+          "reason": "lower case; it names the one throne"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
