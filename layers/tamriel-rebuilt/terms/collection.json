@@ -3,6 +3,51 @@
   "legacy_notes": [],
   "terms": [
     {
+      "id": "balrog-name.device",
+      "english": {
+        "canonical": "Bound-Arcana Level-Recombinant Occlusion Generator",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The full name of the BALROG, the arcana reactor in the Narsis Mages Guild's Genatorium; INFO 1640155493243614870 spells it out."
+      },
+      "spanish": {
+        "preferred": "Bloque Arcano de Ligadura Recombinante y Oclusión Generadora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bound-Arcana Level-Recombinant Occlusion Generator"
+        ],
+        "forward_spanish_forms": [
+          "Bloque Arcano de Ligadura Recombinante y Oclusión Generadora"
+        ]
+      },
+      "rationale": "Owner, 2026-12-10: a describing name, so translated whole (DEC-0769). The topic stays \"BALROG\" (topics.tsv, owner 2026-12-02) as the acronym of the name, so the Spanish name spells B-A-L-R-O-G too, and its head is masculine to agree with \"el BALROG\". Its parts keep the English's sense: bound arcana (ligadura arcana), recombinant, occlusion, generator.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Generador de Oclusión Recombinante de Niveles de Arcano Vinculado",
+          "reason": "a literal reading, but its letters no longer spell the BALROG the topic and every other line name"
+        },
+        {
+          "form": "Batería Arcana de Lazo Recombinante y Oclusión Generadora",
+          "reason": "feminine, against \"el BALROG\" in every other line"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "measurehall.place",
       "english": {
         "canonical": "Measurehall",

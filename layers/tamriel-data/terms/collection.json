@@ -1096,6 +1096,70 @@
       "limitations": []
     },
     {
+      "id": "reman.people",
+      "english": {
+        "canonical": "Reman",
+        "aliases": [
+          "Remanite"
+        ],
+        "inflections": [
+          "Remans",
+          "Remanites"
+        ],
+        "sense": "Of Reman Cyrodiil's line and his Second Empire: the adjective (\"Reman emperors\", \"the Remanite dynasty\") and the people (\"the Remanites\")."
+      },
+      "spanish": {
+        "preferred": "remano",
+        "inflections": [
+          "remana",
+          "remanos",
+          "remanas"
+        ],
+        "alternatives": [
+          {
+            "form": "remanitas",
+            "reason": "the people of the line, as a noun: \"el gobierno de los remanitas\""
+          },
+          {
+            "form": "remanita",
+            "reason": "one of the people of the line, as a noun"
+          }
+        ],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Remanite",
+          "Remanites",
+          "Remans"
+        ],
+        "forward_spanish_forms": [
+          "remano",
+          "remana",
+          "remanos",
+          "remanas",
+          "remanita",
+          "remanitas"
+        ]
+      },
+      "rationale": "Owner, 2026-12-10: the adjective is \"remano/remana\" (\"el Imperio remano\", \"la dinastía remana\"), whatever the English's form; the people are \"los remanitas\". The bare English \"Reman\" does not enforce: it is also the emperor's name, \"Reman I\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "remanita (adjective)",
+          "reason": "the owner keeps -ita for the people; the adjective is remano"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "cathay.people",
       "english": {
         "canonical": "Cathay",
