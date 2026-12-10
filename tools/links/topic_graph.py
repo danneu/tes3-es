@@ -159,6 +159,9 @@ class Side:
     def __init__(self) -> None:
         self.names: dict[str, str] = {}            # engine_fold -> as written
         self.responses: dict[str, list[Speaker]] = {}  # engine_fold -> filters
+        # topic -> INFO id, both engine_fold -> its index in `responses`:
+        # a later file's INFO of that id replaces or deletes it.
+        self._slots: dict[str, dict[str, int]] = {}
         self._trie: protect.Trie | None = None
         self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
         # shown form -> topic id for the `@form#` explicit links
@@ -183,8 +186,34 @@ class Side:
         self.responses.setdefault(key, [])
         self._trie = None
 
-    def add_response(self, tid: str, who: Speaker) -> None:
-        self.responses.setdefault(engine_fold(tid), []).append(who)
+    def add_response(self, tid: str, who: Speaker, iid: str = "") -> None:
+        """Add one response's filters to topic `tid`; the INFO `iid` a
+        file before this one gave the topic is replaced, as the engine
+        loads a later master's or plugin's record over it."""
+        key = engine_fold(tid)
+        found = self.responses.setdefault(key, [])
+        slots = self._slots.setdefault(key, {})
+        info = engine_fold(iid)
+        if iid and info in slots:
+            found[slots[info]] = who
+        else:
+            if iid:
+                slots[info] = len(found)
+            found.append(who)
+        self._compatible.clear()
+
+    def drop_response(self, tid: str, iid: str) -> None:
+        """Remove the response `iid` an earlier file gave topic `tid`: a
+        later file deletes it."""
+        key = engine_fold(tid)
+        slots = self._slots.get(key, {})
+        index = slots.pop(engine_fold(iid), None)
+        if index is None:
+            return
+        del self.responses[key][index]
+        for info, at in slots.items():
+            if at > index:
+                slots[info] = at - 1
         self._compatible.clear()
 
     def answered_by(self, responses: dict[str, list[Speaker]]) -> "Side":
@@ -387,6 +416,8 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                     side.add_topic(current)
             elif t == "DialogueInfo":
                 if align.deleted(rec):
+                    if current is not None and kind == "Topic":
+                        side.drop_response(current, str(rec.get("id") or ""))
                     continue
                 iid = str(rec.get("id") or "").lower()
                 side.note_cell(rec)
@@ -399,7 +430,7 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                         in_topic.setdefault((len(topics) - 1, iid),
                                             {"text": text})
                 if current is not None and kind == "Topic":
-                    side.add_response(current, topic_collisions.speaker(rec))
+                    side.add_response(current, topic_collisions.speaker(rec), iid)
     return side, topics, in_topic
 
 
@@ -489,6 +520,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     side.add_topic(current)
             elif t == "DialogueInfo" and current is not None:
                 if align.deleted(rec):
+                    if kind == "Topic":
+                        side.drop_response(current, str(rec.get("id") or ""))
                     continue
                 if sig is not None:
                     sig[2].append((str(rec.get("id") or "").lower(),
@@ -497,7 +530,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                                    str(rec.get("script_text") or "")))
                 who = topic_collisions.speaker(rec)
                 if kind == "Topic":
-                    side.add_response(current, who)
+                    side.add_response(current, who, str(rec.get("id") or ""))
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
                                       align.sex_copy_of(rec, before, before_prev) or ""))
@@ -508,17 +541,21 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
 def responses_of(files: Iterable[list[Record]]) -> dict[str, list[Speaker]]:
     """Each live topic's responses' filters (`Side.responses`), from records
     in `scan_spanish_files`' shape: a Dialogue record, then its INFOs."""
-    out: dict[str, list[Speaker]] = {}
+    side = Side()
     for records in files:
         current: str | None = None
         for rec in records:
             t = rec.get("type")
             if t == "Dialogue":
                 live = rec.get("dialogue_type") == "Topic" and not align.deleted(rec)
-                current = engine_fold(str(rec.get("id") or "")) if live else None
-            elif t == "DialogueInfo" and current is not None and not align.deleted(rec):
-                out.setdefault(current, []).append(topic_collisions.speaker(rec))
-    return out
+                current = str(rec.get("id") or "") if live else None
+            elif t == "DialogueInfo" and current is not None:
+                iid = str(rec.get("id") or "")
+                if align.deleted(rec):
+                    side.drop_response(current, iid)
+                else:
+                    side.add_response(current, topic_collisions.speaker(rec), iid)
+    return side.responses
 
 
 def read_english_text(aligned: str) -> tuple[dict[tuple[str, str], str], dict[str, str],

@@ -512,6 +512,35 @@ class PossibleTest(unittest.TestCase):
                          ["casa roja"])
 
 
+    def test_a_later_file_replaces_or_deletes_an_info_of_the_same_id(self) -> None:
+        """The engine loads a later master's INFO over the earlier one of
+        its id: a restricted or deleted "red house" answer hides "house"
+        from no guard, in either scan and in `responses_of`."""
+        def master(red: dict[str, object] | None) -> list[dict[str, object]]:
+            return [{"type": "Dialogue", "id": "red house", "flags": "",
+                     "dialogue_type": "Topic"},
+                    {"type": "DialogueInfo", "id": "r1", "flags": "", "text": "Red.",
+                     "data": {"dialogue_type": "Topic", "speaker_sex": "Any"},
+                     **(red or {})}]
+        first = [npc("guard", cls="Guard"), npc("noble", cls="Noble", faction="Redoran"),
+                 {"type": "Dialogue", "id": "house", "flags": "", "dialogue_type": "Topic"},
+                 {"type": "DialogueInfo", "id": "h1", "flags": "", "text": "A house.",
+                  "data": {"dialogue_type": "Topic", "speaker_sex": "Any"}},
+                 *master({})]
+        guard = line(speaker_class="Guard")
+        for later in ({"speaker_faction": "Redoran"}, {"flags": "DELETED"}):
+            files = [first, master(later)]
+            for side in (topic_graph.scan_english_files(files, structural=False)[0],
+                         topic_graph.scan_spanish_files(files, {}, structural=False)[0]):
+                self.assertFalse(side.always("red house"), later)
+                self.assertEqual([m[2] for m in side.possible("The red house.", guard)],
+                                 ["house"], later)
+                self.assertEqual(len(side.responses["red house"]),
+                                 0 if "flags" in later else 1)
+            self.assertEqual(len(topic_graph.responses_of(files)["red house"]),
+                             0 if "flags" in later else 1)
+
+
 class TopicPairingTest(unittest.TestCase):
     """`topic_collisions.english_ids` naming a renamed Spanish topic."""
 
