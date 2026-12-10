@@ -984,10 +984,11 @@ class PruneTest(Fixture):
         self.assertEqual(self.check(), [])
 
     def test_rows_on_a_line_with_the_player_s_name_stay(self) -> None:
-        """%PCName (or ^PCName) puts the player's name in, which can be any
-        topic (components/interpreter/defines.cpp): a link or an accident
-        on such a line is in use, in the Spanish and the English."""
-        for name in ("%PCName", "^PCName"):
+        """A substitution (%PCName, ^PCName, %PCClass, %Cell) puts in text
+        the player or a cell chooses, which can be any topic
+        (components/interpreter/defines.cpp): a link or an accident on such
+        a line is in use, in the Spanish and the English."""
+        for name in ("%PCName", "^PCName", "%PCClass", "%Cell"):
             self.rows = self.rows[:2]
             self.spanish = {k: v for k, v in self.spanish.items() if k != "Greeting 1"}
             self.english = self.english[:5]

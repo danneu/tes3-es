@@ -125,7 +125,8 @@ SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_factio
 # and those no whole number passes, which one declared short or long
 # cannot.
 BAR_FIELDS = ("never", "npc_only", "faction_only", "no_npc", "weather", "dead_locals",
-              "short_locals", "long_locals", "pc_sex", "same_sex")
+              "short_locals", "long_locals", "pc_sex", "same_sex", "same_faction",
+              "pc_faction")
 # The values a short and a long local hold (components/interpreter/types.hpp).
 SHORT_RANGE = (-(1 << 15), (1 << 15) - 1)
 LONG_RANGE = (-(1 << 31), (1 << 31) - 1)
@@ -219,6 +220,9 @@ def speaker(rec):
     disposition = data.get("disposition")
     if isinstance(disposition, int) and disposition > MAX_DISPOSITION:
         out["no_npc"] = "1"
+    # The player is in this faction (filter.cpp#testPlayer), so a speaker
+    # of it fails SameFaction 0 (`not_excluded`).
+    out["pc_faction"] = str(rec.get("player_faction") or "").strip().translate(ASCII_LOWER)
     player_rank = data.get("player_rank")
     ranked = isinstance(player_rank, int) and player_rank >= 0
     if ranked and not str(rec.get("player_faction") or "").strip():
@@ -323,7 +327,8 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
     # it must fail every comparison, one that lacks it passes.
     for name in set(negated) - {n for k, _f, n in groups if k == "Local"}:
         groups[("Local", "", name)] = []
-    for field, function in (("pc_sex", "pcsex"), ("same_sex", "samesex")):
+    for field, function in (("pc_sex", "pcsex"), ("same_sex", "samesex"),
+                            ("same_faction", "samefaction")):
         tests = groups.get(("Function", function, ""), [])
         held = [v for v in (0, 1) if all(compare(c, v, w) for c, w in tests)]
         out[field] = str(held[0]) if tests and len(held) == 1 else ""
@@ -718,6 +723,9 @@ def not_excluded(npc: Actor, who: dict[str, str]) -> bool:
     allow (`select_bars`; PcSex is 1 for a female player)."""
     pc, same = who.get("pc_sex", ""), who.get("same_sex", "")
     if pc and same and (pc == "1") != ((npc.sex == "female") == (same == "1")):
+        return False
+    if (who.get("same_faction") == "0" and who.get("pc_faction")
+            and npc.faction == who["pc_faction"]):
         return False
     return ((npc.faction or not who.get("faction_only"))
             and npc.faction not in split(who.get("not_faction", ""))

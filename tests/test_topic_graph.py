@@ -542,6 +542,12 @@ class SayTest(unittest.TestCase):
             select("Function", "", "Equal", 0, "SameFaction")])))
         self.assertTrue(say(line(speaker_id="trader", data=ranked, filters=[
             select("Function", "", "Equal", 1, "SameFaction")])))
+        # A named player faction puts the player in it: its own member
+        # fails SameFaction 0, another faction's member passes.
+        self.assertFalse(say(line(speaker_id="trader", player_faction="Hlaalu", filters=[
+            select("Function", "", "Equal", 0, "SameFaction")])))
+        self.assertTrue(say(line(speaker_id="trader", player_faction="Redoran", filters=[
+            select("Function", "", "Equal", 0, "SameFaction")])))
 
     def test_a_weather_filter_fails_in_an_ordinary_interior(self) -> None:
         """filter.cpp#testSelectStruct rejects a Weather condition outside
@@ -687,6 +693,18 @@ class PossibleTest(unittest.TestCase):
             [greeting(""), [greeting("")[0], dict(greeting("absent")[1], id="g2")]], {},
             structural=False)[1]
         self.assertEqual([(ln.id, ln.shadowed) for ln in later], [("g1", False), ("g2", True)])
+        # A later file's opener may go before an earlier file's line
+        # (infoorder.hpp places it by its prev id): the line reads shadowed.
+        ahead = topic_graph.scan_spanish_files(
+            [greeting("absent"), [greeting("")[0], dict(greeting("")[1], id="g0")]], {},
+            structural=False)[1]
+        self.assertEqual([(ln.id, ln.shadowed) for ln in ahead], [("g1", True), ("g0", False)])
+        named_ahead = topic_graph.scan_spanish_files(
+            [greeting("absent"), [greeting("")[0], dict(greeting("absent")[1], id="g0")]], {},
+            structural=False)[1]
+        # Either may come first, so both read shadowed.
+        self.assertEqual([(ln.id, ln.shadowed_named) for ln in named_ahead],
+                         [("g1", True), ("g0", True)])
         # A greeting is no topic, but the discovery search reads its name.
         self.assertEqual((side.names, side.others), ({}, {"greeting 1": "Greeting 1"}))
         english = topic_graph.scan_english_files([greeting("")], structural=False)[0]

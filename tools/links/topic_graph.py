@@ -558,7 +558,10 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     # topic -> (INFO id, the speaker id it names or "") of each of its INFOs
     # that answers that speaker, or every NPC, in every state.
     openers: dict[str, set[tuple[str, str]]] = {}
-    for records in es_files:
+    # (topic, INFO id, speaker id it names or "") -> the file it came from.
+    opener_file: dict[tuple[str, str, str], int] = {}
+    line_file: dict[int, int] = {}  # id(Line) -> the file it came from
+    for number, records in enumerate(es_files):
         current: str | None = None
         kind: str | None = None
         sig: align.Topic | None = None
@@ -618,9 +621,23 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     lines[-1].shadowed_named = bool(who["speaker_id"]) and any(
                         named == who["speaker_id"] for _i, named in opener)
                     slot[info] = lines[-1]
+                    line_file[id(lines[-1])] = number
                 if who.get("sole"):
                     opener.add((info, who["speaker_id"]))
+                    opener_file[(engine_fold(current), info, who["speaker_id"])] = number
                 before_prev, before = before, rec
+    # A later file's opener may go before an earlier file's line
+    # (infoorder.hpp#InfoOrder::insertInfo places it by its prev id), so
+    # it shadows that line too: the row stays unjudged.
+    for topic, slot in seen.items():
+        for info, line in slot.items():
+            for held, named in openers.get(topic, ()):
+                if held == info or opener_file[(topic, held, named)] <= line_file[id(line)]:
+                    continue
+                if not named:
+                    line.shadowed = True
+                elif named == line.who["speaker_id"]:
+                    line.shadowed_named = True
     return side, lines, es_topics, dead
 
 

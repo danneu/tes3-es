@@ -254,10 +254,11 @@ class Manifest:
 
 # --- the tree, through topic_graph's engine model -------------------------------
 
-# The player's name in a response (%PCName, ^PCName;
-# components/interpreter/defines.cpp): the player chooses it, so the
-# window can link any topic there (`View.free`).
-FREE_NAME = re.compile(r"[%^]pcname", re.I)
+# A substitution in a response (%PCName, ^Cell, %PCClass, a global;
+# components/interpreter/defines.cpp): the player chooses a name and a
+# class, and a cell or global can hold any text, so the window can link
+# any topic there (`View.free`).
+FREE_NAME = re.compile(r"[%^][a-z]", re.I)
 
 
 @dataclass
@@ -282,7 +283,7 @@ class View:
 
     @property
     def free(self) -> bool:
-        """Whether the Spanish text puts the player's name in (`FREE_NAME`):
+        """Whether the Spanish text holds a substitution (`FREE_NAME`):
         every row on it may be in use."""
         return bool(FREE_NAME.search(self.line.text))
 
