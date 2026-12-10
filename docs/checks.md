@@ -288,15 +288,19 @@ and **Rule** (the log entry that holds the why).
   names come from the layer's `cell-names` table, not from Cell records
   (`tools/tree/cell_table.py`). On a mod layer, a word its English holds
   and en_US rejects is a kept name and passes; an English word en_US knows
-  does not. A file name or web address is no word.
+  does not. A file name or web address is no word. On every layer, a verb
+  form es_ES knows with one or two attached pronouns passes when its
+  written accent obeys the stress rules (`tools/checks/enclitic.py`).
 - Report: `tmp/<layer>/spell.tsv` (word, count, kind, suggestions,
-  examples). It needs `nix` on PATH.
+  examples). It needs `nix` on PATH. An attached form with a wrong accent
+  ("duplicate") is kind `accent`, its right form the suggestion.
 - Fix: edit the text; many words at once with `just replace <fixes.tsv>`.
 - Keep: a researched word in `spell-allow.txt` (`word # reason`, inherited
-  down the layers); a record no player reads in `spell-skip.txt`; a
+  down the layers; a diminutive or a form the rule leaves out still needs
+  one); a record no player reads in `spell-skip.txt`; a
   deliberate misspelling in `spell-nofix.txt` (`Type:id # reason`, and no
   script edits it).
-- Rule: TOOL-0369, TOOL-0779, DEC-0003, DEC-0331.
+- Rule: TOOL-0369, TOOL-0779, TOOL-0782, DEC-0003, DEC-0331.
 
 ### `variety`
 

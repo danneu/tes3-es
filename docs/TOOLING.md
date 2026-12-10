@@ -2675,3 +2675,11 @@ Rule: on a mod layer, `spell` and `spell-batch` drop a word es_ES rejects when t
 Why: plan/261126-1044/C25. 4,653 of the Tamriel layers' 7,383 unknown words were such names (Remyn, Gyron); a female twin has no English of its own, so the vocabulary is the layer's.
 
 Rejected: about 4,600 word-list rows; a capitalized-word rule (passes "Guild", misses "devahr"); the record's own English.
+
+## TOOL-0782. Spell passes a verb with attached pronouns whose accent is right (2026-12-10, extends TOOL-0779)
+
+Rule: on every layer, `spell` and `spell-batch` pass a word es_ES rejects that is a verb form es_ES knows plus one or two pronouns in Spanish order, written with an accent exactly where the stress rules put one (`tools/checks/enclitic.py`). The plural -s drops before "nos" and "se", the vosotros -d before "os". A wrong accent reports as "accent" with the right form. Forms the module leaves out as uncertain, and diminutives, stay word-list rows.
+
+Why: the owner approved it on 2026-12-10. hunspell attaches pronouns to only some verbs ("dámelo" passes, "vigilarla" fails), so 401 word-list rows held regular forms and the TR layers reported 727 more.
+
+Rejected: more rows (DEC-0331); any known word plus pronouns ("dose", "Tirele"); a diminutive rule.

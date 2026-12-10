@@ -100,7 +100,8 @@ def own_targets(item: JsonObject) -> list[tuple[dict[str, str], tuple[str, ...],
 def inspect(allow_paths: list[Path], skip_paths: list[Path], paths: list[Path],
             vocabulary: Callable[[], set[str] | None] | None = None) -> JsonObject:
     """Check complete proposals with the corpus rules (the word lists, the
-    deliberate misspellings and, given a mod layer's English `vocabulary`,
+    deliberate misspellings, the verbs with attached pronouns of
+    tools/checks/enclitic.py and, given a mod layer's English `vocabulary`,
     its kept names: tools/checks/spell.py#kept_names), then recheck input
     bytes."""
     if not paths:

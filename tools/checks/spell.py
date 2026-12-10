@@ -35,11 +35,18 @@ English word ("Mats", "Iron") still needs a word-list row: en_US knowing it
 is what catches English left untranslated. Core reads no English: it runs
 beside `align`, and its names are word-list rows.
 
+On every layer, a rejected word that is a verb form es_ES knows with one
+or two attached pronouns ("Entrégamelo", "vigilarla") passes when its
+written accent obeys the stress rules (tools/checks/enclitic.py,
+TOOL-0782); with a wrong accent ("duplicate") it is reported as "accent",
+its right form the suggestion.
+
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
 `kind` is "accent" when the word differs from a word the dictionary knows
-only in its accents (almost always a real error), else "". `suggestions`
-then holds those accepted forms. `examples` lists up to three type:id locations.
+only in its accents (almost always a real error), or is a verb with
+pronouns whose accent is wrong, else "". `suggestions` then holds those
+accepted forms. `examples` lists up to three type:id locations.
 
 Words are checked with `hunspell -l`, which only lists what it rejects.
 The `-a` protocol also returns correction suggestions, and generating those
@@ -73,6 +80,7 @@ import subprocess
 import sys
 import unicodedata
 
+from tools.checks import enclitic
 from tools.layout import Tree
 from tools.tree import align  # noqa: E402
 from tools.tree import cell_table, markers
@@ -302,18 +310,24 @@ def kept_names(rejected: set[str], vocabulary: Callable[[], set[str] | None]) ->
 def hunspell(words: list[str],
              keep: Callable[[set[str]], set[str]] = lambda rejected: set()) -> dict[str, list[str]]:
     """Return {word: accented forms} for the words hunspell rejects, less
-    those `keep` returns of them.
+    the verbs with attached pronouns spelled right (TOOL-0782) and those
+    `keep` returns of them.
 
     The value is empty unless the word is a known word with its accents
-    dropped, which `kind` reads back as "accent". Asking the dictionary which
-    accented form it accepts is cheaper and more exact than inferring one
-    from a suggestion list.
+    dropped, or a verb with pronouns whose accent is wrong, which `kind`
+    reads back as "accent". Asking the dictionary which accented form it
+    accepts is cheaper and more exact than inferring one from a suggestion
+    list.
     """
     bad = ask(words)
+    attached, fixes = enclitic.check(bad, ask)
+    bad -= attached
     bad -= keep(bad)
     variants: dict[str, list[str]] = {w: accent_variants(w) for w in sorted(bad)}
     rejected = ask(sorted({v for vs in variants.values() for v in vs}))
-    return {w: [v for v in variants[w] if v not in rejected] for w in sorted(bad)}
+    return {w: list(dict.fromkeys([v for v in variants[w] if v not in rejected]
+                                  + fixes.get(w, [])))
+            for w in sorted(bad)}
 
 
 def kind(word: str, suggestions: list[str]) -> str:
