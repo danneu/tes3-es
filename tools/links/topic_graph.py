@@ -137,7 +137,7 @@ class Line:
     """One spoken DialogueInfo of the Spanish tree, with its filters."""
 
     __slots__ = ("id", "topic", "dialogue_type", "who", "shown", "text",
-                 "copy_of", "live")
+                 "copy_of", "live", "shadowed")
 
     def __init__(self, rec: Record, topic: str, copy_of: str = "") -> None:
         self.id: str = str(rec.get("id") or "")
@@ -154,6 +154,10 @@ class Line:
         # False once a later file replaces or deletes this INFO, or deletes
         # its topic: the engine never offers it (`scan_spanish_files`).
         self.live: bool = True
+        # True when an earlier INFO of its dialogue answers every NPC in
+        # every state: the engine takes the first INFO that passes
+        # (filter.cpp#Filter::list), so no NPC says this one.
+        self.shadowed: bool = False
 
 
 class Side:
@@ -546,6 +550,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     dead: set[int] = set()
     # topic -> INFO id, both engine_fold -> its latest line.
     seen: dict[str, dict[str, Line]] = {}
+    opened = False
     for records in es_files:
         current: str | None = None
         kind: str | None = None
@@ -560,6 +565,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
                 sig = (current, kind, [])
+                opened = False  # an earlier INFO of it answers every NPC
                 es_topics.append(sig)  # align.scan's shape: deleted ones too
                 if align.deleted(rec):
                     # The English topic the Spanish plugin replaced with a
@@ -594,7 +600,9 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
                                       align.sex_copy_of(rec, before, before_prev) or ""))
+                    lines[-1].shadowed = opened
                     slot[info] = lines[-1]
+                opened = opened or bool(who.get("always"))
                 before_prev, before = before, rec
     return side, lines, es_topics, dead
 

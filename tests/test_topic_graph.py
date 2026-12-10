@@ -272,6 +272,18 @@ class CompatibleTest(unittest.TestCase):
             self.assertEqual(topic_collisions.compatible(filters("member"), resp,
                                                          actors=actors), raises, faction)
 
+    def test_ids_fold_only_their_ascii_letters(self) -> None:
+        """The engine folds an id's ASCII letters only
+        (components/misc/strings/lower.hpp): "Ána" and "ána" are two NPCs."""
+        actors = topic_collisions.Actors()
+        actors.add(npc("Ána", "Hlaalu"))
+        actors.add(npc("ána", "Redoran"))
+        self.assertEqual(sorted(actors.npcs), ["Ána", "ána"])
+        self.assertTrue(topic_collisions.compatible(filters("Ána"), filters(faction="Hlaalu"),
+                                                    actors=actors))
+        self.assertFalse(topic_collisions.compatible(filters("Ána"),
+                                                     filters(faction="Redoran"), actors=actors))
+
     def test_a_creature_ignores_the_npc_filters_in_a_game_of_creatures(self) -> None:
         """Two lines naming one scamp are compatible whatever their sex
         filters (filter.cpp#testActor tests the sex of an NPC only), even
@@ -488,6 +500,17 @@ class SayTest(unittest.TestCase):
         self.assertFalse(say(line(data=needs(101))))
         self.assertTrue(say(line(speaker_id="scamp", data=needs(101))))
 
+    def test_a_choice_and_a_local_keep_to_the_values_they_hold(self) -> None:
+        """A choice number starts at 1 (filter.cpp#testSelectStruct), and a
+        short local holds no 32768 (components/interpreter/types.hpp)."""
+        say = self.actors.can_say
+        self.assertFalse(say(line(filters=[select("Function", "", "Equal", -1, "Choice")])))
+        self.assertTrue(say(line(filters=[select("Function", "", "Equal", 2, "Choice")])))
+        self.assertFalse(say(line(filters=[select("Local", "questvar", value=32768)])))
+        self.actors.add({"type": "Script", "id": "guardScript", "flags": "",
+                         "text": "Begin guardScript\r\nlong QuestVar\r\nEnd"})
+        self.assertTrue(say(line(filters=[select("Local", "questvar", value=32768)])))
+
     def test_a_short_local_and_a_capped_function_hold_whole_values(self) -> None:
         """The guard's `short questvar` holds no value above 5 and below 6,
         and FriendHit never passes 4 (filter.cpp#getSelectStructInteger)."""
@@ -637,6 +660,10 @@ class PossibleTest(unittest.TestCase):
                                                      structural=False)[:2]
         self.assertEqual([(ln.who["speaker_id"], ln.live) for ln in lines],
                          [("", False), ("absent", True)])
+        self.assertEqual([ln.shadowed for ln in lines], [False, False])
+        opened = topic_graph.scan_spanish_files(
+            [greeting("") + [dict(greeting("absent")[1], id="g2")]], {}, structural=False)[1]
+        self.assertEqual([(ln.id, ln.shadowed) for ln in opened], [("g1", False), ("g2", True)])
         # A greeting is no topic, but the discovery search reads its name.
         self.assertEqual((side.names, side.others), ({}, {"greeting 1": "Greeting 1"}))
         english = topic_graph.scan_english_files([greeting("")], structural=False)[0]

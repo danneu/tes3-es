@@ -125,7 +125,10 @@ SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_factio
 # and those no whole number passes, which one declared short or long
 # cannot.
 BAR_FIELDS = ("never", "npc_only", "faction_only", "no_npc", "weather", "dead_locals",
-              "whole_locals", "pc_sex", "same_sex")
+              "short_locals", "long_locals", "pc_sex", "same_sex")
+# The values a short and a long local hold (components/interpreter/types.hpp).
+SHORT_RANGE = (-(1 << 15), (1 << 15) - 1)
+LONG_RANGE = (-(1 << 31), (1 << 31) - 1)
 # The highest disposition an NPC has (MechanicsManager::getDerivedDisposition
 # clamps it).
 MAX_DISPOSITION = 100
@@ -146,7 +149,11 @@ WHOLE_TYPES = {"Journal", "Item", "Dead"}
 # whole.
 REAL_FUNCTIONS = {"pchealth", "pcmagicka", "pcfatigue"}
 # The range a function's value keeps to (filter.cpp#getSelectStructInteger).
-FUNCTION_RANGE = {"friendhit": (0, 4), "creaturetarget": (0, 2), "rankrequirement": (0, 3)}
+FUNCTION_RANGE: dict[str, tuple[float, float]] = {
+    "friendhit": (0, 4), "creaturetarget": (0, 2), "rankrequirement": (0, 3),
+    # A choice condition holds only inside a choice, whose number starts at 1
+    # (filter.cpp#testSelectStruct rejects every one outside it).
+    "choice": (1, float("inf"))}
 # A NotLocal comparison read as the Local one it negates.
 NEGATED = {"Equal": "NotEqual", "NotEqual": "Equal", "Greater": "LessEqual",
            "GreaterEqual": "Less", "Less": "GreaterEqual", "LessEqual": "Greater"}
@@ -161,6 +168,10 @@ FACTION_FUNCTIONS = {"samefaction", "pcexpelled", "rankrequirement",
 # comparison for one that declares it; the Not filters ignore their
 # comparison.
 COMPARED_TYPES = {"Function", "Global", "Local", "NotLocal", "Journal", "Item", "Dead"}
+
+# Folds an id as the engine compares one: ASCII letters only
+# (components/misc/strings/lower.hpp), so "Ána" and "ána" stay apart.
+ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
 
 # The speaker_faction value that means "no faction" (ESM::DialInfo
 # mFactionLess), lowercased as `speaker` reads it.
@@ -185,10 +196,10 @@ def speaker(rec):
     joined by `SEP`; and `always`, "1" when the engine gives the response to
     any NPC in any state (no speaker, player or select filter; a low
     disposition falls back to Info Refusal, which still answers)."""
-    out = {f: str(rec.get(f) or "").strip().lower()
+    out = {f: str(rec.get(f) or "").strip().translate(ASCII_LOWER)
            for f in SPEAKER_FIELDS if f != "sex"}
     data = rec.get("data") or {}
-    sex = str(data.get("speaker_sex") or "").strip().lower()
+    sex = str(data.get("speaker_sex") or "").strip().translate(ASCII_LOWER)
     out["sex"] = "" if sex in ("", "any") else sex
     rank = data.get("speaker_rank")
     out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
@@ -196,7 +207,7 @@ def speaker(rec):
     filters = rec.get("filters") or []
     for select in filters:
         slot = SELECT_FIELDS.get(str(select.get("filter_type") or ""))
-        name = str(select.get("id") or "").strip().lower()
+        name = str(select.get("id") or "").strip().translate(ASCII_LOWER)
         if slot is not None and name:
             picked[slot].add(name)
     for slot, names in picked.items():
@@ -273,14 +284,14 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
         kind = str(select.get("filter_type") or "")
         if kind not in COMPARED_TYPES:
             continue
-        function = str(select.get("function") or "").strip().lower()
+        function = str(select.get("function") or "").strip().translate(ASCII_LOWER)
         if kind == "Function" and function == "weather":
             out["weather"] = "1"
         value = (select.get("value") or {}).get("data")
         comparison = str(select.get("comparison") or "")
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             continue
-        name = str(select.get("id") or "").strip().lower()
+        name = str(select.get("id") or "").strip().translate(ASCII_LOWER)
         if kind == "NotLocal":
             negated.setdefault(name, []).append((NEGATED.get(comparison, ""), float(value)))
             continue
@@ -292,7 +303,8 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
             if function in FACTION_FUNCTIONS:
                 out["faction_only"] = "1"
     dead_locals: set[str] = set()
-    whole_locals: set[str] = set()
+    short_locals: set[str] = set()
+    long_locals: set[str] = set()
     # A NotLocal on a local no Local filter reads: an actor that declares
     # it must fail every comparison, one that lacks it passes.
     for name in set(negated) - {n for k, _f, n in groups if k == "Local"}:
@@ -306,19 +318,25 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
             tests = tests + [t for t in negated.get(name, []) if t[0]]
             if not satisfiable(tests, False, False):
                 dead_locals.add(name)
-            elif not satisfiable(tests, True, False):
-                whole_locals.add(name)
+                continue
+            for bound, held in ((LONG_RANGE, long_locals), (SHORT_RANGE, short_locals)):
+                ranged = tests + [("GreaterEqual", float(bound[0])),
+                                  ("LessEqual", float(bound[1]))]
+                if not satisfiable(ranged, True, False):
+                    held.add(name)
             continue
         low, high = FUNCTION_RANGE.get(function, (None, None)) if kind == "Function" else (
             None, None)
         if low is not None:
-            tests = tests + [("GreaterEqual", float(low)), ("LessEqual", float(high))]
+            tests = tests + [("GreaterEqual", float(low))] + (
+                [("LessEqual", float(high))] if high != float("inf") else [])
         boolean = kind == "Function" and function in BOOLEAN_FUNCTIONS
         whole = kind in WHOLE_TYPES or kind == "Function" and function not in REAL_FUNCTIONS
         if not satisfiable(tests, whole, boolean):
             out["never"] = "1"
     out["dead_locals"] = SEP.join(sorted(dead_locals))
-    out["whole_locals"] = SEP.join(sorted(whole_locals))
+    out["short_locals"] = SEP.join(sorted(short_locals))
+    out["long_locals"] = SEP.join(sorted(long_locals))
     return out
 
 
@@ -371,12 +389,12 @@ def calls(code: str) -> Calls:
         for m in RAISE_RANK.finditer(line):
             target = m.group(1) or m.group(2)
             if target:
-                out.raised.append(target.strip().lower())
+                out.raised.append(target.strip().translate(ASCII_LOWER))
             else:
                 out.raises_self = True
         for m in START_SCRIPT.finditer(line):
-            target = (m.group(1) or m.group(2) or "").strip().lower()
-            script = (m.group(3) or m.group(4) or "").strip().lower()
+            target = (m.group(1) or m.group(2) or "").strip().translate(ASCII_LOWER)
+            script = (m.group(3) or m.group(4) or "").strip().translate(ASCII_LOWER)
             if target:
                 out.starts_on.append((target, script))
             elif script:
@@ -393,16 +411,16 @@ def raise_targets(code: str) -> tuple[list[str], bool]:
 
 def declared_locals(code: str) -> frozenset[str]:
     """The local variables a script's text declares, lowercased."""
-    return frozenset(m.group(1).lower() for raw in code.splitlines()
+    return frozenset(m.group(1).translate(ASCII_LOWER) for raw in code.splitlines()
                      if (m := LOCAL.match(raw.split(";", 1)[0])))
 
 
-def whole_locals(code: str) -> frozenset[str]:
-    """The locals a script's text declares short or long, lowercased: they
-    hold whole numbers only."""
-    return frozenset(m.group(1).lower() for raw in code.splitlines()
+def typed_locals(code: str, kind: str) -> frozenset[str]:
+    """The locals a script's text declares of `kind` ("short", "long"),
+    lowercased."""
+    return frozenset(m.group(1).translate(ASCII_LOWER) for raw in code.splitlines()
                      if (m := LOCAL.match(raw.split(";", 1)[0]))
-                     and not raw.strip().lower().startswith("float"))
+                     and raw.strip().translate(ASCII_LOWER).startswith(kind))
 
 
 class Actors:
@@ -430,7 +448,8 @@ class Actors:
         self.npc_script: dict[str, str] = {}
         self.creature_script: dict[str, str] = {}
         self.script_locals: dict[str, frozenset[str]] = {}
-        self.script_whole: dict[str, frozenset[str]] = {}
+        self.script_short: dict[str, frozenset[str]] = {}
+        self.script_long: dict[str, frozenset[str]] = {}
         self.script_calls: dict[str, Calls] = {}
         # Each dialogue result's calls, by (speaker id, speaker faction),
         # either "" when the line does not filter on it.
@@ -458,7 +477,7 @@ class Actors:
         out.npcs, out.creatures = dict(self.npcs), set(self.creatures)
         out.npc_script, out.creature_script = dict(self.npc_script), dict(self.creature_script)
         out.script_locals, out.script_calls = dict(self.script_locals), dict(self.script_calls)
-        out.script_whole = dict(self.script_whole)
+        out.script_short, out.script_long = dict(self.script_short), dict(self.script_long)
         out.indoor = set(self.indoor)
         out.result_calls = {k: list(v) for k, v in self.result_calls.items()}
         out.placed = None if self.placed is None else dict(self.placed)
@@ -469,9 +488,9 @@ class Actors:
         DialogueInfo whose result can raise its speaker. Others are
         ignored."""
         kind = rec.get("type")
-        key = str(rec.get("id") or "").strip().lower()
+        key = str(rec.get("id") or "").strip().translate(ASCII_LOWER)
         gone = align.deleted(rec)
-        script = str(rec.get("script") or "").strip().lower()
+        script = str(rec.get("script") or "").strip().translate(ASCII_LOWER)
         if kind == "Npc":
             self.npcs.pop(key, None)
             self.npc_script.pop(key, None)
@@ -480,9 +499,9 @@ class Actors:
             if not gone:
                 rank = (rec.get("data") or {}).get("rank")
                 self.npcs[key] = Actor(
-                    str(rec.get("race") or "").strip().lower(),
-                    str(rec.get("class") or "").strip().lower(),
-                    str(rec.get("faction") or "").strip().lower(),
+                    str(rec.get("race") or "").strip().translate(ASCII_LOWER),
+                    str(rec.get("class") or "").strip().translate(ASCII_LOWER),
+                    str(rec.get("faction") or "").strip().translate(ASCII_LOWER),
                     rank if isinstance(rank, int) else 0,
                     "female" if "FEMALE" in str(rec.get("npc_flags") or "").upper()
                     else "male")
@@ -500,17 +519,19 @@ class Actors:
         elif kind == "Script":
             self.script_calls.pop(key, None)
             self.script_locals.pop(key, None)
-            self.script_whole.pop(key, None)
+            self.script_short.pop(key, None)
+            self.script_long.pop(key, None)
             if not gone:
                 text = str(rec.get("text") or "")
                 self.script_calls[key] = calls(text)
                 self.script_locals[key] = declared_locals(text)
-                self.script_whole[key] = whole_locals(text)
+                self.script_short[key] = typed_locals(text, "short")
+                self.script_long[key] = typed_locals(text, "long")
         elif kind == "DialogueInfo" and not gone:
             found = calls(str(rec.get("script_text") or ""))
             if found.raised or found.raises_self or found.starts_self or found.starts_on:
-                who = str(rec.get("speaker_id") or "").strip().lower()
-                faction = str(rec.get("speaker_faction") or "").strip().lower()
+                who = str(rec.get("speaker_id") or "").strip().translate(ASCII_LOWER)
+                faction = str(rec.get("speaker_faction") or "").strip().translate(ASCII_LOWER)
                 self.result_calls.setdefault((who, faction), []).append(found)
         else:
             return
@@ -526,11 +547,11 @@ class Actors:
         placed: dict[str, set[str]] = {}
         indoor: set[str] = set()
         for cell, rid, inside in refs:
-            key = rid.strip().lower()
+            key = rid.strip().translate(ASCII_LOWER)
             if key in self.npcs or key in self.creatures:
-                placed.setdefault(key, set()).add(cell.strip().lower())
+                placed.setdefault(key, set()).add(cell.strip().translate(ASCII_LOWER))
                 if inside:
-                    indoor.add(cell.strip().lower())
+                    indoor.add(cell.strip().translate(ASCII_LOWER))
         self.placed, self.indoor = placed, indoor
         self._changed()
 
@@ -644,7 +665,9 @@ class Actors:
             return False
         if split(who.get("dead_locals", "")) & self.script_locals.get(script, frozenset()):
             return False
-        if split(who.get("whole_locals", "")) & self.script_whole.get(script, frozenset()):
+        if split(who.get("short_locals", "")) & self.script_short.get(script, frozenset()):
+            return False
+        if split(who.get("long_locals", "")) & self.script_long.get(script, frozenset()):
             return False
         if self.placed is None:
             return True

@@ -967,6 +967,17 @@ class PruneTest(Fixture):
         with patch.object(self, "write_tree", lambda: None):
             self.assertEqual(self.check(), [])
 
+    def test_a_line_an_earlier_answer_to_every_npc_shadows_is_unjudged(self) -> None:
+        """The engine takes a dialogue's first INFO that passes
+        (filter.cpp#Filter::list): after an unconditional greeting no NPC
+        says g1, so its row stays unjudged."""
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando abunda.")
+        self.seed()
+        self.rewrite("g1", "Hay trapicheo.")
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+        self.spanish["Greeting 1"].insert(1, topic_graph_info("g0", "Hola."))
+        self.assertEqual(self.check(), [])
+
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
         picked, left = L.prunable([L.Problem("stale", None, "Vas", "vas", "", row)],
@@ -1018,6 +1029,11 @@ class PruneTest(Fixture):
 
 
 
+def topic_graph_info(iid: str, text: str) -> Record:
+    """A greeting INFO with no filter: it answers every NPC."""
+    return info(iid, "Greeting", text)
+
+
 class PlacementsTest(unittest.TestCase):
     """`placements` names a cell as the engine shows it
     (worldimp.cpp#World::getCellName) and marks an ordinary interior."""
@@ -1042,10 +1058,33 @@ class PlacementsTest(unittest.TestCase):
             cell("Vivec, Plaza", "IS_INTERIOR | BEHAVES_LIKE_EXTERIOR", [0, 0], "", "d"),
             cell("Vivec, Hall", "IS_INTERIOR", [0, 0], "", "e")]
         found = L.placements([merge.File("Morrowind.esm", [], records)])
+        self.world_files_read_a_mod_s_default(records, cell)
         self.assertEqual(sorted(found or []), [
             ("Ascadian Isles", "a", False), ("Bare Region", "b", False),
             ("Vivec, Hall", "e", True), ("Vivec, Plaza", "d", False),
             ("Wilderness", "c", False)])
+
+    def world_files_read_a_mod_s_default(self, records: list[dict[str, object]],
+                                         cell: Callable[..., dict[str, object]]) -> None:
+        """A pinned mod that renames `sDefaultCellname` renames the cells
+        with no usable region (`world_files`)."""
+        mod = [{"type": "Header", "masters": [["Morrowind.esm", 1]]},
+               {"type": "GameSetting", "id": "sDefaultCellname", "flags": "",
+                "value": {"type": "String", "data": "Wastes"}}]
+        item = SimpleNamespace(id="ed", masters=[], mod="ed.esp")
+        layout = SimpleNamespace(ancestry=lambda layer: [item], english=lambda m: m)
+        def dumped(_layout: object, _id: str, _path: str, _sha: str,
+                   kinds: tuple[str, ...]) -> list[dict[str, object]]:
+            return [r for r in mod if r["type"] in kinds]
+        from tools.mods import merge
+        with patch.object(L, "layout_tree", lambda: layout), \
+                patch.object(L, "master_files",
+                             lambda paths: [merge.File("Morrowind.esm", [], records)]), \
+                patch("tools.mods.source.located",
+                      lambda _l, _i: (SimpleNamespace(file="ed.esp", sha256=""), "")), \
+                patch("tools.mods.source.dumped", dumped):
+            found = L.placements(L.world_files("ed"))
+        self.assertIn(("Wastes", "c", False), found or [])
 
 
 class SpeaksTest(unittest.TestCase):

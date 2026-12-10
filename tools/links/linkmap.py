@@ -466,7 +466,7 @@ def master_files(en_paths: list[str]) -> list["merge.File"]:
 def world_files(layer: str) -> list["merge.File"]:
     """A mod layer's English game as content files of what places its
     actors: each ancestor's masters' dumps, and each pinned English mod's
-    cells and regions, references read (tools/mods/source.py#dumped). The
+    cells, regions and game settings (`sDefaultCellname`), references read (tools/mods/source.py#dumped). The
     translation renames no cell, so the English cells are the game's."""
     from tools.checks.check_esm_reverts import header_masters  # noqa: E402
     from tools.mods import merge, source as mod_source  # noqa: E402
@@ -477,7 +477,7 @@ def world_files(layer: str) -> list["merge.File"]:
         if item.mod is not None:
             pin, path = mod_source.located(layout, item.id)
             records = list(mod_source.dumped(layout, item.id, path, pin.sha256,
-                                             ("Header", "Cell", "Region")))
+                                             ("Header", "Cell", "Region", "GameSetting")))
             out.append(merge.File(pin.file, header_masters(records),
                                   [r for r in records if r.get("type") != "Header"]))
     return out
@@ -726,7 +726,10 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         rows = manifest.for_line(line.id, line.topic, view.sibling)
         # A line a later file replaced or deleted is never said
         # (`topic_graph.Line.live`).
-        spoken = line.live and actors.can_say(line.who)
+        # An NPC never says a line an earlier INFO answering every NPC
+        # shadows (`topic_graph.Line.shadowed`); a creature skips that INFO.
+        spoken = line.live and actors.can_say(line.who) and not (
+            line.shadowed and line.who["speaker_id"] not in actors.creatures)
         for row in rows:
             manifest.seen.add(id(row))
             if spoken:

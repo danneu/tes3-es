@@ -1673,6 +1673,9 @@ class LinkCheckTests(Fixture):
         records[5]['text'] = en_a
         core_files = fx.core()
         core_files['04_Dialogue/0002_kept.json'][1]['text'] = es_k1
+        # k1 answers men only, so k2 after it is said: the engine takes a
+        # topic's first INFO that passes (tools/links/topic_graph.py#Line.shadowed).
+        core_files['04_Dialogue/0002_kept.json'][1]['data']['speaker_sex'] = 'Male'
         store = [fx.header_own(records),
                  fx.own('DialogueInfo', 'k2', {'text': 'Kept two, about the cursed.'},
                         text=es_k2, _topic='kept')]
