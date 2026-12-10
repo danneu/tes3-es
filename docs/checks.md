@@ -176,7 +176,10 @@ and **Rule** (the log entry that holds the why).
 ### `build`
 
 - Guards: each plugin joins and converts to an `.esp`, with its `.top`
-  and `.cel` files; a cell-names row the reader cannot read fails it.
+  and `.cel` files; a cell-names row the reader cannot read fails it. A
+  mod layer's build first holds its Spanish Lua catalogs to the English
+  ones its pin holds, as `l10n` does core's, a draft's too
+  (`tools/mods/catalogs.py`).
 - Report: `out/<layer>/`.
 - Fix: the failing step names the file; fix its JSON or the table row by
   hand.
@@ -339,6 +342,7 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: the engine UI strings in `layers/<layer>/assets/l10n/<Context>/es.yaml`
   against OpenMW's pinned English: keys, order, YAML and ICU placeholders.
+  A mod layer's catalogs, for its mod's Lua contexts, are its build's.
 - Report: none. Warnings are recorded, not gates.
 - Fix: edit the YAML; refresh the English with `just fetch-references`.
 - Keep: none.
@@ -872,17 +876,20 @@ has:
 ### `mod-source`
 
 - Guards: the English mod file matches its pin in `layers/<layer>/mod/source.toml`,
-  and the README and the Nexus description name the pinned version
-  wherever they name the mod with one.
+  so does each other English file its `[files]` holds, such as a Lua
+  catalog, and the README and the Nexus description name the pinned
+  version wherever they name the mod with one.
 - Report: none.
 - Fix: place it with `just mod-fetch <layer> <file>`; a new version is
   pinned with `just mod-pin <layer> <file>` while the outgoing file is
   still in place, and only then fetched. The pin prints each string the
   version changes, adds or removes, with the outgoing English and Spanish,
   and keeps that report in `tmp/<layer>/repin/` for the review; `--dry-run`
-  only prints. A text that names another version: type the pin's.
+  only prints. `--with l10n/<Context>/en.yaml` pins a file beside the
+  plugin, and a re-pin hashes each again. A text that names another
+  version: type the pin's.
 - Keep: none.
-- Rule: TOOL-0480, TOOL-0616, TOOL-0657.
+- Rule: TOOL-0480, TOOL-0616, TOOL-0657, TOOL-0774.
 
 ### `pack`
 

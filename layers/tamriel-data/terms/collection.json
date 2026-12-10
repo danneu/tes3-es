@@ -15657,7 +15657,19 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [],
+      "exceptions": [
+        {
+          "term_id": "witness.rank",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-data",
+          "type": "L10n",
+          "id": "TamrielData:Magic_miscGazeOfVelothDesc",
+          "field": "value",
+          "topic": "",
+          "reason": "The verb, not the rank: \"Witness the Face of Veloth!\" bids the target behold him, \"¡Contempla el rostro de Veloth!\"."
+        }
+      ],
       "legacy_notes": [],
       "limitations": []
     },

@@ -103,7 +103,10 @@ editing its row in its layer's `layers/<layer>/tables/cell-names.tsv`
 
 Pin a mod layer's new English version with `just mod-pin` while the
 outgoing file is still in place, then place it with `just mod-fetch`
-(docs/checks.md#mod-source). At each pin of Tamriel_Data, Mainland or
+(docs/checks.md#mod-source). The pin also hashes each file its `[files]`
+lists, such as a Lua catalog, from the new plugin's folder; `--with
+l10n/<Context>/en.yaml` adds one. A catalog whose keys changed then fails
+the build until its `es.yaml` follows (TOOL-0774). At each pin of Tamriel_Data, Mainland or
 Factions, also re-read TD's news scripts (`T_ScNews_*`) and every script
 and line that sets their `number`, most of them Mainland's: the build
 holds each pinned news script's code, but not another script that starts

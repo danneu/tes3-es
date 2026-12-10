@@ -318,7 +318,8 @@ def riders_below(layout: Tree, layer: str) -> list[str]:
 
 def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[str]]]:
     """Copy into `folder` the plugin with its companion files
-    (`copy_companions`), errata and clips of each mod layer that ships
+    (`copy_companions`), errata, clips and Lua catalogs of each mod layer
+    that ships
     inside the layer's folder (tools/layout.py#Tree.riders,
     plan/261112-1236/D2). Returns each one's English plugin and the files
     its player loads, in load order. A layer whose plugin would do nothing
@@ -333,6 +334,7 @@ def copy_riders(layout: Tree, layer: str, folder: Path) -> list[tuple[str, list[
             copy_built(layout, layout.out(item.id) / plugin, folder)
             copy_companions(layout, item.id, plugin, folder)
         mod_release.copy_audio(layout, item.id, folder)
+        mod_release.copy_l10n(layout, item.id, folder)
         found.append((str(item.mod), plugins))
     return found
 
@@ -341,8 +343,9 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
     """Write the bundle's player folder at `folder`, which must not exist:
     every zip's content of the bundle's set and nothing more
     (plan/261111-1730/D5, plan/261126-1044/D13): the root layer's folder,
-    each mod layer of its set's plugin, errata and clips
-    (tools/layout.py#Tree.below, tools/mods/release.py#copy_audio) but a
+    each mod layer of its set's plugin, errata, clips and Lua catalogs
+    (tools/layout.py#Tree.below, tools/mods/release.py#copy_audio,
+    tools/mods/release.py#copy_l10n) but a
     draft's and those on one (`unreleased`), with
     the bundle's own LEEME.txt and
     a paste block whose content= lines keep the zips' blocks' order. The
@@ -367,6 +370,7 @@ def assemble_bundle(layout: Tree, folder: Path) -> None:
             copy_companions(layout, item.id, plugin, folder)
             content.append(plugin)
         mod_release.copy_audio(layout, item.id, folder)
+        mod_release.copy_l10n(layout, item.id, folder)
     riders = copy_riders(layout, root.id, folder)
     example(layout, content + [plugin for _, plugins in riders for plugin in plugins])
     write_notes(layout, root.id, folder, name, 'leeme-bundle', content, riders)

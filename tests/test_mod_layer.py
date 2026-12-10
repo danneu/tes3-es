@@ -28,9 +28,10 @@ from tools.checks import (audience, check_esm_reverts, layer_clash, load_order, 
                           player_sex_scan as scan, runner, script_compile, speaker_sex)
 from tools.links import linkmap, phrase_forms
 from tools.build import errata, release
-from tools.mods import (batch, generate, merge, overrides, pack, source as mod_source_lib,
-                        store as mod_store)
+from tools.mods import (batch, catalogs, generate, merge, overrides, pack,
+                        source as mod_source_lib, store as mod_store)
 from tools.mods.renames import Maps
+from tools.terms import glossary
 from tools.repo import ROOT
 from tools.tree import keeps
 
@@ -2062,6 +2063,117 @@ class SourceTests(Fixture):
             json.dumps(records), encoding='utf-8')
         with self.assertRaisesRegex(mod_source_lib.SourceError, 'do not match the pin'):
             mod_source_lib.load(self.tree, 'ed', world=False)
+
+
+class CatalogTests(Fixture):
+    """plan/261126-1044/D11: a Lua context's English catalog joins the pin,
+    and the build holds the layer's Spanish catalog to it."""
+
+    CATALOG = 'l10n/Ctx/en.yaml'
+    ENGLISH = 'Hello: "Hello, {name}"\nBye: "Bye"\n'
+
+    def pin_catalog(self, folder: str = '') -> Path:
+        """Put the English catalog in the source folder, under `folder`
+        when given (an unpacked download), and pin it."""
+        path = self.tree.source('ed') / folder / self.CATALOG
+        write(path, self.ENGLISH)
+        pin = mod_source_lib.pin_of(self.tree, 'ed')
+        mod_source_lib.write_pin(self.tree.place('ed', 'mod-source'), dataclasses.replace(
+            pin, files={self.CATALOG: mod_source_lib.file_sha(path)}))
+        return path
+
+    def spanish(self, text: str, context: str = 'Ctx') -> None:
+        write(self.tree.place('ed', 'l10n') / context / 'es.yaml', text)
+
+    def build(self) -> tuple[int, str]:
+        err = io.StringIO()
+        with patch.dict(os.environ, {'TES3CONV': 'cp'}), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            code = generate.build(self.tree, 'ed')
+        return code, err.getvalue()
+
+    def test_a_pinned_catalog_is_held_to_its_sha256_as_the_plugin_is(self) -> None:
+        self.make()
+        path = self.pin_catalog('Data Files')
+        self.assertEqual(mod_source_lib.pin_of(self.tree, 'ed').files,
+                         {self.CATALOG: mod_source_lib.file_sha(path)})
+        self.assertEqual(mod_source_lib.catalogs(self.tree, 'ed'), {'Ctx': path})
+        self.assertEqual(mod_source.problems(self.tree, 'ed')[0], [])
+        mod_source_lib.load(self.tree, 'ed')
+        write(path, self.ENGLISH + 'New: "New"\n')
+        self.assertIn('has sha256', mod_source.problems(self.tree, 'ed')[0][0])
+        with self.assertRaisesRegex(mod_source_lib.SourceError, 'en.yaml has sha256'):
+            mod_source_lib.load(self.tree, 'ed')
+        self.assertEqual(self.build()[0], 1)
+        path.unlink()
+        with self.assertRaisesRegex(mod_source_lib.SourceError,
+                                    'l10n/Ctx/en.yaml of Mod.ESP 1.0 is missing'):
+            mod_source_lib.load(self.tree, 'ed')
+
+    def test_two_copies_under_unpacked_folders_are_refused(self) -> None:
+        # The pin could not say which one it checks; a copy at the data
+        # path itself, where `fetch` puts it, is the one.
+        self.make()
+        self.pin_catalog('A')
+        write(self.tree.source('ed') / 'B' / self.CATALOG, self.ENGLISH)
+        with self.assertRaisesRegex(mod_source_lib.SourceError, '2 copies of l10n/Ctx/en.yaml'):
+            mod_source_lib.catalogs(self.tree, 'ed')
+        write(self.tree.source('ed') / self.CATALOG, self.ENGLISH)
+        self.assertEqual(mod_source_lib.catalogs(self.tree, 'ed'),
+                         {'Ctx': self.tree.source('ed') / self.CATALOG})
+
+    def test_a_repin_adds_a_file_and_hashes_each_from_the_new_plugins_folder(self) -> None:
+        self.make()
+        plugin = self.tree.source('ed') / fx.MOD
+        catalog = write(self.tree.source('ed') / self.CATALOG, self.ENGLISH)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(mod_source_lib.repin(self.tree, 'ed', plugin, None, None, None,
+                                                  files=[self.CATALOG]), 0)
+        self.assertIn(f'file added {self.CATALOG}', out.getvalue())
+        self.assertEqual(mod_source_lib.pin_of(self.tree, 'ed').files,
+                         {self.CATALOG: mod_source_lib.file_sha(catalog)})
+        write(catalog, self.ENGLISH + 'New: "New"\n')
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(mod_source_lib.repin(self.tree, 'ed', plugin, None, None, None), 0)
+        self.assertIn(f'file changed {self.CATALOG}', out.getvalue())
+        self.assertEqual(mod_source_lib.pin_of(self.tree, 'ed').files,
+                         {self.CATALOG: mod_source_lib.file_sha(catalog)})
+        catalog.unlink()
+        with contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(mod_source_lib.repin(self.tree, 'ed', plugin, None, None, None), 1)
+        self.assertIn('the pin holds l10n/Ctx/en.yaml', err.getvalue())
+
+    def test_the_build_fails_on_a_catalog_whose_keys_or_placeholders_differ(self) -> None:
+        # A draft too: OpenMW drops a context whose catalog does not load.
+        self.make(draft=True)
+        self.pin_catalog()
+        code, err = self.build()
+        self.assertEqual(code, 1)
+        self.assertIn('Ctx/es.yaml: -: missing: the pin holds the English catalog of Ctx', err)
+        self.spanish('Hello: "Hola, {nombre}"\nAdios: "Adiós"\n')
+        self.spanish('Key: "Valor"\n', 'Other')
+        problems = {(Path(p.path).parent.name, p.key, p.kind)
+                    for p in catalogs.problems(self.tree, 'ed')}
+        self.assertEqual(problems, {('Ctx', 'Bye', 'missing'), ('Ctx', 'Adios', 'extra'),
+                                    ('Ctx', 'Hello', 'argument'), ('Other', '', 'extra')})
+        self.assertEqual(self.build()[0], 1)
+        (self.tree.place('ed', 'l10n') / 'Other' / 'es.yaml').unlink()
+        self.spanish('Hello: "Hola, {name}"\nBye: "Bye"\n')
+        code, err = self.build()
+        self.assertEqual(code, 0, err)
+        self.assertIn('Bye: english: identical to the English', err)
+
+    def test_lint_pairs_a_catalog_key_with_the_mods_own_english(self) -> None:
+        # FU18: not OpenMW's catalogs, which hold no mod context.
+        self.make()
+        self.pin_catalog()
+        self.spanish('Hello: "Hola, {name}"\nBye: "Adiós"\n')
+        rows = glossary.l10n_rows(self.tree, ['ed'], str(self.root / 'no-openmw'))
+        self.assertEqual([(row['id'], row['en'], row['es']) for row in rows],
+                         [('Ctx:Hello', 'Hello,  ', 'Hola,  '), ('Ctx:Bye', 'Bye', 'Adiós')])
+        self.spanish('Key: "Valor"\n', 'Other')
+        with self.assertRaisesRegex(ValueError, 'no English l10n for Other: ed pins none'):
+            glossary.l10n_rows(self.tree, ['ed'])
 
 
 class CoverageTests(Fixture):

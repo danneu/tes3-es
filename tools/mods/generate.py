@@ -110,8 +110,9 @@ from typing import Any
 
 from tools.checks.check_esm_reverts import ADDTOPIC, ARG_RE, code_part, line_ids
 from tools.layout import Tree, tree
-from tools.mods import (merge, names as mod_names, overlay, overrides, source as mod_source,
-                        split_topics, store as mod_store, topic_order)
+from tools.mods import (catalogs as mod_catalogs, merge, names as mod_names, overlay,
+                        overrides, source as mod_source, split_topics, store as mod_store,
+                        topic_order)
 from tools.mods.renames import (LITERALS, NEW_TOPIC, ClipPartner, MapError, Maps,
                                 clip_key as renames_clip_key, fold)
 from tools.tree import align, keeps, said as said_table
@@ -2201,6 +2202,20 @@ def build(layout: Tree, layer: str) -> int:
         return 1
     report = refusal_report(layout, name)
     draft = layout.layer(name).draft
+    # The Lua catalogs gate a draft too: a wrong key or placeholder makes
+    # OpenMW drop the whole context (plan/261126-1044/D11).
+    try:
+        found = mod_catalogs.problems(layout, name)
+    except mod_source.SourceError as error:
+        print(f'generate: {error}', file=sys.stderr)
+        print('generate: nothing built', file=sys.stderr)
+        return 1
+    for line in mod_catalogs.lines(layout, found):
+        print(f'generate: catalog {line}', file=sys.stderr)
+    errors = [problem for problem in found if problem.is_error]
+    if errors:
+        print(f'generate: nothing built; {len(errors)} catalog errors', file=sys.stderr)
+        return 1
     try:
         with collector_paused():
             made = generate(layout, name)

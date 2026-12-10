@@ -483,6 +483,20 @@ class BundleTests(unittest.TestCase):
                         data.index(f'data="{self.tree.place("pfp", "assets")}"'))
         self.assertNotIn(f'data="{self.tree.place("ed", "assets")}"', data)
 
+    def test_a_mod_layers_lua_catalogs_ship_in_its_folder_and_the_bundle(self) -> None:
+        # plan/261126-1044/D11: OpenMW finds l10n/<Context>/es.yaml in any
+        # data folder, so it ships loose under that path.
+        write(self.tree.place('pfp', 'l10n') / 'PfpLua' / 'es.yaml', 'Key: "Valor"\n')
+        write(self.tree.place('pfp', 'l10n') / 'PfpLua' / 'untracked.yaml', 'x')
+        subprocess.run(['git', 'add', 'layers/pfp/assets/l10n/PfpLua/es.yaml'], cwd=self.root,
+                       check=True, capture_output=True)
+        catalog = 'l10n/PfpLua/es.yaml'
+        folder = release.stage(self.tree, 'pfp').folder
+        self.assertEqual((folder / catalog).read_text(), 'Key: "Valor"\n')
+        self.assertFalse((folder / 'l10n/PfpLua/untracked.yaml').exists())
+        self.assertTrue((release.stage_bundle(self.tree, 'core-completo').folder
+                         / catalog).is_file())
+
     def test_a_folder_that_holds_an_english_mods_plugin_name_is_refused(self) -> None:
         # plan/261111-1152/I5: it would take the English file's place.
         self.assertTrue((release.stage(self.tree, 'pfp').folder / 'P (es).esp').is_file())

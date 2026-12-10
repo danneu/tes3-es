@@ -1,0 +1,10 @@
+TamrielRebuilt_modName: "Tamriel Rebuilt"
+
+Settings_TamrielRebuilt_Description: "Configuración del complemento Lua de Tamriel Rebuilt para OpenMW."
+Settings_TamrielRebuilt_MiscName: "Varios"
+Settings_TamrielRebuilt_FiremothCompWarning: "Aviso de compatibilidad con Firemoth"
+Settings_TamrielRebuilt_FiremothCompDescription: "Muestra un aviso al iniciar el juego si Tamriel Rebuilt está activo junto a un plugin de Firemoth incompatible."
+FiremothCompWarning: "Tamriel Rebuilt incluye su propia versión mejorada del Fuerte Firemoth y sus misiones, que es incompatible con otros plugins que añaden o modifican el asedio de Firemoth. Desactiva {plugin}, usa el plugin Firemoth Remover que ofrece Tamriel Rebuilt en su página de Nexus y en su web, o usa un parche hecho para tu mod de Firemoth preferido, si existe."
+FiremothCompHeader: "Se detectaron mods incompatibles"
+
+NoTamrielData_Warning: "El complemento Lua de Tamriel_Data no está cargado. Añade Tamriel_Data.omwscripts y sus archivos al orden de carga de contenido de OpenMW antes de tamrielrebuilt.omwscripts."

@@ -12,7 +12,9 @@ the tes3-es block, since the plugin's masters make OpenMW refuse it
 before core's plugins or the English mod, and the layer's own voice
 clips, the tracked files of its `audio` part (plan/261103-1304/D6): each
 sits on a path only the layer's
-lines play, so none shadows one of core's (tools/checks/voice_text.py).
+lines play, so none shadows one of core's (tools/checks/voice_text.py),
+and the layer's Spanish catalogs for its mod's Lua contexts, the tracked
+files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11).
 It ships no ini text, font or other assets: those are core's. A plugin
 that would do nothing ships nowhere (`shipped`, plan/261113-0850/D13).
 `just release` checks, assembles, records and zips it
@@ -213,6 +215,7 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
               english(layout, item.id)),
         encoding='utf-8')
     copy_audio(layout, item.id, folder)
+    copy_l10n(layout, item.id, folder)
 
 
 def copy_audio(layout: Tree, layer: str, folder: Path) -> list[Path]:
@@ -220,11 +223,25 @@ def copy_audio(layout: Tree, layer: str, folder: Path) -> list[Path]:
     path (`Sound/Vo/...`) and return them. A file already there is a
     ValueError: in the bundle, which copies every layer into one folder, it
     would silently replace another layer's clip."""
-    audio = layout.place(layer, 'audio')
-    if not audio.is_dir():
+    return copy_tracked(layout, layer, 'audio', folder)
+
+
+def copy_l10n(layout: Tree, layer: str, folder: Path) -> list[Path]:
+    """Copy the layer's tracked Lua catalogs (tools/mods/catalogs.py) into
+    `folder` under their data path (`l10n/<Context>/es.yaml`), where OpenMW
+    finds them in any data folder, and return them; a file already there
+    is a ValueError, as for `copy_audio`."""
+    return copy_tracked(layout, layer, 'l10n', folder)
+
+
+def copy_tracked(layout: Tree, layer: str, part: str, folder: Path) -> list[Path]:
+    """Copy the tracked files of the layer's folder `part`, which sits in
+    its assets, into `folder` under their path there and return them."""
+    place = layout.place(layer, part)
+    if not place.is_dir():
         return []
     assets = layout.place(layer, 'assets')
-    listed = subprocess.run(['git', 'ls-files', '-z', '--', str(audio.relative_to(assets))],
+    listed = subprocess.run(['git', 'ls-files', '-z', '--', str(place.relative_to(assets))],
                             cwd=assets, capture_output=True, check=True).stdout.decode('utf-8')
     copied: list[Path] = []
     for name in filter(None, listed.split('\0')):

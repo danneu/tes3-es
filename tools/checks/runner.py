@@ -822,6 +822,10 @@ def fingerprint(layout: Tree, layer: str) -> JsonObject:
             pin = mod_source.pin_of(layout, item.id)
             path = layout.source(item.id) / pin.file
             sources[item.id] = file_sha(path) if path.is_file() else None
+            # The other English files the pin holds, such as a Lua catalog.
+            for name in pin.files:
+                place = mod_source.file_place(layout, item.id, name)
+                sources[f'{item.id}:{name}'] = file_sha(place) if place else None
         except (OSError, ValueError):
             sources[item.id] = None
     return {'mw_data': os.path.realpath(data) if data else None, 'masters': masters,

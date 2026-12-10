@@ -5,7 +5,9 @@ equals the pin (tools/mods/source.py). A missing file fails with the text
 that says how to fetch it. A file with another sha256 fails with the
 records it adds, removes or changes against the pin's fingerprints; once
 the pin is rewritten, `mod-coverage` names the own strings those changes
-make stale (tools/mods/store.py). A text that names the English mod with
+make stale (tools/mods/store.py). Each other English file the pin holds
+(`tools/mods/source.py#pinned_files`), such as a Lua catalog, must be in
+place with its pinned sha256. A text that names the English mod with
 a version (`TEXTS`) names the pinned one (TOOL-0616). Prints one line per
 problem, then `mod-source: N problems, R records`.
 
@@ -60,6 +62,10 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     pin = mod_source.pin_of(layout, layer)
     path = layout.source(layer) / pin.file
     out = stale(layout, pin)
+    try:
+        mod_source.pinned_files(layout, layer, pin)
+    except mod_source.SourceError as error:
+        out.append(str(error))
     if not path.is_file():
         return [*out, f'{path.relative_to(layout.root)} is missing; '
                 + mod_source.fetch_text(layout, layer, pin)], len(pin.records)

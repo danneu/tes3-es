@@ -12,6 +12,7 @@ what those bytes convert to.
 Usage:
     python3 -m tools.mods.source fetch --layer ID <plugin or download> [<readme>]
     python3 -m tools.mods.source pin --layer ID <file> [--page URL] [--version V] [--dry-run]
+                                     [--with <path in the data folder>]...
 
 `fetch` checks a file the person downloaded against the pin, puts it (and
 the readme, when given) in place and dumps it; on a mismatch it names the
@@ -24,6 +25,12 @@ each string it changes, adds or removes with the outgoing Spanish
 (tools/mods/repin.py); `--dry-run` only prints that. `mod-coverage` then
 names the own strings the new pin made stale, and `batch extract` shows
 each one's outgoing English and Spanish.
+
+The pin's `[files]` holds every other English file the layer translates,
+such as a Lua context's catalog, `l10n/<Context>/en.yaml`, by its path in
+the data folder; `pin --with` adds one, and a re-pin hashes each from the
+new plugin's folder. `located` checks them as it checks the plugin, so a
+mismatch fails the build alike (plan/261126-1044/D11).
 """
 from __future__ import annotations
 
@@ -65,7 +72,10 @@ class SourceError(ValueError):
 
 @dataclass(frozen=True)
 class Pin:
-    """One mod layer's pin (the `mod-source` part)."""
+    """One mod layer's pin (the `mod-source` part). `files` holds every
+    other English file the layer translates, such as a Lua context's
+    `l10n/<Context>/en.yaml`: its path in the mod's data folder and its
+    sha256 (plan/261126-1044/D11, `pinned_files`)."""
     file: str
     page: str
     version: str
@@ -73,6 +83,7 @@ class Pin:
     size: int
     readme: str
     records: dict[str, str] = field(default_factory=dict)
+    files: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -153,8 +164,9 @@ def read_pin(path: Path) -> Pin:
         data = tomllib.loads(path.read_text(encoding='utf-8'))
     except (OSError, tomllib.TOMLDecodeError) as error:
         raise SourceError(f'{path}: {error}') from error
-    if set(data) != set(PIN_KEYS) | {'records'}:
-        raise SourceError(f'{path}: keys must be exactly {sorted(PIN_KEYS)} and [records]')
+    if not set(PIN_KEYS) | {'records'} <= set(data) <= set(PIN_KEYS) | {'records', 'files'}:
+        raise SourceError(f'{path}: keys must be exactly {sorted(PIN_KEYS)}, [records] and '
+                          'an optional [files]')
     for key in PIN_KEYS:
         wanted = int if key == 'size' else str
         if not isinstance(data[key], wanted) or (key != 'readme' and not data[key]):
@@ -164,8 +176,19 @@ def read_pin(path: Path) -> Pin:
         raise SourceError(f'{path}: [records] maps record keys to fingerprints')
     if '/' in data['file'] or '/' in data['readme']:
         raise SourceError(f'{path}: file and readme are file names')
+    files = data.get('files', {})
+    if not isinstance(files, dict) or not all(
+            isinstance(v, str) and is_data_path(k) for k, v in files.items()):
+        raise SourceError(f'{path}: [files] maps relative paths in the data folder to sha256s')
     return Pin(data['file'], data['page'], data['version'], data['sha256'], data['size'],
-               data['readme'], dict(records))
+               data['readme'], dict(records), dict(files))
+
+
+def is_data_path(path: str) -> bool:
+    """Whether `path` is a relative path inside a data folder, with `/`
+    between its parts."""
+    parts = path.split('/')
+    return bool(path) and '\\' not in path and all(part not in ('', '.', '..') for part in parts)
 
 
 def toml_string(value: str) -> str:
@@ -180,6 +203,10 @@ def write_pin(path: Path, pin: Pin) -> None:
     for key in PIN_KEYS:
         value = getattr(pin, key)
         lines.append(f'{key} = {value if isinstance(value, int) else toml_string(value)}')
+    if pin.files:
+        lines += ['', '[files]']
+        lines += [f'{toml_string(key)} = {toml_string(value)}'
+                  for key, value in sorted(pin.files.items())]
     lines += ['', '[records]']
     lines += [f'{toml_string(key)} = {toml_string(value)}' for key, value in pin.records.items()]
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -213,7 +240,56 @@ def located(layout: Tree, layer: str) -> tuple[Pin, Path]:
     if sha != pin.sha256:
         raise SourceError(f'{path.relative_to(layout.root)} has sha256 {sha}, the pin '
                           f'{pin.sha256}; ' + fetch_text(layout, layer, pin))
+    pinned_files(layout, layer, pin)
     return pin, path
+
+
+def file_place(layout: Tree, layer: str, name: str) -> Path | None:
+    """Where the pinned file `name` (a path in the mod's data folder) sits
+    in the layer's source folder: at that path, as `fetch` places a
+    download, or under one folder of an unpacked download (`00 Core/`).
+    None when it is in neither place; two copies under such folders are a
+    SourceError, since the pin could not say which one it checks."""
+    home = layout.source(layer)
+    direct = home / name
+    if direct.is_file():
+        return direct
+    found = sorted(p for p in home.glob(f'*/{name}') if p.is_file()) if home.is_dir() else []
+    if len(found) > 1:
+        raise SourceError(f'{len(found)} copies of {name} in {home.relative_to(layout.root)}/: '
+                          + ', '.join(str(p.relative_to(home)) for p in found))
+    return found[0] if found else None
+
+
+def pinned_files(layout: Tree, layer: str, pin: Pin | None = None) -> dict[str, Path]:
+    """Each file of the pin's `files`, by its name there, checked against
+    its sha256: a missing or other file is a SourceError that says how to
+    fetch the pinned one, as for the plugin (plan/261126-1044/D11)."""
+    pin = pin or pin_of(layout, layer)
+    out: dict[str, Path] = {}
+    for name, want in pin.files.items():
+        path = file_place(layout, layer, name)
+        if path is None:
+            raise SourceError(f'{name} of {pin.file} {pin.version} is missing from '
+                              f'{layout.source(layer).relative_to(layout.root)}/; '
+                              + fetch_text(layout, layer, pin))
+        sha = file_sha(path)
+        if sha != want:
+            raise SourceError(f'{path.relative_to(layout.root)} has sha256 {sha}, the pin '
+                              f'{want}; ' + fetch_text(layout, layer, pin))
+        out[name] = path
+    return out
+
+
+# A Lua context's English catalog in a mod's data folder.
+CATALOG = re.compile(r'l10n/([^/]+)/en\.yaml')
+
+
+def catalogs(layout: Tree, layer: str) -> dict[str, Path]:
+    """The English catalog of each Lua context the layer's pin holds, by
+    context, checked against the pin (`pinned_files`)."""
+    return {match[1]: path for name, path in pinned_files(layout, layer).items()
+            if (match := CATALOG.fullmatch(name))}
 
 
 def tes3conv(source: Path, target: Path) -> str:
@@ -606,16 +682,27 @@ def fetch(layout: Tree, layer: str, path: Path, readme: Path | None) -> int:
 
 
 def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str | None,
-          readme: str | None, dry_run: bool = False) -> int:
+          readme: str | None, dry_run: bool = False, files: Iterable[str] = ()) -> int:
     """Pin `path`. A layer with a pin is first compared against the
     outgoing English, its pinned file in place (tools/mods/repin.py): the
     strings it changes, adds and removes, with the Spanish the outgoing
     build gives them, are printed and, unless `dry_run`, written to the
     re-pin report before the pin is replaced. A dry run writes no pin or
-    report."""
+    report. The outgoing pin's `files` and `files` are pinned from the
+    data folder `path` sits in."""
     from tools.mods import repin as mod_repin
     place = layout.place(layer, 'mod-source')
     old = read_pin(place) if place.is_file() else None
+    beside: dict[str, str] = {}
+    for name in sorted({*(old.files if old else {}), *files}):
+        if not is_data_path(name):
+            print(f'pin: {name} is no relative path in the data folder', file=sys.stderr)
+            return 1
+        if not (path.parent / name).is_file():
+            print(f'pin: {path.parent / name} is missing; the pin holds {name}',
+                  file=sys.stderr)
+            return 1
+        beside[name] = file_sha(path.parent / name)
     sha = file_sha(path)
     records = list(dumped(layout, layer, path, sha))
     found = fingerprints(records)
@@ -623,7 +710,7 @@ def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str |
               version=version or (old.version if old else ''), sha256=sha,
               size=path.stat().st_size,
               readme=readme if readme is not None else (old.readme if old else ''),
-              records=found)
+              records=found, files=beside)
     if not new.page or not new.version:
         print('pin: give --page and --version for a new pin', file=sys.stderr)
         return 1
@@ -641,6 +728,8 @@ def repin(layout: Tree, layer: str, path: Path, page: str | None, version: str |
             print(f'pin: wrote {report.relative_to(layout.root)}')
         write_pin(place, new)
     if old is not None:
+        for line in changes(old.files, beside).lines():
+            print(f'pin: file {line}')
         for line in changes(old.records, found).lines() + mod_repin.lines(entries):
             print(f'pin: {line}')
         print(f'pin: strings from {old.version} to {new.version}: {mod_repin.counts(entries)}')
@@ -678,6 +767,9 @@ def main(argv: list[str] | None = None) -> int:
     put.add_argument('--readme')
     put.add_argument('--dry-run', action='store_true',
                      help='compare against the outgoing English; write nothing')
+    put.add_argument('--with', dest='files', action='append', default=[], metavar='PATH',
+                     help='also pin this file of the data folder the plugin sits in, such as '
+                          'l10n/<Context>/en.yaml; repeatable')
     args = parser.parse_args(argv)
     layout = tree()
     try:
@@ -685,7 +777,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == 'fetch':
             return fetch(layout, layer, args.file, args.readme)
         return repin(layout, layer, args.file, args.page, args.version, args.readme,
-                     args.dry_run)
+                     args.dry_run, args.files)
     except (SourceError, ValueError, OSError) as error:
         print(f'{args.command}: {error}', file=sys.stderr)
         return 1

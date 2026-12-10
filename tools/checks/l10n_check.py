@@ -283,8 +283,11 @@ def gmst_expected(mapping: object, settings: dict[str, str]) -> Optional[str]:
 
 # --- the check --------------------------------------------------------------
 
-def check_file(path: str, reference_dir: str, gmst_dir: str,
+def check_file(path: str, reference_dir: str, gmst_dir: Optional[str],
                settings: dict[str, str]) -> list[Problem]:
+    """The problems of one `<context>/es.yaml` against
+    `<reference_dir>/<context>/en.yaml`; with no `gmst_dir` (a mod's Lua
+    context, which no GameSetting backs) the gmst warning is not judged."""
     context = os.path.basename(os.path.dirname(path))
     problems: list[Problem] = []
 
@@ -329,8 +332,8 @@ def check_file(path: str, reference_dir: str, gmst_dir: str,
                 break
 
     gmst_map: dict[str, object] = {}
-    gmst_path = os.path.join(gmst_dir, context, "gmst.yaml")
-    if os.path.exists(gmst_path):
+    gmst_path = os.path.join(gmst_dir, context, "gmst.yaml") if gmst_dir else ""
+    if gmst_path and os.path.exists(gmst_path):
         loaded, _ = load_yaml(gmst_path)
         gmst_map = loaded or {}
 

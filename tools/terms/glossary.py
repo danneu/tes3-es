@@ -670,23 +670,31 @@ L10N_TYPE = "L10n"
 
 def l10n_rows(layout: Tree, layers: Iterable[str],
               reference: str | None = None) -> list[AlignedRow]:
-    """The engine UI strings of each layer's l10n files as table rows of
-    type `L10n`, id `<context>:<key>`, field `value`, paired by key with the
-    pinned English (`tools/checks/l10n_check.py`), both as their readable
-    text (`l10n_check.shown_text`). The terms hold there too; DEC-0145
+    """The UI strings of each layer's l10n files as table rows of type
+    `L10n`, id `<context>:<key>`, field `value`, paired by key with the
+    pinned English, both as their readable text (`l10n_check.shown_text`):
+    OpenMW's catalogs for a translation layer (`tools/checks/l10n_check.py`),
+    and the mod's own for a mod layer's Lua contexts
+    (tools/mods/source.py#catalogs). The terms hold there too; DEC-0145
     frees these files from the LatAm target, which is `variety`'s, not
     the glossary's. A term exception names such a row by its type and id.
-    A missing English file is an error: the `l10n` check needs it too."""
+    A missing English file is an error: the `l10n` check, or a mod layer's
+    build (tools/mods/catalogs.py), needs it too."""
     from tools.checks import l10n_check
+    from tools.mods import source as mod_source
     reference = reference or l10n_check.DEF_REFERENCE
     out: list[AlignedRow] = []
     for layer in sorted(layers):
         if not layout.has(layer, "l10n"):
             continue
+        mod = layout.layer(layer).mod is not None
+        pinned = mod_source.catalogs(layout, layer) if mod else {}
         english: dict[str, dict[str, object]] = {}
         for context, key, value in l10n_check.values(str(layout.path(layer, "l10n"))):
             if context not in english:
-                path = Path(reference) / context / "en.yaml"
+                if mod and context not in pinned:
+                    raise ValueError(f"no English l10n for {context}: {layer} pins none")
+                path = pinned[context] if mod else Path(reference) / context / "en.yaml"
                 data, error = l10n_check.load_yaml(str(path))
                 if data is None:
                     raise ValueError(f"no English l10n for {context}: {error}")
@@ -1066,6 +1074,7 @@ def check(aligned: str | None = None, explain: bool = False,
     if layer is not None and store.layout.layer(layer).mod is not None:
         from tools.mods import widths as mod_widths
         rows = mod_rows(store.layout, layer)
+        rows += l10n_rows(store.layout, {layer})
         report = analyze(store, rows, mod_widths.lint_widths(store.layout, layer),
                          mod_masters(store, layer), {layer})
         kept = keeps.read(str(store.layout.place(layer, "shared-names-keep")),

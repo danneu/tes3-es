@@ -489,9 +489,10 @@ release folder names may change before the first draft.
   chain's dumps only when a list shows one of the layer's own names, so
   Mainland's 635 MB dump costs its `lint` once Mainland has names of its
   own; FU19's slim extract beside the pin would serve both.
-- FU18. A mod layer's `lint` reads no l10n catalog: `tools/terms/glossary.py#l10n_rows`
+- [x] FU18. A mod layer's `lint` reads no l10n catalog: `tools/terms/glossary.py#l10n_rows`
   pairs a key with OpenMW's English, not the mod's `en.yaml`. C22's TD and
-  TR catalogs need their own English there.
+  TR catalogs need their own English there. Done in C22 (TOOL-0774): a mod
+  layer's rows pair each key with its pinned `en.yaml`.
 - FU19. Once a TR layer defines its first own term (C14),
   `tools/terms/glossary.py#mod_masters` reads its whole English dump for
   absent forms on every cold `lint`: 8.05 s on Mainland's 635 MB dump
@@ -588,7 +589,7 @@ release folder names may change before the first draft.
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [x] C21. Remaining fields translated; full mod coverage passes
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
-- [ ] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
+- [x] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
 - [ ] C23. feat(mods): warn in game on a wrong TR pin, partner or order
 - [ ] C24. feat(release): release folders for Tamriel_Data and Mainland
   - Also gives the TR head's run the errata build and the checks that
@@ -1119,3 +1120,13 @@ release folder names may change before the first draft.
   terms, TD's `lint` (`python3 -m tools.terms.glossary check --layer
   tamriel-data`) went from 1.0 s to 4.6 s, as it now reads TD's English
   dump for absent forms; Mainland's stays 0.85 s while it defines none.
+- C22. TD's catalog is `layers/tamriel-data/assets/l10n/TamrielData/es.yaml`
+  (158 keys) and TR's `layers/tamriel-rebuilt/assets/l10n/TamrielRebuilt/es.yaml`
+  (8 keys), each against its own download's `en.yaml`; TR's copy of
+  TD's catalog is byte for byte TD's. The pin names a file by its data
+  path and finds it there or one folder down, since the owner's unpacked
+  downloads keep `00 Data Files/` and `00 Core/`. TD's Lua renames spells,
+  potions and scrolls to catalog strings at load
+  (the mod's `load_magic.lua`), so those names follow core's
+  forms ("Invocar X", "Poción de X asequible"). The locale OpenMW picks
+  stays open: both ship as `es.yaml`, as core's do, and PO10 proves it.
