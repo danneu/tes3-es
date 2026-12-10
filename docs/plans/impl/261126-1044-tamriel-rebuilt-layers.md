@@ -555,15 +555,35 @@ release folder names may change before the first draft.
   is a chunk alone, whole. TD's names went from 206 chunks (largest
   268 KB) to 210 (largest 181 KB, `<Placeholder>` alone), Mainland's from
   361 (256 KB) to 362 (145 KB).
-
-## Commit progress
-
 - FU28. The TR erratas have no keep file of their own: the head's run reads
   core's `errata-keep` and judges no row stale (C24). A row only a TR
   layer needs (a fix a TR record cannot hold) would pass TR's build and
   fail core's next one as stale. Give the set's head a keep file of its
   own, judged stale in its run, when the first such row appears
   (`tools/build/errata.py#erratas`). Found by Codex's review of C24.
+- FU29. In a merged mod game the NPC records load after the dialogue, so
+  `tools/links/topic_graph.py#scan_spanish_files` tests a class-only
+  earlier INFO with `covers` before the named NPC exists. Its final pass
+  should recheck `covers` for every opener, not only a later file's
+  (TOOL-0771 review).
+- FU30. That scan reads INFOs in file order, but OpenMW orders them by
+  `prev_id` (infoorder.hpp#InfoOrder::insertInfo), so a file whose order
+  differs from its prev chain can miss a shadowing INFO (TOOL-0771 review).
+- FU31. `FactionRankDifference` with a player rank floor, or with
+  `SameFaction` 0, can still prove an impossible speaker in
+  `tools/links/topic_collisions.py#Actors.can_say`. A fix needs a model of
+  each actor's rank (TOOL-0771 review).
+- FU32. Pending the owner's answer. A script can ForceGreeting another
+  actor while the window is open, and OpenMW redraws the history with the
+  new actor's topics; the link cleanup ignores this (95592a0c's body gives
+  the counts). The narrow fix counts only the actors a script force-greets
+  in the same window; build it only if a playtest shows a real case.
+- FU33. `just digest` misses a DEC and TOOL number collision (a TOOL
+  entry once took 0769, DEC-0769's number). Sharpen
+  `tools/checks/digest_check.py` to refuse a number both logs use.
+
+## Commit progress
+
 - [x] C1. feat(mods): build and pack a mod layer on a mod layer
 - [x] C2. feat(checks): check a mod-layer chain along its ancestry
 - [x] C3. feat(errata): build a mod layer's errata on its English chain
