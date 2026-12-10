@@ -149,9 +149,11 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 (books, RUN-A484, RUN-A485, RUN-A488) and C21 (fields, RUN-A486,
 RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
-Variety is 0 on every layer. C22 (Lua catalogs) is done. C23 to C25
-are next (the owner approved the Lua work, 2026-12-10); C23 and C24
-ship the Lua check.
+Variety is 0 on every layer. C22 (Lua catalogs) and C23 (the in-game
+warning on a wrong pin, partner or order, TOOL-0775) are done; C24 and
+C25 are next. C24's TD notes must name `Tamriel_Data (es).omwscripts`,
+the warning's content= line, which TD's block already loads. PO10's
+playtest proves the warning in game.
 
 ## Open owner calls
 

@@ -11,7 +11,7 @@ when a check fails. AGENTS.md adds how agents work.
     layers/<id>/        one layer; `core` is the root, the mod layers sit on it
       layer.toml        parent, version (root only), release name, masters, plugins
       plugins/<plugin>/ the JSON to edit: NN_<Type>.json, NN_Dialogue/SSSS_<id>.json
-      assets/           art, Spanish voice audio, l10n/, Fonts/, Morrowind.ini
+      assets/           art, Spanish voice audio, l10n/, Fonts/, Morrowind.ini, scripts/ (Lua)
       ini/              the Morrowind.ini text as `Ini` records
       terms/            the term store
       topics.tsv        the topic registry
@@ -297,7 +297,11 @@ bundle's and its `content=` line (DEC-0612). A mod layer whose
 layers below it: they get their zips but no place in the bundle, and
 `just check <head>` checks them, not core's run (TOOL-0647). Its
 `[mod] before` names the bundle's layers that load after the set, as
-Expansion Delay loads after the Tamriel Rebuilt set (TOOL-0655).
+Expansion Delay loads after the Tamriel Rebuilt set (TOOL-0655). Such a
+head whose `assets/scripts/` holds the warning's Lua also ships its set's
+in-game warning: the scripts, the pins they read, written from the pinned
+files when the folder is, and a `.omwscripts` file its block loads after
+its plugin (`tools/mods/guard.py`, TOOL-0775). `just play` loads it too.
 
 ## tes3conv round trips
 

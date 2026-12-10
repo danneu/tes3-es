@@ -540,7 +540,9 @@ def texts(layer: str, with_english: bool = True) -> Iterator[Text]:
         yield Text(record, 'name', name, None)
     if layout.has(layer, 'l10n'):
         root = layout.path(layer, 'l10n')
-        for path in sorted(p for p in root.rglob('*.yaml') if p.is_file()):
+        # The Spanish alone: a mod layer's own context holds its English
+        # beside it (tools/mods/catalogs.py#own).
+        for path in sorted(p for p in root.glob('*/es.yaml') if p.is_file()):
             context = path.parent.name
             for line in path.read_text(encoding='utf-8').splitlines():
                 found_key = re.match(r'^([A-Za-z0-9_]+):\s*(.*)$', line)

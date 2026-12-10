@@ -59,6 +59,8 @@ PARTS: dict[str, Part] = {
     'ini-built': Part('assets/Morrowind.ini'),
     'audio': Part('assets/Sound/Vo'),
     'l10n': Part('assets/l10n'),
+    # A set head's OpenMW Lua scripts, its in-game warning (tools/mods/guard.py).
+    'scripts': Part('assets/scripts'),
     # The default font's MyGUI resource; its stem is the Fonts_Font_0 value,
     # and the .ttf and the licence sit beside it (tools/build/font.py).
     'font': Part('assets/Fonts/TES3ES_Cards.omwfont'),

@@ -5,6 +5,7 @@ import unittest
 
 from tools.build import playtest
 from tools.layout import tree
+from tools.mods import guard
 
 USER_CFG = """fallback-archive=Morrowind.bsa
 user-data="/somewhere/else"
@@ -68,14 +69,19 @@ class ProfileTests(unittest.TestCase):
                              [f'data="{layout.place(m.id, "assets")}"']
                              if any(layout.place(m.id, part).is_dir()
                                 for part in ('audio', 'l10n')) else []
-                         ) + [f'data="{layout.out(m.id)}"']])
+                         ) + [f'data="{layout.out(m.id)}"'] + (
+                             [f'data="/p/guard/{m.id}"'] if guard.ships(layout, m.id) else [])])
         # Each English mod loads before core, the player's own line of it
         # dropped, and its Spanish plugin on it (plan/261111-1152/D1), each
-        # layer's errata after its plugins (plan/261111-1730/D2, D3).
+        # layer's errata after its plugins (plan/261111-1730/D2, D3), and
+        # the TR set's warning after its head's (plan/261126-1044/D13).
         self.assertEqual(content, ['content=Morrowind.esm', 'content=mine.esp', 'content=after.esp']
                          + [f'content={m.mod}' for m in mods]
                          + [f'content={n}' for n in layout.shipped(core.id)]
-                         + [f'content={n}' for m in mods for n in layout.shipped(m.id)])
+                         + [f'content={n}' for m in mods for n in layout.shipped(m.id) + (
+                             [guard.omwscripts(layout, m.id)] if guard.ships(layout, m.id)
+                             else [])])
+        self.assertIn('content=Tamriel_Data (es).omwscripts', content)
         self.assertIn('user-data="/p/userdata"', text)
         self.assertNotIn('Old', text)
 

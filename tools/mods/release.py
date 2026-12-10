@@ -14,7 +14,10 @@ clips, the tracked files of its `audio` part (plan/261103-1304/D6): each
 sits on a path only the layer's
 lines play, so none shadows one of core's (tools/checks/voice_text.py),
 and the layer's Spanish catalogs for its mod's Lua contexts, the tracked
-files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11).
+files of its `l10n` part (`copy_l10n`, plan/261126-1044/D11). The head of
+a set outside the bundle's also ships its set's in-game warning, an OpenMW
+Lua menu script, whose `.omwscripts` file its block loads after its
+plugins (tools/mods/guard.py, plan/261126-1044/D13).
 It ships no ini text, font or other assets: those are core's. A plugin
 that would do nothing ships nowhere (`shipped`, plan/261113-0850/D13).
 `just release` checks, assembles, records and zips it
@@ -30,7 +33,7 @@ import subprocess
 import textwrap
 
 from tools.layout import Tree
-from tools.mods import source as mod_source
+from tools.mods import guard, source as mod_source
 from tools.tree import cell_table
 
 # A mod layer's English version in player notes: `@MOD_VERSION:<layer>@`.
@@ -206,16 +209,20 @@ def assemble(layout: Tree, layer: str, folder: Path) -> None:
     for plugin in plugins:
         shutil.copyfile(layout.out(item.id) / plugin, folder / plugin)
         copy_companions(layout, item.id, plugin, folder)
+    content = plugins + ([guard.omwscripts(layout, item.id)]
+                         if guard.ships(layout, item.id) else [])
     notes = layout.path(item.id, 'leeme').read_text(encoding='utf-8')
     (folder / 'LEEME.txt').write_text(
-        fill(layout, notes, item.version, pasted(item.release, plugins)), encoding='utf-8')
+        fill(layout, notes, item.version, pasted(item.release, content)), encoding='utf-8')
     (folder / 'VERSION').write_text(item.version + '\n', encoding='utf-8')
     (folder / 'pegar-en-openmw.cfg').write_text(
-        block(item.release, item.version, plugins, layout.layer(item.parent).release,
+        block(item.release, item.version, content, layout.layer(item.parent).release,
               english(layout, item.id)),
         encoding='utf-8')
     copy_audio(layout, item.id, folder)
     copy_l10n(layout, item.id, folder)
+    if guard.ships(layout, item.id):
+        guard.write(layout, item.id, folder)
 
 
 def copy_audio(layout: Tree, layer: str, folder: Path) -> list[Path]:

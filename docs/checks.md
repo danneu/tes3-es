@@ -179,12 +179,14 @@ and **Rule** (the log entry that holds the why).
   and `.cel` files; a cell-names row the reader cannot read fails it. A
   mod layer's build first holds its Spanish Lua catalogs to the English
   ones its pin holds, as `l10n` does core's, a draft's too
-  (`tools/mods/catalogs.py`).
+  (`tools/mods/catalogs.py`); a context of the layer's own, the TR set's
+  in-game warning's (`tools/mods/guard.py`), to the `en.yaml` beside it,
+  which may not be a pinned context's.
 - Report: `out/<layer>/`.
 - Fix: the failing step names the file; fix its JSON or the table row by
   hand.
 - Keep: none.
-- Rule: TOOL-0358.
+- Rule: TOOL-0358, TOOL-0775.
 
 ### `headers`
 

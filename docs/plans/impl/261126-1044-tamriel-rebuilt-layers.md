@@ -590,7 +590,7 @@ release folder names may change before the first draft.
 - [x] C21. Remaining fields translated; full mod coverage passes
   - Batch run (docs/DEVELOPMENT.md#a-batch-run): brief commit first, then one `just run finish --apply` commit per run, each ending in its `RUN-A###` token.
 - [x] C22. feat(mods): ship Spanish TamrielData and TamrielRebuilt Lua catalogs
-- [ ] C23. feat(mods): warn in game on a wrong TR pin, partner or order
+- [x] C23. feat(mods): warn in game on a wrong TR pin, partner or order
 - [ ] C24. feat(release): release folders for Tamriel_Data and Mainland
   - Also gives the TR head's run the errata build and the checks that
     judge it (FU9): since C5 core's run builds and judges the bundle's set's
@@ -1130,3 +1130,29 @@ release folder names may change before the first draft.
   (the mod's `load_magic.lua`), so those names follow core's
   forms ("Invocar X", "Poción de X asequible"). The locale OpenMW picks
   stays open: both ship as `es.yaml`, as core's do, and PO10 proves it.
+- C23. The warning is an OpenMW Lua menu script that TD's folder ships
+  (`tools/mods/guard.py`, TOOL-0775):
+  `layers/tamriel-data/assets/scripts/tes3es/tr/menu.lua` and the pure
+  `guard.lua` beside it, and
+  `pins.lua` and `Tamriel_Data (es).omwscripts`, written from the pins
+  whenever the folder is (`tools/mods/release.py#assemble`, `just play`).
+  TD's block loads the `.omwscripts` after its plugin. It warns, for each
+  member whose English plugin loads, on a file whose markers differ from
+  the pinned file's, naming the pinned version, and on a missing Spanish
+  plugin; then once on two loaded Spanish plugins of the install
+  (`Tree.installed`), one a member's, in the other order. The guard's
+  markers (implementation discretion) are each pinned file's size and
+  Adler-32: of a plugin its header record, of an `en.yaml` the whole file.
+  The overlay cannot mask them: they are the English file's bytes, read
+  through `openmw.vfs`, which takes a name from the last data folder, as
+  the engine takes a content file. On real data the header tells
+  26.11.01's Mainland (3617535900) from 26.11.19's (1840920573) at one size,
+  244,642,958 bytes. Erratas are left out of the order: the TR set has none
+  until C24. The text is TD's own context `Tes3EsTR`, `en.yaml` beside
+  `es.yaml` (`tools/mods/catalogs.py#own`). No tool runs Lua: a one-off run
+  of `guard.lua` and `menu.lua` under LuaJIT and Lua 5.4, with stubs for
+  OpenMW's modules and the real downloads as data folders, gave no warning
+  on the pinned files, one naming "TR_Mainland 26.11.19" with 26.11.01's
+  Mainland, one on English Factions without its Spanish, and one on
+  Expansion Delay's plugin above TD's; it proves nothing about the engine,
+  which PO10 does.

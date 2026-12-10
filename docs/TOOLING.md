@@ -2588,3 +2588,11 @@ Rule: a mod layer's pin lists in `[files]` each other English file the layer tra
 Why: plan/261126-1044/D11. TR 26.11.19 changed only such files (F17), so a pin of the plugin alone would have missed it. A bad catalog makes OpenMW drop its whole context back to English.
 
 Rejected: OpenMW's `l10n` check, whose English holds no mod context; copying the English into the layer.
+
+## TOOL-0775. The TR set's folder warns in game on a wrong pin, partner or order (2026-12-10, extends TOOL-0774)
+
+Rule: the head of a set outside the bundle's ships an OpenMW Lua menu script (`tools/mods/guard.py`). At the main menu it warns when a member's loaded English file differs from its pin by size or Adler-32 (a plugin's header record, any other file whole), when a member's English plugin loads without its Spanish one, and when two loaded Spanish plugins, one a member's, break the install's order (`tools/layout.py#Tree.installed`). The folder writes the pins from the pinned files; its block loads the `.omwscripts`. The text is the layer's own l10n context, English beside Spanish (`tools/mods/catalogs.py#own`).
+
+Why: plan/261126-1044/Q1, Q7, Q8. TR 26.11.01's and 26.11.19's Mainland differ only in header text.
+
+Rejected: a record value as marker, which the overlay restates; hashing whole plugins in Lua (Mainland is 245 MB).

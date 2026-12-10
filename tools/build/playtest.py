@@ -14,7 +14,10 @@ lines; then each mod layer's out folder and plugin, in the order a player
 of every set loads them (`order`), which loads on the English plugin
 (plan/261111-1152/D1). Each layer's errata loads right after its plugins,
 as its zip's block loads it (tools/layout.py#Tree.shipped,
-plan/261111-1730/D2, D3). Saves go to the
+plan/261111-1730/D2, D3). A set head's in-game warning
+(tools/mods/guard.py) loads from `guard/<layer>/` in the profile, written
+afresh from the pins by each run, with its `.omwscripts` file after the
+head's plugins. Saves go to the
 profile's own `userdata/`; `settings.cfg` and `input_v3.xml` are copied
 from the player's config once, so later changes made in the test stay.
 
@@ -30,6 +33,7 @@ from pathlib import Path
 
 from tools.build import fallback
 from tools.layout import Layer, Tree, tree
+from tools.mods import guard
 
 USER_CONFIG = Path.home() / 'Library/Preferences/openmw'
 COPIED = ('settings.cfg', 'input_v3.xml')
@@ -101,7 +105,15 @@ def profile(layout: Tree, user_cfg: str, out: Path) -> str:
             lines.append(f'data={quoted(layout.place(layer.id, "assets"))}')
         lines.append(f'data={quoted(layout.out(layer.id))}')
         lines += [f'content={name}' for name in layout.shipped(layer.id)]
+        if guard.ships(layout, layer.id):
+            lines.append(f'data={quoted(guarded(out, layer))}')
+            lines.append(f'content={guard.omwscripts(layout, layer.id)}')
     return '\n'.join(lines) + '\n'
+
+
+def guarded(out: Path, layer: Layer) -> Path:
+    """Where the profile at `out` holds the layer's in-game warning."""
+    return out / 'guard' / layer.id
 
 
 def write(layout: Tree, user: Path, out: Path) -> list[str]:
@@ -121,6 +133,14 @@ def write(layout: Tree, user: Path, out: Path) -> list[str]:
     cfg = user / 'openmw.cfg'
     if not cfg.is_file():
         problems.append(f'{cfg} is missing; pass --user-config')
+    if problems:
+        return problems
+    for layer in layout.mods():
+        if guard.ships(layout, layer.id):
+            try:
+                guard.rewrite(layout, layer.id, guarded(out, layer))
+            except ValueError as error:  # a SourceError too
+                problems.append(f'{layer.id}: {error}')
     if problems:
         return problems
     out.mkdir(parents=True, exist_ok=True)

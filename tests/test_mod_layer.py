@@ -2199,6 +2199,32 @@ class CatalogTests(Fixture):
         with self.assertRaisesRegex(ValueError, 'no English l10n for Other: ed pins none'):
             glossary.l10n_rows(self.tree, ['ed'])
 
+    def test_a_context_of_the_layers_own_is_held_to_its_own_english(self) -> None:
+        # The text of the layer's own Lua (tools/mods/guard.py): its English
+        # sits beside its Spanish, never over a pinned context's.
+        self.make()
+        self.pin_catalog()
+        self.spanish('Hello: "Hola, {name}"\nBye: "Adiós"\n')
+        own = write(self.tree.place('ed', 'l10n') / 'Mine' / 'en.yaml', 'Warn: "Hi {file}"\n')
+        self.assertEqual(catalogs.english(self.tree, 'ed'),
+                         {'Ctx': self.tree.source('ed') / self.CATALOG, 'Mine': own})
+        problems = {(Path(p.path).parent.name, p.key, p.kind)
+                    for p in catalogs.problems(self.tree, 'ed')}
+        self.assertEqual(problems, {('Mine', '', 'missing')})
+        self.spanish('Warn: "Hola {archivo}"\n', 'Mine')
+        problems = {(Path(p.path).parent.name, p.key, p.kind)
+                    for p in catalogs.problems(self.tree, 'ed')}
+        self.assertEqual(problems, {('Mine', 'Warn', 'placeholder')})
+        self.spanish('Warn: "Hola {file}"\n', 'Mine')
+        self.assertEqual(catalogs.problems(self.tree, 'ed'), [])
+        rows = glossary.l10n_rows(self.tree, ['ed'], str(self.root / 'no-openmw'))
+        self.assertIn(('Mine:Warn', 'Hi  ', 'Hola  '),
+                      [(row['id'], row['en'], row['es']) for row in rows])
+        write(self.tree.place('ed', 'l10n') / 'Ctx' / 'en.yaml', self.ENGLISH)
+        problems = {(Path(p.path).parent.name, p.kind)
+                    for p in catalogs.problems(self.tree, 'ed')}
+        self.assertEqual(problems, {('Ctx', 'shadow')})
+
 
 class CoverageTests(Fixture):
     """PO5: every visible string has one row and the plugin is exactly the source's."""
