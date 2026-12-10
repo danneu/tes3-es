@@ -300,7 +300,8 @@ layer's plugins.
 3. Launch the first TD run in waves of about 40 chunks, each wave its own
    workflow run: `just run finish` reads tokens by journal (TOOL-0702).
    Launch the other runs the same way.
-4. Fable reviews the verified files; the owner decides the disputes and
+4. An Opus reviewer reads the verified files (owner, 2026-12-09: Opus
+   suffices; Codex may sample for a second opinion); the owner decides the disputes and
    each "open: copy differs" note.
 5. `just run finish` then each run (docs/DEVELOPMENT.md#a-batch-run), in
    the order above, one commit per run, each ending in its `RUN-A###`
