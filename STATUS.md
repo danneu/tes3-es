@@ -148,11 +148,18 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
 C19 (script literals) is done (RUN-A473, RUN-A474, RUN-A476). C20 (books) has
-done TD's books TR uses (RUN-A484); Mainland's and then TD's rest
-follow, with Opus review. "White Hold" (T_Bk_TheGrandAllianceSHOTN_V1)
+done TD's books TR uses (RUN-A484) and Mainland's (RUN-A485); TD's rest
+follows, with Opus review. "White Hold" (T_Bk_TheGrandAllianceSHOTN_V1)
 is still English, and books outside the first run must take
 "Betonia" and "Espanto"
-(`docs/briefs/20261209-c20-books-brief.md`). The dialogue audit's
+(`docs/briefs/20261209-c20-books-brief.md`). Left from C20: "Guerra del
+Primer Consejo" is lower case in running text in core
+(bk_WaroftheFirstCouncil, bk_vivecs_plan, four dialogue lines), their pfp
+copies, TR's Gorne chapel plaques and TD's T_Bk_AlmalexiaHistoryTR and
+T_Bk_DwemerBurialCustomsTR; `just variety tamriel-rebuilt` reports
+core-twin vosotros books (faircopy10, 14, ss, tbodad, Sermon28Revised,
+MoraelynNote3) and the abbreviations "Id."/"ID" to keep or fix. C21's two
+tool gaps are fixed (TOOL-0766, TOOL-0767); its fields run is next. The dialogue audit's
 fixes are done (RUN-A478 to RUN-A483); 16 Mainland lines they touched
 have twin verdicts and wait for a player-sex run.
 
