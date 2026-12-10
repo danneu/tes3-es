@@ -6,7 +6,8 @@ layer must change it, the change is a row of the layer's `overrides` part
 (tools/layout.py), never a hand edit, and each row names the entry of the
 layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
 
-    record    the mod's pin key (tools/mods/source.py#record_key);
+    record    the mod's pin key (tools/mods/source.py#record_key), or a
+              parent line's key in that shape, for `speaker-split`;
     change    `drop-filter <slot>`: the build leaves out the mod's filter in
               that slot; `unsplit`: the build keeps the mod's line whole
               under the parent's id of the line the parent splits by player
@@ -29,26 +30,37 @@ layer's DEVIATIONS.md that states it (tools/checks/deviations.py). A row:
               keeps the layer's own Spanish instead of theirs; or, on a
               Script, `say-sound <N> <path>`: the script's Nth Say line
               (from 1, as tools/tree/literals.py#say_sounds counts them)
-              plays the sound file `path` instead of the mod's;
+              plays the sound file `path` instead of the mod's; or
+              `speaker-split`: `record` names a line of the parent the mod
+              does not write, by its English topic and id, which a woman
+              reaches only once the mod loads
+              (tools/checks/speaker_sex.py#mod_findings), and the plugin
+              splits it by speaker sex as core splits its own (DEC-0274):
+              the parent's line, filtered Male, then a Female copy `<id>W`
+              with the layer's own Spanish
+              (tools/mods/generate.py#Generator.speaker_splits);
     filters   the fingerprint of the mod's filters the row was written
-              against (`filters_fingerprint`), or for `say-sound` of the
-              sound file the mod's Say plays (`sound_fingerprint`), so a
-              new pin that changes them refuses the row until someone
-              looks again;
+              against (`filters_fingerprint`), for `say-sound` of the
+              sound file the mod's Say plays (`sound_fingerprint`), and
+              for `speaker-split` of the parent's line (`line_fingerprint`),
+              so a new pin or a parent edit that changes them refuses the
+              row until someone looks again;
     note      `<DEV id>: <why>`: the entry, which must be live, then a
               brief reason for this row, so the file reads on its own.
 
 A row whose DEV entry is not live, whose fingerprint is not the mod's,
 whose slot holds no filter (no Say, for `say-sound`), or that the build never applies stops the build: an
 `own-text` row counts only where its line has donors, whatever other rows
-its record has. Only INFO filters, player-sex splits, a line's own text and
-a Say's sound file are covered: a layer needs nothing else yet.
+its record has. Only INFO filters, player-sex splits, a line's own text, a
+Say's sound file and a parent line's speaker-sex split are covered: a layer
+needs nothing else yet.
 
 Usage: python3 -m tools.mods.overrides rows --layer ID --change CHANGE
            --note '<DEV id>: why' [--write] ID[@English topic]...
-prints (or with --write appends) one row per INFO of the mod, or per
-script for `say-sound`: its pin key and the fingerprint, so no one copies
-them by hand. An id two topics share names its English topic.
+prints (or with --write appends) one row per INFO of the mod, per script
+for `say-sound`, or per line of the parent for `speaker-split`: its key and
+the fingerprint, so no one copies them by hand. An id two topics share
+names its English topic.
 """
 from __future__ import annotations
 
@@ -57,7 +69,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 import re
 import sys
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from tools.checks import deviations
 from tools.layout import Tree, tree
@@ -66,6 +78,9 @@ from tools.tree import keeps
 from tools.tree.fold import engine_fold
 from tools.tree.literals import say_sounds, sub_say_sound
 
+if TYPE_CHECKING:
+    from tools.mods.renames import Maps
+
 Record = dict[str, Any]
 
 COLUMNS: tuple[str, ...] = ('record', 'change', 'filters', 'note')
@@ -73,6 +88,11 @@ DROP = re.compile(r'drop-filter ([0-5])')
 UNSPLIT = 'unsplit'
 SPLIT = 'split'
 OWN_TEXT = 'own-text'
+SPEAKER_SPLIT = 'speaker-split'
+# The suffix of the Female copy of a `speaker-split` row's line: not the
+# player-sex twin's F (tools/tree/align.py#twin_id), so the Male line can
+# still take a twin of its own.
+SPEAKER_COPY_SUFFIX = 'W'
 SAY_SOUND = re.compile(r'say-sound ([1-9][0-9]*) ([^"\s][^"]*)')
 
 
@@ -103,6 +123,19 @@ class Override:
 def filters_fingerprint(filters: list[Record] | None) -> str:
     """The digest of an INFO's filters, as a row records it."""
     return fingerprint(list(filters or []))
+
+
+def line_fingerprint(rec: Record) -> str:
+    """The digest of a parent line, as a `speaker-split` row records it:
+    every field but its place and our notes, so a parent edit to its words
+    or logic refuses the row."""
+    return fingerprint({k: v for k, v in rec.items()
+                        if k not in ('prev_id', 'next_id') and not k.startswith('_')})
+
+
+def speaker_copy_id(rid: str) -> str:
+    """The id of the Female copy a `speaker-split` row adds after `rid`."""
+    return rid + SPEAKER_COPY_SUFFIX
 
 
 def sound_fingerprint(sound: str) -> str:
@@ -139,6 +172,11 @@ class Overrides:
         only where it applies."""
         return next((row for row in self.of(key) if row.change == OWN_TEXT), None)
 
+    def speaker_splits(self) -> list[Override]:
+        """The `speaker-split` rows, in file order."""
+        return [row for rows in self.rows.values() for row in rows
+                if row.change == SPEAKER_SPLIT]
+
     def use(self, row: Override) -> None:
         self.used.add(row)
 
@@ -146,7 +184,7 @@ class Overrides:
         """Refuse a row of `key` written against other filters than the
         mod's, and mark its rows used but an `own-text` one, which the build
         marks where it applies."""
-        rows = self.of(key)
+        rows = [row for row in self.of(key) if row.change != SPEAKER_SPLIT]
         if not rows:
             return
         digest = filters_fingerprint(rec.get('filters'))
@@ -200,6 +238,8 @@ class Overrides:
         return [f'{row.where}: {row.record} ' + (
                     'has no donors, the parent\'s lines on its clip with its English, so it '
                     'has no text to keep' if row.change == OWN_TEXT else
+                    'names no line of the parent in a topic the mod writes'
+                    if row.change == SPEAKER_SPLIT else
                     'names no record of the source')
                 for rows in self.rows.values() for row in rows if row not in self.used]
 
@@ -221,9 +261,11 @@ def read(layout: Tree, layer: str) -> Overrides:
         record, change, digest = row.values
         where = row.where()
         say = SAY_SOUND.fullmatch(change)
-        if change not in (UNSPLIT, SPLIT, OWN_TEXT) and not DROP.fullmatch(change) and not say:
+        if change not in (UNSPLIT, SPLIT, OWN_TEXT, SPEAKER_SPLIT) and not DROP.fullmatch(change) \
+                and not say:
             raise OverrideError(f'{where}: change must be `drop-filter <slot>`, `unsplit`, '
-                                f'`split`, `own-text` or `say-sound <N> <path>`, not {change!r}')
+                                f'`split`, `own-text`, `speaker-split` or `say-sound <N> <path>`, '
+                                f'not {change!r}')
         problem = deviations.note_problem(row.note, live)
         if problem is not None:
             raise OverrideError(f'{where}: {problem}')
@@ -286,11 +328,36 @@ def new_rows(records: list[Record], change: str, note: str, specs: list[str],
     return out
 
 
+def parent_rows(maps: Maps, note: str, specs: list[str]) -> list[str]:
+    """One `speaker-split` row per `<id>@<English topic>` of `specs`: a
+    live line of the parent under the Spanish topic the English one maps
+    to, with the fingerprint of the parent's record of it."""
+    from tools.mods.renames import MapError  # noqa: E402
+    out: list[str] = []
+    for spec in specs:
+        rid, _at, english = spec.partition('@')
+        found = maps.english_state.topics.get(engine_fold(english)) if english else None
+        if found is None:
+            raise OverrideError(f'{spec}: name the line as <id>@<English topic> of the masters')
+        try:
+            topic, pid = maps.info(english, rid, str(found.record.get('dialogue_type')))
+        except MapError as error:
+            raise OverrideError(f'{spec}: {error}') from error
+        order, places = maps.parent_order(topic)
+        at = places.get(engine_fold(pid))
+        if at is None:
+            raise OverrideError(f'{spec}: the parent has no live line {pid} under {topic!r}')
+        out.append('\t'.join((f"DialogueInfo:{found.record.get('id')}:{rid}", SPEAKER_SPLIT,
+                              line_fingerprint(order[at].record), note)))
+    return out
+
+
 def main(argv: list[str]) -> int:
     from tools.mods import source  # noqa: E402
     ap = argparse.ArgumentParser(description=(__doc__ or '').splitlines()[0])
     sub = ap.add_subparsers(dest='command', required=True)
-    rows = sub.add_parser('rows', help='rows for INFOs (scripts, for say-sound) of the mod, by id')
+    rows = sub.add_parser('rows', help='rows for INFOs of the mod by id (scripts, for '
+                                       'say-sound; lines of the parent, for speaker-split)')
     rows.add_argument('--layer', required=True)
     rows.add_argument('--change', required=True)
     rows.add_argument('--note', required=True, help="'<DEV id>: <why>'")
@@ -307,8 +374,9 @@ def main(argv: list[str]) -> int:
                 return maps.info(topic, str(rec.get('id')), kind)[1]
             except MapError:
                 return ''
-        made = new_rows(source.load(layout, args.layer).records, args.change, args.note, args.ids,
-                        parent_id)
+        made = (parent_rows(maps, args.note, args.ids) if args.change == SPEAKER_SPLIT
+                else new_rows(source.load(layout, args.layer).records, args.change, args.note,
+                              args.ids, parent_id))
         have = read(layout, args.layer)
     except OverrideError as error:
         print(f'overrides: {error}', file=sys.stderr)

@@ -1324,7 +1324,9 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
     are the source's logic for it: its dropped filter slots, a Say's sound
     file it changes, and the copies
     it deletes to keep a line whole are not compared, and the halves of a
-    line it splits by player sex itself are held as a parent's split. Only
+    line it splits by player sex itself are held as a parent's split, and
+    so are a parent line it splits by speaker sex and its Female copy,
+    against the English line they copy (generate.speaker_split_keys). Only
     the layer's records are read, so the parent's findings and keep rows
     stay the parent's (plan I6). `tally` counts the excuses made (DEVS):
     the header, each half's split excuse, and each override by its entry."""
@@ -1391,6 +1393,15 @@ def mod_findings(layer: str, tally: "collections.Counter[str] | None" = None) ->
         partners.update((key, rec) for key in keys)
         if rec.get("type") == "DialogueInfo" and len(keys) > 1:
             halves.update(keys)
+    # A parent line the layer splits by speaker sex, and its Female copy,
+    # held to the English line they copy as the halves of an own split.
+    for key, row in generate.speaker_split_keys(maps):
+        english = generate.speaker_split_english(maps, key)
+        if english is not None:
+            partners[key] = english
+            halves.add(key)
+            own_split.add(key)
+            count(tally, f"override {row.dev}")
     for rec, dial in generate.with_dialogue(built):
         kind = str(rec.get("type"))
         if kind in plain:

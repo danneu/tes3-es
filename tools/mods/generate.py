@@ -24,7 +24,11 @@ the mod. The rules, per record class:
               and a DELETED one deletes them all. The layer's declared
               changes (tools/mods/overrides.py) drop a filter slot first,
               or keep a split line whole: the mod's line under the parent's
-              id with our own text alone, each copy DELETED.
+              id with our own text alone, each copy DELETED. A `speaker-split`
+              row splits a parent line the mod does not write by speaker
+              sex (`Generator.speaker_splits`): the parent's record filtered
+              Male, then a Female copy with our own text, in the segment of
+              its topic.
   Dialogue    the parent's record for each mapped id (one per master for a
               topic the parent renames per master), each followed by the
               INFOs that land on it; a topic the parent does not carry
@@ -254,6 +258,29 @@ def mapped_keys(maps: Maps, rec: Record, dial: Record | None) -> list[Key]:
         return [key] + [('DialogueInfo', key[1], fold(half.get('id')))
                         for half, _of in maps.copies(key[1], key[2])] + own
     return [key]
+
+
+def speaker_split_keys(maps: Maps) -> list[tuple[Key, overrides.Override]]:
+    """The keys the plugin writes for the parent lines the layer splits by
+    speaker sex (`Generator.speaker_splits`), each with its row: the line,
+    then its Female copy. No source record maps to them, so each reader
+    of `mapped_states` that holds the plugin to its keys adds these."""
+    return [(('DialogueInfo', topic, cid), row)
+            for (topic, pid), row in maps.speaker_split_lines.items()
+            for cid in (pid, fold(overrides.speaker_copy_id(pid)))]
+
+
+def speaker_split_english(maps: Maps, key: Key) -> Record | None:
+    """The English master's line a key of `speaker_split_keys` copies, or
+    None when it has none."""
+    pid = key[2] if (key[1], key[2]) in maps.speaker_split_lines \
+        else key[2][:-len(overrides.SPEAKER_COPY_SUFFIX)]
+    back = maps.english_of(key[1], pid)
+    if back is None:
+        return None
+    found = maps.english_state.topics.get(fold(back[0]))
+    line = found.order.lines.get(fold(back[1])) if found is not None else None
+    return line.record if line is not None and not line.deleted else None
 
 
 def mapped_states(maps: Maps, rec: Record, dial: Record | None) -> list[tuple[Key, bool]]:
@@ -1063,6 +1090,9 @@ class Line:
     record: Record
     emitted: bool
     twin_of: str = ''
+    # A line of a parent's line the layer splits by speaker sex
+    # (`Generator.speaker_splits`): no source line places it.
+    parent_copy: bool = False
 
 
 def pc_sex_filter(value: int) -> Record:
@@ -1282,7 +1312,10 @@ class Generator:
                     if rec.get('type') == 'Cell']
         errors += names.unseen_problems(self.source.records, shown, english, cells)
         problems = self.maps.own_problems() + names.entry_problems()
-        problems += self.place([item for item in body if isinstance(item, Segment)])
+        segments = [item for item in body if isinstance(item, Segment)]
+        # A declared change is an error even in a draft (`run`).
+        errors += self.speaker_splits(segments)
+        problems += self.place(segments)
         records = [rec for item in body
                    for rec in (item.records(False) if isinstance(item, Segment) else [item])]
         problems += split_topics.answer_problems(self.maps, records)
@@ -1336,7 +1369,7 @@ class Generator:
             seen.add(fold(topic))
             groups.append((topic, str(segment.source.get('dialogue_type')), [
                 topic_order.Placed(line.source, line.topic, str(line.record['id']))
-                for line in segment.lines if not line.twin_of]))
+                for line in segment.lines if not line.twin_of and not line.parent_copy]))
         try:
             targets = topic_order.targets(self.maps, groups)
         except MapError as error:
@@ -1396,6 +1429,8 @@ class Generator:
         moving: dict[int, list[Line]] = {}
         head: Line | None = None
         for line in mine:
+            if line.parent_copy:
+                continue  # placed by its own prev_id (`speaker_splits`)
             if not line.twin_of:
                 head = line
                 continue
@@ -1663,6 +1698,76 @@ class Generator:
                 item.emitted = False
             raise StringRefused(pending.error, lines)
         return lines
+
+    def speaker_splits(self, segments: list[Segment]) -> list[str]:
+        """Split by speaker sex each parent line a `speaker-split` row names
+        (tools/mods/overrides.py), as core splits its own (DEC-0274,
+        DEV-CORE-7): the parent's record under its id, filtered Male, then
+        a Female copy `<id>W` (overrides.speaker_copy_id), filtered the same
+        otherwise, with our own Spanish of the line's English. Both join
+        the segment of a topic the mod writes, and `place` gives them the
+        places topic_order.target holds for them: the line's own, and the
+        copy right after it. The problems are the rows that cannot apply:
+        a fingerprint that is not the parent's line, a line the mod writes,
+        the parent splits or filters by sex, a topic the mod does not
+        write, or a copy with no Spanish of ours."""
+        out: list[str] = []
+        home = {fold(dial.get('id')): (segment, dial)
+                for segment in segments for dial in segment.dialogues}
+        for row in self.maps.overrides.speaker_splits():
+            _kind, english_topic, english_id = row.record.split(':', 2)
+            where = f'{row.where}: {row.record}'
+            found = self.maps.english_state.topics.get(fold(english_topic))
+            if found is None:
+                out.append(f'{where}: no topic {english_topic!r} of the masters')
+                continue
+            kind = str(found.record.get('dialogue_type'))
+            try:
+                topic, rid = self.maps.info(english_topic, english_id, kind)
+            except MapError as error:
+                out.append(f'{where}: {error}')
+                continue
+            line = self.parent_line(topic, rid)
+            en_line = found.order.lines.get(fold(english_id))
+            cid = overrides.speaker_copy_id(rid)
+            problem = (
+                'the parent has no live line of it' if line is None else
+                'its English line is gone' if en_line is None or en_line.deleted else
+                f'the parent\'s line is now {overrides.line_fingerprint(line.record)}, the '
+                f'row was written against {row.filters}; check {row.dev} again'
+                if overrides.line_fingerprint(line.record) != row.filters else
+                'the mod writes the line, so a row on its own record fits it'
+                if (fold(topic), fold(rid)) in self.source_lines else
+                'the parent splits the line by sex already'
+                if self.maps.copies(topic, rid) or str(
+                    (line.record.get('data') or {}).get('speaker_sex') or 'Any') != 'Any' else
+                f'the copy id {cid} is taken under {topic!r}'
+                if self.parent_line(topic, cid) is not None
+                or (fold(topic), fold(cid)) in self.source_lines else
+                f'the mod writes no line of {topic!r}, so the plugin carries no dialogue '
+                'for it' if fold(topic) not in home else '')
+            if problem:
+                out.append(f'{where}: {problem}')
+                continue
+            assert line is not None and en_line is not None
+            segment, dial = home[fold(topic)]
+            male = {k: json_copy(v) for k, v in line.record.items() if not k.startswith('_')}
+            male['data'] = dict(male.get('data') or {}, speaker_sex='Male')
+            female = dict(json_copy(male), id=cid)
+            female['data'] = dict(male['data'], speaker_sex='Female')
+            at = Where(row.record, ('DialogueInfo', fold(topic), fold(cid)), 'DialogueInfo', cid,
+                       topic, str(dial.get('dialogue_type')), rid)
+            try:
+                female['text'] = self.texts.spanish(at, 'text', str(en_line.record.get('text')
+                                                                     or ''), None)
+            except MapError as error:
+                out.append(f'{where}: its Female copy {cid} needs our Spanish: {error}')
+                continue
+            self.maps.overrides.use(row)
+            self.sources.add(line.file)
+            segment.lines += [Line(line.record, topic, male, True, parent_copy=True),
+                              Line(line.record, topic, female, True, rid, parent_copy=True)]
+        return out
 
     def own_split(self, rec: Record, key: str, topic: str, rid: str, kind: str,
                   line: merge.Line | None, en_line: merge.Line | None, dev: str) -> list[Line]:

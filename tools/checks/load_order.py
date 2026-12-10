@@ -1074,16 +1074,19 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
             placed, mod, size, overlay.core_keys(mine.parent_files))))
         held = {generate.emitted_key(rec, dial): rec
                 for rec, dial in generate.with_dialogue(placed)}
-        for rec, dial in generate.emitted_source(layout, item.id, source.records):
-            for key, gone in generate.mapped_states(mine, rec, dial):
-                if key[0] != 'Header' and key[0] not in WORLD:
-                    keys[key] = (item.overlay, mod.name, gone)  # a later layer's record wins
-                    if key in held:
-                        values[key] = held[key]
-                    else:
-                        values.pop(key, None)
-                if key[0] == 'DialogueInfo':
-                    wrote[-1].setdefault(key[1], set()).add(key[2])
+        # The source's keys, then the parent lines the layer splits by speaker sex.
+        states = [state for rec, dial in generate.emitted_source(layout, item.id, source.records)
+                  for state in generate.mapped_states(mine, rec, dial)]
+        states += [(key, False) for key, _row in generate.speaker_split_keys(mine)]
+        for key, gone in states:
+            if key[0] != 'Header' and key[0] not in WORLD:
+                keys[key] = (item.overlay, mod.name, gone)  # a later layer's record wins
+                if key in held:
+                    values[key] = held[key]
+                else:
+                    values.pop(key, None)
+            if key[0] == 'DialogueInfo':
+                wrote[-1].setdefault(key[1], set()).add(key[2])
         found, missed = target_orders(mine, source.records,
                                       generate.read_refused(layout, item.id))
         out += missed
@@ -1271,6 +1274,7 @@ def problems(layout: Tree, layer: str) -> tuple[list[str], int]:
     placed = generate.read_placed(layout, layer)
     keys = [state for rec, dial in generate.emitted_source(layout, layer, source.records)
             for state in generate.mapped_states(maps, rec, dial)]
+    keys += [(key, False) for key, _row in generate.speaker_split_keys(maps)]
     targets, found = target_orders(maps, source.records,
                                    generate.read_refused(layout, layer))
     by_key = {generate.emitted_key(rec, dial): rec

@@ -3325,3 +3325,64 @@ class QuestStateTests(unittest.TestCase):
     def test_the_mods_own_flag_stays(self) -> None:
         self.assertEqual(self.carried('Finished', None, None), 'Finished')
         self.assertEqual(self.carried('Restart', 'Name', None), 'Restart')
+
+
+class SpeakerSplitRowTests(Fixture):
+    """tools/mods/overrides.py `speaker-split`: a parent line the mod does
+    not write, which a woman reaches once the mod loads (the TR Mainland's
+    female Apothecaries and core's "Soy apotecario"), is split by speaker sex
+    in the mod layer as core splits its own: the line filtered Male, then a
+    Female copy `<id>W` with our own Spanish (DEC-0274)."""
+
+    TWIN = fx.own('DialogueInfo', 'k1W', {'text': 'Kept one.'}, text='Una.', _topic='kept')
+
+    def setup(self, store: list[Record] | None = None, written: str | None = None,
+              line: str = 'k1') -> None:
+        records = fx.source()
+        self.make(records=records, store=[fx.header_own(records)] + (
+            [self.TWIN] if store is None else store))
+        found = {str(r.get('id')): r for r in fx.core()['04_Dialogue/0002_kept.json']}
+        write(self.tree.place('ed', 'deviations'), '# Deviations\n\n' + OverrideTests.ENTRY)
+        write(self.tree.place('ed', 'overrides'), '# ' + '\t'.join(overrides.COLUMNS) + '\n'
+              + '\t'.join((f'DialogueInfo:kept:{line}', overrides.SPEAKER_SPLIT,
+                           written or overrides.line_fingerprint(found[line]),
+                           'DEV-ED-1: a test row')) + '\n')
+
+    def test_the_line_goes_male_and_its_female_copy_follows_with_our_text(self) -> None:
+        self.setup()
+        built = self.passes()
+        lines = self.by_id(built)
+        self.assertEqual([(lines[r]['text'], lines[r]['data']['speaker_sex'])
+                          for r in ('k1', 'k1W')], [('Uno.', 'Male'), ('Una.', 'Female')])
+        self.assertEqual((lines['k1']['prev_id'], lines['k1']['next_id'],
+                          lines['k1W']['prev_id'], lines['k1W']['next_id']),
+                         ('', 'k1W', 'k1', 'k2'))
+        self.assertEqual(self.order(built, 'kept'), ['k1', 'k1W', 'k2'])
+        maps = Maps(self.tree, 'ed')
+        self.assertEqual([key for key, _row in generate.speaker_split_keys(maps)],
+                         [('DialogueInfo', 'kept', 'k1'), ('DialogueInfo', 'kept', 'k1w')])
+        tally: collections.Counter[str] = collections.Counter()
+        self.assertEqual(check_esm_reverts.mod_findings('ed', tally), [])
+        self.assertEqual(tally['override DEV-ED-1'], 2)
+        # The copy is a speaker-sex copy of its line, as align reads core's.
+        from tools.tree import align
+        self.assertEqual(align.speaker_sex_copy_of(lines['k1W'], lines['k1']), 'k1')
+
+    def test_the_copy_waits_for_our_spanish_and_the_row_for_the_parents_line(self) -> None:
+        self.setup(store=[])
+        self.assertIn('its Female copy k1W needs our Spanish', self.error())
+        self.setup(written='0000000000000000')
+        self.assertIn('check DEV-ED-1 again', self.error())
+
+    def test_a_row_on_a_line_the_mod_writes_is_refused(self) -> None:
+        self.setup(line='k2')
+        self.assertIn('the mod writes the line', self.error())
+
+    def test_the_rows_command_writes_the_row(self) -> None:
+        self.setup()
+        maps = Maps(self.tree, 'ed')
+        self.assertEqual(overrides.parent_rows(maps, 'DEV-ED-1: a test row', ['k1@kept']),
+                         [self.tree.place('ed', 'overrides').read_text(
+                             encoding='utf-8').splitlines()[1]])
+        with self.assertRaises(overrides.OverrideError):
+            overrides.parent_rows(maps, 'DEV-ED-1: a test row', ['k1'])

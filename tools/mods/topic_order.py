@@ -21,7 +21,9 @@ ids. Both the generator (tools/mods/generate.py) and the `load-order` check
             keeps whole (tools/mods/overrides.py), deletes them. A line the
             layer splits by player sex itself (`Maps.split`), or as the
             parent splits its donors (tools/mods/generate.py#donor_split),
-            has its female twin right after it.
+            has its female twin right after it, and a parent line it
+            splits by speaker sex (`Maps.speaker_split_lines`) its Female
+            copy.
 
 A placed INFO is one the plugin carries for its order: emitted, or refused
 only for a string (its place is proven while P5 translates it, see
@@ -33,7 +35,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from tools.mods import merge
+from tools.mods import merge, overrides
 from tools.mods.renames import Maps, fold
 from tools.tree import align
 
@@ -87,6 +89,10 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
              if not merge.deleted(item.record) and (
                  maps.split(topic, item.record) is not None
                  or donor_split(maps, item.record, topic, item.topic, item.id))}
+    # A parent line the layer splits by speaker sex (tools/mods/overrides.py
+    # `speaker-split`) takes its Female copy right after it.
+    splits = set(maps.speaker_split_lines)
+    copy_ids = {(name, fold(overrides.speaker_copy_id(pid))) for name, pid in splits}
     spanish: dict[str, list[str]] = {fold(s): [] for s in maps.topics_of(topic, kind)}
     for item in placed:
         spanish.setdefault(fold(item.topic), [])
@@ -108,7 +114,7 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
         else:
             before = [str(line.record.get('id')) for line in maps.parent_order(name)[0]]
         for pid in before:
-            if (name, fold(pid)) in gone:
+            if (name, fold(pid)) in gone or (name, fold(pid)) in copy_ids:
                 continue
             if fold(pid) in ours:
                 anchor = fold(pid)
@@ -120,7 +126,8 @@ def target(maps: Maps, topic: str, kind: str, placed: list[Placed],
             if (name, fold(pid)) in split:
                 result.append(align.twin_id(pid))
             result += follow.get(fold(pid), [])
-        out[name] = result
+        out[name] = [rid for pid in result for rid in [pid] + (
+            [overrides.speaker_copy_id(pid)] if (name, fold(pid)) in splits else [])]
     return out
 
 

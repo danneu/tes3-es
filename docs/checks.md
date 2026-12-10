@@ -545,11 +545,15 @@ and **Rule** (the log entry that holds the why).
 - Report: none.
 - Fix: reword neutrally, or split the line into a Male line and a Female
   copy by hand. A parent line a mod lets a woman reach is fixed in the
-  mod layer, never in core.
+  mod layer, never in core: a `speaker-split` row of the layer's
+  `overrides.tsv` (`python3 -m tools.mods.overrides rows --change
+  speaker-split <id>@<English topic>`) ships the line filtered Male and a
+  Female copy `<id>W`, whose Spanish is the layer's own store entry
+  (TOOL-0783).
 - Keep: `speaker-sex-keep.tsv` (id, Spanish topic, spanish, note) for a
   line whose words are about someone else; spanish is the exact text
   judged, and an edit leaves the row stale.
-- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585.
+- Rule: DEC-0274, TOOL-0462, TOOL-0550, TOOL-0581, TOOL-0585, TOOL-0783.
 
 ### `voice-text`
 

@@ -424,6 +424,7 @@ cites.
 - `load-order` replays each English mod anywhere before its overlay, alone and as a set (together if sharing a record): each ends as the declared one where our files write, bar order across named speakers. Overlay lines keep prev_id order. Each layer and the set, with every errata, end as the log judged. (TOOL-0614, TOOL-0617, TOOL-0621, TOOL-0625)
 - Notes take each mod's English version from its pin (`@MOD_VERSION:<layer>@`); `mod-source` checks README and Nexus; `just release` checks Nexus's example load order. (TOOL-0615, TOOL-0616)
 - A mod's Say plays another file only by a `say-sound <N> <path>` row of `overrides.tsv`, pinned to the file its Say N plays. (TOOL-0610)
+- A parent line a mod lets a woman reach is split in the mod layer by a `speaker-split` row of `overrides.tsv`, pinned to the parent's line: the line filtered Male, then a Female copy `<id>W` with the layer's own Spanish. (TOOL-0783)
 - A twin of a line a mod moves plays the new path, plus F if that clip is Spanish. (TOOL-0546)
 - A twin of a layer's own `split` plays its line's path plus F where a clip is there, saying a Spanish clip's words. (TOOL-0749)
 - Mod layers load by `after`; layered checks gate at 0, drafts nothing; excuses cite `DEV-`s or core's. (TOOL-0486, TOOL-0491, TOOL-0492, TOOL-0619)

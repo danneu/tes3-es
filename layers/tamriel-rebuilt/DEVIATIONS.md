@@ -35,3 +35,14 @@ a `split` row of `layers/tamriel-rebuilt/overrides.tsv`
 Records: the lines those rows name and their twins.
 Why: DEC-0388; a line that genders the player is split so she hears her
 own form.
+
+## DEV-TR-2. Core lines the plugin gives a woman are split by speaker sex (2026-12-10)
+Source: core's line, one line for either sex, which no woman says in the
+base game; the plugin's NPCs give it female speakers.
+Ours: the plugin writes core's line under its id filtered Male, and a
+Female copy `<id>W` right after it, filtered the same otherwise, with her
+words, as core splits its own (DEV-CORE-7); each is a `speaker-split` row
+of `layers/tamriel-rebuilt/overrides.tsv`
+(tools/mods/generate.py#Generator.speaker_splits). Core stays as it is.
+Records: the lines those rows name and their copies.
+Why: DEC-0274; a line a woman says describes her in the feminine.

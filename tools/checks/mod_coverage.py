@@ -12,6 +12,8 @@ Plan D7, I1, I3, G2. Over the pinned source, the layer's own records
            generator makes succeeds (tools/mods/generate.py#Texts);
   records  the plugin holds one record per source record, by mapped key
            (one per master for a dialogue the parent renames per master),
+           and the two lines of each parent line the layer splits by
+           speaker sex (tools/mods/generate.py#speaker_split_keys),
            and nothing else: a DELETED record only where its source record
            is DELETED, and no English id of a topic the parent erases;
   current  the plugin, a draft's placed plugin, the shipped records, the
@@ -70,6 +72,8 @@ def record_problems(maps: Maps, source: list[Record], built: list[Record],
                     gone.add(mapped)
         except MapError as error:
             out.append(f'{mod_source.record_key(rec, str((dial or {}).get("id", "")))}: {error}')
+    # A parent line the layer splits by speaker sex, and its Female copy.
+    expected.update(key for key, _row in generate.speaker_split_keys(maps))
     held: Counter[generate.Key] = Counter()
     for rec, dial in generate.with_dialogue(built):
         key = generate.emitted_key(rec, dial)

@@ -26,7 +26,9 @@ paired it with (tools/tree/align.py#SourceRow: the same id, a regenerated
 one, or the line a sex copy or female twin copies) and a script its own
 id, the engine's identity for a script. A mod's record takes the source
 record whose build keys (tools/mods/generate.py#mapped_states) land on it,
-so a split half, a renamed topic and a new id each reach their source.
+so a split half, a renamed topic and a new id each reach their source;
+a parent line the layer splits by speaker sex, and its Female copy, take
+the masters' line they copy (tools/mods/generate.py#speaker_split_keys).
 danmw-inspect names a record with its case folded by ASCII alone, as
 the engine does (tools/tree/fold.py#engine_fold). A mod's provenance map
 folds the same way, so "Ébano" and "ébano" are two records there, as in
@@ -279,6 +281,11 @@ def mod_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin:
             for key, deleted in generate.mapped_states(maps, rec, dial):
                 if not deleted:
                     sources[('result', key[1], key[2])].add(source)
+    # A parent line the layer splits by speaker sex, and its Female copy,
+    # come from the masters' line they copy (generate.speaker_split_keys).
+    for key, row in generate.speaker_split_keys(maps):
+        _kind, topic, rid = row.record.split(':', 2)
+        sources[('result', key[1], key[2])].add(('result', fold(topic), fold(rid)))
     found: dict[Look, str] = {}
     for master in maps.masters:
         defined(load_english(layout.english(master)), found)

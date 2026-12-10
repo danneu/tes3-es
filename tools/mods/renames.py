@@ -244,6 +244,13 @@ class Maps:
         layer splits by player sex itself."""
         return self.override_lines(overrides_module.SPLIT)
 
+    @cached_property
+    def speaker_split_lines(self) -> dict[tuple[str, str], overrides_module.Override]:
+        """(Spanish topic, parent id), folded -> its row, for each line of
+        the parent the layer splits by speaker sex (tools/mods/overrides.py
+        `speaker-split`)."""
+        return self.override_lines(overrides_module.SPEAKER_SPLIT)
+
     def override_lines(self, change: str) -> dict[tuple[str, str], overrides_module.Override]:
         """(Spanish topic, parent id), folded -> its row, for each row of
         the change `change`."""

@@ -2659,3 +2659,11 @@ Rule: `dead-addtopic` skips an AddTopic whose id no English topic has either, wh
 Why: plan/261126-1044/C25. Tamriel_Data's lines 1395378299184814 ("Kingdom o the Reach") and 3201410363316631076 ("local priests") grant topics that exist in no version of the game, so the English makes nothing learnable through them; the check allows no keep row, so each TR layer failed on the English mod's own slip.
 
 Rejected: rewriting the AddTopic to a live id (a logic change the English does not make); a keep row, which the check refuses by design (DEC-0300).
+
+## TOOL-0783. A `speaker-split` row splits a parent line by speaker sex in the mod layer (2026-12-10, extends TOOL-0485)
+
+Rule: a `speaker-split` row of a mod layer's `overrides.tsv` names a parent line the mod does not write, pinned to the parent's record (`tools/mods/overrides.py#line_fingerprint`). The plugin writes that line under its id filtered Male, then a Female copy `<id>W` with the layer's own Spanish (`tools/mods/generate.py#Generator.speaker_splits`); load-order, mod-coverage and esm-reverts hold both (`generate.py#speaker_split_keys`).
+
+Why: TR's female Apothecaries and Assassins reach core's "Soy apotecario" and "Soy asesino" (owner, 2026-12-10). No change kind could fix a parent line in the mod layer, and core must stay untouched.
+
+Rejected: rewording core's lines; a keep row (the words are hers); the player-sex twin's `F` suffix, which the Male line may still need.
