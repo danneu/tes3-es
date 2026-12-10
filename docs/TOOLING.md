@@ -2699,3 +2699,19 @@ Rule: replayed after the layers it loads after, each mod layer's live lines hold
 Why: plan/261126-1044/C25. PfP moves vanilla greetings, and TD's lines placed after them follow, in English too. The old target, built on core alone, flagged `hello`, `hit` and `idle` on all three TR layers.
 
 Rejected: each layer's target on its parent alone; keep rows.
+
+## TOOL-0786. `twins` holds a copy left whole only to what the halves of a split share (2026-12-10, extends TOOL-0453)
+
+Rule: when copies of one English line differ and some are split by speaker sex (DEC-0274) or player sex (DEC-0388) while others are not, the whole copy passes if it keeps every clause all the halves share, has at least their sentence count, and, where the halves share no clause, keeps the words they open and close with (`tools/checks/twin_drift.py#holds_shared`). Format frames keep a "%" variable as a word, so the faction-article rule reads them.
+
+Why: a whole copy must word its sex part neutrally (DEC-0077); the Tamriel layers reported dozens of such copies as drift.
+
+Rejected: a keep row each; passing any whole copy (it hid real drift).
+
+## TOOL-0787. `twins` reads an added line's English by its own topic (2026-12-10, extends TOOL-0453)
+
+Rule: a line the parent lacks takes the English of its id in the English topic its Spanish topic renames, and only failing that the first line of that id (`tools/checks/twin_drift.py#english_of_added`).
+
+Why: Tamriel Rebuilt reuses info ids across topics, so the id alone gave copies another topic's English and grouped unrelated lines.
+
+Rejected: keying the English by id alone.

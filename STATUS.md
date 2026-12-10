@@ -152,7 +152,7 @@ RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
 Variety is 0 on every layer. C22 (Lua catalogs), C23 (the in-game
 warning on a wrong pin, partner or order, TOOL-0775) and C24 (the TD
 and Mainland folders, Factions switched off in Mainland's, the set's
-erratas in TD's run, TOOL-0776) are done; C25 is next. PO10's playtest
+erratas in TD's run, TOOL-0776) are done; C25 is open. PO10's playtest
 proves the warning in game; PO6 decides what the notes say of the
 Firemoth remover.
 

@@ -135,6 +135,13 @@ audit's classification:
     " [PcSex 1]" appended, so female twins are compared with each other
     and male lines with male and unsplit ones. That the two halves of one
     pair move together is tools/checks/player_sex.py's gate.
+  * a copy left whole against the halves of a split (TOOL-0786): when
+    every copy of one variant is split on a sex (by speaker, in a group
+    holding a sex copy; by player, a male half with its twin or a twin)
+    that no copy of the other is, the whole copy must word that sex for
+    either reader, so it is held only to the clauses every half of those
+    splits says, a male half's twin among them, or to their shared opening
+    and closing words when they share no clause (`holds_shared`).
 
 A group that differs on purpose, where each copy must say something the
 other must not (DEC-0258: an item word, a topic id only one plugin
@@ -179,7 +186,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 
 from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
@@ -470,11 +477,148 @@ def race_slots(rows: list[AlignedRow]) -> RaceSlots:
                      either(spanish, re.IGNORECASE))
 
 
+# Where a sentence or clause ends: its closing mark and the space after it.
+# A colon or semicolon counts, so a neutral opening that runs into the next
+# clause ("Me encargo de la instrucción militar: entreno...") keeps it.
+SENTENCE_END = re.compile(r"(?<=[.!?…:;])\s+")
+# Where a sentence ends, a colon or semicolon aside.
+STOP_END = re.compile(r"(?<=[.!?…])\s+")
+
+
+@dataclass(frozen=True)
+class Splits:
+    """The lines split by player sex (DEC-0388), read from the aligned rows:
+    each line's Spanish as the player sees it, by lower id; each male half's
+    female twin's, by the male half's lower id; and the twins' lower ids.
+    `deliberate` reads a copy left whole against the halves of a split
+    through them (TOOL-0786)."""
+    text: dict[str, str]
+    twin_text: dict[str, str]
+    twins: frozenset[str]
+
+
+def read_splits(rows: list[AlignedRow]) -> Splits:
+    """The Splits of the DialogueInfo text rows of `rows`."""
+    text: dict[str, str] = {}
+    twin_text: dict[str, str] = {}
+    twins: set[str] = set()
+    for row in rows:
+        if row["type"] != "DialogueInfo" or row["field"] != "text":
+            continue
+        es = row["es"].strip()
+        es = markers.shown(es) if "@" in es else es
+        rid = engine_fold(row["id"])
+        text.setdefault(rid, es)
+        if row["match"] == align.MATCH_PLAYER_SEX_COPY:
+            twins.add(rid)
+            twin_text[rid[:-len(align.TWIN_SUFFIX)]] = es
+    return Splits(text, twin_text, frozenset(twins))
+
+
+def sentence_keys(text: str, mask: Callable[[str], str]) -> set[str]:
+    """A line's sentences and clauses (`SENTENCE_END`), each masked as its
+    group's lines are and folded."""
+    found = (fold(mask(part)) for part in SENTENCE_END.split(text))
+    return {key for key in found if key}
+
+
+def holds_edges(plain: list[str], halves: list[str], twins: bool,
+                splits: Splits, mask: Callable[[str], str]) -> bool:
+    """Whether each copy in `plain` opens with the words every half (and,
+    with `twins`, its female twin) opens with and closes with the words
+    they all close with, when those edges hold a word at all."""
+    seqs: list[list[str]] = []
+    for half in halves:
+        key = engine_fold(half)
+        for text in [splits.text.get(key)] + ([splits.twin_text.get(key)] if twins else []):
+            if text is not None:
+                seqs.append(fold(mask(text)).split())
+    if len(seqs) < 2:
+        return False
+    head = 0
+    while all(head < len(s) and s[head] == seqs[0][head] for s in seqs):
+        head += 1
+    tail = 0
+    while all(tail < len(s) - head and s[-1 - tail] == seqs[0][-1 - tail]
+              for s in seqs):
+        tail += 1
+    if head + tail == 0:
+        return False
+    start, end = seqs[0][:head], seqs[0][len(seqs[0]) - tail:]
+    for i in plain:
+        text = splits.text.get(engine_fold(i))
+        if text is None:
+            return False
+        words = fold(mask(text)).split()
+        if (len(words) < head + tail or words[:head] != start
+                or words[len(words) - tail:] != end):
+            return False
+    return True
+
+
+def holds_shared(plain: list[str], split: list[str], partner: list[str],
+                 dims: Callable[[str], set[str]], splits: Splits,
+                 mask: Callable[[str], str]) -> bool:
+    """Whether the copies `plain` of a group, left whole on a sex that every
+    copy in `split` is split on, keep each sentence that the halves of those
+    splits all say (TOOL-0786). A line split by speaker sex (DEC-0274) or
+    player sex (DEC-0388) words that sex in each half, and a copy no filter
+    splits must word that part for either sex (DEC-0077,
+    docs/checks.md#speaker-sex), so it is held only to the sentences no half
+    rewords. `partner` holds the copies of the other half of a speaker-sex
+    split (`split_by_sex`); `dims` names the sexes a copy is split on
+    ("speaker", "player"); a half's female twin counts on the player's sex.
+    Only the halves of these splits are read: a third wording of the group
+    is no half, and its words would wrongly free the copy."""
+    lacking = set.intersection(*(dims(i) for i in split))
+    lacking -= set().union(*(dims(i) for i in plain))
+    if not lacking:
+        return False
+    shared: set[str] | None = None
+    halves = split + (partner if "speaker" in lacking else [])
+    for half in halves:
+        key = engine_fold(half)
+        texts = [splits.text.get(key)]
+        if "player" in lacking:
+            texts.append(splits.twin_text.get(key))
+        for text in texts:
+            if text is not None:
+                found = sentence_keys(text, mask)
+                shared = found if shared is None else shared & found
+    if shared is None:
+        return False
+    if not shared:
+        # One sentence, reworded in each half: hold the copy to the words
+        # the halves share before and after the part they reword ("No puedo
+        # ascenderte ..., ¿o sí," and nothing after "querido"/"querida").
+        return holds_edges(plain, halves, "player" in lacking, splits, mask)
+    # A neutral rewording keeps a clause for each sentence of the halves; a
+    # copy with fewer says something else in fewer words ("Secuaz de la Casa
+    # Hlaalu, ¿en qué puedo servirte?" against "Recluta y legionario. ¿En qué
+    # puedo servirte?"), however much of the rest it keeps.
+    first = splits.text.get(engine_fold(split[0]))
+    if first is None:
+        return False
+    least = len(STOP_END.split(first))
+    for i in plain:
+        text = splits.text.get(engine_fold(i))
+        if text is None or len(SENTENCE_END.split(text)) < least:
+            return False
+        # A shared clause may sit inside a longer one of the whole copy
+        # ("También me dedico a encantar objetos..."): its words in a row.
+        whole = f" {fold(mask(text))} "
+        if any(f" {clause} " not in whole for clause in shared):
+            return False
+    return True
+
+
 def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
                faction: dict[str, str] | None = None,
                sex: dict[str, str] | None = None,
                copies: set[str] | None = None,
-               words: SexWords | None = None) -> bool:
+               words: SexWords | None = None,
+               splits: Splits | None = None,
+               mask: Callable[[str], str] | None = None) -> bool:
     """Whether a group's differences are the kinds the docstring exempts.
 
     `variants` maps each Spanish text to its DialogueInfo ids; `faction`
@@ -490,6 +634,18 @@ def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
     words = words or no_sex_words()
     texts = list(variants)
     names = [{faction.get(engine_fold(i), "") for i in variants[t]} for t in texts]
+    # A speaker-sex split shows in a group as a Spanish-only sex copy among
+    # its lines: only then are its Male and Female lines halves.
+    has_copy = any(engine_fold(i) in copies for t in texts for i in variants[t])
+
+    def dims(i: str) -> set[str]:
+        key = engine_fold(i)
+        out: set[str] = set()
+        if has_copy and sex.get(key) in ("male", "female"):
+            out.add("speaker")
+        if splits is not None and (key in splits.twin_text or key in splits.twins):
+            out.add("player")
+        return out
 
     def agree(i: int, j: int) -> bool:
         a, b = variants[texts[i]], variants[texts[j]]
@@ -497,7 +653,17 @@ def deliberate(en: str, variants: dict[str, list[str]], voice: bool,
             male_first = sex.get(engine_fold(a[0])) == "male"
             male, female = (texts[i], texts[j]) if male_first else (texts[j], texts[i])
             return words.agree(male, female)
-        return same_but_agreement(texts[i], texts[j], other_factions(names[i], names[j]))
+        if same_but_agreement(texts[i], texts[j], other_factions(names[i], names[j])):
+            return True
+        if splits is None:
+            return False
+        shown = mask or (lambda text: text)
+
+        def partner(ids: list[str]) -> list[str]:
+            return [i for t in texts if split_by_sex(ids, variants[t], sex, copies)
+                    for i in variants[t]]
+        return (holds_shared(a, b, partner(b), dims, splits, shown)
+                or holds_shared(b, a, partner(a), dims, splits, shown))
 
     return all(agree(i, j) for i in range(len(texts)) for j in range(i + 1, len(texts)))
 
@@ -616,15 +782,18 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
 def drifting(table: Table, spoken: set[tuple[str, str]], copies: set[str],
              faction: dict[str, str] | None = None,
              sex: dict[str, str] | None = None,
-             words: SexWords | None = None) -> tuple[list[Group], list[Group]]:
+             words: SexWords | None = None,
+             splits: Splits | None = None) -> tuple[list[Group], list[Group]]:
     """The groups whose variants differ other than on purpose, split into
-    those with a spoken line and those said only in Voice topics."""
+    those with a spoken line and those said only in Voice topics. With
+    `splits`, a copy left whole is read against the halves of a split as
+    `holds_shared` says."""
     said: list[Group] = []
     voiced: list[Group] = []
     for key, variants in table.items():
         voice = key not in spoken
         if len(variants) > 1 and not deliberate(key[1], variants, voice, faction, sex, copies,
-                                                  words):
+                                                  words, splits):
             (voiced if voice else said).append((key[0], key[1], dict(variants)))
     said.sort(key=lambda g: (g[0], g[1]))
     voiced.sort(key=lambda g: (g[0], g[1]))
@@ -635,17 +804,18 @@ def groups(aligned: str | list[AlignedRow], who: dict[str, str],
            voices: set[str] | None = None,
            faction: dict[str, str] | None = None,
            sex: dict[str, str] | None = None,
-           words: SexWords | None = None) -> list[Group]:
+           words: SexWords | None = None,
+           splits: Splits | None = None) -> list[Group]:
     """(speaker, English, {Spanish: [ids]}) for every drifting group.
 
     `voices` holds the lower-cased Voice topic ids, whose short lines are
     barks; a group is a bark group when every one of its lines is voiced.
     `faction` and `sex` map an id to its speaker_faction and speaker_sex
     filters, and `words` holds the rows of the `twins-sex-words` list (see
-    `deliberate`).
+    `deliberate`); `splits` the lines split by player sex (`drifting`).
     """
     said, voiced = drifting(*collect(aligned, who, voices or set(), False), faction, sex,
-                            words)
+                            words, splits)
     return sorted(said + voiced, key=lambda g: (g[0], g[1]))
 
 
@@ -653,11 +823,13 @@ def speakerless_groups(aligned: str | list[AlignedRow], who: dict[str, str],
                        voices: set[str] | None = None,
                        faction: dict[str, str] | None = None,
                        sex: dict[str, str] | None = None,
-                       words: SexWords | None = None
+                       words: SexWords | None = None,
+                       splits: Splits | None = None
                        ) -> tuple[list[Group], list[Group]]:
     """(topic, English, {Spanish: [ids]}) for every drifting group of lines
     with no speaker id: those of spoken topics, and those of Voice topics."""
-    return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words)
+    return drifting(*collect(aligned, who, voices or set(), True), faction, sex, words,
+                    splits)
 
 
 # The kinds of a race-frame group, as the report prints them: a speaker's,
@@ -668,7 +840,7 @@ RACE_KINDS: dict[str, str] = {"speaker": "speaker", "spoken": "topic", "voice": 
 def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                  frame: Frame, faction: dict[str, str] | None = None,
                  sex: dict[str, str] | None = None, words: SexWords | None = None,
-                 speakerless: bool | None = None
+                 speakerless: bool | None = None, splits: Splits | None = None
                  ) -> list[tuple[str, Group, dict[str, str]]]:
     """(kind, (who, frame, {masked Spanish: [ids]}), English by lower id)
     for every frame whose lines differ other than on purpose; kind is a key
@@ -676,7 +848,8 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
     groups. A frame of one English line is left out: identical English is
     the other groups' work, and counting it here would count it twice.
     `speakerless` True or False keeps only the lines without or with a
-    speaker; None takes both."""
+    speaker; None takes both. `splits` is as `drifting` reads it, each
+    sentence masked as the frame masks a line."""
     out: list[tuple[str, Group, dict[str, str]]] = []
     for speakerless in ((False, True) if speakerless is None else (speakerless,)):
         english: dict[str, str] = {}
@@ -685,7 +858,8 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
             voice = key not in spoken
             lines = {english[engine_fold(i)] for ids in variants.values() for i in ids}
             if len(variants) > 1 and len(lines) > 1 and not deliberate(
-                    key[1], variants, voice, faction, sex, copies, words):
+                    key[1], variants, voice, faction, sex, copies, words, splits,
+                    frame.mask):
                 kind = "speaker" if not speakerless else "voice" if voice else "spoken"
                 out.append((kind, (key[0], key[1], dict(variants)), english))
     return sorted(out, key=lambda g: (g[1][0], g[1][1]))
@@ -693,13 +867,13 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
 
 def race_groups(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
                 slots: RaceSlots, faction: dict[str, str] | None = None,
-                sex: dict[str, str] | None = None, words: SexWords | None = None
-                ) -> list[tuple[str, Group]]:
+                sex: dict[str, str] | None = None, words: SexWords | None = None,
+                splits: Splits | None = None) -> list[tuple[str, Group]]:
     """(kind, (who, frame, {masked Spanish: [ids]})) for every race frame
     whose lines differ outside the race word other than on purpose."""
     rows = list(read_aligned(aligned, core_only=True)) if isinstance(aligned, str) else aligned
     return [(kind, group) for kind, group, _english in
-            frame_groups(rows, who, voices, slots, faction, sex, words)]
+            frame_groups(rows, who, voices, slots, faction, sex, words, splits=splits)]
 
 
 class FormatFrame:
@@ -715,13 +889,21 @@ class FormatFrame:
         return " ".join(found) if found else None
 
     def mask(self, es: str) -> str:
-        return " ".join(store_words(es))
+        """The words, a variable keeping its "%" so `faction_article` still
+        reads the article before %Faction (TOOL-0786)."""
+        return " ".join(word for part in VARIABLE.split(es)
+                        for word in ([part.casefold()] if VARIABLE.fullmatch(part)
+                                     else store_words(part)))
+
+
+# A text variable of a line ("%Faction", "%PCName").
+VARIABLE = re.compile(r"(%\w+)")
 
 
 def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                   faction: dict[str, str] | None = None,
                   sex: dict[str, str] | None = None, words: SexWords | None = None,
-                  speakerless: bool | None = None
+                  speakerless: bool | None = None, splits: Splits | None = None
                   ) -> list[tuple[str, Group]]:
     """(kind, (who, English, {Spanish: [ids]})) for every group of lines
     whose English differs only in format (FormatFrame) and whose Spanish
@@ -732,7 +914,7 @@ def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
                if row["type"] == "DialogueInfo" and row["field"] == "text"}
     out: list[tuple[str, Group]] = []
     for kind, (key, _frame, variants), english in frame_groups(
-            rows, who, voices, FormatFrame(), faction, sex, words, speakerless):
+            rows, who, voices, FormatFrame(), faction, sex, words, speakerless, splits):
         lines = Counter(english[engine_fold(i)] for ids in variants.values() for i in ids)
         shown_en = min(lines, key=lambda line: (-lines[line], line))
         out.append((kind, (key, shown_en, {spanish[engine_fold(ids[0])]: ids
@@ -1110,6 +1292,22 @@ def records(found: list[Group]) -> int:
     return sum(len(ids) for _w, _e, v in found for ids in v.values())
 
 
+def english_of_added(english_text: dict[tuple[str, str], str],
+                     es_to_en: dict[str, set[str]], topic: str, iid: str) -> str:
+    """The English of a line the parent has none for: the mod's line of that
+    id in an English topic the Spanish `topic` renames, and only failing that
+    the first line of that id in any topic. A mod may reuse an info id across
+    topics, and the id alone would give each copy the other's English
+    (TOOL-0787). `english_text` is keyed by (folded English topic, folded
+    id), and by ("", folded id) for the first line of each id."""
+    rid = engine_fold(iid)
+    for name in sorted(es_to_en.get(engine_fold(topic), set()) | {engine_fold(topic)}):
+        text = english_text.get((name, rid))
+        if text is not None:
+            return text
+    return english_text.get(("", rid), "")
+
+
 def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[str, str, str]],
                                   RaceSlots]:
     """A mod layer's game as the twins check reads it (plan I5 of
@@ -1147,6 +1345,10 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
             rid = engine_fold(str(line.record.get("id") or ""))
             english_text[(engine_fold(str(found.record.get("id") or "")), rid)] = text
             english_text.setdefault(("", rid), text)
+
+    def added_english(topic: str, iid: str) -> str:
+        return english_of_added(english_text, maps.es_to_en, topic, iid)
+
     # The translation layer's alignment and topic renames, the parent's or
     # a mod parent's own (plan/261126-1044/D2).
     translation = layout.translation(parent)
@@ -1173,10 +1375,10 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
             twin = here is not None and align.player_sex_copy_of(rec, here) is not None
             back = maps.english_of(topic, str(here.get("id")) if twin and here else iid)
             en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back
-                  else english_text.get(("", engine_fold(iid)), ""))
+                  else added_english(topic, iid))
             if not en and twin and here is not None:
                 # As below: an added line's twin says its male line's English.
-                en = english_text.get(("", engine_fold(str(here.get("id") or ""))), "")
+                en = added_english(topic, str(here.get("id") or ""))
             key = (engine_fold(topic), engine_fold(iid))
             old = rows.get(key)
             row: AlignedRow = dict(old) if old is not None else {  # type: ignore[assignment]
@@ -1209,11 +1411,11 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
         if back is None and before is not None and (twin or align.sex_copy_of(rec, before)):
             back = maps.english_of(topic, str(before.get("id")))
         en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back else
-              english_text.get(("", engine_fold(iid)), ""))
+              added_english(topic, iid))
         if not en and twin and before is not None:
             # The twin of a line the mod adds has no English record of its
             # own: it says its male line's English (DEC-0388).
-            en = english_text.get(("", engine_fold(str(before.get("id") or ""))), "")
+            en = added_english(topic, str(before.get("id") or ""))
         old = rows.get(key)
         match = (align.MATCH_PLAYER_SEX_COPY if twin else
                  old["match"] if old is not None else "")
@@ -1296,8 +1498,9 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
             kept += more
         rest, more = excuse(rest, kind, keep, used)
         return rest, kept + more
-    found, kept = left(groups(table, who, voices, faction, sex, words), "speaker")
-    said, voiced = speakerless_groups(table, who, voices, faction, sex, words)
+    splits = read_splits(table)
+    found, kept = left(groups(table, who, voices, faction, sex, words, splits), "speaker")
+    said, voiced = speakerless_groups(table, who, voices, faction, sex, words, splits)
     said, kept_said = left(said, "topic")
     voiced, kept_voiced = left(voiced, "topic")
     twins = {f"dialogueinfo:{engine_fold(row['id'])}" for row in table
@@ -1305,12 +1508,12 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     literals, kept_literals = left(literal_groups(pairs, twins), "literal")
     races: list[tuple[str, Group]] = []
     kept_races = 0
-    for kind, group in race_groups(table, who, voices, slots, faction, sex, words):
+    for kind, group in race_groups(table, who, voices, slots, faction, sex, words, splits):
         rest, more = left([group], RACE_KINDS[kind])
         races.extend((kind, g) for g in rest)
         kept_races += more
     formats: list[tuple[str, Group]] = []
-    for kind, group in format_groups(table, who, voices, faction, sex, words):
+    for kind, group in format_groups(table, who, voices, faction, sex, words, splits=splits):
         rest, more = left([group], RACE_KINDS[kind])
         formats.extend((kind, g) for g in rest)
         kept_races += more
@@ -1407,15 +1610,16 @@ def main(argv: list[str]) -> int:
     # One parse of the aligned table for every pass below: it was a third of
     # the run when each pass read it again.
     rows = list(read_aligned(args.aligned, core_only=True))
-    found, kept = excuse(groups(rows, who, voices, faction, sex, words), "speaker",
+    splits = read_splits(rows)
+    found, kept = excuse(groups(rows, who, voices, faction, sex, words, splits), "speaker",
                          keep, used)
-    said, voiced = speakerless_groups(rows, who, voices, faction, sex, words)
+    said, voiced = speakerless_groups(rows, who, voices, faction, sex, words, splits)
     said, kept_said = excuse(said, "topic", keep, used)
     voiced, kept_voiced = excuse(voiced, "topic", keep, used)
     races, kept_races = excuse_races(race_groups(rows, who, voices, race_slots(rows), faction,
-                                                 sex, words), keep, used)
-    formats, kept_formats = excuse_races(format_groups(rows, who, voices, faction, sex, words),
-                                         keep, used)
+                                                 sex, words, splits), keep, used)
+    formats, kept_formats = excuse_races(format_groups(rows, who, voices, faction, sex, words,
+                                                       splits=splits), keep, used)
     english_text, twins, texts = aligned_lines(rows, journal_topics(files))
     pairs = literal_pairs([layout.english(m) for m in layout.masters(layer)],
                           layout.place(layer, "topics"), files, english_text)

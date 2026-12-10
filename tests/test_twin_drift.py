@@ -381,6 +381,72 @@ class SexCopyTests(unittest.TestCase):
         ], {"1": "any", "2": "female"})
         self.assertEqual(len(said), 1)
 
+    def split_found(self, texts: dict[str, str], sex: dict[str, str],
+                    twin_text: dict[str, str] | None = None,
+                    copies: tuple[str, ...] = ()) -> list[twin_drift.Group]:
+        """The groups of `texts`, each line's Spanish by id, read with the
+        splits they make (TOOL-0786); `copies` are sex copies."""
+        rows = [self.copy(i, es) if i in copies else row(i, self.EN, es, "mi oficio")
+                for i, es in texts.items()]
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(HEADER + "".join(rows))
+        self.addCleanup(os.unlink, f.name)
+        splits = twin_drift.Splits(dict(texts), dict(twin_text or {}),
+                                   frozenset(i + "f" for i in twin_text or {}))
+        said, _ = twin_drift.speakerless_groups(f.name, {}, set(), None, sex,
+                                                self.words(), splits)
+        return said
+
+    def test_a_whole_copy_keeping_the_shared_sentences_passes(self) -> None:
+        # TOOL-0786: a copy no sex filter splits rewords the part each half
+        # words for its sex and keeps the rest.
+        texts = {"1": "Soy sacerdote. Sirvo a los fieles del culto.",
+                 "2": "Soy sacerdotisa. Sirvo a los fieles del culto.",
+                 "3": "Ejerzo el sacerdocio. Sirvo a los fieles del culto."}
+        sex = {"1": "male", "2": "female", "3": "any"}
+        self.assertEqual(self.split_found(texts, sex, copies=("2",)), [])
+        texts["3"] = "Ejerzo el sacerdocio. Atiendo a los fieles del culto."
+        self.assertEqual(len(self.split_found(texts, sex, copies=("2",))), 1)
+
+    def test_a_whole_copy_needs_a_clause_for_each_sentence(self) -> None:
+        texts = {"1": "Soy sacerdote. Sirvo a los fieles del culto.",
+                 "2": "Soy sacerdotisa. Sirvo a los fieles del culto.",
+                 "3": "Sirvo a los fieles del culto."}
+        sex = {"1": "male", "2": "female", "3": "any"}
+        self.assertEqual(len(self.split_found(texts, sex, copies=("2",))), 1)
+
+    def test_a_whole_copy_beside_a_player_split_keeps_its_edges(self) -> None:
+        # One sentence reworded in each half: the copy keeps the words
+        # before and after the reworded part.
+        sex = {"1": "any", "3": "any"}
+        twin = {"1": "No puedo ascenderte, ¿o sí, querida?"}
+        texts = {"1": "No puedo ascenderte, ¿o sí, querido?",
+                 "3": "No puedo ascenderte, ¿o sí, cariño?"}
+        self.assertEqual(self.split_found(texts, sex, twin), [])
+        texts["3"] = "No sé si ascenderte, ¿o sí, cariño?"
+        self.assertEqual(len(self.split_found(texts, sex, twin)), 1)
+
+    def test_a_split_alone_frees_no_third_wording(self) -> None:
+        # Two whole copies that differ are drift, splits or not.
+        texts = {"1": "Soy sacerdote. Sirvo a los fieles.",
+                 "3": "Ejerzo el sacerdocio. Sirvo a los fieles.",
+                 "4": "Me dedico al sacerdocio. Sirvo a los fieles."}
+        sex = {"1": "any", "3": "any", "4": "any"}
+        self.assertEqual(len(self.split_found(texts, sex)), 1)
+
+    def test_an_added_line_takes_the_english_of_its_own_topic(self) -> None:
+        # TOOL-0787: a mod reuses an info id across topics.
+        english = {("work", "7"): "I work.", ("rest", "7"): "I rest.",
+                   ("", "7"): "I work."}
+        renames = {"trabajo": {"work"}, "descanso": {"rest"}}
+        self.assertEqual(twin_drift.english_of_added(english, renames, "descanso", "7"),
+                         "I rest.")
+        self.assertEqual(twin_drift.english_of_added(english, renames, "Trabajo", "7"),
+                         "I work.")
+        self.assertEqual(twin_drift.english_of_added(english, renames, "otro", "7"),
+                         "I work.")
+
     def test_sex_filtered_lines_of_the_english_are_still_compared(self) -> None:
         said = self.found([
             row("1", self.EN, "Soy sacerdote del culto imperial.", "mi oficio"),

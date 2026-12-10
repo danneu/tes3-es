@@ -493,7 +493,8 @@ and **Rule** (the log entry that holds the why).
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
-  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758, TOOL-0772.
+  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758, TOOL-0772, TOOL-0786,
+  TOOL-0787.
 
 ### `player-sex`
 
