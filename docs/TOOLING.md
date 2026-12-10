@@ -2718,7 +2718,7 @@ Rejected: keying the English by id alone.
 
 ## TOOL-0796. A frame group reads each line's own text, not its id's (2026-12-10, extends TOOL-0787)
 
-Rule: `tools/checks/twin_drift.py#collect` keeps a frame line's English and stored Spanish under its group, its variant and its id (`Lines`), and `frame_groups` and `format_groups` read them from there, so an id reused across topics reads only its own topic's line.
+Rule: `tools/checks/twin_drift.py#collect` keeps the English of every frame line, and the stored Spanish of the first, under its group, its variant and its id (`Lines`), and `frame_groups` and `format_groups` read them from there, so an id reused across topics reads only its own topic's line.
 
 Why: core reuses info ids across topics (4019180222525518104 in Ascenso and two join topics). Keyed by id alone, the last row read won: a format group counted another topic's English, so identical English in one topic was reported, and it showed that topic's Spanish. Tamriel_Data needed two keep rows for groups that were not drift.
 

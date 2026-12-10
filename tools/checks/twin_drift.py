@@ -730,10 +730,11 @@ def voice_topics(files: Files) -> set[str]:
 
 Group = tuple[str, str, dict[str, list[str]]]
 Table = dict[tuple[str, str], dict[str, list[str]]]
-# A frame line's English and its Spanish as stored, keyed by its group key,
-# its variant and its lower id: an id a mod reuses across topics (TOOL-0787)
-# is a different line in each, so an id alone would read another topic's.
-Lines = dict[tuple[tuple[str, str], str, str], tuple[str, str]]
+# The English of a frame's lines and the Spanish of the first, as stored,
+# keyed by group key, variant and lower id: an id a mod reuses across
+# topics (TOOL-0787) is a different line in each, and one speaker may say
+# both in one group, so each line's English is kept (TOOL-0796).
+Lines = dict[tuple[tuple[str, str], str, str], tuple[list[str], str]]
 
 
 def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[str],
@@ -792,8 +793,8 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
         ids = table[key][es]
         if row["id"] not in ids:
             ids.append(row["id"])
-            if slots is not None and english is not None:
-                english[(key, es, engine_fold(row["id"]))] = (line_en, stored)
+        if slots is not None and english is not None:
+            english.setdefault((key, es, engine_fold(row["id"])), ([], stored))[0].append(line_en)
     # The female twin of a speaker-sex copy is a speaker-sex copy too
     # (the chain Mm, MmF, Fm, FmF): its halves may differ by speaker.
     copies |= {i for i in twins if i[:-len(align.TWIN_SUFFIX)] in copies}
@@ -877,8 +878,8 @@ def frame_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
         table, spoken, copies = collect(rows, who, voices, speakerless, frame, english)
         for key, variants in table.items():
             voice = key not in spoken
-            lines = {english[(key, es, engine_fold(i))][0]
-                     for es, ids in variants.items() for i in ids}
+            lines = {line for es, ids in variants.items() for i in ids
+                     for line in english[(key, es, engine_fold(i))][0]}
             if len(variants) > 1 and len(lines) > 1 and not deliberate(
                     key[1], variants, voice, faction, sex, copies, words, splits,
                     frame.mask):
@@ -936,8 +937,8 @@ def format_groups(rows: list[AlignedRow], who: dict[str, str], voices: set[str],
     for kind, (who_key, frame, variants), text in frame_groups(
             rows, who, voices, FormatFrame(), faction, sex, words, speakerless, splits):
         key = (who_key, frame)
-        lines = Counter(text[(key, es, engine_fold(i))][0]
-                        for es, ids in variants.items() for i in ids)
+        lines = Counter(line for es, ids in variants.items() for i in ids
+                        for line in text[(key, es, engine_fold(i))][0])
         shown_en = min(lines, key=lambda line: (-lines[line], line))
         out.append((kind, (who_key, shown_en, {text[(key, es, engine_fold(ids[0]))][1]: ids
                                                for es, ids in variants.items()})))

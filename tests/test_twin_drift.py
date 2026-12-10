@@ -992,6 +992,18 @@ class FormatTwinTests(unittest.TestCase):
         self.assertEqual(found, [("spoken", (
             "Ascenso", "Ready?", {"¿Listo?": [self.REUSED], "¿Preparado?": ["2"]}))])
 
+    def test_one_speaker_saying_a_reused_id_twice_counts_both_lines(self) -> None:
+        # Two topics' lines under one id and one speaker make a format
+        # frame whichever topic is read first.
+        first = row(self.REUSED, "Ready?", "¿Listo?", "A")
+        second = row(self.REUSED, "ready!", "¿Listo?", "B")
+        other = row("2", "Ready?", "¿Preparado?", "C")
+        who = {self.REUSED: "s", "2": "s"}
+        expected = [("speaker", (
+            "s", "Ready?", {"¿Listo?": [self.REUSED], "¿Preparado?": ["2"]}))]
+        self.assertEqual(self.groups(first + second + other, who), expected)
+        self.assertEqual(self.groups(second + first + other, who), expected)
+
 
 if __name__ == "__main__":
     unittest.main()
