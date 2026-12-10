@@ -2731,3 +2731,11 @@ Rule: `just check-quick` (so `just precommit`) reuses the unit tests' last passi
 Why: the owner's decision of 2026-12-10. The tests took about 49 s and ended last in most core runs; such a key matched in about 55% of warm runs.
 
 Rejected: always running them (TOOL-0688), which proved every commit's tests afresh at about 45 s a run, though a release's full run proves them too; tracing them (their programs read out of sight); keying the live term store.
+
+## TOOL-0788. The speaker tests key their answers on exactly what they read (2026-12-10, extends TOOL-0771)
+
+Rule: `tools/links/topic_collisions.py#Actors.witness` keeps each answer by the fields `passes` reads (`PASSES_FIELDS`), either side first. `Actors.can_say` groups NPCs by record and script facts (`Sayer`), and tests a group's cells together unless a NotId names one of its NPCs (`Actors._group_stands`). The answers do not change.
+
+Why: core's `linkmap` grew from seconds to many minutes after TOOL-0771. `witness` keyed on the line's cell, which it never reads: on a TR game 41,000 of its 101,000 calls missed, against 5,700 now. TR NPCs stand in nearly unique cells, so `can_say` tested each NPC alone: 5.6M cell tests a game, against 1.0M now. Core's run uses about 10% less CPU; building every game below core costs the rest.
+
+Rejected: caching on every input of the old per-NPC test (cells keep nearly every NPC apart); dropping placement (changes conclusions).

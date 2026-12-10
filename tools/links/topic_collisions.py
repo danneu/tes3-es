@@ -110,6 +110,8 @@ LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                   "speaker_faction", "sex", "speaker_cell")
 FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
+# The fields `passes` reads, which key `Actors.witness`.
+PASSES_FIELDS = ("speaker_race", "speaker_class", "speaker_faction", "speaker_rank", "sex")
 
 # The select filters that pick the speaker, by tes3conv filter_type, and
 # the `speaker` field each fills: `Actors.can_say` reads them, the
@@ -382,6 +384,50 @@ class Actor:
     sex: str
 
 
+@dataclass(frozen=True)
+class Sayer:
+    """What `Actors._declares` reads of one actor: the locals its
+    script declares, and those declared short and long."""
+    locals: frozenset[str]
+    short: frozenset[str]
+    long: frozenset[str]
+
+
+@dataclass
+class Sayers:
+    """The NPCs of one `Actor` and one `Sayer`, which differ to a line only
+    by their ids and their cells: the ids, each one's cells, and every
+    cell any of them stands in."""
+    keys: set[str] = field(default_factory=set)
+    cells: dict[str, frozenset[str]] = field(default_factory=dict)
+    every: set[str] = field(default_factory=set)
+
+
+@dataclass(frozen=True)
+class Bars:
+    """A line's filters on the actor itself, from its `speaker` fields
+    (`Actors._fits`)."""
+    not_id: frozenset[str]
+    locals: frozenset[str]
+    dead: frozenset[str]
+    short: frozenset[str]
+    long: frozenset[str]
+    cell: str
+    banned: frozenset[str]
+    outside: bool
+
+    @staticmethod
+    def of(who: dict[str, str]) -> "Bars":
+        return Bars(frozenset(split(who.get("not_id", ""))),
+                    frozenset(split(who.get("locals", ""))),
+                    frozenset(split(who.get("dead_locals", ""))),
+                    frozenset(split(who.get("short_locals", ""))),
+                    frozenset(split(who.get("long_locals", ""))),
+                    who.get("speaker_cell", ""),
+                    frozenset(split(who.get("not_cell", ""))),
+                    bool(who.get("weather")))
+
+
 # A RaiseRank call (not PCRaiseRank), with its explicit target if any:
 # `"id"->RaiseRank` or `id->RaiseRank`.
 RAISE_RANK = re.compile(r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\braiserank\b', re.I)
@@ -494,8 +540,8 @@ class Actors:
         self.indoor: set[str] = set()
         self._rising: tuple[set[str], set[str], bool] | None = None
         self._profiles: set[Actor] | None = None
-        self._groups: dict[Actor, list[str]] | None = None
-        self._witness: dict[tuple[str, ...], bool] = {}
+        self._groups: dict[Actor, dict[Sayer, Sayers]] | None = None
+        self._witness: dict[tuple[tuple[str, ...], tuple[str, ...]], bool] = {}
         self._say: dict[tuple[str, ...], bool] = {}
 
     def __bool__(self) -> bool:
@@ -664,55 +710,88 @@ class Actors:
     def _can_say(self, who: dict[str, str]) -> bool:
         if who.get("never"):
             return False
+        bars = Bars.of(who)
         named = who["speaker_id"]
         if named:
+            script = self.npc_script.get(named, "")
             if named in self.creatures:
-                return (not who.get("npc_only") and not who.get("faction_only")
-                        and self._sayer(named, self.creature_script.get(named, ""), who))
-            npc = self.npcs.get(named)
-            return (npc is not None and not who.get("no_npc") and passes(npc, who)
-                    and not_excluded(npc, who)
-                    and self._sayer(named, self.npc_script.get(named, ""), who))
+                if who.get("npc_only") or who.get("faction_only"):
+                    return False
+                script = self.creature_script.get(named, "")
+            else:
+                npc = self.npcs.get(named)
+                if (npc is None or who.get("no_npc") or not passes(npc, who)
+                        or not not_excluded(npc, who)):
+                    return False
+            return (named not in bars.not_id and self._declares(self.sayer(script), bars)
+                    and self._stands(self.cells(named), bars))
         if who.get("no_npc"):
             return False
         if self._groups is None:
-            groups: dict[Actor, list[str]] = {}
+            groups: dict[Actor, dict[Sayer, Sayers]] = {}
             for key, npc in self.npcs.items():
-                groups.setdefault(npc, []).append(key)
+                group = groups.setdefault(npc, {}).setdefault(
+                    self.sayer(self.npc_script.get(key, "")), Sayers())
+                group.keys.add(key)
+                if self.placed is not None:
+                    group.cells[key] = frozenset(self.placed.get(key, ()))
+                    group.every.update(group.cells[key])
             self._groups = groups
         return any(passes(npc, who) and not_excluded(npc, who)
-                   and any(self._sayer(key, self.npc_script.get(key, ""), who) for key in keys)
-                   for npc, keys in self._groups.items())
+                   and any(self._declares(sayer, bars) and self._group_stands(group, bars)
+                           for sayer, group in sayers.items())
+                   for npc, sayers in self._groups.items())
 
-    def _sayer(self, key: str, script: str, who: dict[str, str]) -> bool:
-        """Whether the actor `key` running `script` passes the line's
-        filters on the actor itself: no NotId names it, its script declares
-        every local a Local filter reads (`Filter::testFunctionLocal`
-        rejects an actor without one), and it stands in a cell the cell
-        and NotCell filters allow."""
-        if key in split(who.get("not_id", "")):
-            return False
-        wanted = split(who.get("locals", ""))
-        if wanted and not wanted <= self.script_locals.get(script, frozenset()):
-            return False
-        if split(who.get("dead_locals", "")) & self.script_locals.get(script, frozenset()):
-            return False
-        if split(who.get("short_locals", "")) & self.script_short.get(script, frozenset()):
-            return False
-        if split(who.get("long_locals", "")) & self.script_long.get(script, frozenset()):
-            return False
+    def _group_stands(self, group: Sayers, bars: Bars) -> bool:
+        """Whether some NPC of `group` no NotId names stands in a cell the
+        line allows (`_stands`). With none of them named, that is whether
+        any cell one of them stands in is allowed."""
         if self.placed is None:
+            return not group.keys <= bars.not_id
+        if not bars.not_id & group.keys:
+            return self._stands(group.every, bars)
+        return any(key not in bars.not_id and self._stands(cells, bars)
+                   for key, cells in group.cells.items())
+
+    def sayer(self, script: str) -> Sayer:
+        """What `_declares` reads of an actor running `script`."""
+        return Sayer(self.script_locals.get(script, frozenset()),
+                     self.script_short.get(script, frozenset()),
+                     self.script_long.get(script, frozenset()))
+
+    def cells(self, key: str) -> Iterable[str] | None:
+        """The cells the actor `key` stands in; None when no placement is
+        tested."""
+        return None if self.placed is None else self.placed.get(key, ())
+
+    @staticmethod
+    def _declares(sayer: Sayer, bars: Bars) -> bool:
+        """Whether an actor's script (`sayer`) declares every local a Local
+        filter reads (`Filter::testFunctionLocal` rejects an actor without
+        one) and none no value passes."""
+        if bars.locals and not bars.locals <= sayer.locals:
+            return False
+        return not (bars.dead & sayer.locals or bars.short & sayer.short
+                    or bars.long & sayer.long)
+
+    def _stands(self, cells: Iterable[str] | None, bars: Bars) -> bool:
+        """Whether one of `cells` passes the line's cell, NotCell and
+        Weather filters; None (no placement tested) passes."""
+        if cells is None:
             return True
-        cell, banned = who.get("speaker_cell", ""), split(who.get("not_cell", ""))
-        outside = bool(who.get("weather"))
-        return any(name.startswith(cell) and not any(name.startswith(b) for b in banned)
-                   and not (outside and name in self.indoor)
-                   for name in self.placed.get(key, ()))
+        return any(name.startswith(bars.cell)
+                   and not any(name.startswith(b) for b in bars.banned)
+                   and not (bars.outside and name in self.indoor)
+                   for name in cells)
 
     def witness(self, a: dict[str, str], b: dict[str, str]) -> bool:
-        """Whether some NPC passes both filter sets (`passes`)."""
-        key = tuple(a.get(f, "") for f in FILTER_FIELDS) + tuple(
-            b.get(f, "") for f in FILTER_FIELDS)
+        """Whether some NPC passes both filter sets (`passes`). The answer
+        is kept by the fields `passes` reads, either side first: a line's
+        cell, which `passes` does not read, once made nearly every call a
+        miss (TOOL-0788)."""
+        one, two = (tuple(a.get(f, "") for f in PASSES_FIELDS),
+                    tuple(b.get(f, "") for f in PASSES_FIELDS))
+        key = (one, two) if one <= two else (two, one)
         found = self._witness.get(key)
         if found is None:
             if self._profiles is None:

@@ -421,6 +421,28 @@ class SayTest(unittest.TestCase):
                                                   filters=[select("Local", "questvar")])))
         self.assertTrue(self.actors.can_say(line(filters=[select("NotLocal", "othervar")])))
 
+    def test_notid_and_the_cell_bind_one_npc_of_a_like_group(self) -> None:
+        """Two NPCs alike in record and script differ to a line only by
+        id and cell, and the test keeps them apart (TOOL-0788): a line in
+        Vivec that a NotId takes from the one NPC there has no speaker,
+        though its twin in Balmora is not named."""
+        actors = topic_collisions.Actors()
+        for rec in (npc("g1", cls="Guard"), npc("g2", cls="Guard")):
+            actors.add(rec)
+        actors.place([("Balmora", "g1", False), ("Vivec, Arena", "g2", True)])
+        say = actors.can_say
+        self.assertTrue(say(line(speaker_cell="Vivec")))
+        self.assertFalse(say(line(speaker_cell="Vivec", filters=[select("NotId", "g2")])))
+        self.assertTrue(say(line(speaker_cell="Vivec", filters=[select("NotId", "g1")])))
+        self.assertTrue(say(line(filters=[select("NotId", "g2")])))
+        self.assertFalse(say(line(filters=[select("NotId", "g1"), select("NotId", "g2")])))
+        self.assertFalse(say(line(speaker_cell="Ald")))
+        self.assertFalse(say(line(filters=[select("NotCell", "Balmora"),
+                                           select("NotId", "g2")])))
+        # A Weather filter fails in an ordinary interior.
+        self.assertFalse(say(line(filters=[select("NotId", "g1"),
+                                           select("Function", "", "Equal", 0, "Weather")])))
+
     def test_no_actor_passes_comparisons_no_value_meets(self) -> None:
         """filter.cpp#testSelectStructs needs every select to hold, on the
         one value its variable has: a local equal to both 1 and 2 never
