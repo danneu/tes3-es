@@ -476,11 +476,15 @@ class Copies:
             sex[lower] = str((rec.get('data') or {}).get('speaker_sex') or 'Any').lower()
         self.files = files
         found_groups: list[tuple[str, twin_drift.Group]] = []
+        # A copy left whole beside the halves of a sex split is read as the
+        # twins check reads it (TOOL-0786).
+        splits = twin_drift.read_splits(rows)
         table, spoken, sex_copies = twin_drift.collect(rows, who, voices, False)
-        said_groups, voiced = twin_drift.drifting(table, spoken, sex_copies, faction, sex, words)
+        said_groups, voiced = twin_drift.drifting(table, spoken, sex_copies, faction, sex, words,
+                                                  splits)
         found_groups += [('speaker', g) for g in said_groups + voiced]
         said_groups, voiced = twin_drift.drifting(
-            *twin_drift.collect(rows, who, voices, True), faction, sex, words)
+            *twin_drift.collect(rows, who, voices, True), faction, sex, words, splits)
         found_groups += [('topic', g) for g in said_groups + voiced]
         found_groups += [('literal', g) for g in twin_drift.literal_groups(pairs, twins)]
         found_groups += [('journal', g) for g in twin_drift.journal_groups(journal_rows)]
@@ -493,20 +497,21 @@ class Copies:
         cast_rows = [row for row in rows
                      if len(ids_of.get(character.get(engine_fold(row['id']), ''), ())) > 1]
         said_groups, voiced = twin_drift.drifting(
-            *twin_drift.collect(cast_rows, character, voices, False), faction, sex, words)
+            *twin_drift.collect(cast_rows, character, voices, False), faction, sex, words,
+            splits)
         found_groups += [('character', g) for g in said_groups + voiced
                          if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
         # ... and its lines whose English differs only in format, as the
         # twins check's format groups hold one speaker id's (TOOL-0739).
         found_groups += [('character', g) for _kind, g in twin_drift.format_groups(
                              cast_rows, character, voices, faction, sex, words,
-                             speakerless=False)
+                             speakerless=False, splits=splits)
                          if len({who[engine_fold(i)] for ids in g[2].values() for i in ids}) > 1]
         # One voice of lines with no speaker id over several topics: a
         # group inside one topic is the topic kind's (TOOL-0741).
         said_groups, voiced = twin_drift.drifting(
             *twin_drift.collect([row for row in rows if engine_fold(row['id']) in filtered],
-                                filtered, voices, False), faction, sex, words)
+                                filtered, voices, False), faction, sex, words, splits)
         found_groups += [('filter', g) for g in said_groups + voiced
                          if len({topic[engine_fold(i)] for ids in g[2].values()
                                  for i in ids}) > 1]

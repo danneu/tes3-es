@@ -502,16 +502,27 @@ def read_splits(rows: list[AlignedRow]) -> Splits:
     text: dict[str, str] = {}
     twin_text: dict[str, str] = {}
     twins: set[str] = set()
+    topics: dict[str, set[str]] = defaultdict(set)
     for row in rows:
         if row["type"] != "DialogueInfo" or row["field"] != "text":
             continue
         es = row["es"].strip()
         es = markers.shown(es) if "@" in es else es
         rid = engine_fold(row["id"])
+        topics[rid].add(engine_fold(row.get("topic") or ""))
         text.setdefault(rid, es)
         if row["match"] == align.MATCH_PLAYER_SEX_COPY:
             twins.add(rid)
             twin_text[rid[:-len(align.TWIN_SUFFIX)]] = es
+    # An id a mod reuses across topics (TOOL-0787) names no one line: it
+    # takes no part in a split, so no copy is read against another topic's.
+    reused = {rid for rid, found in topics.items() if len(found) > 1}
+    reused |= {rid[:-len(align.TWIN_SUFFIX)] for rid in twins & reused}
+    reused |= {rid + align.TWIN_SUFFIX.casefold() for rid in reused}
+    for rid in reused:
+        text.pop(rid, None)
+        twin_text.pop(rid, None)
+        twins.discard(rid)
     return Splits(text, twin_text, frozenset(twins))
 
 
@@ -587,11 +598,6 @@ def holds_shared(plain: list[str], split: list[str], partner: list[str],
                 shared = found if shared is None else shared & found
     if shared is None:
         return False
-    if not shared:
-        # One sentence, reworded in each half: hold the copy to the words
-        # the halves share before and after the part they reword ("No puedo
-        # ascenderte ..., ¿o sí," and nothing after "querido"/"querida").
-        return holds_edges(plain, halves, "player" in lacking, splits, mask)
     # A neutral rewording keeps a clause for each sentence of the halves; a
     # copy with fewer says something else in fewer words ("Secuaz de la Casa
     # Hlaalu, ¿en qué puedo servirte?" against "Recluta y legionario. ¿En qué
@@ -603,6 +609,15 @@ def holds_shared(plain: list[str], split: list[str], partner: list[str],
     for i in plain:
         text = splits.text.get(engine_fold(i))
         if text is None or len(SENTENCE_END.split(text)) < least:
+            return False
+    if not shared:
+        # One sentence, reworded in each half: hold the copy to the words
+        # the halves share before and after the part they reword ("No puedo
+        # ascenderte ..., ¿o sí," and nothing after "querido"/"querida").
+        return holds_edges(plain, halves, "player" in lacking, splits, mask)
+    for i in plain:
+        text = splits.text.get(engine_fold(i))
+        if text is None:
             return False
         # A shared clause may sit inside a longer one of the whole copy
         # ("También me dedico a encantar objetos..."): its words in a row.

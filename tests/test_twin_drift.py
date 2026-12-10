@@ -427,6 +427,25 @@ class SexCopyTests(unittest.TestCase):
         texts["3"] = "No sé si ascenderte, ¿o sí, cariño?"
         self.assertEqual(len(self.split_found(texts, sex, twin)), 1)
 
+    def test_edges_do_not_excuse_a_dropped_sentence(self) -> None:
+        sex = {"1": "any", "3": "any"}
+        twin = {"1": "Bienvenida, amiga. Está lista."}
+        texts = {"1": "Bienvenido, amigo. Está listo.", "3": "Bienvenido."}
+        self.assertEqual(len(self.split_found(texts, sex, twin)), 1)
+
+    def test_an_id_reused_across_topics_is_no_split(self) -> None:
+        # A mod's id in two topics names no one line (TOOL-0787).
+        rows: list[twin_drift.AlignedRow] = [
+            {"type": "DialogueInfo", "id": i, "field": "text", "en": "x", "es": es,
+             "match": match, "topic": topic}  # type: ignore[typeddict-item]
+            for i, es, match, topic in [
+                ("7", "Uno.", "", "a"), ("7", "Dos.", "", "b"),
+                ("7F", "Una.", align.MATCH_PLAYER_SEX_COPY, "a"),
+                ("8", "Tres.", "", "a")]]
+        splits = twin_drift.read_splits(rows)
+        self.assertEqual((sorted(splits.text), splits.twin_text, splits.twins),
+                         (["8"], {}, frozenset()))
+
     def test_a_split_alone_frees_no_third_wording(self) -> None:
         # Two whole copies that differ are drift, splits or not.
         texts = {"1": "Soy sacerdote. Sirvo a los fieles.",
