@@ -21904,7 +21904,7 @@
         "sense": "The archipelago of Cathnoquey where wasabi is grown (TR_Mainland DialogueInfo 21593172771628629097: \"an archipelago there called the Wasabi Run\"); not the lower-case \"wasabi route\" or \"wasabi trade\" (\"ruta del wasabi\", \"comercio del wasabi\")."
       },
       "spanish": {
-        "preferred": "Wasabi Run",
+        "preferred": "Ruta del Wasabi",
         "inflections": [],
         "alternatives": [],
         "unclassified": []
@@ -21915,18 +21915,20 @@
           "Wasabi Run"
         ],
         "forward_spanish_forms": [
-          "Wasabi Run"
+          "Ruta del Wasabi"
         ]
       },
-      "rationale": "Owner, 2026-12-09 (C20 Mainland books dispute): the only English that defines the name calls it an archipelago that produces wasabi, so it is a place name kept as written, as TR dialogue already had it; the article is masculine, \"el Wasabi Run\" (el archipiélago).",
+      "rationale": "Owner, 2026-12-09 (DEC-0769): a place name made of plain describing words is translated as a proper name, so the archipelago is \"la Ruta del Wasabi\", feminine, capitalized. The only English that defines it (TR DialogueInfo 21593172771628629097) calls it an archipelago that produces wasabi; \"Run\" names the islands as a run of wasabi country.",
       "provenance": "documented",
       "rejected": [
         {
-          "form": "Ruta del Wasabi",
-          "reason": "reads the archipelago as a shipping lane (owner, 2026-12-09)"
+          "form": "Wasabi Run",
+          "reason": "a describing place name kept in English, against DEC-0769 (owner, 2026-12-09, reversing the same day's call)"
         }
       ],
-      "decision_refs": [],
+      "decision_refs": [
+        "DEC-0769"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

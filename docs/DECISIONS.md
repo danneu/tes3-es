@@ -1794,3 +1794,11 @@ Rule: A Tamriel_Data record made for another project that uses TD (a Cyrodiil sa
 Why: The owner, 2026-12-09, for C14's TD Activators (584 of 803 placed by nothing in the TR set). TD is a shared master: a player of Project Cyrodiil or Skyrim: Home of the Nords on our layer sees these names.
 
 Rejected: keeping them English as out of scope, which bends DEC-0662; "Santuario del camino de <dios>" (long, a doubled "de", next to the run's "Santuario de <dios>"); "humilladero" (rare, peninsular).
+
+## DEC-0769. A place name made of plain words is translated; a settlement's or person's name stays (2026-12-09)
+
+Rule: A place name built from plain English words that describe the place is translated as a Spanish proper name ("Torre de Ébano", "Los Susurros", "Vieja Ebonheart", "la Ruta del Wasabi"). A settlement's name stays even when made of English words (Firewatch, Ebonheart), as do person, family, made-up and lore names in it ("Plantación Nethril"). Core keeps the upstream's choices. A term or table row fixes each translated name.
+
+Why: The owner, 2026-12-09. The old wording kept a place name English unless the upstream translated it; a mod has no upstream, yet the Mainland's cell tables already translate describing names and keep settlement names. DEC-0674 draws the same line for ships.
+
+Rejected: keeping every mod place name English (against the cell tables); translating settlement names too (players look up town names, like Balmora).

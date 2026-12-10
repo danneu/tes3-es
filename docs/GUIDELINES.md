@@ -204,11 +204,13 @@ respect the batch's scope.
   coinage, a form or a turn of phrase may be too. It must land for a
   Spanish speaker, who gets the joke or the flavor without stumbling over
   it (DEC-0445(3)).
-- Proper nouns of people and places are kept as in English unless the
-  upstream already translated them (for example "Sexta Casa" for Sixth
-  House). Check `tmp/core/aligned.tsv` before translating a name that looks
-  English: about a third of names are identical in both languages on
-  purpose.
+- Names of people, settlements and made-up or lore places are kept as in
+  English. A place name made of plain words that describe the place is
+  translated as a Spanish proper name ("Torre de Ébano", "Los Susurros"),
+  and a term or table row fixes it (DEC-0769). In core, the upstream's
+  choices stand ("Sexta Casa" for Sixth House, Ebonheart kept). Check
+  `tmp/core/aligned.tsv` before translating a name that looks English:
+  about a third of names are identical in both languages on purpose.
 - Gendered NPC names follow the NPC's sex: "Vampiro" / "Vampiresa",
   "Devoto" / "Devota". Both forms are listed in `layers/core/terms/` as
   variants.
