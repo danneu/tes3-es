@@ -611,7 +611,10 @@ def unsplit_ids(root: Path, chunks: Sequence[Chunk]) -> list[str]:
                 continue
             meta = i.get('meta')
             topic = str(meta.get('topic') or '') if isinstance(meta, dict) else ''
-            ids.append(str(i.get('id')) + (f'@{topic}' if topic else ''))
+            spec = str(i.get('id')) + (f'@{topic}' if topic else '')
+            # A line's items (its text and its result script, say) name it once.
+            if spec.lower() not in (seen.lower() for seen in ids):
+                ids.append(spec)
     return ids
 
 

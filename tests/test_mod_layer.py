@@ -1270,6 +1270,46 @@ class OverrideTests(Fixture):
         table, index = player_sex.mod_pairs('ed')
         self.assertEqual([p.kind for p in player_sex.check(table, index)], ['identical'])
 
+    def test_unsplit_deletes_a_split_row_and_its_twin(self) -> None:
+        """Regression: `player_sex unsplit` refused a mod layer, though
+        `just run finish` names it as the step that undoes a run's pairs.
+        A run's list names a line once per item of it."""
+        records = fx.source()
+        male = fx.own('DialogueInfo', 'k2', {'text': 'Kept two.'}, text='Dos, viajero.',
+                      _topic='kept')
+        twin = fx.own('DialogueInfo', 'k2F', {'text': 'Kept two.'}, text='Dos, viajera.',
+                      _topic='kept')
+        self.make(records=records, store=[fx.header_own(records), male, twin])
+        self.declare('split', None)
+        listed = write(self.root / 'unsplit.txt', 'k2F@kept\nk2F@kept\nK2F@Kept\n')
+        place = self.tree.place('ed', 'overrides')
+        before = (place.read_text(encoding='utf-8'), self.store_ids())
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            # An id the layer splits nothing under refuses the whole list.
+            self.assertEqual(player_sex.main(['unsplit', '--layer', 'ed', 'k1', 'k2F']), 1)
+            self.assertEqual((place.read_text(encoding='utf-8'), self.store_ids()), before)
+            self.assertEqual(player_sex.main(['unsplit', '--layer', 'ed', '--dry-run',
+                                              '--ids-file', str(listed)]), 0)
+            self.assertEqual((place.read_text(encoding='utf-8'), self.store_ids()), before)
+            self.assertEqual(player_sex.main(['unsplit', '--layer', 'ed',
+                                              '--ids-file', str(listed)]), 0)
+        self.assertIn('k1: names no line ed splits itself', out.getvalue())
+        self.assertIn('player-sex: 1 splits undone', out.getvalue())
+        self.assertFalse(overrides.read(self.tree, 'ed'))
+        self.assertTrue(place.read_text(encoding='utf-8').startswith('# record\t'))
+        self.assertEqual(self.store_ids(), ['k2'])
+        lines = self.by_id(self.passes())
+        self.assertNotIn('k2F', lines)
+        self.assertEqual((lines['k2']['text'], lines['k2']['filters']), ('Dos, viajero.', []))
+        table, _index = player_sex.mod_pairs('ed')
+        self.assertEqual(table.rows, [])
+
+    def store_ids(self) -> list[str]:
+        """The ids of the INFOs in ed's store."""
+        return [str(rec['id']) for _path, _topic, rec in mod_store.read(self.tree, 'ed').records
+                if rec['type'] == 'DialogueInfo']
+
     def test_split_refuses_a_line_the_parent_splits(self) -> None:
         self.make(core_files=SexSplitTests.core())
         self.declare('split', None)

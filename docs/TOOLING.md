@@ -2524,3 +2524,11 @@ Rule: every builder of a checkout holds `tmp/build.lock` while it writes `out/` 
 Why: a snapshot links the checkout's `out/` and `tmp/`, and hand builds took no lock, so another build rewrote core's plugins under a run's chain and left TD and PfP "unverified".
 
 Rejected: a snapshot with its own `out/` and `tmp/` (a cold rebuild of every layer per snapshot, and the caches in `tmp/` split).
+
+## TOOL-XXXX. `player_sex unsplit` undoes a mod layer's own splits (2026-12-09)
+
+Rule: on a mod layer, `player_sex unsplit` deletes the `split` row of each line it names from the layer's `overrides.tsv` and the twin's record from its store, refusing the whole list when an id names no such row (`tools/checks/player_sex.py#mod_unsplit_rows`); the next build emits the line whole. An id given twice counts once, and `just run finish` lists a line once however many of its items say "unsplit:".
+
+Why: `just run finish` printed `player_sex unsplit` as a mod run's next step, and it refused every mod layer.
+
+Rejected: printing hand steps for a mod run (each run would redo them by hand); undoing a line the parent or its donors split (it has no row; it needs an `unsplit` row and a DEV entry, a decision).

@@ -35,6 +35,7 @@ cites.
 - A split male line takes `PcSex` 0 last, in the highest free slot, its twin `<M>F` PcSex 1 there; `player-sex-pairs.tsv` and the `player-sex` gate hold the halves by hash, a row `draft` until `sync`. (TOOL-0389)
 - The gate fails an accepted twin equal to its male line (unless noted "identical:"), agreeing across %PCRace, or with a masculine article before a word it made feminine; the scan fails one whose verdict's Choice labels went unchanged. (TOOL-0389)
 - `split` and `unsplit` follow the engine's prev_id order, relinking only the male line's file outside a renamed topic; `split` refuses a shape a later plugin or file order would break. (TOOL-0395)
+- On a mod layer, `player_sex unsplit` deletes the line's `split` row and its twin's store record; an id listed twice counts once. (TOOL-XXXX)
 - A female twin carries its male line's `variety-keep`, `spell-nofix` and `link-keep` rows; `split`, `reslot` and `batch-apply` refuse a listed line, even forced, unless `--allow-protected <id>` names it. (TOOL-0412)
 - `player-sex-reviewed.tsv`, written only by `player_sex_review`, holds a verdict per spoken line of a split kind, the scan's only source; the checks fail an unreviewed line, and a noteless none verdict where a split twin feminizes a comma-set phrase. (TOOL-0424, TOOL-0463)
 - A mod line that plays its parent's lines' Spanish takes their verdict; when they give none, its own row judges it if its hash is current. (TOOL-0738)

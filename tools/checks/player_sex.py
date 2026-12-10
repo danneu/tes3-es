@@ -73,9 +73,10 @@ Summary:
     player-sex: N problems, P pairs
 Exit 1 on any problem.
 
-On a mod layer `check` is the only command: it judges the parent's pairs
-whose male line the layer's plugin writes, as the engine holds them after
-the plugin loads (`mod_pairs`).
+On a mod layer `check` judges the parent's pairs whose male line the
+layer's plugin writes, as the engine holds them after the plugin loads
+(`mod_pairs`). `unsplit` there undoes the lines the layer splits itself
+(`mod_unsplit_rows`); no other command applies.
 
 No word list holds a twin to its male line, as the `twins-sex-words` list
 holds speaker-sex halves (tools/checks/twin_drift.py): no list predicts a
@@ -111,8 +112,15 @@ play it, so `unsplit` deletes it as `python3 -m tools.voice.clips drop`
 does, provenance entry included, and says so; a clip another twin still
 plays stays, and the output names that twin.
 
+On a mod layer, the build makes each pair from the line's `split` row
+(tools/mods/overrides.py), so `unsplit` deletes that row and the twin's
+record in the layer's store (tools/mods/store.py), and the next build emits
+the line whole. A line split by the parent, or as its donors are, has no
+such row and is refused.
+
 Both take the ids as arguments or from `--ids-file` (one id per line; blank
-lines and "#" comments are skipped).
+lines and "#" comments are skipped). An id given twice counts once: a
+run's list names a line once per item of it (tools/runs/run_loop.py).
 
 `reslot` moves the PcSex filter of a pair whose slot another filter of the
 line uses to a free slot, on both halves (`reslot`); a row whose hash was
@@ -1092,6 +1100,93 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
     return out
 
 
+@dataclass(frozen=True)
+class ModUndone:
+    """One split `mod_unsplit_rows` undid: its overrides row, the line's
+    folded Spanish topic and male id, and whether the store held a twin."""
+    row: Override
+    topic: str
+    male: str
+    stored: bool
+
+
+def mod_unsplit_rows(layer: str, specs: list[str], dry_run: bool = False,
+                     maps: Maps | None = None) -> list[ModUndone]:
+    """Undo the splits of a mod layer that `specs` name (male ids or their
+    twins', `<id>@<topic>` with the Spanish topic): delete each line's
+    `split` row from the layer's overrides and its twin's record from the
+    layer's store, unless `dry_run`. Refuses the whole list (nothing
+    changed) when a spec names no split row of the layer, or several."""
+    from tools.mods import store as mod_store  # noqa: E402
+    from tools.mods.renames import Maps  # noqa: E402
+    layout = tree()
+    name = layout.layer(layer).id
+    maps = maps or Maps(layout, name, world=False)
+    lines = maps.split_lines()
+    suffix = align.TWIN_SUFFIX.lower()
+    targets: dict[tuple[str, str], Override] = {}
+    for spec in specs:
+        iid, _at, topic = spec.partition("@")
+        want, where = iid.strip().lower(), topic.strip().lower()
+        found = [key for key in lines if key[1] == want and where in ("", key[0])]
+        if not found and want.endswith(suffix):
+            found = [key for key in lines
+                     if key[1] == want[:-len(suffix)] and where in ("", key[0])]
+        if not found:
+            raise ValueError(f"{spec}: names no line {name} splits itself (a `split` row of "
+                             f"{layout.place(name, 'overrides').name})")
+        if len(found) > 1:
+            raise ValueError(f"{spec}: names a split line in {len(found)} topics; give one "
+                             "as <id>@<topic>")
+        if found[0] in targets:
+            raise ValueError(f"{spec}: names a line another id names")
+        targets[found[0]] = lines[found[0]]
+    # The twin's store key (tools/mods/store.py#store_key) -> its line.
+    twins = {("DialogueInfo", topic, align.twin_id(pid).lower()): (topic, pid)
+             for topic, pid in targets}
+    found_store = mod_store.read(layout, name)
+    files: dict[Path, list[tuple[str, Record]]] = {}
+    changed: set[Path] = set()
+    stored: set[tuple[str, str]] = set()
+    for path, topic, rec in found_store.records:
+        key = mod_store.store_key(rec, topic) if rec.get("type") == "DialogueInfo" else None
+        if key in twins:
+            stored.add(twins[key])
+            changed.add(path)
+            continue
+        files.setdefault(path, []).append((topic, rec))
+    undone = [ModUndone(row, topic, pid, (topic, pid) in stored)
+              for (topic, pid), row in targets.items()]
+    if dry_run:
+        return undone
+    for path in sorted(changed):
+        mod_store.write_file(path, files.get(path, []))
+    place = layout.place(name, "overrides")
+    gone = {int(row.where.rpartition(":")[2]) for row in targets.values()}
+    kept = [line for n, line in enumerate(place.read_text(encoding="utf-8").split("\n"), 1)
+            if n not in gone]
+    place.write_text("\n".join(kept), encoding="utf-8")
+    return undone
+
+
+def mod_unsplit_main(layer: str, ids: list[str], dry_run: bool) -> int:
+    """`unsplit` on a mod layer (`mod_unsplit_rows`), with what it did."""
+    if not ids:
+        print("player-sex: unsplit needs ids", file=sys.stderr)
+        return 2
+    try:
+        undone = mod_unsplit_rows(layer, ids, dry_run)
+    except ValueError as error:
+        print(f"player-sex: {error}; nothing changed", file=sys.stderr)
+        return 1
+    for pair in undone:
+        print(f"player-sex: unsplit {pair.male} in {pair.topic}: {pair.row.where} "
+              f"({pair.row.dev})" + ("" if pair.stored else ", no twin in the store"))
+    print(f"player-sex: {len(undone)} splits undone"
+          + (" (dry run)" if dry_run else f"; {layer}'s next build emits the lines whole"))
+    return 0
+
+
 def select(table: Table, spec: str) -> list[PairRow]:
     """The rows an id names: a male id or its twin's, optionally followed by
     `@<topic>`, which drops the rows whose dialogue column names another
@@ -1652,13 +1747,18 @@ def main(argv: list[str] | None = None) -> int:
         ids += read_ids(args.ids_file)
         if not ids and not args.drafts:
             parser.error(f"{args.ids_file} names no id")
+    # A run's list names a line once per item of it (module doc).
+    ids = list({spec.strip().lower(): spec for spec in ids}.values())
     if args.allow_protected and args.command not in ("split", "reslot"):
         parser.error("--allow-protected is for split and reslot")
     layout = tree()
     layer = layout.layer(args.layer).id
     if layout.layer(layer).mod is not None:
+        if args.command == "unsplit":
+            return mod_unsplit_main(layer, ids, args.dry_run)
         if args.command != "check":
-            print(f"player-sex: {layer} is a mod layer; only check applies", file=sys.stderr)
+            print(f"player-sex: {layer} is a mod layer; only check and unsplit apply",
+                  file=sys.stderr)
             return 1
         from tools.mods.renames import Maps  # noqa: E402
         maps = Maps(layout, layer, world=False)

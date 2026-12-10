@@ -547,6 +547,19 @@ class RunLoopTests(unittest.TestCase):
         self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(),
                          '7F\n8F@unirte a la Casa Hlaalu\n')
 
+    def test_a_line_with_two_unsplit_items_is_listed_once(self) -> None:
+        # Regression: a line's text and result-script items each listed it,
+        # and `player_sex unsplit` refused the second as named twice.
+        self.ready()
+        self.write(self.chunks[0].replace('.json', '.verified.json'), [
+            dict(type='DialogueInfo', id='7F', field='text', es_new='viejo',
+                 note='unsplit: not the player'),
+            dict(type='DialogueInfo', id='7F', field='script_text', es_new='viejo',
+                 note='unsplit: not the player')])
+        _, out, _ = self.finish()
+        self.assertIn('unsplit: 1 pairs to undo', out)
+        self.assertEqual((self.root / 'tmp/runs/mw-mq-4-5.unsplit.txt').read_text(), '7F\n')
+
     def test_a_dispute_note_the_verifier_did_not_dispute_is_listed(self) -> None:
         # Regression (RUN-A422): a verifier wrote "clip: G960 recommend ..."
         # and returned the item as accepted, so the owner never saw it.
