@@ -654,7 +654,8 @@ and **Rule** (the log entry that holds the why).
   head of a set outside it (`tamriel-data`) builds its set's, and core's
   and the bundle's, which its `load-order` replays, rewriting those only
   when they changed, and judges no keep row stale
-  (`tools/build/errata.py#errata_layers`, TOOL-0776). Each record's rows are
+  (`tools/build/errata.py#errata_layers`, TOOL-0776). A member's own run
+  holds its head's build, and both pack the overlays it masters. Each record's rows are
   judged together with its twin on its last definition in that chain:
   the record takes the rest of its fix, its rows already held
   are no-ops, or it yields whole (a mod changed part of the fix another

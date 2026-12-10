@@ -109,14 +109,22 @@ def alone(layout: Tree, item: Layer) -> dict[str, list[str]]:
                  if other.mod is not None
                  for name, command in mod_commands(other.id).items()
                  if base_name(name) in CHAIN_JOBS}
+    # A layer of a set outside the bundle's has its head's errata build,
+    # whose files its `load-order` replays (plan/261126-1044/FU9).
+    head = set_head(item.id)
+    erratas = {name: command for name, command in mod_commands(head).items()
+               if base_name(name) == ERRATA_BUILD} if head else {}
     # The layers its replays and its clash check read are built too, each
-    # on its own mod ancestors (`installed_reads`, `after_of`).
+    # on its own mod ancestors (`installed_reads`, `after_of`); packed too
+    # when that errata build writes their erratas, which master each
+    # overlay at its packed size (tools/build/errata.py#errata_layers).
+    jobs = CHAIN_JOBS if erratas else ('mod-source', 'build')
     earlier = {name: command for read in installed_reads(layout, item.id)
                for other in layout.ancestry(read) if other.mod is not None
                for name, command in mod_commands(other.id).items()
-               if base_name(name) in ('mod-source', 'build')}
+               if base_name(name) in jobs}
     return {'align': base['align'], 'build': base['build'], **ancestors, **earlier,
-            **mod_commands(item.id)}
+            **erratas, **mod_commands(item.id)}
 
 
 def installed_reads(layout: Tree, layer: str) -> list[str]:

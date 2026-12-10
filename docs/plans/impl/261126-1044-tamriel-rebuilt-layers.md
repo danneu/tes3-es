@@ -543,7 +543,8 @@ release folder names may change before the first draft.
 - FU26. C26 tells a zip player to put the riders below Expansion Delay's
   lines, while the TR install the checks judge loads them before TD's
   (`tools/layout.py#Tree.installed`). TD's notes (C24) must say the riders
-  stay above the TR block and Expansion Delay's line moves below it.
+  stay above the TR block and Expansion Delay's line moves below it. C24's
+  notes say so.
 - [x] FU27. `units` counts a `names` item as one of its 40 per chunk, however
   many records it holds, so a chunk with a few large names can outgrow a
   writer's context: TD's `Book:<Placeholder>` alone holds 394 records in
@@ -557,6 +558,12 @@ release folder names may change before the first draft.
 
 ## Commit progress
 
+- FU28. The TR erratas have no keep file of their own: the head's run reads
+  core's `errata-keep` and judges no row stale (C24). A row only a TR
+  layer needs (a fix a TR record cannot hold) would pass TR's build and
+  fail core's next one as stale. Give the set's head a keep file of its
+  own, judged stale in its run, when the first such row appears
+  (`tools/build/errata.py#erratas`). Found by Codex's review of C24.
 - [x] C1. feat(mods): build and pack a mod layer on a mod layer
 - [x] C2. feat(checks): check a mod-layer chain along its ancestry
 - [x] C3. feat(errata): build a mod layer's errata on its English chain
@@ -1171,7 +1178,10 @@ release folder names may change before the first draft.
   the members' erratas, core's, which they master, and the bundle's, which
   the run's `load-order` replays in the whole install: without them a
   fresh checkout's run judged Factions' install without PfP's errata
-  (25,039 findings). Core's and the bundle's are rewritten only when their
+  (25,039 findings). A member's own run (`just check tamriel-rebuilt`)
+  holds the head's errata build too, and a run with that build packs the
+  bundle's overlays, whose sizes the erratas master (Codex's review).
+  Core's and the bundle's are rewritten only when their
   JSON changed, so core's stored results stay warm, and no keep row is
   judged stale there, since core's run sees the bundle's. `audience` keys
   the lines the set's plugins and erratas define, so core's findings are

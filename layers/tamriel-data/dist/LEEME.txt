@@ -93,10 +93,12 @@ OpenMW si algo no encaja:
   versión para la que se hizo la traducción;
 - un plugin en inglés de los dos mods está activado sin su archivo en
   español;
-- los archivos en español no cargan en el orden de este LEEME.
+- los archivos (es).esp de los dos mods no cargan en el orden de este
+  LEEME.
 
-El aviso dice qué archivo es y qué hacer. Si no sale ninguno, todo está
-en su sitio.
+El aviso dice qué archivo es y qué hacer. No mira dónde cargan los
+archivos de correcciones extra: cada uno va justo después de su archivo
+(es).esp, como lo pone el bloque.
 
 Los textos de los scripts Lua del mod, y los del aviso, salen en español
 si en las opciones de OpenMW elegiste "Spanish" en "Primary Language",

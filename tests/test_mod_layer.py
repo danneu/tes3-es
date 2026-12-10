@@ -2768,8 +2768,17 @@ class RunnerTests(Fixture):
                      'td:load-order', 'tr:load-order'):
             with self.subTest(name=name):
                 self.assertIn('td:errata-build', runner.after_of(name, active))
+        # It packs the bundle's overlays, whose sizes their erratas master.
+        self.assertIn('ed:pack', built)
         # A member's own builds hold no errata.
         self.assertNotIn('td:errata-build', runner.after_of('tr:merge-order', active))
+        # A member's own run builds the erratas its load-order replays.
+        member = runner.commands_for('tr')
+        self.assertEqual([name for name in member if runner.base_name(name) == runner.ERRATA_BUILD],
+                         ['td:errata-build'])
+        self.assertIn('td:errata-build', runner.after_of('tr:load-order', member))
+        self.assertLessEqual({'ed:pack', 'td:pack', 'tr:build', 'tr:pack'},
+                             set(runner.after_of('td:errata-build', member)))
         self.assertEqual([item.id for item in self.tree.errata_set('td')], ['td', 'tr'])
         for name in ('td', 'tr', 'ed'):
             write(generate.built_json(self.tree, name), '[]')
