@@ -2541,6 +2541,14 @@ Why: an empty filter read as "any", so TD's four Ja-Natta "work" responses made 
 
 Rejected: testing only the faction (race, class and sex fail the same way); "any" for the rank (the record holds it, and no game read uses RaiseRank).
 
+## TOOL-0765. `linkmap prune` deletes the rows the check proves needless (2026-12-09)
+
+Rule: `python3 -m tools.links.linkmap prune --layer L [--log TSV]` deletes from the layer's own links.tsv exactly the rows its check reports stale or unreachable, every other line kept byte for byte (`tools/links/linkmap.py#prunable`, `#delete_rows`). A link row stays while any line it covers makes it (`Manifest.reached`), and a parent's row is left to the parent's pass. On a mod layer it first deletes the drop rows that name no parent link row (`#orphan_drops`). `--log` appends each deleted row with its reason.
+
+Why: the NPC speaker test (the entry above) left thousands of rows declaring links the engine never makes; a hand cleanup would miss or overreach.
+
+Rejected: reseeding (loses notes and judgments); a one-off script (the next model change needs it again).
+
 ## TOOL-0766. A mod parent's carried twins count as its sex copies (2026-12-09, extends TOOL-0574)
 
 Rule: a mod layer reads its mod parent's sex copies in the engine's order. The walk of a mod ancestor's built records turns each run of live INFOs sharing a prev_id around and relinks it (`tools/mods/renames.py#carried_in_place`), so `Maps.copies` finds a twin the parent's build carried before its moved line (`tools/mods/generate.py#Generator.carry`). `Maps.clip_partners` tests each line against the one before it in the merged order, whatever its prev_id (`tools/mods/renames.py#after`). A line whose donors include such a split takes both halves.

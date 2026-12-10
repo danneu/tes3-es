@@ -702,5 +702,92 @@ class LearnableTest(Fixture):
         self.assertEqual(self.learn()["Vas"], "accident-only")
 
 
+class PruneTest(Fixture):
+    """`prune` deletes exactly the rows the check reports unreachable or
+    stale, and leaves every other line of the file as it was."""
+
+    def prune(self) -> list[L.Pruned]:
+        self.write_tree()
+        manifest = L.Manifest(L.read_map(self.map))
+        tree = L.load_tree(self.aligned, [self.plugin], [self.en_path], None)
+        problems = L.check_views(tree, manifest)
+        pruned, _left = L.prune("core", problems, manifest, manifest.rows, self.map)
+        return pruned
+
+    def test_unreachable_and_stale_rows_of_every_kind_go_and_nothing_else(self) -> None:
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando, ya vas a ver.")
+        self.greeting("g2", "More smuggling.", "Más trapicheos.")
+        self.seed()
+        self.edit_map(lambda r: True, [
+            L.Row("link", "g2", "", "Vas", "", "the ruin, on purpose"),
+            L.Row("accident", "g2", "", "Vas", "vasija", "no longer said"),
+            L.Row("en-accident", "g1", "", "Vas", "", "the English never links it"),
+            L.Row("en-drop", "g2", "", "Vas", "", "the English never links it either")])
+        with open(self.map, encoding="utf-8") as f:
+            before = f.read()
+        pruned = self.prune()
+        self.assertEqual({(p.row.kind, p.row.id, p.row.topic) for p in pruned},
+                         {("link", "g2", "Vas"), ("accident", "g2", "Vas"),
+                          ("en-accident", "g1", "Vas"), ("en-drop", "g2", "Vas")})
+        self.assertTrue(all(p.reason.startswith(("unreachable", "stale")) for p in pruned))
+        with open(self.map, encoding="utf-8") as f:
+            after = f.read()
+        gone = {p.row.line for p in pruned}
+        self.assertEqual(after, "".join(line for n, line in
+                                        enumerate(before.splitlines(True), 1)
+                                        if n not in gone))
+        # The seeded en-drop of g2 is unnoted, a problem prune leaves alone.
+        self.assertEqual(self.check(), [("unnoted", "g2", "smuggling", "")])
+
+    def test_a_link_one_copy_makes_and_another_does_not_stays(self) -> None:
+        """A row a sex copy shares is needed while any line it covers links."""
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando, siempre.")
+        self.seed()
+        problems = [L.Problem("unreachable", None, "contrabando", "", "", row)
+                    for row in L.read_map(self.map)]
+        manifest = L.Manifest([p.row for p in problems if p.row])
+        manifest.reached.add(id(manifest.rows[0]))
+        picked, left = L.prunable(problems, manifest, manifest.rows)
+        self.assertEqual(picked, [])
+        self.assertEqual(len(left), 1)
+
+    def test_a_row_outside_the_own_file_is_left(self) -> None:
+        row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
+        picked, left = L.prunable([L.Problem("stale", None, "Vas", "vas", "", row)],
+                                  L.Manifest([row]), [])
+        self.assertEqual((picked, len(left)), ([], 1))
+
+    def test_a_line_edited_since_the_read_is_not_deleted(self) -> None:
+        self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
+        self.seed()
+        row = L.read_map(self.map)[0]
+        with open(self.map, encoding="utf-8") as f:
+            text = f.read()
+        with open(self.map, "w", encoding="utf-8") as f:
+            f.write(text.replace("\tvas\t", "\tvasija\t"))
+        with self.assertRaises(ValueError):
+            L.delete_rows(self.map, [row])
+
+    def test_a_drop_naming_no_parent_link_is_an_orphan_when_not_strict(self) -> None:
+        parent = [L.Row("link", "a", "", "Vas", "", "")]
+        own = [L.Row("drop", "a", "", "Vas", "", "the mod drops it"),
+               L.Row("drop", "b", "", "Vas", "", "its parent row was pruned")]
+        with self.assertRaises(ValueError):
+            L.layer_rows(parent, own, {})
+        layered = L.layer_rows(parent, own, {}, strict=False)
+        self.assertEqual([r.id for r in layered.orphans], ["b"])
+        self.assertEqual(layered.parent, [])
+
+    def test_the_log_names_each_deleted_row(self) -> None:
+        log = os.path.join(self.root, "deleted.tsv")
+        row = L.Row("accident", "g1", "Greeting 1", "Vas", "vas", "")
+        L.write_pruned(log, "core", [L.Pruned(row, "stale")])
+        L.write_pruned(log, "core", [L.Pruned(row, "stale")])
+        with open(log, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        self.assertEqual(lines[0].split("\t"), list(L.PRUNE_COLUMNS))
+        self.assertEqual(lines[1:], ["core\taccident\tg1@Greeting 1\tVas\tvas\tstale"] * 2)
+
+
 if __name__ == "__main__":
     unittest.main()

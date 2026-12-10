@@ -5,6 +5,7 @@ Usage:
     python3 -m tools.links.linkmap seed      [--layer <id>] [--map <tsv>] [common options]
     python3 -m tools.links.linkmap check     [--layer <id>] [--map <tsv>] [--out <tsv>]
     python3 -m tools.links.linkmap learnable [--layer <id>] [--map <tsv>] [--out <tsv>]
+    python3 -m tools.links.linkmap prune     [--layer <id>] [--map <tsv>] [--log <tsv>]
 
 Common options: --aligned <tsv> --src <plugin dir>... --en <english.json>...
 The defaults are the layer's own inputs (tools/layout.py), the ones
@@ -30,6 +31,8 @@ batch round trip (TOOL-0325). In short:
     Spanish topics learnable.
   * `seed` writes the file from the current tree, splitting today's links by
     the English, and keeps every row and note already written.
+  * `prune` deletes from the layer's file the rows `check` reports
+    unreachable or stale, and nothing else (`prunable`).
 """
 
 from __future__ import annotations
@@ -220,6 +223,7 @@ class Manifest:
             else:
                 self.by_id.setdefault(engine_fold(row.id), []).append(row)
         self.used: set[int] = set()          # id() of the rows something used
+        self.reached: set[int] = set()       # id() of the link rows some line makes
 
     def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
@@ -607,8 +611,10 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             manifest.use(row)
             if not tree.links(view, topic):
                 problems.append(Problem("unreachable", view, row.topic, "",
-                                        why_unreachable(tree, view, topic)))
-            elif (view.en_text is not None and not row.note
+                                        why_unreachable(tree, view, topic), row))
+                continue
+            manifest.reached.add(id(row))
+            if (view.en_text is not None and not row.note
                   and not (tree.paired(topic) & view.en_all)):
                 problems.append(Problem(
                     "unnoted", view, row.topic, "",
@@ -706,6 +712,100 @@ def report(found: list[Problem], out: str) -> list[Problem]:
         for p in unique:
             f.write("\t".join(p.fields()) + "\n")
     return unique
+
+
+# --- prune: delete the rows the check proves needless ---------------------------
+
+# The problems that name a row nothing needs. Every other problem is about
+# the text, not the manifest, and `prune` leaves it alone.
+PRUNED = ("unreachable", "stale")
+PRUNE_COLUMNS = ("layer", "kind", "id", "topic", "word", "reason")
+
+
+@dataclass
+class Pruned:
+    """A row `prune` deletes, and the problem that proves it needless."""
+    row: Row
+    reason: str
+
+
+def prunable(problems: Iterable[Problem], manifest: Manifest,
+             own: Iterable[Row]) -> tuple[list[Pruned], list[Problem]]:
+    """(the rows of `own` to delete, the unreachable and stale problems
+    left), each row once. A stale row excuses nothing. A link row is
+    deleted when no line it applies to makes it (`Manifest.reached`): one
+    unreachable in a plugin copy or a sex copy and made in another stays,
+    and so does a row outside `own` (a parent's, which the parent's pass
+    judges)."""
+    mine = {id(row) for row in own}
+    out: list[Pruned] = []
+    left: list[Problem] = []
+    seen: set[int] = set()
+    for p in problems:
+        if p.problem not in PRUNED:
+            continue
+        row = p.row
+        if row is None or id(row) not in mine or (
+                p.problem == "unreachable" and id(row) in manifest.reached):
+            left.append(p)
+            continue
+        if id(row) not in seen:
+            seen.add(id(row))
+            out.append(Pruned(row, p.problem + (f": {p.detail}" if p.detail else "")))
+    return out, left
+
+
+def delete_rows(path: str, rows: Iterable[Row]) -> None:
+    """Rewrite the manifest at `path` without the lines of `rows`, every
+    other line as it was. A line that no longer holds its row raises
+    ValueError, so an edit made since the read is never lost."""
+    numbers = {row.line: row for row in rows}
+    with open(path, encoding="utf-8") as f:
+        lines = f.readlines()
+    for number, row in numbers.items():
+        held = lines[number - 1].rstrip("\n").split("\t") if 0 < number <= len(lines) else []
+        if [part.strip() for part in held] != row.fields():
+            raise ValueError(f"{path}:{number}: no longer holds {row.shown()}")
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.writelines(line for number, line in enumerate(lines, 1) if number not in numbers)
+    os.replace(tmp, path)
+
+
+def orphan_drops(layer: str) -> list[Row]:
+    """A mod layer's drop rows that name no parent `link` row: a parent's
+    prune deleted it. A strict read of the layer's manifest refuses them."""
+    from tools.mods import generate  # noqa: E402
+    layout = layout_tree()
+    parent = layout.layer(layer).parent
+    assert parent is not None
+    layered, _path = layer_manifest(layer, parent, generate.read_strings(layout, layer),
+                                    generate.read_placed(layout, layer, world=False),
+                                    strict=False)
+    return layered.orphans
+
+
+def prune(layer: str, problems: list[Problem], manifest: Manifest, own: list[Row],
+          path: str) -> tuple[list[Pruned], list[Problem]]:
+    """Delete from the manifest at `path` the rows `prunable` picks from a
+    check's `problems`; return them and the problems left."""
+    picked, left = prunable(problems, manifest, own)
+    delete_rows(path, [p.row for p in picked])
+    return picked, left
+
+
+def write_pruned(log: str, layer: str, pruned: Iterable[Pruned]) -> None:
+    """Append the deleted rows to the TSV `log` (`PRUNE_COLUMNS`), with a
+    header when the file is new."""
+    os.makedirs(os.path.dirname(log) or ".", exist_ok=True)
+    new = not os.path.exists(log)
+    with open(log, "a", encoding="utf-8") as f:
+        if new:
+            f.write("\t".join(PRUNE_COLUMNS) + "\n")
+        for p in pruned:
+            f.write("\t".join([layer, p.row.kind, p.row.id + (f"@{p.row.dialogue}"
+                                                              if p.row.dialogue else ""),
+                               p.row.topic, p.row.word, p.reason]) + "\n")
 
 
 # --- batches: what a rewrite may do to a line's links --------------------------
@@ -1451,10 +1551,13 @@ class Layered:
     own: list[Row]
     drops: list[Row]
     repeats: list[Row] = field(default_factory=list)
+    # The drop rows that name no parent `link` row (`layer_rows` with
+    # strict=False); a strict read raises on the first.
+    orphans: list[Row] = field(default_factory=list)
 
 
 def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
-               path: str = "links.tsv") -> Layered:
+               path: str = "links.tsv", strict: bool = True) -> Layered:
     """The parent's rows with each moved text's rows on the id it moved to
     (`text_moves`; a target's own rows go with its old text), less the
     `link` rows the layer's drop rows name, and the layer's own rows (read
@@ -1462,7 +1565,8 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
     row of its key (`Row.key`): the layer gives a parent's link its own
     note, or restates an en-* row, without a drop row, which would share
     the key. A drop row that names no parent `link` row raises ValueError,
-    as a format error does."""
+    as a format error does, unless not `strict`: then it is listed in
+    `Layered.orphans` and holds nothing."""
     targets = {engine_fold(new) for new in moves.values()}
     placed: list[Row] = []
     seen: set[tuple[str, str, str, str, str]] = set()
@@ -1479,26 +1583,27 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
     drops = [row for row in own if row.kind == DROP]
     named = {row.key(): row for row in drops}
     found = {row.key() for row in placed if row.kind == LINK and row.key() in named}
-    for key, row in named.items():
-        if key not in found:
-            raise ValueError(f"{path}:{row.line}: {row.shown()} names no `link` row "
-                             "of the parent's manifest on that id")
+    orphans = [row for key, row in named.items() if key not in found]
+    if orphans and strict:
+        row = orphans[0]
+        raise ValueError(f"{path}:{row.line}: {row.shown()} names no `link` row "
+                         "of the parent's manifest on that id")
     mine = {row.key(): row for row in own if row.kind != DROP}
     repeats = [mine[row.key()] for row in placed if row.key() in mine
                and (row.kind, row.word, row.note) == (mine[row.key()].kind,
                                                        mine[row.key()].word,
                                                        mine[row.key()].note)]
     return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
-                   [row for row in own if row.kind != DROP], drops, repeats)
+                   [row for row in own if row.kind != DROP], drops, repeats, orphans)
 
 
 def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]],
-                   placed: Iterable[Record]) -> tuple[Layered, str]:
+                   placed: Iterable[Record], strict: bool = True) -> tuple[Layered, str]:
     """`layer_rows` of a mod layer, from its parent's and its own links.tsv,
     and where its own file lives."""
     own = str(layout_tree().place(layer, "links"))
     return layer_rows(game_rows(parent), read_map(own, layered=True),
-                      text_moves(strings, placed), own), own
+                      text_moves(strings, placed), own, strict), own
 
 
 def game_rows(layer: str) -> list[Row]:
@@ -1711,6 +1816,13 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
 
 
 def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
+    """`mod_problems` written to the report `out`, and the count of the
+    layer's own rows."""
+    found, manifest, own = mod_problems(layer)
+    return report(found, out), len(own)
+
+
+def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     """`check` over a mod layer's game (`mod_game`, plan/261126-1044/PO14),
     and the rows of the layer's own file: every spoken line of the Spanish
     game, the parent's included, so a new Spanish id that links in a
@@ -1727,8 +1839,8 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     if not any(key.split(":", 1)[0] in ("Dialogue", "DialogueInfo")
                for key in mod_source.pin_of(layout, layer).records):
         rows = read_map(str(layout.place(layer, "links")), layered=True)
-        return report([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
-                      out), len(rows)
+        return ([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
+                Manifest(rows), rows)
     game = mod_game(layer, answers=True)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
@@ -1742,12 +1854,13 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
                          "English (GameEnglish finds no partner): " + ", ".join(missing[:10]))
     own = {id(row) for row in game.own}
     repeats = {id(row) for row in game.repeats}
-    found = [p for p in check_views(tree, game.manifest)
+    manifest = game.manifest
+    found = [p for p in check_views(tree, manifest)
              if p.problem != "stale" or id(p.row) in own and id(p.row) not in repeats]
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, row.word, "repeats the parent's row", row)
               for row in game.repeats]
-    return report(found, out), len(game.own)
+    return found, manifest, game.own
 
 
 def mod_learnable(layer: str) -> list[Learn]:
@@ -1762,15 +1875,51 @@ def mod_learnable(layer: str) -> list[Learn]:
 
 # --- command line -------------------------------------------------------------
 
+def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[str],
+               en: list[str], registry: "Registry | None", log: str | None) -> int:
+    """`prune` of one layer: its drop rows that name a deleted parent row
+    first (a mod layer's game cannot load with them), then the rows its
+    check proves needless (`prunable`). Prints the deleted rows by kind and
+    every unreachable or stale problem left."""
+    pruned: list[Pruned] = []
+    if is_mod:
+        orphans = orphan_drops(layer)
+        delete_rows(map_path, orphans)
+        pruned += [Pruned(row, "drop: names no parent link row") for row in orphans]
+        problems, manifest, own = mod_problems(layer)
+    else:
+        manifest = Manifest(read_map(map_path))
+        problems = check_views(load_tree(aligned, src, en, registry), manifest)
+        own = manifest.rows
+    picked, left = prune(layer, problems, manifest, own, map_path)
+    pruned += picked
+    if log:
+        write_pruned(log, layer, pruned)
+    kinds: dict[str, int] = {}
+    for p in pruned:
+        kinds[p.row.kind] = kinds.get(p.row.kind, 0) + 1
+    shown: set[str] = set()
+    for problem in left:
+        if problem.message() not in shown:
+            shown.add(problem.message())
+            print("linkmap prune: left " + problem.message().removeprefix("linkmap: "))
+    print(f"linkmap prune: {len(pruned)} rows deleted from {map_path} ("
+          + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) + f"); {len(shown)} "
+          "unreachable or stale problems left", file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("command", choices=("seed", "check", "learnable"))
+    p.add_argument("command", choices=("seed", "check", "learnable", "prune"))
     p.add_argument("--layer", help="the layer (default: the root layer)")
     p.add_argument("--map", help="the manifest (default: the layer's)")
     p.add_argument("--aligned")
     p.add_argument("--src", nargs="+", default=None, help="Spanish plugin dirs")
     p.add_argument("--en", nargs="+", help="English master JSON")
     p.add_argument("--out", default=None, help="TSV report")
+    p.add_argument("--log", default=None,
+                   help="prune: a TSV the deleted rows are appended to")
     args = p.parse_args(argv)
     layout = layout_tree()
     layer = layout.layer(args.layer).id
@@ -1782,6 +1931,10 @@ def main(argv: list[str]) -> int:
     reports = str(layout.tmp(layer) / "linkmap")
     registry = align.read_topics(layout.place(layer, "topics"))
     is_mod = layout.layer(layer).mod is not None
+    if args.command == "prune":
+        return prune_main(layer, is_mod, args.map, args.aligned, src, args.en, registry,
+                          args.log)
+
     if is_mod and args.command == "seed":
         print(f"linkmap: {layer} is a mod layer, which has no `seed`: a batch writes its "
               "rows (tools/mods/batch.py#links_of), and `check` says which it lacks",

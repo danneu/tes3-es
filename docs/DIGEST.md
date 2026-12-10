@@ -167,6 +167,7 @@ cites.
 - Every line the English links says a renamed id, the teaching line first; a journal uses it only where it says the same thing. An id the English over-links alike stays; a clash with an unrelated verb is fixed in the line; the id fixes the term over a better word. (DEC-0064, DEC-0075)
 - A topic no speaker of the line answers has no phrase to keep. (DEC-0067, DEC-0076, DEC-0077, DEC-0128)
 - A line's speaker answers a topic only if some response's filters pass that speaker's NPC record (race, class, faction and rank, sex); a speaker with no NPC record, or a line with no speaker id, passes any filter. (TOOL-0764)
+- `linkmap prune` deletes a layer's own rows its check reports stale or unreachable, and nothing else; a row any covered line makes stays. (TOOL-0765)
 - Sanctioned drops: links born of mistranslations or typos, common-word accidents, ids a longer live topic subsumes. An accidental link never outranks fidelity, nor does a phrase only an upstream mistranslation brought in. (DEC-0054, DEC-0078, DEC-0133)
 - Reword a Spanish-only stray link only when a real NPC can say the line and answer the topic. Pick no synonym that is an id the English does not link. (DEC-0235, DEC-0336)
 - A topic that reached prose under another name takes the prose's settled form. (DEC-0224)
