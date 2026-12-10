@@ -149,10 +149,8 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 and 3075012971680616575's "city above" is Old Ebonheart.
 C20 (books, RUN-A484, RUN-A485, RUN-A488) and C21 (fields, RUN-A486,
 RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
-Left: lower-case "Guerra del Primer Consejo" (`rg -i "guerra del primer"`),
-Mainland variety hits, and 16 Mainland lines the audit touched (RUN-A478
-to RUN-A483) that wait for a player-sex run. C22 and C25 wait for the
-owner (no Lua work for now).
+Left: Mainland and TD variety hits. C22 to C25 wait for the
+owner: each needs Lua (C23 and C24 ship the Lua check).
 
 ## Open owner calls
 
