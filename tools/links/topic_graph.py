@@ -103,6 +103,7 @@ Exit code is 0; the counts are the report.
 
 import argparse
 import os
+import re
 import sys
 from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, Any
@@ -158,8 +159,8 @@ class Line:
         # every state: the engine takes the first INFO that passes
         # (filter.cpp#Filter::list), so no NPC says this one.
         self.shadowed: bool = False
-        # True when an earlier INFO names its speaker and nothing else: that
-        # actor, the only one it can be, says the earlier one.
+        # True when an earlier INFO goes to every actor this one may, in
+        # every state (`covers`): they say the earlier one.
         self.shadowed_named: bool = False
 
 
@@ -178,6 +179,8 @@ class Side:
         # (dialoguemanagerimp.cpp#getKeywordSearch), so one can hide a topic
         # from discovery (`possible`).
         self.others: dict[str, str] = {}
+        # The actors a result script forces a greeting from (`note_forced`).
+        self.forced: set[str] = set()
         self._discovery: protect.Trie | None = None
         self._compatible: dict[tuple[str, tuple[str, ...]], bool] = {}
         # shown form -> topic id for the `@form#` explicit links
@@ -257,6 +260,7 @@ class Side:
         out = Side()
         out.names, out.forms, out.keywords = self.names, self.forms, self.keywords
         out.others = self.others
+        out.forced = self.forced
         out.actors = self.actors
         out._trie = self.trie()
         out._discovery = self.discovery()
@@ -313,6 +317,19 @@ class Side:
                 return self.cells[key]
         return None
 
+    def note_forced(self, rec: Record) -> None:
+        """Remember the actors the INFO's result script forces a greeting
+        from (`FORCED`)."""
+        for quoted, bare in FORCED.findall(str(rec.get("script_text") or "")):
+            self.forced.add((quoted or bare).strip().translate(topic_collisions.ASCII_LOWER))
+
+    def answers_forced(self, phrase: str, cells: bool = False) -> bool:
+        """Whether some actor a result script forces a greeting from
+        answers `phrase` (`note_forced`, `answers`)."""
+        return any(self.answers(phrase, topic_collisions.speaker(
+            {"speaker_id": target, "data": {"speaker_sex": "Any", "speaker_rank": -1}}),
+            cells) for target in sorted(self.forced))
+
     def answers(self, phrase: str, who: Speaker, cells: bool = False) -> bool:
         """Whether some actor who passes `who` can answer the topic
         `phrase`: one of its responses is `topic_collisions.compatible`
@@ -362,10 +379,15 @@ class Side:
         NPC answers in every state hides it (`sure_hidden`), and only when
         this text teaches that topic: the engine's discovery search over
         every dialogue picks it here (dialoguemanagerimp.cpp#addTopicsFromText),
-        so the player knows it. A text with a `%` substitution hides
-        nothing: the window walks the text with the player's name and
+        so the player knows it. A text with a `%` or `^` substitution
+        hides nothing: the window walks the text with the player's name and
         the like put in (dialogue.cpp), which can change which overlapping
-        topic wins. An explicit link is kept when the speaker answers it."""
+        topic wins. An explicit link is kept when the speaker answers it.
+
+        A topic an actor answers whom a result script forces a greeting
+        from counts as answered: ForceGreeting moves the open window to
+        that actor (dialogueextensions.cpp#OpForceGreeting), and the window
+        links its history with the new actor's topics (dialogue.cpp)."""
         if not text:
             return []
         creature = who["speaker_id"] in self.actors.creatures
@@ -376,16 +398,18 @@ class Side:
             taught = {phrase for _b, _e, phrase in
                       protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
                                                       plain)}
-            hidden = set() if creature or "%" in plain else sure_hidden(
+            hidden = set() if creature or "%" in plain or "^" in plain else sure_hidden(
                 plain, raw, lambda phrase: phrase in taught and self.always(phrase))
             out += [(beg + offset, end + offset, phrase)
                     for i, (beg, end, phrase) in enumerate(raw)
-                    if i not in hidden and self.answers(phrase, who, cells)]
+                    if i not in hidden and (self.answers(phrase, who, cells)
+                                            or self.answers_forced(phrase, cells))]
         if "@" in text:
             for beg, end, form in markers.explicit(text):
                 phrase = protect.explicit_topic(markers.standard_form(form, self.forms),
                                                 self.trie())
-                if phrase is not None and self.answers(phrase, who, cells):
+                if phrase is not None and (self.answers(phrase, who, cells)
+                                           or self.answers_forced(phrase, cells)):
                     out.append((beg, end, phrase))
         out.sort(key=lambda m: (m[0], m[1]))
         return out
@@ -478,6 +502,7 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                     continue
                 iid = str(rec.get("id") or "").lower()
                 side.note_cell(rec)
+                side.note_forced(rec)
                 if sig is not None:
                     sig[2].append((iid, align.info_sig(rec) if structural else "",
                                    str(rec.get("speaker_id") or ""),
@@ -555,11 +580,11 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     dead: set[int] = set()
     # topic -> INFO id, both engine_fold -> its latest line.
     seen: dict[str, dict[str, Line]] = {}
-    # topic -> (INFO id, the speaker id it names or "") of each of its INFOs
-    # that answers that speaker, or every NPC, in every state.
-    openers: dict[str, set[tuple[str, str]]] = {}
-    # (topic, INFO id, speaker id it names or "") -> the file it came from.
-    opener_file: dict[tuple[str, str, str], int] = {}
+    # topic -> (INFO id, its actor fields) of each of its INFOs that every
+    # actor passing those fields gets in every state (`speaker`'s "plain").
+    openers: dict[str, set[tuple[str, Opener]]] = {}
+    # (topic, INFO id, actor fields) -> the file it came from.
+    opener_file: dict[tuple[str, str, Opener], int] = {}
     line_file: dict[int, int] = {}  # id(Line) -> the file it came from
     for number, records in enumerate(es_files):
         current: str | None = None
@@ -608,6 +633,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                                    str(rec.get("speaker_id") or ""),
                                    str(rec.get("script_text") or "")))
                 who = topic_collisions.speaker(rec)
+                side.note_forced(rec)
                 if kind == "Topic":
                     side.add_response(current, who, str(rec.get("id") or ""))
                 if kind in topic_collisions.LINE_TYPES:
@@ -617,28 +643,45 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     # earlier one, answers every NPC. A later file's INFO
                     # the engine puts before that one reads as shadowed
                     # too, which keeps its row unjudged.
-                    lines[-1].shadowed = any(not named for _i, named in opener)
-                    lines[-1].shadowed_named = bool(who["speaker_id"]) and any(
-                        named == who["speaker_id"] for _i, named in opener)
+                    lines[-1].shadowed = any(not held for _i, held in opener)
+                    lines[-1].shadowed_named = any(held and covers(held, who)
+                                                   for _i, held in opener)
                     slot[info] = lines[-1]
                     line_file[id(lines[-1])] = number
-                if who.get("sole"):
-                    opener.add((info, who["speaker_id"]))
-                    opener_file[(engine_fold(current), info, who["speaker_id"])] = number
+                if who.get("plain"):
+                    fields = tuple((f, who[f]) for f in topic_collisions.FILTER_FIELDS
+                                   if who[f])
+                    opener.add((info, fields))
+                    opener_file[(engine_fold(current), info, fields)] = number
                 before_prev, before = before, rec
     # A later file's opener may go before an earlier file's line
     # (infoorder.hpp#InfoOrder::insertInfo places it by its prev id), so
     # it shadows that line too: the row stays unjudged.
     for topic, slot in seen.items():
         for info, line in slot.items():
-            for held, named in openers.get(topic, ()):
-                if held == info or opener_file[(topic, held, named)] <= line_file[id(line)]:
+            for held, fields in openers.get(topic, ()):
+                if held == info or opener_file[(topic, held, fields)] <= line_file[id(line)]:
                     continue
-                if not named:
+                if not fields:
                     line.shadowed = True
-                elif named == line.who["speaker_id"]:
+                elif covers(fields, line.who):
                     line.shadowed_named = True
     return side, lines, es_topics, dead
+
+
+# An actor a result script forces a greeting from: `"id"->ForceGreeting`
+# or `id->ForceGreeting` (a bare ForceGreeting greets the speaker again).
+FORCED = re.compile(r'(?:"([^"]+)"|([\w.\-]+))\s*->\s*forcegreeting\b', re.I)
+
+
+# An opener's actor fields (`FILTER_FIELDS`), the empty ones left out.
+Opener = tuple[tuple[str, str], ...]
+
+
+def covers(fields: Opener, who: Speaker) -> bool:
+    """Whether every actor that passes `who` passes the opener's actor
+    fields: the line asks each of them for the same value."""
+    return all(who[f] == value for f, value in fields)
 
 
 def responses_of(files: Iterable[list[Record]]) -> dict[str, list[Speaker]]:

@@ -254,11 +254,11 @@ class Manifest:
 
 # --- the tree, through topic_graph's engine model -------------------------------
 
-# A substitution in a response (%PCName, ^Cell, %PCClass, a global;
-# components/interpreter/defines.cpp): the player chooses a name and a
-# class, and a cell or global can hold any text, so the window can link
-# any topic there (`View.free`).
-FREE_NAME = re.compile(r"[%^][a-z]", re.I)
+# A substitution in a response (%PCName, ^Cell, %PCClass, a global such
+# as %_day; components/interpreter/defines.cpp): the player chooses a
+# name and a class, and a cell or global can hold any text, so the
+# window can link any topic there (`View.free`).
+FREE_NAME = re.compile(r"[%^]\w")
 
 
 @dataclass
@@ -822,7 +822,8 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             continue
         # A row excusing an English link some speaker might see is in use
         # (`View.en_maybe`); the links the Spanish owes stay `en_ref`.
-        maybe_en = set(english_rows) if view.en_free else view.en_maybe
+        maybe_en = (set(english_rows) | set(manifest.en_rules) if view.en_free
+                    else view.en_maybe)
         for en_topic in sorted(maybe_en - view.en_ref):
             if not any(en_topic in tree.paired(t) for t in intent):
                 row = english_rows.get(en_topic) or manifest.en_rules.get(en_topic)

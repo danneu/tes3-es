@@ -126,7 +126,7 @@ SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_factio
 # cannot.
 BAR_FIELDS = ("never", "npc_only", "faction_only", "no_npc", "weather", "dead_locals",
               "short_locals", "long_locals", "pc_sex", "same_sex", "same_faction",
-              "pc_faction")
+              "pc_faction", "pc_top_rank", "rank_needed")
 # The values a short and a long local hold (components/interpreter/types.hpp).
 SHORT_RANGE = (-(1 << 15), (1 << 15) - 1)
 LONG_RANGE = (-(1 << 31), (1 << 31) - 1)
@@ -225,6 +225,15 @@ def speaker(rec):
     out["pc_faction"] = str(rec.get("player_faction") or "").strip().translate(ASCII_LOWER)
     player_rank = data.get("player_rank")
     ranked = isinstance(player_rank, int) and player_rank >= 0
+    # RankRequirement is 0 once the player holds rank 9 in the speaker's
+    # faction (filter.cpp#getSelectStructInteger): "rank_needed" when no
+    # 0 passes, "pc_top_rank" when the player's rank floor is 9.
+    out["pc_top_rank"] = "1" if isinstance(player_rank, int) and player_rank >= 9 else ""
+    needs = [(str(f.get("comparison") or ""), (f.get("value") or {}).get("data"))
+             for f in filters if str(f.get("filter_type") or "") == "Function"
+             and str(f.get("function") or "").strip().lower() == "rankrequirement"]
+    out["rank_needed"] = "1" if any(isinstance(w, (int, float)) and not compare(c, 0, w)
+                                    for c, w in needs) else ""
     if ranked and not str(rec.get("player_faction") or "").strip():
         # The player's rank in the speaker's own faction
         # (filter.cpp#testPlayer): a speaker with none fails, and the player
@@ -235,12 +244,14 @@ def speaker(rec):
                 and str(f.get("function") or "").strip().lower() == "samefaction"]
         if any(isinstance(w, (int, float)) and not compare(c, 1, w) for c, w in same):
             out["never"] = "1"
+        if out["pc_top_rank"] and out["rank_needed"]:
+            out["never"] = "1"
     # A response below its disposition falls back to Info Refusal, which
     # may hold no answer for the speaker (filter.cpp#Filter::list).
-    # "sole": nothing but the speaker id restricts the response.
-    out["sole"] = "1" if (
-        not filters and not any(out[f] for f in FILTER_FIELDS if f != "speaker_id")
-        and not str(rec.get("player_faction") or "").strip() and not ranked
+    # "plain": nothing but the actor fields (`FILTER_FIELDS`) restricts
+    # the response, so every actor that passes them gets it.
+    out["plain"] = "1" if (
+        not filters and not str(rec.get("player_faction") or "").strip() and not ranked
         and not (isinstance(disposition, int) and disposition > 0)) else ""
     out["always"] = "1" if (
         not filters and not any(out[f] for f in FILTER_FIELDS)
@@ -724,8 +735,9 @@ def not_excluded(npc: Actor, who: dict[str, str]) -> bool:
     pc, same = who.get("pc_sex", ""), who.get("same_sex", "")
     if pc and same and (pc == "1") != ((npc.sex == "female") == (same == "1")):
         return False
-    if (who.get("same_faction") == "0" and who.get("pc_faction")
-            and npc.faction == who["pc_faction"]):
+    if (who.get("pc_faction") and npc.faction == who["pc_faction"]
+            and (who.get("same_faction") == "0"
+                 or (who.get("pc_top_rank") and who.get("rank_needed")))):
         return False
     return ((npc.faction or not who.get("faction_only"))
             and npc.faction not in split(who.get("not_faction", ""))

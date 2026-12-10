@@ -988,7 +988,7 @@ class PruneTest(Fixture):
         the player or a cell chooses, which can be any topic
         (components/interpreter/defines.cpp): a link or an accident on such
         a line is in use, in the Spanish and the English."""
-        for name in ("%PCName", "^PCName", "%PCClass", "%Cell"):
+        for name in ("%PCName", "^PCName", "%PCClass", "%Cell", "%_day", "^_day"):
             self.rows = self.rows[:2]
             self.spanish = {k: v for k, v in self.spanish.items() if k != "Greeting 1"}
             self.english = self.english[:5]
@@ -996,7 +996,7 @@ class PruneTest(Fixture):
             self.edit_map(lambda r: False, [
                 L.Row("link", "g1", "", "contrabando", "", "the name"),
                 L.Row("accident", "g1", "", "Vas", "vas", "the name"),
-                L.Row("en-accident", "g1", "", "Vas", "", "the name")])
+                L.Row("en-drop", "*", "", "Vas", "", "any line")])
             self.assertEqual(self.check(), [], name)
             self.assertEqual(self.prune(), [], name)
 

@@ -548,6 +548,15 @@ class SayTest(unittest.TestCase):
             select("Function", "", "Equal", 0, "SameFaction")])))
         self.assertTrue(say(line(speaker_id="trader", player_faction="Redoran", filters=[
             select("Function", "", "Equal", 0, "SameFaction")])))
+        # At rank 9 in the speaker's faction RankRequirement is 0
+        # (filter.cpp#getSelectStructInteger).
+        top = {"speaker_sex": "Any", "speaker_rank": -1, "player_rank": 9}
+        need = [select("Function", "", "Equal", 3, "RankRequirement")]
+        self.assertFalse(say(line(speaker_id="trader", player_faction="Hlaalu", data=top,
+                                  filters=need)))
+        self.assertFalse(say(line(speaker_id="trader", data=top, filters=need)))
+        self.assertTrue(say(line(speaker_id="trader", player_faction="Hlaalu",
+                                 data=dict(top, player_rank=8), filters=need)))
 
     def test_a_weather_filter_fails_in_an_ordinary_interior(self) -> None:
         """filter.cpp#testSelectStruct rejects a Weather condition outside
@@ -645,6 +654,19 @@ class PossibleTest(unittest.TestCase):
         noble = line(speaker_class="Noble")
         self.assertEqual([m[2] for m in side.possible(text, noble)], ["casa", "casa roja"])
 
+    def test_a_forced_greeting_lends_its_actor_s_topics(self) -> None:
+        """ForceGreeting moves the open window to its actor
+        (dialogueextensions.cpp#OpForceGreeting), which links the history
+        with its own topics (dialogue.cpp): a topic only it answers may link
+        another speaker's line."""
+        side = self.side(line(speaker_class="Noble"))
+        guard = line(speaker_class="Guard")
+        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)], ["casa"])
+        side.note_forced({"script_text": 'Journal "q" 10\r\n"noble"->ForceGreeting'})
+        self.assertEqual(side.forced, {"noble"})
+        self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
+                         ["casa", "casa roja"])
+
     def test_a_deleted_topic_hides_nothing(self) -> None:
         """A later file's deleted Dialogue record erases the topic
         (esmstore.cpp), in either scan: "casa" links in "La casa roja"."""
@@ -702,6 +724,18 @@ class PossibleTest(unittest.TestCase):
         named_ahead = topic_graph.scan_spanish_files(
             [greeting("absent"), [greeting("")[0], dict(greeting("absent")[1], id="g0")]], {},
             structural=False)[1]
+        # An earlier greeting to every guard goes to each guard a later
+        # line may reach, a narrower one too.
+        def guards(iid: str, **more: object) -> dict[str, object]:
+            return dict(greeting("")[1], id=iid, speaker_class="Guard", **more)
+        same = topic_graph.scan_spanish_files(
+            [[greeting("")[0], guards("g1"), guards("g2"),
+              guards("g3", data={"dialogue_type": "Greeting", "speaker_sex": "Female"}),
+              dict(greeting("")[1], id="g4", speaker_class="Noble")]], {},
+            structural=False)[1]
+        self.assertEqual([(ln.id, ln.shadowed, ln.shadowed_named) for ln in same],
+                         [("g1", False, False), ("g2", False, True), ("g3", False, True),
+                          ("g4", False, False)])
         # Either may come first, so both read shadowed.
         self.assertEqual([(ln.id, ln.shadowed_named) for ln in named_ahead],
                          [("g1", True), ("g0", True)])

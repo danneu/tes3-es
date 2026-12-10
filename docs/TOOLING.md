@@ -2583,9 +2583,9 @@ Rejected: keep rows (TOOL-0505 keeps them for the archaic register).
 
 ## TOOL-0771. A row loses its protection only on what the records prove (2026-12-09, extends TOOL-0765)
 
-Rule: `tools/links/topic_collisions.py#Actors.can_say`, which ends a row's unjudged protection, claims a speaker only for a placed actor at its record's rank that passes every filter picking the speaker: Local (declared), the Not filters, the cells, and comparisons some value can meet (`#select_bars`). No NPC record proves no speaker. A row is in use when any window might show its link: a window searches only its actor's topics, so a longer topic hides a shorter one only when every NPC always answers it (`tools/links/topic_graph.py#Side.possible`); a later file's INFO replaces the earlier one of its id. A child line that loses a parent row's link is the child check's finding.
+Rule: `tools/links/topic_collisions.py#Actors.can_say`, which ends a row's unjudged protection, claims only a placed actor, at its record's rank, that passes every filter picking the speaker: Local (declared), the Not filters, the cells, and comparisons some value can meet (`#select_bars`). No NPC record proves no speaker. A row is in use when any window might show its link: a window searches only its actor's topics, so a longer topic hides a shorter one only when every NPC always answers it (`tools/links/topic_graph.py#Side.possible`); a substitution or a ForceGreeting can add any topic. No one says a line a later INFO of its id replaces, or an earlier INFO to the same actors precedes. A child line that loses a parent row's link is the child check's finding.
 
-Why: reviews found foreign locals and impossible filters proving speakers, and rows deleted for a rival the speaker cannot answer.
+Why: reviews found impossible filters proving speakers, and rows deleted for a rival the speaker cannot answer.
 
 Rejected: ignoring such filters (it removes protection); all-topic overlaps.
 
