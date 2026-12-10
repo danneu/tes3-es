@@ -20,6 +20,9 @@
 #          core's checks leave out; Mainland and Factions join it by
 #          ancestry (plan/261126-1044/D5, D13). `just check tamriel-data`
 #          checks the set.
+#          author: the header's author, written whole: the English
+#          team's plus our credit is over the header's 32 bytes, so it is
+#          shortened as pfp's is (owner, 2026-10-24).
 #          after: Patch for Purists.esm loads before Tamriel_Data.esm in
 #          English, so its plugin loads before ours; Mainland and Factions
 #          load after it too, as their ancestor does (plan/261126-1044/D2,
@@ -38,6 +41,7 @@ deviations = "TD"
 
 [mod]
 plugin = "Tamriel_Data.esm"
+author = "TD Team, traducido por danneu"
 draft = true
 bundle = false
 after = ["pfp"]

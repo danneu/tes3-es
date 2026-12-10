@@ -1,0 +1,6 @@
+# The destination of each use Tamriel_Data makes of a topic core renames
+# per master (DEC-0176): one row per topic (`*`) or per source record
+# (tools/mods/split_topics.py).
+# topic	record	spanish	note
+business	Script:T_ScTest_TopicsTR3	negocio	a debug script that AddTopics every topic in turn ("business partner", "business", "dark business"); no speaker picks a half, so it takes the Morrowind master's id, as TR_Mainland's `*` row does
+hire guards	Script:T_ScTest_TopicsTR3	contratar guardias	the same debug script; no speaker picks a half, so it takes the Morrowind master's id ("contratar guardias"), not Bloodmoon's colony topic ("reclutar guardias")
