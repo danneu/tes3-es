@@ -234,6 +234,11 @@ def core_origin(layout: Tree, layer: str, english: dict[Key, Outcome]) -> Origin
     for look in records:
         if look[0] == 'script':
             sources[look].add(look)
+        elif any(part != part.lower() for part in look[1:]):
+            # align writes an English topic and id lowered by `str.lower`
+            # (tools/tree/align.py#align_layer), which names no such record.
+            raise InspectError(f'{shown(look)}: align names an English line by `str.lower`, '
+                               'which folds this id apart from the engine')
     return Origin(sources, by_look(english), records)
 
 

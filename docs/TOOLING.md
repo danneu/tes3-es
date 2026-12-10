@@ -2631,7 +2631,7 @@ Rejected: TR erratas in core's run, which C5 keeps out; a Factions folder of its
 
 ## TOOL-0777. A key that meets the mod store's maps folds as the engine does (2026-12-10, extends TOOL-0640, TOOL-0642)
 
-Rule: a tool that looks a topic or record id up in a map the mod store keys (tools/mods/renames.py#Maps, tools/mods/generate.py#mapped_states, a strings report) folds it with tools/tree/fold.py#engine_fold, never `str.lower`. `esm-reverts` folds every id, topic, cell and path that way, and `script-compile`'s provenance keys equal danmw-inspect's, so "Ébano" and "ébano" are two records on both sides, as in the game. `player-sex` and `layer-clash` key their mod joins the same way.
+Rule: a tool that looks a topic or record id up in a map the mod store keys (tools/mods/renames.py#Maps, tools/mods/generate.py#mapped_states, a strings report) folds it with tools/tree/fold.py#engine_fold, never `str.lower`. `esm-reverts` folds every id, topic, cell and path that way; `script-compile`'s keys equal danmw-inspect's, so "Ébano" and "ébano" are two records, as in the game. A join with align's keys keeps their `str.lower`; `script-compile` fails on an English id the two folds part, which align's sources cannot name.
 
 Why: plan/261126-1044/C25. `str.lower` turned "Torre de Ébano" into "torre de ébano", which missed the map's "torre de Ébano": 13 mapped renames read as esm-reverts drift and 9 TR lines as script-compile's "no English source".
 

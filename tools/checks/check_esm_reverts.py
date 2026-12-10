@@ -1196,7 +1196,9 @@ def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]]
         en_meta=align.topic_meta(en_files, lambda p: file_master[p]),
         es_meta=align.topic_meta(es_files, lambda p: file_master[p]),
         registry=registry, shape_only=True)
-    en_ids = {engine_fold(str(rec.get("id", ""))) for recs in masters.values() for rec in recs
+    # An info id is looked up in align's fallback, which align.scan keys
+    # with `str.lower`, so both sides here take that fold.
+    en_ids = {str(rec.get("id", "")).lower() for recs in masters.values() for rec in recs
               if rec.get("type") == "DialogueInfo"}
     out: dict[int, RecKey] = {}
     n = -1
@@ -1208,7 +1210,7 @@ def refit_keys(masters: dict[str, list[Record]], corpus: dict[str, list[Record]]
                 n += 1
                 here = n
                 continue
-            rid = engine_fold(str(rec.get("id", "")))
+            rid = str(rec.get("id", "")).lower()
             if t != "DialogueInfo" or here is None or rid in en_ids:
                 continue
             en_id = fallback.get((here, rid))

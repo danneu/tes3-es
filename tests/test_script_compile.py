@@ -146,6 +146,13 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(shown.call_args.args[0],
                          'script-compile: 9 problems, 2 reported, 13 judged')
 
+    def test_an_english_id_the_two_folds_part_fails_the_check(self) -> None:
+        # align names an English line by `str.lower`, so an English
+        # "Ébano" would be judged as a missing "ébano": fail instead.
+        write(self.tree.english('M'), json.dumps(dumped([Dialogue('Ébano'), Line('e1')])))
+        with self.assertRaisesRegex(script_compile.InspectError, 'DialogueInfo Ébano/e1'):
+            script_compile.core_origin(self.tree, 'core', {})
+
     def test_a_plugin_the_tool_cannot_read_fails_the_check(self) -> None:
         (self.tree.out('core') / 'M (es).esp').unlink()
         with self.assertRaisesRegex(script_compile.InspectError, 'exited 2'):

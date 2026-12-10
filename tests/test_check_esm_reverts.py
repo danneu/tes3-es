@@ -490,6 +490,13 @@ class RefitTests(unittest.TestCase):
         self.assertEqual(fields(self.run_refit(en, es, empty=True)),
                          [('DialogueInfo', '99', '<info>')])
 
+    def test_a_recreated_info_id_with_an_accented_capital_still_pairs(self) -> None:
+        # align's fallback keys an info id by `str.lower`; the lookup takes
+        # the same fold, or "É9" finds no partner (codex review of TOOL-0777).
+        en = [topic('roots'), info('10', speaker_cell='Raven Rock, Mine')]
+        es = [topic('raíces'), info('É9', speaker_cell='Raven Rock, Mine', text='Hola.')]
+        self.assertEqual(self.run_refit(en, es), [])
+
     def test_a_recreated_info_is_compared_with_the_english_it_pairs(self) -> None:
         en = [topic('roots'), info('10', speaker_cell='Raven Rock, Mine')]
         es = [topic('raíces'), info('99', speaker_cell='Raven Rock, Mine Entrance')]
