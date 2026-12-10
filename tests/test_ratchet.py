@@ -135,18 +135,29 @@ class RatchetTests(unittest.TestCase):
         self.assertEqual(checks.ratchets(tree, 'td', run)['problems'],
                          ['ratchet: tr:linkmap.undeclared 6 > 5'])
         run['checks'][0]['metrics']['undeclared'] = 4
-        # `just ratchet` rewrites no file of the set unless it can rewrite all.
+        # `just ratchet` rewrites no file of the set unless it can rewrite
+        # all: td's file comes first and would change, tr's cannot be.
         head = tree.place('td', 'ratchet')
         head.parent.mkdir(parents=True, exist_ok=True)
-        head.write_text(HEADER + 'twins\tgroups\t1\tnot produced by this run\n')
+        head.write_text(HEADER + 'linkmap\tundeclared\t9\tthe head\'s own\n')
+        run['checks'].append({'name': 'td:linkmap', 'metrics': {'undeclared': 3}})
         before = path.read_text()
-        with self.assertRaisesRegex(ValueError, 'td:twins.groups was not produced'):
+        path.write_text(before + 'twins\tgroups\t1\tnot produced by this run\n')
+        with self.assertRaisesRegex(ValueError, 'tr:twins.groups was not produced'):
             checks.rewrite_all(tree, 'td', run)
-        self.assertEqual(path.read_text(), before)
-        head.unlink()
-        self.assertEqual(checks.rewrite_all(tree, 'td', run), ['tr:linkmap.undeclared 5 -> 4'])
+        self.assertIn('\t9\t', head.read_text())
+        path.write_text(before)
+        self.assertEqual(checks.rewrite_all(tree, 'td', run),
+                         ['td:linkmap.undeclared 9 -> 3', 'tr:linkmap.undeclared 5 -> 4'])
         self.assertTrue(path.read_text().endswith('linkmap\tundeclared\t4\tlines that lost a link\n'))
         self.assertTrue(checks.ratchets(tree, 'tr', run)['passed'])
+        # A reused receipt is refused even where no file of the run exists.
+        head.unlink()
+        path.unlink()
+        run['checks'].append({'name': 'tr:twins', 'metrics': {},
+                              'reused_from': '20260101T000000Z'})
+        with self.assertRaisesRegex(ValueError, 'reused 1 stored results'):
+            checks.rewrite_all(tree, 'td', run)
 
     def test_the_last_receipt_is_the_newest_one(self) -> None:
         tree = build(self.root / 'tree', Declared('core'))

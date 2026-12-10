@@ -1491,6 +1491,7 @@ def rewrite(path: Path, receipt: JsonObject, prefix: str = '') -> list[str]:
 def rewrite_all(layout: Tree, layer: str, receipt: JsonObject) -> list[str]:
     """`rewrite` every ratchet file of the run (`ratchet_files`), none
     of them unless all can be."""
+    refuse_reused(receipt)
     texts = [(path, *rewritten(path, receipt, prefix))
              for prefix, path in ratchet_files(layout, layer) if path.exists()]
     for path, text, _changed in texts:
@@ -1498,11 +1499,16 @@ def rewrite_all(layout: Tree, layer: str, receipt: JsonObject) -> list[str]:
     return [line for _path, _text, changed in texts for line in changed]
 
 
-def rewritten(path: Path, receipt: JsonObject, prefix: str) -> tuple[str, list[str]]:
-    """The ratchet file's text with the run's values, and what changed."""
+def refuse_reused(receipt: JsonObject) -> None:
+    """A ratchet is written only from a run that executed every check (TOOL-0440)."""
     if reused(receipt):
         raise ValueError(f'cannot ratchet from a receipt that reused {reused(receipt)} stored '
                          'results; run `just check`')
+
+
+def rewritten(path: Path, receipt: JsonObject, prefix: str) -> tuple[str, list[str]]:
+    """The ratchet file's text with the run's values, and what changed."""
+    refuse_reused(receipt)
     read_ratchet(path)  # the format is validated before the text is made
     now = produced(receipt)
     changed: list[str] = []
