@@ -2583,9 +2583,9 @@ Rejected: keep rows (TOOL-0505 keeps them for the archaic register).
 
 ## TOOL-0771. A row loses its protection only on what the records prove (2026-12-09, extends TOOL-0765)
 
-Rule: `tools/links/topic_collisions.py#Actors.can_say`, which ends a row's unjudged protection, claims a speaker only for an actor a live reference places, at its record's rank, passing every filter that picks the speaker: its script declares each Local, no NotId, NotFaction, NotClass or NotRace excludes it, and it stands in a cell the cell and NotCell filters allow. A row is in use when any window might show its link: a window searches only its actor's topics, so a longer topic hides a shorter one only when every NPC always answers it (`tools/links/topic_graph.py#Side.possible`).
+Rule: `tools/links/topic_collisions.py#Actors.can_say`, which ends a row's unjudged protection, claims a speaker only for a placed actor at its record's rank that passes every filter picking the speaker: Local (declared), the Not filters, the cells, and comparisons some value can meet (`#select_bars`). No NPC record proves no speaker. A row is in use when any window might show its link: a window searches only its actor's topics, so a longer topic hides a shorter one only when every NPC always answers it (`tools/links/topic_graph.py#Side.possible`); a later file's INFO replaces the earlier one of its id. A child line that loses a parent row's link is the child check's finding.
 
-Why: a review found TD lines gated by another project's locals marked spoken, and rows deleted for a rival the speaker cannot answer.
+Why: reviews found foreign locals and impossible filters proving speakers, and rows deleted for a rival the speaker cannot answer.
 
 Rejected: ignoring such filters (it removes protection); all-topic overlaps.
 

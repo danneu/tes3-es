@@ -2009,8 +2009,9 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     game that reads it, this one included (`layer_findings`).
     On a draft, a declared link is reachable, and an accident in use, when
     it will be once its topic's answers have their Spanish (`Tree.waiting`).
-    A drop row naming no parent link row (a parent's prune deleted it) is
-    stale (`ORPHAN`), the game loading without it. A mod whose pin changes
+    A parent's row comes back as a finding only as a text fault of one of
+    this game's lines. A drop row naming no parent link row (a parent's
+    prune deleted it) is stale (`ORPHAN`), the game loading without it. A mod whose pin changes
     neither dialogue nor speakers (`speaks`) leaves the parent's game, which
     the parent's run judges, so every own row is stale and no game is
     loaded."""
@@ -2034,8 +2035,13 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     own = {id(row) for row in game.own}
     repeats = {id(row) for row in game.repeats}
     manifest = game.manifest
+    # A parent's row is the parent's to judge, but a line of this game that
+    # loses the link the row still makes elsewhere is this game's text
+    # fault (`text_fault`): the parent's check never sees a line only this
+    # game holds.
     found = [p for p in check_views(tree, manifest)
-             if p.problem not in PRUNED or id(p.row) in own and id(p.row) not in repeats]
+             if p.problem not in PRUNED or id(p.row) in own and id(p.row) not in repeats
+             or text_fault(p, manifest, Below())]
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, row.word, "repeats the parent's row", row)
               for row in game.repeats]
@@ -2049,7 +2055,7 @@ ORPHAN = "a drop naming no parent link row"
 # The record types whose records can change a game's dialogue or who passes
 # a line's or a response's speaker filters (`speaks`).
 SPEAKING = ("Dialogue", "DialogueInfo", "Npc", "Creature", "Class", "Faction", "Race",
-            "Script", "Cell")
+            "Script", "Cell", "Region")
 
 
 def speaks(layer: str) -> bool:

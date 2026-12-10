@@ -995,7 +995,7 @@ class SpeaksTest(unittest.TestCase):
     alone can be the first to pass an inherited greeting's filters."""
 
     PINS = {"arrows": ["Npc:aradraen", "Weapon:arrow"], "texture": ["Static:rock"],
-            "talk": ["Dialogue:rumors"]}
+            "talk": ["Dialogue:rumors"], "weather": ["Region:ascadian isles region"]}
 
     def test_a_mod_with_an_npc_alone_is_a_game_below(self) -> None:
         def item(name: str, mod: str | None) -> SimpleNamespace:
@@ -1009,7 +1009,9 @@ class SpeaksTest(unittest.TestCase):
             return SimpleNamespace(records={key: "" for key in self.PINS[layer]})
         with patch.object(L, "layout_tree", lambda: layout), \
                 patch("tools.mods.source.pin_of", pin_of):
-            self.assertEqual(L.descendants("core"), ["arrows", "talk"])
+            # A region's name is an unnamed exterior's cell name, which a
+            # speaker cell filter tests (linkmap.py#placements).
+            self.assertEqual(L.descendants("core"), ["arrows", "talk", "weather"])
             self.assertFalse(L.speaks("texture"))
 
 

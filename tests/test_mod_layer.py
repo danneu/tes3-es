@@ -1774,7 +1774,7 @@ class LinkCheckTests(Fixture):
         problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
         self.assertEqual([problem.message() for problem in problems], [])
 
-    def make_twins(self) -> None:
+    def make_twins(self, k2f: str = 'Dos, rumores, ella.') -> None:
         """Core splits k2 by player sex, both halves linking "rumores" by
         k2's row; the mod rewrites k2's logic, so it writes both halves."""
         english = fx.english()
@@ -1785,7 +1785,7 @@ class LinkCheckTests(Fixture):
         core['04_Dialogue/0002_kept.json'] = [
             fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
             fx.info('k2', 'k1', 'Dos, rumores.', 'k2F', filters=[fx.pc_sex(0)]),
-            fx.info('k2F', 'k2', 'Dos, rumores, ella.', filters=[fx.pc_sex(1)])]
+            fx.info('k2F', 'k2', k2f, filters=[fx.pc_sex(1)])]
         self.make(records=records, core_files=core)
         write(self.tree.english(fx.MASTER), json.dumps(english + [fx.SCOUT]))
         write(self.tree.aligned('core'), '\t'.join(
@@ -1793,6 +1793,16 @@ class LinkCheckTests(Fixture):
              'en_sources', 'es_sources']) + '\n')
         write(self.tree.place('core', 'links'), self.HEADER + 'link\tk2\t\trumores\t\t\n')
         self.write_built(self.generate())
+
+    def test_a_copy_that_loses_a_parent_row_s_keyword_is_a_finding(self) -> None:
+        """k2 still links "rumores" by core's row, so the row stays; the
+        mod game's k2F lost the word, a text fault the mod check reports
+        though the row is the parent's (`text_fault`)."""
+        self.make_twins(k2f='Dos, ella.')
+        with patch.object(linkmap, 'descendants', lambda layer: []):
+            problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
+        self.assertEqual([(p.problem, p.view.where if p.view else '', p.topic)
+                          for p in problems], [('unreachable', 'k2F', 'rumores')])
 
     def test_the_english_of_an_id_two_topics_reuse_follows_the_topic(self) -> None:
         game = linkmap.GameEnglish([[fx.topic('one'), fx.info('x', '', 'First.'),
