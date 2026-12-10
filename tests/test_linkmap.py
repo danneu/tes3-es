@@ -775,7 +775,7 @@ class PruneTest(Fixture):
                     L.Problem("stale", None, "Vas", "vas", "", dead),
                     L.Problem("undeclared", None, "Vas", "vas", "", None)]
         manifest = L.Manifest([kept, dead])
-        below = {("/p/links.tsv", 3)}
+        below = L.Below(needed={("/p/links.tsv", 3)})
         self.assertEqual([L.needless(p, manifest, below) for p in problems],
                          [False, True, False])
         picked, left = L.prunable(problems, manifest, manifest.rows, below)
@@ -786,6 +786,39 @@ class PruneTest(Fixture):
         # Without a game below needing it, the row is a finding again.
         with patch.object(L, "needed_below", lambda layer: {}):
             self.assertEqual(len(L.layer_findings("core", problems, manifest)), 3)
+
+    def test_a_row_on_lines_no_modelled_actor_can_say_is_unjudged(self) -> None:
+        """DEC-0743: a TD line for a Skyrim faction no game here holds is
+        neither a finding nor pruned; a line some actor of a game below can
+        say is judged again, and a row on no line of any game stays
+        prunable."""
+        row = L.Row("link", "g1", "", "Vas", "", "", 3, "/p/links.tsv")
+        gone = L.Row("link", "g9", "", "Vas", "", "", 4, "/p/links.tsv")
+        problems = [L.Problem("unreachable", None, "Vas", "", "", row),
+                    L.Problem("unreachable", None, "Vas", "", "", gone)]
+        manifest = L.Manifest([row, gone])
+        manifest.seen.add(id(row))  # held, but no actor can say it
+        self.assertEqual([L.needless(p, manifest) for p in problems], [False, True])
+        picked, left = L.prunable(problems, manifest, manifest.rows)
+        self.assertEqual(([p.row for p in picked], [p.row for p in left]), ([gone], [row]))
+        with patch.object(L, "needed_below", lambda layer: {}):
+            self.assertEqual([p.row for p in L.layer_findings("core", problems, manifest)],
+                             [gone])
+        spoken_below = L.Below(seen={("/p/links.tsv", 3)}, spoken={("/p/links.tsv", 3)})
+        self.assertTrue(L.needless(problems[0], manifest, spoken_below))
+
+    def test_a_line_no_actor_passes_cannot_be_said(self) -> None:
+        """`Actors.can_say`, which `check_views` marks `Manifest.spoken` by."""
+        actors = topic_collisions.Actors()
+        actors.add({"type": "Npc", "id": "nord", "flags": "", "race": "Nord",
+                    "class": "Guard", "faction": "", "npc_flags": "", "data": {"rank": 0}})
+        self.assertTrue(actors.can_say(topic_collisions.speaker(
+            {"speaker_race": "Nord", "data": {"speaker_rank": -1, "speaker_sex": "Any"}})))
+        self.assertFalse(actors.can_say(topic_collisions.speaker(
+            {"speaker_faction": "T_Sky_ImperialCult",
+             "data": {"speaker_rank": -1, "speaker_sex": "Any"}})))
+        self.assertFalse(actors.can_say(topic_collisions.speaker(
+            {"speaker_id": "nobody", "data": {"speaker_rank": -1, "speaker_sex": "Any"}})))
 
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)

@@ -2543,7 +2543,7 @@ Rejected: the record's rank alone (ajiraScript and two results RaiseRank); testi
 
 ## TOOL-0765. `linkmap prune` deletes the rows no game needs (2026-12-09)
 
-Rule: a row is unreachable or stale only when no game that reads it needs it: no line of the layer's game makes it, and no game below reaches or uses it (`tools/links/linkmap.py#needless`, `#needed_below`). The check (`#layer_findings`) and `python3 -m tools.links.linkmap prune --layer L [--log TSV]` (`#prunable`) share that rule, so the check fails exactly on the rows prune deletes; prune keeps every other line byte for byte. A mod layer's check judges only its own rows. On a mod layer the drop rows naming a deleted parent row go first.
+Rule: a row is unreachable or stale only when no game that reads it needs it: no line of the layer's game makes it, and no game below reaches or uses it (`tools/links/linkmap.py#needless`, `#needed_below`). A row whose lines no actor of any modelled game can say is unjudged (`#unjudged`, DEC-0743): counted apart, never a finding, never deleted. The check (`#layer_findings`) and `python3 -m tools.links.linkmap prune --layer L [--log TSV]` (`#prunable`) share that rule, so the check fails exactly on the rows prune deletes. A mod layer's check judges only its own rows. On a mod layer the drop rows naming a deleted parent row go first.
 
 Why: the speaker test left thousands of rows declaring links the engine never makes, and a child game can make a parent's link.
 

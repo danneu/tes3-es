@@ -44,7 +44,7 @@ import glob
 import os
 import re
 import sys
-from collections.abc import Collection, Iterable, Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -229,6 +229,8 @@ class Manifest:
                 self.by_id.setdefault(engine_fold(row.id), []).append(row)
         self.used: set[int] = set()          # id() of the rows something used
         self.reached: set[int] = set()       # id() of the link rows some line makes
+        self.seen: set[int] = set()          # id() of the rows on some line of the game
+        self.spoken: set[int] = set()        # ... on a line some actor can say (`unjudged`)
 
     def for_line(self, iid: str, topic: str, sibling: str = "") -> list[Row]:
         """The rows that apply to one line: its own, and its sibling's when it
@@ -607,9 +609,15 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     # link. A copy whose text loses the topic is reported at once: a twin
     # is held to every link of its male line.
     unreached: dict[int, Problem] = {}
+    actors = tree.spanish.actors
     for view in tree.views:
         line = view.line
         rows = manifest.for_line(line.id, line.topic, view.sibling)
+        spoken = not actors or actors.can_say(line.who)
+        for row in rows:
+            manifest.seen.add(id(row))
+            if spoken:
+                manifest.spoken.add(id(row))
         intent: dict[str, Row] = {}
         accidents: dict[tuple[str, str], Row] = {}
         english_rows: dict[str, Row] = {}
@@ -763,23 +771,54 @@ def row_key(row: Row) -> RowKey:
     return (row.path, row.line)
 
 
-def needless(problem: Problem, manifest: Manifest, below: Collection[RowKey]) -> bool:
+@dataclass
+class Below:
+    """What the games below a layer make of its rows, by `row_key`: the
+    rows one needs (`needed`), the rows on a line one holds, and the rows
+    on a line some actor of one can say (`unjudged`)."""
+    needed: set[RowKey] = field(default_factory=set)
+    seen: set[RowKey] = field(default_factory=set)
+    spoken: set[RowKey] = field(default_factory=set)
+
+    def add(self, manifest: Manifest) -> None:
+        self.needed |= needed(manifest)
+        self.seen |= {row_key(r) for r in manifest.rows if id(r) in manifest.seen}
+        self.spoken |= {row_key(r) for r in manifest.rows if id(r) in manifest.spoken}
+
+
+def unjudged(row: Row, manifest: Manifest, below: Below) -> bool:
+    """Whether a row sits only on lines no actor of any modelled game can
+    say: lines this game or one below holds, but whose actor filters no
+    NPC or creature of any of them passes (`Actors.can_say`). Tamriel
+    Data's lines for Project Cyrodiil's and Skyrim's factions and classes
+    are such (DEC-0743): their players hear them, no game here models
+    them, so no check can judge their rows, and none is deleted."""
+    key = row_key(row)
+    if id(row) in manifest.spoken or key in below.spoken:
+        return False
+    return id(row) in manifest.seen or key in below.seen
+
+
+def needless(problem: Problem, manifest: Manifest, below: Below | None = None) -> bool:
     """Whether an unreachable or stale problem names a row no game that
     reads it needs: no line of this game makes it (`Manifest.reached`: a
-    row covers a line and its copies), and no game below the layer reaches
-    or uses it (`below`, from `needed`). The one rule of both the check
+    row covers a line and its copies), no game below the layer reaches or
+    uses it (`below`, from `needed`), and some modelled actor can say one
+    of its lines (`unjudged`). The one rule of both the check
     (`layer_findings`) and `prune` (`prunable`)."""
+    below = below or Below()
     row = problem.row
     if problem.problem not in PRUNED or row is None:
         return False
     if problem.problem == "unreachable" and id(row) in manifest.reached:
         return False
-    return row_key(row) not in below
+    if unjudged(row, manifest, below):
+        return False
+    return row_key(row) not in below.needed
 
 
 def prunable(problems: Iterable[Problem], manifest: Manifest, own: Iterable[Row],
-             below: Collection[RowKey] = frozenset()
-             ) -> tuple[list[Pruned], list[Problem]]:
+             below: Below | None = None) -> tuple[list[Pruned], list[Problem]]:
     """(the rows of `own` to delete, the unreachable and stale problems
     left), each row once: the rows `needless` holds needless. A row outside
     `own` (a parent's, which the parent's pass judges) is left."""
@@ -1933,26 +1972,43 @@ def needed(manifest: Manifest) -> set[RowKey]:
             if id(row) in (manifest.reached if row.kind == LINK else manifest.used)}
 
 
-def needed_below(layer: str) -> dict[str, set[RowKey]]:
-    """Each game below `layer` (`descendants`) -> the rows it needs
-    (`needed`)."""
-    out: dict[str, set[RowKey]] = {}
+def needed_below(layer: str) -> dict[str, Below]:
+    """Each game below `layer` (`descendants`) -> what it makes of the
+    rows (`Below`)."""
+    out: dict[str, Below] = {}
     for child in descendants(layer):
         # Not strict: a child's drop row may name a row a parent's prune
         # just deleted; the child's own prune deletes it (`orphan_drops`).
         _found, manifest, _own = mod_problems(child, strict=False)
-        out[child] = needed(manifest)
+        out[child] = Below()
+        out[child].add(manifest)
+    return out
+
+
+def merged_below(below: dict[str, Below]) -> Below:
+    out = Below()
+    for each in below.values():
+        out.needed |= each.needed
+        out.seen |= each.seen
+        out.spoken |= each.spoken
     return out
 
 
 def layer_findings(layer: str, problems: list[Problem], manifest: Manifest
                    ) -> list[Problem]:
-    """A layer check's problems without those on a row a game below the
-    layer needs (`needless`): the rule `prune` deletes by, so the check
-    fails exactly on the rows prune would delete."""
+    """A layer check's problems without those on a row a game that reads
+    it needs (`needless`): the rule `prune` deletes by, so the check fails
+    exactly on the rows prune would delete. The rows no modelled actor can
+    judge (`unjudged`) are counted apart, on stderr."""
     if not any(p.problem in PRUNED for p in problems):
         return problems
-    below = set().union(*needed_below(layer).values())
+    below = merged_below(needed_below(layer))
+    rows = {id(p.row): p.row for p in problems
+            if p.problem in PRUNED and p.row is not None
+            and unjudged(p.row, manifest, below)}
+    if rows:
+        print(f"linkmap: {len(rows)} rows unjudged: no actor of any modelled game can "
+              "say their lines (DEC-0743)", file=sys.stderr)
     return [p for p in problems if p.problem not in PRUNED or needless(p, manifest, below)]
 
 
@@ -1994,13 +2050,18 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
     below = needed_below(layer)
     alone, _left = prunable(problems, manifest, own)
     kept: dict[str, int] = {}
-    for child, need in below.items():
-        still = [p for p in alone if row_key(p.row) in need]
+    for child, theirs in below.items():
+        still = [p for p in alone if row_key(p.row) in theirs.needed]
         if still:
             kept[child] = len(still)
             print(f"linkmap prune: {len(still)} rows kept: {child}'s game needs them",
                   file=sys.stderr)
-    picked, left = prunable(problems, manifest, own, set().union(*below.values()))
+    everything = merged_below(below)
+    picked, left = prunable(problems, manifest, own, everything)
+    unjudged_rows = {id(p.row) for p in alone if unjudged(p.row, manifest, everything)}
+    if unjudged_rows:
+        print(f"linkmap prune: {len(unjudged_rows)} rows kept: unjudged, no actor of any "
+              "modelled game can say their lines (DEC-0743)", file=sys.stderr)
     delete_rows(map_path, [p.row for p in picked])
     pruned += picked
     if log:

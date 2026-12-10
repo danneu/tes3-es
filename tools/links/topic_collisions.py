@@ -249,6 +249,19 @@ class Actors:
         return (self.raised_any or key in self.raised
                 or self.npc_script.get(key, "") in self.raising_scripts)
 
+    def can_say(self, who: dict[str, str]) -> bool:
+        """Whether some actor of the game passes a line's actor filters
+        (`passes`; the cell aside, as no record says where an actor
+        stands): its creature or its NPC when it names a speaker, else
+        some NPC."""
+        key = who["speaker_id"]
+        if key:
+            if key in self.creatures:
+                return True
+            npc = self.npc(key)
+            return npc is not None and passes(npc, who)
+        return self.witness(who, who)
+
     def witness(self, a: dict[str, str], b: dict[str, str]) -> bool:
         """Whether some NPC passes both filter sets (`passes`)."""
         key = tuple(a.get(f, "") for f in FILTER_FIELDS) + tuple(
