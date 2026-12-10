@@ -27,6 +27,17 @@ class TokensTests(unittest.TestCase):
         self.assertEqual(list(spell.tokens('Ver https://example.com/A%20B/Remyn ahora')),
                          ['Ver', 'ahora'])
 
+    def test_identifiers_are_skipped_whole(self) -> None:
+        """TOOL-0795: a word joined by an underscore or a digit is an
+        identifier; split there, its parts would read as words."""
+        text = 'Usa T_Glob_Bank_All, _Fan y TR1709duplicate (Denis418) en 1.ª planta'
+        self.assertEqual(list(spell.tokens(text)), ['Usa', 'y', 'en', 'ª', 'planta'])
+
+    def test_script_variables_are_not_words(self) -> None:
+        """TOOL-0795: a MessageBox shows `^Name` as the engine fills it."""
+        self.assertEqual(list(spell.tokens('Empecemos, ^Name. %PCName ríe')),
+                         ['Empecemos', 'ríe'])
+
     def test_script_messagebox_lines_are_checked_whole(self) -> None:
         script = 'MessageBox "Encadenados\\nEl Templo seguro\\n" "Aceptar"\n'
         words = [tok for lit in spell.script_literals(script)
@@ -134,6 +145,14 @@ class KeptNamesTests(unittest.TestCase):
         write(generate.strings_report(tree, 'ed'), json.dumps(
             [{'english': 'Remyn of\\r\\nGyron', 'spanish': 'Errata'}, {'english': None}]))
         self.assertEqual(spell.english_vocabulary(tree, 'ed'), {'remyn', 'of', 'gyron'})
+
+    def test_the_vocabulary_holds_the_cell_tables_english(self) -> None:
+        """TOOL-0795: the check reads the table's Spanish names, so a name
+        they keep from the English names is in the English too."""
+        _root, tree = self.mod_tree()
+        write(generate.strings_report(tree, 'ed'), json.dumps([{'english': 'Remyn'}]))
+        write(tree.place('ed', 'cell-names'), 'Shubattu Mine\tMina Shubattu\n')
+        self.assertEqual(spell.english_vocabulary(tree, 'ed'), {'remyn', 'shubattu', 'mine'})
 
 
 class ListsTests(unittest.TestCase):

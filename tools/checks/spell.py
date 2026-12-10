@@ -63,8 +63,9 @@ the word), matched case-insensitively but accent-sensitively; a record row
 `Type:id` records to leave unchecked; a player-sex female twin `<id>F` is
 listed when its male line is (`tools/tree/align.py#listed_key`). Skipped
 without checking: tokens
-with no lowercase letter (acronyms, roman numerals), `%Placeholders`, HTML
-tags, and anything with a digit.
+with no lowercase letter (acronyms, roman numerals), `%Placeholders` and
+`^Variables`, HTML tags, and identifiers: a word with a digit or an
+underscore in it, taken whole (TOOL-0795).
 
 Needs `hunspell` on PATH with the es_ES dictionary reachable (DICPATH), as
 provided by `nix develop`.
@@ -91,7 +92,13 @@ from tools.tree.literals import (  # noqa: F401
     sub_script_literals)
 
 TAG_RE = re.compile(r"<[^>]*>")
-PLACEHOLDER_RE = re.compile(r"%\w+")
+# A `%Placeholder` of a dialogue line, or a `^Variable` a script's
+# MessageBox shows ("Empecemos, ^Name."): the engine's, not words of ours.
+PLACEHOLDER_RE = re.compile(r"[%^]\w+")
+# An identifier: a run of word characters with a digit or an underscore in
+# it ("T_Glob_Bank_All", "TR1709duplicate"). Split there, its parts would
+# read as words.
+IDENTIFIER_RE = re.compile(r"\w*[\d_]\w*")
 # A web address or a plugin's file name, as a header's description names
 # them ("TR_Factions.esp"): a name of a file, not words of ours.
 FILE_RE = re.compile(r"https?://\S+|[\w.-]+\.(?:esm|esp|omwaddon|omwscripts|bsa)\b",
@@ -173,6 +180,7 @@ def tokens(text):
     # A web address before placeholders: "%20" in its path would read as one.
     text = FILE_RE.sub(" ", text)
     text = PLACEHOLDER_RE.sub(" ", text)
+    text = IDENTIFIER_RE.sub(" ", text)
     for tok in TOKEN_RE.findall(text):
         if not any(c.islower() for c in tok):
             continue
@@ -282,12 +290,15 @@ def accent_variants(word: str) -> list[str]:
 def english_vocabulary(layout: Tree, layer: str) -> set[str] | None:
     """Every word of a mod layer's English, folded, from its last build's
     strings report (tools/mods/generate.py#strings_report), which the
-    check waits for. None when the report is missing, so every rejected
-    word stands."""
+    check waits for, and from the English names of its own cell-names
+    table, whose Spanish names the check reads too (TOOL-0795). None when
+    the report is missing, so every rejected word stands."""
     from tools.mods import generate
     if not generate.strings_report(layout, layer).is_file():
         return None
     texts = {str(row.get("english") or "") for row in generate.read_strings(layout, layer)}
+    if layout.has(layer, cell_table.PART):
+        texts.update(row.english for row in cell_table.read(layout.path(layer, cell_table.PART)))
     # One pass over the distinct texts, folding each distinct token once.
     text = "\n".join(texts).replace("\\r\\n", " ").replace("\\n", " ")
     return {fold(tok) for tok in set(TOKEN_RE.findall(text))}

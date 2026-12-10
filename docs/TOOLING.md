@@ -2787,3 +2787,11 @@ Rule: `load-order` merges each topic's writer sequences as a trie, one topic at 
 Why: Output and every topic state matched before and after on five layers. Interleaved, collector off: factions 108 and 114 s of CPU to 90 and 89 s; Mainland 66 to 62 and 64 s; peak memory up 0.4 to 2%. Topics have about three sequences each; cProfile overstated the gain.
 
 Rejected: keeping every prefix's merge (memory, TOOL-0734); an index of each file's references kept for the whole run.
+
+## TOOL-0795. Spell skips identifiers and script variables, and reads the cell table's English (2026-12-10, extends TOOL-0779)
+
+Rule: `spell` and `spell-batch` skip a word with a digit or an underscore in it, taken whole ("T_Glob_Bank_All", "TR1709duplicate"), and a script's `^Variable` as a `%Placeholder` (`tools/checks/spell.py#tokens`). A mod layer's English vocabulary holds its own cell-names table's English names too (`english_vocabulary`), since the check reads the table's Spanish.
+
+Why: the docstring already skipped "anything with a digit", but the tokenizer split there, so identifier parts ("Bank", "duplicate") and "^Name" were reported, and core kept 69 word-list rows for such parts ("Bound", "Chime"); the cell names the Spanish keeps ("Shubattu") needed 179 word-list rows on the TR layers.
+
+Rejected: word-list rows for identifier parts (they would pass English words anywhere); skip-list rows for the records.
