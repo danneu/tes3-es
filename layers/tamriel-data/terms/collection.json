@@ -21894,6 +21894,90 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "wasabi-run.place",
+      "english": {
+        "canonical": "Wasabi Run",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The archipelago of Cathnoquey where wasabi is grown (TR_Mainland DialogueInfo 21593172771628629097: \"an archipelago there called the Wasabi Run\"); not the lower-case \"wasabi route\" or \"wasabi trade\" (\"ruta del wasabi\", \"comercio del wasabi\")."
+      },
+      "spanish": {
+        "preferred": "Wasabi Run",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wasabi Run"
+        ],
+        "forward_spanish_forms": [
+          "Wasabi Run"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 Mainland books dispute): the only English that defines the name calls it an archipelago that produces wasabi, so it is a place name kept as written, as TR dialogue already had it; the article is masculine, \"el Wasabi Run\" (el archipiélago).",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Ruta del Wasabi",
+          "reason": "reads the archipelago as a shipping lane (owner, 2026-12-09)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "cyrod.people",
+      "english": {
+        "canonical": "Cyrod",
+        "aliases": [],
+        "inflections": [
+          "Cyrods"
+        ],
+        "sense": "The Dunmer short name for Cyrodiils, the Imperials of Cyrodiil, as a noun (\"the Cyrods attacked\"). Not \"Cyrodiilic\", which stays core's \"cyrodílico\"."
+      },
+      "spanish": {
+        "preferred": "cyrod",
+        "inflections": [
+          "cyrods"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Cyrod",
+          "Cyrods"
+        ],
+        "forward_spanish_forms": [
+          "cyrod",
+          "cyrods"
+        ]
+      },
+      "rationale": "Owner, 2026-12-09 (C20 Mainland books): the English short form keeps a short Spanish form, lower case as a people (DEC-0030); TD and TR already wrote \"cyrods\" in most places.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "cyrodílicos",
+          "reason": "is the demonym for \"Cyrodiilic\"; \"Cyrod(s)\" keeps its short form (owner, 2026-12-09)"
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
