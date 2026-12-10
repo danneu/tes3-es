@@ -129,10 +129,11 @@ BARE_IMP = {
 # open a sentence or follow ¡ / ¿ / a comma.
 BARE_IMP_AMBIG = {"id", "sed"}
 # What follows the noun, never the imperative (TOOL-0770): "Sed de sangre",
-# "Sed en verso", "sed y desecación"; "Id Vano" (a name), "Id. de la misión"
-# (an abbreviation). Case matters: "¡ID A POR ÉL!" is still the imperative.
+# "Sed de Magnus", "Sed en verso", "sed y desecación" ("Sed de nuevo
+# bienvenidos" is still the imperative); "Id Vano" (a name), "Id. de la
+# misión" (an abbreviation). Case matters: "¡ID A POR ÉL!" is the imperative.
 AMBIG_NOUN = {
-    "sed": re.compile(r"\s+(?:de|en|y)" + END, re.I),
+    "sed": re.compile(r"\s+(?:(?i:de\s+sangre|en\s+verso|y)" + END + r"|(?i:de)\s+[A-ZÁÉÍÓÚÑ])"),
     "id": re.compile(r"\.\s+[a-záéíóúñü]| +[A-ZÁÉÍÓÚÑ][a-záéíóúñü]"),
 }
 # "ID de los PNJ": the capitals then a lower-case word are a developer label.

@@ -189,7 +189,9 @@ class FalsePositiveTests(unittest.TestCase):
                 self.assertEqual(list(variety.scan_vosotros(text)), [])
         for text, word in (("Sed fuertes, hermanos.", "Sed"), ("Id con cuidado.", "Id"),
                            ("Id en paz.", "Id"), ("Id y buscadlo.", "Id"),
-                           ("¡ID A POR ÉL!", "ID"), ("Id de inmediato.", "Id")):
+                           ("¡ID A POR ÉL!", "ID"), ("Id de inmediato.", "Id"),
+                           ("Sed de nuevo bienvenidos.", "Sed"),
+                           ("Sed en todo momento prudentes.", "Sed")):
             with self.subTest(text=text):
                 self.assertIn(word, [w for _a, _b, w in variety.scan_vosotros(text)])
 
@@ -218,16 +220,18 @@ class FalsePositiveTests(unittest.TestCase):
              "crecía ante él hasta que no vio nada más.",
              "hervimos el agua hasta que no le queda nada de sal."),
             (("No me iré hasta que no me pagues.", "hasta que no"),
-             ("Esperó hasta que no quedó satisfecho.", "hasta que no")))
+             ("Esperó hasta que no quedó satisfecho.", "hasta que no"),
+             ("No abriré hasta que no se vaya el que nada sabe.", "hasta que no")))
 
     def test_t6_haber_de_needs_an_infinitive(self) -> None:
         self.assert_lexicon(("Hemos encontrado todo lo que había de valor.",),
                             (("Has de marcharte ya.", "marcharte"),
-                             ("Ha de cumplir su palabra.", "cumplir")))
+                             ("Ha de cumplir su palabra.", "cumplir"),
+                             ("Has de irte ya.", "irte"), ("Ha de ir solo.", "ir")))
 
     def test_t7_en_cuanto_a_por_que(self) -> None:
         self.assert_lexicon(('En cuanto a por qué Tiber Septim no ha intentado nada,',),
-                            (("Ve a por él.", "a por"),))
+                            (("Ve a por él.", "a por"), ("¿Vas a por qué objeto?", "a por")))
 
     def test_t8_apetecible_is_an_adjective(self) -> None:
         self.assert_lexicon(("La carne se vuelve más apetecible.",
