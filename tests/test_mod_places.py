@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import copy
 import random
-from typing import Any
+from typing import Any, cast
 import unittest
 
 from tools.checks import load_order
@@ -344,6 +344,14 @@ class OursTests(unittest.TestCase):
         self.assertEqual(load_order.world_problems(
             [MASTER, english, later, mine], OVERLAY, keys, frozenset({'mod.esp'})),
             ['reference mod.esp#9 is live in 3 cells: ext:1,1, ext:1,3, ext:1,5'])
+        # One the mod moves counts where it lands (Codex review).
+        moving = merge.File('Mod.ESP', ['M.esm'], [
+            outside((1, 1), [ref('cave', 9, 0, moved_cell=[1, 7])]),
+            outside((1, 3), [ref('cave', 9, 0)])])
+        self.assertIn('ext:1,7', load_order.world_problems(
+            [MASTER, moving, later, mine], OVERLAY, keys, frozenset({'mod.esp'}))[0])
+        self.assertEqual(load_order.world_problems(
+            [MASTER, moving, mine], OVERLAY, keys, frozenset({'mod.esp'})), [])
 
     # Two English mods that write Hall's header differently, and their
     # overlays, which leave it to them.
@@ -383,6 +391,36 @@ class OursTests(unittest.TestCase):
 
 def said(iid: str, prev: str, speaker: str, text: str = '') -> Record:
     return {**line(iid, prev, text), 'speaker_id': speaker}
+
+
+class EnglishOrderTests(unittest.TestCase):
+    """TOOL-0785: `english_orders` maps the English game's order of each
+    mod's lines, leaving out a line its draft refuses for more than a
+    string (Codex review)."""
+
+    class Stub:
+        """Maps whose `info` cannot map the line `lost`."""
+        def info(self, topic: str, rid: str, kind: str = 'Topic') -> tuple[str, str]:
+            if rid == 'lost':
+                raise load_order.MapError(f'INFO {topic}/{rid}: no destination', 'split')
+            return topic, rid
+
+    def orders(self, refused: dict[str, str]) -> tuple[list[dict[tuple[str, str], list[str]]],
+                                                       list[str]]:
+        master = merge.File('M.esm', [], [dial('kept'), line('k1', ''), line('k2', 'k1')])
+        mod = merge.File('Mod.ESP', ['M.esm'], [dial('kept'), line('n', 'k1'),
+                                                line('lost', 'n')])
+        problems: list[str] = []
+        return load_order.english_orders([master, mod], [mod], [cast(Any, self.Stub())],
+                                         [refused], problems), problems
+
+    def test_a_refused_line_is_left_out_and_any_other_reported(self) -> None:
+        found, problems = self.orders({'dialogueinfo:kept:lost': 'split topic'})
+        self.assertEqual(found, [{('kept', 'kept'): ['n']}])
+        self.assertEqual(problems, [])
+        found, problems = self.orders({})
+        self.assertEqual(found, [{('kept', 'kept'): ['n']}])
+        self.assertEqual(problems, ['DialogueInfo:kept:lost: INFO kept/lost: no destination'])
 
 
 class HeardTests(unittest.TestCase):

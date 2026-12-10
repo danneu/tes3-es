@@ -222,8 +222,13 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
         if merge.fold(item.name) not in english:
             continue
         for ref in rec.get('references') or []:
-            if not ref.get('deleted') and not ref.get('moved_cell'):
-                theirs.setdefault(merge.ref_num(ref, item.name, item.masters), set()).add(home)
+            if ref.get('deleted'):
+                continue
+            # A moved reference lands in its target, as `merge.Cells` places it.
+            moved = ref.get('moved_cell')
+            at = f'ext:{int(moved[0])},{int(moved[1])}' if moved and home.startswith(
+                'ext:') else home
+            theirs.setdefault(merge.ref_num(ref, item.name, item.masters), set()).add(at)
     for num, where in sorted(cells.shared().items()):
         if num not in nums or set(where) <= theirs.get(num, set()):
             continue
@@ -1047,6 +1052,7 @@ def live_dialogue(layout: Tree, layer: str, maps: Maps | None = None) -> Live:
 
 
 def english_orders(files: list[merge.File], mods: list[merge.File], layer_maps: list[Maps],
+                   refused: list[dict[str, str]],
                    problems: list[str]) -> list[dict[tuple[str, str], list[str]]]:
     """For each English mod of `mods` (with its layer's maps in
     `layer_maps`), the order the English game (`files`: the English masters,
@@ -1056,7 +1062,10 @@ def english_orders(files: list[merge.File], mods: list[merge.File], layer_maps: 
     so a later mod's line placed after it follows it there, as in the
     English game (TOOL-0785). Each English topic is kept apart, so two
     merged into one Spanish topic are not ordered against each other. A
-    line its layer cannot map is added to `problems`."""
+    line its layer's build refuses for more than a string (`refused`, by
+    folded source key, as `target_orders` reads it) is left out, as the engine
+    leaves it where the parent has it; any other line its layer cannot map
+    is added to `problems`."""
     state = merge.load(files)
     out: list[dict[tuple[str, str], list[str]]] = [{} for _mod in mods]
     owner = {merge.fold(mod.name): n for n, mod in enumerate(mods)}
@@ -1065,6 +1074,9 @@ def english_orders(files: list[merge.File], mods: list[merge.File], layer_maps: 
         for line in topic.order.final():
             at = owner.get(merge.fold(line.file))
             if at is None:
+                continue
+            reason = refused[at].get(merge.fold(mod_source.record_key(line.record, tid)))
+            if reason is not None and reason not in generate.STRING_REASONS:
                 continue
             try:
                 name, pid = layer_maps[at].info(tid, str(line.record.get('id')), kind)
@@ -1103,8 +1115,9 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
     # whether it deletes it; and the record that layer's build holds there.
     keys: dict[Key, tuple[str, str, bool]] = {}
     values: dict[Key, Record] = {}
-    # Each layer's maps, in chain order.
+    # Each layer's maps and its build's refusals, in chain order.
     layer_maps: list[Maps] = []
+    refused: list[dict[str, str]] = []
     # The lines each layer's plugin writes, by folded topic.
     wrote: list[dict[str, set[str]]] = []
     out: list[str] = []
@@ -1141,6 +1154,8 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
             if key[0] == 'DialogueInfo':
                 wrote[-1].setdefault(key[1], set()).add(key[2])
         layer_maps.append(mine)
+        refused.append({merge.fold(key): reason for key, reason
+                        in generate.read_refused(layout, item.id).items()})
     state = merge.load(base + english + spanish + plugins)
     out += list(state.problems)
     for topic in sorted(maps.erased_topics & set(state.topics)):
@@ -1158,7 +1173,7 @@ def combined(layout: Tree, layer: str, maps: Maps | None = None) -> list[str]:
                 found_live, key, frozenset({merge.fold(mod_name)}), values.get(key)):
             out.append(f'{generate.show_key(key)} is live from {found_live[1]}, not {plugin}')
     for item, target, own in zip(chain, english_orders(base + english, english, layer_maps,
-                                                       out), wrote):
+                                                       refused, out), wrote):
         for (topic, _english), order in sorted(target.items()):
             now = [merge.fold(line.record.get('id')) for line in state.order(topic)]
             wanted = {merge.fold(rid) for rid in order} & own.get(topic, set())

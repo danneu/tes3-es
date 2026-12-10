@@ -2686,7 +2686,7 @@ Rejected: more rows (DEC-0331); any known word plus pronouns ("dose", "Tirele");
 
 ## TOOL-0784. `load-order` holds a cell to its English mod's name and passes a RefNum the mod doubles (2026-12-10, extends TOOL-0636)
 
-Rule: a cell a mod layer's source writes must be live under the name the last English plugin gives it (DEC-0634): its English mod's, else the parent's (`tools/checks/load_order.py#world_problems`). A RefNum live in two cells passes when the English mod itself writes it in each of them.
+Rule: a cell a mod layer's source writes must be live under the name the last English plugin gives it (DEC-0634): its English mod's, else the parent's (`tools/checks/load_order.py#world_problems`). A RefNum live in two cells passes when the English mod itself places it in each of them, a moved one where it lands.
 
 Why: plan/261126-1044/C25. TR_Mainland names 23 exteriors Morrowind.esm leaves unnamed (Bal Foyen), and the engine takes the later name (`apps/openmw/mwworld/store.cpp#Store<ESM::Cell>::load`). It writes reference #241981 in two cells, so English has it in both. The overlay writes no cell or reference.
 
