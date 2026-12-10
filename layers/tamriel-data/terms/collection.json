@@ -21937,6 +21937,211 @@
       "limitations": []
     },
     {
+      "id": "mourning-hold.place",
+      "english": {
+        "canonical": "Mourning Hold",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Mournhold's archaic name in lore texts (TD Book T_Bk_LineOfEmperorsPC_V05: \"the capital, Mourning Hold\"); not \"Mournhold\" itself, which stays as core keeps it."
+      },
+      "spanish": {
+        "preferred": "Baluarte del Lamento",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Mourning Hold"
+        ],
+        "forward_spanish_forms": [
+          "Baluarte del Lamento"
+        ]
+      },
+      "rationale": "Orchestrator, 2026-12-10 (DEC-0769): a place name made of plain describing words is translated as a proper name, in the form core gives it in the 36 Lessons (28_Book.json \"las once puertas del Baluarte del Lamento\"), which TD and TR books already follow.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Mourning Hold",
+          "reason": "a describing place name kept in English, against DEC-0769"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "weir-gate.place",
+      "english": {
+        "canonical": "Weir Gate",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weir Gate of Mournhold's history and its massacre (TD Book T_Bk_ImpCensusDaedraLordsTR)."
+      },
+      "spanish": {
+        "preferred": "Puerta Esclusa",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Weir Gate"
+        ],
+        "forward_spanish_forms": [
+          "Puerta Esclusa"
+        ]
+      },
+      "rationale": "Orchestrator, 2026-12-10 (DEC-0769): a place name made of plain describing words is translated as a proper name, in the form TD names row \"Weir Gate Memorandum\" and TR's names rows already give (\"Memorando sobre la Puerta Esclusa\", \"Lente focal de la Puerta Esclusa\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Weir Gate",
+          "reason": "a describing place name kept in English, against DEC-0769"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "port-mare.place",
+      "english": {
+        "canonical": "Port Mare",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The port of the Padomaic coast (TD Books T_Sc_GuideToFirewatchTR, T_News_Bellman_19)."
+      },
+      "spanish": {
+        "preferred": "Puerto Mare",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Port Mare"
+        ],
+        "forward_spanish_forms": [
+          "Puerto Mare"
+        ]
+      },
+      "rationale": "Orchestrator, 2026-12-10 (DEC-0769): a place name made of plain describing words is translated as a proper name, in the form TD's T_Bk_PearlBetwixtEmpires_02TR already used, as the cell table turns \"Port Telvannis\" into \"Puerto Telvannis\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Port Mare",
+          "reason": "a describing place name kept in English, against DEC-0769"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "white-hold.place",
+      "english": {
+        "canonical": "White Hold",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Skyrim hold (TD Book T_Bk_TheGrandAllianceSHOTN_V1: \"the catastrophes in White Hold and Hrothgar\")."
+      },
+      "spanish": {
+        "preferred": "Comarca Blanca",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "White Hold"
+        ],
+        "forward_spanish_forms": [
+          "Comarca Blanca"
+        ]
+      },
+      "rationale": "Orchestrator, 2026-12-10 (DEC-0769): a place name made of plain describing words is translated as a proper name, in the form TD's term hold.skyrim gives for a Skyrim hold (\"comarca\"); takes the article in prose (\"la Comarca Blanca\").",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "White Hold",
+          "reason": "a describing place name kept in English, against DEC-0769"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "coldharbour.place",
+      "english": {
+        "canonical": "Coldharbour",
+        "aliases": [],
+        "inflections": [],
+        "sense": "Molag Bal's realm of Oblivion (TD Book T_Bk_SevenFightsAldudagTR_V3, TR Book TR_m2_q_35_questions)."
+      },
+      "spanish": {
+        "preferred": "Puerto-Helado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Coldharbour"
+        ],
+        "forward_spanish_forms": [
+          "Puerto-Helado"
+        ]
+      },
+      "rationale": "Orchestrator, 2026-12-10 (DEC-0769): a place name made of plain describing words is translated as a proper name, in the form core gives it (28_Book.json \"Puerto-Helado, Oblivion\"), which TR dialogue already follows.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Coldharbour",
+          "reason": "a describing place name kept in English, against DEC-0769"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
       "id": "cyrod.people",
       "english": {
         "canonical": "Cyrod",
