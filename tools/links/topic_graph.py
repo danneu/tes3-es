@@ -137,7 +137,7 @@ class Line:
     """One spoken DialogueInfo of the Spanish tree, with its filters."""
 
     __slots__ = ("id", "topic", "dialogue_type", "who", "shown", "text",
-                 "copy_of")
+                 "copy_of", "live")
 
     def __init__(self, rec: Record, topic: str, copy_of: str = "") -> None:
         self.id: str = str(rec.get("id") or "")
@@ -151,6 +151,9 @@ class Line:
         self.shown: str = ";".join(str(rec.get(f) or "") for f in SHOWN_FIELDS
                                    if rec.get(f))
         self.text: str = str(rec.get("text") or "")
+        # False once a later file replaces or deletes this INFO, or deletes
+        # its topic: the engine never offers it (`scan_spanish_files`).
+        self.live: bool = True
 
 
 class Side:
@@ -200,6 +203,17 @@ class Side:
             if iid:
                 slots[info] = len(found)
             found.append(who)
+        self._compatible.clear()
+
+    def drop_topic(self, tid: str) -> None:
+        """Remove topic `tid` that an earlier file gave: a later file
+        deletes its Dialogue record, and the engine erases it
+        (esmstore.cpp)."""
+        key = engine_fold(tid)
+        if self.names.pop(key, None) is not None:
+            self._trie = None
+        self.responses.pop(key, None)
+        self._slots.pop(key, None)
         self._compatible.clear()
 
     def drop_response(self, tid: str, iid: str) -> None:
@@ -411,6 +425,7 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                 sig = (current, kind, [])
                 topics.append(sig)
                 if align.deleted(rec):
+                    side.drop_topic(current)
                     current, kind = None, None
                 elif kind == "Topic" and current.strip():
                     side.add_topic(current)
@@ -496,6 +511,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     lines: list[Line] = []
     es_topics: list[align.Topic] = []
     dead: set[int] = set()
+    # topic -> INFO id, both engine_fold -> its latest line.
+    seen: dict[str, dict[str, Line]] = {}
     for records in es_files:
         current: str | None = None
         kind: str | None = None
@@ -515,10 +532,18 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     # The English topic the Spanish plugin replaced with a
                     # renamed copy: no longer a topic in the built plugin.
                     dead.add(len(es_topics) - 1)
+                    side.drop_topic(current)
+                    for line in seen.pop(engine_fold(current), {}).values():
+                        line.live = False
                     current, kind = None, None
                 elif kind == "Topic" and current.strip():
                     side.add_topic(current)
             elif t == "DialogueInfo" and current is not None:
+                slot = seen.setdefault(engine_fold(current), {})
+                info = engine_fold(str(rec.get("id") or ""))
+                if info in slot:
+                    # A later file's INFO of this id replaces the earlier.
+                    slot.pop(info).live = False
                 if align.deleted(rec):
                     if kind == "Topic":
                         side.drop_response(current, str(rec.get("id") or ""))
@@ -534,6 +559,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
                                       align.sex_copy_of(rec, before, before_prev) or ""))
+                    slot[info] = lines[-1]
                 before_prev, before = before, rec
     return side, lines, es_topics, dead
 

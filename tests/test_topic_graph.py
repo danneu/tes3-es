@@ -436,6 +436,36 @@ class SayTest(unittest.TestCase):
         self.assertTrue(say(line(filters=[select("Local", "questvar", "GreaterEqual"),
                                           select("NotLocal", "questvar")])))
 
+    def test_notlocal_alone_binds_an_actor_that_declares_the_local(self) -> None:
+        """No value of the guard's questvar fails both `< 0` and `>= 0`, so
+        the guard cannot pass both NotLocal filters; the trader, whose
+        script lacks it, passes them (filter.cpp#testSelectStructNumeric)."""
+        both = [select("NotLocal", "questvar", "Less", 0),
+                select("NotLocal", "questvar", "GreaterEqual", 0)]
+        self.assertFalse(self.actors.can_say(line(speaker_id="guard", filters=both)))
+        self.assertTrue(self.actors.can_say(line(speaker_id="trader", filters=both)))
+
+    def test_an_equality_holds_whole_values_too(self) -> None:
+        """A short local or a journal index never equals 0.5."""
+        say = self.actors.can_say
+        self.assertFalse(say(line(filters=[select("Local", "questvar", value=0.5)])))
+        self.assertFalse(say(line(filters=[select("Journal", "q", value=0.5)])))
+        self.actors.add({"type": "Script", "id": "guardScript", "flags": "",
+                         "text": "Begin guardScript\r\nfloat QuestVar\r\nEnd"})
+        self.assertTrue(say(line(filters=[select("Local", "questvar", value=0.5)])))
+
+    def test_a_disposition_above_an_npc_s_highest_leaves_a_creature(self) -> None:
+        """An NPC's disposition stays at 100 or below
+        (MechanicsManager::getDerivedDisposition); a creature skips the test
+        (filter.cpp#testDisposition)."""
+        say = self.actors.can_say
+        def needs(n: int) -> dict[str, object]:
+            return {"speaker_sex": "Any", "speaker_rank": -1, "disposition": n}
+        self.assertTrue(say(line(speaker_id="guard", data=needs(100))))
+        self.assertFalse(say(line(speaker_id="guard", data=needs(101))))
+        self.assertFalse(say(line(data=needs(101))))
+        self.assertTrue(say(line(speaker_id="scamp", data=needs(101))))
+
     def test_a_short_local_and_a_capped_function_hold_whole_values(self) -> None:
         """The guard's `short questvar` holds no value above 5 and below 6,
         and FriendHit never passes 4 (filter.cpp#getSelectStructInteger)."""
@@ -478,6 +508,15 @@ class SayTest(unittest.TestCase):
         self.assertTrue(say(line(speaker_id="scamp", filters=[
             select("Function", "", value=0, function="SameRace")])))
         self.assertTrue(say(line(speaker_id="guard", filters=[same_race])))
+        # RankRequirement reads the speaker's faction, Reputation an NPC's.
+        self.assertFalse(say(line(speaker_id="guard", filters=[
+            select("Function", "", function="RankRequirement")])))
+        self.assertTrue(say(line(speaker_id="guard", filters=[
+            select("Function", "", value=0, function="RankRequirement")])))
+        self.assertFalse(say(line(speaker_id="scamp", filters=[
+            select("Function", "", function="Reputation")])))
+        self.assertTrue(say(line(speaker_id="scamp", filters=[
+            select("Function", "", value=0, function="Reputation")])))
         same_faction = select("Function", "", function="SameFaction")
         self.assertFalse(say(line(speaker_id="guard", filters=[same_faction])))
         self.assertFalse(say(line(speaker_id="scamp", filters=[same_faction])))
@@ -545,6 +584,37 @@ class PossibleTest(unittest.TestCase):
         # A Redoran noble may answer it, or may not yet: both stay possible.
         noble = line(speaker_class="Noble")
         self.assertEqual([m[2] for m in side.possible(text, noble)], ["casa", "casa roja"])
+
+    def test_a_deleted_topic_hides_nothing(self) -> None:
+        """A later file's deleted Dialogue record erases the topic
+        (esmstore.cpp), in either scan: "casa" links in "La casa roja"."""
+        def dial(name: str, flags: str = "") -> dict[str, object]:
+            return {"type": "Dialogue", "id": name, "flags": flags, "dialogue_type": "Topic"}
+        def answer(iid: str) -> dict[str, object]:
+            return {"type": "DialogueInfo", "id": iid, "flags": "", "text": "Sí.",
+                    "data": {"dialogue_type": "Topic", "speaker_sex": "Any"}}
+        files = [[npc("guard", cls="Guard"), dial("casa"), answer("c1"),
+                  dial("casa roja"), answer("r1")], [dial("casa roja", "DELETED")]]
+        guard = line(speaker_class="Guard")
+        for side in (topic_graph.scan_english_files(files, structural=False)[0],
+                     topic_graph.scan_spanish_files(files, {}, structural=False)[0]):
+            self.assertNotIn("casa roja", side.names)
+            self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
+                             ["casa"])
+
+    def test_a_line_a_later_file_replaces_is_not_live(self) -> None:
+        """The engine keeps the later INFO of an id (infoorder.hpp): the
+        earlier copy proves no speaker."""
+        def greeting(speaker: str) -> list[dict[str, object]]:
+            return [{"type": "Dialogue", "id": "Greeting 1", "flags": "",
+                     "dialogue_type": "Greeting"},
+                    {"type": "DialogueInfo", "id": "g1", "flags": "", "text": "Hola.",
+                     "speaker_id": speaker,
+                     "data": {"dialogue_type": "Greeting", "speaker_sex": "Any"}}]
+        lines = topic_graph.scan_spanish_files([greeting(""), greeting("absent")], {},
+                                               structural=False)[1]
+        self.assertEqual([(ln.who["speaker_id"], ln.live) for ln in lines],
+                         [("", False), ("absent", True)])
 
     def test_a_rival_with_a_disposition_hides_nothing(self) -> None:
         """Below its disposition a response falls back to Info Refusal,

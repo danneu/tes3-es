@@ -117,12 +117,18 @@ FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
 # passes an actor whose script lacks the local (filter.cpp#testSelectStructNumeric).
 SELECT_FIELDS = {"Local": "locals", "NotId": "not_id", "NotFaction": "not_faction",
                  "NotClass": "not_class", "NotRace": "not_race", "NotCell": "not_cell"}
-# The flags `speaker` sets from the select filters' comparisons
+# The flags `speaker` sets from the select filters and the disposition
 # (`select_bars`): no state passes them, or only an NPC, or only an actor
-# with a faction, or only one outside an ordinary interior (a Weather
-# filter); and the locals no whole number passes, which an actor whose
-# script declares them short or long cannot pass.
-BAR_FIELDS = ("never", "npc_only", "faction_only", "weather", "whole_locals")
+# with a faction, or no NPC (a disposition above an NPC's highest), or only
+# an actor outside an ordinary interior (a Weather filter); and the locals
+# no value passes, which an actor whose script declares one cannot pass,
+# and those no whole number passes, which one declared short or long
+# cannot.
+BAR_FIELDS = ("never", "npc_only", "faction_only", "no_npc", "weather", "dead_locals",
+              "whole_locals")
+# The highest disposition an NPC has (MechanicsManager::getDerivedDisposition
+# clamps it).
+MAX_DISPOSITION = 100
 SAYER_FIELDS = FILTER_FIELDS + tuple(SELECT_FIELDS.values()) + BAR_FIELDS
 # Joins the values of one select field (`speaker`).
 SEP = "\x1f"
@@ -146,12 +152,13 @@ NEGATED = {"Equal": "NotEqual", "NotEqual": "Equal", "Greater": "LessEqual",
 # Functions false for a creature, whatever the player
 # (filter.cpp#getSelectStructBoolean), and false for an actor with no
 # faction (`getPrimaryFaction` is empty).
-NPC_FUNCTIONS = {"samesex", "samerace", "werewolf"}
-FACTION_FUNCTIONS = {"samefaction", "pcexpelled"}
+NPC_FUNCTIONS = {"samesex", "samerace", "werewolf", "reputation"}
+FACTION_FUNCTIONS = {"samefaction", "pcexpelled", "rankrequirement",
+                     "factionrankdifference"}
 # The filter types `select_bars` reads as one variable compared with a
-# value. NotLocal passes an actor without the local, so it counts only
-# beside a Local filter on the same local, which needs it declared; the
-# Not filters ignore their comparison.
+# value. NotLocal passes an actor without the local and negates the
+# comparison for one that declares it; the Not filters ignore their
+# comparison.
 COMPARED_TYPES = {"Function", "Global", "Local", "NotLocal", "Journal", "Item", "Dead"}
 
 # The speaker_faction value that means "no faction" (ESM::DialInfo
@@ -194,6 +201,9 @@ def speaker(rec):
     for slot, names in picked.items():
         out[slot] = SEP.join(sorted(names))
     out.update(select_bars(filters))
+    disposition = data.get("disposition")
+    if isinstance(disposition, int) and disposition > MAX_DISPOSITION:
+        out["no_npc"] = "1"
     player_rank = data.get("player_rank")
     ranked = isinstance(player_rank, int) and player_rank >= 0
     if ranked and not str(rec.get("player_faction") or "").strip():
@@ -202,7 +212,6 @@ def speaker(rec):
         out["faction_only"] = "1"
     # A response below its disposition falls back to Info Refusal, which
     # may hold no answer for the speaker (filter.cpp#Filter::list).
-    disposition = data.get("disposition")
     out["always"] = "1" if (
         not filters and not any(out[f] for f in FILTER_FIELDS)
         and not str(rec.get("player_faction") or "").strip() and not ranked
@@ -235,7 +244,9 @@ def satisfiable(tests: list[tuple[str, float]], whole: bool, boolean: bool) -> b
         elif c in ("Less", "LessEqual") and (w, c != "Less") < (hi, not hi_open):
             hi, hi_open = w, c == "Less"
     if points:
-        return len(points) == 1 and all(compare(c, next(iter(points)), w) for c, w in tests)
+        point = next(iter(points))
+        return (len(points) == 1 and not (whole and point != int(point))
+                and all(compare(c, point, w) for c, w in tests))
     if whole:
         if lo == float("-inf") or hi == float("inf"):
             return lo < hi
@@ -279,10 +290,20 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
                 out["npc_only"] = "1"
             if function in FACTION_FUNCTIONS:
                 out["faction_only"] = "1"
+    dead_locals: set[str] = set()
     whole_locals: set[str] = set()
+    # A NotLocal on a local no Local filter reads: an actor that declares
+    # it must fail every comparison, one that lacks it passes.
+    for name in set(negated) - {n for k, _f, n in groups if k == "Local"}:
+        groups[("Local", "", name)] = []
     for (kind, function, name), tests in groups.items():
         if kind == "Local":
             tests = tests + [t for t in negated.get(name, []) if t[0]]
+            if not satisfiable(tests, False, False):
+                dead_locals.add(name)
+            elif not satisfiable(tests, True, False):
+                whole_locals.add(name)
+            continue
         low, high = FUNCTION_RANGE.get(function, (None, None)) if kind == "Function" else (
             None, None)
         if low is not None:
@@ -291,8 +312,7 @@ def select_bars(filters: list[dict[str, Any]]) -> dict[str, str]:
         whole = kind in WHOLE_TYPES or kind == "Function" and function not in REAL_FUNCTIONS
         if not satisfiable(tests, whole, boolean):
             out["never"] = "1"
-        elif kind == "Local" and not satisfiable(tests, True, False):
-            whole_locals.add(name)
+    out["dead_locals"] = SEP.join(sorted(dead_locals))
     out["whole_locals"] = SEP.join(sorted(whole_locals))
     return out
 
@@ -592,8 +612,11 @@ class Actors:
                 return (not who.get("npc_only") and not who.get("faction_only")
                         and self._sayer(named, self.creature_script.get(named, ""), who))
             npc = self.npcs.get(named)
-            return (npc is not None and passes(npc, who) and not_excluded(npc, who)
+            return (npc is not None and not who.get("no_npc") and passes(npc, who)
+                    and not_excluded(npc, who)
                     and self._sayer(named, self.npc_script.get(named, ""), who))
+        if who.get("no_npc"):
+            return False
         if self._groups is None:
             groups: dict[Actor, list[str]] = {}
             for key, npc in self.npcs.items():
@@ -613,6 +636,8 @@ class Actors:
             return False
         wanted = split(who.get("locals", ""))
         if wanted and not wanted <= self.script_locals.get(script, frozenset()):
+            return False
+        if split(who.get("dead_locals", "")) & self.script_locals.get(script, frozenset()):
             return False
         if split(who.get("whole_locals", "")) & self.script_whole.get(script, frozenset()):
             return False

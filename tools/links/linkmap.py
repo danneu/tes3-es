@@ -496,16 +496,26 @@ def placements(files: list["merge.File"]) -> list[tuple[str, str, bool]] | None:
     if not any(rec.get("type") == "Cell" for f in files for rec in f.records):
         return None
     regions: dict[str, str] = {}
+    default = ""
     for f in files:
         for rec in f.records:
+            rid = str(rec.get("id") or "")
             if rec.get("type") == "Region":
-                regions[engine_fold(str(rec.get("id") or ""))] = str(rec.get("name") or "")
+                if align.deleted(rec):
+                    regions.pop(engine_fold(rid), None)
+                else:
+                    regions[engine_fold(rid)] = str(rec.get("name") or "") or rid
+            elif rec.get("type") == "GameSetting" and rid.lower() == "sdefaultcellname":
+                default = str((rec.get("value") or {}).get("data") or "")
     cells = merge.load_cells(files)
     out: list[tuple[str, str, bool]] = []
     for cell in cells.cells.values():
-        name = str(cell.record.get("name") or "") or regions.get(
-            engine_fold(str(cell.record.get("region") or "")), "")
+        # An unnamed exterior shows its region's name, else its id, else
+        # `sDefaultCellname` (worldimp.cpp#World::getCellName).
         flags = str((cell.record.get("data") or {}).get("flags") or "").upper()
+        name = str(cell.record.get("name") or "")
+        if not name and "IS_INTERIOR" not in flags:
+            name = regions.get(engine_fold(str(cell.record.get("region") or "")), "") or default
         inside = "IS_INTERIOR" in flags and "LIKE_EXTERIOR" not in flags
         out += [(name, str(ref.record.get("id") or ""), inside)
                 for ref in cell.live().values()]
@@ -714,7 +724,9 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     for view in tree.views:
         line = view.line
         rows = manifest.for_line(line.id, line.topic, view.sibling)
-        spoken = actors.can_say(line.who)
+        # A line a later file replaced or deleted is never said
+        # (`topic_graph.Line.live`).
+        spoken = line.live and actors.can_say(line.who)
         for row in rows:
             manifest.seen.add(id(row))
             if spoken:
@@ -2159,10 +2171,18 @@ def descendants(layer: str) -> list[str]:
     return sorted(out, key=lambda name: len(layout.ancestry(name)))
 
 
-def foreign_map(layer: str, map_path: str) -> bool:
-    """Whether `map_path` is not the layer's own links.tsv, the file every
-    game that judges its rows reads (`mod_problems`, `needed_below`)."""
-    return os.path.realpath(map_path) != os.path.realpath(default_map(layer))
+def map_refused(layer: str, is_mod: bool, map_path: str) -> bool:
+    """Whether check and prune refuse `map_path`, saying so: a mod's game,
+    and each game below a layer, read the layer's own links.tsv
+    (`mod_problems`, `needed_below`), so another file's rows would be
+    judged on that file's evidence."""
+    if os.path.realpath(map_path) == os.path.realpath(default_map(layer)):
+        return False
+    if not is_mod and not descendants(layer):
+        return False
+    print(f"linkmap: --map must be {layer}'s own links.tsv: its games read that file",
+          file=sys.stderr)
+    return True
 
 
 def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[str],
@@ -2174,12 +2194,7 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
     row are stale (`mod_problems`), so they go too. Prints the deleted rows
     by kind and every unreachable or stale problem left."""
     pruned: list[Pruned] = []
-    if (is_mod or descendants(layer)) and foreign_map(layer, map_path):
-        # The games that judge the rows read the layer's own file
-        # (`mod_problems`, `needed_below`): another file's rows would be
-        # deleted on that file's evidence.
-        print(f"linkmap prune: --map must be {layer}'s own links.tsv: its games read "
-              "that file", file=sys.stderr)
+    if map_refused(layer, is_mod, map_path):
         return 2
     if is_mod:
         problems, manifest, own = mod_problems(layer)
@@ -2271,11 +2286,9 @@ def main(argv: list[str]) -> int:
 
     if args.command == "check":
         out = args.out or os.path.join(reports, "check.tsv")
+        if map_refused(layer, is_mod, args.map):
+            return 2
         if is_mod:
-            if foreign_map(layer, args.map):
-                print(f"linkmap: {layer}'s check reads its own links.tsv; --map names "
-                      "another file", file=sys.stderr)
-                return 2
             problems, rows = mod_check(layer, out)
         else:
             problems, _tree, manifest = run_check(args.aligned, src, args.en,

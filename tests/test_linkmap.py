@@ -951,6 +951,22 @@ class PruneTest(Fixture):
                 self.assertEqual(L.prune_main("core", False, other, self.aligned,
                                               [self.plugin], [self.en_path], None, None), 2)
 
+    def test_a_superseded_copy_proves_no_speaker(self) -> None:
+        """A row on a greeting whose live copy names an absent actor stays
+        unjudged, though the copy it replaced had a speaker."""
+        self.greeting("g1", "Smuggling is everywhere.", "El contrabando abunda.",
+                      speaker="")
+        self.seed()
+        self.rewrite("g1", "Hay trapicheo.")
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+        later = os.path.join(self.dialogue, "zzz.json")
+        replaced = dict(self.spanish["Greeting 1"][1], speaker_id="absent")
+        self.write_tree()
+        with open(later, "w", encoding="utf-8") as f:
+            json.dump([self.spanish["Greeting 1"][0], replaced], f, ensure_ascii=False)
+        with patch.object(self, "write_tree", lambda: None):
+            self.assertEqual(self.check(), [])
+
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
         picked, left = L.prunable([L.Problem("stale", None, "Vas", "vas", "", row)],
@@ -1000,6 +1016,36 @@ class PruneTest(Fixture):
         self.assertEqual(lines[0].split("\t"), list(L.PRUNE_COLUMNS))
         self.assertEqual(lines[1:], ["core\taccident\tg1@Greeting 1\tVas\tvas\tstale"] * 2)
 
+
+
+class PlacementsTest(unittest.TestCase):
+    """`placements` names a cell as the engine shows it
+    (worldimp.cpp#World::getCellName) and marks an ordinary interior."""
+
+    def test_an_unnamed_exterior_falls_back_to_its_region_id_then_the_default(self) -> None:
+        from tools.mods import merge
+
+        def cell(name: str, flags: str, grid: list[int], region: str, ref: str
+                 ) -> dict[str, object]:
+            return {"type": "Cell", "flags": "", "name": name, "region": region,
+                    "data": {"flags": flags, "grid": grid},
+                    "references": [{"id": ref, "refr_index": 1,
+                                    "translation": [0.0, 0.0, 0.0]}]}
+        records = [
+            {"type": "GameSetting", "id": "sDefaultCellname", "flags": "",
+             "value": {"type": "String", "data": "Wilderness"}},
+            {"type": "Region", "id": "Named Region", "flags": "", "name": "Ascadian Isles"},
+            {"type": "Region", "id": "Bare Region", "flags": "", "name": ""},
+            cell("", "", [0, 0], "Named Region", "a"),
+            cell("", "", [1, 0], "Bare Region", "b"),
+            cell("", "", [2, 0], "", "c"),
+            cell("Vivec, Plaza", "IS_INTERIOR | BEHAVES_LIKE_EXTERIOR", [0, 0], "", "d"),
+            cell("Vivec, Hall", "IS_INTERIOR", [0, 0], "", "e")]
+        found = L.placements([merge.File("Morrowind.esm", [], records)])
+        self.assertEqual(sorted(found or []), [
+            ("Ascadian Isles", "a", False), ("Bare Region", "b", False),
+            ("Vivec, Hall", "e", True), ("Vivec, Plaza", "d", False),
+            ("Wilderness", "c", False)])
 
 
 class SpeaksTest(unittest.TestCase):
