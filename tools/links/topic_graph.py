@@ -359,8 +359,10 @@ class Side:
         NPC answers in every state hides it (`sure_hidden`), and only when
         this text teaches that topic: the engine's discovery search over
         every dialogue picks it here (dialoguemanagerimp.cpp#addTopicsFromText),
-        so the player knows it. An explicit link is kept when the speaker
-        answers it."""
+        so the player knows it. A text with a `%` substitution hides
+        nothing: the window walks the text with the player's name and
+        the like put in (dialogue.cpp), which can change which overlapping
+        topic wins. An explicit link is kept when the speaker answers it."""
         if not text:
             return []
         creature = who["speaker_id"] in self.actors.creatures
@@ -371,7 +373,7 @@ class Side:
             taught = {phrase for _b, _e, phrase in
                       protect.resolve_overlaps(protect.trie_matches(plain, self.discovery()),
                                                       plain)}
-            hidden = set() if creature else sure_hidden(
+            hidden = set() if creature or "%" in plain else sure_hidden(
                 plain, raw, lambda phrase: phrase in taught and self.always(phrase))
             out += [(beg + offset, end + offset, phrase)
                     for i, (beg, end, phrase) in enumerate(raw)
@@ -550,7 +552,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     dead: set[int] = set()
     # topic -> INFO id, both engine_fold -> its latest line.
     seen: dict[str, dict[str, Line]] = {}
-    opened = False
+    # topic -> the INFO ids (engine_fold) of it that answer every NPC.
+    openers: dict[str, set[str]] = {}
     for records in es_files:
         current: str | None = None
         kind: str | None = None
@@ -565,7 +568,6 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
                 sig = (current, kind, [])
-                opened = False  # an earlier INFO of it answers every NPC
                 es_topics.append(sig)  # align.scan's shape: deleted ones too
                 if align.deleted(rec):
                     # The English topic the Spanish plugin replaced with a
@@ -574,6 +576,7 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     side.drop_topic(current)
                     for line in seen.pop(engine_fold(current), {}).values():
                         line.live = False
+                    openers.pop(engine_fold(current), None)
                     current, kind = None, None
                 elif kind == "Topic" and current.strip():
                     side.add_topic(current)
@@ -581,10 +584,12 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     side.add_other(current)
             elif t == "DialogueInfo" and current is not None:
                 slot = seen.setdefault(engine_fold(current), {})
+                opener = openers.setdefault(engine_fold(current), set())
                 info = engine_fold(str(rec.get("id") or ""))
                 if info in slot:
                     # A later file's INFO of this id replaces the earlier.
                     slot.pop(info).live = False
+                opener.discard(info)
                 if align.deleted(rec):
                     if kind == "Topic":
                         side.drop_response(current, str(rec.get("id") or ""))
@@ -600,9 +605,14 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                 if kind in topic_collisions.LINE_TYPES:
                     lines.append(Line(rec, current,
                                       align.sex_copy_of(rec, before, before_prev) or ""))
-                    lines[-1].shadowed = opened
+                    # An INFO of the topic before it, in this file or an
+                    # earlier one, answers every NPC. A later file's INFO
+                    # the engine puts before that one reads as shadowed
+                    # too, which keeps its row unjudged.
+                    lines[-1].shadowed = bool(opener)
                     slot[info] = lines[-1]
-                opened = opened or bool(who.get("always"))
+                if who.get("always"):
+                    opener.add(info)
                 before_prev, before = before, rec
     return side, lines, es_topics, dead
 

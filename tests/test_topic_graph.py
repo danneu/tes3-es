@@ -506,6 +506,7 @@ class SayTest(unittest.TestCase):
         say = self.actors.can_say
         self.assertFalse(say(line(filters=[select("Function", "", "Equal", -1, "Choice")])))
         self.assertTrue(say(line(filters=[select("Function", "", "Equal", 2, "Choice")])))
+        self.assertTrue(say(line(filters=[select("Function", "", "Equal", 0, "Choice")])))
         self.assertFalse(say(line(filters=[select("Local", "questvar", value=32768)])))
         self.actors.add({"type": "Script", "id": "guardScript", "flags": "",
                          "text": "Begin guardScript\r\nlong QuestVar\r\nEnd"})
@@ -533,6 +534,11 @@ class SayTest(unittest.TestCase):
         ranked = {"speaker_sex": "Any", "speaker_rank": -1, "player_rank": 0}
         self.assertFalse(say(line(speaker_id="guard", data=ranked)))
         self.assertTrue(say(line(speaker_id="trader", data=ranked)))
+        # The rank needs the player in the trader's faction: SameFaction holds.
+        self.assertFalse(say(line(speaker_id="trader", data=ranked, filters=[
+            select("Function", "", "Equal", 0, "SameFaction")])))
+        self.assertTrue(say(line(speaker_id="trader", data=ranked, filters=[
+            select("Function", "", "Equal", 1, "SameFaction")])))
 
     def test_a_weather_filter_fails_in_an_ordinary_interior(self) -> None:
         """filter.cpp#testSelectStruct rejects a Weather condition outside
@@ -664,6 +670,12 @@ class PossibleTest(unittest.TestCase):
         opened = topic_graph.scan_spanish_files(
             [greeting("") + [dict(greeting("absent")[1], id="g2")]], {}, structural=False)[1]
         self.assertEqual([(ln.id, ln.shadowed) for ln in opened], [("g1", False), ("g2", True)])
+        # A later file reopening the dialogue still follows the answer to all
+        # (infoorder.hpp inserts its INFO after the earlier ones).
+        later = topic_graph.scan_spanish_files(
+            [greeting(""), [greeting("")[0], dict(greeting("absent")[1], id="g2")]], {},
+            structural=False)[1]
+        self.assertEqual([(ln.id, ln.shadowed) for ln in later], [("g1", False), ("g2", True)])
         # A greeting is no topic, but the discovery search reads its name.
         self.assertEqual((side.names, side.others), ({}, {"greeting 1": "Greeting 1"}))
         english = topic_graph.scan_english_files([greeting("")], structural=False)[0]
@@ -681,6 +693,14 @@ class PossibleTest(unittest.TestCase):
                          ["casa", "casa roja"])
         self.assertEqual([m[2] for m in side.possible("La casa roja.", guard)],
                          ["casa roja"])
+
+    def test_a_substitution_lets_any_rival_win(self) -> None:
+        """The window walks the text with %PCName put in (dialogue.cpp): a
+        name can make another overlapping topic win, so nothing is hidden."""
+        side = self.side(line())
+        guard = line(speaker_class="Guard")
+        self.assertEqual([m[2] for m in side.possible("La casa roja %PCName.", guard)],
+                         ["casa", "casa roja"])
 
     def test_a_rival_with_a_disposition_hides_nothing(self) -> None:
         """Below its disposition a response falls back to Info Refusal,

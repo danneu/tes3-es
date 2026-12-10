@@ -151,9 +151,9 @@ REAL_FUNCTIONS = {"pchealth", "pcmagicka", "pcfatigue"}
 # The range a function's value keeps to (filter.cpp#getSelectStructInteger).
 FUNCTION_RANGE: dict[str, tuple[float, float]] = {
     "friendhit": (0, 4), "creaturetarget": (0, 2), "rankrequirement": (0, 3),
-    # A choice condition holds only inside a choice, whose number starts at 1
-    # (filter.cpp#testSelectStruct rejects every one outside it).
-    "choice": (1, float("inf"))}
+    # A choice condition holds only inside a choice, whose number is 0 or
+    # more (filter.cpp#testSelectStruct rejects every one at -1, outside it).
+    "choice": (0, float("inf"))}
 # A NotLocal comparison read as the Local one it negates.
 NEGATED = {"Equal": "NotEqual", "NotEqual": "Equal", "Greater": "LessEqual",
            "GreaterEqual": "Less", "Less": "GreaterEqual", "LessEqual": "Greater"}
@@ -220,8 +220,14 @@ def speaker(rec):
     ranked = isinstance(player_rank, int) and player_rank >= 0
     if ranked and not str(rec.get("player_faction") or "").strip():
         # The player's rank in the speaker's own faction
-        # (filter.cpp#testPlayer): a speaker with none fails.
+        # (filter.cpp#testPlayer): a speaker with none fails, and the player
+        # is in it, so SameFaction holds.
         out["faction_only"] = "1"
+        same = [(str(f.get("comparison") or ""), (f.get("value") or {}).get("data"))
+                for f in filters if str(f.get("filter_type") or "") == "Function"
+                and str(f.get("function") or "").strip().lower() == "samefaction"]
+        if any(isinstance(w, (int, float)) and not compare(c, 1, w) for c, w in same):
+            out["never"] = "1"
     # A response below its disposition falls back to Info Refusal, which
     # may hold no answer for the speaker (filter.cpp#Filter::list).
     out["always"] = "1" if (
