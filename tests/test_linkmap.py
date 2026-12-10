@@ -878,6 +878,33 @@ class PruneTest(Fixture):
         self.assertIn(("unreachable", "g1", "casa", ""), self.check())
         self.assertEqual([p[:3] for p in self.prune()], [("link", "g1", "casa")])
 
+    def test_an_accident_a_waiting_answer_makes_for_some_speaker_is_in_use(self) -> None:
+        """A draft's "casa" has no Spanish answer yet. Once it has, a guard
+        sees "casa" in "La casa roja", since only a Redoran answers "casa
+        roja": the accident row is in use, as `Tree.links` holds a link."""
+        self.english.append({"type": "Npc", "id": "guard", "flags": "", "race": "Nord",
+                             "class": "Guard", "faction": "", "npc_flags": "",
+                             "data": {"rank": 0}})
+        self.pair("house", "casa", "h1", "A house.", "Una casa.")
+        self.pair("red house", "casa roja", "r1", "The red house.", "La casa roja.")
+        self.answered_by("r1", speaker_faction="Redoran")
+        self.greeting("g1", "The red house is near.", "La casa roja está cerca.",
+                      speaker="")
+        answer = self.spanish["casa"].pop()
+        self.edit_map(lambda r: True,
+                      [L.Row("accident", "g1", "", "casa", "casa", "a house, by chance")])
+        with contextlib.redirect_stderr(io.StringIO()):
+            tree = self.tree()
+        g1 = next(v for v in tree.views if v.line.id == "g1")
+        self.assertNotIn("casa", g1.maybe)
+        responses = dict(tree.spanish.responses)
+        responses["casa"] = [topic_collisions.speaker(answer)]
+        tree.waiting = tree.spanish.answered_by(responses)
+        manifest = L.Manifest(L.read_map(self.map))
+        found = [(p.problem, p.topic) for p in L.check_views(tree, manifest)]
+        self.assertNotIn(("stale", "casa"), found)
+        self.assertEqual([r.kind for r in manifest.stale()], [])
+
     def test_core_s_actors_run_the_master_s_scripts_under_its_plugins(self) -> None:
         """The plugins restate Ajira, not her script: the game runs the
         master's ajiraScript, whose RaiseRank lifts her rank."""

@@ -773,9 +773,9 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             if word in view.maybe.get(topic, ()):
                 manifest.use(row)
         waiting = [(key, row) for key, row in accidents.items()
-                   if key[0] not in view.es_links]
+                   if key[1] not in view.maybe.get(key[0], ())]
         if waiting and tree.waiting is not None:
-            later = spanish_links(line, tree.waiting)
+            later = spanish_links(line, tree.waiting, possible=True)
             for (topic, word), row in waiting:
                 if word in later.get(topic, ()):
                     manifest.use(row)
