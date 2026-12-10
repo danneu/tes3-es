@@ -2533,7 +2533,7 @@ Why: `just run finish` printed `player_sex unsplit` as a mod run's next step, an
 
 Rejected: printing hand steps for a mod run (each run would redo them by hand); undoing a line the parent or its donors split (it has no row; it needs an `unsplit` row and a DEV entry, a decision).
 
-## TOOL-XXXX. A mod parent's carried twins count as its sex copies (2026-12-09, extends TOOL-0574)
+## TOOL-0766. A mod parent's carried twins count as its sex copies (2026-12-09, extends TOOL-0574)
 
 Rule: a mod layer reads its mod parent's sex copies in the engine's order. The walk of a mod ancestor's built records turns each run of live INFOs sharing a prev_id around and relinks it (`tools/mods/renames.py#carried_in_place`), so `Maps.copies` finds a twin the parent's build carried before its moved line (`tools/mods/generate.py#Generator.carry`). `Maps.clip_partners` tests each line against the one before it in the merged order, whatever its prev_id (`tools/mods/renames.py#after`). A line whose donors include such a split takes both halves.
 
@@ -2541,10 +2541,10 @@ Why: TD writes each moved split line's twin first, with the line's prev_id; the 
 
 Rejected: writing the twin after its line (the engine would leave it behind); judging copies by id alone (a twin is one by place and filters, DEC-0388).
 
-## TOOL-XXXX. The split-topic speaker test reads a line's speaker cell (2026-12-09, extends TOOL-0646)
+## TOOL-0767. The split-topic speaker test reads a line's speaker cell (2026-12-09, extends TOOL-0646)
 
-Rule: the DEC-0176 speaker test of a build and of a set's `load-order` (TOOL-0656) gives a line with a speaker cell only the NPCs placed in a cell whose name starts with it, case aside, as OpenMW tests the player's cell, where the NPC stands to talk; an unnamed exterior goes by its region, and an NPC placed nowhere passes (`tools/mods/split_topics.py#collisions`). Its cells are every cell record of the English files, the parent's and the layer's that holds it (`placements`), read only for an NPC that answers another id.
+Rule: the DEC-0176 speaker test of a build and of a set's `load-order` (TOOL-0656) gives a line with a speaker cell only NPCs placed in a cell whose name starts with it, case aside, as OpenMW tests the player's cell; an unnamed exterior goes by its region's name (`tools/mods/split_topics.py#placements`). An NPC passes anywhere when placed nowhere, in a cell it cannot name, or when a script can move it or make it follow: its own, a script or result naming it beside a move, its own line's result, a `companion` local (`movers`). Read only for an NPC answering another id.
 
-Why: Mainland line 1077127035848248 under "negocio" speaks only in "Narsis, Second Family Manor", yet the test paired it with Dovor Oren in Mournhold, who answers Tribunal's "asuntos".
+Why: Mainland line 1077127035848248 ("negocio", Narsis only) was paired with Dovor Oren in Mournhold, who answers Tribunal's "asuntos".
 
-Rejected: placing every NPC on each build (a scan of every reference when nothing needs it); the merged cells (a whole cell merge for one NPC).
+Rejected: a result of a line with no speaker moving all it passes (Morrowind's "j'saddha" AiTravel then frees every NPC).

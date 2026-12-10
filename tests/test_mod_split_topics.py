@@ -142,22 +142,76 @@ class SplitTopicTests(Fixture):
         # k3 has no race filter, but a speaker cell: Bob answers it only
         # placed in a cell whose name starts with it, case aside, as the
         # engine matches it; placed nowhere, he may answer it anywhere.
-        rows = 'kept\t*\tconservado\tHlaalu quest givers say it\n'
-        both = "the NPC bob answers both Spanish ids of the English topic 'kept' (DEC-0176)"
-        for cell, home, answers in (('Hallway', 'Hall of Bob', False), ('hall', 'Hallway Annex', True),
-                                    ('Hallway', '', True)):
+        for cell, home, answers in (('Hallway', 'Hall of Bob', False),
+                                    ('hall', 'Hallway Annex', True), ('Hallway', '', True)):
             with self.subTest(cell=cell, home=home):
-                records = uses(race='')
-                records[-2]['speaker_cell'] = cell
-                self.split(records, rows)
-                english = fx.english()
-                if home:
-                    english.append(fx.interior(home, ['bob']))
-                write(self.tree.english(fx.MASTER), json.dumps(english))
-                if answers:
-                    self.assertIn(both, self.error())
-                else:
-                    self.generate()
+                self.bob_in(cell, [fx.interior(home, ['bob'])] if home else [], answers)
+
+    def test_an_unnamed_exterior_goes_by_its_regions_name(self) -> None:
+        # The engine names an unnamed exterior by its region's name, not its
+        # id; a region it cannot find names it otherwise, so Bob may answer.
+        for region, name, answers in (('r_hall', 'Hallway Wilds', True),
+                                      ('r_hall', 'Grazelands', False), ('r_gone', '', True)):
+            with self.subTest(region=region, name=name):
+                self.bob_in('Hallway', [
+                    {'type': 'Region', 'flags': '', 'id': 'r_hall', 'name': name or 'X'},
+                    dict(fx.exterior('', (3, 4)), region=region, references=[
+                        {'id': 'bob', 'refr_index': 9, 'translation': [0.0, 0.0, 0.0]}])],
+                    answers)
+
+    def test_an_npc_a_script_can_move_or_make_follow_answers_anywhere(self) -> None:
+        # Bob stands in "Hall of Bob", but a script can take him along: one
+        # that names him beside a move, a result line of his own, or his
+        # own script's `companion` local. Quoted words move no one.
+        home = [fx.interior('Hall of Bob', ['bob'])]
+        for name, script, result, answers in (
+                ('moved by name', '"bob"->PositionCell 0 0 0 0 "Hallway"', '', True),
+                ('placed by name', 'PlaceItemCell "Bob" "Hallway" 0 0 0 0', '', True),
+                ('follows by his own line', '', 'AiFollow player 0 0 0 0', True),
+                ('companion', 'short companion', '', True),
+                ('quoted words only', 'Journal "bob move" 10', '', False),
+                ('a line with no speaker', '', 'AiFollow player 0 0 0 0', False)):
+            with self.subTest(name):
+                self.bob_in('Hallway', home, answers, script, result,
+                            own=name == 'companion',
+                            speaker='' if name == 'a line with no speaker' else 'bob')
+
+    def bob_in(self, cell: str, english_extra: list[Record], answers: bool,
+               script: str = '', result: str = '', own: bool = False,
+               speaker: str = 'bob') -> None:
+        """Build a draft whose k3 has no race filter and the speaker cell
+        `cell`, the English master holding `english_extra`; with `script`, a
+        new script `mover` of that line (Bob's own `new` with `own`), and
+        with `result`, the line r9 of `speaker` under `rumors` running it.
+        Bob answers both halves when `answers`."""
+        records = uses(race='')
+        records[-2]['speaker_cell'] = cell
+        store = [fx.header_own(records),
+                 fx.own('DialogueInfo', 'k3', {'text': 'Kept three.'}, text='Tres.',
+                        _topic='conservado')]
+        if script and own:
+            records = [fx.script('new', script) if rec.get('id') == 'new' else rec
+                       for rec in records]
+        elif script:
+            records.append(fx.script('mover', script))
+        if result:
+            at = next(n for n, rec in enumerate(records) if rec.get('id') == 'b') + 1
+            records.insert(at, fx.info('r9', 'b', 'Rumor nine.', speaker_id=speaker,
+                                       script_text=result))
+            store.append(fx.own('DialogueInfo', 'r9', {'text': 'Rumor nine.'},
+                                text='Rumor nueve.', _topic='rumores'))
+        self.make(records=records, core_files=split_core(), draft=True, store=store)
+        write(self.tree.place('core', 'topics'), REGISTRY)
+        write(self.tree.place('ed', 'split-topics'),
+              HEADER + 'kept\t*\tconservado\tHlaalu quest givers say it\n')
+        write(self.tree.english(fx.MASTER), json.dumps(fx.english() + english_extra))
+        made = generate.Generator(self.tree, 'ed').run()
+        both = "the NPC bob answers both Spanish ids of the English topic 'kept' (DEC-0176)"
+        self.assertEqual(any(both in line for line in made.problems), answers, made.problems)
+        # The scripts and lines the case names are in the plugin.
+        built = {rec.get('id') for rec in made.records}
+        self.assertLessEqual({'mover'} if script and not own else set(), built)
+        self.assertLessEqual({'r9'} if result else set(), built)
 
 
 class ChainTests(test_mod_chain.Chain):

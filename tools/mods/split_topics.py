@@ -29,6 +29,7 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
+import re
 from typing import TYPE_CHECKING, Any
 
 from tools.checks.check_esm_reverts import script_ids
@@ -194,8 +195,54 @@ def problems(maps: Maps, records: list[Record]) -> list[str]:
 # line's speaker cell (`placements`); a Local and every function filter
 # count as passing, so it errs toward finding a speaker who answers both.
 SPEAKER_FILTERS: frozenset[str] = frozenset({'NotId', 'NotFaction', 'NotClass', 'NotRace'})
-# Where the NPCs of some ids are placed (`placements`).
-Places = Callable[[set[str]], dict[str, set[str]]]
+# The script functions that can take an NPC into another cell or make it
+# follow someone there (references/openmw apps/openmw/mwscript/docs/
+# vmformat.txt): an NPC a script can move talks wherever it goes
+# (`movers`).
+MOVES = re.compile(r'\b(?:positioncell|position|setpos|move|moveworld|placeitemcell|placeitem'
+                   r'|placeatpc|placeatme|aifollow|aifollowcell|aiescort|aiescortcell|aitravel)\b',
+                   re.IGNORECASE)
+# A `companion` local makes an NPC a companion the player takes along.
+COMPANION = re.compile(r'^\s*(?:short|long|float)\s+companion\b', re.IGNORECASE | re.MULTILINE)
+QUOTED = re.compile(r'"([^"]*)"')
+
+
+@dataclass(frozen=True)
+class Where:
+    """What tells where the NPCs of a merged state can talk
+    (`collisions`), each read only when a speaker cell needs it: the
+    content records whose cells place them, the regions by folded id, the
+    live scripts' text by folded id, and the live INFOs, whose result
+    scripts can move their speakers."""
+    files: Callable[[], Iterable[list[Record]]]
+    regions: Callable[[], dict[str, Record]]
+    scripts: Callable[[], dict[str, str]]
+    infos: Callable[[], Iterable[Record]]
+
+
+def state_where(state: merge.State, files: Callable[[], Iterable[list[Record]]],
+                mine: list[Record] | None = None) -> Where:
+    """The `Where` of a merged `state`, with a layer's plugin records
+    `mine` loaded after it (`answer_problems`)."""
+    mine = mine or []
+
+    def kind(name: str) -> dict[str, Record]:
+        out = {rid: rec for (k, rid), (rec, _file) in state.flat.items() if k == name}
+        out.update({fold(rec.get('id')): rec for rec in mine if rec.get('type') == name})
+        return {rid: rec for rid, rec in out.items() if not merge.deleted(rec)}
+
+    def infos() -> Iterator[Record]:
+        mine_infos = {fold(rec.get('id')) for rec in mine if rec.get('type') == 'DialogueInfo'}
+        for topic in state.topics.values():
+            for line in topic.order.final():
+                if fold(line.record.get('id')) not in mine_infos:
+                    yield line.record
+        yield from (rec for rec in mine if rec.get('type') == 'DialogueInfo'
+                    and not merge.deleted(rec))
+
+    return Where(files, lambda: kind('Region'),
+                 lambda: {sid: str(rec.get('text') or '') for sid, rec in kind('Script').items()},
+                 infos)
 
 
 def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
@@ -227,11 +274,10 @@ def answer_problems(maps: Maps, records: list[Record]) -> list[str]:
         lines.update(mine.get(fold(name), {}))
         return lines
 
-    def places(ids: set[str]) -> dict[str, set[str]]:
-        files = [content.records for content in maps.english_files + maps.parent_files]
-        return placements(files + [records], ids)
-
-    return collisions(splits, people, lines_of, places)
+    where = state_where(maps.parent_state, lambda: [
+        content.records for content in maps.english_files + maps.parent_files] + [records],
+        records)
+    return collisions(splits, people, lines_of, where)
 
 
 def set_answer_problems(maps: Maps, state: merge.State,
@@ -246,26 +292,75 @@ def set_answer_problems(maps: Maps, state: merge.State,
         return []
     return collisions(splits, npc_records(state), lambda name: {
         fold(line.record.get('id')): line.record for line in state.order(name)},
-        lambda ids: placements([content.records for content in files], ids))
+        state_where(state, lambda: [content.records for content in files]))
 
 
-def placements(files: Iterable[list[Record]], ids: set[str]) -> dict[str, set[str]]:
+def placements(files: Iterable[list[Record]], ids: set[str],
+               regions: dict[str, Record]) -> tuple[dict[str, set[str]], set[str]]:
     """Each of the folded NPC `ids` some cell of `files` holds a reference
-    to, with those cells' names as a speaker cell test reads them (folded):
-    a cell's name, or an unnamed exterior's region
-    (tools/checks/speaker_sex.py#place). Every cell that ever holds the NPC
-    counts, so it errs toward a speaker who answers."""
+    to, with those cells' names as the engine names them (folded): a cell's
+    name, or an unnamed exterior's region's name (references/openmw
+    apps/openmw/mwworld/worldimp.cpp#World::getCellName); and the ids held
+    by an unnamed cell whose region `regions` cannot name, which the
+    engine names otherwise. Every cell that ever holds the NPC counts, so
+    it errs toward a speaker who answers."""
     out: dict[str, set[str]] = defaultdict(set)
+    unnamed: set[str] = set()
     for records in files:
         for rec in records:
             if rec.get('type') != 'Cell':
                 continue
-            name = fold(rec.get('name') or rec.get('region'))
+            name = str(rec.get('name') or '')
+            if not name:
+                region = regions.get(fold(rec.get('region')))
+                name = str(region.get('name') or '') if region is not None else ''
             for ref in rec.get('references') or ():
                 nid = fold(ref.get('id'))
                 if nid in ids:
-                    out[nid].add(name)
-    return dict(out)
+                    if name:
+                        out[nid].add(fold(name))
+                    else:
+                        unnamed.add(nid)
+    return dict(out), unnamed
+
+
+def movers(ids: set[str], people: dict[str, Record], where: Where) -> set[str]:
+    """The folded NPC `ids` a script can move into another cell or make
+    follow someone (`MOVES`), or that keep a `companion` local: by their own
+    script; by a line of any script or result that names them beside such
+    a function; or by a result line with such a function and no `->`, which
+    acts on the speaker, of a line whose speaker id is theirs. A result of
+    a line with no speaker id acts on whoever reaches its topic, which no
+    filter here bounds (Morrowind's "j'saddha" lines run AiTravel for the
+    slave hunter alone, yet pass every NPC), so it moves no one here."""
+    out: set[str] = set()
+    scripts = where.scripts()
+
+    def moving(text: str) -> list[str]:
+        """The lines of a script that call such a function, comments and
+        quoted text aside."""
+        if not MOVES.search(text):
+            return []
+        return [code for line in text.splitlines()
+                if MOVES.search(QUOTED.sub('""', code := line.split(';')[0]))]
+
+    def named(line: str) -> set[str]:
+        bare = QUOTED.sub(' ', line).replace('->', ' ').replace(',', ' ')
+        return {fold(word) for word in QUOTED.findall(line) + bare.split()} & ids
+
+    for nid in ids:
+        own = scripts.get(fold((people.get(nid) or {}).get('script')))
+        if own and (moving(own) or COMPANION.search(own)):
+            out.add(nid)
+    for text in scripts.values():
+        for line in moving(text):
+            out |= named(line)
+    for info in where.infos():
+        for line in moving(str(info.get('script_text') or '')):
+            out |= named(line)
+            if '->' not in line and fold(info.get('speaker_id')) in ids:
+                out.add(fold(info.get('speaker_id')))
+    return out
 
 
 def split_ids(maps: Maps) -> dict[str, list[str]]:
@@ -280,16 +375,18 @@ def npc_records(state: merge.State) -> dict[str, Record]:
 
 
 def collisions(splits: dict[str, list[str]], people: dict[str, Record],
-               lines_of: Callable[[str], dict[str, Record]], places: Places) -> list[str]:
+               lines_of: Callable[[str], dict[str, Record]], where: Where) -> list[str]:
     """The DEC-0176 test of `answer_problems`: `people` by folded id, each
     Spanish id's lines (`lines_of`) by folded id, DELETED ones too, and
-    where some NPCs are placed (`places`, `placements`). A line with a
-    speaker cell takes an NPC placed in a cell whose name starts with it,
-    case aside, as the engine reads it (references/openmw
+    what tells where NPCs talk (`where`). A line with a speaker cell takes
+    an NPC placed in a cell whose name starts with it, case aside, as the
+    engine reads it (references/openmw
     apps/openmw/mwdialogue/filter.cpp#Filter::testPlayer, which tests the
-    player's cell, where the NPC stands to talk), or one placed nowhere.
-    Only an NPC that answers another id is placed, so a set with no such
-    line reads no cell."""
+    player's cell, where the NPC stands to talk), and an NPC that may talk
+    elsewhere: one placed nowhere, held by a cell the engine names
+    otherwise (`placements`), or that a script can move or make follow
+    (`movers`). Only an NPC that answers another id is placed, so a set
+    with no such line reads no cell."""
     from tools.checks.speaker_sex import Npc, passes  # it imports the mod tools
     npcs: dict[str, Npc] = {}
     by_faction: dict[str, list[str]] = defaultdict(list)
@@ -338,7 +435,11 @@ def collisions(splits: dict[str, list[str]], people: dict[str, Record],
             reached[nid] += 1
     unsure = {nid for plain, celled in found.values() for nid in celled
               if nid not in plain and reached[nid] > 1}
-    placed = places(unsure) if unsure else {}
+    placed: dict[str, set[str]] = {}
+    if unsure:
+        placed, unnamed = placements(where.files(), unsure, where.regions())
+        for nid in unnamed | movers(unsure, people, where):
+            placed.pop(nid, None)
 
     def answered(name: str) -> dict[str, str]:
         """NPC id -> the id of the first line of `name` it answers."""
