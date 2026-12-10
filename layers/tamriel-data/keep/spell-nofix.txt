@@ -1,0 +1,14 @@
+# Records with deliberate misspellings. `just replace` never edits them and
+# `just spell` does not report them; fix anything inside by hand.
+
+Book:T_Bk_OlgolGroMuksPrivateNotesTR	# Olgol gro-Muk writes a broken Spanish on purpose ("Lejionario", "candelabo"), as his English does ("Leginarre", "shandoleer")
+Book:T_Bk_KingEdwardTR_V06	# Ssa'ass hisses ("essssto", "limpiaa") as his English does
+Book:T_Bk_KingEdwardTR_V12	# Ssa'ass hisses ("sssé", "quizásss") as his English does
+Book:T_Bk_BarbariansArithmeticTR	# the answers are written backwards on purpose ("serT", "sieS"), as the English's ("eerhT", "xiS")
+Book:T_Bk_WaterGettingGirlTR_V1	# a Jel line keeps the English's "the" ("Ge yni Orlyan, the Ald-Het Bal"); an allow row for "the" would pass English left in Spanish
+Book:T_Bk_SevenFightsAldudagSHOTN_V1	# the censored "j*dió" splits into "dió", a real typo elsewhere, so no allow row; the English censors too
+Book:T_Bk_SevenFightsAldudagTR_V1	# the censored "j*dió" splits into "dió", a real typo elsewhere, so no allow row; the English censors too
+Book:T_Bk_ExovelAnMjTR	# Dunmeris text kept as the English has it; its words ("fut", "never", "did") would pass English as allow rows
+Book:T_Bk_ExovelBbMjTR	# Dunmeris text kept as the English has it; its words ("fut", "Dash") would pass English as allow rows
+Book:T_Sc_DaalderTR	# Dunmeris text kept as the English has it ("fut")
+Book:T_Bk_SakaPunikaTR	# a foreign-language text kept as the English has it; its words ("pooled", "mods", "jam") would pass English as allow rows
