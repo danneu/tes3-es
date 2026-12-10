@@ -55,6 +55,7 @@ import zipfile
 
 from tools.build import products
 from tools.layout import Tree, tree
+from tools.tree import shared
 
 Record = dict[str, Any]
 
@@ -576,28 +577,58 @@ def read_source(layout: Tree, name: str, world: bool = True) -> Source:
         raw = place.read_bytes()
     except OSError as error:
         raise SourceError(f'{place}: {error}') from error
-    found = kept_source(layout, name, raw, world)
-    if found is not None:
-        return found
+    sha = pinned_sha(raw)
+    dump = dump_path(layout, name, sha) if sha is not None else None
+    if dump is not None and code_stamp() is not None and dump.is_file():
+        # The mapping closes before an entry loads, so the dump's pages and
+        # the entry are never both held. A miss parses the dump from a new
+        # mapping only while the file keeps the status the hash saw: a dump
+        # is replaced whole (`mapped`), so the same status is the same
+        # bytes; another status is hashed again below.
+        with mapped(dump) as text:
+            digest = products.digest_of(text)
+            seen = shared.signature(str(dump))
+        products.bound(dump, digest)
+        found = kept_source(layout, name, raw, digest, world)
+        if found is not None:
+            return found
+        pin = parse_pin(place, raw)
+        path = placed(layout, name, pin)
+        records: list[Record] | None = None
+        if pin.sha256 == sha and seen is not None:
+            with mapped(dump) as text:
+                if shared.signature(str(dump)) == seen:
+                    records = checked(pin, dump, text, world)
+        if records is not None:
+            keep_source(layout, name, raw, digest, pin, records, world)
+            return Source(pin, path, records)
     pin = parse_pin(place, raw)
     path = placed(layout, name, pin)
     dump = dump_of(layout, name, path, pin.sha256)
-    records: list[Record] = []
     with mapped(dump) as text:
         digest = products.digest_of(text)
         products.bound(dump, digest)
+        whole = checked(pin, dump, text, world)
+    keep_source(layout, name, raw, digest, pin, whole, world)
+    return Source(pin, path, whole)
 
-        def kept() -> Iterator[Record]:
-            for batch in batches(text, dump):
-                for rec in batch:
-                    yield rec
-                    records.append(rec if world else without_world(rec))
 
-        if fingerprints(kept()) != pin.records:
-            raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
-                              'rewrite the pin with `python3 -m tools.mods.source pin`')
-    keep_source(layout, name, raw, digest, pin, records, world)
-    return Source(pin, path, records)
+def checked(pin: Pin, dump: Path, text: bytes | mmap.mmap, world: bool) -> list[Record]:
+    """The records of the dump whose bytes are `text`, each checked
+    against `pin`; without `world`, each `WORLD_FIELDS` unread once its
+    fingerprint is taken."""
+    records: list[Record] = []
+
+    def kept() -> Iterator[Record]:
+        for batch in batches(text, dump):
+            for rec in batch:
+                yield rec
+                records.append(rec if world else without_world(rec))
+
+    if fingerprints(kept()) != pin.records:
+        raise SourceError(f'the records of {pin.file} do not match the pin\'s [records]; '
+                          'rewrite the pin with `python3 -m tools.mods.source pin`')
+    return records
 
 
 # --- the checked records, kept -----------------------------------------------
@@ -671,19 +702,12 @@ def pinned_sha(raw: bytes) -> str | None:
     return sha if isinstance(sha, str) and re.fullmatch('[0-9a-f]{64}', sha) else None
 
 
-def kept_source(layout: Tree, name: str, raw: bytes, world: bool) -> Source | None:
-    """The source from its kept entry, the pin's bytes being `raw`, or None
-    when there is none whose keys all match. The source file is checked
-    against the kept pin as `located` checks it."""
-    sha = pinned_sha(raw)
-    if sha is None or code_stamp() is None:
-        return None
-    dump = dump_path(layout, name, sha)
-    if not dump.is_file():
-        return None
-    with mapped(dump) as text:
-        digest = products.digest_of(text)
-    products.bound(dump, digest)
+def kept_source(layout: Tree, name: str, raw: bytes, digest: str,
+                world: bool) -> Source | None:
+    """The source from its kept entry, the pin's bytes being `raw` and the
+    dump's sha256 `digest`, or None when there is none whose keys all
+    match. The source file is checked against the kept pin as `located`
+    checks it."""
     keys = kept_keys(raw, digest, world)
     if keys is None:
         return None
@@ -705,7 +729,7 @@ def kept_source(layout: Tree, name: str, raw: bytes, world: bool) -> Source | No
         pin = Pin(*held)
     except TypeError:
         return None
-    if pin.sha256 != sha or not isinstance(records, list):
+    if not isinstance(records, list):
         return None
     path = placed(layout, name, pin)
     if not world:

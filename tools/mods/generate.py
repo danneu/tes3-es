@@ -112,6 +112,7 @@ import sys
 import tempfile
 from typing import Any
 
+from tools.checks import trace
 from tools.checks.check_esm_reverts import ADDTOPIC, ARG_RE, code_part, line_ids
 from tools.layout import Tree, tree
 from tools.mods import (catalogs as mod_catalogs, merge, names as mod_names, overlay,
@@ -2142,9 +2143,18 @@ def built_json(layout: Tree, layer: str) -> Path:
 
 
 # The built lists this process has read outside any `held` block
-# (`record_list`), by path and `world`: the file's status when read, and
-# its records. A block keeps its own (tools/mods/source.py#HELD_LISTS).
-_LISTS: dict[tuple[str, bool], tuple[tuple[int, int, int, int], list[Record]]] = {}
+# (`record_list`), by path, `world` and the trace that saw the read
+# (`tracer`): the file's status when read, and its records. A block keeps
+# its own (tools/mods/source.py#HELD_LISTS).
+_LISTS: dict[tuple[str, bool, tuple[int, str]],
+             tuple[tuple[int, int, int, int], list[Record]]] = {}
+
+
+def tracer() -> tuple[int, str]:
+    """Which traces record this process's reads now: the check's recorder
+    and the build chain's folder. A memo serves only the traces that saw
+    its file read, so a read is never hidden from a trace."""
+    return id(trace.RECORDER), os.environ.get(trace.BUILD_ENV, '')
 
 
 def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> list[Record]:
@@ -2158,7 +2168,7 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     if not path.is_file():
         raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
     where = os.path.abspath(path)
-    key = (where, world)
+    key = (where, world, tracer())
     lists = _LISTS if mod_source.HELD_LISTS is None else mod_source.HELD_LISTS
     status = shared.signature(where)
     memo = lists.get(key)

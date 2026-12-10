@@ -2162,14 +2162,35 @@ class KeptSourceTests(Fixture):
         self.assertEqual(mod_source_lib.load(self.tree, 'ed', world=False).records, self.POISON)
 
     def test_no_trace_records_the_folder_and_only_that_folder(self) -> None:
-        # Codex: the same name outside a layer's tmp folder is traced.
+        # Codex: the same name outside this checkout's layer tmp folders,
+        # a checkout's own path included, is traced.
         from tools.checks import trace
-        folder = str(self.tree.tmp('ed') / mod_source_lib.KEPT)
+        folder = f'{ROOT}/tmp/ed/{mod_source_lib.KEPT}'
         for path in (folder, folder + '/x.marshal', folder + '/.x.marshal.1.tmp'):
             self.assertTrue(trace.ignored(path), path)
         for path in ('/home/me/mod-source-cache/layers/ed/mod/source.toml',
-                     '/home/me/mod-source-cache', folder + 'd/x.marshal'):
+                     '/tmp/work/mod-source-cache/layers/ed/mod/source.toml',
+                     f'/elsewhere/tmp/ed/{mod_source_lib.KEPT}/x.marshal',
+                     str(self.tree.tmp('ed') / mod_source_lib.KEPT / 'x.marshal'),
+                     f'{ROOT}/tmp/ed/sub/{mod_source_lib.KEPT}/x', folder + 'd/x.marshal'):
             self.assertFalse(trace.ignored(path), path)
+
+    def test_a_miss_hashes_the_dump_once_unless_it_changed_status(self) -> None:
+        # Codex: one hash of the dump keys the entry and vouches for the
+        # parse after a miss, while the file keeps the status the hash saw.
+        from tools.build import products
+        digest = products.digest_of
+        with patch.object(products, 'digest_of', side_effect=digest) as hashed:
+            self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        self.assertEqual(hashed.call_count, 1)
+        for path in self.entries():
+            path.unlink()
+        statuses = iter([(1, 1, 1, 1), (2, 2, 2, 2)])
+        with patch.object(products, 'digest_of', side_effect=digest) as hashed, \
+                patch.object(mod_source_lib.shared, 'signature',
+                             side_effect=lambda _path: next(statuses)):
+            self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        self.assertEqual(hashed.call_count, 2)
 
     def test_a_changed_pin_misses(self) -> None:
         mod_source_lib.load(self.tree, 'ed')
@@ -2243,6 +2264,19 @@ class RecordListTests(Fixture):
         self.assertIsNot(second, first)
         path.write_text(json.dumps([fx.npc('ann', 'Ann')], indent=2), encoding='utf-8')
         self.assertEqual(generate.record_list(self.tree, 'ed', path), [fx.npc('ann', 'Ann')])
+
+    def test_a_list_read_under_another_trace_is_read_again(self) -> None:
+        # Codex: a memo never serves a trace that did not see its file read.
+        from tools.checks import trace
+        self.make()
+        path = self.root / 'built.json'
+        path.write_text(json.dumps([fx.npc('bob', 'Bob')], indent=2), encoding='utf-8')
+        first = generate.record_list(self.tree, 'ed', path)
+        with patch.object(trace, 'RECORDER', object()):
+            self.assertIsNot(generate.record_list(self.tree, 'ed', path)[0], first[0])
+        with patch.dict(os.environ, {trace.BUILD_ENV: str(self.root)}):
+            self.assertIsNot(generate.record_list(self.tree, 'ed', path)[0], first[0])
+        self.assertIs(generate.record_list(self.tree, 'ed', path)[0], first[0])
 
     def test_a_held_block_keeps_its_lists_only_while_it_is_open(self) -> None:
         # Codex: a block's lists share its sources' records, so they go with it.
