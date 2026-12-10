@@ -331,6 +331,21 @@ class CheckTest(Fixture):
         self.rewrite("g1f", "Nada, amiga.")
         self.assertEqual(self.check(), [("unreachable", "g1f", "contrabando", "")])
 
+    def test_a_copy_whose_speaker_cannot_answer_is_no_fault_while_another_links(self) -> None:
+        """Only men answer: the female copy cannot link, the male one does,
+        and the one row they share is reachable (filter.cpp's sex test)."""
+        self.split("sex-copy")
+        for records in (self.english, self.spanish["contrabando"]):
+            for rec in records:
+                if rec.get("type") == "DialogueInfo":
+                    rec["data"] = {"dialogue_type": "Topic", "speaker_sex": "Male"}
+        self.seed()
+        self.assertEqual(self.check(), [])
+        self.rewrite("g1", "Nada, amigo.")
+        found = self.check()
+        self.assertIn(("unreachable", "g1", "contrabando", ""), found)
+        self.assertTrue(any("no response on this topic" in m for m in self.messages()))
+
     def player_split(self, female_text: str) -> None:
         """g1 split by player sex (DECISIONS 388): g1 with PcSex 0, g1F with 1."""
         en = "Smuggling here, sir, you know."
@@ -777,6 +792,18 @@ class PruneTest(Fixture):
         layered = L.layer_rows(parent, own, {}, strict=False)
         self.assertEqual([r.id for r in layered.orphans], ["b"])
         self.assertEqual(layered.parent, [])
+
+    def test_a_game_below_needs_the_links_it_makes_and_the_rows_it_uses(self) -> None:
+        """`needed` names rows by file and line, as every game reads them."""
+        link = L.Row("link", "a", "", "Vas", "", "", 4, "/p/links.tsv")
+        far = L.Row("link", "b", "", "Vas", "", "", 5, "/p/links.tsv")
+        used = L.Row("en-accident", "c", "", "smuggling", "", "note", 6, "/p/links.tsv")
+        idle = L.Row("accident", "d", "", "Vas", "vas", "", 7, "/p/links.tsv")
+        manifest = L.Manifest([link, far, used, idle])
+        for row in (link, far, used):
+            manifest.use(row)
+        manifest.reached.add(id(link))
+        self.assertEqual(L.needed(manifest), {("/p/links.tsv", 4), ("/p/links.tsv", 6)})
 
     def test_the_log_names_each_deleted_row(self) -> None:
         log = os.path.join(self.root, "deleted.tsv")

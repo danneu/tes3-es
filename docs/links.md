@@ -155,8 +155,10 @@ accidents of one topic sit together (all `guar` rows, all `lanza` rows).
   `aligned.tsv` pairs as `sex-copy` shares its Male sibling's rows: a line
   sees its own rows plus its sibling's. `seed` writes no row for a copy that
   duplicates its sibling's row. If the copy is rewritten so that it loses a
-  link the sibling declares, the copy is reported `unreachable`. A row used
-  by either line is not stale. An info aligned by id rather than as a copy
+  link the sibling declares, the copy is reported `unreachable`. A copy
+  whose speaker answers no response of the topic is no fault while the
+  other copy makes the link (`linkmap.py#check_views`). A row used by
+  either line is not stale. An info aligned by id rather than as a copy
   needs its own rows, as in `topic_graph.py`.
 - **Reused INFO ids**. An id that sits under two topics in the Spanish tree
   gets `dialogue` filled on every row `seed` writes for it. A row with an
@@ -336,8 +338,11 @@ The model is `topic_graph.py`'s, imported, not copied:
 - Speaker compatibility. A topic links only for a speaker who has a
   response on it (`mActorKnownTopics`, `dialoguemanagerimp.cpp:123` and
   `:344-374`; DEC-0064). This is checked field by field over speaker
-  id, race, class, faction and sex, cell-blind (`cells=False`), as in
-  `topic_graph.py`.
+  id, race, class, faction, sex and cell, then by the engine's actor test
+  on the game's NPC and creature records
+  (`topic_collisions.py#compatible`). Each side compares cells in its own
+  language: the English side by the English line's own cell
+  (`topic_graph.py#english_who`).
 - Self-echo. A Topic response naming its own topic teaches nothing new.
 
 What this proves is "can link", not "will link". `Filter::search` also

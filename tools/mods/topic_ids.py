@@ -229,13 +229,13 @@ class English:
 
     def compatible(self, phrase: str, who: dict[str, str]) -> bool:
         """Whether a speaker with the filters `who` answers the topic
-        (topic_graph.py#Side.link_sets' test, cell-blind)."""
+        (topic_graph.py#Side.link_sets' test; both sides are English, so
+        the cells compare)."""
         signature = tuple(who[name] for name in topic_collisions.FILTER_FIELDS)
         key = (phrase, signature)
         if key not in self._compatible:
             self._compatible[key] = any(
-                topic_collisions.compatible(who, response, cells=False,
-                                            actors=self.side.actors)
+                topic_collisions.compatible(who, response, actors=self.side.actors)
                 for response in self.side.responses.get(phrase, ()))
         return self._compatible[key]
 

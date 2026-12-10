@@ -29,6 +29,9 @@ def source() -> list[Record]:
     return [fx.header([[f'{fx.MASTER}.esm', 100]], author='Ann', description='A mod.'),
             fx.script('adds', 'AddTopic "Old Ebonheart"', '; AddTopic drink'),
             fx.npc('ann', 'Ann', npc_flags='FEMALE'),
+            # The publican who says k4 and answers "drink": a line that
+            # names no speaker links only for an NPC who can say it.
+            fx.npc('pub', 'Pub', **{'class': 'Publican'}),
             journal('Q_One'), entry('j1', 0, 'The Quest', quest_state='Name'),
             fx.topic('kept'),
             fx.info('k3', 'k2', 'Ask about Old Ebonheart. Household slaves work there.', 'k4',

@@ -2533,21 +2533,21 @@ Why: `just run finish` printed `player_sex unsplit` as a mod run's next step, an
 
 Rejected: printing hand steps for a mod run (each run would redo them by hand); undoing a line the parent or its donors split (it has no row; it needs an `unsplit` row and a DEV entry, a decision).
 
-## TOOL-0764. A named speaker's NPC record decides which topics link for it (2026-12-09)
+## TOOL-0764. The speaker test reads the game's NPCs, creatures and cells (2026-12-09)
 
-Rule: when either side of the speaker test names a speaker id with an NPC record in the game read, that NPC must pass the other side's race, class, faction, rank and sex filters as `Filter::testActor` tests them (`tools/links/topic_collisions.py#compatible`, `#passes`). An id with no NPC record (a creature) stays "any". The link scans read NPC records beside the dialogue (`tools/links/topic_graph.py#actor_files`, `tools/links/linkmap.py#game_records`).
+Rule: `tools/links/topic_collisions.py#compatible` applies `Filter::testActor` to the game's records (`#Actors`): a creature's id matches only itself; a named NPC must pass the other side's race, class, faction, rank and sex filters; with no speaker on either side, some NPC must pass both. A script or result that can RaiseRank an NPC lifts its rank past every filter. Each side compares cells in its own language, the English side by the English line's own cell (`tools/links/topic_graph.py#english_who`).
 
-Why: an empty filter read as "any", so TD's four Ja-Natta "work" responses made "trabajo" link in about 1600 Mainland lines no Ja-Natta member says, and TR's undeclared count rose from 1339 to 2996.
+Why: empty filters read as "any", so TD's Ja-Natta "work" responses linked "trabajo" in about 1600 Mainland lines, and a creature or cell-gated response linked lines no speaker of it says.
 
-Rejected: testing only the faction (race, class and sex fail the same way); "any" for the rank (the record holds it, and no game read uses RaiseRank).
+Rejected: the record's rank alone (ajiraScript and two results RaiseRank); testing only the faction.
 
-## TOOL-0765. `linkmap prune` deletes the rows the check proves needless (2026-12-09)
+## TOOL-0765. `linkmap prune` deletes the rows no game needs (2026-12-09)
 
-Rule: `python3 -m tools.links.linkmap prune --layer L [--log TSV]` deletes from the layer's own links.tsv exactly the rows its check reports stale or unreachable, every other line kept byte for byte (`tools/links/linkmap.py#prunable`, `#delete_rows`). A link row stays while any line it covers makes it (`Manifest.reached`), and a parent's row is left to the parent's pass. On a mod layer it first deletes the drop rows that name no parent link row (`#orphan_drops`). `--log` appends each deleted row with its reason.
+Rule: `python3 -m tools.links.linkmap prune --layer L [--log TSV]` deletes from the layer's own links.tsv the rows its check reports stale or unreachable that no game below it reads and needs (`tools/links/linkmap.py#prunable`, `#needed`, `#descendants`); every other line stays byte for byte. On a mod layer the drop rows naming a deleted parent row go first. The check reports a link row its speaker cannot answer only when no line it covers makes it.
 
-Why: the NPC speaker test (the entry above) left thousands of rows declaring links the engine never makes; a hand cleanup would miss or overreach.
+Why: the speaker test left thousands of rows declaring links the engine never makes, and a child game can make a parent's link.
 
-Rejected: reseeding (loses notes and judgments); a one-off script (the next model change needs it again).
+Rejected: reseeding (loses notes); a one-off script.
 
 ## TOOL-0766. A mod parent's carried twins count as its sex copies (2026-12-09, extends TOOL-0574)
 

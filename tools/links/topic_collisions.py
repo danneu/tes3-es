@@ -47,12 +47,12 @@ tests a cell filter as a prefix of the player's cell name
 `ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
 topic only paints in the window of an NPC who answers it (DEC-0064), so
 a line said in one cell cannot link a topic answered only in another.
-When either side names a speaker id with an NPC record, that NPC must also
-pass the other side's race, class, faction, rank and sex filters, as the
-engine tests them against the actor (`passes`). Disposition and the script
-filters are ignored. A line with no speaker filters is compatible with
-everything, which is the case that matters: a generic Greeting the named
-NPC can also say links just the same.
+With the game's records the engine's actor test decides the rest
+(`compatible`): a creature's id matches only itself, a named NPC must pass
+the other side's race, class, faction, rank and sex filters, and when
+neither side names a speaker some NPC must pass both. Disposition and the
+script filters are ignored. A generic Greeting the named NPC can also say
+links just the same.
 
 Output (TSV, --out, default topic-collisions.tsv in the layer's tmp folder):
     topic_es, topic_en, type, id, field, speaker, snippet
@@ -145,35 +145,129 @@ class Actor:
     sex: str
 
 
-# Speaker id (lowercased) -> its NPC record's facts. A creature or an id
-# with no NPC record is absent, and stays "any" (`compatible`).
-Actors = dict[str, Actor]
+# A RaiseRank call (not PCRaiseRank), with its explicit target if any:
+# `"id"->RaiseRank` or `id->RaiseRank`.
+RAISE_RANK = re.compile(r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\braiserank\b', re.I)
+
+# A rank no filter asks for: an NPC a script can raise passes every rank.
+ANY_RANK = 1 << 30
 
 
-def add_actor(actors: Actors, rec: dict[str, Any]) -> None:
-    """Record an NPC record in `actors`, a later one replacing an earlier
-    one as a later plugin's does; a deleted record removes it."""
-    if rec.get("type") != "Npc":
-        return
-    key = str(rec.get("id") or "").strip().lower()
-    if align.deleted(rec):
-        actors.pop(key, None)
-        return
-    rank = (rec.get("data") or {}).get("rank")
-    actors[key] = Actor(
-        str(rec.get("race") or "").strip().lower(),
-        str(rec.get("class") or "").strip().lower(),
-        str(rec.get("faction") or "").strip().lower(),
-        rank if isinstance(rank, int) else 0,
-        "female" if "FEMALE" in str(rec.get("npc_flags") or "").upper() else "male")
+def raise_targets(code: str) -> tuple[list[str], bool]:
+    """(the ids a script's explicit `id->RaiseRank` raises, lowercased,
+    whether it also raises the actor it runs on), comments aside."""
+    targets: list[str] = []
+    implicit = False
+    for raw in code.splitlines():
+        for m in RAISE_RANK.finditer(raw.split(";", 1)[0]):
+            target = m.group(1) or m.group(2)
+            if target:
+                targets.append(target.strip().lower())
+            else:
+                implicit = True
+    return targets, implicit
+
+
+class Actors:
+    """The speakers a game holds, as the speaker test reads them: each NPC
+    record's facts, the creature ids, and who a script can raise in rank.
+
+    Fed record by record in load order (`add`): a later record replaces an
+    earlier one, a deleted one removes it."""
+
+    def __init__(self) -> None:
+        self.npcs: dict[str, Actor] = {}
+        self.creatures: set[str] = set()
+        self.npc_script: dict[str, str] = {}
+        self.raising_scripts: set[str] = set()
+        self.raised: set[str] = set()      # ids a script or result raises
+        self.raised_any = False            # a generic result raises its speaker
+        self._profiles: set[Actor] | None = None
+        self._witness: dict[tuple[str, ...], bool] = {}
+
+    def __bool__(self) -> bool:
+        """Whether the game holds any NPC: without one there is no speaker
+        to test (`compatible`)."""
+        return bool(self.npcs)
+
+    def add(self, rec: dict[str, Any]) -> None:
+        """Take one record: an Npc, a Creature, a Script, or a
+        DialogueInfo whose result can raise its speaker. Others are
+        ignored."""
+        kind = rec.get("type")
+        key = str(rec.get("id") or "").strip().lower()
+        gone = align.deleted(rec)
+        if kind == "Npc":
+            self.npcs.pop(key, None)
+            self.npc_script.pop(key, None)
+            if not gone:
+                rank = (rec.get("data") or {}).get("rank")
+                self.npcs[key] = Actor(
+                    str(rec.get("race") or "").strip().lower(),
+                    str(rec.get("class") or "").strip().lower(),
+                    str(rec.get("faction") or "").strip().lower(),
+                    rank if isinstance(rank, int) else 0,
+                    "female" if "FEMALE" in str(rec.get("npc_flags") or "").upper()
+                    else "male")
+                script = str(rec.get("script") or "").strip().lower()
+                if script:
+                    self.npc_script[key] = script
+            self.creatures.discard(key)
+        elif kind == "Creature":
+            self.creatures.discard(key)
+            if not gone:
+                self.creatures.add(key)
+                self.npcs.pop(key, None)
+        elif kind == "Script" and not gone:
+            targets, implicit = raise_targets(str(rec.get("text") or ""))
+            self.raised.update(targets)
+            if implicit:
+                self.raising_scripts.add(key)
+        elif kind == "DialogueInfo" and not gone:
+            targets, implicit = raise_targets(str(rec.get("script_text") or ""))
+            self.raised.update(targets)
+            if implicit:
+                who = str(rec.get("speaker_id") or "").strip().lower()
+                if who:
+                    self.raised.add(who)
+                else:
+                    self.raised_any = True
+        else:
+            return
+        self._profiles = None
+        self._witness.clear()
+
+    def npc(self, key: str) -> Actor | None:
+        """The NPC `key` names, its rank lifted past every filter when a
+        script or a dialogue result can raise it (RaiseRank)."""
+        npc = self.npcs.get(key)
+        if npc is not None and self.can_rise(key):
+            npc = Actor(npc.race, npc.cls, npc.faction, ANY_RANK, npc.sex)
+        return npc
+
+    def can_rise(self, key: str) -> bool:
+        return (self.raised_any or key in self.raised
+                or self.npc_script.get(key, "") in self.raising_scripts)
+
+    def witness(self, a: dict[str, str], b: dict[str, str]) -> bool:
+        """Whether some NPC passes both filter sets (`passes`)."""
+        key = tuple(a.get(f, "") for f in FILTER_FIELDS) + tuple(
+            b.get(f, "") for f in FILTER_FIELDS)
+        found = self._witness.get(key)
+        if found is None:
+            if self._profiles is None:
+                self._profiles = {self.npc(k) or v for k, v in self.npcs.items()}
+            found = any(passes(p, a) and passes(p, b) for p in self._profiles)
+            self._witness[key] = found
+        return found
 
 
 def passes(npc: Actor, filters: dict[str, str]) -> bool:
     """Whether the NPC passes the race, class, faction, rank and sex
     filters of `filters`, as `Filter::testActor` tests them
     (references/openmw/apps/openmw/mwdialogue/filter.cpp). The rank is the
-    record's (`Npc::getPrimaryFactionRank`): a script's RaiseRank could lift
-    it later, which none of the games read here does."""
+    record's (`Npc::getPrimaryFactionRank`), unless a RaiseRank can lift it
+    (`Actors.npc`)."""
     race, cls = filters["speaker_race"], filters["speaker_class"]
     if (race and race != npc.race) or (cls and cls != npc.cls):
         return False
@@ -196,14 +290,22 @@ def compatible(line, resp, cells: bool = True,
 
     The engine matches a cell filter as a prefix of the current cell's name,
     so two cell filters can both pass when one is a prefix of the other.
-    `cells=False` ignores the cell: `topic_graph.py` tests the English side
-    with the Spanish line's filters, and cell names are translated.
+    `cells=False` ignores the cell, for a caller whose two sides name cells
+    in different languages.
 
-    When one side names a speaker id that `actors` holds an NPC record for,
-    that NPC is the only actor, so it must pass the other side's filters
-    (`passes`): a response filtered to a faction is not reachable from a
-    line only a speaker outside that faction says. Without an NPC record
-    (a creature, or no `actors`) the field-by-field test alone decides.
+    With the game's speakers (`actors`), the engine's actor test decides
+    what the records can decide (`Filter::testActor`):
+
+      * a speaker id naming a creature matches only that id on the other
+        side: a creature is offered only the responses that name it, and
+        never says a line that names no speaker;
+      * a speaker id naming an NPC must pass the other side's race, class,
+        faction, rank and sex filters (`passes`);
+      * when neither side names a speaker, some NPC of the game must pass
+        both (`Actors.witness`).
+
+    An id with no record stays "any", as does every test without `actors`
+    or with no NPC record in it (a test fixture of dialogue alone).
     """
     for f in SPEAKER_FIELDS:
         a, b = line[f], resp[f]
@@ -212,17 +314,24 @@ def compatible(line, resp, cells: bool = True,
         if f == "speaker_cell" and (a.startswith(b) or b.startswith(a)):
             continue
         return False
-    if actors:
-        for one, other in ((line, resp), (resp, line)):
-            npc = actors.get(one["speaker_id"]) if one["speaker_id"] else None
-            if npc is not None and not passes(npc, other):
-                return False
+    if not actors:
+        return True
+    ids = (line["speaker_id"], resp["speaker_id"])
+    for one, other in ((line, resp), (resp, line)):
+        key = one["speaker_id"]
+        if key in actors.creatures:
+            return other["speaker_id"] == key
+        npc = actors.npc(key) if key else None
+        if npc is not None and not passes(npc, other):
+            return False
+    if not any(ids):
+        return actors.witness(line, resp)
     return True
 
 
 def scan_src(dirs, actors: Actors | None = None):
     """(topics, lines, es_topics, dead) over the plugin directories, each
-    NPC record put in `actors` when given (`add_actor`).
+    record given to `actors` when given (`Actors.add`).
 
     topics:    Topic id as written -> [speaker filters of its responses]
     lines:     [(id, topic id, speaker filters, Spanish text, sex-copy
@@ -244,9 +353,9 @@ def scan_src(dirs, actors: Actors | None = None):
         before_prev = None  # and the one before it, for align.sex_copy_of
         for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
-            if t == "Npc" and actors is not None:
-                add_actor(actors, rec)
-            elif t == "Dialogue":
+            if actors is not None:
+                actors.add(rec)
+            if t == "Dialogue":
                 before = before_prev = None
                 cur, kind = str(rec.get("id") or ""), rec.get("dialogue_type")
                 sig = (cur, kind, [])
@@ -599,7 +708,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
           map_path: str | None = None, registry: str | None = None) -> tuple[int, int]:
     copies: set[str] = set()
     en_by_key, en_by_id = read_english(aligned, copies)
-    actors: Actors = {}
+    actors = Actors()
     topics, lines, es_topics, dead = scan_src(src_dirs, actors)
     en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
                         report=True, registry=align.read_topics(registry))

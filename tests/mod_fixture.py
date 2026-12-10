@@ -105,6 +105,13 @@ def header(masters: list[list[Any]], **extra: Any) -> Record:
     return rec
 
 
+# A Scout, so the mod's Scout line k2 has a speaker in the game
+# (tools/links/topic_collisions.py#Actors.witness): in core, and appended
+# to `english()` by the tests that check k2's English links.
+SCOUT: Record = {'type': 'Npc', 'flags': '', 'id': 'scout', 'name': 'Scout', 'script': '',
+                 'race': 'Nord', 'class': 'Scout'}
+
+
 def english() -> list[Record]:
     return [header([], file_type='Esm'),
             script('scr', 'MessageBox "Hello there."', 'PlaceAtPC "thing" 1 1 1'),
@@ -121,7 +128,7 @@ def core() -> dict[str, list[Record]]:
     return {
         '00_Header.json': [header([[f'{MASTER}.esm', 100]])],
         '01_Script.json': [script('scr', 'MessageBox "Hola."', 'PlaceAtPC "thing" 1 1 1')],
-        '02_Npc.json': [npc('bob', 'Bob')],
+        '02_Npc.json': [npc('bob', 'Bob'), SCOUT],
         '04_Dialogue/0000_rumors.json': [topic('rumors', deleted=True)],
         '04_Dialogue/0001_rumores.json': [
             topic('rumores'), info('A2', '', 'Rumor A es.', 'b'),

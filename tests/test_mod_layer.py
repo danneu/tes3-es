@@ -792,6 +792,8 @@ class DialogueOrderTests(Fixture):
         """Core renames `kept` per master: k1 under `guardado`, k2 under
         `conservado`."""
         core = fx.core()
+        # No Scout: no NPC answers both of kept's ids (k2 is a Scout's).
+        core['02_Npc.json'] = [fx.npc('bob', 'Bob')]
         core['04_Dialogue/0002_kept.json'] = [fx.topic('kept', deleted=True)]
         core['04_Dialogue/0003_guardado.json'] = [fx.topic('guardado'),
                                                   fx.info('k1', '', 'Uno.')]
@@ -1612,6 +1614,7 @@ class LearnableTests(Fixture):
                    text=spanish, _topic='kept'),
             fx.own('DialogueInfo', 'n1', {'text': 'The cursed ones.'}, text='Los malditos.',
                    _topic='maldito')])
+        write(self.tree.english(fx.MASTER), json.dumps(fx.english() + [fx.SCOUT]))
         write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
               'Mod\tTopic\tcursed\tmaldito\t\n')
         write(self.tree.aligned('core'), '\t'.join(
@@ -1681,7 +1684,7 @@ class LinkCheckTests(Fixture):
         english = fx.english()
         english[10]['text'] = en_k1
         english[6]['text'] = en_a
-        write(self.tree.english(fx.MASTER), json.dumps(english))
+        write(self.tree.english(fx.MASTER), json.dumps(english + [fx.SCOUT]))
         write(self.tree.place('ed', 'topics'), '# master\tkind\ttopic_en\ttopic_es\tnote\n'
               'Mod\tTopic\tcursed\tmaldito\t\n')
         write(self.tree.aligned('core'), '\t'.join(
@@ -1781,7 +1784,7 @@ class LinkCheckTests(Fixture):
             fx.info('k2', 'k1', 'Dos, rumores.', 'k2F', filters=[fx.pc_sex(0)]),
             fx.info('k2F', 'k2', 'Dos, rumores, ella.', filters=[fx.pc_sex(1)])]
         self.make(records=records, core_files=core)
-        write(self.tree.english(fx.MASTER), json.dumps(english))
+        write(self.tree.english(fx.MASTER), json.dumps(english + [fx.SCOUT]))
         write(self.tree.aligned('core'), '\t'.join(
             ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
              'en_sources', 'es_sources']) + '\n')

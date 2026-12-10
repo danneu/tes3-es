@@ -32,7 +32,8 @@ batch round trip (TOOL-0325). In short:
   * `seed` writes the file from the current tree, splitting today's links by
     the English, and keeps every row and note already written.
   * `prune` deletes from the layer's file the rows `check` reports
-    unreachable or stale, and nothing else (`prunable`).
+    unreachable or stale that no game below the layer needs, and nothing
+    else (`prune_main`).
 """
 
 from __future__ import annotations
@@ -121,6 +122,9 @@ class Row:
     word: str
     note: str
     line: int = 0
+    # The file the row was read from; with `line`, what names the row
+    # across the games that read it (`prune_main`).
+    path: str = field(default="", compare=False)
 
     def key(self) -> tuple[str, str, str, str, str]:
         """What identifies a row: its ids as `engine_fold` keys them, and an
@@ -154,6 +158,7 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
     if not os.path.exists(path):
         return rows
     header = False
+    real = os.path.realpath(path)
     seen: dict[tuple[str, str, str, str, str], int] = {}
     with open(path, encoding="utf-8") as stream:
         for number, raw in enumerate(stream, 1):
@@ -168,7 +173,7 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
             parts = [p.strip() for p in body.split("\t")]
             if len(parts) != len(COLUMNS):
                 raise ValueError(f"{path}:{number}: need " + "<TAB>".join(COLUMNS))
-            row = Row(*parts, line=number)
+            row = Row(*parts, line=number, path=real)
             if row.kind not in kinds:
                 raise ValueError(f"{path}:{number}: kind must be " + ", ".join(kinds))
             if row.kind == DROP and not row.note:
@@ -305,7 +310,7 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side
     speaker compatibility); the words come from the same resolved matches.
     A Topic response naming its own topic is not a link (self-echo).
     """
-    _whole, linked = spanish.link_sets(line.text, line.who)
+    _whole, linked = spanish.link_sets(line.text, line.who, cells=True)
     if line.dialogue_type == "Topic":
         linked.discard(engine_fold(line.topic))
     out: dict[str, set[str]] = {}
@@ -323,7 +328,7 @@ def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Sid
     for its speaker: the whole-word links, which the Spanish owes, and every
     link. `own` are the topics the line's own topic translates, which a
     Topic response names but does not link."""
-    whole, linked = english.link_sets(en_text, line.who)
+    whole, linked = english.link_sets(en_text, *topic_graph.english_who(english, line))
     if line.dialogue_type == "Topic":
         whole -= own
         linked -= own
@@ -553,6 +558,9 @@ class Problem:
                 align.esc(line.text)]
 
 
+NO_RESPONSE = "the speaker has no response on this topic"
+
+
 def why_unreachable(tree: Tree, view: View, topic: str) -> str:
     """Which of the engine's three conditions a declared link fails."""
     spanish = tree.spanish
@@ -567,7 +575,7 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
                      for b, e, t in protect.trie_matches(plain, spanish.trie()))]
     if any(protect.explicit_topic(markers.standard_form(form, spanish.forms),
                                   spanish.trie()) == topic for form in explicit):
-        return "the speaker has no response on this topic"
+        return NO_RESPONSE
     mine = [m for m in raw if m[2] == topic]
     if not mine and topic in spanish.markup():
         return (f"a mod layer's topic links only by its marker (DEC-0720): "
@@ -582,7 +590,7 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
         over = [m[2] for m in kept if m[0] < end and m[1] > beg]
         name = spanish.names.get(over[0], over[0]) if over else "?"
         return f'overshadowed by the longer topic "{name}"'
-    return "the speaker has no response on this topic"
+    return NO_RESPONSE
 
 
 def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
@@ -592,6 +600,12 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     # A topic that links only by its marker has no accident: a marker is
     # written on purpose, and a row naming one is never in use (DEC-0720).
     marked = tree.spanish.markup()
+    # A link row a line's speaker cannot answer, with the first such line:
+    # one row covers a line and its sex copies, and a copy whose speaker
+    # cannot answer the topic is no fault while another copy makes the
+    # link. A copy whose text loses the topic is reported at once: a twin
+    # is held to every link of its male line.
+    unreached: dict[int, Problem] = {}
     for view in tree.views:
         line = view.line
         rows = manifest.for_line(line.id, line.topic, view.sibling)
@@ -610,8 +624,12 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         for topic, row in intent.items():
             manifest.use(row)
             if not tree.links(view, topic):
-                problems.append(Problem("unreachable", view, row.topic, "",
-                                        why_unreachable(tree, view, topic), row))
+                why = why_unreachable(tree, view, topic)
+                problem = Problem("unreachable", view, row.topic, "", why, row)
+                if why == NO_RESPONSE:
+                    unreached.setdefault(id(row), problem)
+                else:
+                    problems.append(problem)
                 continue
             manifest.reached.add(id(row))
             if (view.en_text is not None and not row.note
@@ -677,6 +695,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                 "not-carried", view, names_en.get(en_topic, en_topic), "",
                 f"English link; Spanish {shown_es}: {state}"))
 
+    problems += [p for key, p in unreached.items() if key not in manifest.reached]
     # en rows whose English topic the line still links but the Spanish now
     # carries are unused, hence stale, like any row that excuses nothing.
     for row in manifest.stale():
@@ -1405,7 +1424,7 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
     english, spanish = tree.english, tree.spanish
     en_lines: dict[str, int] = {}
     for line in english_lines(en_files):
-        _w, linked = english.link_sets(line.text, line.who)
+        _w, linked = english.link_sets(line.text, line.who, cells=True)
         if line.dialogue_type == "Topic":
             linked.discard(engine_fold(line.topic))
         for topic in linked:
@@ -1574,7 +1593,7 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
         rid = engine_fold(row.id)
         if rid in moves:
             row = Row(row.kind, moves[rid], row.dialogue, row.topic, row.word, row.note,
-                      row.line)
+                      row.line, row.path)
         elif rid in targets:
             continue
         if row.key() not in seen:
@@ -1656,14 +1675,15 @@ def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Re
     """A merged state as one record list: a DELETED stub of each topic
     record in `erased` (the topics the parent renames, which the learn
     paths read as gone), each live topic's record followed by its live
-    INFOs in order, then every live Script and every live NPC, whose
-    records the speaker test reads (topic_collisions.py#compatible)."""
+    INFOs in order, then every live Script, NPC and creature, whose
+    records the speaker test reads (topic_collisions.py#Actors)."""
     out: list[Record] = [dict(rec, flags="DELETED") for rec in erased]
     for topic in state.topics.values():
         out.append(topic.record)
         out += [line.record for line in topic.order.final()]
     out += [rec for (kind, _rid), (rec, _file) in state.flat.items() if kind == "Script"]
-    out += [rec for (kind, _rid), (rec, _file) in state.flat.items() if kind == "Npc"]
+    out += [rec for (kind, _rid), (rec, _file) in state.flat.items()
+            if kind in ("Npc", "Creature")]
     return out
 
 
@@ -1875,12 +1895,38 @@ def mod_learnable(layer: str) -> list[Learn]:
 
 # --- command line -------------------------------------------------------------
 
+def needed(manifest: Manifest) -> set[tuple[str, int]]:
+    """The rows a checked game needs, by (path, line): each link row some
+    line makes, and each other row something used."""
+    return {(row.path, row.line) for row in manifest.rows
+            if id(row) in (manifest.reached if row.kind == LINK else manifest.used)}
+
+
+def descendants(layer: str) -> list[str]:
+    """The mod layers whose game reads `layer`'s rows, nearest first: every
+    layer below it whose pin holds dialogue (a mod with none leaves its
+    parent's game, `mod_problems`)."""
+    from tools.mods import source as mod_source  # noqa: E402
+    layout = layout_tree()
+    out: list[str] = []
+    for item in layout.layers.values():
+        chain = [a.id for a in layout.ancestry(item.id)]
+        if item.id == layer or layer not in chain or item.mod is None:
+            continue
+        if any(key.split(":", 1)[0] in ("Dialogue", "DialogueInfo")
+               for key in mod_source.pin_of(layout, item.id).records):
+            out.append(item.id)
+    return sorted(out, key=lambda name: len(layout.ancestry(name)))
+
+
 def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[str],
                en: list[str], registry: "Registry | None", log: str | None) -> int:
     """`prune` of one layer: its drop rows that name a deleted parent row
     first (a mod layer's game cannot load with them), then the rows its
-    check proves needless (`prunable`). Prints the deleted rows by kind and
-    every unreachable or stale problem left."""
+    check proves needless (`prunable`) that no game below it needs either
+    (`descendants`, `needed`): a child game reads the parent's rows and can
+    make a link the parent's game cannot. Prints the deleted rows by kind
+    and every unreachable or stale problem left."""
     pruned: list[Pruned] = []
     if is_mod:
         orphans = orphan_drops(layer)
@@ -1891,7 +1937,18 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
         manifest = Manifest(read_map(map_path))
         problems = check_views(load_tree(aligned, src, en, registry), manifest)
         own = manifest.rows
-    picked, left = prune(layer, problems, manifest, own, map_path)
+    picked, left = prunable(problems, manifest, own)
+    kept: dict[str, int] = {}
+    for child in descendants(layer):
+        _found, child_manifest, _own = mod_problems(child)
+        need = needed(child_manifest)
+        still = [p for p in picked if (p.row.path, p.row.line) in need]
+        if still:
+            kept[child] = len(still)
+            print(f"linkmap prune: {len(still)} rows kept: {child}'s game needs them",
+                  file=sys.stderr)
+        picked = [p for p in picked if (p.row.path, p.row.line) not in need]
+    delete_rows(map_path, [p.row for p in picked])
     pruned += picked
     if log:
         write_pruned(log, layer, pruned)
@@ -1904,7 +1961,8 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
             shown.add(problem.message())
             print("linkmap prune: left " + problem.message().removeprefix("linkmap: "))
     print(f"linkmap prune: {len(pruned)} rows deleted from {map_path} ("
-          + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) + f"); {len(shown)} "
+          + ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) + f"); "
+          f"{sum(kept.values())} kept for a game below; {len(shown)} "
           "unreachable or stale problems left", file=sys.stderr)
     return 0
 

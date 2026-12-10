@@ -177,36 +177,37 @@ class SideTest(unittest.TestCase):
 
 
 def npc(nid: str, faction: str = "", rank: int = 0, race: str = "Dark Elf",
-        female: bool = False) -> Record:
-    return {"type": "Npc", "id": nid, "flags": "", "race": race, "class": "Agent",
+        female: bool = False, cls: str = "Agent", script: str = "") -> Record:
+    return {"type": "Npc", "id": nid, "flags": "", "race": race, "class": cls,
             "faction": faction, "npc_flags": "FEMALE" if female else "",
-            "data": {"rank": rank}}
+            "script": script, "data": {"rank": rank}}
 
 
 def filters(speaker_id: str = "", faction: str = "", rank: int = -1,
-            sex: str = "Any") -> dict[str, str]:
+            sex: str = "Any", cls: str = "", cell: str = "") -> dict[str, str]:
     return topic_collisions.speaker({
-        "speaker_id": speaker_id, "speaker_faction": faction,
-        "data": {"speaker_sex": sex, "speaker_rank": rank}})
+        "speaker_id": speaker_id, "speaker_faction": faction, "speaker_class": cls,
+        "speaker_cell": cell, "data": {"speaker_sex": sex, "speaker_rank": rank}})
 
 
 class CompatibleTest(unittest.TestCase):
-    """A named speaker must pass the other side's filters, as the engine
-    tests its NPC record (filter.cpp `Filter::testActor`)."""
+    """The engine's actor test on the game's records (filter.cpp
+    `Filter::testActor`), as `topic_collisions.compatible` applies it."""
 
     def setUp(self) -> None:
-        self.actors: topic_collisions.Actors = {}
+        self.actors = topic_collisions.Actors()
         for rec in (npc("outsider"), npc("member", "T_Mw_JaNattaSyndicate", 3),
-                    npc("woman", female=True)):
-            topic_collisions.add_actor(self.actors, rec)
+                    npc("woman", female=True), npc("savant", cls="Savant"),
+                    {"type": "Creature", "id": "vivec_god", "flags": ""}):
+            self.actors.add(rec)
         self.work = filters(faction="T_Mw_JaNattaSyndicate")
 
     def compatible(self, line: dict[str, str], resp: dict[str, str]) -> bool:
-        return topic_collisions.compatible(line, resp, cells=False, actors=self.actors)
+        return topic_collisions.compatible(line, resp, actors=self.actors)
 
     def test_a_faction_response_is_unreachable_from_a_speaker_outside_it(self) -> None:
         self.assertFalse(self.compatible(filters("outsider"), self.work))
-        # Without the NPC records the empty faction of the line reads as "any".
+        # Without the records the empty faction of the line reads as "any".
         self.assertTrue(topic_collisions.compatible(filters("outsider"), self.work))
 
     def test_a_faction_response_is_reachable_from_a_member(self) -> None:
@@ -216,6 +217,27 @@ class CompatibleTest(unittest.TestCase):
         for rank, reachable in ((2, True), (3, True), (4, False)):
             resp = filters(faction="T_Mw_JaNattaSyndicate", rank=rank)
             self.assertEqual(self.compatible(filters("member"), resp), reachable, rank)
+
+    def test_a_speaker_a_script_can_raise_passes_every_rank(self) -> None:
+        """RaiseRank can lift an NPC's rank in game: on itself through its
+        script or a result it says, or by id from any script."""
+        resp = filters(faction="T_Mw_JaNattaSyndicate", rank=9)
+        for raising in ({"type": "Script", "id": "s", "flags": "", "text": "RaiseRank"},
+                        {"type": "Script", "id": "t", "flags": "",
+                         "text": '"member"->RaiseRank ; promoted'},
+                        {"type": "DialogueInfo", "id": "i", "flags": "",
+                         "speaker_id": "member", "script_text": "RaiseRank"}):
+            actors = topic_collisions.Actors()
+            actors.add(npc("member", "T_Mw_JaNattaSyndicate", 3, script="s"))
+            self.assertFalse(topic_collisions.compatible(filters("member"), resp,
+                                                         actors=actors))
+            actors.add(raising)
+            self.assertTrue(topic_collisions.compatible(filters("member"), resp,
+                                                        actors=actors), raising)
+
+    def test_pcraiserank_and_a_comment_raise_no_one(self) -> None:
+        self.assertEqual(topic_collisions.raise_targets(
+            "PCRaiseRank\n; RaiseRank\n\"x\"->PCRaiseRank"), ([], False))
 
     def test_the_test_runs_both_ways(self) -> None:
         """A line filtered by faction alone and a response by speaker alone."""
@@ -228,17 +250,30 @@ class CompatibleTest(unittest.TestCase):
         self.assertFalse(self.compatible(filters("woman"), filters(sex="Male")))
         self.assertTrue(self.compatible(filters("woman"), filters(sex="Female")))
 
-    def test_a_speaker_with_no_npc_record_stays_any(self) -> None:
-        """A creature passes the faction filter in the engine; an unknown id
-        cannot be decided."""
-        self.assertTrue(self.compatible(filters("mudcrab"), self.work))
-        self.assertTrue(self.compatible(filters(), self.work))
+    def test_a_creature_matches_only_its_own_id(self) -> None:
+        """A creature is offered only the responses that name it, and never
+        says a line that names no speaker."""
+        god = filters("vivec_god")
+        self.assertFalse(self.compatible(filters(cls="Savant"), god))
+        self.assertFalse(self.compatible(filters(), god))
+        self.assertFalse(self.compatible(god, filters()))
+        self.assertTrue(self.compatible(god, filters("vivec_god")))
+
+    def test_a_line_with_no_speaker_needs_an_npc_passing_both(self) -> None:
+        """No NPC is both a Savant and a Ja-Natta member: no witness."""
+        self.assertFalse(self.compatible(filters(cls="Savant"), self.work))
+        self.assertTrue(self.compatible(filters(cls="Agent"), self.work))
+        self.assertTrue(self.compatible(filters(cls="Savant"), filters()))
+        self.assertFalse(self.compatible(filters(cls="Savant"), filters(sex="Female")))
+
+    def test_an_unknown_speaker_stays_any(self) -> None:
+        self.assertTrue(self.compatible(filters("nobody_known"), self.work))
 
     def test_a_later_record_replaces_and_a_deleted_one_removes(self) -> None:
-        topic_collisions.add_actor(self.actors, npc("outsider", "T_Mw_JaNattaSyndicate"))
+        self.actors.add(npc("outsider", "T_Mw_JaNattaSyndicate"))
         self.assertTrue(self.compatible(filters("outsider"), self.work))
-        topic_collisions.add_actor(self.actors, dict(npc("outsider"), flags="DELETED"))
-        self.assertNotIn("outsider", self.actors)
+        self.actors.add(dict(npc("outsider"), flags="DELETED"))
+        self.assertNotIn("outsider", self.actors.npcs)
 
     def test_the_side_reads_npc_records_from_its_files(self) -> None:
         """`scan_spanish_files` fills `Side.actors`, and `link_sets` uses it."""
@@ -252,6 +287,27 @@ class CompatibleTest(unittest.TestCase):
         self.assertEqual(side.link_sets(text, filters("member"))[1], {"trabajo"})
         waiting = side.answered_by(side.responses)
         self.assertEqual(waiting.link_sets(text, filters("outsider"))[1], set())
+
+    def test_the_english_side_compares_the_english_lines_own_cell(self) -> None:
+        """The Spanish line names its cell in Spanish; its English line's
+        cell decides against English responses gated to a cell."""
+        records = [npc("member", "T_Mw_JaNattaSyndicate"),
+                   *topic("business", "Topic", dict(info("b1", "Topic", "Business."),
+                                                    speaker_cell="Balmora")),
+                   *topic("Greeting 1", "Greeting", dict(
+                       info("g1", "Greeting", "Business is slow."),
+                       speaker_cell="Mournhold"))]
+        english = topic_graph.scan_english_files([records], structural=False)[0]
+        spanish_line = topic_graph.Line(dict(info("g1", "Greeting", "Los negocios."),
+                                             speaker_cell="Mournhold, Gran Bazar"),
+                                        "Greeting 1")
+        who, cells = topic_graph.english_who(english, spanish_line)
+        self.assertEqual((who["speaker_cell"], cells), ("mournhold", True))
+        self.assertEqual(english.link_sets("Business is slow.", who, cells)[1], set())
+        self.assertEqual(english.link_sets("Business is slow.", spanish_line.who)[1],
+                         {"business"})
+        unknown = topic_graph.Line(info("g9", "Greeting", "x"), "Greeting 1")
+        self.assertEqual(topic_graph.english_who(english, unknown)[1], False)
 
 
 class TopicPairingTest(unittest.TestCase):

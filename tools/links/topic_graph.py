@@ -46,12 +46,11 @@ Two rules narrow a raw walk to a link that matters:
   * speaker compatibility. A topic only links for a speaker who has a
     response on it, so a walk hit is kept only when the line's speaker
     filters are compatible with at least one response of that topic. The
-    rule is `topic_collisions.compatible`: field by field over speaker_id,
-    race, class, faction and sex, compatible when either side is empty or
-    the two are equal, and a speaker id with an NPC record (`Side.actors`)
-    must pass the other side's filters. The cell is left out
-    (`cells=False`): these filters are engine data, not translated, so the
-    same filters decide on both sides, but cell names are translated.
+    rule is `topic_collisions.compatible`, over the side's own speakers
+    (`Side.actors`): field by field, then the engine's actor test on the
+    records. Each side compares cells in its own language: the Spanish
+    line's against the Spanish responses, and on the English side the
+    English line's own cell (`english_who`).
   * self-echo. A Topic response that names its own topic is not a link: the
     player clicked that topic to hear the line (as `link_marks.py` has it).
 
@@ -170,7 +169,11 @@ class Side:
         self.keywords: dict[str, str] = {}
         # The game's NPC records, by speaker id, which the speaker test reads
         # (topic_collisions.py#compatible); filled by the scans.
-        self.actors: topic_collisions.Actors = {}
+        self.actors = topic_collisions.Actors()
+        # INFO id (engine_fold) -> its speaker_cell filter, lowercased, for
+        # an id with one: the English side's own cells (`cell_of`).
+        self.cells: dict[str, str] = {}
+        self._cell_clash: set[str] = set()
 
     def add_topic(self, tid: str) -> None:
         key = engine_fold(tid)
@@ -208,7 +211,26 @@ class Side:
         (`protect.hyperlinks`)."""
         return protect.hyperlinks(text, self.trie(), self.forms)
 
-    def link_sets(self, text: str, who: Speaker) -> tuple[set[str], set[str]]:
+    def note_cell(self, rec: Record) -> None:
+        """Remember one INFO's cell filter (`cell_of`)."""
+        key = engine_fold(str(rec.get("id") or ""))
+        cell = topic_collisions.speaker(rec)["speaker_cell"]
+        if key in self._cell_clash:
+            return
+        if self.cells.setdefault(key, cell) != cell:
+            self._cell_clash.add(key)
+            del self.cells[key]
+
+    def cell_of(self, *ids: str) -> str | None:
+        """The cell filter of the first of `ids` this side holds one INFO
+        of, None when it holds none."""
+        for iid in ids:
+            if iid and engine_fold(iid) in self.cells:
+                return self.cells[engine_fold(iid)]
+        return None
+
+    def link_sets(self, text: str, who: Speaker, cells: bool = False
+                  ) -> tuple[set[str], set[str]]:
         """(whole-word links, all engine links) for one speaker's line.
 
         Both graph directions need both views of the same keyword walk. Build
@@ -219,16 +241,17 @@ class Side:
         if not text:
             return set(), set()
         found = self.matches(text)
-        signature = tuple(who[field] for field in topic_collisions.FILTER_FIELDS)
+        signature = tuple(who[field] for field in topic_collisions.FILTER_FIELDS) + (
+            "cells" if cells else "",)
         all_hits: set[str] = set()
         for _beg, _end, phrase in found:
             key = (phrase, signature)
             compatible = self._compatible.get(key)
             if compatible is None:
-                # Cell-blind (cells=False): one line's filters test both
-                # languages, and cell names are translated.
+                # Cell-blind unless `cells`: a caller whose line names its
+                # cell in another language than the responses passes False.
                 compatible = any(topic_collisions.compatible(
-                    who, response, cells=False, actors=self.actors)
+                    who, response, cells=cells, actors=self.actors)
                     for response in self.responses.get(phrase, ()))
                 self._compatible[key] = compatible
             if compatible:
@@ -237,6 +260,17 @@ class Side:
                       protect.whole_word_only(text, found)
                       if phrase in all_hits}
         return whole_hits, all_hits
+
+
+def english_who(english: Side, line: Line) -> tuple[Speaker, bool]:
+    """A Spanish line's filters as its English line has them, and whether
+    the cell can be compared: the English INFO's own cell, which names it
+    in the English responses' language (`Side.cell_of`, by the line's id,
+    else the line it copies). With no such INFO the cell is left out."""
+    cell = english.cell_of(line.id, line.copy_of)
+    if cell is None:
+        return line.who, False
+    return dict(line.who, speaker_cell=cell), True
 
 
 def scan_english(en_paths: list[str], structural: bool = True) -> tuple[
@@ -263,9 +297,8 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
         sig: align.Topic | None = None
         for rec in records:
             t = rec.get("type")
-            if t == "Npc":
-                topic_collisions.add_actor(side.actors, rec)
-            elif t == "Dialogue":
+            side.actors.add(rec)
+            if t == "Dialogue":
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
                 sig = (current, kind, [])
@@ -278,6 +311,7 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
                 if align.deleted(rec):
                     continue
                 iid = str(rec.get("id") or "").lower()
+                side.note_cell(rec)
                 if sig is not None:
                     sig[2].append((iid, align.info_sig(rec) if structural else "",
                                    str(rec.get("speaker_id") or ""),
@@ -305,12 +339,18 @@ def spanish_dialogue_files(src_dirs: list[str]) -> list[str]:
     return paths
 
 
+# The split record files the speaker test reads besides the dialogue
+# (topic_collisions.py#Actors): the speakers, and the scripts that can
+# raise one in rank.
+ACTOR_FILES = ("_Npc.json", "_Creature.json", "_Script.json")
+
+
 def actor_files(src_dirs: list[str]) -> list[str]:
-    """The split NPC files of `src_dirs` (`NN_Npc.json`), whose records the
-    speaker test reads (topic_collisions.py#compatible)."""
+    """The split NPC, creature and script files of `src_dirs`
+    (`ACTOR_FILES`)."""
     return [os.path.join(directory, name) for directory in src_dirs
             for name in sorted(os.listdir(directory))
-            if name.endswith("_Npc.json") and os.path.isfile(os.path.join(directory, name))]
+            if name.endswith(ACTOR_FILES) and os.path.isfile(os.path.join(directory, name))]
 
 
 def scan_spanish(src_dirs: list[str], structural: bool = True
@@ -350,9 +390,8 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
         before_prev: Record | None = None  # and the one before it
         for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
-            if t == "Npc":
-                topic_collisions.add_actor(side.actors, rec)
-            elif t == "Dialogue":
+            side.actors.add(rec)
+            if t == "Dialogue":
                 before = before_prev = None
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
@@ -450,8 +489,8 @@ def compare(line: Line, en_text: str, english: Side, spanish: Side,
     own_en = {engine_fold(n) for n in en_of.get(own_es, [own_es])}
     echo = line.dialogue_type == "Topic"
 
-    en_ref, en_all = english.link_sets(en_text, line.who)
-    es_ref, es_all = spanish.link_sets(line.text, line.who)
+    en_ref, en_all = english.link_sets(en_text, *english_who(english, line))
+    es_ref, es_all = spanish.link_sets(line.text, line.who, cells=True)
     if echo:
         en_ref -= own_en
         en_all -= own_en
