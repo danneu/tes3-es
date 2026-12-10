@@ -22267,6 +22267,88 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "azras-crossing.place",
+      "english": {
+        "canonical": "Azra's Crossing",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A town of the High Rock kingdom of The Crossing (TD Books T_BkFaction_FightersGuildHR and T_BkFaction_MagesGuildHR: \"the towns of Azra's Crossing and Wyl Neidre\"; the signposts T_Bre_Set_SignWayAzrasCross_01, _02 and T_Rga_Set_SignWayAzrasCross_01)."
+      },
+      "spanish": {
+        "preferred": "Cruce de Azra",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Azra's Crossing"
+        ],
+        "forward_spanish_forms": [
+          "Cruce de Azra"
+        ]
+      },
+      "rationale": "DEC-0769: \"Crossing\" is a generic word apart from the proper part \"Azra\", a person's name, so it is translated around it, as a settlement's is. Same form as brina-cross.place (\"Cruce de Brina\"), TR's \"Cruce de Maar-Bani\" and TD's \"El Cruce\" for The Crossing. The names.tsv row and both guild books already say \"Cruce de Azra\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Azra's Crossing",
+          "reason": "keeps a separate generic word in English, against DEC-0769 and the Brina Cross and Maar-Bani precedents"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "four-towers.place",
+      "english": {
+        "canonical": "Four Towers",
+        "aliases": [],
+        "inflections": [],
+        "sense": "A Colovian fortress of four named towers (Venhir, Marus, Infrid, Sten) in Project Tamriel's Kvatch Expansion, listed under wilderness, not settlements; in TD only on the Cyrodiil signposts T_Com_SetCyr_SignWay4Towers_03, T_Com_SetCyr_SignWayFourTow_01 and _02."
+      },
+      "spanish": {
+        "preferred": "Cuatro Torres",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Four Towers"
+        ],
+        "forward_spanish_forms": [
+          "Cuatro Torres"
+        ]
+      },
+      "rationale": "DEC-0769: a name made only of plain describing words, with no proper part, is translated whole, as TR's cell \"Ebon Tower\" is \"Torre de Ébano\". Each tower's cell takes the pattern of TR's \"Torre de Ébano, Torre de Akatosh\" when it ships (\"Cuatro Torres, Torre de Venhir\"). The names.tsv row already says \"Cuatro Torres\".",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "Four Towers",
+          "reason": "a describing place name kept in English, against DEC-0769; it is a fortress, not a settlement"
+        }
+      ],
+      "decision_refs": [
+        "DEC-0769"
+      ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }
