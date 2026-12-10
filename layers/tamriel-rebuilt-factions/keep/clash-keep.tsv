@@ -10,7 +10,7 @@
 # (`-` for none). pin is the fingerprint of both layers' changes to the
 # record, as the check prints it; a change to either leaves the row stale.
 # layer	record	also	pin	note
-pfp	Book:bk_brownbook426	-	a0defe804cf3ed88	TR_Factions rewrites the book for all Telvannis councilors; PfP's layout and Mouth-name fixes to the Vvardenfell text are dropped in English too
+pfp	Book:bk_brownbook426	-	a0defe804cf3ed88	TR_Factions rewrites the book for all Telvanni councilors and already carries PfP's centering, Mouth names and "representatives"; only PfP's "abridgments" spelling is lost, as in English
 pfp	Book:bk_charterfg	-	fb61b871ba9cfd9c	TR_Factions adds the mainland chapters; PfP's only change is two English wording fixes
 pfp	Book:bk_chartermg	-	6da1a11644717bf1	TR_Factions adds the mainland chapters; PfP's only change is an English wording fix
 pfp	Book:bk_yellowbook426	-	bf4508d8f42dd51c	TR_Factions adds the mainland councilors and events; PfP's layout fix and its added introduction are dropped in English too
@@ -24,5 +24,5 @@ pfp	DialogueInfo:quinta prueba:28005266921576122606	-	9b83c6d7180b532c	TR_Factio
 pfp	DialogueInfo:quinta prueba:28489239331556417029	-	bdf6f841140251f1	TR_Factions rewrites the text for the mainland tribes; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter and its double-space fix in English too
 pfp	DialogueInfo:quinta prueba:6591144992537117246	-	8e83bc90e954fa0f	TR_Factions rewrites the text for the mainland tribes; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's C3_DestroyDagoth < 50 filter in English too
 pfp	DialogueInfo:reunirte con el archicanónigo:1954025441860514168	-	2dfa6d3dbbdfbbc9	PfP's only change is a double space in the English text; TR_Factions rewrites the text for the mainland tribes
-pfp	Faction:temple	-	d16e7fb91b7793f8	TR_Factions raises the rank reputations; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's Willpower favored attribute and Clan Aundae reaction in English too
+pfp	Faction:temple	-	d16e7fb91b7793f8	TR_Factions raises the rank reputations and keeps PfP's Clan Aundae reaction; loaded after Patch for Purists.esm, it drops PfP's Willpower favored attribute in English too, and TR's T_Mw_Temple uses the vanilla attributes as well (owner, 2026-12-10: keep TR's)
 pfp	Faction:thieves guild	-	d5db7823cff8d98d	TR_Factions raises the rank reputations; TR_Factions.esp, loaded after Patch for Purists.esm, drops PfP's Speed favored attribute in English too
