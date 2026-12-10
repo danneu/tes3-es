@@ -247,7 +247,8 @@ class CacheTests(CacheFixture):
         self.assertEqual(cache.SPAWNS[cache.base('pfp:spell')], cache.SPAWNS['spell'])
         self.assertIn('tes3conv', cache.SPAWNS[cache.base('pfp:mod-source')])
 
-    def test_the_unit_tests_run_untraced_and_never_reused(self) -> None:
+    def test_the_unit_tests_run_untraced(self) -> None:
+        # Their key is declared instead (UnitReuseTests).
         jobs = runner.jobs_for({}, ['python3', '-m', 'unittest'])
         self.assertEqual([job.name for job in jobs], [runner.UNIT])
         self.assertFalse(jobs[0].traced)
@@ -503,6 +504,132 @@ class RecipeProgramTests(unittest.TestCase):
                 ['echo done; set -e'], ['python3 scripts/x.py']]
         self.assertEqual(self.programs(body, {'layout': 'python3 -m tools.layout'}),
                          {'rsync', 'python3', 'python3 outside tools'})
+
+
+class UnitReuseTests(CacheFixture):
+    """TOOL-0790: a passing unit-test result is reused under its declared
+    key by `--reuse` alone; a failing one never is."""
+
+    TESTS = ('import pathlib; pathlib.Path("tmp/units.log").open("a").write("ran\\n"); '
+             'print("Ran 1 test")')
+
+    def setUp(self) -> None:
+        super().setUp()
+        write(self.root / 'tools' / 'driver.cpp', 'int main() {}\n')
+
+    def units(self, reuse: bool = True, exit_code: int = 0) -> JsonObject:
+        self.runs += 1
+        out = self.root / 'receipts' / f'run{self.runs}'
+        script = self.TESTS + (f'; raise SystemExit({exit_code})' if exit_code else '')
+        with contextlib.redirect_stdout(io.StringIO()):
+            return runner.execute(self.tree, 'core', out, self.commands(),
+                                  [sys.executable, '-c', script], reuse=reuse)
+
+    def ran(self) -> int:
+        return (self.root / 'tmp' / 'units.log').read_text().count('ran')
+
+    def test_a_passing_run_is_reused_and_names_its_receipt(self) -> None:
+        first = self.units()
+        self.assertEqual(first['unit_tests']['stored'], True)
+        second = self.units()
+        row = second['unit_tests']
+        self.assertEqual((row['reused_from'], row['cache']), ('run1', 'hit'))
+        self.assertTrue(row['passed'])
+        self.assertTrue(second['passed'])
+        self.assertEqual(self.ran(), 1)
+        self.assertNotIn('seconds', row)
+        self.assertEqual((self.root / 'receipts/run2/unit-tests.stdout.log').read_text(),
+                         'Ran 1 test\n')
+        # A ratchet refuses it, as it refuses a reused check.
+        self.assertEqual(runner.reused(second), 2)
+
+    def test_a_tool_file_of_any_suffix_misses(self) -> None:
+        self.units()
+        write(self.root / 'tools' / 'driver.cpp', 'int main() { return 0; }\n')
+        row = self.units()['unit_tests']
+        self.assertIsNone(row['reused_from'])
+        self.assertEqual(row['cache'], 'declared inputs changed: files/tools/driver.cpp')
+        self.assertEqual(self.ran(), 2)
+
+    def test_a_new_test_file_misses(self) -> None:
+        self.units()
+        write(self.root / 'tests' / 'test_new.py', '')
+        self.assertEqual(self.units()['unit_tests']['cache'],
+                         'declared inputs changed: files/tests/test_new.py')
+
+    def test_a_full_run_always_executes_them(self) -> None:
+        self.units()
+        row = self.units(reuse=False)['unit_tests']
+        self.assertIsNone(row['reused_from'])
+        self.assertNotIn('cache', row)
+        self.assertEqual(self.ran(), 2)
+
+    def test_a_failing_run_is_never_reused_and_drops_the_entry(self) -> None:
+        self.units()
+        failed = self.units(exit_code=1)
+        self.assertFalse(failed['unit_tests']['passed'])
+        self.assertFalse(failed['passed'])
+        self.assertFalse(cache.entry_path(runner.cache_dir(self.tree, 'core'),
+                                          runner.UNIT).exists())
+        self.assertEqual(self.units()['unit_tests']['cache'], 'no entry')
+        self.assertEqual(self.ran(), 3)
+
+    def test_a_changed_fingerprint_misses(self) -> None:
+        self.units()
+        with patch.object(runner, 'fingerprint', lambda *_a: {'python': 'other'}):
+            self.assertEqual(self.units()['unit_tests']['cache'], 'outside inputs changed')
+
+
+class UnitKeyTests(unittest.TestCase):
+    """The real files the unit tests' key holds (cache.py#UNIT_PATHS,
+    cache.py#layer_files) are there to read."""
+
+    def test_every_key_path_names_a_tracked_file(self) -> None:
+        listed = cache.unit_files(ROOT, dict(os.environ))
+        for spec in cache.UNIT_PATHS:
+            with self.subTest(spec=spec):
+                self.assertTrue(any(p == spec or p.startswith(spec + '/') for p in listed),
+                                spec)
+
+    def test_the_real_layer_files_a_test_reads_are_there(self) -> None:
+        from tools.layout import tree
+        from tools.mods import guard
+        layout, core = tree(), tree().root_id
+        found = cache.unit_inputs(ROOT, dict(os.environ))['layer files']
+        self.assertIsInstance(found, dict)
+        present = {path for path, digest in found.items() if digest is not None}
+        for path in (layout.place(core, 'buttons'), layout.place(core, 'leeme'),
+                     layout.place(core, 'nexus') / 'description.bbcode',
+                     layout.place(core, 'font').with_suffix('.ttf'),
+                     layout.place(core, 'ratchet'), layout.place(core, 'deviations')):
+            with self.subTest(path=path):
+                self.assertIn(str(path.relative_to(layout.root)), present)
+        self.assertTrue(any(path.endswith(guard.MENU) for path in present))
+        self.assertTrue(any(path.endswith('.dds') for path in present))
+
+    def test_new_button_art_changes_the_key(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            layout = build(root, Declared('core'))
+            before = cache.unit_inputs(root, dict(os.environ))['layer files']
+            write(layout.place('core', 'assets') / 'Textures' / 'menu_new.dds', 'x')
+            after = cache.unit_inputs(root, dict(os.environ))['layer files']
+        self.assertEqual(set(after) - set(before),
+                         {str(Path(layout.place('core', 'assets') / 'Textures' / 'menu_new.dds')
+                              .relative_to(root))})
+
+    def test_the_link_oracle_inputs_count_a_local_engine_edit(self) -> None:
+        from tools.links import link_oracle
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in link_oracle.ENGINE_SOURCES + link_oracle.ENGINE_HEADERS:
+                write(root / link_oracle.REFERENCE / name, 'x\n')
+            before = cache.oracle_inputs(root)
+            if before is None:
+                self.skipTest('no C++ compiler on PATH')
+            write(root / link_oracle.REFERENCE / link_oracle.ENGINE_SOURCES[0], 'y\n')
+            self.assertNotEqual(cache.oracle_inputs(root), before)
+        self.assertIsNone(cache.oracle_inputs(Path('/nonexistent')))
 
 
 if __name__ == '__main__':

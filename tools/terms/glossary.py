@@ -13,7 +13,9 @@ The term exceptions live in the `exceptions` array of each term of a
 layer's term collection, not in a TSV, but they keep the policy
 every other exception file of the tree keeps (see `tools/tree/keeps.py`): a row
 names what it excuses, and a row that excuses nothing is stale. `check`
-prints one line per stale row and exits 1.
+prints one line per stale row and exits 1. On the root layer it also fails
+when the legacy term ledger and the live terms disagree
+(tools/terms/ledger.py).
 
 A term's sense rules (`matching.excluded_english`, `matching.names_only`)
 excuse a whole class of lines where an exception names one record (the
@@ -1089,6 +1091,12 @@ def check(aligned: str | None = None, explain: bool = False,
         widths = load_widths(store.layout, rows)
         rows += l10n_rows(store.layout, {row["layer"] for row in rows})
         report = analyze(store, rows, widths, masters)
+        if store.layout.layer(layer).id == store.layout.root_id:
+            from tools.terms import ledger
+            found = ledger.check(store.layout, {key: term.definition
+                                                for key, term in store.resolve().items()})
+            if found:
+                raise ValueError("; ".join(found))
     if machine:
         print(json.dumps(asdict(report), ensure_ascii=False, indent=2))
     else:

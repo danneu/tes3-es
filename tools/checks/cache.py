@@ -24,6 +24,15 @@ release runs the full `just check`, where every check executes, and
 (tools/checks/runner.py#reused), TOOL-0440. A gap in this invariant can
 pass a commit, but not a release or a ratchet change.
 
+The unit tests are the one job whose key is declared, not traced: they run
+git in throwaway repositories and child processes no trace sees, and a test
+reads fixtures, not the real tree (TOOL-0523). Their key (`unit_inputs`)
+holds the code, the tests, the recipes and the real files a
+test still reads on purpose; a passing run with an unchanged key is reused
+by `--reuse` alone, and a failing one drops the entry (TOOL-0790). A test
+that reads a real file the key misses can pass a commit on reuse, not a
+release.
+
 What a check read comes from `tools/checks/trace.py`, recorded while the
 check really runs, never from a hand-kept list. A trace that cannot vouch
 for a run (a process that left no record, a program outside `SPAWNS`, a
@@ -41,9 +50,11 @@ environment (any doc edit or terminal variable would miss everything);
 tracing in a separate study run (its inputs could differ from the run
 reused); trusting stored metrics (a parser change would keep stale
 numbers); an age limit on reuse (the key re-checks everything, so a limit
-would hide a missing input instead of finding it); reusing the unit tests
-(they run git in throwaway repositories and child processes no trace
-sees); never reusing the build and a mod layer's checks by name (TOOL-0522:
+would hide a missing input instead of finding it); never reusing the unit
+tests (TOOL-0688; they ended last in most runs, and a declared key matched
+in about half the warm ones, TOOL-0790); tracing the unit tests (a test's
+programs and throwaway repositories leave reads no trace sees); never
+reusing the build and a mod layer's checks by name (TOOL-0522:
 declaring their programs' inputs and outputs is cheap); comparing outputs by modified time (a replacement can keep its
 time; only content tells). Known gaps, accepted because a release's full run
 bounds them (TOOL-0440): a key holds the runner's environment, not the one a recipe
@@ -356,6 +367,8 @@ def declared(name: str, root: Path, env: dict[str, str],
              command: list[str] | None = None) -> dict[str, Any]:
     """The inputs of the programs a check starts that no trace sees;
     `command` is the check's, which names the layer a build packs."""
+    if name == UNIT:
+        return unit_inputs(root, env)
     if name == 'build':
         # The `bsa` recipe's rsync copies the assets `git ls-files` lists
         # (justfile#bsa) into the archive; the rest of the build's programs
@@ -439,6 +452,123 @@ def videos(root: Path, env: dict[str, str], layer: str | None) -> dict[str, Any]
     hashes = Hashes(root)
     named = sorted({line.video for line in lines if line.video})
     return {'videos': {n: hashes.file(os.path.join(data, 'Video', n)) for n in named}}
+
+
+# The unit tests' job (tools/checks/runner.py#UNIT). No trace records what
+# they read (the module docstring says why), so their key is declared here
+# (TOOL-0790): every tracked file `UNIT_PATHS` names, of any suffix, the
+# real layer files a test still reads on purpose (`layer_files`), and the
+# link-oracle driver's inputs (`oracle_inputs`); the runner's fingerprint,
+# the environment and the programs (`programs`) join it as they join every
+# key. Any other test reads fixtures, not the real tree (TOOL-0523).
+UNIT = 'unit-tests'
+UNIT_PATHS: tuple[str, ...] = (
+    'tools', 'tests', '.claude/workflows', 'justfile', 'flake.nix', 'flake.lock',
+    # tests/test_checks.py: the doc of each check; its snapshot tests copy
+    # the ignore rules.
+    'docs/checks.md', '.gitignore',
+    # tests/test_cel_files.py and tests/test_phrase_forms.py: frozen
+    # evidence of the engine's own files.
+    'docs/research/2-cel-cell-names/experiments/f3-smoke',
+    'docs/evidence/243/20261016-smoke',
+)
+# The programs from PATH a test starts beyond `PROGRAMS` (a traced study
+# run of the suite saw them; the rest were a test's own stand-ins).
+UNIT_PROGRAMS: tuple[str, ...] = ('ffmpeg', 'magick', 'node')
+
+
+def unit_files(root: Path, env: dict[str, str]) -> list[str]:
+    """The repository files `UNIT_PATHS` names: git's list of them (in a
+    snapshot, of the tree the run checks), or the files they match outside
+    a git checkout (`walked`)."""
+    try:
+        out = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-z', '--',
+                              *UNIT_PATHS], cwd=root, env=env, stdout=subprocess.PIPE,
+                             stderr=subprocess.DEVNULL, check=True).stdout
+        found = out.decode('utf-8', 'surrogateescape').split('\0')
+    except (OSError, subprocess.CalledProcessError):
+        found = walked(root)
+    return sorted({p for p in found if p})
+
+
+def walked(root: Path) -> list[str]:
+    """Every file `UNIT_PATHS` matches, but byte code, by relative path."""
+    found: list[str] = []
+    for spec in UNIT_PATHS:
+        for match in sorted(root.glob(spec)):
+            if match.is_file():
+                found.append(relative(root, str(match)))
+            for folder, dirs, names in os.walk(match):
+                dirs[:] = [d for d in dirs if d != '__pycache__']
+                found += [relative(root, os.path.join(folder, name)) for name in names]
+    return found
+
+
+def layer_files(root: Path) -> list[str]:
+    """The real layer files the unit tests read on purpose, by relative
+    path, as the layout places them; each with the test that reads it."""
+    from tools.build import buttons  # the layout imports much this module never needs
+    from tools.layout import DECLARATION, Tree
+    from tools.mods import guard
+    layout = Tree(root)
+    core = layout.root_id
+    found: list[Path] = []
+    for layer in layout.ordered():
+        # The layout itself, which `tools/layout.py#tree` reads in most
+        # tests; tests/test_check_esm_reverts.py: the live DEV ids.
+        found += [layer.home / DECLARATION, layout.place(layer.id, 'deviations'),
+                  # tests/test_playtest.py: a TR warning script puts its
+                  # `.omwscripts` in the profile.
+                  layout.place(layer.id, 'assets') / guard.MENU]
+    # tests/test_checks.py: the twins rows of the ratchet.
+    found.append(layout.place(core, 'ratchet'))
+    # tests/test_buttons.py: the table against the button art it draws.
+    textures = layout.place(core, 'assets') / 'Textures'
+    found += [layout.place(core, 'buttons'),
+              *(textures / name for name in buttons.unlisted(textures, []))]
+    # tests/test_playtest.py: the font line the install notes spell.
+    found += [layout.place(core, 'leeme'), layout.place(core, 'nexus') / 'description.bbcode']
+    # tests/test_bookart.py: the font a label is measured in.
+    found.append(layout.place(core, 'font').with_suffix('.ttf'))
+    return sorted({relative(root, str(path)) for path in found})
+
+
+def oracle_inputs(root: Path) -> str | None:
+    """The digest the link-oracle driver is built under
+    (tools/links/link_oracle.py#inputs): the compiler, the driver's source
+    and the engine files it compiles from the OpenMW reference, local
+    edits included. None without the reference or a compiler."""
+    from tools.links import link_oracle  # the layout imports much this module never needs
+    try:
+        return link_oracle.inputs(root)
+    except (link_oracle.OracleError, OSError):
+        return None
+
+
+def unit_inputs(root: Path, env: dict[str, str]) -> dict[str, Any]:
+    """The unit tests' declared inputs: each file of `unit_files` and of
+    `layer_files` by content, a missing one as None, and the link-oracle's
+    inputs."""
+    hashes = Hashes(root)
+    try:
+        real: list[str] | str = layer_files(root)
+    except (OSError, ValueError) as error:
+        real = f'unreadable: {error}'
+    path = env.get('PATH')
+    return {'files': {p: hashes.file(p) for p in unit_files(root, env)},
+            'layer files': real if isinstance(real, str)
+            else {p: hashes.file(p) for p in real},
+            'link-oracle': oracle_inputs(root),
+            'programs': {name: program(shutil.which(name, path=path)) for name in UNIT_PROGRAMS}}
+
+
+def first_difference(old: Any, new: Any, at: str = '') -> str:
+    """The first key path at which two declared samples differ."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        for name in sorted(old.keys() | new.keys(), key=str):
+            if old.get(name) != new.get(name):
+                return first_difference(old.get(name), new.get(name), f'{at}/{name}')
+    return at.lstrip('/') or 'the whole'
 
 
 # The asset folders the `bsa` recipe lists (justfile#bsa).
@@ -724,7 +854,8 @@ def holds(cache: Path, name: str, command: list[str], fingerprint: JsonObject,
             return None, f'status changed: {path}'
     now = sampled(name, root, env, command)
     if entry.get('declared') != now['declared']:
-        return None, 'declared inputs changed'
+        return None, ('declared inputs changed: '
+                      + first_difference(entry.get('declared'), now['declared']))
     for program, value in now['programs'].items():
         if entry.get('programs', {}).get(program) != value:
             return None, f'program changed: {program}'

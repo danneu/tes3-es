@@ -62,7 +62,11 @@ says where to go.
   bundle = false` and the layers below) is checked by `just check <head>`
   (TOOL-0647).
 - **Unit tests** run first in every `just check`
-  (`tools/checks/unit_tests.py`); they are not a check name.
+  (`tools/checks/unit_tests.py`); they are not a check name. A
+  `just check-quick` reuses their last pass while their declared key
+  holds (`tools/checks/cache.py#unit_inputs`); the receipt's `unit_tests`
+  row then names the run in `reused_from`. A test reads fixtures: a rule
+  on a real table belongs in a check (TOOL-0523, TOOL-0790).
 
 Each entry lists: **Guards** (what it protects), **Report** (beyond the
 logs), **Fix** (the tool for a real finding), **Keep** (how to accept one)
@@ -93,7 +97,9 @@ and **Rule** (the log entry that holds the why).
   Spanish with another English name of the layer or its ancestors, in one
   family, is a name issue (`tools/terms/glossary.py#shared_spanish`).
   A term's `matching.wrong_spanish_forms` ("la factor") fails where its
-  English matches, though the text holds an accepted form.
+  English matches, though the text holds an accepted form. On the root
+  layer, the legacy term ledger must still match its archive and name live
+  terms that keep each row's English and note (`tools/terms/ledger.py`).
 - Report: `just lint <layer> --explain` prints why each finding fires; on a
   mod layer, `python3 -m tools.terms.glossary check --layer <layer> --explain`.
 - Fix: edit the text; `just lint-fix [layer] [--dry-run]` rewrites name
@@ -118,7 +124,7 @@ and **Rule** (the log entry that holds the why).
   `layers/<layer>/keep/shared-names-keep.tsv` row (family, spanish, the
   group's English joined by ` | `, note), pinned to that English.
 - Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
-  TOOL-0693, TOOL-0740.
+  TOOL-0693, TOOL-0740, TOOL-0790.
 
 ### `cell-names`
 
@@ -633,12 +639,14 @@ and **Rule** (the log entry that holds the why).
 - Guards: every default and borrow in `layers/core/voice/characters.json`
   names a character, a borrow is one hop, every id is a whole number from
   1, every character has a name, and every `character` of a `voice-tones`
-  row, in core and each mod layer, names a character with a voice.
+  row, in core and each mod layer, names a character with a voice and
+  writes its direction in `tools/voice/tones.py#plain_direction`'s form.
 - Report: none.
 - Fix: the tools never delete a character, so a failure is a hand edit:
-  undo it, or point the reference at another character in voice-ui.
+  undo it, or point the reference at another character in voice-ui. Any
+  voice-ui write of the row normalizes a direction.
 - Keep: none.
-- Rule: TOOL-0611.
+- Rule: TOOL-0611, TOOL-0790.
 
 ### `said`
 

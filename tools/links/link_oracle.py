@@ -80,16 +80,25 @@ def compiler() -> str:
     raise OracleError(f'no C++ compiler on PATH (tried {", ".join(COMPILERS)}): run `nix develop`')
 
 
+def inputs(root: Path) -> str:
+    """The digest of what the driver is built from: the compiler, the
+    driver's source and the engine files, by content, so a local edit of
+    the reference counts. The unit tests' key holds it too
+    (tools/checks/cache.py#oracle_inputs)."""
+    tree = reference(root)
+    digest = hashlib.sha256(compiler().encode())
+    for path in (DRIVER, *(tree / name for name in ENGINE_SOURCES + ENGINE_HEADERS)):
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
 def binary(root: Path | None = None) -> Path:
     """The built driver, compiled on first use and whenever the driver, an
-    engine file it reads or the compiler changes."""
+    engine file it reads or the compiler changes (`inputs`)."""
     root = root or layout.tree().root
     tree = reference(root)
     cxx = compiler()
-    digest = hashlib.sha256(cxx.encode())
-    for path in (DRIVER, *(tree / name for name in ENGINE_SOURCES + ENGINE_HEADERS)):
-        digest.update(path.read_bytes())
-    folder = root / layout.TMP / 'link-oracle' / digest.hexdigest()[:16]
+    folder = root / layout.TMP / 'link-oracle' / inputs(root)[:16]
     built = folder / 'link-oracle'
     if built.is_file():
         return built

@@ -1978,7 +1978,7 @@ Rule: The `build` recipe asks the layout once (`tools/layout.py#build_facts`) an
 
 Why: The tests are CPU-bound, about 250 CPU-s on 9 workers, and the chain tests spend most of it starting Python. A mod build started six layout processes; each voice-ui server test idled half a second at shutdown. The unit job went from 32.2 s to 28.1–30.8 s.
 
-Rejected: more workers (10 and 12 ran in 27.4–29.1 s, no better); pytest-xdist (not in the shell); reusing the tests' result.
+Rejected: more workers (10 and 12 ran in 27.4–29.1 s, no better); pytest-xdist (not in the shell).
 
 ## TOOL-0689. Holding cells take no row; kept cell names are recorded (2026-12-01, plan/261126-1044/C15, extends TOOL-0686)
 
@@ -2723,3 +2723,11 @@ Rule: `just bsa` packs again only when the note beside the archive (`tools/build
 Why: the owner approved it on 2026-12-10. Every core build deleted, copied (179 MB, 6,498 files) and packed the stage. Interleaved at load 34–37, an unchanged `just build core` took 21.5–23.4 s before and 6.1–9.5 s after (3.2–4.6 s once no old stage is left to remove). A repacked archive is byte-identical.
 
 Rejected: a `git ls-files -s` key (misses unstaged edits); file times (a replacement can keep its time); a fixed stage folder (the runner hashes it as a build output).
+
+## TOOL-0790. A quick run reuses the unit tests' passing result under a declared key (2026-12-10, reverses part of TOOL-0688)
+
+Rule: `just check-quick` (so `just precommit`) reuses the unit tests' last passing result while their key holds (`tools/checks/cache.py#unit_inputs`): every tracked file of tools/, tests/ and .claude/workflows, the justfile and flake, the real files a test reads on purpose, the link-oracle inputs, and the fingerprint, environment and programs every key holds. The receipt row names its source run. A failing run drops the entry; `just check` always runs the suite. Real tables the tests checked moved into `lint` and `characters`.
+
+Why: the owner's decision of 2026-12-10. The tests took about 49 s and ended last in most core runs; such a key matched in about 55% of warm runs.
+
+Rejected: always running them (TOOL-0688), which proved every commit's tests afresh at about 45 s a run, though a release's full run proves them too; tracing them (their programs read out of sight); keying the live term store.

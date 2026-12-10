@@ -188,7 +188,7 @@ class ReviewFindingTests(CacheFixture):
         self.assertEqual(run('one')['stored'], True)
         second = run('two')
         self.assertIsNone(second['reused_from'])
-        self.assertEqual(second['cache'], 'declared inputs changed')
+        self.assertEqual(second['cache'], 'declared inputs changed: git ls-files')
 
 
 class SecondReviewTests(CacheFixture):

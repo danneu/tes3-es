@@ -22,7 +22,11 @@ Not done: one process per module (an interpreter start each), fixed
 groups of modules (one slow module holds its group back), or
 pytest-xdist (a dependency for what the standard library does). A test
 writes only under its own temporary folder: tests run beside each other
-and beside the checks, so a write to the real tmp/ races.
+and beside the checks, so a write to the real tmp/ races. A test reads
+fixtures, or a real file the suite's reuse key names
+(tools/checks/cache.py#layer_files): `just check-quick` reuses the last
+passing run while that key holds (TOOL-0790), so a test that reads any
+other real file can pass a commit it should fail.
 """
 from __future__ import annotations
 

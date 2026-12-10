@@ -1,6 +1,5 @@
 """A line's tone: prefix rule, per-line override, and the bank's tone voices
 (plan/261023-0940/D1-D3, I4, I6)."""
-import csv
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +7,7 @@ from typing import Any
 from unittest import mock
 
 import test_voice_twins
-from tools.layout import tree
+from tools.checks import characters as characters_check
 from tools.voice import characters, tones
 from tools.voice.ui import catalog, eleven, server, store
 
@@ -218,14 +217,18 @@ class PlainDirectionTests(unittest.TestCase):
         self.assertEqual(tones.plain_direction("gruff, very  slowly,,"), "gruff,very slowly")
         self.assertEqual(tones.plain_direction(""), "")
 
-    def test_the_committed_table_is_in_that_form(self) -> None:
-        # Every write normalizes the table; this catches a hand edit.
-        table = tree().path("core", "voice-tones")
-        with table.open(encoding="utf-8", newline="") as stream:
-            for row in csv.DictReader(stream, delimiter="\t"):
-                direction = row.get("direction") or ""
-                with self.subTest(path=row["path"]):
-                    self.assertEqual(direction, tones.plain_direction(direction))
+    def test_the_check_names_a_hand_edited_direction(self) -> None:
+        # Every write normalizes the table; the `characters` check catches
+        # a hand edit (tools/checks/characters.py#direction_problems).
+        with tempfile.TemporaryDirectory() as temp:
+            table = Path(temp) / "tones.tsv"
+            self.assertEqual(characters_check.direction_problems(table), [])
+            table.write_text("path\ttone\tdirection\n"
+                             "d/m/A.mp3\t\tslow,angry\nd/m/B.mp3\t\t[slow] [angry]\n"
+                             "d/m/C.mp3\tfear\t\n", encoding="utf-8")
+            self.assertEqual(characters_check.direction_problems(table),
+                             ["characters: voice-tones d/m/B.mp3 has the direction "
+                              "'[slow] [angry]', written 'slow,angry'"])
 
     def test_a_plain_direction_is_sent_as_one_tag(self) -> None:
         self.assertEqual(eleven.directed_text("slow, angry", "¡Fuera!", "eleven_v4"),

@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any
 
 from tools.checks import characters as check
-from tools.layout import tree
 from tools.voice import characters, migrate_characters, tones
 from tools.voice.ui import store
 
@@ -98,11 +97,6 @@ class BorrowTests(unittest.TestCase):
         rows = {"a": ("d/m/A.mp3", tones.Override(character="3")),
                 "b": ("d/m/B.mp3", tones.Override(character="1"))}
         self.assertEqual(len(check.row_problems(rows, TABLE)), 1)
-
-    def test_the_committed_table_has_no_broken_reference(self) -> None:
-        path = tree().path("core", "characters")
-        data = json.loads(path.read_text(encoding="utf-8"))
-        self.assertEqual(characters.problems(characters.from_json(data), data), [])
 
     def test_a_slug_is_lowercase_ascii(self) -> None:
         self.assertEqual(characters.slug("Almalexia (final fight)"), "almalexia-final-fight")

@@ -50,6 +50,9 @@ class OwnLinesTests(unittest.TestCase):
 
 
 class ProfileTests(unittest.TestCase):
+    """The real layout, install notes and TR warning script:
+    tools/checks/cache.py#layer_files keys them (TOOL-0790)."""
+
     def test_install_order_of_a_player(self) -> None:
         layout = tree()
         text = playtest.profile(layout, USER_CFG, Path('/p'))

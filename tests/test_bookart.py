@@ -83,6 +83,7 @@ class SizeTests(unittest.TestCase):
 class EdgeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        # Reads the real font: tools/checks/cache.py#layer_files keys it (TOOL-0790).
         layout = tree()
         cls.font = bookart.Font(layout.path(layout.ordered()[0].id, 'font').with_suffix('.ttf'))
 

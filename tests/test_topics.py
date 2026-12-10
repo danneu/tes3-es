@@ -4,12 +4,16 @@
 (tools/links/topics.py). The pairing itself is exercised in test_topic_pairs.py;
 here the subject is the file and the checker that keeps it true.
 """
+import contextlib
 import os
+from pathlib import Path
 import tempfile
 import unittest
-from typing import Any
+from typing import Any, Iterator
 
-from tools.layout import tree
+from fixture_layers import Declared, build
+
+from tools.layout import Tree, override
 from tools.tree import align  # noqa: E402
 from tools.links import topics  # noqa: E402
 
@@ -118,18 +122,6 @@ class FileFormatTest(unittest.TestCase):
         self.assertEqual([r.topic_en for r in back.rows],
                          ["Telvanni Mouths ", "duties"])  # Morrowind sorts first
         self.assertEqual(back.rows[0].topic_es, "vocales Telvanni")
-
-    def test_the_repository_registry_parses_and_is_sorted(self) -> None:
-        registry = topics.read_registry(tree().path(None, "topics"))
-        self.assertTrue(len(registry) > 0)
-        self.assertEqual([r.key for r in registry.rows],
-                         [r.key for r in sorted(registry.rows,
-                                                key=topics.sort_key)])
-        for row in registry.rows:
-            self.assertTrue(row.topic_en or row.note,
-                            f"{row} needs a note")
-            self.assertTrue(row.topic_es or row.note,
-                            f"{row} needs a note")
 
 
 class SeedTest(unittest.TestCase):
@@ -346,13 +338,6 @@ class FoldTest(unittest.TestCase):
                 self.assertIn(("fold-target", "Morrowind", "pilgrimage"),
                               self.problems(*registry.rows))
 
-    def test_the_repository_registry_declares_every_fold(self) -> None:
-        from tools.checks import deviations
-        layout = tree()
-        registry = topics.read_registry(layout.path(None, "topics"))
-        self.assertEqual(topics.fold_problems(registry, deviations.live_ids(layout, None)),
-                         [])
-
 
 class RenameTest(unittest.TestCase):
     """tools/edit/rename_topic.py keeps the registry row in step with a rename."""
@@ -386,17 +371,33 @@ class RenameTest(unittest.TestCase):
 
     def test_a_plugin_directory_has_its_declared_master(self) -> None:
         from tools.edit import rename_topic
-        layout = tree()
-        plugin, directory = layout.layer().plugins[-1], layout.plugin_dirs()[-1]
-        self.assertEqual(rename_topic.master_of_dir(str(directory)), plugin.master)
-        self.assertEqual(rename_topic.master_of_dir(str(directory) + "/"), plugin.master)
+        with fixture_tree() as layout:
+            plugin, directory = layout.layer().plugins[-1], layout.plugin_dirs()[-1]
+            self.assertEqual(plugin.master, "Tribunal")
+            self.assertEqual(rename_topic.master_of_dir(str(directory)), "Tribunal")
+            self.assertEqual(rename_topic.master_of_dir(str(directory) + "/"), "Tribunal")
 
 
 class AlignTest(unittest.TestCase):
-    def test_align_reads_the_repository_registry(self) -> None:
-        registry = align.read_topics()
-        self.assertTrue(len(registry) > 0)
+    def test_align_reads_the_root_layers_registry(self) -> None:
+        with fixture_tree() as layout:
+            topics.write_registry(str(layout.place(layout.root_id, "topics")), [
+                topics.Row("Morrowind", "Topic", "snow", "nieve", "")])
+            registry = align.read_topics()
+        self.assertEqual(len(registry), 1)
         self.assertIn("Topic", registry.kinds)
+
+
+@contextlib.contextmanager
+def fixture_tree() -> Iterator[Tree]:
+    """A root layer translating two masters, standing in for the real tree
+    (TOOL-0523: a test reads fixtures, not the real tree)."""
+    with tempfile.TemporaryDirectory() as temp:
+        fixture = build(Path(temp), Declared("core", masters=["Morrowind", "Tribunal"],
+                                             plugins=[("Morrowind (es)", "Morrowind"),
+                                                      ("Tribunal (es)", "Tribunal")]))
+        with override(fixture):
+            yield fixture
 
 
 if __name__ == "__main__":

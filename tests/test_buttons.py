@@ -46,6 +46,8 @@ class TableTests(unittest.TestCase):
                          ['tx_menubook_b_idle.dds', 'menu_d_over.dds'])
 
     def test_the_table_draws_every_button_the_assets_hold(self) -> None:
+        # Reads the real table and button art: tools/checks/cache.py#layer_files
+        # keys them (TOOL-0790).
         layout = tree()
         table = buttons.read_table(layout.path('core', 'buttons'))
         self.assertEqual(buttons.unlisted(layout.path('core', 'assets') / 'Textures', table), [])

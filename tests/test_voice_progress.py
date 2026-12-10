@@ -1,13 +1,10 @@
 """Behavioral coverage for README voice progress generation."""
 
-import os
 from pathlib import Path
 import tempfile
 import unittest
 
 from tools.voice import voice_progress
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 class VoiceProgressTests(unittest.TestCase):
@@ -43,17 +40,14 @@ class VoiceProgressTests(unittest.TestCase):
                 f"before\n{voice_progress.START}\n{line}\n{voice_progress.END}\nafter\n",
             )
 
-    def test_the_current_readme_round_trips_byte_for_byte(self) -> None:
+    def test_a_readme_block_round_trips_byte_for_byte(self) -> None:
         # Regression: the rewrite dropped the blank line inside the block,
-        # so every `just voice-ui` promote changed README.md. The image path
-        # is the one `main` computes for the root layer.
-        from tools.layout import tree
-        layout = tree()
-        readme = ROOT / "README.md"
-        svg = layout.place(layout.layer(None).id, "voice-progress")
-        image = Path(os.path.relpath(svg.resolve(), readme.parent)).as_posix()
-        text = readme.read_text(encoding="utf-8")
-        self.assertEqual(voice_progress.splice(text, voice_progress.progress_line(image)), text)
+        # so every `just voice-ui` promote changed README.md. The block has
+        # the README's shape: a blank line after the start marker alone.
+        line = voice_progress.progress_line("images/progress.svg")
+        text = (f"## Spanish voice acting\n\n{voice_progress.START}\n\n{line}\n"
+                f"{voice_progress.END}\n\n## Credits\n")
+        self.assertEqual(voice_progress.splice(text, line), text)
 
     def test_a_new_image_keeps_the_blank_lines_around_it(self) -> None:
         start, end = voice_progress.START, voice_progress.END
