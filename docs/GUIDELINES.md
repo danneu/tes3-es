@@ -205,7 +205,9 @@ respect the batch's scope.
   Spanish speaker, who gets the joke or the flavor without stumbling over
   it (DEC-0445(3)).
 - Names of people, settlements and made-up or lore places are kept as in
-  English. A place name made of plain words that describe the place is
+  English, but a place name's generic word (Port, Fort, Mount, Old...) is
+  translated around its proper part ("Puerto Mare", "Fuerte Frostmoth"). A
+  place name made only of plain words that describe the place is
   translated as a Spanish proper name ("Torre de Ébano", "Los Susurros"),
   and a term or table row fixes it (DEC-0769). In core, the upstream's
   choices stand ("Sexta Casa" for Sixth House, Ebonheart kept). Check
