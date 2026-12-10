@@ -48,9 +48,10 @@ Two rules narrow a raw walk to a link that matters:
     filters are compatible with at least one response of that topic. The
     rule is `topic_collisions.compatible`: field by field over speaker_id,
     race, class, faction and sex, compatible when either side is empty or
-    the two are equal. The cell is left out (`cells=False`): these filters
-    are engine data, not translated, so the same filters decide on both
-    sides, but cell names are translated.
+    the two are equal, and a speaker id with an NPC record (`Side.actors`)
+    must pass the other side's filters. The cell is left out
+    (`cells=False`): these filters are engine data, not translated, so the
+    same filters decide on both sides, but cell names are translated.
   * self-echo. A Topic response that names its own topic is not a link: the
     player clicked that topic to hear the line (as `link_marks.py` has it).
 
@@ -167,6 +168,9 @@ class Side:
         # (tools/links/markup.py#keywords): such a topic links only by its
         # marker. Empty on the English side and in a translation layer's.
         self.keywords: dict[str, str] = {}
+        # The game's NPC records, by speaker id, which the speaker test reads
+        # (topic_collisions.py#compatible); filled by the scans.
+        self.actors: topic_collisions.Actors = {}
 
     def add_topic(self, tid: str) -> None:
         key = engine_fold(tid)
@@ -183,6 +187,7 @@ class Side:
         (`responses_of`); the two share the trie."""
         out = Side()
         out.names, out.forms, out.keywords = self.names, self.forms, self.keywords
+        out.actors = self.actors
         out._trie = self.trie()
         out.responses = responses
         return out
@@ -214,7 +219,7 @@ class Side:
         if not text:
             return set(), set()
         found = self.matches(text)
-        signature = tuple(who[field] for field in topic_collisions.SPEAKER_FIELDS)
+        signature = tuple(who[field] for field in topic_collisions.FILTER_FIELDS)
         all_hits: set[str] = set()
         for _beg, _end, phrase in found:
             key = (phrase, signature)
@@ -222,9 +227,9 @@ class Side:
             if compatible is None:
                 # Cell-blind (cells=False): one line's filters test both
                 # languages, and cell names are translated.
-                compatible = any(topic_collisions.compatible(who, response,
-                                                             cells=False)
-                                 for response in self.responses.get(phrase, ()))
+                compatible = any(topic_collisions.compatible(
+                    who, response, cells=False, actors=self.actors)
+                    for response in self.responses.get(phrase, ()))
                 self._compatible[key] = compatible
             if compatible:
                 all_hits.add(phrase)
@@ -258,7 +263,9 @@ def scan_english_files(en_files: Iterable[list[Record]], structural: bool = True
         sig: align.Topic | None = None
         for rec in records:
             t = rec.get("type")
-            if t == "Dialogue":
+            if t == "Npc":
+                topic_collisions.add_actor(side.actors, rec)
+            elif t == "Dialogue":
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")
                 sig = (current, kind, [])
@@ -298,24 +305,35 @@ def spanish_dialogue_files(src_dirs: list[str]) -> list[str]:
     return paths
 
 
+def actor_files(src_dirs: list[str]) -> list[str]:
+    """The split NPC files of `src_dirs` (`NN_Npc.json`), whose records the
+    speaker test reads (topic_collisions.py#compatible)."""
+    return [os.path.join(directory, name) for directory in src_dirs
+            for name in sorted(os.listdir(directory))
+            if name.endswith("_Npc.json") and os.path.isfile(os.path.join(directory, name))]
+
+
 def scan_spanish(src_dirs: list[str], structural: bool = True
                  ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
-    """`scan_spanish_files` over the split Dialogue files of `src_dirs` and
-    their layer's phrase forms."""
-    return scan_spanish_files(align.json_files(spanish_dialogue_files(src_dirs)),
-                              phrase_forms.forms_for_dirs(src_dirs), structural)
+    """`scan_spanish_files` over the split NPC and Dialogue files of
+    `src_dirs` and their layer's phrase forms."""
+    return scan_spanish_files(
+        align.json_files(actor_files(src_dirs) + spanish_dialogue_files(src_dirs)),
+        phrase_forms.forms_for_dirs(src_dirs), structural)
 
 
 def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                        structural: bool = True, keywords: dict[str, str] | None = None
                        ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
-    from the records of `spanish_dialogue_files` (one list per file), the
+    from the records of `actor_files` and `spanish_dialogue_files` (one list
+    per file), the
     explicit-link forms (`phrase_forms.forms_for_dirs`) and the game's
     `.mrk` rows (`keywords`, tools/links/markup.py#keywords).
 
-    Only split Dialogue directories are read; other record groups cannot
-    contribute topics, lines, responses or rename stubs. `structural=False`
+    Of other record groups only NPC records count: they fill the side's
+    `actors`, and cannot contribute topics, lines, responses or rename
+    stubs. `structural=False`
     omits signatures that direct registry pairing does not consume.
     """
     side = Side()
@@ -332,7 +350,9 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
         before_prev: Record | None = None  # and the one before it
         for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
-            if t == "Dialogue":
+            if t == "Npc":
+                topic_collisions.add_actor(side.actors, rec)
+            elif t == "Dialogue":
                 before = before_prev = None
                 current = str(rec.get("id") or "")
                 kind = str(rec.get("dialogue_type") or "")

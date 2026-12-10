@@ -2533,6 +2533,14 @@ Why: `just run finish` printed `player_sex unsplit` as a mod run's next step, an
 
 Rejected: printing hand steps for a mod run (each run would redo them by hand); undoing a line the parent or its donors split (it has no row; it needs an `unsplit` row and a DEV entry, a decision).
 
+## TOOL-0764. A named speaker's NPC record decides which topics link for it (2026-12-09)
+
+Rule: when either side of the speaker test names a speaker id with an NPC record in the game read, that NPC must pass the other side's race, class, faction, rank and sex filters as `Filter::testActor` tests them (`tools/links/topic_collisions.py#compatible`, `#passes`). An id with no NPC record (a creature) stays "any". The link scans read NPC records beside the dialogue (`tools/links/topic_graph.py#actor_files`, `tools/links/linkmap.py#game_records`).
+
+Why: an empty filter read as "any", so TD's four Ja-Natta "work" responses made "trabajo" link in about 1600 Mainland lines no Ja-Natta member says, and TR's undeclared count rose from 1339 to 2996.
+
+Rejected: testing only the faction (race, class and sex fail the same way); "any" for the rank (the record holds it, and no game read uses RaiseRank).
+
 ## TOOL-0766. A mod parent's carried twins count as its sex copies (2026-12-09, extends TOOL-0574)
 
 Rule: a mod layer reads its mod parent's sex copies in the engine's order. The walk of a mod ancestor's built records turns each run of live INFOs sharing a prev_id around and relinks it (`tools/mods/renames.py#carried_in_place`), so `Maps.copies` finds a twin the parent's build carried before its moved line (`tools/mods/generate.py#Generator.carry`). `Maps.clip_partners` tests each line against the one before it in the merged order, whatever its prev_id (`tools/mods/renames.py#after`). A line whose donors include such a split takes both halves.

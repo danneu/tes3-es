@@ -176,6 +176,84 @@ class SideTest(unittest.TestCase):
         self.assertEqual(side.link_sets("Un PLAN.", caius)[1], {"plan"})
 
 
+def npc(nid: str, faction: str = "", rank: int = 0, race: str = "Dark Elf",
+        female: bool = False) -> Record:
+    return {"type": "Npc", "id": nid, "flags": "", "race": race, "class": "Agent",
+            "faction": faction, "npc_flags": "FEMALE" if female else "",
+            "data": {"rank": rank}}
+
+
+def filters(speaker_id: str = "", faction: str = "", rank: int = -1,
+            sex: str = "Any") -> dict[str, str]:
+    return topic_collisions.speaker({
+        "speaker_id": speaker_id, "speaker_faction": faction,
+        "data": {"speaker_sex": sex, "speaker_rank": rank}})
+
+
+class CompatibleTest(unittest.TestCase):
+    """A named speaker must pass the other side's filters, as the engine
+    tests its NPC record (filter.cpp `Filter::testActor`)."""
+
+    def setUp(self) -> None:
+        self.actors: topic_collisions.Actors = {}
+        for rec in (npc("outsider"), npc("member", "T_Mw_JaNattaSyndicate", 3),
+                    npc("woman", female=True)):
+            topic_collisions.add_actor(self.actors, rec)
+        self.work = filters(faction="T_Mw_JaNattaSyndicate")
+
+    def compatible(self, line: dict[str, str], resp: dict[str, str]) -> bool:
+        return topic_collisions.compatible(line, resp, cells=False, actors=self.actors)
+
+    def test_a_faction_response_is_unreachable_from_a_speaker_outside_it(self) -> None:
+        self.assertFalse(self.compatible(filters("outsider"), self.work))
+        # Without the NPC records the empty faction of the line reads as "any".
+        self.assertTrue(topic_collisions.compatible(filters("outsider"), self.work))
+
+    def test_a_faction_response_is_reachable_from_a_member(self) -> None:
+        self.assertTrue(self.compatible(filters("member"), self.work))
+
+    def test_the_rank_threshold_holds(self) -> None:
+        for rank, reachable in ((2, True), (3, True), (4, False)):
+            resp = filters(faction="T_Mw_JaNattaSyndicate", rank=rank)
+            self.assertEqual(self.compatible(filters("member"), resp), reachable, rank)
+
+    def test_the_test_runs_both_ways(self) -> None:
+        """A line filtered by faction alone and a response by speaker alone."""
+        self.assertFalse(self.compatible(self.work, filters("outsider")))
+        self.assertTrue(self.compatible(self.work, filters("member")))
+
+    def test_factionless_and_sex_filters_test_the_record(self) -> None:
+        self.assertFalse(self.compatible(filters("member"), filters(faction="FFFF")))
+        self.assertTrue(self.compatible(filters("outsider"), filters(faction="FFFF")))
+        self.assertFalse(self.compatible(filters("woman"), filters(sex="Male")))
+        self.assertTrue(self.compatible(filters("woman"), filters(sex="Female")))
+
+    def test_a_speaker_with_no_npc_record_stays_any(self) -> None:
+        """A creature passes the faction filter in the engine; an unknown id
+        cannot be decided."""
+        self.assertTrue(self.compatible(filters("mudcrab"), self.work))
+        self.assertTrue(self.compatible(filters(), self.work))
+
+    def test_a_later_record_replaces_and_a_deleted_one_removes(self) -> None:
+        topic_collisions.add_actor(self.actors, npc("outsider", "T_Mw_JaNattaSyndicate"))
+        self.assertTrue(self.compatible(filters("outsider"), self.work))
+        topic_collisions.add_actor(self.actors, dict(npc("outsider"), flags="DELETED"))
+        self.assertNotIn("outsider", self.actors)
+
+    def test_the_side_reads_npc_records_from_its_files(self) -> None:
+        """`scan_spanish_files` fills `Side.actors`, and `link_sets` uses it."""
+        records = [npc("outsider"), npc("member", "T_Mw_JaNattaSyndicate"),
+                   *topic("trabajo", "Topic", dict(
+                       info("w1", "Topic", "Hay trabajo."),
+                       speaker_faction="T_Mw_JaNattaSyndicate"))]
+        side = topic_graph.scan_spanish_files([records], {}, structural=False)[0]
+        text = "Busco trabajo."
+        self.assertEqual(side.link_sets(text, filters("outsider"))[1], set())
+        self.assertEqual(side.link_sets(text, filters("member"))[1], {"trabajo"})
+        waiting = side.answered_by(side.responses)
+        self.assertEqual(waiting.link_sets(text, filters("outsider"))[1], set())
+
+
 class TopicPairingTest(unittest.TestCase):
     """`topic_collisions.english_ids` naming a renamed Spanish topic."""
 

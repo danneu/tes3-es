@@ -400,10 +400,11 @@ def spanish_view(line: topic_graph.Line, spanish: topic_graph.Side,
 
 def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
               registry: "Registry | None") -> Tree:
-    """`load_files_tree` over the dumps at `en_paths` and the Dialogue files
-    of `src_dirs`, each read once as it is scanned."""
+    """`load_files_tree` over the dumps at `en_paths` and the NPC and
+    Dialogue files of `src_dirs`, each read once as it is scanned."""
     return load_files_tree(aligned, src_dirs, en_paths, english_files(en_paths),
-                           align.json_files(topic_graph.spanish_dialogue_files(src_dirs)),
+                           align.json_files(topic_graph.actor_files(src_dirs)
+                                            + topic_graph.spanish_dialogue_files(src_dirs)),
                            registry)
 
 
@@ -1550,12 +1551,14 @@ def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Re
     """A merged state as one record list: a DELETED stub of each topic
     record in `erased` (the topics the parent renames, which the learn
     paths read as gone), each live topic's record followed by its live
-    INFOs in order, then every live Script."""
+    INFOs in order, then every live Script and every live NPC, whose
+    records the speaker test reads (topic_collisions.py#compatible)."""
     out: list[Record] = [dict(rec, flags="DELETED") for rec in erased]
     for topic in state.topics.values():
         out.append(topic.record)
         out += [line.record for line in topic.order.final()]
     out += [rec for (kind, _rid), (rec, _file) in state.flat.items() if kind == "Script"]
+    out += [rec for (kind, _rid), (rec, _file) in state.flat.items() if kind == "Npc"]
     return out
 
 
@@ -1820,7 +1823,8 @@ def main(argv: list[str]) -> int:
         manifest = Manifest(read_map(args.map))
         # Read once: the tree and the learn paths walk the same records.
         en_files = list(english_files(args.en))
-        es_files = list(align.json_files(topic_graph.spanish_dialogue_files(src)))
+        es_files = list(align.json_files(topic_graph.actor_files(src)
+                                         + topic_graph.spanish_dialogue_files(src)))
         tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry)
         result = learnable(tree, en_files, es_files, src, manifest)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)

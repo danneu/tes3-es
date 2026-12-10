@@ -47,9 +47,12 @@ tests a cell filter as a prefix of the player's cell name
 `ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
 topic only paints in the window of an NPC who answers it (DEC-0064), so
 a line said in one cell cannot link a topic answered only in another.
-Rank, disposition and the script filters are ignored. A line with no speaker
-filters is compatible with everything, which is the case that matters: a
-generic Greeting the named NPC can also say links just the same.
+When either side names a speaker id with an NPC record, that NPC must also
+pass the other side's race, class, faction, rank and sex filters, as the
+engine tests them against the actor (`passes`). Disposition and the script
+filters are ignored. A line with no speaker filters is compatible with
+everything, which is the case that matters: a generic Greeting the named
+NPC can also say links just the same.
 
 Output (TSV, --out, default topic-collisions.tsv in the layer's tmp folder):
     topic_es, topic_en, type, id, field, speaker, snippet
@@ -76,6 +79,7 @@ import re
 import sys
 from collections import Counter
 from collections.abc import Iterable
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
@@ -97,10 +101,18 @@ if TYPE_CHECKING:
 # exemption of its own.
 LINE_TYPES = {"Topic", "Greeting", "Persuasion"}
 
-# The speaker filters that are compared; rank and the script filters are
-# ignored, as is the disposition. The cell compares by prefix (`compatible`).
+# The speaker filters that are compared field by field; the script filters
+# and the disposition are ignored. The cell compares by prefix
+# (`compatible`). The rank is tested only against a named NPC's record
+# (`passes`), so it is kept apart: `FILTER_FIELDS` is every filter
+# `compatible` reads, for a caller that caches its answer.
 SPEAKER_FIELDS = ("speaker_id", "speaker_race", "speaker_class",
                   "speaker_faction", "sex", "speaker_cell")
+FILTER_FIELDS = SPEAKER_FIELDS + ("speaker_rank",)
+
+# The speaker_faction value that means "no faction" (ESM::DialInfo
+# mFactionLess), lowercased as `speaker` reads it.
+FACTIONLESS = "ffff"
 
 SNIPPET = 120
 
@@ -115,18 +127,83 @@ def speaker(rec):
     """The filters of one DialogueInfo, lowercased, empty string for "any"."""
     out = {f: str(rec.get(f) or "").strip().lower()
            for f in SPEAKER_FIELDS if f != "sex"}
-    sex = str((rec.get("data") or {}).get("speaker_sex") or "").strip().lower()
+    data = rec.get("data") or {}
+    sex = str(data.get("speaker_sex") or "").strip().lower()
     out["sex"] = "" if sex in ("", "any") else sex
+    rank = data.get("speaker_rank")
+    out["speaker_rank"] = str(rank) if isinstance(rank, int) and rank >= 0 else ""
     return out
 
 
-def compatible(line, resp, cells: bool = True) -> bool:
+@dataclass(frozen=True)
+class Actor:
+    """The facts of one NPC record a speaker filter tests, lowercased."""
+    race: str
+    cls: str
+    faction: str
+    rank: int
+    sex: str
+
+
+# Speaker id (lowercased) -> its NPC record's facts. A creature or an id
+# with no NPC record is absent, and stays "any" (`compatible`).
+Actors = dict[str, Actor]
+
+
+def add_actor(actors: Actors, rec: dict[str, Any]) -> None:
+    """Record an NPC record in `actors`, a later one replacing an earlier
+    one as a later plugin's does; a deleted record removes it."""
+    if rec.get("type") != "Npc":
+        return
+    key = str(rec.get("id") or "").strip().lower()
+    if align.deleted(rec):
+        actors.pop(key, None)
+        return
+    rank = (rec.get("data") or {}).get("rank")
+    actors[key] = Actor(
+        str(rec.get("race") or "").strip().lower(),
+        str(rec.get("class") or "").strip().lower(),
+        str(rec.get("faction") or "").strip().lower(),
+        rank if isinstance(rank, int) else 0,
+        "female" if "FEMALE" in str(rec.get("npc_flags") or "").upper() else "male")
+
+
+def passes(npc: Actor, filters: dict[str, str]) -> bool:
+    """Whether the NPC passes the race, class, faction, rank and sex
+    filters of `filters`, as `Filter::testActor` tests them
+    (references/openmw/apps/openmw/mwdialogue/filter.cpp). The rank is the
+    record's (`Npc::getPrimaryFactionRank`): a script's RaiseRank could lift
+    it later, which none of the games read here does."""
+    race, cls = filters["speaker_race"], filters["speaker_class"]
+    if (race and race != npc.race) or (cls and cls != npc.cls):
+        return False
+    faction, rank = filters["speaker_faction"], filters.get("speaker_rank", "")
+    own_rank = npc.rank if npc.faction else -1
+    if faction == FACTIONLESS:
+        if npc.faction:
+            return False
+    elif faction:
+        if faction != npc.faction or (rank and own_rank < int(rank)):
+            return False
+    elif rank and own_rank < int(rank):
+        return False
+    return not filters["sex"] or filters["sex"] == npc.sex
+
+
+def compatible(line, resp, cells: bool = True,
+               actors: Actors | None = None) -> bool:
     """Could one actor pass both filter sets? Empty means "any".
 
     The engine matches a cell filter as a prefix of the current cell's name,
     so two cell filters can both pass when one is a prefix of the other.
     `cells=False` ignores the cell: `topic_graph.py` tests the English side
     with the Spanish line's filters, and cell names are translated.
+
+    When one side names a speaker id that `actors` holds an NPC record for,
+    that NPC is the only actor, so it must pass the other side's filters
+    (`passes`): a response filtered to a faction is not reachable from a
+    line only a speaker outside that faction says. Without an NPC record
+    (a creature, or no `actors`) the field-by-field test alone decides.
     """
     for f in SPEAKER_FIELDS:
         a, b = line[f], resp[f]
@@ -135,11 +212,17 @@ def compatible(line, resp, cells: bool = True) -> bool:
         if f == "speaker_cell" and (a.startswith(b) or b.startswith(a)):
             continue
         return False
+    if actors:
+        for one, other in ((line, resp), (resp, line)):
+            npc = actors.get(one["speaker_id"]) if one["speaker_id"] else None
+            if npc is not None and not passes(npc, other):
+                return False
     return True
 
 
-def scan_src(dirs):
-    """(topics, lines, es_topics, dead) over the plugin directories.
+def scan_src(dirs, actors: Actors | None = None):
+    """(topics, lines, es_topics, dead) over the plugin directories, each
+    NPC record put in `actors` when given (`add_actor`).
 
     topics:    Topic id as written -> [speaker filters of its responses]
     lines:     [(id, topic id, speaker filters, Spanish text, sex-copy
@@ -161,7 +244,9 @@ def scan_src(dirs):
         before_prev = None  # and the one before it, for align.sex_copy_of
         for rec, signed in zip(records, align.unsplit(records)):
             t = rec.get("type")
-            if t == "Dialogue":
+            if t == "Npc" and actors is not None:
+                add_actor(actors, rec)
+            elif t == "Dialogue":
                 before = before_prev = None
                 cur, kind = str(rec.get("id") or ""), rec.get("dialogue_type")
                 sig = (cur, kind, [])
@@ -514,7 +599,8 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
           map_path: str | None = None, registry: str | None = None) -> tuple[int, int]:
     copies: set[str] = set()
     en_by_key, en_by_id = read_english(aligned, copies)
-    topics, lines, es_topics, dead = scan_src(src_dirs)
+    actors: Actors = {}
+    topics, lines, es_topics, dead = scan_src(src_dirs, actors)
     en_of = english_ids(en_paths, es_topics, dead=dead, aligned=aligned,
                         report=True, registry=align.read_topics(registry))
 
@@ -568,7 +654,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
                     protect.trie_matches(en, origin_trie))
                 if protect.whole_word_only(en, en_matches):
                     continue
-            if not any(compatible(who, r) for r in responses):
+            if not any(compatible(who, r, actors=actors) for r in responses):
                 continue
             seen.add(copy_key)
             rows.append((t_es, t_en, "DialogueInfo", iid, "text",
