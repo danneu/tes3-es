@@ -45,11 +45,11 @@ the register and link rules these lines were written to.
   infinitive, not core's "Te vas". Core's button becomes "Marcharse", and
   its sibling "Keep listening" becomes "Seguir escuchando", so the menu
   shares one verb form (GUIDELINES "Text").
-- **"Ugh, find somewhere else to die."** (DEC-0331, DEC-0538): a voiced
-  line translates its recording, and an English interjection takes a
-  Spanish form, so "Vete a morir a otra parte." becomes "Uf, vete a
-  morir a otra parte." in core's Hello lines on that clip and in their
-  Tamriel_Data copies together, keeping them on one wording.
+- **"Ugh, find somewhere else to die."** stays "Vete a morir a otra
+  parte." in core's voiced Hello lines and their Tamriel_Data copies
+  (owner, 2026-12-09): its Spanish clip says that, and adding "Uf" would
+  mean regenerating the clip for one word. The run holds no draft for
+  them; leave them as they are.
 - **Core twins.** Two core lines with the same English and the same
   defect as their Tamriel copy change with it: the Dunmer line ("Somos
   el pueblo élfico de Morrowind...") and the Camonna Tong line ("gente de
