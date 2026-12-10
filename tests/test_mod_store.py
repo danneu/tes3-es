@@ -702,6 +702,21 @@ class BatchTests(Fixture):
         code, _out, err = self.apply([item], dry=True)
         self.assertEqual(code, 0, err)
 
+    def test_a_header_keep_row_names_the_record_as_the_check_does(self) -> None:
+        """Why it exists: the apply named a header `Header:` (its empty id
+        after a colon), so the layer's `numbers  Header` row, which the
+        `typography` check reads for a Nexus page id, excused nothing and
+        C21's Mainland header failed its dry run."""
+        self.make(self.records())
+        item = self.answer(self.extract('description', 'own')[0], 'Un mod. Página 60800.')
+        code, _out, err = self.apply([item], dry=True)
+        self.assertEqual(code, 1)
+        self.assertIn('typography: numbers Header', err)
+        write(self.tree.place('ed', 'typography-keep'),
+              '# rule\trecord\tnote\nnumbers\tHeader\tthe id of the Nexus page\n')
+        code, _out, err = self.apply([item], dry=True)
+        self.assertEqual(code, 0, err)
+
     def aligned(self) -> None:
         """Core's aligned table: two names whose English differs from the
         mod's Ann only in format, one the very same, one other."""

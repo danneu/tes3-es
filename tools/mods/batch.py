@@ -1378,8 +1378,9 @@ def problems_of(item: dict[str, Any], found: generate.Resolved | None,
         out.append('a script literal holds no double quote and no line break')
     if found.where.type == 'Header' and size > generate.DESCRIPTION_BYTES:
         out.append(f'{size} bytes; the header holds {generate.DESCRIPTION_BYTES}')
-    out += typography_problems(f'{found.where.type}:{found.where.id}', found.field, es,
-                               found.english, kept)
+    # A header has no id: the layer check and its keep rows name it `Header`.
+    record = f'{found.where.type}:{found.where.id}' if found.where.id else found.where.type
+    out += typography_problems(record, found.field, es, found.english, kept)
     if found.field == mod_names.FIELD:
         out += width_problems(budgets, es, [(found.where.shown, rec)])
     return out + rationale_problems(item.get('rationale'))
