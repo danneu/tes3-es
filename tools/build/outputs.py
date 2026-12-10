@@ -226,9 +226,11 @@ def convert(source: Path, target: Path) -> bool:
     return True
 
 
-def archive(tool: str, folder: Path, target: Path) -> None:
+def archive(tool: str, folder: Path, target: Path) -> str:
     """Pack `folder` into the BSA `target` with the archive tool `tool`
-    (dream_archivetool's commands), verified before it replaces the old."""
+    (dream_archivetool's commands), verified before it replaces the old;
+    return the digest of the bytes this run made, taken before the
+    replace, as another writer may replace `target` after it."""
     target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as scratch:
         part = Path(scratch) / target.name
@@ -239,7 +241,9 @@ def archive(tool: str, folder: Path, target: Path) -> None:
             except (OSError, subprocess.CalledProcessError) as error:
                 raise StepFailed(f'{tool} {args[0]} {target.name}: {error}') from error
         part.chmod(0o644)
+        made = file_sha(part)
         os.replace(part, target)
+    return made
 
 
 def clock_ns(folder: Path) -> int:

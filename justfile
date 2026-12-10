@@ -57,8 +57,9 @@ bsa layer="":
     # The fixed stage an older build left (TOOL-0792).
     rm -rf "${tmp:?}/bsa-data"
     # git runs from the shell: a build's Python may start no git
-    # (tools/checks/cache.py#SPAWNS). The module picks the packed folders.
-    (cd "$art" && git ls-files -z) \
+    # (tools/checks/cache.py#SPAWNS). The empty name after a whole listing
+    # tells the module git succeeded; it picks the packed folders.
+    (cd "$art" && git ls-files -z && printf '\0') \
         | python3 -m tools.build.bsa "{{archive_tool}}" "$art" "$archive" "$tmp"
 
 # Packs the layer's ini source into its built ini text first (see

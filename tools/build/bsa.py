@@ -1,8 +1,10 @@
 """Pack a layer's tracked game assets into its TES3 BSA, or keep the
 archive when a note says it already holds them (TOOL-0792).
 
-The `bsa` recipe pipes `git ls-files -z` of the layer's assets folder in.
-This module picks the files the archive packs from that list: those under
+The `bsa` recipe pipes `git ls-files -z` of the layer's assets folder in,
+then an empty name (one more NUL) only once git has succeeded: a listing
+without that end is refused before anything is packed (`listing`), so a
+failed or cut-off git never packs a partial archive. This module picks the files the archive packs from that list: those under
 the folders `tools/checks/cache.py#PACKED` names, the one definition the
 check cache also declares as the build's inputs (`cache.assets`). A listed
 file missing from the working tree is left out, as git still lists a
@@ -12,7 +14,8 @@ The note beside the archive (`NOTE`) holds two digests. `inputs` covers
 the working-tree bytes of each picked file by path, the archive tool as
 it resolves (a store path, or else its bytes) and this module's and
 tools/build/outputs.py's own bytes. `archive` is the archive's digest
-once packed. When both still hold, nothing is staged or packed. The
+this run packed, taken before it replaced the old one
+(tools/build/outputs.py#archive). When both still hold, nothing is staged or packed. The
 archive is hashed only when `inputs` holds: a rebuild then never reads
 the archive it replaces, which the check cache would refuse as a read
 followed by a rewrite (`tools/checks/cache.py#manifest`).
@@ -25,7 +28,7 @@ when the picked files hash the same after the pack as before it, so a file
 edited while the archive was made forces the next build to pack again.
 
 Usage:
-    git ls-files -z | python3 -m tools.build.bsa <tool> <assets> <archive> <tmp>
+    (git ls-files -z && printf '\0') | python3 -m tools.build.bsa <tool> <assets> <archive> <tmp>
 """
 from __future__ import annotations
 
@@ -47,6 +50,19 @@ VERSION = 1
 NOTE = '.note.json'
 # The prefix of a rebuild's stage folder under the layer's tmp folder.
 STAGE = 'bsa-stage-'
+
+
+class NoteFailed(OSError):
+    """The archive was packed and replaced, but its note was not written."""
+
+
+def listing(stream: bytes) -> bytes:
+    """The NUL-separated names of a whole `git ls-files -z` listing that
+    ends with an empty name; a listing without that end is refused."""
+    names = stream[:-1]
+    if not stream.endswith(b'\0') or (names and not names.endswith(b'\0')):
+        raise outputs.StepFailed('the asset listing did not end: git ls-files failed')
+    return names
 
 
 def picked(listed: bytes) -> list[str]:
@@ -133,17 +149,19 @@ def pack(tool: str, assets: Path, archive: Path, tmp: Path, listed: bytes) -> bo
     folder = Path(tempfile.mkdtemp(dir=tmp, prefix=STAGE))
     try:
         stage(assets, names, folder)
-        outputs.archive(tool, folder, archive)
+        made = outputs.archive(tool, folder, archive)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     # The old note no longer holds: its archive digest is the replaced one's.
     note = note_path(archive)
-    if inputs_key(tool, assets, names) != key:
-        return True  # an input changed while it packed: the next build packs again
-    part = note.with_name(f'.{note.name}.{os.getpid()}.tmp')
-    part.write_text(json.dumps({'inputs': key, 'archive': outputs.file_sha(archive)}) + '\n',
-                    encoding='utf-8')
-    os.replace(part, note)
+    try:
+        if inputs_key(tool, assets, names) != key:
+            return True  # an input changed while it packed: the next build packs again
+        part = note.with_name(f'.{note.name}.{os.getpid()}.tmp')
+        part.write_text(json.dumps({'inputs': key, 'archive': made}) + '\n', encoding='utf-8')
+        os.replace(part, note)
+    except (OSError, outputs.StepFailed) as error:
+        raise NoteFailed(str(error)) from error
     return True
 
 
@@ -155,7 +173,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('tmp', type=Path, help="the layer's tmp folder")
     args = parser.parse_args(argv)
     try:
-        made = pack(args.tool, args.assets, args.archive, args.tmp, sys.stdin.buffer.read())
+        made = pack(args.tool, args.assets, args.archive, args.tmp,
+                    listing(sys.stdin.buffer.read()))
+    except NoteFailed as error:
+        print(f'bsa: {error}', file=sys.stderr)
+        print(f'bsa: packed {args.archive.name}, but wrote no note: the next build packs again',
+              file=sys.stderr)
+        return 1
     except (OSError, outputs.StepFailed) as error:
         print(f'bsa: {error}', file=sys.stderr)
         print('bsa: the previous archive is kept', file=sys.stderr)

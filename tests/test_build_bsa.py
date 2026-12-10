@@ -122,12 +122,52 @@ class PackTests(unittest.TestCase):
         held = self.archive.read_text()
         write(self.assets / 'Sound/a.mp3', 'edited')
         self.tool.write_text('#!/bin/sh\nexit 1\n')
-        listed = io.TextIOWrapper(io.BytesIO('\0'.join(self.listed).encode()))
-        with contextlib.redirect_stderr(io.StringIO()), mock.patch('sys.stdin', listed):
-            code = bsa.main([str(self.tool), str(self.assets), str(self.archive), str(self.tmp)])
+        code, _ = self.main(''.join(f'{name}\0' for name in self.listed) + '\0')
         self.assertEqual(code, 1)
         self.assertEqual(self.archive.read_text(), held)
         self.assertEqual(list(self.tmp.iterdir()), [])
+
+    def main(self, stdin: str) -> tuple[int, str]:
+        listed = io.TextIOWrapper(io.BytesIO(stdin.encode()))
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err), \
+                mock.patch('sys.stdin', listed):
+            code = bsa.main([str(self.tool), str(self.assets), str(self.archive), str(self.tmp)])
+        return code, err.getvalue()
+
+    def test_a_listing_git_did_not_finish_packs_nothing(self) -> None:
+        self.pack()
+        held = self.archive.read_text()
+        write(self.assets / 'Sound/a.mp3', 'edited')
+        for stdin in ('', 'Sound/a.mp3\0', 'Sound/a.mp3\0Textu'):
+            with self.subTest(stdin=stdin):
+                code, err = self.main(stdin)
+                self.assertEqual(code, 1)
+                self.assertIn('did not end', err)
+                self.assertEqual(self.archive.read_text(), held)
+        self.assertEqual(self.main('Sound/a.mp3\0\0')[0], 0)  # a whole listing
+        self.assertEqual(self.archive.read_text(), './Sound/a.mp3\nedited')
+        self.assertEqual(bsa.listing(b'\0'), b'')  # git listed nothing
+
+    def test_the_note_holds_the_digest_of_what_this_run_packed(self) -> None:
+        # Another build replaces the archive right after this one's.
+        real = bsa.outputs.archive
+
+        def raced(*args: object) -> str:
+            made = real(*args)  # type: ignore[arg-type]
+            write(self.archive, 'another build')
+            return made
+        with mock.patch.object(bsa.outputs, 'archive', side_effect=raced):
+            self.assertTrue(self.pack())
+        self.assertTrue(self.pack())
+        self.assertNotEqual(self.archive.read_text(), 'another build')
+
+    def test_a_note_failure_says_the_archive_was_replaced(self) -> None:
+        with mock.patch.object(bsa.Path, 'write_text', side_effect=OSError('disk full')):
+            code, err = self.main(''.join(f'{name}\0' for name in self.listed) + '\0')
+        self.assertEqual(code, 1)
+        self.assertIn('packed tes3-es.bsa, but wrote no note', err)
+        self.assertNotIn('previous archive is kept', err)
 
     def test_the_picked_folders_are_the_cache_declared_ones(self) -> None:
         from tools.checks import cache
