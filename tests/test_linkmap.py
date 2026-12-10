@@ -766,6 +766,27 @@ class PruneTest(Fixture):
         self.assertEqual(picked, [])
         self.assertEqual(len(left), 1)
 
+    def test_the_check_and_prune_share_one_rule_for_a_row_a_game_below_needs(self) -> None:
+        """A row a game below reaches or uses is neither a finding nor
+        pruned; a row no game needs is both (`needless`)."""
+        kept = L.Row("link", "g1", "", "Vas", "", "", 3, "/p/links.tsv")
+        dead = L.Row("accident", "g2", "", "Vas", "vas", "", 4, "/p/links.tsv")
+        problems = [L.Problem("unreachable", None, "Vas", "", "", kept),
+                    L.Problem("stale", None, "Vas", "vas", "", dead),
+                    L.Problem("undeclared", None, "Vas", "vas", "", None)]
+        manifest = L.Manifest([kept, dead])
+        below = {("/p/links.tsv", 3)}
+        self.assertEqual([L.needless(p, manifest, below) for p in problems],
+                         [False, True, False])
+        picked, left = L.prunable(problems, manifest, manifest.rows, below)
+        self.assertEqual(([p.row for p in picked], [p.row for p in left]), ([dead], [kept]))
+        with patch.object(L, "needed_below", lambda layer: {"child": below}):
+            found = L.layer_findings("core", problems, manifest)
+        self.assertEqual([p.problem for p in found], ["stale", "undeclared"])
+        # Without a game below needing it, the row is a finding again.
+        with patch.object(L, "needed_below", lambda layer: {}):
+            self.assertEqual(len(L.layer_findings("core", problems, manifest)), 3)
+
     def test_a_row_outside_the_own_file_is_left(self) -> None:
         row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
         picked, left = L.prunable([L.Problem("stale", None, "Vas", "vas", "", row)],

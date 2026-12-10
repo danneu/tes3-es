@@ -369,7 +369,8 @@ and **Rule** (the log entry that holds the why).
 - Fix: follow the note at the top of `docs/links.md`: reword, or edit the
   rows of `layers/<layer>/links.tsv` by hand; never reseed. For many
   unreachable or stale rows at once, `python3 -m tools.links.linkmap prune
-  --layer <layer>` deletes those no game below the layer needs. A batch keeps
+  --layer <layer>` deletes them. A row a game below the layer needs is no
+  finding (`tools/links/linkmap.py#needless`). A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
   declares its English link `en-accident`.

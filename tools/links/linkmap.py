@@ -44,7 +44,7 @@ import glob
 import os
 import re
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
@@ -707,11 +707,17 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
 
 
 def run_check(aligned: str, src_dirs: list[str], en_paths: list[str],
-              map_path: str, out: str, registry: "Registry | None"
-              ) -> tuple[list[Problem], Tree, Manifest]:
+              map_path: str, out: str, registry: "Registry | None",
+              layer: str | None = None) -> tuple[list[Problem], Tree, Manifest]:
+    """`check_views` of a translation layer, written to the report `out`.
+    With `layer`, a row a game below the layer needs is no finding
+    (`layer_findings`)."""
     manifest = Manifest(read_map(map_path))
     tree = load_tree(aligned, src_dirs, en_paths, registry)
-    return report(check_views(tree, manifest), out), tree, manifest
+    found = check_views(tree, manifest)
+    if layer is not None:
+        found = layer_findings(layer, found, manifest)
+    return report(found, out), tree, manifest
 
 
 def report(found: list[Problem], out: str) -> list[Problem]:
@@ -749,14 +755,34 @@ class Pruned:
     reason: str
 
 
-def prunable(problems: Iterable[Problem], manifest: Manifest,
-             own: Iterable[Row]) -> tuple[list[Pruned], list[Problem]]:
+# A row as every game that reads it names it: its file and line.
+RowKey = tuple[str, int]
+
+
+def row_key(row: Row) -> RowKey:
+    return (row.path, row.line)
+
+
+def needless(problem: Problem, manifest: Manifest, below: Collection[RowKey]) -> bool:
+    """Whether an unreachable or stale problem names a row no game that
+    reads it needs: no line of this game makes it (`Manifest.reached`: a
+    row covers a line and its copies), and no game below the layer reaches
+    or uses it (`below`, from `needed`). The one rule of both the check
+    (`layer_findings`) and `prune` (`prunable`)."""
+    row = problem.row
+    if problem.problem not in PRUNED or row is None:
+        return False
+    if problem.problem == "unreachable" and id(row) in manifest.reached:
+        return False
+    return row_key(row) not in below
+
+
+def prunable(problems: Iterable[Problem], manifest: Manifest, own: Iterable[Row],
+             below: Collection[RowKey] = frozenset()
+             ) -> tuple[list[Pruned], list[Problem]]:
     """(the rows of `own` to delete, the unreachable and stale problems
-    left), each row once. A stale row excuses nothing. A link row is
-    deleted when no line it applies to makes it (`Manifest.reached`): one
-    unreachable in a plugin copy or a sex copy and made in another stays,
-    and so does a row outside `own` (a parent's, which the parent's pass
-    judges)."""
+    left), each row once: the rows `needless` holds needless. A row outside
+    `own` (a parent's, which the parent's pass judges) is left."""
     mine = {id(row) for row in own}
     out: list[Pruned] = []
     left: list[Problem] = []
@@ -765,8 +791,7 @@ def prunable(problems: Iterable[Problem], manifest: Manifest,
         if p.problem not in PRUNED:
             continue
         row = p.row
-        if row is None or id(row) not in mine or (
-                p.problem == "unreachable" and id(row) in manifest.reached):
+        if not needless(p, manifest, below) or row is None or id(row) not in mine:
             left.append(p)
             continue
         if id(row) not in seen:
@@ -1839,10 +1864,11 @@ def mod_spoken(layer: str, placed: list[Record], strings: Iterable[dict[str, obj
 
 
 def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
-    """`mod_problems` written to the report `out`, and the count of the
-    layer's own rows."""
+    """`mod_problems` written to the report `out`, without those on a row a
+    game below needs (`layer_findings`), and the count of the layer's own
+    rows."""
     found, manifest, own = mod_problems(layer)
-    return report(found, out), len(own)
+    return report(layer_findings(layer, found, manifest), out), len(own)
 
 
 def mod_problems(layer: str, strict: bool = True
@@ -1852,8 +1878,9 @@ def mod_problems(layer: str, strict: bool = True
     game, the parent's included, so a new Spanish id that links in a
     parent's line is a finding, and each line's English as the English
     game with the mod has it (`GameEnglish`), so a new English topic in a
-    parent's line is one too. Only the layer's own rows can be stale: a
-    parent's row the game leaves unused is the parent's run's to judge.
+    parent's line is one too. Only the layer's own rows can be stale or
+    unreachable: a parent's row is judged by the parent's check, over every
+    game that reads it, this one included (`layer_findings`).
     On a draft, a declared link is reachable, and an accident in use, when
     it will be once its topic's answers have their Spanish (`Tree.waiting`). A mod whose pin
     holds no Dialogue record leaves the parent's game, which the parent's
@@ -1880,7 +1907,7 @@ def mod_problems(layer: str, strict: bool = True
     repeats = {id(row) for row in game.repeats}
     manifest = game.manifest
     found = [p for p in check_views(tree, manifest)
-             if p.problem != "stale" or id(p.row) in own and id(p.row) not in repeats]
+             if p.problem not in PRUNED or id(p.row) in own and id(p.row) not in repeats]
     # An own row that only repeats the parent's row it replaces adds nothing.
     found += [Problem("stale", None, row.topic, row.word, "repeats the parent's row", row)
               for row in game.repeats]
@@ -1899,11 +1926,34 @@ def mod_learnable(layer: str) -> list[Learn]:
 
 # --- command line -------------------------------------------------------------
 
-def needed(manifest: Manifest) -> set[tuple[str, int]]:
+def needed(manifest: Manifest) -> set[RowKey]:
     """The rows a checked game needs, by (path, line): each link row some
     line makes, and each other row something used."""
-    return {(row.path, row.line) for row in manifest.rows
+    return {row_key(row) for row in manifest.rows
             if id(row) in (manifest.reached if row.kind == LINK else manifest.used)}
+
+
+def needed_below(layer: str) -> dict[str, set[RowKey]]:
+    """Each game below `layer` (`descendants`) -> the rows it needs
+    (`needed`)."""
+    out: dict[str, set[RowKey]] = {}
+    for child in descendants(layer):
+        # Not strict: a child's drop row may name a row a parent's prune
+        # just deleted; the child's own prune deletes it (`orphan_drops`).
+        _found, manifest, _own = mod_problems(child, strict=False)
+        out[child] = needed(manifest)
+    return out
+
+
+def layer_findings(layer: str, problems: list[Problem], manifest: Manifest
+                   ) -> list[Problem]:
+    """A layer check's problems without those on a row a game below the
+    layer needs (`needless`): the rule `prune` deletes by, so the check
+    fails exactly on the rows prune would delete."""
+    if not any(p.problem in PRUNED for p in problems):
+        return problems
+    below = set().union(*needed_below(layer).values())
+    return [p for p in problems if p.problem not in PRUNED or needless(p, manifest, below)]
 
 
 def descendants(layer: str) -> list[str]:
@@ -1941,19 +1991,16 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
         manifest = Manifest(read_map(map_path))
         problems = check_views(load_tree(aligned, src, en, registry), manifest)
         own = manifest.rows
-    picked, left = prunable(problems, manifest, own)
+    below = needed_below(layer)
+    alone, _left = prunable(problems, manifest, own)
     kept: dict[str, int] = {}
-    for child in descendants(layer):
-        # Not strict: a child's drop row may name a row this run's parent
-        # pass deleted; the child's own pass deletes it (`orphan_drops`).
-        _found, child_manifest, _own = mod_problems(child, strict=False)
-        need = needed(child_manifest)
-        still = [p for p in picked if (p.row.path, p.row.line) in need]
+    for child, need in below.items():
+        still = [p for p in alone if row_key(p.row) in need]
         if still:
             kept[child] = len(still)
             print(f"linkmap prune: {len(still)} rows kept: {child}'s game needs them",
                   file=sys.stderr)
-        picked = [p for p in picked if (p.row.path, p.row.line) not in need]
+    picked, left = prunable(problems, manifest, own, set().union(*below.values()))
     delete_rows(map_path, [p.row for p in picked])
     pruned += picked
     if log:
@@ -2024,7 +2071,7 @@ def main(argv: list[str]) -> int:
             problems, rows = mod_check(layer, out)
         else:
             problems, _tree, manifest = run_check(args.aligned, src, args.en,
-                                                  args.map, out, registry)
+                                                  args.map, out, registry, layer)
             rows = len(manifest.rows)
         for prob in problems:
             print(prob.message())
