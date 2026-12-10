@@ -370,6 +370,7 @@ cites.
 - The build deletes and installs no plugin another step writes in its out folder: the errata stays the errata build's. (TOOL-0684)
 - The build stages plugins in a `mkdtemp` folder, publishes them by name and lists no out folder; its declared outputs are its files by name. (TOOL-0687)
 - Spelling: `just run finish` runs `just spell-batch` on a run's verified text before apply; add a researched allowance, never weaken accurate Spanish; a `spell-allow.txt` row lives while used, its reason fitting its hits. `just spell` splits at a literal `\n`. (DEC-0331)
+- On a mod layer, `spell` passes a word its strings report's English holds that en_US rejects too (a kept name); an English word en_US knows still stands; a plugin file name or web address is no word. (TOOL-0779)
 - `coverage` reads a missing record as untranslated and gates every live field in either language; an English Script showing the player text needs a Spanish override or a `coverage-keep.tsv` row saying why it is dead. (DEC-0178, DEC-0202)
 - `esm-reverts` checks each non-text value, script ids and cell values too, against the masters (topic renames pass, counted), and that each info link names an info; core holds no cell, path grid, landscape, region or cell setting; `errata` fails a row's cell value that starts no master or chain cell name. (TOOL-0478, TOOL-0562, TOOL-0633)
 - `script-compile` fails a winning Script or result that danmw refuses where its traced English source compiles; English refusals are listed. (TOOL-0584)

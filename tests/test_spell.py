@@ -1,6 +1,7 @@
 """Tokenizing of the text `tools/checks/spell.py` checks, and its lists."""
 import contextlib
 import io
+import json
 import subprocess
 from pathlib import Path
 import tempfile
@@ -10,6 +11,7 @@ from unittest.mock import patch
 from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import spell  # noqa: E402
+from tools.mods import generate, store
 
 
 class TokensTests(unittest.TestCase):
@@ -17,6 +19,10 @@ class TokensTests(unittest.TestCase):
         text = 'Como una vez\\nAhora espíritus\\r\\nColumnas'
         self.assertEqual(list(spell.tokens(text)),
                          ['Como', 'una', 'vez', 'Ahora', 'espíritus', 'Columnas'])
+
+    def test_file_names_and_web_addresses_are_not_words(self) -> None:
+        text = 'Traducción de TR_Factions.esp\\r\\nhttps://www.nexusmods.com/x y Data.ESM.'
+        self.assertEqual(list(spell.tokens(text)), ['Traducción', 'de', 'y'])
 
     def test_script_messagebox_lines_are_checked_whole(self) -> None:
         script = 'MessageBox "Encadenados\\nEl Templo seguro\\n" "Aceptar"\n'
@@ -70,6 +76,63 @@ class CanaryTests(unittest.TestCase):
 
 
 
+class KeptNamesTests(unittest.TestCase):
+    """TOOL-0779: a word the layer's English holds and en_US rejects is a
+    name kept as the mod spells it; an English word en_US knows still
+    stands, and so does a word the English lacks."""
+
+    @staticmethod
+    def dictionaries(words: list[str], dictionary: str = 'es_ES') -> set[str]:
+        rejects = {'es_ES': {'Remyn', 'Mats', 'Errata'}, 'en_US': {'Remyn', 'Errata'}}
+        return {w for w in words if w in rejects[dictionary]}
+
+    def test_only_unknown_english_held_words_are_kept(self) -> None:
+        asked: list[list[str]] = []
+
+        def ask(words: list[str], dictionary: str = 'es_ES') -> set[str]:
+            asked.append(words)
+            return self.dictionaries(words, dictionary)
+
+        with patch.object(spell, 'ask', side_effect=ask):
+            kept = spell.kept_names({'Remyn', 'Mats', 'Errata'}, lambda: {'remyn', 'mats'})
+        self.assertEqual(kept, {'Remyn'})
+        self.assertEqual(asked, [['Mats', 'Remyn']])
+
+    def test_the_english_is_read_only_when_a_word_is_rejected(self) -> None:
+        def vocabulary() -> set[str]:
+            raise AssertionError('read the English for no rejected word')
+        self.assertEqual(spell.kept_names(set(), vocabulary), set())
+        self.assertEqual(spell.kept_names({'Remyn'}, lambda: None), set())
+
+    def mod_tree(self) -> tuple[Path, layout.Tree]:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        tree = build(root, Declared('core', masters=['Base'], plugins=[('base-es', 'Base')]),
+                     Declared('ed', parent='core', mod='Ed.esp'))
+        write(tree.place('core', 'spell-allow'), 'palabra\n')
+        return root, tree
+
+    def test_a_mod_layer_reports_only_words_not_kept(self) -> None:
+        root, tree = self.mod_tree()
+        own = store.OwnText('Book:b', ('Book', 'b'), 'text', 'Remyn Mats Errata', 'x')
+        report = root / 'spell.tsv'
+        with layout.override(tree), patch.object(spell, 'ask', side_effect=self.dictionaries), \
+                patch.object(store, 'own_texts', return_value=[own]), \
+                patch.object(spell, 'english_vocabulary', return_value={'remyn', 'mats'}), \
+                contextlib.redirect_stderr(io.StringIO()):
+            spell.main(['spell', str(report), '--layer', 'ed'])
+        words = [line.split('\t')[0] for line in report.read_text().splitlines()[1:]]
+        self.assertEqual(words, ['Errata', 'Mats'])
+
+    def test_the_vocabulary_is_the_strings_reports_english(self) -> None:
+        _root, tree = self.mod_tree()
+        self.assertIsNone(spell.english_vocabulary(tree, 'ed'))
+        write(generate.strings_report(tree, 'ed'), json.dumps(
+            [{'english': 'Remyn of\\r\\nGyron', 'spanish': 'Errata'}, {'english': None}]))
+        self.assertEqual(spell.english_vocabulary(tree, 'ed'), {'remyn', 'of', 'gyron'})
+
+
 class ListsTests(unittest.TestCase):
     """plan/261020-0900/D10: words are shared down the layers, records are not."""
 
@@ -104,7 +167,7 @@ class ListsTests(unittest.TestCase):
         report = root / 'spell.tsv'
         asked: list[list[str]] = []
 
-        def dictionary(words: list[str]) -> dict[str, list[str]]:
+        def dictionary(words: list[str], *_: object) -> dict[str, list[str]]:
             asked.append(words)
             return {}
 
@@ -129,7 +192,7 @@ class ListsTests(unittest.TestCase):
         write(tree.place('core', 'spell-skip'), 'L10n:Ctx:Quoted # an English name\n')
         asked: list[list[str]] = []
 
-        def dictionary(words: list[str]) -> dict[str, list[str]]:
+        def dictionary(words: list[str], *_: object) -> dict[str, list[str]]:
             asked.append(words)
             return {}
 

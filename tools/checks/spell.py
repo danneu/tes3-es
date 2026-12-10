@@ -27,6 +27,14 @@ layer's `voice-unscripted` table (`unscripted_texts`), each located as
 `Unscripted:<clip path>`, and of its video lines (`video_texts`), each
 located as `Video:<video stem>/<line>`.
 
+On a mod layer, a rejected word that the layer's English (its last
+build's strings report) holds and that en_US rejects as well is a name or
+coinage kept as the mod spells it ("Remyn", "devahr"), not a word of ours,
+so it is not reported (`kept_names`, TOOL-0779). A name that is also an
+English word ("Mats", "Iron") still needs a word-list row: en_US knowing it
+is what catches English left untranslated. Core reads no English: it runs
+beside `align`, and its names are word-list rows.
+
 Output is one TSV row per unknown word, most frequent first:
     word, count, kind, suggestions, examples
 `kind` is "accent" when the word differs from a word the dictionary knows
@@ -56,6 +64,7 @@ provided by `nix develop`.
 """
 
 import collections
+from collections.abc import Callable
 import itertools
 import json
 from pathlib import Path
@@ -75,6 +84,10 @@ from tools.tree.literals import (  # noqa: F401
 
 TAG_RE = re.compile(r"<[^>]*>")
 PLACEHOLDER_RE = re.compile(r"%\w+")
+# A web address or a plugin's file name, as a header's description names
+# them ("TR_Factions.esp"): a name of a file, not words of ours.
+FILE_RE = re.compile(r"https?://\S+|[\w.-]+\.(?:esm|esp|omwaddon|omwscripts|bsa)\b",
+                     re.IGNORECASE)
 TOKEN_RE = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*")
 APOSTROPHE_RE = re.compile(r"['’]")
 TOPIC_TYPES = {"Topic", "Greeting", "Persuasion"}
@@ -150,6 +163,7 @@ def tokens(text):
     # glues onto the next word ("nAhora"). They are not unescaped in align:
     # other tools read those fields, and spelling needs only a word boundary.
     text = text.replace("\\r\\n", " ").replace("\\n", " ")
+    text = FILE_RE.sub(" ", text)
     for tok in TOKEN_RE.findall(text):
         if not any(c.islower() for c in tok):
             continue
@@ -256,8 +270,39 @@ def accent_variants(word: str) -> list[str]:
     return [v for v in map("".join, itertools.product(*slots)) if v != word.lower()]
 
 
-def hunspell(words: list[str]) -> dict[str, list[str]]:
-    """Return {word: accented forms} for the words hunspell rejects.
+def english_vocabulary(layout: Tree, layer: str) -> set[str] | None:
+    """Every word of a mod layer's English, folded, from its last build's
+    strings report (tools/mods/generate.py#strings_report), which the
+    check waits for. None when the report is missing, so every rejected
+    word stands."""
+    from tools.mods import generate
+    if not generate.strings_report(layout, layer).is_file():
+        return None
+    texts = {str(row.get("english") or "") for row in generate.read_strings(layout, layer)}
+    # One pass over the distinct texts, folding each distinct token once.
+    text = "\n".join(texts).replace("\\r\\n", " ").replace("\\n", " ")
+    return {fold(tok) for tok in set(TOKEN_RE.findall(text))}
+
+
+def kept_names(rejected: set[str], vocabulary: Callable[[], set[str] | None]) -> set[str]:
+    """The `rejected` words that are names kept as the mod spells them: the
+    layer's English holds the word, and en_US rejects it too. An English
+    word left in the Spanish ("Guild", "the") is one en_US knows, so it
+    still stands; so does a misspelling of ours, which the English lacks.
+    `vocabulary` is read only when a word is rejected (TOOL-0779)."""
+    if not rejected:
+        return set()
+    known = vocabulary()
+    if known is None:
+        return set()
+    held = sorted(w for w in rejected if fold(w) in known)
+    return ask(held, "en_US") if held else set()
+
+
+def hunspell(words: list[str],
+             keep: Callable[[set[str]], set[str]] = lambda rejected: set()) -> dict[str, list[str]]:
+    """Return {word: accented forms} for the words hunspell rejects, less
+    those `keep` returns of them.
 
     The value is empty unless the word is a known word with its accents
     dropped, which `kind` reads back as "accent". Asking the dictionary which
@@ -265,6 +310,7 @@ def hunspell(words: list[str]) -> dict[str, list[str]]:
     from a suggestion list.
     """
     bad = ask(words)
+    bad -= keep(bad)
     variants: dict[str, list[str]] = {w: accent_variants(w) for w in sorted(bad)}
     rejected = ask(sorted({v for vs in variants.values() for v in vs}))
     return {w: [v for v in variants[w] if v not in rejected] for w in sorted(bad)}
@@ -355,8 +401,25 @@ def main(argv: list[str]) -> None:
                 examples[tok].append(loc)
 
     words = sorted(counts)
+    # A name a mod layer's English holds and en_US rejects is kept as the
+    # mod spells it (TOOL-0779). Core's English is the masters, whose names
+    # are word-list rows; an explicit source list has no English.
+    kept: set[str] = set()
+
+    def vocabulary() -> set[str] | None:
+        found = english_vocabulary(layout, layer)
+        if found is None:
+            print("spell: no English (no build of the layer): "
+                  "every rejected word stands", file=sys.stderr)
+        return found
+
+    def keep(rejected: set[str]) -> set[str]:
+        kept.update(kept_names(rejected, vocabulary))
+        return kept
+
     try:
-        bad = hunspell(words)
+        mod = not args.src_dirs and layout.layer(layer).mod is not None
+        bad = hunspell(words, keep) if mod else hunspell(words)
     except (OSError, subprocess.CalledProcessError, ValueError) as error:
         print(f"spell: hunspell failed, so nothing was checked: {error}", file=sys.stderr)
         sys.exit(2)
@@ -369,6 +432,7 @@ def main(argv: list[str]) -> None:
         for n, w, k, sugg in rows:
             f.write("\t".join([w, str(n), k, ", ".join(sugg[:5]), "; ".join(examples[w])]) + "\n")
     total = sum(n for n, *_ in rows)
+    print(f"spell: {len(kept)} names kept from the English", file=sys.stderr)
     print(f"spell: {len(rows)} unknown words, {total} occurrences, "
           f"{sum(1 for r in rows if r[2] == 'accent')} accent-only -> {report}", file=sys.stderr)
 
