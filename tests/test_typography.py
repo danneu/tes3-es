@@ -117,6 +117,7 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Mira http://example.com/60800. Cuesta 30000 de oro.'), ['numbers'])
         self.assertEqual(rules('¿Has visto https://example.com/60800?'), [])
         self.assertEqual(rules('Has visto https://example.com/60800?'), ['marks'])
+        self.assertEqual(marks('Ver https://example.com</FONT>¿Vienes ahora?'), [])
 
     def test_gold(self) -> None:
         # DECISIONS 60, 151: a digit sum of gold is "N de oro".

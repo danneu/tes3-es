@@ -200,8 +200,9 @@ def marks(text: str) -> list[tuple[str, str]]:
     blank line; a single line break does not end one (verse, headings).
     """
     found: list[tuple[str, str]] = []
-    for paragraph in PARAGRAPH.split(plain(text)):
-        flat = RUN.sub(lambda m: m.group(1) + ' ' * (len(m.group(0)) - 1), unlinked(paragraph))
+    # Addresses are blanked while their tags still bound them.
+    for paragraph in PARAGRAPH.split(plain(unlinked(text))):
+        flat = RUN.sub(lambda m: m.group(1) + ' ' * (len(m.group(0)) - 1), paragraph)
         stack: list[tuple[str, int]] = []
 
         def close(mark: str, where: int) -> None:
