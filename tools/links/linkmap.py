@@ -311,13 +311,28 @@ class Tree:
         """The English topics (engine_fold) one Spanish topic translates."""
         return {engine_fold(n) for n in self.en_of.get(topic_es, [topic_es])}
 
+    def free_reach(self, view: View, topic: str) -> bool:
+        """Whether a substitution in the line may make it link `topic`: the
+        window links only the topics its actor answers
+        (dialoguemanagerimp.cpp#getAvailableTopics), whatever the name
+        put in spells."""
+        return view.free and any(
+            side.answers(topic, view.line.who, cells=True)
+            for side in (self.spanish, self.waiting) if side is not None)
+
+    def en_free_reach(self, view: View, en_topic: str) -> bool:
+        """`free_reach` for the aligned English line."""
+        return view.en_free and self.english.answers(
+            en_topic, *topic_graph.english_who(self.english, view.line, view.en_text))
+
     def links(self, view: View, topic: str, free: bool = True) -> bool:
         """Whether the view's line links `topic`, or will once the lines
         that answer it have their Spanish (`waiting`). Only a declared link
         asks the second: the game links what it links today, so an
-        undeclared link waits for the line that makes it. `free` counts any
-        topic on a line with a substitution (`View.free`)."""
-        return topic in view.maybe or (free and view.free) or (
+        undeclared link waits for the line that makes it. `free` counts a
+        topic the speaker answers on a line with a substitution
+        (`View.free`, `free_reach`)."""
+        return topic in view.maybe or (free and self.free_reach(view, topic)) or (
             self.waiting is not None and topic in spanish_links(view.line, self.waiting,
                                                                 possible=True))
 
@@ -811,7 +826,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
         # that the line will make once its topic's answers have their
         # Spanish (`Tree.waiting`), is in use, not stale.
         for (topic, word), row in accidents.items():
-            if word in view.maybe.get(topic, ()) or view.free:
+            if word in view.maybe.get(topic, ()) or tree.free_reach(view, topic):
                 manifest.use(row)
         waiting = [(key, row) for key, row in accidents.items()
                    if key[1] not in view.maybe.get(key[0], ())]
@@ -826,8 +841,9 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             continue
         # A row excusing an English link some speaker might see is in use
         # (`View.en_maybe`); the links the Spanish owes stay `en_ref`.
-        maybe_en = (set(english_rows) | set(manifest.en_rules) if view.en_free
-                    else view.en_maybe)
+        maybe_en = view.en_maybe | ({t for t in set(english_rows) | set(manifest.en_rules)
+                                     if tree.en_free_reach(view, t)}
+                                    if view.en_free else set())
         for en_topic in sorted(maybe_en - view.en_ref):
             if not any(en_topic in tree.paired(t) for t in intent):
                 row = english_rows.get(en_topic) or manifest.en_rules.get(en_topic)

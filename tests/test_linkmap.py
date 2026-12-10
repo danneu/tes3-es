@@ -1000,6 +1000,20 @@ class PruneTest(Fixture):
             self.assertEqual(self.check(), [], name)
             self.assertEqual(self.prune(), [], name)
 
+    def test_a_substitution_reaches_only_the_speaker_s_topics(self) -> None:
+        """The window links only the topics its actor answers
+        (dialoguemanagerimp.cpp#getAvailableTopics), whatever a name spells:
+        a row for a topic only another actor answers is not in use."""
+        self.pair("Ald", "Ald", "a1", "Ald is a town.", "Ald es un pueblo.", speaker="other")
+        self.greeting("g1", "Hello, %PCName.", "Hola, %PCName.")
+        self.edit_map(lambda r: False, [
+            L.Row("link", "g1", "", "contrabando", "", ""),
+            L.Row("link", "g1", "", "Ald", "", ""),
+            L.Row("accident", "g1", "", "Ald", "ald", "the name"),
+            L.Row("en-drop", "g1", "", "Ald", "", "the name")])
+        self.assertEqual(sorted((kind, topic) for kind, _i, topic, _w, _r in self.prune()),
+                         [("accident", "Ald"), ("en-drop", "Ald"), ("link", "Ald")])
+
     def test_a_prune_with_nothing_to_delete_leaves_an_absent_map_absent(self) -> None:
         """`delete_rows` opens no file when nothing goes; check reads an
         absent map as empty."""
