@@ -332,7 +332,7 @@ and **Rule** (the log entry that holds the why).
 - Fix: edit the text.
 - Keep: `typography-keep.tsv` (rule, record, note); one row excuses every
   finding of its rule in the record, in a mod layer's batch apply too.
-- Rule: TOOL-0464, TOOL-0500, TOOL-0711, DEC-0049.
+- Rule: TOOL-0464, TOOL-0500, TOOL-0711, TOOL-0772, DEC-0049.
 
 ### `l10n`
 
@@ -468,7 +468,7 @@ and **Rule** (the log entry that holds the why).
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,
-  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758.
+  TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758, TOOL-0772.
 
 ### `player-sex`
 

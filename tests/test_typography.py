@@ -110,6 +110,14 @@ class MarkupTest(unittest.TestCase):
                                'la era 3E 427, 3.5 kilos.'), [])
         self.assertEqual(rules('<FONT COLOR="000000" SIZE="3">Texto'), [])
 
+    def test_a_web_address_is_no_prose(self) -> None:
+        # TOOL-0772: an address's digits, points, "?" and "--" are not prose.
+        self.assertEqual(rules('Versión 5.0.7\r\n\r\nhttps://www.nexusmods.com/morrowind/mods/60800'), [])
+        self.assertEqual(rules('¿Has visto https://example.com/a--b?id=12345&Magicka=1?'), [])
+        self.assertEqual(rules('Mira http://example.com/60800. Cuesta 30000 de oro.'), ['numbers'])
+        self.assertEqual(rules('¿Has visto https://example.com/60800?'), [])
+        self.assertEqual(rules('Has visto https://example.com/60800?'), ['marks'])
+
     def test_gold(self) -> None:
         # DECISIONS 60, 151: a digit sum of gold is "N de oro".
         self.assertEqual(rules('Te doy 500 monedas de oro y 20 piezas de oro.'), ['gold'] * 2)

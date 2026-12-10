@@ -392,6 +392,16 @@ class BookCopiesTests(CopiesTests):
         self.assertEqual(groups, [('any', 'One text.', {'Un texto.': ['Book:a', 'Book:b'],
                                                         'Otro texto.': ['Book:c']})])
 
+    def test_book_twins_differ_not_by_carriage_returns_alone(self) -> None:
+        # TOOL-0772: OpenMW drops every "\r" in a book, so each copy may keep
+        # its own English line endings; a real "\n" or space still counts.
+        texts = [('Book:a', 'One<BR>\r\ntext.', 'Un<BR>\r\ntexto.'),
+                 ('Book:b', 'One<BR>\ntext.', 'Un<BR>\ntexto.')]
+        self.assertEqual(twin_drift.book_groups(texts), [])
+        groups = twin_drift.book_groups(texts + [('Book:c', 'One<BR> text.', 'Un<BR> texto.')])
+        self.assertEqual(groups, [('any', 'One<BR> text.', {'Un<BR>\ntexto.': ['Book:a', 'Book:b'],
+                                                            'Un<BR> texto.': ['Book:c']})])
+
 
 if __name__ == '__main__':
     unittest.main()

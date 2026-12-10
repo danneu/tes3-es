@@ -1000,10 +1000,12 @@ def book_groups(texts: list[BookText]) -> list[Group]:
     whose Spanish differs other than in gender agreement, whichever books
     show it: two books of one text read one way (TOOL-0758). Who is
     ANY_SPEAKER; the English is compared with its spaces collapsed, the
-    Spanish as stored, outer spaces aside."""
+    Spanish as OpenMW renders it: every "\\r" dropped (TOOL-0772), outer
+    spaces aside, the rest as stored, since a book shows its "\\n" and
+    double spaces."""
     table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     for member, en, es in texts:
-        en, es = " ".join(en.split()), es.strip()
+        en, es = " ".join(en.split()), es.replace("\r", "").strip()
         if en and es and member not in table[en][es]:
             table[en][es].append(member)
     found = [(ANY_SPEAKER, en, dict(variants)) for en, variants in table.items()

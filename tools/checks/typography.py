@@ -82,6 +82,12 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              them, TOOL-0500). They print apart, as `typography names: N
              problems`: core's count is ratcheted, a mod layer's fails.
 
+A web address ("https://..." up to a space) is no prose: the rules that
+read words, digits and punctuation (marks, dashes, the capitals, numbers,
+gold, months, lord) skip it (`#unlinked`, TOOL-0772). Invisible characters
+and quotes are still found in it, and the rules paired with the English
+read the field whole.
+
 Not rules: a capital after a comma (nearly every hit is a list or a
 byname), and the sentence-case fixer as a gate (its proper-noun table
 would lower real names).
@@ -176,6 +182,17 @@ def plain(text: str) -> str:
     return PLACEHOLDER.sub('X', text)
 
 
+# A web address: the scheme up to a space, a quote, a tag, an escaped
+# break or the end, less the punctuation that closes the sentence after it.
+URL = re.compile(r'https?://[^\s<>"\'\\“”«»]*[^\s<>"\'\\“”«».,;:!?)\]]', re.IGNORECASE)
+
+
+def unlinked(text: str) -> str:
+    """The text with every web address blanked to letters, offsets kept: its
+    digits, points, "?" and "--" are no prose (TOOL-0772)."""
+    return URL.sub(lambda m: 'x' * len(m.group(0)), text)
+
+
 def marks(text: str) -> list[tuple[str, str]]:
     """(what, snippet) for each unpaired inverted mark.
 
@@ -184,7 +201,7 @@ def marks(text: str) -> list[tuple[str, str]]:
     """
     found: list[tuple[str, str]] = []
     for paragraph in PARAGRAPH.split(plain(text)):
-        flat = RUN.sub(lambda m: m.group(1) + ' ' * (len(m.group(0)) - 1), paragraph)
+        flat = RUN.sub(lambda m: m.group(1) + ' ' * (len(m.group(0)) - 1), unlinked(paragraph))
         stack: list[tuple[str, int]] = []
 
         def close(mark: str, where: int) -> None:
@@ -353,15 +370,16 @@ def problems_of(text: Text) -> list[Problem]:
         add('invisible', m.start(), f'U+{ord(m.group(0)):04X}')
     for m in QUOTES.finditer(text.es):
         add('quotes', m.start(), m.group(0))
-    for m in DASHES.finditer(text.es):
+    prose = unlinked(text.es)
+    for m in DASHES.finditer(prose):
         add('dashes', m.start())
-    for at in mid_sentence(MAGICKA, text.es):
+    for at in mid_sentence(MAGICKA, prose):
         add('magicka', at)
-    for at in mid_sentence(MEMBER, text.es):
+    for at in mid_sentence(MEMBER, prose):
         add('member', at)
-    for at in mid_sentence(HONORIFIC, text.es):
+    for at in mid_sentence(HONORIFIC, prose):
         add('honorific', at)
-    bare = untagged(text.es)
+    bare = untagged(prose)
     for m in NUMBERS.finditer(bare):
         add('numbers', m.start())
     for m in GOLD.finditer(bare):

@@ -2564,3 +2564,11 @@ Rule: a variety rule skips a form whose neighbours show the neutral sense: bare 
 Why: 49 of the 86 Tamriel Data and Mainland hits were such false positives ("Sed de sangre", a pestle, a scrip, a real negation); a report that never empties hides new hits. A dropped tab once made the "haber de" row silently stop being archaic.
 
 Rejected: keep rows (TOOL-0505 keeps them for the archaic register); skipping a word the English holds, for names and "tío" as uncle (it needs each record's English; owner).
+
+## TOOL-0772. Typography skips web addresses; book twins drop carriage returns (2026-12-10, extends TOOL-0464, TOOL-0758)
+
+Rule: the `typography` rules that read words, digits and punctuation blank each `http(s)://` address, up to a space, quote, tag or escaped break, less its closing punctuation (`tools/checks/typography.py#unlinked`); invisible characters, quotes and the rules paired with the English read it whole. The `twins` book groups compare the Spanish with every carriage return dropped (`tools/checks/twin_drift.py#book_groups`).
+
+Why: `numbers` read the Nexus page id as an ungrouped number, so three mod layers kept a `Header` row; a "?" or point in an address would also break `marks`. OpenMW drops every "\r" in a book (`apps/openmw/mwgui/formatting.cpp#BookTextParser`), yet two books whose English differed only so had to share one Spanish line ending.
+
+Rejected: a keep row per address; skipping addresses for every rule (an invisible character breaks a link); collapsing Spanish whitespace as the English is (a book renders "\n" and double spaces).
