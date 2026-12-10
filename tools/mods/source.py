@@ -55,7 +55,6 @@ import zipfile
 
 from tools.build import products
 from tools.layout import Tree, tree
-from tools.tree import shared
 
 Record = dict[str, Any]
 
@@ -382,12 +381,23 @@ BATCH_BYTES = 2**23
 def mapped(path: Path) -> Iterator[bytes | mmap.mmap]:
     """The bytes of a file, left in the system's file cache rather than
     copied; every record list is replaced whole, so they cannot change."""
+    with mapped_file(path) as (raw, _status):
+        yield raw
+
+
+@contextmanager
+def mapped_file(path: Path) -> Iterator[tuple[bytes | mmap.mmap, tuple[int, int, int, int]]]:
+    """`mapped`, with the status of the very file mapped, taken from its
+    descriptor: (inode, size, modified and changed times). Two mappings
+    with one status hold the same bytes, since a list is replaced whole."""
     with path.open('rb') as handle:
-        if os.fstat(handle.fileno()).st_size == 0:
-            yield b''
+        st = os.fstat(handle.fileno())
+        status = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+        if st.st_size == 0:
+            yield b'', status
             return
         with mmap.mmap(handle.fileno(), 0, access=mmap.ACCESS_READ) as raw:
-            yield raw
+            yield raw, status
 
 
 def spaced(raw: bytes | mmap.mmap) -> bool:
@@ -582,12 +592,10 @@ def read_source(layout: Tree, name: str, world: bool = True) -> Source:
     if dump is not None and code_stamp() is not None and dump.is_file():
         # The mapping closes before an entry loads, so the dump's pages and
         # the entry are never both held. A miss parses the dump from a new
-        # mapping only while the file keeps the status the hash saw: a dump
-        # is replaced whole (`mapped`), so the same status is the same
-        # bytes; another status is hashed again below.
-        with mapped(dump) as text:
+        # mapping only when it maps the very file the hash read
+        # (`mapped_file`); another is hashed again below.
+        with mapped_file(dump) as (text, seen):
             digest = products.digest_of(text)
-            seen = shared.signature(str(dump))
         products.bound(dump, digest)
         found = kept_source(layout, name, raw, digest, world)
         if found is not None:
@@ -595,9 +603,9 @@ def read_source(layout: Tree, name: str, world: bool = True) -> Source:
         pin = parse_pin(place, raw)
         path = placed(layout, name, pin)
         records: list[Record] | None = None
-        if pin.sha256 == sha and seen is not None:
-            with mapped(dump) as text:
-                if shared.signature(str(dump)) == seen:
+        if pin.sha256 == sha:
+            with mapped_file(dump) as (text, again):
+                if again == seen:
                     records = checked(pin, dump, text, world)
         if records is not None:
             keep_source(layout, name, raw, digest, pin, records, world)
@@ -692,11 +700,10 @@ def pinned_sha(raw: bytes) -> str | None:
     `[records]`, so the dump is found without parsing every record; None
     when the pin is not in `write_pin`'s form. Only a name: the entry the
     dump leads to holds the pin these bytes parse to."""
-    head, mark, _rest = raw.partition(b'\n[records]\n')
-    if not mark:
-        return None
     try:
-        sha = tomllib.loads(head.decode('utf-8')).get('sha256')
+        text = raw.decode('utf-8').replace('\r\n', '\n').replace('\r', '\n')  # as `parse_pin`
+        head, mark, _rest = text.partition('\n[records]\n')
+        sha = tomllib.loads(head).get('sha256') if mark else None
     except (UnicodeDecodeError, tomllib.TOMLDecodeError):
         return None
     return sha if isinstance(sha, str) and re.fullmatch('[0-9a-f]{64}', sha) else None

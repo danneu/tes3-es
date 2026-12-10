@@ -2185,12 +2185,28 @@ class KeptSourceTests(Fixture):
         self.assertEqual(hashed.call_count, 1)
         for path in self.entries():
             path.unlink()
-        statuses = iter([(1, 1, 1, 1), (2, 2, 2, 2)])
+        real = mod_source_lib.mapped_file
+        shifts = iter([0, 1])
+
+        @contextlib.contextmanager
+        def moved(path: Path) -> Any:
+            # The dump's second mapping sees another file than the hash read.
+            shift = next(shifts, 0) if path.suffix == '.json' else 0
+            with real(path) as (text, status):
+                yield text, (status[0] + shift, *status[1:])
+
         with patch.object(products, 'digest_of', side_effect=digest) as hashed, \
-                patch.object(mod_source_lib.shared, 'signature',
-                             side_effect=lambda _path: next(statuses)):
+                patch.object(mod_source_lib, 'mapped_file', moved):
             self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
         self.assertEqual(hashed.call_count, 2)
+
+    def test_a_pin_with_crlf_line_ends_takes_its_entry(self) -> None:
+        # Codex: the head is read as `parse_pin` reads the whole pin.
+        place = self.tree.place('ed', 'mod-source')
+        place.write_bytes(place.read_bytes().replace(b'\n', b'\r\n'))
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.records)
+        self.poison()
+        self.assertEqual(mod_source_lib.load(self.tree, 'ed').records, self.POISON)
 
     def test_a_changed_pin_misses(self) -> None:
         mod_source_lib.load(self.tree, 'ed')
