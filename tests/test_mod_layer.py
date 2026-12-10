@@ -3367,6 +3367,13 @@ class SpeakerSplitRowTests(Fixture):
         # The copy is a speaker-sex copy of its line, as align reads core's.
         from tools.tree import align
         self.assertEqual(align.speaker_sex_copy_of(lines['k1W'], lines['k1']), 'k1')
+        # The row excuses only each line's speaker sex: a PcSex filter on
+        # the copy, or the wrong sex on the line, is a finding.
+        lines['k1W']['filters'] = [fx.pc_sex(1)]
+        lines['k1']['data'] = dict(lines['k1']['data'], speaker_sex='Female')
+        self.write_built(built)
+        self.assertEqual(sorted((f.id, f.field) for f in check_esm_reverts.mod_findings('ed')),
+                         [('k1', '.data.speaker_sex'), ('k1W', '.filters')])
 
     def test_the_copy_waits_for_our_spanish_and_the_row_for_the_parents_line(self) -> None:
         self.setup(store=[])
