@@ -97,8 +97,9 @@ TAG_RE = re.compile(r"<[^>]*>")
 PLACEHOLDER_RE = re.compile(r"[%^]\w+")
 # An identifier: a run of word characters with a digit or an underscore in
 # it ("T_Glob_Bank_All", "TR1709duplicate"). Split there, its parts would
-# read as words.
-IDENTIFIER_RE = re.compile(r"\w*[\d_]\w*")
+# read as words. The leading `\b` tries each word once: unanchored, a long
+# word of letters alone took quadratic time.
+IDENTIFIER_RE = re.compile(r"\b\w*[\d_]\w*")
 # A web address or a plugin's file name, as a header's description names
 # them ("TR_Factions.esp"): a name of a file, not words of ours.
 FILE_RE = re.compile(r"https?://\S+|[\w.-]+\.(?:esm|esp|omwaddon|omwscripts|bsa)\b",
