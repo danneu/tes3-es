@@ -1174,6 +1174,9 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
             back = maps.english_of(topic, str(here.get("id")) if twin and here else iid)
             en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back
                   else english_text.get(("", engine_fold(iid)), ""))
+            if not en and twin and here is not None:
+                # As below: an added line's twin says its male line's English.
+                en = english_text.get(("", engine_fold(str(here.get("id") or ""))), "")
             key = (engine_fold(topic), engine_fold(iid))
             old = rows.get(key)
             row: AlignedRow = dict(old) if old is not None else {  # type: ignore[assignment]
@@ -1207,6 +1210,10 @@ def mod_rows(layer: str) -> tuple[list[AlignedRow], Files, set[str], list[tuple[
             back = maps.english_of(topic, str(before.get("id")))
         en = (english_text.get((engine_fold(back[0]), engine_fold(back[1])), "") if back else
               english_text.get(("", engine_fold(iid)), ""))
+        if not en and twin and before is not None:
+            # The twin of a line the mod adds has no English record of its
+            # own: it says its male line's English (DEC-0388).
+            en = english_text.get(("", engine_fold(str(before.get("id") or ""))), "")
         old = rows.get(key)
         match = (align.MATCH_PLAYER_SEX_COPY if twin else
                  old["match"] if old is not None else "")

@@ -2353,6 +2353,20 @@ class DonorSplitTests(Fixture):
                          [('n1', 'accepted', 'split as its donors are (kept:k1F)')])
         self.assertEqual(player_sex.check(table, index), [])
 
+    def test_the_twin_of_an_added_line_says_its_male_lines_english(self) -> None:
+        # Regression: twin_drift read the twin n1F's English by its own id,
+        # which no English record holds, so it left every female twin of a
+        # line the mod adds out of its groups and their keep rows went stale.
+        from tools.checks import twin_drift
+        self.setup_line()
+        self.passes()
+        write(self.tree.aligned('core'), '\t'.join(
+            ['type', 'id', 'field', 'en', 'es', 'match', 'topic', 'layer', 'scope',
+             'en_sources', 'es_sources']) + '\n')
+        table = twin_drift.mod_rows('ed')[0]
+        self.assertEqual({row['id']: row['en'] for row in table if row['id'] in ('n1', 'n1F')},
+                         {'n1': 'Kept one.', 'n1F': 'Kept one.'})
+
     def test_full_slots_refuse_unless_the_line_is_kept_whole(self) -> None:
         # R4, and an `unsplit` row lifts it: one line with the male half.
         self.setup_line(self.SIX)
