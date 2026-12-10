@@ -2747,6 +2747,7 @@ Rule: an entry whose chains pack first dumps the source of each layer it builds,
 Why: a cold worktree has no dump. `mod-source` wrote it after the start that both of a layer's chains share. The pack reads it through the markup, so its seal failed with "tmp/<mod>/source/<sha>.json changed during the chain" (`tests/test_check_rebuild.py#RecordedRebuildTests`, `tests/test_build_record.py#EntryTests`).
 
 Rejected: sealing the pack with the records chain's traces (its record would hold the records chain's reads); a start per chain in `just build` (TOOL-0582 shares one on purpose).
+
 ## TOOL-0791. A mod source's checked records are kept by pin, dump and code (2026-12-10, extends TOOL-0594)
 
 Rule: a load that checks a mod's records against its pin keeps them and the pin as marshal entries, whole and lean, in `tmp/<layer>/mod-source-cache/` (`tools/mods/source.py#kept_source`). An entry's name holds the sha256 of the pin's bytes, of the dump's bytes and of this module's code; a load still reads the pin and hashes the dump and plugin, and takes an entry only when all three keys and its body's digest match. A lean read keeps only the lean entry. No trace records the folder (`tools/checks/trace.py#KEPT_PART`). A built list is read once per process while its file's status holds (`tools/mods/generate.py#record_list`).
