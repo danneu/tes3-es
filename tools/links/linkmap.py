@@ -1622,11 +1622,11 @@ def layer_manifest(layer: str, parent: str, strings: Iterable[dict[str, object]]
     """`layer_rows` of a mod layer, from its parent's and its own links.tsv,
     and where its own file lives."""
     own = str(layout_tree().place(layer, "links"))
-    return layer_rows(game_rows(parent), read_map(own, layered=True),
+    return layer_rows(game_rows(parent, strict), read_map(own, layered=True),
                       text_moves(strings, placed), own, strict), own
 
 
-def game_rows(layer: str) -> list[Row]:
+def game_rows(layer: str, strict: bool = True) -> list[Row]:
     """The manifest rows a layer's game holds: a translation layer's own
     file; a mod layer's parent rows as its build moves and drops them, and
     its own (`layer_manifest`), so a layer on a mod layer reads its
@@ -1637,7 +1637,7 @@ def game_rows(layer: str) -> list[Row]:
     if item.mod is None or item.parent is None:
         return read_map(default_map(layer))
     rows, _own = layer_manifest(item.id, item.parent, generate.read_strings(layout, item.id),
-                                generate.read_placed(layout, item.id, world=False))
+                                generate.read_placed(layout, item.id, world=False), strict)
     return rows.parent + rows.own
 
 
@@ -1744,9 +1744,11 @@ def merged(*orders: list["merge.File"]) -> list["merge.State"]:
     return out
 
 
-def mod_game(layer: str, answers: bool = False) -> ModGame:
+def mod_game(layer: str, answers: bool = False, strict: bool = True) -> ModGame:
     """The inputs of `learnable` and `check` for a mod layer (`ModGame`),
-    and who answers each topic (`draft_files`) when `answers`."""
+    and who answers each topic (`draft_files`) when `answers`. Not
+    `strict`, a drop row naming no parent link row is passed over
+    (`layer_rows`)."""
     from tools.checks.load_order import plugin_file  # noqa: E402
     from tools.mods import generate, source as mod_source  # noqa: E402
     from tools.mods.renames import Maps  # noqa: E402
@@ -1764,7 +1766,7 @@ def mod_game(layer: str, answers: bool = False) -> ModGame:
     states = merged(*orders, *([waiting] if waiting is not None else []))
     english, spanish = states[0], states[1]
     strings = generate.read_strings(layout, layer)
-    rows, _own = layer_manifest(layer, parent, strings, placed)
+    rows, _own = layer_manifest(layer, parent, strings, placed, strict)
     twins: dict[str, str] = {}
     for item in layout.ancestry(layer):
         if item.mod is not None:
@@ -1843,7 +1845,8 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     return report(found, out), len(own)
 
 
-def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
+def mod_problems(layer: str, strict: bool = True
+                 ) -> tuple[list[Problem], Manifest, list[Row]]:
     """`check` over a mod layer's game (`mod_game`, plan/261126-1044/PO14),
     and the rows of the layer's own file: every spoken line of the Spanish
     game, the parent's included, so a new Spanish id that links in a
@@ -1862,7 +1865,7 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
         rows = read_map(str(layout.place(layer, "links")), layered=True)
         return ([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
                 Manifest(rows), rows)
-    game = mod_game(layer, answers=True)
+    game = mod_game(layer, answers=True, strict=strict)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
@@ -1941,7 +1944,9 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
     picked, left = prunable(problems, manifest, own)
     kept: dict[str, int] = {}
     for child in descendants(layer):
-        _found, child_manifest, _own = mod_problems(child)
+        # Not strict: a child's drop row may name a row this run's parent
+        # pass deleted; the child's own pass deletes it (`orphan_drops`).
+        _found, child_manifest, _own = mod_problems(child, strict=False)
         need = needed(child_manifest)
         still = [p for p in picked if (p.row.path, p.row.line) in need]
         if still:
