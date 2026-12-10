@@ -289,7 +289,11 @@ def main(argv: list[str] | None = None) -> int:
             plugins(tree(), args.layer)
         elif args.command == 'started':
             layout = tree()
-            print(started_ns(layout, layout.layer(args.layer).id))
+            layer = layout.layer(args.layer).id
+            if not os.environ.get(STARTED, ''):
+                # Before the chain's start (tools/mods/source.py#dump_each).
+                mod_source.dump_each(layout, [layer])
+            print(started_ns(layout, layer))
         elif args.command == 'convert':
             convert(args.source, args.target)
         else:

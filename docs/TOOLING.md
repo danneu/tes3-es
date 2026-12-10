@@ -2739,3 +2739,11 @@ Rule: `tools/links/topic_collisions.py#Actors.witness` keeps each answer by the 
 Why: core's `linkmap` grew from seconds to many minutes after TOOL-0771. `witness` keyed on the line's cell, which it never reads: on a TR game 41,000 of its 101,000 calls missed, against 5,700 now. TR NPCs stand in nearly unique cells, so `can_say` tested each NPC alone: 5.6M cell tests a game, against 1.0M now. Core's run uses about 10% less CPU; building every game below core costs the rest.
 
 Rejected: caching on every input of the old per-NPC test (cells keep nearly every NPC apart); dropping placement (changes conclusions).
+
+## TOOL-0789. A build dumps each mod's source before its chains start (2026-12-10, extends TOOL-0582)
+
+Rule: an entry whose chains pack first dumps the source of each layer it builds, then takes the start its chains share (`tools/mods/source.py#dump_each`): the check run (`tools/checks/runner.py#Rebuild.jobs`) and `just build` (`tools/build/outputs.py`, `started`). The voice tools' rebuild packs nothing, so its `mod-source` still dumps inside the chain (TOOL-0592). `mod-source` still reports a source it cannot dump.
+
+Why: a cold worktree has no dump. `mod-source` wrote it after the start that both of a layer's chains share. The pack reads it through the markup, so its seal failed with "tmp/<mod>/source/<sha>.json changed during the chain" (`tests/test_check_rebuild.py#RecordedRebuildTests`, `tests/test_build_record.py#EntryTests`).
+
+Rejected: sealing the pack with the records chain's traces (its record would hold the records chain's reads); a start per chain in `just build` (TOOL-0582 shares one on purpose).

@@ -898,6 +898,16 @@ class EntryTests(Chain):
         self.assert_stale(why)
         self.assert_plugin_stale('is stale')
 
+    def test_a_cold_hand_build_with_no_source_dump_vouches_for_both(self) -> None:
+        # TOOL-0789: a cold worktree holds no dump of the mod's source. Its
+        # `mod-source` once wrote it after the build's one start, and the
+        # pack, which reads it, failed its seal.
+        shutil.rmtree(self.tree.tmp('ed') / 'source', ignore_errors=True)
+        err = self.by_hand()
+        self.assertNotIn('changed during the chain', err)
+        self.assert_current()
+        self.assert_plugin_current()
+
     def test_a_change_during_the_hand_run_chain_leaves_the_layer_stale(self) -> None:
         # PO1: a core edit while the parent's steps run, in each chain.
         err = self.by_hand(PUBLISH=str(self.core_file()))

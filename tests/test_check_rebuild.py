@@ -187,6 +187,16 @@ class RecordedRebuildTests(Chain):
         self.assert_rebuilt_nothing(self.run_checks(), before)
         self.assertEqual(sorted(self.parent_steps()), ['align core', 'build core'])
 
+    def test_a_cold_run_with_no_source_dump_passes(self) -> None:
+        # TOOL-0789: a cold worktree holds no dump of a mod's source. The
+        # records' `mod-source` once wrote it after the shared chain's
+        # start was taken, and the pack, which reads it through the
+        # markup, failed its seal: "<dump> changed during the chain".
+        for layer in LAYERS:
+            shutil.rmtree(self.tree.tmp(layer) / 'source', ignore_errors=True)
+        self.edit_imported_module()
+        self.assert_rebuilt_once(self.run_checks())
+
     def test_every_parent_step_runs_as_the_build_locks_holder(self) -> None:
         # TOOL-XXXX: the run holds the build lock while its parent steps
         # run, so each must run as its holder, or its own `just build`

@@ -2065,6 +2065,8 @@ class Rebuild:
         for layer in self.rebuilt():
             print(f'rebuilding {layer}: {self.unpacked.get(layer) or self.stale[layer]}',
                   flush=True)
+        # Before any chain's start (tools/mods/source.py#dump_each).
+        mod_source.dump_each(self.layout, self.rebuilt())
         shallow = [layer for layer in self.rebuilt() if layer not in self.deep]
         if shallow:
             self.starts[''] = outputs.clock_ns(self.layout.tmp(shallow[0]))
