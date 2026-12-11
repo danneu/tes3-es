@@ -190,11 +190,12 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         'player-sex': ['python3', '-m', 'tools.checks.player_sex', 'check', '--layer', layer],
         'speaker-sex': ['python3', '-m', 'tools.checks.speaker_sex', '--layer', layer],
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
-        # The expected links of the layer's own lines, the mechanical rows
-        # recomputed from the frozen commit and the verdicts merged, hold in
-        # the tree (tools/links/expected.py; scaffolding, deleted after C7
-        # of docs/plans/impl/261210-2200-core-markup-links.md).
-        'links-expected': ['python3', '-m', 'tools.links.expected', 'check', '--layer', layer],
+        # Every spoken line of the game shows the links it showed after the
+        # flip, unless its links.tsv rows declare the change
+        # (tools/links/post_flip.py; PO6 of
+        # docs/plans/impl/261210-2200-core-markup-links.md, scaffolding
+        # until C10).
+        POST_FLIP: ['python3', '-m', 'tools.links.post_flip', 'check', '--layer', layer],
         # Every spoken line the plugin writes has a current player-sex
         # verdict: the layer's own, or the parent's while the line keeps its
         # text (tools/checks/player_sex_scan.py#mod_scan); and identical
@@ -301,10 +302,10 @@ AUDIENCE = 'audience'
 # (tools/checks/link_oracle.py, plan/261113-1855/D4). It reads the English
 # dumps and the built plugins, so it waits for `align` and the build.
 LINK_ORACLE = 'link-oracle'
-# PO1's expected links (tools/links/expected.py#check). It reads the game
-# through tools/checks/merge_order.py#files: the translation build's joined
-# plugins and each mod layer's built records, so it waits for those builds.
-LINKS_EXPECTED = 'links-expected'
+# PO6's post-flip links (tools/links/post_flip.py#check). It reads what
+# `link-oracle` reads, the built plugins and the `.mrk` beside them, so it
+# waits for the same jobs.
+POST_FLIP = 'post-flip-links'
 # The record ids against the two case folds (tools/checks/id_case.py). It
 # reads only the layers' record files.
 ID_CASE = 'id-case'
@@ -325,7 +326,7 @@ CHAIN_JOBS: tuple[str, ...] = ('mod-source', 'build', PACK)
 # layer of its ancestry, its own included (`after_of`, TOOL-0728).
 # tests/test_mod_layer.py pins the set against the modules' sources.
 PACK_READERS: frozenset[str] = frozenset({SCRIPT_COMPILE, MERGE_ORDER, 'speaker-sex',
-                                          LINK_ORACLE})
+                                          LINK_ORACLE, POST_FLIP})
 
 
 def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
@@ -372,11 +373,9 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
         wanted = (errata_build,)
     elif name in (SCRIPT_COMPILE, MERGE_ORDER):
         wanted = ('align', 'build', ERRATA_BUILD)
-    elif name in ('speaker-sex', LINK_ORACLE):
+    elif name in ('speaker-sex', LINK_ORACLE, POST_FLIP):
         # Each reads the built plugins (tools/checks/speaker_sex.py,
-        # tools/checks/link_oracle.py).
-        wanted = ('align', 'build')
-    elif name == LINKS_EXPECTED:
+        # tools/checks/link_oracle.py, tools/links/post_flip.py).
         wanted = ('align', 'build')
     elif not sep:
         wanted = () if name in BESIDE_ALIGN else ('align',)
@@ -394,13 +393,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
             mods = ([item.id for item in layout.ancestry(layer) if item.mod is not None]
                     if layer in layout.layers else [layer])
             wanted += tuple(f'{each}{SEP}{PACK}' for each in mods)
-        if base == LINK_ORACLE:
+        if base in (LINK_ORACLE, POST_FLIP):
             wanted += ('build',)
-        if base == LINKS_EXPECTED:
-            layout = tree()
-            mods = ([item.id for item in layout.ancestry(layer) if item.mod is not None]
-                    if layer in layout.layers else [layer])
-            wanted += ('build', *(f'{each}{SEP}build' for each in mods if each != layer))
         if base in (SCRIPT_COMPILE, MERGE_ORDER) and set_head(layer) == layer:
             # A set head's judges its set's erratas' build too.
             wanted += (errata_build,)
@@ -584,11 +578,11 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # entry, opens a live topic and opens it in every supported load
         # order; no row goes unused (tools/links/phrase_forms.py).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
-        # The expected links (PO1 of docs/plans/impl/261210-2200-core-markup-links.md)
-        # hold in the tree: the mechanical rows recomputed from the frozen
-        # commit, the judge's verdicts merged (tools/links/expected.py;
-        # scaffolding, deleted after C7).
-        'links-expected': ['python3', '-m', 'tools.links.expected', 'check', '--layer', layer],
+        # Every spoken line shows the links it showed after the flip, unless
+        # its links.tsv rows declare the change (tools/links/post_flip.py;
+        # PO6 of docs/plans/impl/261210-2200-core-markup-links.md,
+        # scaffolding until C10).
+        POST_FLIP: ['python3', '-m', 'tools.links.post_flip', 'check', '--layer', layer],
         # Each layer's errata: each row judged on its record's last
         # definition on that layer's chain (tools/build/errata.py#erratas,
         # DEC-0534). It reads the overlays the mod builds wrote, so it
@@ -1424,7 +1418,8 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'characters': ('problems', r'^characters: (\d+) problems, \d+ characters$'),
         'cell-names': ('problems', r'^cell-names: (\d+) problems, \d+ rows$'),
         ID_CASE: ('problems', r'^id-case: (\d+) problems, \d+ ids$'),
-        'links-expected': ('problems', r'^expected check \S+: (\d+) problems \(.*\)$'),
+        POST_FLIP: ('problems', r'^post-flip-links \S+: (\d+) problems, \d+ lines changed, '
+                               r'\d+ lines$'),
     }
     key, pattern = patterns[name]
     count = one_count(pattern, stdout + '\n' + stderr)

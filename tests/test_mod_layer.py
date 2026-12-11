@@ -3037,8 +3037,8 @@ class RunnerTests(Fixture):
                 reads = runner.base_name(name) in runner.PACK_READERS
                 # Each mod layer's load-order replays the erratas.
                 errata = runner.base_name(name) == 'load-order'
-                # link-oracle and links-expected read the parent's built plugins.
-                parent = runner.base_name(name) in (runner.LINK_ORACLE, runner.LINKS_EXPECTED)
+                # link-oracle and post-flip-links read the parent's built plugins.
+                parent = runner.base_name(name) in (runner.LINK_ORACLE, runner.POST_FLIP)
                 self.assertEqual(runner.after_of(name, active),
                                  ('align', 'ed:build', *(['ed:pack'] if reads else []),
                                   *(['build'] if parent else []),
@@ -3057,7 +3057,9 @@ class RunnerTests(Fixture):
                 continue
             module = command[command.index('-m') + 1]
             source = (ROOT / (module.replace('.', '/') + '.py')).read_text()
-            if any(word in source for word in ('spanish_order', 'mod_plugin', 'markup.SUFFIX')):
+            # displayed.build loads the `.mrk` through link_oracle.py#loads.
+            if any(word in source for word in ('spanish_order', 'mod_plugin', 'markup.SUFFIX',
+                                               'displayed.build')):
                 readers.add(runner.base_name(name))
         self.assertEqual(readers, set(runner.PACK_READERS))
 
@@ -3073,17 +3075,16 @@ class RunnerTests(Fixture):
             self.assertIn('td:pack', after, check)
             self.assertIn('tr:pack', after, check)
 
-    def test_the_expected_links_wait_for_every_build_they_read(self) -> None:
-        # Its game is the translation build's joined plugins and each mod
-        # layer's built records (tools/checks/merge_order.py#files); a
-        # check-quick run read core's joined plugin mid-write.
+    def test_the_post_flip_links_wait_for_every_build_they_read(self) -> None:
+        # Its game is the translation build's joined plugins, each mod
+        # layer's built records and the `.mrk` each pack writes
+        # (tools/links/displayed.py#build), as link-oracle's is.
         self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
                          Declared('tr', parent='td', mod='R.esm')])
-        self.assertEqual(runner.after_of(runner.LINKS_EXPECTED, runner.commands_for('core')),
+        self.assertEqual(runner.after_of(runner.POST_FLIP, runner.commands_for('core')),
                          ('align', 'build'))
-        after = runner.after_of(f'tr{runner.SEP}{runner.LINKS_EXPECTED}',
-                                runner.commands_for('tr'))
-        for job in ('build', 'td:build', 'tr:build'):
+        after = runner.after_of(f'tr{runner.SEP}{runner.POST_FLIP}', runner.commands_for('tr'))
+        for job in ('build', 'tr:build', 'td:pack', 'tr:pack'):
             self.assertIn(job, after)
 
     def test_a_linkmap_waits_for_the_linkmaps_below_its_layer(self) -> None:

@@ -991,7 +991,7 @@ def add_markup(item: dict[str, Any], side: Any) -> None:
             continue
         topic = side.names[key]
         # A `.top` key's trailing `*` is a DEL in the marker, which the
-        # window does not show (tools/links/expected.py#registry).
+        # window does not show (tools/tree/markers.py#PSEUDO_ASTERISK).
         found[topic] = [topic] + sorted(
             form.rstrip('*') + '\x7f' * (len(form) - len(form.rstrip('*')))
             for form, to in side.forms.items() if engine_fold(to) == key and form != topic)

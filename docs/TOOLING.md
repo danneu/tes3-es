@@ -2836,14 +2836,6 @@ Why: no check held DEC-0454, and about 500 core buttons had drifted from it; twi
 
 Rejected: a twin drift count (it compares copies, not the English); a keep file (no button needs one yet).
 
-## TOOL-0803. The expected links: recomputed rules, committed verdicts and forms (2026-12-11)
-
-Rule: PO1's expectation (`docs/plans/impl/261210-2200-core-markup-links.md`) is the frozen commit's links by rule (`tools/links/expected.py#classify`), recomputed and cached under tmp/, plus a judge's verdicts on the rest, one `links-verdicts.tsv` per layer written only by `expected import`. One committed registry, `layers/core/link-forms.tsv`, gives each linked word its marker, a trailing DEL per extra topic (`tools/links/expected.py#registry`). `links-expected` holds all of it to the tree. Scaffolding, deleted after C7 (docs/links.md#the-expected-links).
-
-Why: the owner, 2026-12-11: commit only the verdicts, the forms and the generator, not 131,932 rule rows. One `.top` key opens one topic in every load order, so a word that opens several topics needs a key per topic; one committed table lets review see every key.
-
-Rejected: committing every row; expecting from the marker generator (PO1 must not test it against itself); a registry per layer (two layers could map one key apart); keys derived at build time.
-
 ## TOOL-0804. Text-keyed verdicts hash the shown text (2026-12-11)
 
 Rule: a player-sex verdict's hash (`tools/checks/player_sex_review.py#review_hash`), a note's pin (`tools/tree/notes.py#pin`) and an audience keep row's Spanish (`tools/checks/audience.py#judge`) read a dialogue line as the game shows it (`tools/tree/markers.py#shown_as`): a marker shows as its name where the engine parses hypertext, and as its marks in a Voice subtitle or quest name. Audience groups builds by that text too. A changed word still stales them. The player-sex pair table stays on raw text, since a twin must follow its male line's markers.
@@ -2852,14 +2844,6 @@ Why: a verdict judges words, and a marker is not a word (PO2 of docs/plans/impl/
 
 Rejected: refreshing the raw hashes in every marker commit (about 10,000 rows of churn each time, C3 to C7).
 
-## TOOL-0805. Pre-flip markers land only where plain matching shows the same link alone (2026-12-11)
-
-Rule: `tools/links/place_markers.py` marks an expected link (TOOL-0803) only where it is exactly a plain match of its topic and no other topic of a load order showing the text matches over it (a markup topic matches only its `.mrk` keyword). It proves each placement: the other plain matches are unchanged. A span-changing link (D2), another target or a shared span waits for C7. A mod layer is marked in its store, in texts it owns whose store text is its last build's. Scaffolding, deleted with TOOL-0803's tools after C7.
-
-Why: PO2. Such a match and its marker are each a one-topic group in every window (tools/links/displayed.py#groups). C3 to C5's proof: each layer's `displayed` report is byte-identical before and after.
-
-Rejected: marking every expected link now (a window with "nerevar" but not "nerevarine" would lose its link); checking core's game alone (a mod's or a sibling's topic can overlap a line).
-
 ## TOOL-0806. Typography, speaker-sex keep rows and twins-keep variants read shown text (2026-12-11)
 
 Rule: typography reads a mod layer's line as the window draws it (`tools/checks/typography.py#mod_texts`). A speaker-sex or twins keep row matches as written, or, for a line shown as hypertext, with its markers as names (`tools/tree/keeps.py#ShownKeeps`); a Voice subtitle, literal or book matches only as written. Rows alike once shown are refused.
@@ -2867,14 +2851,6 @@ Rule: typography reads a mod layer's line as the window draws it (`tools/checks/
 Why: TOOL-0804's reasoning, for the guards it missed. C3 to C5's markers left four TR draft results whose words had not moved: "Lord Indoril @Nerevar#" read as a house rank, "@Templo#" staled a row holding TR's "@Necrom#", and two twins rows written with a TR marker stopped matching C3's shown groups.
 
 Rejected: rewriting rows after each marker commit; showing every typography text (a book draws its marks); showing a twins group twice ("@@Hola##" shows as "@Hola#", then "Hola").
-
-## TOOL-0807. `place_markers --flip` marks every expected link by its form (2026-12-11)
-
-Rule: under `--flip` (`tools/links/place_markers.py#place_all`), each expected link not yet marked gets its registry form, whatever plain matching shows: D2, overlapped and keyed links too. A link is left when its span crosses another expected link or a marker, when no registry form opens it, or when the marker would change the shown text. Each `.top` row a placed marker needs is appended to the layer's phrase-forms table, as before.
-
-Why: C7 drops plain matching, so PO2's plain-match tests no longer hold; the shown text and PO1's oracle are the proof.
-
-Rejected: forcing crossing links into nested markers, which the engine does not parse.
 
 ## TOOL-0808. Spell and typography read a quest name with its marks (2026-12-11)
 
@@ -2892,14 +2868,6 @@ Why: C7 of docs/plans/impl/261210-2200-core-markup-links.md. A topic links only 
 
 Rejected: matching plain words and filtering markup topics afterwards (a game the engine never plays); keeping the accident kind (git holds it).
 
-## TOOL-0810. `place_markers --flip` settles a `.top` row along the layer chain (2026-12-11, extends TOOL-0807)
-
-Rule: before it writes, `tools/links/place_markers.py#settle_rows` checks each `.top` row a placed marker needs against the layer's ancestors and descendants: an ancestor's row with the same topic is reused, a descendant's identical row is deleted as the layer gains it, and either one mapping the phrase to another topic is a conflict that stops the run with nothing written. A sibling installed beside the layer is left to the marker-resolution gate over every supported load order (`phrase-forms`, plan I3).
-
-Why: `tools/links/phrase_forms.py#layer_rows` refuses a phrase twice in an ancestry. The C7 rehearsal's core run added "orca -> Orco", which TR held, and TR's game then failed to load; the row was deleted by hand.
-
-Rejected: letting the descendant keep its copy (the ancestry then fails); overwriting a conflicting row (it changes what another layer's markers open).
-
 ## TOOL-0811. A draft's not-carried rows and lost topics are held by identity (2026-12-11)
 
 Rule: a draft layer's `keep/links-baseline.tsv` lists its not-carried rows (line, dialogue, English topic, speaker) and lost topics (English topic). `linkmap check` and `learnable` on a draft print `linkmap-baseline: N new, M gone` (`tools/links/linkmap.py#baseline_report`), the runner reads both as metrics, and the layer's ratchet holds them at 0. `--baseline` records the run.
@@ -2907,14 +2875,6 @@ Rule: a draft layer's `keep/links-baseline.tsv` lists its not-carried rows (line
 Why: the owner, 2026-12-11, for PO3 on the drafts: a count ratchet lets a link lost here hide behind one repaired there. Identity makes a loss fail and a repair visible.
 
 Rejected: the count alone; a baseline in tmp/ (no review would see it change); a keyed detail column (a reworded line's detail changes while the finding stays).
-
-## TOOL-0812. `links-expected` holds each link to its marker (2026-12-11, extends TOOL-0803)
-
-Rule: once every topic links by marker, `tools/links/expected.py#marker_problems` checks every expected link the layer's text holds: the stored text has a marker on exactly its shown span, whose form opens its topic. A `none` verdict on a text and topic the rule links withdraws those links (`tools/links/expected.py#withdrawn`) and is no stray verdict.
-
-Why: PO1 compares displayed links per window, so a link no window offers (a speaker who does not answer the topic) is never seen; the owner asked for a direct check, 2026-12-11. The owner's none rulings on links the frozen text showed (quest names a layer never writes) need a way to retire a rule row.
-
-Rejected: comparing only unoffered links (every link is as cheap, and the stronger check); editing the frozen rules.
 
 ## TOOL-0813. A marker for a child layer's topic may name nothing in the parent's game (2026-12-11, extends TOOL-0801)
 
@@ -2947,3 +2907,11 @@ Rule: an absolute `es_sources` path inside a check run's copy of a tree (`tools/
 Why: a table aligned in a check run before TOOL-0797 named each Spanish source under that run's `tmp/check-trees/core/`. Readers kept such paths as written, so `tools/edit/ctx.py#report`, which matches a row by its source file, printed "no English" for every line until someone re-aligned. A table aligned since then is relative; only the format of an old table leaked.
 
 Rejected: rebuilding the table in `just ctx` when a path looks foreign (a full align per lookup); matching rows by id alone in ctx (a record copied into two plugins needs its own source).
+
+## TOOL-XXXX. `post-flip-links` holds every line to its post-flip links until C10 (2026-12-11)
+
+Rule: `tools/links/post_flip.py` caches each layer's displayed dialogue links at commit `FROZEN`, after C7 (PO6 of `docs/plans/impl/261210-2200-core-markup-links.md`), and `post-flip-links` compares the tree with it. A span's text may change; how often a line links a target may not, unless the line's `link` or `drop` rows for it differ from `FROZEN`'s (`links_new`, `unprotect`): a new row allows a link where none was, a removed one none where one was, a changed note any count. It replaces PO1's scaffolding and goes with C10.
+
+Why: un-bending rewrites lines; a link lost or added in a rewrite must be one the batch declared.
+
+Rejected: comparing span text too (un-bending moves it); a committed baseline (large, and fixed by one commit).

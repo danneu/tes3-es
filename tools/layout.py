@@ -69,14 +69,6 @@ PARTS: dict[str, Part] = {
     'migration-report': Part('terms/legacy/migration-report.json'),
     'topics': Part('topics.tsv'),
     'links': Part('links.tsv'),
-    # The judge's verdicts on the links the English does not settle, which
-    # tools/links/expected.py merges into the expected links (PO1 of
-    # docs/plans/impl/261210-2200-core-markup-links.md; deleted after C7).
-    'links-verdicts': Part('links-verdicts.tsv'),
-    # The root layer's one registry of marker forms for every layer's
-    # expected links: which pseudo-asterisk count opens which topic
-    # (tools/links/expected.py#registry; deleted after C7 with the above).
-    'link-forms': Part('link-forms.tsv'),
     # The characters that own the voices (tools/voice/characters.py) and
     # the respellings, read along the ancestry, the nearer layer winning: a
     # mod layer speaks with core's characters (plan/261103-1304/D5).

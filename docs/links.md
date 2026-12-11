@@ -504,105 +504,33 @@ batch that removes a link removes its marker and names the topic in
 makes, or carrying an English link through a topic `topics.tsv` does not
 pair, is reported by `check` at commit.
 
-## The expected links
+## The post-flip links
 
-Scaffolding for the move of every layer's links to markup
-(`docs/plans/impl/261210-2200-core-markup-links.md`): PO1's expectation of
-the links each spoken line and journal entry should show once every topic
-links by marker. It is read from the text of the frozen commit b4abe482,
-the parent of C1, and never from a marker generator. The first commit
-after C7, before C8 changes any line, deletes it: `tools/links/expected.py`,
-`tests/test_expected.py`, the `links-expected` check, every
-`links-verdicts.tsv` and `layers/core/link-forms.tsv`.
+Scaffolding for C8 to C10 of
+`docs/plans/impl/261210-2200-core-markup-links.md` (PO6), which reword
+lines bent to make or dodge a plain link. It goes with C10. PO1's
+expected links, their verdict tables and the form registry served the
+flip and went in the commit after it (git keeps them).
 
-The rule (`tools/links/expected.py#classify`):
+`tools/links/post_flip.py` caches each layer's displayed links at the
+commit after C7: for every spoken line, the text the dialogue window
+shows and each link's span text and target, every group in the view
+that holds all its topics (`tools/links/displayed.py`). The cache sits in
+the checkouts' shared folder under that commit; a missing one is made
+from the tree while its layers still equal the commit, or from a
+worktree of the commit once they moved on.
 
-- A spoken line links, for each topic a `link` row declares, its
-  occurrences of that topic: its markers to it, and its plain matches
-  among the line's declared topics alone, each run on to the end of its
-  word (D2). Self-echo and accidents have no `link` row (D4).
-- When the Spanish holds the topic no more often than the English line
-  links its paired English topics, every occurrence links (D3). More
-  occurrences (`repeat`), or a link the English line does not make
-  (`es-only`), go to a judge.
-- A journal entry counts the same way over every topic. A topic the
-  English entry does not link links nowhere (D6). An English whole-word
-  link no Spanish occurrence carries goes to a judge (`not-carried`) when
-  the English topic has a live Spanish partner. An occurrence whose word
-  only starts with the topic id ("Marandus" for Mara) goes to a judge
-  (`prefix`); the entry's other occurrences stay mechanical.
-
-The mechanical rows are not committed. The check recomputes them and caches
-them in `tmp/<layer>/links-expected/`, keyed on the frozen commit and the
-generator's bytes. While `layers/` still equals the frozen commit (comment
-lines aside) it reads the working tree; after that it builds the frozen
-commit in a worktree under `tmp/frozen/` and runs the generator there.
-
-The judge's verdicts are committed, one table per layer,
-`layers/<layer>/links-verdicts.tsv`, written only by
-`python3 -m tools.links.expected import` from a judge run's batches.
-`import` refuses a batch with a missing verdict, an unknown or repeated
-item, a link outside the item's candidates or targets, a word that does
-not stand there as whole words (matched and counted case-sensitively, as
-the judges copy it), an overlap, with the item's fixed links or another
-answer's, or a reason that is not one line. `prepare` stops when `just ctx`
-fails or finds no section for an item, and a batch it rewrites loses its
-old answers. Columns, tab separated, after `#` comment lines and a header:
-
-    kind  context  id  dialogue  begin  end  word  topic  note
-
-| column | meaning |
-|---|---|
-| `kind` | `link`, or `none` for a judged place that links nothing |
-| `context` | `dialogue` (a Topic, Greeting or Persuasion line) or `journal` (a journal entry body) |
-| `id`, `dialogue` | the DialogueInfo id and its dialogue (the topic, or the journal id), as the layer's plugin spells them |
-| `begin`, `end` | the link's place in the shown text, in characters, markers shown as their names; empty on `none` |
-| `word` | the shown text at that place; empty on `none` |
-| `topic` | the Spanish topic id the link opens |
-| `note` | the judge's one-line reason |
-
-The form registry, `layers/core/link-forms.tsv`, gives each word and
-topic the expected links use the marker that opens it, one table for every
-layer so that every load order reads a marker alike. OpenMW reads trailing
-DEL bytes in a marker's form as `*` for the lookup and does not show them,
-so `@recompensa#` and `@recompensa<DEL>#` open two topics from one shown
-word. `python3 -m tools.links.expected forms` writes it from the expected
-links (`tools/links/expected.py#registry` holds the rule); a plain form of
-its own topic id needs no row. Columns: `form` (the shown word, exact
-case), `dels` (the DEL count), `target` (the topic it opens).
-
-Before the flip, `python3 -m tools.links.place_markers --layer <id>` writes
-a layer's expected links as markers (core's into its plugin files, a
-generated mod layer's into its store, in the texts it owns) where plain
-matching already shows the same link alone: on exactly a plain match of
-the link's topic, with no other topic of any supported load order that shows the text
-matching over it
-(TOOL-0805). Every window then shows what it showed (PO2). The other links
-wait for the flip. `--context journal` does the same for journal entry
-bodies, whose expected links are the occurrences that mirror the English
-(D6); a quest name shows its marks and is never offered.
-
-The flip, `place_markers --flip` (TOOL-0807), marks every expected link
-not yet marked by its registry form, whatever plain matching shows. Each
-`.top` row a marker needs goes to the layer's phrase-forms table. A row
-an ancestor's table already holds for the same topic is reused, and a
-descendant's identical row moves up to the layer; a row of either that
-maps the phrase to another topic is a conflict, and the run stops before
-it writes anything (`tools/links/place_markers.py#settle_rows`).
-
-A `none` verdict on a text and topic the rule links withdraws the rule's
-links of that topic from the text (`tools/links/expected.py#withdrawn`):
-the owner's ruling that a link the frozen text showed is not owed, such
-as a quest name a layer never writes. It answers no residue question, yet
-it is no stray verdict.
-
-The `links-expected` check (docs/checks.md#links-expected) merges both
-parts per layer and holds them to the tree, and every link to the
-registry. Once every topic links by marker it also holds each expected
-link to its marker: the stored text must have a marker on exactly the
-link's span whose form opens the link's topic
-(`tools/links/expected.py#marker_problems`). That covers a link no window
-offers, which PO1's displayed-link comparison cannot see.
+The `post-flip-links` check (docs/checks.md#post-flip-links) compares
+every line with it. A span's text may change, since un-bending writes the
+plain word marked to a qualified id ("@fe#" opens "fe verdadera"). How
+often a line links each target may not, unless the line's `link` or
+`drop` rows for that target, in any links.tsv of the game, differ from
+the cached commit's: what a batch's `links_new` and `unprotect` write. A
+new row allows a link where there was none, a removed row no link where
+there was one. A line that keeps a link but shows it more or less often
+declares it by changing the row's note through `links_new`. A row with a
+dialogue declares only that dialogue's line. A speaker-sex copy shares its
+line's rows.
 
 ## Open questions for the owner
 

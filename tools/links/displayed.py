@@ -258,8 +258,10 @@ def candidates(text: str, side: topic_graph.Side) -> set[str]:
     return found
 
 
-def build(layout: Tree, layer: str) -> list[Shown]:
-    """The report's rows for the layer's game (module doc)."""
+def build(layout: Tree, layer: str,
+          contexts: frozenset[str] = frozenset({DIALOGUE, PAGE, JOURNAL})) -> list[Shown]:
+    """The report's rows for the layer's game (module doc), of the texts
+    in `contexts` alone."""
     files = merge_order.files(layout, layer)
     item = layout.layer(layer)
     own = files[-1:] if item.mod is not None else files[len(layout.masters(layer)):]
@@ -274,8 +276,9 @@ def build(layout: Tree, layer: str) -> list[Shown]:
                                             spoken, layout.root, loads)
     learned = {text: {m[2] for m in oracle.acted_on(found, topics)}
                for text, found in zip(spoken, learned_matches)}
-    items = texts(side, lines, learned,
-                  journal_entries(file.records for file in own))
+    items = [text for text in texts(side, lines, learned,
+                                    journal_entries(file.records for file in own))
+             if text.context in contexts]
     return display(items, side.trie(), forms, written, layout.root, loads)
 
 

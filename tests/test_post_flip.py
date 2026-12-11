@@ -1,0 +1,118 @@
+"""PO6's post-flip links check (tools/links/post_flip.py): a rewritten line
+keeps how often it links each target unless its rows declare the change."""
+import unittest
+
+from tools.links import displayed as dp
+from tools.links import post_flip as pf
+
+
+def shown(iid: str, text: str, views: list[dp.View], context: str = dp.DIALOGUE) -> dp.Shown:
+    item = dp.Text(context, iid, 'Saludo', text, frozenset())
+    return dp.Shown(item, text, views)
+
+
+def line(iid: str, shown_text: str, *links: tuple[str, str]) -> pf.Line:
+    return pf.Line(iid, 'Saludo', shown_text, tuple(links))
+
+
+class LinesTest(unittest.TestCase):
+    def test_each_group_counts_in_its_fullest_view(self) -> None:
+        text = 'La fe y la gran casa.'
+        found = [shown('1', text, [
+            dp.View((3, 5, ('fe verdadera',)), (), []),
+            dp.View((3, 5, ('fe verdadera',)), ('fe verdadera',), [(3, 5, 'fe verdadera')]),
+            dp.View((11, 20, ('casa', 'gran casa')), ('casa',), [(16, 20, 'casa')]),
+            dp.View((11, 20, ('casa', 'gran casa')), ('casa', 'gran casa'),
+                    [(11, 20, 'gran casa')]),
+        ])]
+        self.assertEqual(pf.lines_of(found), {('1', 'saludo'): [
+            line('1', text, ('fe', 'fe verdadera'), ('gran casa', 'gran casa'))]})
+
+    def test_the_page_and_the_journal_are_not_lines(self) -> None:
+        found = [shown('1', 'Fe.', [], dp.PAGE), shown('2', 'Fe.', [], dp.JOURNAL)]
+        self.assertEqual(pf.lines_of(found), {})
+
+    def test_the_cache_round_trips(self) -> None:
+        lines = {('1', 'saludo'): [line('1', 'La fe.', ('fe', 'fe verdadera'))]}
+        self.assertEqual(pf.load(pf.dump(lines)), lines)
+
+
+class DeclarationsTest(unittest.TestCase):
+    TABLE = ('# comment\nkind\tid\tdialogue\ttopic\tword\tnote\n'
+             'link\t12F\t\tFe Verdadera\t\t\n'
+             'en-drop\t12\t\tfaith\t\tkeeps: gender\n'
+             'link\t14\tRequisitos\tarmas\t\t\n'
+             'drop\t13\t\tguar\t\tTR: its guar de carga\n')
+
+    def test_link_and_drop_rows_by_family_dialogue_and_target(self) -> None:
+        self.assertEqual(pf.declarations([self.TABLE]), {
+            ('12', '', 'fe verdadera'): frozenset({('link', '')}),
+            ('14', 'requisitos', 'armas'): frozenset({('link', '')}),
+            ('13', '', 'guar'): frozenset({('drop', 'TR: its guar de carga')})})
+
+    def test_a_copy_shares_its_lines_family(self) -> None:
+        self.assertEqual(pf.family('2245F'), '2245')
+        self.assertEqual(pf.family('2245'), '2245')
+
+
+def declared(before: dict[pf.DeclKey, pf.Rows], after: dict[pf.DeclKey, pf.Rows]) -> pf.Declared:
+    return pf.Declared(before, after)
+
+
+NONE = declared({}, {})
+LINK = frozenset({('link', '')})
+NOTED = frozenset({('link', 'said twice, as the English')})
+
+
+class CompareTest(unittest.TestCase):
+    KEY = ('1', 'saludo')
+
+    def test_a_span_may_change_but_not_a_count(self) -> None:
+        before = {self.KEY: [line('1', 'La fe verdadera.', ('fe verdadera', 'fe verdadera'))]}
+        moved = {self.KEY: [line('1', 'La fe.', ('fe', 'fe verdadera'))]}
+        [change] = pf.compare(before, moved, NONE)
+        self.assertEqual(change.problems, [])
+        lost = {self.KEY: [line('1', 'La fe.')]}
+        [change] = pf.compare(before, lost, NONE)
+        self.assertEqual(change.problems, ['fe verdadera 1 -> 0'])
+
+    def test_a_new_row_declares_a_new_link_only(self) -> None:
+        before = {self.KEY: [line('1', 'Hola.')]}
+        after = {self.KEY: [line('1', 'Hola, forastero.', ('forastero', 'forastero'))]}
+        new_row = declared({}, {('1', '', 'forastero'): LINK})
+        self.assertEqual(pf.compare(before, after, new_row)[0].problems, [])
+        self.assertEqual(pf.compare(before, after, NONE)[0].problems, ['forastero 0 -> 1'])
+        # A removed row allows no link where there was one, not a new one.
+        gone = declared({('1', '', 'forastero'): LINK}, {})
+        self.assertEqual(pf.compare(before, after, gone)[0].problems, ['forastero 0 -> 1'])
+        self.assertEqual(pf.compare(after, before, gone)[0].problems, [])
+
+    def test_a_changed_note_declares_a_count(self) -> None:
+        once = {self.KEY: [line('1', 'Fe.', ('Fe', 'fe'))]}
+        twice = {self.KEY: [line('1', 'Fe y fe.', ('Fe', 'fe'), ('fe', 'fe'))]}
+        noted = declared({('1', '', 'fe'): LINK}, {('1', '', 'fe'): NOTED})
+        self.assertEqual(pf.compare(once, twice, noted)[0].problems, [])
+
+    def test_a_row_with_a_dialogue_declares_that_line_alone(self) -> None:
+        other = ('1', 'otro')
+        before = {self.KEY: [line('1', 'Hola.')], other: [line('1', 'Hola.')]}
+        after = {self.KEY: [line('1', 'Hola, @forastero#.', ('forastero', 'forastero'))],
+                 other: [line('1', 'Hola, @forastero#.', ('forastero', 'forastero'))]}
+        row = declared({}, {('1', 'saludo', 'forastero'): LINK})
+        problems = {change.key: change.problems for change in pf.compare(before, after, row)}
+        self.assertEqual(problems, {self.KEY: [], other: ['forastero 0 -> 1']})
+
+    def test_an_unchanged_line_is_not_listed(self) -> None:
+        same = {self.KEY: [line('1', 'Hola.')]}
+        self.assertEqual(pf.compare(same, same, NONE), [])
+
+    def test_a_copys_change_is_declared_by_its_lines_row(self) -> None:
+        key = ('1f', 'saludo')
+        before = {key: [line('1F', 'Hola.')]}
+        after = {key: [line('1F', 'Hola, @forastera#.', ('forastera', 'forastero'))]}
+        new_row = declared({}, {('1', '', 'forastero'): LINK})
+        self.assertEqual(pf.compare(before, after, new_row)[0].problems, [])
+
+
+if __name__ == '__main__':
+    unittest.main()

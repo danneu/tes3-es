@@ -132,6 +132,10 @@ SPAWNS: dict[str, frozenset[str]] = {
     # trace holds them; the files those include are the pinned reference's,
     # which the runner's fingerprint holds by its commit.
     'link-oracle': frozenset({'clang++', 'c++', 'link-oracle'}),
+    # The same driver, and git, which reads only the frozen commit's
+    # objects, or the layers' status when the baseline is missing and is
+    # then written to a file the trace sees read (tools/links/post_flip.py).
+    'post-flip-links': frozenset({'clang++', 'c++', 'link-oracle', 'git'}),
 }
 # The checks that hand danmw-inspect plugin files, by the module whose
 # `load_orders` names them (tools/checks/inspector.py).
@@ -399,7 +403,7 @@ def declared(name: str, root: Path, env: dict[str, str],
             return {'danmw-inspect': f'unreadable: {error}'}
         return {'danmw-inspect': [[[path, hashes.file(path)] for path in order]
                                   for order in orders]}
-    if name == 'link-oracle':
+    if name in ('link-oracle', 'post-flip-links'):
         # The engine's driver reads the `.cel`, `.top` and `.mrk` beside
         # each content file it loads (tools/checks/link_oracle.py#companions),
         # each by content, a missing one as None.

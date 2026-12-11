@@ -683,29 +683,24 @@ and **Rule** (the log entry that holds the why).
 - Keep: `said-keep.tsv`. Open rewrites are held by the ratchet.
 - Rule: DEC-0538, TOOL-0539.
 
-### `links-expected`
+### `post-flip-links`
 
-- Guards: the expected links of PO1 in
-  `docs/plans/impl/261210-2200-core-markup-links.md` hold in the tree. The
-  mechanical rows, recomputed from the frozen commit, and the layer's
-  `links-verdicts.tsv` each name a live spoken line or journal entry of
-  the layer, read their word at their place in the shown text and name a
-  live topic; no two overlap; every residue question has a verdict and
-  every verdict a question, several on one line each its own. Each link has a marker in the root
-  layer's `link-forms.tsv` registry, or is its topic's own id, and on the
-  root layer no shipped `.top` row maps a registry key to another topic.
-  Once every topic links by marker, each link the layer's text holds
-  stands on a marker of exactly its span that opens its topic, so a link
-  no window offers is checked too. A `none` verdict on a text and topic
-  the rule links withdraws those links. Scaffolding: deleted after C7.
-- Report: none; the mechanical rows are cached in
-  `tmp/<layer>/links-expected/`.
-- Fix: a moved word means a commit changed a line's shown text, which a
-  marker commit must not (PO2); restore the text. A verdict is changed
-  only by a new judge run and `python3 -m tools.links.expected import`;
-  then `python3 -m tools.links.expected forms` rewrites the registry.
+- Guards: PO6 of `docs/plans/impl/261210-2200-core-markup-links.md`. Each
+  spoken line of the layer's game links each target as often as it did
+  after C7, in a dialogue window that holds every topic of its speaker,
+  unless the line's `link` or `drop` rows for that target, in any
+  links.tsv of the game, differ from that commit's. The span's text may
+  change. The baseline is built from that commit and cached in the
+  checkouts' shared cache (`tools/links/post_flip.py`). Scaffolding: it
+  goes with C10.
+- Report: `tmp/<layer>/post-flip-links/report.tsv`, every line whose text
+  or links changed, with its links before and after.
+- Fix: a lost or added link the batch did not mean: restore the marker. A
+  meant one: declare it in the batch item (`links_new` or `unprotect`); a
+  count change of a link the line keeps: give its row a note through
+  `links_new`.
 - Keep: none.
-- Rule: TOOL-0803, TOOL-0812.
+- Rule: TOOL-XXXX.
 
 ### `phrase-forms`
 
@@ -913,10 +908,10 @@ and **Rule** (the log entry that holds the why).
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
-`phrase-forms`, `links-expected`, `player-sex-scan`, `twins`, `lint`, `spell`,
+`phrase-forms`, `post-flip-links`, `player-sex-scan`, `twins`, `lint`, `spell`,
 `typography`, `glyphs`, `variety`, `notes`, `said`, `script-compile`,
 `merge-order`, `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539,
-TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652, TOOL-0803).
+TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652).
 Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
@@ -955,7 +950,7 @@ writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635)
 and its `.mrk` from the layer's own `topics.tsv` and its English mod's
 topics no row names (TOOL-0721, TOOL-0725).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin files,
-and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
+and `link-oracle` and `post-flip-links` the `.mrk`, so each waits for the pack of every mod layer
 it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
 read the records. A job that waits for any failed job, `align` included,
 is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,

@@ -136,7 +136,10 @@ recommendation unless the owner objects):
   `tools/links/displayed.py`) of every layer, written once under `tmp/`
   and keyed by the C7 commit. A check compares each line a C8 to C10
   batch rewrites with it: the links must be equal unless the batch's
-  `links_new` or `unprotect` declares the change.
+  `links_new` or `unprotect` declares the change. As built, `post-flip-links`
+  (`tools/links/post_flip.py`) compares every line: a span's text may
+  change (un-bending moves it), how often a line links each target may
+  not unless its `link` or `drop` rows for that target changed.
 
 ## Non-goals, accepted risks, rejected ideas
 
@@ -176,16 +179,16 @@ recommendation unless the owner objects):
 - [x] C6. feat(mods): markers in the `plain_links` layers (PO2).
 - [x] C7. feat(links): the flip. Load every layer's `.mrk`, add the
   span-changing (D2) markers and those another topic's plain match
-  overlaps (TOOL-0805), drop `plain_links` and the accident kind,
+  overlaps, drop `plain_links` and the accident kind,
   rewrite docs/links.md, make `just build`'s install remove a plugin's
   own `.mrk` its build no longer writes, owner entries extend DEC-0388,
   DEC-0639, DEC-0720 and DEC-0727; PO1, PO3, PO4. Markers from C3 on take
-  their form from the registry `layers/core/link-forms.tsv` (a trailing
-  DEL per extra topic, TOOL-0803), and by C7 its rows stand in the
+  their form from the registry `link-forms.tsv` of the root layer (a
+  trailing DEL per extra topic), and by C7 its rows stand in the
   phrase-forms tables as `form` plus one `*` per DEL. The first commit
   after C7, before C8 changes any line, writes PO6's frozen post-flip
   baseline and its check, then deletes the PO1 scaffolding:
-  `tools/links/expected.py`, its tests and its `links-expected` check,
+  `expected.py`, its tests and its `links-expected` check,
   every layer's `links-verdicts.tsv` and the registry (that check holds
   each expected word in place, which un-bending moves). PO6's baseline
   and check stay until C10 is done, and go with C10.
