@@ -84,7 +84,7 @@ import unicodedata
 
 from tools.checks.name_width import NameWidths
 from tools.edit import sentence_case
-from tools.layout import Tree
+from tools.layout import Tree, tree as layout_tree
 from tools.tree import keeps, markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique, said_english
 from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
@@ -557,10 +557,19 @@ def english_matches(scope: CompiledScope, english: str) -> dict[int, set[str]]:
     return matched
 
 
-@functools.cache
 def loaded_scope(scope: str) -> CompiledScope:
-    """The layer's compiled terms, loaded once per process."""
-    return compile_scope(Store.load(), scope)
+    """The layer's compiled terms in the tree in place (tools/layout.py#tree),
+    loaded once per process for each tree. The tree is part of the key: a
+    test's fixture tree (`layout.override`) must not answer for the
+    checkout in a later test of the same process, and the unit-test runner
+    reuses its worker processes (tools/checks/unit_tests.py)."""
+    return tree_scope(layout_tree(), scope)
+
+
+@functools.cache
+def tree_scope(layout: Tree, scope: str) -> CompiledScope:
+    """`loaded_scope` of one tree."""
+    return compile_scope(Store.load(layout), scope)
 
 
 def term_reasons(english: str, field_name: str, scope: str) -> list[dict[str, Any]]:

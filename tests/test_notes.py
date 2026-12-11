@@ -219,6 +219,28 @@ class TermReasonTests(unittest.TestCase):
         self.assertTrue(found["beaker.legacy"]["rationale"])
         self.assertEqual(glossary.term_reasons("Zzyzx qwv", "name", "core"), [])
 
+    def test_a_fixture_trees_terms_never_answer_for_the_checkout(self) -> None:
+        """Intent: `loaded_scope` caches each tree's terms apart.
+        Why it exists: it cached by layer name alone, so a test that read
+        the terms of a fixture tree (`layout.override`, as test_consumers'
+        ctx runs do) left that tree's empty core for every later test of
+        the same unit-test worker, and this class failed by the luck of
+        which worker ran it. Scenario: a fixture's empty core first, then
+        the checkout's, in one process."""
+        from fixture_layers import Declared, build, write
+        from tools import layout
+        from tools.terms import glossary
+        with tempfile.TemporaryDirectory() as temp:
+            fixture = build(Path(temp), Declared("core", masters=["Main"],
+                                                 plugins=[("spanish", "Main")]),
+                            decisions="# Decisions\n")
+            write(fixture.place("core", "terms"),
+                  json.dumps({"version": 1, "terms": [], "legacy_notes": []}))
+            with layout.override(fixture):
+                self.assertEqual(glossary.term_reasons("A Beaker", "name", "core"), [])
+        found = {t["id"] for t in glossary.term_reasons("A Beaker", "name", "core")}
+        self.assertIn("beaker.legacy", found)
+
 
 class NoteBatchTests(unittest.TestCase):
     """The batch round trip: a note shown on extract, `rationale` on apply."""

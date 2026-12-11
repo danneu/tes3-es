@@ -2923,3 +2923,11 @@ Rule: `phrase-forms` passes a marker or `.top` row whose topic the layer's game 
 Why: DEC-0814 has the owner of a line's text mark a child's topic, and OpenMW 0.51 shows a marker naming no topic as plain text. The gate must allow exactly that and still catch typos.
 
 Rejected: passing any marker that opens its topic or nothing (hides typos and a dropped child row).
+
+## TOOL-0815. A process-wide cache of layer data keys by the tree (2026-12-11)
+
+Rule: a cache that lives for the process and holds what a layer's files say keys by the tree it read (`tools/layout.py#tree`), not by the layer name alone. `tools/terms/glossary.py#loaded_scope` caches each tree's compiled terms apart (`tree_scope`).
+
+Why: `loaded_scope` cached by layer name. A test that read a fixture tree's terms under `layout.override` left that tree's empty core for every later test in the same process. The unit-test runner reuses its worker processes (`tools/checks/unit_tests.py`), so `tests/test_notes.py` failed whenever a worker ran `tests/test_consumers.py` before it.
+
+Rejected: clearing the cache in the tests that override the tree (every new such test must remember it); a fresh process per test module (an interpreter start each, which `tools/checks/unit_tests.py` rejects).

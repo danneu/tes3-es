@@ -201,7 +201,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Flaky `test_notes.TermReasonTests`**: fails only in precommit.
 - **Typography reads a quest name's marks as names** (TOOL-0806): no
   source holds quest state.
 
