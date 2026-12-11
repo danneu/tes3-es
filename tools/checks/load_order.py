@@ -55,8 +55,9 @@ the English mods' place can change and a file of ours writes is compared
 (`Scope`, plan/261113-0850/D6): a key only English files write ends as the
 English game leaves it in that order. Each order
 loads only that (`trimmed`); orders that share their first files load them
-once (`walk`), and each topic is merged and compared once per sequence of
-the files that write it (`by_topic`). Mods that write nothing in common are not varied together
+once (`walk`), and each topic is compared once per sequence of the files
+that write it (`by_topic`), the prefixes those sequences share merged once
+(`topic_states`). Mods that write nothing in common are not varied together
 (`together`), so the orders do not multiply with every mod layer.
 
 Last, the erratas are replayed in their places (`errata_replays`,
@@ -152,9 +153,9 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
     # cell that can place one of its RefNums.
     nums: set[merge.RefNum] = set()
     written = set(owned)
+    number = {id(item): merge.ref_nums(item) for item in loaded[:at + 1]}
     for rec, item in (pair for pairs in owned.values() for pair in pairs):
-        nums.update(merge.ref_num(ref, item.name, item.masters)
-                    for ref in rec.get('references') or [])
+        nums.update(map(number[id(item)], rec.get('references') or []))
     watch = {key[1] for key, _gone in keys if key[0] == 'Cell'} | written
     watch |= merge.holding(loaded, nums)
     cells = merge.Cells(watch=frozenset(watch))
@@ -197,7 +198,7 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
     for home, rec, item in ((home, rec, item) for home, pairs in owned.items()
                             for rec, item in pairs):
         for ref in rec.get('references') or []:
-            num = merge.ref_num(ref, item.name, item.masters)
+            num = number[id(item)](ref)
             moved = ref.get('moved_cell')
             where = f'ext:{int(moved[0])},{int(moved[1])}' if moved and home.startswith(
                 'ext:') else home
@@ -228,7 +229,7 @@ def world_problems(files: list[merge.File], plugin: str, keys: list[tuple[Key, b
             moved = ref.get('moved_cell')
             at = f'ext:{int(moved[0])},{int(moved[1])}' if moved and home.startswith(
                 'ext:') else home
-            theirs.setdefault(merge.ref_num(ref, item.name, item.masters), set()).add(at)
+            theirs.setdefault(number[id(item)](ref), set()).add(at)
     for num, where in sorted(cells.shared().items()):
         if num not in nums or set(where) <= theirs.get(num, set()):
             continue
@@ -313,8 +314,14 @@ def places(base: list[merge.File], middle: list[merge.File],
     masters is left out: the engine would refuse the mod there. With
     `free` (indexes into `mods`), only those mods leave the declared place
     and change their order among themselves (`together`)."""
-    names = [merge.fold(item.name) for item in middle]
+    # Each name folded once; an order is judged by first places, as
+    # `list.index` finds them.
+    folded = {id(item): merge.fold(item.name)
+              for item in [*base, *middle, *(mod for mod, _plugin in mods)]}
+    names = [folded[id(item)] for item in middle]
     latest = [names.index(merge.fold(plugin)) for _mod, plugin in mods]
+    needs = [(folded[id(mod)], [merge.fold(master) for master in mod.masters])
+             for mod, _plugin in mods]
     loose = frozenset(range(len(mods))) if free is None else free
 
     def ways_of(members: list[int]) -> list[tuple[int, ...]]:
@@ -345,9 +352,12 @@ def places(base: list[merge.File], middle: list[merge.File],
                     files.append(english)
                 if gap < len(middle):
                     files.append(middle[gap])
-            order = [merge.fold(item.name) for item in files]
-            if all(merge.fold(master) in order[:order.index(merge.fold(mod.name))]
-                   for mod, _plugin in mods for master in mod.masters):
+            first: dict[str, int] = {}
+            for n, item in enumerate(files):
+                first.setdefault(folded[id(item)], n)
+            end = len(files)
+            if all(first.get(master, end) < first[name]
+                   for name, masters in needs for master in masters):
                 out.append(Placed(', '.join(said), files))
     return out
 
@@ -363,16 +373,18 @@ def carries(item: merge.File) -> bool:
     return False
 
 
-def written(item: merge.File, files: list[merge.File],
-            known: frozenset[str] = frozenset()) -> set[tuple[str, str]]:
-    """What an English mod can change among `files`: each topic and flat
-    record it writes, each cell it writes or that can place one of its
-    RefNums, and each path grid, under both cells it can land in
-    (tools/mods/merge.py#grid_key). An interior it is the first to define
-    (none of `known`, those of the files before every mod) decides where
-    another file's grid of that name lands, so it counts as that grid."""
+def written(item: merge.File, known: frozenset[str] = frozenset()
+            ) -> tuple[set[tuple[str, str]], set[merge.RefNum]]:
+    """What an English mod can change: each topic and flat record it
+    writes, each cell it writes, and each path grid, under both cells it
+    can land in (tools/mods/merge.py#grid_key); and the RefNums of its
+    references, each cell that can place one being changed too
+    (`together`). An interior it is the first to define (none of `known`,
+    those of the files before every mod) decides where another file's grid
+    of that name lands, so it counts as that grid."""
     out: set[tuple[str, str]] = set()
     nums: set[merge.RefNum] = set()
+    number = merge.ref_nums(item)
     for rec in item.records:
         kind = rec.get('type')
         if kind == 'Dialogue':
@@ -382,8 +394,7 @@ def written(item: merge.File, files: list[merge.File],
             out.add(('cell', key))
             if key.startswith('int:') and key not in known:
                 out.add(('grid', key))
-            nums.update(merge.ref_num(ref, item.name, item.masters)
-                        for ref in rec.get('references') or [])
+            nums.update(map(number, rec.get('references') or []))
         else:
             if kind == 'PathGrid':
                 out.add(('grid', 'int:' + merge.fold(rec.get('cell'))))
@@ -391,8 +402,7 @@ def written(item: merge.File, files: list[merge.File],
             flat = merge.flat_key(rec)
             if flat is not None:
                 out.add(('flat', f'{flat[0]}:{flat[1]}'))
-    out.update(('cell', key) for key in merge.holding(files, nums))
-    return out
+    return out, nums
 
 
 def together(mods: list[merge.File], files: list[merge.File], where: Scope | None = None,
@@ -415,8 +425,11 @@ def together(mods: list[merge.File], files: list[merge.File], where: Scope | Non
     known = frozenset(merge.cell_key(rec) for item in base or [] for rec in item.records
                       if rec.get('type') == 'Cell')
     writers: dict[tuple[str, str], set[int]] = {}
-    for n, item in enumerate(mods):
-        for mark in written(item, files, known):
+    found = [written(item, known) for item in mods]
+    # One scan of `files` finds the cells holding every mod's RefNums.
+    held = merge.holders(files, [nums for _marks, nums in found])
+    for n, ((marks, _nums), cells) in enumerate(zip(found, held)):
+        for mark in marks | {('cell', key) for key in cells}:
             if where is None or seen(mark, where):
                 writers.setdefault(mark, set()).add(n)
     sets = {frozenset(found) for found in writers.values()}
@@ -486,14 +499,14 @@ class Writes:
 def writes(files: list[merge.File]) -> Writes:
     out = Writes()
     for item in files:
+        number = merge.ref_nums(item)
         for rec in item.records:
             kind = rec.get('type')
             if kind == 'Dialogue':
                 out.topics.add(merge.fold(rec.get('id')))
             elif kind == 'Cell':
                 out.cells.add(merge.cell_key(rec))
-                out.nums.update(merge.ref_num(ref, item.name, item.masters)
-                                for ref in rec.get('references') or [])
+                out.nums.update(map(number, rec.get('references') or []))
             elif kind == 'PathGrid':
                 out.grids.add('int:' + merge.fold(rec.get('cell')))
                 out.grids.add(merge.grid_key(rec, set()))
@@ -510,8 +523,8 @@ def scope(english: list[merge.File], files: list[merge.File],
     orders, `files`, of which `ours` are the files of ours a pass loads
     (core's plugins, the overlays, the erratas; plan/261113-0850/D9)."""
     theirs, mine = writes(english), writes(ours)
-    watch = ((theirs.cells | merge.holding(files, theirs.nums))
-             & (mine.cells | merge.holding(files, mine.nums)))
+    held_theirs, held_mine = merge.holders(files, [theirs.nums, mine.nums])
+    watch = (theirs.cells | held_theirs) & (mine.cells | held_mine)
     return Scope(frozenset(theirs.topics & mine.topics), frozenset(theirs.flat & mine.flat),
                  frozenset(watch), frozenset(mine.cells & watch), frozenset(mine.nums),
                  frozenset(mine.grids))
@@ -869,38 +882,71 @@ def split(item: merge.File) -> Parts | None:
 Memo = tuple[str, tuple[int, ...]]
 
 
+def topic_states(key: str, runs: list[tuple[merge.File, ...]], parts: dict[int, Parts]
+                 ) -> dict[tuple[int, ...], TopicView | None]:
+    """The end state of the topic `key` after each sequence of `runs`, the
+    files that write it in load order (by object id): its records of each
+    file (`Parts.topics`) merged in turn, or None when it is not live. The
+    sequences form a trie: a prefix they share, mostly the English
+    masters', is merged once, and the merge branches (`Merge.copy`) where
+    they part, so no file of one sequence reaches another's state. The trie
+    is walked depth first, so the merges held at once are those of one
+    path; `by_topic` asks for one topic at a time (TOOL-0793)."""
+    out: dict[tuple[int, ...], TopicView | None] = {}
+
+    def grow(merging: merge.Merge, group: list[tuple[merge.File, ...]], depth: int) -> None:
+        rest: dict[int, list[tuple[merge.File, ...]]] = {}
+        for run in group:
+            if len(run) > depth:
+                rest.setdefault(id(run[depth]), []).append(run)
+                continue
+            # A sequence that ends here is read before a longer one goes on
+            # with this merge.
+            found = merging.state.topics.get(key)
+            if found is None:
+                out[tuple(id(item) for item in run)] = None
+            else:
+                lines = found.order.final()
+                out[tuple(id(item) for item in run)] = (
+                    found.record, [line.record for line in lines], lines)
+        branches = list(rest.values())
+        for n, branch in enumerate(branches):
+            going = merging if n == len(branches) - 1 else merging.copy()
+            item = branch[0][depth]
+            going.load(merge.File(item.name, [], parts[id(item)].topics[key]))
+            grow(going, branch, depth + 1)
+
+    grow(merge.Merge(), list({tuple(id(item) for item in run): run for run in runs}.values()),
+         0)
+    return out
+
+
 def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> list[str]:
     """`replay` when every file's dialogue reads alone (`split`). A topic's
     end state is then its records merged in the order of the files that
     write it, so it is merged, and compared with the declared order's,
-    once per such sequence; a flat record is the last of its key. The
-    cells and path grids are walked as `whole` walks them, with only
-    those records."""
+    once per such sequence (`topic_states`, one topic at a time); a flat
+    record is the last of its key. The cells and path grids are walked as
+    `whole` walks them, with only those records."""
     world = {id(item): parts[id(item)].world for order in orders for item in order.files}
     walked = [Placed(order.label, [world[id(item)] for item in order.files])
               for order in orders]
     lean = {id(cells): order for cells, order in zip(walked, orders)}
-    compared: dict[Memo, list[str]] = {}
     topics = sorted(where.topics)
     # Each file's topics of the scope.
     scoped = {key: [name for name in found.topics if name in where.topics]
               for key, found in parts.items()}
 
-    def state(key: str, writers: list[merge.File]) -> TopicView | None:
-        """The end state of a topic the files `writers` write, in their
-        order, or None when it is not live."""
-        merging = merge.Merge()
-        for item in writers:
-            merging.load(merge.File(item.name, [], parts[id(item)].topics[key]))
-        found = merging.state.topics.get(key)
-        if found is None:
-            return None
-        lines = found.order.final()
-        return found.record, [line.record for line in lines], lines
+    def writers_of(loaded: list[merge.File]) -> dict[str, tuple[merge.File, ...]]:
+        """The files that write each topic of the scope, in load order."""
+        writers: dict[str, list[merge.File]] = {key: [] for key in topics}
+        for item in loaded:
+            for key in scoped[id(item)]:
+                writers[key].append(item)
+        return {key: tuple(found) for key, found in writers.items()}
 
-    def view_of(order: Placed, merging: merge.Merge) -> tuple[View, dict[str, list[merge.File]]]:
-        """The order's view with no topics, and the files that write each
-        topic of the scope, in load order."""
+    def view_of(order: Placed, merging: merge.Merge) -> View:
+        """The order's view with no topics."""
         loaded, refused = merge.loadable(order.files)
         problems = refused + [p for item in loaded for p in parts[id(item)].problems]
         flat: dict[tuple[str, str], tuple[Record, str]] = {}
@@ -911,32 +957,39 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
                     if not merge.deleted(rec):
                         flat[key] = (rec, item.name)
                     break
-        writers: dict[str, list[merge.File]] = {key: [] for key in topics}
-        for item in loaded:
-            for key in scoped[id(item)]:
-                writers[key].append(item)
         world_view = view(merging, where)
-        return (View(problems, {}, flat, world_view.cells, world_view.grids,
-                     world_view.shared), writers)
+        return View(problems, {}, flat, world_view.cells, world_view.grids, world_view.shared)
 
+    # The declared order's writers of each topic, and each topic's distinct
+    # writer sequences of the orders after it; an order's own map is
+    # dropped once read, so none is held per order.
+    declared_writers = writers_of(merge.loadable(orders[0].files)[0])
+    runs: dict[str, dict[tuple[int, ...], tuple[merge.File, ...]]] = {
+        key: {} for key in topics}
+    for order in orders[1:]:
+        for key, run in writers_of(merge.loadable(order.files)[0]).items():
+            runs[key].setdefault(tuple(id(item) for item in run), run)
     head, shared, declared = head_of(walked, where)
-    first, first_writers = view_of(orders[0], declared)
+    first = view_of(orders[0], declared)
+    # Each topic's differences per sequence, merged one topic at a time;
+    # only the differences are kept, not each sequence's state.
+    compared: dict[Memo, list[str]] = {}
     for key in topics:
-        found = state(key, first_writers[key])
-        if found is not None:
-            first.topics[key] = found
+        mine_run = declared_writers[key]
+        later = runs.pop(key)
+        states = topic_states(key, [mine_run, *later.values()], parts)
+        mine = states[tuple(id(item) for item in mine_run)]
+        for ids in later:
+            compared[(key, ids)] = topic_differences(key, mine, states[ids])
     out: list[str] = []
 
     def visit(cells: Placed, merging: merge.Merge) -> None:
-        got, writers = view_of(lean[id(cells)], merging)
+        order = lean[id(cells)]
+        got = view_of(order, merging)
         lines = problem_differences(first, got)
+        found = writers_of(merge.loadable(order.files)[0])
         for key in topics:
-            # Only its differences are kept, not each sequence's state.
-            memo = (key, tuple(id(item) for item in writers[key]))
-            if memo not in compared:
-                compared[memo] = topic_differences(key, first.topics.get(key),
-                                                   state(key, writers[key]))
-            lines += compared[memo]
+            lines += compared[(key, tuple(id(item) for item in found[key]))]
         out.extend(shown(cells.label, lines + world_differences(first, got)))
 
     if len(walked) > 1:

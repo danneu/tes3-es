@@ -96,8 +96,8 @@ def as_written(rec: Record, item: merge.File) -> Any:
     file's own masters (`tools/mods/merge.py#ref_num`)."""
     if rec.get('type') != 'Cell':
         return rec
-    refs = sorted(((merge.ref_num(ref, item.name, item.masters),
-                    {k: v for k, v in ref.items() if k != 'mast_index'})
+    number = merge.ref_nums(item)
+    refs = sorted(((number(ref), {k: v for k, v in ref.items() if k != 'mast_index'})
                    for ref in rec.get('references') or []), key=lambda pair: pair[0])
     return ({k: v for k, v in rec.items() if k != 'references'}, refs)
 
@@ -303,6 +303,7 @@ def store_keys(item: merge.File) -> dict[Key, Record]:
     cell, a reference in its cell by RefNum, a path grid, a flat record."""
     out: dict[Key, Record] = {}
     topic = ''
+    number = merge.ref_nums(item)
     for rec in item.records:
         kind = rec.get('type')
         if kind == 'Dialogue':
@@ -314,7 +315,7 @@ def store_keys(item: merge.File) -> dict[Key, Record]:
             cell = merge.cell_key(rec)
             out[('Cell', cell)] = rec
             for ref in rec.get('references') or []:
-                out[('Reference', cell, *merge.ref_num(ref, item.name, item.masters))] = ref
+                out[('Reference', cell, *number(ref))] = ref
         elif kind == 'PathGrid':
             out[('PathGrid', merge.grid_key(rec))] = rec
         elif kind not in ('Header', 'TES3'):

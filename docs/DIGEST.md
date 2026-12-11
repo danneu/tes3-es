@@ -327,6 +327,7 @@ cites.
 - That dry run also holds one character's lines whose English differs only in format across its speaker ids; a name on more than four actor records is a role. (TOOL-0739)
 - That dry run holds lines with no speaker id across topics when their filters are identical and pick their speakers (a race, class, faction, cell or Local variable). (TOOL-0741)
 - `load-order` merges each topic once per sequence of the files that write it when each file's dialogue reads alone, else each order whole; `just run finish` parses only the journals that name its chunks. (TOOL-0734)
+- `load-order` merges the prefix a topic's writer sequences share once, one topic at a time, and finds the cells holding several RefNum sets in one scan of the references. (TOOL-0793)
 - A mod layer's build keeps a blank script literal (a Say line's `" "` subtitle) as it stands and asks no Spanish for it. (TOOL-0737)
 - A cell batch's chain reads its masters' and mod's cell names once; each chunk is still judged after the one before. (TOOL-0692)
 - `apply-each` judges a run's cell chunks in order against the rows the ones before would leave, in its dry run and before a real one writes; one failing chunk writes none. (TOOL-0694)

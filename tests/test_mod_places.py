@@ -507,6 +507,26 @@ class BranchTests(unittest.TestCase):
         self.assertEqual(ids(twig.done())['t'], ['left', 'more', 'a', 'c', 'b', 'z'])
 
 
+class HoldersTests(unittest.TestCase):
+    """TOOL-0793: `merge.holders` scans once for several RefNum sets and
+    must find for each what `holding` finds for it alone."""
+
+    def test_each_set_gets_its_own_cells(self) -> None:
+        master = merge.File('M.esm', [], [
+            interior('Hall', [ref('chair', 1, 0), ref('lamp', 2, 0)]),
+            {'type': 'Cell', 'name': '', 'data': {'flags': '', 'grid': [1, 2]},
+             'references': [ref('rock', 3, 0, moved_cell=[4, 5])]},
+        ])
+        mod = merge.File('Mod.esp', ['M.esm'], [
+            interior('Cave', [ref('chair', 1, 1), ref('tree', 1, 0)])])
+        files = [master, mod]
+        groups = [{('m.esm', 1)}, {('m.esm', 3), ('mod.esp', 1)}, set(), {('m.esm', 2)}]
+        self.assertEqual(merge.holders(files, groups),
+                         [merge.holding(files, nums) for nums in groups])
+        self.assertEqual(merge.holders(files, groups), [
+            {'int:hall', 'int:cave'}, {'ext:1,2', 'ext:4,5', 'int:cave'}, set(), {'int:hall'}])
+
+
 class ByTopicTests(unittest.TestCase):
     """TOOL-0734: `replay` merges each topic once per sequence of the files
     that write it when every file's dialogue reads alone; it must say what
@@ -564,6 +584,54 @@ class ByTopicTests(unittest.TestCase):
                 fast += 1
                 self.assertEqual(load_order.by_topic(lean, where, alone), whole)
         self.assertGreater(fast, 100)
+
+    def test_each_sequence_ends_as_its_own_files_merged_alone(self) -> None:
+        """TOOL-0793: `topic_states` merges a shared prefix once and
+        branches; a file later in one sequence must never reach an earlier
+        branch, nor a sequence that ends where a longer one goes on."""
+        def part(name: str, records: list[Record]) -> merge.File:
+            return merge.File(name, ['M.esm'], records)
+
+        master = merge.File('M.esm', [], [dial('t'), line('a', ''), line('b', 'a')])
+        x = part('X.esp', [dial('t'), line('x', 'a', 'X.'), line('b', '', 'moved')])
+        y = part('Y.esp', [dict(dial('t'), text='y'), line('y', ''), line('a', 'y', 'Y.')])
+        gone = part('G.esp', [dial('t', deleted=True)])
+        again = part('A.esp', [dial('t'), line('z', '')])
+        files = [master, x, y, gone, again]
+        parts: dict[int, load_order.Parts] = {}
+        for item in files:
+            found = load_order.split(item)
+            assert found is not None
+            parts[id(item)] = found
+        runs = [(master,), (master, x), (master, y), (master, x, y), (master, y, x),
+                (master, x, gone), (master, x, gone, again), (master, y, x, again),
+                (master, x)]
+        states = load_order.topic_states('t', runs, parts)
+        self.assertEqual(len(states), len(runs) - 1)
+        for run in runs:
+            alone = merge.Merge()
+            for item in run:
+                alone.load(merge.File(item.name, [], parts[id(item)].topics['t']))
+            topic = alone.state.topics.get('t')
+            got = states[tuple(id(item) for item in run)]
+            with self.subTest(run=[item.name for item in run]):
+                if topic is None:
+                    self.assertIsNone(got)
+                    continue
+                assert got is not None
+                want = topic.order.final()
+                self.assertEqual(got[0], topic.record)
+                self.assertEqual(got[1], [one.record for one in want])
+                self.assertEqual([(one.file, one.deleted) for one in got[2]],
+                                 [(one.file, one.deleted) for one in want])
+        # The master alone, read before X.esp and Y.esp go on with its merge.
+        master_only = states[(id(master),)]
+        assert master_only is not None
+        self.assertEqual([rec['id'] for rec in master_only[1]], ['a', 'b'])
+        x_only = states[(id(master), id(x))]
+        assert x_only is not None
+        self.assertEqual([rec['id'] for rec in x_only[1]], ['b', 'a', 'x'])
+        self.assertIsNone(states[(id(master), id(x), id(gone))])
 
     def test_an_info_after_a_deleted_dial_is_merged_whole(self) -> None:
         item = merge.File('X.esp', [], [dial('t'), dial('u', deleted=True), line('a', '')])
