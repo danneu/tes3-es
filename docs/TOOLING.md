@@ -2867,3 +2867,11 @@ Rule: typography reads a mod layer's line as the window draws it (`tools/checks/
 Why: TOOL-0804's reasoning, for the guards it missed. C3 to C5's markers left four TR draft results whose words had not moved: "Lord Indoril @Nerevar#" read as a house rank, "@Templo#" staled a row holding TR's "@Necrom#", and two twins rows written with a TR marker stopped matching C3's shown groups.
 
 Rejected: rewriting rows after each marker commit; showing every typography text (a book draws its marks); showing a twins group twice ("@@Hola##" shows as "@Hola#", then "Hola").
+
+## TOOL-0807. `place_markers --flip` marks every expected link by its form (2026-12-11)
+
+Rule: under `--flip` (`tools/links/place_markers.py#place_all`), each expected link not yet marked gets its registry form, whatever plain matching shows: D2, overlapped and keyed links too. A link is left when its span crosses another expected link or a marker, when no registry form opens it, or when the marker would change the shown text. Each `.top` row a placed marker needs is appended to the layer's phrase-forms table, as before.
+
+Why: C7 drops plain matching, so PO2's plain-match tests no longer hold; the shown text and PO1's oracle are the proof.
+
+Rejected: forcing crossing links into nested markers, which the engine does not parse.

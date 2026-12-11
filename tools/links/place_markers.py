@@ -3,7 +3,7 @@
 
 Usage:
     python3 -m tools.links.place_markers --layer ID [--context dialogue|journal]
-        [--dry-run]
+        [--dry-run] [--flip]
 
 A layer with plugin files (core) is marked there. A generated mod layer
 is marked in its store (tools/mods/store.py): each text its last build
@@ -23,6 +23,10 @@ displayed.py#groups), and so is the marker, so every window shows the same
 link either way. A link whose span the marker would change (D2: the match
 covers only the start of its word), whose target is not the plain match's,
 or that shares its words with another topic waits for the flip (C7).
+
+`--flip` is C7's mode, for once plain matching is gone: it marks every
+expected link not yet marked, the span-changing (D2), overlapped and keyed
+ones too (`place_all`), holding only the shown text.
 
 Each marker takes its form from the root layer's registry `link-forms.tsv`
 (`expected.registry`): `@<word><DELs>#`, a plain own-id word with none. A
@@ -64,6 +68,9 @@ SHARED = 'another topic matches over it (C7)'
 NO_FORM = 'no registry form opens it'
 MOVED = 'marking it would move another plain match'
 KEYED = 'a load order showing it seeds its topic by a .mrk keyword (C7)'
+# Why an expected link stays plain under `--flip` (`place_all`).
+CROSSED = 'its span crosses another expected link or a marker'
+SHOWN = 'marking it would change the shown text'
 
 
 @dataclass
@@ -138,6 +145,42 @@ def place(raw: str, links: Sequence[expected.Row], trie: protect.Trie,
             out.skipped[MOVED] += 1
             continue
         before = after
+        out.text = text
+        out.markers += 1
+        if found[1]:
+            out.rows[found[1]] = row.topic
+    return out
+
+
+def place_all(raw: str, links: Sequence[expected.Row],
+              forms: Mapping[tuple[str, str], expected.Form], keys: set[str]) -> Placed:
+    """`raw` with each of `links` marked by its registry form, whatever
+    plain matching shows (`--flip`, C7): the span-changing (D2), the
+    overlapped and the keyed links. Only the shown text is held: a marker
+    never changes what the window prints, so a link that would is left."""
+    out = Placed(raw)
+    spans = sorted((r.begin or 0, r.end or 0) for r in links)
+    crossed = {span for span, after in zip(spans, spans[1:]) if after[0] < span[1]}
+    crossed |= {after for span, after in zip(spans, spans[1:]) if after[0] < span[1]}
+    for row in sorted(links, key=lambda r: -(r.begin or 0)):
+        begin, end, topic = row.begin or 0, row.end or 0, engine_fold(row.topic)
+        shown = expected.render(out.text)
+        low, high = raw_at(shown, begin), raw_at(shown, end - 1)
+        if low is None and high is None:
+            out.skipped[MARKED] += 1
+            continue
+        if low is None or high is None or (begin, end) in crossed \
+                or out.text[low:high + 1] != shown.text[begin:end]:
+            out.skipped[CROSSED] += 1
+            continue
+        found = marker(row.word, topic, forms, keys)
+        if found is None:
+            out.skipped[NO_FORM] += 1
+            continue
+        text = out.text[:low] + found[0] + out.text[high + 1:]
+        if expected.render(text).text != shown.text:
+            out.skipped[SHOWN] += 1
+            continue
         out.text = text
         out.markers += 1
         if found[1]:
@@ -229,7 +272,9 @@ def append_rows(path: Path, rows: Mapping[str, str], note: str) -> None:
         stream.write('\n'.join(lines) + '\n')
 
 
-Placing = tuple[protect.Trie, Mapping[tuple[str, str], expected.Form], set[str]]
+# How one text's links are placed: `place` (display-neutral) or
+# `place_all` (`--flip`), its tables bound.
+Placing = Callable[[str, Sequence[expected.Row]], Placed]
 # What a finished placement writes: file -> the call that writes it.
 Writes = dict[str, Callable[[], None]]
 # Why an expected link stays plain on a mod layer (`in_store`).
@@ -238,7 +283,7 @@ NOT_OWN = "not the layer's own text (core's or an ancestor's)"
 
 def mark(rec: Record, found: list[expected.Row], how: Placing, total: Placed) -> bool:
     """Place `found` into `rec`'s text, adding to `total`; whether it changed."""
-    result = place(str(rec['text']), found, *how)
+    result = how(str(rec['text']), found)
     total.skipped.update(result.skipped)
     total.rows.update(result.rows)
     if not result.markers:
@@ -316,7 +361,7 @@ def in_store(layout: Layout, layer: str, context: str,
     return texts, writes
 
 
-def run(layout: Layout, layer: str, context: str, dry_run: bool) -> int:
+def run(layout: Layout, layer: str, context: str, dry_run: bool, flip: bool = False) -> int:
     from tools.links import phrase_forms
     rows = [row for row in expected.expected_links(layout, layer) if row.where.context == context]
     by_key: dict[expected.Key, list[expected.Row]] = collections.defaultdict(list)
@@ -325,16 +370,21 @@ def run(layout: Layout, layer: str, context: str, dry_run: bool) -> int:
     registry = expected.read_forms(layout.place(layout.root_id, 'link-forms'))
     forms = {(f.form, engine_fold(f.target)): f for f in registry}
     keys = {f.key() for f in registry}
-    trie, mixed = union_trie(layout, layer)
-    how: Placing = (trie, forms, keys)
     total = Placed('')
-    # A topic some load order showing the text keys by keyword links there
-    # only by marker, so marking it would add a link to that order's window.
-    for key in list(by_key):
-        held = [row for row in by_key[key] if engine_fold(row.topic) not in mixed]
-        if len(held) < len(by_key[key]):
-            total.skipped[KEYED] += len(by_key[key]) - len(held)
-            by_key[key] = held
+    how: Placing
+    if flip:
+        how = functools.partial(place_all, forms=forms, keys=keys)
+    else:
+        trie, mixed = union_trie(layout, layer)
+        how = functools.partial(place, trie=trie, forms=forms, keys=keys)
+        # A topic some load order showing the text keys by keyword links
+        # there only by marker, so marking it would add a link to that
+        # order's window.
+        for key in list(by_key):
+            held = [row for row in by_key[key] if engine_fold(row.topic) not in mixed]
+            if len(held) < len(by_key[key]):
+                total.skipped[KEYED] += len(by_key[key]) - len(held)
+                by_key[key] = held
     if layout.layer(layer).mod is None:
         done = in_plugins(layout, layer, context, by_key, how, total)
     else:
@@ -364,9 +414,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--context', choices=(expected.DIALOGUE, expected.JOURNAL),
                         default=expected.DIALOGUE)
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--flip', action='store_true',
+                        help='mark every expected link, whatever plain matching shows (C7)')
     args = parser.parse_args(argv)
     layout = tree()
-    return run(layout, layout.layer(args.layer).id, args.context, args.dry_run)
+    return run(layout, layout.layer(args.layer).id, args.context, args.dry_run, args.flip)
 
 
 if __name__ == '__main__':

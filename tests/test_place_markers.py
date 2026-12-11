@@ -1,5 +1,6 @@
 """The display-neutral markers (tools/links/place_markers.py): a marker lands
 only where plain matching already shows the same link alone (PO2)."""
+import functools
 import json
 import os
 import shutil
@@ -69,6 +70,44 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual([pm.raw_at(shown, p) for p in (0, 3, 13, 15)], [0, None, 15, 17])
 
 
+class PlaceAllTest(unittest.TestCase):
+    """C7's `--flip` mode (`place_all`): every expected link by its form,
+    whatever plain matching shows, the shown text held."""
+
+    def placed(self, text: str, *links: ex.Row, forms: list[ex.Form] | None = None
+               ) -> pm.Placed:
+        registry = forms or []
+        return pm.place_all(text, links, {(f.form, f.target.lower()): f for f in registry},
+                            {f.key() for f in registry})
+
+    def test_a_span_change_is_marked_whole_with_its_row(self) -> None:
+        """Intent: D2 marks the whole word, with its `.top` row.
+        Why it exists: the plan's D2; `place` left it for the flip.
+        Scenario: "forasteros" opens "forastero" through the registry."""
+        forms = [ex.Form('forasteros', 0, 'forastero')]
+        out = self.placed('Los forasteros.', link(4, 'forasteros', 'forastero'), forms=forms)
+        self.assertEqual((out.text, out.rows), ('Los @forasteros#.', {'forasteros': 'forastero'}))
+
+    def test_an_overlapped_link_is_marked(self) -> None:
+        out = self.placed('El nerevarine.', link(3, 'nerevarine', 'nerevarine'))
+        self.assertEqual((out.text, out.markers), ('El @nerevarine#.', 1))
+
+    def test_links_that_cross_are_left(self) -> None:
+        out = self.placed('La gran casa.', link(3, 'gran casa', 'gran casa'),
+                          link(8, 'casa', 'casa'))
+        self.assertEqual((out.text, dict(out.skipped)), ('La gran casa.', {pm.CROSSED: 2}))
+
+    def test_a_span_holding_a_marker_is_left_and_one_on_it_kept(self) -> None:
+        out = self.placed('La gran @casa#.', link(3, 'gran casa', 'gran casa'))
+        self.assertEqual((out.text, dict(out.skipped)), ('La gran @casa#.', {pm.CROSSED: 1}))
+        out = self.placed('Mi @casa#.', link(3, 'casa', 'casa'))
+        self.assertEqual(dict(out.skipped), {pm.MARKED: 1})
+
+    def test_no_form_no_marker(self) -> None:
+        out = self.placed('Los forasteros.', link(4, 'forasteros', 'forastero'))
+        self.assertEqual(dict(out.skipped), {pm.NO_FORM: 1})
+
+
 class JournalPlacesTest(unittest.TestCase):
     def test_a_quest_name_is_never_a_place_a_marker_may_land(self) -> None:
         """Intent: journal markers land in entry bodies alone.
@@ -109,7 +148,8 @@ class StoreTest(unittest.TestCase):
         total = pm.Placed('')
         with mock.patch.object(store, 'read', return_value=found), \
                 mock.patch.object(generate, 'read_built', return_value=built):
-            done = pm.in_store(mock.Mock(), 'mod', ex.DIALOGUE, by_key, (TRIE, {}, set()),
+            done = pm.in_store(mock.Mock(), 'mod', ex.DIALOGUE, by_key,
+                               functools.partial(pm.place, trie=TRIE, forms={}, keys=set()),
                                total)
         return done, total, path
 
