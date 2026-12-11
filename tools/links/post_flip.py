@@ -260,13 +260,8 @@ def declarations(texts: Iterable[str], moves: Iterable[Moves] | None = None
     texts = list(texts)
     steps = list(moves) if moves is not None else [[] for _ in texts]
     for text, step in zip(texts, steps, strict=True):
-        header = False
         for raw in text.splitlines():
-            if not raw or raw.startswith('#'):
-                continue
-            if not header:
-                header = True
-                continue
+            # Comments and the header ("# kind ...") hold no row kind.
             fields = raw.split('\t')
             if len(fields) < 6 or fields[0] not in DECLARING:
                 continue
@@ -285,9 +280,19 @@ def links_files(layout: Tree, layer: str) -> list[str]:
 
 
 def frozen_text(layout: Tree, path: str) -> str:
-    done = subprocess.run(['git', 'show', f'{FROZEN}:{path}'], cwd=layout.root,
-                          capture_output=True, text=True)
-    return done.stdout if done.returncode == 0 else ''
+    """The file at `FROZEN`, or "" when that commit has no such file.
+    An unreadable commit raises: reading it as empty would declare every
+    current row new."""
+    def git(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(['git', *args], cwd=layout.root, capture_output=True, text=True)
+    if git('cat-file', '-e', f'{FROZEN}^{{commit}}').returncode != 0:
+        raise oracle.OracleError(f'git cannot read the frozen commit {FROZEN[:12]}')
+    if git('cat-file', '-e', f'{FROZEN}:{path}').returncode != 0:
+        return ''
+    done = git('show', f'{FROZEN}:{path}')
+    if done.returncode != 0:
+        raise oracle.OracleError(f'git show {FROZEN[:12]}:{path}: {done.stderr.strip()}')
+    return done.stdout
 
 
 @dataclass(frozen=True)

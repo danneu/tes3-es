@@ -50,6 +50,10 @@ class DeclarationsTest(unittest.TestCase):
             ('14', 'requisitos', 'armas'): frozenset({('link', '')}),
             ('13', '', 'guar'): frozenset({('drop', 'TR: its guar de carga')})})
 
+    def test_the_first_row_under_a_commented_header_counts(self) -> None:
+        table = '# a comment\n# kind\tid\tdialogue\ttopic\tword\tnote\nlink\t9\t\tfe\t\t\n'
+        self.assertEqual(pf.declarations([table]), {('9', '', 'fe'): frozenset({('link', '')})})
+
     def test_a_parent_row_follows_its_moved_text(self) -> None:
         # A mod moved 12's text to 20 and 20's to 21; 30's own text went
         # elsewhere (it is a target), so its row goes.
