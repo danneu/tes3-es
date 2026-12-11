@@ -9,9 +9,12 @@ real overlay and shows a gate fails.
 from __future__ import annotations
 
 import copy
+import gc
 import random
+import sys
 from typing import Any, cast
 import unittest
+import weakref
 
 from tools.checks import load_order
 from tools.mods import merge, overlay
@@ -632,6 +635,44 @@ class ByTopicTests(unittest.TestCase):
         assert x_only is not None
         self.assertEqual([rec['id'] for rec in x_only[1]], ['b', 'a', 'x'])
         self.assertIsNone(states[(id(master), id(x), id(gone))])
+
+    @staticmethod
+    def chain(count: int) -> tuple[list[merge.File], dict[int, load_order.Parts]]:
+        """A master and `count` plugins that each add a line to `t`."""
+        files = [merge.File('M.esm', [], [dial('t'), line('a', '')])]
+        files += [merge.File(f'P{n}.esp', ['M.esm'], [dial('t'), line(f'l{n}', 'a')])
+                  for n in range(count)]
+        parts: dict[int, load_order.Parts] = {}
+        for item in files:
+            found = load_order.split(item)
+            assert found is not None
+            parts[id(item)] = found
+        return files, parts
+
+    def test_topic_states_are_freed_without_the_collector(self) -> None:
+        """The runner turns the cyclic collector off (TOOL-0411), so a
+        topic's states must be freed by reference counts alone once
+        dropped, or every topic's would stay to the end."""
+        files, parts = self.chain(3)
+        enabled = gc.isenabled()
+        gc.disable()
+        try:
+            states = load_order.topic_states('t', [tuple(files), tuple(files[:2])], parts)
+            got = states[tuple(id(item) for item in files)]
+            assert got is not None
+            held = weakref.ref(got[2][0])
+            del states, got
+            self.assertIsNone(held())
+        finally:
+            if enabled:
+                gc.enable()
+
+    def test_a_writer_sequence_past_the_recursion_limit_merges(self) -> None:
+        files, parts = self.chain(sys.getrecursionlimit() + 10)
+        got = load_order.topic_states('t', [tuple(files)], parts)[
+            tuple(id(item) for item in files)]
+        assert got is not None
+        self.assertEqual(len(got[1]), len(files))
 
     def test_an_info_after_a_deleted_dial_is_merged_whole(self) -> None:
         item = merge.File('X.esp', [], [dial('t'), dial('u', deleted=True), line('a', '')])

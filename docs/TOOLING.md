@@ -2774,8 +2774,8 @@ Rejected: adding TD's, TR's and TRF's builds and `linkmap` jobs to core's run (o
 
 ## TOOL-0793. `load-order` merges a topic's shared writer prefix once and scans references once (2026-12-10, extends TOOL-0734)
 
-Rule: `load-order` merges each topic's writer sequences as a trie, one topic at a time. A shared prefix merges once, and a `Merge.copy` branches it (`tools/checks/load_order.py#topic_states`). One scan finds the cells holding several RefNum sets (`tools/mods/merge.py#holders`). `places` folds each name once. Output must not change.
+Rule: `load-order` merges each topic's writer sequences as a trie, one topic at a time: a shared prefix merges once, and `Merge.copy` branches it (`tools/checks/load_order.py#topic_states`). Its walk uses a stack, no self-calling closure: checks run without the collector (TOOL-0405), so that cycle would keep every topic's states. One scan finds the cells holding several RefNum sets (`tools/mods/merge.py#holders`). `places` folds each name once.
 
-Why: Output and every topic state matched before and after on five layers. Interleaved, collector off as the runner runs it: factions 104 and 121 s of CPU to 94 and 89 s; Mainland flat (65 to 67 s); peak memory up 1 to 6%. Most topics have about three sequences, so the trie saves about a sixth of `by_topic`. cProfile overstated the gain with its per-call cost.
+Why: Output and every topic state matched before and after on five layers. Interleaved, collector off: factions 108 and 114 s of CPU to 90 and 89 s; Mainland 66 to 62 and 64 s; peak memory up 0.4 to 2%. Topics have about three sequences each; cProfile overstated the gain.
 
 Rejected: keeping every prefix's merge (memory, TOOL-0734); an index of each file's references kept for the whole run.

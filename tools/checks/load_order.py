@@ -890,11 +890,26 @@ def topic_states(key: str, runs: list[tuple[merge.File, ...]], parts: dict[int, 
     sequences form a trie: a prefix they share, mostly the English
     masters', is merged once, and the merge branches (`Merge.copy`) where
     they part, so no file of one sequence reaches another's state. The trie
-    is walked depth first, so the merges held at once are those of one
-    path; `by_topic` asks for one topic at a time (TOOL-0793)."""
+    is walked depth first on an explicit stack, so the merges held at once
+    are those of one path and a sequence's length is no recursion limit;
+    `by_topic` asks for one topic at a time (TOOL-0793). No closure refers
+    to itself: the check runs with the cyclic collector off (TOOL-0405), so
+    a cycle would keep every topic's states to the end."""
     out: dict[tuple[int, ...], TopicView | None] = {}
-
-    def grow(merging: merge.Merge, group: list[tuple[merge.File, ...]], depth: int) -> None:
+    # (the merge to go on from, the sequences that share this node, its
+    # depth, whether it is the parent's last branch, which goes on with the
+    # parent's merge itself; the others copy it). Each branch's subtree is
+    # done before the next branch pops, so the last one changes the
+    # parent's merge only after every other has copied it.
+    unique = list({tuple(id(item) for item in run): run for run in runs}.values())
+    stack: list[tuple[merge.Merge, list[tuple[merge.File, ...]], int, bool]] = [
+        (merge.Merge(), unique, 0, True)]
+    while stack:
+        parent, group, depth, last = stack.pop()
+        merging = parent if last else parent.copy()
+        if depth:
+            item = group[0][depth - 1]
+            merging.load(merge.File(item.name, [], parts[id(item)].topics[key]))
         rest: dict[int, list[tuple[merge.File, ...]]] = {}
         for run in group:
             if len(run) > depth:
@@ -910,14 +925,8 @@ def topic_states(key: str, runs: list[tuple[merge.File, ...]], parts: dict[int, 
                 out[tuple(id(item) for item in run)] = (
                     found.record, [line.record for line in lines], lines)
         branches = list(rest.values())
-        for n, branch in enumerate(branches):
-            going = merging if n == len(branches) - 1 else merging.copy()
-            item = branch[0][depth]
-            going.load(merge.File(item.name, [], parts[id(item)].topics[key]))
-            grow(going, branch, depth + 1)
-
-    grow(merge.Merge(), list({tuple(id(item) for item in run): run for run in runs}.values()),
-         0)
+        for n in range(len(branches) - 1, -1, -1):
+            stack.append((merging, branches[n], depth + 1, n == len(branches) - 1))
     return out
 
 
