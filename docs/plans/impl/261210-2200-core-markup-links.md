@@ -195,6 +195,6 @@ recommendation unless the owner objects):
 - [x] C8. fix(core): un-bend the noted lines and the dodged-id lines by
   marker and `.top` alias (PO6).
 - [x] C9. fix(core): un-bend the verb-phrase id lines (PO6).
-- [ ] C10. fix(core, mods): Opus judge-only sweep, then rewrite the
+- [x] C10. fix(core, mods): Opus judge-only sweep, then rewrite the
   flagged lines (PO6).
 - [ ] C11. Release with notes (AR1, AR2, AR4) and LEEME updates; PO5.
