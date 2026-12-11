@@ -70,7 +70,8 @@ writes what its game makes of the rows above it, and seals that file's
 record from the check runner's trace of the check (`seal_check`); a
 parent layer's check reads the file only while `sealed` holds
 (tools/links/linkmap.py#read_below, TOOL-0794). It also holds the value
-of each environment variable the check read.
+of each environment variable the check read, and of the programs only
+the Python interpreter: the check starts none.
 
 Usage:
     python3 -m tools.build.record begin --layer ID
@@ -602,6 +603,11 @@ class Sealer:
 
     def programs(self) -> dict[str, str | None]:
         found = programs_now(self.layout.root)
+        if self.kind == BELOW:
+            # The check starts no program (`seal`): only the interpreter
+            # that ran it counts.
+            found = {name: value for name, value in found.items()
+                     if name.startswith('python')}
         for value in found.values():
             path = program_path(value) if value else None
             try:

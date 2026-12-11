@@ -2076,8 +2076,9 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     game below needs (`layer_findings`), and the count of the layer's own
     rows."""
     found, manifest, own = mod_problems(layer)
-    if speaks(layer):
-        write_below(layer, below_of(manifest))
+    # Every layer's, a silent one's too: only `descendants` are read, and
+    # asking `speaks` again would parse the pin twice.
+    write_below(layer, below_of(manifest))
     return report(layer_findings(layer, found, manifest), out), len(own)
 
 
@@ -2230,15 +2231,17 @@ def needed_below(layer: str) -> dict[str, Below]:
     rows (`Below`): read from the file the game's own check wrote while
     that file's record holds (`read_below`), else computed here, with a
     note on stderr saying why."""
+    from tools.build import record  # noqa: E402
     out: dict[str, Below] = {}
-    for child in descendants(layer):
-        found = read_below(child)
-        if isinstance(found, Below):
-            out[child] = found
-            continue
-        print(f"linkmap: computing {child}'s game here: {found}", file=sys.stderr)
-        _found, manifest, _own = mod_problems(child)
-        out[child] = below_of(manifest)
+    with record.one_load():  # the games share their parents' reads
+        for child in descendants(layer):
+            found = read_below(child)
+            if isinstance(found, Below):
+                out[child] = found
+                continue
+            print(f"linkmap: computing {child}'s game here: {found}", file=sys.stderr)
+            _found, manifest, _own = mod_problems(child)
+            out[child] = below_of(manifest)
     return out
 
 
