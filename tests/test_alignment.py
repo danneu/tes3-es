@@ -176,6 +176,33 @@ class AlignmentTests(unittest.TestCase):
         self.assertEqual({tuple(r["es_sources"]) for r in read},
                          {(str(other.root / source.relative_to(first)),)})
 
+    def test_a_source_named_inside_a_check_tree_reads_in_the_readers_tree(self) -> None:
+        """Intent: a table reads the same from any tree.
+        Why it exists: a table aligned in a check run before TOOL-0797 names
+        its Spanish sources by absolute paths in that run's copy of the tree
+        (tmp/check-trees/<layer>/), so `just ctx`, which matches a row by its
+        source, found no English for any line. Scenario: such a table, and a
+        current one, read as the reader's own files; a path outside any
+        check tree stays as written."""
+        self.layer("core", None, [self.book()], [self.book("Book", "Text")])
+        tree = self.build()
+        rel = (tree.plugin_dirs("core")[0] / "0001_t.json").relative_to(tree.root).as_posix()
+        copy = f"/elsewhere/repo/{layout.SNAPSHOTS}/core/{rel}"
+        nested = f"/r/{layout.SNAPSHOTS}/core/tmp/x/{layout.SNAPSHOTS}/td/{rel}"
+        header = "type\tid\tfield\ten\tes\tmatch\ttopic\tlayer\tscope\ten_sources\tes_sources\n"
+        table = header + "".join(
+            f"DialogueInfo\t{n}\ttext\tHi\tHola\tid\tt\tcore\tcore\t[]\t{json.dumps([s])}\n"
+            for n, s in enumerate((copy, nested, rel, "/outside/file.json")))
+        with layout.override(tree):
+            read = list(aligned.parse_aligned(io.StringIO(table)))
+        self.assertEqual([r["es_sources"] for r in read],
+                         [[str(tree.root / rel)]] * 3 + [["/outside/file.json"]])
+        self.assertEqual(aligned.portable(copy, "/my/root"), rel)
+        self.assertEqual(aligned.portable("/my/root/" + rel, "/my/root"), rel)
+        # A check tree inside the writer's own checkout (Codex review).
+        self.assertEqual(aligned.portable(f"/my/root/{layout.SNAPSHOTS}/core/{rel}",
+                                          "/my/root"), rel)
+
     def test_each_field_inherits_independently_and_unrelated_fields_do_not_change_scope(self) -> None:
         self.layer("core", None, [self.book(), {"type": "Book", "id": "partial", "name": "Titulo"}],
                    [self.book("Book", "Text"), {"type": "Book", "id": "partial",

@@ -276,6 +276,9 @@ OUT = 'out'
 # The release zips of every layer (Git-ignored).
 RELEASE = 'release'
 ENGLISH = 'tmp/en'
+# Where a check run checks a frozen copy of the tree, one folder per layer
+# (tools/checks/runner.py#snapshot).
+SNAPSHOTS = f'{TMP}/check-trees'
 # Where a mod layer's English source sits, one folder per layer: it is not
 # ours to commit, so the folder is Git-ignored (tools/mods/source.py).
 MOD_SOURCES = 'references/mods'

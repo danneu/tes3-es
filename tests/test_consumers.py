@@ -137,6 +137,26 @@ class ConsumersTest(unittest.TestCase):
         self.assertLess(text.index("es: Uno"), text.index("en: Two"))
         self.assertIn("scope: core", text)
 
+    def test_ctx_finds_the_english_of_a_table_aligned_in_a_check_tree(self) -> None:
+        # A table a check run wrote before TOOL-0797 names its sources in
+        # that run's copy of the tree; ctx matches them to this tree's file.
+        tree = self.layers()
+        plugin = tree.root / "spanish"
+        plugin.mkdir(exist_ok=True)
+        path = plugin / "books.json"
+        path.write_text(json.dumps([{"type": "Book", "id": "same", "name": "Uno"}]))
+        elsewhere = f"/old/checkout/{layout.SNAPSHOTS}/core/{path.relative_to(tree.root)}"
+        self.table([{"type": "Book", "field": "name", "topic": "", "en": "One",
+                     "es": "Uno", "es_sources": json.dumps([elsewhere])}])
+        english = self.root / "english.json"  # no master: the real dumps are never read
+        english.write_text("[]")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output), layout.override(tree):
+            ctx.main(["Book", "same", "--aligned", str(self.tsv), "--no-twins", "--src",
+                      str(plugin), "--english", str(english)])
+        self.assertIn("en: One", output.getvalue())
+        self.assertNotIn("no English", output.getvalue())
+
     def test_ctx_prints_several_records_as_their_own_calls(self) -> None:
         plugin = self.root / "plugin"
         plugin.mkdir()

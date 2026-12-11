@@ -7,6 +7,8 @@ from collections.abc import Iterable, Iterator
 from os import PathLike
 from typing import NotRequired, TextIO, TypedDict
 
+from tools.layout import SNAPSHOTS
+
 
 class AlignedRow(TypedDict):
     type: str
@@ -60,14 +62,39 @@ def portable(source: str, root: str) -> str:
     (tools/checks/runner.py#snapshot), so a table that named the copy
     would differ from run to run, and every record of what a check read
     from it would go stale in the next run (TOOL-0797)."""
+    # A check tree first: it may lie inside `root` (the checkout's tmp).
+    inside = in_check_tree(source)
+    if inside is not None:
+        return inside
     prefix = root.rstrip(os.sep) + os.sep
     return source[len(prefix):] if source.startswith(prefix) else source
+
+
+def in_check_tree(source: str) -> str | None:
+    """An absolute path inside a check run's copy of a tree (SNAPSHOTS), as
+    a path relative to that copy's root; None for any other path. A table
+    written before TOOL-0797 names its sources so, and the copy is the
+    same tree, so the rest of the path names the same file in any tree."""
+    marker = os.sep + SNAPSHOTS.replace("/", os.sep) + os.sep
+    at = source.rfind(marker)
+    if not os.path.isabs(source) or at < 0:
+        return None
+    _layer, sep, rest = source[at + len(marker):].partition(os.sep)
+    return rest if sep and rest else None
 
 
 def located(source: str, root: str) -> str:
     """A source path the table keeps (`portable`) as a path in the tree at
     `root`: the path the alignment read there."""
-    return source if os.path.isabs(source) else os.path.join(root, source)
+    if os.path.isabs(source):
+        inside = in_check_tree(source)
+        return source if inside is None else os.path.join(root, inside)
+    return os.path.join(root, source)
+
+
+def needs_root(source: str) -> bool:
+    """Whether `located` reads the tree's root for this source."""
+    return not os.path.isabs(source) or in_check_tree(source) is not None
 
 
 def tree_root() -> str:
@@ -114,7 +141,7 @@ def parse_aligned(stream: TextIO, path: str = "alignment snapshot",
 
         row["en_sources"] = sources_for("en_sources")
         row["es_sources"] = sources_for("es_sources")
-        if any(not os.path.isabs(s) for s in row["es_sources"]):
+        if any(needs_root(s) for s in row["es_sources"]):
             if root is None:
                 root = tree_root()
             row["es_sources"] = [located(s, root) for s in row["es_sources"]]

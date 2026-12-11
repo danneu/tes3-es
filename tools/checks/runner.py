@@ -69,7 +69,7 @@ from tools.build import companions
 from tools.checks import cache, since, zygote
 from tools.mods import source as mod_source
 from tools.checks.sizes import over_caps
-from tools.layout import LAYERS_DIR, MOD_SOURCES, OUT, TMP, Layer, Tree, tree
+from tools.layout import LAYERS_DIR, MOD_SOURCES, OUT, SNAPSHOTS, TMP, Layer, Tree, tree
 from tools.tree import keeps  # the one reader for the tree's TSV files, TOOL-0181
 
 JsonObject: TypeAlias = dict[str, Any]
@@ -780,9 +780,8 @@ def worktree_tree(root: Path) -> str | None:
         return None
 
 
-# Where a run checks a frozen copy of the tree (`snapshot`): one git
-# worktree per layer under the checkout's Git-ignored tmp folder.
-SNAPSHOTS = f'{TMP}/check-trees'
+# Where a run checks a frozen copy of the tree (`snapshot`), SNAPSHOTS: one
+# git worktree per layer under the checkout's Git-ignored tmp folder.
 # The Git-ignored folders a run reads and writes in place, which a snapshot
 # links to the checkout's own: the outputs and caches (tmp, out) and the
 # references (the OpenMW checkout, the mod sources). Their .gitignore

@@ -2939,3 +2939,11 @@ Rule: `tools/checks/glyphs.py` reads a dialogue line as the game draws it, throu
 Why: glyphs stripped the marks of every line, so a DEL byte the journal draws in a quest name, or a Voice subtitle shows, went unreported.
 
 Rejected: a kind and quest state in the aligned table (every reader and the cache would change for a case phrase-forms already gates).
+
+## TOOL-0817. A source path inside a check tree reads as the reader's own (2026-12-11, extends TOOL-0797)
+
+Rule: an absolute `es_sources` path inside a check run's copy of a tree (`tools/layout.py#SNAPSHOTS`) stands for the same tree-relative path in any tree: `tools/tree/aligned.py#located` joins that rest to the reader's root, and `portable` writes it relative. `SNAPSHOTS` lives in `tools/layout.py` so the runner and the table share it.
+
+Why: a table aligned in a check run before TOOL-0797 named each Spanish source under that run's `tmp/check-trees/core/`. Readers kept such paths as written, so `tools/edit/ctx.py#report`, which matches a row by its source file, printed "no English" for every line until someone re-aligned. A table aligned since then is relative; only the format of an old table leaked.
+
+Rejected: rebuilding the table in `just ctx` when a path looks foreign (a full align per lookup); matching rows by id alone in ctx (a record copied into two plugins needs its own source).
