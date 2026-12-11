@@ -1,0 +1,137 @@
+"""TOOL-0794: a mod layer's `linkmap check` writes what its game makes of
+the rows above it (tools/links/linkmap.py#write_below), with a record of
+what the check read (tools/build/record.py#seal_check); a parent's check
+reads that file only while the record holds, and computes the game
+itself otherwise (tools/links/linkmap.py#needed_below)."""
+from __future__ import annotations
+
+import contextlib
+import io
+import os
+from pathlib import Path
+import tempfile
+import time
+from typing import Iterator
+import unittest
+from unittest import mock
+
+from fixture_layers import Declared, build, write
+
+from tools import layout
+from tools.build import record
+from tools.checks import trace
+from tools.links import linkmap as L
+
+BELOW = L.Below(needed={("/p/links.tsv", 3)}, seen={("/p/links.tsv", 3), ("/p/links.tsv", 4)},
+                spoken={("/p/links.tsv", 4)})
+
+
+class BelowFileTests(unittest.TestCase):
+    """A mod layer `mod` under core, and an input file its check reads."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.tree = build(self.root, Declared('core', masters=['M'], plugins=[('M (es)', 'M')]),
+                          Declared('mod', parent='core', mod='M2.esp'))
+        self.enterContext(layout.override(self.tree))
+        # A file stamped at or after its first read cannot vouch; the
+        # check's reads here come within a moment of the input's write.
+        self.enterContext(mock.patch.object(record, 'RACY_NS', 0))
+        self.enterContext(mock.patch.object(record, 'SINCE_NS', 0))
+        self.input = self.root / 'input.txt'
+        write(self.input, 'one\n')
+        write(self.root / 'justfile', '')  # every record holds it
+        time.sleep(0.01)  # the input's ctime is then before the read below
+
+    @contextlib.contextmanager
+    def traced(self) -> Iterator[trace.Recorder]:
+        """A check runner's recorder for this process, which read the input."""
+        folder = self.root / 'trace'
+        folder.mkdir(exist_ok=True)
+        recorder = trace.Recorder(str(folder))
+        trace.start(str(folder), recorder.pid)
+        recorder.mark('reads', str(self.input))
+        with mock.patch.object(trace, 'RECORDER', recorder):
+            yield recorder
+
+    def test_the_file_vouches_while_what_the_check_read_holds(self) -> None:
+        with self.traced():
+            L.write_below('mod', BELOW)
+        self.assertEqual(L.read_below('mod'), BELOW)
+        self.input.write_text('two\n')
+        found = L.read_below('mod')
+        self.assertIsInstance(found, str)
+        self.assertIn('input.txt changed', str(found))
+
+    def test_the_file_keeps_paths_in_the_tree_relative_to_its_root(self) -> None:
+        # Each check run works in its own copy of the tree.
+        inside = str(self.root / 'some' / 'links.tsv')
+        below = L.Below(needed={(inside, 2), ("/p/links.tsv", 3)})
+        with self.traced():
+            L.write_below('mod', below)
+        text = record.product(self.tree, 'mod', record.BELOW).read_text()
+        self.assertIn('"some/links.tsv"', text)
+        self.assertNotIn(str(self.root), text)
+        self.assertEqual(L.read_below('mod'), below)
+
+    def test_an_input_changed_after_the_check_read_it_cannot_vouch(self) -> None:
+        with self.traced():
+            time.sleep(0.01)
+            self.input.write_text('two\n')
+            L.write_below('mod', BELOW)
+        self.assertIn('input.txt changed during', str(L.read_below('mod')))
+
+    def test_a_file_rewritten_after_its_seal_cannot_vouch(self) -> None:
+        with self.traced():
+            L.write_below('mod', BELOW)
+        path = record.product(self.tree, 'mod', record.BELOW)
+        path.write_text(path.read_text().replace('3', '5'))
+        self.assertIn('is not the build its record vouches for', str(L.read_below('mod')))
+
+    def test_an_untraced_check_leaves_no_record(self) -> None:
+        with self.traced():
+            L.write_below('mod', BELOW)
+        with mock.patch.object(trace, 'RECORDER', None):
+            L.write_below('mod', BELOW)
+        self.assertIn('has no record', str(L.read_below('mod')))
+
+    def test_a_check_that_started_a_program_cannot_vouch(self) -> None:
+        with self.traced() as recorder:
+            recorder.spawned.append(['tes3conv', 'x'])
+            L.write_below('mod', BELOW)
+        self.assertIn('started a program', str(L.read_below('mod')))
+
+    def test_an_environment_variable_the_check_read_is_held(self) -> None:
+        with mock.patch.dict(os.environ, {'TES3ES_TEST_BELOW': 'a'}), self.traced() as recorder:
+            recorder.env.add('TES3ES_TEST_BELOW')
+            L.write_below('mod', BELOW)
+        with mock.patch.dict(os.environ, {'TES3ES_TEST_BELOW': 'a'}):
+            self.assertEqual(L.read_below('mod'), BELOW)
+        with mock.patch.dict(os.environ, {'TES3ES_TEST_BELOW': 'b'}):
+            self.assertIn('TES3ES_TEST_BELOW changed', str(L.read_below('mod')))
+
+    def test_a_parent_computes_a_game_whose_file_cannot_vouch(self) -> None:
+        computed = L.Below(needed={("/p/links.tsv", 9)})
+        calls: list[str] = []
+
+        def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+            calls.append(layer)
+            return [], object(), []
+        err = io.StringIO()
+        with mock.patch.object(L, 'descendants', lambda layer: ['mod']), \
+                mock.patch.object(L, 'mod_problems', problems), \
+                mock.patch.object(L, 'below_of', lambda manifest: computed), \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(L.needed_below('core'), {'mod': computed})
+            self.assertEqual(calls, ['mod'])
+            self.assertIn("computing mod's game here", err.getvalue())
+            with self.traced():
+                L.write_below('mod', BELOW)
+            self.assertEqual(L.needed_below('core'), {'mod': BELOW})
+            self.assertEqual(calls, ['mod'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -65,6 +65,13 @@ never read, leaves the layer current (I2). Inside `one_load`, a path
 checked for one layer is not checked again for the next, so the parent's
 shared reads cost once per catalog load (plan/261104-1800/PO3).
 
+A third kind, `BELOW`, holds no build: a mod layer's `linkmap check`
+writes what its game makes of the rows above it, and seals that file's
+record from the check runner's trace of the check (`seal_check`); a
+parent layer's check reads the file only while `sealed` holds
+(tools/links/linkmap.py#read_below, TOOL-0794). It also holds the value
+of each environment variable the check read.
+
 Usage:
     python3 -m tools.build.record begin --layer ID
     python3 -m tools.build.record seal --layer ID [--kind plugin] --trace FOLDER...
@@ -83,6 +90,7 @@ from pathlib import Path
 import shutil
 import stat
 import sys
+import time
 from typing import Any
 
 from tools.build import outputs, products
@@ -96,11 +104,20 @@ VERSION = 3
 RECORDS = 'records'
 PLUGIN = 'plugin'
 KINDS: tuple[str, ...] = (RECORDS, PLUGIN)
+# What a mod layer's game makes of the rows of the layers above it, which
+# its `linkmap check` writes and a parent's check reads
+# (tools/links/linkmap.py#below_of, TOOL-0794). Its record is sealed by
+# linkmap itself, not by a build chain.
+BELOW = 'below'
 # The trace folder under the layer's tmp folder.
 TRACE = 'build-trace'
 # A file changed this close to the seal, or later, is hashed at every check:
 # its stat may not show a second change in the same clock tick.
 RACY_NS = cache.RACY_NS
+# How long before a check's first read of a file a change to it still
+# counts as made during the check (`seal_check`): the file system's clock
+# and the monotonic one the trace stamps reads with may disagree by this.
+SINCE_NS = 50_000_000
 # The programs only the archive's step starts (justfile#bsa), the spell
 # check's and the checks' alone (danmw-inspect, so a pin bump reruns the
 # checks it feeds and leaves the mods current); the chain's record holds
@@ -119,15 +136,20 @@ class StaleBuild(Exception):
 
 
 def record_path(layout: Tree, layer: str, kind: str = RECORDS) -> Path:
-    """The record of one product (`KINDS`), beside the built records."""
+    """The record of one product (`KINDS`), beside the built records; a
+    `BELOW` record beside its file."""
+    if kind == BELOW:
+        return product(layout, layer, BELOW).with_name('below.record.json')
     from tools.mods import generate  # it imports much `begin` never needs
     built = generate.built_json(layout, layer)
     return built.with_suffix('.record.json' if kind == RECORDS else f'.{kind}-record.json')
 
 
 def product(layout: Tree, layer: str, kind: str) -> Path:
-    """The file a record of `kind` vouches for: the built records, or the
-    plugin file in the layer's out folder."""
+    """The file a record of `kind` vouches for: the built records, the
+    plugin file in the layer's out folder, or the game's `BELOW` file."""
+    if kind == BELOW:
+        return layout.tmp(layer) / 'linkmap' / 'below.json'
     from tools.mods import generate
     if kind == RECORDS:
         return generate.built_json(layout, layer)
@@ -362,6 +384,9 @@ class Sealer:
             self.known.update((p, (d, s)) for p, d, s in previous.get('masters', {}).values()
                               if s is not None)
         self.problem: str | None = traces.problem
+        # A file's or folder's own start, by its absolute path, where the
+        # seal knows when it was first read or listed (`seal_check`).
+        self.since: dict[str, int] = {}
 
     def shown(self, path: str) -> str:
         return shown(self.root, path)
@@ -396,7 +421,7 @@ class Sealer:
             if self.vanished(path):
                 self.fail(f'{self.shown(path)} went missing during the chain')
             return None, None
-        if st.st_ctime_ns >= self.started:
+        if st.st_ctime_ns >= self.since.get(path, self.started):
             self.fail(f'{self.shown(path)} changed during the chain')
         sig = steady(st, self.now)
         key = self.shown(path)
@@ -506,7 +531,7 @@ class Sealer:
             if st is None or now is None:
                 found[self.shown(folder)] = [None, None]
                 continue
-            if folder not in seen and st.st_mtime_ns >= self.started:
+            if folder not in seen and st.st_mtime_ns >= self.since.get(folder, self.started):
                 # Listed before its process recorded entries: only the
                 # time can tell.
                 self.fail(f'{self.named(folder)} changed during the chain')
@@ -625,15 +650,19 @@ class Sealer:
 
 
 def seal(layout: Tree, layer: str, folders: list[Path], started: int,
-         kind: str = RECORDS) -> Record:
+         kind: str = RECORDS, since: dict[str, int] | None = None) -> Record:
     """Write the record of the `kind` chain whose traces are in `folders`
     and that began at `started`, and return it; its 'problem' says why it
     cannot vouch, if it cannot."""
     name = layout.layer(layer).id
     built = product(layout, name, kind)
     target = record_path(layout, name, kind)
+    # A `BELOW` seal reads no earlier record: its writer is a check job,
+    # whose cache entry refuses a job that read a file and then rewrote it
+    # (tools/checks/cache.py#manifest).
     sealer = Sealer(layout, name, Traces(folders, started), started,
-                    reusable(layout, name, kind), kind)
+                    None if kind == BELOW else reusable(layout, name, kind), kind)
+    sealer.since = since or {}
     out: Record = {'version': VERSION, 'kind': kind, 'layer': name, 'started_ns': started,
                    'problem': None}
     try:
@@ -642,6 +671,11 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
         sealer.fail(f'{sealer.shown(str(built))} is missing or unreadable')
     else:
         out['built'] = [digest(str(built)), signature(st)]
+    if kind == BELOW:
+        if any(rec['spawned'] for rec in sealer.traces.records):
+            sealer.fail('the check started a program, whose reads no trace holds')
+        names = sorted({n for rec in sealer.traces.records for n in rec.get('env', [])})
+        out['env'] = {n: os.environ.get(n) for n in names}
     if kind == RECORDS:
         from tools.mods import generate
         report = str(generate.strings_report(layout, name))
@@ -650,7 +684,7 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
         except OSError:
             out['report'] = [None, None]
         sealer.no_plugin_read()
-    else:
+    elif kind == PLUGIN:
         out['records'], out['plugins'] = sealer.packed()
     if sealer.problem is None:
         out['files'] = sealer.files()
@@ -667,6 +701,60 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     temporary.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     os.replace(temporary, target)
     return out
+
+
+def seal_check(layout: Tree, layer: str) -> Record | None:
+    """Seal the layer's `BELOW` record from what this check process, and
+    the loader it was forked from (tools/checks/zygote.py), read so far, as
+    the check runner's recorder holds it (tools/checks/trace.py#RECORDER);
+    call it once the `BELOW` file is written. Outside a traced run there
+    is no complete trace, so it removes any record and returns None: the
+    file then cannot vouch, and a reader computes the game again.
+
+    A file a process only stat'ed for more than its kind counts as read:
+    the build chains' records hold no such stats. The record starts when
+    the earliest traced read or listing was made, less `RACY_NS`; each file
+    or folder is held from when it was first read or listed, less
+    `SINCE_NS`: the loader reads some files before the run's `align`
+    rewrites others, which the check reads later."""
+    target = record_path(layout, layer, BELOW)
+    recorder = trace.RECORDER
+    if recorder is None or recorder.pid != os.getpid():
+        target.unlink(missing_ok=True)
+        return None
+    folder = target.with_name('below-trace')
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    busy, recorder.busy = recorder.busy, True
+    try:
+        own = recorder.record()
+    finally:
+        recorder.busy = busy
+    records: list[Record] = [own]
+    for path in Path(recorder.folder).glob('*.json'):
+        if path.stem != str(own['pid']):
+            records.append(json.loads(path.read_text()))
+    starts = {p.stem for p in Path(recorder.folder).glob('*.start')}
+    stamps = [stamp for rec in records for kind in ('reads', 'listed', 'writes')
+              for stamp in rec[kind].values()]
+    first = min(stamps, default=time.monotonic_ns())
+    offset = outputs.clock_ns(folder) - time.monotonic_ns()
+    started = first + offset - RACY_NS
+    since: dict[str, int] = {}
+    for rec in records:
+        for path in rec.get('stated', {}):
+            rec['reads'].setdefault(path, first)
+        for kind in ('reads', 'listed'):
+            for path, stamp in rec[kind].items():
+                since[path] = min(since.get(path, stamp + offset - SINCE_NS),
+                                  stamp + offset - SINCE_NS)
+        trace.save(str(folder), rec)
+    for pid in starts | {str(own['pid'])}:
+        trace.start(str(folder), int(pid))
+    try:
+        return seal(layout, layer, [folder], started, BELOW, since)
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
 
 
 def reusable(layout: Tree, name: str, kind: str) -> Record | None:
@@ -778,6 +866,8 @@ def differences(rec: Record) -> Iterator[tuple[str, str, str, Any]]:
                {'names': names, 'entries': found})
     for path, how in rec.get('probes', {}).items():
         yield 'probe', path, f'{path} changed, appeared or went missing', how
+    for name, value in rec.get('env', {}).items():
+        yield 'env', name, f'the environment variable {name} changed', value
 
 
 def named(path: str) -> str:
@@ -809,6 +899,8 @@ def differs(root: str, part: str, path: str, sealed: Any) -> bool:
         return file_differs(full, sealed)
     if part == 'dir':
         return dir_differs(full, sealed)
+    if part == 'env':
+        return os.environ.get(path) != sealed
     return trace.probe_now(full, sealed) != sealed
 
 
@@ -847,7 +939,9 @@ def sealed(layout: Tree, name: str, kind: str) -> Record:
     its product and still holds."""
     built = product(layout, name, kind)
     shown = built.relative_to(layout.root)
-    rebuild = f'run `just build {name}`'
+    # Only a traced run's check seals a `BELOW` record (`seal_check`).
+    rebuild = (f'run `just check-quick {name}`' if kind == BELOW
+               else f'run `just build {name}`')
     if not built.is_file():
         raise StaleBuild(f'{shown} is missing; {rebuild}')
     rec = load(record_path(layout, name, kind))

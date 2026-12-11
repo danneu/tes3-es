@@ -350,6 +350,12 @@ class ChecksTests(unittest.TestCase):
                 # Each reads the built plugins.
                 self.assertEqual(job.after, ('align', 'build'))
                 continue
+            if job.name == checks.LINKMAP:
+                # It reads what each mod layer's linkmap wrote (TOOL-0794).
+                self.assertEqual(job.after, ('align', *checks.linkmaps_below('', {
+                    j.name: [] for j in jobs})))
+                self.assertTrue(job.after[1:])
+                continue
             self.assertEqual(job.after, () if job.name in checks.BESIDE_ALIGN | {checks.UNIT}
                              else ('align',), job.name)
         self.assertLessEqual(checks.BESIDE_ALIGN, set(checks.commands_for('core')))

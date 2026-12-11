@@ -41,6 +41,8 @@ from __future__ import annotations
 import argparse
 import copy
 import glob
+import hashlib
+import json
 import os
 import re
 import sys
@@ -2074,6 +2076,8 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     game below needs (`layer_findings`), and the count of the layer's own
     rows."""
     found, manifest, own = mod_problems(layer)
+    if speaks(layer):
+        write_below(layer, below_of(manifest))
     return report(layer_findings(layer, found, manifest), out), len(own)
 
 
@@ -2165,14 +2169,75 @@ def needed(manifest: Manifest) -> set[RowKey]:
             if id(row) in (manifest.reached if row.kind == LINK else manifest.used)}
 
 
+def below_of(manifest: Manifest) -> Below:
+    """What a checked game makes of the rows (`Below`)."""
+    out = Below()
+    out.add(manifest)
+    return out
+
+
+# The parts of a `Below`, as its file keeps them.
+BELOW_PARTS: tuple[str, ...] = ("needed", "seen", "spoken")
+
+
+def write_below(layer: str, below: Below) -> None:
+    """Write what the mod layer's game makes of the rows (`Below`) to its
+    file and seal the file's record of what the check read
+    (tools/build/record.py#seal_check), so a parent's check reads it while
+    that record holds (`read_below`, TOOL-0794). A row's path is kept
+    relative to the layout's root: a check run works in a copy of the tree
+    (tools/checks/runner.py), each run in its own."""
+    from tools.build import record  # noqa: E402
+    layout = layout_tree()
+    path = record.product(layout, layer, record.BELOW)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    root = str(layout.root) + os.sep
+    data = {part: sorted([p.removeprefix(root), n] for p, n in getattr(below, part))
+            for part in BELOW_PARTS}
+    part = path.with_name(path.name + ".tmp")
+    part.write_text(json.dumps(data) + "\n", encoding="utf-8")
+    os.replace(part, path)
+    record.seal_check(layout, layer)
+
+
+def read_below(layer: str) -> Below | str:
+    """What the mod layer's game makes of the rows, from the file its own
+    check wrote (`write_below`), or why that file cannot vouch: it is
+    missing, or its record is missing, unsealed or no longer holds."""
+    from tools.build import record  # noqa: E402
+    layout = layout_tree()
+    try:
+        with record.one_load():
+            held = record.sealed(layout, layer, record.BELOW)
+    except record.StaleBuild as error:
+        return str(error)
+    path = record.product(layout, layer, record.BELOW)
+    try:
+        raw = path.read_bytes()
+    except OSError as error:
+        return f"{path} cannot be read: {error}"
+    if hashlib.sha256(raw).hexdigest() != (held.get("built") or [None])[0]:
+        return f"{path} was rewritten after its record was checked"
+    data = json.loads(raw)
+    root = str(layout.root)
+    return Below(**{part: {(os.path.join(root, p), n) for p, n in data[part]}
+                    for part in BELOW_PARTS})
+
+
 def needed_below(layer: str) -> dict[str, Below]:
     """Each game below `layer` (`descendants`) -> what it makes of the
-    rows (`Below`)."""
+    rows (`Below`): read from the file the game's own check wrote while
+    that file's record holds (`read_below`), else computed here, with a
+    note on stderr saying why."""
     out: dict[str, Below] = {}
     for child in descendants(layer):
+        found = read_below(child)
+        if isinstance(found, Below):
+            out[child] = found
+            continue
+        print(f"linkmap: computing {child}'s game here: {found}", file=sys.stderr)
         _found, manifest, _own = mod_problems(child)
-        out[child] = Below()
-        out[child].add(manifest)
+        out[child] = below_of(manifest)
     return out
 
 

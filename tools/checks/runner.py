@@ -299,6 +299,9 @@ ID_CASE = 'id-case'
 # A mod layer's job that packs its records into its plugin file
 # (tools/mods/pack.py, plan/261105-0615/D1).
 PACK = 'pack'
+# The hyperlink manifest's check; each waits for those of the mod layers
+# below its layer (`linkmaps_below`).
+LINKMAP = 'linkmap'
 # A mod layer's jobs that make its two products, the steps of its
 # recorded rebuild (`Rebuild`): a mod layer's set alone runs them for each
 # mod ancestor too (`commands_for`).
@@ -332,7 +335,8 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     the mod layers before it in its installed order
     (tools/layout.py#Tree.installed) and of the bundle's layers after its
     set, whose records they read, its
-    `load-order` also for the errata build.
+    `load-order` also for the errata build. A `linkmap` waits for the
+    `linkmap` of each mod layer below its layer (`linkmaps_below`).
     On a mod parent, the layer's source check and build also wait for the
     parent's build, whose records the build reads, and its pack for the
     parent's pack, whose plugin's size it writes; so the layer's own
@@ -389,7 +393,25 @@ def after_of(name: str, active: dict[str, list[str]]) -> tuple[str, ...]:
                 # It replays the erratas in their places
                 # (tools/checks/load_order.py#errata_replays).
                 wanted += (errata_build,)
+    if base == LINKMAP:
+        wanted += linkmaps_below(layer, active)
     return tuple(job for job in wanted if job in active and job != name)
+
+
+def linkmaps_below(layer: str, active: dict[str, list[str]]) -> tuple[str, ...]:
+    """The `linkmap` jobs of this run of the mod layers below `layer` (every
+    mod layer, for '', the run's translation layer): each writes what its
+    game makes of the rows above it, which the layer's own `linkmap` reads
+    (tools/links/linkmap.py#needed_below)."""
+    layout = tree()
+    found: list[str] = []
+    for job in active:
+        child, sep, base = job.rpartition(SEP)
+        if base != LINKMAP or not sep or child == layer or child not in layout.layers:
+            continue
+        if not layer or layer in {item.id for item in layout.ancestry(child)}:
+            found.append(job)
+    return tuple(found)
 
 
 def set_head(layer: str) -> str:

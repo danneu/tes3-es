@@ -3102,6 +3102,18 @@ class RunnerTests(Fixture):
             self.assertIn('td:pack', after, check)
             self.assertIn('tr:pack', after, check)
 
+    def test_a_linkmap_waits_for_the_linkmaps_below_its_layer(self) -> None:
+        # TOOL-0794: a layer's linkmap reads the file each game below it
+        # writes (tools/links/linkmap.py#needed_below).
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        self.assertIn('ed:linkmap', runner.after_of('linkmap', runner.commands_for('core')))
+        active = runner.commands_for('td')
+        self.assertIn('tr:linkmap', runner.after_of('td:linkmap', active))
+        for other in ('ed:linkmap', 'td:linkmap', 'linkmap'):
+            self.assertNotIn(other, runner.after_of('td:linkmap', active))
+        self.assertFalse({'td:linkmap', 'linkmap'} & set(runner.after_of('tr:linkmap', active)))
+
     def test_the_errata_plugin_is_built_after_the_mods(self) -> None:
         # DEC-0534: core's build, then the mod builds, then the errata's
         # build, which reads their plugins, then the errata checks.
