@@ -77,6 +77,7 @@ cites.
 - Every name change gets a term saying why, the old form in `rejected`; quoting lines are swept and a topic named after it renamed. A common word lint would match inside other names gets no term. (DEC-0159)
 - A prose divergence from a term closes by taking the term, a scoped exception or the plural; an exception whose reason does not fit its line may hide a second rendering. (DEC-0214)
 - A term's `matching` may carry `excluded_english` or `names_only`, each with a reason. Rules skip name fields, act both ways, beat an overlapping exception and fail stale when they excuse nothing; never widen a pattern for one record; forms must not match a kept name. (TOOL-0080, DEC-0159)
+- A sense rule or a reservation's `scoped_required_english_forms` entry may name a `scope`, a layer beneath its term's: it holds for that layer's rows and those beneath, and only that layer's run judges it stale or absent. Never copy a term into a mod layer just to give it a rule. (TOOL-0822)
 - A term's `matching.narrows` names a shorter term its forms hold in another sense ("Death Bell" and bell.legacy's "Bell"): inside its spans that term does not match, names too. It excuses nothing, so it is never stale. (TOOL-0669)
 - A term's `matching.wrong_spanish_forms` names wordings that hold an accepted form and are still wrong ("la factor"): where the term's English matches, each is a divergence. (TOOL-0740)
 - An English word left in Spanish prose is translated, save DEC-0013's loans (Lord, Lady, ...) and "gólem". (DEC-0013)

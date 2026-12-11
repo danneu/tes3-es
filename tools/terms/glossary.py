@@ -25,7 +25,13 @@ them remains. Rules never touch a name field. They act in both directions:
 an excluded sense cannot authorize a reserved Spanish form either. They
 follow the exception stale policy: a rule that excuses no finding is
 printed and fails the check. When a rule and an exception cover one row,
-the rule takes the credit and the exception goes stale.
+the rule takes the credit and the exception goes stale. A rule may name a
+`scope`, a layer beneath the one whose collection holds it: it then
+narrows only the rows of that layer and the layers beneath it, and only
+that layer's run judges it stale. A reservation's
+`scoped_required_english_forms` scope a required English form the same
+way, and only the scope's run judges it absent
+(`tools/terms/term_store.py#Store._check_scopes`, TOOL-0822).
 
 A term's `matching.narrows` is not a sense rule (TOOL-0669): it names a
 shorter term its forms hold in another sense, and inside the spans its
@@ -87,7 +93,7 @@ from tools.edit import sentence_case
 from tools.layout import Tree, tree as layout_tree
 from tools.tree import keeps, markers
 from tools.tree.aligned import AlignedRow, read_aligned, require_unique, said_english
-from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Term
+from tools.terms.term_store import Store, ResolvedTerm, ExceptionRule, Reservation, Term
 
 ID_NAMED = {"Cell", "PathGrid", "Dialogue", "DialogueInfo"}
 # A name that OpenMW shows in a list that clips it must fit that list's
@@ -365,15 +371,28 @@ def stale_rule_line(store: Store, rule: dict[str, str]) -> str:
 
 
 def sense_rules(layer: str, term: Term) -> list[dict[str, str]]:
-    """The sense rules one layer's own definition of a term declares."""
+    """The sense rules one layer's own definition of a term declares, each
+    with the layer whose rows it narrows and whose run judges it: its
+    `scope`, else `layer` (`Store._check_scopes`)."""
     matching = term["matching"]
-    rules = [{"term_id": term["id"], "layer": layer, "rule": "excluded_english",
-              "pattern": exclusion["pattern"], "reason": exclusion["reason"]}
+    rules = [{"term_id": term["id"], "layer": layer, "scope": exclusion.get("scope", layer),
+              "rule": "excluded_english", "pattern": exclusion["pattern"],
+              "reason": exclusion["reason"]}
              for exclusion in matching.get("excluded_english", [])]
     if "names_only" in matching:
-        rules.append({"term_id": term["id"], "layer": layer, "rule": "names_only",
-                      "pattern": "", "reason": matching["names_only"]["reason"]})
+        names_only = matching["names_only"]
+        rules.append({"term_id": term["id"], "layer": layer,
+                      "scope": names_only.get("scope", layer), "rule": "names_only",
+                      "pattern": "", "reason": names_only["reason"]})
     return rules
+
+
+def required_forms(layer: str, reservation: Reservation) -> list[tuple[str, str]]:
+    """A reservation's required English forms as (judging layer, form): its
+    plain forms are the defining `layer`'s, a scoped one its scope's."""
+    return ([(layer, form) for form in reservation["required_english_forms"]]
+            + [(item["scope"], item["form"])
+               for item in reservation.get("scoped_required_english_forms", [])])
 
 
 def rule_key(rule: dict[str, str]) -> RuleKey:
@@ -410,6 +429,9 @@ class CompiledTerm:
     english: list[tuple[str, re.Pattern[str]]]
     spanish: list[re.Pattern[str]]
     reservations: list[tuple[list[re.Pattern[str]], list[re.Pattern[str]]]]
+    # Each reservation's required English forms in this scope, as
+    # (judging layer, form), in the order of its English patterns.
+    required: list[list[tuple[str, str]]]
     exclusions: list[tuple[re.Pattern[str], dict[str, str]]] = field(default_factory=list)
     names_only: dict[str, str] | None = None
     # The forms of the terms that narrow this one (`matching.narrows`), as
@@ -501,17 +523,25 @@ def compile_terms(store: Store, scope: str) -> list[CompiledTerm]:
         for narrowing in matching.get("narrows", []):
             claims[narrowing["term_id"]].extend(
                 word_re(form) for form in matching["forward_english_forms"])
+    # A scoped rule or form holds in its scope and the layers beneath it.
+    lineage = store.lineage(scope)
     compiled = []
     for resolved in resolved_scope.values():
-        rules = sense_rules(resolved.ancestry[-1].layer, resolved.definition)
+        layer = resolved.ancestry[-1].layer
+        rules = [rule for rule in sense_rules(layer, resolved.definition)
+                 if rule["scope"] in lineage]
+        required = [[(judge, form) for judge, form in required_forms(layer, reservation)
+                     if judge in lineage]
+                    for reservation in resolved.definition["reservations"]]
         compiled.append(CompiledTerm(
             resolved,
             [(fold(form), word_re(form)) for form in
              resolved.definition["matching"]["forward_english_forms"]],
             [word_re(form) for form in resolved.definition["matching"]["forward_spanish_forms"]],
             [([word_re(form) for form in reservation["spanish_forms"]],
-              [word_re(form) for form in reservation["required_english_forms"]])
-             for reservation in resolved.definition["reservations"]],
+              [word_re(form) for _, form in forms])
+             for reservation, forms in zip(resolved.definition["reservations"], required)],
+            required,
             [(re.compile(rule["pattern"]), rule) for rule in rules
              if rule["rule"] == "excluded_english"],
             next((rule for rule in rules if rule["rule"] == "names_only"), None),
@@ -535,9 +565,10 @@ def compile_scope(store: Store, scope: str) -> CompiledScope:
             index[first_word(form)].append((position, form, pattern))
     reserved = [position for position, term in enumerate(terms) if term.reservations]
     words = {position: [(frozenset(first_word(fold(form)) for form in reservation["spanish_forms"]),
-                         frozenset(first_word(fold(form))
-                                   for form in reservation["required_english_forms"]))
-                        for reservation in terms[position].resolved.definition["reservations"]]
+                         frozenset(first_word(fold(form)) for _, form in forms))
+                        for reservation, forms in zip(
+                            terms[position].resolved.definition["reservations"],
+                            terms[position].required)]
              for position in reserved}
     return CompiledScope(terms, dict(index), reserved, words)
 
@@ -593,11 +624,13 @@ def term_reasons(english: str, field_name: str, scope: str) -> list[dict[str, An
     return out
 
 
-SeenForm = tuple[str, str, str, str]  # (defining layer, term id, kind, form)
+SeenForm = tuple[str, str, str, str]  # (judging layer, term id, kind, form)
 
 
-def form_key(term: CompiledTerm, kind: str, form: str) -> SeenForm:
-    return (term.resolved.ancestry[-1].layer, term.resolved.definition["id"], kind, form)
+def form_key(term: CompiledTerm, kind: str, form: str, layer: str | None = None) -> SeenForm:
+    """A form's identity; its judging layer is the defining one unless the
+    form is scoped (`required_forms`)."""
+    return (layer or term.resolved.ancestry[-1].layer, term.resolved.definition["id"], kind, form)
 
 
 def seen_forms(term: CompiledTerm, hits: set[str], original: str, field_name: str,
@@ -654,23 +687,23 @@ def absent_forms(compiled: dict[str, CompiledScope], seen: set[SeenForm],
                 seen.update(form_key(term, "forward", form) for form in matched)
                 if term.names_only is not None and not is_name(field_name):
                     continue
-                for reservation, (_, en_patterns) in zip(
-                        term.resolved.definition["reservations"], term.reservations):
-                    seen.update(form_key(term, "required", form) for form, pattern in
-                                zip(reservation["required_english_forms"], en_patterns)
+                for forms, (_, en_patterns) in zip(term.required, term.reservations):
+                    seen.update(form_key(term, "required", form, layer)
+                                for (layer, form), pattern in zip(forms, en_patterns)
                                 if pattern.search(narrowed))
     absent: dict[SeenForm, dict[str, str]] = {}
     for scope in compiled.values():
         for term in scope.terms:
-            if judged is not None and term.resolved.ancestry[-1].layer not in judged:
-                continue
-            wanted = [("forward", form) for form in
+            defining = term.resolved.ancestry[-1].layer
+            wanted = [(defining, "forward", form) for form in
                       term.resolved.definition["matching"]["forward_english_forms"]]
-            wanted += [("required", form) for reservation in term.resolved.definition["reservations"]
-                       for form in reservation["required_english_forms"]]
-            for kind, form in wanted:
+            wanted += [(layer, "required", form) for forms in term.required
+                       for layer, form in forms]
+            for layer, kind, form in wanted:
+                if judged is not None and layer not in judged:
+                    continue
                 folded = fold(form) if kind == "forward" else form
-                key = form_key(term, kind, folded)
+                key = form_key(term, kind, folded, layer)
                 if key not in seen and key not in absent:
                     absent[key] = {"term_id": key[1], "layer": key[0], "kind": kind, "form": form}
     return [absent[key] for key in sorted(absent)]
@@ -787,12 +820,14 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
             if below in every:
                 return below
         return None
-    # Every judged layer's own rules, so a rule of a layer absent from the
-    # input is still visibly stale, as an exception is.
+    # Every rule a judged layer scopes, so a rule of a layer absent from the
+    # input is still visibly stale, as an exception is. A rule is judged by
+    # its scope's run, not by the run of the collection that holds it.
     rules: dict[RuleKey, dict[str, str]] = {
         rule_key(rule): rule
-        for layer, collection in store.collections.items() if layer in judged
-        for definition in collection["terms"] for rule in sense_rules(layer, definition)}
+        for layer, collection in store.collections.items()
+        for definition in collection["terms"] for rule in sense_rules(layer, definition)
+        if rule["scope"] in judged}
     used_rules: set[RuleKey] = set()
     # The term forms some row's English matches, for `absent_forms`.
     seen: set[SeenForm] = set()
@@ -880,12 +915,12 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                          definition["matching"]["forward_spanish_forms"], ambiguous)
             if term.names_only is not None and not is_name(row["field"]):
                 continue
-            for reservation, (es_patterns, en_patterns), (es_first, en_first) in zip(
-                    definition["reservations"], term.reservations,
+            for reservation, forms, (es_patterns, en_patterns), (es_first, en_first) in zip(
+                    definition["reservations"], term.required, term.reservations,
                     scope.reservation_words.get(position, ())):
                 if masters is not None and not en_first.isdisjoint(words_of(term_english)):
-                    seen.update(form_key(term, "required", form) for form, pattern in
-                                zip(reservation["required_english_forms"], en_patterns)
+                    seen.update(form_key(term, "required", form, layer)
+                                for (layer, form), pattern in zip(forms, en_patterns)
                                 if pattern.search(term_english))
                 if not es_first.isdisjoint(words_of(spanish)) \
                         and any(pattern.search(spanish) for pattern in es_patterns):
@@ -897,7 +932,7 @@ def analyze(store: Store, rows: Iterable[AlignedRow],
                     if ambiguous or not any(pattern.search(term_english) for pattern in en_patterns):
                         emit(row, term, "reverse", reservation["spanish_forms"][0],
                              reservation["required_english_forms"][0],
-                             reservation["required_english_forms"], ambiguous)
+                             [form for _, form in forms], ambiguous)
     people = person_words(rows)
     for row in rows:
         if not is_name(row["field"]):

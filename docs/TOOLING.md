@@ -2939,3 +2939,11 @@ Rule: an owed English link (`tools/links/linkmap.py#english_links`) needs some a
 Why: Tamriel Rebuilt's baseline owed 598 links no speaker reaches: TR's answers read script locals vanilla speakers lack, or only TR NPCs elsewhere answer.
 
 Rejected: 598 `en-accident` rows (they call a missing speaker a chance match); `can_say` as is (it errs toward no speaker).
+
+## TOOL-0822. A sense rule or required form may hold only beneath its term (2026-12-11, extends TOOL-0080)
+
+Rule: An `excluded_english` or `names_only` rule, or a reservation's `scoped_required_english_forms` entry, may name a `scope`: a layer beneath the one whose collection holds the term. It applies to rows of that layer and the layers beneath it, and only that layer's lint run judges it stale or absent. With no scope, a rule is its defining layer's. The store refuses a scope that is not beneath that layer, or that an override of the term between them would drop (`tools/terms/term_store.py#Store._check_scopes`).
+
+Why: a rule for a core term's other sense in mod prose was judged by core's run, which reads no mod text, so it went stale. The TD/TR triage needed 104 override copies instead.
+
+Rejected: override copies (they drift, and a copy's forms must occur in its own layer's English).

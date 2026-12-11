@@ -109,6 +109,9 @@ and **Rule** (the log entry that holds the why).
 - Keep: an entry in the term's `exceptions` array in
   `layers/<layer>/terms/collection.json` (term, direction, record, field,
   topic), or a sense rule (`matching.excluded_english`) for a whole class;
+  a rule, or a reservation's required English form, for a mod layer's
+  text only stays in the term's own collection and names that layer as
+  its `scope`, so only that layer's run judges it (TOOL-0822);
   a name a shorter term's form matches in another sense takes a term of
   that sense whose `matching.narrows` names it (TOOL-0669);
   a lowered name takes a `layers/<layer>/tables/proper-nouns.tsv` row. A
@@ -124,7 +127,7 @@ and **Rule** (the log entry that holds the why).
   `layers/<layer>/keep/shared-names-keep.tsv` row (family, spanish, the
   group's English joined by ` | `, note), pinned to that English.
 - Rule: TOOL-0080, TOOL-0459, TOOL-0651, TOOL-0666, TOOL-0669, TOOL-0671,
-  TOOL-0693, TOOL-0740, TOOL-0790.
+  TOOL-0693, TOOL-0740, TOOL-0790, TOOL-0822.
 
 ### `cell-names`
 

@@ -406,8 +406,9 @@ class TermsCheckerTest(unittest.TestCase):
                 self.assertEqual([hit.status for hit in findings], [status] if status else [])
         allowed = self.report([self.row("Learn to hide.", "Escóndete.")]).findings[0]
         self.assertEqual(allowed.explanation, "The verb, not the skin.")
-        self.assertEqual(allowed.rule, {"term_id": "hide", "layer": "core", "rule": "excluded_english",
-                                        "pattern": r"\bto hide\b", "reason": "The verb, not the skin."})
+        self.assertEqual(allowed.rule, {"term_id": "hide", "layer": "core", "scope": "core",
+                                        "rule": "excluded_english", "pattern": r"\bto hide\b",
+                                        "reason": "The verb, not the skin."})
         self.assertIsNone(allowed.exception)
 
     def test_a_wrong_spanish_form_its_accepted_forms_hide_diverges(self) -> None:
@@ -891,6 +892,84 @@ class TermsCheckerTest(unittest.TestCase):
         # The excuses beneath are still core's run's to judge: no core row uses them.
         self.assertEqual(glossary.analyze(store, [self.row(spanish="Anillo")]).stale_exceptions,
                          [core_excuse, under_line, under_own])
+
+    def test_a_scoped_rule_holds_beneath_its_scope_and_only_its_scope_judges_it(self) -> None:
+        """Why it exists: a core term whose mod prose uses the word in
+        another sense needs a rule there, and core's run, which reads no
+        mod text, would call that rule stale (TOOL-0822)."""
+        ring = term()
+        ring["matching"]["excluded_english"] = [
+            {"pattern": r"\bring\b", "reason": "The verb.", "scope": "td"}]
+        bell = term("bell", "Bell", "Campana")
+        bell["matching"]["names_only"] = {"reason": "A label.", "scope": "tr"}
+        store = self.chain([ring, bell], [])
+        verb, label = ("ring it", "tócala"), ("a Bell", "un gong")
+        core_run = glossary.analyze(store, [self.row(*verb), self.row(*label, identifier="b")])
+        self.assertEqual([hit.status for hit in core_run.findings], ["divergence", "divergence"])
+        self.assertEqual(core_run.stale_rules, [])
+        for layer, statuses in (("td", ["allowed", "divergence"]), ("tr", ["allowed", "allowed"])):
+            with self.subTest(layer=layer):
+                report = glossary.analyze(store, [
+                    self.mod_row(*verb, layer=layer),
+                    self.mod_row(*label, layer=layer, identifier="b")], judged={layer})
+                self.assertEqual([hit.status for hit in report.findings], statuses)
+                self.assertEqual(report.stale_rules, [])
+        # Only the scope's run judges the rule: td's, with no row it excuses.
+        idle = glossary.analyze(store, [self.mod_row("a Ring", "un anillo", layer="td")],
+                                judged={"td"})
+        self.assertEqual([(rule["term_id"], rule["layer"], rule["scope"]) for rule in idle.stale_rules],
+                         [("ring", "core", "td")])
+
+    def test_a_scoped_required_form_holds_beneath_its_scope(self) -> None:
+        """TD's "outlands" reads "tierras forasteras"; core's English never
+        says it, so only TD's run may require it to occur."""
+        outlander = term("outlander", "Outlander", "Forastero")
+        outlander["reservations"] = [{
+            "spanish_forms": ["forasteras"], "required_english_forms": ["outlander"],
+            "reason": "Reserved.", "scoped_required_english_forms": [
+                {"form": "outlands", "scope": "td", "reason": "The outlands."}]}]
+        store = self.chain([outlander], [])
+        line = ("in the outlands", "en las tierras forasteras")
+        core_run = glossary.analyze(store, [self.row(*line)], masters=[])
+        self.assertEqual([hit.direction for hit in core_run.findings], ["reverse"])
+        # Core's own forms are absent from this fixture's English; td's is not core's to judge.
+        self.assertEqual([item["form"] for item in core_run.absent], ["Outlander", "outlander"])
+        for layer in ("td", "tr"):
+            with self.subTest(layer=layer):
+                report = glossary.analyze(store, [self.mod_row(*line, layer=layer)],
+                                          masters=[], judged={layer})
+                self.assertEqual(report.findings, [])
+                self.assertEqual(report.absent, [])
+        idle = glossary.analyze(store, [self.mod_row("a Ring", "x", layer="td")],
+                                masters=[], judged={"td"})
+        self.assertEqual(idle.absent, [{"term_id": "outlander", "layer": "td",
+                                        "kind": "required", "form": "outlands"}])
+
+    def test_an_invalid_rule_scope_is_refused_at_load(self) -> None:
+        override = {"reason": "A fixture override.", "decision_refs": ["DEC-0018"]}
+        for scoped, td_terms, message in (
+                ({"scope": "nowhere"}, [], "unknown rule scope"),
+                ({"scope": "core"}, [], "not a layer beneath"),
+                ({"scope": "tr"}, [{**term(), "override": override}], "override in td drops"),
+                ({"scope": "td"}, [{**term(), "override": override}], "override in td drops"),
+                ({"scope": ""}, [], "nonempty")):
+            ring = term()
+            ring["matching"]["names_only"] = {"reason": "A label.", **scoped}  # type: ignore[typeddict-item]
+            with self.subTest(scoped=scoped, td=bool(td_terms)), \
+                    self.assertRaisesRegex(ValueError, message):
+                self.chain([ring], td_terms)  # type: ignore[list-item]
+        # A rule a mod layer holds cannot reach above it.
+        bell = term("bell", "Bell", "Campana")
+        bell["matching"]["excluded_english"] = [{"pattern": "x", "reason": "y", "scope": "core"}]
+        with self.assertRaisesRegex(ValueError, "not a layer beneath"):
+            self.chain([], [bell])
+        outlander = term("outlander", "Outlander", "Forastero")
+        outlander["reservations"] = [{
+            "spanish_forms": ["forastero"], "required_english_forms": ["outlander"],
+            "reason": "Reserved.", "scoped_required_english_forms": [
+                {"form": "Outlander", "scope": "td", "reason": "Twice."}]}]
+        with self.assertRaisesRegex(ValueError, "required already"):
+            self.chain([outlander], [])
 
     def test_only_a_mod_layer_excuses_a_name_one_record_under_one_term(self) -> None:
         """Why it exists: a mod layer's name may keep a word a term

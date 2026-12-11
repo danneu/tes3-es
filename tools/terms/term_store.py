@@ -46,14 +46,27 @@ class EnglishExclusion(TypedDict):
 
     `pattern` is a Python regex matched against the unescaped, unfolded
     English, so it is case-sensitive unless it says `(?i)`. Every span it
-    matches is blanked before the term's forms are matched.
+    matches is blanked before the term's forms are matched. `scope` limits
+    it to one descendant layer's text (`Store._check_scopes`).
     """
     pattern: str
     reason: str
+    scope: NotRequired[str]
 
 
 class NamesOnly(TypedDict):
-    """The term is an inventory label: it is enforced in name fields only."""
+    """The term is an inventory label: it is enforced in name fields only.
+    `scope` limits it to one descendant layer's text (`Store._check_scopes`)."""
+    reason: str
+    scope: NotRequired[str]
+
+
+class ScopedForm(TypedDict):
+    """A reservation's required English form that holds only in one
+    descendant layer's text (`Store._check_scopes`): TD's "outlands" lets its
+    "tierras forasteras" pass without core's English ever saying it."""
+    form: str
+    scope: str
     reason: str
 
 
@@ -90,6 +103,7 @@ class Reservation(TypedDict):
     spanish_forms: list[str]
     required_english_forms: list[str]
     reason: str
+    scoped_required_english_forms: NotRequired[list[ScopedForm]]
 
 
 class Replacement(TypedDict):
@@ -180,6 +194,18 @@ def _check_narrowing(layer: str, term: Term, target: ResolvedTerm | None) -> Non
                for pattern in inner):
         raise ValueError(f"{where}: no form holds a form of {target.definition['id']}, "
                          "so narrows claims nothing")
+
+
+def scopes(term: Term) -> list[str]:
+    """The scope of each of a term's scoped sense rules and required forms."""
+    matching = term["matching"]
+    found = [rule["scope"] for rule in matching.get("excluded_english", []) if "scope" in rule]
+    names_only = matching.get("names_only")
+    if names_only is not None and "scope" in names_only:
+        found.append(names_only["scope"])
+    found += [item["scope"] for reservation in term["reservations"]
+              for item in reservation.get("scoped_required_english_forms", [])]
+    return found
 
 
 def normalize(text: str) -> str:
@@ -282,9 +308,11 @@ def _term(value: Any, where: str, decisions: set[str],
             raise ValueError(f"{where}: excluded_english must be nonempty when present")
         patterns: set[str] = set()
         for exclusion in exclusions:
-            exclusion = _object(exclusion, set(EnglishExclusion.__required_keys__), set(), where)
+            exclusion = _object(exclusion, {"pattern", "reason"}, {"scope"}, where)
             pattern = _string(exclusion["pattern"], f"{where}.excluded_english.pattern")
             _string(exclusion["reason"], f"{where}.excluded_english.reason")
+            if "scope" in exclusion:
+                _string(exclusion["scope"], f"{where}.excluded_english.scope")
             try:
                 re.compile(pattern)
             except re.error as error:
@@ -293,8 +321,10 @@ def _term(value: Any, where: str, decisions: set[str],
                 raise ValueError(f"{where}: duplicate excluded_english pattern {pattern!r}")
             patterns.add(pattern)
     if "names_only" in matching:
-        names_only = _object(matching["names_only"], set(NamesOnly.__required_keys__), set(), where)
+        names_only = _object(matching["names_only"], {"reason"}, {"scope"}, where)
         _string(names_only["reason"], f"{where}.names_only.reason")
+        if "scope" in names_only:
+            _string(names_only["scope"], f"{where}.names_only.scope")
     if "narrows" in matching:
         narrowings = _list(matching["narrows"], f"{where}.narrows")
         if not narrowings:
@@ -344,10 +374,25 @@ def _term(value: Any, where: str, decisions: set[str],
     _refs(obj["decision_refs"], where, decisions)
     _qualified(obj["rejected"], f"{where}.rejected")
     for reservation in _list(obj["reservations"], where):
-        reservation = _object(reservation, set(Reservation.__required_keys__), set(), where)
+        reservation = _object(reservation, {"spanish_forms", "required_english_forms", "reason"},
+                              {"scoped_required_english_forms"}, where)
         _strings(reservation["spanish_forms"], where, nonempty=True)
-        _strings(reservation["required_english_forms"], where, nonempty=True)
+        required = _strings(reservation["required_english_forms"], where, nonempty=True)
         _string(reservation["reason"], where)
+        if "scoped_required_english_forms" in reservation:
+            scoped = _list(reservation["scoped_required_english_forms"],
+                           f"{where}.scoped_required_english_forms")
+            if not scoped:
+                raise ValueError(f"{where}: scoped_required_english_forms must be nonempty when present")
+            forms = {normalize(form) for form in required}
+            for item in scoped:
+                item = _object(item, set(ScopedForm.__required_keys__), set(), where)
+                for key in ("form", "scope", "reason"):
+                    _string(item[key], f"{where}.scoped_required_english_forms.{key}")
+                if normalize(item["form"]) in forms:
+                    raise ValueError(f"{where}: scoped required English form {item['form']!r} "
+                                     "is required already or twice")
+                forms.add(normalize(item["form"]))
     active: dict[str, str] = {}
     accepted = {normalize(form) for form in forward_es}
     for key in ("replacements", "retired_replacements"):
@@ -431,6 +476,29 @@ class Store:
                         raise ValueError(f"term {term['id']}: unknown exception scope {exception['scope']}")
                     if name not in self.lineage(exception["scope"]):
                         raise ValueError(f"term {term['id']}: exception scope is outside definition ancestry")
+                self._check_scopes(name, term)
+
+    def _check_scopes(self, layer: str, term: Term) -> None:
+        """A scoped sense rule or required form (`EnglishExclusion`,
+        `NamesOnly`, `ScopedForm`) lives in the collection of the layer
+        that defines or overrides the term, and names as its `scope` a
+        layer strictly beneath that one. It applies to the rows of the
+        scope and of the layers beneath it, and only the scope's own lint
+        run judges it, stale or absent (TOOL-0822). With no scope, a rule
+        is the defining layer's, as it always was. An override of the term
+        between the two layers, the scope included, replaces the whole
+        definition, so the rule could apply nowhere: that is an error."""
+        where = f"layer {layer} term {term['id']}"
+        for scope in scopes(term):
+            if scope not in self.collections:
+                raise ValueError(f"{where}: unknown rule scope {scope}")
+            lineage = self.lineage(scope)
+            if layer not in lineage or scope == layer:
+                raise ValueError(f"{where}: rule scope {scope} is not a layer beneath {layer}")
+            for between in lineage[lineage.index(layer) + 1:]:
+                if any(other["id"] == term["id"] for other in self.collections[between]["terms"]):
+                    raise ValueError(f"{where}: the override in {between} drops the rule "
+                                     f"scoped to {scope}; write it in that override")
 
     @classmethod
     def load(cls, layout: Tree | None = None, *,
