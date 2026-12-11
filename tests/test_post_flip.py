@@ -50,6 +50,19 @@ class DeclarationsTest(unittest.TestCase):
             ('14', 'requisitos', 'armas'): frozenset({('link', '')}),
             ('13', '', 'guar'): frozenset({('drop', 'TR: its guar de carga')})})
 
+    def test_a_parent_row_follows_its_moved_text(self) -> None:
+        # A mod moved 12's text to 20 and 20's to 21; 30's own text went
+        # elsewhere (it is a target), so its row goes.
+        moves = [[{'12': '20', '12f': '20F', '20': '21'}]]
+        table = ('kind\tid\tdialogue\ttopic\tword\tnote\n'
+                 'link\t12\t\tfe\t\t\nlink\t12F\t\tfe\t\t\nlink\t20\t\tley\t\t\n'
+                 'link\t30\t\tguar\t\t\n')
+        self.assertEqual(pf.declarations([table], [[{'12': '20', '12f': '20F', '20': '21',
+                                                     'x': '30'}]]), {
+            ('20', '', 'fe'): frozenset({('link', '')}),
+            ('21', '', 'ley'): frozenset({('link', '')})})
+        self.assertEqual(pf.moved_rows('12F', moves[0]), '20f')
+
     def test_a_copy_shares_its_lines_family(self) -> None:
         self.assertEqual(pf.family('2245F'), '2245')
         self.assertEqual(pf.family('2245'), '2245')
@@ -101,6 +114,17 @@ class CompareTest(unittest.TestCase):
         row = declared({}, {('1', 'saludo', 'forastero'): LINK})
         problems = {change.key: change.problems for change in pf.compare(before, after, row)}
         self.assertEqual(problems, {self.KEY: [], other: ['forastero 0 -> 1']})
+
+    def test_a_dialogue_drop_under_a_kept_link_allows_no_gain(self) -> None:
+        # The every-dialogue link stays; a new drop for this dialogue
+        # allows losing the link, not linking it more.
+        kept = {('1', '', 'fe'): LINK}
+        drop = pf.restricted(dict(kept), {**kept, ('1', 'saludo', 'fe'): frozenset({('drop', 'mod')})})
+        once = {self.KEY: [line('1', 'Fe.', ('Fe', 'fe'))]}
+        twice = {self.KEY: [line('1', 'Fe y fe.', ('Fe', 'fe'), ('fe', 'fe'))]}
+        none = {self.KEY: [line('1', 'Nada.')]}
+        self.assertEqual(pf.compare(once, twice, drop)[0].problems, ['fe 1 -> 2'])
+        self.assertEqual(pf.compare(once, none, drop)[0].problems, [])
 
     def test_an_unchanged_line_is_not_listed(self) -> None:
         same = {self.KEY: [line('1', 'Hola.')]}

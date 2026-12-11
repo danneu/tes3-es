@@ -2,7 +2,7 @@
 """PO6's frozen post-flip links, and the check that holds every line to them.
 
 Usage:
-    python3 -m tools.links.post_flip write [--layer ID]
+    python3 -m tools.links.post_flip write [--layer ID] [--built]
     python3 -m tools.links.post_flip check [--layer ID]
 
 Scaffolding for C8 to C10 of docs/plans/impl/261210-2200-core-markup-links.md
@@ -15,9 +15,11 @@ of the layer's game (tools/links/displayed.py): per line, the shown text
 and each link's span text and target, every group taken in its view with
 all its topics held. It is read from the commit `FROZEN`, the tree after
 C7 and before C8, and cached in the checkouts' shared cache under its
-commit (`cache_path`). `write` makes it from the tree and refuses a tree
-whose layers differ from `FROZEN`; `check` makes it the same way when it
-is missing, or from a worktree of `FROZEN` once the layers moved on
+commit (`cache_path`). `write` aligns and builds the layer, then makes it
+from the tree, and refuses a tree whose layers differ from `FROZEN`
+(`--built` skips the build, for a caller that just ran it); `check`, which
+the check runner starts after the layer's build, makes it the same way when
+it is missing, or from a worktree of `FROZEN` once the layers moved on
 (`frozen_build`).
 
 `check` computes the same links for the tree and compares each line with
@@ -31,7 +33,8 @@ allows a link where there was none, a removed one no link where there was
 one; a line that links a kept target more or less often than before
 declares it by changing the row's note. A row with a dialogue applies to
 that dialogue's line alone. A speaker-sex copy (`<id>F`) shares its line's rows
-(`family`). Every line whose text or links changed is listed in
+(`family`). A mod that moves a parent's text to another INFO takes the
+text's rows with it, as its build does (`moved_rows`). Every line whose text or links changed is listed in
 tmp/<layer>/post-flip-links/report.tsv.
 
 Prints `post-flip-links: <id> <dialogue>: <target> <before> -> <after>`
@@ -201,13 +204,24 @@ def frozen_build(layout: Tree, layer: str) -> None:
             link.symlink_to(references.resolve())
         for module in (Path(__file__), Path(displayed.__file__)):
             shutil.copyfile(module, work / 'tools' / 'links' / module.name)
-        # No install: OPENMW_DATA would copy the frozen build over the game.
-        env = {k: v for k, v in os.environ.items()
-               if k not in ('TES3ES_BUILD_LOCK', 'OPENMW_DATA')}
-        subprocess.run(['just', 'align'], cwd=work, env=env, check=True)
-        subprocess.run(['just', 'build', layer], cwd=work, env=env, check=True)
-        subprocess.run([sys.executable, '-m', 'tools.links.post_flip', 'write', '--layer', layer],
-                       cwd=work, env=env, check=True)
+        env = quiet_env()
+        build(work, layer, env)
+        subprocess.run([sys.executable, '-m', 'tools.links.post_flip', 'write', '--layer', layer,
+                        '--built'], cwd=work, env=env, check=True)
+
+
+def build(root: Path, layer: str, env: Mapping[str, str]) -> None:
+    """Align and build the layer, so the files `displayed.build` reads
+    beside the layer files (the joined plugins, the oracle's companions)
+    are this tree's."""
+    subprocess.run(['just', 'align'], cwd=root, env=env, check=True)
+    subprocess.run(['just', 'build', layer], cwd=root, env=env, check=True)
+
+
+def quiet_env() -> dict[str, str]:
+    """The environment with no install: OPENMW_DATA would copy the build
+    over the game, and the build lock is the caller's."""
+    return {k: v for k, v in os.environ.items() if k not in ('TES3ES_BUILD_LOCK', 'OPENMW_DATA')}
 
 
 # --- the declarations ----------------------------------------------------------
@@ -220,10 +234,32 @@ DeclKey = tuple[str, str, str]
 Rows = frozenset[tuple[str, str]]
 
 
-def declarations(texts: Iterable[str]) -> dict[DeclKey, Rows]:
-    """The `link` and `drop` rows of links.tsv texts, by `DeclKey`."""
+Moves = list[dict[str, str]]
+
+
+def moved_rows(iid: str, moves: Moves) -> str | None:
+    """The id a parent row of `iid` sits on in the game, after each mod
+    below its layer moved texts (tools/links/linkmap.py#layer_rows): a
+    moved text's id becomes its target, and a target's own row goes
+    (None) unless its text moved too."""
+    rid = engine_fold(iid)
+    for step in moves:
+        targets = {engine_fold(new) for new in step.values()}
+        if rid in step:
+            rid = engine_fold(step[rid])
+        elif rid in targets:
+            return None
+    return rid
+
+
+def declarations(texts: Iterable[str], moves: Iterable[Moves] | None = None
+                 ) -> dict[DeclKey, Rows]:
+    """The `link` and `drop` rows of links.tsv texts, by `DeclKey`; each
+    text's rows moved by its entry of `moves` (`moved_rows`), if given."""
     found: dict[DeclKey, set[tuple[str, str]]] = collections.defaultdict(set)
-    for text in texts:
+    texts = list(texts)
+    steps = list(moves) if moves is not None else [[] for _ in texts]
+    for text, step in zip(texts, steps, strict=True):
         header = False
         for raw in text.splitlines():
             if not raw or raw.startswith('#'):
@@ -235,7 +271,10 @@ def declarations(texts: Iterable[str]) -> dict[DeclKey, Rows]:
             if len(fields) < 6 or fields[0] not in DECLARING:
                 continue
             kind, iid, dialogue, topic, _word, note = fields[:6]
-            found[(family(iid), engine_fold(dialogue), engine_fold(topic))].add((kind, note))
+            moved = moved_rows(iid, step)
+            if moved is None:
+                continue
+            found[(family(moved), engine_fold(dialogue), engine_fold(topic))].add((kind, note))
     return {key: frozenset(rows) for key, rows in found.items()}
 
 
@@ -280,16 +319,44 @@ class Declared:
         return True
 
 
+def layer_moves(layout: Tree, layer: str) -> list[Moves]:
+    """For each links.tsv of `links_files`, the text moves of every mod
+    layer below it in the game, nearest first. The moves come from the
+    tree's builds and serve both sides: they follow the mods' English,
+    which C8 to C10 do not change."""
+    from tools.links import linkmap  # noqa: E402
+    from tools.mods import generate  # noqa: E402
+    chain = layout.ancestry(layer)
+    steps: list[dict[str, str]] = [
+        linkmap.text_moves(generate.read_strings(layout, item.id),
+                           generate.read_placed(layout, item.id, world=False))
+        if item.mod is not None and item.parent is not None else {}
+        for item in chain]
+    return [[step for step in steps[i + 1:] if step] for i in range(len(chain))]
+
+
 def changed_declarations(layout: Tree, layer: str) -> Declared:
     """The rows of the game's links.tsv files at `FROZEN` and now, kept
-    for the keys whose rows differ."""
+    for every (line, target) some of whose rows differ: all of them, any
+    dialogue's, since `Declared.rows` merges a line's dialogue and
+    every-dialogue rows."""
     paths = links_files(layout, layer)
-    before = declarations(frozen_text(layout, path) for path in paths)
-    after = declarations((layout.root / path).read_text(encoding='utf-8')
-                         for path in paths if (layout.root / path).is_file())
-    changed = {key for key in before.keys() | after.keys() if before.get(key) != after.get(key)}
-    return Declared({k: v for k, v in before.items() if k in changed},
-                    {k: v for k, v in after.items() if k in changed})
+    moves = layer_moves(layout, layer)
+    before = declarations((frozen_text(layout, path) for path in paths), moves)
+    now = [(path, step) for path, step in zip(paths, moves, strict=True)
+           if (layout.root / path).is_file()]
+    after = declarations(((layout.root / path).read_text(encoding='utf-8') for path, _ in now),
+                         [step for _, step in now])
+    return restricted(before, after)
+
+
+def restricted(before: Mapping[DeclKey, Rows], after: Mapping[DeclKey, Rows]) -> Declared:
+    """The rows of every (line, target) some of whose rows differ, all
+    of its dialogues' (`changed_declarations`)."""
+    changed = {(key[0], key[2]) for key in before.keys() | after.keys()
+               if before.get(key) != after.get(key)}
+    return Declared({k: v for k, v in before.items() if (k[0], k[2]) in changed},
+                    {k: v for k, v in after.items() if (k[0], k[2]) in changed})
 
 
 # --- the check -----------------------------------------------------------------
@@ -363,13 +430,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or '').split('\n')[0])
     parser.add_argument('command', choices=('write', 'check'))
     parser.add_argument('--layer', default='', help='the layer (default: the root layer)')
+    parser.add_argument('--built', action='store_true',
+                        help='write: the layer was just aligned and built; skip that')
     args = parser.parse_args(argv)
     layout = tree()
     layer = layout.layer(args.layer or None).id
     if args.command == 'write':
         try:
+            if not args.built and not drift(layout):
+                build(layout.root, layer, quiet_env())
             path = write(layout, layer)
-        except oracle.OracleError as error:
+        except (oracle.OracleError, subprocess.CalledProcessError) as error:
             print(f'{NAME} write {layer}: {error}', file=sys.stderr)
             return 1
         print(f'{NAME} write {layer}: -> {path}')
