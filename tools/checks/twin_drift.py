@@ -195,7 +195,7 @@ from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree.aligned import AlignedRow, read_aligned, said_english  # noqa: E402
 from tools.tree.english import load as load_english  # noqa: E402
-from tools.tree.literals import script_calls, script_literals  # noqa: E402
+from tools.tree.literals import script_shown  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.mods.store import words as store_words  # noqa: E402
@@ -1038,7 +1038,7 @@ def journal_topics(files: Files) -> set[str]:
 
 EnglishKey = tuple[str, str, str]
 # One shown literal: its text and the call that shows it
-# (tools/tree/literals.py#script_calls).
+# (tools/tree/literals.py#script_shown).
 Shown = tuple[str, str]
 # (English topic, English text) -> each literal list its lines' scripts show.
 ByText = dict[tuple[str, str], set[tuple[Shown, ...]]]
@@ -1046,7 +1046,7 @@ ByText = dict[tuple[str, str], set[tuple[Shown, ...]]]
 
 def shown_literals(script: str) -> list[Shown]:
     """A script's player-visible literals, each with its call."""
-    return list(zip(script_literals(script), script_calls(script)))
+    return script_shown(script)
 
 
 def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[Shown]], ByText]:

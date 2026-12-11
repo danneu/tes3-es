@@ -51,14 +51,15 @@ def script_literals(text: str) -> list[str]:
     return out
 
 
-def script_calls(text: str) -> list[str]:
-    """The call that shows each literal of `script_literals`, in the same
-    order: "messagebox", "choice" or "say"."""
-    out: list[str] = []
+def script_shown(text: str) -> list[tuple[str, str]]:
+    """Each literal of `script_literals` with the call that shows it
+    ("messagebox", "choice" or "say"), in one pass."""
+    out: list[tuple[str, str]] = []
     for line in SCRIPT_LINE_RE.findall(text):
-        call = CALL_RE.search(line)
+        call = CALL_RE.match(line)
         assert call is not None  # SCRIPT_LINE_RE matched one
-        out.extend([call.group(1).lower()] * len(line_literals(line)))
+        name = call.group(1).lower()
+        out.extend((literal, name) for literal in line_literals(line))
     return out
 
 

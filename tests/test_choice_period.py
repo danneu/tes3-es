@@ -2,7 +2,7 @@
 import unittest
 
 from tools.checks import choice_period
-from tools.tree.literals import script_calls
+from tools.tree.literals import script_shown
 
 
 class ChoicePeriodTests(unittest.TestCase):
@@ -41,7 +41,7 @@ class ScriptCallsTests(unittest.TestCase):
     def test_each_literal_takes_the_call_of_its_line(self) -> None:
         script = ('Player->MessageBox "Hi" "Ok"\r\nChoice "Yes" 1 "No" 2\r\n'
                   'Say "Vo\\a.wav" "Hello"')
-        self.assertEqual(script_calls(script),
+        self.assertEqual([call for _text, call in script_shown(script)],
                          ["messagebox", "messagebox", "choice", "choice", "say"])
 
 
