@@ -33,7 +33,8 @@ allows a link where there was none, a removed one no link where there was
 one; a line that links a kept target more or less often than before
 declares it by changing the row's note. A row with a dialogue applies to
 that dialogue's line alone. A speaker-sex copy (`<id>F`) shares its line's rows
-(`family`). A mod that moves a parent's text to another INFO takes the
+(`family`); one gone with its pair undone, its line still spoken, changes
+nothing. A mod that moves a parent's text to another INFO takes the
 text's rows with it, as its build does (`moved_rows`). Every line whose text or links changed is listed in
 tmp/<layer>/post-flip-links/report.tsv.
 
@@ -402,10 +403,14 @@ def compare(before: Mapping[Key, list[Line]], after: Mapping[Key, list[Line]],
         if old == new:
             continue
         was, now = counts(old), counts(new)
-        problems = [f'{target} {was[target]} -> {now[target]}'
-                    for target in sorted(was.keys() | now.keys())
-                    if was[target] != now[target]
-                    and not declared.allows(key, target, was[target], now[target])]
+        # An undone player-sex pair (`player_sex unsplit`) leaves its line
+        # to both sexes; the line is held to its own baseline.
+        merged = not new and family(key[0]) != key[0] and (family(key[0]), key[1]) in after
+        problems = [] if merged else [
+            f'{target} {was[target]} -> {now[target]}'
+            for target in sorted(was.keys() | now.keys())
+            if was[target] != now[target]
+            and not declared.allows(key, target, was[target], now[target])]
         out.append(Change(key, old, new, problems))
     return out
 

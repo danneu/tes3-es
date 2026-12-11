@@ -1983,7 +1983,6 @@ link	973227330605323070		Assernerairan
 link	26046295344611632		asunto imperial		
 link	17083295952647228929		asuntos		
 link	21185135362764217184		asuntos		
-link	2848431203151667723		asuntos		
 link	488227173241527022		asuntos		
 link	66814576200015326		asuntos		
 link	102626321175966373		asuntos de honor		
@@ -2691,7 +2690,6 @@ link	7323204272725211542		Blanduras
 link	26997135081444417433		blasfemia		
 link	9108954969393860		blasón familiar		
 link	2072588622433429348		bloqueo		
-link	2839827963054421235		bloqueo		
 link	1029823206619927311		Bolvyn Venim		
 link	1033715297528023583		Bolvyn Venim		
 link	104471515838016293		Bolvyn Venim		
@@ -5917,6 +5915,7 @@ link	1279917312955323159		Dagoth Ur
 link	1301230155760911955		Dagoth Ur		
 link	1310610874917411958		Dagoth Ur		
 link	138124787264698802		Dagoth Ur		
+link	141872093629788086		Dagoth Ur		
 link	14275283801331826815		Dagoth Ur		
 link	14624315131174620048		Dagoth Ur		
 link	1474013666227904633		Dagoth Ur		
@@ -15159,7 +15158,6 @@ link	14367256971364129203		Morag Tong
 link	146312481502513753		Morag Tong		
 link	1478925705354615614		Morag Tong		
 link	1587830284221866331		Morag Tong		
-link	159522145792925173		Morag Tong		keeps: the second-person id "unirte a la Morag Tong" cannot appear in "Movis Darys ha accedido a unirse a la Morag Tong". keeps: same concept for the stray, the English links "join the Morag Tong".
 link	161592696347051243	Ethal Seloth	Morag Tong		
 link	161592696347051243	Idroso Vendu	Morag Tong		
 link	1651986161721322751		Morag Tong		
@@ -15949,10 +15947,7 @@ link	6479357058595817		Nchuleftingth
 link	1592316598446865		Nchurdamz		
 link	2626719821055415482		Nchurdamz		
 link	99772962214126722		Nchurdamz		
-link	10298161991897813833		necesidad		
-link	1086921438100814259		necesidad		
 link	16264196901221710107		necesidad		
-link	16828113161949615915		necesidad		
 link	1973532583132638276		necesidad		
 link	22717215581011324700		necesidad		
 link	2371054102049016028		necesidad		
@@ -16139,7 +16134,6 @@ link	832320766971630749		negocio
 link	83592155298264098		negocio		
 link	8376251091577311713		negocio		
 link	8679262935673775		negocio		
-link	886456631166223501		negocio		
 link	910080602389228061		negocio		
 link	980080082674620343		negocio		
 link	15114147182348911458		negocios acuciantes		
@@ -17338,6 +17332,7 @@ link	1167237432045126568		patrón
 link	116874561303526186		patrón		
 link	12071943948709601		patrón		
 link	1259110749494026569		patrón		
+link	12720595114942564		patrón		
 link	136435496179877345		patrón		
 link	15449222813161031752		patrón		
 link	1588528929105317599		patrón		
@@ -21173,7 +21168,6 @@ link	1047220465778425		tareas
 link	1056415252841031382		tareas		
 link	10675175392558818899		tareas		
 link	107193086989225800	Ascenso	tareas		
-link	107193086989225800	Requisitos	tareas		
 link	1090727139278851863		tareas		
 link	111573134646620960		tareas		
 link	111731783792425412		tareas		
@@ -21183,7 +21177,6 @@ link	1135122087283866064	Ascenso	tareas
 link	11429934261494888		tareas		
 link	1145677011254016993		tareas		
 link	11534295138828240		tareas		
-link	11604232702047821458		tareas		
 link	117626231348325405		tareas		
 link	11940141231877526804	Requisitos	tareas		
 link	11940141231877526804	unirte a la Casa Redoran	tareas		
@@ -21200,13 +21193,10 @@ link	147772607268076770		tareas
 link	15017796158653082		tareas		
 link	1513815224480416017		tareas		
 link	15148161051608012942		tareas		
-link	15413310732884631586		tareas		
 link	156928752302332071		tareas		
 link	1585629843039518751	Ascenso	tareas		
 link	1635528394967920663		tareas		
 link	164524821272239103		tareas		
-link	16572181562887730963		tareas		
-link	16828257892525722321		tareas		
 link	1733911399141146687	unirte al Gremio de Magos	tareas		
 link	1780510111095210260		tareas		
 link	1894280941600718005		tareas		
@@ -21259,7 +21249,6 @@ link	2998521787450512971		tareas
 link	31121235642399826826		tareas		
 link	3119523070401032412		tareas		
 link	312891687915024376		tareas		
-link	31394300072970130495		tareas		
 link	3175629439143964105		tareas		
 link	3253423749290424070		tareas		
 link	378427021747785		tareas		
@@ -22555,7 +22544,6 @@ link	809627041292051894		torre Telvanni
 link	11198177183109011497		trabajo		
 link	12528203581531321491		trabajo		
 link	13515278711142814340		trabajo		
-link	1422977451256710174		trabajo		
 link	16043226829728694		trabajo		keeps: same concept, Larrius Varro is offering the player the very topic he answers ("work" has six responses filtered to speaker_id larrius varro) and the English says the word: "I've got some work for you". English links nothing here only because the Tribunal topic "some work" (answered by hession alone) swallows "work" in the longest-match walk and is then dropped as incompatible - the same accident in the engine (dialoguemanagerimp.cpp parseTopicIdsFromText seeds every topic, addTopicsFromText keeps only the actor's). The greeting's script has no AddTopic, so dropping "trabajo" would be the only thing standing between the player and his quest
 link	16320155361220027284		trabajo		
 link	164951480229794220		trabajo		
@@ -23037,6 +23025,7 @@ link	973130202787116653		unirte a la Legión Imperial
 link	11600185191609226821		unirte a la Morag Tong		
 link	1278371803083124313		unirte a la Morag Tong		
 link	15871201801537426826		unirte a la Morag Tong		
+link	159522145792925173		unirte a la Morag Tong		
 link	29712284933271723190		unirte a la Morag Tong		
 link	61998298165115129		unirte a la Morag Tong		
 link	685137928821210		unirte a la Morag Tong		
@@ -24890,6 +24879,7 @@ en-accident	28072227941972124797		business		keeps: English accident, "none of my
 en-accident	28301321162474932431		business		keeps: English accident, "no more business to discuss" is the ebony deal; Drinar Varyon has no faction (Npc "drinar varyon", faction empty) and no response of his own under Dialogue "business", whose responses are vivec_god, hassour zainsubani, Vedam Dren, ilmeni dren, crassius curio, odral helvi, edryno arethi, nileno dorvayn and two Hlaalu-faction lines
 en-accident	2846221342501417625		business		keeps: English accident, "none of my/your business" is the idiom "no es asunto mío/tuyo", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business").
 en-accident	2847931269280519380		business		keeps: English accident, "none of your business"
+en-accident	2848431203151667723		business		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "no business being here" means no right to be here, not the Hlaalu "business" topic.
 en-accident	28803227101115229726		business		keeps: English accident, "none of my/your business" is the idiom "no es asunto mío/tuyo", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business").
 en-accident	2893824590110513655		business		keeps: English accident, "an unpleasant business" is the affair sense
 en-accident	28942313272930128725		business		keeps: English accident, "that's bad business" = a nasty affair; the topic business (es "negocio" in Morrowind, "asuntos" in Tribunal) is the House Hlaalu dealings topic: every response under Dialogue "business" is gated on a speaker id (vivec_god, hassour zainsubani, Vedam Dren, ilmeni dren, crassius curio, odral helvi, edryno arethi, nileno dorvayn, Dovor Oren) or on faction Hlaalu, e.g. nileno dorvayn "If you want to talk business, you've come to the right place. Do you want to join House Hlaalu?".
@@ -24922,6 +24912,7 @@ en-accident	7807223457943245		business		keeps: English accident, "none of your b
 en-accident	843215059274174023		business		keeps: English accident, "other business draws me away" is the other-affairs sense; the quest topic here is "pressing business" (es "negocios acuciantes")
 en-accident	84346128103924607		business		keeps: English accident, "we mean business" is the idiom, rendered "hablamos en serio"
 en-accident	8784309361493614233		business		keeps: English accident, "no business of yours"
+en-accident	886456631166223501		business		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "back in business" means working again, not the trade topic "business".
 en-accident	89118641342614358		business		keeps: English accident, "none of my/your business" is the idiom "no es asunto mío/tuyo", not the topic sense (the English "business" topic is the Hlaalu duty-givers' "let's talk business").
 en-accident	89229163311428920		business		keeps: English accident, 'business' is House Hlaalu's duty-assignment topic (see 1230410500320671963); here it means "what business is it of yours", the idiom. keeps: English accident on 'Talk' as well: EN 'talk' is Zabamund's Urshilaku topic; "Let's talk about that extra payment" is the ordinary verb.
 en-accident	920322872619313117		business		keeps: English accident, "keep his hands out of my business" is "mis asuntos", Baladas' own affairs.
@@ -24952,12 +24943,18 @@ en-accident	2971328764764617224		Daedric		keeps: English accident, the topic Dae
 en-accident	32358161091915225615		Daedric		keeps: English accident, the topic Daedric answers only the weapon material (Ra'Virr 23066325801462131675, garothmuk 175141918339729660); a daedric ruin is not that sense, and "ruina daedrica" is feminine besides.
 en-accident	66814576200015326		Daedric		en busca de fortuna -> "andante": the English says questing hero and names no fortune, so the stray goes. keeps: English accident, the topic Daedric answers only the weapon material (Ra'Virr 23066325801462131675, garothmuk 175141918339729660); a daedric ruin is not that sense, and "ruina daedrica" is feminine besides.
 en-accident	7590169412547214474		Daedric		keeps: English accident, the topic Daedric answers only the weapon material (Ra'Virr 23066325801462131675, garothmuk 175141918339729660); here Daedric modifies a statue, and "estatua daédrica" is feminine besides.
+en-accident	107193086989225800	Requisitos	duties		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "duties" here are the duties of citizenship, not faction work; the topic "duties" links only faction work (topics.tsv, tareas).
+en-accident	11604232702047821458		duties		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "duties" here are the Temple's moral obligations, not faction work; the topic "duties" links only faction work (topics.tsv, tareas).
 en-accident	1341214310488912053		duties		keeps: English accident for "duties" (what the Hands do for Almalexia, not the faction-assignment topic). keeps: same concept for "Sus Manos": the English links its topic "Hands", whose only entry is this same speaker's explanation (Tribunal Dialogue "Hands", fedris hler: "They are the servants to our Lady Almalexia..."), and the Spanish folded English "Hands" and "Her Hands" into one id, "Sus Manos" (src/Espanol - Tribunal/22_Dialogue/0867_Sus_Manos.json holds the Fedris Hler entry, 0839 the Salas Valor one). So the Spanish link reaches exactly the text the English link reaches; the unpaired "Hands" row has no Spanish id to link and is a topic-level duplicate-id merge, not a line problem.
 en-accident	14351211893018622051		duties		keeps: English accident for "duties" (the bouncer's job, not the faction-assignment topic "tareas"). The stray "seguridad" is the lockpicking/trap skill topic, which "bouncer duties" does not mean; "portero" is the word the project already uses for bouncer (Hession on Grub, 0779_algún_trabajo). Only the row word is replaced; the rest of the clause is left as it stood.
 en-accident	1458918815164511979		duties		keeps: English accident, the player's part in the Ristaag ceremony, not the faction-assignment topic.
+en-accident	15413310732884631586		duties		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "duties" here are the Temple's moral obligations, not faction work; the topic "duties" links only faction work (topics.tsv, tareas).
+en-accident	16572181562887730963		duties		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "duties" here are a lord's duties to his town, not faction work; the topic "duties" links only faction work (topics.tsv, tareas).
+en-accident	16828257892525722321		duties		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "duties" here are the Temple's moral obligations, not faction work; the topic "duties" links only faction work (topics.tsv, tareas).
 en-accident	23576150901696732106		duties		keeps: English accident for "duties" (the guards' military duty, not the faction-assignment topic). keeps: same concept for "alcohol", English says "no liquor at all is allowed at Fort Frostmoth" and the topic "booze" is exactly this dry-fort business (Bloodmoon Dialogue "booze": "why this place became a dry fort").
 en-accident	29941238972419530202		duties		keeps: English accident, Dulni performing the ritual, not the faction-assignment topic.
 en-accident	3077212374232484619		duties		keeps: English accident, Thormoor's watch duty, not the faction-assignment topic.
+en-accident	31394300072970130495		duties		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "duties" here are the loyalty a member owes, not faction work; the topic "duties" links only faction work (topics.tsv, tareas).
 en-accident	4467163402457232074		duties		keeps: English accident, the soldiers' military duty; "deber" is the protected topic the line does link.
 en-accident	57903233324780393		duties		keeps: English accident, Mirisa's priestly duties at the shrine, not the faction-assignment topic.
 en-accident	7549132101964414265		duties		keeps: English accident, the errands run for Tienius Delitian; Barenziah offers no faction assignments.
@@ -25017,7 +25014,9 @@ en-accident	8472156921952114134		Mouth		keeps: English accident, the topic Daedr
 en-accident	2034998221572931579		my trade		keeps: English accident, 'my trade goods' is the merchandise the storm took, not the topic 'my trade' (a merchant's profession); 'toda mi mercancía' rightly does not link.
 en-accident	10065191822045011376		need		keeps: English accident, ordinary "necesitar"; the topic "need" is Sul-Matuul's "we must speak of need and duty", the need for a war leader against the Sixth House (EN DialogueInfo 1973532583132638276, 28951235932104245, 16141241131273120260)
 en-accident	101319131253110822		need		keeps: English accident, "need" here is the verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine (Dialogue "need", info 16141241131273120260)
+en-accident	10298161991897813833		need		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "need" is the ordinary verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine.
 en-accident	10555270992657418		need		keeps: English accident, ordinary "necesitar"; the topic "need" is Sul-Matuul's "we must speak of need and duty", the need for a war leader against the Sixth House (EN DialogueInfo 1973532583132638276, 28951235932104245, 16141241131273120260). keeps: same concept, the English says "the Telvanni Mouths" and its topic id is "Telvanni Mouths " with a trailing space, so the English cannot match its own topic (EN DialogueInfo 17083295952647228929)
+en-accident	1086921438100814259		need		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "need" is the ordinary verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine.
 en-accident	111733229415621797		need		keeps: English accident, ordinary "necesitar"; the topic "need" is Sul-Matuul's "we must speak of need and duty", the need for a war leader against the Sixth House (EN DialogueInfo 1973532583132638276, 28951235932104245, 16141241131273120260). keeps: same concept, the English says "If you're sick" where the twin line 5454269351813832512 says "a disease you've got"; the topic "disease" is the general three-kinds-of-disease explanation (EN DialogueInfo 32381159192783722455)
 en-accident	1118095162879527450		need		keeps: English accident, ordinary "necesitar"; the topic "need" is Sul-Matuul's "we must speak of need and duty", the need for a war leader against the Sixth House (EN DialogueInfo 1973532583132638276, 28951235932104245, 16141241131273120260)
 en-accident	119482303674158		need		keeps: English accident, "need" here is the verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine (Dialogue "need", info 16141241131273120260)
@@ -25031,6 +25030,7 @@ en-accident	1577061643167831582		need		keeps: English accident, the plain verb/n
 en-accident	159632969214530224		need		keeps: English accident, "need" is the everyday verb here; the topic "need" (es "necesidad") has a single response, Sul-Matuul on the proofs of the Nerevarine (DialogueInfo 16141241131273120260, filter Journal A2_6_Incarnate >= 1), which no speaker of this line answers.
 en-accident	1596896563134928313		need		keeps: English accident, "need" here is the verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine (Dialogue "need", info 16141241131273120260)
 en-accident	167453146549749161		need		keeps: English accident, "need" is the everyday verb here; the topic "need" (es "necesidad") has a single response, Sul-Matuul on the proofs of the Nerevarine (DialogueInfo 16141241131273120260, filter Journal A2_6_Incarnate >= 1), which no speaker of this line answers.
+en-accident	16828113161949615915		need		keeps: English accident (owner, 2026-12-11: a chance English match is not owed; C10 correction to PO1): "need" is the ordinary verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine.
 en-accident	16987160832821427447		need		keeps: English accident, "need" here is the verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine (Dialogue "need", info 16141241131273120260)
 en-accident	17627310102731011822		need		keeps: English accident, "need" here is the verb; the topic "need" answers Sul-Matuul's proofs of the Nerevarine (Dialogue "need", info 16141241131273120260). "necesitas ayuda" -> "te hace falta mi ayuda": "require aid" es el tema personal de curación de Larienna Macrina
 en-accident	1874952556747169		need		keeps: English accident, "need" here is the ordinary verb; the topic "need" is Sul-Matuul's Urshilaku answer about the proofs of the Nerevarine (Dialogue "need", its one entry 16141241131273120260, filtered on journal A2_6_Incarnate) ("You need a thing called an 'index'")
@@ -25090,7 +25090,6 @@ en-accident	91225785155918695		need		keeps: English accident, "need" is the ever
 en-accident	93472933015174500		need		keeps: English accident, ordinary "necesitar"; the topic "need" is Sul-Matuul's "we must speak of need and duty", the need for a war leader against the Sixth House (EN DialogueInfo 1973532583132638276, 28951235932104245, 16141241131273120260)
 en-accident	3186732441305161544		not the one		keeps: English accident, "not the one in charge" es "no está al mando"; el tema inglés "not the one" es el fantasma de Peakstar admitiendo que no era la Encarnación ("I have failed. I was not the one.", Morrowind.json 1709015987100515242, ghost_npc_peakstar).
 en-accident	75681631840484552		one piece		keeps: English accident, "all in one piece" as the idiom -- the topic "un pedazo" is Torasa Aram's museum shield (Tribunal, 0840_un_pedazo.json). keeps: English accident, "talk" as the verb in "you hear people talk of running into vampires". keeps: same concept, the English "a nice, crisp copy of Divine Intervention" is the scroll itself, named with a synonym.
-en-accident	12720595114942564		patron		keeps: English accident, "personal business with her" is the private-affairs sense, not the House Hlaalu jobs topic (Dratha is Telvanni); keeps: inflection, feminine -- the topic id is "patrón" and Dratha is the patron, so the line needs "patrona", which the id does not match; fixing that is a topic-level decision
 en-accident	1123014688254184222		plan		keeps: English accident, "plan" is the verb here, while the topic plan is Tashpi Ashibael's plan in the Mages Guild quest (English info under "plan": "If Ranis has held a grudge this many years, it would be best for me to leave for the mainland...").
 en-accident	23627141262655218593		plan		keeps: English accident, "plan" is the verb here, while the topic plan is Tashpi Ashibael's plan in the Mages Guild quest (English info under "plan": "If Ranis has held a grudge this many years, it would be best for me to leave for the mainland...").
 en-accident	27768315682452927998		plot		keeps: English accident, "Plot and Plaster" is the tradehouse's name while the topic plot/complot is a conspiracy. keeps: inflection, the id "esclavo" is singular and "mercado de esclavos" cannot carry it; a singular is not Spanish here. keeps: same concept, the Spanish "esclavos" links the slaves the line is about and the English "slave market" misses the topic slaves only by number.
@@ -25279,7 +25278,6 @@ en-accident	4929136211760115662		work		keeps: English accident, 'work' as the ve
 en-accident	93004518160364929		work		keeps: English accident, 'work here' as be employed
 en-accident	255821256820379574		yield		keeps: English accident, "yield" here is giving in to intimidation, while the topic yield is Bolvyn Venim's duel (its only English info, bolvyn venim: "Knights and gentlemen do not yield to animals").
 en-drop	*		author		keeps: the Spanish id is "un autor", not "autor", because "autor" prefixed 65 lines of "autoridad"/"autorizado"; the English "author" keeps linking and the Spanish links only Barenziah's line naming Plitinius Mero as an author.
-en-drop	141872093629788086		Dagoth Ur		keeps: el inglés enlaza "Dagoth Ur" solo porque su tema es "Dagoth Ur's powers" y la frase inglesa dice "the powers of Dagoth Ur", que no lo casa. El español traduce ese tema como "poderes de Dagoth Ur", que sí casa la frase entera y, por ser el más largo, se queda con el enlace (protegido y no se puede soltar). El español enlaza el tema más específico sobre lo mismo; que "Dagoth Ur" suelto enlace exigiría una segunda mención que el inglés no tiene.
 en-drop	*		duty		keeps: the Spanish id is "deberes", not "deber", because the bare "deber" prefixed 309 lines of the modal "deberías"/"debería"; the English "duty" keeps linking every "duty" in the game and the Spanish deliberately does not, except in the lines Sul-Matuul -- its only responder -- speaks, which now say "deberes".
 en-drop	1171026857307445138		Empire		the English links Empire through a bare "Emperor and Empire", the Empire itself; the Spanish links it as "Imperio"; 'Imperio tamriélico' names only the Tamrielic Empire
 en-drop	12503217962116512733		Empire		the English links Empire through another qualified name ("Third Empire"); 'Imperio tamriélico' names only the Tamrielic Empire
@@ -25303,7 +25301,6 @@ en-drop	7006189001994821187		Empire		the English links Empire through another qu
 en-drop	*		faith		keeps: the Spanish id is "fe verdadera", not "fe", because a two-letter id prefixed 227 unrelated lines ("feudo", "fel", "feroces", "feliz"); the English "faith" keeps linking every "faith" and the Spanish links only the Ordinator lines that name the True Faith.
 en-drop	262387803265125370		guar		B+ (owner, 2026-12-11): the line marks @guar de carga# for TR's topic pack guar; a marker names one topic in every order, so with core alone it shows plain and the English "guar" link is lost
 en-drop	24041197452237330593		join the Imperial Cult		keeps: inflection, the Spanish topic id is the second-person "unirte al Culto Imperial" and this line speaks of the Dunmer in the third person; no natural Spanish sentence carries it. The fix is a topic-level decision, not a line rewrite.
-en-drop	159522145792925173		join the Morag Tong		keeps: the second-person id "unirte a la Morag Tong" cannot appear in "Movis Darys ha accedido a unirse a la Morag Tong". keeps: same concept for the stray, the English links "join the Morag Tong".
 en-drop	*		plan		keeps: the Spanish id is "mi plan", not "plan", because "plan" prefixed 71 lines of "planta"/"plantación"/"plantaciones"; the English "plan" keeps linking every "plan" and the Spanish links only Tashpi Ashibael's, which is the topic.
 en-drop	1715821388983222209		the Dwemer		keeps: el inglés enlaza "the Dwemer" porque su tema es "Dwemer's sin", que no aparece en la línea; el tema español "pecado de los dwemer" sí aparece y se traga "los dwemer" (autoeco). No se puede soltar el id del propio tema sin perderlo del texto: es un problema de nombre de tema, no de esta línea.
 en-drop	*		to serve		keeps: the Spanish id is "servir a Lord Dagoth", not "servir", because the bare verb prefixed 232 lines of "servirte"/"serviré"; the English phrase "to serve" keeps linking and the Spanish links only Dagoth Odros's own offer, which is what the topic answers.

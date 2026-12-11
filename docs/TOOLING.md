@@ -2923,3 +2923,11 @@ Rule: `tools/links/linkmap.py#check_rewrites`, which every batch apply runs, wal
 Why: the walk sees one game's touched lines, so it cannot apply `layer_findings`, which excuses a row a game below the layer needs. A core line whose pfp copy has an answering speaker failed every batch that touched it, so C8 and C9 applied with `--force`, which hides real failures too.
 
 Rejected: running `layer_findings` in the batch (it rebuilds the games below, minutes per apply); skipping `NO_RESPONSE` problems (a new link the speaker cannot answer must fail).
+
+## TOOL-0820. post-flip-links passes the twin of an undone pair (2026-12-11)
+
+Rule: `tools/links/post_flip.py#compare` finds no problem in a speaker-sex copy (`<id>F`) that is gone while its line, in the same dialogue, is still spoken.
+
+Why: `player_sex unsplit` deletes the copy when a reworded pair says the same to both sexes, as three C10 pairs did once "ser curado/curada" became "curarte". Both sexes now see the line, which the check holds to its own baseline, so counting the copy's links as lost reported ten false problems.
+
+Rejected: declaring the loss with rows (the copy has no rows of its own; it shares its line's, so a row change would excuse the line too); keeping the pairs with an "identical:" note (two records saying one thing).

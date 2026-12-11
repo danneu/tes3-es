@@ -139,6 +139,17 @@ class CompareTest(unittest.TestCase):
         same = {self.KEY: [line('1', 'Hola.')]}
         self.assertEqual(pf.compare(same, same, NONE), [])
 
+    def test_an_undone_pairs_copy_leaves_its_line_to_both_sexes(self) -> None:
+        male, female = ('1', 'saludo'), ('1f', 'saludo')
+        before = {male: [line('1', 'Hola, @forastero#.', ('forastero', 'forastero'))],
+                  female: [line('1F', 'Hola, @forastera#.', ('forastera', 'forastero'))]}
+        undone = {male: before[male]}
+        [change] = pf.compare(before, undone, NONE)
+        self.assertEqual((change.key, change.problems), (female, []))
+        # A copy whose line is gone too lost its links.
+        [change] = pf.compare({female: before[female]}, {}, NONE)
+        self.assertEqual(change.problems, ['forastero 1 -> 0'])
+
     def test_a_copys_change_is_declared_by_its_lines_row(self) -> None:
         key = ('1f', 'saludo')
         before = {key: [line('1F', 'Hola.')]}

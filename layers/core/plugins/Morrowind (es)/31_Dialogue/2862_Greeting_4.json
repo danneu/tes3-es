@@ -4793,7 +4793,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has contraído la @enfermedad de corprus#, @forastero#. Eso es una sentencia de muerte. No puedes @ser curado#. Aléjate de mí. Muy LEJOS.",
+    "text": "Has contraído la @enfermedad de corprus#, @forastero#. Eso es una sentencia de muerte. No puedes @curarte#. Aléjate de mí. Muy LEJOS.",
     "filters": [
       {
         "index": 0,
@@ -4862,7 +4862,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has contraído la @enfermedad de corprus#, @forastera#. Eso es una sentencia de muerte. No puedes @ser curada#. Aléjate de mí. Muy LEJOS.",
+    "text": "Has contraído la @enfermedad de corprus#, @forastera#. Eso es una sentencia de muerte. No puedes @curarte#. Aléjate de mí. Muy LEJOS.",
     "filters": [
       {
         "index": 0,
@@ -4916,75 +4916,6 @@
     "flags": "",
     "id": "309246435315996737",
     "prev_id": "1987015913852530702F",
-    "next_id": "309246435315996737F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 0,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "¡Eh! ¡Aléjate de mí! ¡Tienes la @enfermedad de corprus#! ¡Del @corprus# no puedes @ser curado#! ¡LÁRGATE!",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcCorprus",
-        "comparison": "GreaterEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "NotId",
-        "function": "NotIdType",
-        "comparison": "Equal",
-        "id": "caius cosades",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "LessEqual",
-        "id": "Random100",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      },
-      {
-        "index": 3,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";default NON-DUNMER;PC Corprus;"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "309246435315996737F",
-    "prev_id": "309246435315996737",
     "next_id": "692226221902217465",
     "data": {
       "dialogue_type": "Greeting",
@@ -5000,7 +4931,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Eh! ¡Aléjate de mí! ¡Tienes la @enfermedad de corprus#! ¡Del @corprus# no puedes @ser curada#! ¡LÁRGATE!",
+    "text": "¡Eh! ¡Aléjate de mí! ¡Tienes la @enfermedad de corprus#! ¡Del @corprus# no puedes @curarte#! ¡LÁRGATE!",
     "filters": [
       {
         "index": 0,
@@ -5034,17 +4965,6 @@
           "type": "Integer",
           "data": 50
         }
-      },
-      {
-        "index": 3,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";default NON-DUNMER;PC Corprus;"
@@ -5053,7 +4973,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "692226221902217465",
-    "prev_id": "309246435315996737F",
+    "prev_id": "309246435315996737",
     "next_id": "692226221902217465F",
     "data": {
       "dialogue_type": "Greeting",
@@ -5966,7 +5886,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mantén la distancia, @forastero#. ¿No te das cuenta de que estás enfermo? No quiero que me contagies tu @enfermedad#. Necesitas @ser curado#, o nadie va a querer hablar contigo. Busca un altar del @Culto Imperial# o un santuario del @Templo#, o ve a ver a un @sanador# o a un apotecario.",
+    "text": "Mantén la distancia, @forastero#. ¿No te das cuenta de que estás enfermo? No quiero que me contagies tu @enfermedad#. Deberías @curarte#, o nadie va a querer hablar contigo. Busca un altar del @Culto Imperial# o un santuario del @Templo#, o ve a ver a un @sanador# o a un apotecario.",
     "filters": [
       {
         "index": 0,
@@ -6035,7 +5955,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mantén la distancia, @forastera#. ¿No te das cuenta de que estás enferma? No quiero que me contagies tu @enfermedad#. Necesitas @ser curada#, o nadie va a querer hablar contigo. Busca un altar del @Culto Imperial# o un santuario del @Templo#, o ve a ver a un @sanador# o a un apotecario.",
+    "text": "Mantén la distancia, @forastera#. ¿No te das cuenta de que estás enferma? No quiero que me contagies tu @enfermedad#. Deberías @curarte#, o nadie va a querer hablar contigo. Busca un altar del @Culto Imperial# o un santuario del @Templo#, o ve a ver a un @sanador# o a un apotecario.",
     "filters": [
       {
         "index": 0,
@@ -6205,86 +6125,6 @@
     "flags": "",
     "id": "73034862212212737",
     "prev_id": "164651982224103597F",
-    "next_id": "73034862212212737F",
-    "data": {
-      "dialogue_type": "Greeting",
-      "disposition": 50,
-      "speaker_rank": -1,
-      "speaker_sex": "Any",
-      "player_rank": -1
-    },
-    "speaker_id": "",
-    "speaker_race": "",
-    "speaker_class": "",
-    "speaker_faction": "",
-    "speaker_cell": "",
-    "player_faction": "",
-    "sound_path": "",
-    "text": "Lamento que no te sientas bien, pero necesitas @ser curado# de esa @enfermedad#. Creo que es solo una @enfermedad común#, y si vas a un altar del @Culto Imperial# o a un santuario del @Templo#, o consultas a un @sanador# o a un apotecario, seguro que pueden encargarse de eso.",
-    "filters": [
-      {
-        "index": 0,
-        "filter_type": "Function",
-        "function": "PcCommonDisease",
-        "comparison": "GreaterEqual",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 1,
-        "filter_type": "NotId",
-        "function": "NotIdType",
-        "comparison": "Equal",
-        "id": "caius cosades",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 2,
-        "filter_type": "Global",
-        "function": "VariableCompare",
-        "comparison": "LessEqual",
-        "id": "Random100",
-        "value": {
-          "type": "Integer",
-          "data": 50
-        }
-      },
-      {
-        "index": 3,
-        "filter_type": "NotFaction",
-        "function": "NotFaction",
-        "comparison": "Equal",
-        "id": "Ashlanders",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
-      },
-      {
-        "index": 4,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 0
-        }
-      }
-    ],
-    "script_text": ";default NON-DUNMER;PC Common Disease;"
-  },
-  {
-    "type": "DialogueInfo",
-    "flags": "",
-    "id": "73034862212212737F",
-    "prev_id": "73034862212212737",
     "next_id": "2188619576183329891",
     "data": {
       "dialogue_type": "Greeting",
@@ -6300,7 +6140,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lamento que no te sientas bien, pero necesitas @ser curada# de esa @enfermedad#. Creo que es solo una @enfermedad común#, y si vas a un altar del @Culto Imperial# o a un santuario del @Templo#, o consultas a un @sanador# o a un apotecario, seguro que pueden encargarse de eso.",
+    "text": "Lamento que no te sientas bien, pero necesitas @curarte# de esa @enfermedad#. Creo que es solo una @enfermedad común#, y si vas a un altar del @Culto Imperial# o a un santuario del @Templo#, o consultas a un @sanador# o a un apotecario, seguro que pueden encargarse de eso.",
     "filters": [
       {
         "index": 0,
@@ -6345,17 +6185,6 @@
           "type": "Integer",
           "data": 1
         }
-      },
-      {
-        "index": 4,
-        "filter_type": "Function",
-        "function": "PcSex",
-        "comparison": "Equal",
-        "id": "",
-        "value": {
-          "type": "Integer",
-          "data": 1
-        }
       }
     ],
     "script_text": ";default NON-DUNMER;PC Common Disease;"
@@ -6364,7 +6193,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2188619576183329891",
-    "prev_id": "73034862212212737F",
+    "prev_id": "73034862212212737",
     "next_id": "1312313470517918122",
     "data": {
       "dialogue_type": "Greeting",
@@ -8461,7 +8290,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "@Te conozco#. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón @asustado# no pienso con claridad.",
+    "text": "@Te conozco#. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el @susto# no pienso con claridad.",
     "filters": [
       {
         "index": 0,
@@ -8519,7 +8348,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "@Te conozco#. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón @asustado# no pienso con claridad.",
+    "text": "@Te conozco#. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el @susto# no pienso con claridad.",
     "filters": [
       {
         "index": 0,
@@ -8577,7 +8406,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "@Te conozco#. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón @asustado# no pienso con claridad.",
+    "text": "@Te conozco#. Eres %PCName, el forajido de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el @susto# no pienso con claridad.",
     "filters": [
       {
         "index": 0,
@@ -8635,7 +8464,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "@Te conozco#. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el corazón @asustado# no pienso con claridad.",
+    "text": "@Te conozco#. Eres %PCName, la forajida de mala fama. Mira, no quiero problemas. Pero me estás asustando. Y con el @susto# no pienso con claridad.",
     "filters": [
       {
         "index": 0,
