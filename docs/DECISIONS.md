@@ -1794,7 +1794,7 @@ Rejected: keeping every mod place name English; translating settlement names who
 
 ## DEC-0814. The layer that owns a line's text marks a child layer's topic (2026-12-11)
 
-Rule: The layer owning a line's text marks each mention the English links for a speaker the child gives the topic, even a child layer's topic, by direct id where it can, else the `link-forms.tsv` alias; the child keeps its `link` row. The marker resolves only to its topic, or to nothing where a child declares that line and topic and a supported order supplies it; there it shows plain. Pinned child copies still own their text. Where the parent alone links another topic on those words, it loses that link, kept as an `en-drop` row: an exception to DEC-0727.
+Rule: The layer owning a line's text marks each mention the English links for a speaker the child gives the topic, even a child layer's topic, by direct id where it can, else a `.top` alias row in its `phrase-forms.tsv` (a DEL variant where the plain form is taken); the child keeps its `link` row. The marker resolves only to its topic, or to nothing where a child declares that line and topic and a supported order supplies it; there it shows plain. Pinned child copies still own their text. Where the parent alone links another topic on those words, it loses that link, kept as an `en-drop` row: an exception to DEC-0727.
 
 Why: A child owns only records its pinned English holds; OpenMW 0.51 shows a marker naming no topic as plain text. Owner, 2026-12-11.
 

@@ -192,7 +192,7 @@ cites.
 - Typography reads a mod layer's lines, and speaker-sex and twins-keep rows match hypertext lines, with a marker as its name too, so a marker stales none of them; a Voice subtitle, literal or book keeps its marks; rows alike once shown are refused. (TOOL-0806)
 - Spell and typography read a quest name and a Voice subtitle with their marks, as the game shows them; a mod layer's quest names come from its last build, since the store keeps no quest state. (TOOL-0808)
 - Every layer's `.mrk` keys each topic as `~id~`, so a topic links only by marker; the link tools load the same rows, and `links.tsv` has no accident kind: every Spanish link is a declared marker. (TOOL-0809)
-- Until C10, `post-flip-links` holds each spoken line to how often it linked each target after C7; a change needs a changed `link` or `drop` row of the line, from `links_new` or `unprotect`. (TOOL-XXXX)
+- Until C10, `post-flip-links` holds each spoken line to how often it linked each target after C7; a change needs a changed `link` or `drop` row of the line, from `links_new` or `unprotect`. (TOOL-0818)
 - A draft's not-carried rows and lost topics are held by identity in `keep/links-baseline.tsv`; a new one or a gone one fails through the ratchet until `--baseline` records it. (TOOL-0811)
 - `phrase-forms` lets a marker or row name no topic of its game only for a topic a layer outside its game declares that line links, in an order that holds both and defines it; one topic in every order still holds. (TOOL-0813)
 - Glyphs reads a quest name and a Voice subtitle with their marks too, a mod layer's through the store's `Shown`; readers of aligned rows keep `markers.shown`, since phrase-forms reports any marker in a quest name. (TOOL-0816)

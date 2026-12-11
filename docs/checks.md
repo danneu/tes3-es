@@ -700,7 +700,7 @@ and **Rule** (the log entry that holds the why).
   count change of a link the line keeps: give its row a note through
   `links_new`.
 - Keep: none.
-- Rule: TOOL-XXXX.
+- Rule: TOOL-0818.
 
 ### `phrase-forms`
 

@@ -2908,7 +2908,7 @@ Why: a table aligned in a check run before TOOL-0797 named each Spanish source u
 
 Rejected: rebuilding the table in `just ctx` when a path looks foreign (a full align per lookup); matching rows by id alone in ctx (a record copied into two plugins needs its own source).
 
-## TOOL-XXXX. `post-flip-links` holds every line to its post-flip links until C10 (2026-12-11)
+## TOOL-0818. `post-flip-links` holds every line to its post-flip links until C10 (2026-12-11)
 
 Rule: `tools/links/post_flip.py` caches each layer's displayed dialogue links at commit `FROZEN`, after C7 (PO6 of `docs/plans/impl/261210-2200-core-markup-links.md`), and `post-flip-links` compares the tree with it. A span's text may change; how often a line links a target may not, unless the line's `link` or `drop` rows for it differ from `FROZEN`'s (`links_new`, `unprotect`): a new row allows a link where none was, a removed one none where one was, a changed note any count. It replaces PO1's scaffolding and goes with C10.
 
