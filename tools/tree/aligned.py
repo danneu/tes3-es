@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 from collections.abc import Iterable, Iterator
 from os import PathLike
 from typing import NotRequired, TextIO, TypedDict
@@ -53,6 +54,27 @@ def unescape(text: str) -> str:
 FieldIdentity = tuple[str, str, str, str, str, str]
 
 
+def portable(source: str, root: str) -> str:
+    """A source path as the table keeps it: relative to the tree's root
+    when inside it. A check run aligns in its own copy of the tree
+    (tools/checks/runner.py#snapshot), so a table that named the copy
+    would differ from run to run, and every record of what a check read
+    from it would go stale in the next run (TOOL-0797)."""
+    prefix = root.rstrip(os.sep) + os.sep
+    return source[len(prefix):] if source.startswith(prefix) else source
+
+
+def located(source: str, root: str) -> str:
+    """A source path the table keeps (`portable`) as a path in the tree at
+    `root`: the path the alignment read there."""
+    return source if os.path.isabs(source) else os.path.join(root, source)
+
+
+def tree_root() -> str:
+    from tools.layout import tree  # noqa: E402
+    return str(tree().root)
+
+
 def read_aligned(path: str | PathLike[str], core_only: bool = False) -> Iterator[AlignedRow]:
     with open(path, encoding="utf-8", newline="") as stream:
         yield from parse_aligned(stream, str(path), core_only)
@@ -60,6 +82,7 @@ def read_aligned(path: str | PathLike[str], core_only: bool = False) -> Iterator
 
 def parse_aligned(stream: TextIO, path: str = "alignment snapshot",
                   core_only: bool = False) -> Iterator[AlignedRow]:
+    root: str | None = None  # the tree's, once a row needs it (`located`)
     for number, raw in enumerate(csv.DictReader(
             stream, delimiter="\t", quoting=csv.QUOTE_NONE), 2):
         if any(not isinstance(raw.get(key), str) for key in
@@ -91,6 +114,10 @@ def parse_aligned(stream: TextIO, path: str = "alignment snapshot",
 
         row["en_sources"] = sources_for("en_sources")
         row["es_sources"] = sources_for("es_sources")
+        if any(not os.path.isabs(s) for s in row["es_sources"]):
+            if root is None:
+                root = tree_root()
+            row["es_sources"] = [located(s, root) for s in row["es_sources"]]
         yield row
 
 

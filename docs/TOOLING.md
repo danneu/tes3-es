@@ -2760,6 +2760,14 @@ Rejected: one file per layer rewritten on a miss (a reader could see another key
 
 Rule: a speaking mod layer's `linkmap check` writes what its game makes of the rows to `tmp/<layer>/linkmap/below.json`, paths relative to the tree's root (`tools/links/linkmap.py#write_below`). A traced run seals its record from the trace, each input held from its first read (`tools/build/record.py#seal_check`); an untraced run removes it. A parent's check reads the file only while the record holds, else builds that game and says why on stderr (`linkmap.py#needed_below`). A `linkmap` job waits for those below its layer, and runs though one failed (`tools/checks/runner.py#linkmaps_below`, `#order_only`).
 
-Why: owner's choice. Core rebuilt all 13 games. By hand: 17 s with fresh files, 354 s without; same output. In `just precommit`, 423 s before, 180 s after: a tamriel-data run's files never hold there, since the aligned table names each run's tree copy.
+Why: owner's choice. Core rebuilt all 13 games. By hand: 17 s with fresh files, 354 s without; same output. In `just precommit`, 423 s before; 18 s after a `check-quick tamriel-data` run (TOOL-0797).
 
 Rejected: the check cache's entry as key (no hand run has one); one start per seal (the loader reads before `align` rewrites).
+
+## TOOL-0797. The aligned table names a Spanish source relative to the tree's root (2026-12-10, extends TOOL-0794)
+
+Rule: `align` writes each `es_sources` path inside the tree relative to its root (`tools/tree/aligned.py#portable`); readers join it to the root of the tree they run in (`aligned.py#located`, `parse_aligned`, `tools/tree/notes.py#English.read`). `en_sources` keep the checkout's own `tmp/en` paths, the same in every run.
+
+Why: owner, 2026-12-10. A check run aligns in its own copy of the tree (`tools/checks/runner.py#snapshot`), so each run wrote different table bytes, and no `below.json` a `check-quick tamriel-data` run sealed held in core's run: core's `linkmap` built TD's, TR's and TRF's games itself. In `just precommit` after such a run, it now reads all 13 files: 224 s before, 18 s after. Output is byte-identical.
+
+Rejected: adding TD's, TR's and TRF's builds and `linkmap` jobs to core's run (owner's choice; heavier runs); resolving a relative path against the current directory (a run's directory is not its tree's root).

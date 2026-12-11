@@ -68,7 +68,8 @@ class TermIntegrationTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             align.main(["align", str(output)], self.tree)
         from tools.tree.aligned import read_aligned
-        rows = list(read_aligned(output))
+        with layout.override(self.tree):  # the table's sources are in this tree
+            rows = list(read_aligned(output))
         self.assertEqual([(row["en"], row["es"], row["scope"]) for row in rows],
                          [("Golden Sword", "Espada Dorada", "core")])
         self.assertEqual(rows[0]["es_sources"], [str(self.spanish)])
@@ -121,7 +122,8 @@ class TermIntegrationTest(unittest.TestCase):
             align.main(["align", str(output), "--layer", "mod"], self.tree)
         from tools.tree.aligned import read_aligned
         from tools.terms import glossary
-        report = glossary.analyze(Store.load(self.tree), read_aligned(output))
+        with layout.override(self.tree):  # the table's sources are in this tree
+            report = glossary.analyze(Store.load(self.tree), list(read_aligned(output)))
         choices = {(item.row["layer"], item.row["id"], item.row["field"]):
                    (item.row["scope"], item.expected) for item in report.findings}
         self.assertEqual(choices, {

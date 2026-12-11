@@ -11,7 +11,7 @@ from typing import Any
 import unittest
 
 from tools import layout
-from tools.tree import align
+from tools.tree import align, aligned
 
 
 @dataclass
@@ -116,7 +116,8 @@ class AlignmentTests(unittest.TestCase):
             rows = list(reader)
         for row in rows:
             row["en_sources"] = json.loads(row["en_sources"])
-            row["es_sources"] = json.loads(row["es_sources"])
+            row["es_sources"] = [aligned.located(s, str(self.root))
+                                 for s in json.loads(row["es_sources"])]
         return rows
 
     def source_rows(self) -> set[tuple[str, str, str, str, str]]:
@@ -156,6 +157,24 @@ class AlignmentTests(unittest.TestCase):
             self.assertEqual((row["layer"], row["scope"]), ("core", "core"))
             self.assertEqual(row["es_sources"], [str(self.files[("core", "core", "records.json")])])
             self.assertEqual(row["en_sources"], [str(self.files[("core", "en", "")])])
+
+    def test_the_table_names_a_spanish_source_relative_to_the_tree(self) -> None:
+        # TOOL-0797: each check run aligns in its own copy of the tree.
+        self.layer("core", None, [self.book()], [self.book("Book", "Text")])
+        self.rows()
+        with self.output.open(encoding="utf-8", newline="") as stream:
+            raw = list(csv.DictReader(stream, delimiter="\t", quoting=csv.QUOTE_NONE))
+        source = self.files[("core", "core", "records.json")]
+        self.assertEqual({r["es_sources"] for r in raw},
+                         {json.dumps([source.relative_to(self.root).as_posix()])})
+        # A reader in another copy of the tree reads that copy's file.
+        first = self.root
+        other = self.build()
+        self.assertNotEqual(other.root, first)
+        with layout.override(other):
+            read = list(aligned.read_aligned(self.output))
+        self.assertEqual({tuple(r["es_sources"]) for r in read},
+                         {(str(other.root / source.relative_to(first)),)})
 
     def test_each_field_inherits_independently_and_unrelated_fields_do_not_change_scope(self) -> None:
         self.layer("core", None, [self.book(), {"type": "Book", "id": "partial", "name": "Titulo"}],

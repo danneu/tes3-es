@@ -28,6 +28,7 @@ from tools.checks.player_sex import digest, unesc
 from tools.tree import align, shared
 from tools.tree import english as english_dump
 from tools.tree.literals import script_literals
+from tools.tree.aligned import located, tree_root
 
 NOTE = "_note"
 PIN = "_note_pin"
@@ -85,6 +86,7 @@ class English:
         Splits only the lines whose id is wanted, so reading the few
         hundred records of the noted files costs a scan of the file."""
         rows: dict[Key, list[Row]] = collections.defaultdict(list)
+        root = tree_root()  # a source in the tree is kept relative to it
         with open(path, encoding="utf-8", newline="") as stream:
             header = next(stream, "").rstrip("\n").split("\t")
             col = {name: n for n, name in enumerate(header)}
@@ -98,7 +100,7 @@ class English:
                 sources: list[str] = json.loads(get("es_sources") or "[]")
                 rows[(get("type"), get("id").lower(), get("topic").lower())].append(Row(
                     get("field"), unesc(get("en")), get("match"),
-                    tuple(os.path.abspath(s) for s in sources)))
+                    tuple(os.path.abspath(located(s, root)) for s in sources)))
         return cls(dict(rows), dumps, ids)
 
     def _of(self, key: Key, path: str) -> list[Row]:

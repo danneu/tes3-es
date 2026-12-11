@@ -116,6 +116,7 @@ from typing import TYPE_CHECKING, TypedDict, Any
 
 from tools.build import products
 from tools.tree import align_cache, english
+from tools.tree import aligned
 from tools.tree.aligned import AlignedRow
 from tools.tree.fold import engine_fold
 from tools.tree import shared
@@ -1652,15 +1653,17 @@ def compute(layout: Tree, inputs: Inputs) -> tuple[align_cache.Entry, list[str]]
             candidates.extend(spare)
         # A malformed row is the `said` check's to report; align uses the rest.
         said.apply(rows, table)
-        entry = render(rows, candidates, coverage, pairs, source_rows)
+        entry = render(rows, candidates, coverage, pairs, source_rows, str(layout.root))
     for write in fresh:
         write()
     return entry, notes
 
 
 def render(rows: list[AlignedRow], candidates: list[CandidateRow], coverage: Coverage,
-           pairs: list[IdPair], source_rows: list[SourceRow]) -> align_cache.Entry:
-    """The bytes of each product (`PRODUCTS`) and the counts `main` reports."""
+           pairs: list[IdPair], source_rows: list[SourceRow], root: str) -> align_cache.Entry:
+    """The bytes of each product (`PRODUCTS`) and the counts `main` reports;
+    a Spanish source in the tree at `root` is kept relative to it
+    (tools/tree/aligned.py#portable)."""
     columns = ["type", "id", "field", "en", "es", "match", "topic",
                "layer", "scope", "en_sources", "es_sources", "said"]
     table = ["\t".join(columns) + "\n"]
@@ -1669,7 +1672,8 @@ def render(rows: list[AlignedRow], candidates: list[CandidateRow], coverage: Cov
                   row["match"], row["topic"], row["layer"], row["scope"]]
         table.append("\t".join([esc(v) for v in values] + [
             json.dumps(sorted(row["en_sources"]), ensure_ascii=False),
-            json.dumps(sorted(row["es_sources"]), ensure_ascii=False),
+            json.dumps(sorted(aligned.portable(s, root) for s in row["es_sources"]),
+                       ensure_ascii=False),
             esc(row.get("said") or "")]) + "\n")
     table_bytes = "".join(table).encode("utf-8")
     # Each candidate row carries the table's SHA-256, so a reader can reject
