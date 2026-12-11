@@ -42,9 +42,8 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 ### Every layer's topics link by markup
 
-Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1 to C5 are
-in, and core is rerun with C5's trie (TOOL-0801, TOOL-0803, TOOL-0805).
-C6 next.
+Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1 to C6 are
+in (TOOL-0801, TOOL-0803, TOOL-0805). C7 next.
 
 ### Vanilla engine support
 
@@ -201,8 +200,9 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Flaky `test_notes.TermReasonTests`**: failed in two precommits;
-  passes alone and after any other module: a concurrent check?
+- **Flaky `test_notes.TermReasonTests`**: fails only in precommit.
+- **Typography reads a quest name's marks as names** (TOOL-0806): no
+  source holds quest state.
 
 - **Tag questions** (DEC-0049; RUN-A439): 69 core and 6 pfp lines open
   "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.

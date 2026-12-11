@@ -157,7 +157,7 @@ recommendation unless the owner objects):
 - [x] C4. feat(core): journal markers per D6 (PO2).
 - [x] C5. feat(tamriel-data, tamriel-rebuilt, tamriel-rebuilt-factions):
   markers for core-topic links, journals included (PO2).
-- [ ] C6. feat(mods): markers in the `plain_links` layers (PO2).
+- [x] C6. feat(mods): markers in the `plain_links` layers (PO2).
 - [ ] C7. feat(links): the flip. Load every layer's `.mrk`, add the
   span-changing (D2) markers and those another topic's plain match
   overlaps (TOOL-0805), drop `plain_links` and the accident kind,
