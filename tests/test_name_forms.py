@@ -162,8 +162,10 @@ class SeriesTest(unittest.TestCase):
                                 ('Canción venenosa, II', 'Poison Song II'),
                                 ('Canción venenosa, vol. III', 'Poison Song III'),
                                 ('La flecha negra, volumen 2', 'The Black Arrow, Volume II'),
-                                ('Crónica 4', 'Chronicle, Chapter 4')),
-                         ['Book:0', 'Book:1', 'Book:2', 'Book:3', 'Book:4'])
+                                ('Crónica 4', 'Chronicle, Chapter 4'),
+                                ('Canción: II', 'Song II'),
+                                ('Tácticas, Vol. 1', 'Tactics v1')),
+                         [f'Book:{i}' for i in range(7)])
 
     def test_no_numbering(self) -> None:
         self.assertEqual(series(('Diario, 3E 426', 'Journal, 3E 426'),

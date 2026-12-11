@@ -88,6 +88,8 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules("—Abajo te llevo ahora mismo."), [])
         # Short spans are nicknames or quoted words; apostrophes open none.
         self.assertEqual(rules("'Diez-Lenguas' Weerhat vive en Ald'ruhn con M'aiq."), [])
+        # An apostrophe inside a word may stand inside the span.
+        self.assertEqual(rules("Dijo: 'Nos vemos en Ald'ruhn mañana.'"), ['single-quotes'])
         # Nested in a double quote.
         self.assertEqual(rules("Leyó: \"y dijo 'que esto te alcance pronto' al final\"."), [])
         # A line's text too, but never a script literal or a name.

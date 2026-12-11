@@ -355,6 +355,7 @@ class Numbering:
     comma: bool
     numeral: str
     stem: str
+    mark: str = ''      # the Spanish separator's punctuation as written
 
 
 def english_numbering(name: str) -> Numbering | None:
@@ -381,11 +382,14 @@ def spanish_numbering(name: str) -> Numbering | None:
     name = name.strip()
     m = ES_WORD.search(name)
     if m is not None and m.group('w').lower() in ES_WORDS:
-        return Numbering(m.group('w').lower(), ',' in m.group('sep'), m.group('n'), name[:m.start()])
+        # The word as written: "Vol." is no "vol.".
+        return Numbering(m.group('w'), ',' in m.group('sep'), m.group('n'), name[:m.start()],
+                         m.group('sep').strip())
     m = BARE.search(name)
     if m is None:
         return None
-    return Numbering('', ',' in m.group('sep'), m.group('n'), name[:m.start()])
+    return Numbering('', ',' in m.group('sep'), m.group('n'), name[:m.start()],
+                     m.group('sep').strip())
 
 
 def shown(numbering: Numbering) -> str:
@@ -402,6 +406,9 @@ def follows(es: Numbering | None, en: Numbering) -> bool:
     "Chapter" the "cap." of DEC-0157's width rungs."""
     if es is None or (es.comma, es.numeral) != (en.comma, en.numeral):
         return False
+    if es.mark not in ('', ','):
+        return False  # "Canción: II", "Crónica - 4"
+
     return es.word == en.word or (es.word, en.word) in SHORTENED
 
 

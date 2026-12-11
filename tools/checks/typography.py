@@ -278,8 +278,9 @@ RAHT = re.compile(rf'(?i:\b{BREEDS}-)Raht\b')
 QUOTE_BEFORE = re.compile(r'["\']\s*$')
 STARTS_UNQUOTED = re.compile(r'(?:^|[.?!¿¡:(\[—>*]|\\n|\n)\s*$')
 # A single-quoted span: no apostrophe inside a word opens or closes it
-# ("Ald'ruhn", "M'aiq"), and it stays on one line, outside the tags.
-SINGLE_QUOTED = re.compile(r"(?<![\w'])'(?=\S)([^'\r\n<>]+?)(?<=\S)'(?!\w)")
+# ("Ald'ruhn", "M'aiq"), though one may stand inside the span, and it
+# stays on one line, outside the tags.
+SINGLE_QUOTED = re.compile(r"(?<![\w'])'(?=\S)((?:[^'\r\n<>]|(?<=\w)'(?=\w))+?)(?<=\S)'(?!\w)")
 # Below this many words a single-quoted span is a nickname ("'Diez-Lenguas'",
 # DEC-0356) or a quoted word, not speech.
 SINGLE_QUOTED_WORDS = 4
