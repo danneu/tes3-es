@@ -532,6 +532,45 @@ class KeepTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err)
 
+    def test_a_row_written_with_a_marker_excuses_its_shown_group(self) -> None:
+        """Intent: a keep row's variants read as shown, as the groups' do.
+        Why it exists: TR's twins-keep rows on "pequeño secreto" hold a TR
+        line's "@pergamino de intervención de Almsivi#"; once the format
+        groups read shown text (C3) they excused nothing and went stale.
+        Scenario: the group's variants are plain; the row marks "cinto"."""
+        code, err = self.run_main(
+            "speaker\tEno\tWith this Belt, you are done.\tCon este @cinto# terminaste. || Con estos zapatos terminaste.\tthe real item\n")
+        self.assertEqual(code, 0)
+        self.assertIn("twin-drift: 0 groups, 0 records, 0 stale (1 kept)", err)
+
+    def test_two_rows_alike_once_shown_are_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            keep = os.path.join(tmp, "keep.tsv")
+            with open(keep, "w", encoding="utf-8") as f:
+                f.write(KEEP_HEADER
+                        + "speaker\tEno\tHi.\tHola. || @Hola#.\ta\n"
+                        + "speaker\tEno\tHi.\tHola.\tb\n")
+            with self.assertRaises(ValueError):
+                twin_drift.read_keep(keep)
+
+    def test_a_group_shown_once_is_not_read_again(self) -> None:
+        """Intent: a group's wordings are matched as they are, never shown
+        a second time. Why it exists: Codex review of TOOL-0806; a line's
+        "@@Hola##" shows as "@Hola#", which a second reading turns to "Hola".
+        Scenario: the row pins "@Hola#." as the report printed it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            keep_path = os.path.join(tmp, "keep.tsv")
+            with open(keep_path, "w", encoding="utf-8") as f:
+                f.write(KEEP_HEADER + "speaker\tEno\tHi.\t@Hola#. || Adiós.\ta\n")
+            keep = twin_drift.read_keep(keep_path)
+        key = keep.key("speaker", "Eno", "Hi.", twin_drift.wordings({"@Hola#.": [], "Adiós.": []}))
+        self.assertEqual(keep.match_shown(key), key)
+        plain = keep.key("speaker", "Eno", "Hi.", twin_drift.wordings({"Hola.": [], "Adiós.": []}))
+        self.assertEqual(keep.match_shown(plain), key)
+        # A group that shows its marks (a literal, a book, a Voice
+        # subtitle) dropped one: only a row as written excuses it.
+        self.assertIsNone(keep.match(plain))
+
     def test_without_the_row_the_group_counts(self) -> None:
         code, err = self.run_main("")
         self.assertEqual(code, 0)

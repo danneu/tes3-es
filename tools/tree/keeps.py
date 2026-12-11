@@ -68,7 +68,8 @@ line every one of these checkers ends with.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, field
 
 from tools.tree.fold import engine_fold
 
@@ -199,6 +200,40 @@ def read(path: str, columns: tuple[str, ...], wildcard: tuple[str, ...] = (),
         raise ValueError(f"{path}: no `# " + "<TAB>".join(columns)
                          + "` header line")
     return Keeps(path, keys, wildcard, rows, pinned)
+
+
+@dataclass(frozen=True)
+class ShownKeeps(Keeps):
+    """Keep rows whose pinned text may hold markers: each row is found by
+    its text as written, and also by its text as the window shows it
+    (TOOL-0806). The caller says which a finding may use."""
+    # A row's key with its text as shown, to the row's own key.
+    aliases: dict[Key, Key] = field(default_factory=dict)
+
+    def match_shown(self, key: Key) -> Key | None:
+        """The row that excuses a finding the engine shows as hypertext:
+        one keyed by its text as written, else by its text as shown. The
+        finding's own text is read once, by the caller; a text shown once
+        is never read again."""
+        hit = self.match(key)
+        return hit if hit is not None else self.aliases.get(key)
+
+
+def with_shown(keep: Keeps, column: str, show: Callable[[str], str]) -> ShownKeeps:
+    """`keep` with each row also keyed by `show` of its text in `column`;
+    two rows alike once shown are refused."""
+    at = keep.columns.index(column)
+    aliases: dict[Key, Key] = {}
+    for key, row in keep.rows.items():
+        alias = keep.key(*key[:at], show(key[at]), *key[at + 1:])
+        if alias == key:
+            continue
+        other = alias if alias in keep.rows else aliases.get(alias)
+        if other is not None:
+            raise ValueError(f"{row.where()}: the same as {keep.rows[other].where()} "
+                             "once its markers read as shown")
+        aliases[alias] = key
+    return ShownKeeps(keep.path, keep.columns, keep.wildcard, keep.rows, keep.pinned, aliases)
 
 
 def summary(stale: int, kept: int) -> str:

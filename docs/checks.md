@@ -494,8 +494,8 @@ and **Rule** (the log entry that holds the why).
   the message names, en the line or sentence. Kind `filter` (the dry run's alone): who is
   the filter set the message names.
   Copy who, en and variants from the report; variants
-  is the wordings accepted, sorted and " || "-joined, so a rewording
-  leaves the row stale. A word pair the two halves of a
+  is the wordings accepted, sorted and " || "-joined; a row also matches a
+  hypertext group with its markers read as names (TOOL-0806), so a rewording leaves the row stale. A word pair the two halves of a
   speaker-sex split may differ in is a `twins-sex-words.tsv` row
   (masculine, feminine, note).
 - Rule: DEC-0258, DEC-0455, TOOL-0453, TOOL-0501, TOOL-0503, TOOL-0550, TOOL-0733,

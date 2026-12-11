@@ -118,7 +118,7 @@ from typing import Any
 from tools.checks import name_forms, spell
 from tools.links import topics
 from tools.layout import tree
-from tools.tree import cell_table, keeps, shared
+from tools.tree import cell_table, keeps, markers, shared
 from tools.tree.fold import engine_fold
 from tools.tree.english import load as load_english
 from tools.video import table as video_table
@@ -489,8 +489,17 @@ def mod_texts(layer: str) -> Iterator[Text]:
     # no aligned pair holds their English.
     for record, name in cell_table.texts(layer):
         yield Text(record, 'name', name, None)
+    # A line reads as the window draws it (tools/tree/markers.py#shown_as):
+    # its markers by their names, as core's lines read
+    # (tools/checks/spell.py#record_texts), but a Voice subtitle, a script
+    # literal or a book draws its marks.
+    kinds = {store.fold(str(rec.get('id') or '')): str(rec.get('dialogue_type') or '')
+             for _path, _topic, rec in store.read(layout, layer).records
+             if rec.get('type') == 'Dialogue'}
     for item, english in store.own_english(layout, layer):
-        yield Text(item.location, item.field, item.spanish, english)
+        line = item.key[0] == 'DialogueInfo' and item.field == 'text'
+        es = markers.shown_as(item.spanish, kinds.get(item.key[1])) if line else item.spanish
+        yield Text(item.location, item.field, es, english)
 
 
 def texts(layer: str, with_english: bool = True) -> Iterator[Text]:

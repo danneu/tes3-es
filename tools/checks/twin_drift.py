@@ -187,6 +187,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Protocol
+from collections.abc import Mapping
 
 from tools.checks import typography  # noqa: E402
 from tools.tree import align  # noqa: E402
@@ -1261,11 +1262,16 @@ def mod_books(layout: Any, layer: str) -> tuple[list[BookText], set[str]]:
     return list(texts.values()), ours
 
 
-def read_keep(path: str) -> keeps.Keeps:
-    return keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS}, pinned=("variants",))
+def read_keep(path: str) -> keeps.ShownKeeps:
+    """The keep rows, each found by its variants as written and, for a group
+    the engine shows as hypertext, with their markers read as names
+    (`excuse`)."""
+    keep = keeps.read(path, KEEP_COLUMNS, (), {"kind": KINDS}, pinned=("variants",))
+    return keeps.with_shown(keep, "variants", lambda variants: wordings(dict.fromkeys(
+        markers.shown(v) for v in variants.split(" || "))))
 
 
-def wordings(variants: dict[str, list[str]]) -> str:
+def wordings(variants: Mapping[str, object]) -> str:
     """A group's Spanish wordings as a keep row pins them and the report
     prints them: sorted, so file order plays no part, " || "-joined."""
     return " || ".join(sorted(variants))
@@ -1275,14 +1281,17 @@ def read_sex_words(path: str) -> SexWords:
     return SexWords(keeps.read(path, SEX_WORD_COLUMNS))
 
 
-def excuse(found: list[Group], kind: str, keep: keeps.Keeps,
-           used: set[keeps.Key]) -> tuple[list[Group], int]:
+def excuse(found: list[Group], kind: str, keep: keeps.ShownKeeps,
+           used: set[keeps.Key], parsed: bool = True) -> tuple[list[Group], int]:
     """The groups no keep row excuses, and how many were excused; the rows
-    that excused one are added to `used`."""
+    that excused one are added to `used`. A group the engine does not parse
+    as hypertext (`parsed` false: a Voice subtitle, a script literal, a
+    book) shows its marks, so only a row as written excuses it."""
     left: list[Group] = []
     kept = 0
     for group in found:
-        hit = keep.match(keep.key(kind, group[0], group[1], wordings(group[2])))
+        key = keep.key(kind, group[0], group[1], wordings(group[2]))
+        hit = keep.match_shown(key) if parsed else keep.match(key)
         if hit is None:
             left.append(group)
         else:
@@ -1291,7 +1300,7 @@ def excuse(found: list[Group], kind: str, keep: keeps.Keeps,
     return left, kept
 
 
-def excuse_races(found: list[tuple[str, Group]], keep: keeps.Keeps,
+def excuse_races(found: list[tuple[str, Group]], keep: keeps.ShownKeeps,
                  used: set[keeps.Key]) -> tuple[list[tuple[str, Group]], int]:
     """`excuse` for race-frame groups: a speaker row or a topic row, by the
     group's kind (RACE_KINDS), whose en is the frame ("..., <race>")."""
@@ -1535,21 +1544,21 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     unused: set[keeps.Key] = set()
     used: set[keeps.Key] = set()
 
-    def left(found: list[Group], kind: str) -> tuple[list[Group], int]:
+    def left(found: list[Group], kind: str, parsed: bool = True) -> tuple[list[Group], int]:
         rest, kept = mine(found, ours), 0
         for parent_keep in parent_keeps:
-            rest, more = excuse(rest, kind, parent_keep, unused)
+            rest, more = excuse(rest, kind, parent_keep, unused, parsed)
             kept += more
-        rest, more = excuse(rest, kind, keep, used)
+        rest, more = excuse(rest, kind, keep, used, parsed)
         return rest, kept + more
     splits = read_splits(table)
     found, kept = left(groups(table, who, voices, faction, sex, words, splits), "speaker")
     said, voiced = speakerless_groups(table, who, voices, faction, sex, words, splits)
     said, kept_said = left(said, "topic")
-    voiced, kept_voiced = left(voiced, "topic")
+    voiced, kept_voiced = left(voiced, "topic", parsed=False)
     twins = {f"dialogueinfo:{engine_fold(row['id'])}" for row in table
              if row["match"] == align.MATCH_PLAYER_SEX_COPY}
-    literals, kept_literals = left(literal_groups(pairs, twins), "literal")
+    literals, kept_literals = left(literal_groups(pairs, twins), "literal", parsed=False)
     races: list[tuple[str, Group]] = []
     kept_races = 0
     for kind, group in race_groups(table, who, voices, slots, faction, sex, words, splits):
@@ -1569,7 +1578,7 @@ def mod_main(layer: str, args: argparse.Namespace) -> int:
     # A book text across the books of the set, a mod layer's alone (TOOL-0758).
     texts, own_books = mod_books(layout, layer)
     ours |= own_books
-    books, kept_books = left(book_groups(texts), "book")
+    books, kept_books = left(book_groups(texts), "book", parsed=False)
     out_books = str(layout.tmp(layer) / "twin-drift-books.tsv")
     write(out_books, "who\ten\tvariants\tids", [shown(g) for g in books])
     out_journals = str(layout.tmp(layer) / "twin-drift-journals.tsv")
@@ -1659,7 +1668,7 @@ def main(argv: list[str]) -> int:
                          keep, used)
     said, voiced = speakerless_groups(rows, who, voices, faction, sex, words, splits)
     said, kept_said = excuse(said, "topic", keep, used)
-    voiced, kept_voiced = excuse(voiced, "topic", keep, used)
+    voiced, kept_voiced = excuse(voiced, "topic", keep, used, parsed=False)
     races, kept_races = excuse_races(race_groups(rows, who, voices, race_slots(rows), faction,
                                                  sex, words, splits), keep, used)
     formats, kept_formats = excuse_races(format_groups(rows, who, voices, faction, sex, words,
@@ -1669,7 +1678,7 @@ def main(argv: list[str]) -> int:
                           layout.place(layer, "topics"), files, english_text)
     pairs += record_pairs(pairs, texts, twins)
     literals = literal_groups(pairs, twins)
-    literals, kept_literals = excuse(literals, "literal", keep, used)
+    literals, kept_literals = excuse(literals, "literal", keep, used, parsed=False)
     write(args.out, "speaker\ten\tvariants\tids", [shown(g) for g in found])
     write(args.out_speakerless, "kind\ttopic\ten\tvariants\tids",
           [["spoken"] + shown(g) for g in said] + [["voice"] + shown(g) for g in voiced])

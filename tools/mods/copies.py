@@ -360,7 +360,7 @@ def sentence_groups(said: Iterable[Said], quotes: Iterable[Quote], sex_copies: s
     return found + voiced, stored
 
 
-def keep_files(layout: Tree, layer: str) -> list[keeps.Keeps]:
+def keep_files(layout: Tree, layer: str) -> list[keeps.ShownKeeps]:
     """The twins-keep rows of the layer and each ancestor."""
     return [twin_drift.read_keep(str(layout.place(item.id, 'twins-keep')))
             for item in layout.ancestry(layer)]
@@ -386,7 +386,7 @@ class Copies:
     an id it lacks is its own character."""
 
     def __init__(self, strings: Iterable[Any], source: Mapping[str, Mapping[str, Any]],
-                 pending: Mapping[Key, Pending], kept: Sequence[keeps.Keeps],
+                 pending: Mapping[Key, Pending], kept: Sequence[keeps.ShownKeeps],
                  words: twin_drift.SexWords, cast: Mapping[str, str] | None = None) -> None:
         cast = cast or {}
         rows: list[AlignedRow] = []
@@ -521,7 +521,8 @@ class Copies:
         for kind, group in found_groups + [('sentence', g) for g in sentence]:
             rest = [group]
             for keep in kept:
-                rest, _excused = twin_drift.excuse(rest, kind, keep, set())
+                rest, _excused = twin_drift.excuse(rest, kind, keep, set(),
+                                                   kind not in ('literal', 'book'))
             for who_key, en, variants in rest:
                 held = [(m, es) for es, ids in variants.items() for m in ids]
                 # A literal group's wording is its text as stored.

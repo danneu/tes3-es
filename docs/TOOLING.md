@@ -2859,3 +2859,11 @@ Rule: `tools/links/place_markers.py` marks an expected link (TOOL-0803) only whe
 Why: PO2. Such a match and its marker are each a one-topic group in every window (tools/links/displayed.py#groups). C3 to C5's proof: each layer's `displayed` report is byte-identical before and after.
 
 Rejected: marking every expected link now (a window with "nerevar" but not "nerevarine" would lose its link); checking core's game alone (a mod's or a sibling's topic can overlap a line).
+
+## TOOL-0806. Typography, speaker-sex keep rows and twins-keep variants read shown text (2026-12-11)
+
+Rule: typography reads a mod layer's line as the window draws it (`tools/checks/typography.py#mod_texts`). A speaker-sex or twins keep row matches as written, or, for a line shown as hypertext, with its markers as names (`tools/tree/keeps.py#ShownKeeps`); a Voice subtitle, literal or book matches only as written. Rows alike once shown are refused.
+
+Why: TOOL-0804's reasoning, for the guards it missed. C3 to C5's markers left four TR draft results whose words had not moved: "Lord Indoril @Nerevar#" read as a house rank, "@Templo#" staled a row holding TR's "@Necrom#", and two twins rows written with a TR marker stopped matching C3's shown groups.
+
+Rejected: rewriting rows after each marker commit; showing every typography text (a book draws its marks); showing a twins group twice ("@@Hola##" shows as "@Hola#", then "Hola").

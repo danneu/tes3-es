@@ -178,6 +178,64 @@ class FindingsTest(unittest.TestCase):
             lines, problems, stale = speaker_sex.report(found, speaker_sex.read_keep(keep_path))
             self.assertEqual((problems, stale), (1, 1))
 
+    def test_a_keep_row_reads_the_text_as_the_game_shows_it(self) -> None:
+        """Intent: a marker is no edit of the text a keep row judged.
+        Why it exists: C5 marked "@Templo#" in a TR line whose keep row holds
+        TR's own "@Necrom#"; the row went stale though no word moved
+        (TOOL-0806, as TOOL-0804 keys the player-sex verdicts).
+        Scenario: the line and the row mark different words; a reworded
+        line still goes unexcused; two rows alike once shown are refused."""
+        line = speaker_sex.Finding("P", "1", "oficio", ("Soy acólita",),
+                                   "Soy acólita del @Templo# y de Necrom.")
+        reworded = speaker_sex.Finding("P", "1", "oficio", ("Soy acólita",),
+                                       "Soy acólita del @Templo# y de Vivec.")
+        with tempfile.TemporaryDirectory() as tmp:
+            keep_path = os.path.join(tmp, "keep.tsv")
+            with open(keep_path, "w", encoding="utf-8") as stream:
+                stream.write("# id\ttopic\tspanish\tnote\n"
+                             "1\toficio\tSoy acólita del Templo y de @Necrom#.\ta fixture\n")
+            keep = speaker_sex.read_keep(keep_path)
+            self.assertEqual(speaker_sex.report([line], keep)[1:], (0, 0))
+            self.assertEqual(speaker_sex.report([reworded], keep)[1:], (1, 1))
+            with open(keep_path, "a", encoding="utf-8") as stream:
+                stream.write("1\toficio\tSoy acólita del Templo y de Necrom.\tagain\n")
+            with self.assertRaises(ValueError):
+                speaker_sex.read_keep(keep_path)
+
+    def test_a_row_and_a_line_shown_alike_key_alike(self) -> None:
+        """Intent: a row and a finding go through one key, stripped after
+        their markers are read. Why it exists: Codex review of TOOL-0806;
+        "@Necrom #" shows as "Necrom ", whose space only the finding's key
+        stripped. Scenario: both end in a marker with a space inside."""
+        line = speaker_sex.Finding("P", "1", "oficio", ("Soy acólita",),
+                                   "Soy acólita de @Necrom #")
+        with tempfile.TemporaryDirectory() as tmp:
+            keep_path = os.path.join(tmp, "keep.tsv")
+            with open(keep_path, "w", encoding="utf-8") as stream:
+                stream.write("# id\ttopic\tspanish\tnote\n"
+                             "1\toficio\tSoy acólita de @Necrom #\ta fixture\n")
+            keep = speaker_sex.read_keep(keep_path)
+            self.assertEqual(speaker_sex.report([line], keep)[1:], (0, 0))
+
+    def test_a_voice_subtitle_matches_its_row_as_written(self) -> None:
+        """Intent: a Voice subtitle shows its marks, so dropping one is an
+        edit the row must see. Why it exists: Codex review of TOOL-0806.
+        Scenario: the row marks "@Necrom#"; the subtitle as written passes,
+        the subtitle without the marks does not, though a Topic line would."""
+        def said(text: str, kind: str) -> speaker_sex.Finding:
+            return speaker_sex.Finding("P", "1", "oficio", ("Soy acólita",), text, kind=kind)
+        with tempfile.TemporaryDirectory() as tmp:
+            keep_path = os.path.join(tmp, "keep.tsv")
+            with open(keep_path, "w", encoding="utf-8") as stream:
+                stream.write("# id\ttopic\tspanish\tnote\n"
+                             "1\toficio\tSoy acólita de @Necrom#.\ta fixture\n")
+            keep = speaker_sex.read_keep(keep_path)
+        self.assertEqual(speaker_sex.report([said("Soy acólita de @Necrom#.", "Voice")], keep)[1:],
+                         (0, 0))
+        self.assertEqual(speaker_sex.report([said("Soy acólita de Necrom.", "Voice")], keep)[1:],
+                         (1, 1))
+        self.assertEqual(speaker_sex.report([said("Soy acólita de Necrom.", "Topic")], keep)[1:],
+                         (0, 0))
 
 @unittest.skipUnless(HAVE_TOOL, "danmw-inspect is not on PATH (nix develop)")
 class MasterLocalsTest(unittest.TestCase):

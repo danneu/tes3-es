@@ -142,6 +142,40 @@ class MarkupTest(unittest.TestCase):
                                'Sirve al Lord Loco y a la Madre, el Lord y el Mago; mi Lord Dagoth; '
                                'la reencarnación de Lord Indoril Nerevar.'), [])
 
+    def test_a_mod_line_reads_its_markers_as_names(self) -> None:
+        """Intent: a mod layer's line is read as the window draws it, as
+        core's lines are (tools/checks/spell.py#record_texts).
+        Why it exists: C3 and C5 put markers in TR's lines; "Lord Indoril
+        @Nerevar# renacido" read as a house rank, since "@" is no capital.
+        Scenario: the marked title passes; a marked article before "Lord"
+        still fails; a pseudo-asterisk is no character; a script literal and
+        a Voice subtitle, which draw their marks, keep them (Codex review)."""
+        from types import SimpleNamespace
+        from unittest import mock
+        from tools.mods import store
+        line = ('DialogueInfo', 'topic', 'i')
+        own = [store.OwnText('DialogueInfo:i', line, 'text', es, 'x') for es in (
+            'tan caballero como yo soy Lord Indoril @Nerevar# renacido.',
+            'Y @el Lord# Brinne.', 'Tu @premio\x7f# y más.')]
+        own.append(store.OwnText('DialogueInfo:i', line, 'script_text:literal',
+                                 'yo soy Lord Indoril @Nerevar#.', 'x'))
+        own.append(store.OwnText('DialogueInfo:v', ('DialogueInfo', 'hello', 'v'), 'text',
+                                 'yo soy Lord Indoril @Nerevar#.', 'x'))
+        records = [('p', '', {'type': 'Dialogue', 'id': 'Topic', 'dialogue_type': 'Topic'}),
+                   ('p', '', {'type': 'Dialogue', 'id': 'Hello', 'dialogue_type': 'Voice'})]
+        with mock.patch.object(typography.cell_table, 'texts', return_value=[]), \
+                mock.patch.object(typography, 'tree'), \
+                mock.patch.object(store, 'read', return_value=SimpleNamespace(records=records)), \
+                mock.patch.object(store, 'own_english', return_value=[(o, None) for o in own]):
+            found = [(t.field, t.es, [p.rule for p in problems_of(t)])
+                     for t in typography.mod_texts('mod')]
+        self.assertEqual(found, [
+            ('text', 'tan caballero como yo soy Lord Indoril Nerevar renacido.', []),
+            ('text', 'Y el Lord Brinne.', ['lord']),
+            ('text', 'Tu premio y más.', []),
+            ('script_text:literal', 'yo soy Lord Indoril @Nerevar#.', ['lord']),
+            ('text', 'yo soy Lord Indoril @Nerevar#.', ['lord'])])
+
     def test_placeholders_match_the_english(self) -> None:
         # DECISIONS 86; the engine reads the name without case.
         self.assertEqual(rules('Hola.', 'Hi, %PCName.'), ['placeholders'])

@@ -74,7 +74,7 @@ from typing import TYPE_CHECKING, Any
 
 from tools.checks.inspector import InspectError, ascii_fold, locals_of, spanish_order
 from tools.layout import Tree, tree
-from tools.tree import align, keeps
+from tools.tree import align, keeps, markers
 from tools.tree.fold import engine_fold
 from tools.tree.english import load as load_english
 
@@ -201,13 +201,13 @@ def shadowed(records: Iterable[Record]) -> list[Record]:
     return out
 
 
-Line = tuple[str, Record, str]  # (plugin, record, topic)
+Line = tuple[str, Record, str, str]  # (plugin, record, topic, dialogue type)
 
 
 def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]:
     """The World of the named plugin files, in load order (a later plugin's
     Npc wins), but its locals, and their spoken lines as (plugin, record,
-    topic), every plugin's copy: each is live when no later plugin loads."""
+    topic, dialogue type), every plugin's copy: each is live when no later plugin loads."""
     out = World()
     cells: list[Record] = []
     lines: list[Line] = []
@@ -224,7 +224,7 @@ def world(files: Iterable[tuple[str, list[Record]]]) -> tuple[World, list[Line]]
                 text = str(rec.get("text") or "")
                 out.vocabulary.update(w.lower() for w in WORDS.findall(text))
                 if kind in SPOKEN and not align.deleted(rec):
-                    lines.append((plugin, rec, topic))
+                    lines.append((plugin, rec, topic, kind))
                     infos.append(rec)
             elif what == "Npc":
                 data = rec.get("data") or {}
@@ -344,6 +344,8 @@ class Finding:
     text: str
     # Why a mod layer judges a line it does not write: who reaches it.
     why: str = ""
+    # The topic's dialogue type: a Voice subtitle shows its marks.
+    kind: str = "Topic"
 
     def line(self) -> str:
         snippet = re.sub(r"\s+", " ", self.text)[:120]
@@ -363,11 +365,12 @@ def findings(dirs: list[Path], masters: Iterable[Path],
     people.locals = scripts
     place_from_masters(people, (load_english(path) for path in masters))
     out: list[Finding] = []
-    for plugin, rec, topic in lines:
+    for plugin, rec, topic, kind in lines:
         text = str(rec.get("text") or "")
         words = masculine_self(text, people.vocabulary)
         if words and female_speaker(rec, people):
-            out.append(Finding(plugin, str(rec.get("id") or ""), topic, tuple(words), text))
+            out.append(Finding(plugin, str(rec.get("id") or ""), topic, tuple(words), text,
+                               kind=kind))
     return out
 
 
@@ -444,7 +447,7 @@ def mod_findings(layer: str) -> list[Finding]:
     people.locals = locals_of(spanish_order(layout, layer, data))
     vocabulary = people.vocabulary | before.vocabulary
     out: list[Finding] = []
-    for plugin, rec, topic in lines:
+    for plugin, rec, topic, kind in lines:
         text = str(rec.get("text") or "")
         words = masculine_self(text, vocabulary)
         if not words or not female_speaker(rec, people):
@@ -460,25 +463,35 @@ def mod_findings(layer: str) -> list[Finding]:
             more = len(now) - SHOWN_SPEAKERS
             why = (f"no woman reaches it in {parent}; with {plugin}: "
                    + ", ".join(now[:SHOWN_SPEAKERS]) + (f" and {more} more" if more > 0 else ""))
-        out.append(Finding(plugin, rid, topic, tuple(words), text, why))
+        out.append(Finding(plugin, rid, topic, tuple(words), text, why, kind))
     return out
 
 
-def read_keep(path: str) -> keeps.Keeps:
-    return keeps.read(path, KEEP_COLUMNS, pinned=("spanish",))
+def read_keep(path: str) -> keeps.ShownKeeps:
+    """The keep rows, each found by its Spanish as written and as shown
+    (`excused_by`)."""
+    keep = keeps.read(path, KEEP_COLUMNS, pinned=("spanish",))
+    return keeps.with_shown(keep, "spanish", markers.shown)
 
 
-def key_of(item: Finding, keep: keeps.Keeps) -> keeps.Key:
-    return keep.key(item.id, item.topic, item.text)
+def excused_by(item: Finding, keep: keeps.ShownKeeps) -> keeps.Key | None:
+    """The row that excuses a finding. A line the window shows as hypertext
+    is read with each marker as its name, so a marker is no edit of the
+    words judged, and a row written with a marker matches it too (TOOL-0804,
+    TOOL-0806). A Voice subtitle shows its marks: only its row as written
+    excuses it."""
+    if item.kind in markers.PARSED_KINDS:
+        return keep.match_shown(keep.key(item.id, item.topic, markers.shown(item.text)))
+    return keep.match(keep.key(item.id, item.topic, item.text))
 
 
-def report(found: list[Finding], keep: keeps.Keeps) -> tuple[list[str], int, int]:
+def report(found: list[Finding], keep: keeps.ShownKeeps) -> tuple[list[str], int, int]:
     """The lines to print, the problems and the stale rows: a finding a keep
     row names is excused, and a row that excuses none is stale."""
     used: set[keeps.Key] = set()
     lines: list[str] = []
     for item in found:
-        hit = keep.match(key_of(item, keep))
+        hit = excused_by(item, keep)
         if hit is None:
             lines.append(item.line())
         else:
@@ -528,7 +541,7 @@ def main(argv: list[str]) -> int:
     return 1 if stale else 0
 
 
-def judged(layout: Tree, layer: str, keep_path: str | None) -> tuple[list[Finding], keeps.Keeps]:
+def judged(layout: Tree, layer: str, keep_path: str | None) -> tuple[list[Finding], keeps.ShownKeeps]:
     """The layer's findings, the parent's keep rows applied on a mod
     layer, and the keep rows that may go stale."""
     parent = layout.layer(layer).parent
@@ -542,7 +555,7 @@ def judged(layout: Tree, layer: str, keep_path: str | None) -> tuple[list[Findin
             excused = read_keep(str(layout.path(item.id, "speaker-sex-keep")
                                     if item.id == translation
                                     else layout.place(item.id, "speaker-sex-keep")))
-            found = [one for one in found if excused.match(key_of(one, excused)) is None]
+            found = [one for one in found if excused_by(one, excused) is None]
         keep = read_keep(keep_path or str(layout.place(layer, "speaker-sex-keep")))
     else:
         keep = read_keep(keep_path or str(layout.path(layer, "speaker-sex-keep")))
