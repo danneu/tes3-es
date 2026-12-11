@@ -121,7 +121,7 @@
     "speaker_cell": "",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "Ya nos ayudaste, %PCName. Deberías regresar a informarle a Edryno Arethi.",
+    "text": "Ya nos ayudaste, %PCName. Deberías regresar a informarle a @Edryno Arethi#.",
     "filters": [
       {
         "index": 3,
@@ -347,7 +347,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han expulsado. No puedo tratar negocios contigo hasta que logres expiar tus culpas.",
+    "text": "Te han expulsado. No puedo tratar negocios contigo hasta que logres @expiar# tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -419,7 +419,7 @@
     "speaker_cell": "",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "¿Mataste al Telvanni y rescataste a Vedelea Othril? Le hiciste un gran servicio a la Casa Hlaalu. Por favor, toma estos 1000 draques por un trabajo bien hecho.",
+    "text": "¿Mataste al Telvanni y rescataste a Vedelea Othril? Le hiciste un gran servicio a la @Casa Hlaalu#. Por favor, toma estos 1000 draques por un trabajo bien hecho.",
     "filters": [
       {
         "index": 0,
@@ -596,7 +596,7 @@
     "speaker_cell": "Odirniran",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "Ahora la Casa Hlaalu podrá conservar Odirniran, %PCName.",
+    "text": "Ahora la @Casa Hlaalu# podrá conservar Odirniran, %PCName.",
     "filters": [
       {
         "index": 3,
@@ -1086,7 +1086,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Está en la Costa de Azura, al oeste del Santuario de Azura y al sur de las antiguas ruinas dwemer de Nchurdamz. Marcaré estas ruinas en tu mapa. Ve allá y habla con Milyn Faram, a quien atacan las fuerzas de la Casa Hlaalu. Es probable que esté librando su última batalla en lo alto de la torre.",
+    "text": "Está en la Costa de Azura, al oeste del Santuario de Azura y al sur de las antiguas ruinas dwemer de Nchurdamz. Marcaré estas ruinas en tu mapa. Ve allá y habla con Milyn Faram, a quien atacan las fuerzas de la @Casa Hlaalu#. Es probable que esté librando su última batalla en lo alto de la torre.",
     "filters": [],
     "script_text": "Journal HT_Odirniran 10\r\nShowMap \"Nchurdamz\"\r\nStartScript ShishiOdirniranFights"
   }

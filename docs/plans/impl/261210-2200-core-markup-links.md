@@ -152,14 +152,15 @@ recommendation unless the owner objects):
   ctx accept core markers); nothing loads a core `.mrk` yet.
 - [x] C2. feat(links): freeze the pre-C1 snapshot and build the PO1
   expectation, with the Opus-judged residue listed.
-- [ ] C3. feat(core): display-neutral markers and `.top` rows for core
+- [x] C3. feat(core): display-neutral markers and `.top` rows for core
   dialogue from the expectation (PO2); span-changing markers wait for C7.
 - [ ] C4. feat(core): journal markers per D6 (PO2).
 - [ ] C5. feat(tamriel-data, tamriel-rebuilt, tamriel-rebuilt-factions):
   markers for core-topic links, journals included (PO2).
 - [ ] C6. feat(mods): markers in the `plain_links` layers (PO2).
 - [ ] C7. feat(links): the flip. Load every layer's `.mrk`, add the
-  span-changing (D2) markers, drop `plain_links` and the accident kind,
+  span-changing (D2) markers and those another topic's plain match
+  overlaps (TOOL-0805), drop `plain_links` and the accident kind,
   rewrite docs/links.md, make `just build`'s install remove a plugin's
   own `.mrk` its build no longer writes, owner entries extend DEC-0388,
   DEC-0639, DEC-0720 and DEC-0727; PO1, PO3, PO4. Markers from C3 on take

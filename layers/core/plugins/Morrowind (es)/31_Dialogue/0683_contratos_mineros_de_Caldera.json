@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Has quebrantado las reglas de la Casa Hlaalu, dulzura. Se me saltan las lágrimas cuando pienso en tu deslealtad. Quizá puedas expiar tus culpas y arreglarlo todo.",
+    "text": "Has quebrantado las reglas de la @Casa Hlaalu#, dulzura. Se me saltan las lágrimas cuando pienso en tu deslealtad. Quizá puedas @expiar# tus culpas y arreglarlo todo.",
     "filters": [
       {
         "index": 0,
@@ -549,7 +549,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veo que los encontraste. Muy bien, lo admito. Los robé por contrato con el Gremio de Ladrones. Odral Helvi ha abusado de su poder y se ha ganado muchos enemigos. Halágalo un poco, invéntate alguna historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
+    "text": "Veo que los encontraste. Muy bien, lo admito. Los robé por contrato con el @Gremio de Ladrones#. Odral Helvi ha abusado de su poder y se ha ganado muchos enemigos. Halágalo un poco, invéntate alguna historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la @Casa Hlaalu#.",
     "filters": [
       {
         "index": 0,
@@ -585,7 +585,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Está bien, lo confieso. Los robé por contrato con el Gremio de Ladrones. Están en el cofre del alféizar de mi ventana. Aquí tienes la llave. Odral Helvi ha abusado de su poder y se ha ganado muchos enemigos. Halágalo un poco, invéntate una historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la Casa Hlaalu.",
+    "text": "Está bien, lo confieso. Los robé por contrato con el @Gremio de Ladrones#. Están en el cofre del alféizar de mi ventana. Aquí tienes la llave. Odral Helvi ha abusado de su poder y se ha ganado muchos enemigos. Halágalo un poco, invéntate una historia sobre dónde encontraste los contratos, y hablaré bien de ti en mi Gremio y en la @Casa Hlaalu#.",
     "filters": [],
     "script_text": "Journal HH_CaptureSpy 40\r\nPlayer->AddItem key_elmussadamori 1\r\nSet OwnershipHHCS to 1"
   },
@@ -633,7 +633,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Creo que no. Te han expulsado. Hasta que logres expiar tus culpas, no tengo por qué tratar negocios contigo.",
+    "text": "Creo que no. Te han expulsado. Hasta que logres @expiar# tus culpas, no tengo por qué tratar negocios contigo.",
     "filters": [
       {
         "index": 0,
@@ -763,7 +763,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, estos son los contratos. Por lo visto la ladrona era Elmussa Damori, y ya te encargaste de ella. Buen trabajo, %PCName. Toma estos 1000 draques y estos pergaminos, con mi gratitud.",
+    "text": "Sí, estos son los contratos. Por lo visto la ladrona era @Elmussa Damori#, y ya te encargaste de ella. Buen trabajo, %PCName. Toma estos 1000 draques y estos pergaminos, con mi gratitud.",
     "filters": [
       {
         "index": 0,
@@ -846,7 +846,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Qué decepción! Entonces supongo que el ladrón anda fuera de Caldera. En fin, toma estos 500 draques por tus esfuerzos.",
+    "text": "¡Qué decepción! Entonces supongo que el ladrón anda fuera de @Caldera#. En fin, toma estos 500 draques por tus esfuerzos.",
     "filters": [
       {
         "index": 0,
@@ -990,7 +990,7 @@
     "speaker_cell": "Caldera",
     "player_faction": "",
     "sound_path": "",
-    "text": "Los robos empezaron no hace mucho. Habla con Irgola y Elmussa Damori. Los dos se mudaron aquí hace poco.",
+    "text": "Los robos empezaron no hace mucho. Habla con @Irgola# y @Elmussa Damori#. Los dos se mudaron aquí hace poco.",
     "filters": [
       {
         "index": 0,
@@ -1037,7 +1037,7 @@
     "speaker_cell": "Caldera",
     "player_faction": "",
     "sound_path": "",
-    "text": "Yo empezaría por interrogar a nuestros vecinos más nuevos, Elmussa Damori e Irgola el prestamista.",
+    "text": "Yo empezaría por interrogar a nuestros vecinos más nuevos, @Elmussa Damori# e @Irgola# el prestamista.",
     "filters": [
       {
         "index": 0,

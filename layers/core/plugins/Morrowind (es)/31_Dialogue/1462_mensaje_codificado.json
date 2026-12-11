@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te di la respuesta a la petición del maestro Aryon. No voy a cambiarla.",
+    "text": "Te di la respuesta a la petición del @maestro Aryon#. No voy a cambiarla.",
     "filters": [
       {
         "index": 3,
@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Toma. Llévale esto al vocal Galos Mathendis. Dile que debo rechazar la atenta propuesta de su maestro.",
+    "text": "Toma. Llévale esto al @vocal# Galos Mathendis. Dile que debo rechazar la atenta propuesta de su maestro.",
     "filters": [
       {
         "index": 0,
@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Viniste a decirme que traías un mensaje del maestro Aryon y ahora no vas a dármelo? La Casa Telvanni tolera la locura en algunos de sus miembros más... avanzados, pero no en los que son tan jóvenes como tú.",
+    "text": "¿Viniste a decirme que traías un mensaje del @maestro Aryon# y ahora no vas a dármelo? La @Casa Telvanni# tolera la locura en algunos de sus miembros más... avanzados, pero no en los que son tan jóvenes como tú.",
     "filters": [
       {
         "index": 0,
@@ -180,7 +180,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Viniste a decirme que traías un mensaje del maestro Aryon y ahora no vas a dármelo? La Casa Telvanni tolera la locura en algunos de sus miembros más... avanzados, pero no en las que son tan jóvenes como tú.",
+    "text": "¿Viniste a decirme que traías un mensaje del @maestro Aryon# y ahora no vas a dármelo? La @Casa Telvanni# tolera la locura en algunos de sus miembros más... avanzados, pero no en las que son tan jóvenes como tú.",
     "filters": [
       {
         "index": 0,
@@ -227,7 +227,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Un mensaje del maestro Aryon? Sí, acepto ese mensaje.",
+    "text": "¿Un mensaje del @maestro Aryon#? Sí, acepto ese mensaje.",
     "filters": [],
     "script_text": "Choice \"Toma el mensaje.\" 3 \"No me interesa.\" 4"
   },
@@ -287,7 +287,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Supe que venciste a Divayth Fyr. Aunque la hazaña me impresiona, no creo que el maestro Aryon me pida que te asigne más tareas.",
+    "text": "Supe que venciste a @Divayth Fyr#. Aunque la hazaña me impresiona, no creo que el @maestro Aryon# me pida que te asigne más tareas.",
     "filters": [
       {
         "index": 0,
@@ -323,7 +323,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias, %PCName. Le entregaré este mensaje a mi patrón, el maestro Aryon. Por favor, toma estos 500 draques como pago por llevar el mensaje.",
+    "text": "Gracias, %PCName. Le entregaré este mensaje a mi @patrón#, el @maestro Aryon#. Por favor, toma estos 500 draques como pago por llevar el mensaje.",
     "filters": [
       {
         "index": 0,
@@ -406,7 +406,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Entonces entrega el mensaje a Divayth Fyr y espera su respuesta.",
+    "text": "Entonces entrega el mensaje a @Divayth Fyr# y espera su respuesta.",
     "filters": [
       {
         "index": 0,
@@ -442,7 +442,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Te dio Divayth Fyr una respuesta al mensaje de mi patrón?",
+    "text": "¿Te dio @Divayth Fyr# una respuesta al mensaje de mi @patrón#?",
     "filters": [
       {
         "index": 3,
@@ -478,7 +478,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Mi patrón, el maestro Aryon, quiere que le entregues este mensaje codificado a Divayth Fyr. Vive en Tel Fyr. Quizá necesites ayuda para llegar. ¿Por qué no llevas estas pociones de caminar sobre el agua? Y estas pociones de curación. Y unas cuantas pociones de nado veloz, también. Si Divayth Fyr contesta este mensaje, por favor tráeme su respuesta.",
+    "text": "Mi @patrón#, el @maestro Aryon#, quiere que le entregues este mensaje codificado a @Divayth Fyr#. Vive en Tel Fyr. Quizá necesites ayuda para llegar. ¿Por qué no llevas estas pociones de caminar sobre el agua? Y estas pociones de curación. Y unas cuantas pociones de nado veloz, también. Si @Divayth Fyr# contesta este mensaje, por favor tráeme su respuesta.",
     "filters": [],
     "script_text": "Journal HT_FyrMessage 10\r\nPlayer->AddItem \"bk_MessageFromMasterAryon\" 1\r\nPlayer->AddItem \"p_water_walking_s\" 4\r\nPlayer->AddItem \"p_swift_swim_q\" 4\r\nPlayer->AddItem \"p_restore_health_q\" 7\r\nShowMap \"Tel Fyr\""
   }

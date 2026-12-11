@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He oído que eres un Falso Encarnado. Aún no estoy convencido, pero ya no confío en ti.",
+    "text": "He oído que eres un @Falso Encarnado#. Aún no estoy convencido, pero ya no confío en ti.",
     "filters": [
       {
         "index": 3,
@@ -141,7 +141,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te expulsaron del Templo, %PCName.",
+    "text": "Te expulsaron del @Templo#, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -177,7 +177,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ya hiciste el peregrinaje a Maar Gan.",
+    "text": "Ya hiciste el @peregrinaje# a Maar Gan.",
     "filters": [
       {
         "index": 3,
@@ -213,7 +213,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Hiciste el peregrinaje a Maar Gan? Parece que supiste manejar a Anhaedra. Ya que aprendiste otra de las lecciones de Vivec, acepta este libro como obsequio, por favor.",
+    "text": "¿Hiciste el @peregrinaje# a Maar Gan? Parece que supiste manejar a Anhaedra. Ya que aprendiste otra de las lecciones de @Vivec#, acepta este libro como obsequio, por favor.",
     "filters": [
       {
         "index": 3,
@@ -296,7 +296,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ve al santuario de Maar Gan. Lee la inscripción de la roca e imita lo que hizo Vivec. Si tienes problemas, habla con el sacerdote. Te ayudará.",
+    "text": "Ve al santuario de Maar Gan. Lee la inscripción de la roca e imita lo que hizo @Vivec#. Si tienes problemas, habla con el sacerdote. Te ayudará.",
     "filters": [
       {
         "index": 3,
@@ -332,7 +332,7 @@
     "speaker_cell": "Ald-ruhn",
     "player_faction": "",
     "sound_path": "",
-    "text": "El camino sale hacia el norte desde la puerta oeste de Ald'ruhn. Cuando se bifurque, gira al noreste, a la derecha, y dirígete al pueblo de Maar Gan. La senda corre bajo las faldas altas de la Montaña Roja, al este. Maar Gan es el único asentamiento del camino.",
+    "text": "El camino sale hacia el norte desde la puerta oeste de @Ald'ruhn#. Cuando se bifurque, gira al noreste, a la derecha, y dirígete al pueblo de Maar Gan. La senda corre bajo las faldas altas de la @Montaña Roja#, al este. Maar Gan es el único asentamiento del camino.",
     "filters": [
       {
         "index": 0,
@@ -368,7 +368,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño al norte de Ald'ruhn. De Ald'ruhn sale un camino hacia Gnisis, al noroeste, y hacia Maar Gan, al norte. Toma el ramal de la derecha en la bifurcación para llegar a Maar Gan. Pero es un camino largo y difícil, y los forasteros pueden perderse. El zancador de ciénagas va de Ald'ruhn a Maar Gan. Cuesta poco y no corres el riesgo de perderte.",
+    "text": "Maar Gan es un pueblo pequeño al norte de Ald'ruhn. De Ald'ruhn sale un camino hacia @Gnisis#, al noroeste, y hacia Maar Gan, al norte. Toma el ramal de la derecha en la bifurcación para llegar a Maar Gan. Pero es un camino largo y difícil, y los forasteros pueden perderse. El zancador de ciénagas va de Ald'ruhn a Maar Gan. Cuesta poco y no corres el riesgo de perderte.",
     "filters": [],
     "script_text": "ShowMap \"Maar Gan\"\r\n;Hassour Zainsubani; new topic"
   },
@@ -392,7 +392,7 @@
     "speaker_cell": "Maar Gan",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo Redoran de minas de huevos en el norte de las Ashlands, al norte de Ald'ruhn, cerca de la Foyada Bani-Dad y del Vallado Espiritual, en las llanuras al pie de la Montaña Roja. Aquí los monstruos vienen atravesando el Vallado Espiritual y atacando a los aldeanos. Afortunadamente, cazadores de monstruos han respondido al llamado de voluntarios para ayudar a proteger Maar Gan. Los peregrinos del Templo del Tribunal vienen a visitar el santuario de la Torre de Maar Gan, donde Lord Vivec burló al señor daedra Mehrunes Dagon, uno de los malos daedra.",
+    "text": "Maar Gan es un pueblo Redoran de minas de huevos en el norte de las @Ashlands#, al norte de @Ald'ruhn#, cerca de la @Foyada# Bani-Dad y del @Vallado Espiritual#, en las llanuras al pie de la @Montaña Roja#. Aquí los monstruos vienen atravesando el @Vallado Espiritual# y atacando a los aldeanos. Afortunadamente, cazadores de monstruos han respondido al llamado de voluntarios para ayudar a proteger Maar Gan. Los peregrinos del Templo del Tribunal vienen a visitar el santuario de la Torre de Maar Gan, donde Lord @Vivec# burló al señor daedra @Mehrunes Dagon#, uno de los malos daedra.",
     "filters": [
       {
         "index": 0,
@@ -428,7 +428,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de Ald'ruhn. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
+    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de @Ald'ruhn#. El santuario de Maar Gan es un importante lugar de @peregrinaje# del @Templo#.",
     "filters": [],
     "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
   },
@@ -452,7 +452,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de Ald'ruhn. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
+    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de @Ald'ruhn#. El santuario de Maar Gan es un importante lugar de @peregrinaje# del @Templo#.",
     "filters": [
       {
         "index": 0,
@@ -488,7 +488,7 @@
     "speaker_cell": "Urshilaku Camp",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de Ald'ruhn. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
+    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de @Ald'ruhn#. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
     "filters": [],
     "script_text": "ShowMap \"Maar Gan\"\r\n;scout; savant;"
   },
@@ -512,7 +512,7 @@
     "speaker_cell": "Buckmoth Legion Fort",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de Ald'ruhn. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
+    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de @Ald'ruhn#. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
     "filters": [
       {
         "index": 0,
@@ -548,7 +548,7 @@
     "speaker_cell": "Ald-ruhn",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de Ald'ruhn. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
+    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de @Ald'ruhn#. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
     "filters": [
       {
         "index": 0,
@@ -584,7 +584,7 @@
     "speaker_cell": "Maar Gan",
     "player_faction": "",
     "sound_path": "",
-    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de Ald'ruhn. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
+    "text": "Maar Gan es un pueblo pequeño y aislado, en una región remota al norte de @Ald'ruhn#. El santuario de Maar Gan es un importante lugar de peregrinaje del Templo.",
     "filters": [
       {
         "index": 0,

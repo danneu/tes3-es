@@ -260,7 +260,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han expulsado del Templo.",
+    "text": "Te han expulsado del @Templo#.",
     "filters": [
       {
         "index": 0,
@@ -451,7 +451,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, estos son los zapatos de Santa Rilms. ¿Los devolverás al lugar que les corresponde en el Templo?",
+    "text": "Sí, estos son los zapatos de Santa Rilms. ¿Los devolverás al lugar que les corresponde en el @Templo#?",
     "filters": [
       {
         "index": 0,
@@ -487,7 +487,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ve a Ald Sotha, justo al noreste de Vivec, y devuelve esta reliquia sagrada al Templo.",
+    "text": "Ve a Ald Sotha, justo al noreste de @Vivec#, y devuelve esta reliquia sagrada al @Templo#.",
     "filters": [
       {
         "index": 3,
@@ -523,7 +523,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "En un sueño, un sacerdote tuvo la visión de los zapatos de Santa Rilms, abandonados en las profundidades de Ald Sotha, justo al noreste de Vivec. Ve a Ald Sotha y, si la visión es cierta, devuelve esta reliquia sagrada al Templo. Te ofrezco estas pociones para que te ayuden en tu misión.",
+    "text": "En un sueño, un sacerdote tuvo la visión de los zapatos de Santa Rilms, abandonados en las profundidades de Ald Sotha, justo al noreste de @Vivec#. Ve a Ald Sotha y, si la visión es cierta, devuelve esta reliquia sagrada al @Templo#. Te ofrezco estas pociones para que te ayuden en tu misión.",
     "filters": [
       {
         "index": 0,
@@ -559,7 +559,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "En un sueño, un sacerdote tuvo la visión de los zapatos de Santa Rilms, abandonados en las profundidades de Ald Sotha, justo al noreste de Vivec. Ve a Ald Sotha y, si la visión es cierta, devuelve esta reliquia sagrada al Templo. Ald Sotha puede resultarte demasiado difícil, %PCName, pero con la ayuda de estas pociones quizá lo logres. En la visión del sacerdote, los zapatos estaban en un cofre, detrás de una estatua de Mehrunes Dagon.",
+    "text": "En un sueño, un sacerdote tuvo la visión de los zapatos de Santa Rilms, abandonados en las profundidades de Ald Sotha, justo al noreste de @Vivec#. Ve a Ald Sotha y, si la visión es cierta, devuelve esta reliquia sagrada al @Templo#. Ald Sotha puede resultarte demasiado difícil, %PCName, pero con la ayuda de estas pociones quizá lo logres. En la visión del sacerdote, los zapatos estaban en un cofre, detrás de una estatua de Mehrunes Dagon.",
     "filters": [],
     "script_text": "Journal TT_RilmsShoes 10\r\nPlayer->AddItem \"p_heroism_s\" 1\r\nPlayer->AddItem \"p_restore_health_e\" 4\r\nPlayer->AddItem \"p_invisibility_q\" 2"
   }

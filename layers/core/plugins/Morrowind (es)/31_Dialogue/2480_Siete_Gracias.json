@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Has completado las peregrinaciones de las Siete Gracias.",
+    "text": "Has completado las @peregrinaciones# de las Siete Gracias.",
     "filters": [
       {
         "index": 3,
@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "¿Ah, sí? ¿Ya terminaste estas peregrinaciones? El Templo debe de ser tu verdadera vocación. Admiro tu entrega.",
+    "text": "¿Ah, sí? ¿Ya terminaste estas @peregrinaciones#? El @Templo# debe de ser tu verdadera vocación. Admiro tu entrega.",
     "filters": [
       {
         "index": 0,
@@ -108,7 +108,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Sí, terminaste las peregrinaciones de las Siete Gracias. Te felicito por ello. Ya estás preparado para tareas más exigentes y para tu ascenso.",
+    "text": "Sí, terminaste las @peregrinaciones# de las Siete Gracias. Te felicito por ello. Ya estás preparado para tareas más exigentes y para tu @ascenso#.",
     "filters": [
       {
         "index": 0,
@@ -177,7 +177,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Sí, terminaste las peregrinaciones de las Siete Gracias. Te felicito por ello. Ya estás preparada para tareas más exigentes y para tu ascenso.",
+    "text": "Sí, terminaste las @peregrinaciones# de las Siete Gracias. Te felicito por ello. Ya estás preparada para tareas más exigentes y para tu @ascenso#.",
     "filters": [
       {
         "index": 0,
@@ -246,7 +246,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Sí, terminaste las peregrinaciones de las Siete Gracias. Te felicito por ello. Ya estás preparado para tareas más exigentes.",
+    "text": "Sí, terminaste las @peregrinaciones# de las Siete Gracias. Te felicito por ello. Ya estás preparado para tareas más exigentes.",
     "filters": [
       {
         "index": 0,
@@ -304,7 +304,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Sí, terminaste las peregrinaciones de las Siete Gracias. Te felicito por ello. Ya estás preparada para tareas más exigentes.",
+    "text": "Sí, terminaste las @peregrinaciones# de las Siete Gracias. Te felicito por ello. Ya estás preparada para tareas más exigentes.",
     "filters": [
       {
         "index": 0,
@@ -362,7 +362,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Ya te dieron un ejemplar de \"El camino del peregrino\". Solo sigue las indicaciones del libro hasta cada santuario. Cuando hayas visitado todos esos santuarios, vuelve a hablar conmigo.",
+    "text": "Ya te dieron un ejemplar de \"El camino del peregrino\". Solo sigue las indicaciones del libro hasta cada santuario. Cuando hayas visitado todos esos @santuarios#, vuelve a hablar conmigo.",
     "filters": [
       {
         "index": 3,
@@ -398,7 +398,7 @@
     "speaker_cell": "Ghostgate",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de peregrinaje. Cuando hayas completado estas peregrinaciones, vuelve a hablar conmigo. El peregrinaje a la Puerta Espiritual es el más difícil, pero si ya llegaste hasta aquí, el resto no te dará problemas. Ya que estás aquí, empieza por visitar el santuario de la Puerta Espiritual, justo al norte de la puerta.",
+    "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de @peregrinaje#. Cuando hayas completado estas @peregrinaciones#, vuelve a hablar conmigo. El @peregrinaje# a la @Puerta Espiritual# es el más difícil, pero si ya llegaste hasta aquí, el resto no te dará problemas. Ya que estás aquí, empieza por visitar el santuario de la @Puerta Espiritual#, justo al norte de la puerta.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Ghostgate\"\r\nShowMap \"Koal Cave Entrance\"\r\nShowMap \"Fields of Kummu\""
   },
@@ -422,7 +422,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de peregrinaje. Cuando hayas completado estas peregrinaciones, vuelve a hablar conmigo. Debo advertirte: aunque la mayoría son sencillas, las peregrinaciones de la Puerta Espiritual y la del Hombre Rubicundo son más difíciles. Tal vez prefieras dejarlas para el final.",
+    "text": "Toma este libro, \"El camino del peregrino\". Describe dónde están los lugares de @peregrinaje#. Cuando hayas completado estas @peregrinaciones#, vuelve a hablar conmigo. Debo advertirte: aunque la mayoría son sencillas, las @peregrinaciones# de la @Puerta Espiritual# y la del Hombre Rubicundo son más difíciles. Tal vez prefieras dejarlas para el final.",
     "filters": [],
     "script_text": "Journal TT_SevenGraces 10\r\nPlayer->AddItem \"bk_PilgrimsPath\" 1\r\nShowMap \"Gnisis\"\r\nShowMap \"Vivec\"\r\nShowMap \"Ghostgate\"\r\nShowMap \"Koal Cave Entrance\"\r\nShowMap \"Fields of Kummu\""
   },
@@ -446,7 +446,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es costumbre que todo miembro del Templo haga las peregrinaciones de las Siete Gracias. Si quieres saber más, lee \"El camino del peregrino\".",
+    "text": "Es costumbre que todo miembro del @Templo# haga las @peregrinaciones# de las Siete Gracias. Si quieres saber más, lee \"El camino del peregrino\".",
     "filters": [
       {
         "index": 3,

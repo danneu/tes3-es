@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Otra vez huevo de kwama? Bueno, debería estar agradecido de que el Templo cuide de un viejo ermitaño como yo.",
+    "text": "¿Otra vez huevo de kwama? Bueno, debería estar agradecido de que el @Templo# cuide de un viejo ermitaño como yo.",
     "filters": [
       {
         "index": 0,
@@ -343,7 +343,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han expulsado del Templo.",
+    "text": "Te han expulsado del @Templo#.",
     "filters": [
       {
         "index": 0,
@@ -487,7 +487,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te di la comida y bebida que necesitas: cuatro huevos de kwama y cuatro botellas de mazte. Llévaselos a Sendus Sathis.",
+    "text": "Te di la comida y bebida que necesitas: cuatro huevos de kwama y cuatro botellas de @mazte#. Llévaselos a Sendus Sathis.",
     "filters": [
       {
         "index": 3,
@@ -523,7 +523,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lleva esta comida y bebida a Sendus Sathis. Es un ermitaño que vive en la Isla Shuran, entre Sheogorad y Vvardenfell. Toma un barco a Dagon Fel y de ahí ve hacia Rotheran. La Isla Shuran queda justo al oeste de Rotheran. Te marcaré esta fortaleza en el mapa.",
+    "text": "Lleva esta comida y bebida a Sendus Sathis. Es un ermitaño que vive en la Isla Shuran, entre Sheogorad y Vvardenfell. Toma un barco a @Dagon Fel# y de ahí ve hacia Rotheran. La Isla Shuran queda justo al oeste de Rotheran. Te marcaré esta fortaleza en el mapa.",
     "filters": [],
     "script_text": "Journal TT_SupplyMonk 10\r\nPlayer->AddItem Food_Kwama_Egg_01 4\r\nPlayer->AddItem Potion_Local_Brew_01 4\r\nShowMap \"Rotheran\""
   }

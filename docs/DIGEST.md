@@ -188,6 +188,7 @@ cites.
 - One marker rule for every layer: a marker sits in a spoken line or journal entry, with a `.top` row only for a form other than its id in some A to Z case; it opens its own game's topic in every supported load order, and no row clashes with a loaded layer's. `displayed.py` reports shown links per window topic set; core's `.mrk` waits behind a switch. (TOOL-0801)
 - PO1's expected links are the frozen commit's links by rule, recomputed under tmp/, plus the judge's verdicts in each layer's `links-verdicts.tsv`; the registry `layers/core/link-forms.tsv` gives each linked word its marker, a trailing DEL per extra topic; `links-expected` holds all of it to the tree. Scaffolding, deleted after C7. (TOOL-0803)
 - Player-sex verdict hashes, note pins and audience keep rows read a dialogue line's text as the game shows it, so a marker the engine parses is no edit; the pair table stays on raw text, since a twin follows its male line's markers. (TOOL-0804)
+- Before the flip, `place_markers` marks an expected link only where it stands exactly on a plain match of its topic and no topic of any layer's game matches over it; it proves each text's other plain matches unchanged. The rest waits for C7. (TOOL-0805)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 

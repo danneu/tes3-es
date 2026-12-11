@@ -43,12 +43,10 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 The owner approved moving every layer's links to markup
-(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 and C2 are in:
-the tooling (TOOL-0801; core's `.mrk` stays off) and PO1's expected
-links with the judged residue and the marker-form registry,
-`layers/core/link-forms.tsv` (TOOL-0803). Next is C3, core dialogue's
-display-neutral markers; a word that opens two topics takes the
-registry's DEL-variant marker.
+(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 to C3 are in
+(TOOL-0801, TOOL-0803, TOOL-0805; core's `.mrk` stays off). Next is C4,
+core journal markers. Mod layers still hold unmarked copies of marked
+core lines (679 in pfp, 769 in TD); C5 marks them.
 
 ### Vanilla engine support
 

@@ -2340,7 +2340,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tú pones el mineral de adamantio y pagas por mi trabajo, y yo te hago una armadura de adamantio a medida. Ya tienes mi lista de requisitos y precios de las armaduras. ¿Qué pieza de armadura te interesaba?",
+    "text": "Tú pones el @mineral de adamantio# y pagas por mi trabajo, y yo te hago una armadura de adamantio a medida. Ya tienes mi lista de requisitos y precios de las armaduras. ¿Qué pieza de armadura te interesaba?",
     "filters": [
       {
         "index": 0,
@@ -2376,7 +2376,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tú pones el mineral de adamantio y pagas mi trabajo, y yo te hago la armadura de adamantio a medida. Toma. Mandé imprimir una lista con los requisitos y los precios de cada pieza. Échale un vistazo y, si te interesa y tienes el mineral de adamantio y el oro, vuelve a hablar conmigo: anotamos el pedido y al día siguiente tendrás tu armadura nueva.",
+    "text": "Tú pones el @mineral de adamantio# y pagas mi trabajo, y yo te hago la armadura de adamantio a medida. Toma. Mandé imprimir una lista con los requisitos y los precios de cada pieza. Échale un vistazo y, si te interesa y tienes el @mineral de adamantio# y el oro, vuelve a hablar conmigo: anotamos el pedido y al día siguiente tendrás tu armadura nueva.",
     "filters": [],
     "script_text": "player->additem bk_custom_armor 1\r\nJournal MS_Armor_Crafter 1\r\ngoodbye"
   }

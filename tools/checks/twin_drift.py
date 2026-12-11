@@ -730,7 +730,7 @@ def voice_topics(files: Files) -> set[str]:
 
 Group = tuple[str, str, dict[str, list[str]]]
 Table = dict[tuple[str, str], dict[str, list[str]]]
-# The English of a frame's lines and the Spanish of the first, as stored,
+# The English of a frame's lines and the Spanish of the first as shown,
 # keyed by group key, variant and lower id: an id a mod reuses across
 # topics (TOOL-0787) is a different line in each, and one speaker may say
 # both in one group, so each line's English is kept (TOOL-0796).
@@ -749,8 +749,8 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
     With `slots` (a Frame), a group is a frame: its English is
     `slots.frame` of the line's, a line with none is left out, and its
     Spanish is `slots.mask` of the line's; `english` then gets each
-    line's English, which tells the frame's lines apart, and its stored
-    Spanish (Lines).
+    line's English, which tells the frame's lines apart, and its shown
+    Spanish (Lines), the text a keep row's variants hold.
 
     A line is grouped by the text the player sees (markers.shown), so twins
     that differ only by a link marker (a Topic twin's "@forastera#", a Voice
@@ -767,9 +767,9 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
             continue
         # A line translates what its recording says (tools/tree/said.py).
         en, es = " ".join(said_english(row).split()), row["es"].strip()
-        line_en, stored = en, es
         if "@" in es:  # a substring test first: few lines hold a marker
             es = markers.shown(es)
+        line_en, seen = en, es
         speaker = who.get(engine_fold(row["id"]), "")
         if not en or not es or bool(speaker) == speakerless:
             continue
@@ -794,7 +794,7 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
         if row["id"] not in ids:
             ids.append(row["id"])
         if slots is not None and english is not None:
-            english.setdefault((key, es, engine_fold(row["id"])), ([], stored))[0].append(line_en)
+            english.setdefault((key, es, engine_fold(row["id"])), ([], seen))[0].append(line_en)
     # The female twin of a speaker-sex copy is a speaker-sex copy too
     # (the chain Mm, MmF, Fm, FmF): its halves may differ by speaker.
     copies |= {i for i in twins if i[:-len(align.TWIN_SUFFIX)] in copies}

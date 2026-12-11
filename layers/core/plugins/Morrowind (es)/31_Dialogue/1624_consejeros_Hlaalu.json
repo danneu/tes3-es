@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estoy seguro de que puedes convencer a Dram Bero de que te respalde como adalid... si logras encontrarlo. Orvas Dren tiene a Nevena Ules y a Velanda Omani en el bolsillo. Quizá te convenga darte una vuelta por la Plantación Dren antes de hablar con ellas. Y luego está Yngling Medio-Troll.",
+    "text": "Estoy seguro de que puedes convencer a @Dram Bero# de que te respalde como adalid... si logras encontrarlo. @Orvas Dren# tiene a @Nevena Ules# y a @Velanda Omani# en el bolsillo. Quizá te convenga darte una vuelta por la Plantación Dren antes de hablar con ellas. Y luego está @Yngling Medio-Troll#.",
     "filters": [
       {
         "index": 3,
@@ -72,7 +72,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ve a Balmora, la ciudad principal de los Hlaalu. Creo que los consejeros se reúnen allí, en una casa grande con muchas habitaciones. Los Hlaalu son blandos y cobardes, astutos y codiciosos. Sus mercaderes son mentirosos y tramposos. Busca detrás de sus palabras las verdades que ocultan.",
+    "text": "Ve a @Balmora#, la ciudad principal de los Hlaalu. Creo que los consejeros se reúnen allí, en una casa grande con muchas habitaciones. Los Hlaalu son blandos y cobardes, astutos y codiciosos. Sus mercaderes son mentirosos y tramposos. Busca detrás de sus palabras las verdades que ocultan.",
     "filters": [
       {
         "index": 0,
@@ -108,7 +108,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Con quien deberías hablar es con Crassius Curio. Su mansión está en la Plaza Hlaalu de Vivec. De los consejeros Hlaalu, es el que más fácilmente escuchará tus peticiones, sean cuales sean.",
+    "text": "Con quien deberías hablar es con @Crassius Curio#. Su mansión está en la Plaza Hlaalu de @Vivec#. De los consejeros Hlaalu, es el que más fácilmente escuchará tus peticiones, sean cuales sean.",
     "filters": [
       {
         "index": 0,
@@ -155,7 +155,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Consigue unas monedas y vuelve a verme. Si no, tendré que denunciarte por intentar sobornar a un miembro de alto rango de la Casa Hlaalu.",
+    "text": "Consigue unas monedas y vuelve a verme. Si no, tendré que denunciarte por intentar sobornar a un miembro de alto rango de la @Casa Hlaalu#.",
     "filters": [
       {
         "index": 0,
@@ -227,7 +227,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Como te dije, Crassius Curio es el de mente más abierta de los consejeros Hlaalu, aunque un tanto excéntrico. Si te pierdes, consulta una edición reciente del Libro amarillo.",
+    "text": "Como te dije, @Crassius Curio# es el de mente más abierta de los consejeros Hlaalu, aunque un tanto excéntrico. Si te pierdes, consulta una edición reciente del Libro amarillo.",
     "filters": [
       {
         "index": 3,
@@ -263,7 +263,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Deberías consultar la edición reciente del Libro amarillo de la Gran Casa Hlaalu. En ella se enumeran los consejeros Hlaalu actuales y sus residencias.",
+    "text": "Deberías consultar la edición reciente del Libro amarillo de la Gran @Casa Hlaalu#. En ella se enumeran los consejeros Hlaalu actuales y sus residencias.",
     "filters": [
       {
         "index": 0,
@@ -299,7 +299,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro amarillo de la Gran Casa Hlaalu. Enumera a los consejeros Hlaalu actuales y sus residencias. Por una pequeña gratificación podría contarte más.",
+    "text": "Aquí tienes una edición reciente del Libro amarillo de la Gran @Casa Hlaalu#. Enumera a los consejeros Hlaalu actuales y sus residencias. Por una pequeña gratificación podría contarte más.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_YellowBook426\" 1\r\nJournal B6_HlaaluBook 1\r\nStartScript CouncilorTopicsHlaalu\r\nChoice \"La sobornas con 50 draques.\" 1 \"Olvídalo.\" 2"
   },
@@ -323,7 +323,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Deberías consultar la edición reciente del Libro amarillo de la Gran Casa Hlaalu. En ella se enumeran los consejeros Hlaalu actuales y sus residencias.",
+    "text": "Deberías consultar la edición reciente del Libro amarillo de la Gran @Casa Hlaalu#. En ella se enumeran los consejeros Hlaalu actuales y sus residencias.",
     "filters": [
       {
         "index": 0,
@@ -359,7 +359,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del Libro amarillo de la Gran Casa Hlaalu. Enumera a los consejeros Hlaalu actuales y sus residencias.",
+    "text": "Aquí tienes una edición reciente del Libro amarillo de la Gran @Casa Hlaalu#. Enumera a los consejeros Hlaalu actuales y sus residencias.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_YellowBook426\" 1\r\nJournal B6_HlaaluBook 1\r\nStartScript CouncilorTopicsHlaalu"
   }

@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ve a Ald'ruhn, la ciudad principal de los Redoran. Dicen que el consejo se reúne bajo el caparazón de un cangrejo emperador gigante. Los Redoran son orgullosos y altivos, famosos como grandes guerreros y grandes devotos del Tribunal. Como aman al Templo y a Vivec, no pueden quererte a ti. Los guerreros del Templo odian las profecías Nerevarine y te matarán si te ven. Ten cuidado.",
+    "text": "Ve a Ald'ruhn, la ciudad principal de los Redoran. Dicen que el consejo se reúne bajo el caparazón de un cangrejo emperador gigante. Los Redoran son orgullosos y altivos, famosos como grandes guerreros y grandes devotos del Tribunal. Como aman al @Templo# y a @Vivec#, no pueden quererte a ti. Los guerreros del @Templo# odian las profecías Nerevarine y te matarán si te ven. Ten cuidado.",
     "filters": [
       {
         "index": 0,
@@ -72,7 +72,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a un forastero deshonrar la Casa Redoran.",
+    "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a un @forastero# deshonrar la @Casa Redoran#.",
     "filters": [
       {
         "index": 0,
@@ -108,7 +108,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a una @forastera# deshonrar la Casa Redoran.",
+    "text": "Aunque pongas a los consejeros de tu parte, los vetaré. Antes muerto que ver a una @forastera# deshonrar la @Casa Redoran#.",
     "filters": [
       {
         "index": 0,
@@ -144,7 +144,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quizá si consultas la edición reciente del \"Libro rojo de la Gran Casa Redoran\", verás que ahí figuran los consejeros Redoran actuales y sus residencias.",
+    "text": "Quizá si consultas la edición reciente del \"Libro rojo de la Gran @Casa Redoran#\", verás que ahí figuran los consejeros Redoran actuales y sus residencias.",
     "filters": [
       {
         "index": 1,
@@ -180,7 +180,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Los consejeros Redoran están entre los dunmer más distinguidos y honorables de Morrowind. Toma. Quizá quieras hojear una edición reciente del \"Libro rojo de la Gran Casa Redoran\". Enumera a los consejeros Redoran actuales y sus residencias.",
+    "text": "Los consejeros Redoran están entre los @dunmer# más distinguidos y honorables de @Morrowind#. Toma. Quizá quieras hojear una edición reciente del \"Libro rojo de la Gran @Casa Redoran#\". Enumera a los consejeros Redoran actuales y sus residencias.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
   },
@@ -240,7 +240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Actualmente los consejeros Redoran somos yo, Athyn Sarethi, el archimaestro Bolvyn Venim, Garisa Llethri, Hlaren Ramoran, Brara Morvayn y Miner Arobar. ¿No conseguiste un \"Libro rojo de la Gran Casa Redoran\"?",
+    "text": "Actualmente los consejeros Redoran somos yo, Athyn Sarethi, el archimaestro @Bolvyn Venim#, @Garisa Llethri#, @Hlaren Ramoran#, @Brara Morvayn# y @Miner Arobar#. ¿No conseguiste un \"Libro rojo de la Gran @Casa Redoran#\"?",
     "filters": [
       {
         "index": 3,
@@ -276,7 +276,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ahora mismo los consejeros Redoran somos yo, Athyn Sarethi, el archimaestro Bolvyn Venim, Garisa Llethri, Hlaren Ramoran, Brara Morvayn y Miner Arobar. Por favor, toma esta copia del \"Libro rojo\". En ella figuran todos los consejeros y dónde residen ahora.",
+    "text": "Ahora mismo los consejeros Redoran somos yo, Athyn Sarethi, el archimaestro @Bolvyn Venim#, @Garisa Llethri#, @Hlaren Ramoran#, @Brara Morvayn# y @Miner Arobar#. Por favor, toma esta copia del \"Libro rojo\". En ella figuran todos los consejeros y dónde residen ahora.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
   },
@@ -300,7 +300,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Deberías consultar la edición reciente del \"Libro rojo de la Gran Casa Redoran\". Ahí figuran los consejeros Redoran actuales y sus residencias.",
+    "text": "Deberías consultar la edición reciente del \"Libro rojo de la Gran @Casa Redoran#\". Ahí figuran los consejeros Redoran actuales y sus residencias.",
     "filters": [
       {
         "index": 1,
@@ -336,7 +336,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Aquí tienes una edición reciente del \"Libro rojo de la Gran Casa Redoran\". Enumera a los consejeros Redoran actuales y sus residencias.",
+    "text": "Aquí tienes una edición reciente del \"Libro rojo de la Gran @Casa Redoran#\". Enumera a los consejeros Redoran actuales y sus residencias.",
     "filters": [],
     "script_text": "Player->AddItem \"bk_RedBook426\" 1\r\nJournal B5_RedoranBook 1"
   }

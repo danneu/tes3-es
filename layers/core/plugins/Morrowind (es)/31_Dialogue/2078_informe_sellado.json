@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Han roto el sello, %PCName. Le diré a Edryno Arethi que no vuelva a usarte de mensajero.",
+    "text": "Han roto el sello, %PCName. Le diré a @Edryno Arethi# que no vuelva a usarte de mensajero.",
     "filters": [
       {
         "index": 0,
@@ -108,7 +108,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien, bien. Ya puedes decirle a Edryno Arethi que lo entregaste.",
+    "text": "Bien, bien. Ya puedes decirle a @Edryno Arethi# que lo entregaste.",
     "filters": [
       {
         "index": 0,
@@ -144,7 +144,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bueno, gracias a Almalexia. Estoy harto de lidiar con todos los informes que me llegan.",
+    "text": "Bueno, gracias a @Almalexia#. Estoy harto de lidiar con todos los informes que me llegan.",
     "filters": [
       {
         "index": 0,
@@ -240,7 +240,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han expulsado. No puedo tratar negocios contigo hasta que logres expiar tus culpas.",
+    "text": "Te han expulsado. No puedo tratar negocios contigo hasta que logres @expiar# tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -312,7 +312,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Qué? ¿Me dices que Baren Alen está muerto? Es un duro golpe para la Casa Hlaalu. No sé qué clase de negocios podré darte ahora que ya no está.",
+    "text": "¿Qué? ¿Me dices que Baren Alen está muerto? Es un duro golpe para la @Casa Hlaalu#. No sé qué clase de negocios podré darte ahora que ya no está.",
     "filters": [
       {
         "index": 0,
@@ -431,7 +431,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Como te dije, entrega el informe sellado a Baren Alen en la Tesorería Hlaalu.",
+    "text": "Como te dije, entrega el informe sellado a Baren Alen en la @Tesorería Hlaalu#.",
     "filters": [
       {
         "index": 3,
@@ -467,7 +467,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lleva este informe sellado a Baren Alen, el funcionario de la Tesorería Hlaalu en Vivec.",
+    "text": "Lleva este informe sellado a Baren Alen, el funcionario de la @Tesorería Hlaalu# en @Vivec#.",
     "filters": [],
     "script_text": "Journal HH_BankCourier 10\r\nPlayer->AddItem \"bk_TreasuryReport\" 1"
   }

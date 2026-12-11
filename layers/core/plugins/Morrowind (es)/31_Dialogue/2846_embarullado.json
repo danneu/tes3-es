@@ -191,7 +191,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Ir contigo a Gnisis? ¿Un pez carnicero? ¡Ja! Mmm... tal vez debería seguirte. Así no te pierdo de vista.",
+    "text": "¿Ir contigo a @Gnisis#? ¿Un pez carnicero? ¡Ja! Mmm... tal vez debería seguirte. Así no te pierdo de vista.",
     "filters": [
       {
         "index": 0,
@@ -299,7 +299,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me cuesta concentrarme desde el mordisco de pez carnicero. Y también me cuesta controlarme. ¿Algún problema con eso? ¿Eh? ¿Y bien? Perdón... de veras necesito ayuda. ¿Tal vez puedas llevarme con un sanador? ¡Al diablo los sanadores! ¡No necesito ninguno! Esa Mehra Drora es sanadora, pero no me gusta cómo me mira. Todo Gnisis es igual. ¡No me mires!",
+    "text": "Me cuesta concentrarme desde el mordisco de pez carnicero. Y también me cuesta controlarme. ¿Algún problema con eso? ¿Eh? ¿Y bien? Perdón... de veras necesito ayuda. ¿Tal vez puedas llevarme con un sanador? ¡Al diablo los sanadores! ¡No necesito ninguno! Esa @Mehra Drora# es sanadora, pero no me gusta cómo me mira. Todo @Gnisis# es igual. ¡No me mires!",
     "filters": [],
     "script_text": "Journal \"MV_MonsterDisease\" 30\r\nChoice \"Quizás sería mejor que me siguieras hasta la sanadora de Gnisis. Creo que puede ayudarte.\" 1 \"Quizás pueda lanzar un hechizo para curar tu enfermedad.\" 2 \"Lo siento, no hay nada que pueda hacer para ayudarte.\" 3"
   }

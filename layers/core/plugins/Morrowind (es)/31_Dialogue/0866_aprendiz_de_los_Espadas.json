@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te asciendo al rango de aprendiz, con efecto inmediato. Y aquí tienes un pequeño regalo: dos pergaminos de hechizo. La intervención divina te devolverá al santuario imperial más cercano, y la intervención de Almsivi, al Templo más cercano. Vienen bien para una huida rápida. No, no, %PCName. No me des las gracias. Haces un trabajo excelente. Ahora lárgate de aquí y déjame leer.",
+    "text": "Te asciendo al rango de aprendiz, con efecto inmediato. Y aquí tienes un pequeño regalo: dos pergaminos de hechizo. La intervención divina te devolverá al santuario @imperial# más cercano, y la intervención de Almsivi, al @Templo# más cercano. Vienen bien para una huida rápida. No, no, %PCName. No me des las gracias. Haces un trabajo excelente. Ahora lárgate de aquí y déjame leer.",
     "filters": [],
     "script_text": "Player->AddItem, \"sc_divineintervention\", 1\r\nPlayer->AddItem, \"sc_almsiviintervention\", 1\r\nJournal A1_4_MuzgobInformant 55"
   }

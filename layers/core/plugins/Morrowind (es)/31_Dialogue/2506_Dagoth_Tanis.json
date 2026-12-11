@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me dijeron que te expulsaron, %PCName. Tienes que expiar tus culpas.",
+    "text": "Me dijeron que te expulsaron, %PCName. Tienes que @expiar# tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien. Es una lástima que Irer Nervion muriera, pero Dagoth Tanis está muerto y has devuelto su anillo del antepasado. ¿Tienes un anillo del antepasado propio? Aunque eres forastero, te daré uno de los anillos de antepasado de mi familia. Que Almalexia se apiade de ti y de tus antepasados.",
+    "text": "Bien. Es una lástima que Irer Nervion muriera, pero Dagoth Tanis está muerto y has devuelto su anillo del antepasado. ¿Tienes un anillo del antepasado propio? Aunque eres @forastero#, te daré uno de los anillos de antepasado de mi familia. Que @Almalexia# se apiade de ti y de tus antepasados.",
     "filters": [
       {
         "index": 0,
@@ -155,7 +155,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bien. Es una lástima que Irer Nervion muriera, pero Dagoth Tanis está muerto y has devuelto su anillo del antepasado. ¿Tienes un anillo del antepasado propio? Aunque eres @forastera#, te daré uno de los anillos de antepasado de mi familia. Que Almalexia se apiade de ti y de tus antepasados.",
+    "text": "Bien. Es una lástima que Irer Nervion muriera, pero Dagoth Tanis está muerto y has devuelto su anillo del antepasado. ¿Tienes un anillo del antepasado propio? Aunque eres @forastera#, te daré uno de los anillos de antepasado de mi familia. Que @Almalexia# se apiade de ti y de tus antepasados.",
     "filters": [
       {
         "index": 0,
@@ -321,7 +321,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La fortaleza de Falasmaryon queda justo al noreste de Maar Gan, al otro lado del Foyada Bani-Dad. Al foyada se entra por el este de Maar Gan. Ve allí y mata a Dagoth Tanis. Enviamos a Falasmaryon al Boyante Armiger Irer Nervion, pero no ha vuelto. Si murió, trae su anillo del antepasado para que yo se lo devuelva a su familia.",
+    "text": "La fortaleza de Falasmaryon queda justo al noreste de @Maar Gan#, al otro lado del Foyada Bani-Dad. Al foyada se entra por el este de @Maar Gan#. Ve allí y mata a Dagoth Tanis. Enviamos a Falasmaryon al Boyante Armiger Irer Nervion, pero no ha vuelto. Si murió, trae su anillo del antepasado para que yo se lo devuelva a su familia.",
     "filters": [],
     "script_text": "ShowMap \"Falasmaryon\"\r\nJournal HR_DagothTanis 10"
   }

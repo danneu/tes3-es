@@ -133,7 +133,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Ropas nuevas? ¿Qué ropas nuevas? Ah, sí, quería una falda de piel de khajiita. ¿Me escuchas? Sí, presta atención. Una falda de piel de khajiita. Dile a Felisa que ya tengo una, gracias.",
+    "text": "¿Ropas nuevas? ¿Qué ropas nuevas? Ah, sí, quería una falda de piel de @khajiita#. ¿Me escuchas? Sí, presta atención. Una falda de piel de @khajiita#. Dile a Felisa que ya tengo una, gracias.",
     "filters": [
       {
         "index": 3,
@@ -396,7 +396,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ya te di la falda. Entrégasela a la maestra Therana en Tel Branora. Tienes que dársela en persona, no dejarla en cualquier parte de Tel Branora.",
+    "text": "Ya te di la falda. Entrégasela a la maestra Therana en @Tel Branora#. Tienes que dársela en persona, no dejarla en cualquier parte de @Tel Branora#.",
     "filters": [
       {
         "index": 3,
@@ -432,7 +432,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Toma esta falda y llévasela a la maestra Therana. Vive en Tel Branora y a veces puede ser... excéntrica. Llévate estos pergaminos de intervención de ALMSIVI. No dudes en usarlos si Therana se pone... difícil.",
+    "text": "Toma esta falda y llévasela a la maestra Therana. Vive en @Tel Branora# y a veces puede ser... excéntrica. Llévate estos pergaminos de intervención de ALMSIVI. No dudes en usarlos si @Therana# se pone... difícil.",
     "filters": [],
     "script_text": "Journal HT_TheranaClothes 10\r\nPlayer->AddItem \"therana's skirt\" 1\r\nPlayer->AddItem \"sc_almsiviintervention\" 2\r\nShowMap \"Tel Branora\""
   }

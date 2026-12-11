@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ya ejecutaste este mandato, %PCName.",
+    "text": "Ya ejecutaste este @mandato#, %PCName.",
     "filters": [
       {
         "index": 3,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿¡Odaishah Yasalmibaal ha muerto a tus manos!? Todavía no te había entregado el contrato correspondiente... No es sano adelantarse a la Morag Tong. Aun así, el crédito es tuyo por ley y tradición.",
+    "text": "¿¡Odaishah Yasalmibaal ha muerto a tus manos!? Todavía no te había entregado el @contrato# correspondiente... No es sano adelantarse a la @Morag Tong#. Aun así, el crédito es tuyo por ley y tradición.",
     "filters": [
       {
         "index": 0,
@@ -144,7 +144,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me dicen que Odaishah Yasalmibaal está muerto. Bien. Aquí tienes tu pago por este mandato.",
+    "text": "Me dicen que Odaishah Yasalmibaal está muerto. Bien. Aquí tienes tu pago por este @mandato#.",
     "filters": [
       {
         "index": 3,
@@ -180,7 +180,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me dicen que Odaishah Yasalmibaal está muerto. Bien. Aquí tienes tu pago por este mandato.",
+    "text": "Me dicen que Odaishah Yasalmibaal está muerto. Bien. Aquí tienes tu pago por este @mandato#.",
     "filters": [
       {
         "index": 3,
@@ -216,7 +216,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ya te di este mandato, %PCName.",
+    "text": "Ya te di este @mandato#, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -263,7 +263,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ya te di este mandato, %PCName. Como sabes, los mandatos solo se expiden una vez. Tu documento oficial te exonerará de tus actos cuando te encaren las autoridades, así que guárdalo bien. Si lo has perdido, tendrás que cumplir el castigo por tus crímenes. Puede salir caro... muy caro. Pero los miembros de la %Faction deben tener una reputación intachable.",
+    "text": "Ya te di este @mandato#, %PCName. Como sabes, los mandatos solo se expiden una vez. Tu documento oficial te exonerará de tus actos cuando te encaren las autoridades, así que guárdalo bien. Si lo has perdido, tendrás que cumplir el castigo por tus crímenes. Puede salir caro... muy caro. Pero los miembros de la %Faction deben tener una reputación intachable.",
     "filters": [
       {
         "index": 0,
@@ -310,7 +310,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Un noble de la Casa Telvanni expidió un mandato honorable contra el ashlander Odaishah Yasalmibaal. Será más difícil dar con él que matarlo. Toma un barco de Sadrith Mora a Tel Aruhn. Nada hacia el suroeste hasta llegar a la costa. Odaishah levantó la yurta justo en la costa, cerca de la punta de una pequeña península.",
+    "text": "Un noble de la @Casa Telvanni# expidió un @mandato# honorable contra el ashlander Odaishah Yasalmibaal. Será más difícil dar con él que matarlo. Toma un barco de @Sadrith Mora# a Tel Aruhn. Nada hacia el suroeste hasta llegar a la costa. Odaishah levantó la yurta justo en la costa, cerca de la punta de una pequeña península.",
     "filters": [],
     "script_text": "Journal MT_WritYasalmibaal 10\r\nPlayer->AddItem \"writ_yasalmibaal\" 1"
   }

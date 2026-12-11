@@ -169,7 +169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Es un hechizo bastante complicado. [Aryon te enseña un hechizo de curar plaga sobre un objetivo.] Ya deberías entender el principio. Verás que este hechizo es mucho más eficiente que la mayoría. Si quieres, también puedes comprarle pergaminos de curar plaga al cacique Abelmawia en Gnisis.",
+    "text": "Es un hechizo bastante complicado. [Aryon te enseña un hechizo de @curar plaga# sobre un objetivo.] Ya deberías entender el principio. Verás que este hechizo es mucho más eficiente que la mayoría. Si quieres, también puedes comprarle pergaminos de @curar plaga# al @cacique Abelmawia# en @Gnisis#.",
     "filters": [
       {
         "index": 0,
@@ -205,7 +205,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Entonces supongo que ya sabes lanzar este hechizo. Si no, habla con el cacique Abelmawia en Gnisis. Vende pergaminos de curar plaga.",
+    "text": "Entonces supongo que ya sabes lanzar este hechizo. Si no, habla con el @cacique Abelmawia# en @Gnisis#. Vende pergaminos de @curar plaga#.",
     "filters": [
       {
         "index": 0,
@@ -241,7 +241,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Esta mina queda justo al oeste de mi torre, aquí en Tel Vos, a unos cuantos minutos. También hay un atajo si vas por la mazmorra. La reina kwama de ahí tiene la enfermedad de plaga. Si quieres, puedo enseñarte un hechizo de curar plaga para que se lo lances a la reina.",
+    "text": "Esta mina queda justo al oeste de mi torre, aquí en Tel Vos, a unos cuantos minutos. También hay un atajo si vas por la mazmorra. La reina kwama de ahí tiene la enfermedad de plaga. Si quieres, puedo enseñarte un hechizo de @curar plaga# para que se lo lances a la reina.",
     "filters": [],
     "script_text": "Journal HT_MineCure 10\r\nChoice \"Sí, enséñame el hechizo.\" 1 \"Olvídalo.\" 2"
   },

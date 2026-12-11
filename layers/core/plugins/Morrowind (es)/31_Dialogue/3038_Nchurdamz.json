@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te expulsaron del Gremio de Luchadores. Mientras no logres expiar tus culpas, no puedo hablar contigo de este contrato.",
+    "text": "Te expulsaron del @Gremio de Luchadores#. Mientras no logres @expiar# tus culpas, no puedo hablar contigo de este contrato.",
     "filters": [
       {
         "index": 0,
@@ -205,7 +205,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Ve a Nchurdamz, una ruina dwemer muy al sur de Sadrith Mora, y habla con Larienna Macrina. Ayúdala a acabar con los nigromantes de allí y luego ven a informarme. Te marcaré el lugar en el mapa.",
+    "text": "Ve a Nchurdamz, una ruina dwemer muy al sur de @Sadrith Mora#, y habla con Larienna Macrina. Ayúdala a acabar con los nigromantes de allí y luego ven a informarme. Te marcaré el lugar en el mapa.",
     "filters": [],
     "script_text": "Journal FG_Nchurdamz 10\r\nShowMap Nchurdamz\r\n\"Larienna Macrina\"->Enable\r\ndaedroth_fg_nchur->Enable"
   }

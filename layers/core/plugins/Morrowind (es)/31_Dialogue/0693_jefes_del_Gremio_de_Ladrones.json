@@ -25,7 +25,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te expulsaron, %PCName. Debes expiar tus culpas antes de que pueda discutir contigo asuntos del Gremio.",
+    "text": "Te expulsaron, %PCName. Debes @expiar# tus culpas antes de que pueda discutir contigo asuntos del Gremio.",
     "filters": [
       {
         "index": 0,
@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Los jefes menores del gremio están muertos, pero el ladrón maestro sigue vivo.",
+    "text": "Los jefes menores del gremio están muertos, pero el @ladrón maestro# sigue vivo.",
     "filters": [
       {
         "index": 3,
@@ -97,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "¿Qué? ¿Ya mataste a los jefes del Gremio de Ladrones? Te mereces el rango de %NextPCRank aún más de lo que pensaba. Felicidades, %PCName, te nombro mi segundo al mando. Ahora tenemos que ocuparnos del propio ladrón maestro.",
+    "text": "¿Qué? ¿Ya mataste a los jefes del Gremio de Ladrones? Te mereces el rango de %NextPCRank aún más de lo que pensaba. Felicidades, %PCName, te nombro mi segundo al mando. Ahora tenemos que ocuparnos del propio @ladrón maestro#.",
     "filters": [
       {
         "index": 0,
@@ -177,7 +177,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "¿Qué? ¿Ya mataste a los jefes del Gremio de Ladrones? Te mereces el rango de %NextPCRank aún más de lo que pensaba. Felicidades, %PCName, te nombro mi segunda al mando. Ahora tenemos que ocuparnos del propio ladrón maestro.",
+    "text": "¿Qué? ¿Ya mataste a los jefes del Gremio de Ladrones? Te mereces el rango de %NextPCRank aún más de lo que pensaba. Felicidades, %PCName, te nombro mi segunda al mando. Ahora tenemos que ocuparnos del propio @ladrón maestro#.",
     "filters": [
       {
         "index": 0,
@@ -257,7 +257,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Buen trabajo, %PCName. Te nombro mi segundo al mando. Ahora nuestros aliados quieren que nos ocupemos del propio ladrón maestro.",
+    "text": "Buen trabajo, %PCName. Te nombro mi segundo al mando. Ahora nuestros @aliados# quieren que nos ocupemos del propio @ladrón maestro#.",
     "filters": [
       {
         "index": 0,
@@ -337,7 +337,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Buen trabajo, %PCName. Te nombro mi segunda al mando. Ahora nuestros aliados quieren que nos ocupemos del propio ladrón maestro.",
+    "text": "Buen trabajo, %PCName. Te nombro mi segunda al mando. Ahora nuestros @aliados# quieren que nos ocupemos del propio @ladrón maestro#.",
     "filters": [
       {
         "index": 0,
@@ -417,7 +417,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "Como te dije, en Sadrith Mora, mata a Helende en el Club de la Sucia Muriel. Mata a los demás ladrones de ahí si quieres. En Balmora, el Gremio de Ladrones es la taberna del Muro Sur. Mata a Habasi, la khajiita. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando termines tu trabajo, ven a verme.",
+    "text": "Como te dije, en @Sadrith Mora#, mata a Helende en el Club de la Sucia Muriel. Mata a los demás ladrones de ahí si quieres. En @Balmora#, el @Gremio de Ladrones# es la taberna del @Muro Sur#. Mata a Habasi, la @khajiita#. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando termines tu trabajo, ven a verme.",
     "filters": [
       {
         "index": 0,
@@ -453,7 +453,7 @@
     "speaker_cell": "",
     "player_faction": "Fighters Guild",
     "sound_path": "",
-    "text": "En Sadrith Mora, mata a Helende en el Club de la Sucia Muriel. Puedes matar a cualquier otro ladrón que encuentres ahí. En Balmora, el Gremio de Ladrones está en la taberna del Muro Sur: mata a Habasi, la khajiita. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando los jefes del Gremio de Ladrones estén muertos, vuelve a hablar conmigo. Aquí tienes algo de oro para arreglarte con los guardias.",
+    "text": "En @Sadrith Mora#, mata a Helende en el Club de la Sucia Muriel. Puedes matar a cualquier otro ladrón que encuentres ahí. En @Balmora#, el @Gremio de Ladrones# está en la taberna del @Muro Sur#: mata a Habasi, la @khajiita#. Después ve a la Rata en el Puchero, en Ald'ruhn, y mata a Aengoth. Cuando los jefes del Gremio de Ladrones estén muertos, vuelve a hablar conmigo. Aquí tienes algo de oro para arreglarte con los guardias.",
     "filters": [],
     "script_text": "Player->AddItem Gold_001 5000\r\n;note: change gold amount when price for paying off murder is known\r\nJournal FG_KillBosses 10"
   }

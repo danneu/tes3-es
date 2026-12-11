@@ -975,6 +975,17 @@ class FormatTwinTests(unittest.TestCase):
             {'¿Has encontrado una copia de "El fuego y la fe"?': ["1"],
              '¿Encontraste un ejemplar de "El fuego y la fe"?': ["2", "3"]}))])
 
+    def test_a_variant_reads_as_shown_so_a_marker_leaves_its_keep_row_current(self) -> None:
+        """Intent: a format group's variants are the shown Spanish, as every group's are.
+        Why it exists: C3 marked "Morag Tong" in a kept format group, and the raw
+        variants no longer matched the twins-keep row (TOOL-0804's reasoning).
+        Scenario: two format twins, one with a marker, that differ in words."""
+        found = self.groups(
+            row("1", "Guards?", "¿Los @guardias#?") + row("2", "guards!", "¡Guardias!"),
+            {"1": "tienius", "2": "tienius"})
+        self.assertEqual([sorted(group[2]) for _kind, group in found],
+                         [["¡Guardias!", "¿Los guardias?"]])
+
     def test_spanish_that_differs_in_format_only_agrees(self) -> None:
         # The Spanish may follow its English's punctuation.
         found = self.groups(

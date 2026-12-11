@@ -2851,3 +2851,11 @@ Rule: a player-sex verdict's hash (`tools/checks/player_sex_review.py#review_has
 Why: a verdict judges words, and a marker is not a word (PO2 of docs/plans/impl/261210-2200-core-markup-links.md). C3's markers staled about 10,000 rows whose words had not moved. A one-time migration rewrote only rows current for their raw text.
 
 Rejected: refreshing the raw hashes in every marker commit (about 10,000 rows of churn each time, C3 to C7).
+
+## TOOL-0805. Pre-flip markers land only where plain matching shows the same link alone (2026-12-11)
+
+Rule: `tools/links/place_markers.py` marks an expected link (TOOL-0803) before the flip only where it stands exactly on a plain match of its topic and no other topic of any layer's game matches over it. It proves each placement on its text: the plain matches outside the markers are unchanged. A span-changing link (D2), a link to another topic than the plain match's, or a shared span waits for C7. Scaffolding, deleted with TOOL-0803's tools after C7.
+
+Why: PO2. Such a match is a one-topic group in every window (tools/links/displayed.py#groups), and so is its marker, so every window shows the same link. C3's proof: core's `displayed` report is byte-identical before and after.
+
+Rejected: marking every expected link now (a window holding "nerevar" but not "nerevarine" would lose its link); checking core's game alone (a mod topic can overlap a core line).

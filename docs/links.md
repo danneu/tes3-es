@@ -530,6 +530,12 @@ links (`tools/links/expected.py#registry` holds the rule); a plain form of
 its own topic id needs no row. Columns: `form` (the shown word, exact
 case), `dels` (the DEL count), `target` (the topic it opens).
 
+Before the flip, `python3 -m tools.links.place_markers --layer <id>` writes
+a layer's expected links into its plugin files as markers where plain matching already shows the same
+link alone: on exactly a plain match of the link's topic, with no other
+topic of any layer's game matching over it (TOOL-0805). Every window then
+shows what it showed (PO2). The other links wait for the flip.
+
 The `links-expected` check (docs/checks.md#links-expected) merges both
 parts per layer and holds them to the tree, and every link to the
 registry.

@@ -61,7 +61,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No puedo hablar contigo de esto hasta que logres expiar tus culpas.",
+    "text": "No puedo hablar contigo de esto hasta que logres @expiar# tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -263,7 +263,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No solemos hacer negocios con el Gremio de Magos, pero Tusamircil quiere la fórmula de una poción de disipar magia. Todos dicen que la mejor alquimista de la ciudad es Anis Seloth. Yo empezaría por buscar la fórmula allí. Cuando la encuentres, llévasela directamente a Tusamircil, al Pabellón del Carcayú.",
+    "text": "No solemos hacer negocios con el @Gremio de Magos#, pero Tusamircil quiere la fórmula de una poción de disipar magia. Todos dicen que la mejor alquimista de la ciudad es Anis Seloth. Yo empezaría por buscar la fórmula allí. Cuando la encuentres, llévasela directamente a Tusamircil, al Pabellón del Carcayú.",
     "filters": [],
     "script_text": "Journal TG_CookbookAlchemy 10\r\nShowMap \"Wolverine Hall\"\r\n\"crate_01_anis seloth\"->AddItem \"bk_dispelrecipe_tgca\" 1"
   },
