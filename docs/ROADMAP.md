@@ -78,7 +78,7 @@ Dialogue and books. Subjective; work by quest or topic in reviewed batches.
       (DEC-0049), prose term divergences (DEC-0214), Bloodmoon
       journal titles
 - [x] Morrowind main quest, faction and side quests, generic topics
-      (DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0058, DEC-0059, DEC-0060, DEC-0062, DEC-0063, DEC-0064, DEC-0065, DEC-0066, DEC-0067, DEC-0068, DEC-0071, DEC-0072, DEC-0073, DEC-0074)
+      (DEC-0051, DEC-0052, DEC-0053, DEC-0054, DEC-0055, DEC-0056, DEC-0058, DEC-0059, DEC-0060, DEC-0062, DEC-0063, DEC-0065, DEC-0066, DEC-0067, DEC-0068, DEC-0071, DEC-0072, DEC-0073, DEC-0074)
 - [x] Tribunal (DEC-0075, DEC-0076, DEC-0077, DEC-0078) and Bloodmoon (DEC-0086,
       DEC-0109, DEC-0128, DEC-0129, DEC-0133,
       DEC-0135 for the opening; git holds the run entries)
