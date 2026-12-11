@@ -2244,7 +2244,7 @@ def needed_below(layer: str) -> dict[str, Below]:
             print(f"linkmap: computing {child}'s game here: {found}", file=sys.stderr)
             try:
                 _found, manifest, _own = mod_problems(child)
-            except generate.GenerateError as error:
+            except generate.MissingBuild as error:
                 # Judging the rows without that game could delete a row it
                 # needs (`prune`), so the check stops (TOOL-0798).
                 raise MissingGame(

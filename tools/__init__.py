@@ -2,6 +2,7 @@
 import gc
 import importlib.machinery as _machinery
 import os
+import sys as _sys
 
 # A check that `just check` runs is a short-lived process that builds one
 # large heap of records and exits; the cyclic collector only walks that
@@ -37,6 +38,24 @@ def _note(path: str) -> None:
 
 
 _note(__file__)
+# This module's code object. Python read this file before `_note` could
+# stat it, so the stat alone cannot say it describes the bytes that run:
+# the file's bytes, read after that stat, must compile to this code, or
+# its stat holds None (tools/build/record.py#imported_stats).
+_CODE = _sys._getframe(0).f_code
+
+
+def _ran_as_noted() -> None:
+    try:
+        with open(__file__, 'rb') as handle:
+            same = compile(handle.read(), __file__, 'exec', dont_inherit=True) == _CODE
+    except (OSError, SyntaxError, ValueError):
+        same = False
+    if not same:
+        LOADED[os.path.abspath(__file__)] = None
+
+
+_ran_as_noted()
 _path_stats = _machinery.SourceFileLoader.path_stats
 
 

@@ -169,6 +169,11 @@ class GenerateError(ValueError):
     """Why the plugin cannot be generated, one line per record."""
 
 
+class MissingBuild(GenerateError):
+    """A built product of the layer is absent: the layer was never built
+    (tools/links/linkmap.py#needed_below says so in one line)."""
+
+
 # Refusal reasons the generator gives in more than one place; the rest are
 # written where they are raised (renames.py gives the lookups' own).
 NEW_STRING = 'own Spanish needed: no core partner'
@@ -2166,7 +2171,7 @@ def record_list(layout: Tree, layer: str, path: Path, world: bool = True) -> lis
     store takes it (tools/tree/shared.py#signature): the first read of the
     file, and any read after it changed, is traced as before."""
     if not path.is_file():
-        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
     where = os.path.abspath(path)
     key = (where, world, tracer())
     lists = _LISTS if mod_source.HELD_LISTS is None else mod_source.HELD_LISTS
@@ -2261,7 +2266,7 @@ def read_refused(layout: Tree, layer: str) -> dict[str, str]:
         return {}
     path = refusal_report(layout, layer)
     if not path.is_file():
-        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
     out: dict[str, str] = {}
     for line in path.read_text(encoding='utf-8').splitlines():
         if line and not line.startswith('#'):
@@ -2279,7 +2284,7 @@ def strings_report(layout: Tree, layer: str) -> Path:
 def read_strings(layout: Tree, layer: str) -> list[dict[str, Any]]:
     path = strings_report(layout, layer)
     if not path.is_file():
-        raise GenerateError(f'{path.relative_to(layout.root)} is missing; run the build first')
+        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
     data = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(data, list):
         raise GenerateError(f'{path}: not a list')

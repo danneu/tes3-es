@@ -388,6 +388,9 @@ class Sealer:
         # A file's or folder's own start, by its absolute path, where the
         # seal knows when it was first read or listed (`seal_check`).
         self.since: dict[str, int] = {}
+        # An imported file's stat before its import (`imported_stats`): it
+        # must still be exactly that.
+        self.loaded: dict[str, tuple[int, int, int, int]] = {}
 
     def shown(self, path: str) -> str:
         return shown(self.root, path)
@@ -422,7 +425,11 @@ class Sealer:
             if self.vanished(path):
                 self.fail(f'{self.shown(path)} went missing during the chain')
             return None, None
-        if st.st_ctime_ns >= self.since.get(path, self.started):
+        held = self.loaded.get(path)
+        if held is not None:
+            if (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns) != held:
+                self.fail(f'{self.shown(path)} changed during the chain')
+        elif st.st_ctime_ns >= self.since.get(path, self.started):
             self.fail(f'{self.shown(path)} changed during the chain')
         sig = steady(st, self.now)
         key = self.shown(path)
@@ -657,7 +664,8 @@ class Sealer:
 
 def seal(layout: Tree, layer: str, folders: list[Path], started: int,
          kind: str = RECORDS, since: dict[str, int] | None = None,
-         written: str | None = None) -> Record:
+         written: str | None = None,
+         loaded: dict[str, tuple[int, int, int, int]] | None = None) -> Record:
     """Write the record of the `kind` chain whose traces are in `folders`
     and that began at `started`, and return it; its 'problem' says why it
     cannot vouch, if it cannot."""
@@ -670,6 +678,7 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     sealer = Sealer(layout, name, Traces(folders, started), started,
                     None if kind == BELOW else reusable(layout, name, kind), kind)
     sealer.since = since or {}
+    sealer.loaded = loaded or {}
     out: Record = {'version': VERSION, 'kind': kind, 'layer': name, 'started_ns': started,
                    'problem': None}
     try:
@@ -748,16 +757,16 @@ def seal_check(layout: Tree, layer: str, written: str) -> Record | None:
     return sealed_now
 
 
-def imported_since() -> dict[str, int]:
-    """Each source file this process imported from, held from just after
-    the stat `tools/__init__.py` took before Python read it (`tools.LOADED`;
-    a forked check inherits its loader's): a file with that same change
-    time now is the file the process ran, though no trace saw it read
-    (`tools/__init__.py` itself loads before any recorder). A file loaded
-    twice under different stats is held from the trace's start, as
-    before (TOOL-0799)."""
+def imported_stats() -> dict[str, tuple[int, int, int, int]]:
+    """Each source file this process imported from, with the stat
+    `tools/__init__.py` took before Python read it (`tools.LOADED`; a forked
+    check inherits its loader's). No trace sees such a file read before
+    the recorder goes in (`tools/__init__.py` itself), so the seal holds
+    it to that whole stat instead of a read time (`Sealer.file`). A file
+    loaded under two stats, or whose stat may not describe the code that
+    ran, has none (TOOL-0799)."""
     import tools
-    return {path: stamp[3] + 1 for path, stamp in tools.LOADED.items() if stamp is not None}
+    return {path: stamp for path, stamp in tools.LOADED.items() if stamp is not None}
 
 
 def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder,
@@ -785,11 +794,10 @@ def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder
                 since[path] = min(since.get(path, stamp + offset - SINCE_NS),
                                   stamp + offset - SINCE_NS)
         trace.save(str(folder), rec)
-    since.update(imported_since())
     for pid in starts | {str(own['pid'])}:
         trace.start(str(folder), int(pid))
     try:
-        return seal(layout, layer, [folder], started, BELOW, since, written)
+        return seal(layout, layer, [folder], started, BELOW, since, written, imported_stats())
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 

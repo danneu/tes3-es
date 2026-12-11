@@ -106,6 +106,19 @@ class BelowFileTests(unittest.TestCase):
             else:
                 self.assertIn('input.txt changed during', str(found))
 
+    def test_the_tools_package_keeps_its_stat_only_for_the_code_that_runs(self) -> None:
+        # TOOL-0799: Python reads `tools/__init__.py` before it can stat
+        # itself, so its stat counts only while its bytes compile to the
+        # code running.
+        import tools
+        where = os.path.abspath(tools.__file__)
+        self.assertIsNotNone(tools.LOADED[where])
+        with mock.patch.dict(tools.LOADED), \
+                mock.patch.object(tools, '_CODE', compile('X = 1', 'other', 'exec')):
+            tools._ran_as_noted()
+            self.assertIsNone(tools.LOADED[where])
+        self.assertIsNotNone(tools.LOADED[where])
+
     def test_a_file_rewritten_after_its_seal_cannot_vouch(self) -> None:
         with self.traced():
             L.write_below('mod', BELOW)
@@ -159,12 +172,20 @@ class BelowFileTests(unittest.TestCase):
         from tools.mods import generate
 
         def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
-            raise generate.GenerateError('tmp/mod/M2.placed.json is missing; run the build first')
+            generate.read_placed(self.tree, layer, world=False)  # never built here
+            raise AssertionError('unreachable')
+
+        def broken(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+            raise generate.GenerateError('tmp/mod/M2.strings.json: not a list')
         with mock.patch.object(L, 'descendants', lambda layer: ['mod']), \
-                mock.patch.object(L, 'mod_problems', problems), \
                 contextlib.redirect_stderr(io.StringIO()):
-            with self.assertRaisesRegex(L.MissingGame, r"core's check reads mod's game, whose "
-                                        r"build is missing .*`just check-quick mod`"):
+            with mock.patch.object(L, 'mod_problems', problems), \
+                    self.assertRaisesRegex(L.MissingGame, r"core's check reads mod's game, whose "
+                                           r"build is missing .*`just check-quick mod`"):
+                L.needed_below('core')
+            # A product that is there but broken keeps its own diagnosis.
+            with mock.patch.object(L, 'mod_problems', broken), \
+                    self.assertRaisesRegex(generate.GenerateError, 'not a list'):
                 L.needed_below('core')
         err = io.StringIO()
         with mock.patch.object(L, 'run_main', side_effect=L.MissingGame('why')), \
