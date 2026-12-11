@@ -2,11 +2,16 @@
 only where plain matching already shows the same link alone (PO2)."""
 import json
 import os
+import shutil
 import tempfile
 import unittest
+from pathlib import Path
+from typing import Any
+from unittest import mock
 
 from tools.links import expected as ex
 from tools.links import place_markers as pm
+from tools.mods import generate, store
 from tools.tree import protect
 
 TRIE = protect.build_trie(['casa', 'gran casa', 'forastero', 'nerevar', 'nerevarine', 'Mara'])
@@ -50,6 +55,15 @@ class PlaceTest(unittest.TestCase):
         out = self.placed('Mi casa.', link(3, 'casa', 'casa'), forms=forms)
         self.assertEqual((out.text, out.rows), ('Mi @casa\x7f#.', {'casa*': 'casa'}))
 
+    def test_a_markup_topic_s_name_is_no_plain_match_so_it_waits(self) -> None:
+        """Intent: a topic its game seeds by a `.mrk` keyword is never marked pre-flip.
+        Why it exists: C5's first TR run marked TR journal words ("consejo") that
+        plain matching never linked, and TR's displayed report changed.
+        Scenario: "consejo" is keyed by a keyword no text holds."""
+        trie = protect.build_trie(['casa', 'consejo'], {'consejo': 'zz consejo zz'})
+        out = pm.place('Mi consejo.', [link(3, 'consejo', 'consejo')], trie, {}, set())
+        self.assertEqual((out.text, dict(out.skipped)), ('Mi consejo.', {pm.SPAN: 1}))
+
     def test_raw_positions_skip_the_markers(self) -> None:
         shown = ex.render('Un @forastera# y casa.')
         self.assertEqual([pm.raw_at(shown, p) for p in (0, 3, 13, 15)], [0, None, 15, 17])
@@ -72,6 +86,102 @@ class JournalPlacesTest(unittest.TestCase):
             json.dump(journal, out)
         places = pm.live_places([path], ex.JOURNAL)
         self.assertEqual(places, {(ex.JOURNAL, '2', 'ms_casa'): (path, 2)})
+
+
+class StoreTest(unittest.TestCase):
+    """A generated mod layer is marked in its store (`in_store`)."""
+
+    def run_store(self, store_text: str, built_text: str
+                  ) -> tuple[tuple[int, pm.Writes] | str, pm.Placed, Path]:
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home)
+        path = home / 'Dialogue.json'
+        topic: dict[str, Any] = {'type': 'Dialogue', 'id': 'q', 'dialogue_type': 'Topic'}
+        own: dict[str, Any] = {'type': 'DialogueInfo', 'id': '1', 'text': store_text,
+                               '_english': {'text': 'abc'}}
+        path.write_text(store.dumps([('q', topic), ('q', own)]), encoding='utf-8')
+        found = store.Store(home, [(path, 'q', topic), (path, 'q', own)])
+        built = [{'type': 'Dialogue', 'id': 'q'}] + [
+            {'type': 'DialogueInfo', 'id': iid, 'text': text, 'data': {'dialogue_type': 'Topic'}}
+            for iid, text in (('1', built_text), ('2', 'La casa de otro.'))]
+        by_key = {(ex.DIALOGUE, '1', 'q'): [link(3, 'casa', 'casa')],
+                  (ex.DIALOGUE, '2', 'q'): [link(3, 'casa', 'casa')]}
+        total = pm.Placed('')
+        with mock.patch.object(store, 'read', return_value=found), \
+                mock.patch.object(generate, 'read_built', return_value=built):
+            done = pm.in_store(mock.Mock(), 'mod', ex.DIALOGUE, by_key, (TRIE, {}, set()),
+                               total)
+        return done, total, path
+
+    def test_the_layer_s_own_text_is_marked_and_another_s_counted(self) -> None:
+        """Intent: a mod layer writes markers into the texts its store owns.
+        Why it exists: C5; core's or an ancestor's text is that layer's to mark.
+        Scenario: line 1 is the store's, line 2 comes from below."""
+        done, total, path = self.run_store('Mi casa.', 'Mi casa.')
+        assert not isinstance(done, str)
+        texts, writes = done
+        self.assertEqual((texts, total.markers, dict(total.skipped)), (1, 1, {pm.NOT_OWN: 1}))
+        for write in writes.values():
+            write()
+        data = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(data[1]['text'], 'Mi @casa#.')
+        self.assertEqual(data[1]['_english'], {'text': 'abc'})
+
+    def test_a_store_text_its_build_does_not_show_is_refused(self) -> None:
+        done, _total, _path = self.run_store('Mi casa.', 'Mi casa vieja.')
+        self.assertIsInstance(done, str)
+        self.assertIn('just build', str(done))
+
+
+class UnionTrieTest(unittest.TestCase):
+    """The trie of the load orders that show a layer's texts (`union_trie`)."""
+
+    def trie_of(self, games: dict[str, tuple[set[str], dict[str, str]]],
+                orders: list[tuple[str, ...]] | None = None, layer: str = 'core'
+                ) -> tuple[protect.Trie, set[str]]:
+        from tools.checks import link_oracle, merge_order
+        from tools.links import markup, phrase_forms
+        if orders is None:
+            orders = [('core',)] + [('core', name) for name in games if name != 'core']
+        layout = mock.Mock()
+        layout.layer.side_effect = lambda name: mock.Mock(id=name)
+        with mock.patch.object(phrase_forms, 'orders', return_value=orders), \
+                mock.patch.object(merge_order, 'files',
+                                  side_effect=lambda _l, name: [mock.Mock(records=name)]), \
+                mock.patch.object(link_oracle, 'store', side_effect=lambda files: {
+                    n.lower(): (n, 'Topic') for f in files for n in games[f][0]}), \
+                mock.patch.object(markup, 'keywords', side_effect=lambda name, _l: games[name][1]):
+            return pm.union_trie(layout, layer)
+
+    def test_a_topic_keyed_in_one_game_and_plain_in_another_is_mixed_whatever_its_case(
+            self) -> None:
+        """Intent: a link to a topic some game showing the text keys by `.mrk` waits.
+        Why it exists: Codex review of C5; "Casa" plain in one game and "casa" keyed
+        in another are one engine topic, so a marker would add a link there.
+        Scenario: core's game holds "Casa" plainly; a mod's game respells and keys it."""
+        trie, mixed = self.trie_of({'core': ({'Casa'}, {}),
+                                    'mod': ({'casa'}, {'casa': 'zz casa zz'})})
+        self.assertEqual(mixed, {'casa'})
+        self.assertEqual([m[2] for m in protect.trie_matches('la casa', trie)], ['casa'])
+
+    def test_a_topic_only_keyed_never_matches_by_name(self) -> None:
+        trie, mixed = self.trie_of({'core': ({'Casa'}, {}),
+                                    'mod': ({'Casa', 'consejo'}, {'consejo': 'zz c zz'})})
+        self.assertEqual((mixed, protect.trie_matches('un consejo', trie)), (set(), []))
+
+    def test_a_sibling_loaded_with_the_layer_adds_its_plain_topics(self) -> None:
+        """Intent: a marker splits no plain match of a mod installed beside the layer.
+        Why it exists: Codex review of C5; pfp is no ancestor of TR, but the full
+        TR + pfp install loads its topics ("Bal Ur") into TR's windows.
+        Scenario: an install order loads tr with pfp; tr's trie holds pfp's topic, and
+        a game without the layer (pfp's own) adds nothing."""
+        games = {'core': ({'Casa'}, {}), 'tr': ({'Casa'}, {}),
+                 'pfp': ({'Casa', 'Bal Ur'}, {}), 'other': ({'Casa', 'Otro'}, {})}
+        orders = [('core',), ('core', 'tr'), ('core', 'pfp'), ('core', 'other'),
+                  ('core', 'tr', 'pfp')]
+        trie, _mixed = self.trie_of(games, orders, 'tr')
+        self.assertEqual([m[2] for m in protect.trie_matches('en bal ur y otro', trie)],
+                         ['bal ur'])
 
 
 if __name__ == '__main__':

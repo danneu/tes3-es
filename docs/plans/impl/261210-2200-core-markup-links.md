@@ -155,7 +155,7 @@ recommendation unless the owner objects):
 - [x] C3. feat(core): display-neutral markers and `.top` rows for core
   dialogue from the expectation (PO2); span-changing markers wait for C7.
 - [x] C4. feat(core): journal markers per D6 (PO2).
-- [ ] C5. feat(tamriel-data, tamriel-rebuilt, tamriel-rebuilt-factions):
+- [x] C5. feat(tamriel-data, tamriel-rebuilt, tamriel-rebuilt-factions):
   markers for core-topic links, journals included (PO2).
 - [ ] C6. feat(mods): markers in the `plain_links` layers (PO2).
 - [ ] C7. feat(links): the flip. Load every layer's `.mrk`, add the

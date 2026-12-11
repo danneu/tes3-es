@@ -531,9 +531,11 @@ its own topic id needs no row. Columns: `form` (the shown word, exact
 case), `dels` (the DEL count), `target` (the topic it opens).
 
 Before the flip, `python3 -m tools.links.place_markers --layer <id>` writes
-a layer's expected links into its plugin files as markers where plain
+a layer's expected links as markers (core's into its plugin files, a
+generated mod layer's into its store, in the texts it owns) where plain
 matching already shows the same link alone: on exactly a plain match of
-the link's topic, with no other topic of any layer's game matching over it
+the link's topic, with no other topic of any supported load order that shows the text
+matching over it
 (TOOL-0805). Every window then shows what it showed (PO2). The other links
 wait for the flip. `--context journal` does the same for journal entry
 bodies, whose expected links are the occurrences that mirror the English

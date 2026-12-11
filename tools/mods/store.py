@@ -400,6 +400,15 @@ def canonical(rec: Record) -> Record:
     return out
 
 
+def dumps(records: list[tuple[str, Record]]) -> str:
+    """One store file's text, its records in canonical order."""
+    return text_of([canonical(rec) for rec in order(records)])
+
+
+def text_of(ordered: list[Record]) -> str:
+    return json.dumps(ordered, indent=2, ensure_ascii=False) + '\n'
+
+
 def write_file(path: Path, records: list[tuple[str, Record]]) -> None:
     """Write one store file in canonical order; no record removes it."""
     ordered = [canonical(rec) for rec in order(records)]
@@ -407,7 +416,7 @@ def write_file(path: Path, records: list[tuple[str, Record]]) -> None:
         path.unlink(missing_ok=True)
         return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(ordered, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    path.write_text(text_of(ordered), encoding='utf-8')
 
 
 def by_file(found: Store) -> dict[Path, list[tuple[str, Record]]]:

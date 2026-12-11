@@ -5,15 +5,19 @@ Usage:
     python3 -m tools.links.place_markers --layer ID [--context dialogue|journal]
         [--dry-run]
 
-It writes a layer's plugin files, so it refuses a layer whose build
-generates them (a mod layer; the plan's C5 marks those in their store).
+A layer with plugin files (core) is marked there. A generated mod layer
+is marked in its store (tools/mods/store.py): each text its last build
+shows that the layer owns, so build it first. A text it takes from core
+or an ancestor is that layer's to mark, and is counted.
 
 Scaffolding for docs/plans/impl/261210-2200-core-markup-links.md (C3 to
 C6), deleted with tools/links/expected.py after C7. Before the flip every
 layer still matches plainly, so a marker may only land where it changes
 nothing on screen (PO2): where an expected link (tools/links/expected.py,
 mechanical rows and verdicts) stands exactly on a plain match of its
-topic, and no other topic's plain match overlaps it in any layer's game.
+topic, and no other topic's plain match overlaps it in any supported load
+order that shows the text (the layer's game, its descendants', and each
+install holding it: tools/links/phrase_forms.py#orders).
 Such a match is a group of one topic in every window (tools/links/
 displayed.py#groups), and so is the marker, so every window shows the same
 link either way. A link whose span the marker would change (D2: the match
@@ -36,10 +40,11 @@ from __future__ import annotations
 
 import argparse
 import collections
+import functools
 import json
 import os
 import sys
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -58,6 +63,7 @@ SPAN = 'no plain match of its topic on exactly its span (C7)'
 SHARED = 'another topic matches over it (C7)'
 NO_FORM = 'no registry form opens it'
 MOVED = 'marking it would move another plain match'
+KEYED = 'a load order showing it seeds its topic by a .mrk keyword (C7)'
 
 
 @dataclass
@@ -139,16 +145,42 @@ def place(raw: str, links: Sequence[expected.Row], trie: protect.Trie,
     return out
 
 
-def topic_names(layout: Layout) -> list[str]:
-    """Every live topic's name in every layer's game: what any window's
-    keyword walk may match."""
+def union_trie(layout: Layout, layer: str) -> tuple[protect.Trie, set[str]]:
+    """What a window's keyword walk may match in a text of `layer`, in any
+    supported load order that loads it (tools/links/phrase_forms.py#orders:
+    the layer's and each descendant's game, and each install holding it,
+    such as TR with pfp), and the topics (engine_fold) one of those orders
+    keys by keyword while another matches their name. The trie holds every
+    live topic of those orders: by its name where some order matches it
+    plainly, else by the `.mrk` keyword its orders seed instead
+    (tools/links/markup.py), which no text holds. So a markup layer's own
+    topic never reads as a plain match, as it never is one."""
     from tools.checks import link_oracle, merge_order
-    names: set[str] = set()
-    for item in layout.ordered():
-        names |= {name for name, kind in link_oracle.store(
-            file.records for file in merge_order.files(layout, item.id)).values()
+    from tools.links import markup, phrase_forms
+    own = layout.layer(layer).id
+    held = [order for order in phrase_forms.orders(layout) if own in order]
+    found: dict[str, set[str]] = {}
+    words: dict[str, dict[str, str]] = {}
+    for item in dict.fromkeys(item for order in held for item in order):
+        found[item] = {name for name, kind in link_oracle.store(
+            file.records for file in merge_order.files(layout, item)).values()
             if kind == 'Topic'}
-    return sorted(names)
+        words[item] = markup.keywords(item, layout)
+    names: set[str] = set()
+    plain: set[str] = set()
+    keyed: dict[str, str] = {}
+    for order in held:
+        topics = set().union(*(found[item] for item in order))
+        seeds = {name: word for item in order for name, word in words[item].items()}
+        names |= topics
+        plain |= {name for name in topics if name not in seeds}
+        keyed.update({name: seeds[name] for name in topics if name in seeds})
+    # One topic may be spelled apart in two orders ("Casa", "casa"): the
+    # engine knows it by its fold, so the modes are compared folded.
+    plain_folds = {engine_fold(name) for name in plain}
+    mixed = {engine_fold(name) for name in keyed} & plain_folds
+    return (protect.build_trie(sorted(names), {name: word for name, word in keyed.items()
+                                              if engine_fold(name) not in plain_folds}), mixed)
 
 
 def records_of(path: str) -> list[Record]:
@@ -197,6 +229,93 @@ def append_rows(path: Path, rows: Mapping[str, str], note: str) -> None:
         stream.write('\n'.join(lines) + '\n')
 
 
+Placing = tuple[protect.Trie, Mapping[tuple[str, str], expected.Form], set[str]]
+# What a finished placement writes: file -> the call that writes it.
+Writes = dict[str, Callable[[], None]]
+# Why an expected link stays plain on a mod layer (`in_store`).
+NOT_OWN = "not the layer's own text (core's or an ancestor's)"
+
+
+def mark(rec: Record, found: list[expected.Row], how: Placing, total: Placed) -> bool:
+    """Place `found` into `rec`'s text, adding to `total`; whether it changed."""
+    result = place(str(rec['text']), found, *how)
+    total.skipped.update(result.skipped)
+    total.rows.update(result.rows)
+    if not result.markers:
+        return False
+    total.markers += result.markers
+    rec['text'] = result.text
+    return True
+
+
+def in_plugins(layout: Layout, layer: str, context: str,
+               by_key: Mapping[expected.Key, list[expected.Row]], how: Placing,
+               total: Placed) -> tuple[int, Writes] | str:
+    """Place a layer's links in its plugin files; (texts marked, writes), or
+    why it cannot."""
+    paths = [p for d in layout.plugin_dirs(layer) for p in align.src_paths([str(d)])]
+    places = live_places(paths, context)
+    missing = sorted(set(by_key) - set(places))
+    if missing:
+        return f"{len(missing)} expected texts not in the layer's files, first {missing[0]}"
+    # Grouped by file, so each file is parsed once whether or not it changes.
+    by_path: dict[str, list[tuple[int, list[expected.Row]]]] = collections.defaultdict(list)
+    for key, found in by_key.items():
+        path, index = places[key]
+        by_path[path].append((index, found))
+    writes: Writes = {}
+    texts = 0
+    for path, work in sorted(by_path.items()):
+        records = records_of(path)
+        for index, found in sorted(work, key=lambda item: item[0]):
+            if mark(records[index], found, how, total):
+                texts += 1
+                writes[path] = functools.partial(dump, records, path)
+    unlike = [path for path in writes
+              if serialize(records_of(path)) != Path(path).read_text(encoding='utf-8')]
+    if unlike:
+        return f'{len(unlike)} files would change beyond their texts, first {unlike[0]}'
+    return texts, writes
+
+
+def in_store(layout: Layout, layer: str, context: str,
+             by_key: Mapping[expected.Key, list[expected.Row]], how: Placing,
+             total: Placed) -> tuple[int, Writes] | str:
+    """Place a generated mod layer's links in its store
+    (tools/mods/store.py): each text its last build shows that the layer
+    owns. A text it takes from core or an ancestor is that layer's to mark,
+    and is counted (NOT_OWN)."""
+    from tools.mods import generate, store
+    found = store.read(layout, layer)
+    files = store.by_file(found)
+    for path, records in files.items():
+        if store.dumps(records) != path.read_text(encoding='utf-8'):
+            return f'{path} is not in canonical form; run tools.mods.store normalize'
+    own: dict[tuple[str, str], tuple[Path, Record]] = {
+        (engine_fold(str(rec['id'])), engine_fold(topic)): (path, rec)
+        for path, topic, rec in found.records
+        if rec.get('type') == 'DialogueInfo' and isinstance(rec.get('text'), str)}
+    built = expected.live_texts([generate.read_built(layout, layer, world=False)])
+    missing = sorted(set(by_key) - set(built))
+    if missing:
+        return (f"{len(missing)} expected texts not in the layer's last build, first "
+                f"{missing[0]}; run just build {layer}")
+    writes: Writes = {}
+    texts = 0
+    for key, rows in sorted(by_key.items()):
+        slot = own.get((key[1], key[2]))
+        if slot is None:
+            total.skipped[NOT_OWN] += len(rows)
+            continue
+        path, rec = slot
+        if rec['text'] != built[key][2]:
+            return f'{key}: its store text is not its built text; run just build {layer}'
+        if mark(rec, rows, how, total):
+            texts += 1
+            writes[str(path)] = functools.partial(store.write_file, path, files[path])
+    return texts, writes
+
+
 def run(layout: Layout, layer: str, context: str, dry_run: bool) -> int:
     from tools.links import phrase_forms
     rows = [row for row in expected.expected_links(layout, layer) if row.where.context == context]
@@ -206,56 +325,34 @@ def run(layout: Layout, layer: str, context: str, dry_run: bool) -> int:
     registry = expected.read_forms(layout.place(layout.root_id, 'link-forms'))
     forms = {(f.form, engine_fold(f.target)): f for f in registry}
     keys = {f.key() for f in registry}
-    trie = protect.build_trie(topic_names(layout))
-    paths = [p for d in layout.plugin_dirs(layer) for p in align.src_paths([str(d)])]
-    if not paths:
-        # A mod layer's build generates its overlay from its store, so its
-        # lines are marked there (the plan's C5), not in plugin files.
-        print(f'place markers: {layer} keeps no plugin files; its build generates them',
-              file=sys.stderr)
-        return 1
-    places = live_places(paths, context)
-    missing = sorted(set(by_key) - set(places))
-    if missing:
-        print(f'place markers: {len(missing)} expected texts not in the layer\'s files, '
-              f'first {missing[0]}', file=sys.stderr)
-        return 1
-    # Grouped by file, so each file is parsed once whether or not it changes.
-    by_path: dict[str, list[tuple[int, list[expected.Row]]]] = collections.defaultdict(list)
-    for key, found in by_key.items():
-        path, index = places[key]
-        by_path[path].append((index, found))
-    changed: dict[str, list[Record]] = {}
+    trie, mixed = union_trie(layout, layer)
+    how: Placing = (trie, forms, keys)
     total = Placed('')
-    texts = 0
-    for path, work in sorted(by_path.items()):
-        records = records_of(path)
-        for index, found in sorted(work, key=lambda item: item[0]):
-            rec = records[index]
-            result = place(str(rec['text']), found, trie, forms, keys)
-            total.skipped.update(result.skipped)
-            total.rows.update(result.rows)
-            if result.markers:
-                texts += 1
-                total.markers += result.markers
-                rec['text'] = result.text
-                changed[path] = records
+    # A topic some load order showing the text keys by keyword links there
+    # only by marker, so marking it would add a link to that order's window.
+    for key in list(by_key):
+        held = [row for row in by_key[key] if engine_fold(row.topic) not in mixed]
+        if len(held) < len(by_key[key]):
+            total.skipped[KEYED] += len(by_key[key]) - len(held)
+            by_key[key] = held
+    if layout.layer(layer).mod is None:
+        done = in_plugins(layout, layer, context, by_key, how, total)
+    else:
+        done = in_store(layout, layer, context, by_key, how, total)
+    if isinstance(done, str):
+        print(f'place markers: {done}', file=sys.stderr)
+        return 1
+    texts, writes = done
     existing = {row.phrase for row in phrase_forms.layer_rows(layer)}
     new_rows = {k: v for k, v in total.rows.items() if k not in existing}
-    unlike = [path for path in changed
-              if serialize(records_of(path)) != Path(path).read_text(encoding='utf-8')]
-    if unlike:
-        print(f'place markers: {len(unlike)} files would change beyond their texts, '
-              f'first {unlike[0]}', file=sys.stderr)
-        return 1
     if not dry_run:
-        for path, records in changed.items():
-            dump(records, path)
+        for write in writes.values():
+            write()
         if new_rows:
             append_rows(layout.place(layer, 'phrase-forms'), new_rows,
                         "registry form (the root layer's link-forms.tsv)")
     print(f'place markers {layer} {context}: {total.markers} markers in {texts} texts '
-          f'({len(changed)} files){" (dry run)" if dry_run else ""}; skipped: '
+          f'({len(writes)} files){" (dry run)" if dry_run else ""}; skipped: '
           + (', '.join(f'{n} {why}' for why, n in total.skipped.most_common()) or 'none')
           + f'; {len(new_rows)} new phrase-forms rows')
     return 0
