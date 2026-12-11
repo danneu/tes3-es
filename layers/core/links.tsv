@@ -14543,7 +14543,6 @@ link	2389017779176722125		Mina de huevos
 link	2406622006460811801		Mina de huevos		
 link	24410148651362031249		Mina de huevos		
 link	2574926278104883		Mina de huevos		
-link	2637812803295831604		Mina de huevos		two rows. Row "minas de huevos" keeps: same concept, the English says "several egg mines" against the topic id "eggmines", one word, whose entry is the general lore ("Kwama eggs are a principal agricultural commodity of Vvardenfell District..."); that is what this sentence is about, and the English fails to link only on the spacing. Row "Mina de Huevos": blocked by the protect check. The only "mina de huevos" here is inside the cell name "Mina de Huevos Shurdan-Raplay" (src/Espanol - Morrowind/30_Cell/2275_Mina_de_Huevos_Shurdan-Raplay.json, English cell "Shurdan-Raplay Egg Mine"), which is protected and cannot be reworded here; the engine's trie holds only topic ids, so "Mina de Huevos" still matches inside it. The English links only "Shurdan-Raplay" there, and "la mina Shurdan-Raplay" would match the English graph exactly. Needs the cell name unprotected on this item, or the topic rename described on 9095164821621212302.
 link	26587281961543015813		Mina de huevos		
 link	28845122431089326191		Mina de huevos		
 link	29941216201732930545		Mina de huevos		

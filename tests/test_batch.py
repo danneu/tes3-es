@@ -9,6 +9,9 @@ import tempfile
 import unittest
 from unittest import mock
 
+from fixture_layers import Declared, build, build_plugins, write
+
+from tools import layout
 from tools.edit import batch
 from tools.edit import ctx
 
@@ -888,6 +891,78 @@ class TopicLinkCheckTests(unittest.TestCase):
         self.assertEqual(result, 0, output)
         self.assertNotIn("topic links dropped", output)
         self.assertEqual(path.read_bytes(), before)
+
+
+class MarkupJournalLinkTests(unittest.TestCase):
+    """In a declared layer every topic links only by marker (DEC-0720), so
+    a journal entry's bare word links nothing: dropping its marker drops
+    the link."""
+
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.tree = build(self.root, Declared("core", masters=["Morrowind"],
+                                              plugins=[("Morrowind (es)", "Morrowind")]))
+        self.enterContext(layout.override(self.tree))
+        self.plugin = self.tree.plugin_dirs("core")[0]
+        self.dialogue = self.plugin / "10_Dialogue" / "a.json"
+        write(self.dialogue, json.dumps([
+            {"type": "Dialogue", "id": "contrabando", "dialogue_type": "Topic"},
+            {"type": "Dialogue", "id": "MS_Smuggle", "dialogue_type": "Journal"},
+            {"type": "DialogueInfo", "id": "entry", "text": "Hay @contrabando#.",
+             "quest_state": "Finished", "data": {"dialogue_type": "Journal"}}],
+            ensure_ascii=False))
+        build_plugins(self.tree, "core")
+        self.lexicon = write(self.root / "lexicon.tsv", "pattern\tnote\treplacement\n")
+        self.english = write(self.root / "english.json", "[]")
+        self.batch = self.root / "batch.json"
+
+    def apply(self, es_new: str) -> tuple[int, str]:
+        self.batch.write_text(json.dumps([{"type": "DialogueInfo", "id": "entry",
+                                           "field": "text", "es_new": es_new}],
+                                         ensure_ascii=False), encoding="utf-8")
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            result = batch.main(["apply", str(self.batch), str(self.plugin),
+                                 "--lexicon", str(self.lexicon),
+                                 "--aligned", str(self.root / "aligned.tsv"),
+                                 "--pairs", str(self.root / "pairs.tsv"),
+                                 "--english", str(self.english)])
+        return result, stdout.getvalue() + stderr.getvalue()
+
+    def test_removing_the_marker_fails(self) -> None:
+        before = self.dialogue.read_bytes()
+        result, output = self.apply("Hay contrabando.")
+        self.assertEqual(result, 1, output)
+        self.assertIn("topic links dropped: contrabando", output)
+        self.assertEqual(self.dialogue.read_bytes(), before)
+
+    def test_a_keyword_spelled_as_the_store_spells_it_still_counts(self) -> None:
+        # The `.mrk` keys a topic as the store spells it; the plugin may
+        # spell it in another A to Z case.
+        with mock.patch.object(batch.markup, "keywords_for_dirs",
+                               lambda _dirs: {"Contrabando": "~Contrabando~"}):
+            result, output = self.apply("Hay contrabando.")
+        self.assertEqual(result, 1, output)
+        self.assertIn("topic links dropped: contrabando", output)
+
+    def test_a_folder_no_layer_declares_is_passed_over(self) -> None:
+        ini = self.root / "ini"
+        ini.mkdir()
+        from tools.links import markup, phrase_forms
+        self.assertEqual(markup.keywords_for_dirs([str(ini), str(self.plugin)]),
+                         markup.keywords_for_dirs([str(self.plugin)]))
+        self.assertTrue(markup.keywords_for_dirs([str(self.plugin)]))
+        write(self.tree.place("core", "phrase-forms"),
+              "# phrase\ttopic\tnote\ncontrabandos\tcontrabando\tn\n")
+        self.assertEqual(phrase_forms.forms_for_dirs([str(ini), str(self.plugin)]),
+                         {"contrabandos": "contrabando"})
+
+    def test_keeping_the_marker_passes(self) -> None:
+        result, output = self.apply("Aquí hay @contrabando#.")
+        self.assertEqual(result, 0, output)
+        self.assertNotIn("topic links dropped", output)
 
 
 if __name__ == "__main__":

@@ -154,13 +154,15 @@ def forms(layer: str | None = None) -> dict[str, str]:
 
 
 def forms_for_dirs(src_dirs: Iterable[str]) -> dict[str, str]:
-    """The phrase forms of the layer that declares `src_dirs`; none for
-    directories no layer declares (a test's fixture plugins)."""
+    """The phrase forms of the layer that declares the first of `src_dirs` a
+    layer declares; none when no layer declares any (a test's fixture
+    plugins). A folder no layer declares (an ini folder) is passed over."""
     for directory in src_dirs:
         try:
-            return forms(tree().plugin_layer(directory))
+            layer = tree().plugin_layer(directory)
         except LayoutError:
-            return {}
+            continue
+        return forms(layer)
     return {}
 
 

@@ -284,7 +284,9 @@ from tools.tree.aligned import read_aligned as aligned_rows, said_english  # noq
 from tools.layout import tree  # noqa: E402
 from tools.layout import tree as layout_tree  # extract's `tree` is ctx's Src
 from tools.links import linkmap  # noqa: E402
+from tools.links import markup  # noqa: E402
 from tools.links import phrase_forms
+from tools.links import topic_graph  # noqa: E402
 from tools.checks import player_sex  # noqa: E402
 from tools.terms import glossary  # noqa: E402
 from tools.tree import notes  # noqa: E402
@@ -1472,7 +1474,9 @@ def apply(args: argparse.Namespace) -> int:
     excused = identical_excuses(args.pairs)
     vocab = protect.Vocabulary().add_cells(cell_names.shown(args.layer, args.english))
     # The forms a marker resolves through (`marker_problems`, and a journal
-    # entry's links in `check_item`).
+    # entry's links in `check_item`), and the game's `.mrk` keywords, so a
+    # markup topic's bare word links nothing, as the spoken check seeds them
+    # (tools/links/linkmap.py#load_tree).
     vocab.forms = phrase_forms.forms_for_dirs(args.src_dirs)
     index: collections.defaultdict[Any, list[tuple[str, Any]]] = collections.defaultdict(list)
     topic_as_written: dict[tuple[str, str, str], str] = {}
@@ -1482,6 +1486,12 @@ def apply(args: argparse.Namespace) -> int:
             key = full_key(rec, topic)
             index[key].append((path, rec))
             topic_as_written.setdefault(key, str(topic or ""))
+    # Keyed by the plugin's own spelling of each topic, as the spoken check
+    # keys them (topic_graph.py#respelled). Only a batch of dialogue reads
+    # them: they need the layer's build, which a book batch does not.
+    if any(str(i.get("type", "")) == "DialogueInfo" for i in items):
+        vocab.keywords = topic_graph.respelled(markup.keywords_for_dirs(args.src_dirs),
+                                               vocab.topics.values())
 
     fails, warns, noops, plan = [], [], [], []
     targets: list[tuple[Mapping[str, Any], tuple[str, str, str], list[tuple[str, Any]],

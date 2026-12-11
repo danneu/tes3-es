@@ -575,6 +575,16 @@ class MarkupTest(Fixture):
         self.rewrite("g1", "@Vas# está cerca.")
         self.assertEqual(self.found(), [])
 
+    def test_a_substitution_never_supplies_a_marker(self) -> None:
+        # A name the player or a global puts in holds no `@Vas#`, so a
+        # substitution excuses only a plain-matching topic's link row.
+        self.greeting("g1", "Vas is near.", "@Vas# está cerca.")
+        self.seed()
+        self.assertEqual(self.found(), [])
+        self.rewrite("g1", "Hoy es %_day.")
+        [(problem, _where, name, _word, _message)] = self.found()
+        self.assertEqual((problem, name), ("unreachable", "Vas"))
+
     def test_a_marker_with_no_link_row_is_undeclared(self) -> None:
         self.greeting("g1", "Go there.", "Ve allí.")
         self.seed()

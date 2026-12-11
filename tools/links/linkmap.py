@@ -304,6 +304,7 @@ class Tree:
     # `spanish` as it will be once a draft's lines have their Spanish
     # (`draft_files`); None when the game is no draft's.
     waiting: topic_graph.Side | None = None
+    _marked: dict[int, set[str]] = field(default_factory=dict, repr=False, compare=False)
 
     def paired(self, topic_es: str) -> set[str]:
         """The English topics (engine_fold) one Spanish topic translates."""
@@ -313,10 +314,17 @@ class Tree:
         """Whether a substitution in the line may make it link `topic`: the
         window links only the topics its actor answers
         (dialoguemanagerimp.cpp#getAvailableTopics), whatever the name
-        put in spells."""
+        put in spells. A name holds no marker, so a markup topic
+        (`Side.markup`) is never reached this way."""
         return view.free and any(
-            side.answers(topic, view.line.who, cells=True)
+            topic not in self.marked(side) and side.answers(topic, view.line.who, cells=True)
             for side in (self.spanish, self.waiting) if side is not None)
+
+    def marked(self, side: topic_graph.Side) -> set[str]:
+        """`side.markup()`, computed once per side."""
+        if id(side) not in self._marked:
+            self._marked[id(side)] = side.markup()
+        return self._marked[id(side)]
 
     def en_free_reach(self, view: View, en_topic: str) -> bool:
         """`free_reach` for the aligned English line."""
