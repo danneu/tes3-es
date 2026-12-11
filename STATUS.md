@@ -42,10 +42,11 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 ### Every layer's topics link by markup
 
-Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C7, D8 in;
+Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C8, D8 in;
 PO1's scaffolding is gone and PO6's `post-flip-links` check holds every
-line to its post-flip links until C10. Next: C8-C10; PO5 on the C11
-build.
+line to its post-flip links until C10. Next: C9-C10; PO5 on the C11
+build. Owner: the spell-nofix Thirsk greetings 875715130223979614,
+30651148481191013316; the id "archimagíster" (rank Magister).
 
 ### Vanilla engine support
 

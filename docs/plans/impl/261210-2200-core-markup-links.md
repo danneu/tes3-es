@@ -192,7 +192,7 @@ recommendation unless the owner objects):
   every layer's `links-verdicts.tsv` and the registry (that check holds
   each expected word in place, which un-bending moves). PO6's baseline
   and check stay until C10 is done, and go with C10.
-- [ ] C8. fix(core): un-bend the noted lines and the dodged-id lines by
+- [x] C8. fix(core): un-bend the noted lines and the dodged-id lines by
   marker and `.top` alias (PO6).
 - [ ] C9. fix(core): un-bend the verb-phrase id lines (PO6).
 - [ ] C10. fix(core, mods): Opus judge-only sweep, then rewrite the
