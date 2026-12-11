@@ -2931,3 +2931,11 @@ Rule: `tools/links/post_flip.py#compare` finds no problem in a speaker-sex copy 
 Why: `player_sex unsplit` deletes the copy when a reworded pair says the same to both sexes, as three C10 pairs did once "ser curado/curada" became "curarte". Both sexes now see the line, which the check holds to its own baseline, so counting the copy's links as lost reported ten false problems.
 
 Rejected: declaring the loss with rows (the copy has no rows of its own; it shares its line's, so a row change would excuse the line too); keeping the pairs with an "identical:" note (two records saying one thing).
+
+## TOOL-0821. `linkmap` owes an English link only where some actor may pass the line and an answer together (2026-12-11, extends TOOL-0764)
+
+Rule: an owed English link (`tools/links/linkmap.py#english_links`) needs some actor that may pass the line's filters and one response's at once (`tools/links/topic_graph.py#Side.reaches`, `tools/links/topic_collisions.py#Actors.may_answer`): both sides' Local and Not filters on one script, and a cell where it may stand, the next exterior included. It says no only on proof: an id with no record, an unplaced actor, and one a script, result or levelled list can move or spawn (`Actors.roaming`) may stand anywhere it can reach. A row's in-use test keeps the field test.
+
+Why: Tamriel Rebuilt's baseline owed 598 links no speaker reaches: TR's answers read script locals vanilla speakers lack, or only TR NPCs elsewhere answer.
+
+Rejected: 598 `en-accident` rows (they call a missing speaker a chance match); `can_say` as is (it errs toward no speaker).

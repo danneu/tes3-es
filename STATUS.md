@@ -173,6 +173,8 @@ earlier owner call go to the owner.
 - **Draft not-carried links** (needs owner go; DEC-0727): `linkmap`'s
   `not_carried` in the Tamriel drafts (TD 2, TR 941) need rewording. After
   C11 of the markup plan, with the owner's go (TOOL-0811 holds them).
+  TOOL-0821 owes a link only where some actor may reach an answer: TR's
+  run drops to 356 once its baseline is rewritten with `--baseline`.
 
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus address. ED's takes

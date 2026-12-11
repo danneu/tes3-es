@@ -329,6 +329,22 @@ class Side:
             self._compatible[key] = found
         return found
 
+    def reaches(self, phrase: str, who: Speaker, cells: bool = False) -> bool:
+        """Whether some actor may pass both `who` and one response of the
+        topic `phrase`: `answers`, then `Actors.may_answer` on that
+        response, which adds the Local and Not filters and where the actors
+        may stand. Remembered by every filter `may_answer` reads."""
+        key = (phrase, tuple(who.get(f, "") for f in topic_collisions.SAYER_FIELDS)
+               + ("reach", "cells" if cells else ""))
+        found = self._compatible.get(key)
+        if found is None:
+            found = any(topic_collisions.compatible(who, response, cells=cells,
+                                                    actors=self.actors)
+                        and self.actors.may_answer(who, response, cells)
+                        for response in self.responses.get(phrase, ()))
+            self._compatible[key] = found
+        return found
+
     def link_sets(self, text: str, who: Speaker, cells: bool = False
                   ) -> tuple[set[str], set[str]]:
         """(whole-word links, all engine links) for one speaker's line: the

@@ -440,6 +440,29 @@ START_SCRIPT = re.compile(
     r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\bstartscript\b[\s,]*(?:"([^"]+)"|([\w.\'-]+))',
     re.I)
 
+# A call that can move an actor out of the cells a reference places it in,
+# with its explicit target if any (references/openmw/apps/openmw/mwscript/
+# transformationextensions.cpp, aiextensions.cpp). PositionCell and the
+# follow and escort packages take it anywhere; Position, SetPos, Move,
+# MoveWorld and AiTravel move it within its cell, which for an exterior
+# actor means across the exteriors (`Actors.roaming`).
+MOVE = re.compile(
+    r'(?:(?:"([^"]+)"|([\w.\'-]+))\s*->\s*)?\b(positioncell|aifollowcell|aifollow'
+    r'|aiescortcell|aiescort|position|setpos|moveworld|move|aitravel)\b', re.I)
+OUTDOOR_MOVES = frozenset({"position", "setpos", "moveworld", "move", "aitravel"})
+# A call that places a new reference of the id it names wherever the
+# script says: that actor stands anywhere.
+SPAWN = re.compile(r'\b(?:placeatpc|placeatme|placeitemcell|placeitem)\b[\s,]*'
+                   r'(?:"([^"]+)"|([\w.\'-]+))', re.I)
+# A `companion` local: the player takes the actor along
+# (tools/mods/split_topics.py#COMPANION).
+COMPANION = "companion"
+# How far an actor roams (`Actors.roaming`): 2 anywhere, 1 across the
+# exteriors besides its own cells.
+ANYWHERE, OUTDOORS = 2, 1
+# How far an actor record's own AI package takes it (tes3conv `ai_packages`).
+PACKAGES = {"Follow": ANYWHERE, "Escort": ANYWHERE, "Travel": OUTDOORS}
+
 # A local variable a script declares: `short name`, `long name`, `float name`.
 LOCAL = re.compile(r'^\s*(?:short|long|float)\s+"?([^\s";,]+)', re.I)
 
@@ -457,10 +480,15 @@ class Calls:
     raises_self: bool = False
     starts_self: set[str] = field(default_factory=set)
     starts_on: list[tuple[str, str]] = field(default_factory=list)
+    # The ids it moves or spawns, each with how far (`ANYWHERE`,
+    # `OUTDOORS`), and how far a bare move takes its own actor (0: none).
+    moved: dict[str, int] = field(default_factory=dict)
+    moves_self: int = 0
 
 
 def calls(code: str) -> Calls:
-    """The rank calls of a script's text, comments aside (`Calls`)."""
+    """The rank, start and move calls of a script's text, comments aside
+    (`Calls`)."""
     out = Calls()
     for raw in code.splitlines():
         line = raw.split(";", 1)[0]
@@ -470,6 +498,15 @@ def calls(code: str) -> Calls:
                 out.raised.append(target.strip().translate(ASCII_LOWER))
             else:
                 out.raises_self = True
+        for m in MOVE.finditer(line):
+            target = (m.group(1) or m.group(2) or "").strip().translate(ASCII_LOWER)
+            reach = OUTDOORS if m.group(3).lower() in OUTDOOR_MOVES else ANYWHERE
+            if target:
+                out.moved[target] = max(out.moved.get(target, 0), reach)
+            else:
+                out.moves_self = max(out.moves_self, reach)
+        for m in SPAWN.finditer(line):
+            out.moved[(m.group(1) or m.group(2)).strip().translate(ASCII_LOWER)] = ANYWHERE
         for m in START_SCRIPT.finditer(line):
             target = (m.group(1) or m.group(2) or "").strip().translate(ASCII_LOWER)
             script = (m.group(3) or m.group(4) or "").strip().translate(ASCII_LOWER)
@@ -510,15 +547,17 @@ class Actors:
     Fed record by record in load order (`add`): a later record replaces an
     earlier one, a deleted one removes it.
 
-    Two tests read it, and each errs on its own safe side.
+    Three tests read it, and each errs on its own safe side.
     `compatible` asks whether a link might work, so it reads a raisable
     NPC's rank as any rank and ignores the select filters and the cells
     (`witness`). `can_say` takes away a row's unjudged protection
     (linkmap.py#unjudged), so it claims a speaker only for an actor the
     records prove: placed, at its record's rank, passing every filter that
-    picks the speaker (`SAYER_FIELDS`). Player and world state (journal,
-    globals, items, disposition) it treats as reachable, as every link
-    test does."""
+    picks the speaker (`SAYER_FIELDS`). `may_answer` takes away an owed
+    English link, so it reads the same filters on a line and a response
+    together but denies an actor only what the records prove it lacks
+    (`roaming`). Player and world state (journal, globals, items,
+    disposition) they treat as reachable, as every link test does."""
 
     def __init__(self) -> None:
         self.npcs: dict[str, Actor] = {}
@@ -532,17 +571,35 @@ class Actors:
         # Each dialogue result's calls, by (speaker id, speaker faction),
         # either "" when the line does not filter on it.
         self.result_calls: dict[tuple[str, str], list[Calls]] = {}
+        # Each dialogue result that starts a script or moves an actor, with
+        # its line's filters (`speaker`): it acts on whoever says it
+        # (`roaming`).
+        self.result_moves: list[tuple[dict[str, str], Calls]] = []
+        # Levelled list id -> the actor ids it may spawn, and actor id -> how
+        # far its record's AI packages take it (`roaming`).
+        self.lists: dict[str, frozenset[str]] = {}
+        self.packaged: dict[str, int] = {}
         # Actor id -> the cells (lowercased names) it stands in; None until
         # `place` runs, when no placement is tested.
         self.placed: dict[str, set[str]] | None = None
         # The placed cells that are ordinary interiors, where every Weather
         # filter fails (filter.cpp#testSelectStruct).
         self.indoor: set[str] = set()
+        # Actor id -> the exterior cells next to the ones it stands in, where
+        # the player may stand to talk to it; and every exterior's name
+        # (`place`, `may_stand`).
+        self.near: dict[str, set[str]] = {}
+        self.outdoors: frozenset[str] = frozenset()
         self._rising: tuple[set[str], set[str], bool] | None = None
+        self._roaming: dict[str, int] | None = None
         self._profiles: set[Actor] | None = None
         self._groups: dict[Actor, dict[Sayer, Sayers]] | None = None
+        self._reach_groups: dict[tuple[Actor, Sayer], list[str]] | None = None
+        self._passing: dict[tuple[tuple[str, ...], ...], list[tuple[Actor, Sayer]]] = {}
         self._witness: dict[tuple[tuple[str, ...], tuple[str, ...]], bool] = {}
         self._say: dict[tuple[str, ...], bool] = {}
+        self._answer: dict[tuple[tuple[str, ...], tuple[str, ...]], bool] = {}
+        self._outdoor: dict[tuple[str, frozenset[str]], bool] = {}
 
     def __bool__(self) -> bool:
         """Whether the game holds any NPC: without one there is no speaker
@@ -558,7 +615,10 @@ class Actors:
         out.script_short, out.script_long = dict(self.script_short), dict(self.script_long)
         out.indoor = set(self.indoor)
         out.result_calls = {k: list(v) for k, v in self.result_calls.items()}
+        out.result_moves = list(self.result_moves)
+        out.lists, out.packaged = dict(self.lists), dict(self.packaged)
         out.placed = None if self.placed is None else dict(self.placed)
+        out.near, out.outdoors = dict(self.near), self.outdoors
         return out
 
     def add(self, rec: dict[str, Any]) -> None:
@@ -569,6 +629,15 @@ class Actors:
         key = str(rec.get("id") or "").strip().translate(ASCII_LOWER)
         gone = align.deleted(rec)
         script = str(rec.get("script") or "").strip().translate(ASCII_LOWER)
+        if kind in ("Npc", "Creature"):
+            # A Follow or Escort package takes the actor anywhere, a Travel
+            # one across the exteriors (`roaming`).
+            self.packaged.pop(key, None)
+            far = max((PACKAGES.get(str(p.get("type") or ""), 0)
+                       for p in rec.get("ai_packages") or () if isinstance(p, dict)),
+                      default=0)
+            if far and not gone:
+                self.packaged[key] = far
         if kind == "Npc":
             self.npcs.pop(key, None)
             self.npc_script.pop(key, None)
@@ -611,34 +680,65 @@ class Actors:
                 who = str(rec.get("speaker_id") or "").strip().translate(ASCII_LOWER)
                 faction = str(rec.get("speaker_faction") or "").strip().translate(ASCII_LOWER)
                 self.result_calls.setdefault((who, faction), []).append(found)
+            if found.moved or found.moves_self or found.starts_self or found.starts_on:
+                self.result_moves.append((speaker(rec), found))
+        elif kind == "LeveledCreature":
+            self.lists.pop(key, None)
+            if not gone:
+                self.lists[key] = frozenset(
+                    str(entry[0]).strip().translate(ASCII_LOWER)
+                    for entry in rec.get("creatures") or () if entry)
         else:
             return
         self._changed()
 
-    def place(self, refs: Iterable[tuple[str, str, bool]]) -> None:
+    def place(self, refs: Iterable[tuple[str, str, bool]
+                                   | tuple[str, str, bool, tuple[int, int] | None]],
+              exteriors: dict[tuple[int, int], str] | None = None) -> None:
         """Take the game's placed references, (cell name, reference id,
         whether the cell is an ordinary interior) of each live one, after
         every record is added: the cells each NPC and creature stands in,
         which `can_say` reads. An actor no reference places (a record
         another project places, one only a script or a levelled list
-        brings) says nothing here."""
+        brings) says nothing here.
+
+        `exteriors` names each exterior cell by its grid, and a reference
+        may carry its exterior's grid as a fourth item: the player may
+        stand in a cell next to an exterior actor's while they talk
+        (filter.cpp#testPlayer tests the player's cell), which only
+        `may_answer` reads."""
         placed: dict[str, set[str]] = {}
         indoor: set[str] = set()
-        for cell, rid, inside in refs:
+        near: dict[str, set[str]] = {}
+        names = exteriors or {}
+        for ref in refs:
+            cell, rid, inside = ref[0], ref[1], ref[2]
             key = rid.strip().translate(ASCII_LOWER)
             if key in self.npcs or key in self.creatures:
                 placed.setdefault(key, set()).add(cell.strip().translate(ASCII_LOWER))
                 if inside:
                     indoor.add(cell.strip().translate(ASCII_LOWER))
-        self.placed, self.indoor = placed, indoor
+                grid = ref[3] if len(ref) > 3 else None  # type: ignore[misc]
+                if grid is not None and names:
+                    x, y = grid
+                    near.setdefault(key, set()).update(
+                        names[(x + dx, y + dy)].strip().translate(ASCII_LOWER)
+                        for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (x + dx, y + dy) in names)
+        self.placed, self.indoor, self.near = placed, indoor, near
+        self.outdoors = frozenset(n.strip().translate(ASCII_LOWER) for n in names.values())
         self._changed()
 
     def _changed(self) -> None:
         self._rising = None
+        self._roaming = None
         self._profiles = None
         self._groups = None
+        self._reach_groups = None
+        self._passing.clear()
         self._witness.clear()
         self._say.clear()
+        self._answer.clear()
+        self._outdoor.clear()
 
     def rising(self) -> tuple[set[str], set[str], bool]:
         """(the ids a script or result can raise in rank, the factions whose
@@ -798,6 +898,180 @@ class Actors:
                 self._profiles = {self.npc(k) or v for k, v in self.npcs.items()}
             found = any(passes(p, a) and passes(p, b) for p in self._profiles)
             self._witness[key] = found
+        return found
+
+    def may_answer(self, line: dict[str, str], resp: dict[str, str],
+                   cells: bool = True) -> bool:
+        """Whether some actor may pass both a line's filters and a
+        response's: `can_say` on the two filter sets at once, Local and Not
+        filters, cells and bars together, but erring the other way. It says
+        no only where the records prove it: an id with no record, an actor
+        no reference places, and one a script, a result or a levelled list
+        can move or spawn (`roaming`) may stand anywhere it can reach, an
+        exterior actor talks to a player in the next cell (`place`), and a
+        rank a RaiseRank can lift passes. `cells=False` drops the line's
+        cell, named in another language than the placements. A game with
+        no NPC record is not tested (`compatible`)."""
+        if not self:
+            return True
+        if not cells:
+            line = dict(line, speaker_cell="")
+        key = (tuple(line.get(f, "") for f in SAYER_FIELDS),
+               tuple(resp.get(f, "") for f in SAYER_FIELDS))
+        found = self._answer.get(key)
+        if found is None:
+            found = self._may_answer(line, resp)
+            self._answer[key] = found
+        return found
+
+    def _may_answer(self, line: dict[str, str], resp: dict[str, str]) -> bool:
+        if line.get("never") or resp.get("never"):
+            return False
+        a, b = Bars.of(line), Bars.of(resp)
+        if a.cell and b.cell and not (a.cell.startswith(b.cell) or b.cell.startswith(a.cell)):
+            return False
+        bars = Bars(a.not_id | b.not_id, a.locals | b.locals, a.dead | b.dead,
+                    a.short | b.short, a.long | b.long, max(a.cell, b.cell, key=len),
+                    a.banned | b.banned, a.outside or b.outside)
+        ids = {line["speaker_id"], resp["speaker_id"]} - {""}
+        if len(ids) > 1:
+            return False
+        sides = (line, resp)
+        if ids:
+            named = ids.pop()
+            if named in self.creatures:
+                if line["speaker_id"] != resp["speaker_id"] or any(
+                        w.get("npc_only") or w.get("faction_only") for w in sides):
+                    return False
+                script = self.creature_script.get(named, "")
+            else:
+                npc = self.npc(named)
+                if npc is None:
+                    return True
+                if any(w.get("no_npc") or not passes(npc, w) or not not_excluded(npc, w)
+                       for w in sides):
+                    return False
+                script = self.npc_script.get(named, "")
+            return (named not in bars.not_id and self._declares(self.sayer(script), bars)
+                    and self._may_stand(named, bars))
+        if line.get("no_npc") or resp.get("no_npc"):
+            return False
+        groups = self.reach_groups()
+        for npc, sayer in self._passing_groups(line, resp):
+            if (not_excluded(npc, line) and not_excluded(npc, resp)
+                    and self._declares(sayer, bars)
+                    and any(k not in bars.not_id and self._may_stand(k, bars)
+                            for k in groups[(npc, sayer)])):
+                return True
+        return False
+
+    def reach_groups(self) -> dict[tuple[Actor, Sayer], list[str]]:
+        """The NPC ids by what `may_answer` reads of their records: the
+        record, its rank lifted when a RaiseRank can (`npc`), and its
+        script's locals (`Sayer`)."""
+        if self._reach_groups is None:
+            groups: dict[tuple[Actor, Sayer], list[str]] = {}
+            for key in self.npcs:
+                npc = self.npc(key)
+                assert npc is not None
+                groups.setdefault((npc, self.sayer(self.npc_script.get(key, ""))), []).append(key)
+            self._reach_groups = groups
+        return self._reach_groups
+
+    def _passing_groups(self, a: dict[str, str], b: dict[str, str]
+                        ) -> list[tuple[Actor, Sayer]]:
+        """The `reach_groups` whose record passes both filter sets
+        (`passes`), kept by the fields `passes` reads."""
+        key = (tuple(a.get(f, "") for f in PASSES_FIELDS),
+               tuple(b.get(f, "") for f in PASSES_FIELDS))
+        found = self._passing.get(key)
+        if found is None:
+            found = [g for g in self.reach_groups() if passes(g[0], a) and passes(g[0], b)]
+            self._passing[key] = found
+        return found
+
+    def roaming(self) -> dict[str, int]:
+        """Actor id -> how far it may leave the cells its references stand
+        in (`ANYWHERE`, or `OUTDOORS`: across the exteriors): a move call
+        naming it (`MOVE`), a spawn of its id (`SPAWN`), a levelled list
+        holding it, its record's AI package (`PACKAGES`), a bare move or a `companion` local in its own script or
+        one started on it, or a bare move in a result it may say. A result
+        with no speaker id moves every NPC that passes its filters."""
+        if self._roaming is not None:
+            return self._roaming
+        out: dict[str, int] = {}
+
+        def mark(key: str, far: int) -> None:
+            if far > out.get(key, 0):
+                out[key] = far
+        # How far each script moves the actor it runs on, StartScript too.
+        selfish = {name: c.moves_self for name, c in self.script_calls.items() if c.moves_self}
+        for name, declared in self.script_locals.items():
+            if COMPANION in declared:
+                selfish[name] = ANYWHERE
+        grown = True
+        while grown:
+            grown = False
+            for name, c in self.script_calls.items():
+                far = max((selfish.get(s, 0) for s in c.starts_self), default=0)
+                if far > selfish.get(name, 0):
+                    selfish[name] = far
+                    grown = True
+        for c in [*self.script_calls.values(), *(c for _w, c in self.result_moves)]:
+            for key, far in c.moved.items():
+                mark(key, far)
+            for key, script in c.starts_on:
+                mark(key, selfish.get(script, 0))
+        for scripts in (self.npc_script, self.creature_script):
+            for key, script in scripts.items():
+                mark(key, selfish.get(script, 0))
+        for members in self.lists.values():
+            for key in members:
+                mark(key, ANYWHERE)
+        for key, far in self.packaged.items():
+            mark(key, far)
+        for who, c in self.result_moves:
+            far = max([c.moves_self, *(selfish.get(s, 0) for s in c.starts_self)])
+            if not far:
+                continue
+            if who["speaker_id"]:
+                mark(who["speaker_id"], far)
+                continue
+            bars = Bars.of(who)
+            for (npc, sayer), keys in self.reach_groups().items():
+                if passes(npc, who) and not_excluded(npc, who) and self._declares(sayer, bars):
+                    for key in keys:
+                        if key not in bars.not_id:
+                            mark(key, far)
+        self._roaming = out
+        return out
+
+    def _may_stand(self, key: str, bars: Bars) -> bool:
+        """Whether the actor `key` may stand where the player passes the
+        cell, NotCell and Weather filters of `bars`: anywhere when no
+        placement is tested, no reference places it, or it roams
+        (`roaming`); else in its cells and the exteriors next to them,
+        and in any exterior when it stands in one (`near`) and roams
+        outdoors."""
+        if self.placed is None:
+            return True
+        cells = self.placed.get(key)
+        far = self.roaming().get(key, 0)
+        if cells is None or far >= ANYWHERE:
+            return True
+        if self._stands(cells | self.near.get(key, set()), bars):
+            return True
+        return far >= OUTDOORS and key in self.near and self._outside(bars)
+
+    def _outside(self, bars: Bars) -> bool:
+        """Whether some exterior passes the cell and NotCell filters."""
+        key = (bars.cell, bars.banned)
+        found = self._outdoor.get(key)
+        if found is None:
+            found = any(name.startswith(bars.cell)
+                        and not any(name.startswith(b) for b in bars.banned)
+                        for name in self.outdoors)
+            self._outdoor[key] = found
         return found
 
 

@@ -1296,10 +1296,12 @@ def english_game(layout: Tree, layer: str, maps: Maps, source: Sequence[Record])
 
 def english_links(layout: Tree, maps: Maps, english: merge.State,
                   spoken: linkmap.ModSpoken) -> linkmap.EnglishLinks:
-    """The links the lines of `english` make (`english_game`)."""
+    """The links the lines of `english` make (`english_game`), its actors
+    placed as `linkmap check` places them (`linkmap.world_files`)."""
     return linkmap.EnglishLinks(
         spoken.spoken, linkmap.game_records(english), [str(layout.english(m)) for m in maps.masters],
-        str(layout.aligned(maps.translation)), linkmap.ancestry_registry(maps))
+        str(layout.aligned(maps.translation)), linkmap.ancestry_registry(maps),
+        linkmap.placements(linkmap.world_files(maps.layer.id)))
 
 
 def encoded(es: str) -> tuple[list[str], int]:

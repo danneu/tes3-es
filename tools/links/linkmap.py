@@ -377,13 +377,22 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side,
 
 
 def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Side,
-                  own: set[str]) -> tuple[set[str], set[str]]:
+                  own: set[str], reach: bool = True) -> tuple[set[str], set[str]]:
     """The English topics (engine_fold) the English of a Spanish line links
     for its speaker: the whole-word links, which the Spanish owes, and every
     link. `own` are the topics the line's own topic translates, which a
-    Topic response names but does not link."""
-    whole, linked = english.link_sets(en_text,
-                                      *topic_graph.english_who(english, line, en_text))
+    Topic response names but does not link.
+
+    A whole-word link is owed only where some actor may pass both the
+    line's filters and one of the topic's responses, Locals and placement
+    included (`topic_graph.Side.reaches`). Every link stays the broader
+    field test (`Side.answers`), as `english_maybe` does: the rows that
+    excuse a link and the notes an intentional link owes read those.
+    `reach=False` keeps every whole-word link of the field test."""
+    who, cells = topic_graph.english_who(english, line, en_text)
+    whole, linked = english.link_sets(en_text, who, cells)
+    if reach:
+        whole = {topic for topic in whole if english.reaches(topic, who, cells)}
     if line.dialogue_type == "Topic":
         whole -= own
         linked -= own
@@ -524,11 +533,19 @@ def world_files(layer: str) -> list["merge.File"]:
     return out
 
 
-def placements(files: list["merge.File"]) -> list[tuple[str, str, bool]] | None:
-    """(cell name, reference id, whether the cell is an ordinary interior)
-    of each live reference of the game the content files load, as the
-    engine merges cells (tools/mods/merge.py#load_cells) and names them: an
-    unnamed exterior by its region's name
+@dataclass
+class Placed:
+    """A game's placed references, (cell name, reference id, whether the
+    cell is an ordinary interior, the exterior's grid or None) of each live
+    one, and each exterior's name by its grid (`Actors.place`)."""
+    refs: list[tuple[str, str, bool, tuple[int, int] | None]]
+    exteriors: dict[tuple[int, int], str]
+
+
+def placements(files: list["merge.File"]) -> Placed | None:
+    """The live references of the game the content files load (`Placed`),
+    as the engine merges cells (tools/mods/merge.py#load_cells) and names
+    them: an unnamed exterior by its region's name
     (apps/openmw/mwworld/worldimp.cpp#World::getCellName). An interior that
     behaves like an exterior is none (`Actors.indoor`).
     None for a game with no cell (a test fixture), whose actors go
@@ -549,18 +566,25 @@ def placements(files: list["merge.File"]) -> list[tuple[str, str, bool]] | None:
             elif rec.get("type") == "GameSetting" and rid.lower() == "sdefaultcellname":
                 default = str((rec.get("value") or {}).get("data") or "")
     cells = merge.load_cells(files)
-    out: list[tuple[str, str, bool]] = []
+    out: list[tuple[str, str, bool, tuple[int, int] | None]] = []
+    exteriors: dict[tuple[int, int], str] = {}
     for cell in cells.cells.values():
         # An unnamed exterior shows its region's name, else its id, else
         # `sDefaultCellname` (worldimp.cpp#World::getCellName).
-        flags = str((cell.record.get("data") or {}).get("flags") or "").upper()
+        data = cell.record.get("data") or {}
+        flags = str(data.get("flags") or "").upper()
         name = str(cell.record.get("name") or "")
         if not name and "IS_INTERIOR" not in flags:
             name = regions.get(engine_fold(str(cell.record.get("region") or "")), "") or default
         inside = "IS_INTERIOR" in flags and "LIKE_EXTERIOR" not in flags
-        out += [(name, str(ref.record.get("id") or ""), inside)
+        grid: tuple[int, int] | None = None
+        at = data.get("grid")
+        if "IS_INTERIOR" not in flags and isinstance(at, list) and len(at) == 2:
+            grid = (int(at[0]), int(at[1]))
+            exteriors[grid] = name
+        out += [(name, str(ref.record.get("id") or ""), inside, grid)
                 for ref in cell.live().values()]
-    return out
+    return Placed(out, exteriors)
 
 
 class GameEnglish:
@@ -621,7 +645,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     answers: Iterable[list[Record]] | None = None,
                     keywords: dict[str, str] | None = None,
                     forms: dict[str, str] | None = None, under: bool = False,
-                    placed: Iterable[tuple[str, str]] | None = None,
+                    placed: Placed | None = None,
                     respell: bool = False) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
@@ -636,8 +660,9 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     layer (a mod layer's own rows join its parent's). `under` loads the
     English masters' actors under `es_files` (a translation's plugins,
     which hold only what they change); `placed` are the game's placed
-    references (`placements`), which `Actors.can_say` reads. `respell`
-    says `keywords` may hold a translation layer's rows
+    references (`placements`), which `Actors.can_say` reads on the Spanish
+    side and `Actors.may_answer` on the English (`english_links`).
+    `respell` says `keywords` may hold a translation layer's rows
     (tools/links/topic_graph.py#scan_spanish_files)."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
@@ -645,7 +670,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
         es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
         structural, keywords, english.actors.copy() if under else None, respell)
     if placed is not None:
-        spanish.actors.place(placed)
+        spanish.actors.place(placed.refs)
+        english.actors.place(placed.refs, placed.exteriors)
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
                                registry)
     by_key, by_id, copies = topic_graph.read_english_text(aligned)
@@ -1076,12 +1102,15 @@ class EnglishLinks:
     """The links the English lines of a mod layer's game make, as `check`
     reads them (`load_files_tree`), for a batch's spoken items: `english` is
     the English game's records with the mod (`game_records`), `spoken` its
-    Spanish side."""
+    Spanish side. `placed` places its actors, as `check` does
+    (`english_links`)."""
 
     def __init__(self, spoken: Spoken, english: list[Record], en_paths: list[str],
-                 aligned: str, registry: "Registry") -> None:
+                 aligned: str, registry: "Registry", placed: Placed | None = None) -> None:
         self.spoken = spoken
         self.side, topics, texts = topic_graph.scan_english_files([english], structural=False)
+        if placed is not None:
+            self.side.actors.place(placed.refs, placed.exteriors)
         self.en_of, self.es_of = topic_pairs(en_paths, (topics, texts), spoken.topics,
                                              spoken.dead, aligned, registry)
 
@@ -1096,7 +1125,10 @@ class EnglishLinks:
             return {"english": []}
         own = {engine_fold(name) for name in
                self.en_of.get(engine_fold(topic), [engine_fold(topic)])}
-        return self.shape(*english_links(lines[0], en_text, self.side, own))
+        whole, linked = english_links(lines[0], en_text, self.side, own)
+        # A whole word no speaker reaches is no prefix match either.
+        broad, _linked = english_links(lines[0], en_text, self.side, own, reach=False)
+        return self.shape(whole, linked - (broad - whole))
 
     def of_journal(self, en_text: str) -> dict[str, list[object]]:
         """`of` for a journal entry, which the journal parses as hypertext
@@ -1861,15 +1893,16 @@ def game_records(state: "merge.State", erased: Iterable[Record] = ()) -> list[Re
     """A merged state as one record list: a DELETED stub of each topic
     record in `erased` (the topics the parent renames, which the learn
     paths read as gone), each live topic's record followed by its live
-    INFOs in order, then every live Script, NPC and creature, whose
-    records the speaker test reads (topic_collisions.py#Actors)."""
+    INFOs in order, then every live Script, NPC, creature and levelled
+    creature list, whose records the speaker tests read
+    (topic_collisions.py#Actors)."""
     out: list[Record] = [dict(rec, flags="DELETED") for rec in erased]
     for topic in state.topics.values():
         out.append(topic.record)
         out += [line.record for line in topic.order.final()]
     out += [rec for (kind, _rid), (rec, _file) in state.flat.items() if kind == "Script"]
     out += [rec for (kind, _rid), (rec, _file) in state.flat.items()
-            if kind in ("Npc", "Creature")]
+            if kind in ("Npc", "Creature", "LeveledCreature")]
     return out
 
 

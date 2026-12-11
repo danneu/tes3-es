@@ -653,6 +653,70 @@ class SayTest(unittest.TestCase):
         self.assertTrue(self.actors.can_say(line(speaker_id="scamp")))
 
 
+class MayAnswerTest(unittest.TestCase):
+    """`Actors.may_answer`: whether some actor may pass a line's filters
+    and a response's at once. It says no only where the records prove it."""
+
+    def setUp(self) -> None:
+        self.actors = topic_collisions.Actors()
+        for rec in (npc("eno", script="nolore"), npc("tr_npc", faction="Temple"),
+                    {"type": "Script", "id": "nolore", "flags": "",
+                     "text": "Begin nolore\nshort NoLore\nEnd"},
+                    {"type": "Creature", "id": "scamp", "flags": "", "script": ""}):
+            self.actors.add(rec)
+        self.inside = [("Vivec, Temple", "eno", True), ("Port Telvannis, Hall", "tr_npc", True)]
+        self.outside = {(0, 0): "Sadrith Mora", (5, 5): "Port Telvannis"}
+
+    def test_both_sides_locals_and_not_ids_bind_one_actor(self) -> None:
+        tr_map = [select("Local", "TR_Map")]
+        self.assertFalse(self.actors.may_answer(line(speaker_id="eno"), line(filters=tr_map)))
+        self.assertTrue(self.actors.may_answer(line(speaker_id="eno"),
+                                               line(filters=[select("Local", "NoLore")])))
+        self.assertFalse(self.actors.may_answer(
+            line(filters=[select("NotId", "tr_npc")]), line(speaker_faction="Temple")))
+        self.assertFalse(self.actors.may_answer(line(speaker_id="scamp"), line(filters=tr_map)))
+        self.assertTrue(self.actors.may_answer(line(speaker_id="ghost"), line(filters=tr_map)))
+
+    def test_an_outdoor_move_roams_the_exteriors_only(self) -> None:
+        """AiTravel, Position and the like move an actor within its cell,
+        which for an exterior one means across the exteriors
+        (transformationextensions.cpp#OpPosition)."""
+        travel = {"type": "Script", "id": "go", "flags": "", "text": '"tr_npc"->AiTravel 0 0 0'}
+        self.actors.add(travel)
+        here = line(speaker_cell="Sadrith Mora")
+        self.actors.place(self.inside, self.outside)
+        self.assertFalse(self.actors.may_answer(here, line(speaker_id="tr_npc")))
+        self.actors.place([("Port Telvannis", "tr_npc", False, (5, 5))], self.outside)
+        self.assertTrue(self.actors.may_answer(here, line(speaker_id="tr_npc")))
+        self.actors.add(dict(travel, text=""))
+        self.assertFalse(self.actors.may_answer(here, line(speaker_id="tr_npc")))
+        # The line's cell, named in another language, is not compared.
+        self.assertTrue(self.actors.may_answer(here, line(speaker_id="tr_npc"), cells=False))
+
+    def test_an_ai_package_on_the_record_moves_its_actor(self) -> None:
+        """A Follow or Escort package takes the actor anywhere, a Travel one
+        across the exteriors."""
+        here = line(speaker_cell="Sadrith Mora")
+        for kind, moves in (("Wander", False), ("Travel", False), ("Follow", True),
+                            ("Escort", True)):
+            self.actors.add(dict(npc("tr_npc", faction="Temple"),
+                                 ai_packages=[{"type": kind}]))
+            self.actors.place(self.inside, self.outside)
+            self.assertEqual(self.actors.may_answer(here, line(speaker_id="tr_npc")), moves,
+                             kind)
+
+    def test_a_generic_result_moves_only_the_actors_it_passes(self) -> None:
+        here = line(speaker_cell="Sadrith Mora")
+        for faction, moves in (("Redoran", False), ("Temple", True), ("", True)):
+            actors = topic_collisions.Actors()
+            for rec in (npc("tr_npc", faction="Temple"),
+                        {"type": "DialogueInfo", "id": "f1", "flags": "",
+                         "speaker_faction": faction, "script_text": "AiFollow player 0 0 0 0"}):
+                actors.add(rec)
+            actors.place(self.inside[1:])
+            self.assertEqual(actors.may_answer(here, line(speaker_id="tr_npc")), moves, faction)
+
+
 class PossibleTest(unittest.TestCase):
     """`Side.possible`: the window searches only the topics its actor
     answers (dialoguemanagerimp.cpp#getAvailableTopics), so a longer topic

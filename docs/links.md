@@ -372,6 +372,18 @@ The model is `topic_graph.py`'s, imported, not copied:
   (`topic_collisions.py#compatible`). Each side compares cells in its own
   language: the English side by the English line's own cell
   (`topic_graph.py#english_who`).
+- Reach of an owed link (TOOL-0821). The Spanish owes an English link
+  only if one actor may pass both the line's filters and one of the
+  topic's responses (`topic_graph.py#Side.reaches`,
+  `topic_collisions.py#Actors.may_answer`). That actor's script must
+  declare the Locals of both, since `Filter::testFunctionLocal` fails a
+  Local the script lacks. It must also be able to stand where the player
+  passes both cell filters. The test errs toward "may answer": an actor
+  with no record or no placement, and one a script, a result or a
+  levelled list can move or spawn (`Actors.roaming`), may stand anywhere
+  it can reach, and an exterior actor talks to a player in the next
+  cell. Only the owed set narrows: the rows' in-use test and the notes
+  still read the field test, so no existing row goes stale through it.
 - Self-echo. A Topic response naming its own topic teaches nothing new.
 - A child layer's topic in a parent's text (DEC-0814; plan D8 of
   `docs/plans/impl/261210-2200-core-markup-links.md`). The layer that owns
@@ -389,7 +401,8 @@ The model is `topic_graph.py`'s, imported, not copied:
 What this proves is "can link", not "will link". `Filter::search` also
 tests disposition, journal indexes, globals, local variables, PC rank and
 faction standing, items, dead counts, the cell and more. None of these
-can be decided statically. A `link` row that passes may still never show
+can be decided statically, save whether a Local exists at all and where
+an actor may stand, which only the reach of an owed link reads. A `link` row that passes may still never show
 if the only speakers who can say the line never answer the topic under the
 same journal state. The reverse also holds: speaker compatibility is an
 over-approximation, so a line reported `unreachable` for "no response on

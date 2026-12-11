@@ -1070,6 +1070,95 @@ class PruneTest(Fixture):
         self.assertEqual(lines[1:], ["core\tlink\tg1@Greeting 1\tVas\t\tstale"] * 2)
 
 
+def cell(name: str, refs: Sequence[str], grid: Sequence[int] = (0, 0),
+         inside: bool = True) -> Record:
+    """A cell holding one reference to each of `refs`."""
+    return {"type": "Cell", "flags": "", "name": name, "region": "",
+            "data": {"flags": "IS_INTERIOR" if inside else "", "grid": list(grid)},
+            "references": [{"id": ref, "refr_index": sum(map(ord, name)) * 100 + i + 1,
+                            "translation": [0.0, 0.0, 0.0]} for i, ref in enumerate(refs)]}
+
+
+class ReachTest(Fixture):
+    """The Spanish owes an English link only where some actor may pass both
+    the line's filters and one of the topic's responses' (`english_links`,
+    `Actors.may_answer`): a Local the speaker's script lacks, or an
+    answerer standing elsewhere, owes nothing; an answerer the records
+    cannot pin down keeps the link owed."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.english.append({"type": "Npc", "id": "tr_npc", "flags": "", "race": "Dark Elf",
+                             "class": "Agent", "faction": "", "npc_flags": "",
+                             "data": {"rank": 0}})
+
+    def local(self, name: str) -> dict[str, object]:
+        return {"filter_type": "Local", "function": "VariableCompare", "comparison": "Equal",
+                "id": name, "value": {"type": "Integer", "data": 1}}
+
+    def test_a_local_the_speaker_s_script_lacks_owes_no_link(self) -> None:
+        """filter.cpp#testFunctionLocal fails a Local the actor's script
+        does not declare: npc never offers "smuggling". An en row on the
+        line stays in use: the rows read the broader field test."""
+        self.answered_by("s1", filters=[self.local("TR_Map")])
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
+        self.assertEqual(self.check(), [])
+        self.edit_map(lambda r: False, [
+            L.Row("en-drop", "g1", "", "smuggling", "", "no Spanish form")])
+        self.assertEqual(self.check(), [])
+        self.english[0]["script"] = "trScript"
+        self.english.append({"type": "Script", "id": "trScript", "flags": "",
+                             "text": "Begin trScript\nshort TR_Map\nEnd"})
+        self.edit_map(lambda r: False)
+        self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
+
+    def test_a_line_where_no_answerer_stands_owes_no_link(self) -> None:
+        """Only tr_npc answers, and it stands in Port Telvannis: no player
+        in Sadrith Mora meets it. In the exterior next to the line's, the
+        player in Sadrith Mora can talk to it."""
+        self.answered_by("s1", speaker_id="tr_npc")
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.", speaker="",
+                      speaker_cell="Sadrith Mora")
+        self.english += [cell("Sadrith Mora, Inn", ["npc"]),
+                         cell("Port Telvannis, Hall", ["tr_npc"])]
+        self.assertEqual(self.check(), [])
+        self.english[-1] = cell("Zafirbel Bay", ["tr_npc"], grid=(1, 0), inside=False)
+        self.assertEqual(self.check(), [])
+        self.english.append(cell("Sadrith Mora", [], grid=(0, 0), inside=False))
+        self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
+
+    def test_an_answerer_the_records_cannot_pin_down_keeps_the_link_owed(self) -> None:
+        """An actor no reference places, one a script moves or spawns, one
+        a levelled list holds, one a result it says makes follow, one a
+        generic result it passes moves, and an id with no record may stand
+        anywhere: the link stays owed."""
+        self.answered_by("s1", speaker_id="tr_npc")
+        self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.", speaker="",
+                      speaker_cell="Sadrith Mora")
+        base = list(self.english) + [cell("Sadrith Mora, Inn", ["npc"])]
+        placed = cell("Port Telvannis, Hall", ["tr_npc"])
+        owed = [("not-carried", "g1", "smuggling", "")]
+        follow = topic("follow me", "Topic", info("f1", "Topic", "Lead on.", "",
+                                                  "AiFollow player 0 0 0 0",
+                                                  speaker_class="Agent"))
+        for case, extra in (
+                ("unplaced", []),
+                ("moved", [placed, {"type": "Script", "id": "q", "flags": "",
+                                    "text": '"tr_npc"->PositionCell 0 0 0 0 "Sadrith Mora"'}]),
+                ("spawned", [placed, {"type": "Script", "id": "q", "flags": "",
+                                      "text": 'PlaceAtPC "tr_npc" 1 128 1'}]),
+                ("listed", [placed, {"type": "LeveledCreature", "id": "l", "flags": "",
+                                     "creatures": [["tr_npc", 1]]}]),
+                ("follows", [placed, *topic("follow me", "Topic", info(
+                    "f1", "Topic", "Lead on.", "tr_npc", "AiFollow player 0 0 0 0"))]),
+                ("generic", [placed, *follow])):
+            self.english = base + extra
+            self.assertEqual(self.check(), owed, case)
+        self.english = base + [placed]
+        self.assertEqual(self.check(), [])
+        self.answered_by("s1", speaker_id="ghost")
+        self.assertEqual(self.check(), owed, "no record")
+
 
 def topic_graph_info(iid: str, text: str) -> Record:
     """A greeting INFO with no filter: it answers every NPC."""
@@ -1100,11 +1189,14 @@ class PlacementsTest(unittest.TestCase):
             cell("Vivec, Plaza", "IS_INTERIOR | BEHAVES_LIKE_EXTERIOR", [0, 0], "", "d"),
             cell("Vivec, Hall", "IS_INTERIOR", [0, 0], "", "e")]
         found = L.placements([merge.File("Morrowind.esm", [], records)])
+        assert found is not None
         self.world_files_read_a_mod_s_default(records, cell)
-        self.assertEqual(sorted(found or []), [
-            ("Ascadian Isles", "a", False), ("Bare Region", "b", False),
-            ("Vivec, Hall", "e", True), ("Vivec, Plaza", "d", False),
-            ("Wilderness", "c", False)])
+        self.assertEqual(sorted(found.refs, key=lambda r: r[1]), [
+            ("Ascadian Isles", "a", False, (0, 0)), ("Bare Region", "b", False, (1, 0)),
+            ("Wilderness", "c", False, (2, 0)), ("Vivec, Plaza", "d", False, None),
+            ("Vivec, Hall", "e", True, None)])
+        self.assertEqual(found.exteriors, {(0, 0): "Ascadian Isles", (1, 0): "Bare Region",
+                                           (2, 0): "Wilderness"})
 
     def world_files_read_a_mod_s_default(self, records: list[dict[str, object]],
                                          cell: Callable[..., dict[str, object]]) -> None:
@@ -1126,7 +1218,8 @@ class PlacementsTest(unittest.TestCase):
                       lambda _l, _i: (SimpleNamespace(file="ed.esp", sha256=""), "")), \
                 patch("tools.mods.source.dumped", dumped):
             found = L.placements(L.world_files("ed"))
-        self.assertIn(("Wastes", "c", False), found or [])
+        assert found is not None
+        self.assertIn(("Wastes", "c", False, (2, 0)), found.refs)
 
 
 class SpeaksTest(unittest.TestCase):
