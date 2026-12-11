@@ -1,5 +1,8 @@
 """The display-neutral markers (tools/links/place_markers.py): a marker lands
 only where plain matching already shows the same link alone (PO2)."""
+import json
+import os
+import tempfile
 import unittest
 
 from tools.links import expected as ex
@@ -50,6 +53,25 @@ class PlaceTest(unittest.TestCase):
     def test_raw_positions_skip_the_markers(self) -> None:
         shown = ex.render('Un @forastera# y casa.')
         self.assertEqual([pm.raw_at(shown, p) for p in (0, 3, 13, 15)], [0, None, 15, 17])
+
+
+class JournalPlacesTest(unittest.TestCase):
+    def test_a_quest_name_is_never_a_place_a_marker_may_land(self) -> None:
+        """Intent: journal markers land in entry bodies alone.
+        Why it exists: a quest name shows its marks literally (protect.links_text),
+        so C4 must never offer one to `place`.
+        Scenario: a journal with a quest name and one entry."""
+        journal = [{'type': 'Dialogue', 'id': 'MS_Casa'},
+                   {'type': 'DialogueInfo', 'id': '1', 'text': 'La casa',
+                    'data': {'dialogue_type': 'Journal'}, 'quest_state': 'Name'},
+                   {'type': 'DialogueInfo', 'id': '2', 'text': 'Llegué a la casa.',
+                    'data': {'dialogue_type': 'Journal'}}]
+        handle, path = tempfile.mkstemp(suffix='.json')
+        self.addCleanup(os.unlink, path)
+        with os.fdopen(handle, 'w', encoding='utf-8') as out:
+            json.dump(journal, out)
+        places = pm.live_places([path], ex.JOURNAL)
+        self.assertEqual(places, {(ex.JOURNAL, '2', 'ms_casa'): (path, 2)})
 
 
 if __name__ == '__main__':

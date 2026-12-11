@@ -43,10 +43,10 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 The owner approved moving every layer's links to markup
-(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 to C3 are in
-(TOOL-0801, TOOL-0803, TOOL-0805; core's `.mrk` stays off). Next is C4,
-core journal markers. Mod layers still hold unmarked copies of marked
-core lines (679 in pfp, 769 in TD); C5 marks them.
+(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 to C4 are in
+(TOOL-0801, TOOL-0803, TOOL-0805; core's `.mrk` stays off). Next is C5.
+Mod-layer texts that read as a marked core line or entry still hold no
+marker (pfp 1,009, TD 769, TR 993, Factions 27); C5 and C6 mark them.
 
 ### Vanilla engine support
 
