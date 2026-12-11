@@ -1147,6 +1147,20 @@ class GateTests(Fixture):
         code, out, _err = self.run_quiet(variety.main, [str(report), '--layer', 'ed'])
         self.assertIn('Npc\tbob\tname\tvosotros', report.read_text())
 
+    def test_the_build_names_its_quest_names_by_store_key(self) -> None:
+        """Why it exists: the store keeps no quest state, so the text gates
+        ask the build which journal line is a quest name, shown verbatim
+        (tools/mods/generate.py#quest_name_keys)."""
+        self.make()
+        name = fx.info('Q1', '', 'La @Casa#', quest_state='Name')
+        entry = fx.info('E1', 'Q1', 'Me uní a la @Casa#.', quest_state='')
+        other = fx.info('Q2', '', 'Charla', quest_state='Name')
+        write(generate.built_json(self.tree, 'ed'), json.dumps([
+            {'type': 'Dialogue', 'flags': '', 'id': 'MS_Quest', 'dialogue_type': 'Journal'},
+            name, entry, fx.topic('Charla'), other]))
+        self.assertEqual(generate.quest_name_keys(self.tree, 'ed'),
+                         {('DialogueInfo', 'ms_quest', 'q1'), ('DialogueInfo', 'charla', 'q2')})
+
     def test_lint_holds_the_own_strings_to_the_ancestry_s_terms(self) -> None:
         """Why it exists: a mod layer's own Spanish was held to no term
         (plan/261126-1044/E10); its run's `lint` gates it as core's does."""

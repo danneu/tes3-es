@@ -191,6 +191,7 @@ cites.
 - Typography reads a mod layer's lines, and speaker-sex and twins-keep rows match hypertext lines, with a marker as its name too, so a marker stales none of them; a Voice subtitle, literal or book keeps its marks; rows alike once shown are refused. (TOOL-0806)
 - Before the flip, `place_markers` marks an expected link only where it stands exactly on a plain match of its topic and no topic of any load order showing the text matches over it; it proves each text's other plain matches unchanged. A mod layer is marked in its store, in texts it owns. The rest waits for C7. (TOOL-0805)
 - C7's `place_markers --flip` marks every expected link not yet marked by its registry form, holding only the shown text; a link crossing another or a marker stays plain. (TOOL-0807)
+- Spell and typography read a quest name and a Voice subtitle with their marks, as the game shows them; a mod layer's quest names come from its last build, since the store keeps no quest state. (TOOL-0808)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 

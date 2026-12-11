@@ -2875,3 +2875,11 @@ Rule: under `--flip` (`tools/links/place_markers.py#place_all`), each expected l
 Why: C7 drops plain matching, so PO2's plain-match tests no longer hold; the shown text and PO1's oracle are the proof.
 
 Rejected: forcing crossing links into nested markers, which the engine does not parse.
+
+## TOOL-0808. Spell and typography read a quest name with its marks (2026-12-11)
+
+Rule: `tools/checks/spell.py#record_texts` and `tools/checks/typography.py#mod_texts` read a dialogue line through `tools/tree/markers.py#shown_as`, with its kind and quest state. A quest name and a Voice subtitle keep their marks. The store keeps no quest state, so `mod_texts` asks the last build (`tools/mods/generate.py#quest_name_keys`), and only when a journal line holds a marker.
+
+Why: the journal shows a quest name verbatim (`tools/tree/protect.py#links_text`). Both readers stripped the marks of every journal line, so a marker in a quest name read as clean words.
+
+Rejected: a quest state in the strings report (every mod layer must rebuild before its gates read it); keying by INFO id alone (a topic may reuse one).

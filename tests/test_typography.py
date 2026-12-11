@@ -176,6 +176,40 @@ class MarkupTest(unittest.TestCase):
             ('script_text:literal', 'yo soy Lord Indoril @Nerevar#.', ['lord']),
             ('text', 'yo soy Lord Indoril @Nerevar#.', ['lord'])])
 
+    def test_a_mod_quest_name_reads_its_markers_literally(self) -> None:
+        """Intent: a mod layer's quest name is read as the journal shows it,
+        verbatim (tools/tree/protect.py#links_text).
+        Why it exists: the store keeps no quest state, so `mod_texts` read
+        every journal line with its markers as names; the build names the
+        quest names (tools/mods/generate.py#quest_name_keys).
+        Scenario: a quest name keeps its marks, the journal's entry loses
+        them, and a journal with no marker never asks the build."""
+        from types import SimpleNamespace
+        from unittest import mock
+        from tools.mods import generate, store
+        own = [store.OwnText('DialogueInfo:q', ('DialogueInfo', 'j', 'q'), 'text',
+                             'La @Casa Indoril#', 'x'),
+               store.OwnText('DialogueInfo:e', ('DialogueInfo', 'j', 'e'), 'text',
+                             'Me uní a la @Casa Indoril#.', 'x')]
+        records = [('p', '', {'type': 'Dialogue', 'id': 'J', 'dialogue_type': 'Journal'})]
+
+        def read(lines: list[store.OwnText]) -> list[str]:
+            with mock.patch.object(typography.cell_table, 'texts', return_value=[]), \
+                    mock.patch.object(typography, 'tree'), \
+                    mock.patch.object(store, 'read',
+                                      return_value=SimpleNamespace(records=records)), \
+                    mock.patch.object(store, 'own_english',
+                                      return_value=[(o, None) for o in lines]):
+                return [t.es for t in typography.mod_texts('mod')]
+        with mock.patch.object(generate, 'quest_name_keys',
+                               return_value={('DialogueInfo', 'j', 'q')}) as asked:
+            self.assertEqual(read(own), ['La @Casa Indoril#', 'Me uní a la Casa Indoril.'])
+            self.assertEqual(asked.call_count, 1)
+            plain = [store.OwnText('DialogueInfo:q', ('DialogueInfo', 'j', 'q'), 'text',
+                                   'La Casa Indoril', 'x')]
+            self.assertEqual(read(plain), ['La Casa Indoril'])
+            self.assertEqual(asked.call_count, 1)
+
     def test_placeholders_match_the_english(self) -> None:
         # DECISIONS 86; the engine reads the name without case.
         self.assertEqual(rules('Hola.', 'Hi, %PCName.'), ['placeholders'])

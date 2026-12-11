@@ -127,10 +127,14 @@ def record_texts(rec):
     t = rec.get("type")
     if "DELETED" in str(rec.get("flags", "")):
         return
+    kind = (rec.get("data") or {}).get("dialogue_type")
     for field, text in align.texts(rec):
-        # A dialogue line shows an explicit link `@form#` as its form
-        # (tools/tree/markers.py); the checks read what the player reads.
-        yield field, markers.shown(text) if t == "DialogueInfo" else text
+        # A dialogue line reads as the game shows it (markers.py#shown_as):
+        # an explicit link `@form#` as its form where the engine parses
+        # hypertext, its marks where it does not (a quest name, a Voice
+        # subtitle); the checks read what the player reads.
+        yield field, (markers.shown_as(text, kind, rec.get("quest_state"))
+                      if t == "DialogueInfo" else text)
     if t == "Dialogue" and rec.get("dialogue_type") in TOPIC_TYPES:
         yield "id", rec["id"]
     for field in ("script_text", "text") if t in ("DialogueInfo", "Script") else ():

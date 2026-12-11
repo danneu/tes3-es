@@ -491,14 +491,25 @@ def mod_texts(layer: str) -> Iterator[Text]:
         yield Text(record, 'name', name, None)
     # A line reads as the window draws it (tools/tree/markers.py#shown_as):
     # its markers by their names, as core's lines read
-    # (tools/checks/spell.py#record_texts), but a Voice subtitle, a script
-    # literal or a book draws its marks.
+    # (tools/checks/spell.py#record_texts), but a Voice subtitle, a quest
+    # name, a script literal or a book draws its marks. The store keeps no
+    # quest state, so the build names the quest names (`quest_name_keys`),
+    # read only when a journal line holds a marker.
+    from tools.mods import generate
     kinds = {store.fold(str(rec.get('id') or '')): str(rec.get('dialogue_type') or '')
              for _path, _topic, rec in store.read(layout, layer).records
              if rec.get('type') == 'Dialogue'}
+    names: set[tuple[str, ...]] | None = None
     for item, english in store.own_english(layout, layer):
-        line = item.key[0] == 'DialogueInfo' and item.field == 'text'
-        es = markers.shown_as(item.spanish, kinds.get(item.key[1])) if line else item.spanish
+        es = item.spanish
+        if item.key[0] == 'DialogueInfo' and item.field == 'text':
+            kind = kinds.get(item.key[1])
+            state = None
+            if kind == 'Journal' and markers.MARKER.search(es):
+                if names is None:
+                    names = generate.quest_name_keys(layout, layer)
+                state = 'Name' if item.key in names else None
+            es = markers.shown_as(es, kind, state)
         yield Text(item.location, item.field, es, english)
 
 

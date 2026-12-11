@@ -78,8 +78,25 @@ class HyperlinkTest(unittest.TestCase):
 class ShownTextTest(unittest.TestCase):
     def test_spelling_reads_the_shown_form(self) -> None:
         rec = {"type": "DialogueInfo", "id": "1F", "text": "Hola, @forastera#.",
-               "script_text": ""}
+               "script_text": "", "data": {"dialogue_type": "Topic"}}
         self.assertEqual(list(spell.record_texts(rec)), [("text", "Hola, forastera.")])
+
+    def test_spelling_reads_a_quest_name_literally(self) -> None:
+        """Intent: `record_texts` reads a line as the game shows it.
+        Why it exists: the journal shows a quest name verbatim
+        (protect.py#links_text), so its marks are what the player reads; it
+        stripped them in every DialogueInfo. Scenario: a quest name and a
+        Voice line keep their marks; a journal entry's body does not."""
+        def read(kind: str, state: str | None) -> str:
+            rec = {"type": "DialogueInfo", "id": "1", "text": "La @Casa Indoril#",
+                   "script_text": "", "data": {"dialogue_type": kind}}
+            if state is not None:
+                rec["quest_state"] = state
+            return dict(spell.record_texts(rec))["text"]
+        self.assertEqual(read("Journal", "Name"), "La @Casa Indoril#")
+        self.assertEqual(read("Voice", None), "La @Casa Indoril#")
+        self.assertEqual(read("Journal", None), "La Casa Indoril")
+        self.assertEqual(read("Topic", None), "La Casa Indoril")
 
     def test_the_marks_hide_exactly_where_the_engine_parses_hypertext(self) -> None:
         """Intent: `shown_as` strips the marks only in a text the engine parses.

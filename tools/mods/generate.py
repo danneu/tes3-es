@@ -2197,6 +2197,25 @@ def read_built(layout: Tree, layer: str, world: bool = True) -> list[Record]:
     return record_list(layout, layer, path, world)
 
 
+def quest_name_keys(layout: Tree, layer: str) -> set[Key]:
+    """The store keys (tools/mods/store.py#store_key) of the last build's
+    quest-name lines: each journal INFO whose `quest_state` is `Name`,
+    which the journal shows literally (tools/tree/markers.py#shown_as).
+    The store keeps no `quest_state`, so a text gate that reads the
+    store's Spanish asks the build. Only the dialogue is parsed."""
+    path = built_json(layout, layer)
+    if not path.is_file():
+        raise MissingBuild(f'{path.relative_to(layout.root)} is missing; run the build first')
+    out: set[Key] = set()
+    topic = ''
+    for rec in mod_source.read_kinds(path, ('Dialogue', 'DialogueInfo')):
+        if rec.get('type') == 'Dialogue':
+            topic = str(rec.get('id') or '')
+        elif rec.get('quest_state') == 'Name':
+            out.add(mod_store.store_key(rec, topic))
+    return out
+
+
 def shipped_json(layout: Tree, layer: str) -> Path:
     """The records as the plugin ships them, an overlay on the English mod
     (tools/mods/overlay.py#records), beside the built JSON: the pack packs
