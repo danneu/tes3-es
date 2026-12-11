@@ -84,21 +84,25 @@ class BelowFileTests(unittest.TestCase):
         self.assertIn('input.txt changed during', str(L.read_below('mod')))
 
     def test_a_module_is_held_from_the_stat_taken_before_its_import(self) -> None:
-        # TOOL-0799: a module written after the trace's stamp for it (as a
-        # fresh tree copy is, just before its loader imports `tools`)
-        # still vouches while its stat is the one `tools/__init__.py` took
-        # before Python read it.
+        # TOOL-0799: a verified module written after the trace's stamp for
+        # it (as a fresh tree copy is, just before its loader imports
+        # `tools`) still vouches while its stat is the one
+        # `tools/__init__.py` took before Python read it. An unverified one
+        # may have run from a stale byte code file: the read-time rule.
         import tools
-        for case in ('none', 'same', 'older', 'twice'):
+        for case in ('none', 'same', 'unverified', 'older', 'twice'):
             with self.subTest(case=case), self.traced():
                 time.sleep(0.01)
                 self.input.write_text(case)
                 st = os.stat(self.input)
                 then = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
                 loaded = {'none': {}, 'same': {str(self.input): then},
+                          'unverified': {str(self.input): then},
                           'older': {str(self.input): then[:3] + (then[3] - 1,)},
                           'twice': {str(self.input): None}}[case]
-                with mock.patch.object(tools, 'LOADED', loaded):
+                verified = set() if case == 'unverified' else {str(self.input)}
+                with mock.patch.object(tools, 'LOADED', loaded), \
+                        mock.patch.object(tools, 'VERIFIED', verified):
                     L.write_below('mod', BELOW)
             found = L.read_below('mod')
             if case == 'same':
@@ -113,10 +117,12 @@ class BelowFileTests(unittest.TestCase):
         import tools
         where = os.path.abspath(tools.__file__)
         self.assertIsNotNone(tools.LOADED[where])
-        with mock.patch.dict(tools.LOADED), \
+        self.assertIn(where, tools.VERIFIED)
+        with mock.patch.dict(tools.LOADED), mock.patch.object(tools, 'VERIFIED', {where}), \
                 mock.patch.object(tools, '_CODE', compile('X = 1', 'other', 'exec')):
             tools._ran_as_noted()
             self.assertIsNone(tools.LOADED[where])
+            self.assertNotIn(where, tools.VERIFIED)
         self.assertIsNotNone(tools.LOADED[where])
 
     def test_a_file_rewritten_after_its_seal_cannot_vouch(self) -> None:
@@ -187,11 +193,17 @@ class BelowFileTests(unittest.TestCase):
             with mock.patch.object(L, 'mod_problems', broken), \
                     self.assertRaisesRegex(generate.GenerateError, 'not a list'):
                 L.needed_below('core')
+        # Through `main`, the whole of stderr is that one line.
         err = io.StringIO()
-        with mock.patch.object(L, 'run_main', side_effect=L.MissingGame('why')), \
+        with mock.patch.object(L, 'descendants', lambda layer: ['mod']), \
+                mock.patch.object(L, 'mod_problems', problems), \
+                mock.patch.object(L, 'run_main', lambda argv: len(L.needed_below('core'))), \
                 contextlib.redirect_stderr(err):
             self.assertEqual(L.main(['check']), 2)
-        self.assertEqual(err.getvalue(), 'linkmap: why\n')
+        self.assertEqual(err.getvalue().count('\n'), 1, err.getvalue())
+        self.assertRegex(err.getvalue(), r"^linkmap: core's check reads mod's game, whose build "
+                         r"is missing \(tmp/mod/.* is missing; run the build first\); run "
+                         r"`just check-quick mod` first\n$")
 
     def test_a_parent_computes_a_game_whose_file_cannot_vouch(self) -> None:
         computed = L.Below(needed={("/p/links.tsv", 9)})
@@ -207,7 +219,7 @@ class BelowFileTests(unittest.TestCase):
                 contextlib.redirect_stderr(err):
             self.assertEqual(L.needed_below('core'), {'mod': computed})
             self.assertEqual(calls, ['mod'])
-            self.assertIn("computing mod's game here", err.getvalue())
+            self.assertIn("computed mod's game here", err.getvalue())
             with self.traced():
                 L.write_below('mod', BELOW)
             self.assertEqual(L.needed_below('core'), {'mod': BELOW})

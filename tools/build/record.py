@@ -758,15 +758,17 @@ def seal_check(layout: Tree, layer: str, written: str) -> Record | None:
 
 
 def imported_stats() -> dict[str, tuple[int, int, int, int]]:
-    """Each source file this process imported from, with the stat
-    `tools/__init__.py` took before Python read it (`tools.LOADED`; a forked
-    check inherits its loader's). No trace sees such a file read before
-    the recorder goes in (`tools/__init__.py` itself), so the seal holds
-    it to that whole stat instead of a read time (`Sealer.file`). A file
-    loaded under two stats, or whose stat may not describe the code that
-    ran, has none (TOOL-0799)."""
+    """Each source file this process imported whose running code was
+    checked against its bytes (`tools.VERIFIED`, `tools/__init__.py`
+    itself), with the stat `tools/__init__.py` took (`tools.LOADED`; a
+    forked check inherits its loader's). No trace sees that file read, as
+    it loads before any recorder, so the seal holds it to that whole stat
+    instead of a read time (`Sealer.file`). Any other module keeps its read
+    time: a matching stat does not show Python ran its source, not a stale
+    byte code file (TOOL-0799)."""
     import tools
-    return {path: stamp for path, stamp in tools.LOADED.items() if stamp is not None}
+    return {path: stamp for path, stamp in tools.LOADED.items()
+            if stamp is not None and path in tools.VERIFIED}
 
 
 def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder,

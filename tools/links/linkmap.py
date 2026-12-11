@@ -2241,15 +2241,15 @@ def needed_below(layer: str) -> dict[str, Below]:
             if isinstance(found, Below):
                 out[child] = found
                 continue
-            print(f"linkmap: computing {child}'s game here: {found}", file=sys.stderr)
             try:
                 _found, manifest, _own = mod_problems(child)
             except generate.MissingBuild as error:
                 # Judging the rows without that game could delete a row it
-                # needs (`prune`), so the check stops (TOOL-0798).
+                # needs (`prune`), so the check stops in one line (TOOL-0798).
                 raise MissingGame(
                     f"{layer}'s check reads {child}'s game, whose build is missing "
                     f"({error}); run `just check-quick {child}` first") from error
+            print(f"linkmap: computed {child}'s game here: {found}", file=sys.stderr)
             out[child] = below_of(manifest)
     return out
 

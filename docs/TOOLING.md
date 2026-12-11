@@ -2804,10 +2804,10 @@ Why: owner, 2026-12-10. Core's run builds no Tamriel layer, so in a worktree tha
 
 Rejected: skipping the game (a row only it needs would show as stale, and `prune` would delete it); adding the Tamriel builds to core's run (owner's choice: every precommit would rebuild Tamriel Rebuilt).
 
-## TOOL-0799. A below record holds each imported module from the stat taken before its import (2026-12-10, extends TOOL-0794)
+## TOOL-0799. A below record holds a verified module to its stat before import (2026-12-10, extends TOOL-0794)
 
-Rule: `seal_check` holds each source file the process imported to the whole stat `tools/__init__.py` took before Python read it (`tools.LOADED`, which a forked check inherits), not to a read time (`tools/build/record.py#imported_stats`, `Sealer.file`). `tools/__init__.py` keeps its own stat only while its bytes, read after that stat, compile to the code running (`tools/__init__.py#_ran_as_noted`). A file without a stat there keeps the old rule.
+Rule: `seal_check` holds an imported file to the whole stat `tools/__init__.py` took before Python read it (`tools.LOADED`), not to a read time, when its bytes, read after that stat, compile to the running code (`tools.VERIFIED`; `tools/build/record.py#imported_stats`). Only `tools/__init__.py#_ran_as_noted` checks so; other files keep the read-time rule.
 
-Why: `tools/__init__.py` loads before any recorder, so no trace stamps its read; the seal held it from the trace's start less `RACY_NS`. A tree copy checked out within that margin before its loader started failed every seal ("tools/__init__.py changed during the chain"), and core's check rebuilt all 10 small games.
+Why: no trace stamps `tools/__init__.py`'s read, as it loads before any recorder; the seal held it from the trace's start less `RACY_NS`. A tree copy made within that margin failed every seal, and core's check rebuilt all 10 small games.
 
-Rejected: the change time alone (a coarse clock can hide a same-tick edit); a narrower margin (still a guess at clocks); dropping the change test for modules (an edit would go unseen).
+Rejected: the change time alone (a coarse clock hides a same-tick edit); the stat for every module (Python may run a stale byte code file after a same-second, same-size edit); a narrower margin (a guess at clocks); no change test for modules.

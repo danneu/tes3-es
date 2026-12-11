@@ -23,6 +23,10 @@ if os.environ.get('TES3ES_NO_GC') == '1':
 # package could note it, from bytes no stat names.
 LOADED: dict[str, tuple[int, int, int, int] | None] = {}
 LOADS: dict[str, int] = {}
+# The files of `LOADED` whose bytes, read after their stat, compiled to the
+# code that ran (`_ran_as_noted`): only for them does the stat say which
+# code ran, since Python may run a stale byte code file of another.
+VERIFIED: set[str] = set()
 _stat = os.stat
 
 
@@ -51,7 +55,10 @@ def _ran_as_noted() -> None:
             same = compile(handle.read(), __file__, 'exec', dont_inherit=True) == _CODE
     except (OSError, SyntaxError, ValueError):
         same = False
-    if not same:
+    if same:
+        VERIFIED.add(os.path.abspath(__file__))
+    else:
+        VERIFIED.discard(os.path.abspath(__file__))
         LOADED[os.path.abspath(__file__)] = None
 
 
