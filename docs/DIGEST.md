@@ -305,6 +305,7 @@ cites.
 - `voice-drop` deletes a clip not saying its line; `voice-prune` deletes takes of old words. Promoting a twin's clip moves it to its `F` path, deleting back; `player_sex unsplit` drops a removed twin's clip no other line plays. (DEC-0399, TOOL-0508, TOOL-0543)
 - `rename_topic.py` writes the DELETED stub, refuses a live English id without `--force`, and rewrites every table that names the topic, in mod layers too; `--english` picks one of two sharing an id. (TOOL-0301, TOOL-0369, TOOL-0468, TOOL-0488, TOOL-0502)
 - Batch round trip: `links.tsv` rules spoken links (`links_new`, `unprotect`; a mod layer drops parent rows by note, rows follow moved text), whole-word `protect` the rest; apply ignores ctx `context`. (TOOL-0325, TOOL-0327, TOOL-0493, TOOL-0496)
+- A batch apply fails only on the link problems its text and rows make; one its lines already had is the layer check's. (TOOL-0819)
 - A batch script item is never link-checked; its "en" is the English script, its `pair.other_es` the other half's.
 - `batch-extract` takes a DialogueInfo as `<id>@<topic>` and skips an accepted female twin only scan rows name; `spell-batch` checks a Choice item's shown strings; `just run finish` fails, applying nothing, if it cannot run.
 - Tools match ids as OpenMW (`link-oracle`, `id-case`); a reference text counts only whole-word links. (TOOL-0142, TOOL-0640, TOOL-0641, TOOL-0642)

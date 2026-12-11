@@ -265,6 +265,30 @@ class ApplyTest(BatchFixture):
         self.spanish["Greeting 1"][1]["text"] = "El contrabando, ya vas viendo."
         self.assertEqual(self.check(), [])
 
+    def test_a_problem_the_line_had_before_the_batch_is_not_the_batchs(self) -> None:
+        # The row "contrabando" was unreachable in this game before the batch
+        # (its speaker has no response), as a row a game below the layer
+        # needs is: the layer's check judges it, the batch does not
+        # (TOOL-0819). Rewording the rest of the line passes; dropping the
+        # word still fails, and so does a new link the speaker cannot answer.
+        self.seeded("Smuggling is everywhere.", "El contrabando está aquí.")
+        self.spanish["contrabando"][1]["speaker_id"] = "otro"  # type: ignore[index]
+        self.write_tree()
+        result, output = self.apply([self.item("g1", "El contrabando está por aquí.")],
+                                    "--dry-run")
+        self.assertEqual(result, 0, output)
+        result, output = self.apply([self.item("g1", "El trapicheo está aquí.")], "--dry-run")
+        self.assertEqual(result, 1, output)
+        self.assertIn("unreachable g1 contrabando", output)
+        self.spanish["Vas"][1]["speaker_id"] = "otro"  # type: ignore[index]
+        self.write_tree()
+        result, output = self.apply([self.item(
+            "g1", "El contrabando, ya vas viendo.",
+            links_new={"link": [["vas", "the verb"]]})], "--dry-run")
+        self.assertEqual(result, 1, output)
+        self.assertIn("unreachable g1 Vas", output)
+        self.assertIn("no response on this topic", output)
+
     def test_links_new_can_declare_an_intentional_link_with_its_note(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando está aquí.")
         result, output = self.apply([self.item(

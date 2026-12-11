@@ -494,6 +494,11 @@ refused when:
   `links_new` declares it (rule 2), or
 - a `links_new` row is not one the new text makes.
 
+A problem the same lines already have with their old text and rows is
+not the batch's, and does not refuse it (TOOL-0819): the layer's
+`linkmap check` judges it, with the rule the walk of the touched lines
+cannot apply (a row a game below the layer needs).
+
 On success, `apply` rewrites the rows in the same run (`write_map`): it
 adds the declared rows and drops an en-* row of the line whose English
 topic a new `link` row now carries (paired through `topics.tsv`).

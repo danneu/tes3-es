@@ -1310,24 +1310,35 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                 continue
             en_old.extend(same)
             en_new.append(row)
-    views: list[View] = []
-    for line in spoken.lines:
-        sibling = engine_fold(sibling_of(line, spoken.owners))
-        if engine_fold(line.id) not in touched and sibling not in touched:
-            continue
-        text = texts.get((engine_fold(line.id), engine_fold(line.topic)), line.text)
-        if not text:
-            continue
-        if text != line.text:
-            line = copy.copy(line)
-            line.text = text
-        views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.owners))
-    tree = Tree(topic_graph.Side(), spoken.spanish, [v.line for v in views], views,
-                {}, {}, [], [], set())
+    def judged(texts: dict[tuple[str, str], str], manifest: Manifest) -> list[Problem]:
+        """`check_views` over the lines the batch touches, with `texts` in
+        place."""
+        views: list[View] = []
+        for line in spoken.lines:
+            sibling = engine_fold(sibling_of(line, spoken.owners))
+            if engine_fold(line.id) not in touched and sibling not in touched:
+                continue
+            text = texts.get((engine_fold(line.id), engine_fold(line.topic)), line.text)
+            if not text:
+                continue
+            if text != line.text:
+                line = copy.copy(line)
+                line.text = text
+            views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.owners))
+        tree = Tree(topic_graph.Side(), spoken.spanish, [v.line for v in views], views,
+                    {}, {}, [], [], set())
+        return check_views(tree, manifest)
+
+    # A problem the lines and rows already had before the batch is not the
+    # batch's: the layer's own check judges it, with the rules this walk
+    # of the touched lines alone cannot apply (a row a game below the
+    # layer needs, `layer_findings`; TOOL-0819).
+    before = {p.message().removeprefix("linkmap: ")
+              for p in judged({}, Manifest(local)) if p.problem != "stale"}
     new_ids = {id(r) for r in added}
     dropped: list[Row] = list(removed)
-    seen: set[str] = set()
-    for problem in check_views(tree, manifest):
+    seen: set[str] = set(before)
+    for problem in judged(texts, manifest):
         row = problem.row
         if problem.problem == "stale" and row is not None:
             if id(row) in new_ids:

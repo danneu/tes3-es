@@ -2915,3 +2915,11 @@ Rule: `tools/links/post_flip.py` caches each layer's displayed dialogue links at
 Why: un-bending rewrites lines; a link lost or added in a rewrite must be one the batch declared.
 
 Rejected: comparing span text too (un-bending moves it); a committed baseline (large, and fixed by one commit).
+
+## TOOL-0819. A batch answers only for the link problems it makes (2026-12-11)
+
+Rule: `tools/links/linkmap.py#check_rewrites`, which every batch apply runs, walks the touched lines twice: as they are, and with the batch's text and rows. A problem the first walk finds is not the batch's; the layer's `linkmap check` judges it.
+
+Why: the walk sees one game's touched lines, so it cannot apply `layer_findings`, which excuses a row a game below the layer needs. A core line whose pfp copy has an answering speaker failed every batch that touched it, so C8 and C9 applied with `--force`, which hides real failures too.
+
+Rejected: running `layer_findings` in the batch (it rebuilds the games below, minutes per apply); skipping `NO_RESPONSE` problems (a new link the speaker cannot answer must fail).
