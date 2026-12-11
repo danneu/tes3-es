@@ -954,9 +954,9 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
                 writers[key].append(item)
         return {key: tuple(found) for key, found in writers.items()}
 
-    def view_of(order: Placed, merging: merge.Merge) -> View:
-        """The order's view with no topics."""
-        loaded, refused = merge.loadable(order.files)
+    def view_of(loaded: list[merge.File], refused: list[str], merging: merge.Merge) -> View:
+        """The view with no topics of an order that loads `loaded` and
+        refuses the rest (`merge.loadable`)."""
         problems = refused + [p for item in loaded for p in parts[id(item)].problems]
         flat: dict[tuple[str, str], tuple[Record, str]] = {}
         for key in where.flat:
@@ -972,16 +972,18 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
     # The declared order's writers of each topic, and each topic's distinct
     # writer sequences of the orders after it; an order's own map is
     # dropped once read, so none is held per order.
-    declared_writers = writers_of(merge.loadable(orders[0].files)[0])
+    loaded, refused = merge.loadable(orders[0].files)
+    declared_writers = writers_of(loaded)
     runs: dict[str, dict[tuple[int, ...], tuple[merge.File, ...]]] = {
         key: {} for key in topics}
     for order in orders[1:]:
         for key, run in writers_of(merge.loadable(order.files)[0]).items():
             runs[key].setdefault(tuple(id(item) for item in run), run)
     head, shared, declared = head_of(walked, where)
-    first = view_of(orders[0], declared)
+    first = view_of(loaded, refused, declared)
     # Each topic's differences per sequence, merged one topic at a time;
-    # only the differences are kept, not each sequence's state.
+    # only the differences are kept, not each sequence's state, which is
+    # dropped before the next topic merges.
     compared: dict[Memo, list[str]] = {}
     for key in topics:
         mine_run = declared_writers[key]
@@ -990,13 +992,14 @@ def by_topic(orders: list[Placed], where: Scope, parts: dict[int, Parts]) -> lis
         mine = states[tuple(id(item) for item in mine_run)]
         for ids in later:
             compared[(key, ids)] = topic_differences(key, mine, states[ids])
+        del states, mine
     out: list[str] = []
 
     def visit(cells: Placed, merging: merge.Merge) -> None:
-        order = lean[id(cells)]
-        got = view_of(order, merging)
+        loaded, refused = merge.loadable(lean[id(cells)].files)
+        got = view_of(loaded, refused, merging)
         lines = problem_differences(first, got)
-        found = writers_of(merge.loadable(order.files)[0])
+        found = writers_of(loaded)
         for key in topics:
             lines += compared[(key, tuple(id(item) for item in found[key]))]
         out.extend(shown(cells.label, lines + world_differences(first, got)))
