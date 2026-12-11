@@ -42,13 +42,9 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 ### Every layer's topics link by markup
 
-The owner approved moving every layer's links to markup
-(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 to C5 are in,
-and core is rerun with C5's load-order trie (TOOL-0801, TOOL-0803,
-TOOL-0805; core's `.mrk` stays off). Next is C5b: the draft layers'
-(TD, TR, Factions) expectation from the window and the English, since
-their manifests miss links their English makes. C6, the `plain_links`
-layers, follows it.
+Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1 to C5 are
+in, and core is rerun with C5's trie (TOOL-0801, TOOL-0803, TOOL-0805).
+C6 next.
 
 ### Vanilla engine support
 
@@ -172,6 +168,9 @@ earlier owner call go to the owner.
 
 ### Waiting on the owner (from 2026-10-15)
 
+- **Draft not-carried links** (needs owner go; DEC-0727): `linkmap`'s
+  `not_carried` in the Tamriel drafts (TD 2, TR 941) need rewording.
+
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus address. ED's takes
   230 of the header's 256 bytes, so the address fits only if it shrinks.
@@ -201,6 +200,9 @@ earlier owner call go to the owner.
   obscure.
 
 ### Open for the orchestrator
+
+- **Flaky `test_notes.TermReasonTests`**: failed in two precommits;
+  passes alone and after any other module: a concurrent check?
 
 - **Tag questions** (DEC-0049; RUN-A439): 69 core and 6 pfp lines open
   "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.
