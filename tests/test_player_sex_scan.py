@@ -27,7 +27,7 @@ def pc_sex(data: int, comparison: str = "Equal") -> dict[str, object]:
 def verdict(verdict: str, text: str = "Hola, amigo.", labels: list[str] | None = None,
             words: str = "amigo", shape: str = "address") -> review.Row:
     twin = verdict == review.TWIN
-    return review.Row("P", "1", "t", "Greeting", review.review_hash(text, labels or []),
+    return review.Row("P", "1", "t", "Greeting", review.review_hash(text, labels or [], 'Greeting'),
                       verdict, "audit", words if twin else "", shape if twin else "",
                       "Said to her." if twin else "")
 
@@ -44,7 +44,7 @@ class ClassifyTest(unittest.TestCase):
     """Every spoken line falls in exactly one class, in the docstring's
     order; only a verdict makes a candidate (STATUS A389)."""
 
-    HASH = review.review_hash("Hola, amigo.", [])
+    HASH = review.review_hash("Hola, amigo.", [], 'Greeting')
 
     def cls(self, rec: dict[str, object], fixed: int | None = None, paired: bool = False,
             row: review.Row | None = None) -> str:
@@ -66,6 +66,19 @@ class ClassifyTest(unittest.TestCase):
         for v in (review.TWIN, review.NONE):
             row = verdict(v, "Hola, amiga.")
             self.assertEqual(self.cls({}, None, False, row), scan.UNREVIEWED, v)
+
+    def test_a_marker_keeps_a_verdict_current_and_a_word_does_not(self) -> None:
+        # A verdict judges the words; a marker shows as its name
+        # (tools/tree/markers.py), so it is no new text.
+        row = verdict(review.NONE, "Hola, amigo.")
+        for text in ("Hola, @amigo#.", "Hola, @amigo\x7f\x7f#."):
+            current = review.review_hash(text, [], 'Greeting')
+            self.assertEqual(scan.classify({}, None, False, row, current), scan.NONE, text)
+        stale = review.review_hash("Hola, @amiga#.", [], 'Greeting')
+        self.assertEqual(scan.classify({}, None, False, row, stale), scan.UNREVIEWED)
+        # A Voice subtitle shows the marks, so there they are new text.
+        self.assertNotEqual(review.review_hash("Hola, @amigo#.", [], 'Voice'),
+                            review.review_hash("Hola, amigo.", [], 'Voice'))
 
     def test_a_doubted_none_counts_only_with_a_note(self) -> None:
         none = verdict(review.NONE)

@@ -43,7 +43,7 @@ class ModScanTests(unittest.TestCase):
         rows = [('k2', 'kept', text), ('A2', 'rumores', 'Rumor A es.'),
                 ('b', 'rumores', 'Rumor B es.')]
         write(self.tree.place('core', 'player-sex-reviewed'), HEAD + ''.join(
-            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(said, [])}\tnone'
+            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(said, [], "Topic")}\tnone'
             '\tsweep\t\t\t\n' for iid, topic, said in rows))
 
     def test_a_line_with_cores_text_keeps_cores_verdict(self) -> None:
@@ -60,7 +60,7 @@ class ModScanTests(unittest.TestCase):
     def test_the_layers_own_row_judges_and_one_naming_no_line_is_stale(self) -> None:
         self.core_row('Dos, antes.')
         write(self.tree.place('ed', 'player-sex-reviewed'),
-              HEAD + f'{fx.MOD}\tk2\tkept\tTopic\t{review.review_hash("Dos.", [])}\tnone'
+              HEAD + f'{fx.MOD}\tk2\tkept\tTopic\t{review.review_hash("Dos.", [], "Topic")}\tnone'
               '\tsweep\t\t\t\n'
               f'{fx.MOD}\tgone\tkept\tTopic\tx\tnone\tsweep\t\t\t\n')
         found = scan.scan('ed', set())
@@ -92,7 +92,7 @@ class StoreCase(unittest.TestCase):
         override.__enter__()
         self.addCleanup(override.__exit__, None, None, None)
         write(self.tree.place('core', 'player-sex-reviewed'), HEAD + ''.join(
-            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(said, [])}\tnone'
+            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(said, [], "Topic")}\tnone'
             '\tsweep\t\t\t\n' for iid, topic, said in (
                 ('k2', 'kept', 'Dos.'), ('A2', 'rumores', 'Rumor A es.'),
                 ('b', 'rumores', 'Rumor B es.'))))
@@ -145,7 +145,7 @@ class RunVerdictTests(StoreCase):
         self.assertEqual(self.unreviewed(), [])
         rows = review.read(str(self.tree.place('ed', 'player-sex-reviewed'))).rows
         self.assertEqual([(r.id, r.hash) for r in rows], [
-            ('n1', review.review_hash('Una línea nueva.', list(self.LABELS.values())))])
+            ('n1', review.review_hash('Una línea nueva.', list(self.LABELS.values()), 'Topic'))])
 
     def test_a_line_the_build_gives_another_text_takes_no_verdict(self) -> None:
         self.assertEqual(self.run_verdicts(), 0)    # nothing was applied
@@ -201,7 +201,7 @@ class StaleBuildTests(StoreCase):
         self.assertEqual(self.built, 1)
         rows = review.read(str(self.tree.place('ed', 'player-sex-reviewed'))).rows
         self.assertEqual([(r.id, r.hash) for r in rows], [
-            ('n1', review.review_hash('Una línea nueva.', list(self.LABELS.values())))])
+            ('n1', review.review_hash('Una línea nueva.', list(self.LABELS.values()), 'Topic'))])
         self.assertIn('player-sex-scan: 0 unreviewed lines', self.scan_main())
 
     def test_the_scan_reads_an_edit_made_after_the_verdict(self) -> None:

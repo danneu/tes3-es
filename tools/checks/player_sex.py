@@ -1052,7 +1052,8 @@ def mod_unsplit(layer: str, index: Index, maps: Maps | None = None) -> list[Prob
             published = review.published_texts(name)
         row = reviewed.find(plugin, str(rec.get("id") or ""), topic, False)
         current = review.review_hash(str(rec.get("text") or ""),
-                                     choices(str(rec.get("script_text") or "")))
+                                     choices(str(rec.get("script_text") or "")),
+                                     (rec.get("data") or {}).get("dialogue_type"))
         return (row is not None and row.verdict == review.FULL_SLOTS and row.hash == current
                 and not review.full_slots_problem(rec, published))
 

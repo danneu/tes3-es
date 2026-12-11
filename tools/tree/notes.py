@@ -25,7 +25,7 @@ import re
 from typing import Any
 
 from tools.checks.player_sex import digest, unesc
-from tools.tree import align, shared
+from tools.tree import align, markers, shared
 from tools.tree import english as english_dump
 from tools.tree.literals import script_literals
 from tools.tree.aligned import located, tree_root
@@ -270,13 +270,18 @@ def shown_literals(rec: Record) -> list[str]:
 def pin(records: list[Record], shown: list[int], path: str, english: English) -> str:
     """The hash of the English and Spanish text of the records at `shown`:
     their text fields and, for a script that shows the player any literal,
-    its literals and those of its English script."""
+    its literals and those of its English script. A dialogue line's text
+    counts as the game shows it, so a marker the engine parses is no edit
+    (TOOL-0804)."""
     ks = keys(records)
     out: list[Any] = []
     for pos in shown:
         rec = records[pos]
         member: list[Any] = [ks[pos][0], ks[pos][1],
-                             [[field, english.text(ks[pos], field, path), es]
+                             [[field, english.text(ks[pos], field, path),
+                               markers.shown_as(es, (rec.get("data") or {}).get("dialogue_type"),
+                                                rec.get("quest_state"))
+                               if ks[pos][0] == "DialogueInfo" and field == "text" else es]
                               for field, es in align.texts(rec)]]
         literals = shown_literals(rec)
         if literals:

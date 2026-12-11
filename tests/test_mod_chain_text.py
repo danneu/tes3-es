@@ -101,7 +101,7 @@ class ChainText(test_mod_chain.Chain):
         self.build('td', 'tr')
 
         def row(plugin: str, iid: str, topic: str, text: str) -> review.Row:
-            return review.Row(plugin, iid, topic, 'Topic', review.review_hash(text, []),
+            return review.Row(plugin, iid, topic, 'Topic', review.review_hash(text, [], 'Topic'),
                               review.NONE, 'test', '', '', 'no address')
         review.write(str(self.tree.place('core', 'player-sex-reviewed')),
                      [row(fx.PLUGIN_DIR, 'A2', 'rumores', 'Rumor A es.')])

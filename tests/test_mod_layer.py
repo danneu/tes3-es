@@ -1149,7 +1149,7 @@ class OverrideTests(Fixture):
         self.clip(text)
         write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(
             review.HEAD + ['\t'.join((fx.MOD, 'k2', 'kept', 'Topic',
-                                      review.review_hash(text, []), review.FULL_SLOTS,
+                                      review.review_hash(text, [], 'Topic'), review.FULL_SLOTS,
                                       'editor', '', '', 'DEC-0390(4)'))]) + '\n')
         return built
 
@@ -2557,7 +2557,7 @@ class InheritedTests(Fixture):
     def verdicts(self, rows: list[tuple[str, str, str, str]]) -> None:
         """Core's verdict rows: (id, topic, text, verdict)."""
         write(self.tree.place('core', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n' + ''.join(
-            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(text, [])}\t{verdict}'
+            f'{fx.PLUGIN_DIR}\t{iid}\t{topic}\tTopic\t{review.review_hash(text, [], "Topic")}\t{verdict}'
             '\tsweep\t' + ('ella\taddress noun\tfor her' if verdict == review.TWIN else '\t\t')
             + '\n' for iid, topic, text, verdict in rows))
 
@@ -2575,14 +2575,14 @@ class InheritedTests(Fixture):
         self.assertEqual((found.classes[scan.NONE], found.unreviewed), (4, []))
         # The line has no row of its own: one is stale.
         write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
-              + f'{fx.MOD}\tn1\tkept\tTopic\t{review.review_hash("Uno.", [])}\tnone\tsweep'
+              + f'{fx.MOD}\tn1\tkept\tTopic\t{review.review_hash("Uno.", [], "Topic")}\tnone\tsweep'
               '\t\t\t\n')
         self.assertEqual([row.id for row in scan.scan('ed', set()).stale_reviewed], ['n1'])
 
     def own_row(self, text: str) -> None:
         """The layer's own none row on n1, for `text`."""
         write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
-              + f'{fx.MOD}\tn1\tkept\tTopic\t{review.review_hash(text, [])}\tnone\tsweep'
+              + f'{fx.MOD}\tn1\tkept\tTopic\t{review.review_hash(text, [], "Topic")}\tnone\tsweep'
               '\t\t\t\n')
 
     def test_a_line_whose_donors_give_no_verdict_takes_its_own_current_row(self) -> None:
@@ -2634,7 +2634,7 @@ class InheritedTests(Fixture):
         self.write_built(self.generate())
         rows = [r for r in generate.read_strings(self.tree, 'ed') if r['id'] == 'n1']
         self.assertEqual(rows[0]['donor_files'], [f'{fx.PLUGIN_DIR}.esp'])
-        current = review.review_hash('Uno.', [])
+        current = review.review_hash('Uno.', [], 'Topic')
 
         def row(plugin: str, digest: str, verdict: str) -> review.Row:
             return review.Row(plugin, 'k1', 'kept', 'Topic', digest, verdict, 'sweep', '', '', '')
@@ -2805,7 +2805,7 @@ class DonorSplitTests(Fixture):
               json.dumps({'a/m/X1.mp3': {'text': 'Uno.'}}))
         write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(
             review.HEAD + ['\t'.join((fx.MOD, 'n1', 'kept', 'Topic',
-                                      review.review_hash('Uno.', []), review.FULL_SLOTS,
+                                      review.review_hash('Uno.', [], 'Topic'), review.FULL_SLOTS,
                                       'editor', '', '', 'DEC-0390(4)'))]) + '\n')
         self.assertEqual(player_sex.mod_unsplit('ed', index), [])
         # A live twin of the line's own would split it after all.

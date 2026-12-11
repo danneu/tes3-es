@@ -49,7 +49,7 @@ from typing import Any
 from tools.build import errata as gen
 from tools.checks.player_sex_scan import SPLIT_KINDS, fixed_player_sex
 from tools.layout import tree
-from tools.tree import align, keeps
+from tools.tree import align, keeps, markers
 from tools.tree.fold import engine_fold
 from tools.tree.split import safe_name
 
@@ -191,7 +191,11 @@ def findings(builds: list[Build], keys: set[LineKey]) -> list[Finding]:
                 continue
             heard = audience(rec, build.npcs)
             if heard:
-                by_text.setdefault(str(rec.get('text') or ''), []).append(
+                # Grouped by the text as the game shows it, so a marker one
+                # build adds is no edit (TOOL-0804).
+                shown_text = markers.shown_as(str(rec.get('text') or ''),
+                                              (rec.get('data') or {}).get('dialogue_type'))
+                by_text.setdefault(shown_text, []).append(
                     (build.name, heard, rec))
         for text, seen in by_text.items():
             if len({heard for _b, heard, _r in seen}) > 1:
@@ -208,7 +212,8 @@ def read_keep(path: str) -> keeps.Keeps:
 def judge(found: list[Finding], kept: keeps.Keeps) -> tuple[list[Finding], list[keeps.Row]]:
     """The findings no keep row excuses, and the rows that excuse none. A
     row excuses a finding only on its exact Spanish, a pinned column
-    (tools/tree/keeps.py): a change of case is an edit too."""
+    (tools/tree/keeps.py): a change of case is an edit too. The Spanish is
+    text as the game shows it (`findings`), so a marker is no edit (TOOL-0804)."""
     used: set[keeps.Key] = set()
     left: list[Finding] = []
     for finding in found:

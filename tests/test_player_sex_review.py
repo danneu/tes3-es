@@ -43,7 +43,7 @@ def info(iid: str, text: str, filters: list[Record] | None = None,
 def row(iid: str, topic: str, verdict: str, text: str = '', words: str = 'amigo',
         line: int = 0, **over: str) -> review.Row:
     values = dict(plugin=PLUGIN, id=iid, topic=topic, type='Greeting',
-                  hash=review.review_hash(text, []), verdict=verdict, source='audit',
+                  hash=review.review_hash(text, [], 'Greeting'), verdict=verdict, source='audit',
                   words=words if verdict == review.TWIN else '',
                   shape='address' if verdict == review.TWIN else '',
                   note='Said to the player.' if verdict == review.TWIN else '')
@@ -81,9 +81,9 @@ class ReadTest(unittest.TestCase):
             review.read(self.table(line.replace('none', 'maybe')))
 
     def test_the_hash_covers_text_and_choice_labels(self) -> None:
-        base = review.review_hash('Hola.', [])
-        self.assertNotEqual(base, review.review_hash('Hola, amigo.', []))
-        self.assertNotEqual(base, review.review_hash('Hola.', ['Sí, soy digno.']))
+        base = review.review_hash('Hola.', [], 'Greeting')
+        self.assertNotEqual(base, review.review_hash('Hola, amigo.', [], 'Greeting'))
+        self.assertNotEqual(base, review.review_hash('Hola.', ['Sí, soy digno.'], 'Greeting'))
 
 
 class ScanTest(unittest.TestCase):
@@ -179,7 +179,7 @@ class ScanTest(unittest.TestCase):
                                  'Hello, friend.', line.labels, {}, line.notes)
         self.assertEqual(item['why'], {'en_words': ['friend'], 'vocative': [],
                                        'choices': False})
-        self.assertEqual(item['hash'], review.review_hash('Buenas.', []))
+        self.assertEqual(item['hash'], review.review_hash('Buenas.', [], 'Greeting'))
         self.assertEqual(item['spanish'], 'Buenas.')
 
 
@@ -206,7 +206,7 @@ class MainTest(unittest.TestCase):
 def item(iid: str, topic: str, text: str, plugin: str = PLUGIN) -> Record:
     """A slice line as `--unreviewed-out` writes it (the fields import reads)."""
     return {'plugin': plugin, 'id': iid, 'type': 'Greeting', 'topic': topic,
-            'spanish': text, 'choices': [], 'hash': review.review_hash(text, [])}
+            'spanish': text, 'choices': [], 'hash': review.review_hash(text, [], 'Greeting')}
 
 
 def twin(iid: str, topic: str = 'Greeting 1', **over: str) -> Record:
@@ -227,7 +227,7 @@ class MergeTest(unittest.TestCase):
         self.assertEqual(got, {'1': ('twin', 'sweep2', 'amigo', review.CHOICE_SHAPE,
                                      'Said to the player.'),
                                '2': ('none', 'sweep2', '', '', '')})
-        self.assertEqual(rows[0].hash, review.review_hash('Hola, amigo.', []))
+        self.assertEqual(rows[0].hash, review.review_hash('Hola, amigo.', [], 'Greeting'))
         self.assertEqual((counts['twin'], counts['none'], counts['added']), (1, 1, 2))
 
     def test_a_line_s_old_row_is_replaced_and_the_others_stay(self) -> None:
@@ -370,9 +370,9 @@ class NoneMainTest(unittest.TestCase):
         code, out, err = self.run_main('1F', 'P (es)|7|greeting 1')
         self.assertEqual(code, 0, err)
         self.assertEqual(self.rows(), [
-            ('1', 'Greeting 1', review.review_hash('Hola.', []), 'editor'),
-            ('7', 'Greeting 1', review.review_hash('Buenas.', []), 'editor'),
-            ('7', 'Greeting 2', review.review_hash('Hola.', []), 'audit')])
+            ('1', 'Greeting 1', review.review_hash('Hola.', [], 'Greeting'), 'editor'),
+            ('7', 'Greeting 1', review.review_hash('Buenas.', [], 'Greeting'), 'editor'),
+            ('7', 'Greeting 2', review.review_hash('Hola.', [], 'Greeting'), 'audit')])
         self.assertIn('player-sex-review: 0 lines still unreviewed', out)
 
     def test_what_is_still_unreviewed_is_named(self) -> None:
@@ -398,7 +398,7 @@ class NoneMainTest(unittest.TestCase):
         got = {(r.id, r.topic): (r.verdict, r.hash, r.words, r.shape, r.note, r.source)
                for r in review.read(str(self.table)).rows}
         self.assertEqual(got[('1', 'Greeting 1')],
-                         ('twin', review.review_hash('Hola.', []), 'amigo', 'address',
+                         ('twin', review.review_hash('Hola.', [], 'Greeting'), 'amigo', 'address',
                           'Said to her.', 'editor'))
         self.assertEqual(got[('7', 'Greeting 1')][0], 'twin')
         self.assertEqual(got[('7', 'Greeting 2')][0], 'none')
@@ -482,11 +482,11 @@ class RunMainTest(unittest.TestCase):
     def test_a_run_writes_its_verdicts_on_every_copy_and_names_what_lacks_one(self) -> None:
         code, out, err = self.run_main()
         self.assertEqual(code, 0, err)
-        twin = ('twin', review.review_hash('Hola, forastero.', []), 'mw-mq-4-5', 'address')
+        twin = ('twin', review.review_hash('Hola, forastero.', [], 'Greeting'), 'mw-mq-4-5', 'address')
         self.assertEqual(self.rows(), {
             (PLUGIN, '1'): twin, (self.OTHER, '1'): twin,
-            (PLUGIN, '2'): ('none', review.review_hash('Buenas.', []), 'audit', ''),
-            (PLUGIN, '3'): ('twin', review.review_hash('Adiós, amigo.', []), 'audit',
+            (PLUGIN, '2'): ('none', review.review_hash('Buenas.', [], 'Greeting'), 'audit', ''),
+            (PLUGIN, '3'): ('twin', review.review_hash('Adiós, amigo.', [], 'Greeting'), 'audit',
                             'address')})
         self.assertIn('2 twin verdicts; the scan lists their lines as candidates', out)
         self.assertIn(f'{PLUGIN}|2|Greeting 1: keeps its none row (source audit); the '

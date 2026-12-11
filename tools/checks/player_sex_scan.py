@@ -578,7 +578,7 @@ def scan(layer: str, topics: set[str]) -> Scan:
             fixed = fixed_player_sex(rec, female_npcs, npcs)
             en = aligned.get((iid.lower(), topic.lower()), '')
             paired = fixed != 0 and english.is_paired(iid, en)
-            current = review.review_hash(text, labels)
+            current = review.review_hash(text, labels, kind)
             # Only an unnoted none verdict can be doubted; the rest skip the regexes.
             doubted = (doubted_address(text, feminized)
                        if row is not None and row.verdict == review.NONE
@@ -702,7 +702,7 @@ def mod_scan(layer: str, topics: set[str]) -> Scan:
         labels = choices(str(rec.get('script_text') or ''))
         iid = str(rec.get('id') or '')
         reused = seen[iid.lower()] > 1
-        current = review.review_hash(text, labels)
+        current = review.review_hash(text, labels, kind)
         gave = donors.get((topic.lower(), iid.lower()))
         if gave is not None and any(r.verdict == review.FULL_SLOTS and r.topic.lower()
                                     == topic.lower() for r in own.by_id.get(

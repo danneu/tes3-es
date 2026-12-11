@@ -2843,3 +2843,11 @@ Rule: PO1's expectation (`docs/plans/impl/261210-2200-core-markup-links.md`) is 
 Why: the owner, 2026-12-11: commit only the verdicts, the forms and the generator, not 131,932 rule rows. One `.top` key opens one topic in every load order, so a word that opens several topics needs a key per topic; one committed table lets review see every key.
 
 Rejected: committing every row; expecting from the marker generator (PO1 must not test it against itself); a registry per layer (two layers could map one key apart); keys derived at build time.
+
+## TOOL-0804. Text-keyed verdicts hash the shown text (2026-12-11)
+
+Rule: a player-sex verdict's hash (`tools/checks/player_sex_review.py#review_hash`), a note's pin (`tools/tree/notes.py#pin`) and an audience keep row's Spanish (`tools/checks/audience.py#judge`) read a dialogue line as the game shows it (`tools/tree/markers.py#shown_as`): a marker shows as its name where the engine parses hypertext, and as its marks in a Voice subtitle or quest name. Audience groups builds by that text too. A changed word still stales them. The player-sex pair table stays on raw text, since a twin must follow its male line's markers.
+
+Why: a verdict judges words, and a marker is not a word (PO2 of docs/plans/impl/261210-2200-core-markup-links.md). C3's markers staled about 10,000 rows whose words had not moved. A one-time migration rewrote only rows current for their raw text.
+
+Rejected: refreshing the raw hashes in every marker commit (about 10,000 rows of churn each time, C3 to C7).

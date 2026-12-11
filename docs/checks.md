@@ -540,7 +540,8 @@ and **Rule** (the log entry that holds the why).
   donor's row is current for its text and Choice labels and all agree, and
   then its own row is stale. When the donors give no verdict (a donor in a
   layer with no table, such as tamriel-data), its own row judges it if
-  that row's hash is current. One kept whole over donors the parent splits
+  that row's hash is current. A row's hash covers the shown text, so a
+  marker is no edit (TOOL-0804). One kept whole over donors the parent splits
   keeps its own `full-slots` row. On a mod layer, the scan and every
   verdict command read the build, and rebuild its stale records first, so
   a verdict after an edit needs no `just build`.
@@ -829,7 +830,8 @@ and **Rule** (the log entry that holds the why).
 ### `notes`
 
 - Guards: every record note is pinned to the text of the lines that show
-  it, sits on its chain's original line, stays short and does not repeat a
+  it (a dialogue line's as shown, so a marker is no edit, TOOL-0804), sits
+  on its chain's original line, stays short and does not repeat a
   keep row's reason.
 - Report: none.
 - Fix: re-read a stale note against the text, then

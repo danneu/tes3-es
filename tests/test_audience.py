@@ -179,6 +179,24 @@ class KeepTest(unittest.TestCase):
         kept = self.keep('1\tHello\t¿Sí?\tno address')
         self.assertEqual(audience.judge(self.findings('¿Sí?'), kept), ([], []))
 
+    def test_a_marker_is_no_edit_to_the_text_a_row_keeps(self) -> None:
+        """Intent: builds are compared, and a row kept, on the text the window shows.
+        Why it exists: markers land build by build (TOOL-0804); grouping on the raw
+        text would split one shown line in two and leave its row stale.
+        Scenario: only core carries the marker; the row keeps the plain words."""
+        out = found(build('core', line('¿Sí, @forastero\x7f#?', condition('SameSex', 1))),
+                    build('pfp', line('¿Sí, forastero?', condition('SameSex', 0))))
+        self.assertEqual([f.heard for f in out], [(('core', 'male'), ('pfp', 'female'))])
+        kept = self.keep('1\tHello\t¿Sí, forastero?\tno address')
+        self.assertEqual(audience.judge(out, kept), ([], []))
+
+    def test_a_voice_subtitle_shows_the_marks_so_they_count(self) -> None:
+        voice = [line(text, condition('SameSex', side)) for text, side
+                 in (('¿Sí, @forastero#?', 1), ('¿Sí, forastero?', 0))]
+        for rec in voice:
+            rec['data']['dialogue_type'] = 'Voice'
+        self.assertEqual(found(build('core', voice[0]), build('pfp', voice[1])), [])
+
     def test_an_edited_text_leaves_the_row_stale_and_the_finding_back(self) -> None:
         for text in ('¿Sí, señora?', '¿sí?'):  # a change of case is an edit too
             with self.subTest(text=text):

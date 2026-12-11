@@ -88,6 +88,24 @@ class PickTests(unittest.TestCase):
             'MessageBox "Your journal is updated" "Ok"\nJournal "q_x" 10'), ['q_x'])
 
 
+class CopyOnlyTests(unittest.TestCase):
+    """A female twin copies its male line only when the verdict's words are not in it."""
+
+    def test_the_verdict_words_are_matched_in_the_text_the_game_shows(self) -> None:
+        """Intent: a marker inside the verdict's words still hands the line to a writer.
+        Why it exists: the verdict's hash reads the shown text (TOOL-0804), so the
+        words it names must be matched there too, or `amigo de @sangre#` would pass.
+        Scenario: a "choice label" verdict on a text whose shown words name it."""
+        from tools.checks import player_sex_review as review
+        row = review.Row('P', '1', 't', 'Topic', '', review.TWIN, 'audit',
+                         'amigo de sangre', review.CHOICE_SHAPE, '')
+        for male in ('Eres mi amigo de sangre.', 'Eres mi amigo de @sangre#.'):
+            item = {'field': 'text', 'es': '', 'meta': {'dialogue_type': 'Topic'},
+                    'pair': {'half': 'female', 'other_es': male}}
+            with self.subTest(male=male):
+                self.assertEqual(mod_batch.copy_only(item, row), '')
+
+
 class LineBatchTests(Fixture):
     def extract(self, *options: str) -> list[Record]:
         self.out = self.root / 'batch.json'

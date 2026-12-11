@@ -4,7 +4,7 @@ import unittest
 from tools.checks import spell
 from tools.edit import batch, ctx
 from tools.links import link_marks
-from tools.tree import protect
+from tools.tree import markers, protect
 
 FORMS = {"forastera": "forastero", "Forastera": "forastero"}
 
@@ -80,6 +80,19 @@ class ShownTextTest(unittest.TestCase):
         rec = {"type": "DialogueInfo", "id": "1F", "text": "Hola, @forastera#.",
                "script_text": ""}
         self.assertEqual(list(spell.record_texts(rec)), [("text", "Hola, forastera.")])
+
+    def test_the_marks_hide_exactly_where_the_engine_parses_hypertext(self) -> None:
+        """Intent: `shown_as` strips the marks only in a text the engine parses.
+        Why it exists: markers.py cannot import protect.py, so it keeps its
+        own list of the parsed kinds (TOOL-0804); this holds the two together.
+        Scenario: every dialogue kind, a quest name and a journal entry."""
+        text = "Hola, @amigo#."
+        for kind in ("Topic", "Greeting", "Persuasion", "Voice", "Journal", ""):
+            for state in (None, "Name"):
+                with self.subTest(kind=kind, state=state):
+                    parsed = protect.links_text("DialogueInfo", kind, state) and kind != ""
+                    self.assertEqual(markers.shown_as(text, kind, state),
+                                     "Hola, amigo." if parsed else text)
 
 
 class CtxTest(unittest.TestCase):

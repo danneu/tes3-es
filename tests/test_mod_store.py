@@ -639,7 +639,7 @@ class BatchTests(Fixture):
                   + '\n' + '\t'.join(('DialogueInfo:kept:k2', 'split',
                                       overrides.filters_fingerprint(None), 'DEV-ED-1: a row'))
                   + '\n')
-            digest = review.review_hash('Dos.', ['Claro', 'Soy viajero'])
+            digest = review.review_hash('Dos.', ['Claro', 'Soy viajero'], 'Topic')
             write(self.tree.place('ed', 'player-sex-reviewed'), '\n'.join(review.HEAD) + '\n'
                   + '\t'.join((fx.MOD, 'k2', 'kept', 'Topic', digest, 'twin', 'sweep',
                                'viajero', shape, 'she is a traveler')) + '\n')

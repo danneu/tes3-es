@@ -112,7 +112,7 @@ from pathlib import Path
 from typing import Any
 
 from tools.checks import player_sex
-from tools.tree import align
+from tools.tree import align, markers
 from tools.voice.ui.catalog import normalize_voice_text
 from tools.voice.voice_stale import clip_key, recorded_texts
 
@@ -148,12 +148,15 @@ def names_any(words: str, texts: list[str]) -> bool:
     return any(p.casefold() in t for p in pieces(words) for t in low)
 
 
-def review_hash(text: str, labels: list[str]) -> str:
-    """What a sweep judged of a line: its Spanish text and Choice labels.
-    Not the pair table's male hash, which also covers the filters and the
-    prev_id: a split next door moves a line's prev_id, and its verdict
-    still holds."""
-    return player_sex.digest([text, labels])
+def review_hash(text: str, labels: list[str], kind: object) -> str:
+    """What a sweep judged of a line of dialogue type `kind`: its Spanish
+    text as the game shows it and its Choice labels. In the window a marker
+    shows as its name (tools/tree/markers.py#shown_as), so one added or
+    moved leaves the words and the verdict as they were (TOOL-0804); a
+    Voice subtitle shows the marks, so there they count. Not the pair
+    table's male hash, which also covers the filters and the prev_id: a
+    split next door moves a line's prev_id, and its verdict still holds."""
+    return player_sex.digest([markers.shown_as(text, kind), labels])
 
 
 def published_texts(layer: str) -> dict[str, tuple[str, str]]:
@@ -419,7 +422,7 @@ def sweep_item(plugin: str, rec: Record, topic: str, kind: str, english: str,
         'why': {'en_words': sorted({m.group(0).lower() for m in EN_RE.finditer(english)}),
                 'vocative': vocative(text), 'choices': bool(labels)},
         'notes': notes,
-        'hash': review_hash(text, labels),
+        'hash': review_hash(text, labels, kind),
     }
 
 
@@ -630,7 +633,8 @@ def line_items(index: player_sex.Index, specs: list[str]) -> list[dict[str, Any]
         items.append({'plugin': place.plugin, 'id': str(rec.get('id') or ''),
                       'topic': place.topic,
                       'type': str((rec.get('data') or {}).get('dialogue_type') or ''),
-                      'hash': review_hash(text, labels)})
+                      'hash': review_hash(text, labels,
+                                          (rec.get('data') or {}).get('dialogue_type'))})
     return items
 
 
@@ -757,7 +761,8 @@ def run_plan(index: player_sex.Index, reviewed: Reviewed, entries: list[dict[str
                     continue
             text = edits.get('text', str(rec.get('text') or ''))
             labels = choices(edits.get('script_text', str(rec.get('script_text') or '')))
-            new_hash = review_hash(text, labels)
+            new_hash = review_hash(text, labels,
+                                   (rec.get('data') or {}).get('dialogue_type'))
             row = reviewed.find(place.plugin, iid, place.topic,
                                 (place.plugin.lower(), iid.lower()) in reused)
             if row is not None and row.hash == new_hash:

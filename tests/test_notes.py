@@ -91,6 +91,21 @@ class NoteGateTests(unittest.TestCase):
                 self.assertEqual(len(problems), 1, problems)
                 self.assertIn("stale", problems[0])
 
+    def test_a_marker_is_no_edit_to_the_words_a_pin_holds(self) -> None:
+        # A marker shows as its name (tools/tree/markers.py), so adding one
+        # leaves the note current; the words still pin it.
+        self.align_four_way()
+        self.write("tema.json", four_way())
+        self.edit("set", "DialogueInfo", "m", text="A reason.")
+        records = self.records("tema.json")
+        records[1]["text"] = "Hola, @amigo#."
+        records[2]["text"] = "Hola, @amiga\x7f#."
+        self.write("tema.json", records)
+        self.assertEqual(self.check(), [])
+        records[1]["text"] = "Hola, @amigos#."
+        self.write("tema.json", records)
+        self.assertIn("stale", " ".join(self.check()))
+
     def test_a_note_on_a_copy_fails_and_the_editor_refuses_it(self) -> None:
         self.align_four_way()
         for copy in ("mF", "f", "fF"):

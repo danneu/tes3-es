@@ -1111,7 +1111,8 @@ def add_verdicts(layout: Tree, layer: str, items: list[dict[str, Any]],
         if rec is not None:
             labels = scan.choices(str(rec.get('script_text') or ''))
             row = tables.current(plugin, male, topic,
-                                 review.review_hash(str(rec.get('text') or ''), labels))
+                                 review.review_hash(str(rec.get('text') or ''), labels,
+                                                    (rec.get('data') or {}).get('dialogue_type')))
         if row is None or row.verdict != review.TWIN:
             missing.add(f'{topic}:{male}')
             continue
@@ -1142,11 +1143,15 @@ def copy_only(item: dict[str, Any], row: review.Row) -> str:
     each of a mod twin's items, judged on the male Spanish it would copy:
     a literal outside that rule, or a text whose verdict is about its
     labels alone, copies it. An item with Spanish of its own other than
-    that is the writer's."""
+    that is the writer's. The verdict's words are matched in the text as
+    the game shows it, as its hash reads it (TOOL-0804); a literal is
+    shown as written."""
     pair = item.get('pair') or {}
     male = str(pair.get('other_es') or '')
+    said = markers.shown_as(male, (item.get('meta') or {}).get('dialogue_type')) \
+        if item['field'] == 'text' else male
     if pair.get('half') != 'female' or not male.strip() or item.get('es') not in ('', male) \
-            or review.names_any(row.words, [male]):
+            or review.names_any(row.words, [said]):
         return ''
     if item['field'].endswith(mod_store.LITERAL) and row.shape != review.CHOICE_SHAPE:
         return (f'prewritten: copies its male line\'s; the verdict changes "{row.words}" '

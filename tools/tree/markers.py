@@ -87,6 +87,20 @@ def shown(text: str) -> str:
     return MARKER.sub(lambda m: name(m.group(1)), text)
 
 
+# The dialogue kinds whose text the engine parses as hypertext, so a marker
+# shows as its name: the window's kinds and a journal entry, but not a quest
+# name (protect.py#links_text, which this module cannot import).
+PARSED_KINDS: frozenset[str] = MARKED_KINDS | {"Journal"}
+
+
+def shown_as(text: str, kind: object, quest_state: object = None) -> str:
+    """A dialogue line's text as the game shows it: `shown` where the engine
+    parses hypertext, the literal text where it does not (a Voice subtitle,
+    a quest name), since there the marks show."""
+    quest_name = kind == "Journal" and quest_state == "Name"
+    return shown(text) if kind in PARSED_KINDS and not quest_name else text
+
+
 def standard_form(form: str, forms: Mapping[str, str]) -> str:
     """The topic id, as its row writes it, that an explicit link to `form`
     names.
