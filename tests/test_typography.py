@@ -83,6 +83,22 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Templo: Nigromante en Mawia. Nigromante, no.'), [])
         self.assertEqual(rules('sacar a los nigromantes de las ruinas'), [])
 
+    def test_breeds(self) -> None:
+        self.assertEqual(rules('los Cathay-raht son grandes'), ['breed'])
+        self.assertEqual(rules('los grandes Tigre-Senche.'), ['breed'])
+        self.assertEqual(rules('Cathay-raht, dagi y alfiq. —Ohmes, dijo.'), [])
+        # The "-Raht" half is lower case even where the sentence starts.
+        self.assertEqual(rules('—Cathay-Raht —gimió.'), ['breed'])
+        self.assertEqual(rules('los cathay-Raht'), ['breed'])
+        # One finding for one word, not one per pattern.
+        self.assertEqual(rules('los Cathay-Raht'), ['breed'])
+        # A quote is a start only after a start.
+        self.assertEqual(rules('conocidos como "Alfiq" en'), ['breed'])
+        self.assertEqual(rules('Dijo: "Alfiq, ven."'), [])
+        # A word after a closing quote is no sentence start.
+        self.assertEqual(rules('los "hombres jaguar" cathay-raht'), [])
+        self.assertEqual(rules('los "hombres jaguar" Cathay-raht'), ['breed'])
+
     def test_honorifics(self) -> None:
         self.assertEqual(rules('¿Qué pasa, Muthsera?'), ['honorific'])
         self.assertEqual(rules('que el Muthsera Rovone Arvel ha vendido'), ['honorific'])

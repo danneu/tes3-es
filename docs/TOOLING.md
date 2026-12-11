@@ -2947,3 +2947,11 @@ Rule: An `excluded_english` or `names_only` rule, or a reservation's `scoped_req
 Why: a rule for a core term's other sense in mod prose was judged by core's run, which reads no mod text, so it went stale. The TD/TR triage needed 104 override copies instead.
 
 Rejected: override copies (they drift, and a copy's forms must occur in its own layer's English).
+
+## TOOL-0823. `typography` holds the Khajiit breeds to lower case (2026-12-11)
+
+Rule: the `breed` rule (`tools/checks/typography.py#breeds`) reports a breed word ("Cathay", "Alfiq", "Senche" and the rest of `BREEDS`) with a capital where no sentence starts, and a capital "-Raht" anywhere, sentence start included ("—Cathay-raht"). A quote counts as a start only where a start stands before it, so 'como "Alfiq"' is caught and a word after a closing quote is mid-sentence.
+
+Why: the owner, 2026-12-11: breeds are common nouns, like demonyms (DEC-0030), and the quality sample found them capitalized (#265). Nothing caught them: `lint` folds case, and the demonym rows of `proper-nouns.tsv` drive only the sentence-case fixer on names.
+
+Rejected: a `lint` term (it folds case); reading every quote as a start, as `STARTS` does, which passes 'como "Alfiq"'.

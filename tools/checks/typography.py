@@ -33,6 +33,11 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              (term magicka.attribute).
   member     "Nigromante" or "Nigromantes" with a capital where no sentence
              starts: a member noun is lower case (DEC-0296).
+  breed      a Khajiit breed ("Cathay-raht", "Alfiq", "Senche") with a
+             capital where no sentence starts, and a "-Raht" half with a
+             capital anywhere: breeds are common nouns (DEC-0030; owner,
+             2026-12-11). A quote starts a sentence only after a start,
+             so 'como "Alfiq"' is caught.
   honorific  "Muthsera", "Serjo", "Kena" or "Sedura" with a capital where
              no sentence starts, alone or before a name, and "Sera" so
              before a name (DEC-0299, DEC-0378: titles of address are
@@ -129,7 +134,7 @@ KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 # count is ratcheted while its open findings wait for the owner.
 NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital')
 RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
-                          'magicka', 'member', 'honorific', 'numbers', 'gold', 'months', 'lord',
+                          'magicka', 'member', 'breed', 'honorific', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
 
@@ -253,6 +258,16 @@ DASHES = re.compile(r'(?<!-)--(?!-)')
 STARTS = re.compile(r'(?:^|[.?!¿¡:"\'(\[—>*]|\\n|\n)\s*$')
 MAGICKA = re.compile(r'\bMagicka\b')
 MEMBER = re.compile(r'\bNigromantes?\b')
+# The Khajiit breeds are common nouns (DEC-0030): a breed word with a
+# capital where no sentence starts, and the "-raht" half with a capital
+# anywhere ("—Cathay-raht", never "Cathay-Raht").
+BREEDS = r'(?:Cathay|Suthay|Ohmes|Dagi|Alfiq|Senche|Pahmar|Tojay)'
+BREED = re.compile(rf'\b{BREEDS}(?:-[Rr]aht)?\b')
+RAHT = re.compile(rf'(?i:\b{BREEDS}-)Raht\b')
+# STARTS with no quote: a quote starts a sentence only where a start
+# stands before it, so 'como "Alfiq"' is mid-sentence (`quoted_start`).
+QUOTE_BEFORE = re.compile(r'["\']\s*$')
+STARTS_UNQUOTED = re.compile(r'(?:^|[.?!¿¡:(\[—>*]|\\n|\n)\s*$')
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
@@ -356,6 +371,24 @@ def mid_sentence(rx: re.Pattern[str], text: str) -> list[int]:
     return [m.start() for m in rx.finditer(text) if not sentence_start(text, m.start())]
 
 
+def quoted_start(text: str, at: int) -> bool:
+    """A sentence starts at `at`, reading a quote before it as part of
+    whatever stands before the quote."""
+    before = text[:at]
+    while (found := QUOTE_BEFORE.search(before)) is not None:
+        before = before[:found.start()]
+    return STARTS_UNQUOTED.search(before) is not None
+
+
+def breeds(text: str) -> list[int]:
+    """Where a Khajiit breed word takes a capital it should not (`BREED`, `RAHT`)."""
+    found = {m.start() for m in BREED.finditer(text) if not quoted_start(text, m.start())}
+    for m in RAHT.finditer(text):
+        if not any(m.start() <= at < m.end() for at in found):
+            found.add(m.start())
+    return sorted(found)
+
+
 def problems_of(text: Text) -> list[Problem]:
     found: list[Problem] = []
 
@@ -378,6 +411,8 @@ def problems_of(text: Text) -> list[Problem]:
         add('magicka', at)
     for at in mid_sentence(MEMBER, prose):
         add('member', at)
+    for at in breeds(prose):
+        add('breed', at)
     for at in mid_sentence(HONORIFIC, prose):
         add('honorific', at)
     bare = untagged(prose)
