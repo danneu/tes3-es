@@ -65,7 +65,12 @@ class DeclarationsTest(unittest.TestCase):
                                                      'x': '30'}]]), {
             ('20', '', 'fe'): frozenset({('link', '')}),
             ('21', '', 'ley'): frozenset({('link', '')})})
-        self.assertEqual(pf.moved_rows('12F', moves[0]), '20f')
+        self.assertEqual(pf.moved_rows('12F', pf.steps_of(moves[0])), '20f')
+
+    def test_a_whitespace_edit_declares_nothing(self) -> None:
+        plain = 'link\t1\t\tfe\t\tnota\n'
+        spaced = 'link\t1\t\tfe\t\tnota \n'
+        self.assertEqual(pf.declarations([plain]), pf.declarations([spaced]))
 
     def test_a_copy_shares_its_lines_family(self) -> None:
         self.assertEqual(pf.family('2245F'), '2245')

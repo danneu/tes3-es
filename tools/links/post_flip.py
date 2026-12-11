@@ -235,16 +235,21 @@ Rows = frozenset[tuple[str, str]]
 
 
 Moves = list[dict[str, str]]
+# Each step of `Moves` with its folded targets, computed once per file.
+Steps = list[tuple[dict[str, str], frozenset[str]]]
 
 
-def moved_rows(iid: str, moves: Moves) -> str | None:
+def steps_of(moves: Moves) -> Steps:
+    return [(step, frozenset(engine_fold(new) for new in step.values())) for step in moves]
+
+
+def moved_rows(iid: str, steps: Steps) -> str | None:
     """The id a parent row of `iid` sits on in the game, after each mod
     below its layer moved texts (tools/links/linkmap.py#layer_rows): a
     moved text's id becomes its target, and a target's own row goes
     (None) unless its text moved too."""
     rid = engine_fold(iid)
-    for step in moves:
-        targets = {engine_fold(new) for new in step.values()}
+    for step, targets in steps:
         if rid in step:
             rid = engine_fold(step[rid])
         elif rid in targets:
@@ -260,13 +265,16 @@ def declarations(texts: Iterable[str], moves: Iterable[Moves] | None = None
     texts = list(texts)
     steps = list(moves) if moves is not None else [[] for _ in texts]
     for text, step in zip(texts, steps, strict=True):
+        prepared = steps_of(step)
         for raw in text.splitlines():
             # Comments and the header ("# kind ...") hold no row kind.
-            fields = raw.split('\t')
+            # Stripped as tools/links/linkmap.py#read_map reads them, so
+            # a whitespace edit declares nothing.
+            fields = [field.strip() for field in raw.split('\t')]
             if len(fields) < 6 or fields[0] not in DECLARING:
                 continue
             kind, iid, dialogue, topic, _word, note = fields[:6]
-            moved = moved_rows(iid, step)
+            moved = moved_rows(iid, prepared)
             if moved is None:
                 continue
             found[(family(moved), engine_fold(dialogue), engine_fold(topic))].add((kind, note))
