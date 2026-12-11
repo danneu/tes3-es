@@ -130,6 +130,25 @@ class BelowFileTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {'TES3ES_TEST_BELOW': 'b'}):
             self.assertIn('TES3ES_TEST_BELOW changed', str(L.read_below('mod')))
 
+    def test_a_game_with_no_build_stops_the_check_in_one_line(self) -> None:
+        # TOOL-0798: judging the rows without that game could delete a row
+        # it needs, so the check stops, naming the run that builds it.
+        from tools.mods import generate
+
+        def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+            raise generate.GenerateError('tmp/mod/M2.placed.json is missing; run the build first')
+        with mock.patch.object(L, 'descendants', lambda layer: ['mod']), \
+                mock.patch.object(L, 'mod_problems', problems), \
+                contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaisesRegex(L.MissingGame, r"core's check reads mod's game, whose "
+                                        r"build is missing .*`just check-quick mod`"):
+                L.needed_below('core')
+        err = io.StringIO()
+        with mock.patch.object(L, 'run_main', side_effect=L.MissingGame('why')), \
+                contextlib.redirect_stderr(err):
+            self.assertEqual(L.main(['check']), 2)
+        self.assertEqual(err.getvalue(), 'linkmap: why\n')
+
     def test_a_parent_computes_a_game_whose_file_cannot_vouch(self) -> None:
         computed = L.Below(needed={("/p/links.tsv", 9)})
         calls: list[str] = []

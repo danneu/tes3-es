@@ -2230,8 +2230,10 @@ def needed_below(layer: str) -> dict[str, Below]:
     """Each game below `layer` (`descendants`) -> what it makes of the
     rows (`Below`): read from the file the game's own check wrote while
     that file's record holds (`read_below`), else computed here, with a
-    note on stderr saying why."""
+    note on stderr saying why. A game whose build is missing raises
+    MissingGame."""
     from tools.build import record  # noqa: E402
+    from tools.mods import generate  # noqa: E402
     out: dict[str, Below] = {}
     with record.one_load():  # the games share their parents' reads
         for child in descendants(layer):
@@ -2240,7 +2242,14 @@ def needed_below(layer: str) -> dict[str, Below]:
                 out[child] = found
                 continue
             print(f"linkmap: computing {child}'s game here: {found}", file=sys.stderr)
-            _found, manifest, _own = mod_problems(child)
+            try:
+                _found, manifest, _own = mod_problems(child)
+            except generate.GenerateError as error:
+                # Judging the rows without that game could delete a row it
+                # needs (`prune`), so the check stops (TOOL-0798).
+                raise MissingGame(
+                    f"{layer}'s check reads {child}'s game, whose build is missing "
+                    f"({error}); run `just check-quick {child}` first") from error
             out[child] = below_of(manifest)
     return out
 
@@ -2370,7 +2379,20 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
     return 0
 
 
+class MissingGame(Exception):
+    """A game below the checked layer whose build is missing, which the
+    check must read (`needed_below`): `main` says so in one line."""
+
+
 def main(argv: list[str]) -> int:
+    try:
+        return run_main(argv)
+    except MissingGame as error:
+        print(f"linkmap: {error}", file=sys.stderr)
+        return 2
+
+
+def run_main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("command", choices=("seed", "check", "learnable", "prune"))
     p.add_argument("--layer", help="the layer (default: the root layer)")

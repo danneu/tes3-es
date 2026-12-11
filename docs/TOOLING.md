@@ -2795,3 +2795,11 @@ Rule: `spell` and `spell-batch` skip a word with a digit or an underscore in it,
 Why: the docstring already skipped "anything with a digit", but the tokenizer split there, so identifier parts ("Bank", "duplicate") and "^Name" were reported, and core kept 69 word-list rows for such parts ("Bound", "Chime"); the cell names the Spanish keeps ("Shubattu") needed 179 word-list rows on the TR layers.
 
 Rejected: word-list rows for identifier parts (they would pass English words anywhere); skip-list rows for the records.
+
+## TOOL-0798. A layer's `linkmap` stops in one line when a game below it has no build (2026-12-10, extends TOOL-0794)
+
+Rule: when `needed_below` must build a game below the checked layer and that layer's built lists are missing, the check stops with one line naming the layer and `just check-quick <layer>`, and exits 2 (`tools/links/linkmap.py#MissingGame`, `#main`). It never judges the rows without that game.
+
+Why: owner, 2026-12-10. Core's run builds no Tamriel layer, so in a worktree that never built tamriel-rebuilt-factions, core's `linkmap` died in a traceback from `generate.read_placed`; it has done so since TOOL-0765.
+
+Rejected: skipping the game (a row only it needs would show as stale, and `prune` would delete it); adding the Tamriel builds to core's run (owner's choice: every precommit would rebuild Tamriel Rebuilt).
