@@ -17,7 +17,7 @@ from unittest.mock import patch
 
 import mod_fixture as fx
 import test_mod_chain
-from fixture_layers import write
+from fixture_layers import build_plugins, write
 from test_mod_layer import Fixture
 from tools import layout
 from tools.checks import name_width
@@ -60,6 +60,7 @@ def put_core(tree: layout.Tree) -> None:
     write(tree.english(fx.MASTER), json.dumps(core_english()))
     for inside, recs in core_files().items():
         write(tree.plugin_dirs('core')[0] / inside, json.dumps(recs, ensure_ascii=False))
+    build_plugins(tree, 'core')
 
 
 def weapon(rid: str, name: str, enchanting: str = '') -> Record:

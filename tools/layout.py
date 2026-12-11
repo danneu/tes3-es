@@ -130,6 +130,7 @@ PARTS: dict[str, Part] = {
     # there, each pinned with why (tools/mods/cells.py#hold_problems).
     'hold-keep': Part('keep/hold-keep.tsv'),
     'ratchet': Part('keep/ratchet.tsv'),
+    'links-baseline': Part('keep/links-baseline.tsv'),
     'variety-keep': Part('keep/variety-keep.txt'),
     'spell-nofix': Part('keep/spell-nofix.txt'),
     'spell-skip': Part('keep/spell-skip.txt'),

@@ -350,17 +350,6 @@ Why: An agentless passive stays impersonal in Spanish, with no gender mark on th
 
 Rejected: "Consigue expiar tus culpas": not a Spanish collocation.
 
-## DEC-0064. Topic ids that are ordinary words (2026-09-05)
-
-Rule: Rename an ordinary-word id that is the problem: a place or item takes a qualified id ("ruinas de Vas"); a verb, participle or fragment, a noun phrase its lines say ("deberes", "unirte al Templo", "fondos malversados"). Every line the English links, the teaching line first, must say the new id; a journal uses it only where it says the same. Keep an id that links its own concept or inflections, that the English over-links alike, or that is idiomatic ("fui expulsado"); "salud" stays despite "Saludos" (owner). Fix strays and verb clashes ("lanzar") in the line.
-
-Why: an id links at any word it starts, for an NPC who answers it, and painting teaches the topic.
-
-Rejected:
-- Renaming by cost alone ("Imperiales"), or to a form linking lines cannot say ("favores").
-- Ids that collide as much ("la fe", "la ley", "encantamiento").
-- Rewording each "deberías" over renaming `deber`.
-
 ## DEC-0065. Outlander is reserved; the stranger palette (2026-09-05)
 
 Rule: "Outlander" and "outland" are "forastero/a", reserved for them: `reserved.tsv` lists it and lint reports any other use. "foreigner/foreign" is "extranjero"; "outsider" is "de fuera" or "ajeno", and as a vocative "fuereño/a" (owner, RUN-A449). The vocative "stranger" is never "extraño" or "forastero": "viajero/a" by default, "caminante" on roads and in the wild, "peregrino/a" near temples and shrines, "desconocido/a" for a wary speaker, "amigo/a" for a warm one, or none; twins with identical English and filters get identical Spanish. The third-person noun stays "un extraño" or "un desconocido".
@@ -429,13 +418,13 @@ Rejected:
 - "Entiendo" for "I hear you", the flatter reading.
 - The qué + -mente + adjective calque.
 
-## DEC-0075. Prefix ids, ids over better words, neutral insults (2026-09-06)
+## DEC-0075. Neutral player insults and settled word choices (2026-09-06, updated 2026-12-11)
 
-Rule: A topic id that is a prefix of a longer id loses its link inside it, so a line that must link the short id avoids the long one ("el mineral de ébano", not "ébano en bruto"); the batch checker's failure is the signal. A topic id fixes the term over a better dictionary word (MS_BadPets keeps "entrenadas"). An insult aimed at the player takes no gender when a neutral wording is free. Word order follows a live id: "los tres buenos daedra". "scrib-sucking" is "chupascribs"; "Healer" is "sanador"; the Wood Elf slur is "elfitos del bosque"; "Oh, no" of dismay is "¡Ay, no!"; "often" is "a menudo".
+Rule: An insult aimed at the player takes no gender when a neutral wording is free. "scrib-sucking" is "chupascribs"; "Healer" is "sanador"; the Wood Elf slur is "elfitos del bosque"; "Oh, no" of dismay is "¡Ay, no!"; "often" is "a menudo". A line that links a topic may write the better word or order it means and mark it to the id with a `.top` row ("el mineral de ébano", "los tres buenos daedra" in either order). A topic id alone does not settle the wording of a linked line. Keep the existing MS_BadPets wording pending review against the English.
 
-Why: the player learns the term the topic teaches.
+Why: the prefix and word-order rules existed because a shorter id lost its link inside a longer one and an id linked only where the line said it; a marker names its topic whatever the words around it. The player still learns the topic's term from its title.
 
-Rejected: renaming "ébano" or "ébano en bruto" (owner declined); "amaestradas"; "enanos" for Wood Elves (that is the dwemer); the Mexican "seguido" for often.
+Rejected: "enanos" for Wood Elves (that is the dwemer); the Mexican "seguido" for often; renaming "ébano" or "ébano en bruto" (owner declined, and ids now stay, DEC-0727).
 
 ## DEC-0076. "desprenderse de", dropped links, speakerless lines (2026-09-06)
 
@@ -1056,17 +1045,17 @@ Why: the style is a descriptive apposition (DEC-0244); "sera" is lower case in o
 
 Rejected: "Señores y Soberanos de Todo"; "Gobernadores"; "Firma" for Seal; "por el presente documento"; "Muthsera" mid-sentence; expanding "D." to "dwemer".
 
-## DEC-0300. Every topic the English makes learnable stays learnable (2026-09-24)
+## DEC-0300. Every topic the English makes learnable stays learnable (2026-09-24, updated 2026-12-11)
 
-Rule: A topic the English teaches through a spoken line is taught in Spanish through that same line. Either rename the id to the number and gender the line says, or reword the line to carry the id. Every AddTopic names a live Spanish topic.
+Rule: A topic the English teaches through a spoken line is taught in Spanish through that same line, by a marker on the word the line says: the id, or a form a `.top` row maps to it. Every AddTopic names a live Spanish topic.
 
-Why: the player learns a topic only from an AddTopic or from a line spoken by an NPC who answers it. An id that no teaching line can say leaves the topic unreachable.
+Why: the player learns a topic only from an AddTopic or from a linked line spoken by an NPC who answers it. A line that does not mark the topic leaves it unreachable from there.
 
 Rejected:
 - An AddTopic for a topic the English teaches through a line (a second mechanism for a link the text can carry).
 - The id in the topic's own response only (a self-echo teaches nothing).
 - A keep row for a lost topic.
-- Reverting "fe verdadera" to "fe" (it links inside "feliz", "feria" and hundreds of other words).
+- Renaming an id to the number and gender a line says (old saves lose the topic, DEC-0727), or forcing the literal id into a line whose natural wording can carry the link.
 
 ## DEC-0302. One letter writer, one formula; "Estimado señor:" (2026-09-28)
 
@@ -1205,13 +1194,13 @@ Why: "Fair" is an English epithet and the sibling ships are translated; OpenMW s
 
 Rejected: keeping "Fair Helas"; "Portaguion de Lucan"; "Habilitar mando" (peninsular); "Habilitar joystick" (English); "Info".
 
-## DEC-0336. Meaning fixes avoid unlinked topic ids (2026-10-16)
+## DEC-0336. Audit fixes are rechecked against the source (2026-10-16, updated 2026-12-11)
 
-Rule: A fix for a meaning error never picks a synonym that is a topic id the English does not link: a Nord's "the axe of my fathers" is "el hacha de mis ancestros", since "antepasados" would link the Dunmer ancestor topic. Each fix an audit proposes is checked again against the English, the quest or the whole book before it is made.
+Rule: Each fix an audit proposes is checked again against the English, the quest or the whole book before it is made.
 
-Why: a stray link teaches a topic the line is not about; several audit proposals were themselves wrong.
+Why: several audit proposals were themselves wrong.
 
-Rejected: "antepasados" in that line; applying an audit's wording without rechecking it.
+Rejected: applying an audit's wording without rechecking it.
 
 ## DEC-0339. A "Nevermind" button backs out of the choice (2026-10-16)
 
@@ -1344,9 +1333,9 @@ Rejected:
 - "cloacas" with the cells renamed.
 - Following a drifted majority over a ruling ("Caramillo dorado" to match one stray "Arroz salado").
 
-## DEC-0388. Lines that gender the player are split by player sex (2026-10-21)
+## DEC-0388. Lines that gender the player are split by player sex (2026-10-21, updated 2026-12-11)
 
-Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) Where the feminine loses a topic id, a line only she hears (a twin, PcSex == 1) carries `@word#` via a `.top` file; never in Voice, scripts, books or quest names; in journals only for DEC-0720's markup topics. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
+Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) In any line only she hears, including a `PcSex == 1` line, mark a linked feminine form under DEC-0720: where her feminine changes a linked word, she writes `@form#` with a `.top` row. No marker in Voice, scripts, books or quest names. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
 
 Why: Spanish marks the gender English leaves open.
 
@@ -1707,9 +1696,9 @@ Rejected:
 - Region names kept Spanish in the records: a mod's English region filter stops matching (research/2 D3).
 - A converter for clone-build saves (research/2 D2).
 
-## DEC-0639. A topic id is spelled as its lines write it; a capital the engine does not fold takes a mark (2026-11-13, extends DEC-0054, DEC-0388)
+## DEC-0639. A topic id is spelled as its lines write it; a case difference OpenMW does not fold takes a `.top` row (2026-11-13, updated 2026-12-11)
 
-Rule: (1) A topic id takes the case its lines write for a letter outside A to Z: "órdenes", "Columbrete-Élfico". (2) A line the English links that must write the other case ("Órdenes" at a sentence start) carries `@Órdenes#`, mapped by a `phrase-forms.tsv` row. DEC-0388(2) does not confine this mark to lines she alone hears; Voice, journals, scripts and books still take none.
+Rule: (1) A topic id takes the case its lines write for a letter outside A to Z: "órdenes", "Columbrete-Élfico". (2) A line that links the topic in a case OpenMW does not fold, "Órdenes" at a sentence start, writes `@Órdenes#`, mapped by a `.top` row (`phrase-forms.tsv`). Voice, scripts, books and quest names take none.
 
 Why: OpenMW lowers only A to Z to match a topic (tools/tree/fold.py#engine_fold). 0.0.9 had the id "Órdenes" while Caius's greeting said "órdenes": he never offered the topic and the main quest stopped.
 
@@ -1763,21 +1752,21 @@ Why: The owner's rulings of 2026-12-01, after a Fable second opinion. Core's pro
 
 Rejected: "Llave de El Guar Sin Nombre", the norm for an article that is part of a name; shop capitals on every banner.
 
-## DEC-0720. Mod layers' topics link by markup (2026-12-01)
+## DEC-0720. Every layer's topics link by markup (2026-12-01, updated 2026-12-11)
 
-Rule: Every topic a mod layer defines links only by markup. The layer ships `<plugin> (es).mrk`, giving each topic a keyword no text contains; a line meant to link writes `@form#`, and a form differing from the id beyond A to Z case needs a `.top` row. Core's topics keep plain matching, as do those of the mod layers shipped before this rule (pfp, masterindex, firemoth, entertainers, ebqartifact: `plain_links`). Message boxes, voice lines and scripts never carry markers. A plain mention no longer teaches such a topic.
+Rule: Every topic of every layer, core's included, links only by markup. Each layer ships `<plugin> (es).mrk`, giving each of its topics a keyword no text contains; a line or journal entry meant to link writes `@form#`, and a form differing from the id beyond A to Z case needs a `.top` row. Mark each owed occurrence, through the end of the word. Leave a topic answer's self-echo plain. In a journal body, mark only occurrences that mirror the English. Message boxes, Voice lines, books, quest names and scripts never carry markers. A plain mention never teaches a topic.
 
-Why: Plain matching highlights a topic wherever a line its answerers say holds its word. Accident rows only recorded those highlights, and ids such as "cosa buena" dodged them. Tested in OpenMW 0.51: dialogue and journal entries parse markers; message boxes show them raw.
+Why: Plain matching highlights a topic wherever a line its answerers say holds its word: accident rows only recorded those highlights, ids dodged them ("fe verdadera", "cosa buena"), and lines were bent to make or avoid a link. The owner wants every link chosen and the best Spanish wording (2026-12-10). A core `.mrk` stops plain matching of core topics in every layer, so all layers move in one release. Tested in OpenMW 0.51: dialogue and journal entries parse markers; message boxes show them raw.
 
-Rejected: markup for common-word topics only (two rules in one layer); converting core now (13,143 shipped lines).
+Rejected: markup for mod layers only, with core plain (keeps the dodges and accidents in the 13,143 shipped lines); core only (every layer's plain links to core topics would vanish); markup for common-word topics only (two rules in one layer); keeping shared English and Spanish ids plain for untranslated mods (two rules in one layer).
 
-## DEC-0727. A markup topic keeps its plain id (2026-12-02)
+## DEC-0727. A topic keeps its plain id; a line marks its own word (2026-12-02, updated 2026-12-11)
 
-Rule: A topic that links only by markup (DEC-0720) takes the plain word for its id ("bueno", "mina", "Junta"). Its id is never reworded, qualified, recased or swapped for a synonym only to keep it out of plain text. A line that needs another form writes `@form#` with a `.top` row. Two topics still never share an id (DEC-0176). A note that argues for an id only from a plain-text clash is stale: it says why the word fits.
+Rule: Every topic links only by markup (DEC-0720), so an id is never reworded, qualified, recased or swapped for a synonym only to keep it out of plain text. A new topic takes the plain word ("bueno", "mina", "Junta"). A shipped id stays as it is: a line bent around a qualified id writes the plain word it means, marked to the id with a `.top` row ("@fe#" opens "fe verdadera"). A line never drops a link the English owes. A chance English match in an unrelated sense is not owed. When only gender, person or number differs, mark the existing wording with an alias. For a calqued shipped id, keep the id and revise its lines together using natural forms. Two topics still never share an id (DEC-0176). A note that argues for an id or a wording only from a plain-text clash is stale: say why the word fits.
 
-Why: The owner, 2026-12-02 (RUN-A441): "Always use .mrk to solve problems when possible over rewording stuff just to avoid conflicts." No plain mention links such a topic, so the dodge buys nothing and costs the id its plain sense.
+Why: The owner, 2026-12-02 (RUN-A441): "Always use .mrk to solve problems when possible over rewording stuff just to avoid conflicts." No plain mention links a topic any more, so a dodge buys nothing. Renaming a shipped id would erase it from old saves' known topics and conversation pages, and OpenMW 0.51 Lua cannot migrate them.
 
-Rejected: qualified ids such as "Junta directiva", "cosa buena" and "club del Remanso", and synonyms picked because core does not say them.
+Rejected: qualified ids such as "Junta directiva", "cosa buena" and "club del Remanso"; synonyms picked because core does not say them; renaming shipped ids such as "fe verdadera" back to "fe" without a save migration.
 
 ## DEC-0742. "guerras entre Casas" is lower case everywhere (2026-12-08)
 
@@ -1802,3 +1791,11 @@ Rule: A place name's generic word (Port, Fort, Mount, Lake, Isle, Cape, Old) is 
 Why: The owner, 2026-12-09 and 12-10. A mod has no upstream, and the cell tables already translate generic words (Monte Kand, Puerto Telvannis) and describing names, keeping settlement names, as Spanish treats real places (Puerto Moresby). DEC-0674 draws the same line for ships.
 
 Rejected: keeping every mod place name English; translating settlement names whole; keeping "Port Mare" whole as a city's name.
+
+## DEC-0814. The layer that owns a line's text marks a child layer's topic (2026-12-11)
+
+Rule: The layer that owns a line's text marks each mention the English links, even when the topic is a child layer's; the child keeps its `link` row. Only demonstrated English links are marked: a speaker the child gives the topic, never a hypothetical one. A marker uses the direct id where it can, an alias its `link-forms.tsv` form. The marker resolves only to its intended topic. It may resolve to nothing only if a child declares that line and topic and a supported order supplies the topic; there it shows plain. Pinned child copies still own their text. Where the parent alone links another topic on the same words, the parent alone loses that link, kept as an `en-drop` row: an exception to DEC-0727's rule that a line never drops an owed link.
+
+Why: After the flip a link exists only as a marker. A child can own only the records its pinned English holds, so it cannot copy a parent line it does not pin (PfP's rows on core lines, masterindex's, TR's "guar de carga"). OpenMW 0.51 shows a marker naming no topic as plain text and teaches nothing (keywordsearch.cpp, dialogue.cpp and dialoguemanagerimp.cpp at openmw-0.51.0), so plain matching's "link only if the speaker knows the topic" holds by construction. Owner ruling "B+", 2026-12-11, with Codex in agreement.
+
+Rejected: copies of unpinned parent lines in the child layer (the owner's first ruling of 2026-12-11; no mechanism owns them); a whole-line override (takes over the parent's prose for a condition the engine enforces); leaving the mention plain (loses the child's link, PfP's Cursed People among them).

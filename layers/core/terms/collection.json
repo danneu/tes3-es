@@ -4592,7 +4592,7 @@
           "id": "40628024154631030",
           "field": "text",
           "topic": "Karstangz-Bcharn",
-          "reason": "the line must keep the topic id \"los dwemer\" verbatim for the hyperlink the English offers, so the name cannot contract to \"el cohesor dwemer\" (DEC-0064 and DEC-0214).",
+          "reason": "the line must keep the topic id \"los dwemer\" verbatim for the hyperlink the English offers, so the name cannot contract to \"el cohesor dwemer\" (DEC-0214).",
           "status": "accepted"
         }
       ],
@@ -45512,16 +45512,16 @@
           "mandato"
         ]
       },
-      "rationale": "DEC-0064: 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0159).",
+      "rationale": "A shipped id (DEC-0727): 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0159).",
       "provenance": "documented",
       "rejected": [
         {
           "form": "escrito",
-          "reason": "DEC-0064: a document, not an order, and the id caught 'ha escrito', 'por escrito', 'nada hay escrito'."
+          "reason": "a document, not an order, and the id caught 'ha escrito', 'por escrito', 'nada hay escrito'."
         }
       ],
       "decision_refs": [
-        "DEC-0064"
+        "DEC-0727"
       ],
       "reservations": [],
       "replacements": [],
@@ -45535,7 +45535,7 @@
           "id": "bookskill_destruction5",
           "field": "text",
           "topic": "",
-          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DEC-0064).",
+          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right.",
           "status": "accepted"
         },
         {
@@ -45546,7 +45546,7 @@
           "id": "bookskill_destruction5_open",
           "field": "text",
           "topic": "",
-          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right (DEC-0064).",
+          "reason": "the archaic participle of write (\"the name writ on my grave\"), not a Morag Tong writ; \"escrito\" is right.",
           "status": "accepted"
         }
       ],
@@ -45582,16 +45582,16 @@
           "precio a su cabeza"
         ]
       },
-      "rationale": "DEC-0064: the crime bounty is what the player owes, not a reward; the Pemenie topic reads 'precio a su cabeza' because every line that must link speaks of her in the third person.",
+      "rationale": "A shipped id (DEC-0727): the crime bounty is what the player owes, not a reward; the Pemenie topic reads 'precio a su cabeza' because every line that must link speaks of her in the third person.",
       "provenance": "documented",
       "rejected": [
         {
           "form": "recompensa",
-          "reason": "DEC-0064: the reward word; the bounty is what the player owes."
+          "reason": "the reward word; the bounty is what the player owes."
         }
       ],
       "decision_refs": [
-        "DEC-0064"
+        "DEC-0727"
       ],
       "reservations": [],
       "replacements": [],
@@ -45628,7 +45628,7 @@
           "trabajo forzado"
         ]
       },
-      "rationale": "DEC-0064 chose \"trabajo forzado\" for the sentence; \"labores forzadas\" was a drift back. Prose only: no record name carries it.",
+      "rationale": "The owner chose \"trabajo forzado\" for the sentence; \"labores forzadas\" was a drift back. Prose only: no record name carries it.",
       "provenance": "documented",
       "rejected": [
         {
@@ -45641,7 +45641,7 @@
         }
       ],
       "decision_refs": [
-        "DEC-0064"
+        "DEC-0727"
       ],
       "reservations": [],
       "replacements": [],
@@ -50044,6 +50044,50 @@
         }
       ],
       "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "duties.topic",
+      "english": {
+        "canonical": "duties",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The topic \"duties\": the work a faction gives its members. Not moral duty."
+      },
+      "spanish": {
+        "preferred": "tareas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "duties"
+        ],
+        "forward_spanish_forms": [
+          "tareas"
+        ],
+        "names_only": {
+          "reason": "prose says \"duties\" in both senses; only the faction-work sense links, line by line."
+        }
+      },
+      "rationale": "Owner ruling, 2026-12-11 (C7 link verdicts): only faction work links to \"tareas\", written @tareas# or @obligaciones# (the latter through a `.top` row). Moral duty stays plain, as \"deber\" or \"obligaciones\", and links nothing.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "deber",
+          "reason": "no alias maps deber to tareas: a moral duty is not the faction's work, and an English match in that sense is not an owed link (DEC-0727)."
+        }
+      ],
+      "decision_refs": [
+        "DEC-0727"
+      ],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

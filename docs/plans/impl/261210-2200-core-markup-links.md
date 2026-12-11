@@ -81,6 +81,15 @@ recommendation unless the owner objects):
 - D7. Untranslated English mods lose plain links to the 440 topic ids
   English and Spanish share. Rejected: keeping those plain (two rules in
   one layer, as DEC-0720 rejected).
+- D8 (owner, 2026-12-11, "B+"). The layer that owns a line's text marks
+  each mention the English links, even of a child layer's topic; the
+  child keeps the link row. Only demonstrated English links are marked,
+  by the direct id where possible, an alias by its registry form. Where
+  the child is not loaded the marker names no topic and shows plain
+  (OpenMW 0.51). Rejected: copying the line into the child layer (a
+  layer owns only records its pinned English holds), a whole-line
+  override (it takes over the parent's prose), and leaving the mention
+  plain (the child's link is lost).
 
 ## Invariants
 
@@ -91,7 +100,9 @@ recommendation unless the owner objects):
   and journal bodies.
 - I3. In every supported load order, every marker spelling used, direct
   ids included, resolves to its intended topic; identical repeated `.top`
-  rows are allowed, conflicting resolutions are not.
+  rows are allowed, conflicting resolutions are not. A marker the owning
+  layer writes for a child layer's topic (D8) resolves to that topic or,
+  in an order without it, to nothing, and never to another topic.
 - I4. `linkmap` rule 5 and `learnable` report what they reported before
   the switch.
 - I5. Every commit before the flip leaves every layer's displayed links
@@ -120,7 +131,12 @@ recommendation unless the owner objects):
   conversation pages kept), the full TR + pfp order.
 - PO6. Every un-bent line's intended spans and targets are recorded before
   the rewrite, and the rebuilt line matches them (oracle); the Caldera
-  line teaches `encantar` with PfP loaded.
+  line teaches `encantar` with PfP loaded. The record is a frozen
+  post-flip baseline: each line's displayed links (span text and target,
+  `tools/links/displayed.py`) of every layer, written once under `tmp/`
+  and keyed by the C7 commit. A check compares each line a C8 to C10
+  batch rewrites with it: the links must be equal unless the batch's
+  `links_new` or `unprotect` declares the change.
 
 ## Non-goals, accepted risks, rejected ideas
 
@@ -158,7 +174,7 @@ recommendation unless the owner objects):
 - [x] C5. feat(tamriel-data, tamriel-rebuilt, tamriel-rebuilt-factions):
   markers for core-topic links, journals included (PO2).
 - [x] C6. feat(mods): markers in the `plain_links` layers (PO2).
-- [ ] C7. feat(links): the flip. Load every layer's `.mrk`, add the
+- [x] C7. feat(links): the flip. Load every layer's `.mrk`, add the
   span-changing (D2) markers and those another topic's plain match
   overlaps (TOOL-0805), drop `plain_links` and the accident kind,
   rewrite docs/links.md, make `just build`'s install remove a plugin's
@@ -167,10 +183,12 @@ recommendation unless the owner objects):
   their form from the registry `layers/core/link-forms.tsv` (a trailing
   DEL per extra topic, TOOL-0803), and by C7 its rows stand in the
   phrase-forms tables as `form` plus one `*` per DEL. The first commit
-  after C7, before C8 changes any line, deletes the PO1 scaffolding:
+  after C7, before C8 changes any line, writes PO6's frozen post-flip
+  baseline and its check, then deletes the PO1 scaffolding:
   `tools/links/expected.py`, its tests and its `links-expected` check,
   every layer's `links-verdicts.tsv` and the registry (that check holds
-  each expected word in place, which un-bending moves).
+  each expected word in place, which un-bending moves). PO6's baseline
+  and check stay until C10 is done, and go with C10.
 - [ ] C8. fix(core): un-bend the noted lines and the dodged-id lines by
   marker and `.top` alias (PO6).
 - [ ] C9. fix(core): un-bend the verb-phrase id lines (PO6).

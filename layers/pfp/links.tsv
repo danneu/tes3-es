@@ -2,8 +2,6 @@
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty
-#   accident     the Spanish links `topic` by accident through `word` (the
-#                lowercased word the engine's match sits in)
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -136,7 +134,6 @@ link	2575182967808655		esclavitud
 link	247052906047432616		esqueleto		
 link	22177255061131127667F		extranjeros		
 link	1024210555310178532		forastero		
-link	785317362024314446		foyada		same subject: 'foyada arriba' is the Foyada Mamaea PfP's English names; the English link moved to that topic with PfP's rename
 link	19394179902552622736		Foyada Mamaea		
 link	199571424632005493		Foyada Mamaea		
 link	30257107281490218387		Foyada Mamaea		
@@ -308,8 +305,6 @@ link	20900164932097518628		Uryn Maren
 link	2492547921215315		Vivec		
 link	252869918238779866		Vivec		
 link	256041812384511341		Vivec		
-accident	945750591841726635		guar	guarida	
-accident	31680167861960029215		órdenes	órdenes	Lorbumol's own orders, not the faction-orders topic (Caius Cosades, the Legion)
 en-accident	17198140892923219804		Daedric		keeps: English accident, "Daedric ruins" is the plain adjective; the topic "Daedric"/"Daédrico" is about Daedric weapons (Ra'Virr, Garothmuk gro-Muzgub; Morrowind 31_Dialogue/3407_Daédrico.json), and the ruins need the feminine plural "daédricas"
 en-accident	1085125169764525191		dreugh		keeps: English accident, PfP's corrected 'Dreugh' sits inside the name of Gnaar Mok's tradehouse, not the creature topic dreugh; the Spanish keeps the cell's own spelling, Descanso de Druegh-jigger (core cell-names.tsv 'Gnaar Mok, Druegh-jigger's Rest'), which the door shows.
 en-accident	1085125169764525191F		dreugh		keeps: English accident, PfP's corrected 'Dreugh' sits inside the name of Gnaar Mok's tradehouse, not the creature topic dreugh; the Spanish keeps the cell's own spelling, Descanso de Druegh-jigger (core cell-names.tsv 'Gnaar Mok, Druegh-jigger's Rest'), which the door shows.
@@ -366,7 +361,6 @@ drop	3139281751895925296		maestra Dratha		Patch for Purists.esm gives maestra Dr
 drop	274555612431324717		misticismo		Patch for Purists.esm gives misticismo's responses to other speakers; the line's speaker (Savant) answers none
 drop	10517133522490326447		Molag Mar		PfP's English says Molag Amur, not Molag Mar
 drop	98057901253811951		Morrowind		PfP's English says on Vvardenfell, not in Morrowind
-drop	29811176652328127737		Odai		PfP's English gives the full name Odaishah Yasalmibaal, whose topic covers the Odai link
 drop	23499284311320161		ordenanzas		PfP's English makes the rivals the Buoyant Armigers, not the Ordinators
 drop	30513273241457424703		ordenanzas		PfP's English makes the rivals the Buoyant Armigers, not the Ordinators
 drop	16311225162855929838		Quinta prueba		PfP's English calls this the Fourth Trial and names no Fifth

@@ -18,12 +18,12 @@ classes and their message formats, the engine model and its limits, and the
 batch round trip (TOOL-0325). In short:
 
   * `links.tsv` declares, per dialogue line, each Spanish link as `link`
-    (intentional, keyed by line and topic) or `accident` (keyed by line,
-    topic and the word that makes it), and each English link the Spanish
-    deliberately does not carry as `en-accident` or `en-drop`.
+    (keyed by line and topic; every Spanish link is a marker, written on
+    purpose), and each English link the Spanish deliberately does not carry
+    as `en-accident` or `en-drop`.
   * `check` walks every spoken Spanish line with the engine model of
     tools/links/topic_graph.py (imported, not re-implemented) and reports
-    unreachable, undeclared, new-accident, not-carried, unnoted and stale;
+    unreachable, undeclared, not-carried, unnoted and stale;
     on a mod layer, over its whole game against the English game with the
     mod (`mod_check`).
   * `learnable` asks, per English topic the English makes learnable (a
@@ -46,6 +46,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
@@ -76,11 +77,10 @@ def default_map(layer: str | None = None) -> str:
 
 # --- the manifest ------------------------------------------------------------
 
-LINK = "link"                # an intentional Spanish link: (id, topic)
-ACCIDENT = "accident"        # an accidental Spanish link: (id, topic, word)
+LINK = "link"                # a Spanish link: (id, topic)
 EN_ACCIDENT = "en-accident"  # an English link that is itself an accident
 EN_DROP = "en-drop"          # an English link the Spanish cannot carry
-KINDS = (LINK, ACCIDENT, EN_ACCIDENT, EN_DROP)
+KINDS = (LINK, EN_ACCIDENT, EN_DROP)
 # A mod layer's row only (`layer_rows`): the parent's `link` row of this id
 # and topic does not hold in the layer's build, since the mod's English no
 # longer makes that link. Note required.
@@ -95,8 +95,6 @@ HEADER = """\
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty
-#   accident     the Spanish links `topic` by accident through `word` (the
-#                lowercased word the engine's match sits in)
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -129,12 +127,11 @@ class Row:
     path: str = field(default="", compare=False)
 
     def key(self) -> tuple[str, str, str, str, str]:
-        """What identifies a row: its ids as `engine_fold` keys them, and an
-        accident's word lowercased, as `word_at` gives it."""
+        """What identifies a row: its side and its ids as `engine_fold`
+        keys them."""
         side = "en" if self.kind in EN_KINDS else "es"
-        word = self.word.lower() if self.kind == ACCIDENT else ""
         return (side, engine_fold(self.id), engine_fold(self.dialogue),
-                engine_fold(self.topic), word)
+                engine_fold(self.topic), "")
 
     def shown(self) -> str:
         where = self.id + ("@" + self.dialogue if self.dialogue else "")
@@ -150,8 +147,7 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
     """The manifest's rows. A missing file declares nothing.
 
     Format errors raise ValueError: a wrong field count, an unknown kind, an
-    empty id or topic, a word on a row that is not an accident or none on
-    one that is, `*` anywhere but the id of an en-* row, a duplicate key. A
+    empty id or topic, a word on any row, `*` anywhere but the id of an en-* row, a duplicate key. A
     `drop` row is a kind only a mod layer's file (`layered`) holds, and it
     needs a note.
     """
@@ -182,9 +178,9 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
                 raise ValueError(f"{path}:{number}: a drop row needs a note")
             if not row.id or not row.topic:
                 raise ValueError(f"{path}:{number}: id and topic are required")
-            if (row.kind == ACCIDENT) != bool(row.word):
-                raise ValueError(f"{path}:{number}: word is required on an "
-                                 "accident row and only there")
+            if row.word:
+                raise ValueError(f"{path}:{number}: word must be empty: every "
+                                 "Spanish link is a marker, keyed by its topic")
             if ANY in (row.topic, row.word, row.dialogue) or (
                     row.id == ANY and row.kind not in EN_KINDS):
                 raise ValueError(f"{path}:{number}: `*` only as the id of an "
@@ -474,12 +470,14 @@ def load_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     Dialogue files of `src_dirs`, each read once as it is scanned. The
     game is the masters with the plugins over them: an NPC or script the
     plugins leave runs as the master has it (`under`), and the masters'
-    cells place the actors (`placements`)."""
+    cells place the actors (`placements`). The game's `.mrk` rows
+    (tools/links/markup.py#keywords_for_dirs) keep each topic they name
+    to its marker."""
     return load_files_tree(aligned, src_dirs, en_paths, english_files(en_paths),
                            align.json_files(topic_graph.actor_files(src_dirs)
                                             + topic_graph.spanish_dialogue_files(src_dirs)),
-                           registry, under=True,
-                           placed=placements(master_files(en_paths)))
+                           registry, keywords=markup.keywords_for_dirs(src_dirs), under=True,
+                           placed=placements(master_files(en_paths)), respell=True)
 
 
 def master_files(en_paths: list[str]) -> list["merge.File"]:
@@ -615,7 +613,8 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
                     answers: Iterable[list[Record]] | None = None,
                     keywords: dict[str, str] | None = None,
                     forms: dict[str, str] | None = None, under: bool = False,
-                    placed: Iterable[tuple[str, str]] | None = None) -> Tree:
+                    placed: Iterable[tuple[str, str]] | None = None,
+                    respell: bool = False) -> Tree:
     """The link model from loaded records: the English masters' (one list per
     dump at `en_paths`) and the Spanish Dialogue files' (one list per
     `topic_graph.spanish_dialogue_files` path of `src_dirs`, whose layer's
@@ -629,12 +628,14 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
     layer (a mod layer's own rows join its parent's). `under` loads the
     English masters' actors under `es_files` (a translation's plugins,
     which hold only what they change); `placed` are the game's placed
-    references (`placements`), which `Actors.can_say` reads."""
+    references (`placements`), which `Actors.can_say` reads. `respell`
+    says `keywords` may hold a translation layer's rows
+    (tools/links/topic_graph.py#scan_spanish_files)."""
     structural = registry is None
     english, en_topics, in_topic = topic_graph.scan_english_files(en_files, structural)
     spanish, lines, es_topics, dead = topic_graph.scan_spanish_files(
         es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
-        structural, keywords, english.actors.copy() if under else None)
+        structural, keywords, english.actors.copy() if under else None, respell)
     if placed is not None:
         spanish.actors.place(placed)
     en_of, es_of = topic_pairs(en_paths, (en_topics, in_topic), es_topics, dead, aligned,
@@ -668,8 +669,7 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
 
 # --- check ------------------------------------------------------------------
 
-PROBLEMS = ("unreachable", "undeclared", "new-accident", "not-carried",
-            "unnoted", "stale")
+PROBLEMS = ("unreachable", "undeclared", "not-carried", "unnoted", "stale")
 REPORT_COLUMNS = ("problem", "id", "dialogue", "topic", "word", "detail",
                   "speaker", "en", "es")
 
@@ -725,7 +725,7 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
         return NO_RESPONSE
     mine = [m for m in raw if m[2] == topic]
     if not mine and topic in spanish.markup():
-        return (f"a mod layer's topic links only by its marker (DEC-0720): "
+        return (f"a topic its game's .mrk names links only by its marker (DEC-0720): "
                 f"write @{spanish.names[topic]}# or a form phrase-forms.tsv maps to it")
     if not mine:
         return "the keyword walk does not find it in the text" + (
@@ -746,9 +746,6 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     problems: list[Problem] = []
     names_es = tree.spanish.names
     names_en = tree.english.names
-    # A topic that links only by its marker has no accident: a marker is
-    # written on purpose, and a row naming one is never in use (DEC-0720).
-    marked = tree.spanish.markup()
     # A link row a line's speaker cannot answer, with the first such line:
     # one row covers a line and its sex copies, and a copy whose speaker
     # cannot answer the topic is no fault while another copy makes the
@@ -770,19 +767,20 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             if spoken:
                 manifest.spoken.add(id(row))
         intent: dict[str, Row] = {}
-        accidents: dict[tuple[str, str], Row] = {}
         english_rows: dict[str, Row] = {}
         for row in rows:
             if row.kind == LINK:
                 intent.setdefault(engine_fold(row.topic), row)
-            elif row.kind == ACCIDENT and engine_fold(row.topic) not in marked:
-                accidents.setdefault((engine_fold(row.topic), row.word.lower()), row)
             else:
                 english_rows.setdefault(engine_fold(row.topic), row)
 
-        # 1. every intentional link is reachable
+        # 1. every intentional link is reachable, on a line the game says: a
+        # line a later file replaced shares its rows with the line that
+        # replaced it, and is never shown.
         for topic, row in intent.items():
             manifest.use(row)
+            if not line.live:
+                continue
             if not tree.links(view, topic):
                 why = why_unreachable(tree, view, topic)
                 problem = Problem("unreachable", view, row.topic, "", why, row)
@@ -801,42 +799,14 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     "unnoted", view, row.topic, "",
                     "an intentional link the English line does not make needs a note"))
 
-        # 2 and 3. no undeclared link; every accident known by its word
+        # 2. no undeclared link: a marker is written on purpose (DEC-0720)
         for topic, words in sorted(view.es_links.items()):
             if topic in intent:
                 continue
             for word in sorted(words):
-                row = accidents.get((topic, word))
-                if row is not None:
-                    manifest.use(row)
-                    continue
-                known = sorted(w for t, w in accidents if t == topic)
-                shown = names_es.get(topic, topic)
-                if topic in marked:
-                    problems.append(Problem(
-                        "undeclared", view, shown, word,
-                        "a marker is an intentional link: declare it as a link row"))
-                elif known:
-                    problems.append(Problem(
-                        "new-accident", view, shown, word,
-                        "accepted words: " + ", ".join(f'"{w}"' for w in known)))
-                else:
-                    problems.append(Problem(
-                        "undeclared", view, shown, word,
-                        "declare it as a link or an accident"))
-        # An accident some speaker of the line might see (`View.maybe`), or
-        # that the line will make once its topic's answers have their
-        # Spanish (`Tree.waiting`), is in use, not stale.
-        for (topic, word), row in accidents.items():
-            if word in view.maybe.get(topic, ()) or tree.free_reach(view, topic):
-                manifest.use(row)
-        waiting = [(key, row) for key, row in accidents.items()
-                   if key[1] not in view.maybe.get(key[0], ())]
-        if waiting and tree.waiting is not None:
-            later = spanish_links(line, tree.waiting, possible=True)
-            for (topic, word), row in waiting:
-                if word in later.get(topic, ()):
-                    manifest.use(row)
+                problems.append(Problem(
+                    "undeclared", view, names_es.get(topic, topic), word,
+                    "a marker is an intentional link: declare it as a link row"))
 
         # 5. intent against the English
         if view.en_text is None:
@@ -866,7 +836,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             spanish_ids = tree.es_of.get(en_topic, [])
             shown_es = "; ".join(names_es.get(t, t) for t in spanish_ids) or "(none)"
             linked = [t for t in spanish_ids if t in view.es_links]
-            state = ("the Spanish links it but declares it an accident"
+            state = ("the Spanish links it with no link row"
                      if linked else "the Spanish does not link it")
             problems.append(Problem(
                 "not-carried", view, names_en.get(en_topic, en_topic), "",
@@ -876,9 +846,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     # en rows whose English topic the line still links but the Spanish now
     # carries are unused, hence stale, like any row that excuses nothing.
     for row in manifest.stale():
-        why = ("a mod layer's topic links only by its marker (DEC-0720)"
-               if row.kind == ACCIDENT and engine_fold(row.topic) in marked else "")
-        problems.append(Problem("stale", None, row.topic, row.word, why, row))
+        problems.append(Problem("stale", None, row.topic, row.word, "", row))
     return problems
 
 
@@ -1072,7 +1040,7 @@ class Spoken:
         else:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish_files(
                 es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
-                structural=False, keywords=keywords)
+                structural=False, keywords=keywords, respell=True)
         # A mod layer's parent may have no aligned table yet: no copies then.
         copies = (topic_graph.read_english_text(aligned)[2]
                   if es_files is None or os.path.exists(aligned) else set())
@@ -1181,7 +1149,6 @@ def links_object(rows: list[Row]) -> dict[str, list[object]]:
     """A line's rows as batch-extract shows them to a writer."""
     return {
         "link": [r.topic for r in rows if r.kind == LINK],
-        "accident": [[r.topic, r.word] for r in rows if r.kind == ACCIDENT],
         "en": [[r.topic, r.kind, r.note] for r in rows if r.kind in EN_KINDS],
     }
 
@@ -1206,7 +1173,6 @@ class Rewrite:
     topic: str                       # the line's own Dialogue id
     text: str                        # es_new
     link: list[tuple[str, str]] = field(default_factory=list)          # (topic, note)
-    accident: list[tuple[str, str, str]] = field(default_factory=list)  # (topic, word, note)
     unprotect: list[str] = field(default_factory=list)                 # link rows to remove
     en: list[tuple[str, str, str]] = field(default_factory=list)       # (English topic, kind, note)
     # topic -> why, from an `unprotect` entry [topic, note]; a mod layer's
@@ -1235,10 +1201,8 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     walked with the batch's text in place, against the rows its id
     declares after the batch: the line's own rows minus the `link` rows
     its `unprotect` removes, plus its `links_new`. A `link` that no longer
-    links (`unreachable`), a link through a word no row names (`undeclared`,
-    `new-accident`) and a declared row the new text does not use are
-    failures. An `accident` row no line uses any more is dropped, and so
-    is an en-* row of the line whose English topic a new `link` row now
+    links (`unreachable`), a link no row names (`undeclared`) and a
+    declared row the new text does not use are failures. An en-* row of the line whose English topic a new `link` row now
     carries (through topics.tsv). A `links_new` link the line already has
     with another note replaces that row (the note is what changes). A
     `links_new` en-* row is added, or replaces the line's en-* row of that
@@ -1263,7 +1227,7 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
             touched.add(engine_fold(sibling))
 
     def scope(row: Row) -> bool:
-        return row.kind in (LINK, ACCIDENT) and engine_fold(row.id) in touched
+        return row.kind == LINK and engine_fold(row.id) in touched
 
     local = [r for r in rows if scope(r)]
     before = Manifest(local)
@@ -1305,15 +1269,6 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                        and r.note != note]
                 removed.extend(old)
                 added.extend([row] if old else [])
-        for name, word, note in rw.accident:
-            if engine_fold(name) not in names:
-                failures.append((rw.where, f'links_new accident "{name}": not a '
-                                 "live Spanish topic id"))
-                continue
-            row = Row(ACCIDENT, rw.id, dialogue, names[engine_fold(name)], word.lower(), note)
-            if row.key() not in have:
-                have.add(row.key())
-                added.append(row)
 
     gone = {id(r) for r in removed}
     after = [r for r in local if id(r) not in gone] + added
@@ -1371,8 +1326,6 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                 failures.append((row.id + (f"@{row.dialogue}" if row.dialogue else ""),
                                  f"links_new declares {row.shown()}, which the "
                                  "new text does not make"))
-            elif row.kind == ACCIDENT:
-                dropped.append(row)
             continue
         message = problem.message().removeprefix("linkmap: ")
         if message not in seen:
@@ -1441,8 +1394,6 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
             stats.unaligned_views += 1
         prior = old.for_line(line.id, line.topic, view.sibling)
         prior_link = {engine_fold(r.topic): r for r in prior if r.kind == LINK}
-        prior_acc = {(engine_fold(r.topic), r.word.lower()): r for r in prior
-                     if r.kind == ACCIDENT}
         prior_en = {engine_fold(r.topic): r for r in prior if r.kind in EN_KINDS}
         # The sibling's rows that reach this line: unkeyed ones, or those of
         # its topic when the sibling's id is reused and the copy's is not.
@@ -1461,25 +1412,10 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
         if view.es_links:
             stats.views_with_links += 1
             lines_with_links.add((engine_fold(line.id), engine_fold(view.dialogue)))
-        intent: set[str] = set()
-        for topic, words in view.es_links.items():
-            shown = names_es.get(topic, topic)
-            had_acc = any(t == topic for t, _w in prior_acc)
-            if topic in prior_link:
-                intentional = True
-            elif had_acc:
-                intentional = False
-            else:
-                # The English links the same topic here, as a whole word or
-                # a prefix: "overdue payments" for "pago atrasado".
-                intentional = bool(view.en_text is not None
-                                   and tree.paired(topic) & view.en_all)
-            if intentional:
-                intent.add(topic)
-                emit(LINK, shown, "", noted(prior_link.get(topic)))
-                continue
-            for word in sorted(words):
-                emit(ACCIDENT, shown, word, noted(prior_acc.get((topic, word))))
+        # Every Spanish link is a marker, written on purpose (DEC-0720).
+        intent: set[str] = set(view.es_links)
+        for topic in view.es_links:
+            emit(LINK, names_es.get(topic, topic), "", noted(prior_link.get(topic)))
         if view.en_text is None:
             continue
         for en_topic in view.en_ref:
@@ -1583,7 +1519,7 @@ def english_lines(en_files: Iterable[list[Record]]) -> Iterator[topic_graph.Line
                 yield topic_graph.Line(rec, current)
 
 
-LEARN_STATUSES = ("ok", "accident-only", "unpaired", "lost", "dead-addtopic")
+LEARN_STATUSES = ("ok", "unpaired", "lost", "dead-addtopic")
 LEARN_FAILS = ("unpaired", "lost", "dead-addtopic")
 LEARN_COLUMNS = ("status", "topic_en", "topic_es", "en_lines", "en_addtopic",
                  "es_lines", "es_declared", "es_addtopic")
@@ -1723,8 +1659,6 @@ def learnable(tree: Tree, en_files: list[list[Record]], es_files: list[list[Reco
             status = "unpaired"
         elif not s_lines and not s_add:
             status = "lost"
-        elif not s_add and not s_decl:
-            status = "accident-only"   # only through links no row calls intentional
         else:
             status = "ok"
         out.append(Learn(status, shown, [spanish.names[t] for t in partners],
@@ -2091,8 +2025,8 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     parent's line is one too. Only the layer's own rows can be stale or
     unreachable: a parent's row is judged by the parent's check, over every
     game that reads it, this one included (`layer_findings`).
-    On a draft, a declared link is reachable, and an accident in use, when
-    it will be once its topic's answers have their Spanish (`Tree.waiting`).
+    On a draft, a declared link is reachable when it will be once its
+    topic's answers have their Spanish (`Tree.waiting`).
     A parent's row comes back as a finding only as a text fault of one of
     this game's lines. A drop row naming no parent link row (a parent's
     prune deleted it) is stale (`ORPHAN`), the game loading without it. A mod whose pin changes
@@ -2109,7 +2043,7 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
                            game.es_files, game.registry,
                            GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
                            game.keywords, game.forms,
-                           placed=placements(world_files(layer)))
+                           placed=placements(world_files(layer)), respell=True)
     missing = [view.where for view in tree.views if view.en_text is None]
     if missing:
         # Each line of the game is the English game's or a copy of one, so
@@ -2156,7 +2090,7 @@ def mod_learnable(layer: str) -> list[Learn]:
     game = mod_game(layer)
     tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
                            game.es_files, game.registry, keywords=game.keywords,
-                           forms=game.forms)
+                           forms=game.forms, respell=True)
     return learnable(tree, game.en_files, game.es_files, game.src_dirs, game.manifest,
                      game.es_scripts)
 
@@ -2389,6 +2323,88 @@ class MissingGame(Exception):
     check must read (`needed_below`): `main` says so in one line."""
 
 
+# --- the draft baseline (PO3 by identity) ----------------------------------
+
+# The findings a draft layer's baseline holds by identity: rule 5's
+# not-carried rows and learnable's lost topics, the two PO3 judges.
+BASELINE_KINDS = ("not-carried", "lost")
+# The identity, then a free `note` the identity leaves out.
+BASELINE_COLUMNS = ("kind", "id", "dialogue", "topic", "speaker", "note")
+
+
+def baseline_identity(problem: Problem) -> tuple[str, ...]:
+    """A not-carried row as the baseline names it: its line, dialogue,
+    English topic and speaker (`Problem.fields`), the detail left out, since
+    the Spanish around it may change while the finding stays."""
+    fields = problem.fields()
+    return (problem.problem, fields[1], fields[2], fields[3], fields[6])
+
+
+def learn_identity(item: Learn) -> tuple[str, ...]:
+    """A lost topic as the baseline names it: its English topic."""
+    return ("lost", "", "", item.topic_en, "")
+
+
+def read_baseline(path: Path) -> set[tuple[str, ...]]:
+    """A layer's baseline rows; a missing file holds none."""
+    out: set[tuple[str, ...]] = set()
+    if not path.exists():
+        return out
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        fields = tuple(line.split("\t"))
+        if len(fields) != len(BASELINE_COLUMNS) or fields[0] not in BASELINE_KINDS:
+            raise ValueError(f"{path}:{number}: need " + "<TAB>".join(BASELINE_COLUMNS)
+                             + f", kind one of {', '.join(BASELINE_KINDS)}")
+        out.add(fields[:-1])
+    return out
+
+
+# Every row's reason (tools/tree/reasons.py): why the finding may stand.
+BASELINE_NOTE = ("a finding the draft carries until its link pass after C11 of the "
+                 "markup plan (owner, 2026-12-11)")
+BASELINE_HEAD = [
+    "# A draft layer's PO3 baseline (docs/links.md#the-draft-baseline): the",
+    "# not-carried rows and lost topics its linkmap may report, by identity.",
+    "# `python3 -m tools.links.linkmap check|learnable --layer L --baseline`",
+    "# rewrites one kind from the run.",
+    "# " + "\t".join(BASELINE_COLUMNS)]
+
+
+def write_baseline(path: Path, kind: str, found: set[tuple[str, ...]]) -> None:
+    """Replace the baseline's rows of `kind` by `found`, keeping its others."""
+    kept = {row for row in read_baseline(path) if row[0] != kind}
+    lines = BASELINE_HEAD + ["\t".join(row + (BASELINE_NOTE,)) for row in sorted(kept | found)]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def baseline_report(layer: str, kind: str, found: set[tuple[str, ...]],
+                    write: bool) -> None:
+    """Compare a draft layer's `kind` findings with its baseline by identity
+    and print `linkmap-baseline: N new, M gone`: a new finding is a loss,
+    a gone one a repair the baseline must record, so a repair cannot hide
+    a loss in a count (owner, 2026-12-11). The ratchet holds both at 0.
+    `write` records the run first."""
+    layout = layout_tree()
+    if not layout.layer(layer).draft:
+        return
+    path = layout.place(layer, "links-baseline")
+    if write:
+        write_baseline(path, kind, found)
+    held = {row for row in read_baseline(path) if row[0] == kind}
+    new, gone = sorted(found - held), sorted(held - found)
+    for row in new:
+        print(f"linkmap: new {kind} outside the baseline: "
+              + " ".join(part for part in row[1:] if part))
+    for row in gone:
+        print(f"linkmap: baseline {kind} the run no longer reports: "
+              + " ".join(part for part in row[1:] if part))
+    print(f"linkmap-baseline: {len(new)} new, {len(gone)} gone ({len(held)} {kind} rows) "
+          f"-> {path}", file=sys.stderr)
+
+
 def main(argv: list[str]) -> int:
     try:
         return run_main(argv)
@@ -2406,6 +2422,9 @@ def run_main(argv: list[str]) -> int:
     p.add_argument("--src", nargs="+", default=None, help="Spanish plugin dirs")
     p.add_argument("--en", nargs="+", help="English master JSON")
     p.add_argument("--out", default=None, help="TSV report")
+    p.add_argument("--baseline", action="store_true",
+                   help="check, learnable: record the run's not-carried rows or lost "
+                        "topics as a draft layer's baseline")
     p.add_argument("--log", default=None,
                    help="prune: a TSV the deleted rows are appended to")
     args = p.parse_args(argv)
@@ -2457,6 +2476,8 @@ def run_main(argv: list[str]) -> int:
         counts = {k: sum(1 for x in problems if x.problem == k) for k in PROBLEMS}
         print("linkmap: " + ", ".join(f"{n} {k}" for k, n in counts.items())
               + f" ({rows} rows) -> {out}", file=sys.stderr)
+        baseline_report(layer, "not-carried", {baseline_identity(p) for p in problems
+                                               if p.problem == "not-carried"}, args.baseline)
         return 1 if problems else 0
 
     out = args.out or os.path.join(reports, "learnable.tsv")
@@ -2468,7 +2489,8 @@ def run_main(argv: list[str]) -> int:
         en_files = list(english_files(args.en))
         es_files = list(align.json_files(topic_graph.actor_files(src)
                                          + topic_graph.spanish_dialogue_files(src)))
-        tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry)
+        tree = load_files_tree(args.aligned, src, args.en, en_files, es_files, registry,
+                               keywords=markup.keywords_for_dirs(src), respell=True)
         result = learnable(tree, en_files, es_files, src, manifest)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
@@ -2481,10 +2503,12 @@ def run_main(argv: list[str]) -> int:
     counts: dict[str, int] = {}
     for item in result:
         counts[item.status] = counts.get(item.status, 0) + 1
-    topics = sum(1 for item in result if item.status in LEARN_STATUSES[:4])
+    topics = sum(1 for item in result if item.status != "dead-addtopic")
     print("linkmap-learnable: " + ", ".join(f"{counts.get(k, 0)} {k}"
                                             for k in LEARN_STATUSES)
           + f" ({topics} English-learnable topics) -> {out}", file=sys.stderr)
+    baseline_report(layer, "lost", {learn_identity(item) for item in result
+                                    if item.status == "lost"}, args.baseline)
     return 1 if any(counts.get(k, 0) for k in LEARN_FAILS) else 0
 
 

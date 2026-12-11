@@ -11,15 +11,14 @@ verbatim. Tooling: TOOL-0325, `tools/edit/batch.py` (`apply`),
 Each dialogue item carries `links`, the line's declared hyperlinks from
 `layers/core/links.tsv`:
 
-    "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
+    "links": {"link": ["contrabando"],
               "en": [["smuggling", "en-drop", "<note>"]]}
 
 - `link`: topics the line links on purpose. Every one must still link in
-  `es_new`. Any wording does: the engine links a topic id wherever a word
-  starts with it after a space, quote or bracket, case-insensitive, so
-  "sanadora" still links "sanador". Keep the id's letters and accents.
-- `accident`: topics the line links by accident, through the word given.
-  An accident may disappear freely; do not keep a word to keep it.
+  `es_new`, and a topic links only where the line marks it (DEC-0720):
+  `@contrabando#`, the topic's id in any case, or a form the layer's
+  `phrase-forms.tsv` maps to it. The marks do not show in the dialogue
+  window. A plain mention of a topic links nothing.
 - `en`: English links the Spanish deliberately does not carry, with the
   reason. Read them; they need no action.
 - `protect` now lists only cell names (and names that are both). Keep them
@@ -28,19 +27,13 @@ Each dialogue item carries `links`, the line's declared hyperlinks from
 `just ctx DialogueInfo <id>` prints the same `links` and `protect` for one
 line, beside the speaker, filters and neighbours.
 
-A new link is never added silently. If `es_new` makes the engine link a
-topic that is not in `link`, through a word that is not in `accident`
-(for example a new "guarda" or "guardar" for the topic "guar", "lanzado"
-for "lanza", "maravilla" for "Mara"), either reword or declare it in the
-item:
+A new link is never added silently. A marker for a topic that is not in
+`link` is either removed or declared in the item:
 
-    "links_new": {"link": [["Contrabando", "the line is about smuggling"]],
-                  "accident": [["guar", "guardar"]]}
+    "links_new": {"link": [["Contrabando", "the line is about smuggling"]]}
 
 `link` entries are a topic or [topic, note]; a new link the English line
-does not make needs the note. `accident` entries are [topic, word] or
-[topic, word, note], the word lowercased and run on to the end of the word
-it sits in. To remove a `link` on purpose (the line should not teach that
+does not make needs the note. To remove a `link` on purpose (the line should not teach that
 topic), name it in `"unprotect": ["topic"]`, and say why in the note.
 
 When the Spanish cannot carry an English link, or the English link is an
@@ -60,26 +53,25 @@ not one the new text makes, and on success writes the rows into
 `links.tsv` itself. The dry-run prints each planned row change as
 "links.tsv: - <row>" or "+ <row>".
 
-## A mod layer's topics: markup (DEC-0720)
+## Markers in a mod layer's batch (DEC-0720)
 
-A topic a mod layer defines (Tamriel Data, Tamriel Rebuilt and its
-factions) links only through a marker: a plain mention of its id links
-and teaches nothing. Such an item's `links` adds `markup`, each of its
-`link` topics and of the Spanish ids its English links that is one, with
-the forms a marker may write:
+Every topic links only through a marker, core's as well as a mod layer's.
+A mod layer's item (Tamriel Data, Tamriel Rebuilt and its factions) lists
+in `links.markup` each of its `link` topics and of the Spanish ids its
+English links, with the forms a marker may write:
 
     "links": {"link": ["bebida"], "markup": [["bebida", ["bebida", "bebidas"]]]}
 
 - Write the word the line links as `@form#`, the form one of those listed,
   its first letter capitalised at a sentence start if need be: "una
   @bebida# fuerte". The marks do not show in the dialogue window.
-- Declare it in `links_new.link` as any link; a marker is never an
-  accident, and a marker with no `link` row fails the batch.
+- Declare it in `links_new.link` as any link; a marker with no `link`
+  row fails the batch.
 - Any other form ("bebidas" with no row) needs a `phrase-forms.tsv` row;
   say so in the note and write a listed form.
 - A journal entry's item carries `links` too, with no rows (TOOL-0731):
-  mark the first mention of a markup topic the entry means, as in a line,
-  and declare nothing.
+  mark the first mention of a topic the entry means, as in a line, and
+  declare nothing.
 - No marker in a Voice line, a quest name, a script's or a result
   script's text (MessageBox, Choice) or a book: the player would see the
   marks.

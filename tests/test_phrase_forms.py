@@ -4,6 +4,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from typing import Any
 
@@ -222,6 +223,85 @@ class ResolutionTest(unittest.TestCase):
         self.table("pfp", "recompensa*\tbotín")
         self.assertEqual([p.kind for p in pf.resolution_problems("tr", used)],
                          ["misresolved", "conflict"])
+
+    def test_a_marker_for_an_absent_topic_still_opens_one_id_in_every_order(self) -> None:
+        # B+: core's @Bal Ur# names PfP's topic; with core alone no row
+        # maps it, so it shows plain. A row that maps it elsewhere in an
+        # order with PfP still fails.
+        self.assertEqual(self.found("core", "bal ur"), [])
+        self.table("td", "bal ur\tbalur")
+        self.assertEqual(self.found("core", "bal ur"), ["misresolved line bal ur"])
+
+
+class ConditionalTest(unittest.TestCase):
+    """B+ (the plan's I3): a marker may name nothing in the layer's game only
+    for a topic a layer loaded above declares the line links, in an order
+    that defines the topic."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        self.tree = build(root, Declared("core", masters=["Morrowind"],
+                                         plugins=[("Morrowind (es)", "Morrowind")]),
+                          Declared("pfp", parent="core", mod="PfP.esp"),
+                          Declared("td", parent="core", mod="TD.esm"),
+                          Declared("tr", parent="td", mod="TR.esm"))
+        self.enterContext(layout.override(self.tree))
+        self.topics = {"core": set(), "pfp": {"bal ur"}, "td": set(), "tr": {"guar de carga"}}
+        self.real_defined = pf.defined_topics
+        self.enterContext(mock.patch.object(
+            pf, "defined_topics", lambda layer, _layout: self.topics[layer]))
+
+    def links(self, layer: str, *rows: str) -> None:
+        write(self.tree.place(layer, "links"),
+              "# kind\tid\tdialogue\ttopic\tword\tnote\n"
+              + "".join(f"{r}\t\tn\n" for r in rows))
+
+    def test_a_child_link_row_to_a_topic_it_defines_counts(self) -> None:
+        self.links("pfp", "link\t10\t\tBal Ur", "link\t11\t\tBal Urr", "en-drop\t12\t\tBal Ur")
+        self.links("tr", "link\t20\t\tguar de carga", "link\t21\t\tbebida")
+        self.assertEqual(pf.conditional_targets("core", {"bebida"}), {
+            "DialogueInfo 10": {"bal ur"}, "DialogueInfo 20": {"guar de carga"}})
+        # TR's game reads core's lines too, and PfP loads with it in the
+        # install; the rows of a layer's own game are never conditional.
+        self.assertEqual(pf.conditional_targets("tr", {"bebida", "guar de carga"}),
+                         {"DialogueInfo 10": {"bal ur"}})
+        self.assertEqual(pf.conditional_targets("pfp", {"bebida", "bal ur"}),
+                         {"DialogueInfo 20": {"guar de carga"}})
+
+    def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
+        conditional = {"DialogueInfo 10": {"bal ur"}}
+        live = {"bebida"}
+        ok, _stale = pf.check([], [line("10", "Las ruinas de @Bal Ur#.", "Topic")],
+                              live, conditional)
+        self.assertEqual(ok, [])
+        for name, record in {
+                "other line": line("11", "Las ruinas de @Bal Ur#.", "Topic"),
+                "typo": line("10", "Las ruinas de @Bal Urr#.", "Topic")}.items():
+            with self.subTest(name):
+                found, _stale = pf.check([], [record], live, conditional)
+                self.assertEqual([p.kind for p in found], ["unmapped"])
+        # An alias row for the topic is not dead; one for a typo is.
+        found, stale = pf.check([row("Bal Ur\x7f", "bal ur")], [], live, conditional)
+        self.assertEqual(([p.kind for p in found], len(stale)), ([], 1))
+        found, _stale = pf.check([row("balur", "bal urr")], [], live, conditional)
+        self.assertEqual([p.kind for p in found], ["dead"])
+        # An alias marker is held to its line as a direct one is.
+        alias = [row("ruinas", "bal ur")]
+        ok, _stale = pf.check(alias, [line("10", "Las @ruinas#.", "Topic")], live, conditional)
+        self.assertEqual(ok, [])
+        found, _stale = pf.check(alias, [line("11", "Las @ruinas#.", "Topic")],
+                                 live, conditional)
+        self.assertEqual([p.kind for p in found], ["unmapped"])
+
+    def test_a_topic_the_layer_deletes_is_not_defined(self) -> None:
+        self.enterContext(mock.patch.object(pf, "defined_topics", self.real_defined))
+        plugin = self.tree.plugin_dirs("core")[0]
+        write(plugin / "10_Dialogue" / "a.json", json.dumps([
+            {"type": "Dialogue", "id": "Bal Ur", "dialogue_type": "Topic"},
+            {"type": "Dialogue", "id": "Vas", "dialogue_type": "Topic", "flags": "DELETED"}]))
+        self.assertEqual(pf.defined_topics("core", self.tree), {"bal ur"})
 
 
 class MarkupTopicTest(unittest.TestCase):

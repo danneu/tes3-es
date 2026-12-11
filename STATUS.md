@@ -42,8 +42,8 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 ### Every layer's topics link by markup
 
-Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1 to C6 are
-in (TOOL-0801, TOOL-0803, TOOL-0805). C7 next.
+Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C7, D8 in.
+Next: PO6, scaffolding, C8-C10; PO5 on the C11 build.
 
 ### Vanilla engine support
 
@@ -168,7 +168,8 @@ earlier owner call go to the owner.
 ### Waiting on the owner (from 2026-10-15)
 
 - **Draft not-carried links** (needs owner go; DEC-0727): `linkmap`'s
-  `not_carried` in the Tamriel drafts (TD 2, TR 941) need rewording.
+  `not_carried` in the Tamriel drafts (TD 2, TR 941) need rewording. After
+  C11 of the markup plan, with the owner's go (TOOL-0811 holds them).
 
 - **Expansion Delay's header names no page** (2026-11-12). Every other
   shipped plugin's description ends with the Nexus address. ED's takes
@@ -343,8 +344,6 @@ earlier owner call go to the owner.
 - A sweep keyed on an English word checks the speaker and the English of
   every hit (DEC-0055). Replacing "el X" inside "del
   X" needs a word-boundary aware pattern.
-- `--force` on a batch apply is only for links the reviewer listed as
-  accidental (DEC-0054, DEC-0067(1)); a topical link is never forced away.
 - Twins: identical English and filters get identical Spanish; a single
   out-of-batch twin is swept to the faithful reading rather than matched.
 - Two processes never write `layers/core/plugins/` at once: a review agent

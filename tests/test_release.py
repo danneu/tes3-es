@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
-from fixture_layers import Declared, build, isolated_git_env, write
+from fixture_layers import Declared, build, build_plugins, isolated_git_env, write
 import mod_fixture as fx
 from tools import layout
 from tools.build import playtest, release
@@ -345,6 +345,8 @@ class BundleTests(unittest.TestCase):
                               ('pfp', 'P (es).esp'), ('pfp', PFP_ERRATA),
                               ('ed', 'E (es).esp')):
             write(self.tree.out(layer) / plugin, plugin)
+        # Core's `.mrk` rows key its game's topics (tools/links/markup.py#rows).
+        build_plugins(self.tree, 'core')
         env = isolated_git_env()
         for args in (['init', '-q'], ['add', '.']):
             subprocess.run(['git', *args], cwd=self.root, env=env, check=True,

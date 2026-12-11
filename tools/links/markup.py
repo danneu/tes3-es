@@ -57,7 +57,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from tools.build.companions import companion_bytes
-from tools.layout import Tree, tree
+from tools.layout import LayoutError, Tree, tree
 from tools.links import topics as topic_registry
 from tools.mods import merge, source as mod_source
 from tools.tree.fold import engine_fold
@@ -69,7 +69,7 @@ SUFFIX = '.mrk'
 MARK = '~'
 # Whether a translation layer's topics link only by markup. Off until the
 # plan's flip commit (module doc); tests turn it on with mock.patch.
-TRANSLATION = False
+TRANSLATION = True
 
 
 def keyword(topic: str) -> str:
@@ -173,13 +173,26 @@ def english_topics(layer: str, layout: Tree) -> tuple[str, ...]:
 def keywords(layer: str | None, layout: Tree | None = None) -> dict[str, str]:
     """Every `.mrk` row the game of `layer` loads: its ancestry's, root
     first, as the engine's one map holds them (the first row of a key wins).
-    Empty for a translation layer's game."""
+    A translation layer's rows wait behind `TRANSLATION` (`rows`)."""
     layout = layout or tree()
     out: dict[str, str] = {}
     for item in layout.ancestry(layer):
         for key, value in rows(item.id, layout):
             out.setdefault(key, value)
     return out
+
+
+def keywords_for_dirs(src_dirs: Iterable[str]) -> dict[str, str]:
+    """`keywords` of the layer that declares the first of `src_dirs`; none
+    for directories no layer declares (a test's fixture plugins), as
+    tools/links/phrase_forms.py#forms_for_dirs reads that layer's forms."""
+    for directory in src_dirs:
+        try:
+            layer = tree().plugin_layer(directory)
+        except LayoutError:
+            return {}
+        return keywords(layer)
+    return {}
 
 
 def topics(found: dict[str, str]) -> set[str]:

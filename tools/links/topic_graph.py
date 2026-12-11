@@ -91,8 +91,8 @@ none), for a stray row `topic_en` names the English id(s) the Spanish topic
 pairs with. `en` and `es` are escaped like aligned.tsv (\\n, \\r, \\t).
 
 The report is raw: nothing is excused. The accepted exceptions are rows of
-the layer's links.tsv (`en-accident`/`en-drop` for a missing link, `link` or
-`accident` for a stray one), and `linkmap check` reads them; the two keep
+the layer's links.tsv (`en-accident`/`en-drop` for a missing link, `link` for a
+stray one), and `linkmap check` reads them; the two keep
 files this script used to read were deleted (TOOL-0301).
 
 Summary on stderr, so stdout stays free for a JSON caller:
@@ -522,15 +522,18 @@ def actor_files(src_dirs: list[str]) -> list[str]:
 def scan_spanish(src_dirs: list[str], structural: bool = True
                  ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """`scan_spanish_files` over the split NPC and Dialogue files of
-    `src_dirs` and their layer's phrase forms."""
+    `src_dirs`, their layer's phrase forms and the `.mrk` rows its game
+    loads (tools/links/markup.py#keywords_for_dirs)."""
+    from tools.links import markup
     return scan_spanish_files(
         align.json_files(actor_files(src_dirs) + spanish_dialogue_files(src_dirs)),
-        phrase_forms.forms_for_dirs(src_dirs), structural)
+        phrase_forms.forms_for_dirs(src_dirs), structural,
+        markup.keywords_for_dirs(src_dirs), respell=True)
 
 
 def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                        structural: bool = True, keywords: dict[str, str] | None = None,
-                       actors: topic_collisions.Actors | None = None
+                       actors: topic_collisions.Actors | None = None, respell: bool = False
                        ) -> tuple[Side, list[Line], list[align.Topic], set[int]]:
     """(Spanish side, spoken lines, topics in align.scan's shape, deleted),
     from the records of `actor_files` and `spanish_dialogue_files` (one list
@@ -544,6 +547,9 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
     omits signatures that direct registry pairing does not consume.
     `actors`, when given, are the records loaded under these files (the
     English masters under a translation's plugins), which they add to.
+    `respell` says `keywords` hold a translation layer's rows (its own
+    game's, or a mod game's above it), keyed by the store's spelling,
+    which the files need not share (`respelled`).
     """
     side = Side()
     side.forms = forms
@@ -640,7 +646,24 @@ def scan_spanish_files(es_files: Iterable[list[Record]], forms: dict[str, str],
                     line.shadowed = True
                 elif covers(fields, line.who, side.actors):
                     line.shadowed_named = True
+    if respell:
+        # A translation's rows key each live topic by the one spelling the
+        # store keeps for its fold, often a master's
+        # (tools/links/markup.py#translation_rows); its plugins may spell
+        # the id in another case, which the side holds.
+        side.keywords = respelled(side.keywords, side.names.values())
     return side, lines, es_topics, dead
+
+
+def respelled(rows: dict[str, str], names: Iterable[str]) -> dict[str, str]:
+    """`rows` with each of `names` keyed as well when a row's key folds
+    like it: the row the store's spelling of that topic finds."""
+    by_fold = {engine_fold(key): value for key, value in rows.items()}
+    out = dict(rows)
+    for name in names:
+        if name not in out and engine_fold(name) in by_fold:
+            out[name] = by_fold[engine_fold(name)]
+    return out
 
 
 # An opener's actor fields (`FILTER_FIELDS`), the empty ones left out.

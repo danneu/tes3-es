@@ -1,0 +1,21 @@
+# The tamriel-rebuilt-factions link counts that cannot be zero yet, and the PO3 baseline
+# rows (owner, 2026-12-11). The layer is a draft, so none of its checks
+# gates; this file holds these counts down (TOOL-0778).
+# `tools/checks/runner.py#ratchet_files` reads it in every run that holds
+# this layer's checks.
+#
+# Columns: check<TAB>metric<TAB>value<TAB>note
+#   check   one of this layer's checks, bare: the run names it
+#           `tamriel-rebuilt-factions:<check>`
+#   metric  the metric of that check, as the receipt records it
+#   value   the count this run may report, and no more
+#   note    required; says what the number is and what would lower it.
+#
+# A run above a value fails, and a run below it fails too (`lower it`).
+# A row naming a metric the run did not produce is stale and fails.
+# docs/links.md names the finding classes and rules.
+# check	metric	value	note
+linkmap	baseline_new	0	not-carried rows outside keep/links-baseline.tsv: a loss the flip or a later edit made (PO3 by identity). Carry the link, or add an en-* row with its note.
+linkmap	baseline_gone	0	keep/links-baseline.tsv not-carried rows the run no longer reports: a repair. `python3 -m tools.links.linkmap check --layer L --baseline` records it.
+linkmap-learnable	baseline_new	0	lost topics outside keep/links-baseline.tsv (PO3 by identity). A reword that links the topic lowers it.
+linkmap-learnable	baseline_gone	0	keep/links-baseline.tsv lost topics the run no longer reports. `python3 -m tools.links.linkmap learnable --layer L --baseline` records it.

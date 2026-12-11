@@ -72,8 +72,8 @@ have nothing to say are left out.
     links:               a spoken line (Topic, Greeting, Persuasion): its
                          declared hyperlinks in links.tsv, its
                          speaker-sex sibling's rows included -- the topics
-                         that must still link, the accidents that may
-                         vanish, and the en rows (TOOL-0325). It is the
+                         that must still link and the en rows
+                         (TOOL-0325). It is the
                          `links` object batch-extract gives the same line
     protect:             cell names as the game shows them (the masters'
                          cells through the cell-names table, TOOL-0632),
@@ -409,8 +409,6 @@ def show_links(links: Links, rid: str, topic: str) -> None:
     print("links:")
     for name in found["link"]:
         print(f"  link     {name}")
-    for name, word in found["accident"]:
-        print(f"  accident {name} {word!r}")
     for name, kind, note in found["en"]:
         print(f"  {kind} {name}" + (f" -- {note}" if note else ""))
 

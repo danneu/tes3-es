@@ -13,7 +13,7 @@ from fixture_layers import Declared, build, write
 from tools import layout
 from tools.checks import link_oracle as check
 from tools.checks import cache, runner
-from tools.links import link_oracle
+from tools.links import link_oracle, markup
 from tools.tree import protect, split
 
 ROOT = layout.tree().root
@@ -250,28 +250,32 @@ class CheckTest(unittest.TestCase):
         (root / layout.TMP).mkdir(exist_ok=True)
         (root / layout.TMP / 'link-oracle').symlink_to(built)
         split.join(str(tree.plugin_dirs('core')[0]), str(tree.tmp('core') / f'{fx.PLUGIN_DIR}.json'))
+        # The build's `.mrk`, which the engine side reads (`loads`).
+        markup.write('core', tree.out('core'))
         return tree
 
     def test_a_build_the_copy_reads_as_the_engine_does_passes(self) -> None:
-        tree = self.make('Tus órdenes, y más rumores.', 'Suena la alarma.')
+        tree = self.make('Tus @órdenes#, y más rumores.', 'Suena la alarma.')
         found, lines = check.check(tree, 'core')
         self.assertEqual(found, [])
         # The fixture's own lines and the two here.
         self.assertGreaterEqual(lines, 2)
 
     def test_a_copy_that_folds_every_capital_fails_naming_the_line(self) -> None:
-        tree = self.make('Tus órdenes.', 'Órdenes nuevas.')
+        tree = self.make('Tus @órdenes#.', '@Órdenes# nuevas.')
         self.assertEqual(check.check(tree, 'core')[0], [])
         with mock.patch.object(protect, 'engine_fold', str.lower):
             found, _lines = check.check(tree, 'core')
-        self.assertEqual(found, ["o1: copy only 'Órdenes' at 0 -> órdenes"])
+        self.assertEqual(found, ["o1: copy only '@Órdenes#' at 0 -> órdenes"])
 
     def test_a_voice_id_of_the_master_takes_a_topics_span(self) -> None:
         # The engine seeds every Dialogue id of the load order, the
         # master's "Alarm" too; the link checks' side holds topics only
-        # and links "ala", which the game never does.
-        tree = self.make('Suena la alarma.', topics=('ala',))
-        found, _lines = check.check(tree, 'core')
+        # and links "ala", which the game never does. Plain matching
+        # needs a game with no `.mrk`, as before the flip.
+        with mock.patch.object(markup, 'TRANSLATION', False):
+            tree = self.make('Suena la alarma.', topics=('ala',))
+            found, _lines = check.check(tree, 'core')
         self.assertEqual(found, ["o0: copy only 'ala' at 9 -> ala"])
 
     def test_a_layer_with_no_spoken_line_fails(self) -> None:

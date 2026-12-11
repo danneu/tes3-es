@@ -990,8 +990,11 @@ def add_markup(item: dict[str, Any], side: Any) -> None:
         if key not in marked or side.names[key] in found:
             continue
         topic = side.names[key]
-        found[topic] = [topic] + sorted(form for form, to in side.forms.items()
-                                        if engine_fold(to) == key and form != topic)
+        # A `.top` key's trailing `*` is a DEL in the marker, which the
+        # window does not show (tools/links/expected.py#registry).
+        found[topic] = [topic] + sorted(
+            form.rstrip('*') + '\x7f' * (len(form) - len(form.rstrip('*')))
+            for form, to in side.forms.items() if engine_fold(to) == key and form != topic)
     if found:
         links['markup'] = [[topic, forms] for topic, forms in found.items()]
 
@@ -1245,8 +1248,8 @@ def links_of(layer: str, made: generate.Generated, rewrites: list[linkmap.Rewrit
     the link); a `links_new` link that a drop row hides takes the drop row
     out instead. A parent row the batch restates (a note on a link the line
     keeps, an en-* row of the same English topic) becomes the layer's own
-    row, which replaces it (`linkmap.layer_rows`). A parent `accident` or
-    en-* row no line uses any more is left to the parent. Only the layer's
+    row, which replaces it (`linkmap.layer_rows`). A parent en-* row no
+    line uses any more is left to the parent. Only the layer's
     own file changes."""
     game = linkmap.mod_spoken(layer, made.placed, spoken_strings(made), maps)
     result = linkmap.check_rewrites(game.spoken, game.parent_rows + game.own_rows, rewrites)

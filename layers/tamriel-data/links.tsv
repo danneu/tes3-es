@@ -2,8 +2,6 @@
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty
-#   accident     the Spanish links `topic` by accident through `word` (the
-#                lowercased word the engine's match sits in)
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -3103,76 +3101,6 @@ link	49358254250316987		órdenes
 link	8112200271893410255		órdenes		
 link	1944425459236915088		últimos rumores		
 link	692210394142749675		últimos rumores		
-accident	174703236141902943		armero	armeros	the English links 'armorer' only through 'armorers'; Orc smiths in general, not the armorer service
-accident	353430989950528943		armero	armeros	the English links 'armorer' only through 'armorers'; Orc smiths in general, not the armorer service
-accident	25623381977816174		beneficio	beneficios	the health benefits of a blessing; the topic is Tribunal's profit, as in core's 169325213141115146
-accident	11792195872059417707		encantar	encantaría	
-accident	14268095181724926		encantar	encantaría	
-accident	143709680319472279		encantar	encantaría	
-accident	15685162451232814807		encantar	encantaría	
-accident	1584186621175711225		encantar	encantaría	
-accident	162717375400615992		encantar	encantaría	
-accident	17340149451668018109		encantar	encantaría	
-accident	18990528620162556		encantar	encantaría	
-accident	207856463717912106		encantar	encantaría	
-accident	264673782516321425		encantar	encantaría	
-accident	265194669322815593		encantar	encantaría	
-accident	269829422910332074		encantar	encantaría	
-accident	2813455781493431073		encantar	encantaría	
-accident	3111627093135789369		encantar	encantaría	
-accident	3271314385779330254		encantar	encantaría	
-accident	3173418493045812411		enfermedad	enfermedad	part of the potion name "curar enfermedad"
-accident	14089223683213325181		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	1972016776411011169		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	21451285181381228436		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	217541376202017104		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	2526715549825330896		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	26861283662185222068		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	2755510150145648095		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	2796520462169792835		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	29947585813545140		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	321288900166658062		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	37519100327725468		enfermedad	enfermedades	
-accident	558424225295664992		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	76271290987613441		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	927837751890718691		enfermedad	enfermedades	"todas las enfermedades comunes": the plural misses "enfermedad común" and falls to "enfermedad", as core's twin rows
-accident	25211294661370726266		Entrenamiento	entrenamiento	the wearer's training, as sibling 22321827592455738 says it; no training service
-accident	3153129621745426265		Entrenamiento	entrenamiento	the wearer's training, as sibling 22321827592455738 says it; no training service
-accident	1033412950580618984		fuerza	fuerzas	
-accident	17498214251228221555		fuerza	fuerzas	
-accident	27407291702162621398		guardia	guardias	'guardias rojos' is the race, Redguards; no guard meant
-accident	2215185611309810291		Imperio	imperio	"the first Elven empire" is the Ayleids' own realm, not the Tamrielic Empire the topic is about
-accident	75677911866727		Imperio	imperio	"the first Elven empire" is the Ayleids' own realm, not the Tamrielic Empire the topic is about
-accident	784143841786420797		Imperio	imperio	"the ancient Ayleid empire" is the Ayleids' own realm, not the Tamrielic Empire the topic is about
-accident	10565148773231524593		lanza	lanzar	
-accident	142295097260052473		lanza	lanzar	
-accident	1990431272327358653		lanza	lanzar	
-accident	205094807199754726		lanza	lanzar	
-accident	25817316991510330778		lanza	lanzar	
-accident	2937764962624819407		lanza	lanzar	
-accident	7674146382632417420		lanza	lanzar	
-accident	8214242037365403		lanza	lanzar	
-accident	22215189253059929989		ley	leyendas	
-accident	23589257141646131498		ley	leyendas	
-accident	272925791813618646		ley	leyendas	
-accident	3124720026622627568		ley	leyendas	
-accident	32578225771906822322		ley	leyendas	
-accident	786586242530719222		ley	leyendas	
-accident	9421312811285928914		ley	leyendas	
-accident	1059224074486730163		mensajero	mensajeros	
-accident	139548441311524866		mercantil	mercantilismo	core's twin 181210435207935152 keeps the same accident row
-accident	22692293422685924172		mercantil	mercantilismo	core's twin 181210435207935152 keeps the same accident row
-accident	23526282491082515660		negocio	negocios	"hacer negocios", trading; core's twin 2886821057755215064 has the same row
-accident	619125262937015340		preguntas	preguntas	the verb preguntar, as core's twin 1421427949619953
-accident	23237123151370819919		suerte	suerte	"feeling lucky" at a game; the English links luck only through the start of "lucky"
-accident	1001181171085010744		Templo	templos	the Imperial Cult's own temples in Cyrodiil (T_Cyr_ImperialCult speakers), not the Tribunal Temple
-accident	17187303491846825148		Templo	templos	the Imperial Cult's own temples, not the Tribunal Temple; the English links Temple only through "temples"
-accident	26198132392618611878		Templo	templos	the Imperial Cult's own temples in Cyrodiil (T_Cyr_ImperialCult speakers), not the Tribunal Temple
-accident	2655116460209275127		Templo	templos	the Imperial Cult's own temples in Cyrodiil (T_Cyr_ImperialCult speakers), not the Tribunal Temple
-accident	2784439141190312217		Templo	templos	the Imperial Cult's own temples in Cyrodiil (T_Cyr_ImperialCult speakers), not the Tribunal Temple
-accident	550425838853021246		Templo	templos	the Imperial Cult's local temples, not the Tribunal Temple
-accident	6771910181116578		Templo	templos	the Imperial Cult's own temples, not the Tribunal Temple; the English links Temple only through "temples"
-accident	2277226465655961		trabajo	trabajo	"trabajo forzado" is hard labor (term hard-labor.crime), not work to offer
 en-accident	1391338134752957		bears		"the more one bears responsibility for helping and protecting others" is the verb "to bear"; the topic bears / es "osos" is the animal.
 en-accident	17089205471226917021		bears		"the more one bears responsibility for helping and protecting others" is the verb "to bear"; the topic bears / es "osos" is the animal.
 en-accident	1898040832255114584		bears		"the more one bears responsibility for helping and protecting others" is the verb "to bear"; the topic bears / es "osos" is the animal.

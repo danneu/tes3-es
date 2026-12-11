@@ -53,12 +53,10 @@ rows where the English and Spanish ids of the registry differ.
 
 The layer's hyperlink manifest `links.tsv` (docs/links.md)
 names Spanish topic ids in two columns, and both follow the rename:
-the `topic` column of `link` and `accident` rows, and the `dialogue` column
-(the line's own topic, filled only for a reused INFO id) of every row. The
-`topic` of an `en-accident` or `en-drop` row is an English id and is left
-alone, and so is an accident row's `word`: the rename changes no dialogue
-text, so `linkmap check` then reports an accident the new id no longer
-makes as stale. A rename that would give two rows one key stops before any
+the `topic` column of `link` rows, and the `dialogue` column (the line's
+own topic, filled only for a reused INFO id) of every row. The `topic` of
+an `en-accident` or `en-drop` row is an English id and is left alone. A
+rename that would give two rows one key stops before any
 file is touched, and the file is written only when a Dialogue record was
 renamed. It is written in its sorted order (`linkmap.write_map`).
 
@@ -593,7 +591,7 @@ REVIEWED: str | None = None
 PAIRS: str | None = None
 
 # The manifest kinds whose `topic` column is a Spanish topic id.
-SPANISH_KINDS = (linkmap.LINK, linkmap.ACCIDENT)
+SPANISH_KINDS = (linkmap.LINK,)
 
 
 def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None,

@@ -1062,6 +1062,17 @@ def one_count(pattern: str, text: str) -> int:
     return int(matches[0])
 
 
+def baseline_metrics(output: str) -> dict[str, int]:
+    """A draft layer's `linkmap-baseline` line (tools/links/linkmap.py#baseline_report)
+    as metrics: the findings outside its baseline and the baseline rows the
+    run no longer reports, which its ratchet holds at 0. None for a layer
+    with no baseline line."""
+    found = re.search(r'^linkmap-baseline: (\d+) new, (\d+) gone ', output, re.MULTILINE)
+    if found is None:
+        return {}
+    return {'baseline_new': int(found.group(1)), 'baseline_gone': int(found.group(2))}
+
+
 def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
     layered = SEP in name
     name = base_name(name)
@@ -1117,27 +1128,25 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
                 names == 0 and prose == 0 and stale == 0 and absent == 0)
     if name == 'linkmap':
         found = re.search(r'^linkmap: (\d+) unreachable, (\d+) undeclared, '
-                          r'(\d+) new-accident, (\d+) not-carried, (\d+) unnoted, '
+                          r'(\d+) not-carried, (\d+) unnoted, '
                           r'(\d+) stale \(\d+ rows\) -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
             raise ValueError('linkmap summary line not found')
-        keys = ('unreachable', 'undeclared', 'new_accident', 'not_carried',
-                'unnoted', 'stale')
+        keys = ('unreachable', 'undeclared', 'not_carried', 'unnoted', 'stale')
         counts = {key: int(found.group(n)) for n, key in enumerate(keys, 1)}
+        counts.update(baseline_metrics(stdout + '\n' + stderr))
         return counts, not any(counts.values())
     if name == 'linkmap-learnable':
-        found = re.search(r'^linkmap-learnable: (\d+) ok, (\d+) accident-only, '
+        found = re.search(r'^linkmap-learnable: (\d+) ok, '
                           r'(\d+) unpaired, (\d+) lost, (\d+) dead-addtopic '
                           r'\(\d+ English-learnable topics\) -> .+$',
                           stdout + '\n' + stderr, re.MULTILINE)
         if found is None:
             raise ValueError('linkmap-learnable summary line not found')
         counts = {key: int(found.group(n)) for n, key in
-                  enumerate(('ok', 'accident_only', 'unpaired', 'lost',
-                             'dead_addtopic'), 1)}
-        # accident-only is a warning (a topic taught only through links no
-        # row calls intentional); it is recorded, not required.
+                  enumerate(('ok', 'unpaired', 'lost', 'dead_addtopic'), 1)}
+        counts.update(baseline_metrics(stdout + '\n' + stderr))
         return counts, (counts['unpaired'] == 0 and counts['lost'] == 0
                         and counts['dead_addtopic'] == 0)
     if name == 'variety':

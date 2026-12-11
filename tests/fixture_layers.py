@@ -52,6 +52,28 @@ def build(root: Path, *layers: Declared, decisions: str | None = None) -> layout
     return tree
 
 
+def build_plugins(tree: layout.Tree, layer: str) -> None:
+    """What `just build` leaves for a translation layer's game to be read
+    (tools/checks/merge_order.py#files), so tools/links/markup.py#rows can
+    key its topics: an English dump of each master, empty when the test
+    wrote none, and each plugin of the ancestry joined from its split
+    folder, empty when the folder is missing. Call it again after the
+    test edits those plugins."""
+    from tools.tree import split
+    for master in tree.masters(layer):
+        dump = tree.english(master)
+        if not dump.exists():
+            write(dump, '[]')
+    for item in tree.ancestry(layer):
+        for plugin, folder in zip(item.plugins, tree.plugin_dirs(item.id)):
+            joined = tree.tmp(item.id) / f'{plugin.directory}.json'
+            joined.parent.mkdir(parents=True, exist_ok=True)
+            if folder.is_dir():
+                split.join(str(folder), str(joined))
+            else:
+                joined.write_text('[]', encoding='utf-8')
+
+
 def write(path: Path, text: str) -> Path:
     """Write a fixture file, making its folders."""
     path.parent.mkdir(parents=True, exist_ok=True)

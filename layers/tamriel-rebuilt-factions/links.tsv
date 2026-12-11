@@ -2,8 +2,6 @@
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty
-#   accident     the Spanish links `topic` by accident through `word` (the
-#                lowercased word the engine's match sits in)
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -223,20 +221,6 @@ link	25232173142371717272		vocal
 link	2792019854673432095		vocal		
 link	296673567227811994		vocal		
 link	549224644139059594		vocal		
-accident	1186366132054626932		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	1285380031218317198		archimagíster	archimagíster	core's 'Magister' topic id; the English 'Archmagister' holds 'Magister' mid-word and cannot link it, and the title must stay
-accident	13741314541919417508		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	15101229852789621287		archimagíster	archimagíster	core's 'Magister' topic id; the English 'Archmagister' holds 'Magister' mid-word and cannot link it, and the title must stay
-accident	1686816753253421260		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	1913012758305977282		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	1959082081349730736		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	20990293361482230812		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	25232173142371717272		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	2792019854673432095		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	296673567227811994		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	549224644139059594		archimagíster	archimagíster	Dral's title; core's topic Magister (archimagíster) is no link in the English, where Archmagister does not start with Magister
-accident	2007537932175628786		Nerevarine	nerevarine	the English links the longer topic 'Ishanuran/Obainat Nerevarine' here, whose Spanish id is markup, so core's Nerevarine links through the plain title
-accident	4547294183190515524		Nerevarine	nerevarine	the English links the longer topic 'Ishanuran/Obainat Nerevarine' here, whose Spanish id is markup, so core's Nerevarine links through the plain title
 en-accident	30655255773044327616		Ishanuran Nerevarine		only Nibani Maesa answers TR_Factions' "Ishanuran Nerevarine", and this line's Local TR_Map = 4 filter shuts her out (her script NibaniMaesa has no TR_Map), so the English link never opens here
 en-accident	747249183213623609		Ishanuran Nerevarine		only Nibani Maesa answers TR_Factions' "Ishanuran Nerevarine", and this line's Local TR_Map = 4 filter shuts her out (her script NibaniMaesa has no TR_Map), so the English link never opens here
 en-accident	701327473390719807		Mouth		the speaker's mouth opening, not the Telvanni rank Mouth

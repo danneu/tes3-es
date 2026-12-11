@@ -16,12 +16,24 @@ declares. `link-keep.tsv` (inverted marks) serves only the optional `links`
 diagnostic. `tools/edit/batch.py` shows each spoken line's rows
 in an extracted batch and holds `apply` to them (TOOL-0325).
 
+**Every topic links only by marker** (C7 of
+`docs/plans/impl/261210-2200-core-markup-links.md`, DEC-0720). With
+`tools/links/markup.py#TRANSLATION` on, each layer's build writes a `.mrk`
+that keys every live topic of its game as `~id~`, so the engine's keyword
+walk never meets a topic's plain name. A Spanish line links a topic only
+where it writes a marker, `@form#`: the topic's id in any case, or a form
+the layer's `layers/<layer>/tables/phrase-forms.tsv` maps to it (`.top`). A marker is
+written on purpose, so no Spanish link is an accident, and the `accident`
+kind is gone. `link-oracle` and `linkmap` load the same `.mrk` rows
+(`tools/links/markup.py#keywords_for_dirs`), so they model the game the
+engine plays.
+
 ## Maintaining links.tsv when you change dialogue
 
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`/`new-accident`: add a `link` row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or an `accident` row naming the word if not; a `link` row the English line does not make needs a note. `unreachable`: reword so the topic still links, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link`/`accident` rows, the `dialogue` of every row); then run `check` and delete any `accident` row it reports stale. Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> Every topic links only by marker, `@form#`: write one where the line links a topic, and nowhere else. A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`: a marker with no `link` row; add the row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or remove the marker if not; a `link` row the English line does not make needs a note. `unreachable`: mark the topic so the line still links it, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link with a marker or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link` rows, the `dialogue` of every row). Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
@@ -51,9 +63,10 @@ for the reverse. The accepted exceptions lived in two keep files,
   line by line can become unlearnable in Spanish without any row saying so.
   The first `learnable` run found three such topics (see Measurements).
 
-The manifest records every link of every linking line, marked as intended
-or accidental. The check then proves that the declaration and the tree
-agree.
+The manifest recorded every link of every linking line, marked as
+intended or accidental. Since the switch to markers every Spanish link is
+intended, so it records the links and the English links the Spanish does
+not carry. The check proves that the declaration and the tree agree.
 
 ## Data format: `links.tsv`
 
@@ -74,7 +87,7 @@ chosen over JSON for four reasons:
   every quote in the thousands of notes carried over from the keep files.
 
 The format differs from `keeps.py` in one way: empty fields are allowed
-(`dialogue`, `word` and `note` are often empty). For that reason
+(`dialogue` and `note` are often empty, `word` always). For that reason
 `linkmap.py` has its own small reader with the same conventions.
 
 Columns:
@@ -83,21 +96,18 @@ Columns:
 
 | column | meaning |
 |---|---|
-| `kind` | `link`, `accident`, `en-accident` or `en-drop` |
+| `kind` | `link`, `en-accident` or `en-drop` |
 | `id` | the DialogueInfo id. `*` is allowed only on `en-*` rows and covers every line |
 | `dialogue` | the line's own topic (Greeting 1, a Topic id...). Filled only for an INFO id Bethesda reused in two topics, the reused-id case (DEC-0045); empty otherwise |
-| `topic` | a Spanish topic id for `link` and `accident`, an English topic id for `en-*` |
-| `word` | `accident` only: the lowercased word the engine's match sits in, run on to the end of the word (`vas`, `guarda`, `lanzado`) |
+| `topic` | a Spanish topic id for `link`, an English topic id for `en-*` |
+| `word` | always empty; the column held the word of the removed `accident` kind |
 | `note` | free prose; optional except where a problem class below requires it |
 
-The four kinds:
+The three kinds:
 
-- **link**: the Spanish line links `topic` on purpose. The key is
-  (id, dialogue, topic), with no word, so any rewording that still links
-  the topic satisfies it and a rewrite causes no churn.
-- **accident**: the Spanish line links `topic` by accident, through `word`.
-  The key is (id, dialogue, topic, word). If the same topic starts linking
-  through a different word, that is a new finding.
+- **link**: the Spanish line links `topic` on purpose, by a marker. The
+  key is (id, dialogue, topic), with no word, so any rewording that still
+  marks the topic satisfies it and a rewrite causes no churn.
 - **en-accident**: the English line links an English topic by accident
   (Talk, need, "the political arena"). The Spanish need not carry it.
 - **en-drop**: the English line links an English topic on purpose, and the
@@ -139,15 +149,12 @@ Example rows from the seeded file (notes shortened):
     link	1097812618316427799		castigo		
     link	13364293292570532351		alcohol		same as its twin 1670730994261325637: alcohol keeps (same concept, the fort's drink ban) ...
     link	107193086989225800	Requisitos	armas contundentes		
-    accident	2620213349353829635		lanza	lanzado	
-    accident	203696161201923794		guar	guarda	
-    accident	107193086989225800	Requisitos	atletismo	atletismo	keeps: the rows are the union for the reused id 107193086989225800 ...
     en-accident	1652913482890628649		Advancement		keeps: English accident, "advancement" as the progress of the art of magic ...
     en-drop	1148827446682525834		found dead		keeps: inflection, feminine. The Spanish topic id is "encontrada muerta" ...
     en-drop	*		author		keeps: the Spanish id is "un autor", not "autor", because "autor" prefixed 65 lines ...
 
-The file is sorted by kind, then topic, word, id and dialogue, so all the
-accidents of one topic sit together (all `guar` rows, all `lanza` rows).
+The file is sorted by kind, then topic, id and dialogue, so all the rows
+of one topic sit together (`tools/links/linkmap.py#sort_key`).
 
 ### Special lines
 
@@ -195,13 +202,12 @@ Tests: `python3 -m unittest discover -s tests`, which `just check` runs.
 writes the registry. For every spoken line, and for every Spanish link it
 makes:
 
-1. If the existing manifest already classifies the link, that
-   classification is kept: a `link` row for the topic, or `accident` rows
-   for the topic.
-2. Otherwise the link is `link` when the aligned English line links a
-   paired English topic, as a whole word or as a prefix. "overdue payments"
-   links "overdue payment", so "pago atrasado" is intended.
-3. Anything else becomes `accident` rows, one per word.
+1. If the existing manifest already declares the link, its row and note
+   are kept.
+2. Otherwise it writes a `link` row: every Spanish link is a marker,
+   written on purpose. A row the aligned English line does not make
+   (whole word or prefix: "overdue payments" links "overdue payment") has
+   no note yet, which `check` reports as `unnoted`.
 
 For every English whole-word link that no `link` row carries, `seed` keeps
 the existing `en-*` row, a `*` row included. Failing that it writes an
@@ -221,7 +227,7 @@ keep-file edit. It is a bless command, not a check.
 
 Summary on stderr:
 
-    linkmap seed: L lines with links (C plugin copies, U copies without English); N link (n noted), N accident (n noted), N en-accident (n noted), N en-drop (n noted); M notes kept -> <map>
+    linkmap seed: L lines with links (C plugin copies, U copies without English); N link (n noted), N en-accident (n noted), N en-drop (n noted); M notes kept -> <map>
 
 ### check
 
@@ -230,53 +236,53 @@ Summary on stderr:
 speaker compatibility), `read_english_text`, `unescape`, and
 `topic_collisions.english_ids` with the registry. For the words and the
 diagnosis it uses `protect.trie_matches` and `protect.resolve_overlaps`
-directly. For each spoken Spanish line it computes the links (self-echo
-removed), looks up the line's rows (its own plus a sex-copy sibling's), and
-reports these classes, one line each on stdout:
+directly. The Spanish keyword walk reads the game's `.mrk` rows, so it
+finds a topic only in a marker. For each spoken Spanish line it computes
+the links (self-echo removed), looks up the line's rows (its own plus a
+sex-copy sibling's), and reports these classes, one line each on stdout:
 
 | class | rule | when |
 |---|---|---|
 | `unreachable` | 1 | a `link` row's topic does not link in the line |
-| `undeclared` | 2 | a link with no `link` row and no `accident` row for its topic |
-| `new-accident` | 3 | an accidental link through a word no row names, while the topic has accident rows for other words |
-| `stale` | 4 | a row nothing used: its line is gone, its accident word no longer occurs, its English link is gone or is now carried, or it is an `accident` row for a topic also declared `link` |
+| `undeclared` | 2 | a marker links a topic no `link` row declares |
+| `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
 | `not-carried` | 5 | the English links a topic as a whole word, no `link` row declares a paired Spanish topic, and there is no `en-accident`/`en-drop` row |
 | `unnoted` | 5 | an `en-*` row with an empty note, or a `link` row whose topic the English line does not link, with an empty note |
 
-Rule 5 holds even when the Spanish happens to link the paired topic. A
-translator cannot keep a quest link as an "accident", and cannot drop it by
-not declaring it. The two `unnoted` cases close the matching loophole: an
-English link can only go uncarried with a written reason, and a Spanish
-link the English lacks can only be called intentional with a written
-reason.
+Rule 3, a new accidental word, went with the `accident` kind. Rule 5 holds
+even when the Spanish happens to link the paired topic: a translator
+cannot drop a quest link by not declaring it. The two `unnoted` cases close
+the matching loophole: an English link can only go uncarried with a
+written reason, and a Spanish link the English lacks can only be called
+intentional with a written reason.
 
 Exact message formats (`<where>` is the id, or `id@dialogue` for a reused
 id):
 
     linkmap: unreachable <where> <topic_es> -- not a live Spanish topic id
     linkmap: unreachable <where> <topic_es> -- the line is a response of this topic (self-echo)
+    linkmap: unreachable <where> <topic_es> -- a topic its game's .mrk names links only by its marker (DEC-0720): write @<topic_es># or a form phrase-forms.tsv maps to it
     linkmap: unreachable <where> <topic_es> -- the keyword walk does not find it in the text
     linkmap: unreachable <where> <topic_es> -- overshadowed by the longer topic "<topic_es>", which every NPC answers
     linkmap: unreachable <where> <topic_es> -- the speaker has no response on this topic
-    linkmap: undeclared <where> <topic_es> "<word>" -- declare it as a link or an accident
-    linkmap: new-accident <where> <topic_es> "<word>" -- accepted words: "<word>", ...
+    linkmap: undeclared <where> <topic_es> "<word>" -- a marker is an intentional link: declare it as a link row
     linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish does not link it
-    linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish links it but declares it an accident
+    linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish links it with no link row
     linkmap: unnoted <where> <topic_es> -- an intentional link the English line does not make needs a note
     linkmap: unnoted <where> <topic_en> -- an en-accident row needs a note
     linkmap: unnoted <where> <topic_en> -- an en-drop row needs a note
-    linkmap: stale links.tsv:<line> <kind> <where> <topic>[ "<word>"][ -- <note>]
+    linkmap: stale links.tsv:<line> <kind> <where> <topic>[ -- <note>]
 
 Summary on stderr, so a JSON stdout stays possible later:
 
-    linkmap: N unreachable, N undeclared, N new-accident, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
+    linkmap: N unreachable, N undeclared, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
 
 The report `tmp/core/linkmap/check.tsv` has the columns `problem, id, dialogue,
 topic, word, detail, speaker, en, es`, with `en` and `es` escaped like
 `aligned.tsv`. For a stale row, `detail` holds the file line, kind and
 note. Exit 1 on any problem, 0 otherwise. A malformed manifest raises
-before the walk (a wrong field count, an unknown kind, a word on a
-non-accident row or none on an accident, a misplaced `*`, a duplicate key).
+before the walk (a wrong field count, an unknown kind, a word on any row,
+a misplaced `*`, a duplicate key).
 
 ### learnable
 
@@ -313,7 +319,6 @@ topic_es, en_lines, en_addtopic, es_lines, es_declared, es_addtopic`):
 | status | meaning | fails |
 |---|---|---|
 | `ok` | a Spanish partner is learnable through a declared `link` or an AddTopic | no |
-| `accident-only` | the Spanish partner is learnable only through lines no `link` row declares | no (warning) |
 | `unpaired` | the English topic has no live Spanish partner | yes |
 | `lost` | the Spanish partners exist but nothing teaches them | yes |
 | `dead-addtopic` | a live AddTopic in the Spanish game names no live Spanish topic (`topic_en` is the argument, `topic_es` the source record) | yes |
@@ -325,7 +330,28 @@ Message formats (stdout, one per non-ok row):
 
 Summary on stderr:
 
-    linkmap-learnable: N ok, N accident-only, N unpaired, N lost, N dead-addtopic (T English-learnable topics) -> tmp/core/linkmap/learnable.tsv
+    linkmap-learnable: N ok, N unpaired, N lost, N dead-addtopic (T English-learnable topics) -> tmp/core/linkmap/learnable.tsv
+
+The `accident-only` status, a partner learnable only through undeclared
+lines, went with the `accident` kind: every Spanish link is now declared
+or a finding.
+
+### The draft baseline
+
+PO3 asks that the flip leaves no new not-carried row and no lost topic.
+A draft layer (TD, TR, Factions) still reports some, so a count could hide
+a new loss behind a repair. Its `keep/links-baseline.tsv` therefore lists
+them by identity (owner, 2026-12-11): a not-carried row by its line,
+dialogue, English topic and speaker, a lost topic by its English topic
+(`tools/links/linkmap.py#baseline_identity`). `check` and `learnable` on a
+draft compare the run with it and print
+
+    linkmap-baseline: N new, M gone (R <kind> rows) -> <path>
+
+with one line per difference. The layer's ratchet holds both counts at 0
+(`baseline_new`, `baseline_gone`), so a new finding fails, and so does a
+repair until `--baseline` records the run. A layer that is no draft has
+no baseline: its counts gate at 0.
 
 ## The engine model and its limits
 
@@ -334,16 +360,31 @@ The model is `topic_graph.py`'s, imported, not copied:
 - The keyword walk. A candidate starts at the text start or after one of
   `\n \r space tab ' " ( [`. Nothing is required after it, so prefixes link.
   Overlapping candidates go to the globally longest match (TOOL-0142;
-  `keywordsearch.cpp:39-99`).
+  `keywordsearch.cpp:39-99`). The game's `.mrk` keys every topic as
+  `~id~`, a string no text holds, so on the Spanish side only a marker,
+  read through its `.top` form, makes a candidate. The English side
+  still walks the plain names, prefixes included.
 - Speaker compatibility. A topic links only for a speaker who has a
   response on it (`mActorKnownTopics`, `dialoguemanagerimp.cpp:123` and
-  `:344-374`; DEC-0064). This is checked field by field over speaker
+  `:344-374`; DEC-0300). This is checked field by field over speaker
   id, race, class, faction, sex and cell, then by the engine's actor test
   on the game's NPC and creature records
   (`topic_collisions.py#compatible`). Each side compares cells in its own
   language: the English side by the English line's own cell
   (`topic_graph.py#english_who`).
 - Self-echo. A Topic response naming its own topic teaches nothing new.
+- A child layer's topic in a parent's text (DEC-0814; plan D8 of
+  `docs/plans/impl/261210-2200-core-markup-links.md`). The layer that owns
+  a line's text writes the marker; the child layer that makes the link
+  keeps the `link` row. In an order without the child the marker names no
+  topic, and OpenMW 0.51 shows it as plain text: the parser looks the
+  form up without checking the topic store, and the dialogue window links
+  only ids in its topic map (`keywordsearch.cpp`, `dialogue.cpp`). The
+  `phrase-forms` gate lets the marker name nothing there only for a topic
+  a loaded child declares and defines (TOOL-0813). A marker names one
+  topic in every order, so where the parent alone links another topic on
+  the same words (core's "guar" inside TR's "guar de carga"), the parent
+  alone loses that link and records it as an `en-drop` row.
 
 What this proves is "can link", not "will link". `Filter::search` also
 tests disposition, journal indexes, globals, local variables, PC rank and
@@ -366,6 +407,9 @@ English lines the plugin leaves untranslated (the `coverage` gate keeps
 those at 0).
 
 ## Measurements (2026-09-24, working tree at c346d0a4 plus in-flight book edits)
+
+These figures predate the switch to markers and its removal of the
+`accident` kind; they record how the manifest began.
 
 After the first `seed` on the current tree:
 
@@ -425,7 +469,7 @@ Greeting, Persuasion; `linkmap.is_spoken`) gains a `links` object built
 from the manifest rows for (id, meta.topic), sibling rows included
 (`Spoken.rows`, which is `Manifest.for_line`):
 
-    "links": {"link": ["contrabando"], "accident": [["guar", "guarda"]],
+    "links": {"link": ["contrabando"],
               "en": [["smuggling", "en-drop", "<note>"]]}
 
 Its `protect` list keeps only the cell names, so `links.link` is the one
@@ -434,31 +478,28 @@ body, which the manifest does not cover, keeps its topic ids in `protect`
 and the old whole-word check. `just ctx` prints the same `links` and the
 same `protect` for one line (`protect.Vocabulary.guarded` holds the
 `protect` rule for both). The writer's rules are in
-`docs/briefs/20261016-links-brief-paragraph.md`: an accident may disappear
-freely, and a new link is declared in the item (`links_new`), never
-silently added.
+`docs/briefs/20261016-links-brief-paragraph.md`: a new link is a marker
+declared in the item (`links_new`), never silently added.
 
 **batch-apply** (TOOL-0325). `linkmap.check_rewrites` judges the
 whole batch at once. It walks every line that shares a row with a
 rewritten one (plugin copies, the speaker-sex sibling or copy, the other
 topic of a reused id) with the batch's text in place, against the rows
-after the batch, through `check_views` itself (rules 1 to 4; rule 5 needs
-the English masters and stays with `check`). The whole batch is refused
-when:
+after the batch, through `check_views` itself (rules 1, 2 and 4; rule 5
+needs the English masters and stays with `check`). The whole batch is
+refused when:
 
 - a `link` topic no longer links (rule 1, with the same reasons), or
-- `es_new` links a topic through a word that is neither a `link` topic nor
-  a declared accident word, unless the item's `links_new` declares it
-  (rules 2 and 3), or
+- `es_new` marks a topic that is no `link` topic, unless the item's
+  `links_new` declares it (rule 2), or
 - a `links_new` row is not one the new text makes.
 
 On success, `apply` rewrites the rows in the same run (`write_map`): it
-adds the declared rows, drops accident rows no line uses any more, and
-drops an en-* row of the line whose English topic a new `link` row now
-carries (paired through `topics.tsv`). `unprotect` (TOOL-0325) now means
-"the item removes its own `link` row for this topic"; a row that belongs
-to the speaker-sex sibling is refused. A stray-removal batch is an
-ordinary item: an accident needs nothing, an intentional link needs
+adds the declared rows and drops an en-* row of the line whose English
+topic a new `link` row now carries (paired through `topics.tsv`).
+`unprotect` (TOOL-0325) now means "the item removes its own `link` row for
+this topic"; a row that belongs to the speaker-sex sibling is refused. A
+batch that removes a link removes its marker and names the topic in
 `unprotect`. What apply cannot see is rule 5: removing a link the English
 makes, or carrying an English link through a topic `topics.tsv` does not
 pair, is reported by `check` at commit.
@@ -541,15 +582,33 @@ wait for the flip. `--context journal` does the same for journal entry
 bodies, whose expected links are the occurrences that mirror the English
 (D6); a quest name shows its marks and is never offered.
 
+The flip, `place_markers --flip` (TOOL-0807), marks every expected link
+not yet marked by its registry form, whatever plain matching shows. Each
+`.top` row a marker needs goes to the layer's phrase-forms table. A row
+an ancestor's table already holds for the same topic is reused, and a
+descendant's identical row moves up to the layer; a row of either that
+maps the phrase to another topic is a conflict, and the run stops before
+it writes anything (`tools/links/place_markers.py#settle_rows`).
+
+A `none` verdict on a text and topic the rule links withdraws the rule's
+links of that topic from the text (`tools/links/expected.py#withdrawn`):
+the owner's ruling that a link the frozen text showed is not owed, such
+as a quest name a layer never writes. It answers no residue question, yet
+it is no stray verdict.
+
 The `links-expected` check (docs/checks.md#links-expected) merges both
 parts per layer and holds them to the tree, and every link to the
-registry.
+registry. Once every topic links by marker it also holds each expected
+link to its marker: the stored text must have a marker on exactly the
+link's span whose form opens the link's topic
+(`tools/links/expected.py#marker_problems`). That covers a link no window
+offers, which PO1's displayed-link comparison cannot see.
 
 ## Open questions for the owner
 
 1. Settled: the three lost topics and the dead AddTopic (DEC-0300).
 2. Settled: `rename_topic.py` rewrites
-   `links.tsv`. It renames the `topic` of `link` and `accident` rows and
+   `links.tsv`. It renames the `topic` of `link` rows and
    the `dialogue` of every row, and leaves the English `topic` of `en-*`
    rows and every `word` alone. A rename that would give two rows one key
    stops before any file is written.
@@ -564,7 +623,8 @@ registry.
    reviewable, and DEC-0064 accepted the big ones (`guardia`, `salud`,
    `fuerza`...) at the topic level. Require a note only for whole-word
    accidents if the owner wants parity with `topic-collisions-ok.tsv`.
-   Answered 2026-10-16: no note (RUN-A206).
+   Answered 2026-10-16: no note (RUN-A206). Moot since C7 removed the
+   kind.
 5. **English prefix links are never demanded** (rule 5 uses whole-word
    English links, TOOL-0142 policy). "overdue payments" therefore does not
    require "pago atrasado". The seed still classifies such a Spanish link as

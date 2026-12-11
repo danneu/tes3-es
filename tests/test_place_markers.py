@@ -238,5 +238,52 @@ class UnionTrieTest(unittest.TestCase):
                          ['bal ur'])
 
 
+class SettleRowsTest(unittest.TestCase):
+    """The `.top` rows a placement needs, against the tables along and below
+    its layer (`settle_rows`)."""
+
+    def settle(self, wanted: dict[str, str], ancestor: str, below: str
+               ) -> tuple[dict[str, str], dict[str, set[int]], list[str], Path]:
+        from tools.links import phrase_forms
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home)
+        head = '# ' + '\t'.join(phrase_forms.COLUMNS) + '\n'
+        tables = {'core': home / 'core.tsv', 'td': home / 'td.tsv', 'tr': home / 'tr.tsv'}
+        tables['core'].write_text(head + ancestor, encoding='utf-8')
+        tables['td'].write_text(head, encoding='utf-8')
+        tables['tr'].write_text(head + below, encoding='utf-8')
+        chains = {'core': ['core'], 'td': ['core', 'td'], 'tr': ['core', 'td', 'tr']}
+        layout = mock.Mock()
+        layout.ordered.return_value = [mock.Mock(id=name) for name in chains]
+        layout.ancestry.side_effect = lambda name: [mock.Mock(id=a) for a in chains[name]]
+        layout.has.return_value = True
+        layout.place.side_effect = lambda name, _part: tables[name]
+        layer_rows = lambda name: [row for a in chains[name] for row in  # noqa: E731
+                                   phrase_forms.read(str(tables[a]))]
+        with mock.patch.object(phrase_forms, 'layer_rows', side_effect=layer_rows):
+            new, drop, conflicts = pm.settle_rows(layout, 'td', wanted)
+        return new, drop, conflicts, tables['tr']
+
+    def test_an_ancestor_s_identical_row_is_reused(self) -> None:
+        new, drop, conflicts, _tr = self.settle({'orcas': 'Orco'}, 'orcas\torco\tn\n', '')
+        self.assertEqual((new, drop, conflicts), ({}, {}, []))
+
+    def test_a_descendant_s_identical_row_moves_up(self) -> None:
+        """Intent: one row per phrase along an ancestry stays true when a row
+        is written above a layer that holds it.
+        Why it exists: the C7 rehearsal's core run added "orca -> Orco", which TR
+        already held, and phrase_forms.layer_rows then refused TR's game.
+        Scenario: td needs a row tr holds; td gains it and tr's copy is dropped."""
+        new, drop, conflicts, tr = self.settle({'orca': 'Orco'}, '', 'orca\tOrco\tn\n')
+        self.assertEqual((new, drop, conflicts), ({'orca': 'Orco'}, {str(tr): {2}}, []))
+        pm.drop_lines(str(tr), {2})
+        self.assertNotIn('orca', tr.read_text(encoding='utf-8'))
+
+    def test_another_target_anywhere_is_a_conflict(self) -> None:
+        _new, _drop, conflicts, _tr = self.settle({'orca': 'Orco', 'casas': 'casa'},
+                                                  'casas\tcasona\tn\n', 'orca\tballena\tn\n')
+        self.assertEqual(len(conflicts), 2)
+
+
 if __name__ == '__main__':
     unittest.main()

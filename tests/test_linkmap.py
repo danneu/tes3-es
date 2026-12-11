@@ -6,6 +6,7 @@ and asserts on what they report, never on how they compute it.
 """
 
 import contextlib
+import dataclasses
 import io
 import json
 import os
@@ -157,19 +158,15 @@ class Fixture(unittest.TestCase):
 
 class SeedTest(Fixture):
 
-    def test_a_link_the_english_makes_is_intentional_and_a_spanish_only_one_accidental(self) -> None:
+    def test_every_spanish_link_seeds_a_link_row(self) -> None:
+        # A Spanish link is a marker, written on purpose (DEC-0720); one the
+        # English does not make still owes a note.
         self.greeting("g1", "Smuggling is everywhere.",
                       "El contrabando está por todas partes y vas a verlo.")
         rows = self.seed()
         self.assertEqual(self.declared(rows),
-                         {("link", "g1", "contrabando", ""),
-                          ("accident", "g1", "Vas", "vas")})
-        self.assertEqual(self.check(), [])
-
-    def test_an_accident_inside_a_longer_word_names_that_word(self) -> None:
-        self.greeting("g1", "Hello there.", "Hola, vasallo.")
-        self.assertEqual(self.declared(self.seed()),
-                         {("accident", "g1", "Vas", "vasallo")})
+                         {("link", "g1", "contrabando", ""), ("link", "g1", "Vas", "")})
+        self.assertEqual(self.check(), [("unnoted", "g1", "Vas", "")])
 
     def test_an_uncarried_english_link_becomes_an_unnoted_en_drop(self) -> None:
         self.greeting("g1", "More smuggling.", "Más trapicheos.")
@@ -177,18 +174,18 @@ class SeedTest(Fixture):
                          {("en-drop", "g1", "smuggling", "")})
         self.assertEqual(self.check(), [("unnoted", "g1", "smuggling", "")])
 
-    def test_reseeding_keeps_english_side_rows_and_accident_notes(self) -> None:
+    def test_reseeding_keeps_english_side_rows_and_link_notes(self) -> None:
         self.greeting("g1", "Smuggling talk, nothing more.", "Solo habladurías y vas.")
         self.greeting("g2", "More smuggling.", "Más trapicheos.")
         self.seed()
         self.edit_map(lambda r: False, [
-            L.Row("accident", "g1", "", "Vas", "vas", "the verb, harmless"),
+            L.Row("link", "g1", "", "Vas", "", "the verb, harmless"),
             L.Row("en-accident", "g1", "", "smuggling", "", "English accident, gossip"),
             L.Row("en-drop", "g2", "", "smuggling", "", "inflection, no Spanish form")])
         rows = self.seed()
         got = {(r.kind, r.id, r.topic, r.word, r.note) for r in rows}
         self.assertEqual(got, {
-            ("accident", "g1", "Vas", "vas", "the verb, harmless"),
+            ("link", "g1", "Vas", "", "the verb, harmless"),
             ("en-accident", "g1", "smuggling", "", "English accident, gossip"),
             ("en-drop", "g2", "smuggling", "", "inflection, no Spanish form")})
         self.assertEqual(self.check(), [])
@@ -205,7 +202,7 @@ class SeedTest(Fixture):
     def test_reseeding_keeps_written_notes_and_classifications(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "El contrabando y vas.")
         self.seed()
-        self.edit_map(lambda r: r.kind != "accident",
+        self.edit_map(lambda r: r.topic != "Vas",
                       [L.Row("link", "g1", "", "Vas", "", "the ruin, on purpose")])
         self.edit_map(lambda r: True)  # rewrite sorted
         rows = self.seed()
@@ -224,6 +221,15 @@ class CheckTest(Fixture):
     def seeded(self, en: str, es: str) -> None:
         self.greeting("g1", en, es)
         self.seed()
+
+    def seed_noted(self) -> list[L.Row]:
+        """`seed`, the Spanish-only "vas" of the split lines given the note
+        such a link owes."""
+        self.seed()
+        self.edit_map(lambda r: r.topic != "Vas",
+                      [dataclasses.replace(r, note="the verb") for r in L.read_map(self.map)
+                       if r.topic == "Vas"])
+        return L.read_map(self.map)
 
     # 1. reachable
     def test_a_rewrite_that_keeps_the_topic_in_other_words_is_fine(self) -> None:
@@ -256,30 +262,13 @@ class CheckTest(Fixture):
         self.assertIn(("unreachable", "g1", "contrabando", ""), found)
         self.assertTrue(any("no response on this topic" in m for m in self.messages()))
 
-    # 2 and 3. undeclared and accidental
+    # 2. undeclared
     def test_a_new_link_is_undeclared(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
         self.rewrite("g1", "El contrabando está por todas partes, ya vas a ver.")
         self.assertEqual(self.check(), [("undeclared", "g1", "Vas", "vas")])
 
-    def test_the_same_accidental_topic_through_another_word_is_a_new_accident(self) -> None:
-        self.seeded("Nothing here.", "Nada, ya vas a ver.")
-        self.rewrite("g1", "Nada, ya vas a ver con tu vasija.")
-        self.assertEqual(self.check(), [("new-accident", "g1", "Vas", "vasija")])
-
-    def test_an_accident_that_moves_to_another_sentence_still_matches(self) -> None:
-        self.seeded("Nothing here.", "Nada, ya vas a ver.")
-        self.rewrite("g1", "Vas a ver: nada.")
-        self.assertEqual(self.check(), [])
-
     # 4. stale
-    def test_an_accident_the_rewrite_removed_leaves_a_stale_row(self) -> None:
-        self.seeded("Nothing here.", "Nada, ya vas a ver.")
-        self.rewrite("g1", "Nada, ya verás.")
-        self.assertEqual(self.check(), [("stale", "g1", "Vas", "vas")])
-        self.assertRegex(self.messages()[0],
-                         r'^linkmap: stale links\.tsv:\d+ accident g1 Vas "vas"$')
-
     def test_a_row_for_a_line_that_is_gone_is_stale(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
         self.edit_map(lambda r: True, [L.Row("link", "zz9", "", "contrabando", "", "")])
@@ -292,12 +281,12 @@ class CheckTest(Fixture):
         self.rewrite("g1", "Hay trapicheo en cada esquina.")
         self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
 
-    def test_relabelling_an_english_link_as_an_accident_is_not_carried(self) -> None:
+    def test_an_english_link_the_spanish_makes_without_a_row_is_not_carried(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando está por todas partes.")
-        self.edit_map(lambda r: r.kind != "link",
-                      [L.Row("accident", "g1", "", "contrabando", "contrabando", "")])
-        self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
-        self.assertIn("declares it an accident", self.messages()[0])
+        self.edit_map(lambda r: r.kind != "link")
+        self.assertEqual(self.check(), [("undeclared", "g1", "contrabando", "contrabando"),
+                                        ("not-carried", "g1", "smuggling", "")])
+        self.assertIn("links it with no link row", self.messages()[1])
 
     def test_an_english_side_row_needs_a_note(self) -> None:
         self.greeting("g1", "Smuggling is everywhere.", "Hay trapicheo.")
@@ -343,11 +332,12 @@ class CheckTest(Fixture):
 
     def test_a_speaker_sex_copy_shares_its_siblings_rows(self) -> None:
         self.split("sex-copy")
-        rows = self.seed()
+        rows = self.seed_noted()
         self.assertEqual({r.id for r in rows}, {"g1"})
         self.assertEqual(self.check(), [])
         self.rewrite("g1f", "Nada, amiga.")
-        self.assertEqual(self.check(), [("unreachable", "g1f", "contrabando", "")])
+        self.assertEqual(self.check(), [("unreachable", "g1f", "contrabando", ""),
+                                        ("unreachable", "g1f", "Vas", "")])
 
     def test_a_copy_whose_speaker_cannot_answer_is_no_fault_while_another_links(self) -> None:
         """Only men answer: the female copy cannot link, the male one does,
@@ -357,7 +347,7 @@ class CheckTest(Fixture):
             for rec in records:
                 if rec.get("type") == "DialogueInfo":
                     rec["data"] = {"dialogue_type": "Topic", "speaker_sex": "Male"}
-        self.seed()
+        self.seed_noted()
         self.assertEqual(self.check(), [])
         self.rewrite("g1", "Nada, amigo.")
         found = self.check()
@@ -372,7 +362,7 @@ class CheckTest(Fixture):
         def pc(value: int) -> list[Record]:
             return [{"index": 0, "filter_type": "Function", "function": "PcSex",
                      "comparison": "Equal", "id": "", "value": {"type": "Integer", "data": value}}]
-        male = info("g1", "Greeting", "El contrabando, señor, ya vas viendo.", "npc",
+        male = info("g1", "Greeting", "El contrabando, señor, ya verás.", "npc",
                     prev_id="", next_id="g1F", filters=pc(0))
         female = dict(male, id="g1F", prev_id="g1", next_id="", text=female_text, filters=pc(1))
         self.spanish["Greeting 1"] = topic("Greeting 1", "Greeting", male, female)
@@ -380,16 +370,16 @@ class CheckTest(Fixture):
         self.rows.append(("g1F", "Greeting 1", en, "player-sex-copy"))
 
     def test_a_female_twin_shares_its_male_lines_rows(self) -> None:
-        self.player_split("El contrabando, señora, ya vas viendo.")
+        self.player_split("El contrabando, señora, ya verás.")
         self.assertEqual({r.id for r in self.seed()}, {"g1"})
         self.assertEqual(self.check(), [])
         self.rewrite("g1F", "Nada, señora.")
         self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
 
     def test_an_explicit_link_carries_the_topic_through_the_phrase_forms(self) -> None:
-        self.player_split("El contrabando, señora, ya vas viendo.")
+        self.player_split("El contrabando, señora, ya verás.")
         self.seed()
-        self.rewrite("g1F", "El @trapicheo#, señora, ya vas viendo.")
+        self.rewrite("g1F", "El @trapicheo#, señora, ya verás.")
         self.assertEqual(self.check(), [("unreachable", "g1F", "contrabando", "")])
         with patch("tools.links.phrase_forms.forms_for_dirs",
                    lambda dirs: {"trapicheo": "contrabando"}):
@@ -399,7 +389,7 @@ class CheckTest(Fixture):
         # Intent: a twin is held to every link of its male line, through a
         # plain word or a marker, and only to the rows of its own topic when
         # Bethesda reused the INFO id elsewhere (19449303251641231983).
-        self.player_split("El contrabando, señora, ya vas viendo.")
+        self.player_split("El contrabando, señora, ya verás.")
         self.greeting("g1", "Vas is near.", "Vas está cerca.", name="Greeting 2")
         self.assertEqual({(r.dialogue, r.topic) for r in self.seed() if r.kind == "link"},
                          {("Greeting 1", "contrabando"), ("Greeting 2", "Vas")})
@@ -423,9 +413,9 @@ class CheckTest(Fixture):
                                   "value": {"type": "Integer", "data": pc}}])
         self.spanish["Greeting 1"] = topic(
             "Greeting 1", "Greeting",
-            line("g1", "", "g1F", "Male", 0, "El contrabando, amigo, ya vas viendo."),
-            line("g1F", "g1", "g1f", "Male", 1, "El contrabando, amiga, ya vas viendo."),
-            line("g1f", "g1F", "g1fF", "Female", 0, "El contrabando, amigo, ya vas viendo."),
+            line("g1", "", "g1F", "Male", 0, "El contrabando, amigo, ya verás."),
+            line("g1F", "g1", "g1f", "Male", 1, "El contrabando, amiga, ya verás."),
+            line("g1f", "g1F", "g1fF", "Female", 0, "El contrabando, amigo, ya verás."),
             line("g1fF", "g1f", "", "Female", 1, fmf_text))
         self.rows += [("g1", "Greeting 1", en, "id"),
                       ("g1F", "Greeting 1", en, "player-sex-copy"),
@@ -435,7 +425,7 @@ class CheckTest(Fixture):
     def test_a_copy_of_a_copy_shares_the_rows_at_the_end_of_the_chain(self) -> None:
         # Regression: linkmap followed copy_of one step, so 4177538260429124847F
         # (FmF) looked for rows on its sibling Fm, which holds none, and failed.
-        self.four_way("El contrabando, amiga, ya vas viendo.")
+        self.four_way("El contrabando, amiga, ya verás.")
         self.assertEqual({r.id for r in self.seed()}, {"g1"})
         self.assertEqual(self.check(), [])
         self.rewrite("g1fF", "Nada, amiga.")
@@ -447,18 +437,17 @@ class CheckTest(Fixture):
 
     def test_a_reused_info_id_is_keyed_by_its_dialogue(self) -> None:
         self.greeting("g1", "Smuggling here.", "Contrabando aquí.", name="Greeting 1")
-        self.greeting("g1", "Nothing there.", "Nada allí, vas.", name="Greeting 2")
+        self.greeting("g1", "Vas is there.", "Vas está allí.", name="Greeting 2")
         rows = self.seed()
         self.assertEqual({(r.kind, r.dialogue, r.topic) for r in rows},
                          {("link", "Greeting 1", "contrabando"),
-                          ("accident", "Greeting 2", "Vas")})
+                          ("link", "Greeting 2", "Vas")})
         self.assertEqual(self.check(), [])
 
 
 class CollisionsTest(Fixture):
     """`topic-collisions` skips what links.tsv declares (TOOLING 322): a
-    `link` row for the topic, an `accident` row through the same word, on
-    the line or on its speaker-sex sibling."""
+    `link` row for the topic, on the line or on its speaker-sex sibling."""
 
     def hits(self, use_map: bool = True) -> list[tuple[str, str]]:
         self.write_tree()
@@ -470,7 +459,7 @@ class CollisionsTest(Fixture):
             return [(r.split("\t")[0], r.split("\t")[3])
                     for r in f.read().splitlines()[1:]]
 
-    def test_a_declared_accident_or_link_is_not_a_hit(self) -> None:
+    def test_a_declared_link_is_not_a_hit(self) -> None:
         self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
         self.greeting("g2", "Nothing there.", "Nada, el contrabando.", name="Greeting 2")
         self.seed()
@@ -484,11 +473,11 @@ class CollisionsTest(Fixture):
         self.edit_map(lambda r: r.id != "g2")
         self.assertEqual(self.hits(), [("contrabando", "g2")])
 
-    def test_an_accident_through_another_word_is_still_a_hit(self) -> None:
+    def test_a_link_row_covers_the_topic_through_any_word(self) -> None:
         self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
         self.seed()
         self.rewrite("g1", "Nada, ya verás la vasija.")
-        self.assertEqual(self.hits(), [("Vas", "g1")])
+        self.assertEqual(self.hits(), [])
 
     def test_a_speaker_sex_copy_uses_its_siblings_rows(self) -> None:
         self.split("sex-copy")
@@ -498,7 +487,7 @@ class CollisionsTest(Fixture):
         self.assertEqual(self.hits(), [("Vas", "g1f")])
 
     def test_a_copy_of_a_copy_uses_the_rows_at_the_end_of_the_chain(self) -> None:
-        self.four_way("El contrabando, amiga, ya vas viendo.")
+        self.four_way("El contrabando, amiga, ya verás.")
         self.assertEqual({r.id for r in self.seed()}, {"g1"})
         self.assertEqual(self.hits(), [])
 
@@ -569,11 +558,12 @@ class MarkupTest(Fixture):
         return [(p.problem, p.view.where if p.view else p.row.id if p.row else "",
                  p.topic, p.word, p.message()) for p in problems]
 
-    def test_a_plain_mention_no_longer_links_so_its_accident_row_is_stale(self) -> None:
+    def test_a_plain_mention_no_longer_links(self) -> None:
+        # Seeded on plain matching, the row now needs the marker.
         self.greeting("g1", "Nothing here.", "Nada, ya vas a ver.")
         self.seed()
-        [(problem, where, name, word, message)] = self.found()
-        self.assertEqual((problem, where, name, word), ("stale", "g1", "Vas", "vas"))
+        [(problem, where, name, _word, message)] = self.found()
+        self.assertEqual((problem, where, name), ("unreachable", "g1", "Vas"))
         self.assertIn("links only by its marker", message)
 
     def test_a_link_row_needs_the_marker(self) -> None:
@@ -585,7 +575,7 @@ class MarkupTest(Fixture):
         self.rewrite("g1", "@Vas# está cerca.")
         self.assertEqual(self.found(), [])
 
-    def test_a_marker_with_no_link_row_is_undeclared_never_an_accident(self) -> None:
+    def test_a_marker_with_no_link_row_is_undeclared(self) -> None:
         self.greeting("g1", "Go there.", "Ve allí.")
         self.seed()
         self.rewrite("g1", "Ve a @Vas#.")
@@ -612,7 +602,7 @@ class MarkupTest(Fixture):
         self.assertEqual(status(), "lost")
         es_files[[i for i, recs in enumerate(es_files)
                   if recs[0]["id"] == "Greeting 1"][0]][1]["text"] = "@Vas# está cerca."
-        self.assertEqual(status(), "accident-only")
+        self.assertEqual(status(), "ok")
 
 
 class FormatTest(Fixture):
@@ -624,13 +614,13 @@ class FormatTest(Fixture):
                 f.write(line + "\n")
 
     def test_a_valid_file_reads_back(self) -> None:
-        self.write("link\tg1\t\tcontrabando\t\t", "accident\tg1\t\tVas\tvas\tthe verb",
+        self.write("link\tg1\t\tcontrabando\t\t", "link\tg1\t\tVas\t\tthe verb",
                    "en-accident\t*\t\tsmuggling\t\tEnglish accident")
         self.assertEqual(len(L.read_map(self.map)), 3)
 
     def test_malformed_rows_are_refused(self) -> None:
         for bad in ("link\tg1\t\tcontrabando\tword\t",      # word on a link
-                    "accident\tg1\t\tVas\t\t",               # accident without a word
+                    "accident\tg1\t\tVas\tvas\t",            # the kind is gone
                     "link\t*\t\tcontrabando\t\t",            # `*` on a Spanish row
                     "maybe\tg1\t\tVas\t\t",                  # unknown kind
                     "link\tg1\tcontrabando"):                # wrong field count
@@ -755,11 +745,11 @@ class LearnableTest(Fixture):
             "s1", "Greeting", "Hello.", "npc", 'AddTopic "ghost topic"')))
         self.assertEqual(self.learn().get("dead:ghost topic"), "dead-addtopic")
 
-    def test_a_link_only_through_accidents_is_flagged(self) -> None:
+    def test_a_link_only_another_line_makes_still_teaches_the_topic(self) -> None:
         self.greeting("g1", "Vas is to the north.", "Nada al norte.")
         self.greeting("g2", "Nothing.", "Ya vas viendo.")
         self.seed()
-        self.assertEqual(self.learn()["Vas"], "accident-only")
+        self.assertEqual(self.learn()["Vas"], "ok")
 
 
 class PruneTest(Fixture):
@@ -796,7 +786,6 @@ class PruneTest(Fixture):
         self.seed()
         self.edit_map(lambda r: True, [
             L.Row("link", "g2", "", "Vas", "", "the ruin, on purpose"),
-            L.Row("accident", "g2", "", "Vas", "vasija", "no longer said"),
             L.Row("en-accident", "g1", "", "Vas", "", "the English never links it"),
             L.Row("en-drop", "g2", "", "Vas", "", "the English never links it either")])
         before = L.read_map(self.map)
@@ -804,8 +793,8 @@ class PruneTest(Fixture):
             text = f.read()
         pruned = self.prune()
         self.assertEqual({(kind, iid, name) for kind, iid, name, _w, _r in pruned},
-                         {("link", "g2", "Vas"), ("accident", "g2", "Vas"),
-                          ("en-accident", "g1", "Vas"), ("en-drop", "g2", "Vas")})
+                         {("link", "g2", "Vas"), ("en-accident", "g1", "Vas"),
+                          ("en-drop", "g2", "Vas")})
         self.assertTrue(all(reason.startswith(("unreachable", "stale"))
                             for *_rest, reason in pruned))
         with open(self.map, encoding="utf-8") as f:
@@ -816,7 +805,8 @@ class PruneTest(Fixture):
                                         enumerate(text.splitlines(True), 1)
                                         if n not in gone))
         # The seeded en-drop of g2 is unnoted, a problem prune leaves alone.
-        self.assertEqual(self.check(), [("unnoted", "g2", "smuggling", "")])
+        self.assertEqual(self.check(), [("unnoted", "g2", "smuggling", ""),
+                                        ("unnoted", "g1", "Vas", "")])
 
     def test_a_link_one_copy_makes_and_another_does_not_stays(self) -> None:
         """A row a sex copy shares is needed while any line it covers links."""
@@ -834,9 +824,9 @@ class PruneTest(Fixture):
         """A row a game below reaches or uses is neither a finding nor
         pruned; a row no game needs is both (`needless`)."""
         kept = L.Row("link", "g1", "", "Vas", "", "", 3, "/p/links.tsv")
-        dead = L.Row("accident", "g2", "", "Vas", "vas", "", 4, "/p/links.tsv")
+        dead = L.Row("link", "g2", "", "Vas", "", "", 4, "/p/links.tsv")
         problems = [L.Problem("unreachable", None, "Vas", "", L.NO_RESPONSE, kept),
-                    L.Problem("stale", None, "Vas", "vas", "", dead),
+                    L.Problem("stale", None, "Vas", "", "", dead),
                     L.Problem("undeclared", None, "Vas", "vas", "", None)]
         manifest = L.Manifest([kept, dead])
         below = L.Below(needed={("/p/links.tsv", 3)})
@@ -925,33 +915,6 @@ class PruneTest(Fixture):
         self.assertIn(("unreachable", "g1", "casa", ""), self.check())
         self.assertEqual([p[:3] for p in self.prune()], [("link", "g1", "casa")])
 
-    def test_an_accident_a_waiting_answer_makes_for_some_speaker_is_in_use(self) -> None:
-        """A draft's "casa" has no Spanish answer yet. Once it has, a guard
-        sees "casa" in "La casa roja", since only a Redoran answers "casa
-        roja": the accident row is in use, as `Tree.links` holds a link."""
-        self.english.append({"type": "Npc", "id": "guard", "flags": "", "race": "Nord",
-                             "class": "Guard", "faction": "", "npc_flags": "",
-                             "data": {"rank": 0}})
-        self.pair("house", "casa", "h1", "A house.", "Una casa.")
-        self.pair("red house", "casa roja", "r1", "The red house.", "La casa roja.")
-        self.answered_by("r1", speaker_faction="Redoran")
-        self.greeting("g1", "The red house is near.", "La casa roja está cerca.",
-                      speaker="")
-        answer = self.spanish["casa"].pop()
-        self.edit_map(lambda r: True,
-                      [L.Row("accident", "g1", "", "casa", "casa", "a house, by chance")])
-        with contextlib.redirect_stderr(io.StringIO()):
-            tree = self.tree()
-        g1 = next(v for v in tree.views if v.line.id == "g1")
-        self.assertNotIn("casa", g1.maybe)
-        responses = dict(tree.spanish.responses)
-        responses["casa"] = [topic_collisions.speaker(answer)]
-        tree.waiting = tree.spanish.answered_by(responses)
-        manifest = L.Manifest(L.read_map(self.map))
-        found = [(p.problem, p.topic) for p in L.check_views(tree, manifest)]
-        self.assertNotIn(("stale", "casa"), found)
-        self.assertEqual([r.kind for r in manifest.stale()], [])
-
     def test_core_s_actors_run_the_master_s_scripts_under_its_plugins(self) -> None:
         """The plugins restate Ajira, not her script: the game runs the
         master's ajiraScript, whose RaiseRank lifts her rank."""
@@ -1013,8 +976,8 @@ class PruneTest(Fixture):
     def test_rows_on_a_line_with_the_player_s_name_stay(self) -> None:
         """A substitution (%PCName, ^PCName, %PCClass, %Cell) puts in text
         the player or a cell chooses, which can be any topic
-        (components/interpreter/defines.cpp): a link or an accident on such
-        a line is in use, in the Spanish and the English."""
+        (components/interpreter/defines.cpp): a link on such a line is in
+        use, in the Spanish and the English."""
         for name in ("%PCName", "^PCName", "%PCClass", "%Cell", "%_day", "^_day"):
             self.rows = self.rows[:2]
             self.spanish = {k: v for k, v in self.spanish.items() if k != "Greeting 1"}
@@ -1022,7 +985,6 @@ class PruneTest(Fixture):
             self.greeting("g1", f"Hello, {name}.", f"Hola, {name}.")
             self.edit_map(lambda r: False, [
                 L.Row("link", "g1", "", "contrabando", "", ""),
-                L.Row("accident", "g1", "", "Vas", "vas", "the name"),
                 L.Row("en-drop", "*", "", "Vas", "", "any line")])
             self.assertEqual(self.check(), [], name)
             self.assertEqual(self.prune(), [], name)
@@ -1036,10 +998,9 @@ class PruneTest(Fixture):
         self.edit_map(lambda r: False, [
             L.Row("link", "g1", "", "contrabando", "", ""),
             L.Row("link", "g1", "", "Ald", "", ""),
-            L.Row("accident", "g1", "", "Ald", "ald", "the name"),
             L.Row("en-drop", "g1", "", "Ald", "", "the name")])
         self.assertEqual(sorted((kind, topic) for kind, _i, topic, _w, _r in self.prune()),
-                         [("accident", "Ald"), ("en-drop", "Ald"), ("link", "Ald")])
+                         [("en-drop", "Ald"), ("link", "Ald")])
 
     def test_a_prune_with_nothing_to_delete_leaves_an_absent_map_absent(self) -> None:
         """`delete_rows` opens no file when nothing goes; check reads an
@@ -1050,8 +1011,8 @@ class PruneTest(Fixture):
         self.assertFalse(os.path.exists(self.map))
 
     def test_a_row_outside_the_own_file_is_left(self) -> None:
-        row = L.Row("accident", "g1", "", "Vas", "vas", "", 3)
-        picked, left = L.prunable([L.Problem("stale", None, "Vas", "vas", "", row)],
+        row = L.Row("link", "g1", "", "Vas", "", "", 3)
+        picked, left = L.prunable([L.Problem("stale", None, "Vas", "", "", row)],
                                   L.Manifest([row]), [])
         self.assertEqual((picked, len(left)), ([], 1))
 
@@ -1062,7 +1023,7 @@ class PruneTest(Fixture):
         with open(self.map, encoding="utf-8") as f:
             text = f.read()
         with open(self.map, "w", encoding="utf-8") as f:
-            f.write(text.replace("\tvas\t", "\tvasija\t"))
+            f.write(text.replace("\tVas\t", "\tVos\t"))
         with self.assertRaises(ValueError):
             L.delete_rows(self.map, [row])
 
@@ -1081,7 +1042,7 @@ class PruneTest(Fixture):
         link = L.Row("link", "a", "", "Vas", "", "", 4, "/p/links.tsv")
         far = L.Row("link", "b", "", "Vas", "", "", 5, "/p/links.tsv")
         used = L.Row("en-accident", "c", "", "smuggling", "", "note", 6, "/p/links.tsv")
-        idle = L.Row("accident", "d", "", "Vas", "vas", "", 7, "/p/links.tsv")
+        idle = L.Row("link", "d", "", "Vas", "", "", 7, "/p/links.tsv")
         manifest = L.Manifest([link, far, used, idle])
         for row in (link, far, used):
             manifest.use(row)
@@ -1090,13 +1051,13 @@ class PruneTest(Fixture):
 
     def test_the_log_names_each_deleted_row(self) -> None:
         log = os.path.join(self.root, "deleted.tsv")
-        row = L.Row("accident", "g1", "Greeting 1", "Vas", "vas", "")
+        row = L.Row("link", "g1", "Greeting 1", "Vas", "", "")
         L.write_pruned(log, "core", [L.Pruned(row, "stale")])
         L.write_pruned(log, "core", [L.Pruned(row, "stale")])
         with open(log, encoding="utf-8") as f:
             lines = f.read().splitlines()
         self.assertEqual(lines[0].split("\t"), list(L.PRUNE_COLUMNS))
-        self.assertEqual(lines[1:], ["core\taccident\tg1@Greeting 1\tVas\tvas\tstale"] * 2)
+        self.assertEqual(lines[1:], ["core\tlink\tg1@Greeting 1\tVas\t\tstale"] * 2)
 
 
 
@@ -1182,6 +1143,48 @@ class SpeaksTest(unittest.TestCase):
             # speaker cell filter tests (linkmap.py#placements).
             self.assertEqual(L.descendants("core"), ["arrows", "talk", "weather"])
             self.assertFalse(L.speaks("texture"))
+
+
+class DraftBaselineTest(unittest.TestCase):
+    """A draft layer's PO3 baseline holds its not-carried rows and lost
+    topics by identity (`baseline_report`)."""
+
+    def report(self, path: str, kind: str, found: set[tuple[str, ...]],
+               write: bool = False) -> tuple[str, str]:
+        from pathlib import Path
+        layout = SimpleNamespace(layer=lambda _l: SimpleNamespace(draft=True),
+                                 place=lambda _l, _p: Path(path))
+        out, err = io.StringIO(), io.StringIO()
+        with patch.object(L, "layout_tree", return_value=layout), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            L.baseline_report("tr", kind, found, write)
+        return out.getvalue(), err.getvalue()
+
+    def test_a_repair_cannot_hide_a_loss(self) -> None:
+        """Intent: PO3 for a draft compares findings, not counts.
+        Why it exists: owner ruling of 2026-12-11; a link lost here and one
+        repaired there leave the count at its ratchet value.
+        Scenario: the baseline holds rows a and b; the run reports b and c."""
+        path = os.path.join(tempfile.mkdtemp(), "keep", "links-baseline.tsv")
+        a = ("not-carried", "1", "", "alchemy", "Ama")
+        b = ("not-carried", "2", "", "guar", "")
+        c = ("not-carried", "3", "", "guar", "")
+        self.report(path, "not-carried", {a, b}, write=True)
+        out, err = self.report(path, "not-carried", {b, c})
+        self.assertIn("linkmap-baseline: 1 new, 1 gone (2 not-carried rows)", err)
+        self.assertIn("new not-carried outside the baseline: 3 guar", out)
+        # Recording one kind keeps the other's rows.
+        self.report(path, "lost", {("lost", "", "", "Cursed People", "")}, write=True)
+        self.assertEqual(len(L.read_baseline(L.Path(path))), 3)
+
+    def test_the_runner_reads_the_line_as_metrics(self) -> None:
+        from tools.checks import runner
+        line = ("linkmap: 0 unreachable, 0 undeclared, 2 not-carried, 0 unnoted, 0 stale "
+                "(5 rows) -> x\nlinkmap-baseline: 1 new, 0 gone (2 not-carried rows) -> y\n")
+        counts, _ok = runner.metrics("linkmap", "", line)
+        self.assertEqual((counts["baseline_new"], counts["baseline_gone"]), (1, 0))
+        counts, _ok = runner.metrics("linkmap", "", line.split("\n")[0])
+        self.assertNotIn("baseline_new", counts)
 
 
 if __name__ == "__main__":

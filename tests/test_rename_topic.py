@@ -251,8 +251,8 @@ def row(kind: str, iid: str, topic: str, word: str = '', dialogue: str = '',
 
 class LinkmapTests(RenameTopicTest):
     """The manifest follows the rename (TOOLING 320): the Spanish topic of
-    `link` and `accident` rows and the line topic of every row; the English
-    topic of `en-*` rows stays."""
+    `link` rows and the line topic of every row; the English topic of
+    `en-*` rows stays."""
 
     def rename(self, *args: str) -> tuple[int | None, str]:
         self.tree.en_master('Morrowind', [])
@@ -268,8 +268,7 @@ class LinkmapTests(RenameTopicTest):
             row('link', '1', 'plan'),
             row('link', '2', 'Plan'),
             row('link', '2', 'otro'),
-            row('accident', '3', 'plan', 'planta'),
-            row('accident', '3', 'planicie', 'planicie'),
+            row('link', '3', 'planicie'),
             row('link', '4', 'otro', dialogue='plan'),
             row('en-drop', '5', 'plan', dialogue='plan', note='n'),
             row('en-accident', '6', 'plan', note='n'),
@@ -277,15 +276,13 @@ class LinkmapTests(RenameTopicTest):
         ])
         code, out = self.rename('plan', 'mi plan')
         self.assertIsNone(code)
-        self.assertIn('links.tsv rows updated: 5', out)
+        self.assertIn('links.tsv rows updated: 4', out)
         self.assertEqual(self.rows(), [
             ('link', '1', '', 'mi plan', ''),
             ('link', '2', '', 'mi plan', ''),
             ('link', '2', '', 'otro', ''),
             ('link', '4', 'mi plan', 'otro', ''),
-            # The word is the dialogue text's, which the rename leaves alone.
-            ('accident', '3', '', 'mi plan', 'planta'),
-            ('accident', '3', '', 'planicie', 'planicie'),
+            ('link', '3', '', 'planicie', ''),
             ('en-accident', '6', '', 'plan', ''),
             ('en-drop', '*', '', 'plan', ''),
             ('en-drop', '5', 'mi plan', 'plan', ''),

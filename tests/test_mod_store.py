@@ -200,11 +200,11 @@ class BatchTests(Fixture):
         write(self.tree.place('core', 'links'), manifest + 'link\tk1\t\trumores\t\t\n')
         items = {i['id']: i for i in self.extract('line')}
         self.assertEqual(items['k2']['links'],
-                         {'link': [], 'accident': [], 'en': [], 'english': []})
-        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.')], dry=True)
+                         {'link': [], 'en': [], 'english': []})
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y @rumores#.')], dry=True)
         self.assertEqual(code, 1)
         self.assertIn('undeclared k2 rumores', err)
-        declared = self.answer(items['k2'], 'Dos, y rumores.',
+        declared = self.answer(items['k2'], 'Dos, y @rumores#.',
                                links_new={'link': [['rumores', 'the line names them']]})
         code, out, _err = self.apply([declared])
         self.assertEqual(code, 0)
@@ -248,7 +248,7 @@ class BatchTests(Fixture):
         items = {i['id']: i for i in self.extract('line', 'own')}
         self.assertEqual(items['k2']['links']['link'], [])
         # A line that links the topic again takes the drop row out.
-        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y @rumores#.',
                                                  links_new={'link': ['rumores']})])
         self.assertEqual(code, 0, err)
         self.assertIn('links.tsv: - drop k2 rumores', out)
@@ -265,7 +265,7 @@ class BatchTests(Fixture):
         write(core_links, manifest + 'link\tk2\t\trumores\t\t\n')
         items = {i['id']: i for i in self.extract('line')}
         why = 'the line still talks of the rumors'
-        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y @rumores#.',
                                                  links_new={'link': [['rumores', why]]})])
         self.assertEqual(code, 0, err)
         own = linkmap.read_map(str(self.tree.place('ed', 'links')), layered=True)
@@ -274,14 +274,14 @@ class BatchTests(Fixture):
         items = {i['id']: i for i in self.extract('line', 'own')}
         self.assertEqual(items['k2']['links']['link'], ['rumores'])
         # The same answer again changes no row.
-        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+        code, out, err = self.apply([self.answer(items['k2'], 'Dos, y @rumores#.',
                                                  links_new={'link': [['rumores', why]]})],
                                     dry=True)
         self.assertEqual(code, 0, err)
         self.assertIn('links.tsv -0 +0 rows', out)
         # An en row: on a known English topic, and only one the line does not carry.
         en = {'en': [['rumors', 'en-drop', 'no room for the rumors']]}
-        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y rumores.',
+        code, _out, err = self.apply([self.answer(items['k2'], 'Dos, y @rumores#.',
                                                   links_new=en)], dry=True)
         self.assertEqual(code, 1)
         self.assertIn('carries it', err)
@@ -567,7 +567,7 @@ class BatchTests(Fixture):
         records.insert(8, fx.info('k1', '', 'Kept two.', 'k2'))
         core = fx.core()
         core['04_Dialogue/0002_kept.json'] = [
-            fx.topic('kept'), fx.info('k1', '', 'Uno, rumores.', 'k2'),
+            fx.topic('kept'), fx.info('k1', '', 'Uno, @rumores#.', 'k2'),
             fx.info('k2', 'k1', 'Dos.')]
         self.make(records, core_files=core)
         manifest = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
@@ -576,7 +576,7 @@ class BatchTests(Fixture):
         self.assertEqual((items['k1']['links']['link'], items['k2']['links']['link']),
                          ([], ['rumores']))
         code, out, err = self.apply([self.answer(items['k1'], 'Dos.'),
-                                     self.answer(items['k2'], 'Uno, rumores.')], dry=True)
+                                     self.answer(items['k2'], 'Uno, @rumores#.')], dry=True)
         self.assertEqual(code, 0, err)
         self.assertIn('links.tsv -0 +0 rows', out)
         strings = [{'type': 'DialogueInfo', 'field': 'text', 'dialogue_type': 'Topic',

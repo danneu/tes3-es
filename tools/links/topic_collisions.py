@@ -45,7 +45,7 @@ for the cell when one is a case-insensitive prefix of the other. The engine
 tests a cell filter as a prefix of the player's cell name
 (apps/openmw/mwdialogue/filter.cpp:196-203 `Filter::testActor`,
 `ciStartsWith`, openmw f4bec41444214a7903bebd178389ca22ca13f646), and a
-topic only paints in the window of an NPC who answers it (DEC-0064), so
+topic only links in the window of an NPC who answers it (DEC-0300), so
 a line said in one cell cannot link a topic answered only in another.
 With the game's records the engine's actor test decides the rest
 (`compatible`): a creature's id matches only itself, a named NPC must pass
@@ -62,8 +62,7 @@ address the record, so `just ctx DialogueInfo <id>` opens it.
 
 Declared links (default the layer's links.tsv): a match the
 hyperlink manifest already declares is not reported. That is a `link` row
-for the topic, or an `accident` row for the topic whose `word` is the word
-the match sits in (`linkmap.word_at`), on the line itself or, for a
+for the topic, on the line itself or, for a
 speaker-sex copy aligned as one, on its sibling, exactly as `linkmap check`
 looks rows up (`linkmap.Manifest.for_line`). The manifest is the only
 exception list: the separate ok file this script also read was deleted
@@ -1238,16 +1237,13 @@ def read_manifest(path: str | None) -> Any:
     return linkmap.Manifest(linkmap.read_map(path))
 
 
-def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
-             word: str) -> bool:
-    """Whether the manifest declares this match: a `link` row for the
-    topic, or an `accident` row for the topic through this word."""
+def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str) -> bool:
+    """Whether the manifest declares this match: a `link` row for the topic."""
     key = engine_fold(t_es)
     for row in manifest.for_line(iid, topic, sibling):
         if engine_fold(row.topic) != key:
             continue
-        if row.kind == "link" or (row.kind == "accident"
-                                  and row.word.lower() == word):
+        if row.kind == "link":
             return True
     return False
 
@@ -1256,8 +1252,8 @@ def declared(manifest: Any, iid: str, topic: str, sibling: str, t_es: str,
 
 def word_at(text: str, beg: int, end: int) -> str:
     """The lowercased word a match sits in: the match, run on to the end of
-    the word it ends in ("vas", "guardias"). links.tsv keys an
-    accident row by it (`linkmap.word_at` is this function). An explicit
+    the word it ends in ("vas", "guardias"); reports name a match by it
+    (`linkmap.word_at` is this function). An explicit
     link `@form#` sits in its shown form."""
     if text.startswith("@", beg) and text[end - 1:end] == "#":
         return markers.name(text[beg + 1:end - 1]).lower()
@@ -1317,8 +1313,7 @@ def check(aligned: str, src_dirs: list[str], en_paths: list[str], out: str,
             if hit is None:
                 continue
             t_es, t_en, origin_trie, responses = hit
-            if manifest is not None and declared(
-                    manifest, iid, topic, sibling, t_es, word_at(es, beg, end)):
+            if manifest is not None and declared(manifest, iid, topic, sibling, t_es):
                 by_manifest.add((key, *line_key))
                 continue
             copy_key = (key, *line_key, es, tuple(who[f] for f in SPEAKER_FIELDS))

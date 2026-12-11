@@ -200,6 +200,37 @@ class TableTest(unittest.TestCase):
         self.assertEqual(ex.check_rows([past], texts, {'casa'}),
                          ["journal 2@Q: 'casa.' ends at 12, past the text (9 characters)"])
 
+    def test_every_link_stands_on_a_marker_that_opens_its_topic(self) -> None:
+        texts = {('dialogue', '1', 'saludo'): ('1', 'Saludo', 'Mi @casita# es tu casa @hogar#.')}
+        where = ex.Where('core', 'dialogue', '1', 'saludo')
+        rows = [ex.Row(ex.LINK, where, 3, 9, 'casita', 'casa'),
+                ex.Row(ex.LINK, where, 16, 20, 'casa', 'casa'),
+                ex.Row(ex.LINK, where, 21, 26, 'hogar', 'casa'),
+                ex.Row(ex.NONE, where, None, None, '', 'casa', 'not owed')]
+        self.assertEqual(ex.marker_problems(rows, texts, {'casita': 'casa'}), [
+            "dialogue 1@saludo: 'casa' at 16-20 has no marker; it links 'casa' only by one",
+            "dialogue 1@saludo: the marker on 'hogar' at 21 opens 'hogar', not 'casa'"])
+
+    def test_a_none_verdict_withdraws_the_rule_s_links_of_its_text(self) -> None:
+        where = ex.Where('pfp', ex.JOURNAL, '1', 'q')
+        rule = [ex.Row(ex.LINK, where, 0, 4, 'Casa', 'casa'),
+                ex.Row(ex.LINK, where, 5, 9, 'Mesa', 'mesa')]
+        never = ex.Row(ex.NONE, where, None, None, '', 'casa', 'never written')
+        self.assertEqual([r.topic for r in ex.mechanical_links(rule, [never])], ['mesa'])
+        # It answers no residue, yet it is no stray verdict.
+        self.assertEqual(ex.coverage([], [never], ex.withdrawn(rule, [never])), [])
+        self.assertEqual(ex.coverage([], [never]), [
+            "journal 1@q: a 'casa' verdict where no residue is"])
+        # A none that answers a residue question (a rejected prefix) is that
+        # answer: the text's other links of the topic stand (Codex review of C7).
+        prefix = ex.Row(ex.RESIDUE, where, None, None, '', 'casa')
+        self.assertEqual(ex.withdrawn(rule + [prefix], [never]), set())
+        self.assertEqual(len(ex.mechanical_links(rule + [prefix], [never])), 2)
+        # Only a none is exempt: a link verdict on a withdrawn pair is stray.
+        stray = ex.Row(ex.LINK, where, 0, 4, 'Casa', 'casa', 'r')
+        self.assertEqual(ex.coverage([], [never, stray], ex.withdrawn(rule, [never])), [
+            "journal 1@q: a 'casa' verdict where no residue is"])
+
     def test_every_residue_place_has_a_verdict_and_no_more(self) -> None:
         def at(iid: str, kind: str = ex.RESIDUE) -> ex.Row:
             return ex.Row(kind, ex.Where('core', ex.DIALOGUE, iid, 'saludo'), None, None, '',

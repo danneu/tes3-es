@@ -1029,11 +1029,37 @@ def implicit_clashes(layout: Layout, rows: Iterable[Row], forms: Iterable[Form])
     return problems
 
 
+def withdrawn(cached: Iterable[Row], verdicts: Iterable[Row]) -> set[tuple[Key, str]]:
+    """The (text, topic) pairs whose mechanical links a `none` verdict
+    withdraws: an owner's ruling that a text the rule links shows none of
+    the topic (a journal entry the game never writes, C7). A `none` that
+    answers a residue question of its text and topic is that answer, and
+    withdraws nothing: a rejected prefix ("Skaalara") leaves the text's
+    whole-word links ("skaal") standing."""
+    cached = list(cached)
+    linked = {(row.where.key(), engine_fold(row.topic)) for row in cached if row.kind == LINK}
+    asked = {(row.where.key(), engine_fold(target)) for row in cached if row.kind == RESIDUE
+             for target in (row.note.split('|') if row.note else [row.topic])}
+    return {pair for row in verdicts if row.kind == NONE
+            for pair in [(row.where.key(), engine_fold(row.topic))]
+            if pair in linked and pair not in asked}
+
+
+def mechanical_links(cached: Iterable[Row], verdicts: Iterable[Row]) -> list[Row]:
+    """The mechanical link rows no `none` verdict withdraws (`withdrawn`)."""
+    cached = list(cached)
+    gone = withdrawn(cached, verdicts)
+    return [row for row in cached if row.kind == LINK
+            and (row.where.key(), engine_fold(row.topic)) not in gone]
+
+
 def expected_links(layout: Layout, layer: str) -> list[Row]:
-    """The layer's expected links: its mechanical rows and verdict links."""
+    """The layer's expected links: its mechanical rows no verdict withdraws,
+    and its verdict links."""
     path = layout.place(layer, 'links-verdicts')
     verdicts = read_rows(path, layer, (LINK, NONE), note=True) if path.exists() else []
-    return [row for row in mechanical(layout, layer) + verdicts if row.kind == LINK]
+    return mechanical_links(mechanical(layout, layer), verdicts) + [
+        row for row in verdicts if row.kind == LINK]
 
 
 def write_registry(layout: Layout) -> int:
@@ -1148,10 +1174,43 @@ def check_rows(rows: Iterable[Row], texts: Mapping[Key, tuple[str, str, str]],
     return problems
 
 
-def coverage(places: Iterable[Row], verdicts: Iterable[Row]) -> list[str]:
+def marker_problems(rows: Iterable[Row], texts: Mapping[Key, tuple[str, str, str]],
+                    forms: Mapping[str, str]) -> list[str]:
+    """Why an expected link has no marker of its own in the stored text:
+    after the flip only a marker links (TRANSLATION, tools/links/markup.py),
+    so each link row whose line the layer holds must stand on a marker whose
+    shown span is the row's and whose standard form opens the row's topic
+    (markers.standard_form, protect.explicit_topic). PO1 reads the displayed
+    links only where some speaker offers the topic; this reads the store,
+    so it holds every link, offered or not."""
+    problems: list[str] = []
+    found: dict[Key, dict[tuple[int, int], str]] = {}
+    for row in rows:
+        key = row.where.key()
+        if row.kind != LINK or row.begin is None or row.end is None or key not in texts:
+            continue
+        if key not in found:
+            shown = render(texts[key][2])
+            found[key] = {(sb, se): engine_fold(markers.standard_form(
+                shown.raw[b + 1:e - 1], forms)) for b, e, sb, se in shown.tokens}
+        opens = found[key].get((row.begin, row.end))
+        where = f'{row.where.context} {row.where.id}@{row.where.dialogue}'
+        if opens is None:
+            problems.append(f'{where}: {row.word!r} at {row.begin}-{row.end} has no '
+                            f'marker; it links {row.topic!r} only by one')
+        elif opens != engine_fold(row.topic):
+            problems.append(f'{where}: the marker on {row.word!r} at {row.begin} opens '
+                            f'{opens!r}, not {row.topic!r}')
+    return problems
+
+
+def coverage(places: Iterable[Row], verdicts: Iterable[Row],
+             withdrawing: set[tuple[Key, str]] | frozenset[tuple[Key, str]] = frozenset()
+             ) -> list[str]:
     """Every residue place has a verdict on its question, and every verdict
     a question: a verdict row answers a place of its line whose targets (the
-    RESIDUE row's note, `|`-joined; else its topic) hold the row's topic."""
+    RESIDUE row's note, `|`-joined; else its topic) hold the row's topic,
+    or is a `none` that withdraws mechanical links (`withdrawn`)."""
     want: dict[tuple[Key, str], Row] = {}
     for row in places:
         for target in (row.note.split('|') if row.note else [row.topic]):
@@ -1163,7 +1222,9 @@ def coverage(places: Iterable[Row], verdicts: Iterable[Row]) -> list[str]:
         if not any((row.where.key(), engine_fold(t)) in have for t in targets):
             missing[(row.where.key(), engine_fold(row.topic))] = row
     stray = {(row.where.key(), engine_fold(row.topic)): row for row in verdicts
-             if (row.where.key(), engine_fold(row.topic)) not in want}
+             if (row.where.key(), engine_fold(row.topic)) not in want
+             and not (row.kind == NONE
+                      and (row.where.key(), engine_fold(row.topic)) in withdrawing)}
     return ([f'{r.where.context} {r.where.id}@{r.where.dialogue}: no verdict for its '
              f'{r.topic!r} residue' for _k, r in sorted(missing.items(), key=lambda i: i[0])]
             + [f'{r.where.context} {r.where.id}@{r.where.dialogue}: a {r.topic!r} verdict '
@@ -1183,7 +1244,7 @@ def check(layout: Layout, layer: str) -> int:
     except ExpectedError as err:
         print(f'{err}\nexpected check {layer}: a table does not parse', file=sys.stderr)
         return 1
-    rows = [row for row in cached if row.kind == LINK]
+    rows = mechanical_links(cached, verdicts)
     places = [row for row in cached if row.kind == RESIDUE]
     files = merge_order.files(layout, layer)
     own = files[-1:] if layout.layer(layer).mod is not None else files[len(
@@ -1191,7 +1252,11 @@ def check(layout: Layout, layer: str) -> int:
     texts = live_texts(file.records for file in own)
     topics = {engine_fold(name) for name, kind in link_oracle.store(
         file.records for file in files).values() if kind == 'Topic'}
-    problems = check_rows(rows + verdicts, texts, topics) + coverage(places, verdicts)
+    problems = (check_rows(rows + verdicts, texts, topics)
+                + coverage(places, verdicts, withdrawn(cached, verdicts)))
+    from tools.links import markup, phrase_forms
+    if markup.TRANSLATION:
+        problems += marker_problems(rows + verdicts, texts, phrase_forms.forms(layer))
     registry_path = layout.place(layout.root_id, 'link-forms')
     if not registry_path.exists():
         problems.append(f'{registry_path}: no form registry (`expected forms` writes it)')

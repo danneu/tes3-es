@@ -200,12 +200,7 @@ class LineBatchTests(Fixture):
         self.assertEqual(code, 1, said)
         self.assertIn('batch: FAIL DialogueInfo:k3 links: not-carried k3 rumors -- English link; '
                       'Spanish rumores: the Spanish does not link it', said)
-        # Linked through an accident row, it is not carried either.
-        code, said = dry('Los rumores.', links_new={'accident': [['rumores', 'rumores']]})
-        self.assertEqual(code, 1, said)
-        self.assertIn('not-carried k3 rumors -- English link; Spanish rumores: the Spanish links '
-                      'it but declares it an accident', said)
-        for extra in ({'es': 'Los rumores.', 'links_new': {'link': ['rumores']}},
+        for extra in ({'es': 'Los @rumores#.', 'links_new': {'link': ['rumores']}},
                       {'es': 'Nada.', 'links_new': {'en': [['rumors', 'en-drop', 'a reason']]}}):
             code, said = dry(**extra)
             self.assertEqual(code, 0, said)
@@ -222,7 +217,8 @@ class LineBatchTests(Fixture):
               'Mod\tTopic\tcursed\tmaldito\t\n')
         items = self.extract('--topic', 'kept')
         item = {i['id']: i for i in items if 'links' in i}['k3']
-        self.assertEqual(item['links']['markup'], [['maldito', ['maldito']]])
+        self.assertEqual(item['links']['markup'], [['maldito', ['maldito']],
+                                                   ['rumores', ['rumores']]])
         literal = next(i for i in items if i['id'] == 'k3' and i['en'] == 'Yes.')
 
         def dry(*pairs: tuple[Record, str]) -> tuple[int, str]:
@@ -250,8 +246,6 @@ class LineBatchTests(Fixture):
         self.assertEqual(code, 1, said)
         self.assertIn('opens no live topic (a form other than a topic id takes a '
                       'phrase-forms row): @maldita#', said)
-        code, said = dry((item, 'Los rumores, @maldito#.'))
-        self.assertEqual(code, 0, said)
 
     def test_a_journal_entry_marks_the_layer_s_own_topic_and_a_quest_name_does_not(
             self) -> None:
@@ -269,7 +263,7 @@ class LineBatchTests(Fixture):
         items = {i['id']: i for i in self.extract('--journal', 'Q_One')}
         self.assertEqual(items['j2']['links'], {
             'english': [['cursed', ['maldito']], ['rumors', ['rumores']]],
-            'markup': [['maldito', ['maldito']]]})
+            'markup': [['maldito', ['maldito']], ['rumores', ['rumores']]]})
         self.assertNotIn('links', items['j1'])
 
         def dry(one: Record, es: str) -> tuple[int, str]:
@@ -387,6 +381,22 @@ class RunsTests(unittest.TestCase):
         item[mod_batch.SHARED] = {'lines': {}}
         self.assertEqual(set(json.loads(mod_batch.dumped_items([item]))[0]),
                          {'type', 'en', 'meta'})
+
+
+class AddMarkupTest(unittest.TestCase):
+    def test_a_del_form_is_offered_as_its_marker_text(self) -> None:
+        """Intent: an item offers the form a writer types between @ and #.
+        Why it exists: Codex review of C7; `recompensa*` is the `.top` key,
+        and `@recompensa*#` would show its asterisk.
+        Scenario: a topic opened by its id and by a one-DEL form."""
+        from types import SimpleNamespace
+        side = SimpleNamespace(markup=lambda: {'precio a su cabeza'},
+                               names={'precio a su cabeza': 'precio a su cabeza'},
+                               forms={'recompensa*': 'precio a su cabeza'})
+        item: dict[str, Any] = {'links': {'link': ['precio a su cabeza']}}
+        mod_batch.add_markup(item, side)
+        self.assertEqual(item['links']['markup'],
+                         [['precio a su cabeza', ['precio a su cabeza', 'recompensa\x7f']]])
 
 
 if __name__ == '__main__':

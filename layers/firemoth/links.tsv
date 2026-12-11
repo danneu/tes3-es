@@ -2,8 +2,6 @@
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty
-#   accident     the Spanish links `topic` by accident through `word` (the
-#                lowercased word the engine's match sits in)
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -25,5 +23,4 @@ link	31074262511675025898		Firemoth
 link	31285127991350025129		Imperial		
 link	7049322901533732256		Imperial		
 link	25698274352778018313		Mar Interior		
-accident	147086705101748041		guar	guardan	
 en-accident	147086705101748041		guard		keeps: English accident, the verb "to guard" the walls; the topic guard/guardia answers about city guards -- "Guards keep the peace and chase down criminals" (DialogueInfo 47554637406118853).

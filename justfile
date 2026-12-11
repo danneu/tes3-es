@@ -150,6 +150,12 @@ build layer="": (bsa layer)
         cp "$out"/*.bsa "$OPENMW_DATA/"
         shopt -s nullglob; beside=("$out"/*.top "$out"/*.cel "$out"/*.mrk); shopt -u nullglob
         [ ${#beside[@]} -eq 0 ] || cp "${beside[@]}" "$OPENMW_DATA/"
+        # A plugin's own .mrk its build no longer writes is removed, so an
+        # old keyword map never outlives the build (plan C7).
+        while IFS= read -r dir; do
+            stem="$(basename "$dir")"
+            [ -e "$out/$stem.mrk" ] || rm -f "$OPENMW_DATA/$stem.mrk"
+        done < <({{layout}} plugins "$L")
     fi
 
 # Grep a layer's unpacked text for a phrase seen in game

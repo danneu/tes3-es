@@ -1627,25 +1627,8 @@ class LearnableTests(Fixture):
     def test_a_new_topic_no_spanish_line_names_is_lost(self) -> None:
         self.assertEqual(self.statuses('Dos, de los condenados.')['cursed'], 'lost')
 
-    def test_a_new_topic_a_declared_spanish_line_names_is_ok(self) -> None:
-        self.assertEqual(self.statuses('Dos, del maldito.')['cursed'], 'accident-only')
-        write(self.tree.place('ed', 'links'), '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
-              'link\tk2\t\tmaldito\t\t\n')
-        self.assertEqual({item.topic_en: item.status
-                          for item in linkmap.mod_learnable('ed')}['cursed'], 'ok')
-
-    def test_a_drop_row_takes_the_parents_row_out_of_the_layers_game(self) -> None:
-        """tools/links/linkmap.py#layer_rows: the layer's game reads the
-        parent's rows less the layer's drops, so a dropped row no longer
-        declares the link; the check still counts what the text links."""
-        self.statuses('Dos, del maldito.')
-        header = '# ' + '\t'.join(linkmap.COLUMNS) + '\n'
-        write(self.tree.place('core', 'links'), header + 'link\tk2\t\tmaldito\t\t\n')
-        self.assertEqual({item.topic_en: item.status
-                          for item in linkmap.mod_learnable('ed')}['cursed'], 'ok')
-        write(self.tree.place('ed', 'links'), header + 'drop\tk2\t\tmaldito\t\twhy\n')
-        self.assertEqual({item.topic_en: item.status
-                          for item in linkmap.mod_learnable('ed')}['cursed'], 'accident-only')
+    def test_a_new_topic_a_spanish_line_names_is_ok(self) -> None:
+        self.assertEqual(self.statuses('Dos, del maldito.')['cursed'], 'ok')
 
     def test_the_run_holds_the_layer_s_link_checks(self) -> None:
         for command in ('check', 'learnable'):
@@ -1715,30 +1698,16 @@ class LinkCheckTests(Fixture):
         (tools/links/linkmap.py#Tree.links)."""
         self.assertEqual(self.messages(es_n1='', draft=True), [])
 
-    def test_a_draft_accident_on_a_topic_whose_answers_wait_is_not_stale(self) -> None:
-        """k1's "maldito" will link once n1 has its Spanish; a row whose
-        word the line never says is still stale."""
-        rows = 'link\tk2\t\tmaldito\t\t\naccident\tk1\t\tmaldito\tmaldito\t\n'
-        self.assertEqual(self.messages(es_k1='Uno, maldito.', es_n1='', draft=True,
-                                       own_rows=rows), [])
-        self.assertEqual(self.messages(es_k1='Uno.', es_n1='', draft=True, own_rows=rows), [
-            'linkmap: stale links.tsv:3 accident k1 maldito "maldito"'])
-
     def test_a_markup_layer_s_topic_links_only_where_a_line_marks_it(self) -> None:
         """DEC-0720: with no `plain_links`, "maldito" links only through
-        its `.mrk` keyword; a plain mention links nothing, so an accident
-        row on it is stale and the line that lost its marker is caught."""
+        its `.mrk` keyword; a plain mention links nothing, and the line
+        that lost its marker is caught."""
         rows = 'link\tk2\t\tmaldito\t\t\n'
         self.assertEqual(self.messages(es_k2='Dos, del @maldito#.', es_k1='Uno, maldito.',
                                        plain_links=False), [])
         self.assertEqual(self.messages(plain_links=False), [
-            'linkmap: unreachable k2 maldito -- a mod layer\'s topic links only by its marker '
-            '(DEC-0720): write @maldito# or a form phrase-forms.tsv maps to it'])
-        self.assertEqual(self.messages(es_k2='Dos, del @maldito#.', es_k1='Uno, maldito.',
-                                       plain_links=False, own_rows=(
-                                           rows + 'accident\tk1\t\tmaldito\tmaldito\t\n')), [
-            'linkmap: stale links.tsv:3 accident k1 maldito "maldito" '
-            '[a mod layer\'s topic links only by its marker (DEC-0720)]'])
+            'linkmap: unreachable k2 maldito -- a topic its game\'s .mrk names links only by '
+            'its marker (DEC-0720): write @maldito# or a form phrase-forms.tsv maps to it'])
         self.assertEqual(self.messages(es_k2='Dos, del @maldito#.',
                                        es_k1='Uno, @maldito#.', plain_links=False), [
             'linkmap: undeclared k1 maldito "maldito" -- a marker is an intentional link: '
@@ -1752,9 +1721,10 @@ class LinkCheckTests(Fixture):
     def test_a_new_spanish_id_in_a_parent_line_must_be_declared(self) -> None:
         """The parent's own check cannot see it: "maldito" is no topic there."""
         self.assertEqual(self.messages(es_k1='Uno, maldito.'), [
-            'linkmap: undeclared k1 maldito "maldito" -- declare it as a link or an accident'])
+            'linkmap: undeclared k1 maldito "maldito" -- a marker is an intentional link: '
+            'declare it as a link row'])
         self.assertEqual(self.messages(es_k1='Uno, maldito.', own_rows=(
-            'link\tk2\t\tmaldito\t\t\naccident\tk1\t\tmaldito\tmaldito\t\n')), [])
+            'link\tk2\t\tmaldito\t\t\nlink\tk1\t\tmaldito\t\tthe line names them\n')), [])
 
     def test_a_new_english_topic_in_a_parent_line_must_be_carried(self) -> None:
         self.assertEqual(self.messages(en_k1='Kept one, cursed.'), [
@@ -1778,7 +1748,7 @@ class LinkCheckTests(Fixture):
         problems, _rows = linkmap.mod_check('ed', str(self.root / 'check.tsv'))
         self.assertEqual([problem.message() for problem in problems], [])
 
-    def make_twins(self, k2f: str = 'Dos, rumores, ella.') -> None:
+    def make_twins(self, k2f: str = 'Dos, @rumores#, ella.') -> None:
         """Core splits k2 by player sex, both halves linking "rumores" by
         k2's row; the mod rewrites k2's logic, so it writes both halves."""
         english = fx.english()
@@ -1788,7 +1758,7 @@ class LinkCheckTests(Fixture):
         core = fx.core()
         core['04_Dialogue/0002_kept.json'] = [
             fx.topic('kept'), fx.info('k1', '', 'Uno.', 'k2'),
-            fx.info('k2', 'k1', 'Dos, rumores.', 'k2F', filters=[fx.pc_sex(0)]),
+            fx.info('k2', 'k1', 'Dos, @rumores#.', 'k2F', filters=[fx.pc_sex(0)]),
             fx.info('k2F', 'k2', k2f, filters=[fx.pc_sex(1)])]
         self.make(records=records, core_files=core)
         write(self.tree.english(fx.MASTER), json.dumps(english + [fx.SCOUT]))
@@ -1839,21 +1809,22 @@ class LinkCheckTests(Fixture):
     def test_only_the_layer_s_own_rows_can_be_stale(self) -> None:
         """A parent's row the game no longer uses is the parent's run's to judge."""
         self.assertEqual(self.messages(
-            core_rows='accident\tk1\t\trumores\trumorcito\t\n',
-            own_rows='link\tk2\t\tmaldito\t\t\naccident\tk1\t\trumores\trumorazo\t\n'), [
-            'linkmap: stale links.tsv:3 accident k1 rumores "rumorazo"'])
+            core_rows='link\tzz8\t\trumores\t\t\n',
+            own_rows='link\tk2\t\tmaldito\t\t\nlink\tzz9\t\trumores\t\t\n'), [
+            'linkmap: stale links.tsv:3 link zz9 rumores'])
 
     def test_an_own_row_replaces_the_parents_and_a_mere_repeat_is_stale(self) -> None:
         """A layer notes a parent's row with its own row of the same key (a
         drop row would share the key); one that changes nothing is stale."""
         rows = 'link\tk2\t\tmaldito\t\t\n'
-        parent = 'accident\tk1\t\tmaldito\tmaldito\t\n'
+        parent = 'link\tk1\t\tmaldito\t\tthe adjective\n'
         self.assertEqual(self.messages(es_k1='Uno, maldito.', core_rows=parent,
                                        own_rows=rows + parent), [
-            'linkmap: stale links.tsv:3 accident k1 maldito "maldito" [repeats the parent\'s row]'])
+            'linkmap: stale links.tsv:3 link k1 maldito [repeats the parent\'s row] '
+            '-- the adjective'])
         self.assertEqual(self.messages(
             es_k1='Uno, maldito.', core_rows=parent,
-            own_rows=rows + 'accident\tk1\t\tmaldito\tmaldito\tthe adjective\n'), [])
+            own_rows=rows + 'link\tk1\t\tmaldito\t\tthe adjective, kept\n'), [])
         found = linkmap.layer_rows(
             [linkmap.Row('link', 'k2', '', 'rumores', '', '')],
             [linkmap.Row('link', 'k2', '', 'rumores', '', 'kept on purpose')], {})
@@ -1882,10 +1853,10 @@ class LinkCheckTests(Fixture):
         out = str(self.root / 'check.tsv')
         self.assertEqual(linkmap.mod_check('ed', out), ([], 0))
         write(self.tree.place('ed', 'links'),
-              self.HEADER + 'accident\tk1\t\trumores\trumorcito\t\n')
+              self.HEADER + 'link\tk1\t\trumores\t\t\n')
         problems, rows = linkmap.mod_check('ed', out)
         self.assertEqual(([p.message() for p in problems], rows), (
-            ['linkmap: stale links.tsv:2 accident k1 rumores "rumorcito"'], 1))
+            ['linkmap: stale links.tsv:2 link k1 rumores'], 1))
 
 
 class EsmRevertsTests(Fixture):

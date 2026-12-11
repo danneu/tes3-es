@@ -2,12 +2,13 @@
 markup (tools/links/markup.py, DEC-0720)."""
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from unittest import mock
 from pathlib import Path
 
-from fixture_layers import Declared, build, write
+from fixture_layers import Declared, build, build_plugins, write
 import mod_fixture as fx
 
 from tools import layout
@@ -29,6 +30,7 @@ class MarkupRowsTest(unittest.TestCase):
                           Declared('tr', parent='td', mod='TR.esm'),
                           Declared('old', parent='core', mod='Old.esp', plain_links=True))
         self.enterContext(layout.override(self.tree))
+        build_plugins(self.tree, 'core')
         for layer in ('td', 'tr', 'old'):
             self.source(layer)
 
@@ -72,7 +74,9 @@ class MarkupRowsTest(unittest.TestCase):
         self.assertEqual(markup.rows('tr'), [('Old Mine', '~old mine~'),
                                              ('old mine', '~old mine~')])
 
-    def test_core_and_a_plain_links_layer_write_no_row(self) -> None:
+    def test_core_keys_its_game_and_a_plain_links_layer_writes_no_row(self) -> None:
+        # Core's rows come from its game's live topics, not from its
+        # topics.tsv: this game has none.
         for layer in ('core', 'old'):
             self.topics(layer, 'X\tTopic\tdrink\tbebida\t')
             self.assertEqual(markup.rows(layer), [], layer)
@@ -104,7 +108,7 @@ class MarkupRowsTest(unittest.TestCase):
 class TranslationRowsTest(unittest.TestCase):
     """A translation layer's `.mrk` (plan
     docs/plans/impl/261210-2200-core-markup-links.md, C1): written behind
-    `markup.TRANSLATION`, which stays off until the flip."""
+    `markup.TRANSLATION`, which the flip turned on."""
 
     def test_the_rows_key_each_live_topic_as_the_store_spells_it(self) -> None:
         # The store keeps the first spelling of an id, so a topic an
@@ -115,28 +119,33 @@ class TranslationRowsTest(unittest.TestCase):
         self.assertEqual(markup.store_rows(live), [('Ashkhan Kaushad', '~Ashkhan Kaushad~'),
                                                   ('forastero', '~forastero~')])
 
-    def test_the_switch_is_off_and_gates_the_rows_and_the_file(self) -> None:
-        self.assertFalse(markup.TRANSLATION)
+    def test_the_switch_is_on_and_gates_the_rows_and_the_file(self) -> None:
+        self.assertTrue(markup.TRANSLATION)
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             tree = build(root, Declared('core', masters=['Morrowind'],
                                         plugins=[('Morrowind (es)', 'Morrowind')]))
+            write(tree.english('Morrowind'), json.dumps(
+                [fx.header([], file_type='Esm'), fx.topic('Balmora')]))
+            write(tree.plugin_dirs('core')[0] / '00_Header.json',
+                  json.dumps([fx.header([['Morrowind.esm', 100]])]))
+            write(tree.plugin_dirs('core')[0] / '01_Dialogue/0000_forastero.json',
+                  json.dumps([fx.topic('forastero')]))
+            build_plugins(tree, 'core')
             out = root / 'out'
             out.mkdir()
-            stale = out / 'Morrowind (es).mrk'
-            stale.write_bytes(b'x\t~x~\r\n')
             with layout.override(tree):
-                self.assertEqual(markup.rows('core'), [])
-                self.assertEqual(markup.write('core', out), [])
-                self.assertFalse(stale.exists())
-                rows = [('Balmora', '~Balmora~')]
-                with mock.patch.object(markup, 'TRANSLATION', True), \
-                        mock.patch.object(markup, 'translation_rows', return_value=rows):
-                    self.assertEqual(markup.rows('core'), rows)
-                    self.assertEqual(markup.keywords('core'), {'Balmora': '~Balmora~'})
-                    self.assertEqual([p.name for p in markup.write('core', out)],
-                                     ['Morrowind (es).mrk'])
-                self.assertEqual(stale.read_bytes(), b'Balmora\t~Balmora~\r\n')
+                rows = [('Balmora', '~Balmora~'), ('forastero', '~forastero~')]
+                self.assertEqual(markup.rows('core'), rows)
+                self.assertEqual(markup.keywords('core'), dict(rows))
+                self.assertEqual([p.name for p in markup.write('core', out)],
+                                 ['Morrowind (es).mrk'])
+                self.assertEqual((out / 'Morrowind (es).mrk').read_bytes(),
+                                 b'Balmora\t~Balmora~\r\nforastero\t~forastero~\r\n')
+                with mock.patch.object(markup, 'TRANSLATION', False):
+                    self.assertEqual(markup.rows('core'), [])
+                    self.assertEqual(markup.write('core', out), [])
+                self.assertFalse((out / 'Morrowind (es).mrk').exists())
 
 
 class PlainLinksDeclarationTest(unittest.TestCase):

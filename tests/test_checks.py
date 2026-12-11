@@ -719,13 +719,13 @@ class ChecksTests(unittest.TestCase):
         write(digest, '- (D1)\n')
         self.assertIn(self.rel(digest), checks.basis(self.tree, 'core'))
 
-    def test_linkmap_metrics_gate_problems_but_not_accident_only(self) -> None:
-        clean = ('linkmap: 0 unreachable, 0 undeclared, 0 new-accident, '
+    def test_linkmap_metrics_gate_problems(self) -> None:
+        clean = ('linkmap: 0 unreachable, 0 undeclared, '
                  '0 not-carried, 0 unnoted, 0 stale (9 rows) -> out.tsv')
         self.assertTrue(checks.metrics('linkmap', '', clean)[1])
         self.assertFalse(checks.metrics('linkmap', '', clean.replace('0 stale', '1 stale'))[1])
-        learn = ('linkmap-learnable: 5 ok, 2 accident-only, 0 unpaired, 0 lost, '
-                 '0 dead-addtopic (7 English-learnable topics) -> out.tsv')
+        learn = ('linkmap-learnable: 5 ok, 0 unpaired, 0 lost, '
+                 '0 dead-addtopic (5 English-learnable topics) -> out.tsv')
         self.assertTrue(checks.metrics('linkmap-learnable', '', learn)[1])
         self.assertFalse(checks.metrics('linkmap-learnable', '',
                                         learn.replace('0 lost', '1 lost'))[1])

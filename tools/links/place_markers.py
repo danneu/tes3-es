@@ -278,6 +278,44 @@ def append_rows(path: Path, rows: Mapping[str, str], note: str) -> None:
         stream.write('\n'.join(lines) + '\n')
 
 
+def settle_rows(layout: Layout, layer: str, wanted: Mapping[str, str]
+                ) -> tuple[dict[str, str], dict[str, set[int]], list[str]]:
+    """(the `.top` rows the layer's table must gain, the lines of its
+    descendants' tables those rows make redundant, the conflicts) for the
+    rows a placement needs. `phrase_forms.layer_rows` refuses a phrase twice
+    along an ancestry, so a row an ancestor holds with the same target is
+    reused, and a descendant's identical row is deleted once the layer
+    holds it; either row naming another target is a conflict, and nothing
+    is written (Codex, C7 rulings)."""
+    from tools.links import phrase_forms
+    held = {row.phrase: row for row in phrase_forms.layer_rows(layer)}
+    conflicts = [f'{key!r} needs {target!r}, but {held[key].where()} maps it to '
+                 f'{held[key].topic!r}' for key, target in sorted(wanted.items())
+                 if key in held and engine_fold(held[key].topic) != engine_fold(target)]
+    new_rows = {key: target for key, target in wanted.items() if key not in held}
+    below: dict[str, set[int]] = collections.defaultdict(set)
+    for item in layout.ordered():
+        if item.id == layer or layer not in {a.id for a in layout.ancestry(item.id)} \
+                or not layout.has(item.id, 'phrase-forms'):
+            continue
+        for row in phrase_forms.read(str(layout.place(item.id, 'phrase-forms'))):
+            if row.phrase not in new_rows:
+                continue
+            if engine_fold(row.topic) != engine_fold(new_rows[row.phrase]):
+                conflicts.append(f'{row.phrase!r} needs {new_rows[row.phrase]!r} in {layer}, '
+                                 f'but {row.where()} maps it to {row.topic!r}')
+            else:
+                below[row.path].add(row.line)
+    return new_rows, dict(below), conflicts
+
+
+def drop_lines(path: str, numbers: set[int]) -> None:
+    """Delete the given 1-based lines of a table."""
+    lines = Path(path).read_text(encoding='utf-8').split('\n')
+    Path(path).write_text('\n'.join(line for n, line in enumerate(lines, 1)
+                                    if n not in numbers), encoding='utf-8')
+
+
 # How one text's links are placed: `place` (display-neutral) or
 # `place_all` (`--flip`), its tables bound.
 Placing = Callable[[str, Sequence[expected.Row]], Placed]
@@ -399,14 +437,19 @@ def run(layout: Layout, layer: str, context: str, dry_run: bool, flip: bool = Fa
         print(f'place markers: {done}', file=sys.stderr)
         return 1
     texts, writes = done
-    existing = {row.phrase for row in phrase_forms.layer_rows(layer)}
-    new_rows = {k: v for k, v in total.rows.items() if k not in existing}
+    new_rows, below, conflicts = settle_rows(layout, layer, total.rows)
+    if conflicts:
+        for conflict in conflicts:
+            print(f'place markers: {conflict}', file=sys.stderr)
+        return 1
     if not dry_run:
         for write in writes.values():
             write()
         if new_rows:
             append_rows(layout.place(layer, 'phrase-forms'), new_rows,
                         "registry form (the root layer's link-forms.tsv)")
+        for path, lines in below.items():
+            drop_lines(path, lines)
     print(f'place markers {layer} {context}: {total.markers} markers in {texts} texts '
           f'({len(writes)} files){" (dry run)" if dry_run else ""}; skipped: '
           + (', '.join(f'{n} {why}' for why, n in total.skipped.most_common()) or 'none')

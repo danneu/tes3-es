@@ -215,7 +215,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿No me diste ya una espada larga de plata? Solo lee la inscripción del santuario y vete. Me cansa tu presencia mortal.",
+    "text": "¿No me diste ya una @espada larga de plata#? Solo lee la inscripción del santuario y vete. Me cansa tu presencia mortal.",
     "filters": [
       {
         "index": 3,
@@ -251,7 +251,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Vienes de peregrinaje? Supongo que esa espada larga de plata es para mí.",
+    "text": "¿Vienes de peregrinaje? Supongo que esa @espada larga de plata# es para mí.",
     "filters": [
       {
         "index": 0,
@@ -323,7 +323,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Vienes de peregrinaje? ¿Traes una espada larga de plata para mí?",
+    "text": "¿Vienes de peregrinaje? ¿Traes una @espada larga de plata# para mí?",
     "filters": [],
     "script_text": ""
   },
@@ -383,7 +383,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Soy Vistha-Kai, @alcaide# del Corprusarium. Estoy aquí para advertirte: no hagas daño a los reclusos. Si vienes a @saquear la mazmorra#, debes @resistir sus ataques# y probar suerte conmigo, su @alcaide# y protector.",
+    "text": "Soy Vistha-Kai, @alcaide# del @Corprusarium#. Estoy aquí para advertirte: no hagas daño a los reclusos. Si vienes a @saquear la mazmorra#, debes @resistir sus ataques# y probar suerte conmigo, su @alcaide# y protector.",
     "filters": [
       {
         "index": 0,
@@ -430,7 +430,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertido. No hagas daño a los reclusos del Corprusarium. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
+    "text": "Quedas advertido. No hagas daño a los reclusos del @Corprusarium#. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -477,7 +477,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertida. No hagas daño a los reclusos del Corprusarium. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
+    "text": "Quedas advertida. No hagas daño a los reclusos del @Corprusarium#. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -1026,7 +1026,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bueno, ya estamos bastante cerca. Gracias por tu ayuda. Supongo que es justo que te dé tu gratificación. Toma, quédatelas. Aunque me duela desprenderme de ellas, ahora las botas de velocidad cegadora son tuyas.",
+    "text": "Bueno, ya estamos bastante cerca. Gracias por tu ayuda. Supongo que es justo que te dé tu gratificación. Toma, quédatelas. Aunque me duela desprenderme de ellas, ahora las @botas de velocidad cegadora# son tuyas.",
     "filters": [
       {
         "index": 0,
@@ -1408,7 +1408,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ah, ¿esas son mis ropas nuevas? Las he esperado con tanta paciencia...",
+    "text": "Ah, ¿esas son mis @ropas nuevas#? Las he esperado con tanta paciencia...",
     "filters": [
       {
         "index": 0,
@@ -2506,7 +2506,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Ahhhh... ¡me has quitado este @encantamiento# con tu hechizo de curar enfermedad!",
+    "text": "Ahhhh... ¡me has quitado este @encantamiento# con tu @hechizo de curar enfermedad#!",
     "filters": [
       {
         "index": 0,
@@ -3264,7 +3264,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No voy a pagar esas deudas de reparación de armadura.",
+    "text": "No voy a pagar esas @deudas de reparación de armadura#.",
     "filters": [
       {
         "index": 3,
@@ -4168,7 +4168,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Y quién eres tú? ¿Eres de la Legión Imperial? Los @ordenanzas# me andan buscando. Hice algo terrible. ¿Puedes...? ¡Cuidado! ¡Detrás de ti!",
+    "text": "¿Y quién eres tú? ¿Eres de la @Legión Imperial#? Los @ordenanzas# me andan buscando. Hice algo terrible. ¿Puedes...? ¡Cuidado! ¡Detrás de ti!",
     "filters": [],
     "script_text": "Journal IL_ProtectEntius 40\r\n\"Ordinator Wander_ILPE_1\"->enable\r\n\"Ordinator Wander_ILPE_2\"->enable\r\nStartCombat \"Ordinator Wander_ILPE_1\"\r\nGoodbye"
   },
@@ -4586,7 +4586,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estoy preocupada. ¿Por qué no has cumplido aún las profecías del Nerevarine? ¿Has hecho algo mal? ¿Has olvidado tu destino? He oído que el líder del @Templo#, un hombre llamado Tholer Saryoni, está desesperado y pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Por favor. Si hay algún problema, ve a ver a Saryoni. Quizá todavía haya esperanza.",
+    "text": "Estoy preocupada. ¿Por qué no has cumplido aún las profecías del @Nerevarine#? ¿Has hecho algo mal? ¿Has olvidado tu destino? He oído que el líder del @Templo#, un hombre llamado Tholer Saryoni, está desesperado y pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Por favor. Si hay algún problema, ve a ver a Saryoni. Quizá todavía haya esperanza.",
     "filters": [
       {
         "index": 0,
@@ -4655,7 +4655,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Por qué no has cumplido aún las profecías del Nerevarine? ¿Pasa algo? El archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, ha pedido que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Por favor. Si hay algún problema, ve a ver a Saryoni. Quizá todavía haya esperanza.",
+    "text": "¿Por qué no has cumplido aún las profecías del @Nerevarine#? ¿Pasa algo? El archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, ha pedido que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Por favor. Si hay algún problema, ve a ver a Saryoni. Quizá todavía haya esperanza.",
     "filters": [
       {
         "index": 0,
@@ -4724,7 +4724,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estamos preocupados. ¿Por qué no has cumplido aún las profecías del Nerevarine? ¿Has hecho algo mal? ¿Has olvidado tu destino? Hemos oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está desesperado y que pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Por favor. Si hay algún problema, ve a ver a Saryoni. Quizá todavía haya esperanza.",
+    "text": "Estamos preocupados. ¿Por qué no has cumplido aún las profecías del @Nerevarine#? ¿Has hecho algo mal? ¿Has olvidado tu destino? Hemos oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está desesperado y que pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Por favor. Si hay algún problema, ve a ver a Saryoni. Quizá todavía haya esperanza.",
     "filters": [
       {
         "index": 0,
@@ -4793,7 +4793,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estoy sorprendido. Y algo decepcionado. Creí que eras el Nerevarine, ¿no? ¿Por qué no has cumplido las profecías? ¿Pasa algo? ¿Hiciste algo que no debías? He oído rumores de que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está desesperado y que pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Si hay algún problema, quizá deberías ir a hablar con Saryoni.",
+    "text": "Estoy sorprendido. Y algo decepcionado. Creí que eras el @Nerevarine#, ¿no? ¿Por qué no has cumplido las profecías? ¿Pasa algo? ¿Hiciste algo que no debías? He oído rumores de que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está desesperado y que pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Si hay algún problema, quizá deberías ir a hablar con Saryoni.",
     "filters": [
       {
         "index": 0,
@@ -4873,7 +4873,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estoy sorprendido. Y algo decepcionado. Creí que eras la Nerevarine, ¿no? ¿Por qué no has cumplido las profecías? ¿Pasa algo? ¿Hiciste algo que no debías? He oído rumores de que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está desesperado y que pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Si hay algún problema, quizá deberías ir a hablar con Saryoni.",
+    "text": "Estoy sorprendido. Y algo decepcionado. Creí que eras la @Nerevarine#, ¿no? ¿Por qué no has cumplido las profecías? ¿Pasa algo? ¿Hiciste algo que no debías? He oído rumores de que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está desesperado y que pide que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Si hay algún problema, quizá deberías ir a hablar con Saryoni.",
     "filters": [
       {
         "index": 0,
@@ -4953,7 +4953,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bueno. Si eres el Nerevarine, ¿por qué no has cumplido las profecías? Seguro que no se te ha olvidado. No habrás hecho ninguna tontería, ¿verdad? No tienes por qué ser tímido, bomboncito. He oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está MUY alterado y que espera que vayas a hablar con él a la @Gran Catedral# aquí en la Ciudad de @Vivec#. Quizá sería buena idea. ¿No crees?",
+    "text": "Bueno. Si eres el @Nerevarine#, ¿por qué no has cumplido las profecías? Seguro que no se te ha olvidado. No habrás hecho ninguna tontería, ¿verdad? No tienes por qué ser tímido, bomboncito. He oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está MUY alterado y que espera que vayas a hablar con él a la @Gran Catedral# aquí en la Ciudad de @Vivec#. Quizá sería buena idea. ¿No crees?",
     "filters": [
       {
         "index": 0,
@@ -5033,7 +5033,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bueno. Si eres la Nerevarine, ¿por qué no has cumplido las profecías? Seguro que no se te ha olvidado. No habrás hecho ninguna tontería, ¿verdad? No tienes por qué ser tímida, bomboncito. He oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está MUY alterado y que espera que vayas a hablar con él a la @Gran Catedral# aquí en la Ciudad de @Vivec#. Quizá sería buena idea. ¿No crees?",
+    "text": "Bueno. Si eres la @Nerevarine#, ¿por qué no has cumplido las profecías? Seguro que no se te ha olvidado. No habrás hecho ninguna tontería, ¿verdad? No tienes por qué ser tímida, bomboncito. He oído que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, está MUY alterado y que espera que vayas a hablar con él a la @Gran Catedral# aquí en la Ciudad de @Vivec#. Quizá sería buena idea. ¿No crees?",
     "filters": [
       {
         "index": 0,
@@ -5113,7 +5113,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No pretendo meterme en tus asuntos. Pero, si eres el Nerevarine, como dicen, ¿por qué no has cumplido las profecías Nerevarine? La gente está aterrada con estos disturbios de la Sexta Casa. No te habrás metido en algún lío, ¿verdad? Un contacto discreto me dice que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, se está desesperando y que espera que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Quizá sea lo mejor.",
+    "text": "No pretendo meterme en tus asuntos. Pero, si eres el @Nerevarine#, como dicen, ¿por qué no has cumplido las profecías Nerevarine? La gente está aterrada con estos disturbios de la Sexta Casa. No te habrás metido en algún lío, ¿verdad? Un contacto discreto me dice que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, se está desesperando y que espera que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Quizá sea lo mejor.",
     "filters": [
       {
         "index": 0,
@@ -5193,7 +5193,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No pretendo meterme en tus asuntos. Pero, si eres la Nerevarine, como dicen, ¿por qué no has cumplido las profecías Nerevarine? La gente está aterrada con estos disturbios de la Sexta Casa. No te habrás metido en algún lío, ¿verdad? Un contacto discreto me dice que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, se está desesperando y que espera que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Quizá sea lo mejor.",
+    "text": "No pretendo meterme en tus asuntos. Pero, si eres la @Nerevarine#, como dicen, ¿por qué no has cumplido las profecías Nerevarine? La gente está aterrada con estos disturbios de la Sexta Casa. No te habrás metido en algún lío, ¿verdad? Un contacto discreto me dice que el archicanónigo Tholer Saryoni, el sumo sacerdote del @Templo#, se está desesperando y que espera que vayas a hablar con él a la @Gran Catedral# de la Ciudad de @Vivec#. Quizá sea lo mejor.",
     "filters": [
       {
         "index": 0,
@@ -5596,7 +5596,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He aprendido todo lo que podía del \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\". Ahora, si sigues dispuesto, trataré de restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "text": "He aprendido todo lo que podía del \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\". Ahora, si sigues dispuesto, trataré de restablecer los @encantamientos creadores de mitos# del Guardamano Espectral.",
     "filters": [
       {
         "index": 0,
@@ -5654,7 +5654,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "He aprendido todo lo que podía del \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\". Ahora, si sigues dispuesta, trataré de restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "text": "He aprendido todo lo que podía del \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\". Ahora, si sigues dispuesta, trataré de restablecer los @encantamientos creadores de mitos# del Guardamano Espectral.",
     "filters": [
       {
         "index": 0,
@@ -5712,7 +5712,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Paciencia. Cuando haya tenido tiempo suficiente para revisar el \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\", trataré de restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "text": "Paciencia. Cuando haya tenido tiempo suficiente para revisar el \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\", trataré de restablecer los @encantamientos creadores de mitos# del Guardamano Espectral.",
     "filters": [
       {
         "index": 0,
@@ -5759,7 +5759,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Si de veras me trajiste el \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\", puedo al menos intentar restablecer los encantamientos creadores de mitos del Guardamano Espectral.",
+    "text": "Si de veras me trajiste el \"@Libro de planos de Kagrenac#\" y los \"@Diarios de Kagrenac#\", puedo al menos intentar restablecer los @encantamientos creadores de mitos# del Guardamano Espectral.",
     "filters": [
       {
         "index": 0,
@@ -5795,7 +5795,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "No tengo nada. Vete. Déjame en paz... pero... espera. ¿Qué es eso que llevas ahí? ¿Es lo que creo que es? ¿Ese artefacto dwemer único que traes?",
+    "text": "No tengo nada. Vete. Déjame en paz... pero... espera. ¿Qué es eso que llevas ahí? ¿Es lo que creo que es? ¿Ese @artefacto dwemer único# que traes?",
     "filters": [
       {
         "index": 0,
@@ -7992,7 +7992,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, iremos juntos a Ald Daedroth, donde veremos si lograste @hacerlo seguro# para los Ahemmusa. Te acompañaré hasta que estemos ante la gran estatua, y allí seguiremos hablando.",
+    "text": "Sí, iremos juntos a @Ald Daedroth#, donde veremos si lograste @hacerlo seguro# para los Ahemmusa. Te @acompañaré# hasta que estemos ante la gran estatua, y allí seguiremos hablando.",
     "filters": [
       {
         "index": 0,
@@ -8050,7 +8050,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Sí, iremos juntas a Ald Daedroth, donde veremos si lograste @hacerlo seguro# para los Ahemmusa. Te acompañaré hasta que estemos ante la gran estatua, y allí seguiremos hablando.",
+    "text": "Sí, iremos juntas a @Ald Daedroth#, donde veremos si lograste @hacerlo seguro# para los Ahemmusa. Te @acompañaré# hasta que estemos ante la gran estatua, y allí seguiremos hablando.",
     "filters": [
       {
         "index": 0,
@@ -8144,7 +8144,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lo siento, pero la doctrina del Templo sobre el Nerevarine es clara. Las profecías Nerevarine son supersticiones perversas, basadas en mentiras y engaños. E incluso si las profecías fueran auténticas, ahora que has matado a uno de los jefes de las tribus ashlander ya no hay forma de que esas tribus te acepten como el Nerevarine de la profecía. Me temo que no tenemos nada que discutir.",
+    "text": "Lo siento, pero la @doctrina del Templo# sobre el @Nerevarine# es clara. Las profecías Nerevarine son supersticiones perversas, basadas en mentiras y engaños. E incluso si las profecías fueran auténticas, ahora que has matado a uno de los jefes de las tribus ashlander ya no hay forma de que esas tribus te acepten como el @Nerevarine# de la profecía. Me temo que no tenemos nada que discutir.",
     "filters": [
       {
         "index": 0,
@@ -8202,7 +8202,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lo siento, pero la doctrina del Templo sobre el Nerevarine es clara. Las profecías Nerevarine son supersticiones perversas, basadas en mentiras y engaños. E incluso si las profecías fueran auténticas, ahora que has matado a uno de los jefes de las tribus ashlander ya no hay forma de que esas tribus te acepten como la Nerevarine de la profecía. Me temo que no tenemos nada que discutir.",
+    "text": "Lo siento, pero la @doctrina del Templo# sobre el @Nerevarine# es clara. Las profecías Nerevarine son supersticiones perversas, basadas en mentiras y engaños. E incluso si las profecías fueran auténticas, ahora que has matado a uno de los jefes de las tribus ashlander ya no hay forma de que esas tribus te acepten como la @Nerevarine# de la profecía. Me temo que no tenemos nada que discutir.",
     "filters": [
       {
         "index": 0,
@@ -8260,7 +8260,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias por venir, %PCName. Conoces la doctrina del Templo sobre el Nerevarine. Quizá sea hora de cambiar esa doctrina.",
+    "text": "Gracias por venir, %PCName. Conoces la @doctrina del Templo# sobre el @Nerevarine#. Quizá sea hora de cambiar esa doctrina.",
     "filters": [
       {
         "index": 0,
@@ -8329,7 +8329,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estamos aquí para discutir la doctrina del Templo sobre el Nerevarine, %PCName.",
+    "text": "Estamos aquí para discutir la @doctrina del Templo# sobre el @Nerevarine#, %PCName.",
     "filters": [
       {
         "index": 0,
@@ -8387,7 +8387,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Gracias por venir, %PCName. Conoces la doctrina del Templo sobre el Nerevarine. Quizá sea hora de cambiar esa doctrina.",
+    "text": "Gracias por venir, %PCName. Conoces la @doctrina del Templo# sobre el @Nerevarine#. Quizá sea hora de cambiar esa doctrina.",
     "filters": [
       {
         "index": 0,
@@ -8456,7 +8456,7 @@
     "speaker_cell": "",
     "player_faction": "Temple",
     "sound_path": "",
-    "text": "¿Ya encontraste la cota de malla de ébano?",
+    "text": "¿Ya encontraste la @cota de malla de ébano#?",
     "filters": [
       {
         "index": 3,
@@ -8550,7 +8550,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Lo siento, pero la doctrina del Templo sobre el Nerevarine es clara. Me temo que no tenemos nada que discutir.",
+    "text": "Lo siento, pero la @doctrina del Templo# sobre el @Nerevarine# es clara. Me temo que no tenemos nada que discutir.",
     "filters": [
       {
         "index": 0,
@@ -8655,7 +8655,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La fe todo lo conquista, Nerevarine. Benditos sean tu aliento y tu sangre.",
+    "text": "La fe todo lo conquista, @Nerevarine#. Benditos sean tu aliento y tu sangre.",
     "filters": [
       {
         "index": 0,
@@ -8895,7 +8895,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vaya. Tú otra vez. ¿Qué te trae a visitar a Yagrum Bagarn, maestro artesano y Último enano vivo?",
+    "text": "Vaya. Tú otra vez. ¿Qué te trae a visitar a Yagrum Bagarn, maestro artesano y @Último enano vivo#?",
     "filters": [
       {
         "index": 0,
@@ -8942,7 +8942,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vaya. Tú otra vez. ¿Qué te trae a visitar a Yagrum Bagarn, maestro artesano y Último enano vivo?",
+    "text": "Vaya. Tú otra vez. ¿Qué te trae a visitar a Yagrum Bagarn, maestro artesano y @Último enano vivo#?",
     "filters": [
       {
         "index": 0,
@@ -8989,7 +8989,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Estás aquí por las botas dwemer. Dile a mi cortés guardián que he hecho lo que he podido. Solo un artífice de la magia dwemer podría haber hecho tanto. Pero solo idiotas podrían haber creado estas botas. Deshonra a @mi raza# que nos juzguen por las obras de esos torpes faltos de ingenio.",
+    "text": "Estás aquí por las @botas dwemer#. Dile a mi @cortés guardián# que he hecho lo que he podido. Solo un artífice de la magia dwemer podría haber hecho tanto. Pero solo idiotas podrían haber creado estas botas. Deshonra a @mi raza# que nos juzguen por las obras de esos torpes faltos de ingenio.",
     "filters": [
       {
         "index": 0,
@@ -9036,7 +9036,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Tengo las botas dwemer de Lord Fyr. Por eso estás aquí, ¿verdad?",
+    "text": "Tengo las @botas dwemer# de Lord Fyr. Por eso estás aquí, ¿verdad?",
     "filters": [
       {
         "index": 0,
@@ -10006,7 +10006,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Un regalo? ¿Para mí? ¡Qué considerado! Y astuto. Supongo que sabes que soy un coleccionista y que un obsequio así no puede menos que complacerme. Te felicito por tus dotes diplomáticas. Entonces, ¿por qué has intentado adularme? ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes la enfermedad divina? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
+    "text": "¿Un regalo? ¿Para mí? ¡Qué considerado! Y astuto. Supongo que sabes que soy un coleccionista y que un obsequio así no puede menos que complacerme. Te felicito por tus dotes diplomáticas. Entonces, ¿por qué has intentado adularme? ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes @la enfermedad divina#? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
     "filters": [
       {
         "index": 0,
@@ -10064,7 +10064,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Un regalo? ¿Para mí? ¡Qué considerada! Y astuta. Supongo que sabes que soy un coleccionista y que un obsequio así no puede menos que complacerme. Te felicito por tus dotes diplomáticas. Entonces, ¿por qué has intentado adularme? ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes la enfermedad divina? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
+    "text": "¿Un regalo? ¿Para mí? ¡Qué considerada! Y astuta. Supongo que sabes que soy un coleccionista y que un obsequio así no puede menos que complacerme. Te felicito por tus dotes diplomáticas. Entonces, ¿por qué has intentado adularme? ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes @la enfermedad divina#? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
     "filters": [
       {
         "index": 0,
@@ -10169,7 +10169,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Oye. Lo que tienes ahí es una pieza dwemer interesante. ¿Qué puedes contarme de ella?",
+    "text": "Oye. Lo que tienes ahí es una @pieza dwemer# interesante. ¿Qué puedes contarme de ella?",
     "filters": [
       {
         "index": 0,
@@ -10440,7 +10440,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Vaya! ¡Qué placer! ¡Un visitante! ¡Una distracción entretenida! ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes la enfermedad divina? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
+    "text": "¡Vaya! ¡Qué placer! ¡Un visitante! ¡Una distracción entretenida! ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes @la enfermedad divina#? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
     "filters": [
       {
         "index": 0,
@@ -10487,7 +10487,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Vaya! ¡Qué placer! ¡Una visitante! ¡Una distracción entretenida! ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes la enfermedad divina? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
+    "text": "¡Vaya! ¡Qué placer! ¡Una visitante! ¡Una distracción entretenida! ¿Vienes a consultar al gran @Divayth Fyr#? ¿Tienes @la enfermedad divina#? ¿Quieres @saquear la mazmorra#? ¿O comerte con los ojos a mis @hijas#?",
     "filters": [
       {
         "index": 0,
@@ -10534,7 +10534,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Tú otra vez? ¡Qué sorpresa y qué placer! ¿No tuvimos ya una charla satisfactoria? ¿Algo más que quieras saber de la enfermedad divina? ¿Ansioso por @saquear la mazmorra#? ¿Tienes preguntas sobre mis @hijas#?",
+    "text": "¿Tú otra vez? ¡Qué sorpresa y qué placer! ¿No tuvimos ya una charla satisfactoria? ¿Algo más que quieras saber de @la enfermedad divina#? ¿Ansioso por @saquear la mazmorra#? ¿Tienes preguntas sobre mis @hijas#?",
     "filters": [
       {
         "index": 0,
@@ -10570,7 +10570,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Tú otra vez? ¡Qué sorpresa y qué placer! ¿No tuvimos ya una charla satisfactoria? ¿Algo más que quieras saber de la enfermedad divina? ¿Ansiosa por @saquear la mazmorra#? ¿Tienes preguntas sobre mis @hijas#?",
+    "text": "¿Tú otra vez? ¡Qué sorpresa y qué placer! ¿No tuvimos ya una charla satisfactoria? ¿Algo más que quieras saber de @la enfermedad divina#? ¿Ansiosa por @saquear la mazmorra#? ¿Tienes preguntas sobre mis @hijas#?",
     "filters": [
       {
         "index": 0,
@@ -12170,7 +12170,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Soy Vistha-Kai, @alcaide# del Corprusarium. Y has matado a uno de los reclusos que he jurado proteger. Prepárate para recibir tu justo castigo.",
+    "text": "Soy Vistha-Kai, @alcaide# del @Corprusarium#. Y has matado a uno de los reclusos que he jurado proteger. Prepárate para recibir tu justo castigo.",
     "filters": [
       {
         "index": 0,
@@ -12206,7 +12206,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Soy Vistha-Kai, @alcaide# del Corprusarium. Estoy aquí para advertirte: no hagas daño a los reclusos. Si vienes a @saquear la mazmorra#, debes @resistir sus ataques# y probar suerte conmigo, su @alcaide# y protector.",
+    "text": "Soy Vistha-Kai, @alcaide# del @Corprusarium#. Estoy aquí para advertirte: no hagas daño a los reclusos. Si vienes a @saquear la mazmorra#, debes @resistir sus ataques# y probar suerte conmigo, su @alcaide# y protector.",
     "filters": [
       {
         "index": 0,
@@ -12253,7 +12253,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Soy Vistha-Kai, @alcaide# del Corprusarium. Estoy aquí para advertirte: no hagas daño a los reclusos. Si vienes a @saquear la mazmorra#, debes @resistir sus ataques# y probar suerte conmigo, su @alcaide# y protector.",
+    "text": "Soy Vistha-Kai, @alcaide# del @Corprusarium#. Estoy aquí para advertirte: no hagas daño a los reclusos. Si vienes a @saquear la mazmorra#, debes @resistir sus ataques# y probar suerte conmigo, su @alcaide# y protector.",
     "filters": [
       {
         "index": 0,
@@ -12289,7 +12289,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertido. No hagas daño a los reclusos del Corprusarium. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
+    "text": "Quedas advertido. No hagas daño a los reclusos del @Corprusarium#. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -12336,7 +12336,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertida. No hagas daño a los reclusos del Corprusarium. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
+    "text": "Quedas advertida. No hagas daño a los reclusos del @Corprusarium#. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -12383,7 +12383,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertido. No hagas daño a los reclusos del Corprusarium. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
+    "text": "Quedas advertido. No hagas daño a los reclusos del @Corprusarium#. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -12419,7 +12419,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Quedas advertida. No hagas daño a los reclusos del Corprusarium. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
+    "text": "Quedas advertida. No hagas daño a los reclusos del @Corprusarium#. Si planeas @saquear la mazmorra#, debes @resistir sus ataques#, y los míos.",
     "filters": [
       {
         "index": 0,
@@ -12455,7 +12455,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Supongo que quieres hablar con @Divayth Fyr#, ¿no? ¿Tienes la enfermedad de corprus? ¿O pensabas @saquear la mazmorra#?",
+    "text": "Supongo que quieres hablar con @Divayth Fyr#, ¿no? ¿Tienes la @enfermedad de corprus#? ¿O pensabas @saquear la mazmorra#?",
     "filters": [
       {
         "index": 0,
@@ -12515,7 +12515,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Has venido a @saquear la mazmorra#? ¿O tienes la enfermedad de corprus? ¿O viniste a ver a @Divayth Fyr#? Soy Beyte Fyr. Soy la esposa de Divayth Fyr. Una de ellas. Más o menos.",
+    "text": "¿Has venido a @saquear la mazmorra#? ¿O tienes la @enfermedad de corprus#? ¿O viniste a ver a @Divayth Fyr#? Soy Beyte Fyr. Soy la @esposa de Divayth Fyr#. Una de ellas. Más o menos.",
     "filters": [
       {
         "index": 0,
@@ -12551,7 +12551,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Vienes a @saquear la mazmorra#? ¿Tienes la enfermedad de corprus? ¿Querías hablar con @Divayth Fyr#?",
+    "text": "¿Vienes a @saquear la mazmorra#? ¿Tienes la @enfermedad de corprus#? ¿Querías hablar con @Divayth Fyr#?",
     "filters": [],
     "script_text": ";Beyte Fyr"
   },
@@ -12575,7 +12575,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me llamo Delte Fyr. ¿Querías ver a @Divayth Fyr#? ¿Tienes la enfermedad de corprus? ¿O eres otro héroe andante que viene a @saquear la mazmorra#?",
+    "text": "Me llamo Delte Fyr. ¿Querías ver a @Divayth Fyr#? ¿Tienes la @enfermedad de corprus#? ¿O eres otro héroe andante que viene a @saquear la mazmorra#?",
     "filters": [
       {
         "index": 0,
@@ -12622,7 +12622,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Me llamo Delte Fyr. ¿Querías ver a @Divayth Fyr#? ¿Tienes la enfermedad de corprus? ¿O eres otra heroína andante que viene a @saquear la mazmorra#?",
+    "text": "Me llamo Delte Fyr. ¿Querías ver a @Divayth Fyr#? ¿Tienes la @enfermedad de corprus#? ¿O eres otra heroína andante que viene a @saquear la mazmorra#?",
     "filters": [
       {
         "index": 0,
@@ -12669,7 +12669,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Si tienes la enfermedad de corprus, lo que necesitas es el Corprusarium. ¿O es a @Divayth Fyr# a quien buscas?",
+    "text": "Si tienes la @enfermedad de corprus#, lo que necesitas es el @Corprusarium#. ¿O es a @Divayth Fyr# a quien buscas?",
     "filters": [],
     "script_text": ";Delte Fyr"
   },
@@ -12693,7 +12693,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres nuevo por aquí, ¿verdad? Me llamo Uupse. Uupse Fyr. Cuido a las víctimas de corprus en el Corprusarium.",
+    "text": "Eres nuevo por aquí, ¿verdad? Me llamo Uupse. Uupse Fyr. Cuido a las @víctimas de corprus# en el @Corprusarium#.",
     "filters": [
       {
         "index": 0,
@@ -12740,7 +12740,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Eres nueva por aquí, ¿verdad? Me llamo Uupse. Uupse Fyr. Cuido a las víctimas de corprus en el Corprusarium.",
+    "text": "Eres nueva por aquí, ¿verdad? Me llamo Uupse. Uupse Fyr. Cuido a las @víctimas de corprus# en el @Corprusarium#.",
     "filters": [
       {
         "index": 0,
@@ -12787,7 +12787,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Veo que encontraste un tambor de piel de guar.",
+    "text": "Veo que encontraste un @tambor de piel de guar#.",
     "filters": [
       {
         "index": 0,
@@ -13082,7 +13082,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La plaga ha desaparecido y @hemos sobrevivido#. Ahora debemos dedicarnos a reconstruir el Templo. Y tú debes dedicarte a tus responsabilidades como protector de Morrowind.",
+    "text": "La plaga ha desaparecido y @hemos sobrevivido#. Ahora debemos dedicarnos a @reconstruir el Templo#. Y tú debes dedicarte a tus responsabilidades como @protector de Morrowind#.",
     "filters": [
       {
         "index": 0,
@@ -13129,7 +13129,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La plaga ha desaparecido y @hemos sobrevivido#. Ahora debemos dedicarnos a reconstruir el Templo. Y tú debes dedicarte a tus responsabilidades como @protectora de Morrowind#.",
+    "text": "La plaga ha desaparecido y @hemos sobrevivido#. Ahora debemos dedicarnos a @reconstruir el Templo#. Y tú debes dedicarte a tus responsabilidades como @protectora de Morrowind#.",
     "filters": [
       {
         "index": 0,
@@ -13932,7 +13932,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "[susurrando] No. ¿No leíste la nota? Hasta que las tres Casas te nombren adalid y las cuatro tribus te nombren Nerevarine, no tiene sentido discutir tus pretensiones. Ahora... vete antes de que alguien nos vea hablando.",
+    "text": "[susurrando] No. ¿No leíste la nota? Hasta que las tres Casas te nombren adalid y las cuatro tribus te nombren @Nerevarine#, no tiene sentido discutir tus pretensiones. Ahora... vete antes de que alguien nos vea hablando.",
     "filters": [
       {
         "index": 0,
@@ -15402,7 +15402,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Vaya, vaya, vaya. ¿Qué tenemos aquí? ¿Traes tu @invitación#? ¿Eres una @Jugadora del Juego#? ¿O una de las @Piezas del Juego#? ¿O una humilde Espectadora?",
+    "text": "Vaya, vaya, vaya. ¿Qué tenemos aquí? ¿Traes tu @invitación#? ¿Eres una @Jugadora del Juego#? ¿O una de las @Piezas del Juego#? ¿O una humilde @Espectadora#?",
     "filters": [
       {
         "index": 0,
@@ -17436,7 +17436,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenido, Encarnado, @Luna-y-Estrella# Renacido, @adalid#, Nerevarine, Doliente de la @Tribu no llorada#, redentor de los @falsos dioses#. Soy @Estrella de la Cumbre#. @No era yo#. Pero aguardo esperanzada. Pregunta y te responderé, si la @sabiduría me guía#.",
+    "text": "Bienvenido, Encarnado, @Luna-y-Estrella# Renacido, @adalid#, @Nerevarine#, Doliente de la @Tribu no llorada#, redentor de los @falsos dioses#. Soy @Estrella de la Cumbre#. @No era yo#. Pero aguardo esperanzada. Pregunta y te responderé, si la @sabiduría me guía#.",
     "filters": [
       {
         "index": 0,
@@ -17494,7 +17494,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Bienvenida, Encarnada, @Luna-y-Estrella# Renacida, @adalid#, Nerevarine, Doliente de la @Tribu no llorada#, redentora de los @falsos dioses#. Soy @Estrella de la Cumbre#. @No era yo#. Pero aguardo esperanzada. Pregunta y te responderé, si la @sabiduría me guía#.",
+    "text": "Bienvenida, Encarnada, @Luna-y-Estrella# Renacida, @adalid#, @Nerevarine#, Doliente de la @Tribu no llorada#, redentora de los @falsos dioses#. Soy @Estrella de la Cumbre#. @No era yo#. Pero aguardo esperanzada. Pregunta y te responderé, si la @sabiduría me guía#.",
     "filters": [
       {
         "index": 0,
@@ -22538,7 +22538,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "%PCName. ¿Héroe bendecido por las estrellas? ¿O el Peón de los daedra? Solo hay una forma de averiguarlo. Si te atreves.",
+    "text": "%PCName. ¿Héroe bendecido por las estrellas? ¿O el @Peón de los daedra#? Solo hay una forma de averiguarlo. Si te atreves.",
     "filters": [
       {
         "index": 0,
@@ -22585,7 +22585,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "%PCName. ¿Heroína bendecida por las estrellas? ¿O el Peón de los daedra? Solo hay una forma de averiguarlo. Si te atreves.",
+    "text": "%PCName. ¿Heroína bendecida por las estrellas? ¿O el @Peón de los daedra#? Solo hay una forma de averiguarlo. Si te atreves.",
     "filters": [
       {
         "index": 0,
@@ -22656,7 +22656,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Mira! ¡Es el @Necio de Azura#! Mírate nada más. Nada en ti es real. Solo una patética marioneta de la profecía. ¿Y crees que puedes confiar en los señores daedra?",
+    "text": "¡Mira! ¡Es el @Necio de Azura#! Mírate nada más. Nada en ti es real. Solo una patética marioneta de la profecía. ¿Y crees que puedes confiar en los @señores daedra#?",
     "filters": [
       {
         "index": 0,
@@ -22705,7 +22705,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¡Mira! ¡Es la @Necia de Azura#! Mírate nada más. Nada en ti es real. Solo una patética marioneta de la profecía. ¿Y crees que puedes confiar en los señores daedra?",
+    "text": "¡Mira! ¡Es la @Necia de Azura#! Mírate nada más. Nada en ti es real. Solo una patética marioneta de la profecía. ¿Y crees que puedes confiar en los @señores daedra#?",
     "filters": [
       {
         "index": 0,
@@ -24572,7 +24572,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "La @Sexta Casa# te saluda, Lord Nerevar. O %PCName, como te haces llamar. Me conocen como Dagoth Gares, sacerdote del santuario Ilunibi y pastor de los sirvientes de la Sexta Casa. Mi señor, @Dagoth Ur#, me anunció tu llegada. Ojalá esta vez hubieras venido a honrar la @amistad del señor#, y no a traicionarla.",
+    "text": "La @Sexta Casa# te saluda, Lord Nerevar. O %PCName, como te haces llamar. Me conocen como Dagoth Gares, sacerdote del @santuario Ilunibi# y pastor de los @sirvientes de la Sexta Casa#. Mi señor, @Dagoth Ur#, me anunció tu llegada. Ojalá esta vez hubieras venido a honrar la @amistad del señor#, y no a traicionarla.",
     "filters": [
       {
         "index": 0,
@@ -24608,7 +24608,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Sí, Lord Nerevar? ¿Qué deseas preguntarme? ¿Quieres oír hablar de mi señor, @Dagoth Ur#? ¿O de la @Sexta Casa#, o de los sirvientes de la Sexta Casa?",
+    "text": "¿Sí, Lord Nerevar? ¿Qué deseas preguntarme? ¿Quieres oír hablar de mi señor, @Dagoth Ur#? ¿O de la @Sexta Casa#, o de los @sirvientes de la Sexta Casa#?",
     "filters": [],
     "script_text": ""
   },
@@ -25382,7 +25382,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "¿Vienes a unirte a la Legión Imperial?",
+    "text": "¿Vienes a @unirte a la Legión Imperial#?",
     "filters": [
       {
         "index": 0,

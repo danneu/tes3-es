@@ -19,7 +19,7 @@ import unittest
 from unittest import mock
 
 import mod_fixture as fx
-from fixture_layers import Declared, build, write
+from fixture_layers import Declared, build, build_plugins, write
 from tools import layout
 from tools.mods import generate, merge, pack
 from tools.mods.renames import Maps
@@ -93,6 +93,7 @@ class Chain(unittest.TestCase):
         core = tree.out('core') / f'{fx.PLUGIN_DIR}.esp'
         core.parent.mkdir(parents=True, exist_ok=True)
         core.write_bytes(b'x' * fx.CORE_SIZE)
+        build_plugins(tree, 'core')
         write(tree.place('td', 'topics'),
               '# master\tkind\ttopic_en\ttopic_es\tnote\n'
               f'{TD}\tTopic\ttd news\t{NEWS}\t\n')

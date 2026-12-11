@@ -139,7 +139,7 @@ class ExtractTest(BatchFixture):
         self.balmora()
         item = self.extract("g1")
         self.assertEqual(item["links"], {
-            "link": ["contrabando"], "accident": [["Vas", "vas"]],
+            "link": ["contrabando", "Vas"],
             "en": [["Balmora", "en-drop", "not a topic here"]]})
         self.assertEqual(item["protect"], ["Balmora"])
 
@@ -147,8 +147,7 @@ class ExtractTest(BatchFixture):
         self.split()
         self.assertEqual({r.id for r in self.seed()}, {"g1"})
         item = self.extract("g1f")
-        self.assertEqual(item["links"], {"link": ["contrabando"],
-                                         "accident": [["Vas", "vas"]], "en": []})
+        self.assertEqual(item["links"], {"link": ["contrabando", "Vas"], "en": []})
 
     def test_a_journal_entry_keeps_its_topic_ids_in_protect_and_has_no_links(self) -> None:
         self.journal()
@@ -189,11 +188,10 @@ class CtxTest(BatchFixture):
         output = self.ctx("g1")
         item = self.extract("g1")
         self.assertEqual(item["links"], {
-            "link": ["contrabando"], "accident": [["Vas", "vas"]],
+            "link": ["contrabando", "Vas"],
             "en": [["Balmora", "en-drop", "not a topic here"]]})
         self.assertEqual(self.section(output, "links"), [
-            "link contrabando", "accident Vas 'vas'",
-            "en-drop Balmora -- not a topic here"])
+            "link contrabando", "link Vas", "en-drop Balmora -- not a topic here"])
         self.assertEqual(self.section(output, "protect"), ["cell Balmora"])
         self.assertEqual(item["protect"], ["Balmora"])
 
@@ -201,7 +199,7 @@ class CtxTest(BatchFixture):
         self.split()
         self.seed()
         self.assertEqual(self.section(self.ctx("g1f"), "links"),
-                         ["link contrabando", "accident Vas 'vas'"])
+                         ["link contrabando", "link Vas"])
 
     def test_a_spoken_line_with_no_rows_says_so(self) -> None:
         self.greeting("g1", "Hello there.", "Hola, forastero.")
@@ -228,11 +226,12 @@ class ApplyTest(BatchFixture):
         self.greeting("g1", en, es)
         self.seed()
 
-    def test_a_rewording_that_keeps_the_link_passes_and_drops_the_vanished_accident(self) -> None:
+    def test_a_rewording_that_keeps_the_link_passes_and_drops_the_unprotected_one(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando, ya vas viendo.")
-        result, output = self.apply([self.item("g1", "Hay contrabando, ya verás.")])
+        result, output = self.apply([self.item("g1", "Hay contrabando, ya verás.",
+                                               unprotect=["Vas"])])
         self.assertEqual(result, 0, output)
-        self.assertIn("links.tsv: - accident g1 Vas \"vas\"", output)
+        self.assertIn("links.tsv: - link g1 Vas", output)
         self.assertEqual(self.text_of("g1"), "Hay contrabando, ya verás.")
         self.assertEqual(self.manifest_rows(), {("link", "g1", "contrabando", "", "")})
         self.spanish["Greeting 1"][1]["text"] = "Hay contrabando, ya verás."
@@ -255,21 +254,14 @@ class ApplyTest(BatchFixture):
         self.assertIn('undeclared g1 Vas "vas"', output)
         self.assertEqual(self.snapshot(), before)
 
-    def test_an_accident_through_a_new_word_refuses_the_batch(self) -> None:
-        self.seeded("Smuggling is everywhere.", "El contrabando, ya vas viendo.")
-        result, output = self.apply([self.item("g1", "El contrabando en la vasija.")])
-        self.assertEqual(result, 1, output)
-        self.assertIn('new-accident g1 Vas "vasija"', output)
-
     def test_links_new_declares_the_new_link_and_apply_writes_its_row(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando está aquí.")
         result, output = self.apply([self.item(
             "g1", "El contrabando, ya vas viendo.",
-            links_new={"accident": [["vas", "vas", "the verb"]],
-                       "link": []})])
+            links_new={"link": [["vas", "the verb"]]})])
         self.assertEqual(result, 0, output)
         self.assertEqual(self.manifest_rows(), {("link", "g1", "contrabando", "", ""),
-                                       ("accident", "g1", "Vas", "vas", "the verb")})
+                                                ("link", "g1", "Vas", "", "the verb")})
         self.spanish["Greeting 1"][1]["text"] = "El contrabando, ya vas viendo."
         self.assertEqual(self.check(), [])
 
@@ -286,9 +278,8 @@ class ApplyTest(BatchFixture):
         before = self.snapshot()
         result, output = self.apply([self.item(
             "g1", "Hay contrabando aquí.",
-            links_new={"accident": [["Vas", "vas"]], "link": ["Vas"]})])
+            links_new={"link": ["Vas"]})])
         self.assertEqual(result, 1, output)
-        self.assertIn('links_new declares accident g1 Vas "vas"', output)
         self.assertIn("unreachable g1 Vas", output)
         self.assertEqual(self.snapshot(), before)
 
@@ -336,43 +327,6 @@ class ApplyTest(BatchFixture):
         result, output = self.apply([self.item("g1f", "Nada, amiga, ya vas viendo.")])
         self.assertEqual(result, 1, output)
         self.assertIn("unreachable g1f contrabando", output)
-
-    def test_an_accident_the_sibling_still_uses_is_kept(self) -> None:
-        self.split()
-        self.seed()
-        result, output = self.apply([self.item("g1", "El contrabando, amigo, ya verás.")])
-        self.assertEqual(result, 0, output)
-        self.assertIn(("accident", "g1", "Vas", "vas", ""), self.manifest_rows())
-
-    def test_an_accident_a_copy_of_a_copy_still_uses_is_kept(self) -> None:
-        # A batch that rewrites Mm judges every line that shares its rows,
-        # FmF at the end of the chain included (Regression: one step of
-        # copy_of left FmF out, so its "vas" did not keep the row).
-        en = "Smuggling here, friend, you know."
-        self.english.extend(topic("Greeting 1", "Greeting",
-                                  info("g1", "Greeting", en, "npc")))
-
-        def line(iid: str, prev: str, nxt: str, speaker: str, pc: int, text: str
-                 ) -> dict[str, object]:
-            return info(iid, "Greeting", text, "npc", prev_id=prev, next_id=nxt,
-                        data={"dialogue_type": "Greeting", "speaker_sex": speaker},
-                        filters=[{"index": 0, "filter_type": "Function",
-                                  "function": "PcSex", "comparison": "Equal", "id": "",
-                                  "value": {"type": "Integer", "data": pc}}])
-        self.spanish["Greeting 1"] = topic(
-            "Greeting 1", "Greeting",
-            line("g1", "", "g1F", "Male", 0, "El contrabando, amigo, ya vas viendo."),
-            line("g1F", "g1", "g1f", "Male", 1, "El contrabando, amiga."),
-            line("g1f", "g1F", "g1fF", "Female", 0, "El contrabando, amigo."),
-            line("g1fF", "g1f", "", "Female", 1, "El contrabando, amiga, ya vas viendo."))
-        self.rows += [("g1", "Greeting 1", en, "id"),
-                      ("g1F", "Greeting 1", en, "player-sex-copy"),
-                      ("g1f", "Greeting 1", en, "sex-copy"),
-                      ("g1fF", "Greeting 1", en, "player-sex-copy")]
-        self.assertEqual({r.id for r in self.seed()}, {"g1"})
-        result, output = self.apply([self.item("g1", "El contrabando, amigo.")])
-        self.assertEqual(result, 0, output)
-        self.assertIn(("accident", "g1", "Vas", "vas", ""), self.manifest_rows())
 
     def test_a_new_link_retires_the_en_row_it_now_carries(self) -> None:
         self.seeded("Smuggling is everywhere.", "Está por todas partes.")
@@ -446,10 +400,10 @@ class ApplyTest(BatchFixture):
     def test_a_dry_run_reports_the_row_changes_and_writes_nothing(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando, ya vas viendo.")
         before = self.snapshot()
-        result, output = self.apply([self.item("g1", "Hay contrabando, ya verás.")],
-                                    "--dry-run")
+        result, output = self.apply([self.item("g1", "Hay contrabando, ya verás.",
+                                               unprotect=["Vas"])], "--dry-run")
         self.assertEqual(result, 0, output)
-        self.assertIn("links.tsv: - accident g1 Vas \"vas\"", output)
+        self.assertIn("links.tsv: - link g1 Vas", output)
         self.assertIn("links.tsv -1 +0 rows (dry run)", output)
         self.assertEqual(self.snapshot(), before)
 

@@ -103,8 +103,8 @@ Rejected:
 ## TOOL-0301. One declared manifest holds every link exception (2026-09-24)
 
 Rule: `layers/core/links.tsv` declares every link of every spoken
-line, intended or accidental, and every English link the Spanish does
-not carry, with a note where `linkmap check` demands one. It is the
+line, each a marker since TOOL-0809, and every English link the Spanish
+does not carry, with a note where `linkmap check` demands one. It is the
 one list of link exceptions: every tool that excuses a link difference
 reads it. Rows change by hand from `check`, through the batch round
 trip, or by `rename_topic.py`; a reseed never clears findings.
@@ -2158,9 +2158,9 @@ Rejected: a copy of the keep match inside the batch, which would drift from the 
 
 ## TOOL-0712. A draft's declared row waits for its topic's answers (2026-12-01, extends TOOL-0652)
 
-Rule: When a layer of a mod layer's ancestry is a draft, `linkmap check` counts a declared row in use if the game with each draft's placed plugin (`tools/links/linkmap.py#draft_files`), every line still without Spanish in its place, makes it: a link is then reachable (`Tree.links`), an accident not stale. Undeclared links read the built game.
+Rule: When a layer of a mod layer's ancestry is a draft, `linkmap check` counts a declared row in use if the game with each draft's placed plugin (`tools/links/linkmap.py#draft_files`), every line still without Spanish in its place, makes it: a link is then reachable (`Tree.links`). Undeclared links read the built game.
 
-Why: A draft build refuses each line still without Spanish, so a topic whose answers all wait for theirs has no response. After RUN-A439, 39 links on tamriel-rebuilt, and 21 on its factions layer, read as unreachable, and the owner's 7 `bebida` accidents as stale, though both were written against the placed lines. Every other count stayed the same on every layer.
+Why: A draft build refuses each line still without Spanish, so a topic whose answers all wait for theirs has no response. After RUN-A439, 39 links on tamriel-rebuilt, and 21 on its factions layer, read as unreachable, and the owner's 7 `bebida` accidents as stale, though both were written against the placed lines (the accident kind went with TOOL-0809). Every other count stayed the same on every layer.
 
 Rejected: reading the whole check from the placed game, which raised tamriel-rebuilt's undeclared from 188 to 1998: links in lines no batch has yet reached.
 
@@ -2230,7 +2230,7 @@ Rejected: a hand-kept table (a second list of the layer's topics).
 
 ## TOOL-0722. The link tools seed a markup topic by its `.mrk` keyword (2026-12-01, extends TOOL-0721)
 
-Rule: `protect.build_trie`, `topic_graph.Side` and `linkmap` seed each topic by its `.mrk` keyword when it has one (`markup.keywords`), as the engine seeds `KeywordSearch`, so a markup topic links and teaches only through `@form#`. `linkmap` fails a link row on such a topic that no marker carries as unreachable, a marker no link row declares as undeclared, and reports its accident rows as stale. The link oracle loads each built `.mrk` through the engine's own `Translation::Storage` (`tools/links/link_oracle.cpp`) and stops when a layer with rows has none.
+Rule: `protect.build_trie`, `topic_graph.Side` and `linkmap` seed each topic by its `.mrk` keyword when it has one (`markup.keywords`), as the engine seeds `KeywordSearch`, so a markup topic links and teaches only through `@form#`. `linkmap` fails a link row on such a topic that no marker carries as unreachable, and a marker no link row declares as undeclared. The link oracle loads each built `.mrk` through the engine's own `Translation::Storage` (`tools/links/link_oracle.cpp`) and stops when a layer with rows has none.
 
 Why: A copy that matched the id would pass a line that lost its marker. Loading the engine's reader proves the keys match its case-sensitive lookup.
 
@@ -2883,3 +2883,43 @@ Rule: `tools/checks/spell.py#record_texts` and `tools/checks/typography.py#mod_t
 Why: the journal shows a quest name verbatim (`tools/tree/protect.py#links_text`). Both readers stripped the marks of every journal line, so a marker in a quest name read as clean words.
 
 Rejected: a quest state in the strings report (every mod layer must rebuild before its gates read it); keying by INFO id alone (a topic may reuse one).
+
+## TOOL-0809. The link tools model the keyword switch; the accident kind is gone (2026-12-11, extends TOOL-0722)
+
+Rule: with `tools/links/markup.py#TRANSLATION` on, every layer's `.mrk` keys each live topic as `~id~`; install removes a plugin's own `.mrk` its build no longer writes. `link-oracle` and `linkmap` load the same rows (`tools/links/markup.py#keywords_for_dirs`, `tools/links/topic_graph.py#respelled`). A replaced line's rows are judged on the line that replaced it. `links.tsv` holds `link`, `en-accident`, `en-drop` and a mod layer's `drop`; `seed` writes a `link` row for every Spanish link.
+
+Why: C7 of docs/plans/impl/261210-2200-core-markup-links.md. A topic links only by a marker, written on purpose, so no Spanish link is an accident. Plain matching made `link-oracle` report 10,227 differences on core; loading the `.mrk` brought it to 0.
+
+Rejected: matching plain words and filtering markup topics afterwards (a game the engine never plays); keeping the accident kind (git holds it).
+
+## TOOL-0810. `place_markers --flip` settles a `.top` row along the layer chain (2026-12-11, extends TOOL-0807)
+
+Rule: before it writes, `tools/links/place_markers.py#settle_rows` checks each `.top` row a placed marker needs against the layer's ancestors and descendants: an ancestor's row with the same topic is reused, a descendant's identical row is deleted as the layer gains it, and either one mapping the phrase to another topic is a conflict that stops the run with nothing written. A sibling installed beside the layer is left to the marker-resolution gate over every supported load order (`phrase-forms`, plan I3).
+
+Why: `tools/links/phrase_forms.py#layer_rows` refuses a phrase twice in an ancestry. The C7 rehearsal's core run added "orca -> Orco", which TR held, and TR's game then failed to load; the row was deleted by hand.
+
+Rejected: letting the descendant keep its copy (the ancestry then fails); overwriting a conflicting row (it changes what another layer's markers open).
+
+## TOOL-0811. A draft's not-carried rows and lost topics are held by identity (2026-12-11)
+
+Rule: a draft layer's `keep/links-baseline.tsv` lists its not-carried rows (line, dialogue, English topic, speaker) and lost topics (English topic). `linkmap check` and `learnable` on a draft print `linkmap-baseline: N new, M gone` (`tools/links/linkmap.py#baseline_report`), the runner reads both as metrics, and the layer's ratchet holds them at 0. `--baseline` records the run.
+
+Why: the owner, 2026-12-11, for PO3 on the drafts: a count ratchet lets a link lost here hide behind one repaired there. Identity makes a loss fail and a repair visible.
+
+Rejected: the count alone; a baseline in tmp/ (no review would see it change); a keyed detail column (a reworded line's detail changes while the finding stays).
+
+## TOOL-0812. `links-expected` holds each link to its marker (2026-12-11, extends TOOL-0803)
+
+Rule: once every topic links by marker, `tools/links/expected.py#marker_problems` checks every expected link the layer's text holds: the stored text has a marker on exactly its shown span, whose form opens its topic. A `none` verdict on a text and topic the rule links withdraws those links (`tools/links/expected.py#withdrawn`) and is no stray verdict.
+
+Why: PO1 compares displayed links per window, so a link no window offers (a speaker who does not answer the topic) is never seen; the owner asked for a direct check, 2026-12-11. The owner's none rulings on links the frozen text showed (quest names a layer never writes) need a way to retire a rule row.
+
+Rejected: comparing only unoffered links (every link is as cheap, and the stronger check); editing the frozen rules.
+
+## TOOL-0813. A marker for a child layer's topic may name nothing in the parent's game (2026-12-11, extends TOOL-0801)
+
+Rule: `phrase-forms` passes a marker or `.top` row whose topic the layer's game lacks only when a layer outside that game, loaded with it in some supported order, declares a `link` row for that line and topic, and that order defines the topic (`tools/links/phrase_forms.py#conditional_targets`). An alias marker is held to its line too. A mod layer's topics come from its `.mrk` rows, needing no build; a deleted topic counts for none. One topic in every order still holds.
+
+Why: DEC-0814 has the owner of a line's text mark a child's topic, and OpenMW 0.51 shows a marker naming no topic as plain text. The gate must allow exactly that and still catch typos.
+
+Rejected: passing any marker that opens its topic or nothing (hides typos and a dropped child row).

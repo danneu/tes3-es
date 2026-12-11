@@ -374,10 +374,13 @@ and **Rule** (the log entry that holds the why).
   with the plugin, the parent's lines included, against the English game
   with the mod; the layer's own file declares what the mod makes of a
   parent's line, and only its own rows go stale
-  (`tools/links/linkmap.py#mod_check`). A mod layer's topic links only
-  where a line marks it `@form#` (DEC-0720): a link row on it with no
-  marker is unreachable, a marker with no link row undeclared, and an
-  accident row on it stale. A mod layer's batch dry run also fails a
+  (`tools/links/linkmap.py#mod_check`). Every topic links only where a
+  line marks it `@form#` (DEC-0720, C7): a link row with no marker is
+  unreachable, and a marker with no link row undeclared. On a draft layer
+  the not-carried rows and lost topics are also compared by identity
+  with its `keep/links-baseline.tsv` (docs/links.md#the-draft-baseline):
+  a new one and a gone one each count, and its ratchet holds both at 0.
+  A mod layer's batch dry run also fails a
   marker, in a spoken line or a journal entry, whose topic neither the
   line's speaker nor its quest offers (`tools/links/reach.py`): such a
   marker usually opens another quest's topic.
@@ -391,24 +394,26 @@ and **Rule** (the log entry that holds the why).
   makes stays a finding for the text (`#text_fault`). A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
-  declares its English link `en-accident`.
-- Keep: a `links.tsv` row: `link`, `accident` (with its word), or
-  `en-accident`/`en-drop` (note required). An unoffered marker the line
+  declares its English link `en-accident`. A draft's repair is recorded
+  with `python3 -m tools.links.linkmap check --layer <layer> --baseline`.
+- Keep: a `links.tsv` row: `link`, or `en-accident`/`en-drop` (note
+  required); a draft's `keep/links-baseline.tsv`. An unoffered marker the line
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811.
 
 ### `linkmap-learnable`
 
 - Guards: every topic the English makes learnable stays learnable in
-  Spanish, through the line the English uses.
+  Spanish: some line or AddTopic teaches it. It does not check that the
+  teaching line is the one the English uses, which DEC-0300 asks.
 - Report: `tmp/<layer>/linkmap/`.
-- Fix: reword the line so it links the topic. An AddTopic or a keep row is
-  no fix.
+- Fix: mark the topic in the line the English uses. An AddTopic or a
+  keep row is no fix; a draft's repair is recorded with `--baseline`.
 - Keep: none. An AddTopic its English record writes for an id no English
   topic has is no finding (TOOL-0781).
-- Rule: DEC-0300, TOOL-0778, TOOL-0781.
+- Rule: DEC-0300, TOOL-0778, TOOL-0781, TOOL-0811.
 
 ### `topics`
 
@@ -687,7 +692,10 @@ and **Rule** (the log entry that holds the why).
   every verdict a question, several on one line each its own. Each link has a marker in the root
   layer's `link-forms.tsv` registry, or is its topic's own id, and on the
   root layer no shipped `.top` row maps a registry key to another topic.
-  Scaffolding: deleted after C7.
+  Once every topic links by marker, each link the layer's text holds
+  stands on a marker of exactly its span that opens its topic, so a link
+  no window offers is checked too. A `none` verdict on a text and topic
+  the rule links withdraws those links. Scaffolding: deleted after C7.
 - Report: none; the mechanical rows are cached in
   `tmp/<layer>/links-expected/`.
 - Fix: a moved word means a commit changed a line's shown text, which a
@@ -695,7 +703,7 @@ and **Rule** (the log entry that holds the why).
   only by a new judge run and `python3 -m tools.links.expected import`;
   then `python3 -m tools.links.expected forms` rewrites the registry.
 - Keep: none.
-- Rule: TOOL-0803.
+- Rule: TOOL-0803, TOOL-0812.
 
 ### `phrase-forms`
 
@@ -706,11 +714,14 @@ and **Rule** (the log entry that holds the why).
   in every supported load order, and no row maps a form another loaded
   layer's row maps to another topic (I3 of
   `docs/plans/impl/261210-2200-core-markup-links.md`); no row goes unused.
-  A mod layer ships its own rows as `<overlay stem>.top`.
+  A marker or row may name no topic of its game only for a topic a layer
+  outside its game declares that line links, in an order that defines it
+  (DEC-0814). A mod layer ships its own rows as `<overlay stem>.top`.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
 - Keep: none.
-- Rule: DEC-0388, DEC-0639, DEC-0720, TOOL-0640, TOOL-0723, TOOL-0801.
+- Rule: DEC-0388, DEC-0639, DEC-0720, DEC-0814, TOOL-0640, TOOL-0723,
+  TOOL-0801, TOOL-0813.
 
 ### `errata-build`
 

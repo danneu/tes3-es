@@ -2,8 +2,6 @@
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
 #   link         the Spanish links `topic` on purpose; any wording that links
 #                it will do, so `word` is empty
-#   accident     the Spanish links `topic` by accident through `word` (the
-#                lowercased word the engine's match sits in)
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -5779,7 +5777,6 @@ link	29808239682462111553		Daedra
 link	2982016887272968811		Daedra		
 link	3075413332454929067		Daedra		
 link	31203137241831030936		Daedra		
-link	31295116372823213211		Daedra		same concept, the English "Bad Daedra Lord" is swallowed by the longer topic "Bad Daedra", so it links no bare "Daedra"; the Spanish "al señor daedra Mehrunes Dagon, uno de los Malos Daedra" (DEC-0214, the term daedra-lord.legacy) also links the Daedra topic, which explains what Mehrunes Dagon is.
 link	31499322432855930280		Daedra		
 link	31546307791646227693		Daedra		
 link	32248309781882325846		Daedra		
@@ -6728,7 +6725,6 @@ link	1610102231687517643		Dunmer
 link	1613683853828822		Dunmer		
 link	16164203006753245		Dunmer		
 link	16166129550895167		Dunmer		
-link	16223267531867614039		Dunmer		the English links Dunmer in 'a Dunmer scout'; the feminine 'exploradora' no longer matches the line's own topic, so 'dunmer' now links
 link	1623823293944831094		Dunmer		
 link	16241194422339517824		Dunmer		
 link	16269162871052125074		Dunmer		
@@ -8094,7 +8090,6 @@ link	17516113621450112980		espada larga de plata
 link	26917204122443323956		espada larga de plata		
 link	455315669676314909		espada larga de plata		
 link	1014725587488710844		Espadas		
-link	1199208193172521729		Espadas		
 link	14360221701800729047		Espadas		
 link	14994101652128814575		Espadas		
 link	15594326291793119524		Espadas		
@@ -8124,10 +8119,8 @@ link	32172227631223427895		Espadas
 link	346831545293641012		Espadas		keeps: same concept, the English says "a fellow Blade", the singular of the topic Blades.
 link	417616056169485215		Espadas		keeps: same concept, the English says "a fellow Blade", the singular of the topic Blades.
 link	43741759216181215		Espadas		
-link	4432109802161215583		Espadas		
 link	50685829859412698		Espadas		
 link	611315073149616077		Espadas		
-link	8723275151912222112		Espadas		
 link	8959207152222113989		Espadas		
 link	922016956251251406		Espadas		
 link	928375942575631807		Espadas		
@@ -10647,7 +10640,6 @@ link	2384031569146517833		guar
 link	2407225043312036645		guar		
 link	24784194301716821918		guar		
 link	250056946248587459		guar		
-link	262387803265125370		guar		
 link	27765157561593924869		guar		
 link	284079370478222353		guar		
 link	31238250211342128418		guar		
@@ -10680,7 +10672,6 @@ link	1529714881211567662		guardia
 link	15433808383313408		guardia		
 link	1612516822937913517		guardia		
 link	164792270916677993		guardia		
-link	1677529719292724254		guardia		keeps: same concept, English "Coastguard station" as one word. Same as its twin 19403216831752711299.
 link	1728370261377018807		guardia		
 link	174762876550768110		guardia		
 link	17800272171933632584		guardia		
@@ -10690,7 +10681,6 @@ link	18234306622913716764		guardia
 link	1823552023185513431		guardia		
 link	18620518993105625		guardia		
 link	192634367966214018		guardia		
-link	19403216831752711299		guardia		keeps: same concept, English "Coastguard station" as one word; "puesto de la Guardia Costera" is the same organization.
 link	1950232247104372727		guardia		
 link	1981517974516222457		guardia		
 link	20142100453154224194		guardia		
@@ -10728,14 +10718,12 @@ link	32310534887724420		guardia
 link	32374165712697024924		guardia		
 link	32688300985264847		guardia		
 link	410112931811224198		guardia		
-link	450214922377819164		guardia		keeps: same concept, English "Coastguard" as one word; "Guardia Costera" is the same organization. Same as its twin 635618785322365321.
 link	5096185985418769		guardia		
 link	51402605238438277		guardia		
 link	52909462394013098		guardia		
 link	5577225761156621115		guardia		
 link	560325324273076885		guardia		
 link	62801902815465774		guardia		
-link	635618785322365321		guardia		keeps: same concept, the English writes the single word "Coastguard", which the engine cannot split; "Guardia Costera" is that same force written as two words in Spanish, so the link is a compounding artifact, not a stray sense (compare the brief's "Guardia rojo" rule).
 link	66530047466922670		guardia		
 link	684421065837218697		guardia		
 link	7303132632473122520		guardia		
@@ -12222,7 +12210,6 @@ link	50162622272020856		Imperio
 link	50685829859412698		Imperio		
 link	513094071019314152		Imperio		
 link	530791015206434		Imperio		
-link	533721845842719046		Imperio		the English links Empire through "empires", the Empire or an empire; "Imperio" is the Empire's topic; 'Imperio tamriélico' names only the Tamrielic Empire
 link	5387166741538010780		Imperio		
 link	5531764882358186		Imperio		
 link	5577225761156621115		Imperio		
@@ -16871,7 +16858,6 @@ link	244446407314743471		Odai
 link	260498781248678014		Odai		
 link	264238851038814188		Odai		
 link	29514217721477624569		Odai		
-link	29811176652328127737		Odai		
 link	31493116962731018960		Odai		
 link	83065835724512711		Odai		
 link	84346128103924607		Odai		
@@ -19490,9 +19476,7 @@ link	1914611095697110830		San Aralor
 link	3158712881221261901		San Aralor		
 link	15779233672751615446		San Delyn		
 link	1914611095697110830		San Delyn		
-link	28637235271171912509		San Delyn		keeps: same concept, the English says "Vivec's Palace" and only misses the topic Palace of Vivec by word order; the Spanish links the palace the line is listing keeps: same concept, the English says "St. Delyn" for the topic Saint Delyn, an abbreviation, and the Spanish canton name carries the id.
 link	3158712881221261901		San Delyn		
-link	38874683121713974		San Delyn		keeps: English accident, "club" is the No Name Club, a public house, while the topic "club" is the blunt weapon ("The club is usually a crude, improvised one-handed blunt weapon..."). keeps: same concept, "San Delyn" -- the English writes the canton as "St. Delyn" everywhere (47352361552226768, 21339113133132517876, 13493326771957210662) and spells "Saint Delyn" only in the saint's own infos, so the English link fails on the abbreviation. Dropping "San Delyn" would delete the canton's name from the line; the canton/saint collision on the Spanish id is a topic-level decision.
 link	47352361552226768		San Delyn		San Delyn / San Olms: keeps: same concept, the English writes the abbreviation "St. Delyn" / "St. Olms", which the topics "Saint Delyn" / "Saint Olms" do not match; Spanish has no such abbreviation, and the saint's name is unavoidable in "la Abadía de San Delyn el Sabio". artesanos: keeps: same concept, the English writes a synonym or another inflection of the topic id "craftsmen" (crafters / craftsfolk / craftguilds / artisans / craftsman), so it does not link; the topic is the common noun and the English does link it wherever it writes "craftsmen" (DialogueInfo 1066620337269786260 Sadrith Mora, 102953672285444195 Complejo Telvanni). Spanish "artesanos" names the same craftsmen. Here the English is "crafts".
 link	7890181971676018509		San Delyn		San Delyn / San Olms: keeps: same concept, the English writes the abbreviation "St. Delyn" / "St. Olms", which the topics "Saint Delyn" / "Saint Olms" do not match; Spanish has no such abbreviation, and the saint's name is unavoidable in "la Abadía de San Delyn el Sabio". artesanos: keeps: same concept, the English writes a synonym or another inflection of the topic id "craftsmen" (crafters / craftsfolk / craftguilds / artisans / craftsman), so it does not link; the topic is the common noun and the English does link it wherever it writes "craftsmen" (DialogueInfo 1066620337269786260 Sadrith Mora, 102953672285444195 Complejo Telvanni). Spanish "artesanos" names the same craftsmen. Here the English is "crafts".
 link	15779233672751615446		San Felms		
@@ -19518,10 +19502,7 @@ link	8208174021231619565		San Nerevar
 link	9192286043218978		San Nerevar		
 link	15779233672751615446		San Olms		
 link	1914611095697110830		San Olms		
-link	2577516774949229230		San Olms		keeps: same concept, the English says "Vivec's Palace" and only misses the topic Palace of Vivec by word order; the Spanish links the palace the line is listing keeps: same concept, the English says "St. Olms" for the topic Saint Olms, an abbreviation, and the Spanish canton name carries the id.
 link	3158712881221261901		San Olms		
-link	47352361552226768		San Olms		San Delyn / San Olms: keeps: same concept, the English writes the abbreviation "St. Delyn" / "St. Olms", which the topics "Saint Delyn" / "Saint Olms" do not match; Spanish has no such abbreviation, and the saint's name is unavoidable in "la Abadía de San Delyn el Sabio". artesanos: keeps: same concept, the English writes a synonym or another inflection of the topic id "craftsmen" (crafters / craftsfolk / craftguilds / artisans / craftsman), so it does not link; the topic is the common noun and the English does link it wherever it writes "craftsmen" (DialogueInfo 1066620337269786260 Sadrith Mora, 102953672285444195 Complejo Telvanni). Spanish "artesanos" names the same craftsmen. Here the English is "crafts".
-link	7890181971676018509		San Olms		San Delyn / San Olms: keeps: same concept, the English writes the abbreviation "St. Delyn" / "St. Olms", which the topics "Saint Delyn" / "Saint Olms" do not match; Spanish has no such abbreviation, and the saint's name is unavoidable in "la Abadía de San Delyn el Sabio". artesanos: keeps: same concept, the English writes a synonym or another inflection of the topic id "craftsmen" (crafters / craftsfolk / craftguilds / artisans / craftsman), so it does not link; the topic is the common noun and the English does link it wherever it writes "craftsmen" (DialogueInfo 1066620337269786260 Sadrith Mora, 102953672285444195 Complejo Telvanni). Spanish "artesanos" names the same craftsmen. Here the English is "crafts".
 link	15779233672751615446		San Roris		
 link	1914611095697110830		San Roris		
 link	19912311301638426264		San Roris		keeps: same concept, the English abbreviates the very saint the line names -- "the Robe of St. Roris" / "St Roris" against the topic id "Saint Roris" -- so it fails to link it.
@@ -24725,216 +24706,6 @@ link	8849190131515611309		últimos rumores
 link	938615211189369990		últimos rumores		
 link	93911819622916161		últimos rumores		
 link	18312298182980820012		útil para mí		
-accident	30442185822473416		acompañar	acompañará	
-accident	7160263491823321627		Barracones	barracones	engine cannot link: the topic Barracones/Barracks has one response, cell-filtered to Gnisis, and this Fort Frostmoth line names the fort's Barracones cell (DEC-0129); topic_graph.py compares cell-blind because cell names are translated.
-accident	29318531428616781		biografía	biografías	
-accident	995050571054326602		compensación	compensación	keeps: the English "seeking retribution" is the wergild of BM_Retribution ("wants my help in extracting wergild, the traditional retribution of the Nords"), which "compensación" renders exactly; the topic compensación/compensation is Teris Raledran's escort pay and no Solstheim NPC answers it, so the link is harmless.
-accident	27746161881283032689		encantar	encantará	
-accident	13011255069313131		encantar	encantaría	
-accident	139913145554121587		encantar	encantaría	
-accident	61765631121194343		encantar	encantaría	
-accident	6448105132896627122		encantar	encantaría	
-accident	959211469735030099		encantar	encantaría	
-accident	1288517901243824856		enfermedad	enfermedades	
-accident	1337845111378521595		enfermedad	enfermedades	
-accident	14028250301090511542		enfermedad	enfermedades	
-accident	18758287621369452		enfermedad	enfermedades	
-accident	2128511363297627400		enfermedad	enfermedades	
-accident	223051946166527637		enfermedad	enfermedades	
-accident	2262117700375825669		enfermedad	enfermedades	
-accident	28189150242952620612		enfermedad	enfermedades	
-accident	323723948562628631		enfermedad	enfermedades	
-accident	32641222512551220839		enfermedad	enfermedades	
-accident	877126616134319289		enfermedad	enfermedades	
-accident	94511731628056774		enfermedad	enfermedades	
-accident	2441142542640818872		escapa	escapan	
-accident	1934884321254667F		esclava	esclava	generic "a slave" the player might be taken for; the topic "esclava" is Falura Llervu's quest topic, which the English "slave" names the same way
-accident	26082321242514118161		forastero	forasteros	
-accident	10219168812408123677		fuerza	fuerzas	
-accident	10910531271210420		fuerza	fuerzas	
-accident	11236115171952329985		fuerza	fuerzas	
-accident	1148682762945622336		fuerza	fuerzas	
-accident	1349224942181442533		fuerza	fuerzas	
-accident	1583026377106328758		fuerza	fuerzas	
-accident	163233711782120864		fuerza	fuerzas	
-accident	17499115152901810549		fuerza	fuerzas	
-accident	1885417790170892132		fuerza	fuerzas	
-accident	2021777521591423593		fuerza	fuerzas	
-accident	2048982571475824571		fuerza	fuerzas	
-accident	207292410674511100		fuerza	fuerzas	
-accident	21538143052067225098		fuerza	fuerzas	
-accident	21592061381742229		fuerza	fuerzas	
-accident	2294417040612713192		fuerza	fuerzas	
-accident	233327965942512906		fuerza	fuerzas	
-accident	23895263252073118517		fuerza	fuerzas	
-accident	2445151622396512518		fuerza	fuerzas	
-accident	245175112128166780		fuerza	fuerzas	
-accident	27298143382166728733		fuerza	fuerzas	
-accident	276881608633172795		fuerza	fuerzas	
-accident	2780210397294588887		fuerza	fuerzas	
-accident	28108211933125125330		fuerza	fuerzas	
-accident	28321230042379010333		fuerza	fuerzas	
-accident	28449234932087916717		fuerza	fuerzas	
-accident	28461657215992978		fuerza	fuerzas	
-accident	2850828362805927913		fuerza	fuerzas	
-accident	2921228351588328852		fuerza	fuerzas	
-accident	29255107962182718759		fuerza	fuerzas	
-accident	30197102241227627252		fuerza	fuerzas	
-accident	3152769131282116838		fuerza	fuerzas	
-accident	3176116500146246976		fuerza	fuerzas	
-accident	382514439295843447		fuerza	fuerzas	
-accident	512261082634622336		fuerza	fuerzas	
-accident	5285302695965259		fuerza	fuerzas	
-accident	641330430300271218		fuerza	fuerzas	
-accident	6472288652477128840		fuerza	fuerzas	
-accident	7141128481352217489		fuerza	fuerzas	
-accident	742528121584024924		fuerza	fuerzas	
-accident	8301187191161611327		fuerza	fuerzas	
-accident	88377877926619698		fuerza	fuerzas	
-accident	890437393252331801		fuerza	fuerzas	
-accident	904628996815513762		fuerza	fuerzas	
-accident	2537827818679425227		Gremio de Magos	gremio de magos	keeps: same as 2781848742004324997 -- the second-person id "unirte al Gremio de Magos" cannot appear in "Me uniré al Gremio de Magos"; the stray links the guild the English sentence is about.
-accident	2236024432371717481		guar	guarda	
-accident	4100315981020626804		guar	guarda	
-accident	90711268416724565		guar	guardado	
-accident	3115430843128878809		guar	guardaespaldas	
-accident	1255885421571530488		guar	guardan	
-accident	12626577166702831		guar	guardan	
-accident	2933164702792021458		guar	guardan	
-accident	29795176531888832742		guar	guardan	
-accident	9496591091148345		guar	guardan	
-accident	25286185281740314077		guar	guardar	
-accident	2980750331129316630		guar	guardas	
-accident	2596574381219819313		guar	guardo	
-accident	29282838492834570		guar	guardo	
-accident	10287422524627363		guar	guarida	
-accident	224505250272879331		guar	guarida	
-accident	261241103822931455		guar	guarida	
-accident	30881046752024907		guar	guarida	
-accident	22741266951436712057		guar	guaridas	
-accident	309473091451012429		guar	guarnecen	
-accident	17300159952291428517		guar	guarniciones	
-accident	199783992971714668		guar	guarniciones	
-accident	293918267120432404		guar	guarniciones	
-accident	5577225761156621115		guar	guarniciones	
-accident	105063252452481482		guar	guarnición	
-accident	1206330399117963474		guar	guarnición	
-accident	12183290221590426520		guar	guarnición	
-accident	13202208362204321252		guar	guarnición	
-accident	1360165051119330796		guar	guarnición	
-accident	1375580121076525861		guar	guarnición	
-accident	1489427743098410987		guar	guarnición	
-accident	16120119102497229078		guar	guarnición	
-accident	16341172421567514744		guar	guarnición	
-accident	1641826091201463680		guar	guarnición	
-accident	18440275312877613306		guar	guarnición	
-accident	19183270751493031524		guar	guarnición	
-accident	204352776296427878		guar	guarnición	
-accident	21565221076732445		guar	guarnición	
-accident	220082268202631355		guar	guarnición	
-accident	2373983352311731843		guar	guarnición	
-accident	264673893262618576		guar	guarnición	
-accident	26885228471135223483		guar	guarnición	
-accident	278545368179646278		guar	guarnición	
-accident	293918267120432404		guar	guarnición	
-accident	29876290463249227473		guar	guarnición	
-accident	30255278921552014475		guar	guarnición	
-accident	433712142642531627		guar	guarnición	
-accident	5548315132993530109		guar	guarnición	
-accident	6439313801281417508		guar	guarnición	
-accident	686015162159114703		guar	guarnición	
-accident	812324074718727327		guar	guarnición	
-accident	84501946716224076		guar	guarnición	
-accident	89226864240469501		guar	guarnición	
-accident	994624855506220023		guar	guarnición	
-accident	1272727758269268618		guardia	guardias	
-accident	14080256068622775		guardia	guardias	
-accident	19107196321272228935		guardia	guardias	
-accident	199712385330822900		guardia	guardias	
-accident	316620366293225399		guardia	guardias	
-accident	1153428585136591628		Imperial	imperiales	
-accident	952790252286025115		Imperio	imperiosa	
-accident	1566625622894013680		lanza	lanzar	
-accident	2954034802783511538		lanza	lanzar	
-accident	191352994964974413		lanza	lanzarlos	
-accident	10818296171607411638		ley	leyenda	
-accident	1571117092800617323		ley	leyenda	
-accident	21767122573119618889		ley	leyenda	
-accident	226133020666122199		ley	leyenda	
-accident	2555255223232665		ley	leyendo	
-accident	26545254192088211895		Mara	maravilla	
-accident	23463255408274911		Mara	maravillosa	
-accident	519112511343120785		Mara	maravillosas	
-accident	121019393920518024		Mara	maravilloso	
-accident	450300232628024133		Mara	maravilloso	
-accident	290063544601213334		Mara	maravillosos	
-accident	16878356283055619		mercader	mercaderes	
-accident	180921767315613957		mercader	mercaderes	
-accident	25770154614365306		mercader	mercaderes	
-accident	31535325142019011858		mercader	mercaderes	
-accident	3199422242852728142		mercader	mercaderes	
-accident	32178071565796		mercader	mercaderes	
-accident	6318612083747919		mercader	mercaderes	
-accident	7534151972155924432		mercader	mercaderes	
-accident	8237183032210521611		mercader	mercaderes	
-accident	181210435207935152		mercantil	mercantilismo	
-accident	228235901323725868		mercantil	mercantilismo	
-accident	143746490177381168		Mina de huevos	mina de huevos	keeps: blocked by the protect check. The only "mina de huevos" here is inside the cell name "Mina de Huevos Shurdan-Raplay" (src/Espanol - Morrowind/30_Cell/2275_Mina_de_Huevos_Shurdan-Raplay.json, English cell "Shurdan-Raplay Egg Mine"), which is protected and cannot be reworded here; the engine's trie holds only topic ids, so "Mina de Huevos" still matches inside it. The English links only "Shurdan-Raplay" there, and "la mina Shurdan-Raplay" would match the English graph exactly. Needs the cell name unprotected on this item, or the topic rename described on 9095164821621212302.
-accident	886456631166223501		Mina de huevos	mina de huevos	keeps: blocked by the protect check. The only "mina de huevos" here is inside the cell name "Mina de Huevos Shurdan-Raplay" (src/Espanol - Morrowind/30_Cell/2275_Mina_de_Huevos_Shurdan-Raplay.json, English cell "Shurdan-Raplay Egg Mine"), which is protected and cannot be reworded here; the engine's trie holds only topic ids, so "Mina de Huevos" still matches inside it. The English links only "Shurdan-Raplay" there, and "la mina Shurdan-Raplay" would match the English graph exactly. Needs the cell name unprotected on this item, or the topic rename described on 9095164821621212302.
-accident	134621379120365388		negocio	negocios	
-accident	181672323070924613		negocio	negocios	
-accident	2790127598728831388		negocio	negocios	
-accident	2886821057755215064		negocio	negocios	
-accident	3104415658764631253		nieve	nieves	
-accident	32621258741861521674		nieve	nieves	
-accident	62352355157162343		nieve	nieves	
-accident	21565221076732445		plata	plataforma	
-accident	731756372583928808		plata	plataforma	
-accident	1421427949619953		preguntas	preguntas	the verb preguntar; Vivec is the only responder and English "questions" links the same way (DEC-0064)
-accident	31124249621875326750		preguntas	preguntas	the verb preguntar; reachable only through the bare dark elf filter (DEC-0064)
-accident	863816894142589888		preguntas	preguntaste	
-accident	1985516512255215012		pulpa	pulpa	
-accident	77722043289418006		pulpa	pulpas	
-accident	1834583182608514517		rata	ratas	
-accident	2209671143270427579		resina	resinas	
-accident	639321804622822432		resina	resinas	
-accident	5285302695965259		resistencia	resistencias	
-accident	410112931811224198		sagrado	sagrados	
-accident	1903626566922830120		salud	saludar	
-accident	1072130059386932195		salud	saludos	
-accident	1890674681990429455		salud	saludos	
-accident	2165994338214959		salud	saludos	
-accident	251151904048165262		salud	saludos	
-accident	32176158212008816893		salud	saludos	
-accident	17390257552385729172		San Delyn	san delyn	keeps: Spanish-side accident. The canton is called "San Delyn" in Spanish (cells "Vivec, San Delyn", "Vivec, Canal San Delyn Sur-Uno", ...), and the topic id "San Delyn" is the saint (its only responses, 3679294584804492 / 20651223871887414525 / 2643363133597951: "San Delyn el Sabio es el patron de alfareros y vidrieros"). English keeps the two apart by writing "St. Delyn" for the place and reserving "Saint Delyn" for the saint; Spanish has no such split, so every mention of the canton links the saint. The line needs the place name, and no wording of it avoids the id. Topic-level fix (rename the saint topic to "San Delyn el Sabio", which the English lines that really link it already say: "Saint Delyn the Wise" in the lesser-saints list 15779233672751615446 and in the topic's own responses; the only loss would be Delyna Mandas's pun greeting 20778812275152148), not a line rewrite. keeps: Spanish-side accident. The canton is called "San Olms" in Spanish (cells "Vivec, San Olms", "Vivec, Canal San Olms Sur-Uno", ...), and the topic id "San Olms" is the saint (its only responses, 4012251302153929766 / 1464636212142829372 / 12092324891609825173: "San Olms el Justo es el patron de los cereros y los escribanos"). English keeps the two apart by writing "St. Olms" for the place and reserving "Saint Olms" for the saint; Spanish has no such split, so every mention of the canton links the saint. The line needs the place name, and no wording of it avoids the id. Topic-level fix (rename the saint topic to "San Olms el Justo", which every English line that really links it already says: "Saint Olms the Just" in the lesser-saints list 15779233672751615446 and in the topic's own responses), not a line rewrite.
-accident	21339113133132517876		San Delyn	san delyn	keeps: same Spanish-side accident as the other San Delyn rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Delyn" for the place and "Saint Delyn" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	232964653957129642		San Delyn	san delyn	keeps: same Spanish-side accident as the other San Delyn rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Delyn" for the place and "Saint Delyn" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	309163173141058809		San Delyn	san delyn	keeps: same Spanish-side accident as the other San Delyn rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Delyn" for the place and "Saint Delyn" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite. The San Olms mention in the same line does not fire because "Cantón de San Olms" is a longer topic id and the English says "St. Olms Cantons".
-accident	775719462700816110		San Delyn	san delyn	keeps: same Spanish-side accident as the other San Delyn rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Delyn" for the place and "Saint Delyn" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	151013158846978243		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	17390257552385729172		San Olms	san olms	keeps: Spanish-side accident. The canton is called "San Delyn" in Spanish (cells "Vivec, San Delyn", "Vivec, Canal San Delyn Sur-Uno", ...), and the topic id "San Delyn" is the saint (its only responses, 3679294584804492 / 20651223871887414525 / 2643363133597951: "San Delyn el Sabio es el patron de alfareros y vidrieros"). English keeps the two apart by writing "St. Delyn" for the place and reserving "Saint Delyn" for the saint; Spanish has no such split, so every mention of the canton links the saint. The line needs the place name, and no wording of it avoids the id. Topic-level fix (rename the saint topic to "San Delyn el Sabio", which the English lines that really link it already say: "Saint Delyn the Wise" in the lesser-saints list 15779233672751615446 and in the topic's own responses; the only loss would be Delyna Mandas's pun greeting 20778812275152148), not a line rewrite. keeps: Spanish-side accident. The canton is called "San Olms" in Spanish (cells "Vivec, San Olms", "Vivec, Canal San Olms Sur-Uno", ...), and the topic id "San Olms" is the saint (its only responses, 4012251302153929766 / 1464636212142829372 / 12092324891609825173: "San Olms el Justo es el patron de los cereros y los escribanos"). English keeps the two apart by writing "St. Olms" for the place and reserving "Saint Olms" for the saint; Spanish has no such split, so every mention of the canton links the saint. The line needs the place name, and no wording of it avoids the id. Topic-level fix (rename the saint topic to "San Olms el Justo", which every English line that really links it already says: "Saint Olms the Just" in the lesser-saints list 15779233672751615446 and in the topic's own responses), not a line rewrite.
-accident	2354945312790518014		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	271897381568517740		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	2982712952537023215		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	31602119482723012884		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	57785304475526395		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	83552438952364285		San Olms	san olms	keeps: same Spanish-side accident as the other San Olms rows in this batch -- the canton and the saint topic are the same string in Spanish, while English writes "St. Olms" for the place and "Saint Olms" for the saint. The line has to name the place; the fix is renaming the saint topic, not a line rewrite.
-accident	2195033431462926284		sanador	sanadora	
-accident	27854294722000614405		sanador	sanadora	
-accident	30990172302627631518		sanador	sanadora	
-accident	6658279302972929041		tirador	tiradores	
-accident	102626321175966373		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	1216320012276019002		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	24944299081073916960		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	2573128702994632175		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	2583755448362726		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	29403274862814808		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	856214413164273087		trabajo	trabajo	forced labor (owner call 5, DEC-0064); the topic trabajo (work) answers only nine named NPCs
-accident	263741631639722		Tribunal	tribunales	
-accident	27541178001469532114		Tribunal	tribunales	
-accident	13208253592373917440		vocal	vocalizaciones	
-accident	1499628033784910528		vocal	vocalizaciones	
-accident	2967828969255723460		vocal	vocalizaciones	
 en-accident	1652913482890628649		Advancement		keeps: English accident, "advancement" as the progress of the art of magic; the topic Advancement is faction promotion (EN Dialogue Advancement, Mages Guild: "Congratulations. You are now %PCName the %NextPCRank"), and Edwinna is asking a favor, not offering a rank.
 en-accident	31559312401860127221		Arena		keeps: English accident, "the political arena" is the figurative sense; the topic "Arena" / "Coliseo" (3413_Coliseo.json) is the Vivec canton where the public games are held.
 en-accident	23825186351338632070		Argonian		keeps: four rows. missing "Argonian": inflection, plural (owner Q7, 2026-09-23): the topic is now "Argoniano", but "argonianos" links the topic "Argonianos" (the longest id wins) and the plural is what the sentence says. stray "Argonianos": same concept, English "Argonian and Khajiit abolitionists". missing "slave": English accident - the topic "slave"/"esclavo" is Falura Llervu, the slave bride ("My name is Falura Llervu..."), not the practice the English "slave raiding" names. stray "esclavos": same concept, that same "cross-border slave raiding"; the topic "esclavos"/"slaves" is Eldafire on slavery being legal in Morrowind.
@@ -24954,10 +24725,13 @@ en-accident	735415167141210007		bears		Rewrite of the "seguridad" stray: the top
 en-accident	75289472292755882		bears		Rewrite of the "seguridad" stray: the topic seguridad is the Security skill (English "security"), and the English says "responsibility for the safety of the tribe", so the clause becomes "la responsabilidad de mantener a salvo a la tribu". keeps: English accident, "the ashkhan who bears the axe" is the verb portar, not the animal topic osos.
 en-accident	78081883988338627		bears		keeps: English accident, "the more one bears responsibility for helping and protecting others" is the verb "to bear"; the topic bears / es "osos" is the Bloodmoon animal.
 en-accident	9108954969393860		bears		keeps: English accident, "it bears my family crest" is the verb (llevar), not the animal topic osos.
+en-accident	1199208193172521729		Blades		English accident: "Akaviri-style blades" are sword blades, not the Blades order the topic answers (owner, 2026-12-11)
 en-accident	15187307021752421195		Blades		keeps: English accident, "blades" here is sword blades (Akaviri blades), not the Blades order the topic answers ("The Blades are the Emperor's spies"); keeps: same concept, English says "lightly armored opponents", an inflection of the topic "light armor"
 en-accident	15326199837573868		Blades		keeps: English accident, weapon blades (berserker line)
 en-accident	1813429350685742		Blades		keeps: English accident, weapon blades (berserker line)
 en-accident	204741396112005544		Blades		keeps: English accident, "blades" here is sword blades (Akaviri blades), not the Blades order the topic answers ("The Blades are the Emperor's spies"); keeps: same concept, English says "lightly armored opponents", an inflection of the topic "light armor"
+en-accident	4432109802161215583		Blades		English accident: "Akaviri-style blades" are sword blades, not the Blades order the topic answers (owner, 2026-12-11)
+en-accident	8723275151912222112		Blades		English accident: "Akaviri-style blades" are sword blades, not the Blades order the topic answers (owner, 2026-12-11)
 en-accident	30257273711967514134		block		keeps: same two outcomes as its twin 203315266207667429 -- English accident for block (architectural cantons), same concept for Palacio de Vivec (English "Vivec's Palace").
 en-accident	1176121248666920157		bounty		keeps: English accident, "bounty hunter" names the trade; the topic "bounty" (ES "precio a su cabeza") answers only about the price on the trader Pemenie's head (DialogueInfo 312058211465427363 and 31194280763126725939, filtered to Caldera and Gnaar Mok, and her own denial 3234527739451724238, quest MV_TraderAbandoned).
 en-accident	12463293911960522685		bounty		keeps: English accident, "their bounty" is the largesse the gods share out, not a price on a head; the topic "bounty" (ES "precio a su cabeza") answers only about the price on the trader Pemenie's head (DialogueInfo 312058211465427363 and 31194280763126725939, filtered to Caldera and Gnaar Mok, and her own denial 3234527739451724238, quest MV_TraderAbandoned). keeps: English accident, "counsel" is the verb ("they guard and counsel their followers"); the topic "Counsel" (ES "mi consejo") is the counsel an Ashlander wise woman or ashkhan gives (DialogueInfo 15715246802758614941, 2810612373138703173).
@@ -25504,6 +25278,7 @@ en-drop	7006189001994821187		Empire		the English links Empire through another qu
 en-drop	*		faith		keeps: the Spanish id is "fe verdadera", not "fe", because a two-letter id prefixed 227 unrelated lines ("feudo", "fel", "feroces", "feliz"); the English "faith" keeps linking every "faith" and the Spanish links only the Ordinator lines that name the True Faith.
 en-drop	3150831046233128013		Forts		keeps: the Spanish topic is "fuertes de la Legion" and this line's generic "fuertes defendidos" (English "forts like this one", a Frostmoth legionary on reaver raids) cannot spell it; same reason as 919113407197452509. Reaching the id would need a topic-level decision, not a line rewrite.
 en-drop	1779783891380012235		get rid of him		keeps: inflection. The Spanish topic id is the imperative "deshazte de él", which is how the player learns it -- Falco's own order in the topic "asignación": "Hazme el favor y deshazte de él" ("Do me a favor, and get rid of him"). This line is his later question, "Did you get rid of him?" at CO_2 >= 50, and no natural Spanish question keeps the imperative verbatim ("¿Ya te deshiciste de él?" is the sentence). English links it only because its imperative and its infinitive are one form. The fix is topic-level, not a line rewrite.
+en-drop	262387803265125370		guar		B+ (owner, 2026-12-11): the line marks @guar de carga# for TR's topic pack guar; a marker names one topic in every order, so with core alone it shows plain and the English "guar" link is lost
 en-drop	22194207702261424617		Imperial		keeps: the English links Imperial only inside "the Imperial City", and the Spanish says the same thing; the link is lost because "regreso a la Ciudad Imperial" is itself a Spanish topic id and the engine's longest-match walk swallows "Imperial" inside it (that id is protected here, so no rewrite of this line can free it). A topic-level decision, not a line rewrite.
 en-drop	24041197452237330593		join the Imperial Cult		keeps: inflection, the Spanish topic id is the second-person "unirte al Culto Imperial" and this line speaks of the Dunmer in the third person; no natural Spanish sentence carries it. The fix is a topic-level decision, not a line rewrite.
 en-drop	11600185191609226821		join the Morag Tong		keeps: the Spanish id is the second-person "unirte a la Morag Tong" and the subject here is "un agente de la Hermandad Oscura", so the phrase cannot appear; a topic-level decision. keeps: same concept for the stray, the English links the longer "join the Morag Tong", which swallows "Morag Tong".

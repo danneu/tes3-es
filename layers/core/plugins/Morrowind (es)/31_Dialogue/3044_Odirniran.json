@@ -347,7 +347,7 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "Te han expulsado. No puedo tratar negocios contigo hasta que logres @expiar# tus culpas.",
+    "text": "Te han expulsado. No puedo tratar @negocios# contigo hasta que logres @expiar# tus culpas.",
     "filters": [
       {
         "index": 0,
@@ -560,7 +560,7 @@
     "speaker_cell": "",
     "player_faction": "Hlaalu",
     "sound_path": "",
-    "text": "Ve a Odirniran, en la @Costa de Azura#, al oeste del santuario de Azura y al sur de las antiguas ruinas dwemer de Nchurdamz. Marcaré esas ruinas en tu mapa. Si hay supervivientes, pregúntales qué hay que hacer. Si no queda ninguno, véngate de los inmundos Telvanni que haya allí.",
+    "text": "Ve a Odirniran, en la @Costa de Azura#, al oeste del santuario de Azura y al sur de las antiguas @ruinas dwemer# de Nchurdamz. Marcaré esas ruinas en tu mapa. Si hay supervivientes, pregúntales qué hay que hacer. Si no queda ninguno, véngate de los inmundos Telvanni que haya allí.",
     "filters": [
       {
         "index": 3,
@@ -692,7 +692,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Como debes saber, todos los pergaminos de invocación se basan, sin excepción, en la ley de similitud. Otros usan partes de la criatura, como la piel de daedra, para invocar a los daedra; yo, en cambio, desarrollé un método nuevo basado en una máquina dwemer recuperada. Mis pergaminos solo contienen una imagen del daedra, que funciona casi tan bien como la piel de daedra o un corazón... y todo por una fracción del costo.",
+    "text": "Como debes saber, todos los pergaminos de invocación se basan, sin excepción, en la ley de similitud. Otros usan partes de la criatura, como la @piel de daedra#, para invocar a los daedra; yo, en cambio, desarrollé un método nuevo basado en una máquina dwemer recuperada. Mis pergaminos solo contienen una imagen del daedra, que funciona casi tan bien como la @piel de daedra# o un corazón... y todo por una fracción del costo.",
     "filters": [
       {
         "index": 0,
@@ -1086,7 +1086,7 @@
     "speaker_cell": "",
     "player_faction": "Telvanni",
     "sound_path": "",
-    "text": "Está en la Costa de Azura, al oeste del Santuario de Azura y al sur de las antiguas ruinas dwemer de Nchurdamz. Marcaré estas ruinas en tu mapa. Ve allá y habla con Milyn Faram, a quien atacan las fuerzas de la @Casa Hlaalu#. Es probable que esté librando su última batalla en lo alto de la torre.",
+    "text": "Está en la Costa de Azura, al oeste del Santuario de Azura y al sur de las antiguas @ruinas dwemer# de Nchurdamz. Marcaré estas ruinas en tu mapa. Ve allá y habla con Milyn Faram, a quien atacan las fuerzas de la @Casa Hlaalu#. Es probable que esté librando su última batalla en lo alto de la torre.",
     "filters": [],
     "script_text": "Journal HT_Odirniran 10\r\nShowMap \"Nchurdamz\"\r\nStartScript ShishiOdirniranFights"
   }

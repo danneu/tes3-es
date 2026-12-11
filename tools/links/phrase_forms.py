@@ -38,7 +38,10 @@ other than its topic's id in some A to Z case. It reports, one line each:
                message box, a quest name or a book shows the marks;
   unmapped     a marker whose shown form has no row and is no live topic
                id in any A to Z case (`Storage::topicStandardForm` names
-               the form itself, and the engine folds A to Z only);
+               the form itself, and the engine folds A to Z only), unless
+               a layer outside its game declares that line links the topic in
+               an order that defines it (`conditional_targets`): there the
+               marker shows plain where the topic is absent;
   misresolved  a marker whose form opens another topic in a supported load
                order than in the layer's own game: another layer's `.top`
                loads first there, or maps a form the layer's lines use as
@@ -46,7 +49,8 @@ other than its topic's id in some A to Z case. It reports, one line each:
   conflict     a row of the layer that maps a form to another topic than a
                row of a layer loaded with it does; identical repeated
                rows pass, as core's table beside each of its plugins does;
-  dead         a row whose topic is no live Spanish Topic id;
+  dead         a row whose topic is no live Spanish Topic id and no such
+               declared conditional target;
   bad-row      a row the engine cannot read as written: a form or topic with
                a tab, "@" or "#", or a character Windows-1252 cannot encode;
 and its unused rows as stale. On a mod layer it reads the built plugin
@@ -258,8 +262,9 @@ def used_forms(records: Iterable[Record]) -> dict[str, str]:
     return out
 
 
-def check(rows: list[Row], records: Iterable[Record],
-          live: set[str]) -> tuple[list[Problem], list[Row]]:
+def check(rows: list[Row], records: Iterable[Record], live: set[str],
+          conditional: Mapping[str, set[str]] | None = None
+          ) -> tuple[list[Problem], list[Row]]:
     """(problems, unused rows) for the table against the records.
 
     `live` holds the live Spanish Topic ids as the engine folds them
@@ -267,7 +272,12 @@ def check(rows: list[Row], records: Iterable[Record],
     its id in a capital the engine does not fold opens nothing, and a
     marker with no row opens its form's topic only where the fold finds
     it among them. The rule is one for every topic (module doc).
+    `conditional` (where -> folded topics, `conditional_targets`) names
+    the topics a layer outside the game declares a text links: a
+    marker or row naming one of them may name nothing here.
     """
+    conditional = conditional or {}
+    anywhere = {topic for topics in conditional.values() for topic in topics}
     problems: list[Problem] = []
     by_phrase = {row.phrase: row for row in rows}
     used: set[str] = set()
@@ -281,7 +291,7 @@ def check(rows: list[Row], records: Iterable[Record],
             if bad:
                 problems.append(Problem("bad-row", row.where(),
                                         f"{name} {value!r} holds {', '.join(map(repr, bad))}"))
-        if protect.engine_fold(row.topic) not in live:
+        if protect.engine_fold(row.topic) not in live | anywhere:
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
     for where, text, parsed in marked_texts(records):
@@ -292,7 +302,15 @@ def check(rows: list[Row], records: Iterable[Record],
                                         f"@{key}# where the engine shows the marks"))
             elif key in by_phrase:
                 used.add(key)
-            elif protect.engine_fold(key) not in live:
+                target = protect.engine_fold(by_phrase[key].topic)
+                if target not in live and target in anywhere \
+                        and target not in conditional.get(where, ()):
+                    problems.append(Problem("unmapped", where,
+                                            f"@{key}# opens {by_phrase[key].topic!r}, which "
+                                            "this game lacks and no layer loaded with it "
+                                            "declares for this line"))
+            elif (protect.engine_fold(key) not in live
+                  and protect.engine_fold(key) not in conditional.get(where, ())):
                 problems.append(Problem("unmapped", where,
                                         f"@{key}# has no phrase-forms row and names no "
                                         "live topic"))
@@ -386,6 +404,66 @@ def resolution_problems(layer: str | None, used: Mapping[str, str],
     return problems
 
 
+def defined_topics(layer: str, layout: Tree) -> set[str]:
+    """The live Topic ids the layer's own content defines, as the engine
+    folds them: a mod layer's `.mrk` rows (tools/links/markup.py#rows,
+    read from its pinned English and its topics table, so no build is
+    needed), a translation layer's dialogue files less the topics they
+    delete."""
+    from tools.links import markup, topic_graph  # both read this module's table
+    from tools.mods import merge  # noqa: E402
+    item = layout.layer(layer)
+    if item.mod is not None:
+        return {protect.engine_fold(key) for key, _keyword in markup.rows(item.id, layout)}
+    dirs = [str(d) for d in layout.plugin_dirs(item.id)]
+    return {protect.engine_fold(str(rec.get("id") or ""))
+            for path in topic_graph.spanish_dialogue_files(dirs)
+            for rec in align.read_json(path)
+            if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"
+            and not merge.deleted(rec)}
+
+
+def conditional_targets(layer: str | None, live: set[str],
+                        layout: Tree | None = None) -> dict[str, set[str]]:
+    """where -> folded topics: for each line of the layer's game, the topics
+    absent from its game (`live`) that a layer outside that game declares the
+    line links (a `link` row of its links.tsv) in a supported order that
+    defines the topic (`orders`, `defined_topics`). The owner of a line's
+    text marks such a mention, and it shows plain where the topic is absent
+    (the plan's I3, B+). Anything else that names no topic stays an error."""
+    from tools.links import linkmap  # linkmap reads this module's table
+    layout = layout or tree()
+    own = layout.layer(layer).id
+    game = {item.id for item in layout.ancestry(own)}
+    declared: dict[str, list[tuple[str, str]]] = {}
+    for item in layout.ordered():
+        if item.id in game or not layout.has(item.id, "links"):
+            continue
+        rows = linkmap.read_map(str(layout.place(item.id, "links")),
+                                layered=item.mod is not None)
+        declared[item.id] = [(row.id, protect.engine_fold(row.topic)) for row in rows
+                             if row.kind == "link"
+                             and protect.engine_fold(row.topic) not in live]
+    defined: dict[str, set[str]] = {}
+    out: dict[str, set[str]] = {}
+    for order in orders(layout):
+        if own not in order:
+            continue
+        wanted = [(lid, pair) for lid in order for pair in declared.get(lid, ())]
+        if not wanted:
+            continue
+        topics: set[str] = set()
+        for lid in order:
+            if lid not in game:
+                if lid not in defined:
+                    defined[lid] = defined_topics(lid, layout)
+                topics |= defined[lid]
+        for _lid, (iid, topic) in wanted:
+            if topic in topics:
+                out.setdefault(f"DialogueInfo {iid}", set()).add(topic)
+    return out
+
+
 def plugin_records(layer: str | None) -> Iterator[Record]:
     """Every record of the layer's ancestry's Spanish plugins."""
     layout = tree()
@@ -434,7 +512,7 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
-    problems, stale = check(rows, built, live)
+    problems, stale = check(rows, built, live, conditional_targets(layer, live, layout))
     problems += resolution_problems(layer, used_forms(built), layout)
     own = str(layout.place(layer, "phrase-forms"))
     return problems, [row for row in stale if row.path == own]
@@ -480,7 +558,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         parsed = layer_records(layer)
         records = [rec for recs in parsed.values() for rec in recs]
-        problems, stale = check(rows, records, live_topics(layer, parsed))
+        live = live_topics(layer, parsed)
+        problems, stale = check(rows, records, live, conditional_targets(layer, live))
         problems += resolution_problems(layer, used_forms(records))
     for problem in problems:
         print(problem.line())

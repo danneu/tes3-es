@@ -53,8 +53,8 @@ link	dialogue	6739307621390017830	derrotar a Dagoth Ur	272	281	Dagoth Ur	Dagoth 
 link	dialogue	6739307621390017830	derrotar a Dagoth Ur	378	387	Dagoth Ur	Dagoth Ur	render "citadel of Dagoth Ur" and "Dagoth Ur's connection"; the first sits in "defeat Dagoth Ur", the line's own topic
 link	dialogue	258831831107132645	disciplinas de sigilo	183	198	cuerpo a cuerpo	cuerpo a cuerpo	renders "hand-to-hand", which misses the id "hand to hand" only by the hyphens
 link	dialogue	2967686783117823448	Dranas Sarathram	18	26	esclavos	esclavos	renders "slave trader", the slaves the topic explains
-link	dialogue	25752132592427916829	Dunmer	65	72	Imperio	Imperio	the first renders "Eastern Empire"; the second is "the Empire", its own topic
-link	dialogue	30162249562192523616	Dunmer	65	72	Imperio	Imperio	the first renders "Eastern Empire"; the second is "the Empire", its own topic
+link	dialogue	25752132592427916829	Dunmer	325	332	Imperio	Imperio	the first renders "Eastern Empire"; the second is "the Empire", its own topic
+link	dialogue	30162249562192523616	Dunmer	322	329	Imperio	Imperio	the first renders "Eastern Empire"; the second is "the Empire", its own topic
 link	dialogue	1302815713280699658	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
 link	dialogue	1302815713280699658F	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
 link	dialogue	31123226972147412041	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
@@ -187,7 +187,15 @@ link	journal	27079269852291119033	A1_6_AddhiranirrInformant	121	132	contrabando	
 link	journal	27079269852291119033	A1_6_AddhiranirrInformant	201	212	contrabando	Contrabando	the first two render the linked "smuggling" ("are smuggling", "their smuggling"); the third is "smuggled"
 none	journal	153801167584714421	A2_1_MeetSulMatuul				informe	English accident: "report back" is the verb, not the courier's report
 none	journal	4282199852086467	A2_2_6thHouse				informe	English accident: "report to the Spymaster" is the verb, not the courier's report
+none	journal	2852429914292997974	A2_4_Milo_hola_go				Mehra Milo	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	2852429914292997974	A2_4_Milo_hola_go				profecías perdidas	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	16722126721893122100	A2_4_MiloCaiusGone				Mehra Milo	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	16722126721893122100	A2_4_MiloCaiusGone				profecías perdidas	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
 link	journal	29701810788816995	A2_4_MiloGone	23	32	reclamado	regreso a la Ciudad Imperial	"reclamado" renders the linked "recalled", Caius's recall the topic explains
+none	journal	10881105001890121856	A2_4_MiloGone_books				Mehra Milo	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	10881105001890121856	A2_4_MiloGone_books				profecías perdidas	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	224189315136662787	A2_4_MiloPrisonSafe				Mehra Milo	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	224189315136662787	A2_4_MiloPrisonSafe				profecías perdidas	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
 none	journal	261919317286443413	A2_6_Incarnate				mi consejo	English accident: "take counsel" means seek advice, not the counsel topic
 link	journal	678931029263568924	B1_UnifyUrshilaku	63	74	necesidades	necesidad	'necesidades' renders the linked 'needs'; the fixed 'necesidad' renders 'need'
 link	journal	13563119302539210542	B3_ZainabBride	106	116	forasteros	forastero	'forasteros' is a form of 'forastero' in the topic's own sense and renders the English linked word
@@ -196,16 +204,17 @@ none	journal	336315502769627425	B3_ZainabBride				mi consejo	English accident: "
 none	journal	6370238202365331036	B4_HeartFire				necesidad	English accident: "need" is the verb, not the prophecy topic
 link	journal	2149293851708614666	B4_KillWarLovers	287	296	gulakhans	gulakhan	'gulakhans' is a form of 'gulakhan' in the topic's own sense and renders the English linked word
 none	journal	203258591770015139	B5_RamoranHort				habla conmigo	English accident: "talk to the other councilors" is not the challenge topic
+none	journal	2100630069111459365	B6_HlaaluBook				adalid Hlaalu	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
 none	journal	241918648177583706	blades_Gildan				Espadas	English accident: "jink blades" are weapons, not the Blades faction
 none	journal	1756412821777132573	BM_Airship				necesidad	English accident: "need" is the verb, not the prophecy topic
 link	journal	1756412821777132573	BM_Airship	129	148	recupere el amuleto	recuperar el amuleto	renders the linked "recover the Amulet", Beauchamp's request
 none	journal	2405916115238219632	BM_Airship				necesidad	English accident: "need" is the verb, not the prophecy topic
-link	journal	9054136466125277	BM_Airship	102	112	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	9054136466125277	BM_Airship				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	1471315255747824878	BM_BrodirGrove				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
 none	journal	1471315255747824878	BM_BrodirGrove				necesidad	English accident: "need only" is the verb, not the prophecy topic
-link	journal	1471315255747824878	BM_BrodirGrove	142	152	recompensa	gratificación	"recompensa" renders the linked quest "reward"
-link	journal	31289248272183216428	BM_BrodirGrove	177	187	recompensa	gratificación	"recompensa" renders the linked quest "reward"
-link	journal	2602929335933714872	BM_CursedCaptain	243	253	recompensa	gratificación	"recompensa" renders the linked quest "reward"
-link	journal	2687720941200519352	BM_CursedCaptain	48	58	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	31289248272183216428	BM_BrodirGrove				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	2602929335933714872	BM_CursedCaptain				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	2687720941200519352	BM_CursedCaptain				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
 link	journal	12101216091114611300	BM_Falmer	173	179	nieves	nieve	'nieves' in 'elfos de las nieves' is the plural of snow and renders the linked 'Snow' in 'Snow Elves'
 link	journal	19810142141839813509	BM_Falmer	101	107	Nieves	nieve	both 'Nieves' render the linked 'Snow' in 'Snow Prince'; the plural of snow, the snow sense intact
 link	journal	19810142141839813509	BM_Falmer	233	239	Nieves	nieve	both 'Nieves' render the linked 'Snow' in 'Snow Prince'; the plural of snow, the snow sense intact
@@ -229,28 +238,28 @@ none	journal	996142912988528146	BM_MeadHall				Aguamiel	English accident: "mead"
 none	journal	996142912988528146	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
 none	journal	996142912988528146	BM_MeadHall				servir a Lord Dagoth	English accident: "to serve as my advisor" is not Dagoth's offer
 link	journal	125518281255016832	BM_Missionary	231	239	nórdicos	Nórdicos	"nórdicos" renders the linked "the resident Nords"
-link	journal	333883791233716664	BM_Missionary	274	284	recompensa	gratificación	"recompensa" renders the linked quest "reward"
-link	journal	1202921943199208485	BM_MoonSugar	69	75	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+none	journal	333883791233716664	BM_Missionary				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	1202921943199208485	BM_MoonSugar				pruebas	English accident: the deed's own proof; only General Darius answers the topic proof, and PfP adds no speaker (owner, 2026-12-11)
 link	journal	299193264205791254	BM_MoonSugar	305	315	imperiales	Imperial	'imperiales' is a form of 'Imperial' in the topic's own sense and renders the English linked word
 none	journal	7411331227176995	BM_MoonSugar				el crimen	English accident: "scene of the crime" is not the prisoner's crime topic
-link	journal	7411331227176995	BM_MoonSugar	361	367	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
-link	journal	784622695589628482	BM_MoonSugar	122	128	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
-link	journal	9505254441176519208	BM_MoonSugar	131	137	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
-link	journal	9505254441176519208	BM_MoonSugar	163	173	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	7411331227176995	BM_MoonSugar				pruebas	English accident: the deed's own proof; only General Darius answers the topic proof, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	784622695589628482	BM_MoonSugar				pruebas	English accident: the deed's own proof; only General Darius answers the topic proof, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	9505254441176519208	BM_MoonSugar				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	9505254441176519208	BM_MoonSugar				pruebas	English accident: the deed's own proof; only General Darius answers the topic proof, and PfP adds no speaker (owner, 2026-12-11)
 none	journal	1232281862269612104	BM_Retribution				expiar	English accident: Sigvatr's amends are not the Thieves Guild topic
 none	journal	1232281862269612104	BM_Retribution				regalo	English accident: "present" is the verb, not the gift topic
 none	journal	18376115792232831749	BM_Retribution				rendición	English accident: "would not surrender Pinetear" is not the surrender topic
+none	journal	21755137051556225545	BM_SadSeer				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
 none	journal	21755137051556225545	BM_SadSeer				habla conmigo	English accident: "talk to Oddfrid" is not the challenge topic
-link	journal	21755137051556225545	BM_SadSeer	98	108	recompensa	gratificación	"recompensa" renders the linked quest "reward"
-link	journal	22251196661123929683	BM_SadSeer	163	173	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	22251196661123929683	BM_SadSeer				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
+none	journal	476731776472729772	BM_SadSeer				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
 none	journal	476731776472729772	BM_SadSeer				habla conmigo	English accident: "talk to Oddfrid" is not the challenge topic
-link	journal	476731776472729772	BM_SadSeer	98	108	recompensa	gratificación	"recompensa" renders the linked quest "reward"
 none	journal	14216123352450715515	BM_Trial				Mi decisión	English accident: "my judgement" here is not Nibani Maesa's decision topic
 none	journal	269069009844210981	BM_WildHunt				trabajo	English accident: "work with him" is not the job topic
 none	journal	100737667221632578	BM_WolfGiver				habla conmigo	English accident: "talk to Ettiene" is not the challenge topic
 none	journal	20209979228189323	BM_WolfGiver				habla conmigo	English accident: "talk to Ettiene" is not the challenge topic
 none	journal	27736213131340021915	BM_WolfGiver				servir a Lord Dagoth	English accident: "to serve as a human sacrifice" is not Dagoth's offer
-link	journal	16110723433019153	BM_WomanScorned	127	133	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+none	journal	16110723433019153	BM_WomanScorned				pruebas	English accident: the deed's own proof; only General Darius answers the topic proof, and PfP adds no speaker (owner, 2026-12-11)
 none	journal	1759925978603920209	BM_WomanScorned				pruebas	English accident: the ring as proof; the topic proof is General Darius's demand for proof against Lugrub
 link	journal	2872526260254322591	CO_12a	33	41	guardias	guardia	'guardias' is a form of 'guardia' in the topic's own sense and renders the English linked word
 none	journal	888724066527418293	CO_3a				necesidad	English accident: the ordinary verb 'need'; the topic need is Sul-Matuul's proofs of the Nerevarine
@@ -294,7 +303,7 @@ none	journal	1602179541029615577	MG_WiseWoman				Daédrico	English accident: "Da
 none	journal	9151119402931831049	MG_WiseWoman				informe	English accident: "report back" is the verb, not the courier's report
 none	journal	755624979744931033	MS_Adulterer				informe	English accident: "report this" is the verb, not the courier's report
 none	journal	280603758217153663	MS_BarbarianBook				Dratha	'Drathas' is another person, not Mistress Dratha; an English prefix accident
-link	journal	105423437148422549	MS_BarbarianBook_B	100	110	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	105423437148422549	MS_BarbarianBook_B				gratificación	English accident: the journal's own reward; only Vanjirra and Paur Maston answer the topic reward, and PfP adds no speaker (owner, 2026-12-11)
 link	journal	2040663262834519520	MS_BlackDart	442	448	dardos	dardo	'dardos' is a form of 'dardo' in the topic's own sense and renders the English linked word
 link	journal	294151621112736271	MS_BlackDart	442	448	dardos	dardo	'dardos' is a form of 'dardo' in the topic's own sense and renders the English linked word
 none	journal	2849027313274427059	MS_Bouncer				habla conmigo	English accident: "talk to all the patrons" is not the challenge topic
@@ -355,5 +364,8 @@ link	journal	5694231741500216262	TR_Assassins	163	179	granja de su tío	granja d
 link	journal	1249924095332827377	TR_Blade	117	129	espada larga	espada de hoja larga	"espada larga" renders the linked "long blade", the weapon class
 link	journal	1572644653068024653	TR_ShrineDead	144	154	recompensa	gratificación	"recompensa" renders the linked quest "reward"
 link	journal	3197816904508814549	TR_ShrineDead	263	272	ancestros	antepasados	the second "ancestros" renders "the ancestors"; "ancestor worship" does not hold the id
+none	journal	1903823755589731353	TT_PilgrimsPath				peregrinaciones	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	1903823755589731353	TT_PilgrimsPath				Siete Gracias	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
+none	journal	1903823755589731353	TT_PilgrimsPath				Templo	the game never writes this entry: PfP drops its Name flag, but nothing sets its quest to index 0, so it is never shown (owner, 2026-12-11)
 none	journal	2168029170325054057	VA_VampHunter				asuntos	English accident: "risky business" is neither topic's sense
 none	journal	3132726646176215865	VA_VampRich				asuntos	English accident: "none of my business" is neither topic's sense

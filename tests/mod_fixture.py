@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fixture_layers import Declared, build, write
+from fixture_layers import Declared, build, build_plugins, write
 from tools import layout
 from tools.mods import source as mod_source, store as mod_store
 
@@ -230,6 +230,7 @@ def make(root: Path, records: list[Record] | None = None,
           f'{MASTER}\tTopic\tkept\tkept\t\n{MASTER}\tTopic\trumors\trumores\t\n')
     write(tree.aligned('core').with_name('aligned.ids.tsv'),
           'topic\tid\ten_topic\ten_id\tlayer\nrumores\tA2\trumors\ta\tcore\n')
+    build_plugins(tree, 'core')
     out = tree.out('core') / f'{PLUGIN_DIR}.esp'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(b'x' * CORE_SIZE)

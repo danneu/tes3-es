@@ -40,11 +40,10 @@ Usage:
         carries "links" instead: the line's links.tsv rows, its
         speaker-sex sibling's included (`linkmap.links_object`),
 
-            {"link": [topic_es], "accident": [[topic_es, word]],
-             "en": [[topic_en, kind, note]]}
+            {"link": [topic_es], "en": [[topic_en, kind, note]]}
 
-        A "link" topic must still link after the rewrite, in any wording;
-        an accident may disappear. "unprotect" appears only when the report
+        A "link" topic must still link after the rewrite, in any wording.
+        "unprotect" appears only when the report
         row's category is "stray:<topic_es>" (tools/links/topic_graph.py): the
         rewrite is there to take that link away (TOOL-0325). "twins" lists
         the other DialogueInfo entries whose English is the very same, with
@@ -180,11 +179,10 @@ Usage:
             batch (`linkmap.check_rewrites`, the engine model and rules 1-4
             of `linkmap check`, walked over every line that shares a row
             with a rewritten one): every `link` topic still links, and
-            every link the new text makes is a `link` topic or an accident
-            through a declared word. The item declares what is new in
-            "links_new", {"link": [topic | [topic, note]], "accident":
-            [[topic, word] | [topic, word, note]], "en": [[English topic,
-            "en-drop" | "en-accident", note]]}, and each declared row
+            every link the new text makes is a `link` topic. The item
+            declares what is new in "links_new", {"link": [topic | [topic,
+            note]], "en": [[English topic, "en-drop" | "en-accident",
+            note]]}, and each declared row
             must be one the new text makes. A `link` the line already has,
             given a note, takes the note; an `en` row needs an English
             topic topics.tsv pairs and no `link` of the line that carries
@@ -218,8 +216,7 @@ Usage:
 
         On success links.tsv is rewritten in the same run, through
         `linkmap.write_map`: the "links_new" rows are added, the removed
-        `link` rows and every `accident` row no line uses any more are
-        dropped, and so is an en-* row of the line whose English topic a
+        `link` rows are dropped, and so is an en-* row of the line whose English topic a
         new `link` row carries (paired through topics.tsv). Each change is
         printed as "links.tsv: - <row>" or "+ <row>". A missing links.tsv
         or aligned.tsv refuses a batch with a spoken line. `apply` never
@@ -1163,7 +1160,7 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     return fails, warns, False
 
 
-LINKS_NEW_KEYS = ("link", "accident", "en")
+LINKS_NEW_KEYS = ("link", "en")
 
 
 def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
@@ -1172,8 +1169,8 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
 
     `links_new` is the item's declaration of links the new text makes that
     links.tsv does not yet hold, in the shape of the `links` object extract
-    writes: {"link": [topic | [topic, note]], "accident": [[topic, word] |
-    [topic, word, note]], "en": [[English topic, kind, note]]}: a `link`
+    writes: {"link": [topic | [topic, note]], "en": [[English topic, kind,
+    note]]}: a `link`
     the line already has, given a note, takes that note, and an `en` entry
     is an en-drop or en-accident row (linkmap.py#check_rewrites judges
     both). `unprotect` names `link` rows the item removes
@@ -1206,7 +1203,6 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     if declared is None:
         return rw, ""
     shape = ('links_new must be {"link": [topic or [topic, note]], '
-             '"accident": [[topic, word] or [topic, word, note]], '
              '"en": [[English topic, "en-drop" or "en-accident", note]]}')
     if not isinstance(declared, dict) or set(declared) - set(LINKS_NEW_KEYS):
         return None, shape
@@ -1217,12 +1213,6 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
                 or not all(isinstance(e, str) and e.strip() for e in entry)):
             return None, shape
         rw.link.append((entry[0].strip(), entry[1].strip() if len(entry) > 1 else ""))
-    for entry in declared.get("accident") or []:
-        if (not isinstance(entry, list) or not 2 <= len(entry) <= 3
-                or not all(isinstance(e, str) and e.strip() for e in entry)):
-            return None, shape
-        rw.accident.append((entry[0].strip(), entry[1].strip(),
-                            entry[2].strip() if len(entry) > 2 else ""))
     for entry in declared.get("en") or []:
         if (not isinstance(entry, list) or len(entry) != 3
                 or not all(isinstance(e, str) and e.strip() for e in entry)
