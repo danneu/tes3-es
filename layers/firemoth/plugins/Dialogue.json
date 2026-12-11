@@ -1,29 +1,16 @@
 [
   {
     "type": "Dialogue",
-    "id": "ms_firemoth",
-    "dialogue_type": "Journal"
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "1767431017788028821",
-    "text": "Sellus Gravius, de Seyda Neen, me encargó dirigir a un grupo de aventureros hasta el fuerte invadido de Firemoth. Allí lucharemos contra el ejército de esqueletos de Grurn y volveremos con el Amparo de Akavir.",
-    "_english": {
-      "text": "e59d3d5618760cc7"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "735331089409329325",
-    "text": "Le devolví el Amparo de Akavir a Sellus Gravius a cambio de 3000 de oro.",
-    "_english": {
-      "text": "c81314f629f8b25c"
-    }
-  },
-  {
-    "type": "Dialogue",
     "id": "Amparo de Akavir",
     "dialogue_type": "Topic"
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "19412254743241727913",
+    "text": "Es un escudo encantado, hecho con piel de dragón. Las Legiones tienen en gran estima este artefacto de valor incalculable. Hay que recuperarlo del Fuerte Firemoth si queremos conservar nuestro honor.",
+    "_english": {
+      "text": "90d79d462d6eb63a"
+    }
   },
   {
     "type": "DialogueInfo",
@@ -42,25 +29,68 @@
     }
   },
   {
+    "type": "Dialogue",
+    "id": "Firemoth",
+    "dialogue_type": "Topic"
+  },
+  {
     "type": "DialogueInfo",
-    "id": "19412254743241727913",
-    "text": "Es un escudo encantado, hecho con piel de dragón. Las Legiones tienen en gran estima este artefacto de valor incalculable. Hay que recuperarlo del Fuerte Firemoth si queremos conservar nuestro honor.",
+    "id": "147086705101748041",
+    "text": "No hables de eso. No vayas allí. Ahora solo las legiones de los muertos guardan sus murallas.",
     "_english": {
-      "text": "90d79d462d6eb63a"
+      "text": "5881ff3159cb00b5"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "25698274352778018313",
+    "text": "Ahora lo gobiernan los no-muertos. Cayó hace muchos años. Antes era un bastión estratégico que vigilaba el Mar Interior; ahora es una ruina casi olvidada.",
+    "_english": {
+      "text": "ae0658e760ca22fd"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "28207159951009020306",
+    "text": "Es imperativo que me traigas el Amparo de Akavir. Debemos vengar la humillante derrota que sufrimos allí.",
+    "_english": {
+      "text": "71e1c9c54e505091"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "3669157151196515",
+    "text": "No es la respuesta que esperaba. Ojalá lo reconsideres.",
+    "_english": {
+      "text": "75b44aa24d1a4e11"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "488011031880361",
+    "text": "Excelente. Sal por detrás, hacia el muelle. Allí conocerás a tu tripulación. Habla con el capitán del barco sobre el viaje a Firemoth. Que los Divinos te acompañen; ve con nuestra bendición.",
+    "_english": {
+      "text": "934cdbd0ede52c24"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "7049322901533732256",
+    "text": "Este fuerte imperial, mar adentro al oeste, cayó hace años ante la horda de no-muertos de Grurn, que literalmente salió marchando del océano y arrolló a la guarnición. Los supervivientes tuvieron que dejar atrás el Amparo de Akavir, y busco a alguien que dirija a un grupo para recuperarlo. ¿Te animas?",
+    "_english": {
+      "text": "f8c319df52b4211f"
+    },
+    "literals": {
+      "script_text": {
+        "I can lead this group. Show me the way.": "Puedo dirigir a ese grupo. Muéstrame el camino.",
+        "No, not at this time.": "No, no en este momento."
+      }
     }
   },
   {
     "type": "Dialogue",
     "id": "Greeting 1",
     "dialogue_type": "Greeting"
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "31074262511675025898",
-    "text": "Llegas en muy buen momento. Busco a alguien que dirija a un grupo de aventureros hasta el Fuerte Firemoth.",
-    "_english": {
-      "text": "d978923e787fb3a9"
-    }
   },
   {
     "type": "DialogueInfo",
@@ -72,10 +102,46 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "83386568163719408",
-    "text": "Agárrate, que zarpamos.",
+    "id": "1167012954534529711",
+    "text": "¡Gracias por encontrarme! Los hongos me han mantenido con vida un buen tiempo. Tú guías, y ayudaré en todo lo que pueda.",
     "_english": {
-      "text": "7bf35572540b8365"
+      "text": "0b851c3c7a2ecf12"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "11868222482437830631",
+    "text": "He visto cosas peores. Tú guías.",
+    "_english": {
+      "text": "c23bfd3647fd31d6"
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14500272529981491",
+    "text": "¿Estás listo para zarpar de vuelta a Seyda Neen?",
+    "_english": {
+      "text": "870f9f6fe60d0e20"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
+    }
+  },
+  {
+    "type": "DialogueInfo",
+    "id": "14500272529981491F",
+    "text": "¿Estás lista para zarpar de vuelta a Seyda Neen?",
+    "_english": {
+      "text": "870f9f6fe60d0e20"
+    },
+    "literals": {
+      "script_text": {
+        "No": "No",
+        "Yes": "Sí"
+      }
     }
   },
   {
@@ -103,8 +169,8 @@
     },
     "literals": {
       "script_text": {
-        "Yes": "Sí",
-        "No": "No"
+        "No": "No",
+        "Yes": "Sí"
       }
     }
   },
@@ -117,36 +183,8 @@
     },
     "literals": {
       "script_text": {
-        "Yes": "Sí",
-        "No": "No"
-      }
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "14500272529981491",
-    "text": "¿Estás listo para zarpar de vuelta a Seyda Neen?",
-    "_english": {
-      "text": "870f9f6fe60d0e20"
-    },
-    "literals": {
-      "script_text": {
-        "Yes": "Sí",
-        "No": "No"
-      }
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "14500272529981491F",
-    "text": "¿Estás lista para zarpar de vuelta a Seyda Neen?",
-    "_english": {
-      "text": "870f9f6fe60d0e20"
-    },
-    "literals": {
-      "script_text": {
-        "Yes": "Sí",
-        "No": "No"
+        "No": "No",
+        "Yes": "Sí"
       }
     }
   },
@@ -160,6 +198,14 @@
   },
   {
     "type": "DialogueInfo",
+    "id": "31074262511675025898",
+    "text": "Llegas en muy buen momento. Busco a alguien que dirija a un grupo de aventureros hasta el Fuerte Firemoth.",
+    "_english": {
+      "text": "d978923e787fb3a9"
+    }
+  },
+  {
+    "type": "DialogueInfo",
     "id": "3238626648911710898",
     "text": "Te sigo. Espero que sepas lo que haces.",
     "_english": {
@@ -168,77 +214,31 @@
   },
   {
     "type": "DialogueInfo",
-    "id": "11868222482437830631",
-    "text": "He visto cosas peores. Tú guías.",
+    "id": "83386568163719408",
+    "text": "Agárrate, que zarpamos.",
     "_english": {
-      "text": "c23bfd3647fd31d6"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "1167012954534529711",
-    "text": "¡Gracias por encontrarme! Los hongos me han mantenido con vida un buen tiempo. Tú guías, y ayudaré en todo lo que pueda.",
-    "_english": {
-      "text": "0b851c3c7a2ecf12"
+      "text": "7bf35572540b8365"
     }
   },
   {
     "type": "Dialogue",
-    "id": "Firemoth",
-    "dialogue_type": "Topic"
+    "id": "ms_firemoth",
+    "dialogue_type": "Journal"
   },
   {
     "type": "DialogueInfo",
-    "id": "488011031880361",
-    "text": "Excelente. Sal por detrás, hacia el muelle. Allí conocerás a tu tripulación. Habla con el capitán del barco sobre el viaje a Firemoth. Que los Divinos te acompañen; ve con nuestra bendición.",
+    "id": "1767431017788028821",
+    "text": "Sellus Gravius, de Seyda Neen, me encargó dirigir a un grupo de aventureros hasta el fuerte invadido de Firemoth. Allí lucharemos contra el ejército de esqueletos de Grurn y volveremos con el Amparo de Akavir.",
     "_english": {
-      "text": "934cdbd0ede52c24"
+      "text": "e59d3d5618760cc7"
     }
   },
   {
     "type": "DialogueInfo",
-    "id": "3669157151196515",
-    "text": "No es la respuesta que esperaba. Ojalá lo reconsideres.",
+    "id": "735331089409329325",
+    "text": "Le devolví el Amparo de Akavir a Sellus Gravius a cambio de 3000 de oro.",
     "_english": {
-      "text": "75b44aa24d1a4e11"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "28207159951009020306",
-    "text": "Es imperativo que me traigas el Amparo de Akavir. Debemos vengar la humillante derrota que sufrimos allí.",
-    "_english": {
-      "text": "71e1c9c54e505091"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "7049322901533732256",
-    "text": "Este fuerte imperial, mar adentro al oeste, cayó hace años ante la horda de no-muertos de Grurn, que literalmente salió marchando del océano y arrolló a la guarnición. Los supervivientes tuvieron que dejar atrás el Amparo de Akavir, y busco a alguien que dirija a un grupo para recuperarlo. ¿Te animas?",
-    "_english": {
-      "text": "f8c319df52b4211f"
-    },
-    "literals": {
-      "script_text": {
-        "I can lead this group. Show me the way.": "Puedo dirigir a ese grupo. Muéstrame el camino.",
-        "No, not at this time.": "No, no en este momento."
-      }
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "25698274352778018313",
-    "text": "Ahora lo gobiernan los no-muertos. Cayó hace muchos años. Antes era un bastión estratégico que vigilaba el Mar Interior; ahora es una ruina casi olvidada.",
-    "_english": {
-      "text": "ae0658e760ca22fd"
-    }
-  },
-  {
-    "type": "DialogueInfo",
-    "id": "147086705101748041",
-    "text": "No hables de eso. No vayas allí. Ahora solo las legiones de los muertos guardan sus murallas.",
-    "_english": {
-      "text": "5881ff3159cb00b5"
+      "text": "c81314f629f8b25c"
     }
   }
 ]
