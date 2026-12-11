@@ -700,7 +700,8 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     if sealer.problem is not None:
         out = {'version': VERSION, 'kind': kind, 'layer': name, 'started_ns': started,
                'problem': sealer.problem, 'built': out.get('built')}
-    temporary = target.with_name(target.name + '.tmp')
+    # Named by the process: two seals of one layer may run at once.
+    temporary = target.with_name(f'.{target.name}.{os.getpid()}.tmp')
     temporary.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     os.replace(temporary, target)
     return out

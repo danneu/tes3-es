@@ -332,6 +332,24 @@ class ChecksTests(unittest.TestCase):
         self.assertEqual([r['name'] for r in receipt['checks']], list(commands))
         self.assertTrue(receipt['passed'], receipt['checks'])
 
+    def test_a_linkmap_runs_after_a_failed_linkmap_below_it(self) -> None:
+        # TOOL-0794: the wait is for order only; a build's failure still
+        # stops the jobs that read it.
+        pool = checks.Pool(Path('.'), Path('.'))
+        codes = {'pfp:linkmap': 1, 'pfp:build': 1}
+        pool.run = lambda job: codes.get(job.name, 0)  # type: ignore[method-assign]
+        ended: dict[str, tuple[int | None, str | None]] = {}
+
+        def done(job: checks.Job, code: int | None, error: str | None) -> bool:
+            ended[job.name] = (code, error)
+            return code == 0
+        pool.all([checks.Job('pfp:build', [], None, ()),
+                  checks.Job('pfp:linkmap', [], None, ()),
+                  checks.Job('linkmap', [], None, ('pfp:linkmap',)),
+                  checks.Job('pfp:twins', [], None, ('pfp:build',))], 2, done)
+        self.assertEqual(ended['linkmap'], (0, None))
+        self.assertEqual(ended['pfp:twins'], (None, 'not run: pfp:build failed'))
+
     def test_jobs_wait_for_align_unless_they_run_beside_it(self) -> None:
         jobs = checks.jobs_for(checks.commands_for('core'), ['python3', '-m', 'unittest'])
         self.assertEqual(jobs[0].name, 'align')

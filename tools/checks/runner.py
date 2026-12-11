@@ -414,6 +414,14 @@ def linkmaps_below(layer: str, active: dict[str, list[str]]) -> tuple[str, ...]:
     return tuple(found)
 
 
+def order_only(name: str, after: str) -> bool:
+    """Whether job `name` waits for `after` only to run after it, and runs
+    though it failed: a `linkmap` waits for those below it
+    (`linkmaps_below`), whose findings say nothing of its own, and
+    computes a game itself when its file cannot vouch."""
+    return base_name(name) == LINKMAP and base_name(after) == LINKMAP
+
+
 def set_head(layer: str) -> str:
     """The head of a mod layer's set outside the bundle's, whose run builds
     its erratas (tools/layout.py#Tree.errata_set), or '' for any other
@@ -1831,7 +1839,8 @@ class Pool:
         exit code, error)` runs in this thread as each one ends and says
         whether it passed. A job whose `after` names one that failed is
         not run: every job it waits for is a build it would read, so it
-        ends at once with the error `not run` (plan/261104-2045/D6)."""
+        ends at once with the error `not run` (plan/261104-2045/D6). A
+        wait only for order (`order_only`) runs it all the same."""
         pending = list(jobs)
         ended: set[str] = set()
         failed: set[str] = set()
@@ -1851,7 +1860,8 @@ class Pool:
                                     map(self.weight, running.values())) > self.budget:
                                 continue  # a lighter one may fit
                             pending.remove(job)
-                            broken = [name for name in job.after if name in failed]
+                            broken = [name for name in job.after if name in failed
+                                      and not order_only(job.name, name)]
                             if broken:
                                 ended.add(job.name)
                                 failed.add(job.name)

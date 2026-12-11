@@ -2758,8 +2758,8 @@ Rejected: one file per layer rewritten on a miss (a reader could see another key
 
 ## TOOL-0794. A layer's `linkmap` reads what each game below it wrote while its record holds (2026-12-10, extends TOOL-0765)
 
-Rule: a speaking mod layer's `linkmap check` writes what its game makes of the rows to `tmp/<layer>/linkmap/below.json`, paths relative to the tree's root (`tools/links/linkmap.py#write_below`). A traced run seals its record from the trace, each input held from its first read (`tools/build/record.py#seal_check`); an untraced run removes it. A parent's check reads the file only while the record holds, else builds that game and says why on stderr (`linkmap.py#needed_below`). A `linkmap` job waits for those below its layer (`tools/checks/runner.py#linkmaps_below`).
+Rule: a speaking mod layer's `linkmap check` writes what its game makes of the rows to `tmp/<layer>/linkmap/below.json`, paths relative to the tree's root (`tools/links/linkmap.py#write_below`). A traced run seals its record from the trace, each input held from its first read (`tools/build/record.py#seal_check`); an untraced run removes it. A parent's check reads the file only while the record holds, else builds that game and says why on stderr (`linkmap.py#needed_below`). A `linkmap` job waits for those below its layer, and runs though one failed (`tools/checks/runner.py#linkmaps_below`, `#order_only`).
 
-Why: owner's choice. Core's check rebuilt all 13 games. A hand run takes 17 s with fresh files, 354 s without; output identical. In `just precommit`, 423 s before, 180 s after: a tamriel-data run's files never hold there, since the aligned table names each run's tree copy.
+Why: owner's choice. Core rebuilt all 13 games. By hand: 17 s with fresh files, 354 s without; same output. In `just precommit`, 423 s before, 180 s after: a tamriel-data run's files never hold there, since the aligned table names each run's tree copy.
 
-Rejected: the check cache's entry as key (none for a hand run); one start per seal (the loader reads before `align` rewrites).
+Rejected: the check cache's entry as key (no hand run has one); one start per seal (the loader reads before `align` rewrites).
