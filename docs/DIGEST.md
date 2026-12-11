@@ -186,6 +186,7 @@ cites.
 - A mod layer's topics link only by markup: its `.mrk` gives each a keyword no text holds, a linking line writes `@form#`, and a form that is not the id takes a `.top` row; no plain mention links or teaches one. Core's topics, and those of the mod layers shipped before, keep plain matching. (DEC-0720)
 - A markup topic's id is the plain word, never reworded, qualified or recased only to dodge plain text; another form is `@form#` with a `.top` row. (DEC-0727)
 - One marker rule for every layer: a marker sits in a spoken line or journal entry, with a `.top` row only for a form other than its id in some A to Z case; it opens its own game's topic in every supported load order, and no row clashes with a loaded layer's. `displayed.py` reports shown links per window topic set; core's `.mrk` waits behind a switch. (TOOL-0801)
+- PO1's expected links are the frozen commit's links by rule, recomputed under tmp/, plus the judge's verdicts in each layer's `links-verdicts.tsv`; the registry `layers/core/link-forms.tsv` gives each linked word its marker, a trailing DEL per extra topic; `links-expected` holds all of it to the tree. Scaffolding, deleted after C7. (TOOL-0803)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0064, DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 

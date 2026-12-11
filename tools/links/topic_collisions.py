@@ -84,6 +84,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from tools.tree import align  # noqa: E402
+from tools.tree import markers  # noqa: E402
 from tools.tree import protect  # noqa: E402
 from tools.tree.english import files as english_files  # noqa: E402
 from tools.tree.aligned import read_aligned  # noqa: E402
@@ -1259,7 +1260,7 @@ def word_at(text: str, beg: int, end: int) -> str:
     accident row by it (`linkmap.word_at` is this function). An explicit
     link `@form#` sits in its shown form."""
     if text.startswith("@", beg) and text[end - 1:end] == "#":
-        return text[beg + 1:end - 1].lower()
+        return markers.name(text[beg + 1:end - 1]).lower()
     stop = end
     while stop < len(text) and text[stop].isalnum():
         stop += 1

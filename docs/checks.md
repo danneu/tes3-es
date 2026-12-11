@@ -675,6 +675,27 @@ and **Rule** (the log entry that holds the why).
 - Keep: `said-keep.tsv`. Open rewrites are held by the ratchet.
 - Rule: DEC-0538, TOOL-0539.
 
+### `links-expected`
+
+- Guards: the expected links of PO1 in
+  `docs/plans/impl/261210-2200-core-markup-links.md` hold in the tree. The
+  mechanical rows, recomputed from the frozen commit, and the layer's
+  `links-verdicts.tsv` each name a live spoken line or journal entry of
+  the layer, read their word at their place in the shown text and name a
+  live topic; no two overlap; every residue question has a verdict and
+  every verdict a question, several on one line each its own. Each link has a marker in the root
+  layer's `link-forms.tsv` registry, or is its topic's own id, and on the
+  root layer no shipped `.top` row maps a registry key to another topic.
+  Scaffolding: deleted after C7.
+- Report: none; the mechanical rows are cached in
+  `tmp/<layer>/links-expected/`.
+- Fix: a moved word means a commit changed a line's shown text, which a
+  marker commit must not (PO2); restore the text. A verdict is changed
+  only by a new judge run and `python3 -m tools.links.expected import`;
+  then `python3 -m tools.links.expected forms` rewrites the registry.
+- Keep: none.
+- Rule: TOOL-0803.
+
 ### `phrase-forms`
 
 - Guards: every `@form#` link sits in a spoken line or a journal entry's
@@ -877,10 +898,11 @@ and **Rule** (the log entry that holds the why).
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
-`phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`, `typography`,
-`glyphs`, `variety`, `notes`, `said`, `script-compile`, `merge-order`,
-`link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539, TOOL-0584,
-TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652). Their entries above
+`phrase-forms`, `links-expected`, `player-sex-scan`, `twins`, `lint`, `spell`,
+`typography`, `glyphs`, `variety`, `notes`, `said`, `script-compile`,
+`merge-order`, `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539,
+TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652, TOOL-0803).
+Their entries above
 apply. Its `build` generates the records (`tools/mods/generate.py`) and
 stops on a missed lookup with the record named; a draft layer lists its
 refusals in `tmp/<layer>/<plugin>.refused.tsv`. A new line or an AddTopic

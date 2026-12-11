@@ -1,0 +1,359 @@
+# The judge's verdicts on this layer's expected links (docs/links.md#the-expected-links,
+# PO1 of docs/plans/impl/261210-2200-core-markup-links.md; scaffolding, deleted
+# after C7). Written by `python3 -m tools.links.expected import`; the mechanical
+# rows are recomputed from commit b4abe482. `begin` and `end` count characters of
+# the shown text (markers shown as their names). A `none` row links nothing.
+kind	context	id	dialogue	begin	end	word	topic	note
+link	dialogue	184722846711832269	Abolicionistas	136	142	dunmer	Dunmer	the shared Spanish text renders core's "the Dunmer"; PfP's "us" names the same people
+link	dialogue	1322299981438926449	adalid Telvanni	5	18	archimagíster	archimagíster	both render "Archmagister", which the English fails to link only because its id is "Magister"
+link	dialogue	1322299981438926449	adalid Telvanni	279	292	archimagíster	archimagíster	both render "Archmagister", which the English fails to link only because its id is "Magister"
+link	dialogue	266064420668311246	adalid Telvanni	301	320	consejeros Telvanni	consejeros Telvanni	renders "Telvanni counselors", which misses the id "Telvanni councilors" only by spelling
+link	dialogue	192781404496213424	Akatosh	31	38	Imperio	Imperio	"Imperio cyrodílico" renders "Cyrodiilic Empire", the Empire the topic explains
+link	dialogue	20160125141604927941	Akatosh	31	38	Imperio	Imperio	"Imperio cyrodílico" renders "Cyrodiilic Empire", the Empire the topic explains
+link	dialogue	2388613752739223814	Akatosh	31	38	Imperio	Imperio	"Imperio cyrodílico" renders "Cyrodiilic Empire", the Empire the topic explains
+link	dialogue	3032422026175608320	Akatosh	31	38	Imperio	Imperio	"Imperio cyrodílico" renders "Cyrodiilic Empire", the Empire the topic explains
+link	dialogue	13951271023028232135	alguien en particular	231	250	Cantón de San Delyn	Cantón de San Delyn	renders "St. Delyn ... Cantons", which misses the id only through the shared head noun
+none	dialogue	1695468342724311478	alguien en particular				mercader	the linked English word is "trader", which the Spanish says as "comerciante"; neither candidate renders it
+link	dialogue	1695468342724311478	alguien en particular	39	48	artesanos	artesanos	"artesanos" renders "crafters", a variant of the id "craftsmen"
+link	dialogue	1947411886858921680	alguien en particular	320	343	Habasi Labios-de-Azúcar	Habasi Labios-de-Azúcar	renders "Sugar Lips Habasi", which misses the hyphenated id only by spelling
+link	dialogue	30255278921552014475	alguien en particular	246	258	Fenas Madach	Fenas Madach	renders "Fenas Madach", whose English id is the shortened "Fen Madach"
+link	dialogue	32178071565796	alguien en particular	80	89	Artesanos	artesanos	both render the linked "craftsmen" in "Craftsmen's Hall"; the third renders the unlinked "crafters"
+link	dialogue	32178071565796	alguien en particular	291	300	Artesanos	artesanos	both render the linked "craftsmen" in "Craftsmen's Hall"; the third renders the unlinked "crafters"
+link	dialogue	2329910242873615327	armadura de lobo de las nieves	33	39	nieves	nieve	renders "snow wolf pelts"; the second is "snow wolf armor", the line's own topic
+link	dialogue	26999218041571623710	armadura de lobo de las nieves	48	54	nieves	nieve	the first renders "snow" in "snow wolf pelts"; the second sits in "snow wolf armor", its own topic
+link	dialogue	14142419785319565	armadura de oso de las nieves	32	38	nieves	nieve	renders "snow bear pelts"; the second is "snow bear armor", the line's own topic
+link	dialogue	3209717280135296585	armadura de oso de las nieves	50	56	nieves	nieve	the first renders "snow" in "snow bear pelts"; the second sits in "snow bear armor", its own topic
+link	dialogue	21490174922374713680	armadura de Stalhrim	54	62	Stalhrim	Stalhrim	the first renders the linked "Stalhrim"; the second sits in "Stalhrim armor", its own topic
+link	dialogue	80362073947489036	Asoladores	124	132	nórdicos	Nórdicos	"asaltantes nórdicos" renders "Nord raiders"; the English misses its plural id
+link	dialogue	1665031070359930695	ataque al fuerte imperial	166	191	Tharsten Corazón-Colmillo	Tharsten Corazón-Colmillo	renders "Tharsten Heartfang", the leader the topic is about
+link	dialogue	1665031070359930695F	ataque al fuerte imperial	166	191	Tharsten Corazón-Colmillo	Tharsten Corazón-Colmillo	renders "Tharsten Heartfang", the leader the topic is about
+link	dialogue	142962805281871053	ataques de durmientes	56	62	dunmer	Dunmer	renders "non-Dunmer", the race the line is about
+link	dialogue	197699762599511014	ataques de durmientes	56	62	dunmer	Dunmer	renders "non-Dunmer", the race the line is about
+link	dialogue	939423851316845892	Balmora	111	116	Vivec	Vivec	the first renders "Vivec City", the city the line compares Balmora with
+link	dialogue	6764105131991725236	Belan hace los panfletos	48	65	Complejo Telvanni	Complejo Telvanni	renders "the Telvanni section", the Telvanni Compound itself
+link	dialogue	1670368481923929803	Caldera	111	126	Gremio de Magos	Gremio de Magos	renders "the Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	30726217001556620724	Caldera	111	126	Gremio de Magos	Gremio de Magos	renders "the Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	3731293239155459	Caldera	232	247	Gremio de Magos	Gremio de Magos	both render "the Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	3731293239155459	Caldera	327	342	Gremio de Magos	Gremio de Magos	both render "the Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	3934194392259428185	Caldera	232	247	Gremio de Magos	Gremio de Magos	both render "the Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	3934194392259428185	Caldera	327	342	Gremio de Magos	Gremio de Magos	both render "the Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	485134112932515233	campamento Aharasaplit	46	56	ashlanders	Ashlanders	renders "outcast Ashlander camp"; the English singular misses its plural id
+none	dialogue	7890181971676018509	Cantón de San Olms				San Olms	"San Olms" here renders "a manor on St. Olms", the canton, not the saint the topic is about
+link	dialogue	7890181971676018509	Cantón de San Olms	230	239	artesanos	artesanos	renders "crafts" (the craftspeople housed there), the topic's craftsmen
+link	dialogue	7890181971676018509	Cantón de San Olms	294	303	San Delyn	San Delyn	the second renders "St. Delyn the Wise", the saint the topic is about; the first and third name the canton, not the saint
+link	dialogue	17416141761178812938	Complejo del Templo	244	250	Templo	Templo	"ordenanzas del Templo" renders the linked "Temple Ordinators"; the others sit in "Temple Compound", its own topic
+link	dialogue	10059168633212818068	complot contra el emperador	79	86	pruebas	pruebas	renders "this evidence", the proof the topic answers
+link	dialogue	28795174823266728766	controlar a los ordenanzas	27	36	San Roris	San Roris	renders "St. Roris", which misses the id "Saint Roris" only by the abbreviation
+link	dialogue	1057122489632820736	Culto Imperial	202	210	imperial	Imperial	"sacerdotisa imperial" renders the linked "Imperial Priestess"; the first sits in "Imperial cult", its own topic
+link	dialogue	64511245481011284	culto Nerevarine	349	359	ashlanders	Ashlanders	renders "Other Ashlander tribes"; the English singular misses its plural id
+link	dialogue	10385675263269836	Daga Droth	38	47	artesanos	artesanos	renders "artisans", a synonym of the id "craftsmen"
+link	dialogue	2971328764764617224	Dagon Fel	92	100	nórdicos	Nórdicos	the first renders the linked "the Nords"; the second is "Nord fishermen"
+link	dialogue	2971328764764617224	Dagon Fel	127	133	dwemer	Dwemer	en_count is one: the first renders "the Dwemer built a city", the people themselves
+link	dialogue	6739307621390017830	derrotar a Dagoth Ur	272	281	Dagoth Ur	Dagoth Ur	render "citadel of Dagoth Ur" and "Dagoth Ur's connection"; the first sits in "defeat Dagoth Ur", the line's own topic
+link	dialogue	6739307621390017830	derrotar a Dagoth Ur	378	387	Dagoth Ur	Dagoth Ur	render "citadel of Dagoth Ur" and "Dagoth Ur's connection"; the first sits in "defeat Dagoth Ur", the line's own topic
+link	dialogue	258831831107132645	disciplinas de sigilo	183	198	cuerpo a cuerpo	cuerpo a cuerpo	renders "hand-to-hand", which misses the id "hand to hand" only by the hyphens
+link	dialogue	2967686783117823448	Dranas Sarathram	18	26	esclavos	esclavos	renders "slave trader", the slaves the topic explains
+link	dialogue	25752132592427916829	Dunmer	65	72	Imperio	Imperio	the first renders "Eastern Empire"; the second is "the Empire", its own topic
+link	dialogue	30162249562192523616	Dunmer	65	72	Imperio	Imperio	the first renders "Eastern Empire"; the second is "the Empire", its own topic
+link	dialogue	1302815713280699658	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
+link	dialogue	1302815713280699658F	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
+link	dialogue	31123226972147412041	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
+link	dialogue	31123226972147412041F	encantamientos creadores de mitos	53	72	Diarios de Kagrenac	Diarios de Kagrenac	renders "Journals" in "Kagrenac's Planbook and Journals", the book the topic is about
+link	dialogue	30075315553227320780	enfermedad de plaga	408	416	la plaga	la Plaga	renders "ridding a colony of blight", the Blight without the id's article
+link	dialogue	23825186351338632070	esclavitud	111	125	Isla Summerset	Isla Summerset	renders the misspelled "Sumerset Isles"
+link	dialogue	23825186351338632070	esclavitud	563	571	esclavos	esclavos	renders "slave raiding", the slaves the topic explains
+link	dialogue	2676369343225521846	esclavitud	160	168	esclavos	esclavos	"cazar esclavos" renders "slave raiding", the slave trade the topic explains
+none	dialogue	1199208193172521729	espadas largas				Espadas	English accident: "Akaviri-style blades" are swords, not the Blades faction; "long blades" is its own topic
+none	dialogue	4432109802161215583	espadas largas				Espadas	English accident: "Akaviri-style blades" are swords, not the Blades faction; "long blades" is its own topic
+none	dialogue	8723275151912222112	espadas largas				Espadas	English accident: "Akaviri-style blades" are swords, not the Blades faction; "long blades" is its own topic
+link	dialogue	10696119082769915631	estilo urbano de torre Telvanni	410	418	esclavos	esclavos	"tratantes de esclavos" renders "slavemasters", the slave trade the topic explains
+link	dialogue	170692844684458	gente no sabe leer	19	34	Gremio de Magos	Gremio de Magos	the first renders the linked "Mages Guilds"; the second is "Guild of Mages"
+link	dialogue	137691047816744248	geografía de Morrowind	220	232	Mar Interior	Mar Interior	renders "the Inland Sea", the Inner Sea the topic explains
+link	dialogue	566432123115921054	geografía de Morrowind	220	232	Mar Interior	Mar Interior	renders "the Inland Sea", the Inner Sea the topic explains
+link	dialogue	73075124305022471	geografía de Morrowind	220	232	Mar Interior	Mar Interior	renders "the Inland Sea", the Inner Sea the topic explains
+link	dialogue	920286171626610011	geografía de Morrowind	220	232	Mar Interior	Mar Interior	renders "the Inland Sea", the Inner Sea the topic explains
+link	dialogue	2076565943043228859	Grandes Casas	220	226	dunmer	Dunmer	the first renders the linked "Dunmer tribal clans"; the second sits in "native Dunmer cultures", its own topic
+link	dialogue	8310196942002629898	Greeting 1	50	60	Nerevarine	Nerevarine	the first renders the linked "the Nerevarine"; the second sits in "Nerevarine prophecies", its own topic
+link	dialogue	1141851691554626362	Greeting 4	26	36	enfermedad	enfermedad	renders "You're sick", a disease
+link	dialogue	1173287252973024123	Greeting 4	35	45	enfermedad	enfermedad	renders "Sick, I mean", a disease
+link	dialogue	3018246623089423838	Greeting 4	23	33	enfermedad	enfermedad	renders "a great sickness", a disease
+link	dialogue	8352326641972922837	Greeting 4	35	45	enfermedad	enfermedad	renders "If you're sick", a disease
+link	dialogue	311752829175724360	Greeting 5	34	52	quiero ser ashkhan	quiero ser ashkhan	renders "want to be a ashkhan", which misses the id only by the stray article
+link	dialogue	24498209033079022986	Gremio de Luchadores	104	134	unirte al Gremio de Luchadores	unirte al Gremio de Luchadores	renders "joining the Fighters Guild", the topic itself
+link	dialogue	20208306532946321830	Haj-Ei	151	159	esclavos	esclavos	"mercader de esclavos" renders "the slave trader", the slave trade the topic explains
+link	dialogue	6269102991549629747	Haj-Ei	127	135	Esclavos	esclavos	renders "the Slave Market", where the slaves the topic explains are sold
+link	dialogue	53217046150488862	Instructores Espadas	242	262	Gremio de Luchadores	Gremio de Luchadores	renders "the Balmora Guild of Fighters"
+link	dialogue	25805229722068820821	la bestia debe morir	32	45	El Udyrfrykte	el Udyrfrykte	renders "Udyrfrykte", which misses the id only by its missing article
+link	dialogue	86859606164687071	lobos de las nieves	69	74	lobos	lobos	the second renders the linked "common wolves"; the others sit in "snow wolves", its own topic
+none	dialogue	785317362024314446	lugar específico				foyada	Spanish-only: "foyada arriba" adds the word; the English names the gully only as "Foyada Mamaea", its own topic
+link	dialogue	785317362024314446	lugar específico	287	303	Boyantes Armiger	Boyantes Armiger	renders "Buoyant Armiger barracks"; the English singular misses its plural id
+link	dialogue	785317362024314446	lugar específico	386	396	ordenanzas	ordenanzas	renders "the Ordinator barracks"; the English singular misses its plural id
+link	dialogue	1101722636902327078	mantienen presa	400	409	liberarme	liberarme	renders "you must release me"
+link	dialogue	1101722636902327078F	mantienen presa	400	409	liberarme	liberarme	renders "you must release me"
+link	dialogue	20583187613273223117	materias primas	382	390	vampiros	vampiros	renders "the other vampire clans"
+link	dialogue	244242601612171461	materias primas	382	390	vampiros	vampiros	renders "the other vampire clans"
+link	dialogue	2293815005305422806	mi oficio	33	38	guars	guar	render "herds of guar" and "butcher the guar"; the third renders "guar hides", another topic
+link	dialogue	2293815005305422806	mi oficio	77	82	guars	guar	render "herds of guar" and "butcher the guar"; the third renders "guar hides", another topic
+link	dialogue	2406622006460811801	mi oficio	82	96	mina de huevos	Mina de huevos	renders "egg miner", the egg mines the topic explains
+link	dialogue	4034304896561476047	mi oficio	82	96	mina de huevos	Mina de huevos	renders "egg miner", the egg mines the topic explains
+link	dialogue	4555199223345501601	mi oficio	34	39	guars	guar	render "herds of guar" and "butcher the guar"; the third renders "guar hides", another topic
+link	dialogue	4555199223345501601	mi oficio	78	83	guars	guar	render "herds of guar" and "butcher the guar"; the third renders "guar hides", another topic
+link	dialogue	12373246581792811380	Mirisa nunca volvió	77	81	osos	osos	renders "hunting bear"; the English collective singular misses the id "bears"
+link	dialogue	16078193532418921314	Molag Mar	344	360	Boyantes Armiger	Boyantes Armiger	renders "Buoyant Armiger crusaders"; the English singular misses its plural id
+link	dialogue	1924717561737125262	Molag Mar	344	360	Boyantes Armiger	Boyantes Armiger	renders "Buoyant Armiger crusaders"; the English singular misses its plural id
+link	dialogue	26276111512336711749	negocio	116	136	derrotar a Dagoth Ur	derrotar a Dagoth Ur	renders "defeating Dagoth Ur"
+link	dialogue	832512132506726163	negocio	116	136	derrotar a Dagoth Ur	derrotar a Dagoth Ur	renders "defeating Dagoth Ur"
+link	dialogue	1103915872085425296	netch toro	21	31	netch vaca	Netch vaca	the first and third render the linked "betty netch"; the second renders "bull-betty ratio"
+link	dialogue	1103915872085425296	netch toro	218	228	netch vaca	Netch vaca	the first and third render the linked "betty netch"; the second renders "bull-betty ratio"
+link	dialogue	22578187491334325445	netch toro	21	31	netch vaca	Netch vaca	the first and third render the linked "betty netch"; the second renders "bull-betty ratio"
+link	dialogue	22578187491334325445	netch toro	218	228	netch vaca	Netch vaca	the first and third render the linked "betty netch"; the second renders "bull-betty ratio"
+link	dialogue	2995218854214322988	netch toro	21	31	netch vaca	Netch vaca	the first and third render the linked "betty netch"; the second renders "bull-betty ratio"
+link	dialogue	2995218854214322988	netch toro	218	228	netch vaca	Netch vaca	the first and third render the linked "betty netch"; the second renders "bull-betty ratio"
+link	dialogue	2540886782558121314	nombrarte Nerevarine	424	434	Nerevarine	Nerevarine	the second renders "named you Nerevarine"; the first sits in "Erabenimsun Nerevarine", its own topic
+link	dialogue	2540886782558121314F	nombrarte Nerevarine	426	436	Nerevarine	Nerevarine	the second renders "named you Nerevarine"; the first sits in "Erabenimsun Nerevarine", its own topic
+link	dialogue	121251574853022655	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	121251574853022655F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	1259920497247168398	pequeño consejo	191	202	antepasados	antepasados	renders "ancestral spirit guardians"
+link	dialogue	131842002764323137	pequeño consejo	33	40	mujeres	mujeres	renders "female mercenaries", the women
+link	dialogue	143815468932628305	pequeño consejo	18	33	Gremio de Magos	Gremio de Magos	renders "Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	1578412810324268594	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	1578412810324268594F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	20868296541967631924	pequeño consejo	18	33	Gremio de Magos	Gremio de Magos	renders "Guild of Mages", a variant of the id "Mages Guild"
+link	dialogue	25211281192704618231	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	25211281192704618231F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	314758905907924166	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	314758905907924166F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	320962972120326784	pequeño consejo	37	48	mercenarios	mercenarios	renders "his hirelings", the mercenaries the topic explains
+link	dialogue	32672164182856330047	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	32672164182856330047F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	508824254249168437	pequeño consejo	111	120	bendición	bendición	renders "the blessing"; the English misses the id only by inflection
+link	dialogue	572829185274464241	pequeño consejo	288	297	facciones	facciones	renders "faction associations"; the English singular misses the plural id
+link	dialogue	577346852195211225	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	577346852195211225F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	84372506210727392	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	84372506210727392F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	965313328189167595	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	965313328189167595F	pequeño consejo	203	221	precio a tu cabeza	precio a tu cabeza	renders "gold on your head", the bounty
+link	dialogue	1588253092529329077	pequeño secreto	177	195	Vallado Espiritual	Vallado Espiritual	renders the linked "outside the Ghostfence"; the first renders "Ghost Fence", two words, which links nothing
+link	dialogue	75681631840484552	pequeño secreto	421	430	pergamino	pergamino	renders "a copy of Divine Intervention", the scroll itself
+link	dialogue	18113235732202214110	planes de Dagoth Ur	180	189	Dagoth Ur	Dagoth Ur	renders the linked "Dagoth Ur's actions"; the second sits in the title "Dagoth Ur's Plans", the line's own topic
+link	dialogue	1772814022251132687	pociones tóxicas	25	33	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	1772814022251132687	pociones tóxicas	196	204	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	289617492682623188	pociones tóxicas	25	33	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	289617492682623188	pociones tóxicas	196	204	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	30117293831851631618	pociones tóxicas	25	33	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	30117293831851631618	pociones tóxicas	196	204	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	857213029220214132	pociones tóxicas	25	33	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	857213029220214132	pociones tóxicas	196	204	pociones	pociones	"son pociones" and "pociones útiles" render the linked "potions"; the others sit in "toxic potions", its own topic
+link	dialogue	7022303201609527301	política y religión	107	118	Vvardenfell	Vvardenfell	the second renders "Ebonheart and Vvardenfell"; the first sits in "Vvardenfell District", its own topic
+link	dialogue	19547298742003924255	profecías Nerevarine	155	165	Nerevarine	Nerevarine	the second renders "the Nerevarine who"; the first sits in "Nerevarine Prophecies", its own topic
+link	dialogue	19547298742003924255	profecías Nerevarine	263	276	Grandes Casas	Grandes Casas	renders "the Great House Dunmer"; the English singular misses the plural id
+link	dialogue	19547298742003924255F	profecías Nerevarine	155	165	Nerevarine	Nerevarine	the second renders "the Nerevarine who"; the first sits in "Nerevarine Prophecies", its own topic
+link	dialogue	19547298742003924255F	profecías Nerevarine	263	276	Grandes Casas	Grandes Casas	renders "the Great House Dunmer"; the English singular misses the plural id
+link	dialogue	1995418581643631720	profecías Nerevarine	240	250	Nerevarine	Nerevarine	the second renders "Nerevarine of the Erabenimsun"; the others sit in "Erabenimsun Nerevarine", its own topic
+link	dialogue	1995418581643631720F	profecías Nerevarine	241	251	Nerevarine	Nerevarine	the second renders "Nerevarine of the Erabenimsun"; the others sit in "Erabenimsun Nerevarine", its own topic
+link	dialogue	1350753308949218	pétalos de flor de piedra	4	10	flores	flores	renders "Stoneflowers", the flowers of Ajira's topic, which the one-word English cannot link
+link	dialogue	2837311551173231493	que me maten	201	219	quiero ser ashkhan	quiero ser ashkhan	renders "I wanted to be ashkhan"
+link	dialogue	6591144992537117246	Quinta prueba	81	91	Nerevarine	Nerevarine	'under the Nerevarine'; the others are 'name you Nerevarine' and 'naming the Nerevarine'
+link	dialogue	6591144992537117246F	Quinta prueba	83	93	Nerevarine	Nerevarine	'under the Nerevarine'; the others are 'name you Nerevarine' and 'naming the Nerevarine'
+link	dialogue	30793285321867813511	reclutar algunos mineros	68	76	esclavos	esclavos	renders "the slave trader"
+link	dialogue	3137265802425626151	reina kwama	167	179	obrero kwama	obrero kwama	renders "worker kwama", the reversed id "kwama worker"
+link	dialogue	638616757193725372	reina kwama	167	179	obrero kwama	obrero kwama	renders "worker kwama", the reversed id "kwama worker"
+link	dialogue	1954025441860514168	reunirte con el archicanónigo	24	34	Nerevarine	Nerevarine	the first renders "named Nerevarine"; the second sits in "Hortator and Nerevarine", its own topic
+link	dialogue	25770154614365306	Servicios	58	67	Artesanos	artesanos	the first two render the linked "Craftsmen's Hall" and "fine craftsmen"; the third renders "crafters"
+link	dialogue	25770154614365306	Servicios	114	123	artesanos	artesanos	the first two render the linked "Craftsmen's Hall" and "fine craftsmen"; the third renders "crafters"
+link	dialogue	322422437341418749	Servicios	212	220	Esclavos	esclavos	"Mercado de Esclavos" renders "Slave Market", the slave trade the topic explains
+link	dialogue	322422437341418749	Servicios	379	387	mercader	mercader	the second and third render the two linked "the trader"; the first renders "tradesmen"
+link	dialogue	322422437341418749	Servicios	411	419	mercader	mercader	the second and third render the two linked "the trader"; the first renders "tradesmen"
+link	dialogue	716021976685527181	Servicios	540	553	Grandes Casas	Grandes Casas	renders "the Great House compounds"
+link	dialogue	12428113503172216584	trabajo del Gremio de Ladrones	101	119	Gremio de Ladrones	Gremio de Ladrones	'They are Thieves Guild', 'belong to the Thieves Guild', 'a Thieves Guild member'; the first is the longer topic 'Thieves Guild job'
+link	dialogue	12428113503172216584	trabajo del Gremio de Ladrones	140	158	Gremio de Ladrones	Gremio de Ladrones	'They are Thieves Guild', 'belong to the Thieves Guild', 'a Thieves Guild member'; the first is the longer topic 'Thieves Guild job'
+link	dialogue	12428113503172216584	trabajo del Gremio de Ladrones	187	205	Gremio de Ladrones	Gremio de Ladrones	'They are Thieves Guild', 'belong to the Thieves Guild', 'a Thieves Guild member'; the first is the longer topic 'Thieves Guild job'
+link	dialogue	12428113503172216584F	trabajo del Gremio de Ladrones	101	119	Gremio de Ladrones	Gremio de Ladrones	'They are Thieves Guild', 'belong to the Thieves Guild', 'a Thieves Guild member'; the first is the longer topic 'Thieves Guild job'
+link	dialogue	12428113503172216584F	trabajo del Gremio de Ladrones	140	158	Gremio de Ladrones	Gremio de Ladrones	'They are Thieves Guild', 'belong to the Thieves Guild', 'a Thieves Guild member'; the first is the longer topic 'Thieves Guild job'
+link	dialogue	12428113503172216584F	trabajo del Gremio de Ladrones	187	205	Gremio de Ladrones	Gremio de Ladrones	'They are Thieves Guild', 'belong to the Thieves Guild', 'a Thieves Guild member'; the first is the longer topic 'Thieves Guild job'
+link	dialogue	4250324162546318551	trabajos	89	104	Gremio de Magos	Gremio de Magos	renders "the Ald'ruhn Guild of Mages"
+link	dialogue	11604232702047821458	unirte al Templo	172	178	expiar	expiar	renders "atone", the amends the topic offers
+link	dialogue	11604232702047821458F	unirte al Templo	172	178	expiar	expiar	renders "atone", the amends the topic offers
+link	dialogue	29669266992000011628	Vivec	488	501	Grandes Casas	Grandes Casas	renders "the Great House compounds"; the English singular misses the plural id
+link	dialogue	11322191091223710465	Zainab	99	114	ashkhan Kaushad	Ashkhan Kaushad	renders "ashkhan, Kaushad", which misses the id only by the comma
+link	dialogue	11322191091223710465F	Zainab	99	114	ashkhan Kaushad	Ashkhan Kaushad	renders "ashkhan, Kaushad", which misses the id only by the comma
+link	dialogue	15522977424576128	últimos rumores	29	40	contrabando	Contrabando	'on charges of smuggling'; the second renders 'smuggled ebony', which does not match 'smuggling'
+link	dialogue	16128316382049520911	últimos rumores	17	36	enfermedad del alma	enfermedad del alma	renders "a sickness in the soul"
+link	dialogue	28976223966316971	últimos rumores	71	78	trabajo	trabajo	renders "some kind of job", the work the topic offers
+link	dialogue	300363044465021499	últimos rumores	49	69	Diez-Lenguas Weerhat	Diez-Lenguas Weerhat	renders "'Ten-Tongues' Weerhat", which misses the id only by the quotes
+none	journal	1670922031057613313	A1_2_AntabolisInformant				necesidad	English accident: "need" is the verb, not the prophecy topic
+link	journal	27079269852291119033	A1_6_AddhiranirrInformant	121	132	contrabando	Contrabando	the first two render the linked "smuggling" ("are smuggling", "their smuggling"); the third is "smuggled"
+link	journal	27079269852291119033	A1_6_AddhiranirrInformant	201	212	contrabando	Contrabando	the first two render the linked "smuggling" ("are smuggling", "their smuggling"); the third is "smuggled"
+none	journal	153801167584714421	A2_1_MeetSulMatuul				informe	English accident: "report back" is the verb, not the courier's report
+none	journal	4282199852086467	A2_2_6thHouse				informe	English accident: "report to the Spymaster" is the verb, not the courier's report
+link	journal	29701810788816995	A2_4_MiloGone	23	32	reclamado	regreso a la Ciudad Imperial	"reclamado" renders the linked "recalled", Caius's recall the topic explains
+none	journal	261919317286443413	A2_6_Incarnate				mi consejo	English accident: "take counsel" means seek advice, not the counsel topic
+link	journal	678931029263568924	B1_UnifyUrshilaku	63	74	necesidades	necesidad	'necesidades' renders the linked 'needs'; the fixed 'necesidad' renders 'need'
+link	journal	13563119302539210542	B3_ZainabBride	106	116	forasteros	forastero	'forasteros' is a form of 'forastero' in the topic's own sense and renders the English linked word
+none	journal	14096354099209373	B3_ZainabBride				un favor	English accident: "did me the great favor" is not the favor topic
+none	journal	336315502769627425	B3_ZainabBride				mi consejo	English accident: "take counsel" means seek advice, not the counsel topic
+none	journal	6370238202365331036	B4_HeartFire				necesidad	English accident: "need" is the verb, not the prophecy topic
+link	journal	2149293851708614666	B4_KillWarLovers	287	296	gulakhans	gulakhan	'gulakhans' is a form of 'gulakhan' in the topic's own sense and renders the English linked word
+none	journal	203258591770015139	B5_RamoranHort				habla conmigo	English accident: "talk to the other councilors" is not the challenge topic
+none	journal	241918648177583706	blades_Gildan				Espadas	English accident: "jink blades" are weapons, not the Blades faction
+none	journal	1756412821777132573	BM_Airship				necesidad	English accident: "need" is the verb, not the prophecy topic
+link	journal	1756412821777132573	BM_Airship	129	148	recupere el amuleto	recuperar el amuleto	renders the linked "recover the Amulet", Beauchamp's request
+none	journal	2405916115238219632	BM_Airship				necesidad	English accident: "need" is the verb, not the prophecy topic
+link	journal	9054136466125277	BM_Airship	102	112	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	1471315255747824878	BM_BrodirGrove				necesidad	English accident: "need only" is the verb, not the prophecy topic
+link	journal	1471315255747824878	BM_BrodirGrove	142	152	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	31289248272183216428	BM_BrodirGrove	177	187	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	2602929335933714872	BM_CursedCaptain	243	253	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	2687720941200519352	BM_CursedCaptain	48	58	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	12101216091114611300	BM_Falmer	173	179	nieves	nieve	'nieves' in 'elfos de las nieves' is the plural of snow and renders the linked 'Snow' in 'Snow Elves'
+link	journal	19810142141839813509	BM_Falmer	101	107	Nieves	nieve	both 'Nieves' render the linked 'Snow' in 'Snow Prince'; the plural of snow, the snow sense intact
+link	journal	19810142141839813509	BM_Falmer	233	239	Nieves	nieve	both 'Nieves' render the linked 'Snow' in 'Snow Prince'; the plural of snow, the snow sense intact
+link	journal	30751120132903932323	BM_Falmer	56	62	Nieves	nieve	'Nieves' renders the linked 'Snow' in 'Snow Prince'; the plural of snow
+none	journal	51002920850123312	BM_Falmer				trabajo	English accident: "physically demanding work" is labor, not the job topic
+link	journal	2087519112815410551	BM_FurArmor	63	69	nieves	nieve	both 'nieves' render the linked 'snow' in 'snow wolf' and 'snow bear'
+link	journal	2087519112815410551	BM_FurArmor	86	92	nieves	nieve	both 'nieves' render the linked 'snow' in 'snow wolf' and 'snow bear'
+none	journal	569814261629110953	BM_Ingmar				Orco	English accident: "Orc" sits in the item name "Belt of Orc's Strength"
+none	journal	16681297651819814103	BM_MeadHall				nieve	English accident: part of the name Snow-Song; the topic snow is the weather
+none	journal	2213950292322026833	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
+none	journal	2702516852078819276	BM_MeadHall				habla conmigo	English accident: "talk to Svenja" is not the challenge topic
+none	journal	2702516852078819276	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
+none	journal	2702516852078819276	BM_MeadHall				servir a Lord Dagoth	English accident: "to serve as chieftain" is not Dagoth's offer
+none	journal	283679243043914510	BM_MeadHall				servir a Lord Dagoth	English accident: "to serve as chieftain" is not Dagoth's offer
+none	journal	30403227865607204	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
+none	journal	30434158302448722872	BM_MeadHall				nieve	English accident: both are part of the name Snow-Song; the topic snow is the weather
+none	journal	51852135816344768	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
+none	journal	6138227262716518795	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
+link	journal	6138227262716518795	BM_MeadHall	21	31	Udyrfrykte	el Udyrfrykte	"Udyrfrykte" renders the linked "the Udyrfrykte", the beast itself
+none	journal	996142912988528146	BM_MeadHall				Aguamiel	English accident: "mead" sits in "mead hall", not the drink
+none	journal	996142912988528146	BM_MeadHall				nieve	English accident: "Snow" sits in the name Svenja Snow-Song
+none	journal	996142912988528146	BM_MeadHall				servir a Lord Dagoth	English accident: "to serve as my advisor" is not Dagoth's offer
+link	journal	125518281255016832	BM_Missionary	231	239	nórdicos	Nórdicos	"nórdicos" renders the linked "the resident Nords"
+link	journal	333883791233716664	BM_Missionary	274	284	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	1202921943199208485	BM_MoonSugar	69	75	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+link	journal	299193264205791254	BM_MoonSugar	305	315	imperiales	Imperial	'imperiales' is a form of 'Imperial' in the topic's own sense and renders the English linked word
+none	journal	7411331227176995	BM_MoonSugar				el crimen	English accident: "scene of the crime" is not the prisoner's crime topic
+link	journal	7411331227176995	BM_MoonSugar	361	367	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+link	journal	784622695589628482	BM_MoonSugar	122	128	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+link	journal	9505254441176519208	BM_MoonSugar	131	137	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+link	journal	9505254441176519208	BM_MoonSugar	163	173	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	1232281862269612104	BM_Retribution				expiar	English accident: Sigvatr's amends are not the Thieves Guild topic
+none	journal	1232281862269612104	BM_Retribution				regalo	English accident: "present" is the verb, not the gift topic
+none	journal	18376115792232831749	BM_Retribution				rendición	English accident: "would not surrender Pinetear" is not the surrender topic
+none	journal	21755137051556225545	BM_SadSeer				habla conmigo	English accident: "talk to Oddfrid" is not the challenge topic
+link	journal	21755137051556225545	BM_SadSeer	98	108	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	22251196661123929683	BM_SadSeer	163	173	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	476731776472729772	BM_SadSeer				habla conmigo	English accident: "talk to Oddfrid" is not the challenge topic
+link	journal	476731776472729772	BM_SadSeer	98	108	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+none	journal	14216123352450715515	BM_Trial				Mi decisión	English accident: "my judgement" here is not Nibani Maesa's decision topic
+none	journal	269069009844210981	BM_WildHunt				trabajo	English accident: "work with him" is not the job topic
+none	journal	100737667221632578	BM_WolfGiver				habla conmigo	English accident: "talk to Ettiene" is not the challenge topic
+none	journal	20209979228189323	BM_WolfGiver				habla conmigo	English accident: "talk to Ettiene" is not the challenge topic
+none	journal	27736213131340021915	BM_WolfGiver				servir a Lord Dagoth	English accident: "to serve as a human sacrifice" is not Dagoth's offer
+link	journal	16110723433019153	BM_WomanScorned	127	133	prueba	pruebas	"prueba" renders the linked "proof" of a quest deed
+none	journal	1759925978603920209	BM_WomanScorned				pruebas	English accident: the ring as proof; the topic proof is General Darius's demand for proof against Lugrub
+link	journal	2872526260254322591	CO_12a	33	41	guardias	guardia	'guardias' is a form of 'guardia' in the topic's own sense and renders the English linked word
+none	journal	888724066527418293	CO_3a				necesidad	English accident: the ordinary verb 'need'; the topic need is Sul-Matuul's proofs of the Nerevarine
+link	journal	888724066527418293	CO_3a	16	21	picos	picos de minero	renders 'several pick axes from the shipwreck', Falco's own topic
+none	journal	147527183123964444	CO_8				materias primas	English accident: Graring's Stalhrim is not the raw materials quest topic
+none	journal	746210034480621063	CO_8				bloqueo	English accident: "block of ice" is not the Block skill
+none	journal	1339994912576714627	DA_Mephala				trabajo	English accident: "work with this assassin" is not the job topic
+link	journal	1747630713341527327	DA_Mephala	290	298	guardias	guardia	'guardias' is a form of 'guardia' in the topic's own sense and renders the English linked word
+link	journal	15112225371334915351	EB_Pest	64	69	ratas	rata	'ratas' is a form of 'rata' (plural, feminine or verb form; same sense), rendering the linked 'rats'
+link	journal	402698392727712135	EB_Pest	41	46	ratas	rata	'ratas' is a form of 'rata' in the topic's own sense and renders the English linked word
+link	journal	189862027139495338	FG_DebtStoine	64	70	dinero	deuda monetaria	"el dinero que debe" renders the linked "debt money" of Lirielle Stoine
+link	journal	24023077856328397	FG_KhajiitBounty	67	77	recompensa	precio a su cabeza	"recompensa" renders the linked "bounty" on Dro'Sakhar
+none	journal	15891251703145113940	FG_SuranBandits				precio a su cabeza	English accident: Avon Oran's bandit reward is not the Dro'Sakhar bounty topic
+none	journal	14760934222272524	FG_VerethiGang				asuntos	English accident: "out of business" is neither topic's sense
+link	journal	8517323126476818	HH_Stronghold	42	52	pergaminos	pergamino	'pergaminos' is a form of 'pergamino' in the topic's own sense and renders the English linked word
+link	journal	2700028859280829600	HR_KoalCave	46	55	escoltaba	escolta	'escoltaba' is a form of 'escolta' in the topic's own sense and renders the English linked word
+none	journal	21517185743027323784	HR_MadMilk				informe	English accident: 'report back' is the verb; the topic report is the Raven Rock dispatch to Carnius
+none	journal	15014268441262526779	HR_RansomMandas				pruebas	English accident: the locket as proof; the topic proof is General Darius's demand for proof against Lugrub
+none	journal	2884254161479323960	HT_Shishi				asistir	English accident: "assist Faves Andas" is not the Tribunal plot topic
+none	journal	935818089266449213	HT_Stronghold				trabajo	English accident: "begin work on my stronghold" is not the job topic
+none	journal	1432819242135819097	IC12_dinner				necesidad	English accident: "need" is the verb, not the prophecy topic
+none	journal	8526111421483114877	IC12_dinner				símbolos	English accident: Zenithar's "tokens" are not the Ashlander symbols topic
+none	journal	1057420736167037911	IC13_rich				esclava	English accident: the slave's testimony is not Falura Llervu's topic
+none	journal	1558344103167615	IC13_rumor				habla conmigo	English accident: "afraid to talk" is not the challenge topic
+link	journal	736938723233322901	IC14_Ponius	42	59	malversado fondos	fondos malversados	renders the linked "embezzled funds"
+none	journal	210412859139614537	IC25_JonHawker_free				esclava	English accident: a slave in general; the topic slave is Falura Llervu's own topic
+link	journal	21798310821385523279	IC26_AmaNin	175	185	fortalezas	fortaleza	'fortalezas' is a form of 'fortaleza' in the topic's own sense and renders the English linked word
+link	journal	54577667236223718	IC26_AmaNin_free	27	35	sanadora	sanador	'sanadora' is the feminine of healer, rendering the linked 'healer'
+link	journal	54577667236223718	IC26_AmaNin_free	36	43	bretona	Bretón	renders 'a Breton healer', the race
+link	journal	54577667236223718	IC26_AmaNin_free	359	366	escapar	escapa	'escapar' is a form of 'escapa' (plural, feminine or verb form; same sense), rendering the linked 'escape'
+none	journal	11068257052639322639	IC27_Oracle_A				esclava	English accident: "slave key" is not Falura Llervu's topic
+link	journal	11068257052639322639	IC27_Oracle_A	252	259	escapar	escapa	'escapar' is a form of 'escapa' in the topic's own sense and renders the English linked word
+link	journal	11068257052639322639	IC27_Oracle_A	297	305	esclavos	esclavos	the first renders the linked "the slaves"; the second is the singular "slave key"
+link	journal	21616202941030631037	IC27_Oracle_A	117	124	escapar	escapa	'escapar' is a form of 'escapa' (plural, feminine or verb form; same sense), rendering the linked 'escape'
+none	journal	26806301411984296	IC29_Crusher				Daédrico	English accident: "Daedric ruin" is not the Daedric weapons topic
+link	journal	421154493200525088	IC4_scrib	158	164	scribs	scrib	'scribs' is a form of 'scrib' in the topic's own sense and renders the English linked word
+link	journal	2245020451144257416	IC7_netch	72	80	pociones	pociones	"pociones" renders the linked "potions"
+link	journal	80168557257331656	MG_EscortScholar1	49	58	escoltaba	escolta	'escoltaba' is a form of 'escolta' in the topic's own sense and renders the English linked word
+none	journal	15205307771592117917	MG_PayDues				Mara	'Marandus' is a stronghold, not the Daedra Mara
+none	journal	1602179541029615577	MG_WiseWoman				Daédrico	English accident: "Daedric ruins" is not the Daedric weapons topic
+none	journal	9151119402931831049	MG_WiseWoman				informe	English accident: "report back" is the verb, not the courier's report
+none	journal	755624979744931033	MS_Adulterer				informe	English accident: "report this" is the verb, not the courier's report
+none	journal	280603758217153663	MS_BarbarianBook				Dratha	'Drathas' is another person, not Mistress Dratha; an English prefix accident
+link	journal	105423437148422549	MS_BarbarianBook_B	100	110	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	2040663262834519520	MS_BlackDart	442	448	dardos	dardo	'dardos' is a form of 'dardo' in the topic's own sense and renders the English linked word
+link	journal	294151621112736271	MS_BlackDart	442	448	dardos	dardo	'dardos' is a form of 'dardo' in the topic's own sense and renders the English linked word
+none	journal	2849027313274427059	MS_Bouncer				habla conmigo	English accident: "talk to all the patrons" is not the challenge topic
+none	journal	30477205231311022367	MS_Bouncer				habla conmigo	English accident: "talk to all the patrons" is not the challenge topic
+link	journal	13101253662641325691	MS_CrimsonPlague	60	65	ratas	rata	'ratas' is a form of 'rata' in the topic's own sense and renders the English linked word
+link	journal	83331906191803939	MS_JobashaAbolitionist	34	43	khajiitas	Khajiita	'khajiitas' is a form of 'Khajiita' in the topic's own sense and renders the English linked word
+none	journal	2002031927884222008	MS_Nord_burial				Daédrico	English accident: "Daedric ruins" is not the Daedric weapons topic
+link	journal	1810916095163754652	MS_ScrollSales	23	33	pergaminos	pergamino	'pergaminos' is a form of 'pergamino' in the topic's own sense and renders the English linked word
+none	journal	25459225061713729395	MS_ScrollSales				asuntos	English accident: "shady business" is neither topic's sense
+link	journal	25459225061713729395	MS_ScrollSales	74	81	khajiit	Khajiita	"khajiit" renders the linked "a Khajiit named Ahnia"
+link	journal	268016704195189159	MS_ScrollSales	82	92	pergaminos	pergamino	'pergaminos' is a form of 'pergamino' in the topic's own sense and renders the English linked word
+link	journal	1083613606119485323	MS_Warlords	130	140	imperiales	Imperial	'imperiales' is a form of 'Imperial' in the topic's own sense and renders the English linked word
+none	journal	2396186842398313861	MT_DB_Contact				informe	English accident: "report her name" is the verb, not the courier's report
+none	journal	2481769841740918543	MV_AbusedHealer				necesidad	English accident: 'those in need'; the topic need is Sul-Matuul's proofs of the Nerevarine
+link	journal	1552162352469212461	MV_AngryTrader	46	54	guardias	guardia	'guardias' is a form of 'guardia' in the topic's own sense and renders the English linked word
+link	journal	1552162352469212461	MV_AngryTrader	196	204	guardias	guardia	'guardias' is a form of 'guardia' in the topic's own sense and renders the English linked word
+none	journal	4651172192673532038	MV_BountyHunter				esclava	English accident: Haj-Ei as an escaped slave; the topic slave is Falura Llervu's own topic
+none	journal	4651172192673532038	MV_BountyHunter				precio a su cabeza	English accident: 'bounty hunter' names the trade; the topic bounty is the price on the trader Pemenie's head
+none	journal	9385314523065814700	MV_BountyHunter				habla conmigo	English accident: "talk to Dranas Sarathram" is not the challenge topic
+none	journal	16401073192832605	MV_DeadTaxman				coleccionista	English accident: a tax collector; the topic collector is the Mournhold rare-item collector
+none	journal	69195711590812320	MV_DeadTaxman				asuntos	English accident: 'not a good business' is an affair; the topic business is the Hlaalu job-giving topic
+none	journal	26459992112686338	MV_FakeSlave				esclava	English accident: "an escaped slave" is not Falura Llervu's topic
+link	journal	248341958549922150	MV_RecoverWidowmaker	19	28	escoltaba	escolta	'escoltaba' is a form of 'escolta' in the topic's own sense and renders the English linked word
+link	journal	271922323160425907	MV_RichPilgrim	15	23	escoltar	escolta	'escoltar' is a form of 'escolta' (plural, feminine or verb form; same sense), rendering the linked 'escort'
+link	journal	1354429058674025913	MV_RichTrader	163	170	escolte	escolta	"escolte" renders the linked "escort him", the escort the topic arranges
+link	journal	26508111573117819097	MV_RichTrader	14	22	escoltar	escolta	'escoltar' is a form of 'escolta' in the topic's own sense and renders the English linked word
+none	journal	19460180401942327606	MV_RunawaySlave				esclava	English accident: "the slave Reeh-Jah" is not Falura Llervu's topic
+link	journal	19460180401942327606	MV_RunawaySlave	156	164	esclavos	esclavos	"sus esclavos" renders the linked "her slaves"; the first is "slave trader"
+link	journal	19460180401942327606	MV_RunawaySlave	256	267	escapatoria	escapa	'escapatoria' renders the linked 'escape' in 'no true chance of escape'; the noun of the same notion
+none	journal	24882120453154923345	MV_RunawaySlave				esclava	English accident: a slave in general; the topic slave is Falura Llervu's own topic
+none	journal	2633144262774917495	MV_RunawaySlave				escapa	English accident: a slave's "escape" is not the rescue topic, and the Spanish says "Huir"
+none	journal	2638213925270930872	MV_RunawaySlave				esclava	English accident: "an escaped slave" is not Falura Llervu's topic
+none	journal	30939254212277012878	MV_RunawaySlave				esclava	English accident: "the stupid slave" is not Falura Llervu's topic
+none	journal	1767727067124512508	MV_SlaveMule				matanza	English accident: Helas's slaughter is not the Bloodmoon colonists topic
+none	journal	839525763121044846	MV_SlaveMule				esclava	English accident: "slave emancipations" is not Falura Llervu's topic
+link	journal	20083115541772222951	MV_StrayedPilgrim	97	105	kagoutis	kagouti	'kagoutis' is a form of 'kagouti' in the topic's own sense and renders the English linked word
+link	journal	437327763257355262	MV_StrayedPilgrim	62	70	kagoutis	kagouti	'kagoutis' is a form of 'kagouti' in the topic's own sense and renders the English linked word
+link	journal	321069495658528867	MV_ThiefTrader	197	207	mercaderes	mercader	'mercaderes' is a form of 'mercader' in the topic's own sense and renders the English linked word
+link	journal	11587251332087013163	MV_TraderAbandoned	63	73	recompensa	precio a su cabeza	renders 'asked her again about the bounty', the price on Pemenie's head the topic is about
+link	journal	12822172212757222403	MV_TraderAbandoned	10	18	escoltar	escolta	'escoltar' is a form of 'escolta' in the topic's own sense and renders the English linked word
+none	journal	205041638348016816	Romance_Ahnassi				asuntos	English accident: "none of my business" is neither topic's sense
+none	journal	27170183552238114548	Romance_Ahnassi				propina	English accident: Ahnassi's "tip" is information, not the gratuity topic
+link	journal	27836106353033914600	rules_hlaalu	75	83	negocios	negocio	'negocios' is a form of 'negocio' in the topic's own sense and renders the English linked word
+link	journal	7164404019185936	Town_Ald_Daynes	82	89	anillos	anillo	'anillos' is a form of 'anillo' in the topic's own sense and renders the English linked word
+none	journal	106947767301187310	town_balmora				Mara	'Marasa' (Marasa Aren) is a person's name, not the Daedra Mara
+none	journal	855874551571818859	town_balmora				Mara	'Marasa' (Marasa Aren) is a person's name, not the Daedra Mara
+none	journal	8969326612968028034	town_balmora				Mara	'Marasa' (Marasa Aren) is a person's name, not the Daedra Mara
+link	journal	155511865161918461	town_Sadrith	200	207	anillos	anillo	'anillos' is a form of 'anillo' in the topic's own sense and renders the English linked word
+link	journal	23452196093027114874	town_Sadrith	200	207	anillos	anillo	'anillos' is a form of 'anillo' in the topic's own sense and renders the English linked word
+link	journal	3115119329299221329	town_Sadrith	200	207	anillos	anillo	'anillos' is a form of 'anillo' in the topic's own sense and renders the English linked word
+none	journal	2799792642727227220	town_Tel_Vos				informe	English accident: "report back" is the verb, not the courier's report
+none	journal	188301899790824276	town_Tel_Vos_wise				informe	English accident: "report back" is the verb, not the courier's report
+link	journal	16724327111460330063	TR05_People	169	176	trabajo	trabajo	the first renders the linked "my work"; the second renders "further employment"
+link	journal	27858302242648620418	TR08_Hlaalu_Berano	319	326	escapar	escapa	'escapar' is a form of 'escapa' in the topic's own sense and renders the English linked word
+none	journal	214855985304524743	TR09_Journalist				habla conmigo	English accident: "talk to someone" is not the challenge topic
+link	journal	214855985304524743	TR09_Journalist	110	120	pergaminos	pergamino	'pergaminos' is a form of 'pergamino' in the topic's own sense and renders the English linked word
+link	journal	5694231741500216262	TR_Assassins	163	179	granja de su tío	granja del tío	"granja de su tío" renders the linked keyword "uncle's farm"
+link	journal	1249924095332827377	TR_Blade	117	129	espada larga	espada de hoja larga	"espada larga" renders the linked "long blade", the weapon class
+link	journal	1572644653068024653	TR_ShrineDead	144	154	recompensa	gratificación	"recompensa" renders the linked quest "reward"
+link	journal	3197816904508814549	TR_ShrineDead	263	272	ancestros	antepasados	the second "ancestros" renders "the ancestors"; "ancestor worship" does not hold the id
+none	journal	2168029170325054057	VA_VampHunter				asuntos	English accident: "risky business" is neither topic's sense
+none	journal	3132726646176215865	VA_VampRich				asuntos	English accident: "none of my business" is neither topic's sense

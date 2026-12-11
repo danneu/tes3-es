@@ -463,6 +463,77 @@ ordinary item: an accident needs nothing, an intentional link needs
 makes, or carrying an English link through a topic `topics.tsv` does not
 pair, is reported by `check` at commit.
 
+## The expected links
+
+Scaffolding for the move of every layer's links to markup
+(`docs/plans/impl/261210-2200-core-markup-links.md`): PO1's expectation of
+the links each spoken line and journal entry should show once every topic
+links by marker. It is read from the text of the frozen commit b4abe482,
+the parent of C1, and never from a marker generator. The first commit
+after C7, before C8 changes any line, deletes it: `tools/links/expected.py`,
+`tests/test_expected.py`, the `links-expected` check, every
+`links-verdicts.tsv` and `layers/core/link-forms.tsv`.
+
+The rule (`tools/links/expected.py#classify`):
+
+- A spoken line links, for each topic a `link` row declares, its
+  occurrences of that topic: its markers to it, and its plain matches
+  among the line's declared topics alone, each run on to the end of its
+  word (D2). Self-echo and accidents have no `link` row (D4).
+- When the Spanish holds the topic no more often than the English line
+  links its paired English topics, every occurrence links (D3). More
+  occurrences (`repeat`), or a link the English line does not make
+  (`es-only`), go to a judge.
+- A journal entry counts the same way over every topic. A topic the
+  English entry does not link links nowhere (D6). An English whole-word
+  link no Spanish occurrence carries goes to a judge (`not-carried`) when
+  the English topic has a live Spanish partner. An occurrence whose word
+  only starts with the topic id ("Marandus" for Mara) goes to a judge
+  (`prefix`); the entry's other occurrences stay mechanical.
+
+The mechanical rows are not committed. The check recomputes them and caches
+them in `tmp/<layer>/links-expected/`, keyed on the frozen commit and the
+generator's bytes. While `layers/` still equals the frozen commit (comment
+lines aside) it reads the working tree; after that it builds the frozen
+commit in a worktree under `tmp/frozen/` and runs the generator there.
+
+The judge's verdicts are committed, one table per layer,
+`layers/<layer>/links-verdicts.tsv`, written only by
+`python3 -m tools.links.expected import` from a judge run's batches.
+`import` refuses a batch with a missing verdict, an unknown or repeated
+item, a link outside the item's candidates or targets, a word that does
+not stand there as whole words (matched and counted case-sensitively, as
+the judges copy it), an overlap, with the item's fixed links or another
+answer's, or a reason that is not one line. `prepare` stops when `just ctx`
+fails or finds no section for an item, and a batch it rewrites loses its
+old answers. Columns, tab separated, after `#` comment lines and a header:
+
+    kind  context  id  dialogue  begin  end  word  topic  note
+
+| column | meaning |
+|---|---|
+| `kind` | `link`, or `none` for a judged place that links nothing |
+| `context` | `dialogue` (a Topic, Greeting or Persuasion line) or `journal` (a journal entry body) |
+| `id`, `dialogue` | the DialogueInfo id and its dialogue (the topic, or the journal id), as the layer's plugin spells them |
+| `begin`, `end` | the link's place in the shown text, in characters, markers shown as their names; empty on `none` |
+| `word` | the shown text at that place; empty on `none` |
+| `topic` | the Spanish topic id the link opens |
+| `note` | the judge's one-line reason |
+
+The form registry, `layers/core/link-forms.tsv`, gives each word and
+topic the expected links use the marker that opens it, one table for every
+layer so that every load order reads a marker alike. OpenMW reads trailing
+DEL bytes in a marker's form as `*` for the lookup and does not show them,
+so `@recompensa#` and `@recompensa<DEL>#` open two topics from one shown
+word. `python3 -m tools.links.expected forms` writes it from the expected
+links (`tools/links/expected.py#registry` holds the rule); a plain form of
+its own topic id needs no row. Columns: `form` (the shown word, exact
+case), `dels` (the DEL count), `target` (the topic it opens).
+
+The `links-expected` check (docs/checks.md#links-expected) merges both
+parts per layer and holds them to the tree, and every link to the
+registry.
+
 ## Open questions for the owner
 
 1. Settled: the three lost topics and the dead AddTopic (DEC-0300).

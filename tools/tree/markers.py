@@ -62,17 +62,40 @@ def segments(text: str) -> Iterator[tuple[int, str]]:
         yield pos, text[pos:]
 
 
+# A pseudo-asterisk: a form may end in any number of DEL bytes, which the
+# window does not show and the lookup reads as "*" each
+# (keywordsearch.cpp#KeywordSearch::parseHyperText, removePseudoAsterisks).
+# They let one shown word open more than one topic: `@recompensa#` and
+# `@recompensa\x7f#` look up "recompensa" and "recompensa*".
+PSEUDO_ASTERISK = "\x7f"
+
+
+def name(form: str) -> str:
+    """What the window shows for a marker's form: its trailing DEL bytes dropped."""
+    return form.rstrip(PSEUDO_ASTERISK)
+
+
+def lookup_key(form: str) -> str:
+    """The phrase-forms key a marker's form looks up: each trailing DEL
+    byte as "*"."""
+    shown_name = name(form)
+    return shown_name + "*" * (len(form) - len(shown_name))
+
+
 def shown(text: str) -> str:
-    """The text as the dialogue window draws it: each marker by its form."""
-    return MARKER.sub(lambda m: m.group(1), text)
+    """The text as the dialogue window draws it: each marker by its name."""
+    return MARKER.sub(lambda m: name(m.group(1)), text)
 
 
 def standard_form(form: str, forms: Mapping[str, str]) -> str:
     """The topic id, as its row writes it, that an explicit link to `form`
     names.
 
-    The lookup is exact and case-sensitive, and a form with no row names
-    itself (`Storage::topicStandardForm`). Whether a topic answers to that
-    name is the engine's fold to decide (tools/tree/protect.py#explicit_topic).
+    The lookup is exact and case-sensitive, on the form with each trailing
+    DEL byte read as "*" (`lookup_key`), and a form with no row names that
+    key itself (`Storage::topicStandardForm`). Whether a topic answers to
+    that name is the engine's fold to decide
+    (tools/tree/protect.py#explicit_topic).
     """
-    return forms.get(form, form)
+    key = lookup_key(form)
+    return forms.get(key, key)

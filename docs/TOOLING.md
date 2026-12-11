@@ -2835,3 +2835,11 @@ Rule: `tools/checks/choice_period.py` reports a Choice label that ends in a peri
 Why: no check held DEC-0454, and about 500 core buttons had drifted from it; twin drift sees no error that every copy shares (Codex review, 2026-12-11).
 
 Rejected: a twin drift count (it compares copies, not the English); a keep file (no button needs one yet).
+
+## TOOL-0803. The expected links: recomputed rules, committed verdicts and forms (2026-12-11)
+
+Rule: PO1's expectation (`docs/plans/impl/261210-2200-core-markup-links.md`) is the frozen commit's links by rule (`tools/links/expected.py#classify`), recomputed and cached under tmp/, plus a judge's verdicts on the rest, one `links-verdicts.tsv` per layer written only by `expected import`. One committed registry, `layers/core/link-forms.tsv`, gives each linked word its marker, a trailing DEL per extra topic (`tools/links/expected.py#registry`). `links-expected` holds all of it to the tree. Scaffolding, deleted after C7 (docs/links.md#the-expected-links).
+
+Why: the owner, 2026-12-11: commit only the verdicts, the forms and the generator, not 131,932 rule rows. One `.top` key opens one topic in every load order, so a word that opens several topics needs a key per topic; one committed table lets review see every key.
+
+Rejected: committing every row; expecting from the marker generator (PO1 must not test it against itself); a registry per layer (two layers could map one key apart); keys derived at build time.

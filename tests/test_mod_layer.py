@@ -3066,8 +3066,8 @@ class RunnerTests(Fixture):
                 reads = runner.base_name(name) in runner.PACK_READERS
                 # Each mod layer's load-order replays the erratas.
                 errata = runner.base_name(name) == 'load-order'
-                # link-oracle reads the parent's built plugins.
-                parent = runner.base_name(name) == runner.LINK_ORACLE
+                # link-oracle and links-expected read the parent's built plugins.
+                parent = runner.base_name(name) in (runner.LINK_ORACLE, runner.LINKS_EXPECTED)
                 self.assertEqual(runner.after_of(name, active),
                                  ('align', 'ed:build', *(['ed:pack'] if reads else []),
                                   *(['build'] if parent else []),
@@ -3101,6 +3101,19 @@ class RunnerTests(Fixture):
             after = runner.after_of(f'tr{runner.SEP}{check}', active)
             self.assertIn('td:pack', after, check)
             self.assertIn('tr:pack', after, check)
+
+    def test_the_expected_links_wait_for_every_build_they_read(self) -> None:
+        # Its game is the translation build's joined plugins and each mod
+        # layer's built records (tools/checks/merge_order.py#files); a
+        # check-quick run read core's joined plugin mid-write.
+        self.make(extra=[Declared('td', parent='core', mod='T.esm', bundle=False),
+                         Declared('tr', parent='td', mod='R.esm')])
+        self.assertEqual(runner.after_of(runner.LINKS_EXPECTED, runner.commands_for('core')),
+                         ('align', 'build'))
+        after = runner.after_of(f'tr{runner.SEP}{runner.LINKS_EXPECTED}',
+                                runner.commands_for('tr'))
+        for job in ('build', 'td:build', 'tr:build'):
+            self.assertIn(job, after)
 
     def test_a_linkmap_waits_for_the_linkmaps_below_its_layer(self) -> None:
         # TOOL-0794: a layer's linkmap reads the file each game below it

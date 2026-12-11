@@ -106,7 +106,10 @@ recommendation unless the owner objects):
   English; the residue (Spanish-only dialogue links, repeated or prefix
   words, D6 journal occurrences) is judged by Opus and listed. The flip
   build's displayed links, per supported configuration, per eligible
-  speaker and per available journal topic, equal that expectation.
+  speaker and per available journal topic, equal that expectation. "Per
+  eligible speaker" means per set of topics those speakers' windows can
+  hold: a window's links depend only on that set
+  (tools/links/displayed.py), so no NPC is enumerated.
 - PO2. Every pre-flip marker commit changes no displayed link and no shown
   text: the oracle's displayed spans before and after are equal, and text
   with markers stripped is byte-identical.
@@ -147,7 +150,7 @@ recommendation unless the owner objects):
   writer behind a switch that stays off, oracle displayed-span output,
   the unified phrase-forms rule, the marker-resolution gate, batch and
   ctx accept core markers); nothing loads a core `.mrk` yet.
-- [ ] C2. feat(links): freeze the pre-C1 snapshot and build the PO1
+- [x] C2. feat(links): freeze the pre-C1 snapshot and build the PO1
   expectation, with the Opus-judged residue listed.
 - [ ] C3. feat(core): display-neutral markers and `.top` rows for core
   dialogue from the expectation (PO2); span-changing markers wait for C7.
@@ -156,8 +159,17 @@ recommendation unless the owner objects):
   markers for core-topic links, journals included (PO2).
 - [ ] C6. feat(mods): markers in the `plain_links` layers (PO2).
 - [ ] C7. feat(links): the flip. Load every layer's `.mrk`, add the
-  span-changing (D2) markers, drop `plain_links` and the accident kind, rewrite docs/links.md, owner
-  entries extend DEC-0720 and DEC-0727; PO1, PO3, PO4.
+  span-changing (D2) markers, drop `plain_links` and the accident kind,
+  rewrite docs/links.md, make `just build`'s install remove a plugin's
+  own `.mrk` its build no longer writes, owner entries extend DEC-0388,
+  DEC-0639, DEC-0720 and DEC-0727; PO1, PO3, PO4. Markers from C3 on take
+  their form from the registry `layers/core/link-forms.tsv` (a trailing
+  DEL per extra topic, TOOL-0803), and by C7 its rows stand in the
+  phrase-forms tables as `form` plus one `*` per DEL. The first commit
+  after C7, before C8 changes any line, deletes the PO1 scaffolding:
+  `tools/links/expected.py`, its tests and its `links-expected` check,
+  every layer's `links-verdicts.tsv` and the registry (that check holds
+  each expected word in place, which un-bending moves).
 - [ ] C8. fix(core): un-bend the noted lines and the dodged-id lines by
   marker and `.top` alias (PO6).
 - [ ] C9. fix(core): un-bend the verb-phrase id lines (PO6).

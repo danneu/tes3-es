@@ -254,7 +254,7 @@ def used_forms(records: Iterable[Record]) -> dict[str, str]:
     for where, text, parsed in marked_texts(records):
         if parsed:
             for _beg, _end, form in markers.explicit(text):
-                out.setdefault(form, where)
+                out.setdefault(markers.lookup_key(form), where)
     return out
 
 
@@ -286,14 +286,15 @@ def check(rows: list[Row], records: Iterable[Record],
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
     for where, text, parsed in marked_texts(records):
         for _beg, _end, form in markers.explicit(text):
+            key = markers.lookup_key(form)
             if not parsed:
                 problems.append(Problem("misplaced", where,
-                                        f"@{form}# where the engine shows the marks"))
-            elif form in by_phrase:
-                used.add(form)
-            elif protect.engine_fold(form) not in live:
+                                        f"@{key}# where the engine shows the marks"))
+            elif key in by_phrase:
+                used.add(key)
+            elif protect.engine_fold(key) not in live:
                 problems.append(Problem("unmapped", where,
-                                        f"@{form}# has no phrase-forms row and names no "
+                                        f"@{key}# has no phrase-forms row and names no "
                                         "live topic"))
     return problems, [row for row in rows if row.phrase not in used]
 

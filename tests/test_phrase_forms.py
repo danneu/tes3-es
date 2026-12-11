@@ -118,6 +118,18 @@ class GateTest(unittest.TestCase):
                                 [line("10", "@Órdenes# del capitán.")], live)
         self.assertEqual((found, stale), ([], []))
 
+    def test_a_pseudo_asterisk_marker_looks_up_its_variant_key(self) -> None:
+        # OpenMW reads each trailing DEL byte as "*" for the lookup, so
+        # `@recompensa\x7f#` takes the row "recompensa*", not "recompensa".
+        live = {"recompensa", "premio"}
+        text = "Tu @recompensa\x7f#."
+        found, stale = pf.check([pf.Row("recompensa*", "premio", "n", "t", 1)],
+                                [line("10", text)], live)
+        self.assertEqual((found, stale), ([], []))
+        found, _stale = pf.check([], [line("10", text)], live)
+        self.assertEqual([p.kind for p in found], ["unmapped"])
+        self.assertEqual(pf.used_forms([line("10", text)]), {"recompensa*": "DialogueInfo 10"})
+
     def test_a_journal_entry_may_carry_any_topics_marker_but_not_its_quest_name(self) -> None:
         self.assertEqual(self.problems([row("forastera", "forastero")],
                                        [line("10", "Una @forastera# me habló.", "Journal")]), [])
@@ -202,6 +214,16 @@ class ResolutionTest(unittest.TestCase):
         self.assertEqual(self.found("core"), [])
 
 
+    def test_a_variant_key_is_gated_like_a_plain_form(self) -> None:
+        self.table("tr", "recompensa*\tpremio")
+        used = pf.used_forms([line("10", "Tu @recompensa\x7f#.")])
+        self.assertEqual(pf.resolution_problems("tr", used), [])
+        # With PfP installed before TR, PfP's row for the key wins.
+        self.table("pfp", "recompensa*\tbotín")
+        self.assertEqual([p.kind for p in pf.resolution_problems("tr", used)],
+                         ["misresolved", "conflict"])
+
+
 class MarkupTopicTest(unittest.TestCase):
     """A marker never belongs where the engine shows the marks, whatever
     layer its topic is from."""
@@ -253,6 +275,15 @@ class MarkerTest(unittest.TestCase):
         self.assertEqual(list(markers.segments("a@b#c")), [(0, "a"), (4, "c")])
         self.assertEqual(markers.standard_form("Forastera", {"Forastera": "forastero"}), "forastero")
         self.assertEqual(markers.standard_form("forastera", {"Forastera": "forastero"}), "forastera")
+
+    def test_pseudo_asterisks_are_hidden_and_read_as_stars(self) -> None:
+        text = "Un @premio\x7f\x7f# y @a\x7fb#."
+        self.assertEqual(markers.shown(text), "Un premio y a\x7fb.")
+        self.assertEqual(markers.name("premio\x7f\x7f"), "premio")
+        self.assertEqual(markers.lookup_key("premio\x7f\x7f"), "premio**")
+        self.assertEqual(markers.lookup_key("\x7f"), "*")
+        self.assertEqual(markers.standard_form("premio\x7f", {"premio*": "botín"}), "botín")
+        self.assertEqual(markers.standard_form("premio\x7f", {"premio": "botín"}), "premio*")
 
 
 if __name__ == "__main__":
