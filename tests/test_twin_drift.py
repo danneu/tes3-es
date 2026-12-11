@@ -952,13 +952,14 @@ class FormatTwinTests(unittest.TestCase):
     """Lines whose English differs only in punctuation, case or spaces are
     twins too (tools/checks/twin_drift.py#format_groups)."""
 
-    def groups(self, rows: str, who: dict[str, str]) -> list[tuple[str, twin_drift.Group]]:
+    def groups(self, rows: str, who: dict[str, str],
+               voices: set[str] | None = None) -> list[tuple[str, twin_drift.Group]]:
         with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False,
                                          encoding="utf-8") as f:
             f.write(HEADER + rows)
         self.addCleanup(os.unlink, f.name)
         rows_read = list(twin_drift.read_aligned(f.name, core_only=True))
-        return twin_drift.format_groups(rows_read, who, set())
+        return twin_drift.format_groups(rows_read, who, voices or set())
 
     def test_a_wording_that_drifts_across_a_format_change_is_a_group(self) -> None:
         # Baladas Demnevanni's question, with the "?" inside and outside the quote.
@@ -985,6 +986,15 @@ class FormatTwinTests(unittest.TestCase):
             {"1": "tienius", "2": "tienius"})
         self.assertEqual([sorted(group[2]) for _kind, group in found],
                          [["¡Guardias!", "¿Los guardias?"]])
+
+    def test_a_voice_subtitle_shows_its_marks_so_its_variant_keeps_them(self) -> None:
+        # A Voice line is a subtitle: the player reads "@" and "#".
+        found = self.groups(
+            row("1", "Guards?", "¿Los @guardias#?", "Hello")
+            + row("2", "guards!", "¡Guardias!", "Hello"),
+            {"1": "tienius", "2": "tienius"}, {"hello"})
+        self.assertEqual([sorted(group[2]) for _kind, group in found],
+                         [["¡Guardias!", "¿Los @guardias#?"]])
 
     def test_spanish_that_differs_in_format_only_agrees(self) -> None:
         # The Spanish may follow its English's punctuation.

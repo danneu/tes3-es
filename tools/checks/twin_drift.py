@@ -752,11 +752,14 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
     line's English, which tells the frame's lines apart, and its shown
     Spanish (Lines), the text a keep row's variants hold.
 
-    A line is grouped by the text the player sees (markers.shown), so twins
-    that differ only by a link marker (a Topic twin's "@forastera#", a Voice
-    twin's "forastera", since a Voice line takes no marker) do not drift. A
-    keep row per such group was rejected: it excuses a difference the
-    player never sees."""
+    A line is grouped by the text the player sees, so twins that differ
+    only by a link marker (a Topic twin's "@forastera#", a Voice twin's
+    "forastera", since a Voice line takes no marker) do not drift. A keep
+    row per such group was rejected: it excuses a difference the player
+    never sees. A Voice subtitle shows its marks (markers.py#shown_as), so
+    its text is read as stored. The rows carry no quest state, but a quest
+    name, which shows its marks too, may hold no marker: phrase-forms
+    reports one as misplaced (tools/links/phrase_forms.py#marked_texts)."""
     table: Table = defaultdict(lambda: defaultdict(list))
     spoken: set[tuple[str, str]] = set()
     copies: set[str] = set()
@@ -768,7 +771,9 @@ def collect(aligned: str | list[AlignedRow], who: dict[str, str], voices: set[st
         # A line translates what its recording says (tools/tree/said.py).
         en, es = " ".join(said_english(row).split()), row["es"].strip()
         if "@" in es:  # a substring test first: few lines hold a marker
-            es = markers.shown(es)
+            # Any parsed kind stands for the rest: a journal entry is parsed too.
+            voice = engine_fold(row["topic"]) in voices
+            es = markers.shown_as(es, "Voice" if voice else "Topic")
         line_en, seen = en, es
         speaker = who.get(engine_fold(row["id"]), "")
         if not en or not es or bool(speaker) == speakerless:
