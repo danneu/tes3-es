@@ -114,6 +114,18 @@ class DrawableTest(unittest.TestCase):
         self.assertTrue(self.drawable(raw))
 
 
+class OwnShownTest(unittest.TestCase):
+    def test_a_mod_line_is_read_as_shown(self) -> None:
+        text = 'con más @esclavos\x7f# y @khajiitas#'
+        self.assertEqual(glyphs.own_shown('DialogueInfo:1', 'text', text),
+                         'con más esclavos y khajiitas')
+
+    def test_other_fields_are_read_as_stored(self) -> None:
+        self.assertEqual(glyphs.own_shown('Book:b', 'text', '@a\x7f#'), '@a\x7f#')
+        self.assertEqual(glyphs.own_shown('DialogueInfo:1', 'script_text:literal', '@a#'),
+                         '@a#')
+
+
 class ShippedFontTest(unittest.TestCase):
     def test_the_shipped_table_matches_the_shipped_font(self) -> None:
         tree = layout.checkout()

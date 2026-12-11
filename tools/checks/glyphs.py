@@ -119,6 +119,15 @@ class Drawable:
         return not rest or set(map(ord, rest.decode('utf-8'))) <= self.allowed
 
 
+def own_shown(location: str, field: str, spanish: str) -> str:
+    """A mod store's owned string as `texts` reads a plugin's: a dialogue
+    line's text by `markers.shown`, since the marks of an explicit link
+    `@form#`, and the DEL bytes a form may end in, are never drawn."""
+    if location.startswith('DialogueInfo:') and field == 'text':
+        return markers.shown(spanish)
+    return spanish
+
+
 def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
           ) -> Iterator[tuple[str, str]]:
     """(where, text) for everything the default font may draw. A plugin or
@@ -131,7 +140,8 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
         # takes from core is core's text, checked there.
         from tools.mods import store
         for own in store.own_texts(layout, layer):
-            yield f'{own.location} {own.field}', default_face(own.spanish)
+            text = own_shown(own.location, own.field, own.spanish)
+            yield f'{own.location} {own.field}', default_face(text)
         # Its own Spanish cell names, which its `.cel` shows (TOOL-0635).
         for where, text in cell_table.texts(layer):
             yield where, default_face(text)
