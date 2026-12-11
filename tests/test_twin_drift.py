@@ -754,7 +754,8 @@ class LiteralTests(unittest.TestCase):
 
     def pairs(self, english: list[dict[str, object]],
               spanish: list[dict[str, object]],
-              aligned: dict[tuple[str, str], str] | None = None) -> list[tuple[str, str, str]]:
+              aligned: dict[tuple[str, str], str] | None = None,
+              call: str | None = None) -> list[tuple[str, str, str]]:
         with tempfile.TemporaryDirectory() as tmp:
             master = os.path.join(tmp, "master.json")
             with open(master, "w", encoding="utf-8") as f:
@@ -764,7 +765,7 @@ class LiteralTests(unittest.TestCase):
             with open(os.path.join(plugins, "records.json"), "w", encoding="utf-8") as f:
                 json.dump(spanish, f)
             return twin_drift.literal_pairs([Path(master)], Path(tmp) / "none.tsv",
-                                            list(align.src_files([plugins])), aligned)
+                                            list(align.src_files([plugins])), aligned, call)
 
     def test_literals_pair_by_position_and_a_say_path_is_not_text(self) -> None:
         en = 'MessageBox "Pick one" "Yes" "No"\r\nSay "Vo\\a.wav" "Hello"'
@@ -774,6 +775,25 @@ class LiteralTests(unittest.TestCase):
         self.assertEqual(found, [("Pick one", "Elige uno", "Script:pick"),
                                  ("Yes", "Sí", "Script:pick"), ("No", "No", "Script:pick"),
                                  ("Hello", "Hola", "Script:pick")])
+
+    def test_a_call_keeps_only_the_literals_both_records_show_with_it(self) -> None:
+        en = 'MessageBox "Ready?" "Yes" "No"\r\nChoice "Continue" 1'
+        es = 'MessageBox "¿Listo?" "Sí" "No"\r\nChoice "Continúa" 1'
+        found = self.pairs([{"type": "Script", "id": "go", "text": en}],
+                           [{"type": "Script", "id": "go", "text": es}], call="choice")
+        self.assertEqual(found, [("Continue", "Continúa", "Script:go")])
+
+    def test_a_female_twin_pairs_with_its_male_lines_english(self) -> None:
+        """Intent: a female twin (id + "F", DEC-0388) whose English the
+        aligned table does not give still pairs through its male line."""
+        found = self.pairs(
+            [{"type": "Dialogue", "id": "ready", "dialogue_type": "Topic"},
+             {"type": "DialogueInfo", "id": "7", "text": "Ready?",
+              "script_text": 'Choice "I am ready" 1'}],
+            [{"type": "Dialogue", "id": "ready", "dialogue_type": "Topic"},
+             {"type": "DialogueInfo", "id": "7F", "text": "¿Lista?",
+              "script_text": 'Choice "Estoy preparada" 1'}])
+        self.assertEqual(found, [("I am ready", "Estoy preparada", "DialogueInfo:7F")])
 
     def test_a_record_whose_literal_count_differs_is_left_out(self) -> None:
         found = self.pairs(

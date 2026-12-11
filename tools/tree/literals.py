@@ -23,6 +23,10 @@ SCRIPT_LINE_RE = re.compile(
 SAY_HEAD_RE = re.compile(
     r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?Say\b', re.I)
 STRING_RE = re.compile(r'"([^"]*)"')
+# The call name of a line SCRIPT_LINE_RE matched, past its optional
+# `Target->` prefix.
+CALL_RE = re.compile(
+    r'^[ \t]*(?:(?:"[^"\n]*"|\w+)[ \t]*->[ \t]*)?(MessageBox|Choice|Say)\b', re.I)
 
 
 def line_literals(line: str) -> list[str]:
@@ -44,6 +48,17 @@ def script_literals(text: str) -> list[str]:
     out: list[str] = []
     for line in SCRIPT_LINE_RE.findall(text):
         out.extend(line_literals(line))
+    return out
+
+
+def script_calls(text: str) -> list[str]:
+    """The call that shows each literal of `script_literals`, in the same
+    order: "messagebox", "choice" or "say"."""
+    out: list[str] = []
+    for line in SCRIPT_LINE_RE.findall(text):
+        call = CALL_RE.search(line)
+        assert call is not None  # SCRIPT_LINE_RE matched one
+        out.extend([call.group(1).lower()] * len(line_literals(line)))
     return out
 
 

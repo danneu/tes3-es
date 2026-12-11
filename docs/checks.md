@@ -502,6 +502,19 @@ and **Rule** (the log entry that holds the why).
   TOOL-0735, TOOL-0736, TOOL-0739, TOOL-0741, TOOL-0758, TOOL-0772, TOOL-0786,
   TOOL-0787.
 
+### `choice-period`
+
+- Guards: each Choice button ends as its English ends: no final period
+  where the English has none, and an end mark where it has one.
+  "Olvídalo." keeps its period. A mod layer checks the buttons its build
+  writes.
+- Report: none; the log names each label as `<why>\t<Type:id>\t<en>\t<es>`.
+- Fix: drop or add the period in the label and in every copy twin drift
+  holds to it, then refresh the player-sex hashes of the lines it changes.
+- Keep: none; a button no English decides joins `EXEMPT` in
+  `tools/checks/choice_period.py`, by an owner's decision.
+- Rule: DEC-0454, TOOL-0802.
+
 ### `player-sex`
 
 - Guards: each line split by player sex has its twin `<id>F` in place, with

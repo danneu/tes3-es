@@ -195,7 +195,7 @@ from tools.tree import keeps  # noqa: E402
 from tools.tree import markers  # noqa: E402
 from tools.tree.aligned import AlignedRow, read_aligned, said_english  # noqa: E402
 from tools.tree.english import load as load_english  # noqa: E402
-from tools.tree.literals import script_literals  # noqa: E402
+from tools.tree.literals import script_calls, script_literals  # noqa: E402
 
 from tools.layout import tree  # noqa: E402
 from tools.mods.store import words as store_words  # noqa: E402
@@ -1037,11 +1037,19 @@ def journal_topics(files: Files) -> set[str]:
 
 
 EnglishKey = tuple[str, str, str]
+# One shown literal: its text and the call that shows it
+# (tools/tree/literals.py#script_calls).
+Shown = tuple[str, str]
 # (English topic, English text) -> each literal list its lines' scripts show.
-ByText = dict[tuple[str, str], set[tuple[str, ...]]]
+ByText = dict[tuple[str, str], set[tuple[Shown, ...]]]
 
 
-def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], ByText]:
+def shown_literals(script: str) -> list[Shown]:
+    """A script's player-visible literals, each with its call."""
+    return list(zip(script_literals(script), script_calls(script)))
+
+
+def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[Shown]], ByText]:
     """The English masters' player-visible literals, by record and by line text.
 
     By record as `typography.english_literals` keys them: (type, id, English
@@ -1049,7 +1057,7 @@ def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], B
     By text: a DialogueInfo's (English topic, text), for a Spanish line
     whose id is not the English one. One pass over the masters builds both.
     """
-    by_id: dict[EnglishKey, list[str]] = {}
+    by_id: dict[EnglishKey, list[Shown]] = {}
     by_text: ByText = defaultdict(set)
     for path in masters:
         if not path.is_file():
@@ -1063,7 +1071,7 @@ def english_scripts(masters: list[Path]) -> tuple[dict[EnglishKey, list[str]], B
             if not field:
                 continue
             script = rec.get(field)
-            found = script_literals(script) if isinstance(script, str) else []
+            found = shown_literals(script) if isinstance(script, str) else []
             if kind == "DialogueInfo":
                 by_text[(topic, str(rec.get("text") or "").strip())].add(tuple(found))
             if isinstance(script, str):
@@ -1103,24 +1111,28 @@ def aligned_lines(aligned: str | list[AlignedRow], journals: set[str] | None = N
 
 
 def literal_pairs(masters: list[Path], registry: Path, files: Files,
-                  english_text: dict[tuple[str, str], str] | None = None
-                  ) -> list[tuple[str, str, str]]:
+                  english_text: dict[tuple[str, str], str] | None = None,
+                  call: str | None = None) -> list[tuple[str, str, str]]:
     """(English literal, Spanish literal, "Type:id") for every player-visible
     literal (MessageBox, Choice, Say; tools/tree/literals.py) of a live
-    Spanish Script or DialogueInfo result script.
+    Spanish Script or DialogueInfo result script; with `call` ("choice",
+    "messagebox" or "say"), only the literals both records show with it.
 
     A literal pairs with the English one at its position in the English
     record (a DialogueInfo through its topic, as typography reads it), and
     only when both records show the same number of literals: a Spanish
     script that adds a line has no safe pairing, so it is left out. A
-    DialogueInfo whose id is no English id (a female twin, a speaker-sex
-    copy, a regenerated id) takes the English record through `english_text`,
-    the English text align gave it (`aligned_lines`): the English lines of
-    its English topic that say that text, when their scripts show one list
-    of literals. Lines of one text with two script shapes are left out, as
+    female twin whose id is no English id takes its male line's English
+    record (DEC-0388: the twin's id is the male id + "F"). Any other
+    DialogueInfo whose id is no English id (a speaker-sex copy, a
+    regenerated id) takes the English record through `english_text`, the
+    English text align gave it (`aligned_lines`): the English lines of its
+    English topic that say that text, when their scripts show one list of
+    literals. Lines of one text with two script shapes are left out, as
     there is no telling which one the Spanish translates."""
     english, by_text = english_scripts(masters)
     to_english = typography.english_topics(registry)
+    twin = engine_fold(align.TWIN_SUFFIX)
     out: list[tuple[str, str, str]] = []
     for records in files:
         topic = ""
@@ -1131,13 +1143,15 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files,
             field = "text" if kind == "Script" else "script_text" if kind == "DialogueInfo" else ""
             if not field or align.deleted(rec) or not isinstance(rec.get(field), str):
                 continue
-            shown = script_literals(rec[field])
+            shown = shown_literals(rec[field])
             if not shown:
                 continue
             rid = engine_fold(str(rec.get("id") or ""))
             here = topic if kind == "DialogueInfo" else ""
             en_topic = to_english.get(here, here)
             found = english.get((str(kind), rid, en_topic), english.get((str(kind), rid, "")))
+            if found is None and kind == "DialogueInfo" and rid.endswith(twin):
+                found = english.get((str(kind), rid[:-len(twin)], en_topic))
             if found is None and kind == "DialogueInfo" and english_text:
                 text = english_text.get((topic, rid))
                 shapes = by_text.get((en_topic, text.strip())) if text else None
@@ -1146,8 +1160,10 @@ def literal_pairs(masters: list[Path], registry: Path, files: Files,
             if found is None or len(found) != len(shown):
                 continue
             where = f"{kind}:{rec.get('id')}"
-            out.extend((en.strip(), es.strip(), where) for en, es in zip(found, shown)
-                       if en.strip() and es.strip())
+            out.extend((en.strip(), es.strip(), where)
+                       for (en, en_call), (es, es_call) in zip(found, shown)
+                       if en.strip() and es.strip()
+                       and (call is None or en_call == es_call == call))
     return out
 
 

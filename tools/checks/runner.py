@@ -198,6 +198,9 @@ def mod_commands(layer: str) -> dict[str, list[str]]:
         # at 0 (`metrics`); its ratchet lifts no gate.
         'player-sex-scan': ['python3', '-m', 'tools.checks.player_sex_scan', '--layer', layer],
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
+        # Each Choice button the plugin writes ends as its English ends
+        # (tools/checks/choice_period.py, DEC-0454).
+        'choice-period': ['python3', '-m', 'tools.checks.choice_period', '--layer', layer],
         # Every voiced line the mod rewrites on the master's recording is
         # followed by the parent's `said` table or kept with a reason
         # (tools/checks/said.py, DEC-0538).
@@ -519,6 +522,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # One speaker saying one English line two ways (tools/checks/twin_drift.py);
         # ratcheted at 0, deliberate groups in the layer's twins keep file.
         'twins': ['python3', '-m', 'tools.checks.twin_drift', '--layer', layer],
+        # Each Choice button ends as its English ends (tools/checks/choice_period.py,
+        # DEC-0454); a gate at 0. Reads the aligned table.
+        'choice-period': ['python3', '-m', 'tools.checks.choice_period', '--layer', layer],
         # Each `said` row names a live line and says other English than its
         # master (tools/checks/said.py, DEC-0538). Reads the aligned table.
         'said': ['python3', '-m', 'tools.checks.said', '--layer', layer],
@@ -1380,6 +1386,7 @@ def metrics(name: str, stdout: str, stderr: str) -> tuple[dict[str, int], bool]:
         'typecheck': ('kind_mismatches', r'^typecheck: (\d+) kind mismatches$'),
         'spell': ('unknown_words', r'^spell: (\d+) unknown words, \d+ occurrences, \d+ accent-only -> .+$'),
         'notes': ('problems', r'^notes: (\d+) problems, \d+ notes$'),
+        'choice-period': ('problems', r'^choice-period: (\d+) problems, \d+ labels$'),
         'bookart': ('problems', r'^bookart: (\d+) problems, \d+ maps$'),
         'voice-pronunciations': ('problems', r'^voice-pronunciations: (\d+) problems, \d+ rows$'),
         'unscripted': ('problems', r'^unscripted: (\d+) problems, \d+ rows$'),
