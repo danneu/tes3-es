@@ -103,6 +103,20 @@ class PlaceAllTest(unittest.TestCase):
         out = self.placed('Mi @casa#.', link(3, 'casa', 'casa'))
         self.assertEqual(dict(out.skipped), {pm.MARKED: 1})
 
+    def test_a_layer_s_first_row_starts_its_table_with_the_header(self) -> None:
+        """Intent: the phrase-forms table a placement starts parses.
+        Why it exists: the C7 rehearsal's first TD `.top` row made a table
+        with no header, which `phrase_forms.read` refuses.
+        Scenario: two appends to a table that does not exist yet."""
+        from tools.links import phrase_forms
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home)
+        path = home / 'tables' / 'phrase-forms.tsv'
+        pm.append_rows(path, {'Pergaminos': 'pergamino'}, 'n')
+        pm.append_rows(path, {'casas': 'casa'}, 'n')
+        self.assertEqual([(r.phrase, r.topic) for r in phrase_forms.read(str(path))],
+                         [('Pergaminos', 'pergamino'), ('casas', 'casa')])
+
     def test_no_form_no_marker(self) -> None:
         out = self.placed('Los forasteros.', link(4, 'forasteros', 'forastero'))
         self.assertEqual(dict(out.skipped), {pm.NO_FORM: 1})

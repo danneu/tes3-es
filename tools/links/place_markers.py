@@ -267,7 +267,13 @@ def live_places(paths: Iterable[str], context: str) -> dict[expected.Key, tuple[
 
 
 def append_rows(path: Path, rows: Mapping[str, str], note: str) -> None:
+    """Append `.top` rows to a layer's phrase-forms table, starting the
+    table with its header line when the layer has none yet."""
+    from tools.links import phrase_forms
     lines = [f'{key}\t{target}\t{note}' for key, target in sorted(rows.items())]
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lines.insert(0, '# ' + '\t'.join(phrase_forms.COLUMNS))
     with path.open('a', encoding='utf-8') as stream:
         stream.write('\n'.join(lines) + '\n')
 
