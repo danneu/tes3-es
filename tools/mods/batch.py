@@ -116,11 +116,10 @@ apply    writes each item's `es_new` into the layer's store, and into each
          neither carries nor declares fails as `linkmap` fails it
          (TOOL-0710), and so does a marker no `link` row declares or a
          declared markup topic with no marker; a marker outside a spoken
-         line or a journal entry (a quest name is none), or one naming no
-         topic a mod layer defines outside a female twin, fails the item
-         (`marker_problems`); a parent `link` row the mod's English no
-         longer makes is unprotected with a note into a `drop` row there
-         (`links_of`). A `names` item writes its answer as the layer's
+         line or a journal entry (a quest name is none), or one opening no
+         live topic of the game, fails the item (`marker_problems`); a
+         parent `link` row the mod's English no longer makes is
+         unprotected with a note into a `drop` row there (`links_of`). A `names` item writes its answer as the layer's
          row, and an `own` entry for each record that must differ, with its
          reason; one that says what the name takes with no row writes
          nothing (`name_answer`). A record's own item on such a name needs a
@@ -1335,31 +1334,35 @@ def width_problems(budgets: mod_widths.Budgets | None, es: str,
 
 
 def marker_problems(found: generate.Resolved, es: str, marked: set[str],
-                    forms: Mapping[str, str], rec: Record | None = None) -> list[str]:
+                    forms: Mapping[str, str], rec: Record | None = None,
+                    live: Callable[[], set[str]] | None = None) -> list[str]:
     """Where `es` carries an explicit link `@form#` the engine would show or
-    that names no topic a mod layer defines (`marked`, by engine_fold;
-    tools/links/markup.py#topics), whose forms resolve through `forms`
-    (DEC-0720). A spoken line's text may mark one, and a female twin's
-    may mark any topic, as core's do (DEC-0388(2)); a journal entry's may
-    mark one, a quest name's none (`journal_entry` over the mod's `rec`);
-    no other text holds a marker. Whether a spoken line declares its
-    markers is `linkmap`'s to judge (`links_of`)."""
+    that opens no live topic of the game. A spoken line's text and a
+    journal entry's may carry one, a quest name's none (`journal_entry`
+    over the mod's `rec`); no other text holds a marker. A form opens its
+    phrase-forms row's topic (`forms`), else the topic its fold names: a
+    mod layer's topic (`marked`, by engine_fold;
+    tools/links/markup.py#topics) or any other live one, which `live`
+    gives (engine_fold) and is asked only for a form no mod layer's topic
+    takes. Every topic takes the same rule (plan
+    docs/plans/impl/261210-2200-core-markup-links.md, C1). Whether a spoken
+    line declares its markers is `linkmap`'s to judge (`links_of`)."""
     found_forms = [form for _beg, _end, form in markers.explicit(es)]
     if not found_forms:
         return []
-    where = found.where
-    spoken = is_spoken(found)
-    if not spoken and not journal_entry(found, rec):
+    if not is_spoken(found) and not journal_entry(found, rec):
         return ['an explicit link @...# where the engine shows the marks: only a Topic, '
                 'Greeting or Persuasion line or a journal entry (not a quest name) takes one']
-    if spoken and where.twin_of:
-        return []
     other = [form for form in found_forms
              if engine_fold(markers.standard_form(form, forms)) not in marked]
+    if other and live is not None:
+        known = live()
+        other = [form for form in other
+                 if engine_fold(markers.standard_form(form, forms)) not in known]
     if not other:
         return []
-    return ['an explicit link to no topic the mod layers define (DEC-0720): '
-            + ', '.join(f'@{form}#' for form in other)]
+    return ['an explicit link that opens no live topic (a form other than a topic id takes '
+            'a phrase-forms row): ' + ', '.join(f'@{form}#' for form in other)]
 
 
 def problems_of(item: dict[str, Any], found: generate.Resolved | None,
@@ -1614,6 +1617,9 @@ class Loaded:
     # (tools/links/markup.py#topics, tools/links/phrase_forms.py#forms).
     marked: set[str] = field(default_factory=set)
     forms: dict[str, str] = field(default_factory=dict)
+    # The live Topic ids of the layer's Spanish game (engine_fold), read
+    # once, only for a marker no mod layer's topic takes (`live`).
+    live_topics: set[str] | None = None
     english_links: linkmap.EnglishLinks | None = None
     # Who offers each topic, read from the English game (tools/links/reach.py).
     reach: link_reach.Reach | None = None
@@ -1623,6 +1629,16 @@ class Loaded:
     # The copies the pending texts make (tools/mods/copies.py), by the
     # identity of the pending map they were built from.
     copies: tuple[int, mod_copies.Copies] | None = None
+
+    def live(self) -> set[str]:
+        """The live Topic ids of the layer's Spanish game, by engine_fold:
+        its masters, its translation layers' plugins and its mod layers'
+        placed plugins, as `links_of` reads them (linkmap.py#mod_spoken)."""
+        if self.live_topics is None:
+            game = linkmap.mod_spoken(self.layer, self.made.placed,
+                                      spoken_strings(self.made), self.maps)
+            self.live_topics = set(game.spoken.spanish.names)
+        return self.live_topics
 
     def english_game(self) -> merge.State:
         if self.english_state is None:
@@ -2044,7 +2060,7 @@ def assess(items: list[Any], state: Loaded, args: argparse.Namespace,
                                source.get(found.where.record) if found else None, state.kept)
         if found is not None and isinstance(item.get('es_new'), str):
             problems += marker_problems(found, item['es_new'], state.marked, state.forms,
-                                       source.get(found.where.record))
+                                       source.get(found.where.record), state.live)
             note = (item['rationale'] if 'rationale' in item
                     else store.notes.get(found.where.key))
             problems += state.reach_problems(found, item['es_new'],

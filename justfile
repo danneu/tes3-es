@@ -127,6 +127,9 @@ build layer="": (bsa layer)
     # One <plugin>.top per plugin from the phrase-forms table, for the
     # explicit @word# links of DEC-0388 (none when the table is empty).
     python3 -m tools.links.phrase_forms build --layer "$L"
+    # One <plugin>.mrk per plugin once the layer's topics link only by
+    # markup; none while tools/links/markup.py#TRANSLATION is off.
+    python3 -m tools.links.markup build --layer "$L"
     # One <plugin>.cel per plugin from the cell-name table (TOOL-0630).
     # Traced like the .top step, so a mod chain knows who wrote the files.
     python3 -m tools.tree.cel_files build --layer "$L"
@@ -145,7 +148,7 @@ build layer="": (bsa layer)
             cp "$out/$(basename "$dir").esp" "$OPENMW_DATA/"
         done < <({{layout}} plugins "$L")
         cp "$out"/*.bsa "$OPENMW_DATA/"
-        shopt -s nullglob; beside=("$out"/*.top "$out"/*.cel); shopt -u nullglob
+        shopt -s nullglob; beside=("$out"/*.top "$out"/*.cel "$out"/*.mrk); shopt -u nullglob
         [ ${#beside[@]} -eq 0 ] || cp "${beside[@]}" "$OPENMW_DATA/"
     fi
 

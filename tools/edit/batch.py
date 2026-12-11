@@ -58,9 +58,11 @@ Usage:
         English Script's text (tools/tree/notes.py#English.script), read
         from the English master dumps (`--english`), since the aligned table
         holds no scripts. `apply` refuses an explicit link
-        `@form#` new to any text but a female twin's spoken line, unless
-        the form is a topic id in the case the engine does not fold and
-        the line is spoken (DEC-0639).
+        `@form#` new to any text but a spoken line's or a journal entry's
+        body, and one that opens no live topic: its form needs a
+        phrase-forms row unless it is a topic id in some A to Z case
+        (`marker_problems`, the rule tools/links/phrase_forms.py#check
+        holds every layer to).
 
         A DialogueInfo item also carries "context": what `tools/edit/ctx.py`
         shows about the line beyond the fields above, computed by its
@@ -285,6 +287,7 @@ from tools.tree.aligned import read_aligned as aligned_rows, said_english  # noq
 from tools.layout import tree  # noqa: E402
 from tools.layout import tree as layout_tree  # extract's `tree` is ctx's Src
 from tools.links import linkmap  # noqa: E402
+from tools.links import phrase_forms
 from tools.checks import player_sex  # noqa: E402
 from tools.terms import glossary  # noqa: E402
 from tools.tree import notes  # noqa: E402
@@ -1034,14 +1037,37 @@ def link_kind(item: Mapping[str, Any],
     return (rec.get("data") or {}).get("dialogue_type"), rec.get("quest_state")
 
 
-def case_form(form: str, vocab: protect.Vocabulary) -> bool:
-    """Whether `form` is a live topic id but for case, in a letter the
-    engine's fold (tools/tree/fold.py#engine_fold) tells apart: the mark
-    DEC-0639(2) allows in a line anyone hears. The `phrase-forms` check
-    holds its row to the same rule (tools/links/phrase_forms.py#case_form).
+def marker_problems(item: Mapping[str, Any], field: str, es: str, es_new: str,
+                    vocab: protect.Vocabulary,
+                    rec: Mapping[str, Any] | None = None) -> list[str]:
+    """Why the explicit links `@form#` that `es_new` adds cannot stand.
+
+    The engine parses markers only in a Topic, Greeting or Persuasion
+    line's text and a journal entry's body; anywhere else the player sees
+    the marks. A form opens its phrase-forms row's topic, else the topic
+    its own fold names (`Storage::topicStandardForm`, then A to Z case);
+    one that opens no live topic shows as plain text. Every topic of every
+    layer takes the same rule (plan
+    docs/plans/impl/261210-2200-core-markup-links.md, C1).
     """
-    return (protect.engine_fold(form) not in vocab.topics
-            and any(name.lower() == form.lower() for name in vocab.topics.values()))
+    old = {form for _beg, _end, form in markers.explicit(es)}
+    new = [form for _beg, _end, form in markers.explicit(es_new) if form not in old]
+    if not new:
+        return []
+    dialogue_kind, quest_state = link_kind(item, rec)
+    text = item.get("type") == "DialogueInfo" and base_field(field) == "text"
+    spoken = text and dialogue_kind in markers.MARKED_KINDS
+    journal = text and dialogue_kind == "Journal" and protect.links_text(
+        "DialogueInfo", dialogue_kind, quest_state)
+    if not (spoken or journal):
+        return ["an explicit link @...# outside a spoken line or a journal entry"]
+    dead = sorted({form for form in new
+                   if protect.engine_fold(markers.standard_form(form, vocab.forms))
+                   not in vocab.topics})
+    if dead:
+        return ["an explicit link that opens no live topic (a form other than a topic id "
+                "takes a phrase-forms row): " + ", ".join(f"@{form}#" for form in dead)]
+    return []
 
 
 def check_item(item, es, vocab, lexicon, rec=None, kept=False):
@@ -1059,20 +1085,7 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
     if base_field(field) in ID_FIELDS:
         fails.append("field 'id' is an engine identifier: use rename_topic.py")
 
-    # An explicit link `@form#` belongs only in a spoken line's text; anywhere
-    # else the player sees the marks. There it is a female twin's
-    # (DEC-0388(2)), or it restores a link a capital breaks (DEC-0639(2)).
-    if markers.has_marker(es_new) and not markers.has_marker(es):
-        dialogue_kind = link_kind(item, rec)[0]
-        if not (item.get("type") == "DialogueInfo" and base_field(field) == "text"
-                and dialogue_kind in markers.MARKED_KINDS):
-            fails.append("an explicit link @...# outside a spoken line")
-        elif not str(item.get("id", "")).endswith(align.TWIN_SUFFIX):
-            other = sorted({form for _beg, _end, form in markers.explicit(es_new)
-                            if not case_form(form, vocab)})
-            if other:
-                fails.append("an explicit link outside a female twin that is not a topic id "
-                             "in another case: " + ", ".join(f"@{form}#" for form in other))
+    fails += marker_problems(item, field, es, es_new, vocab, rec)
 
     old = typography.placeholders(es)
     new = typography.placeholders(es_new)
@@ -1468,6 +1481,9 @@ def apply(args: argparse.Namespace) -> int:
                    for i in items}
     excused = identical_excuses(args.pairs)
     vocab = protect.Vocabulary().add_cells(cell_names.shown(args.layer, args.english))
+    # The forms a marker resolves through (`marker_problems`, and a journal
+    # entry's links in `check_item`).
+    vocab.forms = phrase_forms.forms_for_dirs(args.src_dirs)
     index: collections.defaultdict[Any, list[tuple[str, Any]]] = collections.defaultdict(list)
     topic_as_written: dict[tuple[str, str, str], str] = {}
     for path, topic, rec in load_src(args.src_dirs):

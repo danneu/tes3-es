@@ -87,35 +87,43 @@ class ReadTest(unittest.TestCase):
 
 
 class GateTest(unittest.TestCase):
-    LIVE = {"forastero", "mi amigo"}
+    """One rule for every topic (plan
+    docs/plans/impl/261210-2200-core-markup-links.md, C1): a marker belongs
+    in a text the engine parses, and takes a row only for a form other than
+    its id in some A to Z case."""
+    LIVE = {"forastero", "mi amigo", "bebida"}
 
     def problems(self, rows: list[pf.Row], records: list[Record]) -> list[str]:
         found, stale = pf.check(rows, records, self.LIVE)
         return [p.kind for p in found] + ["stale"] * len(stale)
 
-    def test_a_mapped_marker_in_a_female_twin_passes(self) -> None:
-        self.assertEqual(self.problems([row("forastera", "forastero")],
-                                       [line("10F", "Bienvenida, @forastera#.")]), [])
+    def test_a_mapped_marker_passes_in_any_spoken_line(self) -> None:
+        for iid in ("10F", "10"):
+            with self.subTest(iid):
+                self.assertEqual(self.problems([row("forastera", "forastero")],
+                                               [line(iid, "Bienvenida, @forastera#.")]), [])
 
-    def test_a_marker_in_a_line_that_tests_pcsex_1_passes(self) -> None:
-        # A vanilla female-only line has no twin, but only she hears it.
-        her = dict(line("10", "¿Andas perdida, @forastera#?"),
-                   filters=[{"function": "PcSex", "comparison": "Equal", "value": {"data": 1}}])
-        him = dict(her, filters=[{"function": "PcSex", "comparison": "Equal", "value": {"data": 0}}])
-        self.assertEqual(self.problems([row("forastera", "forastero")], [her]), [])
-        self.assertEqual(self.problems([row("forastera", "forastero")], [him]), ["not-twin"])
+    def test_its_id_in_any_a_to_z_case_needs_no_row(self) -> None:
+        records = [line("10", "Una @bebida#."), line("11", "@Forastero# fresco.", "Topic"),
+                   line("12", "@BEBIDA# fresca.", "Persuasion")]
+        self.assertEqual(self.problems([], records), [])
+        self.assertEqual(self.problems([], [line("10", "Dos @bebidas#.")]), ["unmapped"])
 
-    def test_a_case_form_may_sit_in_a_line_anyone_hears(self) -> None:
-        # DEC-0639: a capital the engine does not fold breaks the link for
-        # every player, so the mark that restores it is not hers alone.
-        live = {"órdenes", "forastero"}
-        rows = [row("Órdenes", "órdenes")]
-        found, stale = pf.check(rows, [line("10", "@Órdenes# del capitán.")], live)
+    def test_a_case_form_takes_a_row(self) -> None:
+        # DEC-0639: the engine folds A to Z only, so "Órdenes" names no topic.
+        live = {"órdenes"}
+        found, stale = pf.check([], [line("10", "@Órdenes# del capitán.")], live)
+        self.assertEqual([p.kind for p in found], ["unmapped"])
+        found, stale = pf.check([row("Órdenes", "órdenes")],
+                                [line("10", "@Órdenes# del capitán.")], live)
         self.assertEqual((found, stale), ([], []))
-        # A capital the engine folds needs no mark, so it earns no exception.
-        found, _stale = pf.check([row("Forastero", "forastero")],
-                                 [line("10", "@Forastero#, hola.")], live)
-        self.assertEqual([p.kind for p in found], ["not-twin"])
+
+    def test_a_journal_entry_may_carry_any_topics_marker_but_not_its_quest_name(self) -> None:
+        self.assertEqual(self.problems([row("forastera", "forastero")],
+                                       [line("10", "Una @forastera# me habló.", "Journal")]), [])
+        self.assertEqual(self.problems([], [line("10", "Compré una @bebida#.", "Journal")]), [])
+        name = dict(line("10", "La @bebida#", "Journal"), quest_state="Name")
+        self.assertEqual(self.problems([], [name]), ["misplaced"])
 
     def test_a_row_must_spell_its_topic_as_the_engine_folds_it(self) -> None:
         found, _stale = pf.check([row("mandatos", "Órdenes")],
@@ -126,12 +134,14 @@ class GateTest(unittest.TestCase):
         good = row("forastera", "forastero")
         cases: dict[str, tuple[list[pf.Row], list[Record], list[str]]] = {
             "voice line": ([good], [line("10F", "¡@forastera#!", "Voice")], ["misplaced", "stale"]),
-            "journal": ([good], [line("10F", "@forastera#", "Journal")], ["misplaced", "stale"]),
             "book": ([good], [{"type": "Book", "id": "b", "text": "@forastera#"}],
                      ["misplaced", "stale"]),
             "result script": ([good], [line("10F", "Hola.", script='Choice "@forastera#" 1')],
                               ["misplaced", "stale"]),
-            "not a twin": ([good], [line("10", "Bienvenida, @forastera#.")], ["not-twin"]),
+            "message box": ([], [line("10", "Hola.", "Topic",
+                                      script='MessageBox "Te da una @bebida#."')], ["misplaced"]),
+            "script": ([], [{"type": "Script", "id": "s",
+                             "text": 'Begin s\nMessageBox "Una @bebida#."\nEnd'}], ["misplaced"]),
             "no row": ([], [line("10F", "@forastera#")], ["unmapped"]),
             "dead topic": ([row("forastera", "extranjero")], [line("10F", "@forastera#")], ["dead"]),
             "unused row": ([good, row("amiga", "mi amigo")], [line("10F", "@forastera#")], ["stale"]),
@@ -143,48 +153,69 @@ class GateTest(unittest.TestCase):
                 self.assertEqual(self.problems(rows, records), want)
 
 
+class ResolutionTest(unittest.TestCase):
+    """The marker-resolution gate (the plan's I3, PO4): every marker opens
+    the topic its own game gives it in every supported load order."""
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        self.tree = build(root, Declared("core", masters=["Morrowind"],
+                                         plugins=[("Morrowind (es)", "Morrowind")]),
+                          Declared("pfp", parent="core", mod="PfP.esp"),
+                          Declared("td", parent="core", mod="TD.esm"),
+                          Declared("tr", parent="td", mod="TR.esm"))
+        self.enterContext(layout.override(self.tree))
+
+    def table(self, layer: str, *rows: str) -> None:
+        write(self.tree.place(layer, "phrase-forms"),
+              "# phrase\ttopic\tnote\n" + "".join(f"{r}\tn\n" for r in rows))
+
+    def found(self, layer: str, *forms: str) -> list[str]:
+        return [f"{p.kind} {p.where}" for p in
+                pf.resolution_problems(layer, {form: f"line {form}" for form in forms})]
+
+    def test_the_orders_are_each_game_and_each_install(self) -> None:
+        self.assertEqual(pf.orders(self.tree), [
+            ("core",), ("core", "pfp"), ("core", "td"), ("core", "td", "tr"),
+            ("core", "pfp", "td", "tr")])
+
+    def test_a_direct_marker_another_layers_row_maps_away_fails(self) -> None:
+        # Core's @plan# opens "plan" in core's game, but with PfP loaded
+        # PfP's row maps the form first.
+        self.table("pfp", "plan\totro plan")
+        self.assertEqual(self.found("core", "plan"), ["misresolved line plan"])
+        self.assertEqual(self.found("tr", "plan"), ["misresolved line plan"])
+        self.assertEqual(self.found("pfp", "plan"), [])
+
+    def test_identical_repeated_rows_pass_and_a_conflicting_one_fails(self) -> None:
+        self.table("pfp", "forastera\tforastero")
+        self.table("tr", "forastera\tforastero")
+        self.assertEqual(self.found("tr", "forastera"), [])
+        self.assertEqual(self.found("pfp", "forastera"), [])
+        self.table("tr", "forastera\textranjero")
+        self.assertEqual(self.found("tr", "forastera"),
+                         ["misresolved line forastera",
+                          "conflict phrase-forms.tsv:2"])
+        self.assertEqual(self.found("pfp"), ["conflict phrase-forms.tsv:2"])
+        self.assertEqual(self.found("core"), [])
+
+
 class MarkupTopicTest(unittest.TestCase):
-    """A mod layer's topic links only by markup (DEC-0720): its marker
-    belongs in any line the engine parses, and nowhere the marks show."""
-    LIVE = {"bebida", "forastero"}
-    MARKUP = {"bebida"}
-
-    def problems(self, rows: list[pf.Row], records: list[Record]) -> list[str]:
-        found, stale = pf.check(rows, records, self.LIVE, self.MARKUP)
-        return [p.kind for p in found] + ["stale"] * len(stale)
-
-    def test_its_id_in_any_a_to_z_case_needs_no_row_in_a_line_anyone_hears(self) -> None:
-        records = [line("10", "Una @bebida#."), line("11", "@Bebida# fresca.", "Topic"),
-                   line("12", "@Bebida# fresca.", "Persuasion")]
-        self.assertEqual(self.problems([], records), [])
-
-    def test_another_form_takes_a_row(self) -> None:
-        self.assertEqual(self.problems([], [line("10", "Dos @bebidas#.")]),
-                         ["not-twin", "unmapped"])
-        self.assertEqual(self.problems([row("bebidas", "bebida")],
-                                       [line("10", "Dos @bebidas#.")]), [])
-
-    def test_a_journal_entry_may_carry_it_but_not_a_core_topics(self) -> None:
-        self.assertEqual(self.problems([], [line("10", "Compré una @bebida#.", "Journal")]), [])
-        self.assertEqual(self.problems([row("forastera", "forastero")],
-                                       [line("10F", "@forastera#", "Journal")]),
-                         ["misplaced", "stale"])
-        name = dict(line("10", "La @bebida#", "Journal"), quest_state="Name")
-        self.assertEqual(self.problems([], [name]), ["misplaced"])
+    """A marker never belongs where the engine shows the marks, whatever
+    layer its topic is from."""
 
     def test_a_voice_line_a_script_and_a_result_script_message_box_never_do(self) -> None:
         cases = {
             "voice line": line("10", "¡Una @bebida#!", "Voice"),
-            "message box": line("10", "Hola.", "Topic",
-                                script='MessageBox "Te da una @bebida#."'),
             "choice": line("10", "Hola.", "Topic", script='Choice "Una @bebida#" 1'),
-            "script": {"type": "Script", "id": "s",
-                       "text": 'Begin s\nMessageBox "Una @bebida#."\nEnd'},
             "book": {"type": "Book", "id": "b", "text": "Una @bebida#."},
         }
         for name, record in cases.items():
             with self.subTest(name):
-                self.assertEqual(self.problems([], [record]), ["misplaced"])
+                found, _stale = pf.check([], [record], {"bebida"})
+                self.assertEqual([p.kind for p in found], ["misplaced"])
 
 
 class MainTest(unittest.TestCase):

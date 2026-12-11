@@ -16,7 +16,7 @@ The engine holds a text as UTF-8 bytes and answers in byte offsets;
 (plan/261113-1855/D3).
 """
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 import hashlib
 from pathlib import Path
 import shutil
@@ -188,3 +188,66 @@ def engine_matches(ids: Iterable[str], forms: Mapping[str, str], texts: Iterable
     if done.returncode:
         raise OracleError(f'the driver failed: {done.stderr.decode("utf-8", "replace").strip()}')
     return parsed(done.stdout, raws)
+
+
+# A topic seeding of the keyword search and a text matched under it: the
+# dialogue window seeds only the topics its actor offers and the player
+# knows (apps/openmw/mwgui/dialogue.cpp#DialogueWindow::updateTopicsPane),
+# the journal only the topics it holds (journalviewmodel.cpp).
+Ask = tuple[Sequence[str], str]
+
+
+def views_request(forms: Mapping[str, str], asks: Iterable[tuple[Sequence[str], bytes]],
+                  loads: Iterable[tuple[Path, str]] = ()) -> bytes:
+    """The driver's input for `engine_views`: every load and form, then for
+    each ask a clear, its ids and its text."""
+    out = [request((), forms, (), loads)]
+    for ids, raw in asks:
+        out.append(b'C 0\n')
+        for name in ids:
+            encoded = name.encode('utf-8')
+            out += [b'K %d\n' % len(encoded), encoded, b'\n']
+        out += [b'T %d\n' % len(raw), raw, b'\n']
+    return b''.join(out)
+
+
+def engine_views(forms: Mapping[str, str], asks: Sequence[Ask], root: Path | None = None,
+                 loads: Iterable[tuple[Path, str]] = ()) -> list[list[Match]]:
+    """What the engine matches in each ask's text with only the ask's ids
+    seeded (Dialogue ids as the store writes them, each seeded through its
+    `.mrk` keyword as `loads` give it), in one run of the driver."""
+    raws = [(ids, text.encode('utf-8')) for ids, text in asks]
+    done = subprocess.run([str(binary(root))], input=views_request(forms, raws, loads),
+                          capture_output=True)
+    if done.returncode:
+        raise OracleError(f'the driver failed: {done.stderr.decode("utf-8", "replace").strip()}')
+    return parsed(done.stdout, [raw for _ids, raw in raws])
+
+
+# A displayed link: its begin and end in the shown text, in characters, and
+# the topic it opens (engine_fold).
+Span = tuple[int, int, str]
+
+
+def displayed(text: str, matches: Iterable[Match], links: set[str]) -> tuple[str, list[Span]]:
+    """The text the window shows and its links, as `Response::write`
+    (apps/openmw/mwgui/dialogue.cpp) and the journal's `BaseEntry::ensureLoaded`
+    (journalviewmodel.cpp) build them from `parseHyperText`'s matches: each
+    explicit link is shown by its name (`Match::getDisplayName`, its
+    trailing pseudo-asterisks dropped), and a match is a link only when its
+    topic is one the window holds (`links`, engine_fold)."""
+    shown: list[str] = []
+    size = 0
+    spans: list[Span] = []
+    at = 0
+    for begin, end, topic, explicit in matches:
+        name = text[begin + 1:end - 1].rstrip('\x7f') if explicit else text[begin:end]
+        shown.append(text[at:begin])
+        size += begin - at
+        shown.append(name)
+        if topic in links:
+            spans.append((size, size + len(name), topic))
+        size += len(name)
+        at = end
+    shown.append(text[at:])
+    return ''.join(shown), spans

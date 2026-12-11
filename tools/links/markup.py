@@ -34,9 +34,26 @@ A layer that declares `[mod] plain_links = true` (tools/layout.py#Layer.markup)
 writes none: its topics keep plain matching, as core's do. The engine reads
 every content file's `.mrk` into one map, the first file's row winning, so
 `keywords` merges the ancestry's rows in load order.
+
+A translation layer's rows (`translation_rows`) wait behind `TRANSLATION`,
+which stays False until the flip commit of
+docs/plans/impl/261210-2200-core-markup-links.md: a core `.mrk` stops every
+plain mention of a core topic from linking in every layer, so core cannot
+move alone. When on, they key every live Topic of the layer's game by the
+spelling the engine's store keeps (the English master's for a topic a
+master defines: `Store<ESM::Dialogue>::load` keeps the first spelling and
+core loads after the masters), so no topic keeps plain matching through a
+case the `.mrk` lookup, which is exact, does not find.
+
+Usage: python3 -m tools.links.markup build [--layer <id>] [--out <dir>]
+writes the layer's `.mrk` files (`write`); `just build` runs it for a
+translation layer, where it writes none while `TRANSLATION` is off.
 """
 from __future__ import annotations
 
+import argparse
+import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 from tools.build.companions import companion_bytes
@@ -50,6 +67,9 @@ SUFFIX = '.mrk'
 # `link-oracle` seed the copy of the matcher with the keywords, so a text
 # that held one would link there as in game, and fail as an undeclared link.
 MARK = '~'
+# Whether a translation layer's topics link only by markup. Off until the
+# plan's flip commit (module doc); tests turn it on with mock.patch.
+TRANSLATION = False
 
 
 def keyword(topic: str) -> str:
@@ -63,6 +83,8 @@ def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]
     keeps plain links."""
     layout = layout or tree()
     item = layout.layer(layer)
+    if item.mod is None:
+        return translation_rows(item.id, layout) if TRANSLATION else []
     if not item.markup:
         return []
     out: set[tuple[str, str]] = {(topic, keyword(topic)) for topic in unnamed(item.id, layout)}
@@ -78,6 +100,25 @@ def rows(layer: str | None, layout: Tree | None = None) -> list[tuple[str, str]]
         if row.topic_en != row.topic_es and engine_fold(row.topic_en) == engine_fold(row.topic_es):
             out.add((row.topic_en, keyword(row.topic_es)))
     return sorted(out)
+
+
+def translation_rows(layer: str, layout: Tree) -> list[tuple[str, str]]:
+    """A translation layer's rows: every live Topic of its game (the
+    masters, then the translation plugins of its ancestry), keyed as the
+    engine's store spells it (`store_rows`). It reads the build's joined
+    plugin JSON and the English dumps (tools/checks/merge_order.py#files)."""
+    from tools.checks import link_oracle, merge_order
+    files = merge_order.files(layout, layer)
+    return store_rows(link_oracle.store(file.records for file in files).values())
+
+
+def store_rows(live: Iterable[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The rows for the engine's Dialogue store `live`, (id as the store
+    spells it, type) per id (tools/checks/link_oracle.py#store): each
+    Topic keyed by that spelling, its keyword that spelling between marks,
+    sorted."""
+    return sorted({(written, keyword(written)) for written, kind in live
+                   if kind == 'Topic' and written.strip()})
 
 
 def unnamed(layer: str, layout: Tree) -> list[str]:
@@ -162,3 +203,20 @@ def write(layer: str | None, out: Path, layout: Tree | None = None) -> list[Path
         elif path.exists():
             path.unlink()
     return written
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("command", choices=("build",))
+    parser.add_argument("--layer", default="", help="the layer (default: the root layer)")
+    parser.add_argument("--out", type=Path, help="the folder (default: the layer's out)")
+    args = parser.parse_args(argv)
+    layout = tree()
+    layer = layout.layer(args.layer).id
+    written = write(layer, args.out or layout.out(layer), layout)
+    print(f"markup: {len(written)} .mrk files written")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

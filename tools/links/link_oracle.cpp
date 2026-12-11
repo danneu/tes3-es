@@ -13,7 +13,11 @@
 //                DialogueManager::getKeywordSearch seeds it
 //   F <n> <m>    a phrase form and its topic id (a .top row)
 //   T <n>        a text to match
-// Every L comes before the first K, and every K and F before the first T.
+//   C 0          clear the keyword search, as the dialogue window does
+//                before it seeds the topics an actor offers
+//                (DialogueWindow::updateTopicsPane); K requests may follow
+// Every L comes before the first K, and every F before the first T; a K
+// comes before the first T or after a C.
 // For each T, on stdout: a line with the number of matches, then per match
 // a line `<begin> <end> <explicit> <id length>` (byte offsets) and a line
 // with the id's bytes.
@@ -127,6 +131,12 @@ int main()
                 malformed(header);
             const std::string both = readBytes(std::cin, first + second, header);
             storage.addPhraseForm(std::string_view(both).substr(0, first), std::string_view(both).substr(first));
+        }
+        else if (kind == 'C' && first == 0)
+        {
+            seeding = true;
+            matching = false;
+            search.clear();
         }
         else if (kind == 'T')
         {

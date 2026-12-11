@@ -2,7 +2,8 @@
 # (DEC-0388(2), DEC-0639), read by tools/links/phrase_forms.py and built into
 # each plugin's .top. The form is matched exactly and case-sensitively:
 # "Forastera" at the start of a sentence needs its own row. Every row must
-# be used by a marker, and every marker needs a row.
+# be used by a marker; a marker of a topic's id, in any A to Z case, needs
+# no row.
 # phrase	topic	note
 forastera	forastero	The topic "forastero" said to a woman (DEC-0388(2)).
 amiga del clan	amigo del clan	The topic "amigo del clan" said to a woman (DEC-0388(2)).

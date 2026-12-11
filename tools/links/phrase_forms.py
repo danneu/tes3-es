@@ -25,30 +25,35 @@ but a way to disagree; each plugin carries every row and works alone. With
 no row, `build` writes no file and removes the layer's old ones. A player
 without the `.top` sees a marked word as plain text, with no link.
 
-`check` is the gate. It reports, one line each:
-  misplaced   an `@...#` marker outside the text of a Topic, Greeting or
-              Persuasion line: in a Voice or Journal line, a result
-              script, a Script, a book or any other record. The dialogue
-              window and the journal parse hypertext
-              (apps/openmw/mwgui/journalviewmodel.cpp); a subtitle, a
-              message box or a book shows the marks. A journal entry,
-              which no twin splits, may mark only a markup topic (below);
-  not-twin    a marker in a line a male player may hear: not a female
-              twin (`<id>F`) nor a line testing PcSex == 1 (DEC-0388(2):
-              only lines she alone hears carry markers), unless its row
-              is a case form (`case_form`, DEC-0639);
-  unmapped    a marker whose shown form has no row;
-  dead        a row whose topic is no live Spanish Topic id;
-  bad-row     a row the engine cannot read as written: a form or topic with
-              a tab, "@" or "#", or a character Windows-1252 cannot encode;
+`check` is the gate. One rule holds for every topic of every layer (plan
+docs/plans/impl/261210-2200-core-markup-links.md, C1): a marker belongs in
+a text the engine parses as hypertext, and needs a row only for a form
+other than its topic's id in some A to Z case. It reports, one line each:
+  misplaced    an `@...#` marker outside the text of a Topic, Greeting or
+               Persuasion line or a journal entry's body: in a Voice line,
+               a quest name, a result script, a Script, a book or any
+               other record. The dialogue window and the journal parse
+               hypertext (apps/openmw/mwgui/dialogue.cpp,
+               apps/openmw/mwgui/journalviewmodel.cpp); a subtitle, a
+               message box, a quest name or a book shows the marks;
+  unmapped     a marker whose shown form has no row and is no live topic
+               id in any A to Z case (`Storage::topicStandardForm` names
+               the form itself, and the engine folds A to Z only);
+  misresolved  a marker whose form opens another topic in a supported load
+               order than in the layer's own game: another layer's `.top`
+               loads first there, or maps a form the layer's lines use as
+               an id (`orders`, `resolution_problems`; the plan's I3);
+  conflict     a row of the layer that maps a form to another topic than a
+               row of a layer loaded with it does; identical repeated
+               rows pass, as core's table beside each of its plugins does;
+  dead         a row whose topic is no live Spanish Topic id;
+  bad-row      a row the engine cannot read as written: a form or topic with
+               a tab, "@" or "#", or a character Windows-1252 cannot encode;
 and its unused rows as stale. On a mod layer it reads the built plugin
 (`mod_check`). Summary:
     phrase-forms: N problems, M stale (K kept)
 Exit 1 on any problem or stale row.
 
-A marker of a mod layer's topic (`tools/links/markup.py`: it links only by
-markup, DEC-0720) is neither not-twin nor misplaced in a journal entry,
-and needs a row only for a form other than its id in some A to Z case.
 A mod layer's own rows ship as `<overlay stem>.top` (`write_own`).
 """
 
@@ -64,15 +69,12 @@ from typing import Any
 
 from tools.build.companions import companion_bytes
 from tools.layout import LayoutError, Tree, tree
-from tools.links import markup
 from tools.tree import align, markers, protect
 from tools.tree.literals import script_literals
 
 COLUMNS: tuple[str, ...] = ("phrase", "topic", "note")
 ENCODING = "cp1252"
 FORBIDDEN = ("\t", "@", "#", "\r", "\n")
-# The female twin's id suffix (tools/checks/player_sex.py#TWIN_SUFFIX).
-TWIN_SUFFIX = "F"
 
 Record = dict[str, Any]
 
@@ -209,43 +211,23 @@ class Problem:
         return f"phrase-forms: {self.kind} {self.where} -- {self.detail}"
 
 
-def female_only(rec: Record) -> bool:
-    """Whether a line fires only for a female player: a female twin, or a
-    line whose filters test PcSex == 1."""
-    if str(rec.get("id") or "").endswith(TWIN_SUFFIX):
-        return True
-    return any(f.get("function") == "PcSex" and f.get("comparison") == "Equal"
-               and (f.get("value") or {}).get("data") == 1
-               for f in rec.get("filters") or [])
-
-
-def case_form(row: Row) -> bool:
-    """Whether the row only restores a link that a capital breaks: the
-    phrase is its topic id but for case, and the engine's fold
-    (tools/tree/fold.py#engine_fold) tells the two apart. Such a mark
-    serves every player, so `not-twin` does not apply to it (DEC-0639)."""
-    return (row.phrase.lower() == row.topic.lower()
-            and protect.engine_fold(row.phrase) != protect.engine_fold(row.topic))
-
-
 SPOKEN = "spoken"
 JOURNAL = "journal"
 
 
-def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, bool, str]]:
-    """(where, text, female only, parsed) for every text of the records
-    that holds a marker. `parsed` says where the engine parses it as
-    hypertext: SPOKEN for a Topic, Greeting or Persuasion line's text,
-    JOURNAL for a journal entry's (apps/openmw/mwgui/journalviewmodel.cpp),
-    empty for any other text, whose marks the player sees: a Voice
-    subtitle, a quest name, a script's or a result script's MessageBox or
-    Choice, a book."""
+def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, str]]:
+    """(where, text, parsed) for every text of the records that holds a
+    marker. `parsed` says where the engine parses it as hypertext: SPOKEN
+    for a Topic, Greeting or Persuasion line's text, JOURNAL for a journal
+    entry's (apps/openmw/mwgui/journalviewmodel.cpp), empty for any other
+    text, whose marks the player sees: a Voice subtitle, a quest name, a
+    script's or a result script's MessageBox or Choice, a book."""
     for rec in records:
         rtype = str(rec.get("type") or "")
         if rtype == "Script":
             for literal in script_literals(str(rec.get("text") or "")):
                 if markers.has_marker(literal):
-                    yield f"Script {rec.get('id')}", literal, False, ""
+                    yield f"Script {rec.get('id')}", literal, ""
             continue
         for field, text in align.texts(rec):
             if markers.has_marker(text):
@@ -258,26 +240,34 @@ def marked_texts(records: Iterable[Record]) -> Iterator[tuple[str, str, bool, st
                             rtype, kind, rec.get("quest_state")):
                         parsed = JOURNAL
                 where = f"{rtype} {rec.get('id')}" + ("" if field == "text" else f" {field}")
-                yield where, text, parsed == SPOKEN and female_only(rec), parsed
+                yield where, text, parsed
         if rtype == "DialogueInfo":
             for literal in script_literals(str(rec.get("script_text") or "")):
                 if markers.has_marker(literal):
-                    yield f"DialogueInfo {rec.get('id')} script_text", literal, False, ""
+                    yield f"DialogueInfo {rec.get('id')} script_text", literal, ""
 
 
-def check(rows: list[Row], records: Iterable[Record], live: set[str],
-          markup: Iterable[str] = ()) -> tuple[list[Problem], list[Row]]:
+def used_forms(records: Iterable[Record]) -> dict[str, str]:
+    """form -> where: each form a marker writes in a text the engine
+    parses, with the first such text."""
+    out: dict[str, str] = {}
+    for where, text, parsed in marked_texts(records):
+        if parsed:
+            for _beg, _end, form in markers.explicit(text):
+                out.setdefault(form, where)
+    return out
+
+
+def check(rows: list[Row], records: Iterable[Record],
+          live: set[str]) -> tuple[list[Problem], list[Row]]:
     """(problems, unused rows) for the table against the records.
 
     `live` holds the live Spanish Topic ids as the engine folds them
     (tools/tree/fold.py#engine_fold): a row whose topic differs from
-    its id in a capital the engine does not fold opens nothing. A marker
-    of a topic in `markup` (tools/links/markup.py#topics: a mod layer's,
-    which links only by markup, DEC-0720) belongs in any line the engine
-    parses, a journal entry's too, and needs a row only for a form other
-    than its id in some A to Z case.
+    its id in a capital the engine does not fold opens nothing, and a
+    marker with no row opens its form's topic only where the fold finds
+    it among them. The rule is one for every topic (module doc).
     """
-    marked = set(markup) & live
     problems: list[Problem] = []
     by_phrase = {row.phrase: row for row in rows}
     used: set[str] = set()
@@ -294,25 +284,105 @@ def check(rows: list[Row], records: Iterable[Record], live: set[str],
         if protect.engine_fold(row.topic) not in live:
             problems.append(Problem("dead", row.where(),
                                     f"{row.phrase} -> {row.topic}: no live Spanish topic"))
-    for where, text, hers, parsed in marked_texts(records):
+    for where, text, parsed in marked_texts(records):
         for _beg, _end, form in markers.explicit(text):
-            named = by_phrase[form].topic if form in by_phrase else form
-            if parsed and protect.engine_fold(named) in marked:
-                if form in by_phrase:
-                    used.add(form)
-                continue
-            if parsed != SPOKEN:
+            if not parsed:
                 problems.append(Problem("misplaced", where,
                                         f"@{form}# where the engine shows the marks"))
-                continue
-            if not hers and not (form in by_phrase and case_form(by_phrase[form])):
-                problems.append(Problem("not-twin", where,
-                                        f"@{form}# in a line a male player hears (DEC-0388(2))"))
-            if form in by_phrase:
+            elif form in by_phrase:
                 used.add(form)
-            else:
-                problems.append(Problem("unmapped", where, f"@{form}# has no phrase-forms row"))
+            elif protect.engine_fold(form) not in live:
+                problems.append(Problem("unmapped", where,
+                                        f"@{form}# has no phrase-forms row and names no "
+                                        "live topic"))
     return problems, [row for row in rows if row.phrase not in used]
+
+
+# --- the marker-resolution gate (the plan's I3, PO4) --------------------------
+
+def orders(layout: Tree) -> list[tuple[str, ...]]:
+    """Every supported load order, as layer ids in load order: each layer's
+    game (its ancestry), and the install each set makes on the root
+    (tools/layout.py#Tree.installed), every layer of it loaded."""
+    found: dict[tuple[str, ...], None] = {}
+    for item in layout.ordered():
+        found.setdefault(tuple(a.id for a in layout.ancestry(item.id)), None)
+    root = tuple(a.id for a in layout.ancestry(layout.root_id))
+    for head in dict.fromkeys([layout.root_id, *(layout.head(m.id) for m in layout.mods())]):
+        found.setdefault(root + tuple(m.id for m in layout.installed(head)), None)
+    return list(found)
+
+
+def shipped_rows(layer: str, layout: Tree) -> list[Row]:
+    """The rows the `.top` beside the layer's content files holds: a
+    translation layer's whole table along its ancestry (`build`), a mod
+    layer's own (`write_own`)."""
+    item = layout.layer(layer)
+    if item.mod is None:
+        return layer_rows(item.id)
+    if not layout.has(item.id, "phrase-forms"):
+        return []
+    return read(str(layout.place(item.id, "phrase-forms")))
+
+
+Clash = tuple[str, Row, str, Row]
+
+
+def loaded(order: Iterable[str], rows: Mapping[str, list[Row]]
+           ) -> tuple[dict[str, tuple[str, Row]], list[Clash]]:
+    """(form -> (layer, row) as the engine keeps it, the first file's row
+    winning; each (layer, row, layer, row) whose two rows map one form to
+    topics the engine tells apart), for the layers of `order` and the rows
+    `shipped_rows` gives each."""
+    held: dict[str, tuple[str, Row]] = {}
+    clashes: list[Clash] = []
+    for layer in order:
+        for row in rows.get(layer, ()):
+            first = held.get(row.phrase)
+            if first is None:
+                held[row.phrase] = (layer, row)
+            elif protect.engine_fold(first[1].topic) != protect.engine_fold(row.topic):
+                clashes.append((first[0], first[1], layer, row))
+    return held, clashes
+
+
+def resolution_problems(layer: str | None, used: Mapping[str, str],
+                        layout: Tree | None = None) -> list[Problem]:
+    """The markers `used` (form -> where) of the layer that open another
+    topic in some supported load order holding the layer (`orders`) than
+    in its own game (`forms`, the layer's ancestry), and the rows of its
+    own that clash with a row loaded with them (`loaded`). Each finding is
+    reported once, with the first order that shows it."""
+    layout = layout or tree()
+    own = layout.layer(layer).id
+    rows = {item.id: shipped_rows(item.id, layout) for item in layout.ordered()}
+    intended = forms(own)
+    problems: list[Problem] = []
+    seen: set[tuple[str, ...]] = set()
+    for order in orders(layout):
+        if own not in order:
+            continue
+        held, clashes = loaded(order, rows)
+        names = " + ".join(order)
+        for form, where in sorted(used.items()):
+            want = intended.get(form, form)
+            got = held[form][1].topic if form in held else form
+            if protect.engine_fold(got) != protect.engine_fold(want) and ("m", form) not in seen:
+                seen.add(("m", form))
+                problems.append(Problem("misresolved", where,
+                                        f"@{form}# opens {got!r} with {names} loaded, "
+                                        f"not {want!r}"))
+        for first_layer, first, later_layer, later in clashes:
+            key = ("c", first.phrase, first_layer, later_layer)
+            if own not in (first_layer, later_layer) or key in seen:
+                continue
+            seen.add(key)
+            mine = later if later_layer == own else first
+            problems.append(Problem("conflict", mine.where(),
+                                    f"{first.phrase!r} opens {first.topic!r} in {first_layer} "
+                                    f"and {later.topic!r} in {later_layer}; with {names} "
+                                    "loaded the first wins"))
+    return problems
 
 
 def plugin_records(layer: str | None) -> Iterator[Record]:
@@ -363,7 +433,8 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
-    problems, stale = check(rows, built, live, markup.topics(markup.keywords(layer, layout)))
+    problems, stale = check(rows, built, live)
+    problems += resolution_problems(layer, used_forms(built), layout)
     own = str(layout.place(layer, "phrase-forms"))
     return problems, [row for row in stale if row.path == own]
 
@@ -409,6 +480,7 @@ def main(argv: list[str] | None = None) -> int:
         parsed = layer_records(layer)
         records = [rec for recs in parsed.values() for rec in recs]
         problems, stale = check(rows, records, live_topics(layer, parsed))
+        problems += resolution_problems(layer, used_forms(records))
     for problem in problems:
         print(problem.line())
     for row in stale:

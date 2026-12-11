@@ -93,7 +93,7 @@ def spoken(records: Iterable[Record]) -> list[tuple[str, str]]:
     return out
 
 
-def copy_side(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[tuple[str, str]]]:
+def copy_game(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[topic_graph.Line]]:
     """The copy's matcher as the link checks build it for the layer, and
     the spoken lines they judge: `linkmap check` for a translation layer,
     `linkmap learnable` over the merged game for a mod layer."""
@@ -105,6 +105,12 @@ def copy_side(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[tuple[st
     else:
         dirs = [str(d) for item in layout.ancestry(layer) for d in layout.plugin_dirs(item.id)]
         side, lines, _topics, _dead = topic_graph.scan_spanish(dirs, structural=False)
+    return side, lines
+
+
+def copy_side(layout: Tree, layer: str) -> tuple[topic_graph.Side, list[tuple[str, str]]]:
+    """`copy_game`'s side and its lines' (id, text), those with a text."""
+    side, lines = copy_game(layout, layer)
     return side, [(line.id, line.text) for line in lines if line.text]
 
 

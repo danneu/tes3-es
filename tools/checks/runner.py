@@ -558,9 +558,9 @@ def layer_commands(layer: str) -> dict[str, list[str]]:
         # Every group default, borrow and `voice-tones` row names a character
         # with a voice (tools/checks/characters.py, plan/261109-1221/PO6).
         'characters': ['python3', '-m', 'tools.checks.characters', '--layer', layer],
-        # Every `@form#` explicit link sits in a female twin's spoken line and
-        # has a phrase-forms row naming a live topic; no row goes unused
-        # (tools/links/phrase_forms.py, DEC-0388(2)).
+        # Every `@form#` explicit link sits in a spoken line or a journal
+        # entry, opens a live topic and opens it in every supported load
+        # order; no row goes unused (tools/links/phrase_forms.py).
         'phrase-forms': ['python3', '-m', 'tools.links.phrase_forms', 'check', '--layer', layer],
         # Each layer's errata: each row judged on its record's last
         # definition on that layer's chain (tools/build/errata.py#erratas,

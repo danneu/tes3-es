@@ -2,7 +2,7 @@
 import unittest
 
 from tools.checks import spell
-from tools.edit import batch
+from tools.edit import batch, ctx
 from tools.links import link_marks
 from tools.tree import protect
 
@@ -82,32 +82,51 @@ class ShownTextTest(unittest.TestCase):
         self.assertEqual(list(spell.record_texts(rec)), [("text", "Hola, forastera.")])
 
 
+class CtxTest(unittest.TestCase):
+    def test_ctx_names_the_topic_each_marker_opens(self) -> None:
+        topics = {"forastero": "forastero", "órdenes": "órdenes"}
+        self.assertEqual(ctx.explicit_links("@forastera#, @Forastero#, @Ordenes#.",
+                                            {"forastera": "forastero"}, topics), [
+            "@forastera# -> forastero", "@Forastero# -> Forastero",
+            "@Ordenes# -> Ordenes  (opens no live topic: no phrase-forms row)"])
+
+
 class BatchApplyTest(unittest.TestCase):
-    def check(self, iid: str, kind: str, new: str = "Bienvenida, @forastera#.") -> list[str]:
+    """`batch apply` holds a new marker to the one rule of every topic (plan
+    docs/plans/impl/261210-2200-core-markup-links.md, C1)."""
+
+    def check(self, iid: str, kind: str, new: str = "Bienvenida, @forastera#.",
+              quest_state: str | None = None) -> list[str]:
         item = {"type": "DialogueInfo", "id": iid, "field": "text",
                 "es_new": new, "note": "keeps archaic register: none",
                 "meta": {"dialogue_type": kind}}
-        rec = {"type": "DialogueInfo", "id": iid, "data": {"dialogue_type": kind}}
+        rec = {"type": "DialogueInfo", "id": iid, "data": {"dialogue_type": kind},
+               "quest_state": quest_state}
         vocab = protect.Vocabulary()
         for topic in ("forastero", "órdenes"):
             vocab.add({"type": "Dialogue", "id": topic, "dialogue_type": "Topic"})
+        vocab.forms = {"forastera": "forastero", "Órdenes": "órdenes"}
         fails, _warns, _noop = batch.check_item(item, "Bienvenida, forastera.", vocab, [], rec)
         return [f for f in fails if "explicit link" in f]
 
-    def test_a_marker_is_refused_outside_a_female_twins_spoken_line(self) -> None:
-        self.assertEqual(self.check("10F", "Greeting"), [])
-        self.assertEqual(len(self.check("10", "Greeting")), 1)
-        self.assertEqual(len(self.check("10F", "Voice")), 1)
+    def test_a_marker_may_sit_in_any_spoken_line_and_a_journal_entry(self) -> None:
+        for iid, kind in (("10F", "Greeting"), ("10", "Greeting"), ("10", "Topic"),
+                          ("10", "Persuasion"), ("10", "Journal")):
+            with self.subTest(kind=kind, id=iid):
+                self.assertEqual(self.check(iid, kind), [])
 
-    def test_a_case_form_may_mark_a_spoken_line_anyone_hears(self) -> None:
-        # The engine folds A to Z only, so "Órdenes" needs the mark (DEC-0639).
-        self.assertEqual(self.check("10", "Greeting", "@Órdenes# nuevas."), [])
-        self.assertEqual(self.check("10", "Voice", "@Órdenes# nuevas."),
-                         ["an explicit link @...# outside a spoken line"])
-        # A to Z folds, so this capital needs no mark; a second form is named.
-        self.assertEqual(self.check("10", "Greeting", "@Forastero#, @Órdenes# y @forastera#."),
-                         ["an explicit link outside a female twin that is not a topic id in "
-                          "another case: @Forastero#, @forastera#"])
+    def test_a_marker_is_refused_where_the_engine_shows_the_marks(self) -> None:
+        outside = ["an explicit link @...# outside a spoken line or a journal entry"]
+        self.assertEqual(self.check("10F", "Voice"), outside)
+        self.assertEqual(self.check("10", "Journal", quest_state="Name"), outside)
+
+    def test_a_form_needs_a_row_unless_it_is_an_id_in_some_a_to_z_case(self) -> None:
+        # The engine folds A to Z only, so "Órdenes" opens a topic only by
+        # its row, and "Forastero" by its fold (DEC-0639).
+        self.assertEqual(self.check("10", "Greeting", "@Órdenes# y @Forastero#."), [])
+        self.assertEqual(self.check("10", "Greeting", "@forasteras# y @Ordenes#."),
+                         ["an explicit link that opens no live topic (a form other than a "
+                          "topic id takes a phrase-forms row): @Ordenes#, @forasteras#"])
 
 
 if __name__ == "__main__":

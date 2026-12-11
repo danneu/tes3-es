@@ -143,7 +143,7 @@ recommendation unless the owner objects):
 
 ## Commit progress
 
-- [ ] C1. feat(links): markup tooling for the root layer (core `.mrk`
+- [x] C1. feat(links): markup tooling for the root layer (core `.mrk`
   writer behind a switch that stays off, oracle displayed-span output,
   the unified phrase-forms rule, the marker-resolution gate, batch and
   ctx accept core markers); nothing loads a core `.mrk` yet.

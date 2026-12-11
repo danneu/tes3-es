@@ -664,16 +664,18 @@ and **Rule** (the log entry that holds the why).
 
 ### `phrase-forms`
 
-- Guards: every `@form#` link sits in a female twin's spoken line, or
-  restores a link a capital outside A to Z breaks, and has a row naming a
-  live topic as the engine folds it; no row goes unused. A mod layer's
-  topic's marker may sit in any spoken line or journal entry, and needs a
-  row only for a form other than its id (DEC-0720); a mod layer ships its
-  own rows as `<overlay stem>.top`.
+- Guards: every `@form#` link sits in a spoken line or a journal entry's
+  body, and needs a row naming a live topic as the engine folds it only
+  for a form other than its topic's id in some A to Z case; one rule for
+  every layer's topics. Every marker opens the topic its own game gives it
+  in every supported load order, and no row maps a form another loaded
+  layer's row maps to another topic (I3 of
+  `docs/plans/impl/261210-2200-core-markup-links.md`); no row goes unused.
+  A mod layer ships its own rows as `<overlay stem>.top`.
 - Report: none.
 - Fix: edit `layers/<layer>/tables/phrase-forms.tsv` (phrase, topic, note).
 - Keep: none.
-- Rule: DEC-0388, DEC-0639, DEC-0720, TOOL-0640, TOOL-0723.
+- Rule: DEC-0388, DEC-0639, DEC-0720, TOOL-0640, TOOL-0723, TOOL-0801.
 
 ### `errata-build`
 

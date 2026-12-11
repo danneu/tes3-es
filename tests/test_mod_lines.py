@@ -223,9 +223,15 @@ class LineBatchTests(Fixture):
         code, said = dry((item, 'Los rumores, @maldito#.'), (literal, 'Sí, @maldito#.'))
         self.assertEqual(code, 1, said)
         self.assertIn('where the engine shows the marks', said)
+        # One rule for every topic (plan
+        # docs/plans/impl/261210-2200-core-markup-links.md, C1): a marker of
+        # core's topic stands too, and one opening no topic fails.
         code, said = dry((item, 'Los @rumores#, @maldito#.'))
+        self.assertEqual(code, 0, said)
+        code, said = dry((item, 'Los rumores, @maldita#.'))
         self.assertEqual(code, 1, said)
-        self.assertIn('no topic the mod layers define (DEC-0720): @rumores#', said)
+        self.assertIn('opens no live topic (a form other than a topic id takes a '
+                      'phrase-forms row): @maldita#', said)
         code, said = dry((item, 'Los rumores, @maldito#.'))
         self.assertEqual(code, 0, said)
 
@@ -258,10 +264,10 @@ class LineBatchTests(Fixture):
 
         code, said = dry(items['j2'], 'Conocí a Ann, @maldita#, y oí rumores.')
         self.assertEqual(code, 1, said)
-        self.assertIn('no topic the mod layers define (DEC-0720): @maldita#', said)
+        self.assertIn('opens no live topic (a form other than a topic id takes a '
+                      'phrase-forms row): @maldita#', said)
         code, said = dry(items['j2'], 'Conocí a Ann, @maldito#, y oí @rumores#.')
-        self.assertEqual(code, 1, said)
-        self.assertIn('no topic the mod layers define (DEC-0720): @rumores#', said)
+        self.assertEqual(code, 0, said)
         code, said = dry(items['j2'], 'Conocí a Ann, @maldito#, y oí rumores.')
         self.assertEqual(code, 0, said)
         code, said = dry(items['j1'], 'La misión @maldito#')

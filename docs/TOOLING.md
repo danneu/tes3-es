@@ -2811,3 +2811,11 @@ Rule: `seal_check` holds an imported file to the whole stat `tools/__init__.py` 
 Why: no trace stamps `tools/__init__.py`'s read, as it loads before any recorder; the seal held it from the trace's start less `RACY_NS`. A tree copy made within that margin failed every seal, and core's check rebuilt all 10 small games.
 
 Rejected: the change time alone (a coarse clock hides a same-tick edit); the stat for every module (Python may run a stale byte code file after a same-second, same-size edit); a narrower margin (a guess at clocks); no change test for modules.
+
+## TOOL-0801. Markup tooling for core: one marker rule, a resolution gate, displayed links (2026-12-11, extends TOOL-0641)
+
+Rule: every layer's markers follow one rule: a marker sits in a spoken line or a journal entry and needs a `.top` row only for a form other than its topic's id in some A to Z case (`tools/links/phrase_forms.py#check`, `tools/edit/batch.py#marker_problems`, `tools/mods/batch.py#marker_problems`). `phrase-forms` also fails a marker that opens another topic in a supported load order, and a row that clashes with a loaded layer's (`resolution_problems`). `tools/links/displayed.py` reports each text's shown links per window topic set. Core's `.mrk` writer waits behind `tools/links/markup.py#TRANSLATION`, off.
+
+Why: C1 of `docs/plans/impl/261210-2200-core-markup-links.md`; the later commits need these tools. Built plugins and check counts are unchanged.
+
+Rejected: a new check for the gate (core's run builds no Tamriel layer); one view per speaker (enumerating NPCs is slow, and a topic set fixes the display).

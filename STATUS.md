@@ -43,8 +43,9 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 The owner approved moving every layer's links to markup
-(`docs/plans/impl/261210-2200-core-markup-links.md`). Next is C1:
-the tooling, with core's `.mrk` switched off.
+(`docs/plans/impl/261210-2200-core-markup-links.md`). C1's tooling is
+in (TOOL-0801; core's `.mrk` stays off); next is C2, the frozen pre-C1
+snapshot and the PO1 expectation.
 
 ### Vanilla engine support
 

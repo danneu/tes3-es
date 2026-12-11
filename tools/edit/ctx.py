@@ -632,13 +632,12 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
             print(f"player-sex pair: this is the {pair['half']} half; the other is "
                   f"{pair['other_id']}")
             print(f"  es: {body(pair['other_es'], args.full, dialogue)}")
-        explicit = markers.explicit(str(rec.get("text") or ""))
-        if explicit:
-            forms = phrase_forms.forms_for_dirs(args.links.src_dirs)
+        text = str(rec.get("text") or "")
+        if markers.has_marker(text):
             print("explicit links:")
-            for _beg, _end, form in explicit:
-                print(f"  @{form}# -> {markers.standard_form(form, forms)}"
-                      + ("" if form in forms else "  (no phrase-forms row)"))
+            for shown in explicit_links(text, phrase_forms.forms_for_dirs(args.links.src_dirs),
+                                        src.vocab.topics):
+                print(f"  {shown}")
     spoken = linkmap.is_spoken(rtype, (rec.get("data") or {}).get("dialogue_type"))
     if spoken:
         show_links(args.links, rid, topic or "")
@@ -648,6 +647,20 @@ def report(rtype: str, topic: str | None, copies: list[SourceCopy],
         for name, kind in found:
             print(f"  {kind:5s} {name}")
     print()
+
+
+def explicit_links(text: str, forms: dict[str, str], topics: dict[str, str]) -> list[str]:
+    """One line per marker of `text`: its form and the topic it opens. A
+    form with no phrase-forms row opens the topic its fold names, as every
+    layer's marker may (tools/links/phrase_forms.py#check); one that opens
+    no live topic (`topics`, by engine_fold) is said to."""
+    out: list[str] = []
+    for _beg, _end, form in markers.explicit(text):
+        standard = markers.standard_form(form, forms)
+        opens = protect.engine_fold(standard) in topics
+        out.append(f"@{form}# -> {standard}"
+                   + ("" if opens else "  (opens no live topic: no phrase-forms row)"))
+    return out
 
 
 def male_of(src: Src, rtype: str, rid: str, topic: str | None) -> str | None:
