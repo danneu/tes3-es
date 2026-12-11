@@ -191,7 +191,9 @@ recommendation unless the owner objects):
   `expected.py`, its tests and its `links-expected` check,
   every layer's `links-verdicts.tsv` and the registry (that check holds
   each expected word in place, which un-bending moves). PO6's baseline
-  and check stay until C10 is done, and go with C10.
+  and check outlive C10: they are the only guard on how often a line links
+  each target, so they stay until linkmap holds marker counts itself (Codex
+  finding #2, rule M), and go in the commit that lands that rule.
 - [x] C8. fix(core): un-bend the noted lines and the dodged-id lines by
   marker and `.top` alias (PO6).
 - [x] C9. fix(core): un-bend the verb-phrase id lines (PO6).

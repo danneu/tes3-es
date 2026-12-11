@@ -43,8 +43,8 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C10, D8 in;
-PO6's `post-flip-links` check still runs and goes once the owner drops it
-(plan, C7). Next: PO5 on the C11 build. For the calque-id pass: "archimagíster" names the rank
+PO6's `post-flip-links` check stays as the only link-count guard until
+linkmap's rule M (Codex finding #2) lands. Next: PO5 on the C11 build. For the calque-id pass: "archimagíster" names the rank
 Magister (C8 links "magíster" to it).
 
 ### Vanilla engine support
