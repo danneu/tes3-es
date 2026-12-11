@@ -43,11 +43,12 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 The owner approved moving every layer's links to markup
-(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 to C5 are in
-(TOOL-0801, TOOL-0803, TOOL-0805; core's `.mrk` stays off). Next is C6,
-the `plain_links` layers. Open before C7: the draft layers' (TD, TR,
-Factions) manifests miss links their English makes, so PO1 lacks them;
-the coordinator decides how to close it.
+(`docs/plans/impl/261210-2200-core-markup-links.md`). C1 to C5 are in,
+and core is rerun with C5's load-order trie (TOOL-0801, TOOL-0803,
+TOOL-0805; core's `.mrk` stays off). Next is C5b: the draft layers'
+(TD, TR, Factions) expectation from the window and the English, since
+their manifests miss links their English makes. C6, the `plain_links`
+layers, follows it.
 
 ### Vanilla engine support
 
