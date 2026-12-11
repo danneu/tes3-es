@@ -51017,6 +51017,67 @@
       "exceptions": [],
       "legacy_notes": [],
       "limitations": []
+    },
+    {
+      "id": "almoner.role",
+      "english": {
+        "canonical": "almoner",
+        "aliases": [],
+        "inflections": [
+          "almoners"
+        ],
+        "sense": "The Imperial Cult's lay fund raiser who gathers alms from the faithful (Iulus Truptor's volunteers, TR's chapel almoners); a job, not a faction rank."
+      },
+      "spanish": {
+        "preferred": "limosnero",
+        "inflections": [
+          "limosnera",
+          "limosneros",
+          "limosneras"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "almoner",
+          "almoners"
+        ],
+        "forward_spanish_forms": [
+          "limosnero",
+          "limosnera",
+          "limosneros",
+          "limosneras"
+        ]
+      },
+      "rationale": "The Spanish word for the English one: the almoner's duty is to gather alms (bk_formygodsandemperor, DialogueInfo 414618375208125985), and \"asistente\" says nothing of it. Owner, 2026-12-11.",
+      "provenance": "documented",
+      "rejected": [
+        {
+          "form": "asistente",
+          "reason": "a generic helper: the player cannot tell the job is collecting alms (owner, 2026-12-11)."
+        }
+      ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [
+        {
+          "term_id": "almoner.role",
+          "direction": "forward",
+          "status": "accepted",
+          "scope": "tamriel-rebuilt",
+          "type": "DialogueInfo",
+          "id": "9649320841600330348",
+          "field": "text",
+          "topic": "un encargo",
+          "reason": "\"We require an almoner\" is said to a player of either sex on an untwinned line; \"a alguien que pida donativos\" keeps it neutral and says the job."
+        }
+      ],
+      "legacy_notes": [],
+      "limitations": []
     }
   ]
 }

@@ -10,6 +10,42 @@
     "flags": "",
     "id": "2003118829227269455",
     "prev_id": "",
+    "next_id": "2003118829227269455F",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "caius cosades",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "El sirviente seglar sirve al @Culto Imperial# con labores de todo tipo. No es que sea muy emocionante, pero es seguro, honorable y gratificante. Primero tienes que unirte al Culto Imperial y luego ir a las Capillas @imperiales# de @Ebonheart# a buscar trabajo. Habla con Synnolian Tunifus para hacerte sanador seglar. Habla con Iulus Truptor para hacerte limosnero, es decir, recaudador de fondos. Habla con Kaye para hacerte sargento de santuario: esos se encargan de los trabajos más peligrosos.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2003118829227269455F",
+    "prev_id": "2003118829227269455",
     "next_id": "10020168002477218165",
     "data": {
       "dialogue_type": "Topic",
@@ -25,15 +61,27 @@
     "speaker_cell": "",
     "player_faction": "",
     "sound_path": "",
-    "text": "El sirviente seglar sirve al @Culto Imperial# con labores de todo tipo. No es que sea muy emocionante, pero es seguro, honorable y gratificante. Primero tienes que unirte al Culto Imperial y luego ir a las Capillas @imperiales# de @Ebonheart# a buscar trabajo. Habla con Synnolian Tunifus para hacerte sanador seglar. Habla con Iulus Truptor para hacerte asistente, es decir, recaudador de fondos. Habla con Kaye para hacerte sargento de santuario: esos se encargan de los trabajos más peligrosos.",
-    "filters": [],
+    "text": "El sirviente seglar sirve al @Culto Imperial# con labores de todo tipo. No es que sea muy emocionante, pero es seguro, honorable y gratificante. Primero tienes que unirte al Culto Imperial y luego ir a las Capillas @imperiales# de @Ebonheart# a buscar trabajo. Habla con Synnolian Tunifus para hacerte sanadora seglar. Habla con Iulus Truptor para hacerte limosnera, es decir, recaudadora de fondos. Habla con Kaye para hacerte sargento de santuario: esos se encargan de los trabajos más peligrosos.",
+    "filters": [
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
+      }
+    ],
     "script_text": ""
   },
   {
     "type": "DialogueInfo",
     "flags": "",
     "id": "10020168002477218165",
-    "prev_id": "2003118829227269455",
+    "prev_id": "2003118829227269455F",
     "next_id": "",
     "data": {
       "dialogue_type": "Topic",
@@ -49,7 +97,7 @@
     "speaker_cell": "",
     "player_faction": "Imperial Cult",
     "sound_path": "",
-    "text": "No es posible convertirse en sacerdote o clérigo consagrado sin unirse a las órdenes del culto. Tendrías que dedicarte por completo al @Culto Imperial#, y eso no le va a la gente aventurera como tú. Pero sí necesitamos gente para el puesto de sirviente seglar: laicos fervorosos dedicados a servir a los Nueve, para ciertas labores poco vistosas pero gratificantes para el alma. Ahora mismo nos hacen falta @asistentes# para servir a @Zenithar#, @sanadores seglares# para servir a @Mara# y un @sargento de santuario# para servir a @Stendarr#.",
+    "text": "No es posible convertirse en sacerdote o clérigo consagrado sin unirse a las órdenes del culto. Tendrías que dedicarte por completo al @Culto Imperial#, y eso no le va a la gente aventurera como tú. Pero sí necesitamos gente para el puesto de sirviente seglar: laicos fervorosos dedicados a servir a los Nueve, para ciertas labores poco vistosas pero gratificantes para el alma. Ahora mismo nos hacen falta @limosneros# para servir a @Zenithar#, @sanadores seglares# para servir a @Mara# y un @sargento de santuario# para servir a @Stendarr#.",
     "filters": [],
     "script_text": ""
   }
