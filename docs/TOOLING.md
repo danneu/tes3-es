@@ -2931,3 +2931,11 @@ Rule: a cache that lives for the process and holds what a layer's files say keys
 Why: `loaded_scope` cached by layer name. A test that read a fixture tree's terms under `layout.override` left that tree's empty core for every later test in the same process. The unit-test runner reuses its worker processes (`tools/checks/unit_tests.py`), so `tests/test_notes.py` failed whenever a worker ran `tests/test_consumers.py` before it.
 
 Rejected: clearing the cache in the tests that override the tree (every new such test must remember it); a fresh process per test module (an interpreter start each, which `tools/checks/unit_tests.py` rejects).
+
+## TOOL-0816. Glyphs reads a quest name and a Voice subtitle with their marks (2026-12-11, extends TOOL-0808)
+
+Rule: `tools/checks/glyphs.py` reads a dialogue line as the game draws it, through `tools/tree/markers.py#shown_as` with its kind and quest state: a plugin record by `record_shown`, a mod store's string by `tools/mods/store.py#Shown`, which `tools/checks/typography.py#mod_texts` shares; each reads the store once and hands it to `Shown` and `own_texts`. A reader of aligned rows, which carry no kind, keeps `markers.shown`: phrase-forms reports any marker in a quest name (`tools/links/phrase_forms.py#marked_texts`), and those readers compare words, not glyphs.
+
+Why: glyphs stripped the marks of every line, so a DEL byte the journal draws in a quest name, or a Voice subtitle shows, went unreported.
+
+Rejected: a kind and quest state in the aligned table (every reader and the cache would change for a case phrase-forms already gates).

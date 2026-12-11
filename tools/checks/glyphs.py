@@ -119,13 +119,17 @@ class Drawable:
         return not rest or set(map(ord, rest.decode('utf-8'))) <= self.allowed
 
 
-def own_shown(location: str, field: str, spanish: str) -> str:
-    """A mod store's owned string as `texts` reads a plugin's: a dialogue
-    line's text by `markers.shown`, since the marks of an explicit link
-    `@form#`, and the DEL bytes a form may end in, are never drawn."""
-    if location.startswith('DialogueInfo:') and field == 'text':
-        return markers.shown(spanish)
-    return spanish
+def record_shown(record: object) -> object:
+    """A plugin record as the game draws it: a dialogue line's text by
+    `markers.shown_as`, so the marks of an explicit link `@form#`, and the
+    DEL bytes a form may end in, count only where they are drawn (a Voice
+    subtitle, a quest name)."""
+    if isinstance(record, dict) and record.get('type') == 'DialogueInfo' \
+            and isinstance(record.get('text'), str):
+        kind = (record.get('data') or {}).get('dialogue_type')
+        return dict(record, text=markers.shown_as(record['text'], kind,
+                                                  record.get('quest_state')))
+    return record
 
 
 def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
@@ -139,9 +143,10 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
         # A mod layer's own Spanish (tools/mods/store.py, plan I5); what it
         # takes from core is core's text, checked there.
         from tools.mods import store
-        for own in store.own_texts(layout, layer):
-            text = own_shown(own.location, own.field, own.spanish)
-            yield f'{own.location} {own.field}', default_face(text)
+        found = store.read(layout, layer)
+        shown = store.Shown(layout, layer, found)  # as core's lines read (`record_shown`)
+        for own in store.own_texts(layout, layer, found):
+            yield f'{own.location} {own.field}', default_face(shown(own))
         # Its own Spanish cell names, which its `.cel` shows (TOOL-0635).
         for where, text in cell_table.texts(layer):
             yield where, default_face(text)
@@ -158,11 +163,7 @@ def texts(layer: str, drawable: Callable[[bytes], bool] | None = None
         where = path.relative_to(root).as_posix()
         for record in data if isinstance(data, list) else [data]:
             name = record_name(record, where)
-            if isinstance(record, dict) and record.get('type') == 'DialogueInfo' \
-                    and isinstance(record.get('text'), str):
-                # The marks of an explicit link `@form#` are never drawn.
-                record = dict(record, text=markers.shown(record['text']))
-            for text in strings(record):
+            for text in strings(record_shown(record)):
                 yield name, default_face(text)
     # The Spanish cell names, which the game shows from the layer's `.cel`
     # once the Cell records go back to English (tools/tree/cell_table.py,

@@ -491,12 +491,13 @@ class OwnText:
 NAMES_LOCATION = 'names'
 
 
-def own_texts(layout: Tree, layer: str) -> list[OwnText]:
+def own_texts(layout: Tree, layer: str, found: Store | None = None) -> list[OwnText]:
     """Every string the layer's store owns, and each row of its `names`
     table once but one that keeps a name no player sees in English (plan
-    I5: core's text gates read them as they read core's records)."""
+    I5: core's text gates read them as they read core's records). `found`
+    is the store already read, if the caller has it."""
     from tools.mods import names  # it imports the generator's maps
-    found = read(layout, layer)
+    found = read(layout, layer) if found is None else found
     shown: dict[Key, str] = {}
     for _path, topic, rec in found.records:
         if rec.get('type') != 'Dialogue':
@@ -540,6 +541,38 @@ def own_english(layout: Tree, layer: str,
     return [(item, item.english_text if item.english_text is not None else
              english.get((fold(show_key(item.key)), f'{item.field}\t{item.english}')))
             for item in own]
+
+
+class Shown:
+    """An owned string as the game draws it, for the text gates that read
+    what the player reads. A dialogue line reads by
+    tools/tree/markers.py#shown_as: its markers by their names, but a Voice
+    subtitle and a quest name draw their marks. The store keeps no quest
+    state, so the last build names the quest names
+    (tools/mods/generate.py#quest_name_keys), read only when a journal line
+    holds a marker. Any other string reads as stored. `found` is the
+    store already read, if the caller has it (`own_texts` takes it too)."""
+
+    def __init__(self, layout: Tree, layer: str, found: Store | None = None) -> None:
+        self.layout, self.layer = layout, layer
+        found = read(layout, layer) if found is None else found
+        self.kinds = {fold(str(rec.get('id') or '')): str(rec.get('dialogue_type') or '')
+                      for _path, _topic, rec in found.records
+                      if rec.get('type') == 'Dialogue'}
+        self.names: set[Key] | None = None
+
+    def __call__(self, item: OwnText) -> str:
+        from tools.mods import generate  # it imports this module
+        from tools.tree import markers
+        if item.key[0] != 'DialogueInfo' or item.field != 'text':
+            return item.spanish
+        kind = self.kinds.get(item.key[1])
+        state = None
+        if kind == 'Journal' and markers.MARKER.search(item.spanish):
+            if self.names is None:
+                self.names = generate.quest_name_keys(self.layout, self.layer)
+            state = 'Name' if item.key in self.names else None
+        return markers.shown_as(item.spanish, kind, state)
 
 
 def main(argv: list[str] | None = None) -> int:

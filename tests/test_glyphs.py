@@ -79,6 +79,21 @@ class GlyphsTest(unittest.TestCase):
                          [f"glyphs: {where} Book b U+000C '\\x0c'",
                           f"glyphs: {where} Book b U+2014 '—'"])
 
+    def test_a_quest_names_marker_is_read_as_drawn(self) -> None:
+        # The journal draws a quest name verbatim, so its marker's DEL byte
+        # (outside the codes) shows; an entry's body hides it.
+        def line(rid: str, state: str | None) -> dict[str, object]:
+            out: dict[str, object] = {'type': 'DialogueInfo', 'id': rid,
+                                      'text': 'La @Casa\x7f#',
+                                      'data': {'dialogue_type': 'Journal'}}
+            if state is not None:
+                out['quest_state'] = state
+            return out
+        self.records(line('q', 'Name'), line('e', None))
+        problems = self.problems()
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn('DialogueInfo q U+007F', problems[0])
+
     def test_a_changed_ttf_makes_the_table_stale(self) -> None:
         self.records({'type': 'Book', 'id': 'b', 'text': 'bien'})
         self.ttf.write_bytes(b'other')
@@ -114,16 +129,52 @@ class DrawableTest(unittest.TestCase):
         self.assertTrue(self.drawable(raw))
 
 
-class OwnShownTest(unittest.TestCase):
-    def test_a_mod_line_is_read_as_shown(self) -> None:
-        text = 'con más @esclavos\x7f# y @khajiitas#'
-        self.assertEqual(glyphs.own_shown('DialogueInfo:1', 'text', text),
-                         'con más esclavos y khajiitas')
+class ShownTest(unittest.TestCase):
+    """Intent: glyphs reads a dialogue line as the game draws it.
+    Why it exists: it stripped the marks of every line, but the journal
+    shows a quest name verbatim and a Voice subtitle draws its marks
+    (tools/tree/markers.py#shown_as), so a DEL byte there went unreported."""
 
-    def test_other_fields_are_read_as_stored(self) -> None:
-        self.assertEqual(glyphs.own_shown('Book:b', 'text', '@a\x7f#'), '@a\x7f#')
-        self.assertEqual(glyphs.own_shown('DialogueInfo:1', 'script_text:literal', '@a#'),
-                         '@a#')
+    def test_a_plugin_line_is_read_by_its_kind_and_quest_state(self) -> None:
+        def read(kind: str, state: str | None = None) -> object:
+            record: dict[str, object] = {'type': 'DialogueInfo', 'id': '1',
+                                         'text': 'con @esclavos\x7f#',
+                                         'data': {'dialogue_type': kind}}
+            if state is not None:
+                record['quest_state'] = state
+            return glyphs.record_shown(record)['text']  # type: ignore[index]
+        self.assertEqual(read('Topic'), 'con esclavos')
+        self.assertEqual(read('Journal'), 'con esclavos')
+        self.assertEqual(read('Journal', 'Name'), 'con @esclavos\x7f#')
+        self.assertEqual(read('Voice'), 'con @esclavos\x7f#')
+        book = {'type': 'Book', 'id': 'b', 'text': '@a\x7f#'}
+        self.assertEqual(glyphs.record_shown(book), book)
+
+    def test_a_mod_line_is_read_by_its_kind_and_the_builds_quest_names(self) -> None:
+        from types import SimpleNamespace
+        from unittest import mock
+        from tools.mods import generate, store
+        records = [('p', '', {'type': 'Dialogue', 'id': 'J', 'dialogue_type': 'Journal'}),
+                   ('p', '', {'type': 'Dialogue', 'id': 'T', 'dialogue_type': 'Topic'}),
+                   ('p', '', {'type': 'Dialogue', 'id': 'V', 'dialogue_type': 'Voice'})]
+
+        def own(topic: str, rid: str, text: str, field: str = 'text') -> store.OwnText:
+            return store.OwnText(f'DialogueInfo:{rid}', ('DialogueInfo', topic, rid), field,
+                                 text, 'x')
+        marked = 'con @esclavos\x7f#'
+        with mock.patch.object(store, 'read', return_value=SimpleNamespace(records=records)), \
+                mock.patch.object(generate, 'quest_name_keys',
+                                  return_value={('DialogueInfo', 'j', 'q')}) as asked:
+            shown = store.Shown(mock.Mock(), 'mod')
+            self.assertEqual(shown(own('t', '1', marked)), 'con esclavos')
+            self.assertEqual(shown(own('v', '2', marked)), marked)
+            self.assertEqual(shown(own('t', '3', marked, 'script_text:literal')), marked)
+            self.assertEqual(asked.call_count, 0)  # no journal line with a marker yet
+            self.assertEqual(shown(own('j', 'e', 'Sin marcas')), 'Sin marcas')
+            self.assertEqual(asked.call_count, 0)
+            self.assertEqual(shown(own('j', 'q', marked)), marked)
+            self.assertEqual(shown(own('j', 'e', marked)), 'con esclavos')
+            self.assertEqual(asked.call_count, 1)
 
 
 class ShippedFontTest(unittest.TestCase):

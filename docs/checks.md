@@ -325,12 +325,14 @@ and **Rule** (the log entry that holds the why).
 ### `glyphs`
 
 - Guards: the shipped default font draws every character the text uses,
-  the `cell-names` table's Spanish cell names included.
+  the `cell-names` table's Spanish cell names included. A dialogue line
+  reads as drawn: its markers by name, but a quest name or a Voice
+  subtitle with its marks.
 - Report: none.
 - Fix: replace the character; a new font or coverage table comes from
   `just font`.
 - Keep: none.
-- Rule: TOOL-0374.
+- Rule: TOOL-0374, TOOL-0816.
 
 ### `bookart`
 

@@ -198,6 +198,7 @@ cites.
 - A draft's not-carried rows and lost topics are held by identity in `keep/links-baseline.tsv`; a new one or a gone one fails through the ratchet until `--baseline` records it. (TOOL-0811)
 - `links-expected` holds each expected link to a marker on exactly its span that opens its topic; a none verdict withdraws the rule's links of its text and topic. (TOOL-0812)
 - `phrase-forms` lets a marker or row name no topic of its game only for a topic a layer outside its game declares that line links, in an order that holds both and defines it; one topic in every order still holds. (TOOL-0813)
+- Glyphs reads a quest name and a Voice subtitle with their marks too, a mod layer's through the store's `Shown`; readers of aligned rows keep `markers.shown`, since phrase-forms reports any marker in a quest name. (TOOL-0816)
 - A speaker-sex copy also uses the links.tsv rows of the lines it copies, down its chain; an info aligned by its own id needs its own. A twin's English is its male line's. (TOOL-0276)
 - Settled topic ids live in their entries. (DEC-0073, DEC-0141, DEC-0173, DEC-0300, DEC-0487)
 

@@ -118,7 +118,7 @@ from typing import Any
 from tools.checks import name_forms, spell
 from tools.links import topics
 from tools.layout import tree
-from tools.tree import cell_table, keeps, markers, shared
+from tools.tree import cell_table, keeps, shared
 from tools.tree.fold import engine_fold
 from tools.tree.english import load as load_english
 from tools.video import table as video_table
@@ -489,28 +489,14 @@ def mod_texts(layer: str) -> Iterator[Text]:
     # no aligned pair holds their English.
     for record, name in cell_table.texts(layer):
         yield Text(record, 'name', name, None)
-    # A line reads as the window draws it (tools/tree/markers.py#shown_as):
-    # its markers by their names, as core's lines read
-    # (tools/checks/spell.py#record_texts), but a Voice subtitle, a quest
-    # name, a script literal or a book draws its marks. The store keeps no
-    # quest state, so the build names the quest names (`quest_name_keys`),
-    # read only when a journal line holds a marker.
-    from tools.mods import generate
-    kinds = {store.fold(str(rec.get('id') or '')): str(rec.get('dialogue_type') or '')
-             for _path, _topic, rec in store.read(layout, layer).records
-             if rec.get('type') == 'Dialogue'}
-    names: set[tuple[str, ...]] | None = None
-    for item, english in store.own_english(layout, layer):
-        es = item.spanish
-        if item.key[0] == 'DialogueInfo' and item.field == 'text':
-            kind = kinds.get(item.key[1])
-            state = None
-            if kind == 'Journal' and markers.MARKER.search(es):
-                if names is None:
-                    names = generate.quest_name_keys(layout, layer)
-                state = 'Name' if item.key in names else None
-            es = markers.shown_as(es, kind, state)
-        yield Text(item.location, item.field, es, english)
+    # A string reads as the game draws it, as core's lines read
+    # (tools/checks/spell.py#record_texts); a script literal or a book
+    # draws its marks.
+    found = store.read(layout, layer)
+    shown = store.Shown(layout, layer, found)
+    own = store.own_texts(layout, layer, found)
+    for item, english in store.own_english(layout, layer, own):
+        yield Text(item.location, item.field, shown(item), english)
 
 
 def texts(layer: str, with_english: bool = True) -> Iterator[Text]:

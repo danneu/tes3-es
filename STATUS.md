@@ -201,8 +201,6 @@ earlier owner call go to the owner.
 
 ### Open for the orchestrator
 
-- **Typography reads a quest name's marks as names** (TOOL-0806): no
-  source holds quest state.
 
 - **Tag questions** (DEC-0049; RUN-A439): 69 core and 6 pfp lines open
   "¿" at the sentence, not the tag; match `¿[^¿?¡!.]*?, (eh|no|...)\?`.

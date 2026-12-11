@@ -166,6 +166,7 @@ class MarkupTest(unittest.TestCase):
         with mock.patch.object(typography.cell_table, 'texts', return_value=[]), \
                 mock.patch.object(typography, 'tree'), \
                 mock.patch.object(store, 'read', return_value=SimpleNamespace(records=records)), \
+                mock.patch.object(store, 'own_texts', return_value=own), \
                 mock.patch.object(store, 'own_english', return_value=[(o, None) for o in own]):
             found = [(t.field, t.es, [p.rule for p in problems_of(t)])
                      for t in typography.mod_texts('mod')]
@@ -198,6 +199,7 @@ class MarkupTest(unittest.TestCase):
                     mock.patch.object(typography, 'tree'), \
                     mock.patch.object(store, 'read',
                                       return_value=SimpleNamespace(records=records)), \
+                    mock.patch.object(store, 'own_texts', return_value=lines), \
                     mock.patch.object(store, 'own_english',
                                       return_value=[(o, None) for o in lines]):
                 return [t.es for t in typography.mod_texts('mod')]
