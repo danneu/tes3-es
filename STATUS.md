@@ -40,6 +40,12 @@ addenda (`git log --diff-filter=D -- docs/briefs/`).
 Every prose unit of `layers/core/tables/prose-plan.tsv` is done, books
 and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
+### Every layer's topics link by markup
+
+The owner approved moving every layer's links to markup
+(`docs/plans/impl/261210-2200-core-markup-links.md`). Next is C1:
+the tooling, with core's `.mrk` switched off.
+
 ### Vanilla engine support
 
 ROADMAP pass 8, owned by `docs/research/1-vanilla-engine/`. Parked by
@@ -115,8 +121,6 @@ The editor markers and pinned developer notes are `unseen:` rows
 (TOOL-0672, TOOL-0698), and so are unused Activators. The owner
 has not seen them hidden in game: the proof is the mesh files and
 OpenMW's loader.
-C15, Mainland's cell names, is applied (RUN-A435, RUN-A436;
-`docs/briefs/20261201-c15-cell-names-brief.md`).
 C16's changed records are applied (RUN-A438), its held lines since:
 `strings list --reasons changed,format,stale` finds none in TD, Mainland
 or Factions. TD's cells and regions are applied (RUN-A469).
@@ -132,9 +136,7 @@ wait for topic ids (owner): applied (RUN-A440 to RUN-A442;
 ready. `business` is "negocio". A markup topic keeps its plain id
 (DEC-0727). `strings plan` checks D8's units.
 The full pass takes `docs/briefs/20261202-c17-dialogue-brief.md`.
-Its wave w01 is applied (RUN-A444). w01 cost $676 against $521
-estimated ($0.083 an item), so the owner halved each later wave.
-Half-waves w02a to w11b applied (RUN-A446 to RUN-A465); dialogue
+Its waves are applied (RUN-A444, RUN-A446 to RUN-A465); dialogue
 done. "the Elder Sister" and "the
 Little Sister" are "Hermana Mayor" and "Hermana Menor" (TR
 proper-nouns); w09 (Mar-Utu) follows it.
@@ -147,12 +149,9 @@ and "argoniano"; plan D4 keeps a line on its clip's words, and no
 `overrides.tsv` change moves an INFO's clip (owner).
 "bebida" links once a "drink" line has Spanish. 1113887382136313904
 and 3075012971680616575's "city above" is Old Ebonheart.
-C20 (books, RUN-A484, RUN-A485, RUN-A488) and C21 (fields, RUN-A486,
-RUN-A487, RUN-A489) are done: mod-coverage is 0 on all three layers.
-Variety is 0 on every layer. C22 (Lua catalogs), C23 (the in-game
-warning on a wrong pin, partner or order, TOOL-0775) and C24 (the TD
-and Mainland folders, Factions switched off in Mainland's, the set's
-erratas in TD's run, TOOL-0776) are done; C25 is open, its twins and spell
+C20 to C24 are done (books, fields, Lua catalogs, the in-game warning
+of TOOL-0775, the folders of TOOL-0776): mod-coverage and variety are 0
+on every layer; C25 is open, its twins and spell
 done. PO10's playtest
 proves the warning in game; PO6 decides what the notes say of the
 Firemoth remover.
