@@ -469,7 +469,9 @@
       "spanish": {
         "preferred": "Abogado",
         "inflections": [
-          "Abogados"
+          "Abogados",
+          "abogada",
+          "abogadas"
         ],
         "alternatives": [],
         "unclassified": []
@@ -482,7 +484,15 @@
         ],
         "forward_spanish_forms": [
           "Abogado",
-          "Abogados"
+          "Abogados",
+          "abogada",
+          "abogadas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? barrister\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun"
+          }
         ]
       },
       "rationale": "\"Letrado\" is core's House rank Lawman: \"Abogado\", \"Gremio de Abogados\".",
@@ -599,7 +609,10 @@
         ],
         "forward_spanish_forms": [
           "amparo"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29: Ward is \"amparo\" in every TD name, as core's scrolls \"amparo ígneo de Selis\" and \"amparo de tormenta\" and core's \"Amparo de Eleidon\". Warding stays \"protección\" (core's Meris' Warding). C14 wave 3: Glyphward is \"amparo\", since Sigil took \"glifo\".",
       "provenance": "documented",
@@ -638,7 +651,10 @@
         ],
         "forward_spanish_forms": [
           "sudario"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29: Shroud is \"sudario\", the literary \"sudario de niebla\". \"Manto\" is core's Mantle (\"Manto de la tragedia\").",
       "provenance": "documented",
@@ -677,7 +693,10 @@
         ],
         "forward_spanish_forms": [
           "sanación"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29: Mending (healing) is \"sanación\". \"Remiendo\" is a patch on cloth. Scroll of Qorwynn's Mending fortifies Armorer, the repair sense, and is not settled by this row.",
       "provenance": "documented",
@@ -719,7 +738,10 @@
         "forward_spanish_forms": [
           "platón",
           "platones"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29: Dish is \"platón\": Plate is \"plato\" and Platter \"bandeja\" in core. \"Fuente\" reads first as a fountain.",
       "provenance": "documented",
@@ -803,7 +825,11 @@
         "forward_spanish_forms": [
           "empanada",
           "empanadas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner, 2026-11-29: Pie is \"empanada\", Tart \"tarta\" and Cake \"pastel\". \"Pastel\" reads as a cake in Mexico.",
       "provenance": "documented",
@@ -845,7 +871,10 @@
         "forward_spanish_forms": [
           "tarta",
           "tartas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29: Tart is \"tarta\", beside Pie \"empanada\" and Cake \"pastel\".",
       "provenance": "documented",
@@ -864,7 +893,7 @@
         "canonical": "Cake",
         "aliases": [],
         "inflections": [],
-        "sense": "A cake (Cake, Sugar Cake, Rice Cake, the Altmer tea cakes)."
+        "sense": "A cake (Cake, Sugar Cake, Rice Cake); the Altmer tea cakes are tea bricks (tea-cake.ingredient)."
       },
       "spanish": {
         "preferred": "pastel",
@@ -882,7 +911,11 @@
         "forward_spanish_forms": [
           "pastel",
           "pasteles"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner, 2026-11-29: Cake is \"pastel\", beside Pie \"empanada\" and Tart \"tarta\".",
       "provenance": "documented",
@@ -1113,7 +1146,8 @@
         "inflections": [
           "remana",
           "remanos",
-          "remanas"
+          "remanas",
+          "Reman"
         ],
         "alternatives": [
           {
@@ -1140,7 +1174,8 @@
           "remanos",
           "remanas",
           "remanita",
-          "remanitas"
+          "remanitas",
+          "Reman"
         ]
       },
       "rationale": "Owner, 2026-12-10: the adjective is \"remano/remana\" (\"el Imperio remano\", \"la dinastía remana\"), whatever the English's form; the people are \"los remanitas\". The bare English \"Reman\" does not enforce: it is also the emperor's name, \"Reman I\".",
@@ -1414,7 +1449,9 @@
       },
       "spanish": {
         "preferred": "Compañeros",
-        "inflections": [],
+        "inflections": [
+          "Compañero"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -1424,7 +1461,14 @@
           "Companions"
         ],
         "forward_spanish_forms": [
-          "Compañeros"
+          "Compañeros",
+          "Compañero"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bcompanions\\b",
+            "reason": "lowercase companions are fellow travellers, not the Skyrim faction"
+          }
         ]
       },
       "rationale": "Core dialogue already has \"Quinientos Compañeros\" for Ysgramor's Five Hundred Companions. Fable second opinion agreed (2026-11-29).",
@@ -1464,6 +1508,12 @@
         ],
         "forward_spanish_forms": [
           "Coronas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bcrowns\\b",
+            "reason": "lowercase crowns is the verb (crowns himself Emperor), not the Redguard faction"
+          }
         ]
       },
       "rationale": "Plural as core's \"Espadas\" for the Blades. Fable second opinion agreed (2026-11-29). C14 wave 3: the Crown Chain armor and the Ring of Banking (Crown) name the Crowns, not a royal crown.",
@@ -1975,7 +2025,9 @@
       },
       "spanish": {
         "preferred": "hombre jabalí",
-        "inflections": [],
+        "inflections": [
+          "hombres jabalí"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -1985,7 +2037,8 @@
           "Wereboar"
         ],
         "forward_spanish_forms": [
-          "hombre jabalí"
+          "hombre jabalí",
+          "hombres jabalí"
         ]
       },
       "rationale": "On core's \"Resistencias de hombre lobo\". Fable second opinion agreed (2026-11-29).",
@@ -2010,7 +2063,9 @@
       "spanish": {
         "preferred": "ogro",
         "inflections": [
-          "ogros"
+          "ogros",
+          "ogresa",
+          "ogresas"
         ],
         "alternatives": [],
         "unclassified": []
@@ -2022,7 +2077,9 @@
         ],
         "forward_spanish_forms": [
           "ogro",
-          "ogros"
+          "ogros",
+          "ogresa",
+          "ogresas"
         ]
       },
       "rationale": "The plain word. Fable second opinion agreed (2026-11-29).",
@@ -2091,7 +2148,10 @@
         ],
         "forward_spanish_forms": [
           "de fábrica"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "\"Manufacturado\" reads as a calque. Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -2580,7 +2640,10 @@
         "forward_spanish_forms": [
           "morado",
           "morada"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "The word every dialect knows. Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -2619,7 +2682,10 @@
         ],
         "forward_spanish_forms": [
           "carpa"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "\"Puerta de tienda\" reads as a shop door; core prose keeps \"tienda\" for Ashlander tents, and names take \"carpa\". Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -2815,7 +2881,9 @@
       },
       "spanish": {
         "preferred": "lingote",
-        "inflections": [],
+        "inflections": [
+          "lingotes"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -2825,7 +2893,8 @@
           "Ingot"
         ],
         "forward_spanish_forms": [
-          "lingote"
+          "lingote",
+          "lingotes"
         ]
       },
       "rationale": "The plain word; Blank is \"pieza en bruto\", not \"lingote\". Fable second opinion agreed (2026-11-29).",
@@ -3030,7 +3099,10 @@
         ],
         "forward_spanish_forms": [
           "paisaje"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Place names in it stay proper nouns. Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -3132,7 +3204,10 @@
         ],
         "forward_spanish_forms": [
           "baldosa"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "\"Azulejo azul\" stumbles, so Tile is \"baldosa\". Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -3268,6 +3343,16 @@
         ],
         "forward_spanish_forms": [
           "pinzas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bTongs?\\b",
+            "reason": "capitalized Tong(s) is the Dunmer crime societies (Morag Tong, Camonna Tong), kept as \"Tong\", not the tool"
+          },
+          {
+            "pattern": "(?i)\\bhammer and tongs\\b",
+            "reason": "a smith's hammer and tongs, \"martillo y tenazas\""
+          }
         ]
       },
       "rationale": "A smith's tongs may want \"tenazas\"; Tube stays \"tubo\". Fable second opinion agreed (2026-11-29).",
@@ -3379,19 +3464,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "grinder.object",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "Weapon",
-          "id": "names:Weapon:Gurd's Mineral Grinder",
-          "field": "name",
-          "topic": "",
-          "reason": "A prototype mining tool (topic \"seize the Fortuna\"), \"trituradora de minerales\", not the kitchen molinillo."
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -3625,7 +3698,10 @@
         ],
         "forward_spanish_forms": [
           "artesanal"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "An adjective after the head noun. Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -3781,7 +3857,10 @@
           "ficha",
           "medalla",
           "prenda"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "A devotional piece embossed with a saint's symbol is a medalla; TD has no Medal or Medallion. Core's Maiden's Token is \"prenda\". Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -3790,41 +3869,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "token.object",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "164548216201741720",
-          "field": "text",
-          "topic": "greeting 1",
-          "reason": "\"a token of appreciation\" is a gift's sense, not the object Token (RUN-A439)"
-        },
-        {
-          "term_id": "token.object",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "6387580791311138",
-          "field": "text",
-          "topic": "greeting 1",
-          "reason": "\"a token of appreciation\" is a gift's sense, not the object Token (RUN-A439)"
-        },
-        {
-          "term_id": "token.object",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "75363126030125772",
-          "field": "text",
-          "topic": "s'khar-ra",
-          "reason": "\"a token of appreciation\" is a gift's sense, not the object Token (RUN-A439)"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -3852,7 +3897,10 @@
         "forward_spanish_forms": [
           "intermediario",
           "corredor de bolsa"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "The tier's cards are power brokers (Wizard, Elder, Judge), not stock traders. Fable second opinion agreed (2026-11-29).",
       "provenance": "documented",
@@ -3932,7 +3980,10 @@
         ],
         "forward_spanish_forms": [
           "presteza"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29, after a Fable second opinion: Haste is \"presteza\". Core gives \"celeridad\" to Celerity (Scroll of Celerity), \"rapidez\" to Quick and \"velocidad\" to Speed.",
       "provenance": "documented",
@@ -4100,7 +4151,11 @@
       },
       "spanish": {
         "preferred": "encarnadina",
-        "inflections": [],
+        "inflections": [
+          "encarnadino",
+          "encarnadinos",
+          "encarnadinas"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -4110,7 +4165,10 @@
           "Incarnadine"
         ],
         "forward_spanish_forms": [
-          "encarnadina"
+          "encarnadina",
+          "encarnadino",
+          "encarnadinos",
+          "encarnadinas"
         ]
       },
       "rationale": "Owner, 2026-11-29, after a Fable second opinion: Incarnadine is \"encarnadina\", a feminine noun for the wine (\"una bebida llamada encarnadina\", \"La encarnadina es su sangre\"). The English echoes \"incarnate\" on purpose, so the echo of core's \"Encarnado\" is wanted; \"-ina\" reads as a substance, as \"granadina\" does. The RAE has \"encarnadino, na\" for a deep flesh-red. A plain colour does not take the term: TR_m1_FW_DustmothNote02's \"incarnadine dunes\" are \"dunas bermejas\" or similar.",
@@ -4412,7 +4470,11 @@
         ],
         "forward_spanish_forms": [
           "respiro"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2): \"de respiro\" everywhere, with no article on a weapon: \"Espada ancha imperial de respiro\".",
       "provenance": "documented",
@@ -4451,7 +4513,10 @@
         ],
         "forward_spanish_forms": [
           "puntería"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Ballesta de puntería\". It must differ from Precision, \"precisión\".",
       "provenance": "documented",
@@ -4563,7 +4628,10 @@
         ],
         "forward_spanish_forms": [
           "pericia"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2): \"Daga de plata de pericia\": skill at arms, not a feat.",
       "provenance": "documented",
@@ -4808,7 +4876,10 @@
           "juramentada",
           "juramentados",
           "juramentadas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2): \"juramentado/a\" after the head: \"Espada ancha juramentada\", \"Centurión juramentado\". It shares the word with core's Oathman rank \"Juramentado\" (oathman.legacy); the owner accepted that knowingly.",
       "provenance": "documented",
@@ -4895,7 +4966,10 @@
           "bastón de paseo",
           "bastones de paseo",
           "Bastón del Astro Loco"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2): a plain Cane is \"Bastón de paseo\", as core's Boethiah's Walking Stick \"Bastón de paseo de Boethiah\". The unique Cane of the Mad Star keeps \"Bastón del Astro Loco\".",
       "provenance": "documented",
@@ -4937,7 +5011,10 @@
         "forward_spanish_forms": [
           "glifo",
           "glifos"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2): Sigil is \"glifo\", for the ward mark (tr_l_dae_ward_o_01) and every \"<Letter> Sigil Amulet\".",
       "provenance": "documented",
@@ -5209,7 +5286,10 @@
         ],
         "forward_spanish_forms": [
           "represalia"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Lanza de plata de represalia\".",
       "provenance": "documented",
@@ -5243,7 +5323,10 @@
         ],
         "forward_spanish_forms": [
           "intemperie"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2, agreed after a Fable second opinion: \"Arco corto de intemperie\": exposure to the weather.",
       "provenance": "documented",
@@ -5277,7 +5360,10 @@
         ],
         "forward_spanish_forms": [
           "frío"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2, agreed after a Fable second opinion: \"de frío\": \"Arco largo de vidrio de frío\".",
       "provenance": "documented",
@@ -5321,7 +5407,10 @@
           "eléctrica",
           "eléctricos",
           "eléctricas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2, agreed after a Fable second opinion: the adjective \"eléctrico/a\": \"Lucero del alba de plata eléctrico\", TD's \"Escudo eléctrico draugr\". The spell named plain \"Lightning\" keeps \"Rayo\".",
       "provenance": "documented",
@@ -5861,7 +5950,10 @@
           "espantosa",
           "espantosos",
           "espantosas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"espantoso/a\" after the head, from TD's \"Maldición espantosa del liche\": \"Flecha espantosa de estallido de hielo\".",
       "provenance": "documented",
@@ -5997,7 +6089,10 @@
         ],
         "forward_spanish_forms": [
           "desarme"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"de desarme\", the fencing noun.",
       "provenance": "documented",
@@ -6031,7 +6126,10 @@
         ],
         "forward_spanish_forms": [
           "agarre"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"agarre\", as core's Grey Shaft of Holding \"Astil gris de agarre\".",
       "provenance": "documented",
@@ -6040,30 +6138,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "holding.enchantment",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "27224230002575127226",
-          "field": "text",
-          "topic": "s'khar-ra",
-          "reason": "\"holding the palace responsible\" is the verb, not the enchantment (RUN-A439)"
-        },
-        {
-          "term_id": "holding.enchantment",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "7190199001700912257",
-          "field": "text",
-          "topic": "s'khar-ra",
-          "reason": "\"holding the palace responsible\" is the verb, not the enchantment (RUN-A439)"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -6088,7 +6163,11 @@
         ],
         "forward_spanish_forms": [
           "desenredo"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "C14 wave 2: \"desenredo\", as core's Grey Shaft of Unraveling \"Astil gris de desenredo\".",
       "provenance": "documented",
@@ -6196,7 +6275,10 @@
         "forward_spanish_forms": [
           "atroz",
           "atroces"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2 follow-up, after a Fable second opinion): \"atroz\" after the head, a word no other TD grade uses: \"Bastón atroz de vidrio de la guerra\".",
       "provenance": "documented",
@@ -6270,7 +6352,10 @@
           "gélida",
           "gélidos",
           "gélidas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"gélido/a\", as core's Freezing Touch.",
       "provenance": "documented",
@@ -6311,7 +6396,10 @@
           "escarchada",
           "escarchados",
           "escarchadas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"escarchado/a\".",
       "provenance": "documented",
@@ -6352,7 +6440,10 @@
           "cegadora",
           "cegadores",
           "cegadoras"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"cegador/a\": \"Daga de acero cegadora\", \"de golpe cegador\".",
       "provenance": "documented",
@@ -6393,7 +6484,10 @@
           "aturdidora",
           "aturdidores",
           "aturdidoras"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"aturdidor/a\" after the head.",
       "provenance": "documented",
@@ -6427,7 +6521,10 @@
         ],
         "forward_spanish_forms": [
           "de la suerte"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"de la suerte\" after the material: \"Daga de oro de la suerte\".",
       "provenance": "documented",
@@ -6761,7 +6858,11 @@
           "avanzada",
           "avanzados",
           "avanzadas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "C14 wave 2: \"avanzado/a\" last, as core's Advanced Steam Centurion \"Centurión de vapor avanzado\".",
       "provenance": "documented",
@@ -6832,7 +6933,10 @@
         ],
         "forward_spanish_forms": [
           "perturbación"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"de perturbación\".",
       "provenance": "documented",
@@ -7512,6 +7616,13 @@
         ],
         "forward_spanish_forms": [
           "vid"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bthrough the grapevine\\b",
+            "reason": "the idiom \"heard through the grapevine\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "C14 wave 2: \"vid\": \"Vid coloviana\".",
@@ -8592,7 +8703,9 @@
       },
       "spanish": {
         "preferred": "estrella de mar",
-        "inflections": [],
+        "inflections": [
+          "estrellas de mar"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -8602,7 +8715,8 @@
           "Starfish"
         ],
         "forward_spanish_forms": [
-          "estrella de mar"
+          "estrella de mar",
+          "estrellas de mar"
         ]
       },
       "rationale": "C14 wave 2: \"estrella de mar\".",
@@ -9350,7 +9464,10 @@
         ],
         "forward_spanish_forms": [
           "tomate"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 2: \"tomate\".",
       "provenance": "documented",
@@ -11232,7 +11349,10 @@
         "forward_spanish_forms": [
           "fruta",
           "frutas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 2 follow-up): Fruit is \"fruta\", the everyday word for an edible fruit: \"Fruta de maza\".",
       "provenance": "documented",
@@ -11463,7 +11583,9 @@
       },
       "spanish": {
         "preferred": "Rata de gruta",
-        "inflections": [],
+        "inflections": [
+          "ratas de gruta"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -11473,7 +11595,8 @@
           "Cave Rat"
         ],
         "forward_spanish_forms": [
-          "Rata de gruta"
+          "Rata de gruta",
+          "ratas de gruta"
         ]
       },
       "rationale": "Owner, 2026-11-29 (C14 wave 3), after a second opinion: core's \"Rata de gruta\" stays, and TD's Diseased Cave Rat is \"Rata de gruta enferma\", as core's Diseased Rat is \"Rata enferma\".",
@@ -12295,6 +12418,12 @@
         "forward_spanish_forms": [
           "polilla",
           "polillas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bmoth-eaters\\b",
+            "reason": "the Ayleid \"moth-eaters\" are \"comepolillas\", one word"
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the kind in apposition, as butterfly.creature: \"Polilla ancestral\", \"Ala de polilla ancestral\"; a moth and its wing share the kind word.",
@@ -12376,6 +12505,12 @@
           "vino",
           "vinos",
           "vinosa"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bwine (?:cellar|wives)\\b",
+            "reason": "a wine cellar is a \"bodega\" and Skyrim wine wives \"vinateras\""
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Vino de Wayrest especiado\", \"Vino dulce\".",
@@ -12415,6 +12550,13 @@
           "sombrero",
           "sombreros",
           "gorro"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bout of a hat\\b",
+            "reason": "the idiom \"picked out of a hat\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"sombrero\"; a chef's or a fool's hat may be the \"gorro\" it is called in Spanish. A Cap is \"gorro\" (cap.headwear), a fungus cap \"sombrerillo\".",
@@ -12472,7 +12614,9 @@
       },
       "spanish": {
         "preferred": "sapo",
-        "inflections": [],
+        "inflections": [
+          "sapos"
+        ],
         "alternatives": [
           {
             "form": "Ratero",
@@ -12488,7 +12632,8 @@
         ],
         "forward_spanish_forms": [
           "sapo",
-          "Ratero"
+          "Ratero",
+          "sapos"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): core's byname \"Lengua-de-Sapo\". Toadscale is \"de escama de sapo\".",
@@ -12908,7 +13053,9 @@
       },
       "spanish": {
         "preferred": "milicia",
-        "inflections": [],
+        "inflections": [
+          "milicias"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -12918,7 +13065,8 @@
           "Militia"
         ],
         "forward_spanish_forms": [
-          "milicia"
+          "milicia",
+          "milicias"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the real word: \"Coraza de milicia\".",
@@ -13010,7 +13158,9 @@
       },
       "spanish": {
         "preferred": "mosca almizclera",
-        "inflections": [],
+        "inflections": [
+          "moscas almizcleras"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -13020,7 +13170,8 @@
           "Muskfly"
         ],
         "forward_spanish_forms": [
-          "mosca almizclera"
+          "mosca almizclera",
+          "moscas almizcleras"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): as muskrat.creature: \"Mosca almizclera\".",
@@ -13249,6 +13400,12 @@
         "forward_spanish_forms": [
           "tinte",
           "tintes"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:and|to) dye\\b",
+            "reason": "the verb (dye thy skin) takes teñir"
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word: \"Tinte bermellón\".",
@@ -13320,7 +13477,10 @@
         "forward_spanish_forms": [
           "jardín",
           "jardines"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -13377,7 +13537,9 @@
       },
       "spanish": {
         "preferred": "saltador",
-        "inflections": [],
+        "inflections": [
+          "saltadores"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -13387,7 +13549,8 @@
           "Hopper"
         ],
         "forward_spanish_forms": [
-          "saltador"
+          "saltador",
+          "saltadores"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Saltador sharai\", sharai kept lower case.",
@@ -13422,7 +13585,10 @@
         ],
         "forward_spanish_forms": [
           "leyenda"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word. The two Lover's Lament books are one book and must match.",
       "provenance": "documented",
@@ -13456,7 +13622,10 @@
         ],
         "forward_spanish_forms": [
           "manual"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -13490,7 +13659,11 @@
         ],
         "forward_spanish_forms": [
           "pasta"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -13595,6 +13768,13 @@
         "forward_spanish_forms": [
           "arena",
           "arenas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bsand striders?\\b",
+            "reason": "sand striders are the Khajiit, \"pisaarenas\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
@@ -13666,7 +13846,10 @@
         ],
         "forward_spanish_forms": [
           "estudio"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -13915,7 +14098,11 @@
         "forward_spanish_forms": [
           "venenoso",
           "venenosa"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): Poison is core's \"veneno\".",
       "provenance": "documented",
@@ -14148,7 +14335,9 @@
       "spanish": {
         "preferred": "padomaico",
         "inflections": [
-          "padomaica"
+          "padomaica",
+          "padomaicos",
+          "padomaicas"
         ],
         "alternatives": [],
         "unclassified": []
@@ -14160,7 +14349,9 @@
         ],
         "forward_spanish_forms": [
           "padomaico",
-          "padomaica"
+          "padomaica",
+          "padomaicos",
+          "padomaicas"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): core prose's \"padomaico\", lower case as an adjective.",
@@ -14232,7 +14423,10 @@
         "forward_spanish_forms": [
           "duradero",
           "duradera"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -14337,7 +14531,10 @@
         ],
         "forward_spanish_forms": [
           "caballo"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -14360,7 +14557,9 @@
       },
       "spanish": {
         "preferred": "pera tambor",
-        "inflections": [],
+        "inflections": [
+          "peras tambor"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -14370,7 +14569,8 @@
           "Drumpear"
         ],
         "forward_spanish_forms": [
-          "pera tambor"
+          "pera tambor",
+          "peras tambor"
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"pera\" with the kind in apposition, as \"Pera pólipo\".",
@@ -14405,7 +14605,10 @@
         ],
         "forward_spanish_forms": [
           "vestido"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
       "provenance": "documented",
@@ -14624,6 +14827,12 @@
         "forward_spanish_forms": [
           "baya",
           "bayas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bBerry\\b|(?i:\\bjuniper berry\\b)",
+            "reason": "Berry is Barenziah's nickname, and juniper berry liquor is \"licor de enebro\""
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the plain word.",
@@ -14729,7 +14938,10 @@
         "forward_spanish_forms": [
           "acorazado",
           "acorazada"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Troll acorazado bruto\".",
       "provenance": "documented",
@@ -14766,7 +14978,10 @@
         "forward_spanish_forms": [
           "manzana",
           "manzano"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): the chain's \"Manzano\" for the tree.",
       "provenance": "documented",
@@ -14800,6 +15015,13 @@
         ],
         "forward_spanish_forms": [
           "insignia"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bbadge of honou?r\\b",
+            "reason": "the idiom \"badge of honor\" is \"motivo de orgullo\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "C14 wave 3 (Fable triage of the family shortlist): \"Insignia de cliente Dres\".",
@@ -15114,6 +15336,12 @@
         "forward_spanish_forms": [
           "engullidor",
           "engullidores"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bdevourer\\b",
+            "reason": "lowercase devourer is the common noun, not the creature"
+          }
         ]
       },
       "rationale": "C14 wave 3: core's and TD's Hunger is already \"Devorador\", so the Devourer, another Daedra, takes \"engullidor\" to stay distinct.",
@@ -15429,7 +15657,10 @@
         ],
         "forward_spanish_forms": [
           "Rey"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's Class King is \"Rey\"; masculine by the English.",
       "provenance": "documented",
@@ -15463,7 +15694,10 @@
         ],
         "forward_spanish_forms": [
           "Escriba"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): TD's applied Class row Scribe \"Escriba\"; core's Clerk is \"Escribiente\", so no clash.",
       "provenance": "documented",
@@ -15545,7 +15779,11 @@
         ],
         "forward_spanish_forms": [
           "Capataz"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): TD's applied MiscItem row Dres Warrior: Overseer \"Guerrero Dres: capataz\"; the same Dres office.",
       "provenance": "documented",
@@ -15591,7 +15829,10 @@
           "Consejeros",
           "Consejera",
           "Consejeras"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Indoril's rank 8 is core's Councilman rank under the spelling core's prose uses for it (\"Councilors of House Telvanni\"; core's yellow book \"Consejeros de la Casa Hlaalu\"); term councilman.legacy says rank and prose alike. One office, one word, so DEC-0072 is not broken.",
       "provenance": "documented",
@@ -15619,7 +15860,10 @@
       },
       "spanish": {
         "preferred": "Alto consejero",
-        "inflections": [],
+        "inflections": [
+          "Alta consejera",
+          "alta consejera"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -15629,7 +15873,9 @@
           "High Councilor"
         ],
         "forward_spanish_forms": [
-          "Alto consejero"
+          "Alto consejero",
+          "Alta consejera",
+          "alta consejera"
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's books render \"High Councilor and Lord of Morrowind\" as \"alto consejero y señor de Morrowind\" (bk_redbook426, bk_yellowbook426).",
@@ -15712,7 +15958,10 @@
         ],
         "forward_spanish_forms": [
           "Testigo"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): The plain word; TD's applied Book row Sacred Witness \"Testigo sagrado\".",
       "provenance": "documented",
@@ -15721,19 +15970,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "witness.rank",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-data",
-          "type": "L10n",
-          "id": "TamrielData:Magic_miscGazeOfVelothDesc",
-          "field": "value",
-          "topic": "",
-          "reason": "The verb, not the rank: \"Witness the Face of Veloth!\" bids the target behold him, \"¡Contempla el rostro de Veloth!\"."
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -15903,7 +16140,10 @@
         ],
         "forward_spanish_forms": [
           "Teniente"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class A): Core's prose: \"Lieutenant Ascutus\" is \"el teniente Ascutus\" (bookskill_light armor2).",
       "provenance": "documented",
@@ -15942,7 +16182,10 @@
         ],
         "forward_spanish_forms": [
           "Empleado"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; no rank or class has it.",
       "provenance": "documented",
@@ -15976,7 +16219,10 @@
         ],
         "forward_spanish_forms": [
           "Representante"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; no rank or class has it.",
       "provenance": "documented",
@@ -16127,6 +16373,13 @@
         ],
         "forward_spanish_forms": [
           "Alférez"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bunder ensign\\b",
+            "reason": "a ship's ensign is its flag, \"pabellón\", not the rank",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real naval grade.",
@@ -16200,7 +16453,10 @@
         ],
         "forward_spanish_forms": [
           "Auxiliar"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word, as a noun.",
       "provenance": "documented",
@@ -16305,7 +16561,11 @@
         ],
         "forward_spanish_forms": [
           "Príncipe"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Plain rendering; masculine by the English.",
       "provenance": "documented",
@@ -16425,7 +16685,10 @@
         ],
         "forward_spanish_forms": [
           "Portaescudos"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A transparent compound, so a verb+noun coinage (GUIDELINES \"Names\"); differs from Squire \"Escudero\".",
       "provenance": "documented",
@@ -16532,7 +16795,10 @@
         ],
         "forward_spanish_forms": [
           "Thane"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): A native Nord title; core already keeps it (\"Thane Minglumire\", bookskill_armorer1) and Spanish has no word for it.",
       "provenance": "documented",
@@ -16678,7 +16944,11 @@
         ],
         "forward_spanish_forms": [
           "Abolicionista"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word; replaces core's one Twin Lamps rank \"Lámpara gemela\" only where TD renames it.",
       "provenance": "documented",
@@ -16900,7 +17170,10 @@
         ],
         "forward_spanish_forms": [
           "Buscador"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The plain word; term finder.legacy keeps \"buscador\" for one who seeks, and Finder is \"Rastreador\".",
       "provenance": "documented",
@@ -17189,7 +17462,10 @@
         ],
         "forward_spanish_forms": [
           "Héroe"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
       "provenance": "documented",
@@ -17262,7 +17538,11 @@
         ],
         "forward_spanish_forms": [
           "Colaborador"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
       "provenance": "documented",
@@ -17296,7 +17576,10 @@
         ],
         "forward_spanish_forms": [
           "Familiar"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The same noun in Spanish, in both senses a Hierophant could mean: a mage's attendant spirit and a lay officer of a tribunal.",
       "provenance": "documented",
@@ -17764,7 +18047,10 @@
         ],
         "forward_spanish_forms": [
           "Vigía"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's prose renders it so (\"I was posted on lookout\" is \"Estuve de vigía\", bk_mixedunittactics). \"Vigía\" also renders Watchman in TD's armor names, but Watchman is no rank, so DEC-0072 holds.",
       "provenance": "documented",
@@ -17846,7 +18132,10 @@
         ],
         "forward_spanish_forms": [
           "Incendiario"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
       "provenance": "documented",
@@ -17885,7 +18174,10 @@
         ],
         "forward_spanish_forms": [
           "Rebelde"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
       "provenance": "documented",
@@ -17956,7 +18248,11 @@
         "forward_spanish_forms": [
           "Larva",
           "larvas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The Syndicate renames the recruit: \"here in the Syndicate, your name is %PCRank\" (TD join the Ja-Natta Syndicate). A grub is a larva; \"gusano\" is Worm's word in TD's creature names. TD's applied \"Farol de larvas\" (Grub Lantern) already writes the word.",
       "provenance": "documented",
@@ -18054,7 +18350,10 @@
         ],
         "forward_spanish_forms": [
           "Ganapán"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word for one who lives off rough errands and loads.",
       "provenance": "documented",
@@ -18097,7 +18396,10 @@
         ],
         "forward_spanish_forms": [
           "Degollador"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The literal real word.",
       "provenance": "documented",
@@ -18136,7 +18438,10 @@
         ],
         "forward_spanish_forms": [
           "Arriero"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Inferred from the ladder, since no line describes the rank: with Peon, Drudge, Keeper and Taskmaster it is the one who drives the gang, and \"arriero\" is the driver every Mexican reader knows.",
       "provenance": "documented",
@@ -18168,7 +18473,9 @@
       },
       "spanish": {
         "preferred": "Caporal",
-        "inflections": [],
+        "inflections": [
+          "Caporala"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -18178,8 +18485,13 @@
           "Taskmaster"
         ],
         "forward_spanish_forms": [
-          "Caporal"
-        ]
+          "Caporal",
+          "Caporala"
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The foreman of a gang, a word Mexico uses. \"Capataz\" goes to the Dres Overseer (applied card). Taskmasters promote and hear amends (TD Advancement, sr=7).",
       "provenance": "documented",
@@ -18207,7 +18519,11 @@
       },
       "spanish": {
         "preferred": "Subjefe",
-        "inflections": [],
+        "inflections": [
+          "subjefa",
+          "Subjefa",
+          "subjefes"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -18217,7 +18533,10 @@
           "Underboss"
         ],
         "forward_spanish_forms": [
-          "Subjefe"
+          "Subjefe",
+          "subjefa",
+          "Subjefa",
+          "subjefes"
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word, on \"Jefe\".",
@@ -18257,7 +18576,11 @@
         ],
         "forward_spanish_forms": [
           "Jefe"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The lines say \"The Boss\" (\"everything you do, you do for The Boss\"); core's Kingpin is \"Patrón\" and Strongman \"Cacique\".",
       "provenance": "documented",
@@ -18329,7 +18652,8 @@
       "spanish": {
         "preferred": "Guardia de caravana",
         "inflections": [
-          "Guardias de caravana"
+          "Guardias de caravana",
+          "guardia de caravanas"
         ],
         "alternatives": [],
         "unclassified": []
@@ -18341,7 +18665,8 @@
         ],
         "forward_spanish_forms": [
           "Guardia de caravana",
-          "Guardias de caravana"
+          "Guardias de caravana",
+          "guardia de caravanas"
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Guard is \"guardia\" (DEC-0155).",
@@ -18365,7 +18690,11 @@
       },
       "spanish": {
         "preferred": "Jefe de caravana",
-        "inflections": [],
+        "inflections": [
+          "jefa de caravana",
+          "jefe de la caravana",
+          "jefa de la caravana"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -18375,7 +18704,10 @@
           "Caravan Leader"
         ],
         "forward_spanish_forms": [
-          "Jefe de caravana"
+          "Jefe de caravana",
+          "jefa de caravana",
+          "jefe de la caravana",
+          "jefa de la caravana"
         ]
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The set phrase.",
@@ -18570,7 +18902,11 @@
         ],
         "forward_spanish_forms": [
           "Ayudante"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The word every dialect knows; \"asistente\" is fine too but closer to the English.",
       "provenance": "documented",
@@ -18686,7 +19022,10 @@
         ],
         "forward_spanish_forms": [
           "Historiador"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word.",
       "provenance": "documented",
@@ -18754,7 +19093,10 @@
         ],
         "forward_spanish_forms": [
           "Conserje"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The entry job of the Astrological Society, as Digger and Porter are in the sister societies: the caretaker of the building. Differs from Keeper \"Custodio\" and from TD's \"Bastón del custodio\".",
       "provenance": "documented",
@@ -18986,7 +19328,10 @@
         ],
         "forward_spanish_forms": [
           "Expedicionario"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's Class Scout is \"Explorador\", so the rank takes the word for a member of an expedition.",
       "provenance": "documented",
@@ -19098,7 +19443,11 @@
         ],
         "forward_spanish_forms": [
           "Desratizador"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word for one who clears a place of rats; differs from Terminator \"Exterminador\".",
       "provenance": "documented",
@@ -19175,7 +19524,10 @@
         ],
         "forward_spanish_forms": [
           "Miembro"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The real word. Core's Clanholder is \"Miembro del clan\", another string.",
       "provenance": "documented",
@@ -19189,19 +19541,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "member.rank",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "835420655118147447",
-          "field": "text",
-          "topic": "camas",
-          "reason": "\"a member of House Indoril\" is membership, not the rank title (RUN-A439)"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -19474,7 +19814,11 @@
         ],
         "forward_spanish_forms": [
           "Corredor"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): The plain word; TD's term for Broker is the whole phrase \"Corredor de bolsa\", and its note says a bare \"corredor\" reads as runner.",
       "provenance": "documented",
@@ -19513,7 +19857,10 @@
         ],
         "forward_spanish_forms": [
           "Abrecaminos"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): Core's prose renders \"pathfinder for expeditions\" as \"abro camino a las expediciones\" (DialogueInfo 1728370261377018807); verb+noun from it.",
       "provenance": "documented",
@@ -19645,7 +19992,10 @@
           "Compañero",
           "Acompañante",
           "Compañeros"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner approved Fable's rank triage, 2026-11-30 (C14 step 5, class B): \"Compañero\" in the Reachman clans (Alovach, Bordraigh, Braign, Hunnath, Nourthu, Pachkan, Taliesinn): the plain word, the rank above Campfriend. It shares the English of the faction \"Compañeros\", so it shares the Spanish. \"Acompañante\" in the Courtesans Guild: the real word for a paid escort; the guild's Class is \"Cortesana\". The Companions' armor names write the plural, as the faction does (\"Coraza de los Compañeros\").",
       "provenance": "documented",
@@ -19713,7 +20063,11 @@
       },
       "spanish": {
         "preferred": "Gusano",
-        "inflections": [],
+        "inflections": [
+          "gusanos",
+          "gusano yeth",
+          "gusanos yeth"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -19723,7 +20077,10 @@
           "Yeth-Grub"
         ],
         "forward_spanish_forms": [
-          "Gusano"
+          "Gusano",
+          "gusanos",
+          "gusano yeth",
+          "gusanos yeth"
         ],
         "narrows": [
           {
@@ -19858,6 +20215,12 @@
         "forward_spanish_forms": [
           "interdicto",
           "interdictos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\binjunction\\b",
+            "reason": "lowercase injunction is the common noun (a prohibition), not the book"
+          }
         ]
       },
       "rationale": "Owner, 2026-11-30 (C14 wave 4), after a Fable second opinion: the Roman interdictum is a magistrate's order to do or stop something, which the scroll records. The Court scroll adds \"judicial\" and the bare Indoril one does not, as the Edict and Deposition pairs do.",
@@ -19953,7 +20316,10 @@
           "Sirviente",
           "Fámulo",
           "Sirvientes"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): \"Sirviente\" in the Kingdom of the Reach: the plain word for a royal servant, free as a rank (\"Servidor\" is Retainer); \"Fámulo\" reads bookish and gothic in a Nord hall. Core's \"Fámulo\" stays for the vampire clans (The Order, Baluath, Orlukh, Khulari), as their core twins show; Novice already shows one English rank with two Spanish words by sense. TD's Hort card names already write \"Sirviente\" (\"Sirviente Dres: chap-thil\").",
       "provenance": "documented",
@@ -20034,7 +20400,10 @@
         ],
         "forward_spanish_forms": [
           "Faraute"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): RAE's \"faraute\" is a second-class king of arms, a court office that fits a mid-rank. Harbinger keeps \"Heraldo\" (harbinger.rank), so two English ranks never share one Spanish word.",
       "provenance": "documented",
@@ -20089,7 +20458,10 @@
         ],
         "forward_spanish_forms": [
           "Diputado"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): one named by a body to speak for it, which is what a delegate is. Deputy is already \"Delegado\" in the East Empire Company.",
       "provenance": "documented",
@@ -20140,7 +20512,11 @@
         ],
         "forward_spanish_forms": [
           "Intercesor"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): the church's word for one who pleads, with no clash: \"Abogado\" is the Barrister class and \"Defensor\" is Defender.",
       "provenance": "documented",
@@ -20187,7 +20563,11 @@
         ],
         "forward_spanish_forms": [
           "Jurista"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-rebuilt"
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion (C14 step 5, class C): keeps one Spanish word per English word, since the guild is \"Gremio de Abogados\" and its class Barrister is \"Abogado\".",
       "provenance": "documented",
@@ -21248,7 +21628,10 @@
         "forward_spanish_forms": [
           "Circuito",
           "Circuitos"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C14 Activator families (owner-approved 2026-12-09): TR topics \"White Circuit\" = \"Circuito Blanco\", \"eight Circuits\" = \"ocho Circuitos\". The seven banners split over chunks 013 and 014, so the term fixes the shape: the color is an adjective, as TR's \"Blanco\" and TD's \"morado\" (Imperial Purple Dye = \"Tinte morado imperial\").",
       "provenance": "documented",
@@ -21373,6 +21756,12 @@
             "form": "toda la Tamriel",
             "reason": "Tamriel is masculine: \"todo Tamriel\""
           }
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:what|how) on Tamriel\\b",
+            "reason": "the idiom \"what/how on Tamriel\" (on earth) takes a Spanish idiom, not the place"
+          }
         ]
       },
       "rationale": "C20 sweep, 2026-12-09: masculine, as core (\"todo Tamriel\" 54 to 1) and the rest of the run.",
@@ -21418,6 +21807,13 @@
         "forward_spanish_forms": [
           "guar",
           "guars"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bwild guar chase\\b|\\bspilled the guar milk\\b|\\bguar-lickin",
+            "reason": "the idioms \"a wild guar chase\" (misión imposible), \"spill the guar milk\" (irse de la lengua) and the slur \"guar-lickin'\" (lameguars)",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "C20 sweep, 2026-12-09: plural \"guars\", as core (44 \"guars\", 0 \"guares\").",
@@ -21548,7 +21944,10 @@
         ],
         "forward_spanish_forms": [
           "Nocturna"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C20 sweep, 2026-12-09: TD's creature row and \"Ojo de Nocturna\" already write \"Nocturna\"; no store writes \"Nocturnal\".",
       "provenance": "documented",
@@ -21587,6 +21986,13 @@
         ],
         "forward_spanish_forms": [
           "Montañas Cola de Dragón"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bWrothgarian and Dragontail Mountains\\b",
+            "reason": "the shared noun reads \"Montañas Wrothgarianas y Cola de Dragón\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "C20 sweep, 2026-12-09: as core's books and T_Bk_LikeInTheDealTR.",
@@ -21650,6 +22056,12 @@
         "forward_spanish_forms": [
           "Antiguo Consejo",
           "ANTIGUO CONSEJO"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bElder Council(?=, a collection of powerful nobles in Wayrest)|\\bEadwyre, the Elder Council\\b",
+            "reason": "the book's Elder Council is Wayrest's council of nobles, \"Consejo de Ancianos\", not the Imperial Elder Council"
+          }
         ]
       },
       "rationale": "C20 sweep, 2026-12-09: the run writes \"Antiguo Consejo\" 27 times; core has no term row.",
@@ -22419,6 +22831,1658 @@
       "decision_refs": [
         "DEC-0769"
       ],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-shardstar.weapon",
+      "english": {
+        "canonical": "Dire Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Dire Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella horrenda de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella horrenda de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A dire grade of the throwing star: the grade sits inside core's name \"Estrella de esquirlas\", as core's own \"Estrella cruel de esquirlas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-sparkstar.weapon",
+      "english": {
+        "canonical": "Dire Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Dire Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella horrenda de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella horrenda de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A dire grade of the throwing star: the grade sits inside core's name \"Estrella de rayos\", as core's own \"Estrella cruel de rayos\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "dire-viperstar.weapon",
+      "english": {
+        "canonical": "Dire Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Dire Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella horrenda de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Dire Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella horrenda de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A dire grade of the throwing star: the grade sits inside core's name \"Estrella de víbora\", as core's own \"Estrella cruel de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bleak-shardstar.weapon",
+      "english": {
+        "canonical": "Bleak Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Bleak Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella sombría de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bleak Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella sombría de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A bleak grade of the throwing star: the grade sits inside core's name \"Estrella de esquirlas\", as core's own \"Estrella cruel de esquirlas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bleak-sparkstar.weapon",
+      "english": {
+        "canonical": "Bleak Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Bleak Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella sombría de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bleak Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella sombría de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A bleak grade of the throwing star: the grade sits inside core's name \"Estrella de rayos\", as core's own \"Estrella cruel de rayos\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "bleak-viperstar.weapon",
+      "english": {
+        "canonical": "Bleak Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Bleak Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella sombría de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Bleak Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella sombría de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A bleak grade of the throwing star: the grade sits inside core's name \"Estrella de víbora\", as core's own \"Estrella cruel de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fierce-shardstar.weapon",
+      "english": {
+        "canonical": "Fierce Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Fierce Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella feroz de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fierce Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella feroz de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A fierce grade of the throwing star: the grade sits inside core's name \"Estrella de esquirlas\", as core's own \"Estrella cruel de esquirlas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fierce-sparkstar.weapon",
+      "english": {
+        "canonical": "Fierce Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Fierce Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella feroz de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fierce Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella feroz de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A fierce grade of the throwing star: the grade sits inside core's name \"Estrella de rayos\", as core's own \"Estrella cruel de rayos\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fierce-viperstar.weapon",
+      "english": {
+        "canonical": "Fierce Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Fierce Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella feroz de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fierce Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella feroz de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A fierce grade of the throwing star: the grade sits inside core's name \"Estrella de víbora\", as core's own \"Estrella cruel de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grim-shardstar.weapon",
+      "english": {
+        "canonical": "Grim Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Grim Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella siniestra de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grim Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella siniestra de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A grim grade of the throwing star: the grade sits inside core's name \"Estrella de esquirlas\", as core's own \"Estrella cruel de esquirlas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grim-sparkstar.weapon",
+      "english": {
+        "canonical": "Grim Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Grim Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella siniestra de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grim Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella siniestra de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A grim grade of the throwing star: the grade sits inside core's name \"Estrella de rayos\", as core's own \"Estrella cruel de rayos\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grim-viperstar.weapon",
+      "english": {
+        "canonical": "Grim Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Grim Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella siniestra de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grim Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella siniestra de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A grim grade of the throwing star: the grade sits inside core's name \"Estrella de víbora\", as core's own \"Estrella cruel de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "intense-shardstar.weapon",
+      "english": {
+        "canonical": "Intense Shardstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Intense Shardstar."
+      },
+      "spanish": {
+        "preferred": "Estrella intensa de esquirlas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Intense Shardstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella intensa de esquirlas"
+        ],
+        "narrows": [
+          {
+            "term_id": "shardstar.weapon",
+            "reason": "the full name holds shardstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "An intense grade of the throwing star: the grade sits inside core's name \"Estrella de esquirlas\", as core's own \"Estrella cruel de esquirlas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "intense-sparkstar.weapon",
+      "english": {
+        "canonical": "Intense Sparkstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Intense Sparkstar."
+      },
+      "spanish": {
+        "preferred": "Estrella intensa de rayos",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Intense Sparkstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella intensa de rayos"
+        ],
+        "narrows": [
+          {
+            "term_id": "sparkstar.weapon",
+            "reason": "the full name holds sparkstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "An intense grade of the throwing star: the grade sits inside core's name \"Estrella de rayos\", as core's own \"Estrella cruel de rayos\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "intense-viperstar.weapon",
+      "english": {
+        "canonical": "Intense Viperstar",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Intense Viperstar."
+      },
+      "spanish": {
+        "preferred": "Estrella intensa de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Intense Viperstar"
+        ],
+        "forward_spanish_forms": [
+          "Estrella intensa de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperstar.weapon",
+            "reason": "the full name holds viperstar.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "An intense grade of the throwing star: the grade sits inside core's name \"Estrella de víbora\", as core's own \"Estrella cruel de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ebony-arrow-of-wasting-shard.weapon",
+      "english": {
+        "canonical": "Ebony Arrow of Wasting Shard",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Ebony Arrow of Wasting Shard."
+      },
+      "spanish": {
+        "preferred": "Flecha de ébano de esquirla devastadora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ebony Arrow of Wasting Shard"
+        ],
+        "forward_spanish_forms": [
+          "Flecha de ébano de esquirla devastadora"
+        ],
+        "narrows": [
+          {
+            "term_id": "arrow-of-wasting-shard.weapon",
+            "reason": "the full name holds arrow-of-wasting-shard.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The material \"de ébano\" sits inside core's name, as Spanish puts the material before the enchantment.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "ebony-arrow-of-wasting-spark.weapon",
+      "english": {
+        "canonical": "Ebony Arrow of Wasting Spark",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Ebony Arrow of Wasting Spark."
+      },
+      "spanish": {
+        "preferred": "Flecha de ébano de rayo devastador",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ebony Arrow of Wasting Spark"
+        ],
+        "forward_spanish_forms": [
+          "Flecha de ébano de rayo devastador"
+        ],
+        "narrows": [
+          {
+            "term_id": "arrow-of-wasting-spark.weapon",
+            "reason": "the full name holds arrow-of-wasting-spark.weapon's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The material \"de ébano\" sits inside core's name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "extravagant-colovian-fur-helm.armor",
+      "english": {
+        "canonical": "Extravagant Colovian Fur Helm",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Armor name Extravagant Colovian Fur Helm."
+      },
+      "spanish": {
+        "preferred": "Casco extravagante de piel coloviana",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Extravagant Colovian Fur Helm"
+        ],
+        "forward_spanish_forms": [
+          "Casco extravagante de piel coloviana"
+        ],
+        "narrows": [
+          {
+            "term_id": "colovian-fur-helm.legacy",
+            "reason": "the full name holds colovian-fur-helm.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The adjective follows the head noun, inside core's \"Casco de piel coloviana\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "spoiled-potion-of-protection.potion",
+      "english": {
+        "canonical": "Spoiled Potion of Protection",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Alchemy name Spoiled Potion of Protection."
+      },
+      "spanish": {
+        "preferred": "Poción podrida de protección",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Spoiled Potion of Protection"
+        ],
+        "forward_spanish_forms": [
+          "Poción podrida de protección"
+        ],
+        "narrows": [
+          {
+            "term_id": "protection.potion",
+            "reason": "the full name holds protection.potion's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The spoilage adjective follows the head noun, inside \"Poción de protección\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "large-wooden-door.door",
+      "english": {
+        "canonical": "Large Wooden Door",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Door name Large Wooden Door."
+      },
+      "spanish": {
+        "preferred": "Puerta grande de madera",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Large Wooden Door"
+        ],
+        "forward_spanish_forms": [
+          "Puerta grande de madera"
+        ],
+        "narrows": [
+          {
+            "term_id": "wooden-door.legacy",
+            "reason": "the full name holds wooden-door.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The size adjective follows the head noun, inside core's \"Puerta de madera\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wild-flamebolt.weapon",
+      "english": {
+        "canonical": "Wild Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Wild Flamebolt."
+      },
+      "spanish": {
+        "preferred": "Virote desatado de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wild Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote desatado de llamas"
+        ],
+        "narrows": [
+          {
+            "term_id": "flamebolt.legacy",
+            "reason": "the full name holds flamebolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's flamebolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de llamas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "wild-viperbolt.weapon",
+      "english": {
+        "canonical": "Wild Viperbolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Wild Viperbolt."
+      },
+      "spanish": {
+        "preferred": "Virote desatado de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Wild Viperbolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote desatado de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperbolt.legacy",
+            "reason": "the full name holds viperbolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's viperbolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fierce-flamebolt.weapon",
+      "english": {
+        "canonical": "Fierce Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Fierce Flamebolt."
+      },
+      "spanish": {
+        "preferred": "Virote feroz de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fierce Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote feroz de llamas"
+        ],
+        "narrows": [
+          {
+            "term_id": "flamebolt.legacy",
+            "reason": "the full name holds flamebolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's flamebolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de llamas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "fierce-viperbolt.weapon",
+      "english": {
+        "canonical": "Fierce Viperbolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Fierce Viperbolt."
+      },
+      "spanish": {
+        "preferred": "Virote feroz de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Fierce Viperbolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote feroz de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperbolt.legacy",
+            "reason": "the full name holds viperbolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's viperbolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grim-flamebolt.weapon",
+      "english": {
+        "canonical": "Grim Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Grim Flamebolt."
+      },
+      "spanish": {
+        "preferred": "Virote siniestro de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grim Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote siniestro de llamas"
+        ],
+        "narrows": [
+          {
+            "term_id": "flamebolt.legacy",
+            "reason": "the full name holds flamebolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's flamebolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de llamas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "grim-viperbolt.weapon",
+      "english": {
+        "canonical": "Grim Viperbolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Grim Viperbolt."
+      },
+      "spanish": {
+        "preferred": "Virote siniestro de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Grim Viperbolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote siniestro de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperbolt.legacy",
+            "reason": "the full name holds viperbolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's viperbolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "intense-flamebolt.weapon",
+      "english": {
+        "canonical": "Intense Flamebolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Intense Flamebolt."
+      },
+      "spanish": {
+        "preferred": "Virote intenso de llamas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Intense Flamebolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote intenso de llamas"
+        ],
+        "narrows": [
+          {
+            "term_id": "flamebolt.legacy",
+            "reason": "the full name holds flamebolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's flamebolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de llamas\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "intense-viperbolt.weapon",
+      "english": {
+        "canonical": "Intense Viperbolt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Intense Viperbolt."
+      },
+      "spanish": {
+        "preferred": "Virote intenso de víbora",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Intense Viperbolt"
+        ],
+        "forward_spanish_forms": [
+          "Virote intenso de víbora"
+        ],
+        "narrows": [
+          {
+            "term_id": "viperbolt.legacy",
+            "reason": "the full name holds viperbolt.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A crossbow bolt, not the spell: core's viperbolt.legacy mixes the spell (\"Llamarada\"/\"Rayo de víbora\") with the bolt, so each graded bolt gets its full name, as core's \"Virote horrendo de víbora\" does.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "skins-of-the-poison-ward.spell",
+      "english": {
+        "canonical": "Skins of the Poison Ward",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Spell name Skins of the Poison Ward."
+      },
+      "spanish": {
+        "preferred": "Pieles del amparo antiveneno",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Skins of the Poison Ward"
+        ],
+        "forward_spanish_forms": [
+          "Pieles del amparo antiveneno"
+        ],
+        "narrows": [
+          {
+            "term_id": "poison.legacy",
+            "reason": "the full name holds poison.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The Poison of a ward against poison reads \"antiveneno\"; full name to full name.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "candle-snuffer.object",
+      "english": {
+        "canonical": "Candle Snuffer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The MiscItem name Candle Snuffer."
+      },
+      "spanish": {
+        "preferred": "Apagavelas",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Candle Snuffer"
+        ],
+        "forward_spanish_forms": [
+          "Apagavelas"
+        ],
+        "narrows": [
+          {
+            "term_id": "candle.legacy",
+            "reason": "the full name holds candle.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The tool's one-word Spanish name holds the candle in \"-velas\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "nacre-glass-bowl.tableware",
+      "english": {
+        "canonical": "Nacre Glass Bowl",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The MiscItem name Nacre Glass Bowl."
+      },
+      "spanish": {
+        "preferred": "Cuenco de vidrio nacarado",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Nacre Glass Bowl"
+        ],
+        "forward_spanish_forms": [
+          "Cuenco de vidrio nacarado"
+        ],
+        "narrows": [
+          {
+            "term_id": "nacre.material",
+            "reason": "the full name holds nacre.material's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "nacre.material's own rationale: Nacre Glass is \"vidrio nacarado\", so the adjective replaces \"nácar\".",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "file-cabinet.container",
+      "english": {
+        "canonical": "File Cabinet",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Container name File Cabinet."
+      },
+      "spanish": {
+        "preferred": "Archivero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "File Cabinet"
+        ],
+        "forward_spanish_forms": [
+          "Archivero"
+        ],
+        "narrows": [
+          {
+            "term_id": "cabinet.object",
+            "reason": "the full name holds cabinet.object's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names table note: office furniture, \"archivero\", not a cupboard (alacena).",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "woad.plant",
+      "english": {
+        "canonical": "Woad Flower",
+        "aliases": [
+          "Woad Seeds"
+        ],
+        "inflections": [],
+        "sense": "The Container and Ingredient names Woad Flower and Woad Seeds."
+      },
+      "spanish": {
+        "preferred": "Flor de glasto",
+        "inflections": [
+          "Semillas de glasto"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Woad Flower",
+          "Woad Seeds"
+        ],
+        "forward_spanish_forms": [
+          "Flor de glasto",
+          "Semillas de glasto"
+        ],
+        "narrows": [
+          {
+            "term_id": "woad.spell",
+            "reason": "the full name holds woad.spell's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The plant is \"glasto\"; core's woad.spell is the war-paint spell \"Pintura de guerra\". One plant term with both names.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "vampire-head-fixer.armor",
+      "english": {
+        "canonical": "Vampire Head Fixer",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Armor name Vampire Head Fixer."
+      },
+      "spanish": {
+        "preferred": "Corrector de cabeza de vampiro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Vampire Head Fixer"
+        ],
+        "forward_spanish_forms": [
+          "Corrector de cabeza de vampiro"
+        ],
+        "narrows": [
+          {
+            "term_id": "fixer.legacy",
+            "reason": "the full name holds fixer.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names table note: a script helper helmet, not the EEC rank Gestor.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "snow-drake-s-pelt.armor",
+      "english": {
+        "canonical": "Snow Drake's Pelt",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Armor name Snow Drake's Pelt."
+      },
+      "spanish": {
+        "preferred": "Piel del dragón de las nieves",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Snow Drake's Pelt"
+        ],
+        "forward_spanish_forms": [
+          "Piel del dragón de las nieves"
+        ],
+        "narrows": [
+          {
+            "term_id": "drake.legacy",
+            "reason": "the full name holds drake.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names table note: the drake is a dragon, as TD's \"dragón marino\", not the coin Draque.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "metal-tongs.repair",
+      "english": {
+        "canonical": "Metal Tongs",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The RepairItem name Metal Tongs."
+      },
+      "spanish": {
+        "preferred": "Tenazas de metal",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Metal Tongs"
+        ],
+        "forward_spanish_forms": [
+          "Tenazas de metal"
+        ],
+        "narrows": [
+          {
+            "term_id": "tongs.object",
+            "reason": "the full name holds tongs.object's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Context read: a smith's RepairItem (35 uses), not the hookah coal tongs tongs.object names \"pinzas\"; tongs.object's rationale already says a smith's tongs want \"tenazas\", and core's Repair Prongs are \"Tenazas de reparación\". Settled, no owner call.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "inside-almalexia-s-tongs.book",
+      "english": {
+        "canonical": "Inside Almalexia's Tongs",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Book name Inside Almalexia's Tongs."
+      },
+      "spanish": {
+        "preferred": "Las Tong de Almalexia por dentro",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Inside Almalexia's Tongs"
+        ],
+        "forward_spanish_forms": [
+          "Las Tong de Almalexia por dentro"
+        ],
+        "narrows": [
+          {
+            "term_id": "tongs.object",
+            "reason": "the full name holds tongs.object's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Context read: the book is about Almalexia's honorable societies, the Morag and Camonna Tong kind, not the tool; \"Tong\" stays invariable as in \"Morag Tong\". Settled.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "tea-cake.ingredient",
+      "english": {
+        "canonical": "Ensis Tea Cake",
+        "aliases": [
+          "Assa Tea Cake"
+        ],
+        "inflections": [],
+        "sense": "The Ingredient names Ensis Tea Cake and Assa Tea Cake."
+      },
+      "spanish": {
+        "preferred": "Ladrillo de té ensis",
+        "inflections": [
+          "Ladrillo de té assa"
+        ],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Ensis Tea Cake",
+          "Assa Tea Cake"
+        ],
+        "forward_spanish_forms": [
+          "Ladrillo de té ensis",
+          "Ladrillo de té assa"
+        ],
+        "narrows": [
+          {
+            "term_id": "cake.food",
+            "reason": "the full name holds cake.food's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "T_Bk_TeaAndTheAltmerSUM: Altmer tea is boiled from tea bricks. Also fix cake.food's sense, which still lists \"the Altmer tea cakes\" as pastel.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "the-lantern-thief.book",
+      "english": {
+        "canonical": "The Lantern Thief",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Book name The Lantern Thief."
+      },
+      "spanish": {
+        "preferred": "El ladrón de faroles",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "The Lantern Thief"
+        ],
+        "forward_spanish_forms": [
+          "El ladrón de faroles"
+        ],
+        "narrows": [
+          {
+            "term_id": "lantern.legacy",
+            "reason": "the full name holds lantern.legacy's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The book title, full name to full name; the narrowing also covers the title line at the head of its text.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "scroll-of-qorwynn-s-mending.book",
+      "english": {
+        "canonical": "Scroll of Qorwynn's Mending",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Book name Scroll of Qorwynn's Mending."
+      },
+      "spanish": {
+        "preferred": "Pergamino: reparación de Qorwynn",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Scroll of Qorwynn's Mending"
+        ],
+        "forward_spanish_forms": [
+          "Pergamino: reparación de Qorwynn"
+        ],
+        "narrows": [
+          {
+            "term_id": "mending.healing",
+            "reason": "the full name holds mending.healing's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "Context read: mending.healing's own rationale says the scroll fortifies Armorer, the repair sense, which \"reparación\" names; \"sanación\" would be wrong. Settled.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "a-blacksmith-s-last-writ.book",
+      "english": {
+        "canonical": "A Blacksmith's Last Writ",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Book name A Blacksmith's Last Writ."
+      },
+      "spanish": {
+        "preferred": "Testamento de un herrero",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "A Blacksmith's Last Writ"
+        ],
+        "forward_spanish_forms": [
+          "Testamento de un herrero"
+        ],
+        "narrows": [
+          {
+            "term_id": "writ.concept",
+            "reason": "the full name holds writ.concept's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "The names table note: the writ is the smith's will (\"I... bequeath my knowledge\"), not an order.",
+      "provenance": "documented",
+      "rejected": [],
+      "decision_refs": [],
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],

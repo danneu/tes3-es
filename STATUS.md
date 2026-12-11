@@ -103,7 +103,7 @@ lines of those topics are translated. "pilgrimage" takes
 6398485168604393 ("access your accounts"), still English, marks
 `@tus cuentas#` with a `.top` row for TD's "tu cuenta" when translated.
 C14's names are done across the chain: TD's, Mainland's and Factions'
-(RUN-A430 to RUN-A437, RUN-A470, RUN-A471). TD's 44 `lint` names wait.
+(RUN-A430 to RUN-A437, RUN-A470, RUN-A471). TD's `lint` names are settled by narrow terms, save the bracer T_Imp_ColSteel1_BracerR_02 ("Brazal der."), which waits for the records batch with the rest of the lint residue.
 Narsis's Arch-Mage Ysadora is "archimaga" in her keys, cell and TD's
 headline; her lines follow. Almalexia's is a woman too: lines
 108225223843320129 and 8333139441512538 take "la archimaga"; the

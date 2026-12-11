@@ -125,6 +125,12 @@
         "forward_spanish_forms": [
           "bóveda",
           "bóvedas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bNecrom vaults\\b",
+            "reason": "Necrom's burial vaults are \"criptas\", not strongrooms"
+          }
         ]
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"bóveda\" by default, as TD's \"Vault Door\" (\"Puerta de bóveda\") binds. A name whose cell core or C15 names otherwise says why.",
@@ -170,7 +176,10 @@
         "forward_spanish_forms": [
           "finca",
           "fincas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"finca\", as core's Factor's Estate (\"Finca del Factor\").",
       "provenance": "documented",
@@ -193,9 +202,7 @@
       "english": {
         "canonical": "Farm",
         "aliases": [],
-        "inflections": [
-          "Farms"
-        ],
+        "inflections": [],
         "sense": "A farm in a name (Arthalen Farm Key)."
       },
       "spanish": {
@@ -209,13 +216,15 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Farm",
-          "Farms"
+          "Farm"
         ],
         "forward_spanish_forms": [
           "granja",
           "granjas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"granja\".",
       "provenance": "documented",
@@ -305,7 +314,10 @@
         "forward_spanish_forms": [
           "residencia",
           "residencias"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"residencia\".",
       "provenance": "documented",
@@ -319,19 +331,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "residence.place",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt-factions",
-          "type": "Book",
-          "id": "bk_yellowbook426",
-          "field": "text",
-          "topic": "",
-          "reason": "\"Gentleman of No Fixed Residence\" is a man's status, not a place's name: core's yellow book says \"sin domicilio fijo\"."
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [],
       "limitations": []
     },
@@ -405,7 +405,10 @@
         ],
         "forward_spanish_forms": [
           "embaucador"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "Owner's ruling 2026-11-30, after a Fable second opinion: \"del embaucador\", as TD's \"Escudo del embaucador\".",
       "provenance": "documented",
@@ -541,7 +544,10 @@
         "forward_spanish_forms": [
           "Coliseo",
           "coliseo"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "The project's arena is \"Coliseo\" (DEC-0296), as Vivec's and TD's \"Coliseo de Narsis: ¡lucha por la gloria!\". Owner's ruling 2026-11-30: \"Coliseo de Narsis\", \"Balanza de hierro del Coliseo\".",
       "provenance": "documented",
@@ -585,6 +591,12 @@
         ],
         "forward_spanish_forms": [
           "Ojo-Agudo"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bkeen-eyed\\b",
+            "reason": "lowercase keen-eyed is the adjective, \"perspicaz\", not the byname"
+          }
         ]
       },
       "rationale": "Owner's ruling 2026-12-01, after a Fable second opinion: hyphenated as the English, the shape of core's \"Eydis Ojo-de-Fuego\".",
@@ -861,7 +873,10 @@
           "salones",
           "pabellón",
           "pabellones"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion. Three senses, each settled: \"Sala\" for an institution, as core's \"Sala de Sastres y Tintoreros\"; \"Salón\" for a room, as DEC-0631; \"Pabellón\" for a garrison named for an animal, as core's \"Pabellón del Carcayú\". Pick by the sense, never by chance.",
       "provenance": "documented",
@@ -888,50 +903,6 @@
           "field": "name",
           "topic": "",
           "reason": "A slave's personal name (Npc TR_m3_Hall), not the hall.place word."
-        },
-        {
-          "term_id": "hall.place",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "10054298409288534",
-          "field": "text",
-          "topic": "camas",
-          "reason": "\"the hall\" is the corridor (\"pasillo\"), not a place named Hall (RUN-A439)"
-        },
-        {
-          "term_id": "hall.place",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "17613813112120961",
-          "field": "text",
-          "topic": "camas",
-          "reason": "\"the hall\" is the corridor (\"pasillo\"), not a place named Hall (RUN-A439)"
-        },
-        {
-          "term_id": "hall.place",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "17628320312109923155",
-          "field": "text",
-          "topic": "camas",
-          "reason": "\"the hall\" is the corridor (\"pasillo\"), not a place named Hall (RUN-A439)"
-        },
-        {
-          "term_id": "hall.place",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "281046539184039080",
-          "field": "text",
-          "topic": "camas",
-          "reason": "\"the hall\" is the corridor (\"pasillo\"), not a place named Hall (RUN-A439)"
         }
       ],
       "legacy_notes": [],
@@ -974,7 +945,10 @@
           "fosos",
           "fosa",
           "fosas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion. The split is deliberate: \"Foso\" for an arena's pit, as \"Narsis, Coliseo: Foso\"; \"Fosa\" for a waste pit, as \"Fosa de Desechos\". Two senses, two words.",
       "provenance": "documented",
@@ -1071,7 +1045,10 @@
         ],
         "forward_spanish_forms": [
           "casa de moneda"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: \"Casa de Moneda\", the word every dialect knows (\"Bóvedas de la Casa de Moneda\").",
       "provenance": "documented",
@@ -1292,7 +1269,10 @@
         ],
         "forward_spanish_forms": [
           "profundidades"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
       "provenance": "documented",
@@ -1328,6 +1308,12 @@
         ],
         "forward_spanish_forms": [
           "muelles"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:ship|boat|vessel) that docks\\b",
+            "reason": "the verb (a ship that docks) takes atracar"
+          }
         ]
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word, apart from Harbor \"Puerto\" and Waterfront \"Malecón\".",
@@ -1362,6 +1348,12 @@
         ],
         "forward_spanish_forms": [
           "malecón"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bwaterfront\\b",
+            "reason": "a lowercase waterfront is any town's shore, not Narsis's Waterfront district"
+          }
         ]
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: apart from Harbor \"Puerto\" and Docks \"Muelles\".",
@@ -1396,7 +1388,10 @@
         ],
         "forward_spanish_forms": [
           "puerto"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: shares \"Puerto\" with Port (\"Puerto Telvannis\"), which harms nothing.",
       "provenance": "documented",
@@ -1604,7 +1599,10 @@
         ],
         "forward_spanish_forms": [
           "santuario"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: shares the word with Shrine; the cell is a room of worship.",
       "provenance": "documented",
@@ -1638,6 +1636,12 @@
         ],
         "forward_spanish_forms": [
           "teatro"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\btheater (?:props|company)\\b",
+            "reason": "theater props are \"utilería\" and a theater company a \"compañía\""
+          }
         ]
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: as Mainland's \"Cartelera del teatro\".",
@@ -1672,7 +1676,10 @@
         ],
         "forward_spanish_forms": [
           "encrucijada"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the plain Spanish word (DEC-0031).",
       "provenance": "documented",
@@ -1780,6 +1787,12 @@
         ],
         "forward_spanish_forms": [
           "meseta"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "'mesa\\.?'",
+            "reason": "the quoted local word is kept as said, for the joke that follows"
+          }
         ]
       },
       "rationale": "C15 pilot (RUN-A435), owner's rulings 2026-12-01 after a Fable second opinion: the Spanish landform word; \"mesa\" reads as a table.",
@@ -1883,7 +1896,10 @@
         ],
         "forward_spanish_forms": [
           "alojamiento"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 rest (RUN-A436), settled from Fable's second opinion 2026-12-01: five of the seven cells already said \"Alojamiento\"; one word for one English word.",
       "provenance": "documented",
@@ -1915,7 +1931,9 @@
       },
       "spanish": {
         "preferred": "hospedaje",
-        "inflections": [],
+        "inflections": [
+          "hospedajes"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -1925,7 +1943,8 @@
           "Lodgings"
         ],
         "forward_spanish_forms": [
-          "hospedaje"
+          "hospedaje",
+          "hospedajes"
         ]
       },
       "rationale": "C15 rest (RUN-A436), settled from Fable's second opinion 2026-12-01: \"Alojamiento\" is Housing and \"Alojamientos\" Accommodations, so Lodgings takes its own word; the caretaker serves food there, which suits \"hospedaje\".",
@@ -1968,7 +1987,10 @@
         "forward_spanish_forms": [
           "albergue",
           "albergues"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 rest (RUN-A436): the five Lodge cells agree on \"Albergue\".",
       "provenance": "documented",
@@ -2051,7 +2073,10 @@
           "pasadizo",
           "pasadizos",
           "tránsito"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 rest (RUN-A436), settled from Fable's second opinion 2026-12-01: the run's Passage cells say \"Pasadizo\", as core's \"Profundo Pasadizo Mineral\"; \"Pasaje\" is Passageway and Pathway. Veloth's Passage, a journey, is \"Tránsito\".",
       "provenance": "documented",
@@ -2123,9 +2148,7 @@
       "english": {
         "canonical": "Hangout",
         "aliases": [],
-        "inflections": [
-          "Hangouts"
-        ],
+        "inflections": [],
         "sense": "A person's haunt in a place name (Othmura, Muck-Raker's Hangout)."
       },
       "spanish": {
@@ -2139,13 +2162,15 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Hangout",
-          "Hangouts"
+          "Hangout"
         ],
         "forward_spanish_forms": [
           "rincón",
           "rincones"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 rest (RUN-A436): both Hangout cells agree.",
       "provenance": "documented",
@@ -2192,7 +2217,10 @@
           "desamparados",
           "desamparadas",
           "repudiado"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 rest (RUN-A436), owner's rulings 2026-12-01 after a Fable second opinion: one word for Forsaken, agreeing in gender. \"Abandonado\" is Abandoned and core's \"Naufragio Abandonado\". Forsaken Shipwreck keeps \"Naufragio Repudiado\", the owner's noted exception (2026-12-01): core's Derelict Shipwreck already shows \"Naufragio Desamparado\".",
       "provenance": "documented",
@@ -2237,6 +2265,12 @@
         "forward_spanish_forms": [
           "colmena",
           "colmenas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bhive of\\b",
+            "reason": "the figure \"a hive of banditry\" is \"hervidero\""
+          }
         ]
       },
       "rationale": "C15 rest (RUN-A436): the Hive cells agree on \"Colmena\".",
@@ -2300,7 +2334,8 @@
       "spanish": {
         "preferred": "herrería",
         "inflections": [
-          "herrerías"
+          "herrerías",
+          "fraguas"
         ],
         "alternatives": [
           {
@@ -2319,7 +2354,8 @@
         "forward_spanish_forms": [
           "herrería",
           "herrerías",
-          "fragua"
+          "fragua",
+          "fraguas"
         ]
       },
       "rationale": "C15 rest (RUN-A436): the Smithy cells say \"Herrería\"; Necrom's Bonewalker Smithies are a forge (\"Fragua de Andahuesos\"), as their book.",
@@ -2412,9 +2448,7 @@
       "english": {
         "canonical": "Factory",
         "aliases": [],
-        "inflections": [
-          "Factories"
-        ],
+        "inflections": [],
         "sense": "A Dwemer factory in a place name (Bthangthamuzand, Factory)."
       },
       "spanish": {
@@ -2428,13 +2462,15 @@
       "matching": {
         "policy": "legacy-v1",
         "forward_english_forms": [
-          "Factory",
-          "Factories"
+          "Factory"
         ],
         "forward_spanish_forms": [
           "fábrica",
           "fábricas"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only."
+        }
       },
       "rationale": "C15 rest (RUN-A436): both Factory cells agree.",
       "provenance": "documented",
@@ -3140,6 +3176,12 @@
         ],
         "forward_spanish_forms": [
           "Guardia del Río"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bCanyon and River Watch\\b",
+            "reason": "the shared noun reads \"la Guardia del Cañón y la del Río\""
+          }
         ]
       },
       "rationale": "Owner, 2026-12-01 (C16), after a Fable second opinion: as \"Guardia del Cañón\".",
@@ -3435,7 +3477,6 @@
           "guar cart"
         ],
         "inflections": [
-          "guar carriages",
           "guar carts"
         ],
         "sense": "The guar-drawn passenger cart TR's caravaners drive between towns, the mainland's travel service."
@@ -3453,7 +3494,6 @@
         "forward_english_forms": [
           "guar carriage",
           "guar cart",
-          "guar carriages",
           "guar carts"
         ],
         "forward_spanish_forms": [
@@ -3469,6 +3509,46 @@
           "reason": "a carriage is a sprung coach for people of rank; the owner chose carreta"
         }
       ],
+      "decision_refs": [],
+      "reservations": [],
+      "replacements": [],
+      "retired_replacements": [],
+      "exceptions": [],
+      "legacy_notes": [],
+      "limitations": []
+    },
+    {
+      "id": "gurd-s-mineral-grinder.object",
+      "english": {
+        "canonical": "Gurd's Mineral Grinder",
+        "aliases": [],
+        "inflections": [],
+        "sense": "The Weapon name Gurd's Mineral Grinder."
+      },
+      "spanish": {
+        "preferred": "Trituradora de minerales de Gurd",
+        "inflections": [],
+        "alternatives": [],
+        "unclassified": []
+      },
+      "matching": {
+        "policy": "legacy-v1",
+        "forward_english_forms": [
+          "Gurd's Mineral Grinder"
+        ],
+        "forward_spanish_forms": [
+          "Trituradora de minerales de Gurd"
+        ],
+        "narrows": [
+          {
+            "term_id": "grinder.object",
+            "reason": "the full name holds grinder.object's form, here part of another name."
+          }
+        ]
+      },
+      "rationale": "A prototype mining tool (topic \"seize the Fortuna\"), \"trituradora de minerales\", not the kitchen molinillo grinder.object names.",
+      "provenance": "documented",
+      "rejected": [],
       "decision_refs": [],
       "reservations": [],
       "replacements": [],

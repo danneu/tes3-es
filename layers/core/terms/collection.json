@@ -376,6 +376,18 @@
           "Asesinos",
           "Asesina",
           "Asesinas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? assassin\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\battempted assassin\\b",
+            "reason": "the attempted assassin of the quest is its topic \"autor del atentado\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Assassin is asesino (DEC-0189); the Class name is \"Asesino a sueldo\".",
@@ -526,6 +538,13 @@
         "forward_spanish_forms": [
           "Barril",
           "Barriles"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bbarrel around\\b|\\bbottom of the barrel\\b",
+            "reason": "the verb \"barrel around\" and the idiom \"bottom of the barrel\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Barril is the plain word, one head noun on every barrel (DEC-0016).",
@@ -714,6 +733,13 @@
           "Campana",
           "Campanas",
           "Campanero"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\brings? a bell\\b|\\bbell tower\\b",
+            "reason": "the idiom \"ring a bell\" (sonar) and a bell tower, \"campanario\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Consistent across the Activator bells; \"Bell Hammer\" is Martillo campanero.",
@@ -766,6 +792,13 @@
           "Cinto",
           "Cinturones",
           "Cintos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:under|on) (?:your|his|her|my|their) belt\\b",
+            "reason": "the idioms \"under your belt\" and \"a notch on your belt\", \"en tu haber\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Cinturón in names and prose. \"Cinto\" survives only in the Sanguine belt quest lines and journals, which still say it; it is not a prose synonym.",
@@ -830,6 +863,13 @@
         ],
         "forward_spanish_forms": [
           "Frenesí"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bberserk\\b",
+            "reason": "lowercase berserk is the adjective (go berserk) or the warrior, not the spell",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "The Orc power (Spell:orc_beserk); upstream Frenético was an adjective.",
@@ -1173,6 +1213,13 @@
           "Rayos",
           "Rollo",
           "Rollos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:to|and) bolt\\b",
+            "reason": "the verb bolt (flee)",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Crossbow ammunition; upstream Saeta is an arrow. Variants: a Spell or enchanted ring named \"-bolt\" is Rayo, and the MiscItem \"Bolt of Cloth\" is Rollo. DEC-0016.",
@@ -1479,7 +1526,10 @@
       },
       "spanish": {
         "preferred": "Botella",
-        "inflections": [],
+        "inflections": [
+          "frasco",
+          "frascos"
+        ],
         "alternatives": [],
         "unclassified": [
           "Botellas"
@@ -1492,7 +1542,9 @@
         ],
         "forward_spanish_forms": [
           "Botella",
-          "Botellas"
+          "Botellas",
+          "frasco",
+          "frascos"
         ]
       },
       "rationale": "Botella is the plain word, one head noun on every bottle (DEC-0016).",
@@ -1541,6 +1593,11 @@
           {
             "pattern": "(?i)\\bbowl of the mine\\b",
             "reason": "the bowl of the mine, a landform, not the Cuenco vessel."
+          },
+          {
+            "pattern": "(?i)\\bbowl[- ]shaped\\b|\\bdust bowl\\b",
+            "reason": "a bowl-shaped hollow, \"hondonada\", and a dust bowl",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -1682,6 +1739,13 @@
         "forward_spanish_forms": [
           "Cubo",
           "Cubos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bkick(?:ed|s)? the bucket\\b",
+            "reason": "the idiom \"kick the bucket\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Cubo is understood everywhere; balde is regional.",
@@ -1815,6 +1879,13 @@
           "Velas",
           "Candil",
           "Candiles"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bhold a candle\\b",
+            "reason": "the idiom \"cannot hold a candle to\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Vela is a candle; the holder is Candelabro, and an oil lamp in prose is a candil.",
@@ -1899,6 +1970,13 @@
           "Capitán",
           "Capitanes",
           "Capitana"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bdeputy captain\\b|\\bcaptain's log\\b",
+            "reason": "a Deputy Captain is a \"subcapitán\" and a Captain's Log a \"cuaderno de bitácora\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Rank title before a name: Capitán Carius.",
@@ -1926,7 +2004,9 @@
       },
       "spanish": {
         "preferred": "Puerta de celda",
-        "inflections": [],
+        "inflections": [
+          "puerta de la celda"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -1936,7 +2016,8 @@
           "Cell Door"
         ],
         "forward_spanish_forms": [
-          "Puerta de celda"
+          "Puerta de celda",
+          "puerta de la celda"
         ]
       },
       "rationale": "Generic, not \"de la Celda\".",
@@ -2116,7 +2197,10 @@
       },
       "spanish": {
         "preferred": "Capellán",
-        "inflections": [],
+        "inflections": [
+          "Capellana",
+          "Capellanas"
+        ],
         "alternatives": [],
         "unclassified": [
           "Capellanes"
@@ -2129,7 +2213,9 @@
         ],
         "forward_spanish_forms": [
           "Capellán",
-          "Capellanes"
+          "Capellanes",
+          "Capellana",
+          "Capellanas"
         ]
       },
       "rationale": "Imperial Cult title: Capellán Ogrul at Fuerte Darius.",
@@ -2255,6 +2341,13 @@
           "Cofres",
           "Pecho",
           "Peto"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bclose to the chest\\b|\\bwar chest\\b",
+            "reason": "the idiom \"close to the chest\" and a war chest (funds)",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Cofre over Baúl/Arcón (DEC-0016); Cómoda = drawers, Pecho = the body sense, Peto = the Armor \"Chest of Fire\".",
@@ -2546,6 +2639,13 @@
           "Funcionario",
           "Funcionarios",
           "Funcionaria"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bvault clerk\\b",
+            "reason": "the vault clerk of a counting house is its \"encargado de la bóveda\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Census and Excise rank 3 and East Empire Company rank 2, DEC-0072; the rank label only, replacing \"Funcionario\" and \"Escribano\". Prose keeps escribano/funcionario for the plain office clerk (the Scotti books, the Hlaalu treasury, Sarnir el Funcionario).",
@@ -2649,6 +2749,18 @@
         "forward_spanish_forms": [
           "Armario",
           "Armarios"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bskeletons [^.]*closet\\b",
+            "reason": "the idiom \"skeletons in the closet\", \"trapos sucios\"",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bsmall closet\\b",
+            "reason": "the archaic closet, a small room, \"cuarto\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Armario is a closet or wardrobe, one head noun on every closet (DEC-0016).",
@@ -2730,6 +2842,13 @@
           "Garrote",
           "Garrotes",
           "Club"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\blittle club\\b",
+            "reason": "a social club, \"clubcito\", not the weapon",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Porra and Palo dropped. The Club variant is the Ald-ruhn Council Club, a society, not a weapon.",
@@ -3314,7 +3433,9 @@
       },
       "spanish": {
         "preferred": "Acechador corprus",
-        "inflections": [],
+        "inflections": [
+          "Acechadora corprus"
+        ],
         "alternatives": [],
         "unclassified": [
           "Acechadores corprus"
@@ -3327,7 +3448,8 @@
         ],
         "forward_spanish_forms": [
           "Acechador corprus",
-          "Acechadores corprus"
+          "Acechadores corprus",
+          "Acechadora corprus"
         ]
       },
       "rationale": "Corprus is an adjective here and stays lower case.",
@@ -3595,6 +3717,13 @@
         "forward_spanish_forms": [
           "Taza",
           "Copa"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bcup of a flower\\b|\\band cup\\.",
+            "reason": "the cup of a flower is its \"cáliz\", and an armor cup the groin \"protector\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Copa kept for Silverware Cup; Goblet is Cáliz, Mug is Jarra.",
@@ -4103,6 +4232,13 @@
         "forward_spanish_forms": [
           "Contrabandista muerto",
           "Contrabandista muerta"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bbody of a dead smuggler\\b",
+            "reason": "\"the body of a dead smuggler\" reads \"el cadáver de un contrabandista\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Sentence case since DEC-0155; the record with the FEMALE flag says 'Contrabandista muerta', accepted beside the masculine (DEC-0159).",
@@ -4154,6 +4290,11 @@
           {
             "pattern": "(?i)\\bdeputy marshal\\b",
             "reason": "\"Deputy Marshal\" of the Buoyant Armigers, a compound office, not the East Empire Company rank."
+          },
+          {
+            "pattern": "(?i)\\bdeputy captain\\b|\\bdeputy\\b(?! marshal)",
+            "reason": "a deputy outside the East Empire Company rank is a second in command, \"segundo\" or \"lugarteniente\"",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -4203,6 +4344,13 @@
         "forward_spanish_forms": [
           "Escritorio",
           "Escritorios"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:reception|front) desk\\b|\\bran her desk\\b",
+            "reason": "a front desk is \"la recepción\"; \"ran her desk\" is her post",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Escritorio is a desk, one head noun on every desk (DEC-0016).",
@@ -4253,6 +4401,11 @@
           {
             "pattern": "(?i)\\bdiamond pattern\\b",
             "reason": "\"diamond pattern\" is the rhombus print, \"estampado de rombos\", not the gem."
+          },
+          {
+            "pattern": "(?i)\\bdiamond(?= with four| above| spokes)|\\bshape of a diamond\\b",
+            "reason": "the heraldic diamond shape, \"rombo\"",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -4361,6 +4514,11 @@
           {
             "pattern": "(?i)\\bdrake for drake\\b",
             "reason": "the idiom \"pound for pound and drake for drake\", not the coin Draque."
+          },
+          {
+            "pattern": "\\bdrake\\b|Sea-Drake|MOON DRAKE",
+            "reason": "the dragon (lowercase drake, the Sea-Drake) and the Moon Drake cipher, not the coin",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -5168,6 +5326,13 @@
           "buscas",
           "buscabestias",
           "buscallamas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bthe finder\\b|\\bfinder's fee\\b",
+            "reason": "the one who found something, and a finder's fee (comisión), not the tracker",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Blades rank 4, DEC-0072; \"inspector\" is the Census and Excise rank 9. The rank label only: a finder of things is a buscador (\"Busca-Bestias\", \"buen buscador\").",
@@ -5540,7 +5705,9 @@
       },
       "spanish": {
         "preferred": "Asesinato vil",
-        "inflections": [],
+        "inflections": [
+          "vil asesinato"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -5550,7 +5717,8 @@
           "Foul Murder"
         ],
         "forward_spanish_forms": [
-          "Asesinato vil"
+          "Asesinato vil",
+          "vil asesinato"
         ]
       },
       "rationale": "The murder of Nerevar as the Ashlanders name it; \"sucio asesinato\" fronted a descriptive adjective",
@@ -5860,6 +6028,13 @@
         ],
         "forward_spanish_forms": [
           "Portal"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bgateway\\b",
+            "reason": "lowercase gateway is the common noun (a region's gateway), not the Sadrith Mora inn",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "The Sadrith Mora inn, its haunt and its topics. Prose \"portal\" elsewhere (a Bloodmoon maze gate, the gates to Sovngarde and Mournhold, a Skull Crusher legend) links the inn's topic once the player knows it; accepted, since the old id was no common word either.",
@@ -6004,6 +6179,11 @@
           {
             "pattern": "(?i)\\bglass of wine\\b",
             "reason": "\"a glass of wine\", the drinking glass (copa), not the vidrio material."
+          },
+          {
+            "pattern": "(?i)\\b(?:a|one|little|raise a) glass\\b|\\bglass-faced\\b",
+            "reason": "a glass of a drink, \"copa\" or \"vaso\", and the figure \"glass-faced\"",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -6108,7 +6288,9 @@
       },
       "spanish": {
         "preferred": "Dios-rey",
-        "inflections": [],
+        "inflections": [
+          "diosa-reina"
+        ],
         "alternatives": [],
         "unclassified": [
           "Dioses-reyes"
@@ -6121,7 +6303,8 @@
         ],
         "forward_spanish_forms": [
           "Dios-rey",
-          "Dioses-reyes"
+          "Dioses-reyes",
+          "diosa-reina"
         ]
       },
       "rationale": "The Tribunal as god-kings: \"dioses-reyes\" in prose, never \"reyes-dioses\" (the English puts god first).",
@@ -6257,6 +6440,13 @@
         "forward_spanish_forms": [
           "Gondolero",
           "Gondolera"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? gondolier\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Vivec gondolier gear; the word already appears in the dialogue. Feminine; the Vivec fisherwoman line uses it.",
@@ -6422,6 +6612,13 @@
         ],
         "forward_spanish_forms": [
           "Gruñe"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bgrowl\\b",
+            "reason": "lowercase growl is the sound or the verb, not the spell",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "A stage direction (DEC-0538(3)): a growl no transcription confirms is bracketed, \"[Gruñe]\"; a heard one is spelled as its sound.",
@@ -6792,6 +6989,13 @@
         "forward_spanish_forms": [
           "Casco",
           "Cascos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bat the (?:world's )?helm\\b|\\bworld's helm\\b|\\b(?:to|momentarily) helm\\b",
+            "reason": "a ship's helm, \"timón\", and the verb",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Majority in names and prose, and the same length as Yelmo; the game's Helm/Helmet split is editorial, not a distinction.",
@@ -6893,7 +7097,9 @@
       },
       "spanish": {
         "preferred": "Pastor",
-        "inflections": [],
+        "inflections": [
+          "pastores"
+        ],
         "alternatives": [],
         "unclassified": [
           "Pastora"
@@ -6906,7 +7112,15 @@
         ],
         "forward_spanish_forms": [
           "Pastor",
-          "Pastora"
+          "Pastora",
+          "pastores"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? herder\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Herder's Belt and Herder's Crook; Pastor is the corpus word. Feminine for the guar herder who is a woman.",
@@ -6961,6 +7175,11 @@
           {
             "pattern": "(?i)\\b(?:to|he|they|them|you|can|can't|cannot|must|will|may|not|nor|still|always|longer|gotta|people --) hide\\b|\\band hide,|\\bhide(?:-out| out| behind)\\b",
             "reason": "hide the verb (esconderse, ocultar): after a modal, \"to\" or a subject, or before \"out\" or \"behind\"; not the Hide spell or the animal-skin Piel (DEC-0214)."
+          },
+          {
+            "pattern": "(?i)(?<!\\ba )(?<!\\bthe )(?<!\\bof )(?<!\\bnetch )(?<!\\bguar )\\bhide\\b(?!s)",
+            "reason": "the verb and \"save my hide\" (pellejo); a hide of an animal follows an article",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -7422,7 +7641,9 @@
       },
       "spanish": {
         "preferred": "Factura",
-        "inflections": [],
+        "inflections": [
+          "facturas"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -7432,7 +7653,8 @@
           "Invoice"
         ],
         "forward_spanish_forms": [
-          "Factura"
+          "Factura",
+          "facturas"
         ]
       },
       "rationale": "An invoice is a bill; an albarán is a delivery note.",
@@ -7573,7 +7795,11 @@
       },
       "spanish": {
         "preferred": "Custodio",
-        "inflections": [],
+        "inflections": [
+          "farero",
+          "farera",
+          "fareros"
+        ],
         "alternatives": [],
         "unclassified": [
           "Custodios",
@@ -7602,7 +7828,17 @@
           "guardianas",
           "tendero",
           "tenderos",
-          "tendera"
+          "tendera",
+          "farero",
+          "farera",
+          "fareros"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:record[- ]?|tavern|guar|punavit|book|shop) ?keepers?\\b|\\bKeeper of the Books\\b",
+            "reason": "a record keeper (archivista), tavern or guar keeper, not the rank",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Imperial Knights rank 5, DEC-0072; the rank label only, so it no longer collides with the Fighters Guild Guardian. The common noun keeps guardián (keeper of a shrine, of a gate) and tendero (shop-keeper); a lighthouse keeper is a \"farero\" (\"guardián del faro\" is a calque; owner, RUN-A453).",
@@ -8060,7 +8296,9 @@
       },
       "spanish": {
         "preferred": "Tullido corprus",
-        "inflections": [],
+        "inflections": [
+          "Tullidos corprus"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -8070,7 +8308,8 @@
           "Lame Corprus"
         ],
         "forward_spanish_forms": [
-          "Tullido corprus"
+          "Tullido corprus",
+          "Tullidos corprus"
         ]
       },
       "rationale": "English name has a stray trailing space.",
@@ -8488,7 +8727,11 @@
           "solariega",
           "feudal",
           "feudales"
-        ]
+        ],
+        "names_only": {
+          "reason": "prose uses the word in its common sense; the rule governs names only.",
+          "scope": "tamriel-data"
+        }
       },
       "rationale": "Ald-ruhn manors are Feudo, Mournhold's are Mansión; both are Cell names. The adjective covers \"Manor District\" -> Distrito Feudal.",
       "provenance": "documented",
@@ -8767,7 +9010,12 @@
       },
       "spanish": {
         "preferred": "Maestro",
-        "inflections": [],
+        "inflections": [
+          "domines",
+          "dominan",
+          "dominarás",
+          "domino"
+        ],
         "alternatives": [],
         "unclassified": [
           "Maestra",
@@ -8814,12 +9062,36 @@
           "domina",
           "dominio",
           "maestría",
-          "experto"
+          "experto",
+          "domines",
+          "dominan",
+          "dominarás",
+          "domino"
         ],
         "excluded_english": [
           {
             "pattern": "(?i)\\bmaster(?: files|/plugin)\\b",
             "reason": "a master file is the .esm a plugin depends on, the loader's word, not the Maestro title."
+          },
+          {
+            "pattern": "(?i)\\byoung master\\b",
+            "reason": "a household's young master is \"el señorito\"",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bmaster (?:bedroom|moons?|register|weights)\\b",
+            "reason": "master as \"main\": dormitorio principal, lunas mayores, registro general, pesas patrón",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bmaster of the (?:Elfmaid|Monastery|monastery)\\b|\\bthe master Aeyne\\b|\\bRedothril is the master\\b|\\b(?:dock|cattle|props) master\\b",
+            "reason": "a ship's master (capitana), a monastery's superior (superiora), a dock or props master (capitana de puerto, jefa de utilería)",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\bMaster of (?:Drink|the Kitchen|the Duke's Treasures)\\b",
+            "reason": "a castle's household office: jefe de bodega, jefa de cocina, custodio de los tesoros",
+            "scope": "tamriel-rebuilt"
           }
         ]
       },
@@ -9143,6 +9415,13 @@
           "Ama",
           "amante",
           "amantes"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\byoung mistress\\b",
+            "reason": "a young mistress of a house is \"la señorita\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Telvanni title: Maestra Therana; \"mistress\" as lover is amante. Palla in bookskill_enchant3 is \"mi amada\": a courtly beloved, where \"mi amante\" would suggest an affair.",
@@ -9486,6 +9765,13 @@
           "Novatas",
           "Novicia",
           "Novicias"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bnovice\\b",
+            "reason": "lowercase novice is a beginner, not the rank",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Novicio for religious ranks, Novato for secular guild ranks.",
@@ -9640,6 +9926,13 @@
           "ancianos",
           "abuelo",
           "persona mayor"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:her|his|my|your) old man\\b",
+            "reason": "\"her old man\" is her father",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Camonna Tong rank 8, DEC-0072: the mob honorific, not a description, and the rank label only. The plain old man of prose stays anciano.",
@@ -9739,6 +10032,11 @@
           {
             "pattern": "\\boperative\\b",
             "reason": "lower-case operative is an informant such as Addhiranirr (agente); the Blades and Thieves Guild rank is capitalized."
+          },
+          {
+            "pattern": "(?i)\\bLegion Operative\\b",
+            "reason": "a Legion operative is an \"agente\", not the Blades rank",
+            "scope": "tamriel-rebuilt"
           }
         ]
       },
@@ -9786,6 +10084,13 @@
         ],
         "forward_spanish_forms": [
           "Operador"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bstrider operator\\b",
+            "reason": "a silt strider operator is the one who drives it",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Dark Brotherhood rank, word for word.",
@@ -10104,7 +10409,19 @@
             "outlanders",
             "outland"
           ],
-          "reason": "Reserved for the Dunmer word for a non-Dunmer; a plain stranger is a desconocido or an extraño."
+          "reason": "Reserved for the Dunmer word for a non-Dunmer; a plain stranger is a desconocido or an extraño.",
+          "scoped_required_english_forms": [
+            {
+              "form": "outlands",
+              "scope": "tamriel-data",
+              "reason": "\"the outlands\" are the lands of outlanders, \"tierras forasteras\" (T_Bk_CaseHumanEdiblesTR)."
+            },
+            {
+              "form": "outlandish",
+              "scope": "tamriel-rebuilt",
+              "reason": "the quest \"Outlandish Heresy\" puns on the outlander: \"herejía forastera\", as TR's topics row explains."
+            }
+          ]
         }
       ],
       "replacements": [],
@@ -10387,7 +10704,9 @@
       },
       "spanish": {
         "preferred": "Veneno",
-        "inflections": [],
+        "inflections": [
+          "Venenosas"
+        ],
         "alternatives": [],
         "unclassified": [
           "Ponzoña",
@@ -10428,7 +10747,19 @@
           "Envenenados",
           "Envenenadas",
           "Envenenamientos",
-          "Envenenaba"
+          "Envenenaba",
+          "Venenosas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?<!resistance )(?<!weakness )(?<!immune )(?<!aversion )\\b(?:[Tt]o|'ll|will|would|could|can|might|shall) poison\\b|\\band poison (?=(?:the|their|his|her|water)\\b)",
+            "reason": "poison the verb (to poison someone or something), not the Veneno substance; \"resistance/weakness to poison\" stays the term."
+          },
+          {
+            "pattern": "(?i)\\b(?:name|pick) your poison\\b",
+            "reason": "the barkeep's \"name your poison\", \"¿qué te sirvo?\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Ponzoña is the Ingredient; the rest are Spanish inflections. More Spanish inflections of the verb.",
@@ -10438,30 +10769,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "poison.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1747630713341527327",
-          "field": "text",
-          "topic": "DA_Mephala",
-          "reason": "poison as a verb or paraphrase in a clause the Spanish restructured.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "poison.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "561418860136416777",
-          "field": "text",
-          "topic": "creencias",
-          "reason": "poison as a verb or paraphrase in a clause the Spanish restructured.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Ponzoña is the Ingredient; the rest are Spanish inflections. More Spanish inflections of the verb."
       ],
@@ -10501,6 +10809,15 @@
           {
             "pattern": "(?i)\\bmelting pot\\b",
             "reason": "\"melting pot\", the figure for a mix of cultures, not the Vasija item."
+          },
+          {
+            "pattern": "(?i)\\bcooking pot\\b|\\b(?:in|into|within) an? (?:(?:small|large|ample lidded) )?pot\\b|\\bpot (?:on|off) (?:a )?(?:camp)?fire\\b|\\b(?:into|rinse|put) pot\\b|\\bseal the (?:top of the )?pot\\b|\\bthe pot (?:with the salt water|isn't boiling)\\b|\\ba pot of soup\\b",
+            "reason": "a cooking pot, one food is boiled, sealed or stewed in, is an \"olla\", not the Vasija item or the Puchero container."
+          },
+          {
+            "pattern": "(?i)\\bthe pot of \\d+ septims\\b|\\b(?:wins the|won that last|into the|sweeten the|skimming the) pot\\b|\\bthe pot's pretty big\\b|\\bpot of (?:ale|ink)\\b",
+            "reason": "a gambling pot (bote), a pot of ale (jarra) or of ink (tintero)",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -10540,17 +10857,6 @@
           "field": "text",
           "topic": "",
           "reason": "melting pot or the alchemist's pot, not the Vasija item.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "pot.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "3086214851272582207",
-          "field": "text",
-          "topic": "DA_Mephala",
-          "reason": "cooking pot is \"olla\", not the Vasija container",
           "status": "accepted"
         }
       ],
@@ -10720,6 +11026,13 @@
           "acertijos",
           "desconcertar",
           "desconcierta"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bpuzzle (?:out|that out)\\b|\\bpiece of the puzzle\\b",
+            "reason": "the verb \"puzzle out\" (averiguar) and the figure \"piece of the puzzle\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "RAE spelling; the Vivec cells are \"Canal Puzle\".",
@@ -11062,6 +11375,12 @@
           "recordado",
           "rememorar",
           "memoria"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?<!\\ba )(?<!\\bthe )(?<!\\bof )(?<!casting )(?<!\\bcast )(?<!broken )(?<!mark, )(?<!mark-and-)\\brecall\\b(?! (?:spell|marker|enchantment|to|into)\\b)|(?<=[.!?] )Recall(?=,? (?:however|this|that)\\b)",
+            "reason": "recall the verb (recordar, hacer volver): lowercase, or an imperative opening a sentence; the spell in lowercase (\"a recall spell\", \"scroll of recall\", \"mark, recall\", \"to recall to the Mark\") stays the Retorno term."
+          }
         ]
       },
       "rationale": "The spell name in src (Spell:recall); the English verb sense is a variant.",
@@ -11072,28 +11391,6 @@
       "replacements": [],
       "retired_replacements": [],
       "exceptions": [
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_alteration2",
-          "field": "text",
-          "topic": "",
-          "reason": "recall the verb (recordar, hacer volver), not the Retorno spell.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "1010328727326818700",
-          "field": "text",
-          "topic": "aprendiz de los Espadas",
-          "reason": "recall the verb (recordar, hacer volver), not the Retorno spell.",
-          "status": "accepted"
-        },
         {
           "term_id": "recall.legacy",
           "direction": "forward",
@@ -11114,50 +11411,6 @@
           "field": "text",
           "topic": "regreso a la Ciudad Imperial",
           "reason": "recall the verb (recordar, hacer volver), not the Retorno spell; the female twin of 20813494252707603 (DEC-0388).",
-          "status": "accepted"
-        },
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "2741625290245462780",
-          "field": "text",
-          "topic": "últimos rumores",
-          "reason": "recall the verb (recordar, hacer volver), not the Retorno spell.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "9196232222980011634",
-          "field": "text",
-          "topic": "Hacer volver a las Legiones",
-          "reason": "recall the verb (recordar, hacer volver), not the Retorno spell.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "DialogueInfo",
-          "id": "4488148011724013218",
-          "field": "text",
-          "topic": "Delyna Mandas",
-          "reason": "\"I do not recall her name\" is the verb, not the spell",
-          "status": "accepted"
-        },
-        {
-          "term_id": "recall.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_hand to hand2",
-          "field": "text",
-          "topic": "",
-          "reason": "recall the verb (\"Don't you recall\", \"Yes, I recall\"), not the Retorno spell (books run 16).",
           "status": "accepted"
         }
       ],
@@ -11326,6 +11579,13 @@
           "Servidores",
           "Servidora",
           "Servidoras"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bon retainer\\b",
+            "reason": "\"on retainer\" is \"a sueldo\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Great House rank 2, DEC-0071; the upstream \"Simpatizante\" read as sympathizer. \"Simpatizante\" survives only where the English says sympathizer.",
@@ -11446,6 +11706,16 @@
           {
             "pattern": "(?i)\\briver (?:basins|valleys)\\b",
             "reason": "\"river basins\" and \"river valleys\" are geography (cuencas fluviales, valles), not the Río of a place name."
+          },
+          {
+            "pattern": "(?i)\\briver (?:cities|route|valley|banks?|bed|island|striders?)\\b",
+            "reason": "river as a modifier (river cities, a river strider) takes an adjective or \"de río\"",
+            "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\bsmall river\\b",
+            "reason": "a small river is a \"riachuelo\"",
+            "scope": "tamriel-rebuilt"
           }
         ]
       },
@@ -11541,6 +11811,13 @@
         ],
         "forward_spanish_forms": [
           "Bote de remos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:small|little) rowboat\\b",
+            "reason": "\"botecito de remos\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Bote de remos is a rowboat; sentence case like other Activator names.",
@@ -11662,6 +11939,12 @@
         "forward_spanish_forms": [
           "Oxidado",
           "Oxidada"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\brust(?:ed|y)\\b",
+            "reason": "lowercase rusted or rusty is the verb or the plain adjective (a rusty spoon, rusty skills), not the Oxidado item prefix."
+          }
         ]
       },
       "rationale": "Oxidado is the corpus majority (39 names to 2); Herrumbrado dropped.",
@@ -11690,41 +11973,7 @@
         }
       ],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "rusted.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bk_poisonsong1",
-          "field": "text",
-          "topic": "",
-          "reason": "rusted as a verb or plain adjective, not the Oxidado item prefix.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "rusted.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_armorer1",
-          "field": "text",
-          "topic": "",
-          "reason": "rusted as a verb or plain adjective, not the Oxidado item prefix.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "rusted.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_security4",
-          "field": "text",
-          "topic": "",
-          "reason": "rusted as a verb or plain adjective, not the Oxidado item prefix.",
-          "status": "accepted"
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Oxidado is the corpus majority (39 names to 2); Herrumbrado dropped.",
         "Same word as Rusted (DECISIONS 23); the Rusted line alone never matched \"Rusty\".",
@@ -11908,6 +12157,13 @@
         ],
         "forward_spanish_forms": [
           "Scuttle"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bscuttle\\b",
+            "reason": "lowercase scuttle is the verb",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "The scrib-based food, kept as in English: barrena is a drill bit, read off the nautical verb \"to scuttle\".",
@@ -11956,6 +12212,13 @@
           "Chamán",
           "Chamanes",
           "Chamana"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? shaman\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Skaal/Ashlander title; Cell \"Poblado Skaal, Choza del Chamán\".",
@@ -12275,6 +12538,13 @@
           "Herrero",
           "Herrería",
           "Herrera"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:nor|can|sword) smith\\b",
+            "reason": "the verb (to smith) and a sword smith, \"espadero\"",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Variant is the shop-sign Activator (the smithy, not the smith). Feminine for Radras, the Tel Mora smith.",
@@ -12677,6 +12947,18 @@
         "forward_spanish_forms": [
           "Bastón",
           "Bastones"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:household|kitchen|manor|casino|serving|admiralty|clerical|temple|measurehall|excise|bellman|cult|company's|courthouse|other|useless|good|longest-serving|duchess'|manor's|resort's|on|of|and|our|my|the|their|her|his|its) staff\\b|\\bstaff(?:-officer| officer| member| gossip| lists?| see| are| is| was| have| wears| will| seem| keep| helping| here| there| at)\\b|\\bmaintain and staff\\b",
+            "reason": "staff as personnel, \"personal\", not the weapon",
+            "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\bsword-staff\\b|\\b(?:our|his) own staff\\b(?= (?:to|in))|\\bwell-mannered staff\\b",
+            "reason": "a sword-staff is a polearm (asta-espada); \"our own staff\" is personnel",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Báculo dropped.",
@@ -12796,17 +13078,6 @@
           "topic": "Gran Catedral",
           "reason": "staff as personnel (el personal), not the weapon Bastón.",
           "status": "accepted"
-        },
-        {
-          "term_id": "staff.legacy",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "DialogueInfo",
-          "id": "921814231822629260",
-          "field": "text",
-          "topic": "greeting 5",
-          "reason": "\"our staff\" is the Mission's servants (\"personal\"), not a weapon (RUN-A439)"
         }
       ],
       "legacy_notes": [
@@ -12842,6 +13113,13 @@
           "Acechador",
           "Acechadores",
           "Acechadora"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bstalker\\b|Nelus' [Ss]talker",
+            "reason": "a lowercase stalker is a woman's stalker (acosador), not the vampire rank",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Vampire clan rank 5 (Aundae, Berne, Quarra), DEC-0072; \"cazador\" is the hunter.",
@@ -12920,7 +13198,11 @@
       },
       "spanish": {
         "preferred": "Administrador",
-        "inflections": [],
+        "inflections": [
+          "Mayordomo",
+          "Mayordoma",
+          "Mayordomos"
+        ],
         "alternatives": [],
         "unclassified": [
           "Administradora",
@@ -12937,7 +13219,17 @@
           "Administrador",
           "Administradora",
           "Administradores",
-          "Administradoras"
+          "Administradoras",
+          "Mayordomo",
+          "Mayordoma",
+          "Mayordomos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:to|I) steward\\b|\\bsteward of (?:any remains|the \\w+ Ancestral Tomb)\\b",
+            "reason": "the verb (to steward a family) and a tomb's keeper, not the office",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Rank and office word; Sobrecargo (ship's purser) dropped. Mayordomo stays for the household steward of a castle or manor.",
@@ -12954,74 +13246,7 @@
       "reservations": [],
       "replacements": [],
       "retired_replacements": [],
-      "exceptions": [
-        {
-          "term_id": "steward.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_illusion1",
-          "field": "text",
-          "topic": "",
-          "reason": "the royal steward Fondoukth, a household office: mayordomo, not the Administrador rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "steward.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_security2",
-          "field": "text",
-          "topic": "",
-          "reason": "the steward Balvus of the imperial household: mayordomo, not the Administrador rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "steward.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_sneak2",
-          "field": "text",
-          "topic": "",
-          "reason": "the castle steward: mayordomo, not the Administrador rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "steward.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_speechcraft2",
-          "field": "text",
-          "topic": "",
-          "reason": "the head steward of Potema's household: mayordomo, not the Administrador rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "steward.legacy",
-          "direction": "forward",
-          "scope": "core",
-          "type": "Book",
-          "id": "bookskill_heavy armor2",
-          "field": "text",
-          "topic": "",
-          "reason": "his lordship's steward and the Prince's steward, a household office: mayordomo, not the Administrador rank.",
-          "status": "accepted"
-        },
-        {
-          "term_id": "steward.legacy",
-          "direction": "forward",
-          "status": "accepted",
-          "scope": "tamriel-rebuilt",
-          "type": "Book",
-          "id": "names:Book:Steward's Records",
-          "field": "name",
-          "topic": "",
-          "reason": "A household steward, \"mayordomo\": the book holds the manor's servant lists and daily management, not the House office."
-        }
-      ],
+      "exceptions": [],
       "legacy_notes": [
         "Rank and office word; Sobrecargo (ship's purser) dropped. Mayordomo stays for the household steward of a castle or manor."
       ],
@@ -13501,6 +13726,13 @@
         "forward_spanish_forms": [
           "Antorcha",
           "Antorchas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:to the|met the) torch\\b|\\band torch\\b",
+            "reason": "\"put to the torch\" (burn) and the verb",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Antorcha is the plain word, on every torch.",
@@ -13735,6 +13967,13 @@
         "forward_spanish_forms": [
           "Arbusto de trama",
           "Arbustos de trama"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\blarge trama shrub\\b",
+            "reason": "\"el primer arbusto grande de trama\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Pairs with Raíz de trama.",
@@ -14280,6 +14519,13 @@
           "Brujos",
           "Bruja",
           "Brujas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? warlock\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Hechicero is already the Sorcerer class; plural tolerated. A woman of the class says \"Soy una bruja\" (the Female copy of her class line, DEC-0277): the feminine of Brujo, accepted though \"Bruja\" is also the Witch class.",
@@ -14612,6 +14858,16 @@
           {
             "pattern": "(?i)\\bwitch kings\\b",
             "reason": "the witch kings of High Rock, not the feminine Class Bruja."
+          },
+          {
+            "pattern": "(?i)\\bwitch[- ]kings?\\b|\\bwitch-craft\\b|\\bhedge-witch\\b",
+            "reason": "the Witch-Kings (reyes brujos), witchcraft and a hedge-witch",
+            "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)^I(?:'m| am) an? witch\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
           }
         ]
       },
@@ -16352,6 +16608,13 @@
         ],
         "forward_spanish_forms": [
           "Escalofríos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bchills\\b",
+            "reason": "lowercase chills is the verb, not the spell",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Meaning error: chills are escalofríos, not fevers, and 'Fiebres' also crowds Swamp Fever. Quoted in prose (the sixteen-diseases list and 4 symptom lines).",
@@ -18322,6 +18585,13 @@
         ],
         "forward_spanish_forms": [
           "Maleficio"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bhex-crafters\\b",
+            "reason": "\"hex-crafters\" are \"fabricantes de maleficios\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "A hex is harmful (DamageAttribute); 'embrujo' is a charm or bewitchment. 'Maleficio' is the real Spanish word for the real English word, and does not collide (Witchwither keeps 'Embrujo marchito').",
@@ -23916,7 +24186,9 @@
       },
       "spanish": {
         "preferred": "Guar de carga",
-        "inflections": [],
+        "inflections": [
+          "Guars de carga"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -23926,7 +24198,8 @@
           "Pack Guar"
         ],
         "forward_spanish_forms": [
-          "Guar de carga"
+          "Guar de carga",
+          "Guars de carga"
         ]
       },
       "rationale": "The thing is a guar, so the guar is the head noun; \"porteador\" is a human porter. The Spanish prose already settled the word: four dialogue rows say \"guar de carga\" (Teris Raledran's escort journal 1354429058674025913, 2034998221572931579, 226001484755218298, 262387803265125370). Quoted in prose (4).",
@@ -25111,6 +25384,13 @@
         "forward_spanish_forms": [
           "Minero de huevos",
           "Minera de huevos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? egg miner\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "The label dropped 'Egg'; the prose already says 'mineros de huevos' and 'mina de huevos' (DialogueInfo on the Shurdan-Raplay egg mine and the Hlaalu recruiting line), and bare 'Minero' collides with the four Miner X personal names. All three are male dunmer. \"Minera de huevos\" is the Female copy of a Miner class line a woman says (DEC-0274).",
@@ -25350,6 +25630,11 @@
           {
             "pattern": "(?i)\\bour lady almalexia\\b",
             "reason": "\"our Lady Almalexia\" is devotional: \"nuestra señora Almalexia\" (DEC-0317)."
+          },
+          {
+            "pattern": "(?i)\\b(?:my|her|our) lady almalexia\\b",
+            "reason": "a worshipper's \"my lady\" is \"mi señora\", as DEC-0317 has for \"our\"",
+            "scope": "tamriel-rebuilt"
           }
         ]
       },
@@ -25803,7 +26088,9 @@
       },
       "spanish": {
         "preferred": "Capitán de la guardia",
-        "inflections": [],
+        "inflections": [
+          "Capitana de la guardia"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -25813,7 +26100,8 @@
           "Guard Captain"
         ],
         "forward_spanish_forms": [
-          "Capitán de la guardia"
+          "Capitán de la guardia",
+          "Capitana de la guardia"
         ]
       },
       "rationale": "'Guardia Capitan' copies the English noun stack and reads as a guard named Captain; Spanish puts the head first. Sentence case as a generic label.",
@@ -27155,7 +27443,9 @@
       },
       "spanish": {
         "preferred": "Capitán de barco",
-        "inflections": [],
+        "inflections": [
+          "Capitana de barco"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -27165,7 +27455,8 @@
           "Ship Captain"
         ],
         "forward_spanish_forms": [
-          "Capitán de barco"
+          "Capitán de barco",
+          "Capitana de barco"
         ]
       },
       "rationale": "Casing only; generic label.",
@@ -27413,7 +27704,10 @@
       },
       "spanish": {
         "preferred": "Jefa de contrabandistas",
-        "inflections": [],
+        "inflections": [
+          "Jefe de contrabandistas",
+          "jefe de los contrabandistas"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -27423,7 +27717,9 @@
           "Smuggler Boss"
         ],
         "forward_spanish_forms": [
-          "Jefa de contrabandistas"
+          "Jefa de contrabandistas",
+          "Jefe de contrabandistas",
+          "jefe de los contrabandistas"
         ]
       },
       "rationale": "Gender: the record carries FEMALE, so 'Jefa'. Also casing, and 'de contrabandistas' says boss of smugglers rather than a smuggler who is a boss.",
@@ -28966,7 +29262,9 @@
       },
       "spanish": {
         "preferred": "Carámbano",
-        "inflections": [],
+        "inflections": [
+          "carámbanos"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -28976,7 +29274,8 @@
           "Icicle"
         ],
         "forward_spanish_forms": [
-          "Carámbano"
+          "Carámbano",
+          "carámbanos"
         ]
       },
       "rationale": "'Cerrión' is a regional peninsular word; the corpus's own three prose uses of the word say 'carámbano'.",
@@ -29442,6 +29741,13 @@
         "forward_spanish_forms": [
           "Quebrantador",
           "* Quebrantador *"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bsunder\\b",
+            "reason": "lowercase sunder is the verb",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "'Divisor' is the arithmetic word in Spanish, flat beside its siblings Keening 'Lamento' and Wraithguard 'Guardamano Espectral'; Sunder is the hammer that breaks the Heart's tone apart, and 'quebrantar' is the real Spanish verb for it. Quoted in prose (24) plus the '* Sunder *' developer record in another slice; owner's call.",
@@ -41357,6 +41663,13 @@
         ],
         "forward_spanish_forms": [
           "Aferrar la fortuna"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bgrasping fortune\\b",
+            "reason": "lowercase \"grasping fortune\" is the phrase, not the book",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Dram Bero's Hlaalu recruiting guide: 'Grasp fortune by the forelocks. When you see your chances, seize them.' The title is the imperative, not a population ('Poblaciones afortunadas' had no source in the text).",
@@ -41398,6 +41711,13 @@
         ],
         "forward_spanish_forms": [
           "Las Grandes Casas de Morrowind"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:modern|other|five|Elven) Great Houses of Morrowind\\b",
+            "reason": "the Great Houses themselves, not the book",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Casing only: Grandes Casas is a decided proper noun (GUIDELINES 'Names', scratch/20260904-proper-nouns.tsv); the book's own body already writes 'las Grandes Casas'.",
@@ -42365,6 +42685,11 @@
           {
             "pattern": "\\bon Morrowind\\b",
             "reason": "lower-case \"on Morrowind\" is the preposition (a curse on, the Blight on, attacks on), not the book On Morrowind (DEC-0214)."
+          },
+          {
+            "pattern": "(?i)\\bOn Morrowind's\\b",
+            "reason": "\"On Morrowind's mainland\" is a preposition, not the book",
+            "scope": "tamriel-rebuilt"
           }
         ]
       },
@@ -42411,6 +42736,13 @@
         ],
         "forward_spanish_forms": [
           "Sobre Oblivion"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:live|living|lives) on Oblivion\\b",
+            "reason": "\"live on Oblivion\" is a preposition, not the book",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Morian Zenas on the plane of Oblivion and its Daedra princes, not on unconsciousness. Oblivion is kept untranslated everywhere else in the corpus. The body's 'la dimensión de la Inconsciencia' needs the same sweep.",
@@ -45510,6 +45842,13 @@
         ],
         "forward_spanish_forms": [
           "mandato"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bwrit\\b",
+            "reason": "lowercase writ is the archaic past participle (written), not the document",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "A shipped id (DEC-0727): 'escrito' is anything written down and collides with the participle of escribir; the writ books were already named 'Mandato honorable de ejecución' (DEC-0159).",
@@ -45626,6 +45965,13 @@
         ],
         "forward_spanish_forms": [
           "trabajo forzado"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\bhard labor\\b",
+            "reason": "lowercase hard labor is hard work, not the sentence",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "The owner chose \"trabajo forzado\" for the sentence; \"labores forzadas\" was a drift back. Prose only: no record name carries it.",
@@ -45840,6 +46186,13 @@
         ],
         "forward_spanish_forms": [
           "magicka"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bDestruction Magicka\\b",
+            "reason": "\"Destruction Magicka\" is destruction magic, \"magia de destrucción\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "\"magicka\" is a loanword in Spanish too: feminine (\"la magicka\"), no plural, lower case mid-sentence. It stands wherever the English says Magicka, \"Spell Points\" or the misspellings \"magica\"/\"Magika\", decided line by line. \"Magia\" stays for magic, and Powerwell, Magickguard, Manarape, War Magic, Severa Magia, archaic \"magick\" and \"puntos de hechizo\" keep their own words.",
@@ -45922,7 +46275,8 @@
           "recaderos",
           "recaderas",
           "recaderito",
-          "recaderitos"
+          "recaderitos",
+          "recaderita"
         ],
         "alternatives": [],
         "unclassified": []
@@ -45939,7 +46293,8 @@
           "recaderos",
           "recaderas",
           "recaderito",
-          "recaderitos"
+          "recaderitos",
+          "recaderita"
         ]
       },
       "rationale": "The slur calls someone an errand boy, so \"recadero\" carries both the sense and the contempt; the inherited \"entrometido\" is a meddler and translates the wrong insult. Gender and number follow the person insulted. \"guar fetcher\" stays \"pastor de guars\" (DEC-0192). 'recadero' is kept although a Mexican reader may not know it, an accepted weakness: the alternatives are regional too, and the word is transparent in context. The diminutive \"recaderito\" is the same slur (owner, 2026-11-26).",
@@ -46119,7 +46474,9 @@
         "inflections": [
           "lagarta",
           "lagartos",
-          "lagartas"
+          "lagartas",
+          "lagartija",
+          "lagartito"
         ],
         "alternatives": [],
         "unclassified": []
@@ -46134,7 +46491,9 @@
           "lagarto",
           "lagarta",
           "lagartos",
-          "lagartas"
+          "lagartas",
+          "lagartija",
+          "lagartito"
         ]
       },
       "rationale": "Said to an Argonian player as an insult, it is \"lagarta\" for a woman; the feminine's other sense, a sly woman, only sharpens the insult.",
@@ -46451,6 +46810,18 @@
           "matones",
           "matona",
           "matonas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? enforcer\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\benforcers? of\\b|\\bact as (?:an )?enforcers?\\b",
+            "reason": "one who enforces laws or a will, not the thug class",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Owner decision 2026-09-23: the class is \"Matón\", the word Spanish uses for a gang's hired muscle, and the rendering the Ienith quest lines already used (\"los mejores matones de la Camonna Tong\"). Also the Camonna Tong rank Tough and the prose word for a thug (thug.legacy); the senses agree. No Enforcer-class NPC is Camonna Tong: they are House retainers, Clan Berne and Quarra vampires and loners, so the class and the Tough rank never meet on one NPC; the owner confirmed Matón knowing this. A woman of the class says \"Soy matona\" (DEC-0274, the Female copy of the class line).",
@@ -46551,6 +46922,18 @@
         ],
         "forward_spanish_forms": [
           "Tierras Centrales"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bheartland (?:of|for) (?:Resdayn|Morrowind|Great House|House|many)\\b|\\b(?:Indoril|western|temperate|Morrowind's|glorious|true) heartland\\b",
+            "reason": "another land's heartland (Morrowind, a Great House) is a plain noun, \"corazón\", as the term's rationale says",
+            "scope": "tamriel-data"
+          },
+          {
+            "pattern": "(?i)\\bheartland soil\\b",
+            "reason": "a Dunmer noble's garden in Resdayn: Morrowind's heartland, a plain noun (T_Bk_NobleMansGardenTR)",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Owner, 2026-09-24: a region name with capitals, in books and dialogue alike. Its compounds: \"las Tierras Centrales del Este\" (the Eastern Heartland), \"las Tierras Centrales del Valle\" (the Valley Heartland), \"este bosque de las Tierras Centrales\"; Heartlanders are \"los nativos de las Tierras Centrales\". A lower-case heartland of Cyrodiil (\"in the heartland, the fertile Nibenay Valley\", the book and its five dialogue copies) is the same region. Another land's heartland (Morrowind, Veloth, Colovia) is a plain noun: the accepted exceptions.",
@@ -46913,6 +47296,13 @@
         ],
         "forward_spanish_forms": [
           "ratón"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\blittle mouse\\b",
+            "reason": "the animal, not the input device",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Owner call 2026-10-20 in the targeted review (dispute on sMouse): keep \"Ratón\". Readers everywhere understand it, and the whole controls family and the l10n keys Interface:Mouse and OMWEngine:MouseAndKeyboard already use it; the Mexican \"mouse\" would have to move the family at once for no gain. Do not reopen.",
@@ -46964,6 +47354,13 @@
           "cazadora de brujas",
           "cazadores de brujas",
           "cazadoras de brujas"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)^I(?:'m| am) an? witchhunter\\b",
+            "reason": "a class line about oneself names the trade, not the gendered noun",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Owner call 2026-10-20 after the targeted review: the class is \"Cazador de brujas\", the set Spanish phrase for the trade, and the form bk_ArkayTheEnemy already used (\"Pasto de los cazadores de brujas\"). \"Cazador de brujos\" read as a hunter of warlocks only: warlock is \"brujo\" (warlock.legacy) and witch is \"bruja\" (witch.legacy). The class description keeps \"brujas, brujos y nigromantes\" for the English's \"witches, warlocks, and necromancers\". A woman of the class says \"Soy cazadora de brujas\" (DEC-0274).",
@@ -47007,6 +47404,13 @@
         ],
         "forward_spanish_forms": [
           "Rasgos"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "\\babilities\\b",
+            "reason": "lowercase abilities is the common noun (your skill), not the UI tab",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Owner call 2026-10-20 after the targeted review: the ability list is \"Rasgos\". \"Habilidades\" sat on the same screens as the skills, which are \"Habilidad\" (sSkill). Only sBirthsignmenu1's \"Abilities:\" is matched: a bare \"Abilities\" would also catch the Spell names Gaenor's Abilities and Divine Abilities and the prose sense. Do not reopen. Prose that says a race, sign or god \"has abilities\" keeps \"habilidades\", and the ability Spell names (\"Habilidades de Gaenor\") stay names.",
@@ -47280,6 +47684,13 @@
         ],
         "forward_spanish_forms": [
           "Puerta de metal"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bbig metal door\\b",
+            "reason": "\"puerta grande de metal\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "The six other 'Metal Door' records say 'Puerta de metal'; 'Metal puerta' kept the English word order (DEC-0040).",
@@ -47665,7 +48076,9 @@
       },
       "spanish": {
         "preferred": "Casa Indoril",
-        "inflections": [],
+        "inflections": [
+          "Casas Indoril"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -47675,7 +48088,8 @@
           "House Indoril"
         ],
         "forward_spanish_forms": [
-          "Casa Indoril"
+          "Casa Indoril",
+          "Casas Indoril"
         ]
       },
       "rationale": "Organization name with its capital (DEC-0030). Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
@@ -48593,6 +49007,13 @@
         ],
         "forward_spanish_forms": [
           "Gran Catedral"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\balso known as the High Fane\\b",
+            "reason": "Malada's Alessian \"High Fane\" is another temple, not Mournhold's",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Consistent across the corpus at the 2026-10-20 consistency scan (tmp/scans/consistency.md, \"Consistent and frequent\"); recorded so lint keeps it one rendering.",
@@ -49523,7 +49944,9 @@
       },
       "spanish": {
         "preferred": "potentado",
-        "inflections": [],
+        "inflections": [
+          "potentados"
+        ],
         "alternatives": [],
         "unclassified": []
       },
@@ -49533,7 +49956,8 @@
           "Potentate"
         ],
         "forward_spanish_forms": [
-          "potentado"
+          "potentado",
+          "potentados"
         ]
       },
       "rationale": "An office, lower case even before the name (\"el potentado Versidue-Shaie\"), like \"el emperador Reman III\" in the same books.",
@@ -49888,6 +50312,18 @@
           "velothianos",
           "velothianas",
           "Ald Velothi"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\bwords Telvanni and Velothi\\b|\\bprovii?h?n (?:am|devahr) Velothi\\b",
+            "reason": "a word quoted as a word, and the untranslated Exovel conlang text",
+            "scope": "tamriel-rebuilt"
+          },
+          {
+            "pattern": "(?i)\\b(?:providii?h?n (?:am|devahr)|muhrjuul tahn am) Velothi?\\b",
+            "reason": "the untranslated Exovel conlang text",
+            "scope": "tamriel-data"
+          }
         ]
       },
       "rationale": "Owner ruling (2026-10-22): the people and the adjective are 'velothiano/a/os/as' everywhere, lower case. Spanish forms a demonym with a suffix, not by keeping the English noun (DEC-0031), demonyms are lower case (DEC-0030), and the armor already said 'Casco velothiano' and 'Escudo velothiano'. Velothi's Shield is 'Escudo de los velothianos', so it stays apart from the Velothian Shield. The place Ald Velothi keeps its name.",
@@ -49934,6 +50370,13 @@
         ],
         "forward_spanish_forms": [
           "latón"
+        ],
+        "excluded_english": [
+          {
+            "pattern": "(?i)\\b(?:top|upper) brass\\b|\\b(?:persuaded|of|front of) the brass\\b",
+            "reason": "the brass are the officers, \"los altos mandos\"",
+            "scope": "tamriel-rebuilt"
+          }
         ]
       },
       "rationale": "Owner, 2026-11-29: Brass is \"latón\", the accurate word, which core's books already use (bookskill_athletics5 among them). \"Bronce\" is Bronze's word, so it merged Tamriel_Data's Brass Key with its Bronze Key.",
