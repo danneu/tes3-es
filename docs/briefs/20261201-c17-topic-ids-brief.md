@@ -75,7 +75,7 @@ the journal its lines name.
 ### What an id does to the lines
 
 OpenMW links an id wherever a word starts with it, for any speaker who
-answers it, and folds only A to Z (DEC-0064, DEC-0235, DEC-0639). So:
+answers it, and folds only A to Z (DEC-0235, DEC-0639). So:
 
 - Every line in `links` must later say the id, whole and in a form that
   starts with it. Choose an id those lines can say naturally; if most

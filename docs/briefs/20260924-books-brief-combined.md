@@ -342,7 +342,7 @@ unit is where the old wording survives.
   asesinar / asesino; plain "kill, slay" is matar, "dar muerte" in formal
   register, "murió / muerto a manos de" for an English passive with an
   incidental agent. A Morag Tong writ killing is an execution ("mandato
-  honorable de ejecución", DEC-0064), never asesinato. A plainly
+  honorable de ejecución"), never asesinato. A plainly
   criminal killing may keep asesinato; "killer" condemned is asesino. Run
   K01 left 37 whole books unread for this: check every asesin* against the
   English.
@@ -394,7 +394,7 @@ book is in Part 2.
 - **English passive "ser + participio + por"** (94 books): active voice or
   "se" ("fuimos sorprendidos por una terrible tormenta" -> "nos sorprendió
   una terrible tormenta", bk_diary_sailor). A passive stays where Spanish
-  itself would put the agent in the news (DEC-0064, "fui expulsado").
+  itself would put the agent in the news ("fui expulsado").
 - **"asumir que"** for assume/suppose (10): "suponer", "dar por hecho".
   "asumir" stays for taking on a role or a responsibility.
 - **"tomar lugar"** (7): "tener lugar", "ocurrir". **"ir a ser capaz de"**
@@ -625,7 +625,7 @@ English changes.
   "Cuartel Extranjero" for the English slip "Foreign Canton", "el
   Palacio de Vivec"). A book names the place; the dialogue twins keep
   "Cantón Extranjero" and "el palacio de Vivec" because of their
-  hyperlinks (DEC-0064).
+  hyperlinks.
 - **A scathe is an ashmire**: "cenagal" ("cenagal de cenizas" for
   ashmire); the Great Scathes of Molag Amur are "los Grandes Cenagales"
   (not "Brasas"). bk_poisonsong6 says "un enorme cenagal sin nombre",

@@ -420,11 +420,11 @@ Rejected:
 
 ## DEC-0075. Neutral player insults and settled word choices (2026-09-06, updated 2026-12-11)
 
-Rule: An insult aimed at the player takes no gender when a neutral wording is free. "scrib-sucking" is "chupascribs"; "Healer" is "sanador"; the Wood Elf slur is "elfitos del bosque"; "Oh, no" of dismay is "¡Ay, no!"; "often" is "a menudo". A line that links a topic may write the better word or order it means and mark it to the id with a `.top` row ("el mineral de ébano", "los tres buenos daedra" in either order). A topic id alone does not settle the wording of a linked line. Keep the existing MS_BadPets wording pending review against the English.
+Rule: An insult aimed at the player takes no gender when a neutral wording is free. "scrib-sucking" is "chupascribs"; "Healer" is "sanador"; the Wood Elf slur is "elfitos del bosque"; "Oh, no" of dismay is "¡Ay, no!"; "often" is "a menudo". A topic id alone does not settle a linked line's wording: the line may write the better word or order, marked to the id with a `.top` row ("el mineral de ébano", "los tres buenos daedra"). MS_BadPets keeps its wording pending review against the English.
 
-Why: the prefix and word-order rules existed because a shorter id lost its link inside a longer one and an id linked only where the line said it; a marker names its topic whatever the words around it. The player still learns the topic's term from its title.
+Why: the old prefix and word-order rules served plain matching; a marker names its topic whatever the words around it.
 
-Rejected: "enanos" for Wood Elves (that is the dwemer); the Mexican "seguido" for often; renaming "ébano" or "ébano en bruto" (owner declined, and ids now stay, DEC-0727).
+Rejected: "enanos" for Wood Elves (the dwemer); the Mexican "seguido"; renaming "ébano" or "ébano en bruto" (owner declined; ids stay, DEC-0727).
 
 ## DEC-0076. "desprenderse de", dropped links, speakerless lines (2026-09-06)
 
@@ -1049,13 +1049,13 @@ Rejected: "Señores y Soberanos de Todo"; "Gobernadores"; "Firma" for Seal; "por
 
 Rule: A topic the English teaches through a spoken line is taught in Spanish through that same line, by a marker on the word the line says: the id, or a form a `.top` row maps to it. Every AddTopic names a live Spanish topic.
 
-Why: the player learns a topic only from an AddTopic or from a linked line spoken by an NPC who answers it. A line that does not mark the topic leaves it unreachable from there.
+Why: the player learns a topic only from an AddTopic or from a linked line spoken by an NPC who answers it.
 
 Rejected:
-- An AddTopic for a topic the English teaches through a line (a second mechanism for a link the text can carry).
+- An AddTopic for a topic the English teaches through a line.
 - The id in the topic's own response only (a self-echo teaches nothing).
 - A keep row for a lost topic.
-- Renaming an id to the number and gender a line says (old saves lose the topic, DEC-0727), or forcing the literal id into a line whose natural wording can carry the link.
+- Renaming an id to the number and gender a line says (old saves lose it, DEC-0727), or forcing the literal id into a line whose natural wording can carry the link.
 
 ## DEC-0302. One letter writer, one formula; "Estimado señor:" (2026-09-28)
 
@@ -1335,11 +1335,11 @@ Rejected:
 
 ## DEC-0388. Lines that gender the player are split by player sex (2026-10-21, updated 2026-12-11)
 
-Rule: (1) A Topic, Greeting, Persuasion or Voice line that genders the player gets a female twin after it, and the male line tests PcSex. (2) In any line only she hears, including a `PcSex == 1` line, mark a linked feminine form under DEC-0720: where her feminine changes a linked word, she writes `@form#` with a `.top` row. No marker in Voice, scripts, books or quest names. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
+Rule: (1) A Topic, Greeting, Persuasion or Voice line gendering the player gets a female twin after it; the male line tests PcSex. (2) Where her feminine changes a linked word, a line only she hears (`PcSex == 1` too) writes `@form#` with a `.top` row (DEC-0720); not Voice, scripts, books or quest names. (3) A voiced twin plays its male clip until it has its own (DEC-0415). (4) Her prophecy titles: "la Encarnada", "la Elegida"; prophecy texts stay. (5) Twins are stored, reviewed records, gated so no half changes alone; substitution only drafts. (6) "sir", "brother" to her: "señora", "hermana". (7) What cannot split (journals, scripts, settings, six-filter lines) keeps the masculine or DEC-0265's unmarked wording.
 
 Why: Spanish marks the gender English leaves open.
 
-Rejected: a silent AddTopic: no link for her. Masculine Voice. Build-time swaps: they miss agreement.
+Rejected: a silent AddTopic; masculine Voice; build-time swaps (miss agreement).
 
 ## DEC-0390. Rulings from the player-sex pilot (2026-10-21, extends DEC-0388)
 
@@ -1754,19 +1754,19 @@ Rejected: "Llave de El Guar Sin Nombre", the norm for an article that is part of
 
 ## DEC-0720. Every layer's topics link by markup (2026-12-01, updated 2026-12-11)
 
-Rule: Every topic of every layer, core's included, links only by markup. Each layer ships `<plugin> (es).mrk`, giving each of its topics a keyword no text contains; a line or journal entry meant to link writes `@form#`, and a form differing from the id beyond A to Z case needs a `.top` row. Mark each owed occurrence, through the end of the word. Leave a topic answer's self-echo plain. In a journal body, mark only occurrences that mirror the English. Message boxes, Voice lines, books, quest names and scripts never carry markers. A plain mention never teaches a topic.
+Rule: Every topic of every layer links only by markup: each layer's `<plugin> (es).mrk` keys its topics by keywords no text holds. A linking line or journal entry writes `@form#` on each owed occurrence, through the end of the word; a form other than the id beyond A to Z case takes a `.top` row. Self-echo stays plain; a journal marks only what mirrors the English. Message boxes, Voice lines, books, quest names and scripts take no marker.
 
-Why: Plain matching highlights a topic wherever a line its answerers say holds its word: accident rows only recorded those highlights, ids dodged them ("fe verdadera", "cosa buena"), and lines were bent to make or avoid a link. The owner wants every link chosen and the best Spanish wording (2026-12-10). A core `.mrk` stops plain matching of core topics in every layer, so all layers move in one release. Tested in OpenMW 0.51: dialogue and journal entries parse markers; message boxes show them raw.
+Why: Plain matching bent ids and lines; the owner wants every link chosen (2026-12-10). A core `.mrk` ends plain matching of core topics in every layer, so all move at once.
 
-Rejected: markup for mod layers only, with core plain (keeps the dodges and accidents in the 13,143 shipped lines); core only (every layer's plain links to core topics would vanish); markup for common-word topics only (two rules in one layer); keeping shared English and Spanish ids plain for untranslated mods (two rules in one layer).
+Rejected: mod layers only (keeps core's dodges); core only (mods lose links to core topics); common-word topics only, or shared ids plain for untranslated mods (two rules in one layer).
 
 ## DEC-0727. A topic keeps its plain id; a line marks its own word (2026-12-02, updated 2026-12-11)
 
-Rule: Every topic links only by markup (DEC-0720), so an id is never reworded, qualified, recased or swapped for a synonym only to keep it out of plain text. A new topic takes the plain word ("bueno", "mina", "Junta"). A shipped id stays as it is: a line bent around a qualified id writes the plain word it means, marked to the id with a `.top` row ("@fe#" opens "fe verdadera"). A line never drops a link the English owes. A chance English match in an unrelated sense is not owed. When only gender, person or number differs, mark the existing wording with an alias. For a calqued shipped id, keep the id and revise its lines together using natural forms. Two topics still never share an id (DEC-0176). A note that argues for an id or a wording only from a plain-text clash is stale: say why the word fits.
+Rule: No id is reworded, qualified, recased or swapped to dodge plain text (DEC-0720); a new topic takes the plain word ("mina"). A shipped id stays; its bent lines write the plain word marked to it ("@fe#" opens "fe verdadera"), and a calqued id's lines are revised together. A line never drops a link the English owes; a chance English match in an unrelated sense is not owed. When only gender, person or number differs, an alias marks the existing wording. No two topics share an id (DEC-0176). A note arguing only from a plain-text clash is stale; say why the word fits.
 
-Why: The owner, 2026-12-02 (RUN-A441): "Always use .mrk to solve problems when possible over rewording stuff just to avoid conflicts." No plain mention links a topic any more, so a dodge buys nothing. Renaming a shipped id would erase it from old saves' known topics and conversation pages, and OpenMW 0.51 Lua cannot migrate them.
+Why: The owner prefers `.mrk` to rewording (RUN-A441). Renaming a shipped id erases it from old saves.
 
-Rejected: qualified ids such as "Junta directiva", "cosa buena" and "club del Remanso"; synonyms picked because core does not say them; renaming shipped ids such as "fe verdadera" back to "fe" without a save migration.
+Rejected: qualified ids ("cosa buena"); renaming "fe verdadera" without a migration.
 
 ## DEC-0742. "guerras entre Casas" is lower case everywhere (2026-12-08)
 
@@ -1794,8 +1794,8 @@ Rejected: keeping every mod place name English; translating settlement names who
 
 ## DEC-0814. The layer that owns a line's text marks a child layer's topic (2026-12-11)
 
-Rule: The layer that owns a line's text marks each mention the English links, even when the topic is a child layer's; the child keeps its `link` row. Only demonstrated English links are marked: a speaker the child gives the topic, never a hypothetical one. A marker uses the direct id where it can, an alias its `link-forms.tsv` form. The marker resolves only to its intended topic. It may resolve to nothing only if a child declares that line and topic and a supported order supplies the topic; there it shows plain. Pinned child copies still own their text. Where the parent alone links another topic on the same words, the parent alone loses that link, kept as an `en-drop` row: an exception to DEC-0727's rule that a line never drops an owed link.
+Rule: The layer owning a line's text marks each mention the English links for a speaker the child gives the topic, even a child layer's topic, by direct id where it can, else the `link-forms.tsv` alias; the child keeps its `link` row. The marker resolves only to its topic, or to nothing where a child declares that line and topic and a supported order supplies it; there it shows plain. Pinned child copies still own their text. Where the parent alone links another topic on those words, it loses that link, kept as an `en-drop` row: an exception to DEC-0727.
 
-Why: After the flip a link exists only as a marker. A child can own only the records its pinned English holds, so it cannot copy a parent line it does not pin (PfP's rows on core lines, masterindex's, TR's "guar de carga"). OpenMW 0.51 shows a marker naming no topic as plain text and teaches nothing (keywordsearch.cpp, dialogue.cpp and dialoguemanagerimp.cpp at openmw-0.51.0), so plain matching's "link only if the speaker knows the topic" holds by construction. Owner ruling "B+", 2026-12-11, with Codex in agreement.
+Why: A child owns only records its pinned English holds; OpenMW 0.51 shows a marker naming no topic as plain text. Owner, 2026-12-11.
 
-Rejected: copies of unpinned parent lines in the child layer (the owner's first ruling of 2026-12-11; no mechanism owns them); a whole-line override (takes over the parent's prose for a condition the engine enforces); leaving the mention plain (loses the child's link, PfP's Cursed People among them).
+Rejected: child copies of unpinned lines; whole-line overrides; leaving it plain.

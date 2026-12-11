@@ -620,7 +620,7 @@ offers, which PO1's displayed-link comparison cannot see.
    Answered 2026-10-19: accepted as recommended.
 4. **Should accident rows need a note?** 518 prefix accidents carry none.
    Recommendation: no. The word key already makes each one visible and
-   reviewable, and DEC-0064 accepted the big ones (`guardia`, `salud`,
+   reviewable, and the owner accepted the big ones (`guardia`, `salud`,
    `fuerza`...) at the topic level. Require a note only for whole-word
    accidents if the owner wants parity with `topic-collisions-ok.tsv`.
    Answered 2026-10-16: no note (RUN-A206). Moot since C7 removed the
