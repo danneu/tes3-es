@@ -2830,7 +2830,7 @@ Rejected: adding those files to the key (any record or keep edit would rerun the
 
 ## TOOL-0802. `choice-period` holds each Choice button to its English end (2026-12-11, extends DEC-0454)
 
-Rule: `tools/checks/choice_period.py` reports a Choice label that ends in a period its English lacks, or in no mark where its English ends in a period; "Olvídalo." is exempt (DEC-0339). A translation layer pairs labels by `tools/checks/twin_drift.py#literal_pairs` with `call` "choice", which now also pairs a female twin through its male line's English. A mod layer reads its build's literals shown on a Choice line. It gates at 0 on every layer.
+Rule: `tools/checks/choice_period.py` reports a Choice label that ends in a period its English lacks, or in no mark where its English ends in a period. An ellipsis is no period; a doubled period is one. "Olvídalo." keeps its period whatever its English ends in, so one without it fails (DEC-0339). A translation layer pairs labels by `tools/checks/twin_drift.py#literal_pairs` with `call` "choice", which now also pairs a female twin through its male line's English. A mod layer reads its build's literals shown on a Choice line and on no other call of the same script. It gates at 0 on every layer.
 
 Why: no check held DEC-0454, and about 500 core buttons had drifted from it; twin drift sees no error that every copy shares (Codex review, 2026-12-11).
 

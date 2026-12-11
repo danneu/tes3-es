@@ -506,7 +506,7 @@ and **Rule** (the log entry that holds the why).
 
 - Guards: each Choice button ends as its English ends: no final period
   where the English has none, and an end mark where it has one.
-  "Olvídalo." keeps its period. A mod layer checks the buttons its build
+  "Olvídalo." always keeps its period. A mod layer checks the buttons its build
   writes.
 - Report: none; the log names each label as `<why>\t<Type:id>\t<en>\t<es>`.
 - Fix: drop or add the period in the label and in every copy twin drift

@@ -9,10 +9,12 @@ reports, one line each:
   * unwanted period: the Spanish ends in a period and the English ends in
     none ("Follow me" as "Sígueme.");
   * missing period: the English ends in a period and the Spanish ends in
-    no mark at all ("Keep the item." as "Quédate con el objeto").
+    no mark at all ("Keep the item." as "Quédate con el objeto"), or an
+    `EXEMPT` button lost its period.
 
 An ellipsis is no period, and a Spanish question or exclamation ends as
-Spanish punctuation needs. "Olvídalo." keeps its period (DEC-0339).
+Spanish punctuation needs. "Olvídalo." keeps its period whatever its
+English ends in (DEC-0339).
 
 A translation layer's labels pair as twin drift pairs its literals
 (tools/checks/twin_drift.py#literal_pairs, `call` "choice"). A mod layer's
@@ -40,8 +42,9 @@ UNWANTED, MISSING = "unwanted period", "missing period"
 
 
 def ends_in_period(text: str) -> bool:
-    """Whether `text` ends in one period, not an ellipsis."""
-    return text.endswith(".") and not text.endswith("..")
+    """Whether `text` ends in a period, not an ellipsis: a doubled period
+    (an English typo, "I can repair them..") is a period."""
+    return text.endswith(".") and not text.endswith("...")
 
 
 def problem(en: str, es: str) -> str:
@@ -49,7 +52,9 @@ def problem(en: str, es: str) -> str:
     en, es = en.strip(), es.strip()
     if not en or not es or es in EXEMPT:
         return ""
-    if ends_in_period(es) and not en.endswith("."):
+    if es + "." in EXEMPT:
+        return MISSING
+    if ends_in_period(es) and not ends_in_period(en):
         return UNWANTED
     if ends_in_period(en) and not es.endswith(ENDINGS):
         return MISSING
@@ -74,16 +79,23 @@ def mod_labels(layer: str) -> list[tuple[str, str, str]]:
     from tools.checks.twin_drift import shown_literals  # noqa: E402
     from tools.mods import generate  # noqa: E402
     layout = tree()
-    # (type, id, topic) folded -> each built script field's Choice labels.
+    # (type, id, topic) folded -> each built script field's Choice labels:
+    # a text the field also shows on another call is left out, as the
+    # strings report does not say which call its row is.
     choices: dict[tuple[str, str, str], dict[str, set[str]]] = {}
     for rec, dial in generate.with_dialogue(generate.read_built(layout, layer, world=False)):
         kind = str(rec.get("type"))
         if kind not in ("Script", "DialogueInfo"):
             continue
         topic = engine_fold(str((dial or {}).get("id") or "")) if kind == "DialogueInfo" else ""
-        fields = {field: {text.strip() for text, call in shown_literals(str(rec[field]))
-                          if call == "choice"}
-                  for field in ("text", "script_text") if isinstance(rec.get(field), str)}
+        fields: dict[str, set[str]] = {}
+        for field in ("text", "script_text"):
+            if not isinstance(rec.get(field), str):
+                continue
+            shown = shown_literals(str(rec[field]))
+            other = {text.strip() for text, call in shown if call != "choice"}
+            fields[field] = {text.strip() for text, call in shown
+                             if call == "choice" and text.strip() not in other}
         choices[(kind, engine_fold(str(rec.get("id") or "")), topic)] = fields
     out: list[tuple[str, str, str]] = []
     for item in generate.read_strings(layout, layer):
