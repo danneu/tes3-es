@@ -1020,8 +1020,12 @@ def mod_masters(store: Store, layer: str) -> list[tuple[str, str]]:
     """The English a mod layer's own terms must occur in (`absent_forms`):
     every string of its last build's strings report and the cell names,
     topic ids and scripts of its English dump. None is read when the layer
-    defines no term, since only its own terms are its run's to judge."""
-    if not store.collections[layer]["terms"]:
+    defines no term and no collection scopes a required form to it, since
+    only those are its run's to judge."""
+    scoped = any(item["scope"] == layer for collection in store.collections.values()
+                 for term in collection["terms"] for reservation in term["reservations"]
+                 for item in reservation.get("scoped_required_english_forms", []))
+    if not store.collections[layer]["terms"] and not scoped:
         return []
     from tools.mods import generate, source as mod_source
     layout = store.layout

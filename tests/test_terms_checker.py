@@ -945,6 +945,23 @@ class TermsCheckerTest(unittest.TestCase):
         self.assertEqual(idle.absent, [{"term_id": "outlander", "layer": "td",
                                         "kind": "required", "form": "outlands"}])
 
+    def test_a_mod_layer_with_only_a_scoped_form_reads_its_english(self) -> None:
+        """tr defines no term, so its run read no English; a form core
+        scopes to tr is its run's to judge, so it must read it."""
+        outlander = term("outlander", "Outlander", "Forastero")
+        outlander["reservations"] = [{
+            "spanish_forms": ["forastera"], "required_english_forms": ["outlander"],
+            "reason": "Reserved.", "scoped_required_english_forms": [
+                {"form": "outlandish", "scope": "tr", "reason": "A pun."}]}]
+        plain = self.chain([term()], [])
+        scoped = self.chain([outlander], [])
+        with patch("tools.mods.generate.read_strings",
+                   return_value=[{"field": "text", "english": "outlandish"}]), \
+                patch("tools.mods.source.pin_of"), patch("tools.mods.source.dump_path"), \
+                patch.object(glossary, "master_texts", return_value=[]):
+            self.assertEqual(glossary.mod_masters(plain, "tr"), [])
+            self.assertEqual(glossary.mod_masters(scoped, "tr"), [("text", "outlandish")])
+
     def test_an_invalid_rule_scope_is_refused_at_load(self) -> None:
         override = {"reason": "A fixture override.", "decision_refs": ["DEC-0018"]}
         for scoped, td_terms, message in (
