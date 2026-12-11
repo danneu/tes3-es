@@ -90,6 +90,24 @@ class BelowFileTests(unittest.TestCase):
         path.write_text(path.read_text().replace('3', '5'))
         self.assertIn('is not the build its record vouches for', str(L.read_below('mod')))
 
+    def test_a_seal_of_another_process_s_bytes_cannot_vouch(self) -> None:
+        with self.traced():
+            L.write_below('mod', BELOW)
+            record.seal_check(self.tree, 'mod', '0' * 64)
+        self.assertIn('another process rewrote', str(L.read_below('mod')))
+
+    def test_the_recorder_sees_the_record_written_and_nothing_else_of_the_seal(self) -> None:
+        # The job's trace folder changes until the job ends; a listing of
+        # it, or of the seal's scratch, would keep the job from the cache.
+        with self.traced() as recorder:
+            before = len(recorder.events)
+            L.write_below('mod', BELOW)
+        # (This recorder's hook is not installed: only what the seal marks
+        # itself, and the import folders its `record` lists, reach it.)
+        seen = [(kind, str(path)) for kind, path, _stamp in recorder.events[before:]
+                if str(path).startswith(str(self.root))]
+        self.assertEqual(seen, [('writes', str(record.record_path(self.tree, 'mod', record.BELOW)))])
+
     def test_an_untraced_check_leaves_no_record(self) -> None:
         with self.traced():
             L.write_below('mod', BELOW)

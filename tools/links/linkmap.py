@@ -2194,10 +2194,11 @@ def write_below(layer: str, below: Below) -> None:
     root = str(layout.root) + os.sep
     data = {part: sorted([p.removeprefix(root), n] for p, n in getattr(below, part))
             for part in BELOW_PARTS}
-    part = path.with_name(path.name + ".tmp")
-    part.write_text(json.dumps(data) + "\n", encoding="utf-8")
+    raw = (json.dumps(data) + "\n").encode("utf-8")
+    part = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    part.write_bytes(raw)
     os.replace(part, path)
-    record.seal_check(layout, layer)
+    record.seal_check(layout, layer, hashlib.sha256(raw).hexdigest())
 
 
 def read_below(layer: str) -> Below | str:

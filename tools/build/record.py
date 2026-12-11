@@ -650,7 +650,8 @@ class Sealer:
 
 
 def seal(layout: Tree, layer: str, folders: list[Path], started: int,
-         kind: str = RECORDS, since: dict[str, int] | None = None) -> Record:
+         kind: str = RECORDS, since: dict[str, int] | None = None,
+         written: str | None = None) -> Record:
     """Write the record of the `kind` chain whose traces are in `folders`
     and that began at `started`, and return it; its 'problem' says why it
     cannot vouch, if it cannot."""
@@ -672,6 +673,8 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     else:
         out['built'] = [digest(str(built)), signature(st)]
     if kind == BELOW:
+        if out.get('built') is not None and out['built'][0] != written:
+            sealer.fail(f'another process rewrote {sealer.shown(str(built))} before the seal')
         if any(rec['spawned'] for rec in sealer.traces.records):
             sealer.fail('the check started a program, whose reads no trace holds')
         names = sorted({n for rec in sealer.traces.records for n in rec.get('env', [])})
@@ -703,33 +706,47 @@ def seal(layout: Tree, layer: str, folders: list[Path], started: int,
     return out
 
 
-def seal_check(layout: Tree, layer: str) -> Record | None:
+def seal_check(layout: Tree, layer: str, written: str) -> Record | None:
     """Seal the layer's `BELOW` record from what this check process, and
     the loader it was forked from (tools/checks/zygote.py), read so far, as
     the check runner's recorder holds it (tools/checks/trace.py#RECORDER);
-    call it once the `BELOW` file is written. Outside a traced run there
-    is no complete trace, so it removes any record and returns None: the
-    file then cannot vouch, and a reader computes the game again.
+    call it once the `BELOW` file is written, with the digest of the bytes
+    it wrote (`written`): a record of other bytes, another process's,
+    cannot vouch. Outside a traced run there is no complete trace, so it
+    removes any record and returns None: the file then cannot vouch, and a
+    reader computes the game again.
 
     A file a process only stat'ed for more than its kind counts as read:
     the build chains' records hold no such stats. The record starts when
     the earliest traced read or listing was made, less `RACY_NS`; each file
     or folder is held from when it was first read or listed, less
     `SINCE_NS`: the loader reads some files before the run's `align`
-    rewrites others, which the check reads later."""
+    rewrites others, which the check reads later.
+
+    The recorder does not see the seal's own work, whose scratch is this
+    process's alone: the job's trace folder changes until it ends, and
+    a removal of a folder lists it by descriptor. It sees the record
+    written, an output of the job."""
     target = record_path(layout, layer, BELOW)
     recorder = trace.RECORDER
     if recorder is None or recorder.pid != os.getpid():
         target.unlink(missing_ok=True)
         return None
-    folder = target.with_name('below-trace')
-    shutil.rmtree(folder, ignore_errors=True)
-    folder.mkdir(parents=True)
     busy, recorder.busy = recorder.busy, True
     try:
-        own = recorder.record()
+        sealed_now = _seal_check(layout, layer, written, recorder, target)
     finally:
         recorder.busy = busy
+    recorder.mark('writes', str(target))
+    return sealed_now
+
+
+def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder,
+                target: Path) -> Record:
+    folder = target.with_name(f'.below-trace-{os.getpid()}')
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    own = recorder.record()
     records: list[Record] = [own]
     for path in Path(recorder.folder).glob('*.json'):
         if path.stem != str(own['pid']):
@@ -752,7 +769,7 @@ def seal_check(layout: Tree, layer: str) -> Record | None:
     for pid in starts | {str(own['pid'])}:
         trace.start(str(folder), int(pid))
     try:
-        return seal(layout, layer, [folder], started, BELOW, since)
+        return seal(layout, layer, [folder], started, BELOW, since, written)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
