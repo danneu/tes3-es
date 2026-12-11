@@ -748,6 +748,18 @@ def seal_check(layout: Tree, layer: str, written: str) -> Record | None:
     return sealed_now
 
 
+def imported_since() -> dict[str, int]:
+    """Each source file this process imported from, held from just after
+    the stat `tools/__init__.py` took before Python read it (`tools.LOADED`;
+    a forked check inherits its loader's): a file with that same change
+    time now is the file the process ran, though no trace saw it read
+    (`tools/__init__.py` itself loads before any recorder). A file loaded
+    twice under different stats is held from the trace's start, as
+    before (TOOL-0799)."""
+    import tools
+    return {path: stamp[3] + 1 for path, stamp in tools.LOADED.items() if stamp is not None}
+
+
 def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder,
                 target: Path) -> Record:
     folder = target.with_name(f'.below-trace-{os.getpid()}')
@@ -773,6 +785,7 @@ def _seal_check(layout: Tree, layer: str, written: str, recorder: trace.Recorder
                 since[path] = min(since.get(path, stamp + offset - SINCE_NS),
                                   stamp + offset - SINCE_NS)
         trace.save(str(folder), rec)
+    since.update(imported_since())
     for pid in starts | {str(own['pid'])}:
         trace.start(str(folder), int(pid))
     try:

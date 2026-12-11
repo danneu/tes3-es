@@ -2803,3 +2803,11 @@ Rule: when `needed_below` must build a game below the checked layer and that lay
 Why: owner, 2026-12-10. Core's run builds no Tamriel layer, so in a worktree that never built tamriel-rebuilt-factions, core's `linkmap` died in a traceback from `generate.read_placed`; it has done so since TOOL-0765.
 
 Rejected: skipping the game (a row only it needs would show as stale, and `prune` would delete it); adding the Tamriel builds to core's run (owner's choice: every precommit would rebuild Tamriel Rebuilt).
+
+## TOOL-0799. A below record holds each imported module from the stat taken before its import (2026-12-10, extends TOOL-0794)
+
+Rule: `seal_check` holds each source file the process imported from just after the stat `tools/__init__.py` took before Python read it (`tools.LOADED`, which a forked check inherits): the file vouches while its change time is still that one (`tools/build/record.py#imported_since`). A file loaded under two stats keeps the old rule.
+
+Why: `tools/__init__.py` loads before any recorder, so no trace stamps its read; the seal held it from the trace's start less `RACY_NS`. A tree copy checked out within that margin before its loader started failed every seal ("tools/__init__.py changed during the chain"), and core's check rebuilt all 10 small games.
+
+Rejected: a narrower margin (still a guess at clocks); dropping the change test for modules (an edit during the check would go unseen).

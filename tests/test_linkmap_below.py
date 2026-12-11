@@ -83,6 +83,29 @@ class BelowFileTests(unittest.TestCase):
             L.write_below('mod', BELOW)
         self.assertIn('input.txt changed during', str(L.read_below('mod')))
 
+    def test_a_module_is_held_from_the_stat_taken_before_its_import(self) -> None:
+        # TOOL-0799: a module written after the trace's stamp for it (as a
+        # fresh tree copy is, just before its loader imports `tools`)
+        # still vouches while its stat is the one `tools/__init__.py` took
+        # before Python read it.
+        import tools
+        for case in ('none', 'same', 'older', 'twice'):
+            with self.subTest(case=case), self.traced():
+                time.sleep(0.01)
+                self.input.write_text(case)
+                st = os.stat(self.input)
+                then = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+                loaded = {'none': {}, 'same': {str(self.input): then},
+                          'older': {str(self.input): then[:3] + (then[3] - 1,)},
+                          'twice': {str(self.input): None}}[case]
+                with mock.patch.object(tools, 'LOADED', loaded):
+                    L.write_below('mod', BELOW)
+            found = L.read_below('mod')
+            if case == 'same':
+                self.assertEqual(found, BELOW)
+            else:
+                self.assertIn('input.txt changed during', str(found))
+
     def test_a_file_rewritten_after_its_seal_cannot_vouch(self) -> None:
         with self.traced():
             L.write_below('mod', BELOW)
