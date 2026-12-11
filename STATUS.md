@@ -42,9 +42,9 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 
 ### Every layer's topics link by markup
 
-Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C8, D8 in;
+Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C9, D8 in;
 PO1's scaffolding is gone and PO6's `post-flip-links` check holds every
-line to its post-flip links until C10. Next: C9-C10; PO5 on the C11
+line to its post-flip links until C10. Next: C10; PO5 on the C11
 build. For the calque-id pass: "archimagíster" names the rank
 Magister (C8 links "magíster" to it).
 
