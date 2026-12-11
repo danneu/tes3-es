@@ -20,7 +20,7 @@ import unittest
 from unittest import mock
 
 import mod_fixture as fx
-from fixture_layers import Declared, write
+from fixture_layers import Declared, checkout, write
 from record_fixture import outside, recording
 from test_mod_clips import ModLayer
 from test_mod_voice import CLIP
@@ -700,11 +700,7 @@ class Chain(ModLayer):
 
     def setUp(self) -> None:
         super().setUp()
-        shutil.copy(ROOT / 'justfile', self.root / 'justfile')
-        (self.root / '.git').mkdir()
-        shutil.copytree(ROOT / 'tools', self.root / 'tools', ignore=lambda folder, names: [
-            name for name in names if name in ('__pycache__', 'node_modules')
-            or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
+        checkout(self.root)
         bin_dir = self.root / 'bin'
         self.steps = self.root / 'steps.log'
         write(bin_dir / 'just', '#!/bin/sh\n'

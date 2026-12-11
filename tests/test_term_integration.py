@@ -7,14 +7,12 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from typing import Any
 
-from fixture_layers import Declared, build
+from fixture_layers import Declared, build, checkout, write
 from tools import layout
-from tools.repo import ROOT
 from tools.tree import align
 from tools.edit import sentence_case
 from tools.terms.term_store import Store
@@ -152,30 +150,32 @@ class TermIntegrationTest(unittest.TestCase):
         self.assertEqual(output.read_text(), "keep previous output")
 
     def test_casing_cli_respects_both_protected_record_lists(self) -> None:
-        protected = ["BookSkill_Athletics2", "bk_36lessons1"]
-        # Use an actual identity from each list, independent of display text.
-        repo = ROOT
-        for index, part in enumerate(("spell-nofix", "variety-keep")):
-            for line in layout.checkout().path(None, part).read_text().splitlines():
-                identity = line.split("#", 1)[0].strip()
-                if identity.startswith("Book:"):
-                    protected[index] = identity.split(":", 1)[1]
-                    break
-        data = [{"type": "Book", "id": identity, "name": "Espada Dorada", "_note": "keep"}
-                for identity in protected]
-        self.spanish.write_text(json.dumps(data), encoding="utf-8")
+        # The fixture's own lists, one record each; a third record no list
+        # names shows the command would rewrite the others.
+        write(self.tree.place("core", "spell-nofix"), "Book:nofix # deliberate\n")
+        write(self.tree.place("core", "variety-keep"), "Book:kept # peninsular\n")
+        write(self.tree.place("core", "proper-nouns"), "")  # no word is a name
+        write(self.tree.place("core", "case-exceptions"), "")
+        self.spanish.write_text(json.dumps([
+            {"type": "Book", "id": identity, "name": "Espada Dorada", "_note": "keep"}
+            for identity in ("nofix", "kept")]), encoding="utf-8")
+        free = write(self.source / "free.json", json.dumps([
+            {"type": "Book", "id": "free", "name": "Espada Dorada"}]))
         before = self.spanish.read_bytes()
-        result = subprocess.run([sys.executable, "-m", "tools.edit.sentence_case",
-                                 "--apply", str(self.source)], cwd=repo, text=True,
-                                capture_output=True)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        with contextlib.redirect_stdout(io.StringIO()), \
+                contextlib.redirect_stderr(io.StringIO()), layout.override(self.tree):
+            sentence_case.main(["sentence_case", "--apply", str(self.source)])
         self.assertEqual(before, self.spanish.read_bytes())
+        self.assertEqual(json.loads(free.read_text(encoding="utf-8"))[0]["name"],
+                         "Espada dorada")
 
     @unittest.skipUnless(shutil.which("just"), "just is required for the recipe integration test")
     def test_just_term_preserves_multiword_and_literal_shell_characters(self) -> None:
-        repo = ROOT
-        for query, expected_status in (("Dwemer table set", 0), ("literal; false", 1)):
-            result = subprocess.run(["just", "term", query, "--json"], cwd=repo,
+        # The recipe runs in a copy of the checkout around the fixture tree,
+        # so the store it reads is the fixture's.
+        checkout(self.root)
+        for query, expected_status in (("Golden Sword", 0), ("literal; false", 1)):
+            result = subprocess.run(["just", "term", query, "--json"], cwd=self.root,
                                     text=True, capture_output=True)
             self.assertEqual(result.returncode, expected_status, result.stderr)
             payload = json.loads(result.stdout)

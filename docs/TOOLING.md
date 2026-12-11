@@ -2819,3 +2819,11 @@ Rule: every layer's markers follow one rule: a marker sits in a spoken line or a
 Why: C1 of `docs/plans/impl/261210-2200-core-markup-links.md`; the later commits need these tools. Built plugins and check counts are unchanged.
 
 Rejected: a new check for the gate (core's run builds no Tamriel layer); one view per speaker (enumerating NPCs is slow, and a topic set fixes the display).
+
+## TOOL-0800. A unit test reads the real tree only through its declared key (2026-12-10, extends TOOL-0790)
+
+Rule: a unit test runs a command that reads layer data on a fixture tree: in process under `layout.override`, or as a recipe in a copy of the checkout around it (`tests/fixture_layers.py#checkout`). A topic collision test passes its own registry. `tools/checks/cache.py#layer_files` names only the real files a test still reads.
+
+Why: tests/test_consumers.py and tests/test_term_integration.py read the real keep files, term stores, tables, topic registry and English dumps, which the key missed, and the ctx recipe test aligned the real game into tmp/. A trace of each test showed it.
+
+Rejected: adding those files to the key (any record or keep edit would rerun the suite); keeping the real protected lists in the key once no test read them.

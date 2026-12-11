@@ -10,7 +10,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.repo import ROOT
+from fixture_layers import Declared, build, checkout, write
+from tools import layout
 from tools.tree import aligned
 from tools.edit import ctx
 from tools.edit import en
@@ -24,6 +25,21 @@ class ConsumersTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.tsv = self.root / "aligned.tsv"
+        # The topic collision checks' registry: the test's own, empty. The
+        # default is the repository's.
+        self.registry = self.root / "topics.tsv"
+        self.registry.write_text("", encoding="utf-8")
+
+    def layers(self) -> layout.Tree:
+        """A fixture tree for a command that reads its layers' tables, keep
+        files and term stores: the real tree's are no input of a test."""
+        tree = build(self.root / "checkout", Declared("core", masters=["Main"],
+                                                      plugins=[("spanish", "Main")]),
+                     decisions="# Decisions\n")
+        write(tree.place("core", "terms"),
+              json.dumps({"version": 1, "terms": [], "legacy_notes": []}))
+        write(tree.english("Main"), "[]")
+        return tree
 
     def table(self, rows: list[dict[str, str]]) -> None:
         header = "type id field en es match topic layer scope en_sources es_sources".split()
@@ -69,7 +85,13 @@ class ConsumersTest(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('just'), 'just is required for the ctx recipe fixture')
     def test_ctx_recipe_preserves_quoted_ids_and_source_paths(self) -> None:
-        repo = ROOT
+        # The recipe runs in a copy of the checkout around a fixture tree;
+        # its default table is there, so it aligns nothing.
+        tree = self.layers()
+        repo = checkout(tree.root)
+        default = tree.aligned("core")
+        default.parent.mkdir(parents=True, exist_ok=True)
+        default.write_text("", encoding="utf-8")
         plugin = self.root / 'plugin with spaces'
         plugin.mkdir()
         identifiers: list[str] = ['a spaced id', "reader's copy"]
@@ -107,7 +129,7 @@ class ConsumersTest(unittest.TestCase):
         english = self.root / "english.json"  # no master: the real dumps are never read
         english.write_text("[]")
         output = io.StringIO()
-        with contextlib.redirect_stdout(output):
+        with contextlib.redirect_stdout(output), layout.override(self.layers()):
             ctx.main(["Book", "same", "--aligned", str(self.tsv), "--no-twins", "--src", str(plugin),
                       "--english", str(english)])
         text = output.getvalue()
@@ -123,10 +145,12 @@ class ConsumersTest(unittest.TestCase):
         self.table([])
         english = self.root / "english.json"  # no master: the real dumps are never read
         english.write_text("[]")
+        tree = self.layers()
 
         def shown(*what: str) -> tuple[int, str, str]:
             out, err = io.StringIO(), io.StringIO()
-            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err), \
+                    layout.override(tree):
                 code = ctx.main([*what, "--aligned", str(self.tsv), "--no-twins",
                                  "--src", str(plugin), "--english", str(english)])
             return code, out.getvalue(), err.getvalue()
@@ -222,9 +246,8 @@ class ConsumersTest(unittest.TestCase):
         self.assertEqual(topic_collisions.english_ids([str(english)], topics)["imperio"],
                          ["Empire", "Imperial province"])
         report = self.root / "collisions.tsv"
-        # The test's own registry: the default is the repository's, which
-        # stopped pairing "Imperio" with "Empire" (it is "Imperio tamriélico").
-        registry = self.root / "topics.tsv"
+        # A registry that pairs both English topics with "imperio".
+        registry = self.registry
         registry.write_text("Morrowind\tTopic\tEmpire\timperio\t\n"
                             "Morrowind\tTopic\tImperial province\timperio\t\n", encoding="utf-8")
         with contextlib.redirect_stderr(io.StringIO()):
@@ -257,7 +280,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             result = topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                           str(report))
+                                           str(report), registry=str(self.registry))
         self.assertEqual(result, (1, 1))
         self.assertIn("\tg1\t", report.read_text())
 
@@ -279,7 +302,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                   str(report))
+                                   str(report), registry=str(self.registry))
         return report.read_text()
 
     def test_topic_collisions_check_ids_that_are_not_words(self) -> None:
@@ -335,7 +358,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                   str(report))
+                                   str(report), registry=str(self.registry))
         text = report.read_text()
         self.assertNotIn("\tletter\t", text)
         self.assertNotIn("\tcomma\t", text)
@@ -364,7 +387,7 @@ class ConsumersTest(unittest.TestCase):
         report = self.root / "collisions.tsv"
         with contextlib.redirect_stderr(io.StringIO()):
             topic_collisions.check(str(self.tsv), [str(plugin)], [str(english)],
-                                   str(report))
+                                   str(report), registry=str(self.registry))
         text = report.read_text()
         self.assertNotIn("\tbark\t", text)
         self.assertIn("\tgreet\t", text)

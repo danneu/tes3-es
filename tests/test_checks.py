@@ -15,7 +15,7 @@ import unittest
 from typing import Any, TypeAlias
 from unittest.mock import patch
 
-from fixture_layers import Declared, build, write
+from fixture_layers import Declared, build, checkout, write
 from tools import layout
 from tools.repo import ROOT
 from tools.checks import runner as checks
@@ -840,14 +840,9 @@ class ChecksTests(unittest.TestCase):
         write(second / 'records.json', '[]')
         write(tree.place('core', 'ini-source'), '[]')
         write(tree.place('core', 'ini-built'), '')
-        shutil.copy(ROOT / 'justfile', self.root / 'justfile')
         # The recipe runs the layout module and the tools from the fixture
         # root, which tools/repo.py finds by its justfile and .git.
-        (self.root / '.git').mkdir()
-        # Python only: tools/voice holds a web app's packages.
-        shutil.copytree(ROOT / 'tools', self.root / 'tools', ignore=lambda folder, names: [
-            name for name in names if name in ('__pycache__', 'node_modules')
-            or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
+        checkout(self.root)
         converter = self.root / 'failing-tes3conv'
         converter.write_text('#!/bin/sh\nexit 17\n')
         converter.chmod(0o755)

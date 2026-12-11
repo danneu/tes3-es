@@ -523,10 +523,8 @@ def layer_files(root: Path) -> list[str]:
                   # tests/test_release.py: what each folder's notes tell.
                   layout.place(layer.id, 'leeme')]
     # tests/test_checks.py: the twins rows of the ratchet;
-    # tests/test_rename_topic.py: the links manifest's order;
-    # tests/test_term_integration.py: a record each protected list names.
-    found += [layout.place(core, part)
-              for part in ('ratchet', 'links', 'spell-nofix', 'variety-keep')]
+    # tests/test_rename_topic.py: the links manifest's order.
+    found += [layout.place(core, part) for part in ('ratchet', 'links')]
     # tests/test_font.py, tests/test_glyphs.py, tests/test_name_width.py and
     # tests/test_bookart.py: the shipped fonts against their tables.
     fonts = layout.place(core, 'font').parent

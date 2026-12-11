@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import os
 from pathlib import Path
+import shutil
 
 from tools import layout
 
@@ -56,6 +57,22 @@ def write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding='utf-8')
     return path
+
+
+def checkout(root: Path) -> Path:
+    """Make `root` a checkout for a recipe or a tool process to run in:
+    the real justfile, a `.git` folder and a copy of the tools' Python, so
+    `tools/repo.py#ROOT` is `root` and every path the layout gives is the
+    fixture's, never the real tree's. Returns `root`."""
+    from tools.repo import ROOT
+    root.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ROOT / 'justfile', root / 'justfile')
+    (root / '.git').mkdir(exist_ok=True)
+    # Python only: tools/voice holds a web app's packages.
+    shutil.copytree(ROOT / 'tools', root / 'tools', ignore=lambda folder, names: [
+        name for name in names if name in ('__pycache__', 'node_modules')
+        or not (name.endswith('.py') or (Path(folder) / name).is_dir())])
+    return root
 
 
 def isolated_git_env() -> dict[str, str]:
