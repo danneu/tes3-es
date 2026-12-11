@@ -418,11 +418,16 @@ def defined_topics(layer: str, layout: Tree) -> set[str]:
     if item.mod is not None:
         return {protect.engine_fold(key) for key, _keyword in markup.rows(item.id, layout)}
     dirs = [str(d) for d in layout.plugin_dirs(item.id)]
-    return {protect.engine_fold(str(rec.get("id") or ""))
-            for path in topic_graph.spanish_dialogue_files(dirs)
-            for rec in align.read_json(path)
-            if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"
-            and not merge.deleted(rec)}
+    out: set[str] = set()
+    for path in topic_graph.spanish_dialogue_files(dirs):
+        for rec in align.read_json(path):
+            if rec.get("type") == "Dialogue":
+                key = protect.engine_fold(str(rec.get("id") or ""))
+                # A later file's deletion, or its header of another type,
+                # ends an earlier file's topic, as the store keeps the last.
+                live = rec.get("dialogue_type") == "Topic" and not merge.deleted(rec)
+                (out.add if live else out.discard)(key)
+    return out
 
 
 def conditional_targets(layer: str | None, live: set[str],

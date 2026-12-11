@@ -23,7 +23,7 @@ Used by batch.py (the topic-link check in `apply`, the `protect` list in
 `extract`) and by ctx.py; both build `protect` through `Vocabulary.guarded`.
 """
 
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 import re
 
 from tools.checks import variety  # noqa: E402
@@ -258,6 +258,11 @@ class Vocabulary:
         # The `.mrk` rows of the game (id as written -> keyword) that seed
         # its markup topics; tools/links/markup.py#keywords.
         self.keywords: dict[str, str] = {}
+        # Gives where -> folded topics this game lacks that a layer loaded
+        # with it declares the line links
+        # (tools/links/phrase_forms.py#conditional_targets); asked only
+        # when a marker names no live topic, since it reads the mods' sources.
+        self.conditional: Callable[[], Mapping[str, set[str]]] = dict
         self._rx = None
         self._trie = None
 

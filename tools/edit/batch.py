@@ -260,13 +260,14 @@ import argparse
 import collections
 import contextlib
 import difflib
+import functools
 import io
 import json
 import os
 import re
 import sys
 import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, TypeAlias, TypedDict
 
 from tools.tree import align  # noqa: E402
@@ -281,7 +282,7 @@ from tools.checks import typography  # noqa: E402
 from tools.checks import variety  # noqa: E402
 from tools.tree.aligned import read_aligned as aligned_rows, said_english  # noqa: E402
 
-from tools.layout import tree  # noqa: E402
+from tools.layout import LayoutError, tree  # noqa: E402
 from tools.layout import tree as layout_tree  # extract's `tree` is ctx's Src
 from tools.links import linkmap  # noqa: E402
 from tools.links import markup  # noqa: E402
@@ -1064,6 +1065,13 @@ def marker_problems(item: Mapping[str, Any], field: str, es: str, es_new: str,
                    if protect.engine_fold(markers.standard_form(form, vocab.forms))
                    not in vocab.topics})
     if dead:
+        # A child layer's topic the line declares may name nothing here (DEC-0814).
+        allowed = vocab.conditional().get(
+            f"DialogueInfo {(rec or {}).get('id') or item.get('id')}", set())
+        dead = [form for form in dead
+                if protect.engine_fold(markers.standard_form(form, vocab.forms))
+                not in allowed]
+    if dead:
         return ["an explicit link that opens no live topic (a form other than a topic id "
                 "takes a phrase-forms row): " + ", ".join(f"@{form}#" for form in dead)]
     return []
@@ -1160,6 +1168,18 @@ def check_item(item, es, vocab, lexicon, rec=None, kept=False):
             warns.append(f"unbalanced {open_c}{close_c}: "
                          f"{es_new.count(open_c)} vs {es_new.count(close_c)}")
     return fails, warns, False
+
+
+def conditional_for_dirs(src_dirs: Iterable[str], live: set[str]) -> dict[str, set[str]]:
+    """`phrase_forms.conditional_targets` for the layer that declares the
+    first of `src_dirs` a layer declares; none for fixture folders."""
+    for directory in src_dirs:
+        try:
+            layer = layout_tree().plugin_layer(directory)
+        except LayoutError:
+            continue
+        return phrase_forms.conditional_targets(layer, live)
+    return {}
 
 
 LINKS_NEW_KEYS = ("link", "en")
@@ -1492,6 +1512,8 @@ def apply(args: argparse.Namespace) -> int:
     if any(str(i.get("type", "")) == "DialogueInfo" for i in items):
         vocab.keywords = topic_graph.respelled(markup.keywords_for_dirs(args.src_dirs),
                                                vocab.topics.values())
+        vocab.conditional = functools.cache(
+            lambda: conditional_for_dirs(args.src_dirs, set(vocab.topics)))
 
     fails, warns, noops, plan = [], [], [], []
     targets: list[tuple[Mapping[str, Any], tuple[str, str, str], list[tuple[str, Any]],

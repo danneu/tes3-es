@@ -959,6 +959,25 @@ class MarkupJournalLinkTests(unittest.TestCase):
         self.assertEqual(phrase_forms.forms_for_dirs([str(ini), str(self.plugin)]),
                          {"contrabandos": "contrabando"})
 
+    def test_a_child_layer_s_declared_topic_may_be_marked(self) -> None:
+        # DEC-0814: core may mark a topic only a child defines, on a line
+        # the child declares; any other absent topic still fails.
+        conditional = {"DialogueInfo entry": {"bal ur"}}
+        with mock.patch.object(batch, "conditional_for_dirs", lambda _d, _l: conditional):
+            result, output = self.apply("Hay @contrabando# en @Bal Ur#.")
+            self.assertEqual(result, 0, output)
+            result, output = self.apply("Hay @contrabando# en @Bal Urr#.")
+        self.assertEqual(result, 1, output)
+        self.assertIn("opens no live topic", output)
+
+    def test_declarations_are_read_only_for_a_marker_naming_no_topic(self) -> None:
+        # They read the mods' sources, which a plain edit must not need.
+        def missing(_dirs: object, _live: object) -> dict[str, set[str]]:
+            raise AssertionError("read the declarations")
+        with mock.patch.object(batch, "conditional_for_dirs", missing):
+            result, output = self.apply("Hay mucho @contrabando#.")
+        self.assertEqual(result, 0, output)
+
     def test_keeping_the_marker_passes(self) -> None:
         result, output = self.apply("Aquí hay @contrabando#.")
         self.assertEqual(result, 0, output)

@@ -302,6 +302,14 @@ class ConditionalTest(unittest.TestCase):
             {"type": "Dialogue", "id": "Bal Ur", "dialogue_type": "Topic"},
             {"type": "Dialogue", "id": "Vas", "dialogue_type": "Topic", "flags": "DELETED"}]))
         self.assertEqual(pf.defined_topics("core", self.tree), {"bal ur"})
+        # A later file's deletion removes it, as the store does.
+        write(plugin / "11_Dialogue" / "b.json", json.dumps([
+            {"type": "Dialogue", "id": "Bal Ur", "dialogue_type": "Topic", "flags": "DELETED"}]))
+        self.assertEqual(pf.defined_topics("core", self.tree), set())
+        # So does a later header of another type.
+        write(plugin / "11_Dialogue" / "b.json", json.dumps([
+            {"type": "Dialogue", "id": "Bal Ur", "dialogue_type": "Journal"}]))
+        self.assertEqual(pf.defined_topics("core", self.tree), set())
 
 
 class MarkupTopicTest(unittest.TestCase):
