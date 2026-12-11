@@ -2955,3 +2955,19 @@ Rule: the `breed` rule (`tools/checks/typography.py#breeds`) reports a breed wor
 Why: the owner, 2026-12-11: breeds are common nouns, like demonyms (DEC-0030), and the quality sample found them capitalized (#265). Nothing caught them: `lint` folds case, and the demonym rows of `proper-nouns.tsv` drive only the sentence-case fixer on names.
 
 Rejected: a `lint` term (it folds case); reading every quote as a start, as `STARTS` does, which passes 'como "Alfiq"'.
+
+## TOOL-0824. `typography` holds a Book series to its English numbering (2026-12-11)
+
+Rule: the name rule `series` (`tools/checks/name_forms.py#series_problems`) reads Book names. One whose English ends in a numbering must end as `english_numbering` says, with the English numeral: bare stays bare, with a comma only where the English has one; v, v. or Vol. is ", vol. N"; Volume is ", volumen N" or the "vol." rung; Part, Chapter, Book, Act, Sermon or Entry goes in Spanish after a comma ("cap." too). Dates, ranges, fragments, numbered references and capitals are no numbering. Book names sharing a Spanish stem, ancestors' included, take one word and comma; an own title of a minority shape is reported.
+
+Why: DEC-0157 as amended (owner, 2026-12-11). The quality sample found "v1".."v5" beside core's other volumes.
+
+Rejected: a `lint` rule (`tools/terms/glossary.py`), which judges term forms, folds case and keeps no record-level exceptions.
+
+## TOOL-0825. `typography` fails single-quoted speech in books and lines (2026-12-11)
+
+Rule: the rule `single-quotes` (`tools/checks/typography.py#single_quoted`) reports a single-quoted span of four or more words in a Book's or a DialogueInfo's `text`. An apostrophe inside a word opens none, a span nested in an open double quote passes, and script literals, whose titles take single quotes, are never read. A shorter span is a nickname or a quoted word.
+
+Why: books take the raya for speech and lines straight double quotes (DEC-0049, DEC-0144), yet 146 core spans stood in single quotes, nearly all in the 36 Lessons. The hand pass fixed them; the rule keeps new ones out.
+
+Rejected: landing the rule first with a keep row per pending book (a keep row marks a no-fault finding, never unfinished work, TOOL-0555); waiting for a later pass.

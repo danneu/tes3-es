@@ -26,6 +26,13 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              paste accident).
   quotes     curly or angle quotes; quotes are straight, single inside a
              script literal (DEC-0144, DEC-0333, DEC-0356; DIGEST "Typography").
+  single-quotes  a single-quoted span of four or more words in a Book's
+             or a line's text: speech in a book takes the raya, and a
+             quote in a line straight double quotes (DEC-0049,
+             DEC-0144). Script literals take single quotes and are not
+             read; a span nested in a double quote passes; an apostrophe
+             inside a word ("Ald'ruhn") opens none, and a shorter span is
+             a nickname ("'Diez-Lenguas'", DEC-0356).
   dashes     "--": the raya is "—" (DEC-0049, DEC-0313(4)) and an unpaired
              English " -- " break is "..." (owner, 2026-10-20). A run of
              three or more hyphens (a separator) is not "--".
@@ -80,10 +87,11 @@ problem, `typography: <rule> <Type:id> <field>: <snippet>`, then
              their closing tags) differ from the English of the field in
              count of a kind. Line breaks are not counted: books and
              GameSettings rewrap lines on purpose.
-  name-form, name-s, placeholder-case, name-capital
+  name-form, name-s, placeholder-case, name-capital, series
              a known name spelled two ways, a saint's "s" lost to an
-             English possessive, a placeholder in odd case and a record
-             name in lower case (`tools/checks/name_forms.py` defines
+             English possessive, a placeholder in odd case, a record
+             name in lower case and a Book series numbered unlike its
+             English or its other volumes (`tools/checks/name_forms.py` defines
              them, TOOL-0500). They print apart, as `typography names: N
              problems`: core's count is ratcheted, a mod layer's fails.
 
@@ -132,8 +140,9 @@ from tools.voice import unscripted
 KEEP_COLUMNS: tuple[str, ...] = ('rule', 'record', 'note')
 # The name rules (`tools/checks/name_forms.py`) are counted apart: core's
 # count is ratcheted while its open findings wait for the owner.
-NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital')
-RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'dashes',
+NAME_RULES: tuple[str, ...] = ('name-form', 'name-s', 'placeholder-case', 'name-capital',
+                               'series')
+RULES: tuple[str, ...] = ('marks', 'spaces', 'invisible', 'quotes', 'single-quotes', 'dashes',
                           'magicka', 'member', 'breed', 'honorific', 'numbers', 'gold', 'months', 'lord',
                           'placeholders', 'glued', 'markup', *NAME_RULES)
 
@@ -268,6 +277,13 @@ RAHT = re.compile(rf'(?i:\b{BREEDS}-)Raht\b')
 # stands before it, so 'como "Alfiq"' is mid-sentence (`quoted_start`).
 QUOTE_BEFORE = re.compile(r'["\']\s*$')
 STARTS_UNQUOTED = re.compile(r'(?:^|[.?!¿¡:(\[—>*]|\\n|\n)\s*$')
+# A single-quoted span: no apostrophe inside a word opens or closes it
+# ("Ald'ruhn", "M'aiq"), and it stays on one line, outside the tags.
+SINGLE_QUOTED = re.compile(r"(?<![\w'])'(?=\S)([^'\r\n<>]+?)(?<=\S)'(?!\w)")
+# Below this many words a single-quoted span is a nickname ("'Diez-Lenguas'",
+# DEC-0356) or a quoted word, not speech.
+SINGLE_QUOTED_WORDS = 4
+SINGLE_QUOTED_TYPES = frozenset({'Book', 'DialogueInfo'})
 HONORIFIC = re.compile(r'\b(?:Muthsera|Serjo|Kena|Sedura)\b|\bSera\b(?= [A-ZÁÉÍÓÚÑ])')
 
 
@@ -380,6 +396,19 @@ def quoted_start(text: str, at: int) -> bool:
     return STARTS_UNQUOTED.search(before) is not None
 
 
+def single_quoted(text: Text) -> list[int]:
+    """Where speech or a long quote takes single quotes in a Book or a
+    line's text: books take the raya and lines straight double quotes
+    (DEC-0049, DEC-0144). A script literal's field is `text:script[N]`,
+    whose titles take single quotes, so it is never read; nor a span
+    inside an open double quote, where single quotes nest."""
+    if text.field != 'text' or text.record.split(':', 1)[0] not in SINGLE_QUOTED_TYPES:
+        return []
+    return [m.start() for m in SINGLE_QUOTED.finditer(text.es)
+            if len(m.group(1).split()) >= SINGLE_QUOTED_WORDS
+            and text.es.count('"', 0, m.start()) % 2 == 0]
+
+
 def breeds(text: str) -> list[int]:
     """Where a Khajiit breed word takes a capital it should not (`BREED`, `RAHT`)."""
     found = {m.start() for m in BREED.finditer(text) if not quoted_start(text, m.start())}
@@ -404,6 +433,8 @@ def problems_of(text: Text) -> list[Problem]:
         add('invisible', m.start(), f'U+{ord(m.group(0)):04X}')
     for m in QUOTES.finditer(text.es):
         add('quotes', m.start(), m.group(0))
+    for at in single_quoted(text):
+        add('single-quotes', at)
     prose = unlinked(text.es)
     for m in DASHES.finditer(prose):
         add('dashes', m.start())

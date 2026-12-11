@@ -137,5 +137,57 @@ class CorpusTest(unittest.TestCase):
                          typography.ENGINE_NAMES)
 
 
+def series(*names: tuple[str, str] | tuple[str, str, bool]) -> list[str]:
+    """The records the series rule reports among Book names (es, en[, own])."""
+    texts = [Text(f'Book:{i}', 'name', item[0], item[1], *item[2:])
+             for i, item in enumerate(names)]
+    return sorted({f.record for f in name_forms.series_problems(texts)})
+
+
+class SeriesTest(unittest.TestCase):
+    """DEC-0157: a series numbers as its English does, in one shape."""
+
+    def test_each_english_shape(self) -> None:
+        self.assertEqual(series(('Canción venenosa II', 'Poison Song II'),
+                                ('Tácticas, vol. 2', 'Tactics v2'),
+                                ('Tácticas, vol. 3', 'Tactics Vol. 3'),
+                                ('La flecha negra, volumen II', 'The Black Arrow, Volume II'),
+                                ('Redención, vol. I', 'Redemption Volume I'),
+                                ('Fragmentos, parte 2', 'Fragments, Part 2'),
+                                ('Crónica, cap. 4', 'Chronicle, Chapter 4'),
+                                ('Historia de Odral, 3', "Odral's History, 3")), [])
+
+    def test_a_title_that_breaks_its_english(self) -> None:
+        self.assertEqual(series(('Tácticas v1', 'Tactics v1'),
+                                ('Canción venenosa, II', 'Poison Song II'),
+                                ('Canción venenosa, vol. III', 'Poison Song III'),
+                                ('La flecha negra, volumen 2', 'The Black Arrow, Volume II'),
+                                ('Crónica 4', 'Chronicle, Chapter 4')),
+                         ['Book:0', 'Book:1', 'Book:2', 'Book:3', 'Book:4'])
+
+    def test_no_numbering(self) -> None:
+        self.assertEqual(series(('Diario, 3E 426', 'Journal, 3E 426'),
+                                ('Notas sobre la lección 29', 'Notes on Lesson 29'),
+                                ('Fragmento 2', 'Fragment 2'),
+                                ('LA GACETA 3', 'THE GAZETTE 3')), [])
+
+    def test_one_shape_per_series(self) -> None:
+        # The ancestors' titles carry no English; the stem groups them.
+        self.assertEqual(series(('Tácticas, vol. 1', '', False),
+                                ('Tácticas, vol. 2', '', False),
+                                ('Tácticas v3', '', True)), [])
+        self.assertEqual(series(('Tácticas, vol. 1', '', False),
+                                ('Tácticas, vol. 2', '', False),
+                                ('Tácticas, parte 3', '')), ['Book:2'])
+
+    def test_a_series_may_mix_numerals_where_its_english_does(self) -> None:
+        self.assertEqual(series(('La flecha negra, volumen 1', 'The Black Arrow, Volume 1'),
+                                ('La flecha negra, volumen II', 'The Black Arrow, Volume II')), [])
+
+    def test_a_mod_layer_names_row(self) -> None:
+        texts = [Text('names:Book:Tactics v2', 'name', 'Tácticas v2', 'Tactics v2')]
+        self.assertEqual([f.rule for f in name_forms.series_problems(texts)], ['series'])
+
+
 if __name__ == '__main__':
     unittest.main()

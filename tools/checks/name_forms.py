@@ -1,7 +1,7 @@
 """The name rules of `typography`: one spelling per name, and placeholders
 and record names in their case (TOOL-0500).
 
-Four rules over the texts `tools/checks/typography.py#texts` yields:
+Five rules over the texts `tools/checks/typography.py#texts` yields:
 
   name-form    a run of words, starting with a capital, that spells a
                known name another way: the same letters in other case past
@@ -30,6 +30,16 @@ Four rules over the texts `tools/checks/typography.py#texts` yields:
   name-capital  a record `name` that starts with a lower-case letter
                (DEC-0026); one that starts with a digit or a mark passes
                ("36 lecciones de Vivec").
+  series       a Book name whose English ends in a numbering and whose
+               Spanish does not write it as DEC-0157 says
+               (`english_numbering`, `follows`): a bare numeral stays
+               bare, with a comma only where the English has one; v, v.
+               or Vol. is ", vol. N"; Volume is ", volumen N" (or the
+               "vol." rung); another numbering word goes in Spanish
+               after a comma; the numeral is the English one. And Book
+               names, the ancestors' too, that share a Spanish stem but
+               end in another word or comma: each own title of a
+               minority shape (`series_problems`).
 
 The records of the layer's spell-nofix list keep deliberate misspellings,
 so `name-form` and `name-s` do not read them. A mod layer's known names and
@@ -317,6 +327,128 @@ def text_problems(texts: Sequence[Text]) -> list[Found]:
     return [problem for key, problem in own.items() if key not in parents]
 
 
+NUMERAL = r'(?P<n>[IVXLC]+|\d+)'
+SEPARATOR = r'(?P<sep>\s*[,:\-–]?\s*)'
+# The English numberings (DEC-0157): a volume word, another numbering word,
+# or a bare numeral. Case matters: "VI" is a numeral, "vI" volume I.
+EN_VOLUME = re.compile(SEPARATOR + r'(?<!\w)(?P<w>v\.?|V\.|[Vv]ol\.?|[Vv]olume|VOLUME)\s*'
+                       + NUMERAL + '$')
+EN_WORDS: dict[str, str] = {'part': 'parte', 'chapter': 'capítulo', 'book': 'libro',
+                            'act': 'acto', 'sermon': 'sermón', 'entry': 'entrada'}
+EN_WORD = re.compile(SEPARATOR + r'(?<!\w)(?P<w>[A-Za-z]+)\s+' + NUMERAL + '$')
+BARE = re.compile(SEPARATOR + r'(?<![\w\-])' + NUMERAL + '$')
+# Not a numbering: a date ("3E 426"), a range, a note or fragment, a
+# numbered reference inside the title ("Notes on Lesson 29").
+NOT_NUMBERED = re.compile(r'\d\s*E\s*\d|\bE\d|\d+-\d+$|[IVX]+-[IVX]+$'
+                          r'|^(?:Note to|Fragment|Fascicle)\b'
+                          r'|\b(?:of|on|to|for)\s+(?:Sermon|Lesson|Entry|Chapter|Part|Book)\s+\S+$')
+# The Spanish numbering words, "cap." the width rung of DEC-0157.
+ES_WORDS: frozenset[str] = frozenset({'vol.', 'volumen', *EN_WORDS.values(), 'cap.'})
+ES_WORD = re.compile(SEPARATOR + r'(?<!\w)(?P<w>[^\W\d_]+\.?)\s+' + NUMERAL + '$')
+
+
+@dataclass(frozen=True)
+class Numbering:
+    """The numbering that ends a title: its Spanish word ('' bare), whether
+    a comma sets it off, the numeral, and the title before it."""
+    word: str
+    comma: bool
+    numeral: str
+    stem: str
+
+
+def english_numbering(name: str) -> Numbering | None:
+    """The numbering an English Book name ends in, as the Spanish must
+    write it: v, v., Vol. as "vol.", Volume as "volumen", another
+    numbering word in Spanish, a bare numeral bare."""
+    name = name.strip()
+    if not name or name.isupper() or NOT_NUMBERED.search(name):
+        return None
+    if (m := EN_VOLUME.search(name)) is not None:
+        word = 'volumen' if m.group('w').lower() == 'volume' else 'vol.'
+        return Numbering(word, True, m.group('n'), name[:m.start()])
+    m = EN_WORD.search(name)
+    if m is not None and m.group('w').lower() in EN_WORDS:
+        return Numbering(EN_WORDS[m.group('w').lower()], True, m.group('n'), name[:m.start()])
+    m = BARE.search(name)
+    if m is not None and (m.group('n').isdigit() or len(name.split()) > 1):
+        return Numbering('', ',' in m.group('sep'), m.group('n'), name[:m.start()])
+    return None
+
+
+def spanish_numbering(name: str) -> Numbering | None:
+    """The numbering a Spanish title ends in, if any."""
+    name = name.strip()
+    m = ES_WORD.search(name)
+    if m is not None and m.group('w').lower() in ES_WORDS:
+        return Numbering(m.group('w').lower(), ',' in m.group('sep'), m.group('n'), name[:m.start()])
+    m = BARE.search(name)
+    if m is None:
+        return None
+    return Numbering('', ',' in m.group('sep'), m.group('n'), name[:m.start()])
+
+
+def shown(numbering: Numbering) -> str:
+    return (', ' if numbering.comma else ' ') + ' '.join(
+        part for part in (numbering.word, numbering.numeral) if part)
+
+
+SHORTENED: frozenset[tuple[str, str]] = frozenset({('vol.', 'volumen'), ('cap.', 'capítulo')})
+
+
+def follows(es: Numbering | None, en: Numbering) -> bool:
+    """Whether a Spanish numbering writes the English one: the same
+    numeral, comma and word, where "Volume" may also take the "vol." and
+    "Chapter" the "cap." of DEC-0157's width rungs."""
+    if es is None or (es.comma, es.numeral) != (en.comma, en.numeral):
+        return False
+    return es.word == en.word or (es.word, en.word) in SHORTENED
+
+
+def series_key(stem: str) -> str:
+    return stem.strip(' ,:-–').casefold()
+
+
+def is_book_name(text: Text) -> bool:
+    return text.field == 'name' and (kind(text.record) == 'Book'
+                                     or text.record.startswith('names:Book:'))
+
+
+def series_problems(texts: Sequence[Text]) -> list[Found]:
+    """The `series` rule (DEC-0157): an own Book name whose English ends in
+    a numbering writes it as `english_numbering` says, with the English
+    numeral; and Book names that share a Spanish stem, ancestors' too,
+    take one shape (word and comma). An own title of a minority shape is
+    reported; the numeral system is not part of the shape, so a series
+    mixes Roman and Arabic where its English does."""
+    out: list[Found] = []
+    groups: dict[str, list[tuple[Text, Numbering]]] = defaultdict(list)
+    for text in texts:
+        if not is_book_name(text):
+            continue
+        es = spanish_numbering(text.es)
+        en = english_numbering(text.en) if text.own and text.en else None
+        if en is not None:
+            if not follows(es, en):
+                out.append(Found('series', text.record, text.field,
+                                 f'{text.es!r} for {text.en!r}: ends {shown(en)!r}'))
+        if es is not None and (en is not None or not text.own or not text.en):
+            groups[series_key(es.stem)].append((text, es))
+    for members in groups.values():
+        shapes = Counter((es.word, es.comma) for _text, es in members)
+        if len(shapes) < 2:
+            continue
+        most = max(shapes.values())
+        common = [shape for shape, count in shapes.items() if count == most]
+        for text, es in members:
+            if text.own and ((es.word, es.comma) not in common or len(common) > 1):
+                others = ', '.join(sorted(repr(shown(Numbering(w, c, 'N', '')))
+                                          for w, c in shapes if (w, c) != (es.word, es.comma)))
+                out.append(Found('series', text.record, text.field,
+                                 f'{text.es!r}: its series also ends {others}'))
+    return list(dict.fromkeys(out))
+
+
 def problems(texts: Sequence[Text], skip: set[str]) -> list[Found]:
     """Every name rule's problems (the module docstring)."""
-    return text_problems(texts) + name_problems(texts, skip)
+    return text_problems(texts) + name_problems(texts, skip) + series_problems(texts)

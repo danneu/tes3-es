@@ -83,6 +83,20 @@ class MarkupTest(unittest.TestCase):
         self.assertEqual(rules('Templo: Nigromante en Mawia. Nigromante, no.'), [])
         self.assertEqual(rules('sacar a los nigromantes de las ruinas'), [])
 
+    def test_single_quotes(self) -> None:
+        self.assertEqual(rules("Él dijo:<BR>'Abajo te llevo ahora mismo.'"), ['single-quotes'])
+        self.assertEqual(rules("—Abajo te llevo ahora mismo."), [])
+        # Short spans are nicknames or quoted words; apostrophes open none.
+        self.assertEqual(rules("'Diez-Lenguas' Weerhat vive en Ald'ruhn con M'aiq."), [])
+        # Nested in a double quote.
+        self.assertEqual(rules("Leyó: \"y dijo 'que esto te alcance pronto' al final\"."), [])
+        # A line's text too, but never a script literal or a name.
+        line = "'¡Qué seco estoy... nadie lo sabe...!' ¡OYE!"
+        self.assertEqual([p.rule for p in problems_of(Text('DialogueInfo:1', 'text', line, None))],
+                         ['single-quotes'])
+        for field in ('script_text:script[0]', 'name'):
+            self.assertEqual(problems_of(Text('DialogueInfo:1', field, line, None)), [])
+
     def test_breeds(self) -> None:
         self.assertEqual(rules('los Cathay-raht son grandes'), ['breed'])
         self.assertEqual(rules('los grandes Tigre-Senche.'), ['breed'])
