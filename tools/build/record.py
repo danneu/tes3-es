@@ -388,9 +388,10 @@ class Sealer:
         # A file's or folder's own start, by its absolute path, where the
         # seal knows when it was first read or listed (`seal_check`).
         self.since: dict[str, int] = {}
-        # An imported file's stat before its import (`imported_stats`): it
-        # must still be exactly that.
-        self.loaded: dict[str, tuple[int, int, int, int]] = {}
+        # An imported file's stat before its import, and the digest of the
+        # bytes that compiled (`imported_stats`): it must still be exactly
+        # both.
+        self.loaded: dict[str, tuple[tuple[int, int, int, int], str]] = {}
 
     def shown(self, path: str) -> str:
         return shown(self.root, path)
@@ -427,21 +428,27 @@ class Sealer:
             return None, None
         held = self.loaded.get(path)
         if held is not None:
-            if (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns) != held:
+            if (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns) != held[0]:
                 self.fail(f'{self.shown(path)} changed during the chain')
         elif st.st_ctime_ns >= self.since.get(path, self.started):
             self.fail(f'{self.shown(path)} changed during the chain')
         sig = steady(st, self.now)
         key = self.shown(path)
-        if sig is not None and key in self.known and self.known[key][1] == sig:
-            return self.known[key][0], sig
-        found = digest(path)
-        # The bytes hashed must be the bytes the stat describes.
-        try:
-            after = os.stat(path)
-        except OSError:
-            after = None
-        if after is None or signature(after) != signature(st):
+        if (held is None and sig is not None and key in self.known
+                and self.known[key][1] == sig):
+            found = self.known[key][0]
+        else:
+            found = digest(path)
+            # The bytes hashed must be the bytes the stat describes.
+            try:
+                after = os.stat(path)
+            except OSError:
+                after = None
+            if after is None or signature(after) != signature(st):
+                self.fail(f'{self.shown(path)} changed during the chain')
+        # A same-tick edit can keep the whole stat: the bytes must be the
+        # ones that compiled to the code that ran (TOOL-0799).
+        if held is not None and found != held[1]:
             self.fail(f'{self.shown(path)} changed during the chain')
         return found, sig
 
@@ -665,7 +672,7 @@ class Sealer:
 def seal(layout: Tree, layer: str, folders: list[Path], started: int,
          kind: str = RECORDS, since: dict[str, int] | None = None,
          written: str | None = None,
-         loaded: dict[str, tuple[int, int, int, int]] | None = None) -> Record:
+         loaded: dict[str, tuple[tuple[int, int, int, int], str]] | None = None) -> Record:
     """Write the record of the `kind` chain whose traces are in `folders`
     and that began at `started`, and return it; its 'problem' says why it
     cannot vouch, if it cannot."""
@@ -757,17 +764,18 @@ def seal_check(layout: Tree, layer: str, written: str) -> Record | None:
     return sealed_now
 
 
-def imported_stats() -> dict[str, tuple[int, int, int, int]]:
+def imported_stats() -> dict[str, tuple[tuple[int, int, int, int], str]]:
     """Each source file this process imported whose running code was
     checked against its bytes (`tools.VERIFIED`, `tools/__init__.py`
     itself), with the stat `tools/__init__.py` took (`tools.LOADED`; a
-    forked check inherits its loader's). No trace sees that file read, as
+    forked check inherits its loader's) and the sha256 of the bytes that
+    compiled. No trace sees that file read, as
     it loads before any recorder, so the seal holds it to that whole stat
     instead of a read time (`Sealer.file`). Any other module keeps its read
     time: a matching stat does not show Python ran its source, not a stale
     byte code file (TOOL-0799)."""
     import tools
-    return {path: stamp for path, stamp in tools.LOADED.items()
+    return {path: (stamp, tools.VERIFIED[path]) for path, stamp in tools.LOADED.items()
             if stamp is not None and path in tools.VERIFIED}
 
 

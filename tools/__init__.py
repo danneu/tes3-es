@@ -1,5 +1,6 @@
 """The repository tools, one package per concern (plan/261020-0900, C3)."""
 import gc
+import hashlib as _hashlib
 import importlib.machinery as _machinery
 import os
 import sys as _sys
@@ -24,9 +25,10 @@ if os.environ.get('TES3ES_NO_GC') == '1':
 LOADED: dict[str, tuple[int, int, int, int] | None] = {}
 LOADS: dict[str, int] = {}
 # The files of `LOADED` whose bytes, read after their stat, compiled to the
-# code that ran (`_ran_as_noted`): only for them does the stat say which
-# code ran, since Python may run a stale byte code file of another.
-VERIFIED: set[str] = set()
+# code that ran (`_ran_as_noted`), each with those bytes' sha256: only for
+# them does the stat say which code ran, since Python may run a stale byte
+# code file of another, and only while the file still holds those bytes.
+VERIFIED: dict[str, str] = {}
 _stat = os.stat
 
 
@@ -50,16 +52,18 @@ _CODE = _sys._getframe(0).f_code
 
 
 def _ran_as_noted() -> None:
+    where = os.path.abspath(__file__)
     try:
         with open(__file__, 'rb') as handle:
-            same = compile(handle.read(), __file__, 'exec', dont_inherit=True) == _CODE
+            data = handle.read()
+        same = compile(data, __file__, 'exec', dont_inherit=True) == _CODE
     except (OSError, SyntaxError, ValueError):
         same = False
     if same:
-        VERIFIED.add(os.path.abspath(__file__))
+        VERIFIED[where] = _hashlib.sha256(data).hexdigest()
     else:
-        VERIFIED.discard(os.path.abspath(__file__))
-        LOADED[os.path.abspath(__file__)] = None
+        VERIFIED.pop(where, None)
+        LOADED[where] = None
 
 
 _ran_as_noted()

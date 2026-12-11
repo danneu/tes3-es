@@ -90,7 +90,9 @@ class BelowFileTests(unittest.TestCase):
         # `tools/__init__.py` took before Python read it. An unverified one
         # may have run from a stale byte code file: the read-time rule.
         import tools
-        for case in ('none', 'same', 'unverified', 'older', 'twice'):
+        # A same-tick edit can keep the whole stat, so the bytes must also
+        # be the ones that compiled ('other bytes').
+        for case in ('none', 'same', 'unverified', 'other bytes', 'older', 'twice'):
             with self.subTest(case=case), self.traced():
                 time.sleep(0.01)
                 self.input.write_text(case)
@@ -98,9 +100,12 @@ class BelowFileTests(unittest.TestCase):
                 then = (st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
                 loaded = {'none': {}, 'same': {str(self.input): then},
                           'unverified': {str(self.input): then},
+                          'other bytes': {str(self.input): then},
                           'older': {str(self.input): then[:3] + (then[3] - 1,)},
                           'twice': {str(self.input): None}}[case]
-                verified = set() if case == 'unverified' else {str(self.input)}
+                compiled = record.digest(str(self.input))
+                verified = {} if case == 'unverified' else {
+                    str(self.input): '0' * 64 if case == 'other bytes' else compiled}
                 with mock.patch.object(tools, 'LOADED', loaded), \
                         mock.patch.object(tools, 'VERIFIED', verified):
                     L.write_below('mod', BELOW)
@@ -117,8 +122,8 @@ class BelowFileTests(unittest.TestCase):
         import tools
         where = os.path.abspath(tools.__file__)
         self.assertIsNotNone(tools.LOADED[where])
-        self.assertIn(where, tools.VERIFIED)
-        with mock.patch.dict(tools.LOADED), mock.patch.object(tools, 'VERIFIED', {where}), \
+        self.assertEqual(tools.VERIFIED[where], record.digest(where))
+        with mock.patch.dict(tools.LOADED), mock.patch.dict(tools.VERIFIED), \
                 mock.patch.object(tools, '_CODE', compile('X = 1', 'other', 'exec')):
             tools._ran_as_noted()
             self.assertIsNone(tools.LOADED[where])
@@ -176,18 +181,35 @@ class BelowFileTests(unittest.TestCase):
         # TOOL-0798: judging the rows without that game could delete a row
         # it needs, so the check stops, naming the run that builds it.
         from tools.mods import generate
+        from tools.mods.renames import MapError
 
         def problems(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
             generate.read_placed(self.tree, layer, world=False)  # never built here
             raise AssertionError('unreachable')
 
+        def ancestor(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+            # A mod ancestor's build, read as `Maps.spanish` reads it.
+            try:
+                generate.read_built(self.tree, layer, world=False)
+            except generate.GenerateError as error:
+                raise MapError(f'layer {layer}: {error}') from error
+            raise AssertionError('unreachable')
+
+        def unrelated(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
+            raise MapError('layer mod has no parent')
+
         def broken(layer: str) -> tuple[list[L.Problem], object, list[L.Row]]:
             raise generate.GenerateError('tmp/mod/M2.strings.json: not a list')
         with mock.patch.object(L, 'descendants', lambda layer: ['mod']), \
                 contextlib.redirect_stderr(io.StringIO()):
-            with mock.patch.object(L, 'mod_problems', problems), \
-                    self.assertRaisesRegex(L.MissingGame, r"core's check reads mod's game, whose "
-                                           r"build is missing .*`just check-quick mod`"):
+            for missing in (problems, ancestor):
+                with mock.patch.object(L, 'mod_problems', missing), \
+                        self.assertRaisesRegex(L.MissingGame, r"core's check reads mod's game, "
+                                               r"whose build is missing \(tmp/mod/.* is missing; "
+                                               r"run the build first\).*`just check-quick mod`"):
+                    L.needed_below('core')
+            with mock.patch.object(L, 'mod_problems', unrelated), \
+                    self.assertRaisesRegex(MapError, 'has no parent'):
                 L.needed_below('core')
             # A product that is there but broken keeps its own diagnosis.
             with mock.patch.object(L, 'mod_problems', broken), \

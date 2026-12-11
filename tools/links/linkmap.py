@@ -2234,6 +2234,7 @@ def needed_below(layer: str) -> dict[str, Below]:
     MissingGame."""
     from tools.build import record  # noqa: E402
     from tools.mods import generate  # noqa: E402
+    from tools.mods.renames import MapError  # noqa: E402
     out: dict[str, Below] = {}
     with record.one_load():  # the games share their parents' reads
         for child in descendants(layer):
@@ -2243,12 +2244,16 @@ def needed_below(layer: str) -> dict[str, Below]:
                 continue
             try:
                 _found, manifest, _own = mod_problems(child)
-            except generate.MissingBuild as error:
+            except (generate.MissingBuild, MapError) as error:
+                # A mod ancestor's missing build comes wrapped (`Maps.spanish`).
+                missing = error if isinstance(error, generate.MissingBuild) else error.__cause__
+                if not isinstance(missing, generate.MissingBuild):
+                    raise
                 # Judging the rows without that game could delete a row it
                 # needs (`prune`), so the check stops in one line (TOOL-0798).
                 raise MissingGame(
                     f"{layer}'s check reads {child}'s game, whose build is missing "
-                    f"({error}); run `just check-quick {child}` first") from error
+                    f"({missing}); run `just check-quick {child}` first") from error
             print(f"linkmap: computed {child}'s game here: {found}", file=sys.stderr)
             out[child] = below_of(manifest)
     return out

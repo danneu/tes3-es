@@ -2798,7 +2798,7 @@ Rejected: word-list rows for identifier parts (they would pass English words any
 
 ## TOOL-0798. A layer's `linkmap` stops in one line when a game below it has no build (2026-12-10, extends TOOL-0794)
 
-Rule: when `needed_below` must build a game below the checked layer and a built product of that layer is absent (`tools/mods/generate.py#MissingBuild`; a broken one keeps its own error), the check stops with one line naming the layer and `just check-quick <layer>`, and exits 2 (`tools/links/linkmap.py#MissingGame`, `#main`). It never judges the rows without that game.
+Rule: when `needed_below` must build a game below the checked layer and a built product of that layer or a mod ancestor is absent (`tools/mods/generate.py#MissingBuild`; a broken one keeps its own error), the check stops with one line naming the layer and `just check-quick <layer>`, and exits 2 (`tools/links/linkmap.py#MissingGame`, `#main`). It never judges the rows without that game.
 
 Why: owner, 2026-12-10. Core's run builds no Tamriel layer, so in a worktree that never built tamriel-rebuilt-factions, core's `linkmap` died in a traceback from `generate.read_placed`; it has done so since TOOL-0765.
 
@@ -2806,7 +2806,7 @@ Rejected: skipping the game (a row only it needs would show as stale, and `prune
 
 ## TOOL-0799. A below record holds a verified module to its stat before import (2026-12-10, extends TOOL-0794)
 
-Rule: `seal_check` holds an imported file to the whole stat `tools/__init__.py` took before Python read it (`tools.LOADED`), not to a read time, when its bytes, read after that stat, compile to the running code (`tools.VERIFIED`; `tools/build/record.py#imported_stats`). Only `tools/__init__.py#_ran_as_noted` checks so; other files keep the read-time rule.
+Rule: `seal_check` holds an imported file to the whole stat `tools/__init__.py` took before Python read it (`tools.LOADED`), not to a read time, when its bytes, read after that stat, compile to the running code and are still its bytes (`tools.VERIFIED`; `tools/build/record.py#imported_stats`). Only `tools/__init__.py#_ran_as_noted` checks so; other files keep the read-time rule.
 
 Why: no trace stamps `tools/__init__.py`'s read, as it loads before any recorder; the seal held it from the trace's start less `RACY_NS`. A tree copy made within that margin failed every seal, and core's check rebuilt all 10 small games.
 
