@@ -4072,7 +4072,7 @@
     "flags": "",
     "id": "3369108002181729435",
     "prev_id": "2849465291170026695",
-    "next_id": "2575827094424910401",
+    "next_id": "3369108002181729435F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4099,6 +4099,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "3369108002181729435F",
+    "prev_id": "3369108002181729435",
+    "next_id": "2575827094424910401",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "edwinna elbert",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Por ahora no tengo tareas para ti, pero búscame de nuevo cuando alcances el rango de conjuradora.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_ReturnBook",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4107,7 +4165,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "2575827094424910401",
-    "prev_id": "3369108002181729435",
+    "prev_id": "3369108002181729435F",
     "next_id": "11208207263195012062",
     "data": {
       "dialogue_type": "Topic",
@@ -4492,7 +4550,7 @@
     "flags": "",
     "id": "2514016285198113868",
     "prev_id": "996315521168817067",
-    "next_id": "22247158973054319524",
+    "next_id": "2514016285198113868F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -4519,6 +4577,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "2514016285198113868F",
+    "prev_id": "2514016285198113868",
+    "next_id": "22247158973054319524",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "skinkintreesshade",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "Mages Guild",
+    "sound_path": "",
+    "text": "Ahora no tengo tareas para ti. Vuelve a hablar conmigo cuando alcances el rango de maga.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "MG_KillNecro1",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -4527,7 +4643,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "22247158973054319524",
-    "prev_id": "2514016285198113868",
+    "prev_id": "2514016285198113868F",
     "next_id": "155811962082013249",
     "data": {
       "dialogue_type": "Topic",
@@ -7255,7 +7371,7 @@
     "flags": "",
     "id": "530030808311353060",
     "prev_id": "24787310652644526361",
-    "next_id": "1867717951272543449",
+    "next_id": "530030808311353060F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 0,
@@ -7304,6 +7420,86 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ""
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "530030808311353060F",
+    "prev_id": "530030808311353060",
+    "next_id": "1867717951272543449",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 0,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "tharer rotheloth",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Vuelve a hablar conmigo cuando alcances el rango de clériga. Para entonces tendré más tareas para ti. Mientras tanto, puedes preguntarle a Tuls Valen en el @Templo# de Ald'ruhn o a Endryn Llethan en la @Gran Catedral# de @Vivec#.",
+    "filters": [
+      {
+        "index": 3,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_CuringTouch",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 4,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_MountKand",
+        "value": {
+          "type": "Integer",
+          "data": 110
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "TT_Mawia",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 2,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ""
@@ -7312,7 +7508,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "1867717951272543449",
-    "prev_id": "530030808311353060",
+    "prev_id": "530030808311353060F",
     "next_id": "3166028114633116257",
     "data": {
       "dialogue_type": "Topic",

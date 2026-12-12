@@ -7426,7 +7426,7 @@
     "flags": "",
     "id": "1678614083236592942",
     "prev_id": "27675235816582962",
-    "next_id": "29517184731986316333",
+    "next_id": "1678614083236592942F",
     "data": {
       "dialogue_type": "Topic",
       "disposition": 30,
@@ -7453,6 +7453,64 @@
           "type": "Integer",
           "data": 100
         }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 0
+        }
+      }
+    ],
+    "script_text": ";should never get this, took out rank requirement for talos quest, todd 1/15/02"
+  },
+  {
+    "type": "DialogueInfo",
+    "flags": "",
+    "id": "1678614083236592942F",
+    "prev_id": "1678614083236592942",
+    "next_id": "29517184731986316333",
+    "data": {
+      "dialogue_type": "Topic",
+      "disposition": 30,
+      "speaker_rank": -1,
+      "speaker_sex": "Any",
+      "player_rank": -1
+    },
+    "speaker_id": "general darius",
+    "speaker_race": "",
+    "speaker_class": "",
+    "speaker_faction": "",
+    "speaker_cell": "",
+    "player_faction": "",
+    "sound_path": "",
+    "text": "Necesitas otro @ascenso#. Habla conmigo de nuevo cuando alcances el rango de campeona.",
+    "filters": [
+      {
+        "index": 0,
+        "filter_type": "Journal",
+        "function": "JournalType",
+        "comparison": "GreaterEqual",
+        "id": "IL_RescueRagash",
+        "value": {
+          "type": "Integer",
+          "data": 100
+        }
+      },
+      {
+        "index": 5,
+        "filter_type": "Function",
+        "function": "PcSex",
+        "comparison": "Equal",
+        "id": "",
+        "value": {
+          "type": "Integer",
+          "data": 1
+        }
       }
     ],
     "script_text": ";should never get this, took out rank requirement for talos quest, todd 1/15/02"
@@ -7461,7 +7519,7 @@
     "type": "DialogueInfo",
     "flags": "",
     "id": "29517184731986316333",
-    "prev_id": "1678614083236592942",
+    "prev_id": "1678614083236592942F",
     "next_id": "1025128183103418982",
     "data": {
       "dialogue_type": "Topic",
