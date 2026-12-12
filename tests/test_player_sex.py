@@ -996,6 +996,16 @@ class DivergenceTests(unittest.TestCase):
                                    "Eres sin duda alguna la mejor de todas con el rango de "
                                    "%PCRank."))
 
+    def test_the_tag_allowance_holds_once_around_a_tag(self) -> None:
+        # Codex review: each part of a long rewording took its own allowance.
+        self.assertTrue(self.drift("Hola %PCRank.", "Hola uno dos tres cuatro cinco seis %PCRank "
+                                                    "siete ocho nueve diez once doce."))
+
+    def test_a_word_added_beside_a_gendered_one_counts_once(self) -> None:
+        self.assertEqual(self.drift("Bienvenido, amigo.", "Bienvenida, querida amiga."), [])
+        self.assertEqual(player_sex.gendered_matches(["bienvenido", "amigo"],
+                                                     ["bienvenida", "querida", "amiga"]), 2)
+
     def test_a_new_sentence_fails(self) -> None:
         self.assertEqual(self.drift("Ven aquí.", "Ven aquí, amiga."), [])
         self.assertEqual(self.drift("Ven aquí.", "Ven aquí... ¡Ya!"),
@@ -1038,6 +1048,12 @@ class RewordedGateTests(PairFixture):
         self.assertEqual([d for k, d in self.problems() if k == "reworded"],
                          ['the note starts "reworded:" but the twin follows its male line; '
                           "drop the excuse"])
+
+    def test_sync_refuses_a_twin_that_rewords(self) -> None:
+        self.edit("10F", text="Bienvenida, @forastera#, a esta casa tan humilde y tan nuestra.")
+        refused = player_sex.sync(self.table, self.index(), set())
+        self.assertEqual([p.kind for p in refused], ["reworded"])
+        self.assertEqual(self.table.rows[0].state, "draft")
 
     def test_a_draft_is_exempt(self) -> None:
         self.edit("10F", text="Bienvenida, @forastera#, a esta casa tan humilde y tan nuestra.")

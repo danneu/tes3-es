@@ -925,6 +925,20 @@ def sex_word_rows(layer: str) -> SexWordRows:
     return rows
 
 
+def gendered_matches(male: list[str], twin: list[str]) -> int:
+    """How many words of `male` the in-order words of `twin` match, a word
+    matching its feminine (`gender_swap`): the longest common run, so
+    "amigo" / "querida amiga" adds one word, not two."""
+    best = [0] * (len(twin) + 1)
+    for a in male:
+        prev = 0
+        for n, b in enumerate(twin, 1):
+            here = best[n]
+            best[n] = prev + 1 if gender_swap(a, b) else max(best[n], best[n - 1])
+            prev = here
+    return best[-1]
+
+
 def find_run(words: list[str], run: tuple[str, ...]) -> int:
     """Where `run` starts in `words`, or -1."""
     for n in range(len(words) - len(run) + 1):
@@ -944,8 +958,10 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
       same-length run of gender swaps (`gender_swap`), a `twins-sex-words`
       row both sides say (applied first), or the rewording next to or around a %PCRank,
       %PCRace or %NextPCRank tag, up to TAG_SPAN_MALE and TAG_SPAN_TWIN
-      words ("el primer %PCRank" / "la primera con el rango de %PCRank");
-      spans one word apart count as one there."""
+      words in all, the words past them counting ("el primer %PCRank" /
+      "la primera con el rango de %PCRank"); spans one word apart count as
+      one there. Elsewhere a word that only changes gender matches its
+      feminine (`gendered_matches`)."""
     m_text, f_text = str(male.get("text") or ""), str(twin.get("text") or "")
     out: list[str] = []
     m_tags = sorted(t.lower() for t in PC_TAG.findall(m_text))
@@ -967,7 +983,7 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
 
     def at_tag(i1: int, i2: int, j1: int, j2: int) -> bool:
         near = set(m[max(i1 - 1, 0):i2 + 1]) | set(f[max(j1 - 1, 0):j2 + 1])
-        return bool(near & REWORDED_TAGS) and i2 - i1 <= TAG_SPAN_MALE and j2 - j1 <= TAG_SPAN_TWIN
+        return bool(near & REWORDED_TAGS)
 
     ops = [op for op in difflib.SequenceMatcher(None, m, f, autojunk=False).get_opcodes()
            if op[0] != "equal"]
@@ -982,18 +998,17 @@ def divergence(male: Record, twin: Record, sex_words: SexWordRows = ()) -> list[
             groups.append([op])
     added = dropped = 0
     for group in groups:
+        more = less = 0
+        for _op, i1, i2, j1, j2 in group:
+            kept = gendered_matches(m[i1:i2], f[j1:j2])
+            more += j2 - j1 - kept
+            less += i2 - i1 - kept
         if at_tag(group[0][1], group[-1][2], group[0][3], group[-1][4]):
-            continue
-        for op, i1, i2, j1, j2 in group:
-            if at_tag(i1, i2, j1, j2):
-                continue
-            if op == "replace" and i2 - i1 == j2 - j1:
-                off = sum(1 for a, b in zip(m[i1:i2], f[j1:j2]) if not gender_swap(a, b))
-                added += off
-                dropped += off
-                continue
-            added += j2 - j1
-            dropped += i2 - i1
+            # The allowance holds once for all the rewording at a tag; the
+            # words past it count.
+            more, less = max(0, more - TAG_SPAN_TWIN), max(0, less - TAG_SPAN_MALE)
+        added += more
+        dropped += less
     if added >= DRIFT_LIMIT or dropped >= DRIFT_LIMIT:
         out.append(f"it adds {added} and drops {dropped} words beyond the gendered ones")
     return out
@@ -1390,7 +1405,7 @@ def select(table: Table, spec: str) -> list[PairRow]:
 
 
 def sync(table: Table, index: Index, specs: Iterable[str],
-         drafts: bool = False) -> list[Problem]:
+         drafts: bool = False, sex_words: SexWordRows = ()) -> list[Problem]:
     """Accept the pairs as they stand (every row, or the rows `specs` name,
     see `select`), marking them accepted; the problems that refused a row.
 
@@ -1439,6 +1454,10 @@ def sync(table: Table, index: Index, specs: Iterable[str],
         same = sameness(row, male)
         if same:
             refused.append(Problem("identical", f"{row.where()} {row.shown()}", same))
+            continue
+        drift = reworded(row, male, sex_words)
+        if drift:
+            refused.append(Problem("reworded", f"{row.where()} {row.shown()}", drift))
             continue
         twin = male.after()
         assert twin is not None
@@ -1900,10 +1919,10 @@ def report_twin_clips(undone: list[Undone], index: Index, layer: str, dry_run: b
 
 
 def run_sync(table: Table, index: Index, ids: list[str], dry_run: bool,
-             drafts: bool = False) -> int:
+             drafts: bool = False, sex_words: SexWordRows = ()) -> int:
     """The `sync` command: accept, report, and write the table unless
     `dry_run`; the exit status."""
-    refused = sync(table, index, ids, drafts)
+    refused = sync(table, index, ids, drafts, sex_words)
     for problem in refused:
         print(problem.line())
     if not dry_run:
@@ -1966,7 +1985,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.drafts and args.ids_file and not ids:
             print("player-sex: no id to sync")
             return 0
-        return run_sync(table, index, ids, args.dry_run, args.drafts)
+        return run_sync(table, index, ids, args.dry_run, args.drafts, sex_word_rows(layer))
     if args.command == "unsplit":
         if not ids:
             parser.error("unsplit needs ids")

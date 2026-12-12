@@ -2984,6 +2984,6 @@ Rejected: passing the sibling through `english_links` and its callers (more argu
 
 Rule: an accepted female twin keeps its male line's %PC tags (counted) and number of sentences, and adds or drops fewer than three words beyond gender swaps, a `twins-sex-words` row and the rewording a rank or race tag needs, capped (`tools/checks/player_sex.py#divergence`). A pair that must stray more takes a note starting "reworded:": its `player-sex-pairs.tsv` row, a mod layer's own twin's store `_note`, or a donor row's for a donor split. A stale excuse fails.
 
-Why: TR 2873727469782519940F added a sentence that spoke to the wrong person, and no rule held a twin to its male line. On master the rule found 6 core, 1 TD and 10 TR pairs: 6 fixed, 11 noted.
+Why: TR 2873727469782519940F added a sentence that spoke to the wrong person, and no rule held a twin to its male line. On master the rule found 3 core, 1 TD and 10 TR pairs: 6 fixed, 8 noted.
 
 Rejected: a diff threshold with no tag allowance (45 core hits, nearly all required rewording); a word list of twin wording.
