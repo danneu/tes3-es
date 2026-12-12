@@ -2908,14 +2908,6 @@ Why: a table aligned in a check run before TOOL-0797 named each Spanish source u
 
 Rejected: rebuilding the table in `just ctx` when a path looks foreign (a full align per lookup); matching rows by id alone in ctx (a record copied into two plugins needs its own source).
 
-## TOOL-0818. `post-flip-links` holds every line to its post-flip links until C10 (2026-12-11)
-
-Rule: `tools/links/post_flip.py` caches each layer's displayed dialogue links at commit `FROZEN`, after C7 (PO6 of `docs/plans/impl/261210-2200-core-markup-links.md`), and `post-flip-links` compares the tree with it. A span's text may change; how often a line links a target may not, unless the line's `link` or `drop` rows for it differ from `FROZEN`'s (`links_new`, `unprotect`): a new row allows a link where none was, a removed one none where one was, a changed note any count. A row follows a text a mod moves to another INFO, as the build does. A line under a renamed dialogue, and a new speaker-sex copy, are held to their line's baseline. It replaces PO1's scaffolding and goes with C10.
-
-Why: un-bending rewrites lines; a link lost or added in a rewrite must be one the batch declared.
-
-Rejected: comparing span text too (un-bending moves it); a committed baseline (large, and fixed by one commit).
-
 ## TOOL-0819. A batch answers only for the link problems it makes (2026-12-11)
 
 Rule: `tools/links/linkmap.py#check_rewrites`, which every batch apply runs, walks the touched lines twice: as they are, and with the batch's text and rows. A problem the first walk finds is not the batch's; the layer's `linkmap check` judges it.
@@ -2923,14 +2915,6 @@ Rule: `tools/links/linkmap.py#check_rewrites`, which every batch apply runs, wal
 Why: the walk sees one game's touched lines, so it cannot apply `layer_findings`, which excuses a row a game below the layer needs. A core line whose pfp copy has an answering speaker failed every batch that touched it, so C8 and C9 applied with `--force`, which hides real failures too.
 
 Rejected: running `layer_findings` in the batch (it rebuilds the games below, minutes per apply); skipping `NO_RESPONSE` problems (a new link the speaker cannot answer must fail).
-
-## TOOL-0820. post-flip-links passes the twin of an undone pair (2026-12-11)
-
-Rule: `tools/links/post_flip.py#compare` finds no problem in a speaker-sex copy (`<id>F`) that is gone while its line, in the same dialogue, is still spoken.
-
-Why: `player_sex unsplit` deletes the copy when a reworded pair says the same to both sexes, as three C10 pairs did once "ser curado/curada" became "curarte". Both sexes now see the line, which the check holds to its own baseline, so counting the copy's links as lost reported ten false problems.
-
-Rejected: declaring the loss with rows (the copy has no rows of its own; it shares its line's, so a row change would excuse the line too); keeping the pairs with an "identical:" note (two records saying one thing).
 
 ## TOOL-0821. `linkmap` owes an English link only where some actor may pass the line and an answer together (2026-12-11, extends TOOL-0764)
 
@@ -3019,3 +3003,11 @@ Rule: a mod layer's batch dry run fails a marker that reach does not offer only 
 Why: TR's animal products answers are said by any Alchemist, and "dreugh wax" is answered by NPC ids. Reach's rules see no speaker on such a line, so they refused `@cera de dreugh#`, though an Alchemist who says the line answers it. Dropping it fails `not-carried`, so no text passed both checks.
 
 Rejected: a class rule in `reach.py` (it would copy `Side.reaches` without Locals or placement); a note on each such line (the link is the English's, not a meant exception).
+
+## TOOL-XXXX. `linkmap` rule M: a line marks each declared topic as often as its row's count says (2026-12-12, supersedes TOOL-0818)
+
+Rule: links.tsv's empty `word` column is `count`: on a `link` row, the line's markers of the topic, empty for one, else at least 2. `linkmap check` counts each live line's markers by topic in its game (`tools/links/linkmap.py#marker_counts`) and reports a line holding some but not that many `miscounted`; none is rule 1's. A line reads its own row before a sex sibling's. A batch declares a count in `links_new` "count"; `linkmap counts` wrote the migration's counts. `post-flip-links` is gone.
+
+Why: post-flip-links held each line's link counts to the commit after C7, with a frozen build and no decision on the row: a changed note declared any count.
+
+Rejected: reusing `undeclared` and `unreachable` (prune and `layer_findings` read `unreachable` as a row fault); counts derived from the English (finding #2).

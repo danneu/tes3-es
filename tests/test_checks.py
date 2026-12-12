@@ -364,7 +364,7 @@ class ChecksTests(unittest.TestCase):
                 # It reads the built plugins and the errata, which masters every mod.
                 self.assertEqual(job.after, ('align', 'build', checks.ERRATA_BUILD))
                 continue
-            if job.name in ('speaker-sex', checks.LINK_ORACLE, checks.POST_FLIP):
+            if job.name in ('speaker-sex', checks.LINK_ORACLE):
                 # Each reads the built plugins.
                 self.assertEqual(job.after, ('align', 'build'))
                 continue
@@ -720,10 +720,12 @@ class ChecksTests(unittest.TestCase):
         self.assertIn(self.rel(digest), checks.basis(self.tree, 'core'))
 
     def test_linkmap_metrics_gate_problems(self) -> None:
-        clean = ('linkmap: 0 unreachable, 0 undeclared, '
+        clean = ('linkmap: 0 unreachable, 0 undeclared, 0 miscounted, '
                  '0 not-carried, 0 unnoted, 0 stale (9 rows) -> out.tsv')
         self.assertTrue(checks.metrics('linkmap', '', clean)[1])
         self.assertFalse(checks.metrics('linkmap', '', clean.replace('0 stale', '1 stale'))[1])
+        counts, ok = checks.metrics('linkmap', '', clean.replace('0 miscounted', '2 miscounted'))
+        self.assertEqual((counts['miscounted'], ok), (2, False))
         learn = ('linkmap-learnable: 5 ok, 0 unpaired, 0 lost, '
                  '0 dead-addtopic (5 English-learnable topics) -> out.tsv')
         self.assertTrue(checks.metrics('linkmap-learnable', '', learn)[1])
@@ -738,7 +740,7 @@ class ChecksTests(unittest.TestCase):
     def test_a_linkmap_edit_invalidates_a_saved_receipt(self) -> None:
         manifest = self.tree.place('core', 'links')
         manifest.parent.mkdir(parents=True, exist_ok=True)
-        manifest.write_text('# kind\tid\tdialogue\ttopic\tword\tnote\n')
+        manifest.write_text('# kind\tid\tdialogue\ttopic\tcount\tnote\n')
         before = checks.basis(self.tree, 'core')
         self.assertIn(self.rel(manifest), before)
         manifest.write_text(manifest.read_text() + 'link\t1\t\tx\t\t\n')

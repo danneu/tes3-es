@@ -255,7 +255,7 @@ class ConditionalTest(unittest.TestCase):
 
     def links(self, layer: str, *rows: str) -> None:
         write(self.tree.place(layer, "links"),
-              "# kind\tid\tdialogue\ttopic\tword\tnote\n"
+              "# kind\tid\tdialogue\ttopic\tcount\tnote\n"
               + "".join(f"{r}\t\tn\n" for r in rows))
 
     def test_a_child_link_row_to_a_topic_it_defines_counts(self) -> None:

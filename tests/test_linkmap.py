@@ -153,7 +153,7 @@ class Fixture(unittest.TestCase):
         L.write_map(self.map, rows)
 
     def declared(self, rows: list[L.Row]) -> set[tuple[str, str, str, str]]:
-        return {(r.kind, r.id, r.topic, r.word) for r in rows}
+        return {(r.kind, r.id, r.topic, r.count) for r in rows}
 
 
 class SeedTest(Fixture):
@@ -183,7 +183,7 @@ class SeedTest(Fixture):
             L.Row("en-accident", "g1", "", "smuggling", "", "English accident, gossip"),
             L.Row("en-drop", "g2", "", "smuggling", "", "inflection, no Spanish form")])
         rows = self.seed()
-        got = {(r.kind, r.id, r.topic, r.word, r.note) for r in rows}
+        got = {(r.kind, r.id, r.topic, r.count, r.note) for r in rows}
         self.assertEqual(got, {
             ("link", "g1", "Vas", "", "the verb, harmless"),
             ("en-accident", "g1", "smuggling", "", "English accident, gossip"),
@@ -828,7 +828,7 @@ class PruneTest(Fixture):
         with open(self.map, encoding="utf-8") as f:
             after = f.read()
         gone = {r.line for r in before
-                if (r.kind, r.id, r.topic, r.word) in {p[:4] for p in pruned}}
+                if (r.kind, r.id, r.topic, r.count) in {p[:4] for p in pruned}}
         self.assertEqual(after, "".join(line for n, line in
                                         enumerate(text.splitlines(True), 1)
                                         if n not in gone))
@@ -1404,6 +1404,115 @@ class DeadMarkerTest(Fixture):
         self.assertEqual(L.own_texts(strings), {"a"})
 
 
+class CountTest(Fixture):
+    """Rule M: a line holds as many markers of each declared topic as its
+    row's count says (empty for one)."""
+
+    TWICE = "El @contrabando# trae más @contrabando#."
+
+    def counted(self) -> dict[str, str]:
+        return {r.id: r.count for r in L.read_map(self.map) if r.topic == "contrabando"}
+
+    def split(self, female: str) -> None:
+        """g1 and its sex copy g1f, aligned as one (TOOL-0276)."""
+        en = "Smuggling brings smuggling."
+        self.english.extend(topic("Greeting 1", "Greeting", info("g1", "Greeting", en, "npc")))
+        male = info("g1", "Greeting", self.TWICE, "npc", prev_id="", next_id="g1f")
+        male["data"] = {"dialogue_type": "Greeting", "speaker_sex": "Male"}
+        copy = dict(male, id="g1f", prev_id="g1", next_id="", text=female,
+                    data={"dialogue_type": "Greeting", "speaker_sex": "Female"})
+        self.spanish["Greeting 1"] = topic("Greeting 1", "Greeting", male, copy)
+        self.rows.append(("g1", "Greeting 1", en, "id"))
+        self.rows.append(("g1f", "Greeting 1", en, "sex-copy"))
+
+    def test_seed_writes_a_count_above_one(self) -> None:
+        self.greeting("g1", "Smuggling brings smuggling.", self.TWICE)
+        self.seed()
+        self.assertEqual(self.counted(), {"g1": "2"})
+        self.assertEqual(self.check(), [])
+
+    def test_a_second_marker_the_row_does_not_count_is_miscounted(self) -> None:
+        self.greeting("g1", "Smuggling is bad.", "El @contrabando# es malo.")
+        self.seed()
+        self.assertEqual(self.counted(), {"g1": ""})
+        self.rewrite("g1", self.TWICE)
+        self.assertEqual(self.check(), [(L.MISCOUNTED, "g1", "contrabando", "")])
+        self.assertIn("2 markers of it; the row link g1 contrabando declares 1",
+                      self.messages()[0])
+        self.edit_map(lambda r: r.topic != "contrabando",
+                      [dataclasses.replace(r, count="2") for r in L.read_map(self.map)
+                       if r.topic == "contrabando"])
+        self.assertEqual(self.check(), [])
+
+    def test_a_dropped_marker_is_miscounted_and_none_left_is_rule_1_s(self) -> None:
+        self.greeting("g1", "Smuggling brings smuggling.", self.TWICE)
+        self.seed()
+        self.rewrite("g1", "El @contrabando# trae más.")
+        self.assertEqual(self.check(), [(L.MISCOUNTED, "g1", "contrabando", "")])
+        self.rewrite("g1", "Nada.")
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+
+    def test_a_count_is_a_link_row_s_and_at_least_two(self) -> None:
+        for bad in ("link\tg1\t\tcontrabando\t1\t", "link\tg1\t\tcontrabando\t0\t",
+                    "link\tg1\t\tcontrabando\t02\t", "link\tg1\t\tcontrabando\tx\t",
+                    "en-drop\tg1\t\tsmuggling\t2\tnote"):
+            with open(self.map, "w", encoding="utf-8") as f:
+                f.write("# " + "\t".join(L.COLUMNS) + "\n" + bad + "\n")
+            with self.assertRaises(ValueError, msg=bad):
+                L.read_map(self.map)
+
+    def test_a_copy_is_held_to_its_sibling_s_count_or_its_own_row(self) -> None:
+        self.split(self.TWICE.replace("trae", "lleva"))
+        self.seed()
+        self.assertEqual(self.counted(), {"g1": "2"})
+        self.rewrite("g1f", "El @contrabando# lleva más.")
+        self.assertEqual(self.check(), [(L.MISCOUNTED, "g1f", "contrabando", "")])
+        # A reseed gives the copy its own row, of one marker.
+        self.seed()
+        self.assertEqual(self.counted(), {"g1": "2", "g1f": ""})
+        self.assertEqual(self.check(), [])
+
+    def test_count_fixes_recount_the_own_row_and_add_a_copy_s(self) -> None:
+        self.split("El @contrabando# lleva más.")
+        self.greeting("g2", "Smuggling is bad.", "El @contrabando# es malo.")
+        self.seed()
+        # As before rule M: no counts, and the copy reads its sibling's row.
+        self.edit_map(lambda r: r.topic != "contrabando",
+                      [dataclasses.replace(r, count="") for r in L.read_map(self.map)
+                       if r.topic == "contrabando" and r.id != "g1f"])
+        self.rewrite("g2", "@contrabando# y @contrabando# y @contrabando#.")
+        manifest = L.Manifest(L.read_map(self.map))
+        fixes = L.count_fixes(self.tree(), manifest, self.map)
+        self.assertEqual(fixes.counts, {("es", "g1", "", "contrabando", ""): "2",
+                                        ("es", "g2", "", "contrabando", ""): "3"})
+        # The copy matched the old count, and now differs from the new.
+        self.assertEqual([(r.id, r.count) for r in fixes.added], [("g1f", "")])
+        self.assertEqual(fixes.clashes, [])
+        with patch.object(L, "descendants", lambda layer: []), \
+                contextlib.redirect_stderr(io.StringIO()):
+            code = L.counts_main("core", False, self.map, self.aligned, [self.plugin],
+                                 [self.en_path], None)
+        self.assertEqual((code, self.counted()), (0, {"g1": "2", "g1f": "", "g2": "3"}))
+        self.assertEqual(self.check(), [])
+
+    def test_a_count_on_a_parent_row_follows_its_moved_text(self) -> None:
+        parent = [L.Row(L.LINK, "a", "", "contrabando", "2", "")]
+        rows = L.layer_rows(parent, [], {"a": "b"})
+        self.assertEqual([(r.id, r.count) for r in rows.parent], [("b", "2")])
+        own = [L.Row(L.LINK, "b", "", "contrabando", "3", "")]
+        rows = L.layer_rows(parent, own, {"a": "b"})
+        self.assertEqual((rows.repeats, [r.count for r in rows.own]), ([], ["3"]))
+
+    def test_the_writer_sees_a_count_above_one(self) -> None:
+        rows = [L.Row(L.LINK, "g1f", "", "contrabando", "", ""),
+                L.Row(L.LINK, "g1", "", "contrabando", "2", ""),
+                L.Row(L.LINK, "g1", "", "Vas", "3", "")]
+        self.assertEqual(L.links_object(rows),
+                         {"link": ["contrabando", "contrabando", "Vas"], "en": [],
+                          "count": {"Vas": 3}})
+        self.assertNotIn("count", L.links_object(rows[:1]))
+
+
 class DraftBaselineTest(unittest.TestCase):
     """A draft layer's PO3 baseline holds its not-carried rows and lost
     topics by identity (`baseline_report`)."""
@@ -1438,7 +1547,8 @@ class DraftBaselineTest(unittest.TestCase):
 
     def test_the_runner_reads_the_line_as_metrics(self) -> None:
         from tools.checks import runner
-        line = ("linkmap: 0 unreachable, 0 undeclared, 2 not-carried, 0 unnoted, 0 stale "
+        line = ("linkmap: 0 unreachable, 0 undeclared, 0 miscounted, 2 not-carried, 0 unnoted, "
+                "0 stale "
                 "(5 rows) -> x\nlinkmap-baseline: 1 new, 0 gone (2 not-carried rows) -> y\n")
         counts, _ok = runner.metrics("linkmap", "", line)
         self.assertEqual((counts["baseline_new"], counts["baseline_gone"]), (1, 0))

@@ -1,7 +1,7 @@
 # The hyperlink manifest (docs/links.md). One row per declared link of a
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
-#   link         the Spanish links `topic` on purpose; any wording that links
-#                it will do, so `word` is empty
+#   link         the Spanish links `topic` on purpose, by a marker; `count`
+#                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -14,7 +14,7 @@
 #                here: the mod's English no longer makes the link. Note required
 # A parent's rows follow a text the mod moves to another INFO id
 # (tools/links/linkmap.py#text_moves); a drop row names the id the text has now.
-# kind	id	dialogue	topic	word	note
+# kind	id	dialogue	topic	count	note
 link	3205113087239926396		explorar estas ruinas		
 link	7271278952064618695		explorar estas ruinas		
 link	25679227561317327199		honor familiar		

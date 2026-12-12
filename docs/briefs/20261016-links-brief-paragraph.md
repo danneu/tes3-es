@@ -19,6 +19,11 @@ Each dialogue item carries `links`, the line's declared hyperlinks from
   `@contrabando#`, the topic's id in any case, or a form the layer's
   `phrase-forms.tsv` maps to it. The marks do not show in the dialogue
   window. A plain mention of a topic links nothing.
+- `count`, only when the line marks a topic more than once: how many
+  markers of it the line holds, as `{"contrabando": 2}`. Keep that many
+  in `es_new`, or declare the new number in `links_new`:
+  `"links_new": {"count": {"contrabando": 1}}` (rule M,
+  docs/links.md#check). A topic not in `count` is marked once.
 - `en`: English links the Spanish deliberately does not carry, with the
   reason. Read them; they need no action.
 - `protect` now lists only cell names (and names that are both). Keep them
@@ -48,7 +53,8 @@ a link the line keeps gives that row its note (TOOL-0653).
 
 Copy `links_new` and `unprotect` into the output item next to `es_new`;
 `batch.py apply` reads them there, refuses the whole batch when a `link`
-no longer links, when a new link is undeclared or when a declared row is
+no longer links, when a new link is undeclared, when a line marks a topic
+more or fewer times than its count says, or when a declared row is
 not one the new text makes, and on success writes the rows into
 `links.tsv` itself. The dry-run prints each planned row change as
 "links.tsv: - <row>" or "+ <row>".

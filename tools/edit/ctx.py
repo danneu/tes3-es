@@ -407,8 +407,9 @@ def show_links(links: Links, rid: str, topic: str) -> None:
         print("links: none declared")
         return
     print("links:")
+    counts = found.get("count", {})
     for name in found["link"]:
-        print(f"  link     {name}")
+        print(f"  link     {name}" + (f" x{counts[name]}" if name in counts else ""))
     for name, kind, note in found["en"]:
         print(f"  {kind} {name}" + (f" -- {note}" if note else ""))
 

@@ -1,7 +1,7 @@
 # The hyperlink manifest (docs/links.md). One row per declared link of a
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
-#   link         the Spanish links `topic` on purpose; any wording that links
-#                it will do, so `word` is empty
+#   link         the Spanish links `topic` on purpose, by a marker; `count`
+#                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -9,7 +9,7 @@
 # `dialogue` names the line's own topic only for an INFO id Bethesda reused in
 # two topics; it is empty otherwise. `*` as the id of an en-* row covers every
 # line. `#` starts a comment line only; the note is free prose.
-# kind	id	dialogue	topic	word	note
+# kind	id	dialogue	topic	count	note
 link	1544414386754623859		A contrapelo		
 link	192221651782585306		A contrapelo		
 link	127375835222129100		a nuestra causa		

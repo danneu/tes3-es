@@ -382,7 +382,9 @@ and **Rule** (the log entry that holds the why).
   parent's line, and only its own rows go stale
   (`tools/links/linkmap.py#mod_check`). Every topic links only where a
   line marks it `@form#` (DEC-0720, C7): a link row with no marker is
-  unreachable, and a marker with no link row undeclared. On a draft layer
+  unreachable, and a marker with no link row undeclared. A line marks
+  each declared topic as many times as its row's `count` says (rule M,
+  `tools/links/linkmap.py#marker_counts`), else it is miscounted. On a draft layer
   the not-carried rows and lost topics are also compared by identity
   with its `keep/links-baseline.tsv` (docs/links.md#the-draft-baseline):
   a new one and a gone one each count, and its ratchet holds both at 0.
@@ -401,7 +403,9 @@ and **Rule** (the log entry that holds the why).
   --layer <layer>` deletes them. A row a game below the layer needs is no
   finding (`tools/links/linkmap.py#needless`), and a row no modelled
   actor can say is unjudged; a line that lost a link another line still
-  makes stays a finding for the text (`#text_fault`). A batch keeps
+  makes stays a finding for the text (`#text_fault`). A miscounted line:
+  mark the topic as often as the row says, or give the row the line's
+  count (a batch item's `links_new` `count`). A batch keeps
   the file itself (`links_new`); `rename_topic.py` moves its rows. A
   marker the batch dry run finds unoffered is dropped, and a spoken line
   declares its English link `en-accident`. A dead marker is stripped to its plain word,
@@ -412,7 +416,8 @@ and **Rule** (the log entry that holds the why).
   means: the record's note (the item's `rationale`) names it, `@form#`,
   and says why.
 - Rule: TOOL-0301, TOOL-0325, TOOL-0652, TOOL-0712, TOOL-0722, TOOL-0733,
-  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-0830, TOOL-0832.
+  TOOL-0764, TOOL-0765, TOOL-0771, TOOL-0778, TOOL-0809, TOOL-0811, TOOL-0830, TOOL-0832,
+  TOOL-XXXX.
 
 ### `linkmap-learnable`
 
@@ -698,25 +703,6 @@ and **Rule** (the log entry that holds the why).
 - Keep: `said-keep.tsv`. Open rewrites are held by the ratchet.
 - Rule: DEC-0538, TOOL-0539.
 
-### `post-flip-links`
-
-- Guards: PO6 of `docs/plans/impl/261210-2200-core-markup-links.md`. Each
-  spoken line of the layer's game links each target as often as it did
-  after C7, in a dialogue window that holds every topic of its speaker,
-  unless the line's `link` or `drop` rows for that target, in any
-  links.tsv of the game, differ from that commit's. The span's text may
-  change. The baseline is built from that commit and cached in the
-  checkouts' shared cache (`tools/links/post_flip.py`). Scaffolding: it
-  goes with C10.
-- Report: `tmp/<layer>/post-flip-links/report.tsv`, every line whose text
-  or links changed, with its links before and after.
-- Fix: a lost or added link the batch did not mean: restore the marker. A
-  meant one: declare it in the batch item (`links_new` or `unprotect`); a
-  count change of a link the line keeps: give its row a note through
-  `links_new`.
-- Keep: none.
-- Rule: TOOL-0818.
-
 ### `phrase-forms`
 
 - Guards: every `@form#` link sits in a spoken line or a journal entry's
@@ -923,7 +909,7 @@ and **Rule** (the log entry that holds the why).
 
 A mod layer also runs, under its prefix, `build`, `esm-reverts`,
 `cell-names`, `linkmap`, `linkmap-learnable`, `player-sex`, `speaker-sex`,
-`phrase-forms`, `post-flip-links`, `player-sex-scan`, `twins`, `lint`, `spell`,
+`phrase-forms`, `player-sex-scan`, `twins`, `lint`, `spell`,
 `typography`, `glyphs`, `variety`, `notes`, `said`, `script-compile`,
 `merge-order`, `link-oracle` and `id-case` (TOOL-0484, TOOL-0492, TOOL-0539,
 TOOL-0584, TOOL-0586, TOOL-0641, TOOL-0642, TOOL-0651, TOOL-0652).
@@ -965,7 +951,7 @@ writes the overlay's `.cel` from the layer's `cell-names` rows (TOOL-0635)
 and its `.mrk` from the layer's own `topics.tsv` and its English mod's
 topics no row names (TOOL-0721, TOOL-0725).
 `speaker-sex`, `script-compile` and `merge-order` read the plugin files,
-and `link-oracle` and `post-flip-links` the `.mrk`, so each waits for the pack of every mod layer
+and `link-oracle` the `.mrk`, so each waits for the pack of every mod layer
 it loads (`tools/checks/runner.py#PACK_READERS`, TOOL-0728); the rest
 read the records. A job that waits for any failed job, `align` included,
 is `not run` (TOOL-0582). A logic change is a row of `layers/<layer>/overrides.tsv`,

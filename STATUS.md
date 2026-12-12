@@ -43,10 +43,13 @@ and voiced lines both (DEC-0544; RUN-A421, RUN-A422, RUN-A424).
 ### Every layer's topics link by markup
 
 Plan `docs/plans/impl/261210-2200-core-markup-links.md`: C1-C10, D8 in;
-PO6's `post-flip-links` check stays as the only link-count guard until
-linkmap's rule M (Codex finding #2) lands. The calque-id pass is in too:
+linkmap's rule M holds each line's marker counts on its `link` rows, and
+`post-flip-links` is gone (TOOL-XXXX). The calque-id pass is in too:
 calqued ids keep their names (D5) and show natural `.top` forms. Next: PO5
-on the C11 build.
+on the C11 build. Open from Codex finding #2, beyond what post-flip-links
+held: journal markers have no count guard (G2), a self-echo marker passes
+(G4), B+ keys by id alone (G7), and TD and Factions gate no linkmap count
+(G3).
 
 ### Vanilla engine support
 

@@ -617,7 +617,7 @@ def renamed_manifest(old: str, new: str, path: str, ids: set[str] | None = None,
         if engine_fold(dialogue) == key and (ids is None or row.id in ids):
             dialogue = new
         if (topic, dialogue) != (row.topic, row.dialogue):
-            row = linkmap.Row(row.kind, row.id, dialogue, topic, row.word,
+            row = linkmap.Row(row.kind, row.id, dialogue, topic, row.count,
                               row.note, row.line)
             changed += 1
         rows.append(row)

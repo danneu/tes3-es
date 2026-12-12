@@ -179,12 +179,14 @@ Usage:
             batch (`linkmap.check_rewrites`, the engine model and rules 1-4
             of `linkmap check`, walked over every line that shares a row
             with a rewritten one): every `link` topic still links, and
-            every link the new text makes is a `link` topic. The item
+            every link the new text makes is a `link` topic, marked as
+            many times as its row's count says (rule M). The item
             declares what is new in "links_new", {"link": [topic | [topic,
             note]], "en": [[English topic, "en-drop" | "en-accident",
-            note]]}, and each declared row
+            note]], "count": {topic: markers}}, and each declared row
             must be one the new text makes. A `link` the line already has,
-            given a note, takes the note; an `en` row needs an English
+            given a note, takes the note, and given a count, the count; an
+            `en` row needs an English
             topic topics.tsv pairs and no `link` of the line that carries
             it. An item that keeps the text may still declare rows.
             "unprotect" names the line's own `link` rows the item removes;
@@ -1186,7 +1188,7 @@ def conditional_for_dirs(src_dirs: Iterable[str], live: set[str]) -> dict[str, s
     return {}
 
 
-LINKS_NEW_KEYS = ("link", "en")
+LINKS_NEW_KEYS = ("link", "en", "count")
 
 
 def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
@@ -1196,10 +1198,11 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     `links_new` is the item's declaration of links the new text makes that
     links.tsv does not yet hold, in the shape of the `links` object extract
     writes: {"link": [topic | [topic, note]], "en": [[English topic, kind,
-    note]]}: a `link`
-    the line already has, given a note, takes that note, and an `en` entry
-    is an en-drop or en-accident row (linkmap.py#check_rewrites judges
-    both). `unprotect` names `link` rows the item removes
+    note]], "count": {topic: markers}}: a `link`
+    the line already has, given a note, takes that note, an `en` entry
+    is an en-drop or en-accident row, and a "count" says how many markers
+    of a topic the new text holds where that changes (rule M;
+    linkmap.py#check_rewrites judges all three). `unprotect` names `link` rows the item removes
     (TOOL-0325), each a topic or [topic, note]; a mod layer's apply needs
     the note to drop a parent's row (tools/mods/batch.py#links_of). Both
     apply only to a spoken line; elsewhere `unprotect` keeps its old meaning
@@ -1229,7 +1232,8 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
     if declared is None:
         return rw, ""
     shape = ('links_new must be {"link": [topic or [topic, note]], '
-             '"en": [[English topic, "en-drop" or "en-accident", note]]}')
+             '"en": [[English topic, "en-drop" or "en-accident", note]], '
+             '"count": {topic: markers, a whole number of at least 1}}')
     if not isinstance(declared, dict) or set(declared) - set(LINKS_NEW_KEYS):
         return None, shape
     for entry in declared.get("link") or []:
@@ -1245,6 +1249,14 @@ def rewrite_of(item: Mapping[str, Any], rec: Mapping[str, Any], line: bool,
                 or entry[1].strip() not in linkmap.EN_KINDS):
             return None, shape
         rw.en.append((entry[0].strip(), entry[1].strip(), entry[2].strip()))
+    counts = declared.get("count") or {}
+    if not isinstance(counts, dict):
+        return None, shape
+    for name, n in counts.items():
+        if (not isinstance(name, str) or not name.strip() or isinstance(n, bool)
+                or not isinstance(n, int) or n < 1):
+            return None, shape
+        rw.counts[name.strip()] = n
     return rw, ""
 
 

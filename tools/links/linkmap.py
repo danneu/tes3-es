@@ -6,6 +6,7 @@ Usage:
     python3 -m tools.links.linkmap check     [--layer <id>] [--map <tsv>] [--out <tsv>]
     python3 -m tools.links.linkmap learnable [--layer <id>] [--map <tsv>] [--out <tsv>]
     python3 -m tools.links.linkmap prune     [--layer <id>] [--map <tsv>] [--log <tsv>]
+    python3 -m tools.links.linkmap counts    [--layer <id>] [--map <tsv>]
 
 Common options: --aligned <tsv> --src <plugin dir>... --en <english.json>...
 The defaults are the layer's own inputs (tools/layout.py), the ones
@@ -23,12 +24,15 @@ batch round trip (TOOL-0325). In short:
     as `en-accident` or `en-drop`.
   * `check` walks every spoken Spanish line with the engine model of
     tools/links/topic_graph.py (imported, not re-implemented) and reports
-    unreachable, undeclared, not-carried, unnoted and stale;
+    unreachable, undeclared, miscounted, not-carried, unnoted and stale;
     on a mod layer, over its whole game against the English game with the
     mod (`mod_check`).
   * `learnable` asks, per English topic the English makes learnable (a
     linking line or an AddTopic), whether the Spanish still makes one of its
     Spanish topics learnable.
+  * `counts` writes each miscounted line's marker count into the layer's
+    own file (`count_fixes`), the migration's one-off and a fixer after
+    a hand edit.
   * `seed` writes the file from the current tree, splitting today's links by
     the English, and keeps every row and note already written.
   * `prune` deletes from the layer's file the rows `check` reports
@@ -39,6 +43,7 @@ batch round trip (TOOL-0325). In short:
 from __future__ import annotations
 
 import argparse
+import collections
 import copy
 import glob
 import hashlib
@@ -49,7 +54,7 @@ import sys
 from pathlib import Path
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from tools.layout import tree as layout_tree  # noqa: E402
 from tools.tree import align  # noqa: E402
@@ -87,14 +92,16 @@ KINDS = (LINK, EN_ACCIDENT, EN_DROP)
 DROP = "drop"
 LAYER_KINDS = KINDS + (DROP,)
 EN_KINDS = (EN_ACCIDENT, EN_DROP)
-COLUMNS = ("kind", "id", "dialogue", "topic", "word", "note")
+COLUMNS = ("kind", "id", "dialogue", "topic", "count", "note")
+# A written count: 2 or more, in ASCII digits (one marker is written empty).
+COUNT = re.compile(r"[2-9]|[1-9][0-9]+")
 ANY = keeps.ANY
 
 HEADER = """\
 # The hyperlink manifest (docs/links.md). One row per declared link of a
 # spoken dialogue line (Topic, Greeting, Persuasion; never Voice, never books).
-#   link         the Spanish links `topic` on purpose; any wording that links
-#                it will do, so `word` is empty
+#   link         the Spanish links `topic` on purpose, by a marker; `count`
+#                is how many markers of it the line holds, empty for one
 #   en-accident  the English links `topic` (an English id) by accident; the
 #                Spanish need not carry it. Note required
 #   en-drop      the English links `topic` on purpose and the Spanish cannot
@@ -119,7 +126,9 @@ class Row:
     id: str
     dialogue: str
     topic: str
-    word: str
+    # How many markers of `topic` a `link` row's line holds (rule M): empty
+    # for one, else an integer of at least 2. Empty on every other kind.
+    count: str
     note: str
     line: int = 0
     # The file the row was read from; with `line`, what names the row
@@ -133,21 +142,33 @@ class Row:
         return (side, engine_fold(self.id), engine_fold(self.dialogue),
                 engine_fold(self.topic), "")
 
+    @property
+    def n(self) -> int:
+        """The markers the row declares: its `count`, 1 when empty."""
+        return int(self.count) if self.count else 1
+
     def shown(self) -> str:
         where = self.id + ("@" + self.dialogue if self.dialogue else "")
         text = f"{self.kind} {where} {self.topic}"
-        return text + (f' "{self.word}"' if self.word else "")
+        return text + (f" x{self.count}" if self.count else "")
 
     def fields(self) -> list[str]:
-        return [self.kind, self.id, self.dialogue, self.topic, self.word,
+        return [self.kind, self.id, self.dialogue, self.topic, self.count,
                 self.note]
+
+
+def count_field(n: int) -> str:
+    """`Row.count` for `n` markers: empty for one."""
+    return "" if n == 1 else str(n)
 
 
 def read_map(path: str, layered: bool = False) -> list[Row]:
     """The manifest's rows. A missing file declares nothing.
 
     Format errors raise ValueError: a wrong field count, an unknown kind, an
-    empty id or topic, a word on any row, `*` anywhere but the id of an en-* row, a duplicate key. A
+    empty id or topic, a count on a row that is no `link` or one that is no
+    integer of at least 2 (one marker is written empty), `*` anywhere but
+    the id of an en-* row, a duplicate key. A
     `drop` row is a kind only a mod layer's file (`layered`) holds, and it
     needs a note.
     """
@@ -178,10 +199,10 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
                 raise ValueError(f"{path}:{number}: a drop row needs a note")
             if not row.id or not row.topic:
                 raise ValueError(f"{path}:{number}: id and topic are required")
-            if row.word:
-                raise ValueError(f"{path}:{number}: word must be empty: every "
-                                 "Spanish link is a marker, keyed by its topic")
-            if ANY in (row.topic, row.word, row.dialogue) or (
+            if row.count and (row.kind != LINK or not COUNT.fullmatch(row.count)):
+                raise ValueError(f"{path}:{number}: count must be empty (one marker) or, "
+                                 "on a link row, an integer of at least 2")
+            if ANY in (row.topic, row.count, row.dialogue) or (
                     row.id == ANY and row.kind not in EN_KINDS):
                 raise ValueError(f"{path}:{number}: `*` only as the id of an "
                                  "en-accident or en-drop row")
@@ -197,8 +218,8 @@ def read_map(path: str, layered: bool = False) -> list[Row]:
 
 
 def sort_key(row: Row) -> tuple[int, str, str, str, str]:
-    return (LAYER_KINDS.index(row.kind), row.topic.lower(), row.word.lower(),
-            row.id.lower(), row.dialogue.lower())
+    return (LAYER_KINDS.index(row.kind), row.topic.lower(), row.id.lower(),
+            row.dialogue.lower(), row.count)
 
 
 def write_map(path: str, rows: Iterable[Row], layered: bool = False) -> None:
@@ -382,6 +403,15 @@ def spanish_links(line: topic_graph.Line, spanish: topic_graph.Side,
         if phrase in linked:
             out.setdefault(phrase, set()).add(word_at(line.text, beg, end))
     return out
+
+
+def marker_counts(spanish: topic_graph.Side, text: str) -> collections.Counter[str]:
+    """Spanish topic (engine_fold) -> how many markers of `text` name it in
+    this game (`Side.marker_topics`), whoever says the line. Markers never
+    overlap and a window links a topic for its speaker or not at all, so
+    in a line that links a topic, each of its markers links (rule M)."""
+    return collections.Counter(phrase for _b, _e, _form, phrase in spanish.marker_topics(text)
+                               if phrase is not None)
 
 
 def english_links(line: topic_graph.Line, en_text: str, english: topic_graph.Side,
@@ -717,7 +747,11 @@ def load_files_tree(aligned: str, src_dirs: list[str], en_paths: list[str],
 
 # --- check ------------------------------------------------------------------
 
-PROBLEMS = ("unreachable", "undeclared", "not-carried", "unnoted", "stale")
+PROBLEMS = ("unreachable", "undeclared", "miscounted", "not-carried", "unnoted", "stale")
+# A line whose markers of a declared topic are not as many as its row
+# says (rule M). Its own class: `prune` and `layer_findings` read an
+# `unreachable` problem as a fault of its row, and the row is right.
+MISCOUNTED = "miscounted"
 # A marker that links in no game showing its text (rule 6, TOOL-0830). It
 # has its own summary line and baseline (`baseline_report`), so the
 # `linkmap:` summary does not count it.
@@ -735,6 +769,7 @@ class Problem:
     detail: str
     row: Row | None = None
     marker: str = ""                # a dead marker's `marker_key`
+    found: int = 0                  # a miscounted line's markers of the topic
 
     def message(self) -> str:
         if self.problem == "stale" and self.row is not None:
@@ -749,7 +784,7 @@ class Problem:
         if self.view is None:
             row = self.row
             assert row is not None
-            return [self.problem, row.id, row.dialogue, row.topic, row.word,
+            return [self.problem, row.id, row.dialogue, row.topic, row.count,
                     f"links.tsv:{row.line} {row.kind}"
                     + (f" -- {row.note}" if row.note else ""), "", "", ""]
         line = self.view.line
@@ -879,6 +914,21 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
                     "unnoted", view, row.topic, "",
                     "an intentional link the English line does not make needs a note"))
 
+        # M. each declared topic has as many markers as its row says, on
+        # every line the game shows, whoever says it: a line of no marker
+        # of it is rule 1's.
+        if line.live and intent:
+            counts = marker_counts(tree.spanish, line.text)
+            own = engine_fold(line.topic) if line.dialogue_type == "Topic" else ""
+            for topic, row in intent.items():
+                found = counts[topic]
+                if found and found != row.n and topic != own:
+                    problems.append(Problem(
+                        MISCOUNTED, view, row.topic, "",
+                        f"{found} markers of it; the row {row.shown()} declares {row.n}: "
+                        "mark it that often, or give the row the line's count",
+                        row, found=found))
+
         # 2. no undeclared link: a marker is written on purpose (DEC-0720)
         for topic, words in sorted(view.es_links.items()):
             if topic in intent:
@@ -946,7 +996,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
     # en rows whose English topic the line still links but the Spanish now
     # carries are unused, hence stale, like any row that excuses nothing.
     for row in manifest.stale():
-        problems.append(Problem("stale", None, row.topic, row.word, "", row))
+        problems.append(Problem("stale", None, row.topic, "", "", row))
     return problems
 
 
@@ -989,7 +1039,7 @@ def report(found: list[Problem], out: str) -> list[Problem]:
 # The problems that name a row nothing needs. Every other problem is about
 # the text, not the manifest, and `prune` leaves it alone.
 PRUNED = ("unreachable", "stale")
-PRUNE_COLUMNS = ("layer", "kind", "id", "topic", "word", "reason")
+PRUNE_COLUMNS = ("layer", "kind", "id", "topic", "count", "reason")
 
 
 @dataclass
@@ -1108,7 +1158,7 @@ def write_pruned(log: str, layer: str, pruned: Iterable[Pruned]) -> None:
         for p in pruned:
             f.write("\t".join([layer, p.row.kind, p.row.id + (f"@{p.row.dialogue}"
                                                               if p.row.dialogue else ""),
-                               p.row.topic, p.row.word, p.reason]) + "\n")
+                               p.row.topic, p.row.count, p.reason]) + "\n")
 
 
 # --- batches: what a rewrite may do to a line's links --------------------------
@@ -1267,12 +1317,22 @@ class EnglishLinks:
                 if p.problem == "not-carried"]
 
 
-def links_object(rows: list[Row]) -> dict[str, list[object]]:
-    """A line's rows as batch-extract shows them to a writer."""
-    return {
+def links_object(rows: list[Row]) -> dict[str, Any]:
+    """A line's rows as batch-extract shows them to a writer: "count" names
+    each link the line marks more than once, as the row the line reads
+    says (its own before its sibling's), and only when one does."""
+    out: dict[str, Any] = {
         "link": [r.topic for r in rows if r.kind == LINK],
         "en": [[r.topic, r.kind, r.note] for r in rows if r.kind in EN_KINDS],
     }
+    first: dict[str, Row] = {}
+    for row in rows:
+        if row.kind == LINK:
+            first.setdefault(engine_fold(row.topic), row)
+    counts = {row.topic: row.n for row in first.values() if row.n > 1}
+    if counts:
+        out["count"] = counts
+    return out
 
 
 def registry_pairs(registry: "Registry | None") -> dict[str, set[str]]:
@@ -1300,6 +1360,9 @@ class Rewrite:
     # topic -> why, from an `unprotect` entry [topic, note]; a mod layer's
     # drop row of a parent row needs it (tools/mods/batch.py#links_of).
     unprotect_notes: dict[str, str] = field(default_factory=dict)
+    # topic -> how many markers of it the new text holds, where the item
+    # declares it (`links_new` "count"; rule M).
+    counts: dict[str, int] = field(default_factory=dict)
 
     @property
     def where(self) -> str:
@@ -1326,7 +1389,9 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
     links (`unreachable`), a link no row names (`undeclared`) and a
     declared row the new text does not use are failures. An en-* row of the line whose English topic a new `link` row now
     carries (through topics.tsv). A `links_new` link the line already has
-    with another note replaces that row (the note is what changes). A
+    with another note replaces that row (the note is what changes), and so
+    does a `links_new` count of a link with another count (rule M: a line
+    whose markers of a topic are not as many as its row says fails). A
     `links_new` en-* row is added, or replaces the line's en-* row of that
     English topic; its English topic must be one topics.tsv pairs, and no
     `link` row of the line after the batch may carry it. Rule 5 needs the
@@ -1377,20 +1442,31 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                                  f"belongs to the sibling {theirs[0].id}; "
                                  "rewrite that line instead"))
             removed.extend(mine)
-        for name, note in rw.link:
+        listed = {engine_fold(name) for name, _note in rw.link}
+        counted = {engine_fold(name): n for name, n in rw.counts.items()}
+        entries = list(rw.link) + [(name, "") for name in rw.counts
+                                   if engine_fold(name) not in listed]
+        for name, note in entries:
             if engine_fold(name) not in names:
                 failures.append((rw.where, f'links_new link "{name}": not a live '
                                  "Spanish topic id"))
                 continue
-            row = Row(LINK, rw.id, dialogue, names[engine_fold(name)], "", note)
+            n = counted.get(engine_fold(name))
+            count = None if n is None else count_field(n)
+            row = Row(LINK, rw.id, dialogue, names[engine_fold(name)], count or "", note)
             if row.key() not in have:
                 have.add(row.key())
                 added.append(row)
-            elif note:
+            elif note or count is not None:
+                # A note or a count on a link the line keeps restates its
+                # row; what the item leaves out stays as it was.
                 old = [r for r in local if r.key() == row.key() and r.kind == LINK
-                       and r.note != note]
+                       and (note and r.note != note
+                            or count is not None and r.count != count)]
                 removed.extend(old)
-                added.extend([row] if old else [])
+                added.extend(Row(LINK, rw.id, dialogue, row.topic,
+                                 r.count if count is None else count, note or r.note)
+                             for r in old[:1])
 
     gone = {id(r) for r in removed}
     after = [r for r in local if id(r) not in gone] + added
@@ -1522,8 +1598,9 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
             return prior.note
         return next((n for n in fallback if n), "")
 
-    # Originals first, so a speaker-sex copy can lean on its sibling's rows.
-    views = sorted(tree.views, key=lambda v: bool(v.sibling))
+    # Originals first, so a speaker-sex copy can lean on its sibling's rows;
+    # live copies first, so a line's count is the one the game shows.
+    views = sorted(tree.views, key=lambda v: (bool(v.sibling), not v.line.live))
     lines_with_links: set[tuple[str, str]] = set()
     for view in views:
         line = view.line
@@ -1534,17 +1611,19 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
         prior_en = {engine_fold(r.topic): r for r in prior if r.kind in EN_KINDS}
         # The sibling's rows that reach this line: unkeyed ones, or those of
         # its topic when the sibling's id is reused and the copy's is not.
+        # A copy whose count differs from its sibling's row needs its own.
         sibling_keys: set[tuple[str, str, str]] = set()
         if view.sibling:
-            sibling_keys = {(k[0], k[3], k[4]) for k in out
+            sibling_keys = {(k[0], k[3], row.count) for k, row in out.items()
                             if k[1] == engine_fold(view.sibling)
                             and k[2] in ("", engine_fold(line.topic))}
+        counts = marker_counts(tree.spanish, line.text)
 
-        def emit(kind: str, topic: str, word: str, note: str) -> None:
+        def emit(kind: str, topic: str, count: str, note: str) -> None:
             side = "en" if kind in EN_KINDS else "es"
-            if (side, engine_fold(topic), word.lower()) in sibling_keys:
+            if (side, engine_fold(topic), count) in sibling_keys:
                 return
-            put(Row(kind, line.id, view.dialogue, topic, word, note))
+            put(Row(kind, line.id, view.dialogue, topic, count, note))
 
         if view.es_links:
             stats.views_with_links += 1
@@ -1552,7 +1631,8 @@ def seed(tree: Tree, existing: list[Row]) -> tuple[list[Row], SeedStats]:
         # Every Spanish link is a marker, written on purpose (DEC-0720).
         intent: set[str] = set(view.es_links)
         for topic in view.es_links:
-            emit(LINK, names_es.get(topic, topic), "", noted(prior_link.get(topic)))
+            emit(LINK, names_es.get(topic, topic), count_field(counts[topic] or 1),
+                 noted(prior_link.get(topic)))
         if view.en_text is None:
             continue
         for en_topic in view.en_ref:
@@ -1873,7 +1953,7 @@ class Layered:
     parent's rows, moved with their texts and less the layer's drops and
     the rows its own rows replace; the layer's own rows; its drop rows; and
     the own rows that only repeat the parent's row they replace (same kind,
-    word and note), which `mod_check` reports stale."""
+    count and note), which `mod_check` reports stale."""
     parent: list[Row]
     own: list[Row]
     drops: list[Row]
@@ -1900,7 +1980,7 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
     for row in parent:
         rid = engine_fold(row.id)
         if rid in moves:
-            row = Row(row.kind, moves[rid], row.dialogue, row.topic, row.word, row.note,
+            row = Row(row.kind, moves[rid], row.dialogue, row.topic, row.count, row.note,
                       row.line, row.path)
         elif rid in targets:
             continue
@@ -1917,8 +1997,8 @@ def layer_rows(parent: list[Row], own: list[Row], moves: dict[str, str],
                          "of the parent's manifest on that id")
     mine = {row.key(): row for row in own if row.kind != DROP}
     repeats = [mine[row.key()] for row in placed if row.key() in mine
-               and (row.kind, row.word, row.note) == (mine[row.key()].kind,
-                                                       mine[row.key()].word,
+               and (row.kind, row.count, row.note) == (mine[row.key()].kind,
+                                                        mine[row.key()].count,
                                                        mine[row.key()].note)]
     return Layered([row for row in placed if row.key() not in found and row.key() not in mine],
                    [row for row in own if row.kind != DROP], drops, repeats, orphans)
@@ -2173,6 +2253,24 @@ def mod_check(layer: str, out: str) -> tuple[list[Problem], int]:
     return report(layer_findings(layer, found, manifest), out), len(own)
 
 
+def mod_tree(layer: str) -> tuple[Tree, ModGame]:
+    """A speaking mod layer's game (`mod_game`) and its spoken lines, each
+    with the English the English game with the mod gives it."""
+    game = mod_game(layer, answers=True, strict=False)
+    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
+                           game.es_files, game.registry,
+                           GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
+                           game.keywords, game.forms,
+                           placed=placements(world_files(layer)), respell=True)
+    missing = [view.where for view in tree.views if view.en_text is None]
+    if missing:
+        # Each line of the game is the English game's or a copy of one, so
+        # a miss is a fault in the lookup, which would mute rule 5 unseen.
+        raise ValueError(f"linkmap: {len(missing)} spoken lines of {layer}'s game have no "
+                         "English (GameEnglish finds no partner): " + ", ".join(missing[:10]))
+    return tree, game
+
+
 def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     """`check` over a mod layer's game (`mod_game`, plan/261126-1044/PO14),
     and the rows of the layer's own file: every spoken line of the Spanish
@@ -2193,20 +2291,9 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
     layout = layout_tree()
     if not speaks(layer):
         rows = read_map(str(layout.place(layer, "links")), layered=True)
-        return ([Problem("stale", None, r.topic, r.word, "", r) for r in rows],
+        return ([Problem("stale", None, r.topic, "", "", r) for r in rows],
                 Manifest(rows), rows)
-    game = mod_game(layer, answers=True, strict=False)
-    tree = load_files_tree(game.aligned, game.src_dirs, game.en_paths, game.en_files,
-                           game.es_files, game.registry,
-                           GameEnglish(game.en_files, game.pairs), game.twins, game.answers,
-                           game.keywords, game.forms,
-                           placed=placements(world_files(layer)), respell=True)
-    missing = [view.where for view in tree.views if view.en_text is None]
-    if missing:
-        # Each line of the game is the English game's or a copy of one, so
-        # a miss is a fault in the lookup, which would mute rule 5 unseen.
-        raise ValueError(f"linkmap: {len(missing)} spoken lines of {layer}'s game have no "
-                         "English (GameEnglish finds no partner): " + ", ".join(missing[:10]))
+    tree, game = mod_tree(layer)
     own = {id(row) for row in game.own}
     repeats = {id(row) for row in game.repeats}
     manifest = game.manifest
@@ -2224,9 +2311,9 @@ def mod_problems(layer: str) -> tuple[list[Problem], Manifest, list[Row]]:
              or id(p.row) in own and id(p.row) not in repeats
              or text_fault(p, manifest, Below())]
     # An own row that only repeats the parent's row it replaces adds nothing.
-    found += [Problem("stale", None, row.topic, row.word, "repeats the parent's row", row)
+    found += [Problem("stale", None, row.topic, "", "repeats the parent's row", row)
               for row in game.repeats]
-    found += [Problem("stale", None, row.topic, row.word, ORPHAN, row) for row in game.orphans]
+    found += [Problem("stale", None, row.topic, "", ORPHAN, row) for row in game.orphans]
     return found, manifest, game.own + game.orphans
 
 
@@ -2493,6 +2580,106 @@ def prune_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[
     return 0
 
 
+# --- counts: write the lines' marker counts (rule M) ----------------------------
+
+@dataclass
+class CountFixes:
+    """What `count_fixes` changes in a layer's own file."""
+    counts: dict[tuple[str, str, str, str, str], str]   # own row key -> new count
+    added: list[Row]                                    # own rows for lines reading another's
+    clashes: list[str]                                  # lines of one row that disagree
+
+
+def count_fixes(tree: Tree, manifest: Manifest, own_path: str) -> CountFixes:
+    """The counts that make every live line of the game hold as many
+    markers of each declared topic as its row says (rule M), the tree's
+    markers taken as right. The row's own line sets its count: an own row
+    takes it, a parent's row gets an own row of its key, which replaces it
+    (`layer_rows`). A line that reads another line's row (a sex copy, a
+    twin) and differs from it gets an own row with the row's note. Lines of
+    one id that disagree on one row (plugin copies, a reused id under one
+    row) are listed in `clashes` and left to a hand edit."""
+    real = os.path.realpath(own_path)
+    reads: dict[int, tuple[Row, list[tuple[View, int]]]] = {}
+    for view in tree.views:
+        line = view.line
+        if not line.live:
+            continue
+        intent: dict[str, Row] = {}
+        for row in manifest.for_line(line.id, line.topic, view.sibling):
+            if row.kind == LINK:
+                intent.setdefault(engine_fold(row.topic), row)
+        if not intent:
+            continue
+        counts = marker_counts(tree.spanish, line.text)
+        own = engine_fold(line.topic) if line.dialogue_type == "Topic" else ""
+        for topic, row in intent.items():
+            if counts[topic] and topic != own:
+                reads.setdefault(id(row), (row, []))[1].append((view, counts[topic]))
+    fixes = CountFixes({}, [], [])
+    added: dict[tuple[str, str, str, str, str], Row] = {}
+    for row, seen in reads.values():
+        mine = {n for view, n in seen if engine_fold(view.line.id) == engine_fold(row.id)}
+        if len(mine) > 1:
+            fixes.clashes.append(f"{row.shown()}: its lines hold " + ", ".join(
+                str(n) for n in sorted(mine)) + " markers")
+            continue
+        n = mine.pop() if mine else row.n
+        if n != row.n:
+            if row.path == real:
+                fixes.counts[row.key()] = count_field(n)
+            else:
+                fixed = Row(LINK, row.id, row.dialogue, row.topic, count_field(n), row.note)
+                added[fixed.key()] = fixed
+        for view, found in seen:
+            if found == n or engine_fold(view.line.id) == engine_fold(row.id):
+                continue
+            fixed = Row(LINK, view.line.id, view.dialogue, row.topic, count_field(found),
+                        row.note)
+            if added.get(fixed.key(), fixed).count != fixed.count:
+                fixes.clashes.append(f"{fixed.shown()}: its lines disagree")
+                continue
+            added[fixed.key()] = fixed
+    fixes.added = list(added.values())
+    return fixes
+
+
+def counts_main(layer: str, is_mod: bool, map_path: str, aligned: str, src: list[str],
+                en: list[str], registry: "Registry | None") -> int:
+    """`counts` of one layer: `count_fixes` written into its own file. The
+    migration's one-off, while post-flip-links still held the counts, and
+    a fixer after a hand edit; never the answer to a batch's count, which
+    its `links_new` declares."""
+    if map_refused(layer, is_mod, map_path):
+        return 2
+    if is_mod:
+        if not speaks(layer):
+            print(f"linkmap counts: {layer} speaks no dialogue; nothing to count",
+                  file=sys.stderr)
+            return 0
+        tree, game = mod_tree(layer)
+        manifest = game.manifest
+    else:
+        manifest = Manifest(read_map(map_path))
+        tree = load_tree(aligned, src, en, registry)
+    fixes = count_fixes(tree, manifest, map_path)
+    rows = read_map(map_path, layered=is_mod)
+    for row in rows:
+        row.count = fixes.counts.get(row.key(), row.count)
+    have = {row.key() for row in rows}
+    clash = [row for row in fixes.added if row.key() in have]
+    for row in clash:
+        fixes.clashes.append(f"{row.shown()}: the file already holds its key")
+    write_map(map_path, rows + [row for row in fixes.added if row.key() not in have],
+              layered=is_mod)
+    for message in fixes.clashes:
+        print(f"linkmap counts: clash {message}")
+    print(f"linkmap counts: {len(fixes.counts)} rows recounted, "
+          f"{len(fixes.added) - len(clash)} rows added, {len(fixes.clashes)} clashes "
+          f"-> {map_path}", file=sys.stderr)
+    return 1 if fixes.clashes else 0
+
+
 class MissingGame(Exception):
     """A game below the checked layer whose build is missing, which the
     check must read (`needed_below`): `main` says so in one line."""
@@ -2618,7 +2805,7 @@ def main(argv: list[str]) -> int:
 
 def run_main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("command", choices=("seed", "check", "learnable", "prune"))
+    p.add_argument("command", choices=("seed", "check", "learnable", "prune", "counts"))
     p.add_argument("--layer", help="the layer (default: the root layer)")
     p.add_argument("--map", help="the manifest (default: the layer's)")
     p.add_argument("--aligned")
@@ -2645,6 +2832,8 @@ def run_main(argv: list[str]) -> int:
     if args.command == "prune":
         return prune_main(layer, is_mod, args.map, args.aligned, src, args.en, registry,
                           args.log)
+    if args.command == "counts":
+        return counts_main(layer, is_mod, args.map, args.aligned, src, args.en, registry)
 
     if is_mod and args.command == "seed":
         print(f"linkmap: {layer} is a mod layer, which has no `seed`: a batch writes its "

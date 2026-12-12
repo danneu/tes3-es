@@ -244,9 +244,9 @@ class ReverseTrapTests(RenameTopicTest):
         self.assertIn('0002_duty.json', self.tree.stub_files())
 
 
-def row(kind: str, iid: str, topic: str, word: str = '', dialogue: str = '',
+def row(kind: str, iid: str, topic: str, count: str = '', dialogue: str = '',
         note: str = '') -> linkmap.Row:
-    return linkmap.Row(kind, iid, dialogue, topic, word, note)
+    return linkmap.Row(kind, iid, dialogue, topic, count, note)
 
 
 class LinkmapTests(RenameTopicTest):
@@ -260,12 +260,12 @@ class LinkmapTests(RenameTopicTest):
         return self.run_main(*args, str(self.tree.dialogue_dir.parent))
 
     def rows(self) -> list[tuple[str, str, str, str, str]]:
-        return [(r.kind, r.id, r.dialogue, r.topic, r.word)
+        return [(r.kind, r.id, r.dialogue, r.topic, r.count)
                 for r in linkmap.read_map(str(self.manifest))]
 
     def test_spanish_rows_and_line_topics_follow_the_rename(self) -> None:
         linkmap.write_map(str(self.manifest), [
-            row('link', '1', 'plan'),
+            row('link', '1', 'plan', count='2'),
             row('link', '2', 'Plan'),
             row('link', '2', 'otro'),
             row('link', '3', 'planicie'),
@@ -278,7 +278,7 @@ class LinkmapTests(RenameTopicTest):
         self.assertIsNone(code)
         self.assertIn('links.tsv rows updated: 4', out)
         self.assertEqual(self.rows(), [
-            ('link', '1', '', 'mi plan', ''),
+            ('link', '1', '', 'mi plan', '2'),
             ('link', '2', '', 'mi plan', ''),
             ('link', '2', '', 'otro', ''),
             ('link', '4', 'mi plan', 'otro', ''),

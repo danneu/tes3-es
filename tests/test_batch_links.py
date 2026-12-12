@@ -79,7 +79,7 @@ class BatchFixture(Fixture):
         raise KeyError(iid)
 
     def manifest_rows(self) -> set[tuple[str, str, str, str, str]]:
-        return {(r.kind, r.id, r.topic, r.word, r.note) for r in L.read_map(self.map)}
+        return {(r.kind, r.id, r.topic, r.count, r.note) for r in L.read_map(self.map)}
 
     def split(self) -> None:
         """A Greeting split by speaker sex: g1 (Male) and its copy g1f."""
@@ -200,6 +200,12 @@ class CtxTest(BatchFixture):
         self.seed()
         self.assertEqual(self.section(self.ctx("g1f"), "links"),
                          ["link contrabando", "link Vas"])
+
+    def test_a_link_marked_twice_shows_its_count(self) -> None:
+        self.greeting("g1", "Smuggling brings smuggling.",
+                      "El @contrabando# trae más @contrabando#.")
+        self.seed()
+        self.assertEqual(self.section(self.ctx("g1"), "links"), ["link contrabando x2"])
 
     def test_a_spoken_line_with_no_rows_says_so(self) -> None:
         self.greeting("g1", "Hello there.", "Hola, forastero.")
@@ -420,6 +426,37 @@ class ApplyTest(BatchFixture):
         self.assertIn("links.tsv: - link g1 contrabando", output)
         self.assertEqual(self.manifest_rows(),
                          {("link", "g1", "contrabando", "", "the trade is the subject")})
+
+    def test_a_second_marker_needs_its_count_declared(self) -> None:
+        # Rule M: how often the line marks a topic is the row's count.
+        self.seeded("Smuggling is everywhere.", "El @contrabando# está aquí.")
+        twice = "El @contrabando# trae más @contrabando#."
+        before = self.snapshot()
+        result, output = self.apply([self.item("g1", twice)])
+        self.assertEqual(result, 1, output)
+        self.assertIn("miscounted g1 contrabando -- 2 markers of it", output)
+        self.assertEqual(self.snapshot(), before)
+        result, output = self.apply([self.item("g1", twice, links_new={
+            "count": {"contrabando": 2}})])
+        self.assertEqual(result, 0, output)
+        self.assertEqual(self.manifest_rows(), {("link", "g1", "contrabando", "2", "")})
+        self.assertEqual(self.extract("g1")["links"],
+                         {"link": ["contrabando"], "en": [], "count": {"contrabando": 2}})
+        # Back to one marker: a count of 1 writes the row empty.
+        result, output = self.apply([self.item("g1", "El @contrabando# está aquí.", links_new={
+            "link": [["contrabando", "one is enough"]], "count": {"contrabando": 1}})])
+        self.assertEqual(result, 0, output)
+        self.assertEqual(self.manifest_rows(),
+                         {("link", "g1", "contrabando", "", "one is enough")})
+
+    def test_a_count_in_a_wrong_shape_is_refused(self) -> None:
+        self.seeded("Smuggling is everywhere.", "El @contrabando# está aquí.")
+        for count in ({"contrabando": 0}, {"contrabando": "2"}, {"contrabando": True},
+                      ["contrabando", 2]):
+            result, output = self.apply([self.item("g1", "El @contrabando# está aquí.",
+                                                   links_new={"count": count})])
+            self.assertEqual(result, 1, (count, output))
+            self.assertIn('"count": {topic: markers', output)
 
     def test_a_dry_run_reports_the_row_changes_and_writes_nothing(self) -> None:
         self.seeded("Smuggling is everywhere.", "El contrabando, ya vas viendo.")

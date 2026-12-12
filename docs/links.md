@@ -33,13 +33,13 @@ engine plays.
 Paste this into any prompt for an agent that edits dialogue or renames a
 topic:
 
-> Every topic links only by marker, `@form#`: write one where the line links a topic, and nowhere else. A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`: a marker with no `link` row; add the row (kind, id, empty dialogue, Spanish topic, empty word, note) if the link is meant, or remove the marker if not; a `link` row the English line does not make needs a note. `unreachable`: mark the topic so the line still links it, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `stale`: delete the row. `not-carried`: carry the English link with a marker or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link` rows, the `dialogue` of every row). Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
+> Every topic links only by marker, `@form#`: write one where the line links a topic, and nowhere else. A batch written with `just batch-apply` keeps links.tsv itself (TOOL-0325): declare new links in the item's `links_new`, never by hand; its `en` entries and a note on a kept link write en-* rows and notes the same way (TOOL-0653). After editing dialogue any other way, run `python3 -m tools.links.linkmap check` (after `just align`) and resolve every line it prints by editing `layers/core/links.tsv` by hand; never reseed. `undeclared`: a marker with no `link` row; add the row (kind, id, empty dialogue, Spanish topic, empty count, note) if the link is meant, or remove the marker if not; a `link` row the English line does not make needs a note. `unreachable`: mark the topic so the line still links it, or, if the English link is an accident or cannot be carried, replace the `link` row with an `en-accident`/`en-drop` row (English topic, note required). `miscounted`: the line marks a declared topic more or fewer times than the row's `count` (empty for one); mark it that often, or set the count. `stale`: delete the row. `not-carried`: carry the English link with a marker or add an `en-*` row with a note. `tools/edit/rename_topic.py` rewrites the renamed topic in links.tsv itself (the `topic` of `link` rows, the `dialogue` of every row). Then `python3 -m tools.links.linkmap learnable` must report 0 lost, 0 unpaired, 0 dead-addtopic.
 
 Files:
 
 | path | what |
 |---|---|
-| `tools/links/linkmap.py` | the commands: `seed`, `check`, `learnable` |
+| `tools/links/linkmap.py` | the commands: `seed`, `check`, `learnable`, `prune`, `counts` |
 | `layers/core/links.tsv` | the manifest (sidecar data, never under `layers/core/plugins/`) |
 | `tests/test_linkmap.py` | behavioral fixture tests |
 | `tests/test_batch_links.py` | the batch round trip against the manifest (`tools/edit/batch.py` extract and apply) and the `links` section of `tools/edit/ctx.py` |
@@ -87,12 +87,12 @@ chosen over JSON for four reasons:
   every quote in the thousands of notes carried over from the keep files.
 
 The format differs from `keeps.py` in one way: empty fields are allowed
-(`dialogue` and `note` are often empty, `word` always). For that reason
+(`dialogue`, `count` and `note` are often empty). For that reason
 `linkmap.py` has its own small reader with the same conventions.
 
 Columns:
 
-    kind  id  dialogue  topic  word  note
+    kind  id  dialogue  topic  count  note
 
 | column | meaning |
 |---|---|
@@ -100,14 +100,15 @@ Columns:
 | `id` | the DialogueInfo id. `*` is allowed only on `en-*` rows and covers every line |
 | `dialogue` | the line's own topic (Greeting 1, a Topic id...). Filled only for an INFO id Bethesda reused in two topics, the reused-id case (DEC-0045); empty otherwise |
 | `topic` | a Spanish topic id for `link`, an English topic id for `en-*` |
-| `word` | always empty; the column held the word of the removed `accident` kind |
+| `count` | on a `link` row, how many markers of `topic` the line holds (rule M): empty for one, else an integer of at least 2. Empty on every other kind. The column held the word of the removed `accident` kind until rule M |
 | `note` | free prose; optional except where a problem class below requires it |
 
 The three kinds:
 
 - **link**: the Spanish line links `topic` on purpose, by a marker. The
   key is (id, dialogue, topic), with no word, so any rewording that still
-  marks the topic satisfies it and a rewrite causes no churn.
+  marks the topic as often as `count` says satisfies it and a rewrite
+  causes no churn.
 - **en-accident**: the English line links an English topic by accident
   (Talk, need, "the political arena"). The Spanish need not carry it.
 - **en-drop**: the English line links an English topic on purpose, and the
@@ -245,6 +246,7 @@ sex-copy sibling's), and reports these classes, one line each on stdout:
 |---|---|---|
 | `unreachable` | 1 | a `link` row's topic does not link in the line |
 | `undeclared` | 2 | a marker links a topic no `link` row declares |
+| `miscounted` | M | the line holds some markers of a topic its `link` row declares, but not as many as the row's `count` says |
 | `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
 | `not-carried` | 5 | the English links a topic as a whole word, no `link` row declares a paired Spanish topic, and there is no `en-accident`/`en-drop` row |
 | `unnoted` | 5 | an `en-*` row with an empty note, or a `link` row whose topic the English line does not link, with an empty note |
@@ -260,6 +262,20 @@ layer's, DEC-0814), one naming the line's own topic, one a `link` row
 declares (rule 1 judges it) and one on a line no modelled actor says are
 never dead. A dead marker shows as plain text: strip `@` and `#`, keeping
 the prose.
+
+Rule M holds how often a line links a topic. It counts the markers of
+the text that name the topic in the game (`tools/links/linkmap.py#marker_counts`),
+whoever says the line: markers never overlap, and a window links a topic
+for its speaker or not at all, so in a line that links the topic every
+marker of it links. It judges every live plugin copy by its own text,
+with no `needless` or `unjudged` exemption. A line that holds no marker
+of the topic is rule 1's. A speaker-sex copy or twin reads its own row
+before its sibling's, so a copy that marks a topic another number of
+times has its own row. The class is apart from `unreachable` because
+`prune` and `layer_findings` read that one as a fault of its row, and a
+miscounted line's row is right. It replaced `post-flip-links`, which
+held the counts to the commit after C7: the count is now a decision
+written on the row, not a history (TOOL-XXXX).
 
 Rule 3, a new accidental word, went with the `accident` kind. Rule 5 holds
 even when the Spanish happens to link the paired topic: a translator
@@ -278,6 +294,7 @@ id):
     linkmap: unreachable <where> <topic_es> -- overshadowed by the longer topic "<topic_es>", which every NPC answers
     linkmap: unreachable <where> <topic_es> -- the speaker has no response on this topic
     linkmap: undeclared <where> <topic_es> "<word>" -- a marker is an intentional link: declare it as a link row
+    linkmap: miscounted <where> <topic_es> -- N markers of it; the row link <where> <topic_es>[ xC] declares C: mark it that often, or give the row the line's count
     linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish does not link it
     linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish links it with no link row
     linkmap: unnoted <where> <topic_es> -- an intentional link the English line does not make needs a note
@@ -288,7 +305,7 @@ id):
 
 Summary on stderr, so a JSON stdout stays possible later:
 
-    linkmap: N unreachable, N undeclared, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
+    linkmap: N unreachable, N undeclared, N miscounted, N not-carried, N unnoted, N stale (R rows) -> tmp/core/linkmap/check.tsv
     linkmap-dead: N new, M gone (R dead-marker rows) -> layers/<layer>/keep/links-baseline.tsv
 
 The summary leaves dead markers out: they answer to the baseline alone
@@ -298,8 +315,22 @@ The report `tmp/core/linkmap/check.tsv` has the columns `problem, id, dialogue,
 topic, word, detail, speaker, en, es`, with `en` and `es` escaped like
 `aligned.tsv`. For a stale row, `detail` holds the file line, kind and
 note. Exit 1 on any problem, 0 otherwise. A malformed manifest raises
-before the walk (a wrong field count, an unknown kind, a word on any row,
-a misplaced `*`, a duplicate key).
+before the walk (a wrong field count, an unknown kind, a count on a row
+that is no `link` or that is no integer of at least 2, a misplaced `*`, a
+duplicate key).
+
+### counts
+
+    python3 -m tools.links.linkmap counts [--layer L]
+
+writes each miscounted line's marker count into the layer's own file
+(`tools/links/linkmap.py#count_fixes`), the tree's markers taken as
+right: the row's own line sets its count (a parent's row gets an own row
+of its key), and a copy that then differs gets its own row. Lines of one
+id that disagree are printed as clashes and left to a hand edit. It
+served the migration from `post-flip-links`, while that check still held
+the counts. After a batch, the item's `links_new` `count` declares a
+count; `counts` is no answer to a batch's refusal.
 
 ### learnable
 
@@ -511,7 +542,10 @@ from the manifest rows for (id, meta.topic), sibling rows included
 (`Spoken.rows`, which is `Manifest.for_line`):
 
     "links": {"link": ["contrabando"],
-              "en": [["smuggling", "en-drop", "<note>"]]}
+              "en": [["smuggling", "en-drop", "<note>"]],
+              "count": {"contrabando": 2}}
+
+`count` is there only when the line marks a topic more than once.
 
 Its `protect` list keeps only the cell names, so `links.link` is the one
 list of topics that must still link, with any wording. A journal entry
@@ -533,6 +567,9 @@ refused when:
 - a `link` topic no longer links (rule 1, with the same reasons), or
 - `es_new` marks a topic that is no `link` topic, unless the item's
   `links_new` declares it (rule 2), or
+- `es_new` marks a `link` topic more or fewer times than its count, unless
+  the item's `links_new` `count`, `{topic: markers}`, declares the new
+  number (rule M), or
 - a `links_new` row is not one the new text makes.
 
 A problem the same lines already have with their old text and rows is
@@ -549,34 +586,6 @@ batch that removes a link removes its marker and names the topic in
 `unprotect`. What apply cannot see is rule 5: removing a link the English
 makes, or carrying an English link through a topic `topics.tsv` does not
 pair, is reported by `check` at commit.
-
-## The post-flip links
-
-Scaffolding for C8 to C10 of
-`docs/plans/impl/261210-2200-core-markup-links.md` (PO6), which reword
-lines bent to make or dodge a plain link. It goes with C10. PO1's
-expected links, their verdict tables and the form registry served the
-flip and went in the commit after it (git keeps them).
-
-`tools/links/post_flip.py` caches each layer's displayed links at the
-commit after C7: for every spoken line, the text the dialogue window
-shows and each link's span text and target, every group in the view
-that holds all its topics (`tools/links/displayed.py`). The cache sits in
-the checkouts' shared folder under that commit; a missing one is made
-from the tree while its layers still equal the commit, or from a
-worktree of the commit once they moved on.
-
-The `post-flip-links` check (docs/checks.md#post-flip-links) compares
-every line with it. A span's text may change, since un-bending writes the
-plain word marked to a qualified id ("@fe#" opens "fe verdadera"). How
-often a line links each target may not, unless the line's `link` or
-`drop` rows for that target, in any links.tsv of the game, differ from
-the cached commit's: what a batch's `links_new` and `unprotect` write. A
-new row allows a link where there was none, a removed row no link where
-there was one. A line that keeps a link but shows it more or less often
-declares it by changing the row's note through `links_new`. A row with a
-dialogue declares only that dialogue's line. A speaker-sex copy shares its
-line's rows.
 
 ## Open questions for the owner
 
