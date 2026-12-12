@@ -273,6 +273,20 @@ class ConditionalTest(unittest.TestCase):
                          {"DialogueInfo 20": {"guar de carga"},
                           "DialogueInfo 20F": {"guar de carga"}})
 
+    def test_a_speaker_sex_copy_takes_its_siblings_declared_topics(self) -> None:
+        def info(iid: str, prev: str, sex: str) -> Record:
+            return dict(line(iid, "Un @guar de carga#.", "Topic"), prev_id=prev,
+                        data={"dialogue_type": "Topic", "speaker_sex": sex})
+
+        male, copy = info("40", "", "Male"), info("41", "40", "Female")
+        stray = info("42", "", "Female")
+        conditional = pf.with_copies({"DialogueInfo 40": {"guar de carga"}},
+                                     [{"type": "Dialogue", "id": "t"}, male, copy, stray])
+        self.assertEqual(conditional, {"DialogueInfo 40": {"guar de carga"},
+                                       "DialogueInfo 41": {"guar de carga"}})
+        found, _stale = pf.check([], [male, copy, stray], set(), conditional)
+        self.assertEqual([p.where for p in found], ["DialogueInfo 42"])
+
     def test_a_male_lines_row_excuses_its_twin_and_no_other_line(self) -> None:
         self.links("tr", "link\t30\t\tguar de carga")
         conditional = pf.conditional_targets("core", set())

@@ -474,6 +474,31 @@ def conditional_targets(layer: str | None, live: set[str],
     return out
 
 
+def with_copies(conditional: Mapping[str, set[str]],
+                records: Iterable[Record]) -> dict[str, set[str]]:
+    """`conditional` with each speaker- or player-sex copy among `records`
+    (in plugin order) given the topics declared for the line it copies,
+    followed down a chain of copies: a copy shares its sibling's rows
+    (TOOL-0276, tools/links/linkmap.py#Manifest.for_line)."""
+    out = {where: set(topics) for where, topics in conditional.items()}
+    owner: dict[str, str] = {}
+    prev: Record | None = None
+    before: Record | None = None
+    for rec in records:
+        if rec.get("type") != "DialogueInfo":
+            prev = before = None
+            continue
+        copied = align.sex_copy_of(rec, prev, before)
+        if copied:
+            iid = str(rec.get("id") or "")
+            owner[iid] = owner.get(copied, copied)
+            declared = out.get(f"DialogueInfo {owner[iid]}")
+            if declared:
+                out.setdefault(f"DialogueInfo {iid}", set()).update(declared)
+        prev, before = rec, prev
+    return out
+
+
 def plugin_records(layer: str | None) -> Iterator[Record]:
     """Every record of the layer's ancestry's Spanish plugins."""
     layout = tree()
@@ -522,7 +547,8 @@ def mod_check(layer: str, rows: list[Row]) -> tuple[list[Problem], list[Row]]:
         for records in [*(generate.read_built(layout, m, world=False) for m in mods), built]
         for rec in records
         if rec.get("type") == "Dialogue" and rec.get("dialogue_type") == "Topic"}
-    problems, stale = check(rows, built, live, conditional_targets(layer, live, layout))
+    problems, stale = check(rows, built, live,
+                            with_copies(conditional_targets(layer, live, layout), built))
     problems += resolution_problems(layer, used_forms(built), layout)
     own = str(layout.place(layer, "phrase-forms"))
     return problems, [row for row in stale if row.path == own]
@@ -569,7 +595,8 @@ def main(argv: list[str] | None = None) -> int:
         parsed = layer_records(layer)
         records = [rec for recs in parsed.values() for rec in recs]
         live = live_topics(layer, parsed)
-        problems, stale = check(rows, records, live, conditional_targets(layer, live))
+        problems, stale = check(rows, records, live,
+                                with_copies(conditional_targets(layer, live), records))
         problems += resolution_problems(layer, used_forms(records))
     for problem in problems:
         print(problem.line())
