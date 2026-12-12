@@ -467,7 +467,10 @@ def conditional_targets(layer: str | None, live: set[str],
                 topics |= defined[lid]
         for _lid, (iid, topic) in wanted:
             if topic in topics:
-                out.setdefault(f"DialogueInfo {iid}", set()).add(topic)
+                # A female twin reads its male line's rows (TOOL-0276,
+                # linkmap.py#Manifest.for_line), so the row declares both.
+                for where in {iid, align.twin_id(iid)}:
+                    out.setdefault(f"DialogueInfo {where}", set()).add(topic)
     return out
 
 

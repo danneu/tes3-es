@@ -2987,3 +2987,11 @@ Rule: an accepted female twin keeps its male line's %PC tags (counted) and numbe
 Why: TR 2873727469782519940F added a sentence that spoke to the wrong person, and no rule held a twin to its male line. On master the rule found 3 core, 1 TD, 10 TR and 1 pfp pairs: 6 fixed, 9 noted.
 
 Rejected: a diff threshold with no tag allowance (45 core hits, nearly all required rewording); a word list of twin wording.
+
+## TOOL-XXXX. A link row on a male line also declares its twin for `phrase-forms` (2026-12-12, extends TOOL-0813)
+
+Rule: `tools/links/phrase_forms.py#conditional_targets` lets a child layer's `link` row on a male line also declare that line's female twin. The twin's marker for the child's topic then passes the gate in `phrase-forms` and in `batch apply`.
+
+Why: a twin reads its male line's rows in `linkmap` (TOOL-0276, `linkmap.py#Manifest.for_line`), but the gate keyed rows by id alone. The TR not-carried pass marked 9 core twins with the TR topic their male line marks, and apply refused every twin. Without the fix, each twin would have needed a row that `linkmap` reads as a copy of its male line's row.
+
+Rejected: a TR `link` row on each twin (duplicate rows for one link).

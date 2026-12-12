@@ -261,14 +261,26 @@ class ConditionalTest(unittest.TestCase):
     def test_a_child_link_row_to_a_topic_it_defines_counts(self) -> None:
         self.links("pfp", "link\t10\t\tBal Ur", "link\t11\t\tBal Urr", "en-drop\t12\t\tBal Ur")
         self.links("tr", "link\t20\t\tguar de carga", "link\t21\t\tbebida")
+        # A row on a male line declares its female twin too (TOOL-0276).
         self.assertEqual(pf.conditional_targets("core", {"bebida"}), {
-            "DialogueInfo 10": {"bal ur"}, "DialogueInfo 20": {"guar de carga"}})
+            "DialogueInfo 10": {"bal ur"}, "DialogueInfo 10F": {"bal ur"},
+            "DialogueInfo 20": {"guar de carga"}, "DialogueInfo 20F": {"guar de carga"}})
         # TR's game reads core's lines too, and PfP loads with it in the
         # install; the rows of a layer's own game are never conditional.
         self.assertEqual(pf.conditional_targets("tr", {"bebida", "guar de carga"}),
-                         {"DialogueInfo 10": {"bal ur"}})
+                         {"DialogueInfo 10": {"bal ur"}, "DialogueInfo 10F": {"bal ur"}})
         self.assertEqual(pf.conditional_targets("pfp", {"bebida", "bal ur"}),
-                         {"DialogueInfo 20": {"guar de carga"}})
+                         {"DialogueInfo 20": {"guar de carga"},
+                          "DialogueInfo 20F": {"guar de carga"}})
+
+    def test_a_male_lines_row_excuses_its_twin_and_no_other_line(self) -> None:
+        self.links("tr", "link\t30\t\tguar de carga")
+        conditional = pf.conditional_targets("core", set())
+        twin = line("30F", "Un @guar de carga#.", "Topic")
+        other = line("31F", "Un @guar de carga#.", "Topic")
+        self.assertEqual(pf.check([], [twin], set(), conditional)[0], [])
+        found, _stale = pf.check([], [other], set(), conditional)
+        self.assertEqual([p.kind for p in found], ["unmapped"])
 
     def test_the_gate_excuses_only_that_line_and_that_topic(self) -> None:
         conditional = {"DialogueInfo 10": {"bal ur"}}
