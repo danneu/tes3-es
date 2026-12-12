@@ -61,9 +61,9 @@ The batch's `links_new` adds the `link` rows for "caparazón de escarabajo"
 
     caparazones de escarabajo	caparazón de escarabajo	The plural of the topic "caparazón de escarabajo", in the animal products answers, whose English "beetle shells" teaches it (DEC-0300).
 
-## Beetle resin (owner's choice, see below)
+## Beetle resin (owner, 2026-12-12: no reword)
 
-Option A, recommended: no reword. On the two Savant copies,
+No copy is reworded. On the two Savant copies,
 17399184061978127202 and 5329101268846295, `cornudos` becomes `@cornudos#`,
 with the phrase-forms row:
 
@@ -72,17 +72,11 @@ with the phrase-forms row:
 The shown text is unchanged in all six copies, so they still agree and no
 line needs a new verdict.
 
-Option B, a reword of all six copies, so the copies agree:
+The owner chose this over a reword of all six copies ("y de los
+@escarabajos cornudos#"), which would change six shown texts for a
+link only two copies owe.
 
-> Las resinas de escarabajo son sustancias duras y solubles que se extraen de la coraza de los escarabajos azules, pardos y verdes, y de los @escarabajos cornudos#. Al igual que la resina de shalk, se usan como adhesivos y endurecedores para fabricar armaduras de pasta de hueso y de quitina, aunque para ese fin se consideran de segunda categoría.
-
-The marker stays only on the two Savant copies. The other four keep the
-words plain, since no speaker of theirs answers the topic (rule 6 would call
-the marker dead). It needs the row `escarabajos cornudos	escarabajo cornudo`.
-Player-sex verdict for all six: none (impersonal lore; it neither addresses
-nor names the player).
-
-Under either option, 1946263841335614549 and 686092312616618198 drop
+Also, 1946263841335614549 and 686092312616618198 drop
 `@resina de shalk#` and its `link` row. Only Anarenen and Tendris Vedran
 answer "shalk resin", and neither says the line.
 

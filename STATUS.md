@@ -233,8 +233,8 @@ earlier owner call go to the owner.
 - **TR lost topics**: "beetle shell", "skyrender venom" and "horned
   beetle". The batch reach check no longer refuses an owed marker
   (TOOL-XXXX). The markers are drafted in
-  `docs/briefs/20261212-tr-lost-topics-draft.md`; they wait for the
-  owner's choice on "horned beetle" and a batch apply.
+  `docs/briefs/20261212-tr-lost-topics-draft.md` (owner, 2026-12-12:
+  `@cornudos#`, no reword); they wait for a batch apply.
 - **`linkmap` passes a link row no speaker shows**: rule 1 judges a
   `link` row by the field test, which reads no Locals, so TR's animal
   products answers kept nine markers whose only answerers lack `TR_Map`
