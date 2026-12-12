@@ -229,8 +229,11 @@ earlier owner call go to the owner.
 - **Mod batch gate skips sex copies** (TOOL-0829):
   `tools/mods/batch.py#marker_problems` lacks `with_copies`.
 
-- **`linkmap` rule 1 reads no Locals**: it passed dead markers
-  (`docs/briefs/20261212-tr-lost-topics-draft.md`); try `Side.reaches`.
+- **`linkmap` rule 1 reads Locals now** (TOOL-XXXX): the rows it newly
+  fails are markers no actor says; drop each marker and its row where no
+  game below needs it. Core's probe (stale builds, no game below read)
+  found 189 rows on 180 lines; the mod layers need fresh builds to count.
+  Owner call: whether rule 1 should also read where the actor stands.
 
 - **0.0.9 blocks the main quest** (owner, 2026-11-13; DEC-0639,
   TOOL-0640). Its topic id "Órdenes" never linked from "órdenes", so

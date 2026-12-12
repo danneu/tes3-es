@@ -333,6 +333,11 @@ class Tree:
     # `spanish` as it will be once a draft's lines have their Spanish
     # (`draft_files`); None when the game is no draft's.
     waiting: topic_graph.Side | None = None
+    # Whether a link needs an actor whose records let it pass the line and
+    # an answer together, Locals included (`reached`). False where the
+    # side holds only some of the game's scripts: a core batch reads the
+    # translation's plugins alone (`Spoken.whole`).
+    reach: bool = True
     _marked: dict[int, set[str]] = field(default_factory=dict, repr=False, compare=False)
 
     def paired(self, topic_es: str) -> set[str]:
@@ -347,7 +352,21 @@ class Tree:
         (`Side.markup`) is never reached this way."""
         return view.free and any(
             topic not in self.marked(side) and side.answers(topic, view.line.who, cells=True)
+            and self.reached(side, view, topic)
             for side in (self.spanish, self.waiting) if side is not None)
+
+    def reached(self, side: topic_graph.Side, view: View, topic: str) -> bool:
+        """Whether some actor may pass both the line's filters and one of
+        the topic's responses on `side` (`topic_graph.Side.reaches`), by
+        its records: its script declares the Locals both read
+        (filter.cpp#matchesStaticFilters fails a Local the script lacks)
+        and no Not filter bars it. The field test of `Side.possible` alone
+        passed markers no actor can say. Where the actor stands is left
+        out (`stand=False`): an owed English link reads it, but here it
+        would fail thousands of rows on answers filtered to another cell,
+        a call for the owner (docs/links.md#the-engine-model-and-its-limits).
+        True when not `reach`."""
+        return not self.reach or side.reaches(topic, view.line.who, cells=True, stand=False)
 
     def marked(self, side: topic_graph.Side) -> set[str]:
         """`side.markup()`, computed once per side."""
@@ -366,10 +385,13 @@ class Tree:
         asks the second: the game links what it links today, so an
         undeclared link waits for the line that makes it. `free` counts a
         topic the speaker answers on a line with a substitution
-        (`View.free`, `free_reach`)."""
-        return topic in view.maybe or (free and self.free_reach(view, topic)) or (
-            self.waiting is not None and topic in spanish_links(view.line, self.waiting,
-                                                                possible=True))
+        (`View.free`, `free_reach`). Each needs an actor who may say the
+        line and answer the topic together (`reached`)."""
+        return (topic in view.maybe and self.reached(self.spanish, view, topic)) or (
+            free and self.free_reach(view, topic)) or (
+            self.waiting is not None
+            and topic in spanish_links(view.line, self.waiting, possible=True)
+            and self.reached(self.waiting, view, topic))
 
 
 # The lowercased word a match sits in: the match, run on to the end of the
@@ -794,6 +816,14 @@ class Problem:
 
 
 NO_RESPONSE = "the speaker has no response on this topic"
+# The fields pass, but no one actor passes the line and a response together
+# (`Tree.reached`).
+NO_REACH = ("no actor who says the line can give a response on this topic: "
+            "a Local its script lacks, or a Not filter")
+# The reasons that blame the speaker, not the text: a sex copy or twin
+# whose speaker cannot answer is no fault while another copy makes the
+# link (`check_views`, `text_fault`).
+SPEAKER_FAULTS = (NO_RESPONSE, NO_REACH)
 
 
 def why_unreachable(tree: Tree, view: View, topic: str) -> str:
@@ -810,7 +840,8 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
                      for b, e, t in protect.trie_matches(plain, spanish.trie()))]
     if any(protect.explicit_topic(markers.standard_form(form, spanish.forms),
                                   spanish.trie()) == topic for form in explicit):
-        return NO_RESPONSE
+        return (NO_RESPONSE if not spanish.answers(topic, line.who, cells=True)
+                else NO_REACH)
     mine = [m for m in raw if m[2] == topic]
     if not mine and topic in spanish.markup():
         return (f"a topic its game's .mrk names links only by its marker (DEC-0720): "
@@ -821,6 +852,8 @@ def why_unreachable(tree: Tree, view: View, topic: str) -> str:
             if explicit else "")
     if not spanish.answers(topic, line.who, cells=True):
         return NO_RESPONSE
+    if not tree.reached(spanish, view, topic):
+        return NO_REACH
     # The speaker answers it, so `Side.possible` found a longer topic every
     # NPC answers that hides it in every window.
     beg, end, _ = mine[0]
@@ -899,7 +932,7 @@ def check_views(tree: Tree, manifest: Manifest) -> list[Problem]:
             if not tree.links(view, topic):
                 why = why_unreachable(tree, view, topic)
                 problem = Problem("unreachable", view, row.topic, "", why, row)
-                if why == NO_RESPONSE:
+                if why in SPEAKER_FAULTS:
                     unreached.setdefault(id(row), problem)
                 else:
                     problems.append(problem)
@@ -1196,6 +1229,10 @@ class Spoken:
             self.spanish, self.lines, self.topics, self.dead = topic_graph.scan_spanish_files(
                 es_files, phrase_forms.forms_for_dirs(src_dirs) if forms is None else forms,
                 structural=False, keywords=keywords, respell=True)
+        # Whether the side holds the whole game's actors and scripts, which
+        # `Tree.reached` reads: a mod layer's merged game does; a
+        # translation's plugins hold only the scripts they change.
+        self.whole = es_files is not None
         # A mod layer's parent may have no aligned table yet: no copies then.
         copies = (topic_graph.read_english_text(aligned)[2]
                   if es_files is None or os.path.exists(aligned) else set())
@@ -1518,7 +1555,7 @@ def check_rewrites(spoken: Spoken, rows: list[Row], rewrites: list[Rewrite]
                 line.text = text
             views.append(spanish_view(line, spoken.spanish, spoken.reused, spoken.owners))
         tree = Tree(topic_graph.Side(), spoken.spanish, [v.line for v in views], views,
-                    {}, {}, [], [], set())
+                    {}, {}, [], [], set(), reach=spoken.whole)
         return check_views(tree, manifest)
 
     # A problem the lines and rows already had before the batch is not the
@@ -2495,11 +2532,11 @@ def layer_findings(layer: str, problems: list[Problem], manifest: Manifest
 
 def text_fault(problem: Problem, manifest: Manifest, below: Below) -> bool:
     """Whether an unreachable problem is a line's text, not its speaker
-    (`why_unreachable` gives no `NO_RESPONSE`), on a row a line of this
+    (`why_unreachable` gives none of `SPEAKER_FAULTS`), on a row a line of this
     game or a game below still links: a sex copy or twin that lost the
     keyword its male line keeps."""
     row = problem.row
-    return (problem.problem == "unreachable" and problem.detail != NO_RESPONSE
+    return (problem.problem == "unreachable" and problem.detail not in SPEAKER_FAULTS
             and row is not None
             and (id(row) in manifest.reached or row_key(row) in below.needed))
 

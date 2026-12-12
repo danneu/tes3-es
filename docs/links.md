@@ -246,7 +246,7 @@ sex-copy sibling's), and reports these classes, one line each on stdout:
 
 | class | rule | when |
 |---|---|---|
-| `unreachable` | 1 | a `link` row's topic does not link in the line |
+| `unreachable` | 1 | a `link` row's topic does not link in the line, or no actor's records let it say the line and answer the topic together (`linkmap.py#Tree.reached`) |
 | `undeclared` | 2 | a marker links a topic no `link` row declares |
 | `miscounted` | M | the line links a topic its `link` row declares for some speaker, but holds not as many markers of it as the row's `count` says |
 | `stale` | 4 | a row nothing used: its line is gone, or its English link is gone or is now carried |
@@ -297,6 +297,7 @@ id):
     linkmap: unreachable <where> <topic_es> -- the keyword walk does not find it in the text
     linkmap: unreachable <where> <topic_es> -- overshadowed by the longer topic "<topic_es>", which every NPC answers
     linkmap: unreachable <where> <topic_es> -- the speaker has no response on this topic
+    linkmap: unreachable <where> <topic_es> -- no actor who says the line can give a response on this topic: a Local its script lacks, or a Not filter
     linkmap: undeclared <where> <topic_es> "<word>" -- a marker is an intentional link: declare it as a link row
     linkmap: miscounted <where> <topic_es> -- N markers of it; the row link <where> <topic_es>[ xC] declares C: mark it that often, or give the row the line's count
     linkmap: not-carried <where> <topic_en> -- English link; Spanish <topic_es; ...>: the Spanish does not link it
@@ -465,7 +466,11 @@ What this proves is "can link", not "will link". `Filter::search` also
 tests disposition, journal indexes, globals, local variables, PC rank and
 faction standing, items, dead counts, the cell and more. None of these
 can be decided statically, save whether a Local exists at all and where
-an actor may stand, which only the reach of an owed link reads. A `link` row that passes may still never show
+an actor may stand. An owed link reads both (`Side.reaches`); a `link`
+row reads the records alone, Locals and Not filters, not where the actor
+stands (`linkmap.py#Tree.reached`). Placement would fail thousands of core
+rows whose answers are filtered to another cell: links the engine never
+shows either, left for the owner. A `link` row that passes may still never show
 if the only speakers who can say the line never answer the topic under the
 same journal state. The reverse also holds: speaker compatibility is an
 over-approximation, so a line reported `unreachable` for "no response on

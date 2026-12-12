@@ -3011,3 +3011,11 @@ Rule: links.tsv's empty `word` column is `count`: on a `link` row, the line's ma
 Why: post-flip-links held each line's link counts to the commit after C7, with a frozen build and no decision on the row: a changed note declared any count.
 
 Rejected: reusing `undeclared` and `unreachable` (prune and `layer_findings` read `unreachable` as a row fault); counts derived from the English (finding #2).
+
+## TOOL-XXXX. `linkmap` rule 1 needs an actor whose records let it say the line and answer the topic (2026-12-12, extends TOOL-0821)
+
+Rule: a `link` row is reachable only where some actor may pass both the line's filters and one of the topic's responses by its records: the Locals both read on its script, and the Not filters (`tools/links/linkmap.py#Tree.reached`, `tools/links/topic_graph.py#Side.reaches` with `stand=False`). Where it stands is not read. A core batch keeps the field test: the translation's plugins hold only the scripts they change (`Spoken.whole`).
+
+Why: rule 1 passed TR's `@resina de shalk#`, which only Anarenen and Tendris Vedran answer, though their scripts lack the line's `TR_Map` (filter.cpp#matchesStaticFilters).
+
+Rejected: full `Side.reaches` (placement fails thousands of core rows whose answers are filtered to another cell: an owner call); a baseline of the new failures.

@@ -1130,6 +1130,38 @@ class ReachTest(Fixture):
         self.edit_map(lambda r: False)
         self.assertEqual(self.check(), [("not-carried", "g1", "smuggling", "")])
 
+    def test_a_link_row_no_actor_can_say_with_its_answer_is_unreachable(self) -> None:
+        """Intent: rule 1 judges a `link` row by `Side.reaches`, as an owed
+        link is judged. Why it exists: TR's "@resina de shalk#" passed,
+        though only Anarenen and Tendris Vedran answer the topic and their
+        scripts lack the line's `TR_Map` (filter.cpp#matchesStaticFilters).
+        Scenario: only a TR_Map answer gives "contrabando"; npc's script
+        lacks the local, then declares it."""
+        self.answered_by("s1", filters=[self.local("TR_Map")])
+        self.greeting("g1", "Go there.", "El @contrabando# está por todas partes.")
+        self.edit_map(lambda r: False, [
+            L.Row("link", "g1", "", "contrabando", "", "the smuggling")])
+        self.assertEqual(self.check(), [("unreachable", "g1", "contrabando", "")])
+        self.assertIn(L.NO_REACH, self.messages()[0])
+        self.english[0]["script"] = "trScript"
+        self.english.append({"type": "Script", "id": "trScript", "flags": "",
+                             "text": "Begin trScript\nshort TR_Map\nEnd"})
+        self.assertEqual(self.check(), [])
+
+    def test_a_tree_without_the_game_s_scripts_reads_no_reach(self) -> None:
+        """A core batch reads the translation's plugins alone, which hold
+        only the scripts they change (`Spoken.whole`): its walk keeps the
+        field test."""
+        self.answered_by("s1", filters=[self.local("TR_Map")])
+        self.greeting("g1", "Go there.", "El @contrabando# está por todas partes.")
+        row = L.Row("link", "g1", "", "contrabando", "", "the smuggling")
+        tree = self.tree()
+        self.assertEqual([p.problem for p in L.check_views(tree, L.Manifest([row]))],
+                         ["unreachable"])
+        tree.reach = False
+        self.assertEqual(L.check_views(tree, L.Manifest([row])), [])
+        self.assertFalse(L.Spoken([self.plugin], self.aligned).whole)
+
     def test_a_line_where_no_answerer_stands_owes_no_link(self) -> None:
         """Only tr_npc answers, and it stands in Port Telvannis: no player
         in Sadrith Mora meets it. In the exterior next to the line's, the

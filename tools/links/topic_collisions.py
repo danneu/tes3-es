@@ -604,7 +604,7 @@ class Actors:
         self._passing: dict[tuple[tuple[str, ...], ...], list[tuple[Actor, Sayer]]] = {}
         self._witness: dict[tuple[tuple[str, ...], tuple[str, ...]], bool] = {}
         self._say: dict[tuple[str, ...], bool] = {}
-        self._answer: dict[tuple[tuple[str, ...], tuple[str, ...]], bool] = {}
+        self._answer: dict[tuple[tuple[str, ...], tuple[str, ...], bool], bool] = {}
         self._outdoor: dict[tuple[str, frozenset[str]], bool] = {}
 
     def __bool__(self) -> bool:
@@ -911,7 +911,7 @@ class Actors:
         return found
 
     def may_answer(self, line: dict[str, str], resp: dict[str, str],
-                   cells: bool = True) -> bool:
+                   cells: bool = True, stand: bool = True) -> bool:
         """Whether some actor may pass both a line's filters and a
         response's: `can_say` on the two filter sets at once, Local and Not
         filters, cells and bars together, but erring the other way. It says
@@ -920,21 +920,24 @@ class Actors:
         can move or spawn (`roaming`) may stand anywhere it can reach, an
         exterior actor talks to a player in the next cell (`place`), and a
         rank a RaiseRank can lift passes. `cells=False` drops the line's
-        cell, named in another language than the placements. A game with
-        no NPC record is not tested (`compatible`)."""
+        cell, named in another language than the placements. `stand=False`
+        leaves out where the actor stands: the records alone (Locals, Not
+        filters, the actor fields) decide. A game with no NPC record is not
+        tested (`compatible`)."""
         if not self:
             return True
         if not cells:
             line = dict(line, speaker_cell="")
         key = (tuple(line.get(f, "") for f in SAYER_FIELDS),
-               tuple(resp.get(f, "") for f in SAYER_FIELDS))
+               tuple(resp.get(f, "") for f in SAYER_FIELDS), stand)
         found = self._answer.get(key)
         if found is None:
-            found = self._may_answer(line, resp)
+            found = self._may_answer(line, resp, stand)
             self._answer[key] = found
         return found
 
-    def _may_answer(self, line: dict[str, str], resp: dict[str, str]) -> bool:
+    def _may_answer(self, line: dict[str, str], resp: dict[str, str],
+                    stand: bool = True) -> bool:
         if line.get("never") or resp.get("never"):
             return False
         a, b = Bars.of(line), Bars.of(resp)
@@ -963,14 +966,14 @@ class Actors:
                     return False
                 script = self.npc_script.get(named, "")
             return (named not in bars.not_id and self._declares(self.sayer(script), bars)
-                    and self._may_stand(named, bars))
+                    and (not stand or self._may_stand(named, bars)))
         if line.get("no_npc") or resp.get("no_npc"):
             return False
         groups = self.reach_groups()
         for npc, sayer in self._passing_groups(line, resp):
             if (not_excluded(npc, line) and not_excluded(npc, resp)
                     and self._declares(sayer, bars)
-                    and any(k not in bars.not_id and self._may_stand(k, bars)
+                    and any(k not in bars.not_id and (not stand or self._may_stand(k, bars))
                             for k in groups[(npc, sayer)])):
                 return True
         return False
